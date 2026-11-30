@@ -55,12 +55,30 @@ internal fun LazyListScope.sysinfoSettings(
     item(key = "sysinfo_hdr_format") { SettingsSubheading(stringResource(R.string.sysinfo_group_format)) }
     item(key = "sysinfo_format") { FormatPickers(s, onUpdate) }
     item(key = "sysinfo_hdr_parts") { SettingsSubheading(stringResource(R.string.sysinfo_group_parts)) }
+    val safe = SYSINFO_PART_LIST.filter { !it.revealing }.map { it.key }.toSet()
+    val revealing = SYSINFO_PART_LIST.filter { it.revealing }.map { it.key }.toSet()
+    item(key = "sysinfo_parts_all") {
+        AllOnOffButtons(
+            onLabel = stringResource(R.string.sysinfo_parts_all_on),
+            offLabel = stringResource(R.string.sysinfo_parts_all_off),
+            onAll = { onUpdate { copy(sysinfoParts = sysinfoParts + safe) } },
+            offAll = { onUpdate { copy(sysinfoParts = sysinfoParts - safe) } },
+        )
+    }
     for (part in SYSINFO_PART_LIST.filter { !it.revealing }) {
         item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }
     }
     item(key = "sysinfo_hdr_revealing") { SettingsSubheading(stringResource(R.string.sysinfo_group_revealing)) }
     item(key = "sysinfo_revealing_note") {
         Text(stringResource(R.string.sysinfo_revealing_note), style = MaterialTheme.typography.bodySmall)
+    }
+    item(key = "sysinfo_revealing_all") {
+        AllOnOffButtons(
+            onLabel = stringResource(R.string.sysinfo_revealing_all_on),
+            offLabel = stringResource(R.string.sysinfo_revealing_all_off),
+            onAll = { onUpdate { copy(sysinfoParts = sysinfoParts + revealing) } },
+            offAll = { onUpdate { copy(sysinfoParts = sysinfoParts - revealing) } },
+        )
     }
     for (part in SYSINFO_PART_LIST.filter { it.revealing }) {
         item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }

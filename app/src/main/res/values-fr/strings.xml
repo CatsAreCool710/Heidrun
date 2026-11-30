@@ -327,6 +327,8 @@
     <string name="snote_intro">En tant qu\'opérateur IRC, le serveur vous prévient quand des gens se connectent et partent, sont bannis ou tués, et plus encore. Choisissez ce que Heydrun fait de chaque type. Rien ne change sur le serveur : votre bouncer et vos autres clients reçoivent toujours chaque notice. La lecture à voix haute demande aussi les notices du serveur activées dans Accessibilité. Les notices non listées ici sont affichées et lues comme avant.</string>
     <string name="wallops_where">Où s\'affichent les wallops</string>
     <string name="snote_usual">Revenir aux réglages habituels</string>
+    <string name="snote_all_notify_on">Toutes les notifications activées</string>
+    <string name="snote_all_notify_off">Toutes les notifications désactivées</string>
     <string name="snote_group_people">Personnes</string>
     <string name="snote_group_opers">Opérateurs</string>
     <string name="snote_group_bans">Bans et kills</string>
@@ -359,6 +361,10 @@
     <string name="alert_snote_title">%1$s sur %2$s</string>
     <string name="sysinfo_intro">/sysinfo publie les détails du téléphone dans la conversation, les parties activées ici, dans cet ordre. /sysinfo suivi du nom d\'une partie, comme /sysinfo battery, n\'envoie que celle-là, activée ou non, et /sysinfo -show vous montre la ligne sans l\'envoyer. Aucune ne demande d\'autorisation. Chacune est aussi une variable, comme $battery.</string>
     <string name="sysinfo_usual">Revenir aux parties habituelles</string>
+    <string name="sysinfo_parts_all_on">Toutes les parties activées</string>
+    <string name="sysinfo_parts_all_off">Toutes les parties désactivées</string>
+    <string name="sysinfo_revealing_all_on">Toutes les parties révélatrices activées</string>
+    <string name="sysinfo_revealing_all_off">Toutes les parties révélatrices désactivées</string>
     <string name="sysinfo_group_parts">Parties</string>
     <string name="sysinfo_group_format">Mise en forme</string>
     <string name="sysinfo_sizes">Tailles</string>
@@ -2725,7 +2731,7 @@
     <string name="cmd_slap">Gifle un utilisateur avec un poisson</string>
     <string name="cmd_raw">Envoie une ligne IRC brute au serveur</string>
     <string name="cmd_quote">Alias de /raw — envoie une ligne IRC brute au serveur</string>
-    <string name="cmd_sysinfo">Envoyer les détails de votre téléphone, ou une partie, comme /sysinfo memory ; -show les montre à vous seul</string>
+    <string name="cmd_sysinfo">Envoyer les détails de votre téléphone, ou une partie, comme /sysinfo memory ; safe omet les parties qui en révèlent plus ; -show les montre à vous seul</string>
     <string name="cmd_hexeval">Évaluer une expression de script, comme /hexeval $calc(6 * 7), et n\'en montrer le résultat qu\'à vous</string>
     <string name="cmd_help">Lister toutes les commandes, ou dire comment en taper une et ce qu\'elle fait</string>
     <string name="cmd_nlist">Afficher ou masquer la liste des pseudos à côté de la discussion</string>

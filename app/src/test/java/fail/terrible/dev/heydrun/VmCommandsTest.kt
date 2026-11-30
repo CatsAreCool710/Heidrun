@@ -38,6 +38,18 @@ class VmCommandsTest : VmTest() {
     }
 
     @Test
+    fun sysinfoSafeLeavesOutThePartsThatRevealMore() {
+        val h = app { copy(sysinfoParts = setOf("app", "timezone")) }
+        val zone = h.vm.sysInfoPart("timezone")!!
+        val app = h.vm.sysInfoPart("app")!!
+        h.type("/sysinfo safe -show")
+        h.waitFor { h.said(app) }
+        assertTrue(h.lines("*server*").none { zone in it })
+        h.type("/sysinfo -show")
+        h.waitFor { h.said(zone) }
+    }
+
+    @Test
     fun echoAndCap() {
         val h = app()
         h.type("/echo just for me")

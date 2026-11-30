@@ -327,6 +327,8 @@
     <string name="snote_intro">Bir IRC operatörü olarak sunucu, insanlar bağlanıp ayrıldığında, yasaklandığında ya da atıldığında ve dahasında size bildirir. Heydrun\'ın her türle ne yapacağını seçin. Bu, sunucuda hiçbir şeyi değiştirmez: bouncer\'ınız ve diğer istemciler her bildirimi almaya devam eder. Sesli okuma için Erişilebilirlik\'te Sunucu bildirimlerinin de açık olması gerekir. Burada olmayan bildirimler eskisi gibi gösterilir ve okunur.</string>
     <string name="wallops_where">Wallops\'lar nerede gösterilir</string>
     <string name="snote_usual">Olağana dön</string>
+    <string name="snote_all_notify_on">Tüm bildirimler açık</string>
+    <string name="snote_all_notify_off">Tüm bildirimler kapalı</string>
     <string name="snote_group_people">Kişiler</string>
     <string name="snote_group_opers">Operatörler</string>
     <string name="snote_group_bans">Yasaklar ve kill’ler</string>
@@ -359,6 +361,10 @@
     <string name="alert_snote_title">%2$s: %1$s</string>
     <string name="sysinfo_intro">/sysinfo, telefonunun bilgilerini konuşmaya gönderir: burada açık olan parçaları bu sırayla. /sysinfo battery gibi bir parçanın adıyla, açık olsun ya da olmasın yalnızca onu gönderir; /sysinfo -show satırı göndermeden sana gösterir. Hiçbiri izin gerektirmez. Her biri $battery gibi bir değişkendir de.</string>
     <string name="sysinfo_usual">Olağan parçalara dön</string>
+    <string name="sysinfo_parts_all_on">Tüm bölümler açık</string>
+    <string name="sysinfo_parts_all_off">Tüm bölümler kapalı</string>
+    <string name="sysinfo_revealing_all_on">Tüm açığa vuran bölümler açık</string>
+    <string name="sysinfo_revealing_all_off">Tüm açığa vuran bölümler kapalı</string>
     <string name="sysinfo_group_parts">Parçalar</string>
     <string name="sysinfo_group_format">Nasıl yazılır</string>
     <string name="sysinfo_sizes">Boyutlar</string>
@@ -2725,7 +2731,7 @@
     <string name="cmd_slap">Bir kullanıcıya balıkla tokat atar</string>
     <string name="cmd_raw">Sunucuya ham IRC satırı gönderir</string>
     <string name="cmd_quote">/raw için takma ad — sunucuya ham IRC satırı gönderir</string>
-    <string name="cmd_sysinfo">Telefonunuzun bilgilerini veya bir bölümünü gönderin, örneğin /sysinfo memory; -show yalnızca size gösterir</string>
+    <string name="cmd_sysinfo">Telefonunun bilgilerini ya da bir bölümünü gönder, örneğin /sysinfo memory; safe açığa vuran bölümleri dışarıda bırakır; -show yalnızca sana gösterir</string>
     <string name="cmd_hexeval">/hexeval $calc(6 * 7) gibi bir betik ifadesini hesaplar ve sonucu yalnızca size gösterir</string>
     <string name="cmd_help">Tüm komutları listeler ya da bir komutun nasıl yazıldığını ve ne yaptığını söyler</string>
     <string name="cmd_nlist">Sohbetin yanındaki takma ad listesini gösterir ya da gizler</string>

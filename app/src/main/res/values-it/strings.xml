@@ -327,6 +327,8 @@
     <string name="snote_intro">Come operatore IRC, il server ti avvisa quando la gente si connette ed esce, viene bannata o uccisa, e altro. Scegli cosa fa Heydrun con ogni tipo. Sul server non cambia nulla: il tuo bouncer e gli altri client ricevono ancora ogni avviso. La lettura ad alta voce richiede anche gli avvisi del server attivi in Accessibilità. Gli avvisi non elencati qui sono mostrati e letti come prima.</string>
     <string name="wallops_where">Dove compaiono i wallops</string>
     <string name="snote_usual">Torna alle impostazioni abituali</string>
+    <string name="snote_all_notify_on">Tutte le notifiche attive</string>
+    <string name="snote_all_notify_off">Tutte le notifiche disattivate</string>
     <string name="snote_group_people">Persone</string>
     <string name="snote_group_opers">Operatori</string>
     <string name="snote_group_bans">Ban e kill</string>
@@ -359,6 +361,10 @@
     <string name="alert_snote_title">%1$s su %2$s</string>
     <string name="sysinfo_intro">/sysinfo pubblica i dettagli del telefono nella conversazione, le parti attivate qui, in quest\'ordine. /sysinfo con il nome di una parte, come /sysinfo battery, invia solo quella, attiva o no, e /sysinfo -show ti mostra la riga senza inviarla. Nessuna richiede permessi. Ognuna è anche una variabile, come $battery.</string>
     <string name="sysinfo_usual">Torna alle parti consuete</string>
+    <string name="sysinfo_parts_all_on">Tutte le parti attive</string>
+    <string name="sysinfo_parts_all_off">Tutte le parti disattivate</string>
+    <string name="sysinfo_revealing_all_on">Tutte le parti rivelatrici attive</string>
+    <string name="sysinfo_revealing_all_off">Tutte le parti rivelatrici disattivate</string>
     <string name="sysinfo_group_parts">Parti</string>
     <string name="sysinfo_group_format">Come viene scritto</string>
     <string name="sysinfo_sizes">Dimensioni</string>
@@ -2725,7 +2731,7 @@
     <string name="cmd_slap">Schiaffeggia un utente con un pesce</string>
     <string name="cmd_raw">Invia una riga IRC grezza al server</string>
     <string name="cmd_quote">Alias di /raw — invia una riga IRC grezza al server</string>
-    <string name="cmd_sysinfo">Invia i dati del telefono, o una parte, come /sysinfo memory; -show li mostra solo a te</string>
+    <string name="cmd_sysinfo">Invia i dettagli del telefono, o una parte, come /sysinfo memory; safe esclude le parti che rivelano di più; -show li mostra solo a te</string>
     <string name="cmd_hexeval">Valuta un\'espressione di script, come /hexeval $calc(6 * 7), e mostra il risultato solo a te</string>
     <string name="cmd_help">Elenca tutti i comandi, o spiega come si scrive uno e cosa fa</string>
     <string name="cmd_nlist">Mostra o nascondi l\'elenco dei nick accanto alla chat</string>

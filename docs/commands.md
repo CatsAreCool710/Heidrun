@@ -210,7 +210,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/slap <nick>` | Slap a user with a fish |
 | `/raw <command>` | Send a raw IRC line to the server |
 | `/quote <command>` | Alias for /raw — send a raw IRC line to the server |
-| `/sysinfo [part] [-show]` | Post your phone's details to the buffer: the parts switched on in Settings, Extras, System info, by default the app version, device and Android version, processor, memory, storage, graphics and uptime. A part's name, such as `battery`, `fold`, `screenreader` or `services`, sends just that one, on or off; `-show` shows it to you without sending it. The device is named by maker and model, never by the name you gave the phone. |
+| `/sysinfo [part] [-show]` | Post your phone's details to the buffer: the parts switched on in Settings, Extras, System info, by default the app version, device and Android version, processor, memory, storage, graphics and uptime. A part's name, such as `battery`, `fold`, `screenreader` or `services`, sends just that one, on or off; `safe` sends the parts you have on but leaves out every one that reveals more, such as your screen reader or IP addresses; `-show` shows it to you without sending it. The device is named by maker and model, never by the name you gave the phone. |
 | `/flip` | Flip a table |
 | `/set [name] [value]` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |

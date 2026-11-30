@@ -327,6 +327,8 @@
     <string name="snote_intro">IRC-operátorként a szerver szól, ha valaki csatlakozik vagy kilép, kitiltják vagy kidobják, és még sok mást. Válaszd ki, mit tegyen a Heydrun az egyes fajtákkal. Ez semmit sem változtat a szerveren: a bouncered és más kliensek továbbra is minden értesítést megkapnak. A felolvasáshoz a Kisegítő lehetőségekben is be kell kapcsolni a szerverértesítéseket. Az itt nem szereplő értesítések a korábbiak szerint jelennek meg és hangzanak el.</string>
     <string name="wallops_where">Hol jelennek meg a wallopsok</string>
     <string name="snote_usual">Vissza a szokásoshoz</string>
+    <string name="snote_all_notify_on">Minden értesítés be</string>
+    <string name="snote_all_notify_off">Minden értesítés ki</string>
     <string name="snote_group_people">Felhasználók</string>
     <string name="snote_group_opers">Operátorok</string>
     <string name="snote_group_bans">Kitiltások és kidobások</string>
@@ -359,6 +361,10 @@
     <string name="alert_snote_title">%1$s itt: %2$s</string>
     <string name="sysinfo_intro">A /sysinfo elküldi a telefonod adatait a beszélgetésbe, az itt bekapcsolt részeket, ebben a sorrendben. A /sysinfo egy rész nevével, például /sysinfo battery, csak azt küldi, akár be van kapcsolva, akár nem, a /sysinfo -show pedig küldés nélkül megmutatja a sort. Egyikhez sem kell engedély. Mindegyik változó is, például $battery.</string>
     <string name="sysinfo_usual">Vissza a szokásos részekhez</string>
+    <string name="sysinfo_parts_all_on">Minden rész be</string>
+    <string name="sysinfo_parts_all_off">Minden rész ki</string>
+    <string name="sysinfo_revealing_all_on">Minden többet eláruló rész be</string>
+    <string name="sysinfo_revealing_all_off">Minden többet eláruló rész ki</string>
     <string name="sysinfo_group_parts">Részek</string>
     <string name="sysinfo_group_format">Hogyan írja</string>
     <string name="sysinfo_sizes">Méretek</string>
@@ -2725,7 +2731,7 @@
     <string name="cmd_slap">Felhasználó megcsapása egy hallal</string>
     <string name="cmd_raw">Nyers IRC sor küldése a kiszolgálónak</string>
     <string name="cmd_quote">A /raw másik neve — nyers IRC sor küldése a kiszolgálónak</string>
-    <string name="cmd_sysinfo">Elküldi a telefonod adatait vagy egy részüket, például /sysinfo memory; a -show csak neked mutatja</string>
+    <string name="cmd_sysinfo">A telefonod adatainak vagy egy részüknek elküldése, például /sysinfo memory; a safe kihagyja a többet eláruló részeket; a -show csak neked mutatja</string>
     <string name="cmd_hexeval">Szkriptkifejezés kiértékelése, például /hexeval $calc(6 * 7), az eredményt csak neked mutatja</string>
     <string name="cmd_help">Az összes parancs listája, vagy hogy egy parancsot hogyan kell beírni és mit csinál</string>
     <string name="cmd_nlist">A névlista megjelenítése vagy elrejtése a csevegés mellett</string>

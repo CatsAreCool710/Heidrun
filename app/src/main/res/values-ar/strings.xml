@@ -327,6 +327,8 @@
     <string name="snote_intro">بصفتك مشغّل IRC، يخبرك الخادم حين يتصل الناس ويغادرون أو يُحظرون أو يُطردون، وغير ذلك. اختر ما يفعله Heydrun بكل نوع. هذا لا يغير شيئًا على الخادم: وسيطك والعملاء الآخرون يتلقون كل إشعار. القراءة بصوت عالٍ تحتاج أيضًا إلى تشغيل إشعارات الخادم في إمكانية الوصول. الإشعارات غير المذكورة هنا تُعرض وتُقرأ كما كانت.</string>
     <string name="wallops_where">أين تظهر رسائل wallops</string>
     <string name="snote_usual">العودة إلى المعتاد</string>
+    <string name="snote_all_notify_on">تشغيل كل الإشعارات</string>
+    <string name="snote_all_notify_off">إيقاف كل الإشعارات</string>
     <string name="snote_group_people">الأشخاص</string>
     <string name="snote_group_opers">المشغّلون</string>
     <string name="snote_group_bans">الحظر والطرد</string>
@@ -359,6 +361,10 @@
     <string name="alert_snote_title">%1$s على %2$s</string>
     <string name="sysinfo_intro">يرسل /sysinfo تفاصيل هاتفك في المحادثة، الأجزاء المفعّلة هنا بهذا الترتيب. /sysinfo مع اسم جزء، مثل /sysinfo battery، يرسله وحده سواء كان مفعّلًا أم لا، و/sysinfo -show يعرض السطر لك دون إرساله. لا يحتاج أي منها إلى إذن. كل منها متغير أيضًا، مثل $battery.</string>
     <string name="sysinfo_usual">العودة إلى الأجزاء المعتادة</string>
+    <string name="sysinfo_parts_all_on">تشغيل كل الأجزاء</string>
+    <string name="sysinfo_parts_all_off">إيقاف كل الأجزاء</string>
+    <string name="sysinfo_revealing_all_on">تشغيل كل الأجزاء الكاشفة</string>
+    <string name="sysinfo_revealing_all_off">إيقاف كل الأجزاء الكاشفة</string>
     <string name="sysinfo_group_parts">الأجزاء</string>
     <string name="sysinfo_group_format">طريقة الكتابة</string>
     <string name="sysinfo_sizes">الأحجام</string>
@@ -2725,7 +2731,7 @@
     <string name="cmd_slap">يصفع مستخدماً بسمكة</string>
     <string name="cmd_raw">يرسل سطر IRC خاماً إلى الخادم</string>
     <string name="cmd_quote">اختصار لـ ‎/raw — يرسل سطر IRC خاماً إلى الخادم</string>
-    <string name="cmd_sysinfo">أرسل تفاصيل هاتفك أو جزءًا منها، مثل ‎/sysinfo memory؛ ‎-show يعرضها لك فقط</string>
+    <string name="cmd_sysinfo">إرسال تفاصيل هاتفك أو جزء منها، مثل ‎/sysinfo memory؛ safe يستبعد الأجزاء التي تكشف أكثر؛ ‎-show يعرضها لك فقط</string>
     <string name="cmd_hexeval">احسب تعبيرًا برمجيًا، مثل /hexeval $calc(6 * 7)، واعرض نتيجته لك وحدك</string>
     <string name="cmd_help">اعرض كل الأوامر، أو اشرح كيف يُكتب أمر وماذا يفعل</string>
     <string name="cmd_nlist">اعرض قائمة الأسماء المستعارة بجانب الدردشة أو أخفها</string>

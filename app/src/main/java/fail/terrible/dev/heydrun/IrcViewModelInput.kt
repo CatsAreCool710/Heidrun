@@ -697,17 +697,22 @@ private suspend fun IrcViewModel.runSingleInput(
             }
 
             "sysinfo" -> {
-                // /sysinfo [part] [-show]: one part, or the line the format setting makes;
-                // -show shows it here without sending it.
+                // /sysinfo [part | safe] [-show]: one part, or the line the format setting makes;
+                // safe leaves out the parts that reveal more; -show shows it here without sending it.
                 val words = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
                 val show = words.any { it.equals("-show", ignoreCase = true) }
                 val part = words.firstOrNull { !it.startsWith("-") }?.lowercase()
-                if (part != null && part !in SYSINFO_PARTS) {
+                val safeOnly = part == "safe"
+                if (part != null && !safeOnly && part !in SYSINFO_PARTS) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.sysinfo_unknown_part, part), isLocal = true, doNotify = false)
                     return
                 }
                 val line = withContext(Dispatchers.Default) {
-                    if (part != null) sysInfoPart(part).orEmpty() else buildSysInfoLine(st.settings.sysinfoParts)
+                    when {
+                        safeOnly -> buildSysInfoLine(st.settings.sysinfoParts - SYSINFO_PART_LIST.filter { it.revealing }.map { it.key }.toSet())
+                        part != null -> sysInfoPart(part).orEmpty()
+                        else -> buildSysInfoLine(st.settings.sysinfoParts)
+                    }
                 }
                 if (line.isBlank()) return
                 if (show) {

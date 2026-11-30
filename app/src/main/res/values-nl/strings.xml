@@ -327,6 +327,8 @@
     <string name="snote_intro">Als IRC-operator meldt de server je wanneer mensen verbinden en vertrekken, verbannen of gekilld worden, en meer. Kies wat Heydrun met elk soort doet. Op de server verandert niets: je bouncer en andere clients krijgen nog steeds elke melding. Voorlezen vraagt ook Servermeldingen aan in Toegankelijkheid. Meldingen die hier niet staan worden getoond en voorgelezen zoals voorheen.</string>
     <string name="wallops_where">Waar wallops verschijnen</string>
     <string name="snote_usual">Terug naar het gebruikelijke</string>
+    <string name="snote_all_notify_on">Alle meldingen aan</string>
+    <string name="snote_all_notify_off">Alle meldingen uit</string>
     <string name="snote_group_people">Mensen</string>
     <string name="snote_group_opers">Operators</string>
     <string name="snote_group_bans">Bans en kills</string>
@@ -359,6 +361,10 @@
     <string name="alert_snote_title">%1$s op %2$s</string>
     <string name="sysinfo_intro">/sysinfo plaatst de gegevens van je telefoon in het gesprek, de hier ingeschakelde delen, in deze volgorde. /sysinfo met de naam van een deel, zoals /sysinfo battery, stuurt alleen dat deel, aan of uit, en /sysinfo -show toont je de regel zonder hem te sturen. Geen enkel deel vraagt een toestemming. Elk deel is ook een variabele, zoals $battery.</string>
     <string name="sysinfo_usual">Terug naar de gewone delen</string>
+    <string name="sysinfo_parts_all_on">Alle onderdelen aan</string>
+    <string name="sysinfo_parts_all_off">Alle onderdelen uit</string>
+    <string name="sysinfo_revealing_all_on">Alle onthullende onderdelen aan</string>
+    <string name="sysinfo_revealing_all_off">Alle onthullende onderdelen uit</string>
     <string name="sysinfo_group_parts">Delen</string>
     <string name="sysinfo_group_format">Hoe het wordt geschreven</string>
     <string name="sysinfo_sizes">Groottes</string>
@@ -2725,7 +2731,7 @@
     <string name="cmd_slap">Slaat een gebruiker met een vis</string>
     <string name="cmd_raw">Stuurt een ruwe IRC-regel naar de server</string>
     <string name="cmd_quote">Alias voor /raw — stuurt een ruwe IRC-regel naar de server</string>
-    <string name="cmd_sysinfo">De gegevens van je telefoon versturen, of een deel, zoals /sysinfo memory; -show toont ze alleen aan jou</string>
+    <string name="cmd_sysinfo">De gegevens van je telefoon versturen, of een deel, zoals /sysinfo memory; safe laat de onthullende onderdelen weg; -show toont ze alleen aan jou</string>
     <string name="cmd_hexeval">Een scriptexpressie uitrekenen, zoals /hexeval $calc(6 * 7), en de uitkomst alleen aan jou tonen</string>
     <string name="cmd_help">Alle opdrachten tonen, of zeggen hoe je er een typt en wat hij doet</string>
     <string name="cmd_nlist">De nicklijst naast de chat tonen of verbergen</string>

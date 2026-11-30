@@ -75,6 +75,24 @@ internal fun LazyListScope.serverNoticeSettings(
     item(key = "wallops_where") {
         ShownWherePicker(stringResource(R.string.wallops_where), s.wallopsShown) { pick -> onUpdate { copy(wallopsShown = pick) } }
     }
+    // Every kind's sound, or notification, at once.
+    val keys = SNOTE_GROUPS.flatMap { it.second }.map { it.key }.toSet()
+    item(key = "snote_all_sounds") {
+        AllOnOffButtons(
+            onLabel = stringResource(R.string.setting_all_sounds_on),
+            offLabel = stringResource(R.string.setting_all_sounds_off),
+            onAll = { onUpdate { copy(snoteSound = snoteSound + keys) } },
+            offAll = { onUpdate { copy(snoteSound = snoteSound - keys) } },
+        )
+    }
+    item(key = "snote_all_notify") {
+        AllOnOffButtons(
+            onLabel = stringResource(R.string.snote_all_notify_on),
+            offLabel = stringResource(R.string.snote_all_notify_off),
+            onAll = { onUpdate { copy(snoteNotify = snoteNotify + keys) } },
+            offAll = { onUpdate { copy(snoteNotify = snoteNotify - keys) } },
+        )
+    }
     for ((group, kinds) in SNOTE_GROUPS) {
         item(key = "snote_hdr_$group") { SettingsSubheading(stringResource(group)) }
         for (kind in kinds) item(key = "snote_" + kind.key) { KindRows(kind, s, onUpdate) }

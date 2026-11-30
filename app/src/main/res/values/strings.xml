@@ -327,6 +327,8 @@
     <string name="snote_intro">As an IRC operator, the server tells you when people connect and leave, are banned or killed, and more. Choose what Heydrun does with each kind. This changes nothing on the server: your bouncer and other clients still get every notice. Reading aloud also needs Server notices on in Accessibility. Notices not listed here are shown and read as before.</string>
     <string name="wallops_where">Where wallops show</string>
     <string name="snote_usual">Back to the usual</string>
+    <string name="snote_all_notify_on">All notifications on</string>
+    <string name="snote_all_notify_off">All notifications off</string>
     <string name="snote_group_people">People</string>
     <string name="snote_group_opers">Operators</string>
     <string name="snote_group_bans">Bans and kills</string>
@@ -359,6 +361,10 @@
     <string name="alert_snote_title">%1$s on %2$s</string>
     <string name="sysinfo_intro">/sysinfo posts your phone\'s details in the conversation, the parts switched on here, in this order. /sysinfo with a part\'s name, such as /sysinfo battery, sends just that one, on or off, and /sysinfo -show shows the line to you without sending it. None of these needs a permission. Each is also a variable, such as $battery.</string>
     <string name="sysinfo_usual">Back to the usual parts</string>
+    <string name="sysinfo_parts_all_on">All parts on</string>
+    <string name="sysinfo_parts_all_off">All parts off</string>
+    <string name="sysinfo_revealing_all_on">All revealing parts on</string>
+    <string name="sysinfo_revealing_all_off">All revealing parts off</string>
     <string name="sysinfo_group_parts">Parts</string>
     <string name="sysinfo_group_format">How it\'s written</string>
     <string name="sysinfo_sizes">Sizes</string>
@@ -2715,7 +2721,7 @@
     <string name="cmd_slap">Slap a user with a fish</string>
     <string name="cmd_raw">Send a raw IRC line to the server</string>
     <string name="cmd_quote">Alias for /raw — send a raw IRC line to the server</string>
-    <string name="cmd_sysinfo">Send your phone\'s details, or one part of them, such as /sysinfo memory; -show shows them only to you</string>
+    <string name="cmd_sysinfo">Send your phone\'s details, or one part of them, such as /sysinfo memory; safe leaves out the parts that reveal more; -show shows them only to you</string>
     <string name="cmd_hexeval">Work out a script expression, such as /hexeval $calc(6 * 7), and show what it gives only to you</string>
     <string name="cmd_help">List every command, or say how one is typed and what it does</string>
     <string name="cmd_nlist">Show or hide the nick list beside the chat</string>

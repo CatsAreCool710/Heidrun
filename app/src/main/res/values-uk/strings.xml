@@ -327,6 +327,8 @@
     <string name="snote_intro">Як оператору IRC сервер повідомляє вам, коли люди підключаються й виходять, отримують бан чи kill, і не тільки. Виберіть, що Heydrun робить із кожним видом. На сервері нічого не змінюється: ваш баунсер та інші клієнти й далі отримують кожне повідомлення. Для читання вголос також треба ввімкнути сповіщення сервера в Спеціальних можливостях. Сповіщення не з цього списку показуються й читаються як раніше.</string>
     <string name="wallops_where">Де показувати wallops</string>
     <string name="snote_usual">Повернути звичайні</string>
+    <string name="snote_all_notify_on">Усі сповіщення увімк.</string>
+    <string name="snote_all_notify_off">Усі сповіщення вимк.</string>
     <string name="snote_group_people">Люди</string>
     <string name="snote_group_opers">Оператори</string>
     <string name="snote_group_bans">Бани та kill</string>
@@ -359,6 +361,10 @@
     <string name="alert_snote_title">%1$s у %2$s</string>
     <string name="sysinfo_intro">/sysinfo надсилає відомості про телефон у розмову — увімкнені тут частини в цьому порядку. /sysinfo з назвою частини, наприклад /sysinfo battery, надсилає лише її, увімкнена вона чи ні, а /sysinfo -show показує рядок вам, не надсилаючи. Жодна не потребує дозволів. Кожна — також змінна, наприклад $battery.</string>
     <string name="sysinfo_usual">Повернути звичайні частини</string>
+    <string name="sysinfo_parts_all_on">Усі частини увімк.</string>
+    <string name="sysinfo_parts_all_off">Усі частини вимк.</string>
+    <string name="sysinfo_revealing_all_on">Усі розкривні частини увімк.</string>
+    <string name="sysinfo_revealing_all_off">Усі розкривні частини вимк.</string>
     <string name="sysinfo_group_parts">Частини</string>
     <string name="sysinfo_group_format">Як записується</string>
     <string name="sysinfo_sizes">Розміри</string>
@@ -2725,7 +2731,7 @@
     <string name="cmd_slap">Б\'є користувача рибою</string>
     <string name="cmd_raw">Надсилає серверу необроблений рядок IRC</string>
     <string name="cmd_quote">Те саме, що /raw — надсилає серверу необроблений рядок IRC</string>
-    <string name="cmd_sysinfo">Надіслати дані телефона або їхню частину, наприклад /sysinfo memory; -show показує їх лише вам</string>
+    <string name="cmd_sysinfo">Надіслати відомості про телефон або їх частину, наприклад /sysinfo memory; safe не включає розкривні частини; -show показує лише вам</string>
     <string name="cmd_hexeval">Обчислити вираз скрипту, наприклад /hexeval $calc(6 * 7), і показати результат лише вам</string>
     <string name="cmd_help">Список усіх команд або як вводиться команда і що вона робить</string>
     <string name="cmd_nlist">Показати або сховати список ніків поруч із чатом</string>

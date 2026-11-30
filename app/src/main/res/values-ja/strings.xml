@@ -327,6 +327,8 @@
     <string name="snote_intro">IRC オペレーターには、人の接続や退出、BAN や KILL などをサーバーが知らせます。種類ごとに Heydrun の動作を選んでください。サーバー側は何も変わりません。バウンサーや他のクライアントには引き続きすべての通知が届きます。読み上げにはユーザー補助でサーバー通知をオンにする必要もあります。ここにない通知はこれまでどおり表示・読み上げされます。</string>
     <string name="wallops_where">wallops の表示場所</string>
     <string name="snote_usual">いつもの設定に戻す</string>
+    <string name="snote_all_notify_on">すべての通知をオン</string>
+    <string name="snote_all_notify_off">すべての通知をオフ</string>
     <string name="snote_group_people">ユーザー</string>
     <string name="snote_group_opers">オペレーター</string>
     <string name="snote_group_bans">BAN と KILL</string>
@@ -359,6 +361,10 @@
     <string name="alert_snote_title">%2$s: %1$s</string>
     <string name="sysinfo_intro">/sysinfo は、ここでオンにした項目をこの順番で、スマートフォンの情報として会話に送ります。/sysinfo battery のように項目名を付けると、オンかオフかに関係なくその項目だけを送り、/sysinfo -show なら送らずに自分にだけ表示します。どれも権限は不要です。各項目は $battery のような変数としても使えます。</string>
     <string name="sysinfo_usual">いつもの項目に戻す</string>
+    <string name="sysinfo_parts_all_on">すべての項目をオン</string>
+    <string name="sysinfo_parts_all_off">すべての項目をオフ</string>
+    <string name="sysinfo_revealing_all_on">詳しく明かす項目をすべてオン</string>
+    <string name="sysinfo_revealing_all_off">詳しく明かす項目をすべてオフ</string>
     <string name="sysinfo_group_parts">項目</string>
     <string name="sysinfo_group_format">書き方</string>
     <string name="sysinfo_sizes">サイズ</string>
@@ -2725,7 +2731,7 @@
     <string name="cmd_slap">ユーザーを魚で叩きます</string>
     <string name="cmd_raw">サーバーに生の IRC 行を送ります</string>
     <string name="cmd_quote">/raw の別名 — サーバーに生の IRC 行を送ります</string>
-    <string name="cmd_sysinfo">スマホの情報またはその一部を送信（例: /sysinfo memory）。-show は自分にだけ表示</string>
+    <string name="cmd_sysinfo">端末の情報、またはその一部を送信（例: /sysinfo memory）。safe は詳しく明かす項目を除きます。-show は自分にだけ表示</string>
     <string name="cmd_hexeval">/hexeval $calc(6 * 7) のようにスクリプトの式を計算し、結果を自分にだけ表示</string>
     <string name="cmd_help">すべてのコマンドを一覧表示、またはコマンドの書き方と働きを表示</string>
     <string name="cmd_nlist">チャット横のニックリストを表示または非表示</string>

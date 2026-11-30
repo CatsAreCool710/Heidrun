@@ -327,6 +327,8 @@
     <string name="snote_intro">IRC 운영자에게는 사람들의 접속과 퇴장, 밴이나 킬 등을 서버가 알려 줍니다. 종류마다 Heydrun이 할 일을 고르세요. 서버에서는 아무것도 바뀌지 않습니다. 바운서와 다른 클라이언트는 여전히 모든 알림을 받습니다. 소리 내어 읽으려면 접근성에서 서버 알림도 켜야 합니다. 여기 없는 알림은 전처럼 표시하고 읽습니다.</string>
     <string name="wallops_where">wallops 표시 위치</string>
     <string name="snote_usual">기본값으로 되돌리기</string>
+    <string name="snote_all_notify_on">모든 알림 켜기</string>
+    <string name="snote_all_notify_off">모든 알림 끄기</string>
     <string name="snote_group_people">사용자</string>
     <string name="snote_group_opers">운영자</string>
     <string name="snote_group_bans">차단과 강제 종료</string>
@@ -359,6 +361,10 @@
     <string name="alert_snote_title">%2$s: %1$s</string>
     <string name="sysinfo_intro">/sysinfo는 여기서 켠 항목을 이 순서대로 휴대폰 정보로 대화에 보냅니다. /sysinfo battery처럼 항목 이름을 붙이면 켜져 있든 아니든 그 항목만 보내고, /sysinfo -show는 보내지 않고 나에게만 보여 줍니다. 어느 것도 권한이 필요 없습니다. 각 항목은 $battery 같은 변수로도 쓸 수 있습니다.</string>
     <string name="sysinfo_usual">기본 항목으로 되돌리기</string>
+    <string name="sysinfo_parts_all_on">모든 항목 켜기</string>
+    <string name="sysinfo_parts_all_off">모든 항목 끄기</string>
+    <string name="sysinfo_revealing_all_on">더 드러내는 항목 모두 켜기</string>
+    <string name="sysinfo_revealing_all_off">더 드러내는 항목 모두 끄기</string>
     <string name="sysinfo_group_parts">항목</string>
     <string name="sysinfo_group_format">표기 방식</string>
     <string name="sysinfo_sizes">크기</string>
@@ -2725,7 +2731,7 @@
     <string name="cmd_slap">사용자를 물고기로 때립니다</string>
     <string name="cmd_raw">서버에 원시 IRC 줄을 보냅니다</string>
     <string name="cmd_quote">/raw의 다른 이름 — 서버에 원시 IRC 줄을 보냅니다</string>
-    <string name="cmd_sysinfo">휴대전화 정보 또는 일부를 보냅니다(예: /sysinfo memory). -show는 나에게만 표시</string>
+    <string name="cmd_sysinfo">휴대폰 정보 또는 일부를 보냄(예: /sysinfo memory). safe는 더 드러내는 항목을 빼고, -show는 나에게만 보여 줍니다</string>
     <string name="cmd_hexeval">/hexeval $calc(6 * 7)처럼 스크립트 식을 계산해 결과를 나에게만 표시</string>
     <string name="cmd_help">모든 명령 보기, 또는 명령 입력법과 기능 보기</string>
     <string name="cmd_nlist">채팅 옆 닉 목록 보이기 또는 숨기기</string>

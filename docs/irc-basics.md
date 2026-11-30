@@ -22,7 +22,7 @@ Type a command in the message field, starting with `/`. In the usage, `<angle br
 | `/part [channel] [reason]` | `/part` | Leave a channel; on its own, the one you're in. |
 | `/msg <nick> <message>` | `/msg alice Hi, got a minute?` | Send someone a private message. |
 | `/query <nick>` | `/query alice` | Open a private conversation with someone. |
-| `/me <action>` | `/me waves` | Say what you're doing; others see your nick followed by it, as in "alice waves". |
+| `/me <action>` | `/me waves` | Say what you're doing; it's shown as `* alice waves`. |
 | `/nick <new nick>` | `/nick alice_away` | Change your nickname. |
 | `/whois <nick>` | `/whois alice` | Find out about someone: their name, channels and how long they've been idle. |
 | `/topic [new topic]` | `/topic` | Show the channel's topic, or set it if you're allowed to. |

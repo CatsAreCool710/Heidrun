@@ -625,7 +625,7 @@ data class UiSettings(
     /** Scripts see messages in encrypted conversations: incoming lines, notices and what's typed. */
     val scriptsReadEncrypted: Boolean = true,
     /** Messages in encrypted conversations are written to chat logs, decrypted. */
-    val logEncrypted: Boolean = true,
+    val logEncrypted: Boolean = false,
 
     val colorizeNicks: Boolean = true,
     /**

@@ -228,7 +228,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 ## History and logs
 
 - **Enable logging** and **Log server buffer**.
-- **Log encrypted messages**: on by default. Messages in encrypted channels and queries go into chat logs as readable text, like any other. Off, they're kept out of the logs, but they won't be in the scrollback when you reopen Heydrun. See [Encryption](encryption.md#chat-logs-and-encrypted-buffers).
+- **Log encrypted messages**: off by default, so messages in encrypted channels and queries are kept out of the chat logs, and they won't be in the scrollback when you reopen Heydrun. On, they go into the logs as readable text, like any other, where anyone who gets hold of your logs can read them. See [Encryption](encryption.md#chat-logs-and-encrypted-buffers).
 - **Log folder**: Heydrun's own storage, or a folder you choose.
 - **Export logs** and **Delete logs**.
 - **Keep logs for (days)**: how long logs are kept. 0 keeps them forever.

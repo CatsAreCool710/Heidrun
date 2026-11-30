@@ -324,7 +324,7 @@ internal object SettingsJson {
                     .getOrDefault(fail.terrible.dev.heydrun.SysinfoSeparator.COMMAS),
                 nowPlayingFormat = o.optString("nowPlayingFormat", ""),
                 scriptsReadEncrypted = o.optBoolean("scriptsReadEncrypted", true),
-                logEncrypted = o.optBoolean("logEncrypted", true),
+                logEncrypted = o.optBoolean("logEncrypted", false),
                 colorizeNicks = o.optBoolean("colorizeNicks", true),
                 showNickIcons = o.optBoolean("showNickIcons", true),
                 ctcpRepliesEnabled = o.optBoolean("ctcpRepliesEnabled", true),

@@ -309,6 +309,7 @@ One command per statement (verb first). Full set:
 | `inc %v` / `dec %v` | +1 / −1 numeric |
 | `push %v <value>` | append to a list variable |
 | `setat %map <key> <value>` | set a map/list entry |
+| `unsetat %map <key>` | take a map's entry out, or a list's item at that index |
 | `rewrite <text>` | replace the current event's text (TEXT/ACTION/INPUT/NUMERIC), or what's said (SPEAK) |
 | `echo <buffer> <text>` | print a local line into `<buffer>` (not sent to the server). `-a` is the buffer you're in, `-s` the server buffer; a variable that's empty (like `$chan` in QUIT) also means the one you're in. An echo into the buffer on screen just after a command you typed is read aloud as that command's result, as Heydrun's own are |
 | `msg <buffer> <text>` | send a PRIVMSG to `<buffer>`; if `<buffer>` is a variable that's empty, nothing is sent |

@@ -229,6 +229,21 @@ class HexLanguageTest {
     }
 
     @Test
+    fun unsetatTakesAnEntryOut() {
+        assertEquals(listOf("bob", "false", "a c", "a c"), run("""
+            set %m §map(alice, 1, bob, 2)
+            unsetat %m alice
+            echo -a §join(§keys(%m), " ")
+            echo -a §has(%m, alice)
+            set %l §list(a, b, c)
+            unsetat %l 1
+            echo -a §join(%l, " ")
+            unsetat %l 9
+            echo -a §join(%l, " ")
+        """))
+    }
+
+    @Test
     fun json() {
         val body = "{\"a\":{\"b\":[10,{\"c\":\"x\"}]}}"
         assertEquals(listOf("10", "x"), run("""

@@ -82,6 +82,15 @@ object HexValues {
         }
     }
 
+    /** Takes [key] out of a map, or the item at index [key] out of a list; nothing when it isn't there. */
+    fun removeAt(coll: HexVal, key: HexVal) {
+        when (coll) {
+            is HexVal.Lst -> { val i = key.asNum().toInt(); if (i in coll.items.indices) coll.items.removeAt(i) }
+            is HexVal.Mp -> coll.map.remove(key.asStr())
+            else -> {}
+        }
+    }
+
     fun sort(coll: HexVal): HexVal.Lst {
         if (coll !is HexVal.Lst) return HexVal.Lst()
         val numeric = coll.items.all { it.asStr().toDoubleOrNull() != null }

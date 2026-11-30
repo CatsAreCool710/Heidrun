@@ -263,6 +263,7 @@ class HexScriptBackend : ScriptBackend {
             "dec" -> bumpVar(raw, env, -1)
             "push" -> { val (nm, rest) = head(raw); varRef(varName(nm), env)?.let { HexValues.push(it, evalVal(rest, env)) } }
             "setat" -> doSetAt(raw, env)
+            "unsetat" -> { val (nm, rest) = head(raw); varRef(varName(nm), env)?.let { HexValues.removeAt(it, evalVal(rest.trim(), env)) } }
             "rewrite" -> env.fields["text"] = expand(raw, env)
             "echo" -> {
                 val (t, txt) = targetAndText(raw, env)

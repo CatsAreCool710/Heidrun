@@ -505,7 +505,8 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             Build.DISPLAY.takeIf { it.isNotBlank() }, Build.VERSION.INCREMENTAL.takeIf { it.isNotBlank() },
             Build.BOOTLOADER.takeIf { it.isNotBlank() && it != Build.UNKNOWN }?.let { "bootloader $it" },
         ).distinct().joinToString(", ")
-        "baseband" -> Build.getRadioVersion()
+        // One per SIM on a dual SIM phone, usually the same: each version once.
+        "baseband" -> Build.getRadioVersion()?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }?.distinct()?.joinToString(", ")
         "timezone" -> {
             val zone = java.time.ZoneId.systemDefault()
             val offset = zone.rules.getOffset(java.time.Instant.now()).id.let { if (it == "Z") "+00:00" else it }

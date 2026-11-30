@@ -113,4 +113,43 @@ class LogFilesTest {
         val (hits, _) = logs.search(LogSearch.parse("today"), "Net", "#c", null)
         assertEquals(2, hits.size)
     }
+
+    /** The names of the network folders in app storage, as written on disk. */
+    private fun networkDirs(ctx: android.content.Context) =
+        java.io.File(ctx.filesDir, "logs").listFiles().orEmpty().filter { it.isDirectory }.map { it.name }.toSet()
+
+    @Test
+    fun renamingANetworkTakesItsLogsAlong() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val logs = LogWriter(ctx)
+        val now = System.currentTimeMillis()
+        logs.append("Old Net", "#c", "2026-11-30 10:00:00	<a> kept", null, now)
+        logs.renameNetwork("Old Net", "New Net", null)
+        assertEquals(setOf(logs.networkDirName("New Net")), networkDirs(ctx))
+        assertEquals(listOf("kept"), logs.readTail("New Net", "#c", 10, null).map { it.substringAfter("> ") })
+    }
+
+    @Test
+    fun renamingIntoANetworkThatHasLogsKeepsBoth() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val logs = LogWriter(ctx)
+        val now = System.currentTimeMillis()
+        logs.append("A", "#one", "2026-11-30 10:00:00	<a> from a", null, now)
+        logs.append("B", "#two", "2026-11-30 10:00:00	<b> from b", null, now)
+        logs.renameNetwork("A", "B", null)
+        assertEquals(listOf("from a"), logs.readTail("B", "#one", 10, null).map { it.substringAfter("> ") })
+        assertEquals(listOf("from b"), logs.readTail("B", "#two", 10, null).map { it.substringAfter("> ") })
+        assertEquals(setOf(logs.networkDirName("B")), networkDirs(ctx))
+    }
+
+    @Test
+    fun renamingOnlyTheCapitalsStillMovesTheLogs() {
+        // A phone's storage tells "Libera" and "libera" apart, so the folder must follow.
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val logs = LogWriter(ctx)
+        logs.append("Libera", "#c", "2026-11-30 10:00:00	<a> kept", null, System.currentTimeMillis())
+        logs.renameNetwork("Libera", "libera", null)
+        assertEquals(setOf(logs.networkDirName("libera")), networkDirs(ctx))
+        assertEquals(listOf("kept"), logs.readTail("libera", "#c", 10, null).map { it.substringAfter("> ") })
+    }
 }

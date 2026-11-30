@@ -319,13 +319,19 @@ class LogWriter(private val ctx: Context) {
     fun renameNetwork(oldName: String, newName: String, logFolderUri: String?) {
         val from = safeNetworkDirName(oldName)
         val to = safeNetworkDirName(newName)
-        if (from.equals(to, ignoreCase = true)) return
+        if (from == to) return
+        // Only the capitals changed: the phone's storage tells them apart, so the folder must
+        // follow, by way of another name where a file system doesn't.
+        val caseOnly = from.equals(to, ignoreCase = true)
         closeAll()
         runCatching {
             val src = File(internalRoot(), from)
             val dst = File(internalRoot(), to)
             if (src.isDirectory) {
-                if (!dst.exists()) src.renameTo(dst)
+                if (caseOnly) {
+                    val step = File(internalRoot(), "$to.renaming")
+                    if (src.renameTo(step)) step.renameTo(dst)
+                } else if (!dst.exists()) src.renameTo(dst)
                 else {
                     src.listFiles()?.forEach { f -> val t = File(dst, f.name); if (!t.exists()) f.renameTo(t) }
                     if (src.listFiles().isNullOrEmpty()) src.delete()
@@ -338,7 +344,7 @@ class LogWriter(private val ctx: Context) {
             val resolver = ctx.contentResolver
             val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
             val old = findChild(resolver, treeUri, rootDocId, from) ?: return@runCatching
-            if (findChild(resolver, treeUri, rootDocId, to) == null) {
+            if (caseOnly || findChild(resolver, treeUri, rootDocId, to) == null) {
                 DocumentsContract.renameDocument(resolver, DocumentsContract.buildDocumentUriUsingTree(treeUri, old.first), to)
             }
         }

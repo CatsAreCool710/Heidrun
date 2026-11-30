@@ -4,7 +4,7 @@ A `.hex` script is a small, sandboxed program that reacts to chat events, talks 
 the network, draws UI, and calls HTTP/JSON. The interpreter (parser + backend +
 view renderer) ships inside the APK; **features ship as `.hex` scripts** that the
 engine loads. The scripts that come with Heydrun are `imgpaste.hex`, `translate.hex` and
-`whoisfilter.hex`, described in [Included scripts](included-scripts.md); the poker table below is an example of a script that draws a screen.
+`whoisfilter.hex`, in [the script catalogue](installing-scripts.md); the poker table below is an example of a script that draws a screen.
 
 Scripts can show things, get someone's attention in ways they can see, hear or feel,
 change what's read aloud, and draw screens that work for sighted people and screen

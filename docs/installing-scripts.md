@@ -1,0 +1,73 @@
+# Installing scripts
+
+Scripts add commands and features to Heydrun: games, text effects, translations, image sharing and
+more. Heydrun comes with none; you add the ones you want, from
+[Heydrun's script catalogue](https://dev.terrible.fail/heydrun/scripts/) or anywhere else.
+
+## Browse scripts
+
+Open **Settings**, then **Scripts**, and choose **Browse scripts**. **More actions**, then
+**Scripts**, opens the same screen. Each script says:
+
+- what it does, its version, who wrote it, and its licence
+- the commands it adds
+- what it reaches beyond Heydrun: the internet, a file you pick, notifications, raw IRC lines, or
+  nothing at all
+
+Choose **Install**. Every script installs **switched off**, so you can read it first: on the Scripts
+screen, **Edit** shows its source, and its switch turns it on. A script that offers options of its
+own shows them as switches under it, once it's on.
+
+When a newer version is in the catalogue, Browse scripts offers **Update**. If you've edited the
+script since you installed it, the button says the update replaces your edits. A script of your own
+with the same name as one in the catalogue is never replaced. A script taken out of the catalogue is
+listed with the reason, so you can decide whether to keep it.
+
+## Repositories
+
+Heydrun's own repository is reviewed: every script in it was checked and read before it was added.
+Under **Repositories**, at the bottom of Browse scripts, you can add others by the address of their
+`index.json`, such as one your channel or network keeps, and remove any you added. Scripts from a
+repository you added say they weren't reviewed by Heydrun, so read one before turning it on.
+
+Anyone can run a repository: see [running your own](https://github.com/CatsAreCool710/heydrun-scripts/blob/main/docs/your-own-repository.md).
+
+## Other ways to add one
+
+- **Install from a link**, at the bottom of Browse scripts, downloads a `.hex` script from an
+  `https://` address.
+- **Import file** on the Scripts screen adds one from your phone.
+- **Paste** adds one you've copied.
+
+These start switched off too.
+
+## /script
+
+`/script` does the same by typing:
+
+| command | does |
+|---|---|
+| `/script` or `/script list` | lists your scripts, each on or off, with its version, and why one that's on didn't load |
+| `/script load <name>` | turns a script on |
+| `/script unload <name>` | turns it off |
+| `/script reload` | reloads them all |
+| `/script install <name>` | installs a script from the catalogues, Heydrun's first, switched off |
+
+## What's fetched, and when
+
+Heydrun reads the catalogues only when you open Browse scripts or type `/script install`, never in the
+background. It uses `https://` only, reads the catalogue and its scripts from Heydrun's site rather
+than GitHub, and checks each script against the checksum in its catalogue before installing it.
+While any network goes through a proxy, such as Tor, it fetches nothing, as scripts' own requests
+don't; it never reaches your phone or your local network.
+
+## The scripts Heydrun used to come with
+
+imgpaste, translate and whoisfilter are in the catalogue now. If you had them, they're still
+installed, as they were.
+
+## Writing your own
+
+[Scripting](scripting.md) describes the language, and
+[Scripting for screen readers](scripting-for-screen-readers.md) walks through writing one. To share
+yours, send it to [heydrun-scripts](https://github.com/CatsAreCool710/heydrun-scripts) by pull request.

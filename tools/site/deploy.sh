@@ -1,7 +1,9 @@
 #!/bin/sh
-# Builds the guides and publishes them: main's at the site's root, for the stable release, and
-# dev's under dev/, for dev builds. Each is built from that branch as GitHub has it, so what's
-# published matches what people have installed.
+# Builds the site and publishes it: a home page at its root; the guides under docs/, main's for
+# the stable release and dev's under docs/dev/ for dev builds, each built from that branch as GitHub
+# has it, so what's published matches what people have installed; and the script catalogue under
+# scripts/, built from heydrun-scripts' main branch, which Heydrun installs scripts from. The guides'
+# old addresses, before they moved into docs/, send people on.
 #
 #     sh tools/site/deploy.sh
 #
@@ -22,9 +24,14 @@ for branch in main dev; do
     git -C "$root" archive "origin/$branch" docs dev-docs tools/site | tar -x -C "$tmp/$branch"
 done
 
-# main's builder first: it starts from an empty folder.
-python "$tmp/main/tools/site/build.py" "$tmp/site" > /dev/null
-python "$tmp/dev/tools/site/build.py" "$tmp/site/dev" --dev > /dev/null
+# The guides, main's first, as each builder starts its folder empty; then the home page, which
+# dev's builder writes until a release brings it to main; then the script catalogue.
+python "$tmp/main/tools/site/build.py" "$tmp/site/docs" > /dev/null
+python "$tmp/dev/tools/site/build.py" "$tmp/site/docs/dev" --dev --site-root ../../ > /dev/null
+python "$tmp/dev/tools/site/build.py" --home "$tmp/site"
+scripts_repo=${HEYDRUN_SCRIPTS_REPO:-https://github.com/CatsAreCool710/heydrun-scripts}
+git clone -q --depth 1 "$scripts_repo" "$tmp/scripts"
+python "$tmp/scripts/tools/heydrun_scripts.py" build "$tmp/site/scripts" --css-href ../style.css --home ../
 echo "Built $(find "$tmp/site" -name index.html | wc -l) pages."
 
 # The folder is filled in here, before the commands reach the server.
@@ -39,4 +46,4 @@ tar -C "$tmp/site" -cf - . | ssh "$host" "
     mv '$dest.new' '$dest'
     rm -rf '$dest.old'
 "
-echo "Published to $host:$dest, with the dev guides under dev/."
+echo "Published to $host:$dest: the guides under docs/, the dev guides under docs/dev/, and the scripts under scripts/."

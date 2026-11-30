@@ -22,7 +22,7 @@ Heydrun is still in development. Some things may not work as expected, and some 
 
 ## Scripts
 
-- [Included scripts](included-scripts.md): the scripts that come with Heydrun, sharing images, translating and shorter WHOIS replies, and how to set them up.
+- [Installing scripts](installing-scripts.md): browsing the script catalogue, installing and updating scripts, repositories, and /script.
 - [Scripting](scripting.md): the `.hex` scripting language.
 - [Accessible scripts](scripting-for-screen-readers.md): scripts and screens that work for everyone, screen reader users and deaf and hard-of-hearing people included, with examples.
 

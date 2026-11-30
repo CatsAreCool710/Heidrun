@@ -11,8 +11,13 @@ and one stylesheet, made to be read with a screen reader, a keyboard, or large t
     python tools/site/build.py <folder> --dev
 
 With --dev, the guides are the dev branch's, published under dev/ beside the stable ones: each page
-says so, links to the stable guides, and is titled as dev. tools/site/deploy.sh builds and
-publishes both.
+says so, links to the stable guides, and is titled as dev. --site-root says where the site's home
+page is from the guides' folder (../ to start with, as the guides are in docs/), and
+
+    python tools/site/build.py --home <folder>
+
+writes that home page, the stylesheet the script catalogue shares, and a page at each address the
+guides had before they moved into docs/, sending people on. tools/site/deploy.sh builds it all.
 
 Links between guides become links between pages; anchors keep GitHub's form, so a link to
 reference.md#highlights reaches the same heading here.
@@ -301,7 +306,7 @@ def dev_markdown(md, branch):
         branch, m.group(1)), md)
 
 
-def build(out, dev=False):
+def build(out, dev=False, site_root="../"):
     out = pathlib.Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -317,9 +322,10 @@ def build(out, dev=False):
 
     def nav(up, current):
         """The guides, then the developer docs as one entry, from a page [up] below the root."""
-        items = [((up or "./") + ("" if p == "index" else p + "/"), p, "Home" if p == "index" else titles[p]) for p in pages]
+        items = [((up or "./") + ("" if p == "index" else p + "/"), p, "Guides" if p == "index" else titles[p]) for p in pages]
         if devs:
             items.append((up + "developers/", "developers", "Developers"))
+        items.append((up + site_root + "scripts/", "scripts", "Scripts"))
         return "\n".join('<li><a href="%s"%s>%s</a></li>' % (
             href, ' aria-current="page"' if key == current else "", html.escape(label)) for href, key, label in items)
 
@@ -331,7 +337,7 @@ def build(out, dev=False):
         notice = DEV_NOTICE.format(stable=stable) if dev else ""
         other = TO_STABLE.format(stable=stable) if dev else TO_DEV.format(dev=up + "dev/")
         page = PAGE.format(title=html.escape(title), desc=html.escape(description(md)), up=up,
-                           home=up or "./", site=SITE_NAME, nav=nav(up, current), body=body, notice=notice, other=other)
+                           home=up + site_root, site=SITE_NAME, nav=nav(up, current), body=body, notice=notice, other=other)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf-8")
         print(dest.relative_to(out))
@@ -357,6 +363,108 @@ def build(out, dev=False):
         write(dest, md, body, title, up, "developers")
 
 
+HOME = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heydrun, an accessible IRC client for Android</title>
+<meta name="description" content="Heydrun is a free IRC client for Android, built first for screen reader and braille users.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a class="site" href="./">Heydrun</a>
+<nav aria-label="Site">
+<ul>
+<li><a href="./" aria-current="page">Home</a></li>
+<li><a href="docs/">Guides</a></li>
+<li><a href="scripts/">Scripts</a></li>
+<li><a href="docs/developers/">Developers</a></li>
+</ul>
+</nav>
+</header>
+<main id="content" tabindex="-1">
+<h1>Heydrun</h1>
+<p>Heydrun is a free and open source IRC client for Android, built first for screen reader and braille
+users. It talks, plays sounds, vibrates, and has a setting for nearly everything, which you can also
+change by typing. It is based on <a href="https://github.com/boxlabss/HexDroid">HexDroid</a> by boxlabs,
+and keeps all of HexDroid's features: IRCv3, SASL, TLS, bouncers, DCC file transfers, end-to-end
+encrypted chat, Tor, scripting and more.</p>
+<h2>Get Heydrun</h2>
+<p>Heydrun needs Android 8.0 or later. Download it from
+<a href="https://github.com/CatsAreCool710/Heydrun/releases">its releases on GitHub</a>, and see
+<a href="docs/getting-started/">Getting started</a> for installing it and keeping it up to date.</p>
+<h2>Guides</h2>
+<p><a href="docs/">The guides</a> cover everything from your first connection to scripting, for the stable
+release; <a href="docs/dev/">the dev builds' guides</a> are there too.</p>
+<h2>Scripts</h2>
+<p><a href="scripts/">Scripts</a> add commands and features: games, text effects, translations and more.
+Install them from Settings, Scripts, Browse scripts, or write your own.</p>
+<h2>Taking part</h2>
+<p>Heydrun is free software under the GNU General Public License, version 3 or later.
+<a href="https://github.com/CatsAreCool710/Heydrun">The source is on GitHub</a>, where you can
+<a href="https://github.com/CatsAreCool710/Heydrun/issues">report a problem or suggest something</a>,
+and <a href="docs/developers/">the developer docs</a> say how it's built.</p>
+</main>
+<footer>
+<p>Heydrun is free software under the GNU General Public License, version 3 or later.</p>
+</footer>
+</body>
+</html>
+"""
+
+REDIRECT = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved</title>
+<meta http-equiv="refresh" content="0; url={to}">
+<link rel="canonical" href="{to}">
+</head>
+<body>
+<p>This page has moved to <a href="{to}">{to}</a>.</p>
+</body>
+</html>
+"""
+
+
+def build_home(out):
+    """The site's home page and shared stylesheet, and a page at each address the guides had before
+    they moved into docs/, sending people on, so links to them keep working."""
+    out = pathlib.Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "style.css").write_text(CSS, encoding="utf-8")
+    (out / "index.html").write_text(HOME, encoding="utf-8")
+    docs = out / "docs"
+    for page in sorted(docs.rglob("index.html")) if docs.exists() else []:
+        rel = page.relative_to(docs)
+        if rel == pathlib.Path("index.html"):
+            continue
+        old = out / rel
+        if old.exists() or rel.parts[0] in ("docs", "scripts"):
+            continue
+        depth = len(rel.parts) - 1
+        old.parent.mkdir(parents=True, exist_ok=True)
+        old.write_text(REDIRECT.format(to="../" * depth + "docs/" + rel.parent.as_posix() + "/"), encoding="utf-8")
+    # Guides that were renamed: their old addresses, before and after the move into docs/.
+    for old_name, new_name in RENAMED.items():
+        for old, to in ((out / old_name, "../docs/" + new_name + "/"), (docs / old_name, "../" + new_name + "/")):
+            if not old.exists():
+                old.mkdir(parents=True)
+                (old / "index.html").write_text(REDIRECT.format(to=to), encoding="utf-8")
+
+
+# Guides renamed, old name to new, so links to the old one keep working.
+RENAMED = {"included-scripts": "installing-scripts"}
+
+
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--dev"]
-    build(args[0] if args else ROOT / "build" / "site", dev="--dev" in sys.argv[1:])
+    argv = sys.argv[1:]
+    if argv and argv[0] == "--home":
+        build_home(argv[1] if len(argv) > 1 else ROOT / "build" / "site")
+        sys.exit(0)
+    root = argv[argv.index("--site-root") + 1] if "--site-root" in argv else "../"
+    args = [a for i, a in enumerate(argv) if a not in ("--dev", "--site-root") and (i == 0 or argv[i - 1] != "--site-root")]
+    build(args[0] if args else ROOT / "build" / "site" / "docs", dev="--dev" in argv, site_root=root)

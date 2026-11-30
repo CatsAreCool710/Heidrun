@@ -500,15 +500,17 @@ private fun SoundPackButtons(onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
 }
 
 /**
- * Turns every event's sound, or every event's vibration, on or off at once. Each says what it
- * did, since the switches it changes are further down, out of sight and away from focus.
+ * Turns a set of switches on or off at once, such as every event's sound. Each says what it did,
+ * since the switches it changes are further down, out of sight and away from focus: before the
+ * change, so it's said at once rather than after the screen reader has gone through every switch
+ * the change redrew.
  */
 @androidx.compose.runtime.Composable
-private fun AllOnOffButtons(onLabel: String, offLabel: String, onAll: () -> Unit, offAll: () -> Unit) {
+internal fun AllOnOffButtons(onLabel: String, offLabel: String, onAll: () -> Unit, offAll: () -> Unit) {
     val feedback = LocalFeedback.current
     // Named by their text, so Voice Access finds each by what it says.
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        KitButton(label = onLabel, onClick = { onAll(); feedback(onLabel) })
-        KitButton(label = offLabel, onClick = { offAll(); feedback(offLabel) })
+        KitButton(label = onLabel, onClick = { feedback(onLabel); onAll() })
+        KitButton(label = offLabel, onClick = { feedback(offLabel); offAll() })
     }
 }

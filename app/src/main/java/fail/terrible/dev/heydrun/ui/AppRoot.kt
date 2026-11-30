@@ -187,6 +187,7 @@ import fail.terrible.dev.heydrun.ui.kit.DialogAction
 import fail.terrible.dev.heydrun.ui.kit.KitDialog
 import fail.terrible.dev.heydrun.ui.kit.LocalFeedback
 import fail.terrible.dev.heydrun.ui.kit.LocalThickFocus
+import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
@@ -433,7 +434,9 @@ fun AppRoot(
         // The app's feedback, one snackbar at a time above every screen: seen, and read as a
         // polite live region (see IrcViewModel.feedback).
         val feedbackHost = remember { androidx.compose.material3.SnackbarHostState() }
-        LaunchedEffect(Unit) { vm.feedbackMessages.collect { feedbackHost.showSnackbar(it) } }
+        LaunchedEffect(Unit) {
+            vm.feedbackMessages.collectLatest { feedbackHost.currentSnackbarData?.dismiss(); feedbackHost.showSnackbar(it) }
+        }
         androidx.compose.material3.SnackbarHost(
             feedbackHost,
             Modifier.align(Alignment.BottomCenter).zIndex(10f).navigationBarsPadding().imePadding(),

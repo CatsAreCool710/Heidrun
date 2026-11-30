@@ -1,6 +1,6 @@
 # Commands
 
-Type a command in the message field, starting with `/`. As you type, Heydrun suggests matching commands with a short description.
+Type a command in the message field, starting with `/`. As you type, Heydrun suggests matching commands with a short description. New to IRC? Start with [IRC basics](irc-basics.md).
 
 In the usage column, `<angle brackets>` mark something you must give, and `[square brackets]` mark something you can leave out. A `|` separates choices.
 

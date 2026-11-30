@@ -10,6 +10,7 @@ Heydrun is still in development. Some things may not work as expected, and some 
 - [Getting started](getting-started.md): connect to a network, join channels and log in to your account.
 - [Using Heydrun with a screen reader](screen-readers.md): message actions, reading messages aloud, and keyboard use.
 - [Features](features.md): what Heydrun does.
+- [IRC basics](irc-basics.md): channels, nicknames and the commands most people use, for anyone new to IRC.
 - [Commands](commands.md): every slash command.
 - [Settings reference](reference.md): every setting and network option.
 - [Encryption](encryption.md): encrypted channels and private messages.

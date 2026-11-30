@@ -77,5 +77,6 @@ Android may stop Heydrun in the background to save battery. If you lose your con
 
 ## Next
 
+- [IRC basics](irc-basics.md), if you're new to IRC
 - [Using Heydrun with a screen reader](screen-readers.md)
 - [Commands](commands.md)

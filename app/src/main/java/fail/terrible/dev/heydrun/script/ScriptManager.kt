@@ -30,6 +30,8 @@ data class ScriptInfo(
     val error: String?,          // null = loaded OK; else the load/parse error
     val bundled: Boolean = false,// true = ships in assets (can be reverted to its default)
     val game: Boolean = false,   // true = its header says "; @game" (see isGameScript)
+    /** The switches its header offers (see scriptOptions), with how each is set now. */
+    val options: List<ScriptOption> = emptyList(),
 ) {
     val ok: Boolean get() = error == null
 }
@@ -177,8 +179,9 @@ class ScriptManager(
         val disabled = disabledSet()
         val bundled = bundledNames()
         return store.list().map { name ->
+            val source = store.read(name).orEmpty()
             ScriptInfo(name, engine.scriptExtension, enabled = name !in disabled, error = errors[name], bundled = name in bundled,
-                game = isGameScript(store.read(name).orEmpty()))
+                game = isGameScript(source), options = scriptOptions(source).map { it.copy(on = optionOn(name, it)) })
         }
     }
 
@@ -218,6 +221,8 @@ class ScriptManager(
         for ((name, source) in store.loadAll()) {
             if (name in disabled) continue
             errors[name] = engine.loadScript(name, source)   // null = ok
+            // An option never switched reads as its header says; one switched is saved, so loaded already.
+            for (o in scriptOptions(source)) if (savedOption(name, o.name) == null) engine.setGlobal(o.name, o.on.toString())
         }
         // `on LOAD {}` runs once after (re)load — this is where scripts register sidebar
         // launchers, set up channels, etc. Without it none of that startup code ever runs.
@@ -245,6 +250,26 @@ class ScriptManager(
         reloadAll()
         return src
     }
+
+    /** Switch [script]'s option [option], kept as its saved variable, and tell the script at once. */
+    fun setOption(script: String, option: String, on: Boolean) {
+        val o = savedOf(script)
+        o.put(option, "\"$on\"")
+        savedVars.edit().putString(script, o.toString()).apply()
+        if (script !in disabledSet()) engine.setGlobal(option, on.toString())
+    }
+
+    /** Saved variables, as the script host keeps them: a JSON object per script, each value JSON. */
+    private val savedVars: SharedPreferences get() = assetCtx.getSharedPreferences("script_vars", Context.MODE_PRIVATE)
+
+    private fun savedOf(script: String): org.json.JSONObject =
+        runCatching { org.json.JSONObject(savedVars.getString(script, null) ?: "{}") }.getOrDefault(org.json.JSONObject())
+
+    private fun savedOption(script: String, option: String): String? =
+        savedOf(script).optString(option, "").takeIf { it.isNotEmpty() }?.trim('"')
+
+    private fun optionOn(script: String, o: ScriptOption): Boolean =
+        savedOption(script, o.name)?.let { it == "true" || it == "1" || it == "on" } ?: o.on
 
     fun setEnabled(name: String, enabled: Boolean) {
         val d = disabledSet()
@@ -306,6 +331,29 @@ class ScriptManager(
  * Whether [source] says it's a game: a `; @game` comment among its first lines, before any code.
  * A game is listed as one, and its view (with `game` on its root) keeps its animations.
  */
+/** A switch a script offers on the Scripts screen: `%`[name], read as `true` or `false`, with its [label]. */
+data class ScriptOption(val name: String, val label: String, val on: Boolean)
+
+/**
+ * The options a script's header offers, one a line, before its first line of code:
+ * `; @option %greet on Say hello when someone joins`, starting on or off.
+ */
+internal fun scriptOptions(source: String): List<ScriptOption> {
+    val out = ArrayList<ScriptOption>()
+    for (line in source.lineSequence().take(60)) {
+        val t = line.trim()
+        if (t.isEmpty()) continue
+        if (!t.startsWith(";")) break
+        OPTION_LINE.find(t)?.let { m ->
+            val name = m.groupValues[1]
+            if (out.none { it.name == name }) out += ScriptOption(name, m.groupValues[3].trim(), m.groupValues[2].equals("on", ignoreCase = true))
+        }
+    }
+    return out
+}
+
+private val OPTION_LINE = Regex("^;+\\s*@option\\s+%?([A-Za-z_][A-Za-z0-9_]*)\\s+(on|off)\\s+(\\S.*)$", RegexOption.IGNORE_CASE)
+
 internal fun isGameScript(source: String): Boolean {
     for (line in source.lineSequence().take(20)) {
         val t = line.trim()

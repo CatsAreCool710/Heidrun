@@ -43,6 +43,21 @@ Whitespace is not significant beyond separating tokens; `{` / `}` group bodies a
 may span lines. Statements are separated by newlines or by `|` on one line. eg:
 (`poker_deal | return`).
 
+### Options
+
+A script can offer switches of its own on the Scripts screen, one `; @option` line each
+among the comments at the top, before any code:
+
+```
+; @option %greet on Say hello when someone joins
+; @option %quiet off Keep it short
+```
+
+That's the variable, `on` or `off` to start with, then the switch's label. Under the script's
+own switch, while it's on, each option is a switch with its label; the script reads `%greet`
+as `true` or `false`, so `if (%greet) {... }` works. A switch someone changes is kept with the
+script's saved variables (see `set -p`), and reaches the script at once.
+
 ---
 
 ## 2. Values, variables, arguments

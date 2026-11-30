@@ -877,6 +877,9 @@ fun IrcViewModel.initScripts() {
     refreshScripts()
 }
 
+/** Switch one of a script's options from the Scripts screen. */
+fun IrcViewModel.setScriptOption(script: String, option: String, on: Boolean) { scriptManager.setOption(script, option, on); refreshScripts() }
+
 fun IrcViewModel.setScriptEnabled(name: String, enabled: Boolean) { beforeScriptReload(); scriptManager.setEnabled(name, enabled); refreshScripts() }
 
 fun IrcViewModel.installScript(name: String, source: String) { beforeScriptReload(); scriptManager.install(name, source); refreshScripts() }

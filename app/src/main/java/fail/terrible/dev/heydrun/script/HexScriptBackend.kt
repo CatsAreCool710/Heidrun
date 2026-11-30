@@ -106,6 +106,8 @@ class HexScriptBackend : ScriptBackend {
         runBody(block.body, envForEvent(event, cb, owners[block], userInitiated = true))
     }
 
+    override fun setVar(name: String, value: String) { globals[name] = HexVal.Str(value) }
+
     override fun evaluate(expr: String, network: String, buffer: String): String {
         val env = envForEvent(EventData(network = network, buffer = buffer), cb, null, userInitiated = true)
         // A list or map shows as JSON, so its shape can be seen.

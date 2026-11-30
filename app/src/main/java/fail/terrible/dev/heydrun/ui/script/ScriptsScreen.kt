@@ -108,6 +108,7 @@ fun ScriptsScreen(
     onToggle: (name: String, enabled: Boolean) -> Unit,
     onRemove: (name: String) -> Unit,
     onReloadAll: () -> Unit,
+    onOption: (script: String, option: String, on: Boolean) -> Unit = { _, _, _ -> },
     onImportFile: () -> Unit,
     onPaste: (name: String, source: String) -> Unit,
     onRead: (name: String) -> String? = { null },
@@ -160,7 +161,7 @@ fun ScriptsScreen(
                 } else {
                     items(state.scripts, key = { it.name }) { s ->
                         Box(Modifier.padding(horizontal = 12.dp)) {
-                            ScriptRow(s, onToggle, onRemove, onEdit = { editingName = it })
+                            ScriptRow(s, onToggle, onRemove, onEdit = { editingName = it }, onOption = onOption)
                         }
                     }
                 }
@@ -236,6 +237,7 @@ private fun ScriptRow(
     onToggle: (String, Boolean) -> Unit,
     onRemove: (String) -> Unit,
     onEdit: (String) -> Unit = {},
+    onOption: (String, String, Boolean) -> Unit = { _, _, _ -> },
 ) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
@@ -253,6 +255,10 @@ private fun ScriptRow(
                     StatusPill(s)
                 },
             )
+            // Its own switches, as its header offers them, while it's on.
+            if (s.enabled) for (o in s.options) {
+                SwitchRow(label = o.label, checked = o.on, onCheckedChange = { onOption(s.name, o.name, it) })
+            }
             // Show the load error in full
             if (s.enabled && !s.ok) {
                 Spacer(Modifier.height(6.dp))

@@ -58,6 +58,9 @@ interface ScriptBackend {
     /** Invoke a script-registered /command handler with its argument string. */
     fun runCommand(handler: Any, args: String, network: String?, buffer: String?)
 
+    /** Set the global variable [name] to [value]. */
+    fun setVar(name: String, value: String) {}
+
     /** What [expr] works out to, as in a script run on [network] in [buffer]: for /hexeval. */
     fun evaluate(expr: String, network: String, buffer: String): String = ""
 }

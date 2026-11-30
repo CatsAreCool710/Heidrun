@@ -199,6 +199,9 @@ class ScriptEngine(
         return true
     }
 
+    /** Set the global [name] to [value], as a script option switched on the Scripts screen. */
+    fun setGlobal(name: String, value: String) { if (started) backend.setVar(name, value) }
+
     /** What [expr] works out to, as a script would, for /hexeval; a failure is said as for a script. */
     fun evaluate(expr: String, network: String?, buffer: String?): String {
         if (!started) start()

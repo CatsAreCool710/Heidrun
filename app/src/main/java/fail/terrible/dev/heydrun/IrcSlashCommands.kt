@@ -31,9 +31,24 @@ import java.time.Instant
 import java.util.Locale
 
 internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: String) {
-    val parts = cmdLine.trim().split(Regex("\\s+"))
+    val typed = cmdLine.trim()
+    val parts = typed.split(Regex("\\s+"))
     if (parts.isEmpty()) return
     val cmd = parts[0].lowercase()
+
+    /**
+     * The line from its [n]th word on (the command is word 0), as typed: the spacing inside a
+     * message, reason, password or raw line is kept, where joining [parts] would close it up.
+     */
+    fun typedFrom(n: Int): String {
+        var i = 0; var w = 0
+        while (w < n && i < typed.length) {
+            while (i < typed.length && !typed[i].isWhitespace()) i++
+            while (i < typed.length && typed[i].isWhitespace()) i++
+            w++
+        }
+        return if (w < n) "" else typed.substring(i)
+    }
 
     when (cmd) {
         "join" -> parts.getOrNull(1)?.let { chan ->
@@ -67,7 +82,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         }
         "msg" -> {
             val target = parts.getOrNull(1)
-            val msg = parts.drop(2).joinToString(" ")
+            val msg = typedFrom(2)
             if (target.isNullOrBlank() || msg.isBlank()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
                     text = tr(R.string.core_usage_msg), isPrivate = true))
@@ -94,38 +109,38 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                     text = tr(R.string.core_usage_query), isPrivate = true))
                 return
             }
-            val msg = parts.drop(2).joinToString(" ").trim()
+            val msg = typedFrom(2).trim()
             if (msg.isNotBlank()) privmsg(target, msg)
             // Signal the ViewModel to open/focus the query buffer via a fake incoming event.
             commandEvents.trySend(IrcEvent.OpenQueryBuffer(target))
         }
         // Services shorthands: /ns, /cs, /as, /hs, /ms, /bs, /x3
         "ns" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("NickServ", rest)
         }
         "cs" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("ChanServ", rest)
         }
         "as" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("AuthServ", rest)
         }
         "x3" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("X3", rest)
         }
         "hs" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("HostServ", rest)
         }
         "ms" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("MemoServ", rest)
         }
         "bs" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("BotServ", rest)
         }
         // ZNC bouncer control: /znc <command> → PRIVMSG *status :<command>
@@ -133,21 +148,21 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         // memory from HexChat / Quassel etc. working. Modules can be addressed with their
         // own pseudo-user (/msg *clientbuffer ..., /msg *playback ...) the long way.
         "znc" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("*status", rest)
         }
         // BitlBee's root, which takes its commands in a private message as in &bitlbee.
         "bitlbee" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("root", rest)
         }
         // ZNC's playback and controlpanel modules, the same way.
         "playback" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("*playback", rest)
         }
         "controlpanel", "cp" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("*controlpanel", rest)
         }
         // soju bouncer control: /bouncerserv <command> → PRIVMSG BouncerServ :<command>
@@ -156,7 +171,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         // the routing-to-*server* logic in the PRIVMSG handler still folds replies into
         // the server buffer for cleanliness.
         "bouncerserv", "bnc" -> {
-            val rest = parts.drop(1).joinToString(" ").trim()
+            val rest = typedFrom(1).trim()
             if (rest.isNotBlank()) privmsg("BouncerServ", rest)
         }
         "me" -> {
@@ -165,7 +180,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             sendRaw("PRIVMSG $target :\u0001ACTION $msg\u0001")
         }
         "amsg" -> {
-            val msg = parts.drop(1).joinToString(" ").trim()
+            val msg = typedFrom(1).trim()
             if (msg.isBlank()) {
                 // Give feedback in current buffer
                 // Option A: raw status
@@ -192,7 +207,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             }
         }
         "ame" -> {
-            val msg = parts.drop(1).joinToString(" ").trim()
+            val msg = typedFrom(1).trim()
             if (msg.isBlank()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer, text = tr(R.string.core_no_text_to_send), isPrivate = true))
                 return
@@ -232,7 +247,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             } else if (!knockSupported) {
                 commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_no_knock)))
             } else {
-                val reason = parts.drop(2).joinToString(" ").trim()
+                val reason = typedFrom(2).trim()
                 sendRaw(if (reason.isBlank()) "KNOCK $chan" else "KNOCK $chan :$reason")
             }
         }
@@ -266,8 +281,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             // target equals firstArg AND firstArg looked like a channel, drop the
             // first arg from the topic text. Otherwise the whole tail is the topic.
             val firstWasChannel = firstArg != null && isChannelName(firstArg) && target == firstArg
-            val newTopic = (if (firstWasChannel) parts.drop(2) else parts.drop(1))
-                .joinToString(" ")
+            val newTopic = typedFrom(if (firstWasChannel) 2 else 1)
                 .takeIf { it.isNotBlank() }
             sendRaw(if (newTopic == null) "TOPIC $target" else "TOPIC $target :${clampLen(newTopic, "TOPICLEN")}")
         }
@@ -279,7 +293,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             // /kick <nick> [reason]      — kick from current channel
             // /kick <#chan> <nick> [reason] — kick from a different channel
             val parsed = parseChanTargetCommand(parts, cmd, "<nick>", needsTarget = true, currentBuffer = currentBuffer) ?: return
-            val reason = parsed.tail.joinToString(" ").trim()
+            val reason = typedFrom(parts.size - parsed.tail.size).trim()
             sendRaw(if (reason.isBlank()) "KICK ${parsed.chan} ${parsed.target}"
                     else "KICK ${parsed.chan} ${parsed.target} :${clampLen(reason, "KICKLEN")}")
         }
@@ -312,7 +326,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             // it's the type; otherwise it's the start of the reason.
             val maybeType = parseMaskType(parsed.tail.firstOrNull())
             val (type, reasonStartIdx) = if (maybeType != null) maybeType to 1 else BanMaskType.HOST to 0
-            val reason = parsed.tail.drop(reasonStartIdx).joinToString(" ").trim()
+            val reason = typedFrom(parts.size - parsed.tail.size + reasonStartIdx).trim()
             applyBanOrQueue(parsed.chan, parsed.target!!, type, quiet = false, alsoKick = true, kickReason = reason)
         }
         "mute", "quiet" -> {
@@ -341,7 +355,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val a1 = parts.getOrNull(1) ?: return
             val a2 = parts.getOrNull(2) ?: return
             val (nick, chan) = if (isChannelName(a1) && !isChannelName(a2)) (a2 to a1) else (a1 to a2)
-            val reason = parts.drop(3).joinToString(" ").trim()
+            val reason = typedFrom(3).trim()
             sendRaw(if (reason.isBlank()) "SAPART $nick $chan" else "SAPART $nick $chan :$reason")
         }
         "gline", "zline", "kline", "dline", "eline", "qline", "shun" -> {
@@ -354,7 +368,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val raw = cmd.uppercase(Locale.ROOT)
             if (parts.size >= 4) {
                 val head = parts.subList(1, 3).joinToString(" ")
-                val reason = parts.drop(3).joinToString(" ").trim()
+                val reason = typedFrom(3).trim()
                 sendRaw(if (reason.isBlank()) "$raw $head" else "$raw $head :$reason")
             } else {
                 val rest = parts.drop(1).joinToString(" ").trim()
@@ -369,18 +383,18 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                     text = tr(R.string.core_usage_kill), isPrivate = true))
                 return
             }
-            val reason = parts.drop(2).joinToString(" ").trim()
+            val reason = typedFrom(2).trim()
             sendRaw(if (reason.isBlank()) "KILL $nick" else "KILL $nick :$reason")
         }
         "wallops", "globops", "locops", "operwall" -> {
-            val msg = parts.drop(1).joinToString(" ").trim()
+            val msg = typedFrom(1).trim()
             if (msg.isNotBlank()) sendRaw("${cmd.uppercase(Locale.ROOT)} :$msg")
         }
 
         "ctcp" -> {
             val target = parts.getOrNull(1) ?: return
             // Only the CTCP command is case-insensitive; its arguments are sent as typed.
-            val rawPayload = parts.drop(2).joinToString(" ").trim()
+            val rawPayload = typedFrom(2).trim()
             if (rawPayload.isBlank()) return
             val payload = rawPayload.substringBefore(' ').uppercase() +
                 rawPayload.substringAfter(' ', "").let { if (it.isEmpty()) "" else " $it" }
@@ -411,7 +425,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         }
         "away" -> {
             // Always sets away; /back is how to return.
-            val msg = parts.drop(1).joinToString(" ").trim()
+            val msg = typedFrom(1).trim()
                 .ifBlank { tr(R.string.core_away_default) }
             sendRaw("AWAY :${clampLen(msg, "AWAYLEN")}")
             // Reported so it can be restored next connection.
@@ -457,7 +471,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         }
         "setname" -> {
             // IRCv3 SETNAME: change your own realname (requires setname CAP).
-            val newRealname = parts.drop(1).joinToString(" ").trim()
+            val newRealname = typedFrom(1).trim()
             if (newRealname.isBlank()) {
                 commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_setname)))
             } else if (!hasCap("setname")) {
@@ -467,7 +481,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             }
         }
         "quit" -> {
-            val reason = parts.drop(1).joinToString(" ").trim()
+            val reason = typedFrom(1).trim()
             val why = expandClientVars(reason) { clientVar(it) }
             sendRaw(if (why.isBlank()) "QUIT" else "QUIT :${clampLen(why, "QUITLEN")}")
             delay(500)
@@ -476,7 +490,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         }
         "notice" -> {
             val target = parts.getOrNull(1)
-            val msg = parts.drop(2).joinToString(" ")
+            val msg = typedFrom(2)
             if (target.isNullOrBlank() || msg.isBlank()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
                     text = tr(R.string.core_usage_notice), isPrivate = true))
@@ -552,7 +566,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             sendRaw(if (arg.isBlank()) "INFO" else "INFO $arg")
         }
         "oper" -> {
-            val args = parts.drop(1).joinToString(" ")
+            val args = typedFrom(1)
             if (args.isNotBlank()) sendRaw("OPER $args")
         }
         // Account registration and message redaction:
@@ -617,7 +631,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 }
                 // Otherwise: set or clear one of our own keys.
                 a.size == 1 -> sendRaw("METADATA * SET ${a[0]}")
-                else -> sendRaw("METADATA * SET ${a[0]} :${a.drop(1).joinToString(" ")}")
+                else -> sendRaw("METADATA * SET ${a[0]} :${typedFrom(2)}")
             }
         }
         "register" -> {
@@ -650,7 +664,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             when {
                 args.size == 1 -> { account = "*"; email = "*"; password = args[0] }
                 args.size == 2 -> { account = "*"; email = args[0]; password = args[1] }
-                else -> { account = args[0]; email = args[1]; password = args.drop(2).joinToString(" ") }
+                else -> { account = args[0]; email = args[1]; password = typedFrom(3) }
             }
             if (emailRequired && email == "*") { note(usage); return }
             if (account != "*" && !customName) {
@@ -671,7 +685,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             if (args.isEmpty()) { note(tr(R.string.core_usage_verify)); return }
             val account: String
             val code: String
-            if (args.size >= 2) { account = args[0]; code = args.drop(1).joinToString(" ") }
+            if (args.size >= 2) { account = args[0]; code = typedFrom(2) }
             else {
                 // Prefer the account the server named in VERIFICATION_REQUIRED so a
                 // bare /verify <code> just works; fall back to the current nick.
@@ -685,7 +699,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             // the server. /quote is the more traditional IRC name (mIRC, irssi, weechat
             // all use it); /raw is the descriptive variant some clients prefer. Both
             // are supported so muscle memory from any other client works here.
-            val line = parts.drop(1).joinToString(" ")
+            val line = typedFrom(1)
             if (line.isNotBlank()) {
                 val words = line.trim().split(' ').filter { it.isNotEmpty() }
                 val who = if (words.first().equals("WHO", ignoreCase = true)) {

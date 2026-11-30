@@ -1742,6 +1742,8 @@
     <string name="irc_link_connect">%1$s ağına bağlanılsın mı?</string>
     <string name="irc_link_open">Aç</string>
     <string name="setting_confirm_irc_links">IRC bağlantılarını açmadan önce sor</string>
+    <string name="setting_accept_fish_ecb">Eski ECB modundaki FiSH mesajlarını oku</string>
+    <string name="setting_accept_fish_ecb_desc">Varsayılan olarak kapalı. ECB bir mesajın parçaları tekrarlandığında bunu belli eder ve yer değiştirmiş blokları fark etmez, bu yüzden bu tür mesajlar reddedilmiş olarak gösterilir. Heydrun her zaman daha güvenli CBC modunda gönderir. Yalnızca istemcisi CBC gönderemeyen biri için aç.</string>
     <string name="setting_confirm_irc_links_desc">Bir web sayfasından veya başka bir uygulamadan gelen irc:// ya da ircs:// bağlantısı, kayıtlı bir ağa bağlanmadan veya kanala katılmadan önce sorar.</string>
     <string name="share_confirm_text">Bu ağın dosya barındırıcısına yüklenir ve bağlantıları, kendiniz göndereceğiniz mesaja eklenir.</string>
     <string name="share_confirm_upload">Yükle</string>
@@ -1833,6 +1835,7 @@
     <string name="core_nick_erroneous_give_up">Sunucu %1$s takma adını da kabul etmiyor. Bu ağın ayarlarından takma adı değiştirin.</string>
     <string name="core_nick_taken">%1$s takma adı zaten kullanılıyor.</string>
     <string name="core_netsplit">%1$s%2$s — etkilenen: %3$s</string>
+    <string name="core_fish_ecb_refused">[Gösterilmedi: FiSH\'in eski ECB modunda şifrelenmiş bir mesaj. Okumak için Ayarlar, Gizlilik altında Eski ECB modundaki FiSH mesajlarını oku seçeneğini aç.]</string>
     <string name="core_whois_is">%1$s: %2$s</string>
     <string name="core_whois_using">%1$s sunucusu: %2$s</string>
     <string name="core_netsplit_word">Ağ ayrılması</string>
@@ -2272,6 +2275,7 @@
     <string name="vm_age_usage">Kullanım: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
     <string name="vm_otr_started">%1$s ile Off-the-Record konuşması başladı, henüz doğrulanmadı. Şifreleme\'de ya da /otr authq ile parmak izlerini karşılaştırın veya yalnızca onun bildiği bir şey sorun.</string>
     <string name="vm_otr_started_verified">%1$s ile Off-the-Record konuşması başladı, doğrulandı.</string>
+    <string name="vm_otr_key_replaced">Off-the-Record anahtarın okunamadı, bu yüzden yeni bir anahtar oluşturuldu. Konuştuğun herkes yeni bir parmak izi görecek: onlara söyle ve yeniden doğrula.</string>
     <string name="vm_otr_ended">%1$s ile Off-the-Record konuşması bitti. Mesajlar artık önceki gibi gidiyor.</string>
     <string name="vm_otr_ended_by_peer">%1$s Off-the-Record konuşmasını bitirdi. Siz de /otr finish ile bitirene ya da /otr init ile yeniden başlatana kadar yazdıklarınız gönderilmez.</string>
     <string name="vm_otr_not_sent">Gönderilmedi: %1$s Off-the-Record konuşmasını bitirdi. Siz de /otr finish ile bitirin ya da /otr init ile yeniden başlatın.</string>

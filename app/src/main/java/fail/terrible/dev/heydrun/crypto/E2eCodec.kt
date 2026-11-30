@@ -76,7 +76,8 @@ class E2eCodec(
      * [scheme] badge) or FAILED (show the wire text with a tamper indicator, so it can still be
      * copied).
      */
-    enum class Outcome { PASSTHROUGH, DECRYPTED, FAILED }
+    /** [REFUSED_WEAK]: FiSH in its older ECB mode, which [acceptEcb] leaves unread. */
+    enum class Outcome { PASSTHROUGH, DECRYPTED, FAILED, REFUSED_WEAK }
     data class Result(val text: String, val scheme: E2eScheme?, val outcome: Outcome)
 
     /** [replay] is true for history playback, which may deliver a ciphertext already seen. */
@@ -94,6 +95,13 @@ class E2eCodec(
             return Result(wireText, detected, Outcome.FAILED)
         }
 
+        // FiSH's ECB mode shows which blocks repeat and can't tell a reordered message; it's read
+        // only when asked for. CBC lines start "+OK *".
+        if (detected == E2eScheme.BLOWFISH && !acceptEcb &&
+            !wireText.removePrefix(detected.wirePrefix).trimStart().startsWith("*")) {
+            return Result(wireText, detected, Outcome.REFUSED_WEAK)
+        }
+
         val pt = cipherFor(entry).decrypt(wireText, aadContext(target, selfNick), allowRepeat = replay)
             ?: return Result(wireText, detected, Outcome.FAILED)
 
@@ -107,6 +115,9 @@ class E2eCodec(
     }
 
     companion object {
+        /** Read FiSH messages in its older ECB mode; off by default. Set from the app's settings. */
+        @Volatile var acceptEcb: Boolean = false
+
         // Standard IRC channel sigils. Matches the spec; intentionally NOT the server-advertised
         // CHANTYPES, because the AAD must be computed identically by every client
         // regardless of what a particular server announces.

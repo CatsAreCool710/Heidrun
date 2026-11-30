@@ -411,6 +411,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_app_haptics_desc, keywords = "vibration haptic"),
     SettingsSearchEntry(R.string.setting_haptic_silent, SettingsCategory.NOTIFICATIONS,
         keywords = "vibration silent haptic"),
+    SettingsSearchEntry(R.string.setting_accept_fish_ecb, SettingsCategory.PRIVACY,
+        descRes = R.string.setting_accept_fish_ecb_desc, keywords = "fish blowfish ecb cbc encryption weak"),
     SettingsSearchEntry(R.string.setting_confirm_irc_links, SettingsCategory.PRIVACY,
         descRes = R.string.setting_confirm_irc_links_desc, keywords = "irc link open confirm"),
 )

@@ -1742,6 +1742,8 @@
     <string name="irc_link_connect">%1$s에 연결할까요?</string>
     <string name="irc_link_open">열기</string>
     <string name="setting_confirm_irc_links">IRC 링크를 열기 전에 묻기</string>
+    <string name="setting_accept_fish_ecb">이전 ECB 방식의 FiSH 메시지 읽기</string>
+    <string name="setting_accept_fish_ecb_desc">기본은 꺼짐. ECB는 메시지 일부가 반복되면 드러나고 블록이 바뀐 것도 알아채지 못해, 그런 메시지는 거부됨으로 표시됩니다. Heydrun은 항상 더 안전한 CBC 방식으로 보냅니다. 상대 클라이언트가 CBC를 못 보낼 때만 켜세요.</string>
     <string name="setting_confirm_irc_links_desc">웹페이지나 다른 앱의 irc:// 또는 ircs:// 링크는 저장된 네트워크에 연결하거나 채널에 참여하기 전에 묻습니다.</string>
     <string name="share_confirm_text">이 네트워크의 파일 호스트에 올라가고, 링크가 메시지에 추가됩니다. 메시지는 직접 보냅니다.</string>
     <string name="share_confirm_upload">업로드</string>
@@ -1833,6 +1835,7 @@
     <string name="core_nick_erroneous_give_up">서버가 닉네임 %1$s도 받아들이지 않습니다. 이 네트워크 설정에서 닉네임을 바꾸세요.</string>
     <string name="core_nick_taken">닉네임 %1$s은(는) 이미 사용 중입니다.</string>
     <string name="core_netsplit">%1$s%2$s — 영향받음: %3$s</string>
+    <string name="core_fish_ecb_refused">[표시 안 함: FiSH의 이전 ECB 방식으로 암호화된 메시지. 읽으려면 설정, 개인정보에서 \"이전 ECB 방식의 FiSH 메시지 읽기\"를 켜세요.]</string>
     <string name="core_whois_is">%1$s: %2$s</string>
     <string name="core_whois_using">%1$s 서버: %2$s</string>
     <string name="core_netsplit_word">넷스플릿</string>
@@ -2272,6 +2275,7 @@
     <string name="vm_age_usage">사용법: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
     <string name="vm_otr_started">%1$s 님과 Off-the-Record 대화를 시작했습니다. 아직 확인되지 않았습니다. 암호화 화면이나 /otr authq로 지문을 비교하거나 상대만 아는 것을 물어보세요.</string>
     <string name="vm_otr_started_verified">%1$s 님과 Off-the-Record 대화를 시작했습니다. 확인되었습니다.</string>
+    <string name="vm_otr_key_replaced">Off-the-Record 키를 읽지 못해 새 키를 만들었습니다. 대화 상대에게 새 지문이 보입니다. 알리고 다시 확인하세요.</string>
     <string name="vm_otr_ended">%1$s 님과의 Off-the-Record 대화를 끝냈습니다. 이제 메시지는 이전처럼 보내집니다.</string>
     <string name="vm_otr_ended_by_peer">%1$s 님이 Off-the-Record 대화를 끝냈습니다. /otr finish로 나도 끝내거나 /otr init으로 다시 시작할 때까지 입력한 내용은 보내지지 않습니다.</string>
     <string name="vm_otr_not_sent">보내지 않음: %1$s 님이 Off-the-Record 대화를 끝냈습니다. /otr finish로 끝내거나 /otr init으로 다시 시작하세요.</string>

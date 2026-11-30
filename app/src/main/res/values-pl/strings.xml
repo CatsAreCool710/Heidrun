@@ -1742,6 +1742,8 @@
     <string name="irc_link_connect">Połączyć z %1$s?</string>
     <string name="irc_link_open">Otwórz</string>
     <string name="setting_confirm_irc_links">Pytaj przed otwarciem linków IRC</string>
+    <string name="setting_accept_fish_ecb">Czytaj wiadomości FiSH w starym trybie ECB</string>
+    <string name="setting_accept_fish_ecb_desc">Domyślnie wyłączone. ECB zdradza, gdy części wiadomości się powtarzają, i nie wykrywa zamienionych bloków, więc takie wiadomości są pokazywane jako odrzucone. Heydrun zawsze wysyła w bezpieczniejszym trybie CBC. Włącz tylko dla kogoś, czyj klient nie umie wysyłać CBC.</string>
     <string name="setting_confirm_irc_links_desc">Link irc:// lub ircs:// ze strony lub innej aplikacji pyta, zanim połączy z zapisaną siecią lub dołączy do kanału.</string>
     <string name="share_confirm_text">Trafią na serwer plików tej sieci, a ich linki do Twojej wiadomości, którą wyślesz sam.</string>
     <string name="share_confirm_upload">Prześlij</string>
@@ -1833,6 +1835,7 @@
     <string name="core_nick_erroneous_give_up">Serwer nie przyjmuje też nicka %1$s. Zmień nick w ustawieniach tej sieci.</string>
     <string name="core_nick_taken">Nick %1$s jest już zajęty.</string>
     <string name="core_netsplit">%1$s%2$s — dotyczy: %3$s</string>
+    <string name="core_fish_ecb_refused">[Nie pokazano: zaszyfrowana wiadomość w starym trybie ECB FiSH. Aby je czytać, włącz „Czytaj wiadomości FiSH w starym trybie ECB” w Ustawieniach, Prywatność.]</string>
     <string name="core_whois_is">%1$s to %2$s</string>
     <string name="core_whois_using">%1$s przez %2$s</string>
     <string name="core_netsplit_word">Netsplit</string>
@@ -2272,6 +2275,7 @@
     <string name="vm_age_usage">Użycie: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
     <string name="vm_otr_started">Rozpoczęto rozmowę Off-the-Record z %1$s, jeszcze niezweryfikowaną. Porównaj odciski lub zadaj pytanie, na które zna odpowiedź tylko ta osoba, w Szyfrowaniu lub poleceniem /otr authq.</string>
     <string name="vm_otr_started_verified">Rozpoczęto zweryfikowaną rozmowę Off-the-Record z %1$s.</string>
+    <string name="vm_otr_key_replaced">Nie udało się odczytać twojego klucza Off-the-Record, więc utworzono nowy. Wszyscy twoi rozmówcy zobaczą nowy odcisk: powiedz im i zweryfikuj ponownie.</string>
     <string name="vm_otr_ended">Zakończono rozmowę Off-the-Record z %1$s. Wiadomości idą teraz tak jak wcześniej.</string>
     <string name="vm_otr_ended_by_peer">%1$s zakończył rozmowę Off-the-Record. Nic, co wpiszesz, nie zostanie wysłane, dopóki też jej nie zakończysz (/otr finish) albo nie zaczniesz od nowa (/otr init).</string>
     <string name="vm_otr_not_sent">Nie wysłano: %1$s zakończył rozmowę Off-the-Record. Zakończ ją też (/otr finish) albo zacznij od nowa (/otr init).</string>

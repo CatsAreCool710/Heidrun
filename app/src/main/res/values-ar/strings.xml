@@ -1742,6 +1742,8 @@
     <string name="irc_link_connect">الاتصال بـ %1$s؟</string>
     <string name="irc_link_open">فتح</string>
     <string name="setting_confirm_irc_links">السؤال قبل فتح روابط IRC</string>
+    <string name="setting_accept_fish_ecb">قراءة رسائل FiSH بنمط ECB القديم</string>
+    <string name="setting_accept_fish_ecb_desc">متوقف افتراضيًا. يكشف ECB تكرار أجزاء الرسالة ولا يكشف تبديل الكتل، لذا تُعرض هذه الرسائل مرفوضة. يرسل Heydrun دائمًا بنمط CBC الأكثر أمانًا. شغّله فقط لمن لا يستطيع عميله إرسال CBC.</string>
     <string name="setting_confirm_irc_links_desc">يسأل رابط irc:// أو ircs:// من صفحة ويب أو تطبيق آخر قبل الاتصال بشبكة محفوظة أو الانضمام إلى قناة.</string>
     <string name="share_confirm_text">تُرفع إلى مضيف الملفات في هذه الشبكة، وتُضاف روابطها إلى رسالتك التي ترسلها بنفسك.</string>
     <string name="share_confirm_upload">رفع</string>
@@ -1833,6 +1835,7 @@
     <string name="core_nick_erroneous_give_up">لا يقبل الخادم الاسم المستعار %1$s أيضًا. غيّر الاسم المستعار في إعدادات هذه الشبكة.</string>
     <string name="core_nick_taken">الاسم المستعار %1$s مستخدم بالفعل.</string>
     <string name="core_netsplit">‏%1$s%2$s — المتأثرون: %3$s</string>
+    <string name="core_fish_ecb_refused">[غير معروضة: رسالة مشفرة بنمط ECB القديم في FiSH. لقراءتها، شغّل قراءة رسائل FiSH بنمط ECB القديم في الإعدادات، الخصوصية.]</string>
     <string name="core_whois_is">%1$s هو %2$s</string>
     <string name="core_whois_using">%1$s يستخدم %2$s</string>
     <string name="core_netsplit_word">انقسام الشبكة</string>
@@ -2272,6 +2275,7 @@
     <string name="vm_age_usage">الاستخدام: ‎/age trust &lt;nick&gt; | ‎/age reject &lt;nick&gt; | ‎/age pending</string>
     <string name="vm_otr_started">بدأت محادثة Off-the-Record مع %1$s، ولم يُتحقَّق منها بعد. قارن البصمات، أو اسأل شيئًا لا يعرفه سواه، في «التشفير» أو بالأمر /otr authq.</string>
     <string name="vm_otr_started_verified">بدأت محادثة Off-the-Record مع %1$s، وهي موثَّقة.</string>
+    <string name="vm_otr_key_replaced">تعذّرت قراءة مفتاح Off-the-Record، لذا أُنشئ مفتاح جديد. سيرى كل من تحادثه بصمة جديدة: أخبرهم وتحقق مجددًا.</string>
     <string name="vm_otr_ended">انتهت محادثة Off-the-Record مع %1$s. تُرسَل الرسائل الآن كما كانت قبلها.</string>
     <string name="vm_otr_ended_by_peer">أنهى %1$s محادثة Off-the-Record. لن يُرسَل شيء تكتبه حتى تنهيها أنت أيضًا بالأمر /otr finish، أو تبدأها من جديد بالأمر /otr init.</string>
     <string name="vm_otr_not_sent">لم تُرسَل: أنهى %1$s محادثة Off-the-Record. أنهها أنت أيضًا بالأمر /otr finish، أو ابدأ من جديد بالأمر /otr init.</string>

@@ -1742,6 +1742,8 @@
     <string name="irc_link_connect">Підключитися до %1$s?</string>
     <string name="irc_link_open">Відкрити</string>
     <string name="setting_confirm_irc_links">Питати перед відкриттям посилань IRC</string>
+    <string name="setting_accept_fish_ecb">Читати повідомлення FiSH у старому режимі ECB</string>
+    <string name="setting_accept_fish_ecb_desc">Типово вимкнено. ECB видає повтори частин повідомлення і не помічає переставлених блоків, тож такі повідомлення показано як відхилені. Heydrun завжди надсилає в безпечнішому режимі CBC. Вмикайте лише для того, чий клієнт не вміє надсилати CBC.</string>
     <string name="setting_confirm_irc_links_desc">Посилання irc:// або ircs:// з вебсторінки чи іншого застосунку питає, перш ніж підключитися до збереженої мережі або увійти в канал.</string>
     <string name="share_confirm_text">Їх буде завантажено на файловий хостинг цієї мережі, а посилання додано до вашого повідомлення, яке ви надішлете самі.</string>
     <string name="share_confirm_upload">Завантажити</string>
@@ -1833,6 +1835,7 @@
     <string name="core_nick_erroneous_give_up">Сервер не приймає і нік %1$s. Змініть нік у налаштуваннях цієї мережі.</string>
     <string name="core_nick_taken">Нік %1$s уже зайнятий.</string>
     <string name="core_netsplit">%1$s%2$s — зачеплено: %3$s</string>
+    <string name="core_fish_ecb_refused">[Не показано: зашифроване повідомлення у старому режимі ECB FiSH. Щоб читати їх, увімкніть «Читати повідомлення FiSH у старому режимі ECB» у Налаштуваннях, Конфіденційність.]</string>
     <string name="core_whois_is">%1$s — %2$s</string>
     <string name="core_whois_using">%1$s через %2$s</string>
     <string name="core_netsplit_word">Нетспліт</string>
@@ -2272,6 +2275,7 @@
     <string name="vm_age_usage">Використання: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
     <string name="vm_otr_started">Розмову Off-the-Record з %1$s розпочато, ще не перевірено. Порівняйте відбитки або поставте запитання, відповідь на яке знає лише співрозмовник, у «Шифруванні» або командою /otr authq.</string>
     <string name="vm_otr_started_verified">Розмову Off-the-Record з %1$s розпочато, перевірено.</string>
+    <string name="vm_otr_key_replaced">Ваш ключ Off-the-Record не вдалося прочитати, тож створено новий. Усі співрозмовники побачать новий відбиток: попередьте їх і перевірте знову.</string>
     <string name="vm_otr_ended">Розмову Off-the-Record з %1$s завершено. Повідомлення тепер надсилаються як раніше.</string>
     <string name="vm_otr_ended_by_peer">%1$s завершив розмову Off-the-Record. Нічого з набраного не надішлеться, доки ви теж її не завершите (/otr finish) або не почнете знову (/otr init).</string>
     <string name="vm_otr_not_sent">Не надіслано: %1$s завершив розмову Off-the-Record. Завершіть її теж (/otr finish) або почніть знову (/otr init).</string>

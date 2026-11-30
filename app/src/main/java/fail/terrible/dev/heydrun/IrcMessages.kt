@@ -453,14 +453,17 @@ internal suspend fun IrcClient.onPrivmsg(
         val replayedLine = playbackHistory || isHeuristicHistory(buf, serverTimeMs, nowMs) ||
             (serverTimeMs != null && serverTimeMs < serverNowMs(nowMs) - BufferLog.REPLAY_SUSPICION_MS)
         val codecResult = e2eCodec?.decryptIncoming(buf, rawText, currentNick, replay = replayedLine)
-        val text = codecResult?.text ?: rawText
+        // One refused as FiSH's older ECB mode says so, in place of its ciphertext.
+        val text = if (codecResult?.outcome == fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.REFUSED_WEAK) tr(R.string.core_fish_ecb_refused)
+            else codecResult?.text ?: rawText
         val encryption: fail.terrible.dev.heydrun.crypto.E2eScheme? = if (otrEncrypted) {
             fail.terrible.dev.heydrun.crypto.E2eScheme.OTR
         } else codecResult?.let { r ->
             when (r.outcome) {
                 fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.PASSTHROUGH -> null
                 fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.DECRYPTED -> r.scheme
-                fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.FAILED -> null
+                fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.FAILED,
+                fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.REFUSED_WEAK -> null
             }
         }
 
@@ -614,12 +617,14 @@ internal suspend fun IrcClient.onNotice(
         val noticeReplayed = playbackHistory || isHeuristicHistory(histBuf, serverTimeMs, nowMs) ||
             (serverTimeMs != null && serverTimeMs < serverNowMs(nowMs) - BufferLog.REPLAY_SUSPICION_MS)
         val noticeCodecResult = e2eCodec?.decryptIncoming(noticeLookupTarget, rawNoticeText, currentNick, replay = noticeReplayed)
-        val noticeText = noticeCodecResult?.text ?: rawNoticeText
+        val noticeText = if (noticeCodecResult?.outcome == fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.REFUSED_WEAK) tr(R.string.core_fish_ecb_refused)
+            else noticeCodecResult?.text ?: rawNoticeText
         val noticeEncryption: fail.terrible.dev.heydrun.crypto.E2eScheme? = noticeCodecResult?.let { r ->
             when (r.outcome) {
                 fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.PASSTHROUGH -> null
                 fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.DECRYPTED -> r.scheme
-                fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.FAILED -> null
+                fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.FAILED,
+                fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.REFUSED_WEAK -> null
             }
         }
         // Drop notices with an empty body, matching the PRIVMSG check above.

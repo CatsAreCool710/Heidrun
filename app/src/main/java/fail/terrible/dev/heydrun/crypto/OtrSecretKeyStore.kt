@@ -36,16 +36,25 @@ import java.util.Locale
  * encryption as every other secret. One key for the whole app, as OTR clients have one per
  * account; trust is per network and nick.
  */
-class OtrSecretKeyStore(private val store: SecretStore) : OtrKeyStore {
+class OtrSecretKeyStore(
+    private val store: SecretStore,
+    /** A saved key couldn't be read and a new one was made: everyone will see a new fingerprint. */
+    private val onReplaced: () -> Unit = {},
+) : OtrKeyStore {
     private var pair: KeyPair? = null
     private var trust: MutableSet<String>? = null
 
     @Synchronized
     override fun keyPair(): KeyPair {
         pair?.let { return it }
-        val kp = store.getOtrBlob(KEY)?.let { runCatching { decode(it) }.getOrNull() }
+        val saved = store.getOtrBlob(KEY)
+        val kp = saved?.let { runCatching { decode(it) }.getOrNull() }
             ?: KeyPairGenerator.getInstance("DSA").apply { initialize(1024) }.generateKeyPair()
-                .also { store.setOtrBlob(KEY, encode(it)) }
+                .also {
+                    store.setOtrBlob(KEY, encode(it))
+                    // Made the first time without a word; made again over one that was there, said.
+                    if (saved != null) onReplaced()
+                }
         pair = kp
         return kp
     }

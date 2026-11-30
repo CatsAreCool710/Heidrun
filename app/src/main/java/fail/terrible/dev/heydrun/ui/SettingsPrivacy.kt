@@ -88,6 +88,11 @@ item(key = "confirm_irc_links") {
         }
     }
 }
+item(key = "accept_fish_ecb") {
+    SettingToggle(stringResource(R.string.setting_accept_fish_ecb), s.acceptFishEcb, description = stringResource(R.string.setting_accept_fish_ecb_desc)) {
+        onUpdate { copy(acceptFishEcb = !acceptFishEcb) }
+    }
+}
 
 item(key = "set_79") {
     Column(Modifier.fillMaxWidth()) {

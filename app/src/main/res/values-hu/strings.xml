@@ -1742,6 +1742,8 @@
     <string name="irc_link_connect">Csatlakozol ide: %1$s?</string>
     <string name="irc_link_open">Megnyitás</string>
     <string name="setting_confirm_irc_links">Kérdezzen IRC-hivatkozások megnyitása előtt</string>
+    <string name="setting_accept_fish_ecb">FiSH-üzenetek olvasása a régi ECB módban</string>
+    <string name="setting_accept_fish_ecb_desc">Alapból ki. Az ECB elárulja, ha egy üzenet részei ismétlődnek, és nem veszi észre a felcserélt blokkokat, ezért az ilyen üzenetek elutasítottként jelennek meg. A Heydrun mindig a biztonságosabb CBC módban küld. Csak olyan miatt kapcsold be, akinek a kliense nem tud CBC-t küldeni.</string>
     <string name="setting_confirm_irc_links_desc">Egy weboldalról vagy más appból érkező irc:// vagy ircs:// hivatkozás rákérdez, mielőtt mentett hálózathoz csatlakozna vagy csatornába lépne.</string>
     <string name="share_confirm_text">A hálózat fájltárhelyére kerülnek, a hivatkozásuk pedig az üzenetedbe, amelyet te küldesz el.</string>
     <string name="share_confirm_upload">Feltöltés</string>
@@ -1833,6 +1835,7 @@
     <string name="core_nick_erroneous_give_up">A szerver a(z) %1$s nicknevet sem fogadja el. Módosítsd a nicknevet a hálózat beállításaiban.</string>
     <string name="core_nick_taken">A(z) %1$s nicknév már foglalt.</string>
     <string name="core_netsplit">%1$s%2$s — érintett: %3$s</string>
+    <string name="core_fish_ecb_refused">[Nem látható: titkosított üzenet a FiSH régi ECB módjában. Olvasásukhoz kapcsold be a „FiSH-üzenetek olvasása a régi ECB módban” beállítást a Beállítások, Adatvédelem alatt.]</string>
     <string name="core_whois_is">%1$s: %2$s</string>
     <string name="core_whois_using">%1$s szervere: %2$s</string>
     <string name="core_netsplit_word">Hálózati szakadás</string>
@@ -2272,6 +2275,7 @@
     <string name="vm_age_usage">Használat: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
     <string name="vm_otr_started">Off-the-Record beszélgetés indult vele: %1$s, még nincs ellenőrizve. Hasonlítsd össze az ujjlenyomatokat, vagy kérdezz olyat, amit csak ő tud, a Titkosításban vagy a /otr authq paranccsal.</string>
     <string name="vm_otr_started_verified">Off-the-Record beszélgetés indult vele: %1$s, ellenőrizve.</string>
+    <string name="vm_otr_key_replaced">Az Off-the-Record kulcsodat nem sikerült beolvasni, ezért új készült. Mindenki, akivel beszélsz, új ujjlenyomatot lát: szólj nekik, és ellenőrizd újra.</string>
     <string name="vm_otr_ended">Az Off-the-Record beszélgetés véget ért vele: %1$s. Az üzenetek most úgy mennek, mint előtte.</string>
     <string name="vm_otr_ended_by_peer">%1$s befejezte az Off-the-Record beszélgetést. Amit írsz, nem megy el, amíg te is be nem fejezed (/otr finish), vagy újra nem indítod (/otr init).</string>
     <string name="vm_otr_not_sent">Nem ment el: %1$s befejezte az Off-the-Record beszélgetést. Fejezd be te is (/otr finish), vagy indítsd újra (/otr init).</string>

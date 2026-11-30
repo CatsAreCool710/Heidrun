@@ -1742,6 +1742,8 @@
     <string name="irc_link_connect">%1$s に接続しますか?</string>
     <string name="irc_link_open">開く</string>
     <string name="setting_confirm_irc_links">IRC リンクを開く前に確認</string>
+    <string name="setting_accept_fish_ecb">古い ECB モードの FiSH メッセージを読む</string>
+    <string name="setting_accept_fish_ecb_desc">既定はオフ。ECB はメッセージの一部が繰り返すと分かってしまい、ブロックの入れ替えも見抜けないため、そうしたメッセージは拒否として表示します。Heydrun は常により安全な CBC モードで送ります。CBC を送れないクライアントの相手のときだけオンにしてください。</string>
     <string name="setting_confirm_irc_links_desc">ウェブページや他のアプリからの irc:// / ircs:// リンクは、保存済みネットワークへの接続やチャンネル参加の前に確認します。</string>
     <string name="share_confirm_text">このネットワークのファイルホストにアップロードされ、リンクがメッセージに追加されます。送信はご自身で行います。</string>
     <string name="share_confirm_upload">アップロード</string>
@@ -1833,6 +1835,7 @@
     <string name="core_nick_erroneous_give_up">サーバーはニックネーム %1$s も受け付けません。このネットワークの設定でニックネームを変更してください。</string>
     <string name="core_nick_taken">ニックネーム %1$s は既に使われています。</string>
     <string name="core_netsplit">%1$s%2$s — 影響: %3$s</string>
+    <string name="core_fish_ecb_refused">[非表示: FiSH の古い ECB モードで暗号化されたメッセージ。読むには、設定のプライバシーで「古い ECB モードの FiSH メッセージを読む」をオンにしてください。]</string>
     <string name="core_whois_is">%1$s は %2$s</string>
     <string name="core_whois_using">%1$s のサーバー: %2$s</string>
     <string name="core_netsplit_word">ネットスプリット</string>
@@ -2272,6 +2275,7 @@
     <string name="vm_age_usage">使い方: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
     <string name="vm_otr_started">%1$s との Off-the-Record の会話を開始しました。まだ確認されていません。暗号化画面か /otr authq で、フィンガープリントを比べるか、相手だけが知ることを尋ねてください。</string>
     <string name="vm_otr_started_verified">%1$s との Off-the-Record の会話を開始しました。確認済みです。</string>
+    <string name="vm_otr_key_replaced">Off-the-Record の鍵を読み込めなかったため、新しい鍵を作りました。話す相手には新しいフィンガープリントが見えます。相手に伝えて、もう一度検証してください。</string>
     <string name="vm_otr_ended">%1$s との Off-the-Record の会話を終了しました。メッセージは以前と同じように送られます。</string>
     <string name="vm_otr_ended_by_peer">%1$s が Off-the-Record の会話を終了しました。/otr finish で自分も終了するか /otr init で再開するまで、入力したものは送られません。</string>
     <string name="vm_otr_not_sent">送信されませんでした: %1$s が Off-the-Record の会話を終了しました。/otr finish で終了するか /otr init で再開してください。</string>

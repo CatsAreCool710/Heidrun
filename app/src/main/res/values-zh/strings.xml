@@ -1742,6 +1742,8 @@
     <string name="irc_link_connect">连接到 %1$s？</string>
     <string name="irc_link_open">打开</string>
     <string name="setting_confirm_irc_links">打开 IRC 链接前询问</string>
+    <string name="setting_accept_fish_ecb">读取旧 ECB 模式的 FiSH 消息</string>
+    <string name="setting_accept_fish_ecb_desc">默认关闭。ECB 会暴露消息中重复的部分，也察觉不到被调换的分组，因此这类消息显示为已拒绝。Heydrun 始终用更安全的 CBC 模式发送。只有在对方客户端无法发送 CBC 时才打开。</string>
     <string name="setting_confirm_irc_links_desc">来自网页或其他应用的 irc:// 或 ircs:// 链接，在连接到已保存的网络或加入频道前会先询问。</string>
     <string name="share_confirm_text">文件会上传到此网络的文件托管服务，链接会添加到你的消息中，由你自己发送。</string>
     <string name="share_confirm_upload">上传</string>
@@ -1833,6 +1835,7 @@
     <string name="core_nick_erroneous_give_up">服务器也不接受昵称 %1$s。请在此网络的设置中更改昵称。</string>
     <string name="core_nick_taken">昵称 %1$s 已被使用。</string>
     <string name="core_netsplit">%1$s%2$s — 受影响：%3$s</string>
+    <string name="core_fish_ecb_refused">[未显示：一条用 FiSH 旧 ECB 模式加密的消息。要读取，请在“设置”的“隐私”中打开“读取旧 ECB 模式的 FiSH 消息”。]</string>
     <string name="core_whois_is">%1$s 是 %2$s</string>
     <string name="core_whois_using">%1$s 使用 %2$s</string>
     <string name="core_netsplit_word">网络分裂</string>
@@ -2272,6 +2275,7 @@
     <string name="vm_age_usage">用法：/age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
     <string name="vm_otr_started">已开始与 %1$s 的 Off-the-Record 对话，尚未验证。请在“加密”中或用 /otr authq 比对指纹，或提一个只有对方知道答案的问题。</string>
     <string name="vm_otr_started_verified">已开始与 %1$s 的 Off-the-Record 对话，已验证。</string>
+    <string name="vm_otr_key_replaced">无法读取你的 Off-the-Record 密钥，因此已创建新密钥。与你交谈的人都会看到新的指纹：请告诉他们并重新验证。</string>
     <string name="vm_otr_ended">与 %1$s 的 Off-the-Record 对话已结束。消息现在按之前的方式发送。</string>
     <string name="vm_otr_ended_by_peer">%1$s 结束了 Off-the-Record 对话。在你也用 /otr finish 结束或用 /otr init 重新开始之前，你输入的内容不会发出。</string>
     <string name="vm_otr_not_sent">未发送：%1$s 结束了 Off-the-Record 对话。请用 /otr finish 也结束它，或用 /otr init 重新开始。</string>

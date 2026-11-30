@@ -324,6 +324,7 @@ internal object SettingsJson {
                     .getOrDefault(fail.terrible.dev.heydrun.SysinfoSeparator.COMMAS),
                 nowPlayingFormat = o.optString("nowPlayingFormat", ""),
                 scriptsReadEncrypted = o.optBoolean("scriptsReadEncrypted", true),
+                acceptFishEcb = o.optBoolean("acceptFishEcb", false),
                 logEncrypted = o.optBoolean("logEncrypted", false),
                 colorizeNicks = o.optBoolean("colorizeNicks", true),
                 showNickIcons = o.optBoolean("showNickIcons", true),
@@ -559,6 +560,7 @@ internal object SettingsJson {
         o.put("snoteEverywhere", org.json.JSONArray(s.snoteEverywhere.toList()))
         o.put("nowPlayingFormat", s.nowPlayingFormat)
         o.put("scriptsReadEncrypted", s.scriptsReadEncrypted)
+        o.put("acceptFishEcb", s.acceptFishEcb)
         o.put("logEncrypted", s.logEncrypted)
         o.put("colorizeNicks", s.colorizeNicks)
         o.put("showNickIcons", s.showNickIcons)

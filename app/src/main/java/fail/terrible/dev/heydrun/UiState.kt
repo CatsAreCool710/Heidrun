@@ -624,6 +624,8 @@ data class UiSettings(
     val nowPlayingFormat: String = "",
     /** Scripts see messages in encrypted conversations: incoming lines, notices and what's typed. */
     val scriptsReadEncrypted: Boolean = true,
+    /** Read FiSH messages in its older, weaker ECB mode. */
+    val acceptFishEcb: Boolean = false,
     /** Messages in encrypted conversations are written to chat logs, decrypted. */
     val logEncrypted: Boolean = false,
 

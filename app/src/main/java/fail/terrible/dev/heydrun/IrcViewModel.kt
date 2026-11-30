@@ -992,6 +992,7 @@ class IrcViewModel(
                 // Once the saved settings are in: a Do not disturb left on picks up its timer.
                 if (!st.settingsLoaded) launch { resumeDnd() }
                 NotificationHelper.importantNicks = s.dndAllowNicks.toSet()
+                fail.terrible.dev.heydrun.crypto.E2eCodec.acceptEcb = s.acceptFishEcb
                 val applyDefaults = st.settings == UiSettings()
                 // When the user re-picks the log folder (even to the same URI), give
                 // LogWriter's "unreadable" cache for that URI a fresh shot - re-picking
@@ -1904,7 +1905,14 @@ class IrcViewModel(
         }.getOrNull()
     }
     /** The Off-the-Record key and trusted fingerprints. */
-    internal val otrKeys by lazy { fail.terrible.dev.heydrun.crypto.OtrSecretKeyStore(repo.secretStore) }
+    internal val otrKeys by lazy {
+        fail.terrible.dev.heydrun.crypto.OtrSecretKeyStore(repo.secretStore) {
+            // Said where it lasts, each network's server buffer, as well as at once.
+            val text = appContext.getString(R.string.vm_otr_key_replaced)
+            for (n in _state.value.networks) append(serverKey(n.id), from = null, text = "*** $text", isLocal = true, doNotify = false)
+            feedback(text, Feedback.ERROR)
+        }
+    }
     /** Each network's Off-the-Record conversations, kept across reconnects. */
     internal val otrBridges = java.util.concurrent.ConcurrentHashMap<String, fail.terrible.dev.heydrun.crypto.OtrBridge>()
     /** This device's OTR fingerprint, once the key exists. */

@@ -1,0 +1,197 @@
+/*
+* Heydrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heydrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+import android.content.ContentValues
+import android.content.Context
+import android.database.Cursor
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+import fail.terrible.dev.heydrun.crypto.E2eScheme
+import org.json.JSONObject
+
+/**
+ * The history kept on the phone to scroll back through: every line of a conversation as it was
+ * shown, with its time, sender, kind and message id, in Android's own SQLite, in app storage
+ * where no other app can read it.
+ *
+ * Lines are kept by network id, which a rename doesn't change, and buffer name. A line with a
+ * message id is kept once whichever way it arrives, live or replayed by the server; one without
+ * is kept once per sender, text and moment. Not thread-safe by itself: callers keep to one lane.
+ */
+class HistoryStore(context: Context?, name: String? = FILE_NAME) {
+    private val helper = object : SQLiteOpenHelper(context, name, null, VERSION) {
+        override fun onCreate(db: SQLiteDatabase) {
+            db.execSQL(
+                "CREATE TABLE lines (id INTEGER PRIMARY KEY, net TEXT NOT NULL, buffer TEXT NOT NULL, " +
+                    "time INTEGER NOT NULL, msgid TEXT, sender TEXT, text TEXT NOT NULL, " +
+                    "action INTEGER NOT NULL DEFAULT 0, extra TEXT)"
+            )
+            db.execSQL("CREATE INDEX lines_place ON lines (net, buffer, time, id)")
+            db.execSQL("CREATE UNIQUE INDEX lines_msgid ON lines (net, buffer, msgid) WHERE msgid IS NOT NULL")
+            db.execSQL("CREATE INDEX lines_time ON lines (time)")
+        }
+
+        override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+    }
+
+    private val db: SQLiteDatabase get() = helper.writableDatabase
+
+    /**
+     * Keeps [m] as a line of [buffer] on [netId], unless it's already kept. A copy without a
+     * message id that arrives again with one, as our own line does when the server replays it,
+     * takes the id. Returns true when a line was added.
+     */
+    fun add(netId: String, buffer: String, m: UiMessage, skewMs: Long = SKEW_MS): Boolean {
+        val key = buffer.lowercase()
+        if (m.msgId != null) {
+            if (exists("msgid = ?", netId, key, m.msgId)) return false
+            val copy = findCopy(netId, key, m, skewMs, withoutIdOnly = true)
+            if (copy != null) {
+                db.update("lines", ContentValues().apply { put("msgid", m.msgId) }, "id = ?", arrayOf(copy.toString()))
+                return false
+            }
+        } else if (findCopy(netId, key, m, skewMs, withoutIdOnly = false) != null) {
+            return false
+        }
+        val values = ContentValues().apply {
+            put("net", netId)
+            put("buffer", key)
+            put("time", m.timeMs)
+            put("msgid", m.msgId)
+            put("sender", m.from)
+            put("text", m.text)
+            put("action", if (m.isAction) 1 else 0)
+            put("extra", extraOf(m))
+        }
+        return db.insert("lines", null, values) != -1L
+    }
+
+    /**
+     * Up to [limit] lines of [buffer] on [netId], oldest first: the newest ones, or with [beforeMs]
+     * the newest before that moment.
+     */
+    fun lines(netId: String, buffer: String, limit: Int, nextId: () -> Long, beforeMs: Long? = null): List<UiMessage> {
+        val where = StringBuilder("net = ? AND buffer = ?")
+        val args = mutableListOf(netId, buffer.lowercase())
+        if (beforeMs != null) { where.append(" AND time < ?"); args.add(beforeMs.toString()) }
+        return db.query("lines", COLUMNS, where.toString(), args.toTypedArray(), null, null, "time DESC, id DESC", limit.toString())
+            .use { c -> buildList { while (c.moveToNext()) add(read(c, nextId)) } }
+            .asReversed()
+    }
+
+    /** Lines of every buffer whose text contains [query], ignoring case, newest first. */
+    fun search(query: String, limit: Int, nextId: () -> Long, netId: String? = null, buffer: String? = null): List<Found> {
+        val where = StringBuilder("text LIKE ? ESCAPE '\\'")
+        val args = mutableListOf("%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%")
+        if (netId != null) { where.append(" AND net = ?"); args.add(netId) }
+        if (buffer != null) { where.append(" AND buffer = ?"); args.add(buffer.lowercase()) }
+        // LIKE ignores case for English letters only, so the text is checked again here for the rest.
+        val folded = query.lowercase()
+        return db.query("lines", arrayOf("net", "buffer") + COLUMNS, where.toString(), args.toTypedArray(), null, null, "time DESC, id DESC", limit.toString())
+            .use { c -> buildList { while (c.moveToNext()) add(Found(c.getString(0), c.getString(1), read(c, nextId, offset = 2))) } }
+            .filter { folded in it.line.text.lowercase() }
+    }
+
+    /** A line [search] found, with where it was. */
+    data class Found(val netId: String, val buffer: String, val line: UiMessage)
+
+    /** Forgets lines older than [days] days; 0 keeps them all. Returns how many went. */
+    fun forgetOlderThan(days: Int, nowMs: Long = System.currentTimeMillis()): Int =
+        if (days <= 0) 0 else db.delete("lines", "time < ?", arrayOf((nowMs - days * DAY_MS).toString()))
+
+    /** Forgets [netId]'s lines, or only [buffer]'s with one given. */
+    fun forget(netId: String, buffer: String? = null): Int =
+        if (buffer == null) db.delete("lines", "net = ?", arrayOf(netId))
+        else db.delete("lines", "net = ? AND buffer = ?", arrayOf(netId, buffer.lowercase()))
+
+    /** Forgets every line. */
+    fun forgetAll() { db.delete("lines", null, null) }
+
+    /** How many lines are kept. */
+    fun count(): Long = android.database.DatabaseUtils.queryNumEntries(db, "lines")
+
+    fun close() = helper.close()
+
+    private fun exists(clause: String, netId: String, buffer: String, value: String): Boolean =
+        db.query("lines", arrayOf("id"), "net = ? AND buffer = ? AND $clause", arrayOf(netId, buffer, value), null, null, null, "1")
+            .use { it.moveToFirst() }
+
+    /** The id of a kept copy of [m]: same sender, text and kind, within [skewMs] of its time. */
+    private fun findCopy(netId: String, buffer: String, m: UiMessage, skewMs: Long, withoutIdOnly: Boolean): Long? {
+        val where = StringBuilder("net = ? AND buffer = ? AND time BETWEEN ? AND ? AND text = ? AND action = ?")
+        val args = mutableListOf(netId, buffer, (m.timeMs - skewMs).toString(), (m.timeMs + skewMs).toString(), m.text, if (m.isAction) "1" else "0")
+        if (m.from == null) where.append(" AND sender IS NULL") else { where.append(" AND sender = ?"); args.add(m.from) }
+        if (withoutIdOnly) where.append(" AND msgid IS NULL")
+        return db.query("lines", arrayOf("id"), where.toString(), args.toTypedArray(), null, null, null, "1")
+            .use { if (it.moveToFirst()) it.getLong(0) else null }
+    }
+
+    private fun read(c: Cursor, nextId: () -> Long, offset: Int = 0): UiMessage {
+        val extra = c.getString(offset + 5)?.let { runCatching { JSONObject(it) }.getOrNull() }
+        fun flag(k: String) = extra?.optBoolean(k, false) == true
+        fun text(k: String) = extra?.optString(k, "")?.takeIf { it.isNotEmpty() }
+        return UiMessage(
+            id = nextId(),
+            timeMs = c.getLong(offset),
+            msgId = c.getString(offset + 1),
+            from = c.getString(offset + 2),
+            text = c.getString(offset + 3),
+            isAction = c.getInt(offset + 4) != 0,
+            isMotd = flag("motd"),
+            replyToMsgId = text("reply"),
+            encryption = text("enc")?.let { n -> E2eScheme.entries.firstOrNull { it.name == n } },
+            unencrypted = flag("unenc"),
+            multiline = flag("multi"),
+            fromOper = flag("oper"),
+            fromBot = flag("bot"),
+            relayedBy = text("via"),
+            presence = text("presence")?.let { n -> Presence.entries.firstOrNull { it.name == n } },
+            isMention = flag("mention"),
+            fromLog = true,
+        )
+    }
+
+    /** The rest of what's shown for [m], as JSON, or null when there's none. */
+    private fun extraOf(m: UiMessage): String? {
+        val o = JSONObject()
+        if (m.isMotd) o.put("motd", true)
+        m.replyToMsgId?.let { o.put("reply", it) }
+        m.encryption?.let { o.put("enc", it.name) }
+        if (m.unencrypted) o.put("unenc", true)
+        if (m.multiline) o.put("multi", true)
+        if (m.fromOper) o.put("oper", true)
+        if (m.fromBot) o.put("bot", true)
+        m.relayedBy?.let { o.put("via", it) }
+        m.presence?.let { o.put("presence", it.name) }
+        if (m.isMention) o.put("mention", true)
+        return if (o.length() == 0) null else o.toString()
+    }
+
+    companion object {
+        const val FILE_NAME = "history.db"
+        private const val VERSION = 1
+        private const val DAY_MS = 24L * 60 * 60 * 1000
+        /** How far apart two copies of a line without a message id can be: as for lines on screen. */
+        const val SKEW_MS = BufferLog.SIGNATURE_SKEW_SECONDS * 1000
+        /** The same for our own lines, kept at the phone's time and replayed at the server's. */
+        const val OWN_SKEW_MS = BufferLog.OWN_SIGNATURE_SKEW_SECONDS * 1000
+        private val COLUMNS = arrayOf("time", "msgid", "sender", "text", "action", "extra")
+    }
+}

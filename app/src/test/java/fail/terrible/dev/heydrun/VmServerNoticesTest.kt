@@ -45,6 +45,17 @@ class VmServerNoticesTest : VmTest() {
         assertTrue("exit sound", h.played(AppSound.SNOTE_EXIT))
     }
 
+    /** Through a bouncer, a server whose clock is behind the phone's still has its live notices sounded. */
+    @Test
+    fun aServerClockBehindTheBouncersStillSounds() {
+        val h = app { copy(appSoundsEnabled = true, snoteSound = snoteSound + connectKey) }
+        h.look("*server*")
+        h.clearSounds()
+        val behind = java.time.Instant.ofEpochMilli(System.currentTimeMillis() - 104_000L).toString()
+        h.hear("@time=$behind :yggdrasil.stormux.org NOTICE me :14connect.LOCAL_CLIENT_CONNECT 03[info] Client connecting: Miss_Goat_ (Miss_Goat@208-107-83-91-dynamic.midco.net) [208.107.83.91]")
+        assertTrue("connect sound", h.played(AppSound.SNOTE_CONNECT))
+    }
+
     @Test
     fun connectingIsShownAndReadButNotSoundedToStartWith() {
         val h = app { copy(appSoundsEnabled = true) }

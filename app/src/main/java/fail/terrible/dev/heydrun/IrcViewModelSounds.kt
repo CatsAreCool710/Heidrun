@@ -34,13 +34,26 @@ import kotlinx.coroutines.launch
  * Keep the connection alive is running (Android 17 lets an app in the background play sound only
  * from a foreground service), and Android's Do Not Disturb isn't on.
  */
-internal fun IrcViewModel.backgroundSoundsOn(): Boolean {
+internal fun IrcViewModel.backgroundSoundsOn(): Boolean = backgroundSoundsOffWhy() == null
+
+/**
+ * Why Heydrun's own sounds don't play in the background now, for the sound report, or null when
+ * they do: one of the settings, the keep-alive service not running, or Android's Do Not Disturb,
+ * or a mode such as Sleep or Driving, with the filter Android reports.
+ */
+internal fun IrcViewModel.backgroundSoundsOffWhy(): String? {
     val s = _state.value.settings
-    if (!s.appSoundsInBackground || !s.keepAliveInBackground || !KeepAliveService.isRunning) return false
-    val nm = appContext.getSystemService(android.app.NotificationManager::class.java) ?: return true
-    val filter = nm.currentInterruptionFilter
-    return filter == android.app.NotificationManager.INTERRUPTION_FILTER_ALL ||
-        filter == android.app.NotificationManager.INTERRUPTION_FILTER_UNKNOWN
+    if (!s.appSoundsInBackground) return "Play sounds in the background is off"
+    if (!s.keepAliveInBackground) return "Keep the connection alive is off"
+    if (!KeepAliveService.isRunning) return "the keep-alive service isn't running"
+    val nm = appContext.getSystemService(android.app.NotificationManager::class.java) ?: return null
+    return when (nm.currentInterruptionFilter) {
+        android.app.NotificationManager.INTERRUPTION_FILTER_ALL, android.app.NotificationManager.INTERRUPTION_FILTER_UNKNOWN -> null
+        android.app.NotificationManager.INTERRUPTION_FILTER_PRIORITY -> "Android's Do Not Disturb or a mode is on (priority only)"
+        android.app.NotificationManager.INTERRUPTION_FILTER_ALARMS -> "Android's Do Not Disturb or a mode is on (alarms only)"
+        android.app.NotificationManager.INTERRUPTION_FILTER_NONE -> "Android's Do Not Disturb or a mode is on (total silence)"
+        else -> "Android's Do Not Disturb or a mode is on"
+    }
 }
 
 internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null) {
@@ -48,7 +61,7 @@ internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null) 
     // In the background, only with Play sounds in the background on, and without vibrating:
     // notifications still vibrate as Android has them set.
     val inApp = AppVisibility.isForeground
-    if (!inApp && !backgroundSoundsOn()) return noteSound(sound.name, "not played: in the background without background sounds")
+    if (!inApp) backgroundSoundsOffWhy()?.let { return noteSound(sound.name, "not played in the background: $it") }
     captionSound(sound, detail)
     // Do not disturb: shown as a caption, but not sounded or felt.
     if (dndHoldsSound(sound, detail)) return noteSound(sound.name, "not played: Do not disturb")

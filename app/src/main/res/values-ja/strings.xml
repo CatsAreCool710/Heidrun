@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">バージョン、接続の詳細、ケーパビリティ、最近のエラー(不具合報告用)</string>
     <string name="debug_info_raw">最近の生の行を含める</string>
     <string name="debug_info_raw_desc">各ネットワークで送受信した直近 %1$d 行(パスワードは隠されます)。メッセージが含まれる場合があります。</string>
+    <string name="debug_info_hide_names">名前を隠す</string>
+    <string name="debug_info_hide_names_desc">ニック、チャンネル、ネットワーク、サーバー、アドレスを nick1 や #chan1 のような代わりの名前に置き換えます。公開で共有するときに。</string>
+    <string name="debug_info_speech">読み上げた内容を含める</string>
+    <string name="debug_info_speech_desc">最後に読み上げた 20 行と、それぞれの読み上げ方。メッセージが含まれることがあります。</string>
+    <string name="debug_info_settings">変更した設定を含める</string>
+    <string name="debug_info_settings_desc">既定から変更した設定。パスワード、鍵、トークンは除き、リストは件数だけです。離席や終了のメッセージが含まれることがあります。</string>
+    <string name="debug_info_phone">スマートフォンの詳細を含める</string>
+    <string name="debug_info_phone_desc">スクリーンリーダーとほかのユーザー補助サービス、電池とバックグラウンドの制限、通知の許可、接続の種類。</string>
+    <string name="debug_info_crash">最後のクラッシュを含める</string>
+    <string name="debug_info_crash_desc">Heydrun が最後にクラッシュした日時と、コードのどこで起きたか。メッセージの文字が含まれることがあります。</string>
+    <string name="debug_info_no_crash">保存されたクラッシュはありません。</string>
+    <string name="debug_info_forget_crash">最後のクラッシュを消去</string>
+    <string name="about_build">ビルド %1$s</string>
     <string name="debug_info_check">公開する前に内容を確認してください。</string>
     <string name="debug_info_copy">コピー</string>
     <string name="debug_info_copied">デバッグ情報をコピーしました</string>
+    <string name="debug_info_save">ファイルに保存</string>
+    <string name="debug_info_saved">デバッグ情報を保存しました</string>
+    <string name="debug_info_save_failed">デバッグ情報を保存できませんでした</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">絵文字を挿入</string>

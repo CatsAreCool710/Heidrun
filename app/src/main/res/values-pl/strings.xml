@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">Wersja, szczegóły połączenia, capabilities i ostatnie błędy, do zgłoszenia błędu</string>
     <string name="debug_info_raw">Dołącz ostatnie surowe linie</string>
     <string name="debug_info_raw_desc">Ostatnie %1$d linii wysłanych i odebranych w każdej sieci, z ukrytymi hasłami. Mogą zawierać wiadomości.</string>
+    <string name="debug_info_hide_names">Ukryj nazwy</string>
+    <string name="debug_info_hide_names_desc">Zastępuje nicki, kanały, sieci, serwery i adresy zastępnikami, np. nick1 i #chan1, do publicznego udostępnienia.</string>
+    <string name="debug_info_speech">Dołącz to, co odczytano na głos</string>
+    <string name="debug_info_speech_desc">Ostatnie 20 odczytanych wierszy i sposób odczytania każdego. Mogą zawierać wiadomości.</string>
+    <string name="debug_info_settings">Dołącz zmienione ustawienia</string>
+    <string name="debug_info_settings_desc">Ustawienia zmienione względem domyślnych, bez haseł, kluczy i tokenów, a listy tylko jako liczba. Mogą zawierać twoją wiadomość nieobecności lub wyjścia.</string>
+    <string name="debug_info_phone">Dołącz szczegóły telefonu</string>
+    <string name="debug_info_phone_desc">Twój czytnik ekranu i inne usługi ułatwień dostępu, ograniczenia baterii i działania w tle, zgoda na powiadomienia oraz sposób połączenia.</string>
+    <string name="debug_info_crash">Dołącz ostatnią awarię</string>
+    <string name="debug_info_crash_desc">Kiedy Heydrun ostatnio uległ awarii i w którym miejscu kodu. Może zawierać tekst z wiadomości.</string>
+    <string name="debug_info_no_crash">Nie zapisano żadnej awarii.</string>
+    <string name="debug_info_forget_crash">Zapomnij ostatnią awarię</string>
+    <string name="about_build">Kompilacja %1$s</string>
     <string name="debug_info_check">Przeczytaj całość, zanim udostępnisz ją publicznie.</string>
     <string name="debug_info_copy">Kopiuj</string>
     <string name="debug_info_copied">Skopiowano informacje diagnostyczne</string>
+    <string name="debug_info_save">Zapisz do pliku</string>
+    <string name="debug_info_saved">Zapisano informacje diagnostyczne</string>
+    <string name="debug_info_save_failed">Nie udało się zapisać informacji diagnostycznych</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Wstaw emoji</string>

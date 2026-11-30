@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">Версия, сведения о подключении, возможности и недавние ошибки для отчёта об ошибке</string>
     <string name="debug_info_raw">Включить последние сырые строки</string>
     <string name="debug_info_raw_desc">Последние %1$d отправленных и полученных строк в каждой сети, пароли скрыты. В них могут быть сообщения.</string>
+    <string name="debug_info_hide_names">Скрыть имена</string>
+    <string name="debug_info_hide_names_desc">Заменяет ники, каналы, сети, серверы и адреса заменителями вроде nick1 и #chan1, чтобы делиться публично.</string>
+    <string name="debug_info_speech">Включить прочитанное вслух</string>
+    <string name="debug_info_speech_desc">Последние 20 строк, прочитанных вслух, и как читалась каждая. В них могут быть сообщения.</string>
+    <string name="debug_info_settings">Включить изменённые настройки</string>
+    <string name="debug_info_settings_desc">Настройки, изменённые по сравнению со стандартными, без паролей, ключей и токенов, списки — только числом. Там может быть ваше сообщение об отсутствии или выходе.</string>
+    <string name="debug_info_phone">Включить сведения о телефоне</string>
+    <string name="debug_info_phone_desc">Ваша программа чтения с экрана и другие спецвозможности, ограничения батареи и фоновой работы, разрешение на уведомления и способ подключения.</string>
+    <string name="debug_info_crash">Включить последний сбой</string>
+    <string name="debug_info_crash_desc">Когда Heydrun последний раз завершился со сбоем и в каком месте кода. Там может быть текст из сообщения.</string>
+    <string name="debug_info_no_crash">Сохранённых сбоев нет.</string>
+    <string name="debug_info_forget_crash">Забыть последний сбой</string>
+    <string name="about_build">Сборка %1$s</string>
     <string name="debug_info_check">Просмотрите текст, прежде чем публиковать его.</string>
     <string name="debug_info_copy">Копировать</string>
     <string name="debug_info_copied">Отладочная информация скопирована</string>
+    <string name="debug_info_save">Сохранить в файл</string>
+    <string name="debug_info_saved">Отладочные сведения сохранены</string>
+    <string name="debug_info_save_failed">Не удалось сохранить отладочные сведения</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Вставить эмодзи</string>

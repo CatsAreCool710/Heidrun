@@ -43,7 +43,7 @@ Each of these happens only when you turn it on or ask for it.
 - **Avatars**, off by default: with Show avatars on, Heydrun fetches the pictures people set for themselves from the addresses they chose, so those sites see your IP address. Never on a network that uses a proxy.
 - **Scripts** you load can make web requests. Of the scripts that come with Heydrun, imgpaste uploads the images you choose to pastebin.cloud, and translate sends lines to a LibreTranslate server only once you set one; it has none by default.
 - **Backups and logs** go only where you save or share them. Passwords in a backup are included only if you choose to, encrypted with a passphrase you set.
-- **Debug info**, from About, is copied only when you ask. Read it before you share it.
+- **Debug info**, from About, is copied, saved or shared only when you ask. Names are hidden unless you choose otherwise, and raw lines, what was read aloud, changed settings, phone details and the last crash are each left out unless you tick them. The last crash is kept only on your phone, and can be forgotten from there. Read it before you share it.
 
 ## Permissions
 

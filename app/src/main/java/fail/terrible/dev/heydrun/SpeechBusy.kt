@@ -57,6 +57,7 @@ internal fun IrcViewModel.speechBusy(bufferKey: String): Boolean {
             return false
         }
         b.counted++
+        noteSpeech("held for a count", splitKey(bufferKey).second)
         b.summary?.cancel()
         b.summary = viewModelScope.launch {
             delay(SUMMARY_AFTER_MS)

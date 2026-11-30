@@ -134,8 +134,8 @@ private val CREDITS: List<CreditGroup> = listOf(
 @Composable
 fun AboutScreen(
     onBack: () -> Unit,
-    /** Builds the debug report, with the given number of raw lines per network. */
-    onBuildDebugInfo: ((rawLines: Int) -> String)? = null,
+    /** Builds the debug report, with the parts chosen. */
+    onBuildDebugInfo: ((fail.terrible.dev.heydrun.DebugParts) -> String)? = null,
 ) {
     val ctx = LocalContext.current
     var showDebugInfo by remember { mutableStateOf(false) }
@@ -218,6 +218,12 @@ private fun AboutHeader(accent: Color) {
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Medium,
                 color = accent.copy(alpha = 0.9f),
+            )
+            // Which code this is: its commit, and when that was made.
+            Text(
+                stringResource(R.string.about_build, fail.terrible.dev.heydrun.BuildStamp.text),
+                style = MaterialTheme.typography.labelSmall,
+                color = Color.White.copy(alpha = 0.72f),
             )
         }
     }

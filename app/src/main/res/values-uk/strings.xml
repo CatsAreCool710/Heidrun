@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">Версія, відомості про з\'єднання, можливості та нещодавні помилки для звіту про помилку</string>
     <string name="debug_info_raw">Включити останні сирі рядки</string>
     <string name="debug_info_raw_desc">Останні %1$d надісланих і отриманих рядків у кожній мережі, паролі приховано. Вони можуть містити повідомлення.</string>
+    <string name="debug_info_hide_names">Приховати імена</string>
+    <string name="debug_info_hide_names_desc">Замінює ніки, канали, мережі, сервери й адреси замінниками на кшталт nick1 і #chan1, щоб ділитися публічно.</string>
+    <string name="debug_info_speech">Додати прочитане вголос</string>
+    <string name="debug_info_speech_desc">Останні 20 рядків, прочитаних уголос, і як читався кожен. Вони можуть містити повідомлення.</string>
+    <string name="debug_info_settings">Додати змінені налаштування</string>
+    <string name="debug_info_settings_desc">Налаштування, змінені порівняно з типовими, без паролів, ключів і токенів, списки — лише кількістю. Там може бути ваше повідомлення про відсутність чи вихід.</string>
+    <string name="debug_info_phone">Додати відомості про телефон</string>
+    <string name="debug_info_phone_desc">Ваша програма зчитування з екрана й інші спеціальні можливості, обмеження батареї та фонової роботи, дозвіл на сповіщення і спосіб підключення.</string>
+    <string name="debug_info_crash">Додати останній збій</string>
+    <string name="debug_info_crash_desc">Коли Heydrun востаннє завершився збоєм і в якому місці коду. Там може бути текст із повідомлення.</string>
+    <string name="debug_info_no_crash">Збережених збоїв немає.</string>
+    <string name="debug_info_forget_crash">Забути останній збій</string>
+    <string name="about_build">Збірка %1$s</string>
     <string name="debug_info_check">Перегляньте текст, перш ніж публікувати його.</string>
     <string name="debug_info_copy">Копіювати</string>
     <string name="debug_info_copied">Діагностичні дані скопійовано</string>
+    <string name="debug_info_save">Зберегти у файл</string>
+    <string name="debug_info_saved">Діагностичні дані збережено</string>
+    <string name="debug_info_save_failed">Не вдалося зберегти діагностичні дані</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Вставити емодзі</string>

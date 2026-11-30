@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">Versione, dettagli di connessione, capability ed errori recenti, per una segnalazione di bug</string>
     <string name="debug_info_raw">Includi le ultime righe grezze</string>
     <string name="debug_info_raw_desc">Le ultime %1$d righe inviate e ricevute su ogni rete, con le password nascoste. Possono contenere messaggi.</string>
+    <string name="debug_info_hide_names">Nascondi i nomi</string>
+    <string name="debug_info_hide_names_desc">Sostituisce nick, canali, reti, server e indirizzi con segnaposto come nick1 e #chan1, per condividere in pubblico.</string>
+    <string name="debug_info_speech">Includi ciò che è stato letto ad alta voce</string>
+    <string name="debug_info_speech_desc">Le ultime 20 righe lette ad alta voce e come è stata letta ciascuna. Possono includere messaggi.</string>
+    <string name="debug_info_settings">Includi le impostazioni modificate</string>
+    <string name="debug_info_settings_desc">Le impostazioni che hai cambiato rispetto ai valori predefiniti, senza password, chiavi e token, e gli elenchi solo come numero. Possono includere il tuo messaggio di assenza o di uscita.</string>
+    <string name="debug_info_phone">Includi i dettagli del telefono</string>
+    <string name="debug_info_phone_desc">Il tuo lettore di schermo e altri servizi di accessibilità, i limiti di batteria e in background, il permesso per le notifiche e come sei connesso.</string>
+    <string name="debug_info_crash">Includi l’ultimo arresto anomalo</string>
+    <string name="debug_info_crash_desc">Quando Heydrun si è arrestato l’ultima volta e in quale punto del codice. Può includere testo di un messaggio.</string>
+    <string name="debug_info_no_crash">Nessun arresto anomalo salvato.</string>
+    <string name="debug_info_forget_crash">Dimentica l’ultimo arresto anomalo</string>
+    <string name="about_build">Build %1$s</string>
     <string name="debug_info_check">Rileggilo prima di condividerlo pubblicamente.</string>
     <string name="debug_info_copy">Copia</string>
     <string name="debug_info_copied">Informazioni di debug copiate</string>
+    <string name="debug_info_save">Salva su file</string>
+    <string name="debug_info_saved">Info di debug salvate</string>
+    <string name="debug_info_save_failed">Impossibile salvare le info di debug</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Inserisci emoji</string>

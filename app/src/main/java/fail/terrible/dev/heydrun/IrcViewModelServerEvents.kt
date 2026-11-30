@@ -43,6 +43,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         appendConnStatus(netId, "*** ${ev.text}", from = null, doNotify = false, isHighlight = false)
                     }
                     is IrcEvent.Connected -> {
+                        netHistory.getOrPut(netId) { IrcViewModel.NetHistory() }.apply { connects++; upSinceMs = System.currentTimeMillis() }
                         manualDisconnecting.remove(netId)
                         // Do NOT reset reconnectAttempts here, the connection may be dropped
                         // immediately (Z-line, cert error, etc.).  The backoff is only cleared
@@ -98,6 +99,11 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         }
                     }
                     is IrcEvent.Disconnected -> {
+                        netHistory.getOrPut(netId) { IrcViewModel.NetHistory() }.apply {
+                            lastDrop = ev.code.name + (ev.reason?.takeIf { it.isNotBlank() }?.let { ": $it" } ?: "")
+                            lastDropAtMs = System.currentTimeMillis()
+                            upSinceMs = 0L
+                        }
                         noteDebugError(netId, "Disconnected" + (ev.reason?.takeIf { it.isNotBlank() }?.let { ": $it" } ?: ""))
                         // Only for a connection that was up: a failed connect attempt isn't a disconnect.
                         val wasUp = _state.value.connections[netId]?.connected == true

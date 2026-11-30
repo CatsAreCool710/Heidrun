@@ -787,7 +787,22 @@ class IrcClient(val config: IrcConfig) {
      */
     private val recentRaw = ArrayDeque<Triple<Long, Boolean, String>>()
 
+    /** The TLS version and cipher of this connection, "TLSv1.3, TLS_AES_128_GCM_SHA256"; null when plain. */
+    @Volatile var tlsSummary: String? = null
+        internal set
+
+    /** The server's name and version from its 004 reply, "irc.example.org solanum-1.0". */
+    @Volatile var serverVersion: String? = null
+        private set
+
+    /** Capabilities the server offered, sorted. */
+    fun offeredCaps(): List<String> = sessionRef?.offeredCapsList().orEmpty()
+
     private fun noteRecentRaw(outgoing: Boolean, line: String) {
+        if (!outgoing) {
+            val words = line.split(' ').let { if (it.firstOrNull()?.startsWith("@") == true) it.drop(1) else it }
+            if (words.size > 4 && words[1] == "004") serverVersion = "${words[3]} ${words[4]}"
+        }
         synchronized(recentRaw) {
             recentRaw.addLast(Triple(System.currentTimeMillis(), outgoing, line))
             while (recentRaw.size > RECENT_RAW_LINES) recentRaw.removeFirst()

@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">버전, 연결 정보, 기능, 최근 오류(버그 신고용)</string>
     <string name="debug_info_raw">최근 원시 줄 포함</string>
     <string name="debug_info_raw_desc">각 네트워크에서 주고받은 최근 %1$d줄(비밀번호는 숨김). 메시지가 들어 있을 수 있습니다.</string>
+    <string name="debug_info_hide_names">이름 숨기기</string>
+    <string name="debug_info_hide_names_desc">닉, 채널, 네트워크, 서버, 주소를 nick1, #chan1 같은 대체 이름으로 바꿉니다. 공개적으로 공유할 때 씁니다.</string>
+    <string name="debug_info_speech">소리 내어 읽은 내용 포함</string>
+    <string name="debug_info_speech_desc">마지막으로 읽은 20줄과 각각을 어떻게 읽었는지. 메시지가 들어 있을 수 있습니다.</string>
+    <string name="debug_info_settings">바꾼 설정 포함</string>
+    <string name="debug_info_settings_desc">기본값에서 바꾼 설정. 비밀번호, 키, 토큰은 빼고 목록은 개수만 넣습니다. 자리 비움이나 종료 메시지가 들어 있을 수 있습니다.</string>
+    <string name="debug_info_phone">휴대전화 정보 포함</string>
+    <string name="debug_info_phone_desc">화면 읽기 프로그램과 다른 접근성 서비스, 배터리·백그라운드 제한, 알림 권한, 인터넷 연결 방식.</string>
+    <string name="debug_info_crash">마지막 비정상 종료 포함</string>
+    <string name="debug_info_crash_desc">Heydrun이 마지막으로 비정상 종료된 때와 코드의 위치. 메시지 내용이 들어 있을 수 있습니다.</string>
+    <string name="debug_info_no_crash">저장된 비정상 종료가 없습니다.</string>
+    <string name="debug_info_forget_crash">마지막 비정상 종료 지우기</string>
+    <string name="about_build">빌드 %1$s</string>
     <string name="debug_info_check">공개적으로 공유하기 전에 내용을 확인하세요.</string>
     <string name="debug_info_copy">복사</string>
     <string name="debug_info_copied">디버그 정보를 복사했습니다</string>
+    <string name="debug_info_save">파일로 저장</string>
+    <string name="debug_info_saved">디버그 정보를 저장했습니다</string>
+    <string name="debug_info_save_failed">디버그 정보를 저장하지 못했습니다</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">이모지 삽입</string>

@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">Versão, detalhes da conexão, capacidades e erros recentes, para um relatório de bug</string>
     <string name="debug_info_raw">Incluir as últimas linhas brutas</string>
     <string name="debug_info_raw_desc">As últimas %1$d linhas enviadas e recebidas em cada rede, com as senhas ocultas. Podem conter mensagens.</string>
+    <string name="debug_info_hide_names">Ocultar nomes</string>
+    <string name="debug_info_hide_names_desc">Substitui apelidos, canais, redes, servidores e endereços por substitutos como nick1 e #chan1, para compartilhar em público.</string>
+    <string name="debug_info_speech">Incluir o que foi lido em voz alta</string>
+    <string name="debug_info_speech_desc">As últimas 20 linhas lidas em voz alta e como cada uma foi lida. Podem incluir mensagens.</string>
+    <string name="debug_info_settings">Incluir configurações alteradas</string>
+    <string name="debug_info_settings_desc">As configurações que você alterou em relação ao padrão, sem senhas, chaves e tokens, e listas só pela quantidade. Podem incluir sua mensagem de ausência ou de saída.</string>
+    <string name="debug_info_phone">Incluir detalhes do telefone</string>
+    <string name="debug_info_phone_desc">Seu leitor de tela e outros serviços de acessibilidade, limites de bateria e segundo plano, a permissão de notificações e como você está conectado.</string>
+    <string name="debug_info_crash">Incluir a última falha</string>
+    <string name="debug_info_crash_desc">Quando o Heydrun falhou pela última vez e em que parte do código. Pode incluir texto de uma mensagem.</string>
+    <string name="debug_info_no_crash">Nenhuma falha foi guardada.</string>
+    <string name="debug_info_forget_crash">Esquecer a última falha</string>
+    <string name="about_build">Build %1$s</string>
     <string name="debug_info_check">Leia tudo antes de compartilhar publicamente.</string>
     <string name="debug_info_copy">Copiar</string>
     <string name="debug_info_copied">Informações de depuração copiadas</string>
+    <string name="debug_info_save">Salvar em arquivo</string>
+    <string name="debug_info_saved">Informações de depuração salvas</string>
+    <string name="debug_info_save_failed">Não foi possível salvar as informações de depuração</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Inserir emoji</string>

@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">Verzió, kapcsolati adatok, képességek és friss hibák egy hibajelentéshez</string>
     <string name="debug_info_raw">Friss nyers sorok hozzáadása</string>
     <string name="debug_info_raw_desc">Minden hálózat utolsó %1$d küldött és fogadott sora, elrejtett jelszavakkal. Üzeneteket is tartalmazhatnak.</string>
+    <string name="debug_info_hide_names">Nevek elrejtése</string>
+    <string name="debug_info_hide_names_desc">A beceneveket, csatornákat, hálózatokat, szervereket és címeket helyettesítőkre cseréli (pl. nick1, #chan1) nyilvános megosztáshoz.</string>
+    <string name="debug_info_speech">A felolvasottak hozzáadása</string>
+    <string name="debug_info_speech_desc">Az utolsó 20 felolvasott sor, és hogy mindegyiket hogyan olvasta fel. Üzeneteket is tartalmazhatnak.</string>
+    <string name="debug_info_settings">Módosított beállítások hozzáadása</string>
+    <string name="debug_info_settings_desc">Az alapértéktől eltérő beállításaid jelszavak, kulcsok és tokenek nélkül, a listák csak darabszámmal. Tartalmazhatják a távolléti vagy kilépési üzenetedet.</string>
+    <string name="debug_info_phone">Telefonadatok hozzáadása</string>
+    <string name="debug_info_phone_desc">A képernyőolvasód és más akadálymentesítési szolgáltatások, akkumulátor- és háttérkorlátok, értesítési engedély, és hogyan vagy online.</string>
+    <string name="debug_info_crash">Az utolsó összeomlás hozzáadása</string>
+    <string name="debug_info_crash_desc">Mikor omlott össze utoljára a Heydrun, és a kódja mely részén. Üzenetből származó szöveget is tartalmazhat.</string>
+    <string name="debug_info_no_crash">Nincs megőrzött összeomlás.</string>
+    <string name="debug_info_forget_crash">Az utolsó összeomlás elfelejtése</string>
+    <string name="about_build">Build: %1$s</string>
     <string name="debug_info_check">Olvasd át, mielőtt nyilvánosan megosztod.</string>
     <string name="debug_info_copy">Másolás</string>
     <string name="debug_info_copied">Hibakeresési adatok másolva</string>
+    <string name="debug_info_save">Mentés fájlba</string>
+    <string name="debug_info_saved">Hibakeresési adatok mentve</string>
+    <string name="debug_info_save_failed">A hibakeresési adatok mentése nem sikerült</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Emoji beszúrása</string>

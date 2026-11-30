@@ -74,6 +74,10 @@ class IrcViewModel(
 
     /** Recent errors, oldest first, for the debug report. Guarded by itself. */
     internal val recentErrors = ArrayDeque<DebugError>()
+    /** What was read aloud lately and how, oldest first, for the debug report. Guarded by itself. */
+    internal val speechNotes = ArrayDeque<SpeechNote>()
+    /** Each network's connections since Heydrun started, for the debug report. */
+    internal val netHistory = java.util.concurrent.ConcurrentHashMap<String, NetHistory>()
 
     // ConcurrentHashMap used as a thread-safe set (touched from Main + IO).
     internal val scrollbackRequested: MutableSet<String> =
@@ -2669,6 +2673,16 @@ class IrcViewModel(
 
     /** A recent error, for debug reports. */
     internal class DebugError(val timeMs: Long, val netId: String, val text: String)
+    internal class SpeechNote(val timeMs: Long, val how: String, val text: String)
+    internal class NetHistory {
+        @Volatile var upSinceMs = 0L
+        @Volatile var connects = 0
+        @Volatile var lastDrop: String? = null
+        @Volatile var lastDropAtMs = 0L
+    }
+
+    /** How many of Heydrun's sounds have loaded, when its sounds have been made. */
+    internal fun soundsLoaded(): String? = soundPlayer?.second?.loadedSummary()
 
     /**
      * Stops text-to-speech and drops what's waiting, as when the app goes to the background, and

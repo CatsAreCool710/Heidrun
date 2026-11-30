@@ -69,8 +69,8 @@ internal class TtsSpeaker(private val context: Context) {
             ready = false
             return false
         }
-        if (flush) waiting.clear()
-        if (waiting.size >= MAX_BACKLOG) waiting.removeAt(0)
+        if (flush) { dropped += waiting.size; waiting.clear() }
+        if (waiting.size >= MAX_BACKLOG) { waiting.removeAt(0); dropped++ }
         waiting.add(text)
         if (tts == null) {
             failedAtMs = 0L
@@ -80,6 +80,16 @@ internal class TtsSpeaker(private val context: Context) {
     }
 
     /** Stops speaking and drops anything waiting. */
+    /** Lines cut before they were said, by a newer conversation or a full queue, since Heydrun started. */
+    @Volatile var dropped = 0
+        private set
+
+    /** Lines waiting to be said. */
+    val queued: Int get() = pending.get() + waiting.size
+
+    /** The voice engine's package, once it has started. */
+    fun engineName(): String? = runCatching { tts?.defaultEngine }.getOrNull()
+
     @Synchronized
     fun stop() {
         waiting.clear()
@@ -120,7 +130,7 @@ internal class TtsSpeaker(private val context: Context) {
     private fun say(text: String, flush: Boolean): Boolean {
         val engine = tts ?: return false
         runCatching { engine.setSpeechRate(rate); engine.setPitch(pitch) }
-        if (flush) pending.set(0)
+        if (flush) dropped += pending.getAndSet(0)
         val mode = if (flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
         if (engine.speak(text, mode, null, "line" + ids.incrementAndGet()) != TextToSpeech.SUCCESS) return false
         pending.incrementAndGet()

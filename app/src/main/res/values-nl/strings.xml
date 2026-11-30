@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">Versie, verbindingsgegevens, capabilities en recente fouten, voor een bugmelding</string>
     <string name="debug_info_raw">Recente ruwe regels meenemen</string>
     <string name="debug_info_raw_desc">De laatste %1$d verzonden en ontvangen regels van elk netwerk, met wachtwoorden verborgen. Ze kunnen berichten bevatten.</string>
+    <string name="debug_info_hide_names">Namen verbergen</string>
+    <string name="debug_info_hide_names_desc">Vervangt nicks, kanalen, netwerken, servers en adressen door vervangers zoals nick1 en #chan1, om openbaar te delen.</string>
+    <string name="debug_info_speech">Voorgelezen tekst toevoegen</string>
+    <string name="debug_info_speech_desc">De laatste 20 voorgelezen regels, en hoe elk is voorgelezen. Ze kunnen berichten bevatten.</string>
+    <string name="debug_info_settings">Gewijzigde instellingen toevoegen</string>
+    <string name="debug_info_settings_desc">Instellingen die je hebt gewijzigd, zonder wachtwoorden, sleutels en tokens, en lijsten alleen als aantal. Ze kunnen je afwezigheids- of quitbericht bevatten.</string>
+    <string name="debug_info_phone">Telefoongegevens toevoegen</string>
+    <string name="debug_info_phone_desc">Je schermlezer en andere toegankelijkheidsdiensten, batterij- en achtergrondbeperkingen, meldingstoestemming en hoe je online bent.</string>
+    <string name="debug_info_crash">Laatste crash toevoegen</string>
+    <string name="debug_info_crash_desc">Wanneer Heydrun het laatst crashte, en waar in de code. Het kan tekst uit een bericht bevatten.</string>
+    <string name="debug_info_no_crash">Er is geen crash bewaard.</string>
+    <string name="debug_info_forget_crash">Laatste crash vergeten</string>
+    <string name="about_build">Build %1$s</string>
     <string name="debug_info_check">Lees het door voordat je het openbaar deelt.</string>
     <string name="debug_info_copy">Kopiëren</string>
     <string name="debug_info_copied">Debuginfo gekopieerd</string>
+    <string name="debug_info_save">Opslaan als bestand</string>
+    <string name="debug_info_saved">Debuginfo opgeslagen</string>
+    <string name="debug_info_save_failed">Kon de debuginfo niet opslaan</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Emoji invoegen</string>

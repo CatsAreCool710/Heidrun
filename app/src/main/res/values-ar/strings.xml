@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">الإصدار وتفاصيل الاتصال والإمكانات والأخطاء الأخيرة، لتقرير خطأ</string>
     <string name="debug_info_raw">تضمين آخر الأسطر الخام</string>
     <string name="debug_info_raw_desc">آخر %1$d سطراً مرسلاً ومستلماً في كل شبكة، مع إخفاء كلمات المرور. قد تحتوي على رسائل.</string>
+    <string name="debug_info_hide_names">إخفاء الأسماء</string>
+    <string name="debug_info_hide_names_desc">يستبدل الألقاب والقنوات والشبكات والخوادم والعناوين ببدائل مثل nick1 و‎#chan1، للمشاركة علنًا.</string>
+    <string name="debug_info_speech">تضمين ما قُرئ بصوت عالٍ</string>
+    <string name="debug_info_speech_desc">آخر 20 سطرًا قُرئت بصوت عالٍ، وكيف قُرئ كل منها. قد تتضمن رسائل.</string>
+    <string name="debug_info_settings">تضمين الإعدادات المغيّرة</string>
+    <string name="debug_info_settings_desc">الإعدادات التي غيّرتها عن افتراضاتها، دون كلمات المرور والمفاتيح والرموز، والقوائم بعددها فقط. قد تتضمن رسالة الغياب أو الخروج.</string>
+    <string name="debug_info_phone">تضمين تفاصيل الهاتف</string>
+    <string name="debug_info_phone_desc">قارئ الشاشة وخدمات إمكانية الوصول الأخرى، وقيود البطارية والخلفية، وإذن الإشعارات، وطريقة اتصالك بالإنترنت.</string>
+    <string name="debug_info_crash">تضمين آخر انهيار</string>
+    <string name="debug_info_crash_desc">متى انهار Heydrun آخر مرة، وأين في شيفرته. قد يتضمن نصًا من رسالة.</string>
+    <string name="debug_info_no_crash">لم يُحفظ أي انهيار.</string>
+    <string name="debug_info_forget_crash">نسيان آخر انهيار</string>
+    <string name="about_build">البنية %1$s</string>
     <string name="debug_info_check">راجعها قبل مشاركتها علناً.</string>
     <string name="debug_info_copy">نسخ</string>
     <string name="debug_info_copied">تم نسخ معلومات التصحيح</string>
+    <string name="debug_info_save">حفظ في ملف</string>
+    <string name="debug_info_saved">حُفظت معلومات التصحيح</string>
+    <string name="debug_info_save_failed">تعذّر حفظ معلومات التصحيح</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">إدراج رمز تعبيري</string>

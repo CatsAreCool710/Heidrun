@@ -69,7 +69,7 @@ When you send a file or start a DCC chat, the other person's client connects to 
 
 ## Reporting a problem
 
-1. Open About, then choose Copy debug info. It copies your Heydrun version, connection details, the server's features and recent errors. Check it before sharing.
+1. Open About, then choose Copy debug info. It has your Heydrun version and build, connection details, the server's features and recent errors, with names hidden; tick what else to add, such as the last crash. Copy it, save it to a file, or share it to another app. Check it before sharing.
 2. Describe what you did, what you expected, and what happened instead.
 3. If it's about accessibility, say which screen reader and Android version you use.
 4. Post it in #heydrun on irc.stormux.org, or [on GitHub](https://github.com/CatsAreCool710/Heydrun/issues).

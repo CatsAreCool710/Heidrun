@@ -113,6 +113,9 @@ internal class AppSounds(context: Context, stream: AppSoundStream) {
         .build()
     private val appContext = context.applicationContext
     private val loaded = ConcurrentHashMap.newKeySet<Int>()
+
+    /** How many of its sounds have loaded, "31 of 32", for the debug report. */
+    fun loadedSummary(): String = "${loaded.size} of ${ids.size + custom.size}"
     private val ids: Map<AppSound, Int>
     private val lastPlayed = ConcurrentHashMap<AppSound, Long>()
     /** Sounds the user chose instead, loaded from their URIs. */

@@ -3111,9 +3111,25 @@
     <string name="debug_info_desc">Version, connection details, capabilities and recent errors, for a bug report</string>
     <string name="debug_info_raw">Include recent raw lines</string>
     <string name="debug_info_raw_desc" tools:ignore="PluralsCandidate">The last %1$d lines sent and received on each network, with passwords hidden. They can include messages.</string>
+    <string name="debug_info_hide_names">Hide names</string>
+    <string name="debug_info_hide_names_desc">Replaces nicks, channels, networks, servers and addresses with stand-ins such as nick1 and #chan1, for sharing in public.</string>
+    <string name="debug_info_speech">Include what was read aloud</string>
+    <string name="debug_info_speech_desc">The last 20 lines read aloud, and how each was read. They can include messages.</string>
+    <string name="debug_info_settings">Include changed settings</string>
+    <string name="debug_info_settings_desc">Settings you\'ve changed from their defaults, with passwords, keys and tokens left out, and lists given only as how many. They can include your away or quit message.</string>
+    <string name="debug_info_phone">Include phone details</string>
+    <string name="debug_info_phone_desc">Your screen reader and other accessibility services, battery and background limits, notification permission, and how you\'re online.</string>
+    <string name="debug_info_crash">Include the last crash</string>
+    <string name="debug_info_crash_desc">When Heydrun last crashed, and where in its code. It can include text from a message.</string>
+    <string name="debug_info_no_crash">No crash has been kept.</string>
+    <string name="debug_info_forget_crash">Forget the last crash</string>
+    <string name="about_build">Build %1$s</string>
     <string name="debug_info_check">Read it through before sharing it publicly.</string>
     <string name="debug_info_copy">Copy</string>
     <string name="debug_info_copied">Debug info copied</string>
+    <string name="debug_info_save">Save to file</string>
+    <string name="debug_info_saved">Debug info saved</string>
+    <string name="debug_info_save_failed">Couldn\'t save the debug info</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Insert emoji</string>

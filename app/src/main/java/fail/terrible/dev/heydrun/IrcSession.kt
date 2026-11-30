@@ -227,6 +227,9 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
 
     /** The capabilities enabled now, sorted. */
     fun enabledCapsList(): List<String> = runCatching { enabledCaps.toList().sorted() }.getOrDefault(emptyList())
+
+    /** The capabilities the server offered, by name, sorted. */
+    fun offeredCapsList(): List<String> = runCatching { capValues.keys.toList().sorted() }.getOrDefault(emptyList())
     private var scram: ScramSha256Client? = null
     /** ECDSA-NIST256P-CHALLENGE: the account name has gone, so the next payload is the challenge. */
     private var ecdsaNameSent = false

@@ -65,6 +65,7 @@ private fun sha256Hex(bytes: ByteArray): String =
         .joinToString("") { b -> (b.toInt() and 0xff).toString(16).padStart(2, '0') }
 
 internal fun IrcClient.openSocket(): Socket {
+    tlsSummary = null
     // Sane socket defaults for mobile networks.
     // - connect timeout avoids hanging forever on bad networks
     // - read timeout helps detect half-open connections (ping loop also guards this)
@@ -236,6 +237,7 @@ internal fun IrcClient.openSocket(): Socket {
             throw e
         }
         ss.soTimeout = config.readTimeoutMs  // restore post-handshake timeout
+        tlsSummary = runCatching { "${ss.session.protocol}, ${ss.session.cipherSuite}" }.getOrNull()
 
         // Skipped in pin mode, where the stored fingerprint is the identity proof.
         if (!pinMode) {

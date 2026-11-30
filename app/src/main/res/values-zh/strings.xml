@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">版本、连接详情、能力和最近的错误,用于错误报告</string>
     <string name="debug_info_raw">包含最近的原始行</string>
     <string name="debug_info_raw_desc">每个网络最近发送和接收的 %1$d 行,密码已隐藏。其中可能包含消息。</string>
+    <string name="debug_info_hide_names">隐藏名称</string>
+    <string name="debug_info_hide_names_desc">将昵称、频道、网络、服务器和地址替换为 nick1、#chan1 之类的代称，便于公开分享。</string>
+    <string name="debug_info_speech">包含朗读过的内容</string>
+    <string name="debug_info_speech_desc">最近朗读的 20 行，以及每行的朗读方式。其中可能包含消息。</string>
+    <string name="debug_info_settings">包含更改过的设置</string>
+    <string name="debug_info_settings_desc">你改过的设置（相对默认值），不含密码、密钥和令牌，列表只给出条数。可能包含你的离开或退出消息。</string>
+    <string name="debug_info_phone">包含手机详情</string>
+    <string name="debug_info_phone_desc">你的读屏软件和其他无障碍服务、电池与后台限制、通知权限，以及联网方式。</string>
+    <string name="debug_info_crash">包含最近一次崩溃</string>
+    <string name="debug_info_crash_desc">Heydrun 最近一次崩溃的时间及其在代码中的位置。可能包含消息中的文字。</string>
+    <string name="debug_info_no_crash">没有保存的崩溃记录。</string>
+    <string name="debug_info_forget_crash">清除最近一次崩溃</string>
+    <string name="about_build">构建 %1$s</string>
     <string name="debug_info_check">公开分享前请先通读一遍。</string>
     <string name="debug_info_copy">复制</string>
     <string name="debug_info_copied">已复制调试信息</string>
+    <string name="debug_info_save">保存到文件</string>
+    <string name="debug_info_saved">已保存调试信息</string>
+    <string name="debug_info_save_failed">无法保存调试信息</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">插入表情</string>

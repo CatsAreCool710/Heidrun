@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">Sürüm, bağlantı ayrıntıları, yetenekler ve son hatalar; hata raporu için</string>
     <string name="debug_info_raw">Son ham satırları dahil et</string>
     <string name="debug_info_raw_desc">Her ağda gönderilen ve alınan son %1$d satır, parolalar gizlenmiş olarak. Mesaj içerebilirler.</string>
+    <string name="debug_info_hide_names">Adları gizle</string>
+    <string name="debug_info_hide_names_desc">Takma adları, kanalları, ağları, sunucuları ve adresleri herkese açık paylaşım için nick1 ve #chan1 gibi yer tutucularla değiştirir.</string>
+    <string name="debug_info_speech">Sesli okunanları ekle</string>
+    <string name="debug_info_speech_desc">Sesli okunan son 20 satır ve her birinin nasıl okunduğu. Mesaj içerebilir.</string>
+    <string name="debug_info_settings">Değiştirilen ayarları ekle</string>
+    <string name="debug_info_settings_desc">Varsayılandan değiştirdiğin ayarlar; parolalar, anahtarlar ve belirteçler hariç, listeler yalnızca sayı olarak. Uzakta veya çıkış mesajını içerebilir.</string>
+    <string name="debug_info_phone">Telefon ayrıntılarını ekle</string>
+    <string name="debug_info_phone_desc">Ekran okuyucun ve diğer erişilebilirlik hizmetleri, pil ve arka plan sınırları, bildirim izni ve nasıl çevrimiçi olduğun.</string>
+    <string name="debug_info_crash">Son çökmeyi ekle</string>
+    <string name="debug_info_crash_desc">Heydrun\'ın son çöktüğü zaman ve kodun neresinde çöktüğü. Bir mesajdan metin içerebilir.</string>
+    <string name="debug_info_no_crash">Kaydedilmiş çökme yok.</string>
+    <string name="debug_info_forget_crash">Son çökmeyi unut</string>
+    <string name="about_build">Derleme %1$s</string>
     <string name="debug_info_check">Herkese açık paylaşmadan önce baştan sona okuyun.</string>
     <string name="debug_info_copy">Kopyala</string>
     <string name="debug_info_copied">Hata ayıklama bilgisi kopyalandı</string>
+    <string name="debug_info_save">Dosyaya kaydet</string>
+    <string name="debug_info_saved">Hata ayıklama bilgisi kaydedildi</string>
+    <string name="debug_info_save_failed">Hata ayıklama bilgisi kaydedilemedi</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Emoji ekle</string>

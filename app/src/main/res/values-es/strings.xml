@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">Versión, detalles de conexión, capacidades y errores recientes, para un informe de error</string>
     <string name="debug_info_raw">Incluir las últimas líneas en bruto</string>
     <string name="debug_info_raw_desc">Las últimas %1$d líneas enviadas y recibidas en cada red, con las contraseñas ocultas. Pueden contener mensajes.</string>
+    <string name="debug_info_hide_names">Ocultar nombres</string>
+    <string name="debug_info_hide_names_desc">Sustituye apodos, canales, redes, servidores y direcciones por marcadores como nick1 y #chan1, para compartir en público.</string>
+    <string name="debug_info_speech">Incluir lo leído en voz alta</string>
+    <string name="debug_info_speech_desc">Las últimas 20 líneas leídas en voz alta y cómo se leyó cada una. Pueden incluir mensajes.</string>
+    <string name="debug_info_settings">Incluir ajustes cambiados</string>
+    <string name="debug_info_settings_desc">Los ajustes que cambiaste respecto a los predeterminados, sin contraseñas, claves ni tokens, y las listas solo con su número. Pueden incluir tu mensaje de ausencia o de salida.</string>
+    <string name="debug_info_phone">Incluir detalles del teléfono</string>
+    <string name="debug_info_phone_desc">Tu lector de pantalla y otros servicios de accesibilidad, los límites de batería y segundo plano, el permiso de notificaciones y cómo estás conectado.</string>
+    <string name="debug_info_crash">Incluir el último cierre inesperado</string>
+    <string name="debug_info_crash_desc">Cuándo se cerró Heydrun inesperadamente por última vez y en qué parte de su código. Puede incluir texto de un mensaje.</string>
+    <string name="debug_info_no_crash">No hay ningún cierre inesperado guardado.</string>
+    <string name="debug_info_forget_crash">Olvidar el último cierre inesperado</string>
+    <string name="about_build">Compilación %1$s</string>
     <string name="debug_info_check">Revísalo antes de compartirlo en público.</string>
     <string name="debug_info_copy">Copiar</string>
     <string name="debug_info_copied">Información de depuración copiada</string>
+    <string name="debug_info_save">Guardar en archivo</string>
+    <string name="debug_info_saved">Información de depuración guardada</string>
+    <string name="debug_info_save_failed">No se pudo guardar la información de depuración</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Insertar emoji</string>

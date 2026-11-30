@@ -3124,9 +3124,25 @@
     <string name="debug_info_desc">Version, détails de connexion, capacités et erreurs récentes, pour un rapport de bug</string>
     <string name="debug_info_raw">Inclure les dernières lignes brutes</string>
     <string name="debug_info_raw_desc">Les %1$d dernières lignes envoyées et reçues sur chaque réseau, mots de passe masqués. Elles peuvent contenir des messages.</string>
+    <string name="debug_info_hide_names">Masquer les noms</string>
+    <string name="debug_info_hide_names_desc">Remplace pseudos, salons, réseaux, serveurs et adresses par des substituts comme nick1 et #chan1, pour un partage public.</string>
+    <string name="debug_info_speech">Inclure ce qui a été lu à voix haute</string>
+    <string name="debug_info_speech_desc">Les 20 dernières lignes lues à voix haute, et comment chacune l’a été. Elles peuvent contenir des messages.</string>
+    <string name="debug_info_settings">Inclure les réglages modifiés</string>
+    <string name="debug_info_settings_desc">Les réglages modifiés par rapport aux valeurs par défaut, sans mots de passe, clés ni jetons, et les listes seulement par leur nombre. Ils peuvent contenir votre message d’absence ou de départ.</string>
+    <string name="debug_info_phone">Inclure les détails du téléphone</string>
+    <string name="debug_info_phone_desc">Votre lecteur d’écran et autres services d’accessibilité, les limites de batterie et d’arrière-plan, l’autorisation des notifications et votre type de connexion.</string>
+    <string name="debug_info_crash">Inclure le dernier plantage</string>
+    <string name="debug_info_crash_desc">Quand Heydrun a planté pour la dernière fois, et à quel endroit de son code. Il peut contenir du texte d’un message.</string>
+    <string name="debug_info_no_crash">Aucun plantage n’est conservé.</string>
+    <string name="debug_info_forget_crash">Oublier le dernier plantage</string>
+    <string name="about_build">Build %1$s</string>
     <string name="debug_info_check">Relisez-le avant de le partager publiquement.</string>
     <string name="debug_info_copy">Copier</string>
     <string name="debug_info_copied">Infos de débogage copiées</string>
+    <string name="debug_info_save">Enregistrer dans un fichier</string>
+    <string name="debug_info_saved">Infos de débogage enregistrées</string>
+    <string name="debug_info_save_failed">Impossible d’enregistrer les infos de débogage</string>
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Insérer un emoji</string>

@@ -1734,9 +1734,10 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
     noteReading(text, ss)
     ttsSpeaker.rate = ss.speechRate
     ttsSpeaker.pitch = ss.speechPitch
-    if (ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, key)) return
+    if (ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, key)) { noteSpeech("voice", text); return }
     val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return
-    if (!manager.isEnabled) return
+    if (!manager.isEnabled) { noteSpeech("not read, no screen reader on", text); return }
+    noteSpeech("screen reader", text)
     val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_ANNOUNCEMENT)
     event.text.add(text)
     event.className = IrcViewModel::class.java.name

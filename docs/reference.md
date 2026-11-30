@@ -116,7 +116,8 @@ Heydrun's own sounds and vibrations have a Settings category of their own.
 - **Shrink ASCII/ANSI art**: fits text art on screen.
 - **Coloured channel events**.
 - **Channel events**: a chip for each kind of event, Joins, Parts, Quits, Nick changes, Topic changes, Kicks and Mode changes, selected while it's shown. **Hide all** or **Show all** changes every one at once. Your own nick changes and kicks against you are always shown. A channel can have its own choice in **Channel settings**: **Same as Settings**, or **Custom for this channel**.
-- **Show timestamps**, **Timestamp format (Java)**, **Timestamp colour**, **Timestamp brackets** and **Nick brackets**. The time is read aloud only while Show timestamps is on, in the format shown, before or after the message, or not at all, as **Read the time** says; that setting is under Accessibility, greyed out while timestamps aren't shown.
+- **Show timestamps**, and under it **Time format**: as the phone does (the default), following Android's 12- or 24-hour clock; 24-hour; 12-hour; or Custom, a Java date pattern such as `HH:mm:ss`. Each choice says how 2:05 PM looks in it, and all but Custom have **Show seconds**, on by default. Then **Timestamp colour**, **Timestamp brackets** and **Nick brackets**.
+- **Day changes**: where the day changes between two lines, a heading that says Today, Yesterday or the date (the default); or irssi's "Day changed to 30 Nov 2026", with the time in front as the chat shows it; or nothing. Either heading is one a screen reader can move by. The time is read aloud only while Show timestamps is on, in the format shown, before or after the message, or not at all, as **Read the time** says; that setting is under Accessibility, greyed out while timestamps aren't shown.
 - **Show the server's time**, under Show timestamps: off by default, so a new message shows when it arrived by your phone's clock, and a server whose clock is off doesn't put others' messages out of step with yours. On, every message shows the time the server gave it, yours from its echo. Messages played back from history show the server's time either way. Read aloud uses the same time.
 - **Hide MOTD on connect**: hides the server's message of the day.
 - **Close the buffer when you part**: off by default, so a channel you leave with `/part` or `/leave` stays in the list to read back or rejoin. On, it closes, as in irssi, and its history goes as When you close a conversation says. Being kicked never closes it.
@@ -250,10 +251,16 @@ These are on a page of their own, **Kept history**, opened from History and logs
 
 ### Text logs
 
-- **Enable logging** and **Log server buffer**: a plain text file for each conversation, to export or read in other apps. With Keep history off, a buffer opens with the end of its log instead.
+- **Enable logging**: a plain text file for each conversation, to export or read in other apps. With Keep history off, a buffer opens with the end of its log instead. Once it's on, these show below it:
+  - **Log server buffer** (off) and **Log private conversations** (on).
+  - **Log joins, parts and quits** (on), with nick and mode changes, the topic on joining and CTCPs.
+  - **Keep colours and formatting** (off): IRC's colour and bold codes stay in the file, for a viewer that shows them.
+  - **Day changed lines in logs** (on): a file not split by day gets irssi's "--- Day changed Mon Nov 30 2026" as a new day's first line is written. Reading a log back skips these lines.
+  - **New log file**: one for each conversation (the default), each day, or each month, as irssi, HexChat and mIRC can. A day's or month's file has its date in its name, such as `#rust.2026-11-30.txt`; reading back, search and export go through every one.
+- **Each conversation**: in its settings, **Text log** follows Enable logging, or always or never logs that one, as `/chanset log` does.
 - **Log folder**: Heydrun's own storage, or a folder you choose. Other apps that can read that folder can read the logs.
 - **Export logs** and **Delete logs**.
-- **Keep logs for (days)**: how long logs are kept. 0 keeps them forever.
+- **Keep logs for (days)**: how long logs are kept. 0 keeps them forever. A day's or month's file is deleted once all of it is older; a conversation's one file loses its lines older than that. Checked when Heydrun starts and each day as lines are written.
 - **Lines kept per buffer**: how many lines each buffer keeps. The default is 800.
 
 ### Server history

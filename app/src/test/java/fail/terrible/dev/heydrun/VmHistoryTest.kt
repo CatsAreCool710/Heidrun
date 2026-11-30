@@ -181,6 +181,26 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun mentionsOutlastARestartAndOpenWhereTheyWere() {
+        val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }
+        val then = System.currentTimeMillis() - 3_600_000L
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                for (i in 0 until 300) h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = then + i * 1000L, from = "bob", text = "line $i"))
+                h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = then + 30_500L, from = "bob", text = "me: remember this", isMention = true))
+            }
+        }
+        h.join("#old", "bob")
+        h.vm.openMentions()
+        h.waitFor { h.vm.state.value.mentions.any { it.text == "me: remember this" } }
+        assertEquals(0, h.vm.state.value.unseenMentions)
+        // Older than the 100 lines loaded on joining: opened from the kept history.
+        assertTrue(h.lines("#old").none { it == "me: remember this" })
+        h.vm.openMention(h.vm.state.value.mentions.first { it.text == "me: remember this" })
+        h.waitFor { h.lines("#old").contains("me: remember this") }
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

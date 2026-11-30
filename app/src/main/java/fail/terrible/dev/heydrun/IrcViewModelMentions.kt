@@ -19,7 +19,10 @@
 
 package fail.terrible.dev.heydrun
 
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Highlights kept for the Mentions view. */
 internal const val MAX_MENTIONS = 300
@@ -53,6 +56,17 @@ internal fun IrcViewModel.recordMention(
 /** Shows the Mentions view and clears its unseen count. */
 fun IrcViewModel.openMentions() {
     _state.update { it.copy(screen = AppScreen.MENTIONS, unseenMentions = 0) }
+    // The first time since starting, those kept in the history too, so the list outlasts a restart.
+    if (!mentionsFromHistory) {
+        mentionsFromHistory = true
+        viewModelScope.launch {
+            val kept = runCatching { withContext(historyLane) { history.mentions(MAX_MENTIONS, { 0L }) } }.getOrDefault(emptyList())
+            for (f in kept) {
+                val m = f.line
+                recordMention(resolveBufferKey(f.netId, f.buffer), m.from.orEmpty(), m.text, m.timeMs, m.msgId, seen = true)
+            }
+        }
+    }
 }
 
 /** Opens the conversation [entry] came from and scrolls to it, fetching it from history if needed. */
@@ -73,9 +87,10 @@ fun IrcViewModel.openMention(entry: MentionEntry) {
         (entry.msgId != null && m.msgId == entry.msgId) ||
             (kotlin.math.abs(m.timeMs - entry.timeMs) <= 3_000L && m.from.equals(entry.from, ignoreCase = true))
     } == true
-    if (!loaded && supportsChatHistory(entry.bufferKey)) {
-        loadMessageContext(entry.bufferKey, entry.msgId, timeMs = entry.timeMs)
-    }
+    if (loaded) return
+    // From the kept history first, then the server's.
+    val fromServer = { if (supportsChatHistory(entry.bufferKey)) loadMessageContext(entry.bufferKey, entry.msgId, timeMs = entry.timeMs) }
+    loadKeptAround(entry.bufferKey, entry.timeMs) { found -> if (!found) fromServer() }
 }
 
 /** Removes one mention from the list. */

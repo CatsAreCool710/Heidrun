@@ -627,6 +627,29 @@ internal fun IrcViewModel.writeKeptHistoryZip(out: java.io.OutputStream) {
     }
 }
 
+/**
+ * Puts the kept lines around [timeMs] into [key], as for a mention or search result older than
+ * what's loaded, then calls [found] on the main thread with whether any were kept there.
+ */
+internal fun IrcViewModel.loadKeptAround(key: String, timeMs: Long, found: (Boolean) -> Unit = {}) {
+    val (netId, bufferName) = splitKey(key)
+    viewModelScope.launch {
+        val lines = runCatching {
+            withContext(historyLane) {
+                history.around(netId, bufferName, timeMs, KEPT_CONTEXT_LINES, KEPT_CONTEXT_LINES, { nextUiMsgId.getAndIncrement() })
+            }
+        }.getOrDefault(emptyList())
+        if (lines.isNotEmpty()) _state.update { st ->
+            val buf = st.buffers[key] ?: return@update st
+            st.copy(buffers = st.buffers + (key to buf.copy(log = buf.log.insertBlock(lines, isOwn = ownLinePredicate(netId)).log)))
+        }
+        found(lines.isNotEmpty())
+    }
+}
+
+/** How many kept lines are loaded either side of one gone to. */
+internal const val KEPT_CONTEXT_LINES = 50
+
 /** True when [key]'s history is kept: as its own setting says, or as Keep history does. */
 internal fun IrcViewModel.keepsHistory(key: String): Boolean =
     channelPrefsFor(key).history ?: _state.value.settings.keepHistory

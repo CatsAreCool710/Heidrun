@@ -781,6 +781,8 @@ class IrcViewModel(
     internal val keptHistoryDone: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Lines kept since the history's limits were last applied; touched on [historyLane] only. */
     internal var keptSinceTidy = 0
+    /** The kept mentions have been added to the Mentions list since starting. */
+    internal var mentionsFromHistory = false
 
     /**
      * Shared E2E keystore. One instance per ViewModel (and therefore per app process),

@@ -54,3 +54,17 @@ internal fun pastedLink(url: String): String? {
 /** An offered file's name without control or direction characters, which could disguise it. */
 internal fun cleanOfferedFileName(name: String): String =
     name.filterNot { it.isISOControl() || isBidiControl(it) }.trim()
+
+/**
+ * The name a received file is saved as: its last part only, so no folder in it is followed,
+ * without control or direction characters or those a file system refuses, and at most 120
+ * characters, a long one shortened before its extension so it still opens as what it is.
+ */
+internal fun dccSaveName(offered: String): String {
+    val base = cleanOfferedFileName(offered.substringAfterLast('/').substringAfterLast('\\'))
+        .replace(Regex("[:*?\"<>|]"), "_")
+    if (base.isBlank() || base.all { it == '.' }) return "dcc_download.bin"
+    if (base.length <= 120) return base
+    val ext = base.substringAfterLast('.', "").takeIf { it.isNotEmpty() && it.length <= 16 && it.none { c -> c == ' ' } }
+    return if (ext == null) base.take(120) else base.take(120 - ext.length - 1).trimEnd() + "." + ext
+}

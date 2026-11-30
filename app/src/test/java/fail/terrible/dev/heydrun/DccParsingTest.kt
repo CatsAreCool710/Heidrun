@@ -64,6 +64,96 @@ class DccParsingTest {
         assertNull(send("notes.txt 3232235777"))
     }
 
+    @Test
+    fun addressesAreTakenOnlyAsNumbersOrLiterals() {
+        // The 32-bit form, a dotted quad, and an IPv6 literal, bracketed or not.
+        assertEquals("192.168.1.1", send("a.txt 3232235777 5000 1")!!.ip)
+        assertEquals("10.0.0.2", send("a.txt 10.0.0.2 5000 1")!!.ip)
+        assertEquals("2001:db8::1", send("a.txt [2001:db8::1] 5000 1")!!.ip)
+        assertEquals("2001:db8::1", send("a.txt 2001:db8::1 5000 1")!!.ip)
+        // A host name would be looked up, outside a proxy; too large a number, or octet, isn't one.
+        assertNull(send("a.txt example.com 5000 1"))
+        assertNull(send("a.txt 4294967296 5000 1"))
+        assertNull(send("a.txt 10.0.0.256 5000 1"))
+        assertNull(send("a.txt fe80::1%wlan0 5000 1"))
+    }
+
+    @Test
+    fun portsAndSizesOutOfRange() {
+        assertNull(send("a.txt 3232235777 70000 1"))
+        // Port 0 is a passive offer, which needs a token to answer.
+        assertNull(send("a.txt 3232235777 0 1"))
+        assertEquals(0L, send("a.txt 3232235777 5000 -5")!!.size)
+    }
+
+    @Test
+    fun turboAndSecureOffers() {
+        assertTrue(parseDccSend("\u0001DCC TSEND a.txt 3232235777 5000 1\u0001")!!.turbo)
+        assertTrue(send("a.txt 3232235777 0 1 42T")!!.turbo)
+        assertTrue(parseDccSend("\u0001DCC SSEND a.txt 3232235777 5000 1\u0001")!!.secure)
+        assertNull(parseDccSend("\u0001DCC GET a.txt 3232235777 5000 1\u0001"))
+    }
+
+    @Test
+    fun anOfferedNameLosesControlAndDirectionCharacters() {
+        // A right-to-left override would show "invoice\u202Efdp.exe" as ending in .pdf.
+        assertEquals("invoicefdp.exe", send("\"invoice\u202Efdp.exe\" 3232235777 5000 1")!!.filename)
+        assertNull(send("\"\u202E\" 3232235777 5000 1"))
+    }
+
+    private fun resume(body: String) = parseDccResume("\u0001DCC RESUME $body\u0001")
+
+    @Test
+    fun resumeOfANameWithoutSpaces() {
+        val r = resume("notes.txt 5000 1024")!!
+        assertEquals("notes.txt", r.filename)
+        assertEquals(5000, r.port)
+        assertEquals(1024L, r.position)
+        // Some clients echo the token on an active resume too.
+        assertEquals(77L, resume("notes.txt 5000 1024 77")!!.token)
+    }
+
+    @Test
+    fun resumeOfANameWithSpacesUnquoted() {
+        val r = resume("my holiday notes.txt 5000 1024")!!
+        assertEquals("my holiday notes.txt", r.filename)
+        assertEquals(5000, r.port)
+        assertEquals(1024L, r.position)
+        val passive = resume("my file.txt 0 1024 77")!!
+        assertEquals("my file.txt", passive.filename)
+        assertEquals(0, passive.port)
+        assertEquals(77L, passive.token)
+        assertEquals("my file.txt", parseDccAccept("\u0001DCC ACCEPT my file.txt 5000 1024\u0001")!!.filename)
+    }
+
+    @Test
+    fun resumeNeedsItsNumbers() {
+        assertNull(resume("notes.txt 5000"))
+        // A passive resume without its token can't be matched.
+        assertNull(resume("notes.txt 0 1024"))
+        assertNull(resume("notes.txt 5000 -1"))
+        assertEquals("my file.txt", resume("\"my file.txt\" 5000 1024")!!.filename)
+    }
+
+    @Test
+    fun aSavedNameStaysInTheDownloadsFolder() {
+        assertEquals("passwd", dccSaveName("../../etc/passwd"))
+        assertEquals("evil.bat", dccSaveName("C:\\Windows\\evil.bat"))
+        assertEquals("dcc_download.bin", dccSaveName(".."))
+        assertEquals("dcc_download.bin", dccSaveName("dir/"))
+        assertEquals("a_b_c_.txt", dccSaveName("a:b*c?.txt"))
+        assertEquals("ab.txt", dccSaveName("a\nb.txt"))
+    }
+
+    @Test
+    fun aLongSavedNameKeepsItsExtension() {
+        val saved = dccSaveName("x".repeat(300) + ".mkv")
+        assertEquals(120, saved.length)
+        assertTrue(saved, saved.endsWith(".mkv"))
+        // A name without an extension is just shortened.
+        assertEquals(120, dccSaveName("y".repeat(300)).length)
+    }
+
     private fun chat(body: String) = parseDccChat("\u0001DCC $body\u0001")
 
     @Test

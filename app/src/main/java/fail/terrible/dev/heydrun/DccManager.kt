@@ -295,7 +295,7 @@ class DccManager(ctx: Context) {
      * @return Pair of (OutputStream to write to, display path for UI)
      */
     fun createDccOutputStream(displayName: String, customFolderUri: String?): Pair<OutputStream, String> {
-        val safeName = sanitizeFilename(displayName)
+        val safeName = dccSaveName(displayName)
         
         // If custom folder is set, use SAF
         if (!customFolderUri.isNullOrBlank()) {
@@ -328,15 +328,6 @@ class DccManager(ctx: Context) {
             FileOutputStream(f, /* append = */ true)
         }
         return Pair(stream, savedPath)
-    }
-
-    private fun sanitizeFilename(displayName: String): String {
-        val base = displayName.substringAfterLast('/').substringAfterLast('\\').trim()
-        return base
-            .replace(Regex("[\\/:\\*?\"<>|]"), "_")
-            .replace("\u0000", "")
-            .let { if (it == "." || it == ".." || it.isBlank()) "dcc_download.bin" else it }
-            .take(120)
     }
 
     private fun createSafOutputStream(filename: String, folderUri: String): Pair<OutputStream, String> {

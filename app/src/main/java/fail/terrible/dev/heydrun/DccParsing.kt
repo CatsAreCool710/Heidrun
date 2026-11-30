@@ -122,9 +122,18 @@ val (filename, afterName) = if (rest.startsWith('"')) {
     if (endQuote <= 0) return null
     rest.substring(1, endQuote) to rest.substring(endQuote + 1).trim()
 } else {
-    val firstSpace = rest.indexOf(' ')
-    if (firstSpace <= 0) return null
-    rest.substring(0, firstSpace) to rest.substring(firstSpace + 1).trim()
+    // Unquoted: the first word, as most clients send it; failing that, a name with spaces in
+    // it is everything before the numbers at the end: port, position and, after a port of 0,
+    // the token, the form a passive resume must have.
+    val words = rest.split(Regex("\\s+")).filter { it.isNotBlank() }
+    val firstWordFits = words.size >= 3 && words[1].toIntOrNull() != null && words[2].toLongOrNull() != null
+    val fields = when {
+        firstWordFits -> words.size - 1
+        words.size >= 4 && words[words.size - 3] == "0" && words.takeLast(2).all { it.toLongOrNull() != null } -> 3
+        words.size >= 3 && words[words.size - 2].toIntOrNull() != null && words.last().toLongOrNull() != null -> 2
+        else -> return null
+    }
+    words.dropLast(fields).joinToString(" ") to words.takeLast(fields).joinToString(" ")
 }
 
 val parts = afterName.split(Regex("\\s+")).filter { it.isNotBlank() }

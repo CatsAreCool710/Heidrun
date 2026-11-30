@@ -117,6 +117,8 @@ fun LogSearchDialog(
     bufferName: String?,
     loggingEnabled: Boolean,
     onDismiss: () -> Unit,
+    /** History is kept, so it searches that as much as the logs. */
+    keepHistory: Boolean = false,
 ) {
     val search by viewModel.logSearch.collectAsStateWithLifecycle()
     var text by rememberSaveable { mutableStateOf(search.query) }
@@ -132,7 +134,7 @@ fun LogSearchDialog(
     val fieldFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { fieldFocus.requestFocus() } }
     // With history kept, it searches that as much as the logs.
-    val title = stringResource(if (viewModel.state.value.settings.keepHistory) R.string.history_search_title else R.string.log_search_title)
+    val title = stringResource(if (keepHistory) R.string.history_search_title else R.string.log_search_title)
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         // Named, so a screen reader says what opened.

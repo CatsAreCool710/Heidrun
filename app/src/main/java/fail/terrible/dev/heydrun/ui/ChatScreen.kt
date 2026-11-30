@@ -2322,6 +2322,7 @@ fun ChatScreen(
             bufferName = selBufName.takeIf { it.isNotBlank() }?.let { bufferLabel(selected, state.networks) },
             loggingEnabled = state.settings.loggingEnabled,
             onDismiss = { showLogSearch = false },
+            keepHistory = state.settings.keepHistory,
         )
     }
 

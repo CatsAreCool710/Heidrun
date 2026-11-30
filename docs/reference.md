@@ -233,8 +233,16 @@ The welcome screen asks about the first three settings here; they can be changed
 ### Kept history
 
 - **Keep history**: off by default. Keeps every conversation on your phone, in Heydrun's own storage where no other app can read it, so a buffer opens with what was said before Heydrun last closed, and reaching the top of a buffer shows the lines before. Once nothing older is kept, a server or bouncer that keeps history is asked for more, as before. Each line is kept once, however it arrives, with its time, sender and kind, so it shows and is read just as it was. Your own command results, the server buffer and messages not yet sent aren't kept. A message its sender deletes is replaced in the history with the deletion notice. Turning it off keeps what's kept until you delete it.
+These are on a page of their own, **Kept history**, opened from History and logs. The rest show once Keep history is on.
+
 - **Keep history for (days)**: 90 by default; 0 keeps it forever.
+- **Delete events sooner**: off by default. Joins, parts, quits, nick and mode changes, the topic shown on joining and CTCPs go after **Keep events for (days)**, 7 by default, while what people said is kept as long as the rest. Under a size limit, they go first.
+- **Size limit (MB)**: 0, no limit, by default. Past it, the oldest lines are deleted until the history fits, and the file is made that size. Checked when you change it, each time Heydrun starts, and every 2000 lines kept.
+- **Scroll back through messages only**: off by default. Opening a buffer and scrolling back load what people said without the events between, so each page holds more of the conversation. The events are still kept, and searched.
+- **Export history**: the whole kept history as a zip of text files, one for each conversation, named and written as the logs are.
 - **Delete history**: deletes the kept history for every network, after asking. Deleting a network deletes its history too.
+- **Each conversation**: in its Channel settings or Conversation settings, **Kept history** follows the app setting, or always or never keeps that one, as `/chanset history` does. With Keep history off, only the ones set to always are kept.
+- Reactions are kept with their message, and messages that mention you too: the Mentions list has them again after Heydrun restarts, and opening one older than what's loaded brings in the kept lines around it.
 - **Keep encrypted messages**: off by default, so messages in encrypted channels and queries are kept out of both the history and the chat logs, and they won't be there when you scroll back after a restart. On, they're kept as readable text, like any other, where anyone who gets hold of them can read them. See [Encryption](encryption.md#chat-logs-and-encrypted-buffers).
 
 ### Text logs
@@ -268,7 +276,7 @@ Runs the welcome tour again: your networks, connecting, the buffer list, typing 
 
 ## More actions
 
-Some items in the More actions menu appear only when they apply. It's in groups, each after a divider: first the conversation you're in (Channel settings or Conversation settings, Secure chat, Pin or Unpin and moving the pin, and Detach on a bouncer); then finding things (Mentions and Notify list with network tabs at the bottom, Links, Search logs and Channel list); then the network (Edit metadata, Register account, IRCop tools, Networks, Reconnect and Disconnect); then Heydrun's own (Do not disturb, File transfers, Open in a floating window, Scripts, Settings and About); and Exit, last on its own.
+Some items in the More actions menu appear only when they apply. It's in groups, each after a divider: first the conversation you're in (Channel settings or Conversation settings, Secure chat, Pin or Unpin and moving the pin, and Detach on a bouncer); then finding things (Mentions and Notify list with network tabs at the bottom, Links, Find in conversation, Search logs, called Search history with Keep history on, and Channel list); then the network (Edit metadata, Register account, IRCop tools, Networks, Reconnect and Disconnect); then Heydrun's own (Do not disturb, File transfers, Open in a floating window, Scripts, Settings and About); and Exit, last on its own.
 
 A message's actions start with Send again where the server refused it, then Reply, its reactions, Copy and Copy messages, with Delete last, and the message's links after them. A person's start with Open query, Mention and Whois.
 

@@ -30,7 +30,8 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 - Replies, emoji reactions and message deletion, on servers that support them, and Send again for a message the server refused.
 - Upload a file from the message field, on servers that offer it, such as soju and Ergo.
 - Search one buffer with `/find`, or every buffer on a network with `/gsearch`.
-- Search the saved logs, and a soju bouncer's history, from More actions, Search logs: in this buffer, this network, or everywhere. Each result shows its line with the lines around it, and opens the buffer at that line.
+- Find in conversation, in More actions or with `/find`: moves through the matches in the buffer, and past the oldest one loaded into the history kept on your phone. `/lastlog` lists them, as irssi's does, and `/scrollback goto` goes to a time or date.
+- Search the kept history, the saved logs, and a soju bouncer's history, from More actions, Search history (Search logs without kept history): in this buffer, this network, or everywhere, including channels you've left and networks you've deleted. Each result shows its line with the lines around it, and opens the buffer at that line.
 - A list of the messages that mention you, with `/mentions`.
 - A Links list of what people post, across every network, when you turn it on: open, copy or share a link, or go to its message. `/url` opens the newest.
 - Nick completion with Tab, and command suggestions as you type `/`.

@@ -42,11 +42,13 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/clear` | Clear current buffer |
 | `/close` | Close the current buffer |
 | `/closekey <net::buffer>` | Close a specific buffer by key |
-| `/find <text>` | Search messages in the current buffer |
+| `/find <text>` | Find text or a nick in this buffer, and move through the matches with the find bar. Past the oldest match loaded, or with none loaded, it looks in the kept history and brings in the lines around the next one |
 | `/grep <text>` | Alias for /find |
 | `/search <text>` | Alias for /find |
 | `/gsearch <text>` | Search messages across all buffers on this network |
 | `/gfind <text>` | Alias for /gsearch |
+| `/lastlog [-before N] [-after N] [-count] [-case] <text> [count]` | List the lines in this buffer that have the text, from those loaded and the kept history, oldest first, as irssi's /lastlog: `-before` and `-after` add lines either side, `-count` says only how many, `-case` matches capitals, and a number shows that many of the newest |
+| `/scrollback goto <time or date> \| home \| end \| clear` | Go to a moment in this buffer, as irssi's: `14:05` today, `2026-11-30`, `11-30` this year, or a date and a time, loading the kept history from there; `home`, the oldest line kept; `end`, the newest; `clear`, as /clear. `/sb` does the same |
 | `/window <number>` | Go to buffer number 1 to 20, in the order of the buffer list. `/w` or `/win` for short |
 | `/window goto <name>` | Go to the buffer whose name matches best |
 | `/window next`, `/window prev` | Go to the next or previous buffer |
@@ -215,7 +217,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/flip` | Flip a table |
 | `/set [name] [value]` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |
-| `/chanset [speech\|mute\|highlight\|typing\|pin] [value]` | Show or change this buffer's own settings. `mute` takes on, off, or a length such as `30m`, `8h`, `1d` or `1w`; `pin` takes on or off. |
+| `/chanset [speech\|mute\|highlight\|typing\|pin\|history] [value]` | Show or change this buffer's own settings. `mute` takes on, off, or a length such as `30m`, `8h`, `1d` or `1w`; `pin` takes on or off; `history` takes on to always keep this buffer's history, off never to, or default to follow Keep history. |
 | `/pin`, `/unpin` | Pin this channel or query to the top of its network in the buffer list, after the server buffer, or unpin it. `/pin up` and `/pin down` move it among the network's pins. |
 
 ## Private messages and services

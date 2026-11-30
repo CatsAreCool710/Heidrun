@@ -309,6 +309,7 @@
     <string name="snote_title">서버 알림</string>
     <string name="snote_title_desc">IRC 운영자용: 서버 알림 종류별 동작</string>
     <string name="snote_intro">IRC 운영자에게는 사람들의 접속과 퇴장, 밴이나 킬 등을 서버가 알려 줍니다. 종류마다 Heydrun이 할 일을 고르세요. 서버에서는 아무것도 바뀌지 않습니다. 바운서와 다른 클라이언트는 여전히 모든 알림을 받습니다. 소리 내어 읽으려면 접근성에서 서버 알림도 켜야 합니다. 여기 없는 알림은 전처럼 표시하고 읽습니다.</string>
+    <string name="wallops_where">wallops 표시 위치</string>
     <string name="snote_usual">기본값으로 되돌리기</string>
     <string name="snote_group_people">사용자</string>
     <string name="snote_group_opers">운영자</string>

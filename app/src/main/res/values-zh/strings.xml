@@ -309,6 +309,7 @@
     <string name="snote_title">服务器通知</string>
     <string name="snote_title_desc">供 IRC 管理员使用：每种服务器通知的处理方式</string>
     <string name="snote_intro">作为 IRC 管理员，服务器会在有人连接和离开、被封禁或被踢出等时通知你。选择 Heydrun 如何处理每一类。这不会改变服务器上的任何东西：你的 bouncer 和其他客户端仍会收到每条通知。朗读还需要在无障碍中打开服务器通知。这里未列出的通知照旧显示和朗读。</string>
+    <string name="wallops_where">wallops 的显示位置</string>
     <string name="snote_usual">恢复默认</string>
     <string name="snote_group_people">用户</string>
     <string name="snote_group_opers">管理员</string>

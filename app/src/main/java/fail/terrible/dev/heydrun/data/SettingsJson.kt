@@ -295,6 +295,8 @@ internal object SettingsJson {
                     ?: emptySet(),
                 snoteHere = o.optJSONArray("snoteHere")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
                     ?: emptySet(),
+                wallopsShown = runCatching { fail.terrible.dev.heydrun.ShownWhere.valueOf(o.optString("wallopsShown", "SERVER")) }
+                    .getOrDefault(fail.terrible.dev.heydrun.ShownWhere.SERVER),
                 snoteEverywhere = o.optJSONArray("snoteEverywhere")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
                     ?: emptySet(),
                 sysinfoParts = o.optJSONArray("sysinfoParts")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
@@ -538,6 +540,7 @@ internal object SettingsJson {
         o.put("snoteSound", org.json.JSONArray(s.snoteSound.toList()))
         o.put("snoteNotify", org.json.JSONArray(s.snoteNotify.toList()))
         o.put("snoteHere", org.json.JSONArray(s.snoteHere.toList()))
+        o.put("wallopsShown", s.wallopsShown.name)
         o.put("snoteEverywhere", org.json.JSONArray(s.snoteEverywhere.toList()))
         o.put("nowPlayingFormat", s.nowPlayingFormat)
         o.put("scriptsReadEncrypted", s.scriptsReadEncrypted)

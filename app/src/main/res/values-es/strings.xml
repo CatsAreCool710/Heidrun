@@ -309,6 +309,7 @@
     <string name="snote_title">Avisos del servidor</string>
     <string name="snote_title_desc">Para operadores de IRC: qué hace cada tipo de aviso del servidor</string>
     <string name="snote_intro">Como operador de IRC, el servidor te avisa cuando la gente se conecta y se va, es baneada o expulsada, y más. Elige qué hace Heydrun con cada tipo. Esto no cambia nada en el servidor: tu bouncer y otros clientes siguen recibiendo cada aviso. Leer en voz alta también necesita los avisos del servidor activados en Accesibilidad. Los avisos que no aparecen aquí se muestran y leen como antes.</string>
+    <string name="wallops_where">Dónde aparecen los wallops</string>
     <string name="snote_usual">Volver a lo habitual</string>
     <string name="snote_group_people">Personas</string>
     <string name="snote_group_opers">Operadores</string>

@@ -139,4 +139,22 @@ class VmServerNoticesTest : VmTest() {
         val said = h.newSpeech().filter { "alice" in it }
         assertEquals(said.toString(), 1, said.size)
     }
+
+    @Test
+    fun wallopsStayInTheServerBufferOrGoEverywhere() {
+        val wallops = ":oper!o@h WALLOPS :hello opers"
+        val h = app()
+        h.join("#c", "bob")
+        h.look("#c")
+        h.hear(wallops)
+        assertTrue(h.server().any { "hello opers" in it })
+        assertTrue(h.lines("#c").none { "hello opers" in it })
+
+        val every = app { copy(wallopsShown = ShownWhere.EVERYWHERE) }
+        every.join("#c", "bob")
+        every.join("#d", "bob")
+        every.look("#c")
+        every.hear(wallops)
+        for (b in listOf("*server*", "#c", "#d")) assertTrue(b, every.lines(b).any { "hello opers" in it })
+    }
 }

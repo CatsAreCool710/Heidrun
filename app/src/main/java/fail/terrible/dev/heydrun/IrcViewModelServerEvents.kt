@@ -547,18 +547,29 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             )
                         }.getOrNull()
                         if (scripted?.halted != true) {
+                            // A wallops shows in the buffer you're in or every buffer too, as Where
+                            // wallops show says; read once, in the one on screen.
+                            val st = _state.value
+                            val copiesTo = if (code in WALLOPS_CODES) alsoShownIn(netId, st.settings.wallopsShown) else emptyList()
+                            val text = scripted?.text ?: ev.text
+                            val speechKind = when (code) {
+                                "WALLOPS", "GLOBOPS", "LOCOPS", "OPERWALL" -> "wallops"
+                                "SNOTICE" -> "snotice"
+                                else -> null
+                            }
                             append(
                                 targetKey,
                                 from = null,
-                                text = scripted?.text ?: ev.text,
+                                text = text,
                                 doNotify = false,
                                 isMotd = isMotdLine,
-                                speechKind = when (code) {
-                                    "WALLOPS", "GLOBOPS", "LOCOPS", "OPERWALL" -> "wallops"
-                                    "SNOTICE" -> "snotice"
-                                    else -> null
-                                },
+                                speechKind = speechKind,
+                                readAloud = st.selectedBuffer !in copiesTo,
                             )
+                            for (key in copiesTo) {
+                                append(key, from = null, text = text, doNotify = false, isLocal = true, speechKind = speechKind,
+                                    readAloud = key == st.selectedBuffer, logged = false)
+                            }
                         }
 
         if (code == "442") {

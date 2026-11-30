@@ -309,6 +309,7 @@
     <string name="snote_title">إشعارات الخادم</string>
     <string name="snote_title_desc">لمشغّلي IRC: ما يفعله كل نوع من إشعارات الخادم</string>
     <string name="snote_intro">بصفتك مشغّل IRC، يخبرك الخادم حين يتصل الناس ويغادرون أو يُحظرون أو يُطردون، وغير ذلك. اختر ما يفعله Heydrun بكل نوع. هذا لا يغير شيئًا على الخادم: وسيطك والعملاء الآخرون يتلقون كل إشعار. القراءة بصوت عالٍ تحتاج أيضًا إلى تشغيل إشعارات الخادم في إمكانية الوصول. الإشعارات غير المذكورة هنا تُعرض وتُقرأ كما كانت.</string>
+    <string name="wallops_where">أين تظهر رسائل wallops</string>
     <string name="snote_usual">العودة إلى المعتاد</string>
     <string name="snote_group_people">الأشخاص</string>
     <string name="snote_group_opers">المشغّلون</string>

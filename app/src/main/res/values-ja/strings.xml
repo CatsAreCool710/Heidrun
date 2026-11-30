@@ -309,6 +309,7 @@
     <string name="snote_title">サーバー通知</string>
     <string name="snote_title_desc">IRC オペレーター向け: サーバー通知の種類ごとの扱い</string>
     <string name="snote_intro">IRC オペレーターには、人の接続や退出、BAN や KILL などをサーバーが知らせます。種類ごとに Heydrun の動作を選んでください。サーバー側は何も変わりません。バウンサーや他のクライアントには引き続きすべての通知が届きます。読み上げにはユーザー補助でサーバー通知をオンにする必要もあります。ここにない通知はこれまでどおり表示・読み上げされます。</string>
+    <string name="wallops_where">wallops の表示場所</string>
     <string name="snote_usual">いつもの設定に戻す</string>
     <string name="snote_group_people">ユーザー</string>
     <string name="snote_group_opers">オペレーター</string>

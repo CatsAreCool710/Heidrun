@@ -309,6 +309,7 @@
     <string name="snote_title">Sunucu bildirimleri</string>
     <string name="snote_title_desc">IRC operatörleri için: her tür sunucu bildiriminin ne yapacağı</string>
     <string name="snote_intro">Bir IRC operatörü olarak sunucu, insanlar bağlanıp ayrıldığında, yasaklandığında ya da atıldığında ve dahasında size bildirir. Heydrun\'ın her türle ne yapacağını seçin. Bu, sunucuda hiçbir şeyi değiştirmez: bouncer\'ınız ve diğer istemciler her bildirimi almaya devam eder. Sesli okuma için Erişilebilirlik\'te Sunucu bildirimlerinin de açık olması gerekir. Burada olmayan bildirimler eskisi gibi gösterilir ve okunur.</string>
+    <string name="wallops_where">Wallops\'lar nerede gösterilir</string>
     <string name="snote_usual">Olağana dön</string>
     <string name="snote_group_people">Kişiler</string>
     <string name="snote_group_opers">Operatörler</string>

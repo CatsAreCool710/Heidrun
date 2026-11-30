@@ -309,6 +309,7 @@
     <string name="snote_title">Servermeldungen</string>
     <string name="snote_title_desc">Für IRC-Operatoren: was jede Art von Servermeldung bewirkt</string>
     <string name="snote_intro">Als IRC-Operator meldet dir der Server, wenn Leute sich verbinden und gehen, gebannt oder gekillt werden, und mehr. Wähle, was Heydrun mit jeder Art macht. Auf dem Server ändert das nichts: Dein Bouncer und andere Clients bekommen weiter jede Meldung. Vorlesen braucht auch Servermeldungen in Bedienungshilfen. Nicht aufgeführte Meldungen werden wie bisher gezeigt und vorgelesen.</string>
+    <string name="wallops_where">Wo Wallops erscheinen</string>
     <string name="snote_usual">Zurück zum Üblichen</string>
     <string name="snote_group_people">Personen</string>
     <string name="snote_group_opers">Operatoren</string>

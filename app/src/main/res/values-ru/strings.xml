@@ -309,6 +309,7 @@
     <string name="snote_title">Уведомления сервера</string>
     <string name="snote_title_desc">Для операторов IRC: что делать с каждым видом уведомлений сервера</string>
     <string name="snote_intro">Как оператору IRC сервер сообщает вам, когда люди подключаются и уходят, получают бан или kill, и не только. Выберите, что Heydrun делает с каждым видом. На сервере ничего не меняется: ваш баунсер и другие клиенты по-прежнему получают каждое уведомление. Для чтения вслух нужно также включить уведомления сервера в Спец. возможностях. Уведомления не из списка показываются и читаются как раньше.</string>
+    <string name="wallops_where">Где показывать wallops</string>
     <string name="snote_usual">Вернуть обычные</string>
     <string name="snote_group_people">Люди</string>
     <string name="snote_group_opers">Операторы</string>

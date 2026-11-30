@@ -309,6 +309,7 @@
     <string name="snote_title">Powiadomienia serwera</string>
     <string name="snote_title_desc">Dla operatorów IRC: co robi każdy rodzaj powiadomienia serwera</string>
     <string name="snote_intro">Jako operator IRC serwer informuje cię, gdy ktoś się łączy i wychodzi, dostaje bana lub killa, i nie tylko. Wybierz, co Heydrun robi z każdym rodzajem. Na serwerze nic się nie zmienia: twój bouncer i inne klienty nadal dostają każde powiadomienie. Czytanie na głos wymaga też włączenia powiadomień serwera w Ułatwieniach dostępu. Powiadomienia spoza listy są pokazywane i czytane jak dotąd.</string>
+    <string name="wallops_where">Gdzie pojawiają się wallops</string>
     <string name="snote_usual">Przywróć zwykłe</string>
     <string name="snote_group_people">Ludzie</string>
     <string name="snote_group_opers">Operatorzy</string>

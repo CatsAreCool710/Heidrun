@@ -309,6 +309,7 @@
     <string name="snote_title">Szerverüzenetek</string>
     <string name="snote_title_desc">IRC-operátoroknak: mit tegyen az egyes szerverüzenet-fajták</string>
     <string name="snote_intro">IRC-operátorként a szerver szól, ha valaki csatlakozik vagy kilép, kitiltják vagy kidobják, és még sok mást. Válaszd ki, mit tegyen a Heydrun az egyes fajtákkal. Ez semmit sem változtat a szerveren: a bouncered és más kliensek továbbra is minden értesítést megkapnak. A felolvasáshoz a Kisegítő lehetőségekben is be kell kapcsolni a szerverértesítéseket. Az itt nem szereplő értesítések a korábbiak szerint jelennek meg és hangzanak el.</string>
+    <string name="wallops_where">Hol jelennek meg a wallopsok</string>
     <string name="snote_usual">Vissza a szokásoshoz</string>
     <string name="snote_group_people">Felhasználók</string>
     <string name="snote_group_opers">Operátorok</string>

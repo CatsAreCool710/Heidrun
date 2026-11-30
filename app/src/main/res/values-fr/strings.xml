@@ -309,6 +309,7 @@
     <string name="snote_title">Notices du serveur</string>
     <string name="snote_title_desc">Pour les opérateurs IRC : ce que fait chaque type de notice du serveur</string>
     <string name="snote_intro">En tant qu\'opérateur IRC, le serveur vous prévient quand des gens se connectent et partent, sont bannis ou tués, et plus encore. Choisissez ce que Heydrun fait de chaque type. Rien ne change sur le serveur : votre bouncer et vos autres clients reçoivent toujours chaque notice. La lecture à voix haute demande aussi les notices du serveur activées dans Accessibilité. Les notices non listées ici sont affichées et lues comme avant.</string>
+    <string name="wallops_where">Où s\'affichent les wallops</string>
     <string name="snote_usual">Revenir aux réglages habituels</string>
     <string name="snote_group_people">Personnes</string>
     <string name="snote_group_opers">Opérateurs</string>

@@ -67,6 +67,9 @@ internal fun LazyListScope.serverNoticeSettings(
             onUpdate { copy(snoteRead = SNOTE_USUAL_READ, snoteHidden = emptySet(), snoteSound = SNOTE_USUAL_SOUND, snoteNotify = emptySet(), snoteHere = emptySet(), snoteEverywhere = emptySet()) }
         })
     }
+    item(key = "wallops_where") {
+        ShownWherePicker(stringResource(R.string.wallops_where), s.wallopsShown) { pick -> onUpdate { copy(wallopsShown = pick) } }
+    }
     for ((group, kinds) in SNOTE_GROUPS) {
         item(key = "snote_hdr_$group") { SettingsSubheading(stringResource(group)) }
         for (kind in kinds) item(key = "snote_" + kind.key) { KindRows(kind, s, onUpdate) }

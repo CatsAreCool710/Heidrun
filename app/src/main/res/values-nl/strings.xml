@@ -309,6 +309,7 @@
     <string name="snote_title">Servermeldingen</string>
     <string name="snote_title_desc">Voor IRC-operators: wat elk soort servermelding doet</string>
     <string name="snote_intro">Als IRC-operator meldt de server je wanneer mensen verbinden en vertrekken, verbannen of gekilld worden, en meer. Kies wat Heydrun met elk soort doet. Op de server verandert niets: je bouncer en andere clients krijgen nog steeds elke melding. Voorlezen vraagt ook Servermeldingen aan in Toegankelijkheid. Meldingen die hier niet staan worden getoond en voorgelezen zoals voorheen.</string>
+    <string name="wallops_where">Waar wallops verschijnen</string>
     <string name="snote_usual">Terug naar het gebruikelijke</string>
     <string name="snote_group_people">Mensen</string>
     <string name="snote_group_opers">Operators</string>

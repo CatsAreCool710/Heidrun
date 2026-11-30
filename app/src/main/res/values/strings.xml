@@ -309,6 +309,7 @@
     <string name="snote_title">Server notices</string>
     <string name="snote_title_desc">For IRC operators: what each kind of server notice does</string>
     <string name="snote_intro">As an IRC operator, the server tells you when people connect and leave, are banned or killed, and more. Choose what Heydrun does with each kind. This changes nothing on the server: your bouncer and other clients still get every notice. Reading aloud also needs Server notices on in Accessibility. Notices not listed here are shown and read as before.</string>
+    <string name="wallops_where">Where wallops show</string>
     <string name="snote_usual">Back to the usual</string>
     <string name="snote_group_people">People</string>
     <string name="snote_group_opers">Operators</string>

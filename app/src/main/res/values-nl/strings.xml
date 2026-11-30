@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">\"%1$s\" verwijderd van de bouncer, samen met het profiel.</string>
     <string name="vm_deleted_message">%1$s heeft een bericht verwijderd</string>
     <string name="vm_names_none">NAMES voor %1$s: (geen)</string>
-    <string name="vm_names_header">NAMES voor %1$s (%2$s):</string>
+    <string name="vm_names_users">Gebruikers %1$s</string>
+    <string name="vm_names_total">%1$s: Totaal %2$d nicks [%3$d ops, %4$d halfops, %5$d voices, %6$d normaal]</string>
     <string name="vm_log_write_failed">Logboek schrijven mislukt voor %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC van %1$s: toestemming voor het lokale netwerk vereist (Android 17+). Geef die bij Instellingen → Apps → Heydrun → Rechten.</string>
     <string name="vm_dcc_accepted_passive">Passief DCC-aanbod geaccepteerd: %1$s (luistert op %2$s)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">Vraagt om een uitnodiging voor een kanaal op uitnodiging</string>
     <string name="cmd_list">Toont alle kanalen op de server</string>
     <string name="cmd_names">Toont de gebruikers in een kanaal</string>
-    <string name="cmd_nicks">De mensen in een kanaal hier tonen, zoals Heydrun ze kent, zonder de server te vragen</string>
     <string name="cmd_clear">Wist de huidige buffer</string>
     <string name="cmd_close">Sluit de huidige buffer</string>
     <string name="cmd_window">Naar een buffer gaan op nummer of naam</string>

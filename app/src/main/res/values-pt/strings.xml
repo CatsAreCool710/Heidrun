@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">\"%1$s\" removida do bouncer, juntamente com o seu perfil.</string>
     <string name="vm_deleted_message">%1$s eliminou uma mensagem</string>
     <string name="vm_names_none">NAMES de %1$s: (nenhum)</string>
-    <string name="vm_names_header">NAMES de %1$s (%2$s):</string>
+    <string name="vm_names_users">Utilizadores %1$s</string>
+    <string name="vm_names_total">%1$s: Total de %2$d nicks [%3$d ops, %4$d halfops, %5$d voices, %6$d normais]</string>
     <string name="vm_log_write_failed">Falhou a escrita do registo de %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC de %1$s: é necessária a permissão de rede local (Android 17+). Conceda-a em Definições → Aplicações → Heydrun → Permissões.</string>
     <string name="vm_dcc_accepted_passive">Oferta DCC passiva aceite: %1$s (à escuta em %2$s)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">Pede um convite para um canal só por convite</string>
     <string name="cmd_list">Lista todos os canais do servidor</string>
     <string name="cmd_names">Lista os utilizadores de um canal</string>
-    <string name="cmd_nicks">Listar aqui as pessoas de um canal, como o Heydrun as conhece, sem perguntar ao servidor</string>
     <string name="cmd_clear">Limpa o buffer atual</string>
     <string name="cmd_close">Fecha o buffer atual</string>
     <string name="cmd_window">Ir para um buffer por número ou nome</string>

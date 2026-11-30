@@ -95,7 +95,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     )
                 }
                 if (req.printToBuffer) {
-                    appendNamesList(req.replyBufferKey, ev.channel, names)
+                    appendNamesList(req.replyBufferKey, ev.channel, names, req.options)
                 }
                 // The join's member list is in: fetch hosts, accounts and away state now for a
                 // channel of modest size, or when a large one's member list is first shown.

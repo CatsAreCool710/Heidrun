@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">「%1$s」をバウンサーから削除し、そのプロファイルも削除しました。</string>
     <string name="vm_deleted_message">%1$s がメッセージを削除しました</string>
     <string name="vm_names_none">%1$s の NAMES: (なし)</string>
-    <string name="vm_names_header">%1$s の NAMES (%2$s):</string>
+    <string name="vm_names_users">ユーザー %1$s</string>
+    <string name="vm_names_total">%1$s: 合計 %2$d 人 [op %3$d、halfop %4$d、voice %5$d、通常 %6$d]</string>
     <string name="vm_log_write_failed">%1$s のログ書き込みに失敗しました: %2$s</string>
     <string name="vm_dcc_lan_perm">%1$s からの DCC: ローカルネットワークの権限が必要です (Android 17 以降)。設定 → アプリ → Heydrun → 権限 で許可してください。</string>
     <string name="vm_dcc_accepted_passive">パッシブ DCC の申し出を受け入れました: %1$s (%2$s で待機中)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">招待制チャンネルへの招待を求めます</string>
     <string name="cmd_list">サーバーのすべてのチャンネルを一覧表示します</string>
     <string name="cmd_names">チャンネルのユーザーを一覧表示します</string>
-    <string name="cmd_nicks">チャンネルの参加者を、Heydrun が把握しているとおりにここに一覧表示（サーバーに問い合わせません）</string>
     <string name="cmd_clear">現在のバッファを消去します</string>
     <string name="cmd_close">現在のバッファを閉じます</string>
     <string name="cmd_window">番号か名前でバッファに移動</string>

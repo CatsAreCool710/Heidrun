@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">\"%1$s\" bouncer\'dan kaldırıldı ve profili silindi.</string>
     <string name="vm_deleted_message">%1$s bir mesaj sildi</string>
     <string name="vm_names_none">%1$s için NAMES: (yok)</string>
-    <string name="vm_names_header">%1$s için NAMES (%2$s):</string>
+    <string name="vm_names_users">Kullanıcılar %1$s</string>
+    <string name="vm_names_total">%1$s: Toplam %2$d nick [%3$d op, %4$d halfop, %5$d voice, %6$d normal]</string>
     <string name="vm_log_write_failed">%1$s için günlük yazma başarısız: %2$s</string>
     <string name="vm_dcc_lan_perm">%1$s kaynaklı DCC: yerel ağ izni gerekiyor (Android 17+). Ayarlar → Uygulamalar → Heydrun → İzinler yolundan verin.</string>
     <string name="vm_dcc_accepted_passive">Pasif DCC teklifi kabul edildi: %1$s (%2$s üzerinde dinleniyor)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">Yalnızca davetle girilen bir kanala davet ister</string>
     <string name="cmd_list">Sunucudaki tüm kanalları listeler</string>
     <string name="cmd_names">Bir kanaldaki kullanıcıları listeler</string>
-    <string name="cmd_nicks">Bir kanaldaki kişileri Heydrun\'un bildiği haliyle burada listele, sunucuya sormadan</string>
     <string name="cmd_clear">Geçerli arabelleği temizler</string>
     <string name="cmd_close">Geçerli arabelleği kapatır</string>
     <string name="cmd_window">Numara veya adla bir arabelleğe git</string>

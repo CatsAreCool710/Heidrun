@@ -50,15 +50,19 @@ class VmCommandsTest : VmTest() {
     }
 
     @Test
-    fun nicksListsTheChannelHere() {
+    fun namesListsAChannelYoureInAsIrssiDoes() {
         val h = app()
-        h.join("#c", "bob", "@carol")
+        h.join("#c", "me", "bob", "@carol", "+dave")
         h.hear(":srv 366 me #c :End of /NAMES list.")
-        h.waitFor { h.vm.state.value.nicklists[h.vm.bufKey(h.netId, "#c")]?.size == 3 }
+        h.waitFor { h.vm.state.value.nicklists[h.vm.bufKey(h.netId, "#c")]?.size == 4 }
         h.type("/nicks", "#c")
-        h.waitFor { h.said("bob", "#c") && h.said("carol", "#c") }
-        h.type("/nicks #c")
-        h.waitFor { h.said("bob") }
+        h.waitFor { h.said("Total of 4 nicks [1 ops, 0 halfops, 1 voices, 2 normal]", "#c") }
+        val lines = h.lines("#c")
+        assertTrue(lines.toString(), "[Users #c]" in lines)
+        assertTrue(lines.toString(), lines.any { it.startsWith("[@carol") })
+        assertTrue(h.server.pending().none { it.startsWith("NAMES") })
+        h.type("/names -count", "#c")
+        h.waitFor { h.lines("#c").count { "Total of" in it } == 2 }
     }
 
     @Test

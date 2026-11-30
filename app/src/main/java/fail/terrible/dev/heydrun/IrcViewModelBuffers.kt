@@ -1084,29 +1084,50 @@ internal fun IrcViewModel.setTopic(key: String, topic: String?) {
     _state.update { st -> st.copy(buffers = st.buffers + (key to buf.copy(topic = topic))) }
 }
 
-internal fun IrcViewModel.appendNamesList(bufferKey: String, channel: String, names: List<String>) {
-    if (names.isEmpty()) {
-        append(bufferKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_none, channel), doNotify = false)
+/**
+ * [names], each with its prefixes, listed in [bufferKey] as irssi's /names lists them: "[Users #chan]",
+ * then each as "[@nick  ]" in columns as wide as the chat shows, ops first, then the total, such as
+ * "#chan: Total of 5 nicks [1 ops, 0 halfops, 1 voices, 3 normal]". [options] are /names's
+ * -ops, -halfops, -voices and -normal, which list only those, and -count, only the total.
+ */
+internal fun IrcViewModel.appendNamesList(bufferKey: String, channel: String, names: List<String>, options: Set<String> = emptySet()) {
+    val netId = splitKey(bufferKey).first
+    val ps = prefixSymbols(netId)
+    fun rank(sym: Char) = ps.indexOf(sym).let { if (it < 0) ps.length else it }
+    val all = names.map { raw ->
+        val sym = raw.firstOrNull()?.takeIf { it in ps } ?: ' '
+        sym to raw.trimStart { it in ps }
+    }.sortedWith(compareBy<Pair<Char, String>> { rank(it.first) }.thenBy { casefoldText(netId, it.second) })
+    // Only the kinds asked for, when any are.
+    val kinds = options intersect setOf("ops", "halfops", "voices", "normal")
+    val shown = if (kinds.isEmpty()) all else all.filter { (sym, _) ->
+        val k = namesCounts(listOf(sym), ps)
+        ("ops" in kinds && k[0] > 0) || ("halfops" in kinds && k[1] > 0) || ("voices" in kinds && k[2] > 0) || ("normal" in kinds && k[3] > 0)
+    }
+    if (shown.isEmpty()) {
+        append(bufferKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_none, channel), isLocal = true, doNotify = false)
         return
     }
-
-    append(bufferKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_header, channel, names.size.toString()), doNotify = false)
-
-    val maxLen = 380
-    var sb = StringBuilder()
-    for (n in names) {
-        if (sb.isEmpty()) {
-            sb.append(n)
-        } else if (sb.length + 1 + n.length > maxLen) {
-            append(bufferKey, from = null, text = "***   ${sb}", doNotify = false)
-            sb = StringBuilder(n)
-        } else {
-            sb.append(' ').append(n)
-        }
+    if ("count" !in options) {
+        append(bufferKey, from = null, text = "[" + appContext.getString(R.string.vm_names_users, channel) + "]", isLocal = true, doNotify = false)
+        for (line in namesColumns(shown, namesWidth())) append(bufferKey, from = null, text = line, isLocal = true, doNotify = false)
     }
-    if (sb.isNotEmpty()) {
-        append(bufferKey, from = null, text = "***   ${sb}", doNotify = false)
-    }
+    val k = namesCounts(shown.map { it.first }, ps)
+    append(bufferKey, from = null, text = appContext.getString(R.string.vm_names_total, channel, shown.size, k[0], k[1], k[2], k[3]), isLocal = true, doNotify = false)
+}
+
+/**
+ * How many characters of the chat's fixed-width text fit across the screen, after the time, as
+ * irssi takes its window's width: so a phone gets fewer columns and more rows.
+ */
+internal fun IrcViewModel.namesWidth(): Int {
+    val res = appContext.resources
+    val s = _state.value.settings
+    val widthDp = res.displayMetrics.widthPixels / res.displayMetrics.density
+    // A fixed-width character is about 0.6 of the text size, 14 at the default size.
+    val charDp = 14f * 0.6f * s.fontScale * res.configuration.fontScale
+    val stamp = if (s.showTimestamps) 9 else 0
+    return ((widthDp - 32f) / charDp).toInt().minus(stamp).coerceAtLeast(16)
 }
 
 internal fun IrcViewModel.append(

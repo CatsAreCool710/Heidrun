@@ -1968,7 +1968,8 @@
     <string name="vm_bouncer_deleted_profiles">Removed \"%1$s\" from the bouncer and deleted its profile.</string>
     <string name="vm_deleted_message">%1$s deleted a message</string>
     <string name="vm_names_none">NAMES for %1$s: (none)</string>
-    <string name="vm_names_header">NAMES for %1$s (%2$s):</string>
+    <string name="vm_names_users">Users %1$s</string>
+    <string name="vm_names_total">%1$s: Total of %2$d nicks [%3$d ops, %4$d halfops, %5$d voices, %6$d normal]</string>
     <string name="vm_log_write_failed">Log write failed for %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC from %1$s: local network permission required (Android 17+). Grant it in Settings → Apps → Heydrun → Permissions.</string>
     <string name="vm_dcc_accepted_passive">Accepted passive DCC offer: %1$s (listening on %2$s)%3$s</string>
@@ -2592,7 +2593,6 @@
     <string name="cmd_knock">Ask for an invite to an invite-only channel</string>
     <string name="cmd_list">List all channels on the server</string>
     <string name="cmd_names">List users in a channel</string>
-    <string name="cmd_nicks">List the people in a channel here, as Heydrun has them, without asking the server</string>
     <string name="cmd_clear">Clear current buffer</string>
     <string name="cmd_close">Close the current buffer</string>
     <string name="cmd_window">Go to a buffer by number or name</string>

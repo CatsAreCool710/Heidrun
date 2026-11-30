@@ -32,8 +32,7 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/invite <nick> [channel]` | Invite a user to a channel |
 | `/knock <channel> [reason]` | Ask for an invite to an invite-only channel |
 | `/list` | List all channels on the server |
-| `/names [channel]` | List users in a channel |
-| `/nicks [channel]` | List the people in a channel here, as Heydrun has them, without asking the server |
+| `/names [-ops\|-halfops\|-voices\|-normal\|-count] [channel]` | List the people in a channel as irssi does: `[Users #channel]`, each as `[@nick  ]` in columns as wide as your screen, ops first, then `#channel: Total of 5 nicks [1 ops, 0 halfops, 1 voices, 3 normal]`. A channel you're in comes from the list Heydrun keeps, any other from the server. `-ops`, `-halfops`, `-voices` and `-normal` list only those, and `-count` only the total. `/n` and `/nicks` do the same |
 | `/nlist [on\|off]` | Show or hide the nick list, beside the chat or as the pop-up list, whichever way the chat shows it; on its own it switches |
 
 ## Buffers and searching

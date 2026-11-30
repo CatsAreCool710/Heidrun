@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">\"%1$s\" видалено з bouncer\'а разом із профілем.</string>
     <string name="vm_deleted_message">%1$s видалив повідомлення</string>
     <string name="vm_names_none">NAMES для %1$s: (немає)</string>
-    <string name="vm_names_header">NAMES для %1$s (%2$s):</string>
+    <string name="vm_names_users">Користувачі %1$s</string>
+    <string name="vm_names_total">%1$s: Усього %2$d ніків [%3$d опів, %4$d напівопів, %5$d з голосом, %6$d звичайних]</string>
     <string name="vm_log_write_failed">Не вдалося записати журнал для %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC від %1$s: потрібен дозвіл на доступ до локальної мережі (Android 17+). Надайте його в Налаштування → Застосунки → Heydrun → Дозволи.</string>
     <string name="vm_dcc_accepted_passive">Пасивну пропозицію DCC прийнято: %1$s (прослуховування на %2$s)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">Просить запрошення до каналу лише за запрошеннями</string>
     <string name="cmd_list">Показує всі канали сервера</string>
     <string name="cmd_names">Показує користувачів каналу</string>
-    <string name="cmd_nicks">Перелічити тут людей у каналі, як їх знає Heydrun, не питаючи сервер</string>
     <string name="cmd_clear">Очищає поточний буфер</string>
     <string name="cmd_close">Закриває поточний буфер</string>
     <string name="cmd_window">Перейти до буфера за номером або назвою</string>

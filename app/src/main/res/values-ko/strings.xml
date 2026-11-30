@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">바운서에서 \"%1$s\"과(와) 해당 프로필을 삭제했습니다.</string>
     <string name="vm_deleted_message">%1$s이(가) 메시지를 삭제했습니다</string>
     <string name="vm_names_none">%1$s의 NAMES: (없음)</string>
-    <string name="vm_names_header">%1$s의 NAMES (%2$s):</string>
+    <string name="vm_names_users">사용자 %1$s</string>
+    <string name="vm_names_total">%1$s: 총 %2$d명 [op %3$d, halfop %4$d, voice %5$d, 일반 %6$d]</string>
     <string name="vm_log_write_failed">%1$s의 로그 기록에 실패했습니다: %2$s</string>
     <string name="vm_dcc_lan_perm">%1$s의 DCC: 로컬 네트워크 권한이 필요합니다 (Android 17 이상). 설정 → 앱 → Heydrun → 권한에서 허용하세요.</string>
     <string name="vm_dcc_accepted_passive">수동 DCC 제안을 수락했습니다: %1$s (%2$s에서 대기 중)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">초대 전용 채널에 초대를 요청합니다</string>
     <string name="cmd_list">서버의 모든 채널을 표시합니다</string>
     <string name="cmd_names">채널의 사용자를 표시합니다</string>
-    <string name="cmd_nicks">채널의 사람들을 Heydrun이 아는 대로 여기에 나열(서버에 묻지 않음)</string>
     <string name="cmd_clear">현재 버퍼를 지웁니다</string>
     <string name="cmd_close">현재 버퍼를 닫습니다</string>
     <string name="cmd_window">번호나 이름으로 버퍼로 이동</string>

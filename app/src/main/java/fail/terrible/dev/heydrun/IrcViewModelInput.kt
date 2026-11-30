@@ -1007,40 +1007,31 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
 
-            "nicks" -> {
-                // The people in a channel as Heydrun has them, listed here as /names lists them,
-                // without asking the server again.
-                val arg = cmdLine.substringAfter(' ', "").trim().substringBefore(' ')
-                val channel = arg.ifBlank { bufferName }
-                val names = _state.value.nicklists[resolveBufferKey(netId, channel)]
-                if (names == null || isPseudoBuffer(channel)) {
+            "names" -> {
+                // /names [-ops -halfops -voices -normal -count] [channel], as irssi's: a channel
+                // you're in from the list Heydrun keeps, any other from the server.
+                val words = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+                val options = words.filter { it.startsWith("-") }.map { it.drop(1).lowercase() }.toSet()
+                val target = words.firstOrNull { !it.startsWith("-") }
+                    ?: bufferName.takeIf { it != "*server*" && !isPseudoBuffer(it) }.orEmpty()
+
+                if (target.isBlank()) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_usage), isLocal = true, doNotify = false)
                     return
                 }
-                appendNamesList(currentKey, channel, names)
-                return
-            }
-
-            "names" -> {
+                val known = _state.value.nicklists[resolveBufferKey(netId, target)]
+                val me = st.connections[netId]?.myNick ?: st.myNick
+                if (known != null && known.any { sameNick(netId, parseNickWithPrefixes(netId, it).first, me) }) {
+                    appendNamesList(currentKey, target, known, options)
+                    return
+                }
                 if (c == null) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
 
-                val arg = cmdLine.substringAfter(' ', "").trim()
-                val target = when {
-                    arg.isNotBlank() -> arg.substringBefore(' ')
-                    bufferName != "*server*" -> bufferName
-                    else -> ""
-                }
-
-                if (target.isBlank()) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_usage), doNotify = false)
-                    return
-                }
-
                 // Track this request so we can print a clean consolidated list.
-                rt.namesRequests[namesKeyFold(target)] = NamesRequest(replyBufferKey = currentKey)
+                rt.namesRequests[namesKeyFold(target)] = NamesRequest(replyBufferKey = currentKey, options = options)
                 c.sendRaw("NAMES $target")
                 return
             }

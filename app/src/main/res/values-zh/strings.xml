@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">已从 bouncer 移除「%1$s」并删除其配置。</string>
     <string name="vm_deleted_message">%1$s 删除了一条消息</string>
     <string name="vm_names_none">%1$s 的 NAMES：（无）</string>
-    <string name="vm_names_header">%1$s 的 NAMES（%2$s）：</string>
+    <string name="vm_names_users">用户 %1$s</string>
+    <string name="vm_names_total">%1$s: 共 %2$d 个昵称 [%3$d 个 op，%4$d 个 halfop，%5$d 个 voice，%6$d 个普通]</string>
     <string name="vm_log_write_failed">%1$s 的日志写入失败：%2$s</string>
     <string name="vm_dcc_lan_perm">来自 %1$s 的 DCC：需要本地网络权限（Android 17 及以上）。请在 设置 → 应用 → Heydrun → 权限 中授予。</string>
     <string name="vm_dcc_accepted_passive">已接受被动 DCC 请求：%1$s（正在 %2$s 上监听）%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">向仅限邀请的频道申请邀请</string>
     <string name="cmd_list">列出服务器上的所有频道</string>
     <string name="cmd_names">列出频道中的用户</string>
-    <string name="cmd_nicks">在此列出频道中的人（按 Heydrun 已知的），不询问服务器</string>
     <string name="cmd_clear">清空当前缓冲区</string>
     <string name="cmd_close">关闭当前缓冲区</string>
     <string name="cmd_window">按编号或名称转到缓冲区</string>

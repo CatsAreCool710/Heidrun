@@ -348,6 +348,8 @@ class IrcViewModel(
     internal data class NamesRequest(
         val replyBufferKey: String,
         val printToBuffer: Boolean = true,
+        /** /names's -ops, -halfops, -voices, -normal and -count, without the dash. */
+        val options: Set<String> = emptySet(),
         val createdAtMs: Long = android.os.SystemClock.elapsedRealtime(),
         val names: LinkedHashSet<String> = linkedSetOf()
     )

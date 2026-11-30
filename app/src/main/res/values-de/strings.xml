@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">\"%1$s\" vom Bouncer entfernt und sein Profil gelöscht.</string>
     <string name="vm_deleted_message">%1$s hat eine Nachricht gelöscht</string>
     <string name="vm_names_none">NAMES für %1$s: (keine)</string>
-    <string name="vm_names_header">NAMES für %1$s (%2$s):</string>
+    <string name="vm_names_users">Benutzer %1$s</string>
+    <string name="vm_names_total">%1$s: Insgesamt %2$d Nicks [%3$d Ops, %4$d Halfops, %5$d Voices, %6$d normal]</string>
     <string name="vm_log_write_failed">Protokollschreiben für %1$s fehlgeschlagen: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC von %1$s: Berechtigung für lokale Netzwerke erforderlich (Android 17+). Erteile sie unter Einstellungen → Apps → Heydrun → Berechtigungen.</string>
     <string name="vm_dcc_accepted_passive">Passives DCC-Angebot angenommen: %1$s (lausche auf %2$s)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">Bittet um eine Einladung in einen Kanal mit Einladungspflicht</string>
     <string name="cmd_list">Listet alle Kanäle auf dem Server auf</string>
     <string name="cmd_names">Listet die Benutzer eines Kanals auf</string>
-    <string name="cmd_nicks">Die Leute in einem Kanal hier auflisten, wie Heydrun sie kennt, ohne den Server zu fragen</string>
     <string name="cmd_clear">Leert den aktuellen Puffer</string>
     <string name="cmd_close">Schließt den aktuellen Puffer</string>
     <string name="cmd_window">Zu einem Puffer nach Nummer oder Name wechseln</string>

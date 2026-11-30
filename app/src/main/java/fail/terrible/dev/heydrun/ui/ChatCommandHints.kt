@@ -110,8 +110,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("invite", "/invite <nick> [channel]", R.string.cmd_invite),
     IrcCommand("knock", "/knock <channel> [reason]", R.string.cmd_knock),
     IrcCommand("list", "/list", R.string.cmd_list),
-    IrcCommand("names", "/names [channel]", R.string.cmd_names),
-    IrcCommand("nicks", "/nicks [channel]", R.string.cmd_nicks),
+    IrcCommand("names", "/names [-ops | -halfops | -voices | -normal | -count] [channel]", R.string.cmd_names),
 
     // Buffer management
     IrcCommand("clear", "/clear", R.string.cmd_clear),

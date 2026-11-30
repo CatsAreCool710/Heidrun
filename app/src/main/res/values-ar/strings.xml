@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">تمت إزالة \"%1$s\" من الـ bouncer وحذف ملفها.</string>
     <string name="vm_deleted_message">حذف %1$s رسالة</string>
     <string name="vm_names_none">‏NAMES لـ %1$s: (لا شيء)</string>
-    <string name="vm_names_header">‏NAMES لـ %1$s (%2$s):</string>
+    <string name="vm_names_users">المستخدمون %1$s</string>
+    <string name="vm_names_total">%1$s: المجموع %2$d [%3$d مشرفون، %4$d أنصاف مشرفين، %5$d أصوات، %6$d عاديون]</string>
     <string name="vm_log_write_failed">فشلت كتابة السجل لـ %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">‏DCC من %1$s: يلزم إذن الشبكة المحلية (Android 17+). امنحه من الإعدادات ← التطبيقات ← Heydrun ← الأذونات.</string>
     <string name="vm_dcc_accepted_passive">قُبل عرض DCC السلبي: %1$s (الإنصات على %2$s)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">يطلب دعوة لقناة بالدعوة فقط</string>
     <string name="cmd_list">يسرد جميع القنوات على الخادم</string>
     <string name="cmd_names">يسرد مستخدمي قناة</string>
-    <string name="cmd_nicks">سرد الأشخاص في قناة هنا كما يعرفهم Heydrun، دون سؤال الخادم</string>
     <string name="cmd_clear">يمسح المخزن المؤقت الحالي</string>
     <string name="cmd_close">يغلق المخزن المؤقت الحالي</string>
     <string name="cmd_window">انتقل إلى مخزن برقمه أو اسمه</string>

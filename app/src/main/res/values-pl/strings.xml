@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">Usunięto \"%1$s\" z bouncera razem z jej profilem.</string>
     <string name="vm_deleted_message">%1$s usunął wiadomość</string>
     <string name="vm_names_none">NAMES dla %1$s: (brak)</string>
-    <string name="vm_names_header">NAMES dla %1$s (%2$s):</string>
+    <string name="vm_names_users">Użytkownicy %1$s</string>
+    <string name="vm_names_total">%1$s: Razem %2$d nicków [%3$d opów, %4$d halfopów, %5$d voice, %6$d zwykłych]</string>
     <string name="vm_log_write_failed">Zapis dziennika nie powiódł się dla %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC od %1$s: wymagane uprawnienie do sieci lokalnej (Android 17+). Przyznaj je w Ustawienia → Aplikacje → Heydrun → Uprawnienia.</string>
     <string name="vm_dcc_accepted_passive">Zaakceptowano pasywną ofertę DCC: %1$s (nasłuchiwanie na %2$s)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">Prosi o zaproszenie na kanał tylko dla zaproszonych</string>
     <string name="cmd_list">Wyświetla wszystkie kanały na serwerze</string>
     <string name="cmd_names">Wyświetla użytkowników kanału</string>
-    <string name="cmd_nicks">Wypisz tutaj osoby z kanału, tak jak zna je Heydrun, bez pytania serwera</string>
     <string name="cmd_clear">Czyści bieżący bufor</string>
     <string name="cmd_close">Zamyka bieżący bufor</string>
     <string name="cmd_window">Przejdź do bufora według numeru lub nazwy</string>

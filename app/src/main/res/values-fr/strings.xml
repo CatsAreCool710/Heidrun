@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">« %1$s » retiré du bouncer et son profil supprimé.</string>
     <string name="vm_deleted_message">%1$s a supprimé un message</string>
     <string name="vm_names_none">NAMES pour %1$s : (aucun)</string>
-    <string name="vm_names_header">NAMES pour %1$s (%2$s) :</string>
+    <string name="vm_names_users">Utilisateurs %1$s</string>
+    <string name="vm_names_total">%1$s : Total de %2$d pseudos [%3$d ops, %4$d halfops, %5$d voix, %6$d normaux]</string>
     <string name="vm_log_write_failed">Échec de l\'écriture du journal pour %1$s : %2$s</string>
     <string name="vm_dcc_lan_perm">DCC de %1$s : autorisation réseau local requise (Android 17+). Accordez-la dans Paramètres → Applications → Heydrun → Autorisations.</string>
     <string name="vm_dcc_accepted_passive">Offre DCC passive acceptée : %1$s (écoute sur %2$s)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">Demande une invitation pour un canal sur invitation</string>
     <string name="cmd_list">Liste tous les canaux du serveur</string>
     <string name="cmd_names">Liste les utilisateurs d\'un canal</string>
-    <string name="cmd_nicks">Lister ici les personnes d’un salon, telles que Heydrun les connaît, sans interroger le serveur</string>
     <string name="cmd_clear">Vide le tampon actuel</string>
     <string name="cmd_close">Ferme le tampon actuel</string>
     <string name="cmd_window">Aller à un tampon par numéro ou par nom</string>

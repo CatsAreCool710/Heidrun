@@ -1981,7 +1981,8 @@
     <string name="vm_bouncer_deleted_profiles">\"%1$s\" eltávolítva a bouncerről, a profiljával együtt.</string>
     <string name="vm_deleted_message">%1$s törölt egy üzenetet</string>
     <string name="vm_names_none">NAMES ehhez: %1$s: (nincs)</string>
-    <string name="vm_names_header">NAMES ehhez: %1$s (%2$s):</string>
+    <string name="vm_names_users">Felhasználók %1$s</string>
+    <string name="vm_names_total">%1$s: Összesen %2$d nick [%3$d op, %4$d halfop, %5$d voice, %6$d normál]</string>
     <string name="vm_log_write_failed">A naplóírás nem sikerült ehhez: %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC tőle: %1$s: helyi hálózati engedély szükséges (Android 17+). Add meg itt: Beállítások → Alkalmazások → Heydrun → Engedélyek.</string>
     <string name="vm_dcc_accepted_passive">Passzív DCC ajánlat elfogadva: %1$s (figyelés ezen: %2$s)%3$s</string>
@@ -2602,7 +2603,6 @@
     <string name="cmd_knock">Meghívás kérése csak meghívásos csatornára</string>
     <string name="cmd_list">A kiszolgáló összes csatornájának listázása</string>
     <string name="cmd_names">Egy csatorna felhasználóinak listázása</string>
-    <string name="cmd_nicks">Egy csatorna tagjainak felsorolása itt, ahogy a Heydrun ismeri őket, a szerver megkérdezése nélkül</string>
     <string name="cmd_clear">A jelenlegi puffer törlése</string>
     <string name="cmd_close">A jelenlegi puffer bezárása</string>
     <string name="cmd_window">Ugrás pufferre szám vagy név alapján</string>

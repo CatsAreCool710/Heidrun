@@ -82,6 +82,17 @@ class HistoryStoreTest {
     }
 
     @Test
+    fun aDeletedMessageKeepsOnlyItsNotice() {
+        store.add("n1", "#c", line(1, "alice", "oops", "a1").copy(replyToMsgId = "p"))
+        assertTrue(store.replaceText("n1", "#C", "a1", "alice deleted a message"))
+        val back = store.lines("n1", "#c", 50, next).single()
+        assertEquals("alice deleted a message", back.text)
+        assertEquals(null, back.from)
+        assertEquals(null, back.replyToMsgId)
+        assertFalse(store.replaceText("n1", "#c", "nope", "x"))
+    }
+
+    @Test
     fun theSameWordsAgainLaterAreANewLine() {
         store.add("n1", "#c", line(1, "bob", "lol"))
         store.add("n1", "#c", line(60, "bob", "lol"))

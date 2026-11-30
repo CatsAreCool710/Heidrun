@@ -112,6 +112,15 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
     /** A line [search] found, with where it was. */
     data class Found(val netId: String, val buffer: String, val line: UiMessage)
 
+    /**
+     * Puts [text] in place of the kept line [msgId] and drops the rest of what it showed, as for a
+     * message its sender deleted. Returns true when there was one.
+     */
+    fun replaceText(netId: String, buffer: String, msgId: String, text: String): Boolean {
+        val values = ContentValues().apply { put("text", text); put("sender", null as String?); put("action", 0); put("extra", null as String?) }
+        return db.update("lines", values, "net = ? AND buffer = ? AND msgid = ?", arrayOf(netId, buffer.lowercase(), msgId)) > 0
+    }
+
     /** Forgets lines older than [days] days; 0 keeps them all. Returns how many went. */
     fun forgetOlderThan(days: Int, nowMs: Long = System.currentTimeMillis()): Int =
         if (days <= 0) 0 else db.delete("lines", "time < ?", arrayOf((nowMs - days * DAY_MS).toString()))

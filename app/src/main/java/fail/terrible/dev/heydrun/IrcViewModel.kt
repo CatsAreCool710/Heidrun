@@ -773,6 +773,10 @@ class IrcViewModel(
 
     internal val notifier = NotificationHelper(appContext)
     internal val logs = LogWriter(appContext)
+    /** The history kept to scroll back through; opened on first use, used on [historyLane] only. */
+    internal val history by lazy { HistoryStore(appContext) }
+    /** One at a time, in order: a line is kept before the next is looked up. */
+    internal val historyLane = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
 
     /**
      * Shared E2E keystore. One instance per ViewModel (and therefore per app process),
@@ -989,6 +993,7 @@ class IrcViewModel(
             repo.migrateLegacySecretsIfNeeded()
             var prevLogFolderUri: String? = null
             var lastPurgeKey: Triple<Boolean, Int, String?>? = null
+            var lastHistoryDays: Int? = null
             repo.settingsFlow.collect { s ->
                 val st = _state.value
                 // Once the saved settings are in: a Do not disturb left on picks up its timer.
@@ -1039,6 +1044,11 @@ class IrcViewModel(
                     viewModelScope.launch(Dispatchers.IO) {
                         runCatching { logs.purgeOlderThan(s.retentionDays, s.logFolderUri) }
                     }
+                }
+                // Kept history past its days goes too, when they change and once each start.
+                if (s.keepHistory && s.historyDays != lastHistoryDays) {
+                    lastHistoryDays = s.historyDays
+                    viewModelScope.launch(historyLane) { runCatching { history.forgetOlderThan(s.historyDays) } }
                 }
                 // Applies live: flipping the switch starts or stops logging on connections
                 // that are already up, which is the point of a debugging toggle.

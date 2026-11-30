@@ -1,0 +1,69 @@
+/*
+* Heydrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heydrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+import kotlinx.coroutines.withContext
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** What's kept in the history on the phone: only with Keep history on, and each line once. */
+class VmHistoryTest : VmTest() {
+    /** The texts kept for [buffer], once every write before has been done. */
+    private fun VmHarness.kept(buffer: String): List<String> =
+        suspending { withContext(vm.historyLane) { vm.history.lines(netId, buffer, 100, { 0L }).map { it.text } } }
+
+    @Test
+    fun nothingIsKeptToStartWith() {
+        val h = app()
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :hello")
+        assertEquals(emptyList<String>(), h.kept("#c"))
+    }
+
+    @Test
+    fun withKeepHistoryOnMessagesAndEventsAreKept() {
+        val h = app { copy(keepHistory = true) }
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :hello")
+        h.hear(":bob!b@h PRIVMSG #c :\u0001ACTION waves\u0001")
+        h.hear(":carol!c@h JOIN #c")
+        val kept = h.kept("#c")
+        assertTrue(kept.toString(), "hello" in kept && "waves" in kept)
+        assertTrue(kept.toString(), kept.any { "carol" in it })
+    }
+
+    @Test
+    fun ourOwnLineIsKeptOnceWithItsEcho() {
+        val h = app { copy(keepHistory = true) }
+        h.join("#c", "bob")
+        h.vm.sendInput("hi all", h.vm.bufKey(h.netId, "#c"))
+        h.sent { it.startsWith("PRIVMSG #c :hi all") }
+        h.hear(":me!u@h PRIVMSG #c :hi all")
+        assertEquals(1, h.kept("#c").count { it == "hi all" })
+    }
+
+    @Test
+    fun commandResultsAndTheServerBufferAreNotKept() {
+        val h = app { copy(keepHistory = true) }
+        h.hear(":srv NOTICE me :server says hi")
+        h.vm.sendInput("/help", serverKey(h.netId))
+        assertEquals(emptyList<String>(), h.kept("*server*"))
+    }
+}

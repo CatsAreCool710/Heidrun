@@ -1381,6 +1381,14 @@ internal fun IrcViewModel.append(
         }
     }
 
+    // Kept history: what was shown, live or replayed, but not our own notes such as command
+    // results, nor a line still waiting to go out.
+    if (logged && !pending && st.settings.keepHistory && !(isLocal && from == null) &&
+        !isPseudoBuffer(splitKey(bufferKey).second) && mayShareDecrypted(encryption, st.settings.logEncrypted)
+    ) {
+        keepInHistory(bufferKey, msg, isFromMe)
+    }
+
     // notifications
     // Suppress only when the buffer is actively visible to the user - i.e. it's the
     // selected buffer on the CHAT screen AND the app is in the foreground.
@@ -1736,6 +1744,16 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
     event.className = IrcViewModel::class.java.name
     event.packageName = appContext.packageName
     runCatching { manager.sendAccessibilityEvent(event) }
+}
+
+/** Keeps [msg] in [bufferKey]'s history, on its lane, so the line reaches the screen first. */
+internal fun IrcViewModel.keepInHistory(bufferKey: String, msg: UiMessage, own: Boolean) {
+    val (netId, bufferName) = splitKey(bufferKey)
+    val skew = if (own) HistoryStore.OWN_SKEW_MS else HistoryStore.SKEW_MS
+    viewModelScope.launch(historyLane) {
+        runCatching { history.add(netId, bufferName, msg, skew) }
+            .onFailure { android.util.Log.w("IrcViewModel", "Couldn't keep a line in history", it) }
+    }
 }
 
 /**

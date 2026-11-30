@@ -577,6 +577,10 @@ data class UiSettings(
     val retentionDays: Int = 14,
     val logFolderUri: String? = null,
     val maxScrollbackLines: Int = 800,
+    /** Conversations are kept on the phone, in app storage, to scroll back through. */
+    val keepHistory: Boolean = false,
+    /** Days of kept history; 0 keeps it all. */
+    val historyDays: Int = 90,
 
     val ircHistoryLimit: Int = 50,
     val ircHistoryCountsAsUnread: Boolean = false,

@@ -271,6 +271,8 @@ internal object SettingsJson {
                 loggingEnabled = o.optBoolean("loggingEnabled", false),
                 logServerBuffer = o.optBoolean("logServerBuffer", false),
                 retentionDays = o.optInt("retentionDays", 14),
+                keepHistory = o.optBoolean("keepHistory", false),
+                historyDays = o.optInt("historyDays", 90),
                 maxScrollbackLines = o.optInt("maxScrollbackLines", 800),
                 logFolderUri = o.optString("logFolderUri", "").takeIf { it.isNotBlank() },
 
@@ -527,6 +529,8 @@ internal object SettingsJson {
         o.put("loggingEnabled", s.loggingEnabled)
         o.put("logServerBuffer", s.logServerBuffer)
         o.put("retentionDays", s.retentionDays)
+        o.put("keepHistory", s.keepHistory)
+        o.put("historyDays", s.historyDays)
         o.put("maxScrollbackLines", s.maxScrollbackLines)
         o.put("logFolderUri", s.logFolderUri ?: "")
 

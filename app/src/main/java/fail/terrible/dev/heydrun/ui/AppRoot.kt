@@ -545,6 +545,12 @@ fun AppRoot(
 
             // Preserve each screen's rememberSaveable state across navigation.
             val screenStateHolder = rememberSaveableStateHolder()
+            // Once an edit ends, saved or left, the network editor opens afresh next time: at
+            // its list of sections, not the page last open. A trip away mid-edit keeps it.
+            val editingNetwork = state.editingNetwork != null
+            LaunchedEffect(editingNetwork) {
+                if (!editingNetwork) screenStateHolder.removeState(AppScreen.NETWORK_EDIT)
+            }
             // The screen stays usable and readable during the tour, which asks the user to use it.
             Box(Modifier.fillMaxSize()) {
             screenStateHolder.SaveableStateProvider(state.screen) {

@@ -63,6 +63,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- The network editor opened on the page you'd last had open, such as Connection, even after saving and coming back, so you had to go back to its list of sections first. It now opens at that list each time; a trip elsewhere in the middle of editing still comes back to where you were.
 - With the encoding on auto-detect, Arabic in windows-1256 is no longer read as Cyrillic, nor Russian in KOI8-R as windows-1251 with every word's case swapped.
 - Commands send their text as typed: /msg, /notice, /topic, /away, /quit, /raw, /oper, /register, kick and ban reasons, CTCP, metadata and the services shorthands no longer close up spaces, so ASCII art, code, a raw line, or a password with two spaces in a row arrive as typed.
 - Scripts: a comparison no longer splits on an operator inside a function's arguments, such as `$replace(%s,==,-) == x`; `foreach` over text skips runs of spaces instead of giving empty words; and `foreach` takes a call with spaces in it, such as `$split(a b c)`, as its collection.

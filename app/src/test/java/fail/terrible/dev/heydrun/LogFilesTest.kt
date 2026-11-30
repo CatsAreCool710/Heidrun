@@ -64,6 +64,38 @@ class LogFilesTest {
     }
 
     @Test
+    fun aFileWithNothingDatedIsLeftAlone() {
+        val lines = listOf("no date here", "nor here")
+        assertEquals(lines, logLinesSince(lines, Long.MAX_VALUE))
+    }
+
+    @Test
+    fun aLineGoesInTheFileOfItsOwnDay() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val logs = LogWriter(ctx).apply { split = LogSplit.DAY }
+        val yesterday = java.time.LocalDate.now().minusDays(1)
+        val at = yesterday.atTime(12, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        logs.append("Net", "#r", "$yesterday 12:00:00\t<a> replayed", null, at)
+        logs.flushAll()
+        assertTrue(File(File(File(ctx.filesDir, "logs"), logs.networkDirName("Net")), "#r.$yesterday.txt").exists())
+    }
+
+    @Test
+    fun trimmingKeepsLinesStillBeingWritten() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val logs = LogWriter(ctx)
+        val now = System.currentTimeMillis()
+        val old = java.time.LocalDate.now().minusDays(40)
+        val today = java.time.LocalDate.now()
+        val dir = File(File(ctx.filesDir, "logs"), logs.networkDirName("Net")).apply { mkdirs() }
+        File(dir, "#t.txt").writeText("$old 10:00:00\t<a> old\n")
+        // Buffered in its writer, not yet in the file, when the trim starts.
+        logs.append("Net", "#t", "$today 10:00:00\t<a> fresh", null, now)
+        logs.purgeOlderThan(14, null)
+        assertEquals(listOf("fresh"), logs.readTail("Net", "#t", 10, null).map { it.substringAfter("> ") })
+    }
+
+    @Test
     fun readingBackGoesThroughTheNewestFilesAndRetentionDeletesOldOnes() {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         val logs = LogWriter(ctx)

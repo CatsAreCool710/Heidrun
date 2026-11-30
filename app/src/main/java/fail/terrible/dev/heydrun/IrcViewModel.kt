@@ -782,6 +782,10 @@ class IrcViewModel(
     internal val keptHistoryDone: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Lines kept since the history's limits were last applied; touched on [historyLane] only. */
     internal var keptSinceTidy = 0
+    /** Per-conversation settings have been read, for scrollback to wait on. */
+    @Volatile internal var channelPrefsLoaded = false
+    /** The network used last has been read, so it takes over only from the list's first choice. */
+    private var lastNetworkRead = false
     /** The kept mentions have been added to the Mentions list since starting. */
     internal var mentionsFromHistory = false
 
@@ -1052,13 +1056,13 @@ class IrcViewModel(
                 val purgeKey = Triple(s.loggingEnabled, s.retentionDays, s.logFolderUri)
                 if (s.loggingEnabled && purgeKey != lastPurgeKey) {
                     lastPurgeKey = purgeKey
-                    viewModelScope.launch(Dispatchers.IO) {
+                    viewModelScope.launch(logLane) {
                         runCatching { logs.purgeOlderThan(s.retentionDays, s.logFolderUri) }
                     }
                 }
                 // Kept history past its days goes too, when they change and once each start.
                 val historyPolicy = HistoryPolicy(s.historyDays, s.historyEventsSooner, s.historyEventDays, s.historyMaxMb)
-                if (s.keepHistory && historyPolicy != lastHistoryPolicy) {
+                if (historyPolicy != lastHistoryPolicy) {
                     lastHistoryPolicy = historyPolicy
                     viewModelScope.launch(historyLane) { runCatching { history.tidy(historyPolicy) } }
                 }
@@ -1078,8 +1082,12 @@ class IrcViewModel(
         }
         viewModelScope.launch {
             repo.channelPrefsFlow.collect { prefs ->
+                val first = !channelPrefsLoaded
                 _state.update { it.copy(channelPrefs = prefs) }
+                channelPrefsLoaded = true
                 syncPushNotifyPolicy()
+                // Buffers made before these were read get their scrollback now, kept or logged as they say.
+                if (first) _state.value.buffers.keys.forEach { ensureBuffer(it) }
             }
         }
         viewModelScope.launch {
@@ -1101,8 +1109,18 @@ class IrcViewModel(
         viewModelScope.launch {
             repo.lastNetworkIdFlow.collect { last ->
                 val st = _state.value
-                if (!last.isNullOrBlank() && st.activeNetworkId == null) {
-                    _state.update { st -> st.copy(activeNetworkId = last) }
+                if (last.isNullOrBlank()) return@collect
+                // Its first value is the network used last: it takes over from the first network on
+                // the list, chosen while it was still being read, and that one's server buffer.
+                val first = !lastNetworkRead
+                lastNetworkRead = true
+                val stand = st.activeNetworkId
+                val replaces = first && stand != null && stand != last && st.networks.any { it.id == last }
+                if (stand == null || replaces) {
+                    _state.update { s -> s.copy(
+                        activeNetworkId = last,
+                        selectedBuffer = if (s.selectedBuffer.isBlank() || (stand != null && s.selectedBuffer == serverKey(stand))) serverKey(last) else s.selectedBuffer,
+                    ) }
                     ensureServerBuffer(last)
                 }
             }

@@ -143,6 +143,8 @@ internal fun logLineTimeMs(line: String, zone: java.time.ZoneId = java.time.Zone
  * without a time of their own go with the line before them.
  */
 internal fun logLinesSince(lines: List<String>, cutoffMs: Long): List<String> {
+    // Nothing dated to go by: left as it is, rather than emptied.
+    if (lines.none { logLineTimeMs(it) != null }) return lines
     val first = lines.indexOfFirst { l -> logLineTimeMs(l)?.let { it >= cutoffMs } == true }
     return if (first < 0) emptyList() else lines.subList(first, lines.size)
 }
@@ -151,8 +153,8 @@ class LogWriter(private val ctx: Context) {
     /** How lines are split into files, as Settings say: one file for each conversation, or one each day or month. */
     @Volatile var split: LogSplit = LogSplit.NONE
 
-    /** The file [buffer]'s line written now goes in. */
-    private fun fileNameNow(buffer: String): String = datedLogFileName(safeBufferFileName(buffer), split, System.currentTimeMillis())
+    /** The file [buffer]'s line from [timeMs] goes in: its day's or month's, as [split] says. */
+    private fun fileNameAt(buffer: String, timeMs: Long): String = datedLogFileName(safeBufferFileName(buffer), split, timeMs)
 
 
     // Last time each log file was flushed to disk. Flushing periodically rather than per line
@@ -194,22 +196,22 @@ class LogWriter(private val ctx: Context) {
 
     private fun internalRoot(): File = File(ctx.filesDir, "logs").apply { mkdirs() }
 
-    fun append(networkName: String, buffer: String, line: String, logFolderUri: String?): String? {
+    fun append(networkName: String, buffer: String, line: String, logFolderUri: String?, timeMs: Long = System.currentTimeMillis()): String? {
         return runCatching {
             if (logFolderUri.isNullOrBlank()) {
-                appendInternal(networkName, buffer, line)
+                appendInternal(networkName, buffer, line, timeMs)
             } else {
-                appendSaf(Uri.parse(logFolderUri), networkName, buffer, line)
+                appendSaf(Uri.parse(logFolderUri), networkName, buffer, line, timeMs)
             }
             null
         }.getOrElse { it.message ?: it.javaClass.simpleName }
     }
 
     // Keep a BufferedWriter open per log file
-    private fun appendInternal(networkName: String, buffer: String, line: String) {
+    private fun appendInternal(networkName: String, buffer: String, line: String, timeMs: Long) {
         val dir = File(internalRoot(), safeNetworkDirName(networkName))
         dir.mkdirs()
-        val f = File(dir, fileNameNow(buffer))
+        val f = File(dir, fileNameAt(buffer, timeMs))
         val cacheKey = f.absolutePath
         synchronized(writeLockFor(cacheKey)) {
             // A file deleted while the app runs is only unlinked, so the old writer keeps
@@ -559,6 +561,7 @@ class LogWriter(private val ctx: Context) {
                         end != null -> if (end <= cutoff) { closeWriter(absPath); runCatching { f.delete() } }
                         f.lastModified() < cutoff -> { closeWriter(absPath); runCatching { f.delete() } }
                         else -> runCatching {
+                            closeWriter(absPath)
                             val lines = f.readLines()
                             val kept = logLinesSince(lines, cutoff)
                             if (kept.size < lines.size) {
@@ -582,7 +585,7 @@ class LogWriter(private val ctx: Context) {
         val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
         // Walk one level of network-name subdirectories.
         val netDirs = queryChildren(resolver, treeUri, rootDocId)
-        for ((netDocId, _, netMime) in netDirs) {
+        for ((netDocId, netName, netMime) in netDirs) {
             if (netMime != Document.MIME_TYPE_DIR) continue
             val files = queryChildren(resolver, treeUri, netDocId)
             for ((fileDocId, _, _) in files) {
@@ -602,7 +605,7 @@ class LogWriter(private val ctx: Context) {
                     val end = datedLogFileEndMs(name)
                     // A conversation's one file, still written to: only its old lines go.
                     if (end == null && modMs != null && modMs >= cutoffMs) {
-                        trimSafFile(resolver, fileUri, cutoffMs)
+                        trimSafFile(resolver, fileUri, cutoffMs, "$treeUri|${netName.trim()}|$name")
                         return@runCatching
                     }
                     if ((end != null && end <= cutoffMs) || (end == null && modMs != null && modMs < cutoffMs)) {
@@ -624,14 +627,13 @@ class LogWriter(private val ctx: Context) {
     }
 
     /** Rewrites a SAF log [fileUri] without its lines older than [cutoffMs], when it has any. */
-    private fun trimSafFile(resolver: ContentResolver, fileUri: Uri, cutoffMs: Long) {
-        val writerKey = safWriters.keys().firstOrNull { safFileCache[it] == fileUri }
-        val lock = writerKey?.let { writeLockFor(it) } ?: Any()
-        synchronized(lock) {
+    private fun trimSafFile(resolver: ContentResolver, fileUri: Uri, cutoffMs: Long, cacheKey: String) {
+        // The lock its lines are written under, and its open stream closed first, so none is lost.
+        synchronized(writeLockFor(cacheKey)) {
+            safWriters.take(cacheKey)?.runCatching { close() }
             val lines = resolver.openInputStream(fileUri)?.bufferedReader()?.use { it.readLines() } ?: return
             val kept = logLinesSince(lines, cutoffMs)
             if (kept.size == lines.size) return
-            writerKey?.let { k -> safWriters.take(k)?.runCatching { close() } }
             resolver.openOutputStream(fileUri, "wt")?.use { out ->
                 out.write((if (kept.isEmpty()) "" else kept.joinToString("\n", postfix = "\n")).toByteArray(Charsets.UTF_8))
             }
@@ -639,10 +641,10 @@ class LogWriter(private val ctx: Context) {
     }
 
     // SAF helpers
-    private fun appendSaf(treeUri: Uri, networkName: String, buffer: String, line: String) {
+    private fun appendSaf(treeUri: Uri, networkName: String, buffer: String, line: String, timeMs: Long) {
         val resolver = ctx.contentResolver
         val netDirName = safeNetworkDirName(networkName)
-        val fileName = fileNameNow(buffer)
+        val fileName = fileNameAt(buffer, timeMs)
         val cacheKey = "$treeUri|$netDirName|$fileName"
 
         // Per-file lock, shared with the internal path. The two key namespaces are distinct

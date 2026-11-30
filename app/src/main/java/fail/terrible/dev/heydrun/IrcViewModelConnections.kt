@@ -360,6 +360,8 @@ internal fun IrcViewModel.maybeRestoreDesiredConnections() {
     if (desiredNetworkIdsApplied) return
     if (!desiredNetworkIdsLoaded) return
     val st = _state.value
+    // Not before Settings are read; their collector calls this once they are.
+    if (!st.settingsLoaded) return
     if (st.networks.isEmpty()) return
 
     if (!st.settings.keepAliveInBackground) return

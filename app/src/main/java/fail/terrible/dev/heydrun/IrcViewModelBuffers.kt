@@ -551,7 +551,7 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
     val buf0 = st.buffers[key] ?: return
     // Not before Settings are read: whether history or the log is read, and from where, depends
     // on them. Buffers made before then are read once they are.
-    if (!st.settingsLoaded) return
+    if (!st.settingsLoaded || !channelPrefsLoaded) return
     if (!scrollbackRequested.add(key)) return
 
     val (netId, bufferName) = splitKey(key)
@@ -852,7 +852,7 @@ fun IrcViewModel.finishClose(key: String, deleteHistory: Boolean, parted: Boolea
             pendingCloseAfterPart.add(key)
             // Close immediately; we still send PART but suppress recreating the buffer on the echo.
             removeBuffer(key)
-            viewModelScope.launch { runCatching { cli.sendRaw(cli.partCommand(name)) } }
+            launchLogged { cli.sendRaw(cli.partCommand(name)) }
         } else {
             removeBuffer(key)
         }
@@ -898,7 +898,7 @@ internal fun IrcViewModel.removeBuffer(key: String) {
     run {
         val (netId, bufferName) = splitKey(key)
         val netName = _state.value.networks.firstOrNull { it.id == netId }?.name ?: "network"
-        viewModelScope.launch(Dispatchers.IO) { runCatching { logs.releaseBuffer(netName, bufferName) } }
+        viewModelScope.launch(logLane) { runCatching { logs.releaseBuffer(netName, bufferName) } }
     }
 
     // Use atomic update to prevent race conditions
@@ -1888,7 +1888,7 @@ internal fun IrcViewModel.writeLogLine(
     scope.launch(logLane) {
         if (dayLine) logDayChangedLine(bufferKey, netName, bufferName, ts, logFolderUri)
         val err = runCatching {
-            logs.append(netName, bufferName, logLine, logFolderUri)
+            logs.append(netName, bufferName, logLine, logFolderUri, ts)
         }.getOrElse { t -> t.message ?: t::class.java.simpleName }
         // A failure is reported in the server buffer. That report is logged in turn only
         // when the server buffer is logged, so a failing folder cannot loop.
@@ -1913,11 +1913,12 @@ internal fun IrcViewModel.logDayChangedLine(bufferKey: String, netName: String, 
         logs.readTail(netName, bufferName, 1, logFolderUri).lastOrNull()?.let { logLineTimeMs(it) }
             ?.let { java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault()).toLocalDate() }
     }.getOrNull()
-    lastLoggedDay[bufferKey] = day
+    // Only forward: a replay from an earlier day doesn't set it back, to be marked again after.
+    if (last == null || day.isAfter(last)) lastLoggedDay[bufferKey] = day
     if (last != null && day.isAfter(last)) {
         // In English, as irssi writes it.
         val text = LOG_DAY_CHANGED + day.format(java.time.format.DateTimeFormatter.ofPattern("EEE MMM dd yyyy", java.util.Locale.US))
-        runCatching { logs.append(netName, bufferName, text, logFolderUri) }
+        runCatching { logs.append(netName, bufferName, text, logFolderUri, ts) }
     }
 }
 

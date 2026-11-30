@@ -21,6 +21,7 @@ package fail.terrible.dev.heydrun
 
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
@@ -180,16 +181,19 @@ internal fun IrcViewModel.isBufferInView(bufferKey: String): Boolean {
 }
 
 /**
- * Loads the in-app sounds as soon as settings are read, with them on. Made on the first sound
+ * Loads the sounds as soon as Settings are read, in the volume they follow. Made on the first sound
  * wanted, they were still loading as networks connected on start, and a sound more than a moment
- * late is skipped, so the first ones, connected among them, were never heard.
+ * late is skipped, so the first ones, connected among them, were never heard. Loaded with in-app
+ * sounds off too, as a mention or private message sounds either way. Not before Settings are
+ * read, which would load them for the default volume and then again for the chosen one.
  */
 internal fun IrcViewModel.launchSoundLoading() {
     viewModelScope.launch {
         _state
-            .map { Triple(it.settings.appSoundsEnabled, it.settings.appSoundStream, it.settings.appSoundCustom) }
+            .filter { it.settingsLoaded }
+            .map { it.settings.appSoundStream to it.settings.appSoundCustom }
             .distinctUntilChanged()
-            .collect { (on, stream, custom) -> if (on) appSoundsFor(stream).applyCustom(custom) }
+            .collect { (stream, custom) -> appSoundsFor(stream).applyCustom(custom) }
     }
 }
 

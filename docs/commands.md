@@ -16,7 +16,7 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/notice <target> <text>` | Send a NOTICE to a user or channel |
 | `/react <emoji> [n]` | Add an emoji reaction to a recent message (n = how many back; default 1) |
 | `/unreact <emoji> [n]` | Remove your emoji reaction from a recent message |
-| `/np [-show \| auto [on\|off]]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent. Needs notification access, which Heydrun asks for the first time. |
+| `/np [-show \| auto [on\|off] \| settings]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent; `/np settings` opens it. Needs notification access, which Heydrun asks for the first time. |
 | `/amsg <message>` | Send a message to all open channels |
 | `/ame <action>` | Send an action to all open channels |
 
@@ -212,7 +212,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/slap <nick>` | Slap a user with a fish |
 | `/raw <command>` | Send a raw IRC line to the server |
 | `/quote <command>` | Alias for /raw — send a raw IRC line to the server |
-| `/sysinfo [part] [-show]` | Post your phone's details to the buffer: the parts switched on in Settings, Extras, System info, by default the app version, device and Android version, processor, memory, storage, graphics and uptime. A part's name, such as `battery`, `fold`, `screenreader` or `services`, sends just that one, on or off; `safe` sends the parts you have on but leaves out every one that reveals more, such as your screen reader or IP addresses; `-show` shows it to you without sending it. The device is named by maker and model, never by the name you gave the phone. |
+| `/sysinfo [part \| safe \| settings] [-show]` | Post your phone's details to the buffer: the parts switched on in Settings, Extras, System info, by default the app version, device and Android version, processor, memory, storage, graphics and uptime. A part's name, such as `battery`, `fold`, `screenreader` or `services`, sends just that one, on or off; `safe` sends the parts you have on but leaves out every one that reveals more, such as your screen reader or IP addresses; `-show` shows it to you without sending it; `settings` opens System info in Settings, to choose the parts. The device is named by maker and model, never by the name you gave the phone. |
 | `/flip` | Flip a table |
 | `/set [name] [value]` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |

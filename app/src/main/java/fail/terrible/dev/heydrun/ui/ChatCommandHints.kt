@@ -205,7 +205,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("flip", "/flip", R.string.cmd_flip),
     IrcCommand("raw", "/raw <command>", R.string.cmd_raw),
     IrcCommand("quote", "/quote <command>", R.string.cmd_quote),
-    IrcCommand("np", "/np [-show]", R.string.cmd_np),
+    IrcCommand("np", "/np [settings | auto [on | off]] [-show]", R.string.cmd_np),
     IrcCommand("nowplaying", "/nowplaying [-show]", R.string.cmd_np),
     IrcCommand("script", "/script [list | load <name> | unload <name> | reload | install <name>]", R.string.cmd_script),
     IrcCommand("help", "/help [command]", R.string.cmd_help),
@@ -238,7 +238,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("links", "/links", R.string.cmd_links),
     IrcCommand("map", "/map", R.string.cmd_map),
     IrcCommand("hexeval", "/hexeval <expression>", R.string.cmd_hexeval),
-    IrcCommand("sysinfo", "/sysinfo [safe | app | device | cpu | memory | storage | graphics | uptime | battery] [-show]", R.string.cmd_sysinfo),
+    IrcCommand("sysinfo", "/sysinfo [settings | safe | app | device | cpu | memory | storage | graphics | uptime | battery] [-show]", R.string.cmd_sysinfo),
 
     // Query / services shorthands
     IrcCommand("query", "/query <nick> [message]", R.string.cmd_query),

@@ -8,7 +8,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - Keep history, in Settings, History and logs, off by default: conversations kept on your phone, where no other app can read them, so a buffer opens with what was said before and you can scroll back through it, even offline. Once nothing older is kept, a server that keeps history is asked, as before. Search logs searches it too. Kept for 90 days unless you choose otherwise, with Delete history. The welcome screen asks about history, text logs and encrypted messages, all off unless chosen.
 - Log encrypted messages is now Keep encrypted messages, and covers the kept history as well as the logs.
 - The invite settings are under Chat, and Join channels you're invited to is now Auto-join on invite.
-- System info has All parts on and off, and All revealing parts on and off; `/sysinfo safe` sends the parts you have on without those that reveal more. Server notices has All sounds on and off, and All notifications on and off.
+- System info has All parts on and off, and All revealing parts on and off; `/sysinfo safe` sends the parts you have on without those that reveal more. `/sysinfo settings` opens System info, and `/np settings` the Now playing settings. Server notices has All sounds on and off, and All notifications on and off.
 - Buttons that turn many switches on or off say so at once, and a new message replaces the one showing rather than waiting for it to go.
 - `/nlist` shows or hides the nick list however the chat shows it, as the pop-up list too, where before it changed only the side panel's setting. `/nicks` lists a channel's people in the chat, as Heydrun has them.
 

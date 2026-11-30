@@ -1240,6 +1240,17 @@ class IrcViewModel(
         _state.update { st -> st.copy(pendingShareText = null, pendingShareTarget = null) }
     }
 
+    /** Opens Settings at [page], a category's name, and with [key] at that row, as /sysinfo settings does. */
+    fun openSettingsAt(page: String, key: String? = null) {
+        _state.update { it.copy(settingsRequest = SettingsRequest(page, key)) }
+        goTo(AppScreen.SETTINGS)
+    }
+
+    /** Settings has opened the page asked for. */
+    fun settingsRequestDone() {
+        _state.update { it.copy(settingsRequest = null) }
+    }
+
     fun goTo(screen: AppScreen) {
         _state.update { st -> st.copy(screen = screen) }
         if (screen == AppScreen.LIST) requestList()

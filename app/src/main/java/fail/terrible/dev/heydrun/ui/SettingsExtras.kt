@@ -69,6 +69,7 @@ item(key = "np_format") {
         label = stringResource(R.string.setting_np_format),
         placeholder = NowPlayingReader.DEFAULT_FORMAT,
         hint = stringResource(R.string.setting_np_format_desc),
+        modifier = Modifier.settingTarget("np_format"),
     )
 }
 // When buffers set to announce what's playing say it, and how often at most.

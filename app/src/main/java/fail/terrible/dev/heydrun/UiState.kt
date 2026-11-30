@@ -1032,6 +1032,9 @@ data class LogSearchState(
     val serverSearched: Int = 0,
 )
 
+/** A settings page for the settings screen to open, by its category's name, and the row to go to on it. */
+data class SettingsRequest(val page: String, val key: String? = null)
+
 data class UiState(
     val connected: Boolean = false,
     val connecting: Boolean = false,
@@ -1092,6 +1095,8 @@ data class UiState(
 
     val showBufferList: Boolean = true,
     val showNickList: Boolean = false,
+    /** A page a command asked Settings to open, until it has. */
+    val settingsRequest: SettingsRequest? = null,
     val channelsOnly: Boolean = false,
 
     // /LIST UI (active network only)

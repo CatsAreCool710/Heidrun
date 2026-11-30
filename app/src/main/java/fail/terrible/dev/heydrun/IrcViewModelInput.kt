@@ -702,6 +702,11 @@ private suspend fun IrcViewModel.runSingleInput(
                 val words = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
                 val show = words.any { it.equals("-show", ignoreCase = true) }
                 val part = words.firstOrNull { !it.startsWith("-") }?.lowercase()
+                // /sysinfo settings: its page, to choose the parts.
+                if (part == "settings") {
+                    withContext(Dispatchers.Main) { openSettingsAt("SYSINFO") }
+                    return
+                }
                 val safeOnly = part == "safe"
                 if (part != null && !safeOnly && part !in SYSINFO_PARTS) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.sysinfo_unknown_part, part), isLocal = true, doNotify = false)
@@ -846,6 +851,11 @@ private suspend fun IrcViewModel.runSingleInput(
                 val arg = cmdLine.substringAfter(' ', "").trim()
                 val show = arg.equals("-show", ignoreCase = true)
                 val info = { t: String -> append(currentKey, from = null, text = "*** $t", isLocal = true, doNotify = false) }
+                // /np settings: its settings, in Extras.
+                if (arg.equals("settings", ignoreCase = true)) {
+                    withContext(Dispatchers.Main) { openSettingsAt("EXTRAS", "np_format") }
+                    return
+                }
                 // /np auto [on|off]: whether this buffer says what's playing as it changes.
                 if (arg.split(Regex("\\s+")).firstOrNull().equals("auto", ignoreCase = true)) {
                     val prefs = channelPrefsFor(currentKey)

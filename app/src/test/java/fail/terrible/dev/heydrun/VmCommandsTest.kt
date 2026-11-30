@@ -62,6 +62,17 @@ class VmCommandsTest : VmTest() {
     }
 
     @Test
+    fun settingsAfterSysinfoOrNpOpensTheirPage() {
+        val h = app()
+        h.type("/sysinfo settings")
+        h.waitFor { h.vm.state.value.settingsRequest == SettingsRequest("SYSINFO") }
+        assertTrue(h.vm.state.value.screen == AppScreen.SETTINGS)
+        h.vm.settingsRequestDone()
+        h.type("/np settings")
+        h.waitFor { h.vm.state.value.settingsRequest == SettingsRequest("EXTRAS", "np_format") }
+    }
+
+    @Test
     fun echoAndCap() {
         val h = app()
         h.type("/echo just for me")

@@ -130,6 +130,8 @@ fun SettingsScreen(
     onMeasureLogs: suspend () -> Long = { 0L },
     onExportLogs: (Uri) -> Unit = {},
     onDeleteLogs: (onDone: () -> Unit) -> Unit = {},
+    /** The page a command asked for has been opened. */
+    onSettingsRequestDone: () -> Unit = {},
     /** Bytes the kept history takes. */
     onMeasureHistory: suspend () -> Long = { 0L },
     onDeleteHistory: (onDone: () -> Unit) -> Unit = {},
@@ -385,6 +387,16 @@ fun SettingsScreen(
             }
             if (jumpTo == target) jumpTo = null
             jumpedTo = target
+        }
+        // A page a command asked for, such as /sysinfo settings, and its row when it names one.
+        LaunchedEffect(state.settingsRequest) {
+            val r = state.settingsRequest ?: return@LaunchedEffect
+            val cat = SettingsCategory.entries.firstOrNull { it.name == r.page }
+            if (cat != null) {
+                if (onePage) jumpTo = cat else { picked = cat; lastPicked = cat }
+                if (r.key != null) goneTo = SettingTarget(cat, r.key)
+            }
+            onSettingsRequestDone()
         }
         // A setting gone to: once its page is open and any heading jump is done, page down to its
         // row, bring it to the top and give it the screen reader's focus, then let go.

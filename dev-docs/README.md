@@ -4,6 +4,7 @@ These pages are for working on Heydrun itself. The guides for using it are in [d
 
 - [Contributing](../CONTRIBUTING.md): reporting bugs, building, and what a change needs.
 - [The accessibility kit](accessibility-kit.md): the shared parts Heydrun's screens are built from, and why each works the way it does.
+- [Settings, history and logs](settings-history-logs.md): adding a setting or a settings page, the rules every page follows, and how the kept history and the text logs are stored.
 - [Releasing](releasing.md): the dev and stable channels, version numbers, and how to publish a release.
 - [+AGE handshake](age-handshake-spec.md), [+AGE wire format](age-wire-format.md) and [+AGM wire format](agm-wire-format.md): the encryption protocols Heydrun shares with HexDroid.
 

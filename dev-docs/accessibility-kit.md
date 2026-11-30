@@ -9,9 +9,9 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heydrun.ui.kit
 | Part | Use it for | File |
 |---|---|---|
 | `SwitchRow`, `CheckRow`, `RadioGroup`, `ChoicePicker`, `AnnotatedChoicePicker` | Any on/off, yes/no or one-of-a-few choice, shown or in a drop-down | `ui/kit/KitRows.kt` |
-| `KitDialog`, `DialogAction`, `ConfirmDialog`, `InfoDialog` | Every dialog, asking before what's hard to undo, and showing something with only Close | `ui/kit/KitDialogs.kt` |
+| `KitDialog`, `DialogAction`, `ConfirmDialog`, `InfoDialog`, `ChoiceDialog` | Every dialog, asking before what's hard to undo, and showing something with only Close | `ui/kit/KitDialogs.kt` |
 | `KitButton`, `ButtonStyle`, `StepButton`, `ActionRow` | Every button, a − or + that steps a value, and every row that does one thing | `ui/kit/KitButtons.kt` |
-| `KitField`, `FieldKind`, `Modifier.fieldError` | Every text field, and the error of one that can't be a `KitField` | `ui/kit/KitFields.kt` |
+| `KitField`, `KitNumberField`, `FieldKind`, `Modifier.fieldError` | Every text field, a whole number within a range, and the error of one that can't be a `KitField` | `ui/kit/KitFields.kt` |
 | `Heading`, `MenuButton`, `ActionsMenuButton` | Titles and menus | `ui/kit/KitStructure.kt` |
 | `feedback()`, `LocalFeedback` | Telling the user what happened, from the view model or a screen | `IrcViewModelFeedback.kt`, `ui/kit/KitFeedback.kt` |
 | `copyText()` | Copying, with keys and passwords marked sensitive | `ui/kit/KitFeedback.kt` |
@@ -55,11 +55,11 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heydrun.ui.kit
 
 **Dialogs start focus somewhere safe.** On a TV, focus starts on the main button, or on Cancel when the main button is `destructive`, so pressing OK can't delete by accident. A dialog that's for typing passes `contentTakesFocus` and puts `tvInitialFocus()` on its field. Titles are headings. A dialog whose content is a list, or takes drags, passes `scroll = false`.
 
-**Say when a switch depends on another.** `disabledReason = stringResource(R.string.kit_turn_on_first, …)` names the switch to turn on first.
+**Say when a switch depends on another.** `disabledReason = stringResource(R.string.kit_turn_on_first, …)` names the switch to turn on first. Settings pages hide three or more under their switch and grey out one or two; see [Settings, history and logs](settings-history-logs.md#how-settings-pages-behave).
 
 **Compare names as the server does.** Nicks and channels are equal when the server says so: under rfc1459, `[` is `{`'s capital. Use `sameName`, `casefoldText` or `NetConnState.fold`, never `lowercase()` or `ignoreCase`, for a name a user typed or saved.
 
-**Exceptions.** A few things aren't the kit's, because they don't fit it: four dialogs (the paste guard, the encryption panel, key capture, the account registration flow), a script's row with its badges, the floating window's compact message box, NumberSettingField, and Load older messages, whose label gives way to a spinner. `AccessibilityKitTest` lists each by file with why, and fails on any new hand-built dialog, switch row, button, field or drop-down.
+**No exceptions.** Every dialog, switch row, button, text field and drop-down is now the kit's. `AccessibilityKitTest` allows hand-built ones only in the kit's own files, and fails on any new one elsewhere; if one ever has to be left out, list it there by file, with why.
 
 ## Checking
 

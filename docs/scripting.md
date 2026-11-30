@@ -69,6 +69,17 @@ unset %count
 
 `inc`, `dec` and `unset` take the variable **name** (`inc %count`), not its value.
 
+### Saved `set -p`
+`set -p %name <value>` sets a global and saves it, so it's there again after Heydrun
+restarts or the script reloads: a counter, a score, a setting someone chose. Lists and maps
+are saved whole. Each script keeps its own, and they go when the script is removed; `unset`
+forgets one. Saved values stay on the phone, in Heydrun's own storage, up to 256 KB a script.
+
+```
+on LOAD { if ($len(%greeted) == 0) { set -p %greeted 0 } }
+alias hi { set -p %greeted $calc(%greeted + 1) | echo -a hello number %greeted }
+```
+
 ### Locals `set -l`
 `set -l %name <value>` writes a variable that lives only for the current handler or
 alias **call** (and any `foreach` item variable is local the same way). Locals shadow
@@ -259,6 +270,7 @@ One command per statement (verb first). Full set:
 |---|---|
 | `set %v <value>` | assign a global (value is `set`-trimmed); `set %v` with no value clears it to "" |
 | `set -l %v <value>` | assign a **local** (current handler/alias call only) |
+| `set -p %v <value>` | assign a global and **save** it for next time |
 | `unset %v` | remove a variable |
 | `inc %v` / `dec %v` | +1 / −1 numeric |
 | `push %v <value>` | append to a list variable |
@@ -269,6 +281,8 @@ One command per statement (verb first). Full set:
 | `raw <line>` | send a raw IRC line |
 | `signal <name> [args…]` | fire `SIGNAL:<name>` now |
 | `timer <ms> <signal> [args…]` | fire `SIGNAL:<signal>` after `<ms>` (at least 20) |
+| `timer -n <name> [-r <times>] <ms> <signal> [args…]` | a named timer: starting one of the same name replaces it; `-r` runs it that many times, `-r 0` until stopped (at least 250 ms apart); `$timer` in the handler is its name |
+| `timer -off <name>` | stop a named timer, or every one with `*`; `$timers` lists those running |
 | `log <text>` / `debug <text>` | write `<text>` to the script debug log (development aid) |
 | `sidebar add\|remove...` | manage a sidebar launcher (see §11) |
 | `http.get <url> <signal> [ctx…]` | async GET, result to `SIGNAL:<signal>` (§10) |

@@ -138,6 +138,24 @@ interface EngineCallbacks {
     /** Schedule a one-shot `SIGNAL:<signal>` after [delayMs] (host-side timer; fires on Main). */
     fun scheduleSignal(delayMs: Long, signal: String, args: List<String>)
 
+    /**
+     * Start the timer [name], replacing one of that name: `SIGNAL:<signal>` every [delayMs], [times]
+     * times, or with 0 until stopped, with `$timer` its name. False when too many are running.
+     */
+    fun scheduleTimer(name: String, delayMs: Long, times: Int, signal: String, args: List<String>): Boolean = false
+
+    /** Stop the timer [name], or every one with `*`; false when none was running. */
+    fun cancelTimer(name: String): Boolean = false
+
+    /** The named timers running. */
+    fun timerNames(): List<String> = emptyList()
+
+    /** [script]'s saved variables, by name, each as JSON. */
+    fun savedVars(script: String): Map<String, String> = emptyMap()
+
+    /** Save one of [script]'s variables as JSON, or forget it with a null [value]. */
+    fun saveVar(script: String, name: String, value: String?) {}
+
     /** Mount a script-built view tree onto the active surface (rendered by ScriptSurface). */
     fun mountView(view: ScriptView)
 

@@ -85,6 +85,7 @@ class ScriptEngine(
 
     fun shutdown() {
         generation++
+        namedTimers.clear()
         eventHandlers.clear()
         commandHandlers.clear()
         backend.shutdown()
@@ -103,6 +104,7 @@ class ScriptEngine(
     /** Full reload: drop handlers + the interpreter scope, then re-init. Caller re-loads scripts after. */
     fun resetHandlers() {
         generation++
+        namedTimers.clear()
         eventHandlers.clear()
         commandHandlers.clear()
         backend.reset()
@@ -330,6 +332,53 @@ class ScriptEngine(
                 raiseEvent("SIGNAL:${signal.uppercase()}", f, args)
             }
         }
+
+        override fun scheduleTimer(name: String, delayMs: Long, times: Int, signal: String, args: List<String>): Boolean {
+            if (name !in namedTimers && namedTimers.size >= MAX_NAMED_TIMERS) return false
+            val token = ++timerSeq
+            namedTimers[name] = token
+            val net = curNet; val buf = curBuf
+            val gen = generation
+            // A repeating timer waits at least a little, so one can't keep the main thread busy.
+            val every = if (times == 1) delayMs else delayMs.coerceAtLeast(MIN_REPEAT_MS)
+            fun arm(left: Int) {
+                host.postDelayed(every) {
+                    // Stopped, replaced by one of the same name, or the scripts reloaded.
+                    if (gen != generation || namedTimers[name] != token) return@postDelayed
+                    val last = left == 1
+                    if (last) namedTimers.remove(name)
+                    val f = HashMap<String, String>(3)
+                    net?.let { f["__net"] = it }; buf?.let { f["__buf"] = it }
+                    f["timer"] = name
+                    raiseEvent("SIGNAL:${signal.uppercase()}", f, args)
+                    if (!last && namedTimers[name] == token) arm(if (left == 0) 0 else left - 1)
+                }
+            }
+            arm(times)
+            return true
+        }
+
+        override fun cancelTimer(name: String): Boolean =
+            if (name == "*") namedTimers.isNotEmpty().also { namedTimers.clear() } else namedTimers.remove(name) != null
+
+        override fun timerNames(): List<String> = namedTimers.keys.toList()
+
+        override fun savedVars(script: String): Map<String, String> =
+            runCatching { host.loadScriptVars(script) }.getOrDefault(emptyMap())
+
+        override fun saveVar(script: String, name: String, value: String?) {
+            runCatching { host.saveScriptVar(script, name, value) }
+        }
+    }
+
+    /** Named timers running, by name, each with the token of its latest start. */
+    private val namedTimers = LinkedHashMap<String, Long>()
+    private var timerSeq = 0L
+
+    private companion object {
+        /** More than this many named timers at once is a script gone wrong. */
+        const val MAX_NAMED_TIMERS = 100
+        const val MIN_REPEAT_MS = 250L
     }
 
     /**

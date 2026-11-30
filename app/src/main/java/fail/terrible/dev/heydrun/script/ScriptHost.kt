@@ -90,6 +90,12 @@ interface ScriptHost {
     /** Run [block] on the main thread after [delayMs] (host owns the timer). */
     fun postDelayed(delayMs: Long, block: () -> Unit)
 
+    /** [script]'s saved variables, by name, as saved: kept when Heydrun restarts. */
+    fun loadScriptVars(script: String): Map<String, String> = emptyMap()
+
+    /** Save, or with a null [value] forget, one of [script]'s variables. */
+    fun saveScriptVar(script: String, name: String, value: String?) {}
+
     /** Put a script-built [ScriptView] tree into _state so ScriptSurface renders it. */
     fun mountView(view: ScriptView)
 

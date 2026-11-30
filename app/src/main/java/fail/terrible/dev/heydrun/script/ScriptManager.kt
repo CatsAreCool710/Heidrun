@@ -276,6 +276,8 @@ class ScriptManager(
         // has no shipped copy to come back, so its name isn't recorded.
         if (real in bundledNames()) ed.putStringSet(KEY_SUPPRESSED, suppressedSet().apply { add(real) })
         ed.apply()
+        // What it saved goes with it.
+        assetCtx.getSharedPreferences("script_vars", Context.MODE_PRIVATE).edit().remove(name).remove(real).apply()
         reloadAll()
     }
 

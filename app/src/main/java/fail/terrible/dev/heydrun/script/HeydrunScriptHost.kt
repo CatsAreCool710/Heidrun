@@ -114,6 +114,33 @@ class HeydrunScriptHost(
         main.postDelayed({ if (!closed) safe(block) }, delayMs.coerceAtLeast(MIN_TIMER_MS))
     }
 
+    /** Saved variables, a JSON object per script, kept in the app's own storage. */
+    private val savedVars by lazy { vm.appContext.getSharedPreferences("script_vars", android.content.Context.MODE_PRIVATE) }
+
+    private fun savedOf(script: String): org.json.JSONObject =
+        runCatching { org.json.JSONObject(savedVars.getString(script, null) ?: "{}") }.getOrDefault(org.json.JSONObject())
+
+    override fun loadScriptVars(script: String): Map<String, String> {
+        val o = savedOf(script)
+        return o.keys().asSequence().associateWith { o.optString(it) }
+    }
+
+    override fun saveScriptVar(script: String, name: String, value: String?) {
+        val o = savedOf(script)
+        if (value == null) {
+            if (!o.has(name)) return
+            o.remove(name)
+        } else {
+            o.put(name, value)
+        }
+        val json = o.toString()
+        if (json.length > MAX_SAVED_CHARS) {
+            logDebug(script, "saved variables over ${MAX_SAVED_CHARS / 1024} KB: %$name not saved")
+            return
+        }
+        savedVars.edit().putString(script, json).apply()
+    }
+
     private inline fun safe(block: () -> Unit) =
         try { block() } catch (t: Throwable) { Log.w(TAG, "script task failed", t) }
 
@@ -446,5 +473,7 @@ class HeydrunScriptHost(
         const val MAX_RESPONSE_CHARS = 1024 * 1024
         /** Floor on timer delays, so a script re-arming a zero timer cannot spin the main thread. */
         const val MIN_TIMER_MS = 20L
+        /** A script's saved variables, all together, as JSON. */
+        const val MAX_SAVED_CHARS = 256 * 1024
     }
 }

@@ -61,6 +61,13 @@ class FakeHost : ScriptHost {
     override fun mediaPick(network: String?, buffer: String?, mimeFilter: String, owner: String, userInitiated: Boolean, onResult: (ScriptMediaRef?) -> Unit) = onResult(null)
     override fun mediaUpload(req: ScriptUploadRequest, onResult: (ScriptHttpResponse) -> Unit) = onResult(ScriptHttpResponse(false, 0, "", "no file"))
 
+    /** Saved variables, by script, then name: what a restart would find. */
+    val saved = mutableMapOf<String, MutableMap<String, String>>()
+    override fun loadScriptVars(script: String): Map<String, String> = saved[script].orEmpty()
+    override fun saveScriptVar(script: String, name: String, value: String?) {
+        if (value == null) saved[script]?.remove(name) else saved.getOrPut(script) { mutableMapOf() }[name] = value
+    }
+
     /** Runs the timers waiting now; those they set wait for the next call. */
     fun runTimers() { val due = timers.toList(); timers.clear(); due.forEach { it.second() } }
 }
@@ -69,8 +76,7 @@ class FakeHost : ScriptHost {
  * An engine with [scripts] loaded, by name, over a [FakeHost]; LOAD handlers have run. In test
  * sources `§` stands for `$`, which Kotlin strings would take as a template.
  */
-class Hex(vararg scripts: Pair<String, String>, budget: Budget? = null) {
-    val host = FakeHost()
+class Hex(vararg scripts: Pair<String, String>, budget: Budget? = null, val host: FakeHost = FakeHost()) {
     val engine = ScriptEngine(host, HexScriptBackend())
     /** Each script's load error, by name; none for a script that loaded. */
     val errors = LinkedHashMap<String, String>()

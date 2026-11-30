@@ -54,6 +54,8 @@ class HexScriptBackend : ScriptBackend {
             val msg = "load error: ${e.message ?: e.javaClass.simpleName}"; cb.log("[$name] $msg"); return msg
         }
         for (b in blocks) owners[b] = name
+        // What it saved with set -p, as it left it.
+        for ((k, v) in cb.savedVars(name)) globals[k] = JsonLite.read(v)
         // A handler for an event that is never raised would load cleanly and never run; say so.
         for (b in blocks) if (b.kind == HexBlock.Kind.EVENT && !b.name.startsWith("SIGNAL:") && b.name !in KNOWN_EVENTS) {
             cb.log("[$name] warning: 'on ${b.name}' is not an event Heydrun raises, so this handler never runs")
@@ -243,7 +245,8 @@ class HexScriptBackend : ScriptBackend {
         val raw = c.rawArgs
         when (verb) {
             "set" -> doSet(raw, env)
-            "unset" -> { val n = varName(raw.trim().substringBefore(' ')); env.locals.remove(n); globals.remove(n) }
+            // Forgets a saved one too.
+            "unset" -> { val n = varName(raw.trim().substringBefore(' ')); env.locals.remove(n); globals.remove(n); env.owner?.let { cb.saveVar(it, n, null) } }
             "inc" -> bumpVar(raw, env, +1)
             "dec" -> bumpVar(raw, env, -1)
             "push" -> { val (nm, rest) = head(raw); varRef(varName(nm), env)?.let { HexValues.push(it, evalVal(rest, env)) } }
@@ -302,13 +305,16 @@ class HexScriptBackend : ScriptBackend {
         return if (fl == Flow.HALT) Flow.HALT else Flow.NORMAL
     }
 
+    /** `set %v x`, a global; `set -l %v x`, a local; `set -p %v x`, a global saved for next time. */
     private fun doSet(raw: String, env: Env) {
-        var s = raw.trim(); var local = false
+        var s = raw.trim(); var local = false; var saved = false
         if (s.startsWith("-l ")) { local = true; s = s.removePrefix("-l ").trim() }
+        else if (s.startsWith("-p ")) { saved = true; s = s.removePrefix("-p ").trim() }
         val sp = s.indexOf(' ')
         val name = varName(if (sp < 0) s else s.substring(0, sp))
         val value = if (sp < 0) HexVal.EMPTY else evalVal(s.substring(sp + 1), env)
         if (local) env.locals[name] = value else globals[name] = value
+        if (saved) env.owner?.let { cb.saveVar(it, name, JsonLite.write(value)) }
     }
 
     private fun bumpVar(raw: String, env: Env, by: Int) {
@@ -320,12 +326,30 @@ class HexScriptBackend : ScriptBackend {
         if (env.locals.containsKey(name)) env.locals[name] = nv else globals[name] = nv
     }
 
+    /**
+     * `timer <ms> <signal> [args]`, once; `timer -n <name> [-r <times>] <ms> <signal> [args]`,
+     * named, so it can be replaced and stopped, [times] times or with 0 until stopped;
+     * `timer -off <name>`, or `*` for all.
+     */
     private fun doTimer(raw: String, env: Env) {
-        val a = expand(raw, env).trim().split(' ')
+        val a = expand(raw, env).trim().split(WHITESPACE).toMutableList()
+        if (a.firstOrNull() == "-off") { if (a.size > 1) cb.cancelTimer(a[1]); return }
+        var name: String? = null
+        var times = 1
+        while (a.size >= 2 && (a[0] == "-n" || a[0] == "-r")) {
+            if (a[0] == "-n") name = a[1] else times = a[1].toIntOrNull()?.coerceAtLeast(0) ?: 1
+            a.removeAt(0); a.removeAt(0)
+        }
         if (a.size < 2) return
         val ms = a[0].toLongOrNull() ?: return
-        cb.scheduleSignal(ms, a[1].uppercase(), a.drop(2))
+        val signal = a[1].uppercase()
+        if (name == null && times == 1) { cb.scheduleSignal(ms, signal, a.drop(2)); return }
+        val n = name ?: "timer${++unnamedTimers}"
+        if (!cb.scheduleTimer(n, ms, times, signal, a.drop(2))) cb.log("timer: too many running, so $n didn't start")
     }
+
+    /** Names for repeating timers started without one. */
+    private var unnamedTimers = 0
 
     /**
      * http.get [flags] <url> <signal> [ctx...]
@@ -797,6 +821,13 @@ class HexScriptBackend : ScriptBackend {
                 else -> append(c)
             }
         }
+        /** JSON as a value: objects as maps, arrays as lists, the rest as text. */
+        fun read(body: String): HexVal = toVal(try { P(body).value() } catch (_: Throwable) { body })
+        private fun toVal(v: Any?): HexVal = when (v) {
+            is Map<*, *> -> HexValues.map(v.entries.map { (k, x) -> k.toString() to toVal(x) })
+            is List<*> -> HexValues.list(v.map { toVal(it) })
+            else -> HexVal.Str(str(v))
+        }
         fun path(body: String, path: String): String {
             var cur: Any? = try { P(body).value() } catch (_: Throwable) { return "" }
             if (path.isNotEmpty()) for (seg in path.split('.')) {
@@ -1116,6 +1147,7 @@ class HexScriptBackend : ScriptBackend {
             "pick" -> { val l = (v(0) as? HexVal.Lst)?.items; if (l.isNullOrEmpty()) HexVal.Str("") else l[kotlin.random.Random.Default.nextInt(l.size)] }
             "shuffle" -> HexVal.Lst(((v(0) as? HexVal.Lst)?.items?.toMutableList() ?: mutableListOf()).also { it.shuffle() })
             "tojson" -> HexVal.Str(JsonLite.write(v(0)))
+            "timers" -> HexVal.Lst(cb.timerNames().map { HexVal.Str(it) as HexVal }.toMutableList())
             // $iif(condition, then, else): the condition as `if` reads it; only the chosen side is worked out.
             "iif" -> if (argExprs.isNotEmpty() && evalCond(argExprs[0], env)) v(1) else v(2)
             // Where you are on IRC: networks, channels and the people in them, from the host.
@@ -1134,7 +1166,7 @@ class HexScriptBackend : ScriptBackend {
             "address", "account", "away", "awaymsg", "chanmodes", "lag", "server", "sysinfo",
         )
         /** Those that work without brackets too, unless the event has a field of that name. */
-        val IRC_BARE = setOf("networks", "chans", "account", "away", "awaymsg", "lag", "server", "sysinfo")
+        val IRC_BARE = setOf("networks", "chans", "account", "away", "awaymsg", "lag", "server", "sysinfo", "timers")
         /** In the order they're looked for: two-character ones before the one-character ones they start with. */
         val COMPARISON_OPS = listOf("===", "!==", "==", "!=", "<=", ">=", "<", ">", "isin", "iswm")
         val WHITESPACE = Regex("\\s+")

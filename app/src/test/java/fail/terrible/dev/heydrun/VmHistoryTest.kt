@@ -451,8 +451,12 @@ class VmHistoryTest : VmTest() {
         h.join("#same", "bob")
         val key = h.vm.bufKey(h.netId, "#same")
         h.waitFor { h.lines("#same").count { it.startsWith("line ") } == 100 }
-        repeat(3) { h.vm.loadOlderHistory(key); h.waitFor { h.buffer("#same")?.historyLoading == false } }
-        h.waitFor { h.lines("#same").count { it.startsWith("line ") } == 150 }
+        // Asked again whenever nothing's loading: a request while the opening load is still
+        // finishing is turned away, as it was on a slow machine.
+        h.waitFor {
+            if (h.buffer("#same")?.historyLoading == false) h.vm.loadOlderHistory(key)
+            h.lines("#same").count { it.startsWith("line ") } == 150
+        }
     }
 
     @Test

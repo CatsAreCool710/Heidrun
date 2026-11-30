@@ -71,7 +71,9 @@ internal class VmHarness(
         // From the defaults: the store lasts the whole run, so an earlier test's settings are in it.
         vm.updateSettings { UiSettings().settings() }
         vm.connectNetwork(netId)
-        waitFor { vm.state.value.connections[netId]?.connected == true }
+        // Connected is said as the socket opens; registered comes after the capabilities are
+        // settled. Waiting only for the first let a slow machine join before history was offered.
+        waitFor { vm.state.value.connections[netId]?.connected == true && vm.runtimes[netId]?.client?.registered == true }
         soundsLoaded()
     }
 

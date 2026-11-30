@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">Nickliste ausgeblendet</string>
     <string name="cmd_echo">Eine Zeile hier anzeigen, nur für dich</string>
     <string name="cmd_uptime">Sagen, wie lange Heydrun und das Telefon laufen</string>
-    <string name="cmd_lagcheck">Die Verzögerung jedes verbundenen Netzwerks sagen</string>
     <string name="cmd_lagnow">Die Verzögerung zu diesem Netzwerk jetzt messen und dir sagen</string>
     <string name="cmd_mylag">Die Verzögerung zu diesem Netzwerk jetzt messen und in dieser Unterhaltung sagen</string>
     <string name="cmd_knockout">Aus diesem Kanal kicken und bannen, der Bann endet nach einigen Minuten (5, wenn keine angegeben)</string>

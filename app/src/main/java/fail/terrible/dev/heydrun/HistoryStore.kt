@@ -26,6 +26,12 @@ import android.database.sqlite.SQLiteOpenHelper
 import fail.terrible.dev.heydrun.crypto.E2eScheme
 import org.json.JSONObject
 
+/** How long and how much history is kept: see [HistoryStore.tidy]. */
+data class HistoryPolicy(val days: Int, val eventsSooner: Boolean, val eventDays: Int, val maxMb: Int)
+
+/** The history's limits as Settings say. */
+val UiSettings.historyPolicy: HistoryPolicy get() = HistoryPolicy(historyDays, historyEventsSooner, historyEventDays, historyMaxMb)
+
 /**
  * The history kept on the phone to scroll back through: every line of a conversation as it was
  * shown, with its time, sender, kind and message id, in Android's own SQLite, in app storage
@@ -35,9 +41,6 @@ import org.json.JSONObject
  * message id is kept once whichever way it arrives, live or replayed by the server; one without
  * is kept once per sender, text and moment. Not thread-safe by itself: callers keep to one lane.
  */
-/** How long and how much history is kept: see [HistoryStore.tidy]. */
-data class HistoryPolicy(val days: Int, val eventsSooner: Boolean, val eventDays: Int, val maxMb: Int)
-
 class HistoryStore(context: Context?, name: String? = FILE_NAME) {
     private val helper = object : SQLiteOpenHelper(context, name, null, VERSION) {
         // Reading scrollback never waits on a line being kept.

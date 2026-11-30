@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">Liste des pseudos masquée</string>
     <string name="cmd_echo">Afficher une ligne ici, pour vous seul</string>
     <string name="cmd_uptime">Dire depuis combien de temps Heydrun et le téléphone tournent</string>
-    <string name="cmd_lagcheck">Dire le décalage de chaque réseau connecté</string>
     <string name="cmd_lagnow">Mesurer maintenant le décalage vers ce réseau et vous le dire</string>
     <string name="cmd_mylag">Mesurer maintenant le décalage vers ce réseau et le dire dans cette conversation</string>
     <string name="cmd_knockout">Expulser et bannir de ce salon, le ban étant levé après quelques minutes (5 par défaut)</string>

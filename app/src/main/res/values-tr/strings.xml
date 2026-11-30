@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">Takma ad listesi gizlendi</string>
     <string name="cmd_echo">Burada yalnızca size bir satır gösterir</string>
     <string name="cmd_uptime">Heydrun\'ın ve telefonun ne kadardır çalıştığını söyle</string>
-    <string name="cmd_lagcheck">Bağlı her ağın gecikmesini söyle</string>
     <string name="cmd_lagnow">Bu ağa olan gecikmeyi şimdi ölç ve sana söyle</string>
     <string name="cmd_mylag">Bu ağa olan gecikmeyi şimdi ölç ve bu konuşmada söyle</string>
     <string name="cmd_knockout">Bu kanaldan atıp yasakla, yasağı birkaç dakika sonra kaldır (belirtilmezse 5)</string>

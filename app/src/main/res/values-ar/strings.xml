@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">قائمة الأسماء المستعارة مخفية</string>
     <string name="cmd_echo">اعرض سطرًا هنا لك وحدك</string>
     <string name="cmd_uptime">قول مدة تشغيل Heydrun والهاتف</string>
-    <string name="cmd_lagcheck">قول تأخر كل شبكة متصلة</string>
     <string name="cmd_lagnow">قياس التأخر إلى هذه الشبكة الآن وإخبارك به</string>
     <string name="cmd_mylag">قياس التأخر إلى هذه الشبكة الآن وقوله في هذه المحادثة</string>
     <string name="cmd_knockout">طرد وحظر من هذه القناة مع رفع الحظر بعد دقائق (5 إن لم تُحدد)</string>

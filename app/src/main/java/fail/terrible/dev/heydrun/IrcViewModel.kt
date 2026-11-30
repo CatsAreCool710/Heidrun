@@ -350,7 +350,6 @@ class IrcViewModel(
         val printToBuffer: Boolean = true,
         /** /names's -ops, -halfops, -voices, -normal and -count, without the dash. */
         val options: Set<String> = emptySet(),
-        val createdAtMs: Long = android.os.SystemClock.elapsedRealtime(),
         val names: LinkedHashSet<String> = linkedSetOf()
     )
 
@@ -1069,7 +1068,7 @@ class IrcViewModel(
                     }
                 }
                 // Kept history past its days goes too, when they change and once each start.
-                val historyPolicy = HistoryPolicy(s.historyDays, s.historyEventsSooner, s.historyEventDays, s.historyMaxMb)
+                val historyPolicy = s.historyPolicy
                 if (historyPolicy != lastHistoryPolicy) {
                     lastHistoryPolicy = historyPolicy
                     viewModelScope.launch(historyLane) { runCatching { history.tidy(historyPolicy) } }
@@ -1820,10 +1819,10 @@ class IrcViewModel(
         }
     }
 
-    /** Bytes the kept history takes, its database and any journal beside it. */
+    /** Bytes the kept history takes: its database and the write-ahead files beside it. */
     suspend fun keptHistorySize(): Long = withContext(Dispatchers.IO) {
         val db = appContext.getDatabasePath(HistoryStore.FILE_NAME)
-        listOf(db, java.io.File(db.path + "-journal"), java.io.File(db.path + "-wal")).sumOf { if (it.isFile) it.length() else 0L }
+        listOf("", "-wal", "-shm", "-journal").sumOf { java.io.File(db.path + it).let { f -> if (f.isFile) f.length() else 0L } }
     }
 
     /**
@@ -1874,44 +1873,32 @@ class IrcViewModel(
         }
     }
 
-    /** Writes one conversation's kept history into [uri], a document the user chose to create, as text. */
-    fun exportConversation(uri: android.net.Uri, netId: String, buffer: String) {
+    /**
+     * Writes into [uri], a document the user chose to create, with [write] on [lane], then says
+     * whether it worked with [done] or [failed].
+     */
+    private fun exportTo(uri: android.net.Uri, lane: kotlinx.coroutines.CoroutineDispatcher, done: Int, failed: Int, write: (java.io.OutputStream) -> Unit) {
         viewModelScope.launch {
-            val ok = withContext(historyLane) {
+            val ok = withContext(lane) {
                 runCatching {
-                    appContext.contentResolver.openOutputStream(uri)?.use { writeConversationText(netId, buffer, it) }
-                        ?: throw java.io.IOException("no output stream")
-                }.isSuccess
+                    appContext.contentResolver.openOutputStream(uri)?.use(write) ?: throw java.io.IOException("no output stream")
+                }.onFailure { android.util.Log.w("IrcViewModel", "Export failed", it) }.isSuccess
             }
-            logsToast(if (ok) R.string.setting_history_exported else R.string.setting_history_export_failed)
+            logsToast(if (ok) done else failed)
         }
     }
 
-    /** Writes the whole kept history into [uri], a document the user chose to create, as text files in a zip. */
-    fun exportKeptHistory(uri: android.net.Uri) {
-        viewModelScope.launch {
-            val ok = withContext(historyLane) {
-                runCatching {
-                    appContext.contentResolver.openOutputStream(uri)?.use { writeKeptHistoryZip(it) }
-                        ?: throw java.io.IOException("no output stream")
-                }.isSuccess
-            }
-            logsToast(if (ok) R.string.setting_history_exported else R.string.setting_history_export_failed)
-        }
-    }
+    /** Writes one conversation's kept history into [uri] as text. */
+    fun exportConversation(uri: android.net.Uri, netId: String, buffer: String) =
+        exportTo(uri, historyLane, R.string.setting_history_exported, R.string.setting_history_export_failed) { writeConversationText(netId, buffer, it) }
 
-    /** Zip every log kept in app storage into [uri], a document the user chose to create. */
-    fun exportInternalLogs(uri: android.net.Uri) {
-        viewModelScope.launch {
-            val ok = withContext(Dispatchers.IO) {
-                runCatching {
-                    appContext.contentResolver.openOutputStream(uri)?.use { logs.exportInternalLogs(it) }
-                        ?: throw java.io.IOException("no output stream")
-                }.isSuccess
-            }
-            logsToast(if (ok) R.string.setting_logs_exported else R.string.setting_logs_export_failed)
-        }
-    }
+    /** Writes the whole kept history into [uri] as text files in a zip. */
+    fun exportKeptHistory(uri: android.net.Uri) =
+        exportTo(uri, historyLane, R.string.setting_history_exported, R.string.setting_history_export_failed) { writeKeptHistoryZip(it) }
+
+    /** Zip every log kept in app storage into [uri]. */
+    fun exportInternalLogs(uri: android.net.Uri) =
+        exportTo(uri, Dispatchers.IO, R.string.setting_logs_exported, R.string.setting_logs_export_failed) { logs.exportInternalLogs(it) }
 
     /**
      * Write a backup of current settings and networks to [uri] (obtained from

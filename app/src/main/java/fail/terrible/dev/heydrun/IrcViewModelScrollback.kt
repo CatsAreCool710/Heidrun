@@ -128,7 +128,7 @@ internal fun IrcViewModel.lastlogCommand(key: String, args: String) {
         val lines = sortedSetOf<Int>()
         for (h in shown) for (j in (h - before)..(h + after)) if (j in all.indices) lines += j
         say("*** " + appContext.getString(R.string.vm_lastlog_start, query))
-        for (j in lines) say(formatLogLine(all[j].timeMs, all[j].from, all[j].text, all[j].isAction).replace('\t', ' '))
+        for (j in lines) say(logLineOf(all[j]).replace('\t', ' '))
         say("*** " + appContext.getString(R.string.vm_lastlog_end))
     }
 }

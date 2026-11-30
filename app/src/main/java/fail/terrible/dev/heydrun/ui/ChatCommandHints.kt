@@ -181,7 +181,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("dns", "/dns <host|ip>", R.string.cmd_dns),
 
     // DCC
-    IrcCommand("dcc", "/dcc chat|schat|send <nick> | get [nick] [file] | accept|reject|close [nick] | list", R.string.cmd_dcc),
+    IrcCommand("dcc", "/dcc chat|schat|send <nick> | get [nick] [file] | accept|reject|close [nick] | list | forget <nick>", R.string.cmd_dcc),
 
     // IRC operator
     IrcCommand("oper", "/oper <user> <password>", R.string.cmd_oper),
@@ -213,7 +213,6 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("nlist", "/nlist [on | off]", R.string.cmd_nlist),
     IrcCommand("echo", "/echo <text>", R.string.cmd_echo),
     IrcCommand("uptime", "/uptime", R.string.cmd_uptime),
-    IrcCommand("lag", "/lag", R.string.cmd_lagcheck),
     IrcCommand("lagcheck", "/lagcheck", R.string.cmd_lagnow),
     IrcCommand("mylag", "/mylag", R.string.cmd_mylag),
     IrcCommand("knockout", "/knockout <nick> [minutes] [reason]", R.string.cmd_knockout),

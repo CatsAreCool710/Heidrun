@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">Névlista elrejtve</string>
     <string name="cmd_echo">Egy sor megjelenítése itt, csak neked</string>
     <string name="cmd_uptime">Megmondja, mióta fut a Heydrun és a telefon</string>
-    <string name="cmd_lagcheck">Megmondja minden kapcsolódott hálózat késését</string>
     <string name="cmd_lagnow">Most megméri a hálózat késését, és megmondja neked</string>
     <string name="cmd_mylag">Most megméri a hálózat késését, és elmondja ebben a beszélgetésben</string>
     <string name="cmd_knockout">Kirúgás és kitiltás ebből a csatornából, a tiltás pár perc múlva feloldódik (alapból 5)</string>

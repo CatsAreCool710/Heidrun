@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">已隐藏昵称列表</string>
     <string name="cmd_echo">在这里显示一行，只有你能看到</string>
     <string name="cmd_uptime">说出 Heydrun 和手机已运行多久</string>
-    <string name="cmd_lagcheck">说出每个已连接网络的延迟</string>
     <string name="cmd_lagnow">立即测量到此网络的延迟并告诉你</string>
     <string name="cmd_mylag">立即测量到此网络的延迟并在此对话中说出</string>
     <string name="cmd_knockout">从此频道踢出并封禁，几分钟后解除（未指定则 5 分钟）</string>

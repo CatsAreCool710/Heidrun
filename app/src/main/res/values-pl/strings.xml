@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">Lista nicków ukryta</string>
     <string name="cmd_echo">Pokaż tu linię, tylko tobie</string>
     <string name="cmd_uptime">Powiedz, jak długo działa Heydrun i telefon</string>
-    <string name="cmd_lagcheck">Powiedz opóźnienie każdej połączonej sieci</string>
     <string name="cmd_lagnow">Zmierz teraz opóźnienie do tej sieci i powiedz tobie</string>
     <string name="cmd_mylag">Zmierz teraz opóźnienie do tej sieci i napisz je w tej rozmowie</string>
     <string name="cmd_knockout">Wyrzuć i zbanuj z tego kanału, zdejmując bana po kilku minutach (domyślnie 5)</string>

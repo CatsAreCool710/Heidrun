@@ -552,10 +552,6 @@ fun IrcViewModel.loadMessageContext(
 }
 
 /**
- * True when [key]'s network negotiated chathistory, so a backfill request would actually
- * be answered. Read by the chat view to decide whether to offer the control at all.
- */
-/**
  * The page of kept history just older than the top of [key], put above it. With none older
  * kept, the server is asked instead where it keeps history.
  */
@@ -605,10 +601,7 @@ internal suspend fun IrcViewModel.searchKeptHistory(query: LogSearch.Query, netI
     }.getOrDefault(emptyList())
     val networks = _state.value.networks
     val hits = found.mapNotNull { f ->
-        // A network since deleted is shown by its id; its lines can be read, not opened.
-        val netName = networks.firstOrNull { it.id == f.netId }?.name ?: f.netId
-        val m = f.line
-        val line = formatLogLine(m.timeMs, m.from, m.text, m.isAction)
+        val line = logLineOf(f.line)
         if (!LogSearch.matches(query, line)) return@mapNotNull null
         f to line
     }.take(limit)
@@ -617,10 +610,10 @@ internal suspend fun IrcViewModel.searchKeptHistory(query: LogSearch.Query, netI
         hits.map { (f, line) ->
             val m = f.line
             val near = runCatching { history.around(f.netId, f.buffer, m.timeMs, SEARCH_CONTEXT, SEARCH_CONTEXT + 1, { 0L }) }.getOrDefault(emptyList())
-            fun shown(l: UiMessage) = formatLogLine(l.timeMs, l.from, l.text, l.isAction)
             val at = near.indexOfFirst { it.timeMs == m.timeMs && it.text == m.text }
-            val before = if (at < 0) emptyList() else near.take(at).map(::shown)
-            val after = if (at < 0) emptyList() else near.drop(at + 1).map(::shown)
+            val before = if (at < 0) emptyList() else near.take(at).map { logLineOf(it) }
+            val after = if (at < 0) emptyList() else near.drop(at + 1).map { logLineOf(it) }
+            // A network since deleted is shown by its id; its lines can be read, not opened.
             val netName = networks.firstOrNull { it.id == f.netId }?.name ?: f.netId
             // The buffer as the logs name it, so the same line from both is seen as one.
             val shownBuffer = LogSearch.bufferForFileName(logs.bufferFileName(f.buffer))
@@ -646,12 +639,7 @@ internal fun IrcViewModel.writeKeptHistoryZip(out: java.io.OutputStream) {
             var n = 2
             while (!used.add(name.lowercase())) name = plain.removeSuffix(".txt") + " ($n).txt".also { n++ }
             zip.putNextEntry(java.util.zip.ZipEntry(name))
-            val w = zip.bufferedWriter()
-            history.forEachLine(netId, buffer, { 0L }) { m ->
-                w.write(formatLogLine(m.timeMs, m.from, m.text, m.isAction))
-                w.write("\n")
-            }
-            w.flush()
+            writeConversationText(netId, buffer, zip)
             zip.closeEntry()
         }
     }
@@ -683,12 +671,28 @@ internal const val KEPT_CONTEXT_LINES = 50
 
 /** Writes [buffer] on [netId]'s kept history to [out] as text, as its log would be. On [historyLane]. */
 internal fun IrcViewModel.writeConversationText(netId: String, buffer: String, out: java.io.OutputStream) {
+    // Not closed: a zip's entry goes on to the next one.
     val w = out.bufferedWriter()
     history.forEachLine(netId, buffer, { 0L }) { m ->
-        w.write(formatLogLine(m.timeMs, m.from, m.text, m.isAction))
+        w.write(logLineOf(m))
         w.write("\n")
     }
     w.flush()
+}
+
+/** [m] as its log writes it. */
+internal fun IrcViewModel.logLineOf(m: UiMessage): String = formatLogLine(m.timeMs, m.from, m.text, m.isAction)
+
+/** True when [key] is logged: as its own setting says, or as Enable logging and what it covers do. */
+internal fun IrcViewModel.logsBuffer(key: String): Boolean {
+    channelPrefsFor(key).log?.let { return it }
+    val s = _state.value.settings
+    val (netId, name) = splitKey(key)
+    return s.loggingEnabled && when {
+        name == "*server*" -> s.logServerBuffer
+        isChannelOnNet(netId, name) -> true
+        else -> s.logQueries
+    }
 }
 
 /** Lines of context shown either side of a kept line a search found. */
@@ -706,6 +710,10 @@ fun IrcViewModel.canLoadOlder(key: String?): Boolean {
     return (keepsHistory(key) && key !in keptHistoryDone) || supportsChatHistory(key)
 }
 
+/**
+ * True when [key]'s network negotiated chathistory, so a backfill request would actually
+ * be answered. Read by the chat view to decide whether to offer the control at all.
+ */
 fun IrcViewModel.supportsChatHistory(key: String?): Boolean {
     if (key == null) return false
     val (netId, bufferName) = splitKey(key)

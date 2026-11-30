@@ -1461,6 +1461,9 @@ internal fun IrcViewModel.append(
     // will do: a local line has no msgid and a clock the server never saw.
     if (!isHistory && !staleLive && !isLocal && from != null) sessionFirstLive.putIfAbsent(bufferKey, msg)
 
+    // A join, part, quit and the like, for logs and history that leave them out or let them go sooner.
+    val isEventLine = presence != null || speechKind in HISTORY_EVENT_KINDS
+
     // Logging. A replay is written only when newer than what was logged before this
     // connection; in-memory dedup cannot cover this alone, since the scrollback load runs on
     // IO and a fast replay can beat it. Lines logged since the connection began, such as
@@ -1472,7 +1475,7 @@ internal fun IrcViewModel.append(
         val held = isFromMe && isLocal && !isHistory &&
             holdOwnLogLine(bufferKey, from, text, isAction, ts, encryption)
         if (!held) {
-            writeLogLine(bufferKey, ts, from, text, isAction, event = presence != null || speechKind in HISTORY_EVENT_KINDS)
+            writeLogLine(bufferKey, ts, from, text, isAction, event = isEventLine)
             if (timeMs != null) lastLoggedServerMs.merge(bufferKey, ts, ::maxOf)
         }
     }
@@ -1482,7 +1485,7 @@ internal fun IrcViewModel.append(
     if (logged && !pending && keepsHistory(bufferKey) && !(isLocal && from == null && presence == null && speechKind == null) &&
         !isPseudoBuffer(splitKey(bufferKey).second) && mayShareDecrypted(encryption, st.settings.logEncrypted)
     ) {
-        keepInHistory(bufferKey, msg, isFromMe, event = presence != null || speechKind in HISTORY_EVENT_KINDS)
+        keepInHistory(bufferKey, msg, isFromMe, event = isEventLine)
     }
 
     // notifications
@@ -1859,7 +1862,7 @@ internal fun IrcViewModel.keepInHistory(bufferKey: String, msg: UiMessage, own: 
             if (history.add(netId, bufferName, msg, skew, event) && ++keptSinceTidy >= TIDY_EVERY_LINES) {
                 keptSinceTidy = 0
                 val s = _state.value.settings
-                history.tidy(HistoryPolicy(s.historyDays, s.historyEventsSooner, s.historyEventDays, s.historyMaxMb))
+                history.tidy(s.historyPolicy)
             }
         }
             .onFailure { android.util.Log.w("IrcViewModel", "Couldn't keep a line in history", it) }
@@ -1882,14 +1885,7 @@ internal fun IrcViewModel.writeLogLine(
     val st = _state.value
     val s = st.settings
     val (netId, bufferName) = splitKey(bufferKey)
-    // The conversation's own choice first, then Enable logging and what it covers.
-    val own = channelPrefsFor(bufferKey).log
-    if (own == false) return
-    if (own == null) {
-        if (!s.loggingEnabled) return
-        if (bufferName == "*server*" && !s.logServerBuffer) return
-        if (bufferName != "*server*" && !isChannelOnNet(netId, bufferName) && !s.logQueries) return
-    }
+    if (!logsBuffer(bufferKey)) return
     if (event && !s.logEvents) return
     val netName = st.networks.firstOrNull { it.id == netId }?.name ?: "network"
     val logLine = formatLogLine(ts, from, text, isAction, keepFormatting = s.logFormatting)

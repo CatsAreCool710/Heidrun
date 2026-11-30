@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">Список ніків приховано</string>
     <string name="cmd_echo">Показати рядок тут, лише вам</string>
     <string name="cmd_uptime">Сказати, скільки працюють Heydrun і телефон</string>
-    <string name="cmd_lagcheck">Сказати затримку кожної під’єднаної мережі</string>
     <string name="cmd_lagnow">Виміряти затримку до цієї мережі зараз і сказати вам</string>
     <string name="cmd_mylag">Виміряти затримку до цієї мережі зараз і написати в цю розмову</string>
     <string name="cmd_knockout">Вигнати й забанити на цьому каналі, знявши бан за кілька хвилин (типово 5)</string>

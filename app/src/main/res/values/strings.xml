@@ -2805,7 +2805,6 @@
     <string name="vm_nlist_hidden">Nick list hidden</string>
     <string name="cmd_echo">Show a line here, only to you</string>
     <string name="cmd_uptime">Say how long Heydrun and the phone have been running</string>
-    <string name="cmd_lagcheck">Say each connected network\'s lag</string>
     <string name="cmd_lagnow">Measure the lag to this network now, and say it to you</string>
     <string name="cmd_mylag">Measure the lag to this network now, and say it in this conversation</string>
     <string name="cmd_knockout">Kick and ban from this channel, lifting the ban after some minutes (5 if none given)</string>

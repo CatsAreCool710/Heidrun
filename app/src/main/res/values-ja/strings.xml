@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">ニックリストを非表示にしました</string>
     <string name="cmd_echo">ここに自分だけに見える行を表示</string>
     <string name="cmd_uptime">Heydrun と端末の稼働時間を伝える</string>
-    <string name="cmd_lagcheck">接続中の各ネットワークの遅延を伝える</string>
     <string name="cmd_lagnow">このネットワークへの遅延を今測って伝える</string>
     <string name="cmd_mylag">このネットワークへの遅延を今測ってこの会話に書く</string>
     <string name="cmd_knockout">このチャンネルからキックしてバンし、数分後に解除する(指定がなければ 5 分)</string>

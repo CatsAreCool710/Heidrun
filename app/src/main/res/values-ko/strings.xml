@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">닉 목록을 숨겼습니다</string>
     <string name="cmd_echo">여기에 나에게만 보이는 줄 표시</string>
     <string name="cmd_uptime">Heydrun과 휴대전화가 켜진 시간 알리기</string>
-    <string name="cmd_lagcheck">연결된 네트워크마다 지연 시간 알리기</string>
     <string name="cmd_lagnow">이 네트워크까지 지연 시간을 지금 재서 알려 주기</string>
     <string name="cmd_mylag">이 네트워크까지 지연 시간을 지금 재서 이 대화에 말하기</string>
     <string name="cmd_knockout">이 채널에서 킥과 밴을 하고 몇 분 뒤 밴을 풀기(지정하지 않으면 5분)</string>

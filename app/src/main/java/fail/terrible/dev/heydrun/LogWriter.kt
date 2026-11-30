@@ -102,10 +102,6 @@ private class HandleCache<T : java.io.Closeable>(
     }
 }
 
-/**
- * Line-based log writer, one file per buffer, under <filesDir>/logs/<network>/ or
- * <treeUri>/<network>/. Keeps a bounded set of handles open; [closeAll] flushes and releases them.
- */
 /** A log file named with the day or month its lines are from: "#rust.2026-11-30.txt". */
 private val DATED_LOG = Regex("""^(.*)\.(\d{4}-\d{2}(?:-\d{2})?)\.txt$""")
 
@@ -149,6 +145,10 @@ internal fun logLinesSince(lines: List<String>, cutoffMs: Long): List<String> {
     return if (first < 0) emptyList() else lines.subList(first, lines.size)
 }
 
+/**
+ * Line-based log writer, a file per buffer, or per buffer and day or month,, under <filesDir>/logs/<network>/ or
+ * <treeUri>/<network>/. Keeps a bounded set of handles open; [closeAll] flushes and releases them.
+ */
 class LogWriter(private val ctx: Context) {
     /** How lines are split into files, as Settings say: one file for each conversation, or one each day or month. */
     @Volatile var split: LogSplit = LogSplit.NONE

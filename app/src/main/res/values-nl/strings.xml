@@ -2815,7 +2815,6 @@
     <string name="vm_nlist_hidden">Nicklijst verborgen</string>
     <string name="cmd_echo">Een regel hier tonen, alleen voor jou</string>
     <string name="cmd_uptime">Zeggen hoe lang Heydrun en de telefoon al draaien</string>
-    <string name="cmd_lagcheck">De vertraging van elk verbonden netwerk zeggen</string>
     <string name="cmd_lagnow">De vertraging naar dit netwerk nu meten en aan jou zeggen</string>
     <string name="cmd_mylag">De vertraging naar dit netwerk nu meten en in dit gesprek zeggen</string>
     <string name="cmd_knockout">Uit dit kanaal kicken en bannen, de ban na enkele minuten opheffen (5 als niets opgegeven)</string>

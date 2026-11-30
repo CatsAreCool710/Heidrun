@@ -16,7 +16,8 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/notice <target> <text>` | Send a NOTICE to a user or channel |
 | `/react <emoji> [n]` | Add an emoji reaction to a recent message (n = how many back; default 1) |
 | `/unreact <emoji> [n]` | Remove your emoji reaction from a recent message |
-| `/np [-show \| auto [on\|off] \| settings]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent; `/np settings` opens it. Needs notification access, which Heydrun asks for the first time. |
+| `/np [settings \| auto [on\|off]] [-show]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent; `/np settings` opens it. Needs notification access, which Heydrun asks for the first time. |
+| `/nowplaying [-show]` | Another name for /np |
 | `/amsg <message>` | Send a message to all open channels |
 | `/ame <action>` | Send an action to all open channels |
 
@@ -25,22 +26,22 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | Command | What it does |
 | --- | --- |
 | `/join <channel> [key]` | Join a channel |
-| `/part [channel] [reason]` | Leave a channel |
+| `/part [channel] [reason]` | Leave a channel. With **Close the buffer when you part** on, in Settings, Chat & Messages, its buffer closes too. `/leave` does the same |
 | `/detach [channel]` | Through ZNC or soju: leave a channel here while the bouncer stays in it and keeps its history. `/join` brings it back. Also **Detach from channel** in More actions, and, with a screen reader, a Detach action on the channel in the buffer list. See [ZNC](znc.md#detaching-from-a-channel) and [soju](soju.md#detaching-from-a-channel) |
 | `/cycle [channel]` | Rejoin a channel (part then join) |
 | `/topic [new topic]` | Show or set the channel topic |
 | `/invite <nick> [channel]` | Invite a user to a channel |
 | `/knock <channel> [reason]` | Ask for an invite to an invite-only channel |
 | `/list` | List all channels on the server |
-| `/names [-ops\|-halfops\|-voices\|-normal\|-count] [channel]` | List the people in a channel as irssi does: `[Users #channel]`, each as `[@nick  ]` in columns as wide as your screen, ops first, then `#channel: Total of 5 nicks [1 ops, 0 halfops, 1 voices, 3 normal]`. A channel you're in comes from the list Heydrun keeps, any other from the server. `-ops`, `-halfops`, `-voices` and `-normal` list only those, and `-count` only the total. `/n` and `/nicks` do the same |
-| `/nlist [on\|off]` | Show or hide the nick list, beside the chat or as the pop-up list, whichever way the chat shows it; on its own it switches |
+| `/names [-ops\|-halfops\|-voices\|-normal\|-count] [channel]` | List the people in a channel: `[Users #channel]`, each as `[@nick  ]` in columns as wide as your screen, ops first, then `#channel: Total of 5 nicks [1 ops, 0 halfops, 1 voices, 3 normal]`. A channel you're in comes from the list Heydrun keeps, any other from the server. `-ops`, `-halfops`, `-voices` and `-normal` list only those, and `-count` only the total. `/n` and `/nicks` do the same |
+| `/nlist [on\|off]` | Show or hide the nick list, beside the chat or as the pop-up list, whichever way the chat shows it; on its own it switches. `show` and `hide` work too |
 
 ## Buffers and searching
 
 | Command | What it does |
 | --- | --- |
-| `/clear` | Clear current buffer |
-| `/close` | Close the current buffer |
+| `/clear` | Clear current buffer. `/c` for short |
+| `/close [buffer]` | Close the current buffer, or the one named on this network. Its kept history is kept, deleted or asked about, as **When you close a conversation, its history** says, in Settings, History and logs, Kept history |
 | `/closekey <net::buffer>` | Close a specific buffer by key |
 | `/find <text>` | Find text or a nick in this buffer, and move through the matches with the find bar. Past the oldest match loaded, or with none loaded, it looks in the kept history and brings in the lines around the next one |
 | `/grep <text>` | Alias for /find |
@@ -48,8 +49,8 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/gsearch <text>` | Search messages across all buffers on this network |
 | `/gfind <text>` | Alias for /gsearch |
 | `/lastlog [-before N] [-after N] [-count] [-case] <text> [count]` | List the lines in this buffer that have the text, from those loaded and the kept history, oldest first, as irssi's /lastlog: `-before` and `-after` add lines either side, `-count` says only how many, `-case` matches capitals, and a number shows that many of the newest |
-| `/scrollback goto <time or date> \| home \| end \| clear` | Go to a moment in this buffer, as irssi's: `14:05` today, `2026-11-30`, `11-30` this year, or a date and a time, loading the kept history from there; `home`, the oldest line kept; `end`, the newest; `clear`, as /clear. `/sb` does the same |
-| `/window <number>` | Go to buffer number 1 to 20, in the order of the buffer list. `/w` or `/win` for short |
+| `/scrollback goto <time or date> \| home \| end \| clear` | Go to a moment in this buffer: `14:05` today, `2026-11-30`, `11-30` this year, or a date and a time, loading the kept history from there; `home`, the oldest line kept; `end`, the newest; `clear`, as /clear. `/sb` does the same |
+| `/window <number>` | Go to buffer number 1 to 20, in the order of the buffer list. `/w` or `/win` for short. `/buffer` does the same as `/window` in each of these |
 | `/window goto <name>` | Go to the buffer whose name matches best |
 | `/window next`, `/window prev` | Go to the next or previous buffer |
 | `/window list` | List the buffers with their numbers |
@@ -79,7 +80,7 @@ These say their answer aloud. See [Speech commands](screen-readers.md#speech-com
 | `/speechignore [nick\|#channel]` | Stop reading a nick or channel aloud, while still showing it; alone, lists them |
 | `/speechunignore <nick\|#channel>` | Read a nick or channel aloud again |
 | `/count` | Say how many people are here, and how many ops and voiced |
-| `/lag` | Say this network's lag |
+| `/lag` | Say each connected network's lag, as last measured |
 | `/typing` | Say who's typing here |
 | `/spell [word]` | Spell a word, or the last speaker's nick, one character at a time |
 
@@ -133,6 +134,8 @@ Heydrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | `/deop <nick> [channel]` | Remove operator (-o) from a user |
 | `/voice <nick> [channel]` | Grant voice (+v) to a user |
 | `/devoice <nick> [channel]` | Remove voice (-v) from a user |
+| `/halfop <nick> [#channel]` | Give someone half-op (+h). `/hop` for short |
+| `/dehalfop <nick> [#channel]` | Take someone's half-op away. `/dehop` for short |
 | `/mode [target] <modes>` | Set channel or user modes |
 
 For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the host (the default), `n` the nick, `u` the username, `d` the domain, or `a` the account.
@@ -168,17 +171,28 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/admin [server]` | Show server admin info |
 | `/info [server]` | Show server software info |
 | `/dns <host\|ip>` | Resolve a hostname or IP address |
-| `/lag` | Say the last measured lag on each connected network |
 | `/lagcheck` | Measure the lag to this network now and say it to you; Heydrun also measures it regularly |
 | `/mylag` | Measure the lag to this network now and say it in this conversation |
 | `/charset [encoding \| auto]` | Show or set this network's text encoding, used from the next connection |
 | `/uptime` | Say how long Heydrun and the phone have been running |
+| `/cap` | Show the IRCv3 capabilities in use on this network |
+| `/whowas <nick>` | Ask the server about someone who has left. `/ww` for short |
+| `/lusers` | Ask the server how many people and servers there are |
+| `/stats <letter>` | Ask the server for its statistics, by letter, such as `/stats u` for uptime |
+| `/links` | Ask the server which servers make up the network |
+| `/map` | Ask the server for a map of the network's servers |
+| `/reconnect` | Disconnect from this network and connect again |
 
 ## Direct chats and file transfers (DCC)
 
 | Command | What it does |
 | --- | --- |
-| `/dcc chat\|schat\|send <nick>` | Open a direct DCC chat with a user |
+| `/dcc chat <nick>`, `/dcc schat <nick>` | Open a direct chat with someone, `schat` over TLS. `/chat <nick>` is short for `/dcc chat` |
+| `/dcc send <nick> [type]` | Choose a file to send to someone, such as `/dcc send alice image/*` to choose from images only. In a query, the nick can be left out |
+| `/dcc get [nick] [file]` | Accept a file someone offered: theirs, or the one named, or else the latest |
+| `/dcc accept [nick]`, `/dcc reject [nick]` | Accept or refuse a chat someone offered |
+| `/dcc close [nick]` | Close a direct chat |
+| `/dcc list` | List the files and chats offered to you on this network |
 | `/dcc forget <nick>` | Forget the secure DCC certificate kept for someone, after they reinstall or change device. Each person's is kept the first time; a different one later is refused, as someone else may have connected first |
 
 ## IRC operators
@@ -205,19 +219,28 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 
 | Command | What it does |
 | --- | --- |
-| `/alias [list \| add <name> <expansion> \| remove <name>]` | List, create, or delete an alias cmd. With no argument, lists your aliases |
+| `/alias [list \| add <name> <expansion> \| remove <name> \| defaults]` | List, create, or delete an alias. With no argument, lists your aliases. `defaults` brings back any of the [default aliases](#default-aliases) you removed |
 | `/unalias <name>` | Delete an alias, as `/alias remove` does |
 | `/log [on \| off]` | Say whether chat logs are kept, or turn them on or off |
 | `/beep` | Play a short beep |
-| `/eval <code>` | A default alias for `/hexeval`, which runs a line of script |
+| `/help [command]` | List every command, your aliases and your scripts' commands, or say how one is typed and what it does |
+| `/echo <text>` | Show a line here, only to you |
+| `/timer [<name> <times> <seconds> <command> \| <name> off \| off]` | Run a command every so many seconds, that many times, or with 0 until stopped: `/timer drink 0 3600 /me drinks water`. Text without a `/` is sent as a message. `/timer name off` stops one, `/timer off` stops them all, and `/timer` alone lists them |
+| `/allserv <command>` | Run a command on every network you're connected to, as typed in its server buffer |
+| `/allchan <command>` | Run a command in every channel on this network |
+| `/hilight [word \| -word]` | List the words that highlight you, add one, or with `-word` remove it. These are the **Extra highlight words** in Settings, Notifications |
+| `/dehilight <word>` | Stop a word highlighting you |
+| `/filter [pattern \| -pattern \| clear]` | Hide others' messages that have the text in them, ignoring case; with a `*` in it, the whole message must match, `*` standing for anything. `-pattern` removes one, `clear` removes them all, and alone it lists them. Your own lines and Heydrun's are never hidden |
+| `/script [list \| load <name> \| unload <name> \| reload \| install <name>]` | List your scripts, turn one on or off, reload them, or install one from the catalogue. See [Installing scripts](installing-scripts.md) |
+| `/hexeval <expression>` | Work out a script expression, such as `/hexeval $calc(6 * 7)`, and show what it gives only to you. `/eval` for short |
 | `/slap <nick>` | Slap a user with a fish |
 | `/raw <command>` | Send a raw IRC line to the server |
 | `/quote <command>` | Alias for /raw — send a raw IRC line to the server |
 | `/sysinfo [part \| safe \| settings] [-show]` | Post your phone's details to the buffer: the parts switched on in Settings, Extras, System info, by default the app version, device and Android version, processor, memory, storage, graphics and uptime. A part's name, such as `battery`, `fold`, `screenreader` or `services`, sends just that one, on or off; `safe` sends the parts you have on but leaves out every one that reveals more, such as your screen reader or IP addresses; `-show` shows it to you without sending it; `settings` opens System info in Settings, to choose the parts. The device is named by maker and model, never by the name you gave the phone. |
 | `/flip` | Flip a table |
-| `/set [name] [value]` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one |
+| `/set [name] [value]` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one. See [Settings by command](reference.md#settings-by-command) |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |
-| `/chanset [speech\|mute\|highlight\|typing\|pin\|history] [value]` | Show or change this buffer's own settings. `mute` takes on, off, or a length such as `30m`, `8h`, `1d` or `1w`; `pin` takes on or off; `history` takes on to always keep this buffer's history, off never to, or default to follow Keep history; `log` does the same for its text log and Enable logging. |
+| `/chanset [speech\|mute\|highlight\|typing\|pin\|history\|log] [value]` | Show or change this buffer's own settings. `mute` takes on, off, or a length such as `30m`, `8h`, `1d` or `1w`; `pin` takes on or off; `history` takes on to always keep this buffer's history, off never to, or default to follow Keep history; `log` does the same for its text log and Enable logging. |
 | `/pin`, `/unpin` | Pin this channel or query to the top of its network in the buffer list, after the server buffer, or unpin it. `/pin up` and `/pin down` move it among the network's pins. |
 
 ## Private messages and services
@@ -413,6 +436,25 @@ After `/ns`, `/cs` and the other services commands, Heydrun suggests the common 
 | `FLAGS <channel> <user> [flags]` | Manage user flags/privileges |
 | `ACCESS <channel> [LIST\|ADD\|DEL] [user] [level]` | Manage access list |
 | `HELP [command]` | Show help |
+
+## Default aliases
+
+Heydrun starts with these aliases, short names for other commands. Change or remove any of them with `/alias` or in Settings, Extras, Custom aliases, and `/alias defaults` brings back those you removed.
+
+- `/j` for `/join`, `/q` for `/query`, `/m` for `/msg`, `/t` for `/topic`, `/k` for `/kick`, `/ub` for `/unban` and `/c` for `/clear`.
+- `/w` and `/win` for `/window`, `/wc` for `/close`, and `/sb` for `/scrollback`.
+- `/n` and `/nicks` for `/names`.
+- `/leave` for `/part`, and `/exit`, `/bye` and `/signoff` for `/quit`.
+- `/umode` for `/mode` on your own nick.
+- `/wi` for `/whois`, `/wii` for `/whois` with the nick twice, which asks the server the nick is on for more, and `/ww` for `/whowas`.
+- `/chat` for `/dcc chat`.
+- `/describe` and `/action` send an action to a nick or channel: `/describe #rust waves`.
+- `/onotice` and `/wallchops` send a notice to the channel's operators.
+- `/hop` for `/halfop`, and `/dehop` for `/dehalfop`.
+- `/anick` changes your nick, and `/aaway` marks you away, on every network you're connected to.
+- `/shelp` asks the server for its own help, as `/quote HELP`.
+- `/sv` sends Heydrun's version to the conversation, such as "Heydrun 1.8.3".
+- `/eval` for `/hexeval`.
 
 ## Commands from scripts
 

@@ -227,7 +227,7 @@ What Heydrun does beyond chatting.
 
 ### Custom aliases
 
-Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`. The command can use `$1` to `$9` for the words after it and `$*` for all of them, `$chan` or `$channel` for the buffer you're in, `$net` or `$network` and `$server` for the network, `$nick` or `$me` for your nick, and the [variables](#variables), such as `$model`.
+Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`. The command can use `$1` to `$9` for the words after it, `$2-` for the second word on, `$*` for all of them and `$$` for a dollar sign, `$chan` or `$channel` for the buffer you're in, `$net` or `$network` and `$server` for the network, `$nick` or `$me` for your nick, and the [variables](#variables), such as `$model`. A command that uses none of the words gets what you typed added after it. Heydrun starts with some aliases of its own; see [Default aliases](commands.md#default-aliases).
 
 ### Troubleshooting
 

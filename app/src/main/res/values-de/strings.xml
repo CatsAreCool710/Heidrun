@@ -679,6 +679,15 @@
     <string name="sound_reset">Heydrun-Ton</string>
     <string name="sound_custom">Eigener Ton</string>
     <string name="setting_enable_logging">Protokollierung aktivieren</string>
+    <string name="setting_log_queries">Private Unterhaltungen protokollieren</string>
+    <string name="setting_log_events">Betreten, Verlassen und Beenden protokollieren</string>
+    <string name="setting_log_events_desc">Standardmäßig an. Mit Nick- und Moduswechseln, dem Thema beim Betreten und CTCPs.</string>
+    <string name="setting_log_formatting">Farben und Formatierung behalten</string>
+    <string name="setting_log_formatting_desc">Standardmäßig aus: Protokolle sind reiner Text. An bleiben IRCs Farb- und Fettcodes drin, wie irssi sie behalten kann, für einen Betrachter, der sie zeigt.</string>
+    <string name="setting_log_split">Neue Protokolldatei</string>
+    <string name="log_split_none">Eine pro Unterhaltung</string>
+    <string name="log_split_day">Jeden Tag</string>
+    <string name="log_split_month">Jeden Monat</string>
     <string name="settings_history_heading">Gespeicherter Verlauf</string>
     <string name="settings_logs_heading">Textprotokolle</string>
     <string name="setting_keep_history">Verlauf speichern</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">Ansagen, was läuft</string>
     <string name="channel_settings_announce_np_desc">Hier sagen, was läuft, wenn der Titel wechselt, in deinem /np-Format. Wann und wie oft, stellst du unter Einstellungen, IRC ein.</string>
     <string name="channel_settings_history">Gespeicherter Verlauf</string>
+    <string name="channel_settings_log">Textprotokoll</string>
+    <string name="channel_log_always">Diese Unterhaltung immer protokollieren</string>
+    <string name="channel_log_never">Diese Unterhaltung nie protokollieren</string>
     <string name="channel_history_always">Diese Unterhaltung immer speichern</string>
     <string name="channel_history_never">Diese Unterhaltung nie speichern</string>
     <string name="np_auto_on">Diese Unterhaltung sagt jetzt an, was läuft.</string>

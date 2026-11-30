@@ -679,6 +679,15 @@
     <string name="sound_reset">Son de Heydrun</string>
     <string name="sound_custom">Votre propre son</string>
     <string name="setting_enable_logging">Activer la journalisation</string>
+    <string name="setting_log_queries">Journaliser les conversations privées</string>
+    <string name="setting_log_events">Journaliser arrivées, départs et sorties</string>
+    <string name="setting_log_events_desc">Activé par défaut. Avec les changements de pseudo et de mode, le sujet à l’arrivée et les CTCP.</string>
+    <string name="setting_log_formatting">Garder couleurs et mise en forme</string>
+    <string name="setting_log_formatting_desc">Désactivé par défaut : les journaux sont en texte brut. Activé, les codes de couleur et de gras d’IRC restent, comme irssi peut les garder, pour une visionneuse qui les affiche.</string>
+    <string name="setting_log_split">Nouveau fichier journal</string>
+    <string name="log_split_none">Un par conversation</string>
+    <string name="log_split_day">Chaque jour</string>
+    <string name="log_split_month">Chaque mois</string>
     <string name="settings_history_heading">Historique conservé</string>
     <string name="settings_logs_heading">Journaux texte</string>
     <string name="setting_keep_history">Conserver l’historique</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">Annoncer ce qui joue</string>
     <string name="channel_settings_announce_np_desc">Dire ici ce qui joue quand le morceau change, au format /np. Quand et à quelle fréquence se règle dans Réglages, IRC.</string>
     <string name="channel_settings_history">Historique conservé</string>
+    <string name="channel_settings_log">Journal texte</string>
+    <string name="channel_log_always">Toujours journaliser cette conversation</string>
+    <string name="channel_log_never">Ne jamais journaliser cette conversation</string>
     <string name="channel_history_always">Toujours conserver cette conversation</string>
     <string name="channel_history_never">Ne jamais conserver cette conversation</string>
     <string name="np_auto_on">Cette conversation annonce maintenant ce qui joue.</string>

@@ -679,6 +679,15 @@
     <string name="sound_reset">Suono di Heydrun</string>
     <string name="sound_custom">Suono personalizzato</string>
     <string name="setting_enable_logging">Abilita registrazione</string>
+    <string name="setting_log_queries">Registra le conversazioni private</string>
+    <string name="setting_log_events">Registra ingressi, uscite e disconnessioni</string>
+    <string name="setting_log_events_desc">Attivo per impostazione predefinita. Con cambi di nick e modo, l’argomento all’ingresso e i CTCP.</string>
+    <string name="setting_log_formatting">Mantieni colori e formattazione</string>
+    <string name="setting_log_formatting_desc">Disattivato per impostazione predefinita: i log sono testo semplice. Attivo, i codici di colore e grassetto di IRC restano, come irssi può tenerli, per un visualizzatore che li mostri.</string>
+    <string name="setting_log_split">Nuovo file di log</string>
+    <string name="log_split_none">Uno per conversazione</string>
+    <string name="log_split_day">Ogni giorno</string>
+    <string name="log_split_month">Ogni mese</string>
     <string name="settings_history_heading">Cronologia conservata</string>
     <string name="settings_logs_heading">Log di testo</string>
     <string name="setting_keep_history">Conserva la cronologia</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">Annuncia cosa suona</string>
     <string name="channel_settings_announce_np_desc">Dire qui cosa suona quando il brano cambia, con il tuo formato /np. Quando e ogni quanto si imposta in Impostazioni, IRC.</string>
     <string name="channel_settings_history">Cronologia conservata</string>
+    <string name="channel_settings_log">Log di testo</string>
+    <string name="channel_log_always">Registra sempre questa conversazione</string>
+    <string name="channel_log_never">Non registrare mai questa conversazione</string>
     <string name="channel_history_always">Conserva sempre questa conversazione</string>
     <string name="channel_history_never">Non conservare mai questa conversazione</string>
     <string name="np_auto_on">Questa conversazione ora annuncia cosa suona.</string>

@@ -92,6 +92,7 @@ fun ChannelSettingsDialog(
     var notifyAll by remember { mutableStateOf(prefs.notifyAll) }
     var announceNp by remember { mutableStateOf(prefs.announceNowPlaying) }
     var history by remember { mutableStateOf(prefs.history) }
+    var log by remember { mutableStateOf(prefs.log) }
 
     // From the stored settings, so what this dialog doesn't show, such as a pin's place, is kept.
     fun current() = prefs.copy(
@@ -105,6 +106,7 @@ fun ChannelSettingsDialog(
         notifyAll = notifyAll,
         announceNowPlaying = announceNp,
         history = history,
+        log = log,
     )
 
     KitDialog(
@@ -157,6 +159,17 @@ fun ChannelSettingsDialog(
             ),
             history,
             onSelect = { history = it },
+        )
+        // Whether this conversation goes in the text logs, whatever Enable logging says.
+        Heading(stringResource(R.string.channel_settings_log))
+        RadioGroup(
+            listOf(
+                Choice(null, stringResource(R.string.speech_follow)),
+                Choice(true, stringResource(R.string.channel_log_always)),
+                Choice(false, stringResource(R.string.channel_log_never)),
+            ),
+            log,
+            onSelect = { log = it },
         )
         if (onExportHistory != null) {
             fail.terrible.dev.heydrun.ui.kit.KitButton(label = stringResource(R.string.setting_history_export), onClick = onExportHistory)

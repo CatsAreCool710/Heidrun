@@ -679,6 +679,15 @@
     <string name="sound_reset">Звук Heydrun</string>
     <string name="sound_custom">Використовується власний звук</string>
     <string name="setting_enable_logging">Увімкнути журналювання</string>
+    <string name="setting_log_queries">Записувати приватні розмови</string>
+    <string name="setting_log_events">Записувати входи, виходи й відключення</string>
+    <string name="setting_log_events_desc">Типово ввімкнено. Зі змінами ніків і режимів, темою під час входу та CTCP.</string>
+    <string name="setting_log_formatting">Зберігати кольори й оформлення</string>
+    <string name="setting_log_formatting_desc">Типово вимкнено: журнали — звичайний текст. Увімкнено — коди кольору й жирного IRC лишаються, як в irssi, для переглядача, що їх показує.</string>
+    <string name="setting_log_split">Новий файл журналу</string>
+    <string name="log_split_none">Один на розмову</string>
+    <string name="log_split_day">Щодня</string>
+    <string name="log_split_month">Щомісяця</string>
     <string name="settings_history_heading">Збережена історія</string>
     <string name="settings_logs_heading">Текстові журнали</string>
     <string name="setting_keep_history">Зберігати історію</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">Оголошувати, що грає</string>
     <string name="channel_settings_announce_np_desc">Казати тут, що грає, коли трек змінюється, у вашому форматі /np. Коли й як часто, налаштовується в «Налаштування», IRC.</string>
     <string name="channel_settings_history">Збережена історія</string>
+    <string name="channel_settings_log">Текстовий журнал</string>
+    <string name="channel_log_always">Завжди записувати цю розмову</string>
+    <string name="channel_log_never">Ніколи не записувати цю розмову</string>
     <string name="channel_history_always">Завжди зберігати цю розмову</string>
     <string name="channel_history_never">Ніколи не зберігати цю розмову</string>
     <string name="np_auto_on">Ця розмова тепер оголошує, що грає.</string>

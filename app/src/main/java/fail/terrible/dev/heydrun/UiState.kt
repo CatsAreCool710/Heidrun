@@ -273,6 +273,9 @@ enum class ShownWhere { SERVER, HERE, EVERYWHERE }
 /** A conversation with history kept and no buffer open: on [netId], named [network] while that's still here. */
 data class ClosedConversation(val netId: String, val buffer: String, val network: String?)
 
+/** How logs are split into files: one for each conversation, or a new one each day or month. */
+enum class LogSplit { NONE, DAY, MONTH }
+
 /** What closing a conversation does with its kept history. */
 enum class ClosedHistory { KEEP, DELETE, ASK }
 
@@ -610,6 +613,14 @@ data class UiSettings(
 
     val loggingEnabled: Boolean = false,
     val logServerBuffer: Boolean = false,
+    /** A new log file each day or month, as irssi and HexChat can, or one for each conversation. */
+    val logSplit: LogSplit = LogSplit.NONE,
+    /** Joins, parts, quits, nick and mode changes and the like go in the logs too. */
+    val logEvents: Boolean = true,
+    /** Private conversations are logged, as well as channels. */
+    val logQueries: Boolean = true,
+    /** Colours, bold and the like are kept in the logs as IRC sends them, rather than taken out. */
+    val logFormatting: Boolean = false,
     val retentionDays: Int = 14,
     val logFolderUri: String? = null,
     val maxScrollbackLines: Int = 800,

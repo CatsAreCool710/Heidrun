@@ -679,6 +679,15 @@
     <string name="sound_reset">Heydrun\'s sound</string>
     <string name="sound_custom">Using your own sound</string>
     <string name="setting_enable_logging">Enable logging</string>
+    <string name="setting_log_queries">Log private conversations</string>
+    <string name="setting_log_events">Log joins, parts and quits</string>
+    <string name="setting_log_events_desc">On by default. With nick and mode changes, the topic on joining and CTCPs.</string>
+    <string name="setting_log_formatting">Keep colours and formatting</string>
+    <string name="setting_log_formatting_desc">Off by default: logs are plain text. On, IRC\'s colour and bold codes stay in, as irssi can keep them, for a viewer that shows them.</string>
+    <string name="setting_log_split">New log file</string>
+    <string name="log_split_none">One for each conversation</string>
+    <string name="log_split_day">Each day</string>
+    <string name="log_split_month">Each month</string>
     <string name="settings_history_heading">Kept history</string>
     <string name="settings_logs_heading">Text logs</string>
     <string name="setting_keep_history">Keep history</string>
@@ -2833,6 +2842,9 @@
     <string name="channel_settings_announce_np">Announce what\'s playing</string>
     <string name="channel_settings_announce_np_desc">Say here what\'s playing when the track changes, through your /np format. When, and how often, is set in Settings, IRC.</string>
     <string name="channel_settings_history">Kept history</string>
+    <string name="channel_settings_log">Text log</string>
+    <string name="channel_log_always">Always log this conversation</string>
+    <string name="channel_log_never">Never log this conversation</string>
     <string name="channel_history_always">Always keep this conversation</string>
     <string name="channel_history_never">Never keep this conversation</string>
     <string name="np_auto_on">This buffer now announces what\'s playing.</string>

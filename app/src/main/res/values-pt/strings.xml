@@ -679,6 +679,15 @@
     <string name="sound_reset">Som do Heydrun</string>
     <string name="sound_custom">Usando seu próprio som</string>
     <string name="setting_enable_logging">Habilitar registro</string>
+    <string name="setting_log_queries">Registar conversas privadas</string>
+    <string name="setting_log_events">Registar entradas, saídas e desconexões</string>
+    <string name="setting_log_events_desc">Ativado por padrão. Com mudanças de nick e modo, o tópico ao entrar e os CTCP.</string>
+    <string name="setting_log_formatting">Manter cores e formatação</string>
+    <string name="setting_log_formatting_desc">Desativado por padrão: os registos são texto simples. Ativado, os códigos de cor e negrito do IRC ficam, como o irssi pode guardar, para um visualizador que os mostre.</string>
+    <string name="setting_log_split">Novo ficheiro de registo</string>
+    <string name="log_split_none">Um por conversa</string>
+    <string name="log_split_day">Cada dia</string>
+    <string name="log_split_month">Cada mês</string>
     <string name="settings_history_heading">Histórico guardado</string>
     <string name="settings_logs_heading">Registos de texto</string>
     <string name="setting_keep_history">Guardar histórico</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">Anunciar o que está a tocar</string>
     <string name="channel_settings_announce_np_desc">Dizer aqui o que está a tocar quando a faixa muda, com o seu formato do /np. Quando e com que frequência define-se em Definições, IRC.</string>
     <string name="channel_settings_history">Histórico guardado</string>
+    <string name="channel_settings_log">Registo de texto</string>
+    <string name="channel_log_always">Registar sempre esta conversa</string>
+    <string name="channel_log_never">Nunca registar esta conversa</string>
     <string name="channel_history_always">Guardar sempre esta conversa</string>
     <string name="channel_history_never">Nunca guardar esta conversa</string>
     <string name="np_auto_on">Esta conversa passa a anunciar o que está a tocar.</string>

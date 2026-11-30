@@ -679,6 +679,15 @@
     <string name="sound_reset">A Heydrun hangja</string>
     <string name="sound_custom">Saját hang használatban</string>
     <string name="setting_enable_logging">Naplózás bekapcsolása</string>
+    <string name="setting_log_queries">Privát beszélgetések naplózása</string>
+    <string name="setting_log_events">Belépések, kilépések, távozások naplózása</string>
+    <string name="setting_log_events_desc">Alapból be. A nick- és módváltásokkal, a belépéskori témával és a CTCP-kkel.</string>
+    <string name="setting_log_formatting">Színek és formázás megtartása</string>
+    <string name="setting_log_formatting_desc">Alapból ki: a naplók egyszerű szövegek. Bekapcsolva az IRC szín- és félkövér kódjai megmaradnak, ahogy az irssi is megtarthatja, egy megjelenítő számára.</string>
+    <string name="setting_log_split">Új naplófájl</string>
+    <string name="log_split_none">Beszélgetésenként egy</string>
+    <string name="log_split_day">Naponta</string>
+    <string name="log_split_month">Havonta</string>
     <string name="settings_history_heading">Megőrzött előzmények</string>
     <string name="settings_logs_heading">Szöveges naplók</string>
     <string name="setting_keep_history">Előzmények megőrzése</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">Annak bejelentése, ami szól</string>
     <string name="channel_settings_announce_np_desc">Itt elmondja, ami szól, amikor a szám vált, a /np formátumoddal. Hogy mikor és milyen gyakran, a Beállítások, IRC alatt állítható.</string>
     <string name="channel_settings_history">Megőrzött előzmények</string>
+    <string name="channel_settings_log">Szöveges napló</string>
+    <string name="channel_log_always">Ezt a beszélgetést mindig naplózza</string>
+    <string name="channel_log_never">Ezt a beszélgetést soha nem naplózza</string>
     <string name="channel_history_always">Ezt a beszélgetést mindig megőrzi</string>
     <string name="channel_history_never">Ezt a beszélgetést soha nem őrzi meg</string>
     <string name="np_auto_on">Ez a beszélgetés mostantól bejelenti, ami szól.</string>

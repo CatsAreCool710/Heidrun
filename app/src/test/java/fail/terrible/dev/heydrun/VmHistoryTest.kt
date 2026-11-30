@@ -341,6 +341,25 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun whatIsLoggedFollowsTheLogSettings() {
+        val h = app { copy(loggingEnabled = true, logEvents = false, logQueries = false) }
+        h.join("#c", "bob")
+        h.join("#quiet", "bob")
+        h.vm.sendInput("/chanset log off", h.vm.bufKey(h.netId, "#quiet"))
+        h.hear(":carol!c@h JOIN #c")
+        h.hear(":bob!b@h PRIVMSG #c :said in the channel")
+        h.hear(":bob!b@h PRIVMSG #quiet :not logged")
+        h.hear(":bob!b@h PRIVMSG me :a private word")
+        fun log(buffer: String) = h.suspending {
+            withContext(h.vm.logLane) { h.vm.logs.readTail("Test", buffer, 50, null) }
+        }
+        h.waitFor { log("#c").any { "said in the channel" in it } }
+        assertTrue(log("#c").none { "carol" in it })
+        assertTrue(log("#quiet").isEmpty())
+        assertTrue(log("bob").isEmpty())
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

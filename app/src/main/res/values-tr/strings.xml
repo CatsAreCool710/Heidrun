@@ -679,6 +679,15 @@
     <string name="sound_reset">Heydrun sesi</string>
     <string name="sound_custom">Kendi sesiniz kullanılıyor</string>
     <string name="setting_enable_logging">Günlüğü etkinleştir</string>
+    <string name="setting_log_queries">Özel konuşmaları günlüğe yaz</string>
+    <string name="setting_log_events">Giriş, ayrılış ve çıkışları günlüğe yaz</string>
+    <string name="setting_log_events_desc">Varsayılan olarak açık. Nick ve mod değişiklikleri, girişteki konu ve CTCP\'lerle.</string>
+    <string name="setting_log_formatting">Renkleri ve biçimlendirmeyi koru</string>
+    <string name="setting_log_formatting_desc">Varsayılan olarak kapalı: günlükler düz metindir. Açıkken IRC\'nin renk ve kalın kodları, irssi\'nin koruyabildiği gibi, bunları gösteren bir görüntüleyici için kalır.</string>
+    <string name="setting_log_split">Yeni günlük dosyası</string>
+    <string name="log_split_none">Her konuşma için bir</string>
+    <string name="log_split_day">Her gün</string>
+    <string name="log_split_month">Her ay</string>
     <string name="settings_history_heading">Saklanan geçmiş</string>
     <string name="settings_logs_heading">Metin günlükleri</string>
     <string name="setting_keep_history">Geçmişi sakla</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">Çalanı duyur</string>
     <string name="channel_settings_announce_np_desc">Parça değiştiğinde çalanı burada /np biçiminle söyle. Ne zaman ve ne sıklıkla, Ayarlar, IRC\'de ayarlanır.</string>
     <string name="channel_settings_history">Saklanan geçmiş</string>
+    <string name="channel_settings_log">Metin günlüğü</string>
+    <string name="channel_log_always">Bu konuşmayı her zaman günlüğe yaz</string>
+    <string name="channel_log_never">Bu konuşmayı asla günlüğe yazma</string>
     <string name="channel_history_always">Bu konuşmayı her zaman sakla</string>
     <string name="channel_history_never">Bu konuşmayı asla saklama</string>
     <string name="np_auto_on">Bu konuşma artık çalanı duyuruyor.</string>

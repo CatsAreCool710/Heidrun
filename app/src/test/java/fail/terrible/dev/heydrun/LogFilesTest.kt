@@ -1,0 +1,84 @@
+/*
+* Heydrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heydrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+import java.time.ZoneOffset
+
+/** Log files: one for each conversation, or each day or month; read back, searched and kept for their days. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class LogFilesTest {
+    private val utc = ZoneOffset.UTC
+    private fun ms(s: String) = java.time.LocalDateTime.parse(s).toInstant(utc).toEpochMilli()
+
+    @Test
+    fun filesAreNamedWithTheirDayOrMonth() {
+        val t = ms("2026-11-30T14:05:00")
+        assertEquals("#rust.txt", datedLogFileName("#rust.txt", LogSplit.NONE, t, utc))
+        assertEquals("#rust.2026-11-30.txt", datedLogFileName("#rust.txt", LogSplit.DAY, t, utc))
+        assertEquals("#rust.2026-11.txt", datedLogFileName("#rust.txt", LogSplit.MONTH, t, utc))
+        assertEquals("#rust.txt", undatedLogFileName("#rust.2026-11-30.txt"))
+        assertEquals("#a.b.txt", undatedLogFileName("#a.b.txt"))
+        assertEquals("#rust", LogSearch.bufferForFileName("#rust.2026-11.txt"))
+    }
+
+    @Test
+    fun aDatedFileEndsWithItsDayOrMonth() {
+        assertEquals(ms("2026-12-01T00:00:00"), datedLogFileEndMs("#r.2026-11-30.txt", utc))
+        assertEquals(ms("2026-12-01T00:00:00"), datedLogFileEndMs("#r.2026-11.txt", utc))
+        assertEquals(null, datedLogFileEndMs("#r.txt", utc))
+        assertEquals(listOf("#r.2026-11-30.txt", "#r.2026-11-02.txt", "#r.txt"),
+            newestLogFilesFirst(listOf("#r.txt", "#r.2026-11-02.txt", "#r.2026-11-30.txt")) { it })
+    }
+
+    @Test
+    fun oldLinesAreTrimmedNotTheWholeFile() {
+        val lines = listOf("2026-11-01 10:00:00\t<a> old", "2026-11-20 10:00:00\t<a> new", "a stray line", "2026-11-21 10:00:00\t<a> newer")
+        val cutoff = java.time.LocalDateTime.parse("2026-11-10T00:00:00").atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        assertEquals(lines.drop(1), logLinesSince(lines, cutoff))
+    }
+
+    @Test
+    fun readingBackGoesThroughTheNewestFilesAndRetentionDeletesOldOnes() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val logs = LogWriter(ctx)
+        val dir = File(File(ctx.filesDir, "logs"), logs.networkDirName("Net")).apply { mkdirs() }
+        val today = java.time.LocalDate.now()
+        fun day(d: java.time.LocalDate) = File(dir, "#c.$d.txt")
+        day(today.minusDays(40)).writeText("${today.minusDays(40)} 10:00:00\t<a> long ago\n")
+        day(today.minusDays(1)).writeText("${today.minusDays(1)} 10:00:00\t<a> yesterday\n")
+        day(today).writeText("$today 09:00:00\t<a> today one\n$today 10:00:00\t<a> today two\n")
+        assertEquals(listOf("yesterday", "today one", "today two"), logs.readTail("Net", "#c", 3, null).map { it.substringAfter("> ") })
+        logs.purgeOlderThan(14, null)
+        assertFalse(day(today.minusDays(40)).exists())
+        assertTrue(day(today.minusDays(1)).exists())
+        // Searching one conversation covers every day of it.
+        val (hits, _) = logs.search(LogSearch.parse("today"), "Net", "#c", null)
+        assertEquals(2, hits.size)
+    }
+}

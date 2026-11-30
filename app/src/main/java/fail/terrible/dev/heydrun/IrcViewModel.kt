@@ -2620,6 +2620,8 @@ class IrcViewModel(
 
     /** Log writes run here one at a time, so lines reach each file in the order they arrived. */
     internal val logLane = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
+    /** The day the logs were last swept of lines past their days. */
+    @Volatile internal var lastLogSweepDay: java.time.LocalDate? = null
 
     /** When each nick's away status was last looked up for its nick sheet, by network and nick. */
     internal val nickAwayLookups: MutableMap<String, Long> = java.util.concurrent.ConcurrentHashMap()

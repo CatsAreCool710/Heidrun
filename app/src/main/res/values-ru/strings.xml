@@ -679,6 +679,15 @@
     <string name="sound_reset">Звук Heydrun</string>
     <string name="sound_custom">Используется свой звук</string>
     <string name="setting_enable_logging">Включить журналирование</string>
+    <string name="setting_log_queries">Записывать личные беседы</string>
+    <string name="setting_log_events">Записывать входы, выходы и отключения</string>
+    <string name="setting_log_events_desc">По умолчанию включено. Со сменами ников и режимов, темой при входе и CTCP.</string>
+    <string name="setting_log_formatting">Сохранять цвета и оформление</string>
+    <string name="setting_log_formatting_desc">По умолчанию выключено: журналы — простой текст. Включено — коды цвета и жирного IRC сохраняются, как в irssi, для просмотрщика, который их покажет.</string>
+    <string name="setting_log_split">Новый файл журнала</string>
+    <string name="log_split_none">Один на беседу</string>
+    <string name="log_split_day">Каждый день</string>
+    <string name="log_split_month">Каждый месяц</string>
     <string name="settings_history_heading">Сохранённая история</string>
     <string name="settings_logs_heading">Текстовые журналы</string>
     <string name="setting_keep_history">Сохранять историю</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">Объявлять, что играет</string>
     <string name="channel_settings_announce_np_desc">Говорить здесь, что играет, при смене трека, в вашем формате /np. Когда и как часто, задаётся в «Настройки», IRC.</string>
     <string name="channel_settings_history">Сохранённая история</string>
+    <string name="channel_settings_log">Текстовый журнал</string>
+    <string name="channel_log_always">Всегда записывать эту беседу</string>
+    <string name="channel_log_never">Никогда не записывать эту беседу</string>
     <string name="channel_history_always">Всегда сохранять эту беседу</string>
     <string name="channel_history_never">Никогда не сохранять эту беседу</string>
     <string name="np_auto_on">Этот разговор теперь объявляет, что играет.</string>

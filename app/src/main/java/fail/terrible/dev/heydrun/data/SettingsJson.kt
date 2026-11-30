@@ -22,6 +22,7 @@ package fail.terrible.dev.heydrun.data
 import fail.terrible.dev.heydrun.CapPrefs
 import fail.terrible.dev.heydrun.ChatFontStyle
 import fail.terrible.dev.heydrun.ClosedHistory
+import fail.terrible.dev.heydrun.LogSplit
 import fail.terrible.dev.heydrun.SaslConfig
 import fail.terrible.dev.heydrun.SaslMechanism
 import fail.terrible.dev.heydrun.TimeFormat
@@ -275,6 +276,10 @@ internal object SettingsJson {
                 loggingEnabled = o.optBoolean("loggingEnabled", false),
                 logServerBuffer = o.optBoolean("logServerBuffer", false),
                 retentionDays = o.optInt("retentionDays", 14),
+                logSplit = runCatching { LogSplit.valueOf(o.optString("logSplit", "NONE")) }.getOrDefault(LogSplit.NONE),
+                logEvents = o.optBoolean("logEvents", true),
+                logQueries = o.optBoolean("logQueries", true),
+                logFormatting = o.optBoolean("logFormatting", false),
                 keepHistory = o.optBoolean("keepHistory", false),
                 historyDays = o.optInt("historyDays", 90),
                 historyEventsSooner = o.optBoolean("historyEventsSooner", false),
@@ -541,6 +546,10 @@ internal object SettingsJson {
         o.put("loggingEnabled", s.loggingEnabled)
         o.put("logServerBuffer", s.logServerBuffer)
         o.put("retentionDays", s.retentionDays)
+        o.put("logSplit", s.logSplit.name)
+        o.put("logEvents", s.logEvents)
+        o.put("logQueries", s.logQueries)
+        o.put("logFormatting", s.logFormatting)
         o.put("keepHistory", s.keepHistory)
         o.put("historyDays", s.historyDays)
         o.put("historyEventsSooner", s.historyEventsSooner)

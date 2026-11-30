@@ -679,6 +679,15 @@
     <string name="sound_reset">Heydrun 소리</string>
     <string name="sound_custom">직접 고른 소리 사용 중</string>
     <string name="setting_enable_logging">로그 활성화</string>
+    <string name="setting_log_queries">개인 대화 기록</string>
+    <string name="setting_log_events">입장, 퇴장, 종료 기록</string>
+    <string name="setting_log_events_desc">기본은 켜짐. 닉과 모드 변경, 입장 시 주제, CTCP도 포함.</string>
+    <string name="setting_log_formatting">색과 서식 유지</string>
+    <string name="setting_log_formatting_desc">기본은 꺼짐으로 로그는 일반 텍스트입니다. 켜면 irssi처럼 IRC 색과 굵게 코드를 남겨, 이를 표시하는 뷰어에서 볼 수 있습니다.</string>
+    <string name="setting_log_split">새 로그 파일</string>
+    <string name="log_split_none">대화마다 하나</string>
+    <string name="log_split_day">매일</string>
+    <string name="log_split_month">매월</string>
     <string name="settings_history_heading">보관된 기록</string>
     <string name="settings_logs_heading">텍스트 로그</string>
     <string name="setting_keep_history">기록 보관</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">재생 중인 곡 알리기</string>
     <string name="channel_settings_announce_np_desc">곡이 바뀌면 여기서 /np 형식으로 재생 중인 곡을 알립니다. 언제, 얼마나 자주는 설정, IRC에서 정합니다.</string>
     <string name="channel_settings_history">보관된 기록</string>
+    <string name="channel_settings_log">텍스트 로그</string>
+    <string name="channel_log_always">이 대화 항상 기록</string>
+    <string name="channel_log_never">이 대화 기록하지 않기</string>
     <string name="channel_history_always">이 대화 항상 보관</string>
     <string name="channel_history_never">이 대화 보관하지 않기</string>
     <string name="np_auto_on">이 대화에서 이제 재생 중인 곡을 알립니다.</string>

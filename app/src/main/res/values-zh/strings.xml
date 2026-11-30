@@ -679,6 +679,15 @@
     <string name="sound_reset">Heydrun 的声音</string>
     <string name="sound_custom">正在使用你自己的声音</string>
     <string name="setting_enable_logging">启用日志</string>
+    <string name="setting_log_queries">记录私聊</string>
+    <string name="setting_log_events">记录加入、离开和退出</string>
+    <string name="setting_log_events_desc">默认打开。包括昵称和模式变更、加入时的主题以及 CTCP。</string>
+    <string name="setting_log_formatting">保留颜色和格式</string>
+    <string name="setting_log_formatting_desc">默认关闭：日志为纯文本。打开后会像 irssi 一样保留 IRC 的颜色和粗体代码，供能显示它们的查看器使用。</string>
+    <string name="setting_log_split">新日志文件</string>
+    <string name="log_split_none">每个对话一个</string>
+    <string name="log_split_day">每天</string>
+    <string name="log_split_month">每月</string>
     <string name="settings_history_heading">保存的历史</string>
     <string name="settings_logs_heading">文本日志</string>
     <string name="setting_keep_history">保存历史</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">公布正在播放</string>
     <string name="channel_settings_announce_np_desc">曲目切换时，在这里以你的 /np 格式说出正在播放的内容。时机和频率在设置的 IRC 中设置。</string>
     <string name="channel_settings_history">保存的历史</string>
+    <string name="channel_settings_log">文本日志</string>
+    <string name="channel_log_always">始终记录此对话</string>
+    <string name="channel_log_never">从不记录此对话</string>
     <string name="channel_history_always">始终保存此对话</string>
     <string name="channel_history_never">从不保存此对话</string>
     <string name="np_auto_on">此对话现在会公布正在播放的内容。</string>

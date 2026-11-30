@@ -679,6 +679,15 @@
     <string name="sound_reset">صوت Heydrun</string>
     <string name="sound_custom">يستخدم صوتك الخاص</string>
     <string name="setting_enable_logging">تفعيل التسجيل</string>
+    <string name="setting_log_queries">تسجيل المحادثات الخاصة</string>
+    <string name="setting_log_events">تسجيل الانضمام والمغادرة والخروج</string>
+    <string name="setting_log_events_desc">مفعّل افتراضيًا. مع تغييرات الأسماء والأوضاع والموضوع عند الانضمام وCTCP.</string>
+    <string name="setting_log_formatting">الاحتفاظ بالألوان والتنسيق</string>
+    <string name="setting_log_formatting_desc">متوقف افتراضيًا: السجلات نص عادي. عند التفعيل تبقى رموز ألوان IRC والخط العريض، كما يستطيع irssi، لعارض يُظهرها.</string>
+    <string name="setting_log_split">ملف سجل جديد</string>
+    <string name="log_split_none">واحد لكل محادثة</string>
+    <string name="log_split_day">كل يوم</string>
+    <string name="log_split_month">كل شهر</string>
     <string name="settings_history_heading">السجل المحفوظ</string>
     <string name="settings_logs_heading">سجلات نصية</string>
     <string name="setting_keep_history">حفظ السجل</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">الإعلان عمّا يُشغَّل</string>
     <string name="channel_settings_announce_np_desc">قل هنا ما يُشغَّل عند تغيّر المقطع، بتنسيق /np الخاص بك. يُضبط متى وكم مرة في الإعدادات، IRC.</string>
     <string name="channel_settings_history">السجل المحفوظ</string>
+    <string name="channel_settings_log">السجل النصي</string>
+    <string name="channel_log_always">تسجيل هذه المحادثة دائمًا</string>
+    <string name="channel_log_never">عدم تسجيل هذه المحادثة أبدًا</string>
     <string name="channel_history_always">حفظ هذه المحادثة دائمًا</string>
     <string name="channel_history_never">عدم حفظ هذه المحادثة أبدًا</string>
     <string name="np_auto_on">هذه المحادثة تعلن الآن عمّا يُشغَّل.</string>

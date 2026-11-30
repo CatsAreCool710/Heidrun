@@ -679,6 +679,15 @@
     <string name="sound_reset">Heydrun のサウンド</string>
     <string name="sound_custom">独自のサウンドを使用中</string>
     <string name="setting_enable_logging">ログを有効化</string>
+    <string name="setting_log_queries">個別の会話を記録</string>
+    <string name="setting_log_events">入室・退室・終了を記録</string>
+    <string name="setting_log_events_desc">既定はオン。ニックやモードの変更、入室時のトピック、CTCP も含みます。</string>
+    <string name="setting_log_formatting">色と書式を残す</string>
+    <string name="setting_log_formatting_desc">既定はオフで、ログはプレーンテキストです。オンにすると irssi と同様に IRC の色や太字のコードを残し、表示できるビューアーで使えます。</string>
+    <string name="setting_log_split">新しいログファイル</string>
+    <string name="log_split_none">会話ごとに 1 つ</string>
+    <string name="log_split_day">毎日</string>
+    <string name="log_split_month">毎月</string>
     <string name="settings_history_heading">保存した履歴</string>
     <string name="settings_logs_heading">テキストログ</string>
     <string name="setting_keep_history">履歴を保存</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">再生中の曲を知らせる</string>
     <string name="channel_settings_announce_np_desc">曲が変わると、ここで /np の形式で再生中の曲を知らせます。タイミングと頻度は設定の IRC で設定します。</string>
     <string name="channel_settings_history">保存した履歴</string>
+    <string name="channel_settings_log">テキストログ</string>
+    <string name="channel_log_always">この会話を常に記録</string>
+    <string name="channel_log_never">この会話は記録しない</string>
     <string name="channel_history_always">この会話を常に保存</string>
     <string name="channel_history_never">この会話は保存しない</string>
     <string name="np_auto_on">この会話で再生中の曲を知らせるようになりました。</string>

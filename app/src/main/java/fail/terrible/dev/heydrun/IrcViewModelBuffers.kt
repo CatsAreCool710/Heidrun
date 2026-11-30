@@ -52,12 +52,12 @@ import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
-internal fun IrcViewModel.formatLogLine(timeMs: Long, from: String?, text: String, isAction: Boolean): String {
+internal fun IrcViewModel.formatLogLine(timeMs: Long, from: String?, text: String, isAction: Boolean, keepFormatting: Boolean = false): String {
     val ts = Instant.ofEpochMilli(timeMs).atZone(ZoneId.systemDefault()).format(logTimeFormatter)
     // One log line per message. A multiline message otherwise spills across several
     // physical lines, and everything after the first is read back as a fragment with no
     // timestamp and no sender, which can never be matched against the server's copy.
-    val t = stripIrcFormatting(text).replace("\r\n", "\n").replace('\r', '\n').replace("\n", " ")
+    val t = (if (keepFormatting) text else stripIrcFormatting(text)).replace("\r\n", "\n").replace('\r', '\n').replace("\n", " ")
     val body = when {
         from == null -> t
         // *nick* text - asterisk-wrapped nick is unambiguous: server-status lines always
@@ -1451,7 +1451,7 @@ internal fun IrcViewModel.append(
         val held = isFromMe && isLocal && !isHistory &&
             holdOwnLogLine(bufferKey, from, text, isAction, ts, encryption)
         if (!held) {
-            writeLogLine(bufferKey, ts, from, text, isAction)
+            writeLogLine(bufferKey, ts, from, text, isAction, event = presence != null || speechKind in HISTORY_EVENT_KINDS)
             if (timeMs != null) lastLoggedServerMs.merge(bufferKey, ts, ::maxOf)
         }
     }
@@ -1856,14 +1856,30 @@ internal fun IrcViewModel.writeLogLine(
     text: String,
     isAction: Boolean,
     scope: kotlinx.coroutines.CoroutineScope = viewModelScope,
+    event: Boolean = false,
 ) {
     val st = _state.value
-    if (!st.settings.loggingEnabled) return
+    val s = st.settings
     val (netId, bufferName) = splitKey(bufferKey)
-    if (bufferName == "*server*" && !st.settings.logServerBuffer) return
+    // The conversation's own choice first, then Enable logging and what it covers.
+    val own = channelPrefsFor(bufferKey).log
+    if (own == false) return
+    if (own == null) {
+        if (!s.loggingEnabled) return
+        if (bufferName == "*server*" && !s.logServerBuffer) return
+        if (bufferName != "*server*" && !isChannelOnNet(netId, bufferName) && !s.logQueries) return
+    }
+    if (event && !s.logEvents) return
     val netName = st.networks.firstOrNull { it.id == netId }?.name ?: "network"
-    val logLine = formatLogLine(ts, from, text, isAction)
-    val logFolderUri = st.settings.logFolderUri
+    val logLine = formatLogLine(ts, from, text, isAction, keepFormatting = s.logFormatting)
+    val logFolderUri = s.logFolderUri
+    logs.split = s.logSplit
+    // Old logs go as the days pass, not only when Heydrun starts.
+    val today = java.time.LocalDate.now()
+    if (today != lastLogSweepDay) {
+        lastLogSweepDay = today
+        if (s.retentionDays > 0) scope.launch(logLane) { runCatching { logs.purgeOlderThan(s.retentionDays, logFolderUri) } }
+    }
     scope.launch(logLane) {
         val err = runCatching {
             logs.append(netName, bufferName, logLine, logFolderUri)

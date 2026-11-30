@@ -46,10 +46,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import fail.terrible.dev.heydrun.LogSplit
 import fail.terrible.dev.heydrun.R
 import androidx.compose.ui.semantics.contentDescription
 import fail.terrible.dev.heydrun.UiSettings
 import fail.terrible.dev.heydrun.UiState
+import fail.terrible.dev.heydrun.ui.kit.ChoicePicker
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
@@ -90,8 +92,29 @@ item(key = "log_encrypted") {
 }
 item(key = "logs_hdr") { SettingsSubheading(stringResource(R.string.settings_logs_heading)) }
 
-item(key = "set_74") { SettingToggle(stringResource(R.string.setting_enable_logging), s.loggingEnabled) { onUpdate { copy(loggingEnabled = !loggingEnabled) } } }
-item(key = "set_75") { SettingToggle(stringResource(R.string.setting_log_server), s.logServerBuffer) { onUpdate { copy(logServerBuffer = !logServerBuffer) } } }
+item(key = "set_74") { SettingToggle(stringResource(R.string.setting_enable_logging), s.loggingEnabled, reveals = true) { onUpdate { copy(loggingEnabled = !loggingEnabled) } } }
+// What's logged and how, shown once logging is on.
+if (s.loggingEnabled) {
+    item(key = "set_75") { SettingToggle(stringResource(R.string.setting_log_server), s.logServerBuffer) { onUpdate { copy(logServerBuffer = !logServerBuffer) } } }
+    item(key = "log_queries") { SettingToggle(stringResource(R.string.setting_log_queries), s.logQueries) { onUpdate { copy(logQueries = !logQueries) } } }
+    item(key = "log_events") {
+        SettingToggle(stringResource(R.string.setting_log_events), s.logEvents, description = stringResource(R.string.setting_log_events_desc)) { onUpdate { copy(logEvents = !logEvents) } }
+    }
+    item(key = "log_formatting") {
+        SettingToggle(stringResource(R.string.setting_log_formatting), s.logFormatting, description = stringResource(R.string.setting_log_formatting_desc)) { onUpdate { copy(logFormatting = !logFormatting) } }
+    }
+    item(key = "log_split") {
+        ChoicePicker(
+            label = stringResource(R.string.setting_log_split),
+            choices = listOf(
+                LogSplit.NONE to stringResource(R.string.log_split_none),
+                LogSplit.DAY to stringResource(R.string.log_split_day),
+                LogSplit.MONTH to stringResource(R.string.log_split_month),
+            ),
+            current = s.logSplit,
+        ) { v -> onUpdate { copy(logSplit = v) } }
+    }
+}
 
 item(key = "set_76") {
     val label = if (s.logFolderUri.isNullOrBlank()) stringResource(R.string.setting_log_internal) else stringResource(R.string.setting_log_custom)

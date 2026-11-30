@@ -679,6 +679,15 @@
     <string name="sound_reset">Heydrun-geluid</string>
     <string name="sound_custom">Eigen geluid</string>
     <string name="setting_enable_logging">Logboek inschakelen</string>
+    <string name="setting_log_queries">Privégesprekken loggen</string>
+    <string name="setting_log_events">Binnenkomen, vertrekken en afsluiten loggen</string>
+    <string name="setting_log_events_desc">Standaard aan. Met nick- en moduswijzigingen, het onderwerp bij binnenkomst en CTCP’s.</string>
+    <string name="setting_log_formatting">Kleuren en opmaak behouden</string>
+    <string name="setting_log_formatting_desc">Standaard uit: logs zijn platte tekst. Aan blijven de kleur- en vetcodes van IRC staan, zoals irssi ze kan bewaren, voor een viewer die ze toont.</string>
+    <string name="setting_log_split">Nieuw logbestand</string>
+    <string name="log_split_none">Eén per gesprek</string>
+    <string name="log_split_day">Elke dag</string>
+    <string name="log_split_month">Elke maand</string>
     <string name="settings_history_heading">Bewaarde geschiedenis</string>
     <string name="settings_logs_heading">Tekstlogs</string>
     <string name="setting_keep_history">Geschiedenis bewaren</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">Melden wat er speelt</string>
     <string name="channel_settings_announce_np_desc">Hier zeggen wat er speelt als het nummer wisselt, in je /np-formaat. Wanneer en hoe vaak stel je in bij Instellingen, IRC.</string>
     <string name="channel_settings_history">Bewaarde geschiedenis</string>
+    <string name="channel_settings_log">Tekstlog</string>
+    <string name="channel_log_always">Dit gesprek altijd loggen</string>
+    <string name="channel_log_never">Dit gesprek nooit loggen</string>
     <string name="channel_history_always">Dit gesprek altijd bewaren</string>
     <string name="channel_history_never">Dit gesprek nooit bewaren</string>
     <string name="np_auto_on">Dit gesprek meldt nu wat er speelt.</string>

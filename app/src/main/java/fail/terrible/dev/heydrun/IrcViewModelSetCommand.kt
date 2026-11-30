@@ -157,13 +157,14 @@ private fun IrcViewModel.setScriptOptionCommand(name: String, value: String, tog
     say("$shownName = ${optionShown(now)}")
 }
 
-/** /chanset [name [value]] for the conversation in [bufferKey]: speech, mute, highlight, typing, pin, history. */
+/** /chanset [name [value]] for the conversation in [bufferKey]: speech, mute, highlight, typing, pin, history, log. */
 internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (String) -> Unit) {
     val p = channelPrefsFor(bufferKey)
     val name = args.trim().substringBefore(' ').lowercase()
     val value = args.trim().substringAfter(' ', "").trim()
     fun speechShown() = p.speech?.name ?: "DEFAULT"
     fun historyShown() = p.history?.let { shown(it) } ?: "DEFAULT"
+    fun logShown() = p.log?.let { shown(it) } ?: "DEFAULT"
     fun showAll() {
         say("speech = ${speechShown()}")
         say("mute = ${shown(p.muted)}")
@@ -171,6 +172,7 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
         say("typing = ${p.typing?.name ?: "DEFAULT"}")
         say("pin = ${shown(p.pinned)}")
         say("history = ${historyShown()}")
+        say("log = ${logShown()}")
     }
     when (name) {
         "" -> showAll()
@@ -224,6 +226,13 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
                 else parseBool(value) ?: run { say(appContext.getString(R.string.set_bad_value, value, "history")); return }
             setChannelPrefs(bufferKey, p.copy(history = h))
             say("history = ${h?.let { shown(it) } ?: "DEFAULT"}")
+        }
+        "log" -> {
+            if (value.isEmpty()) { say("log = ${logShown()}"); return }
+            val l = if (value.equals("default", true)) null
+                else parseBool(value) ?: run { say(appContext.getString(R.string.set_bad_value, value, "log")); return }
+            setChannelPrefs(bufferKey, p.copy(log = l))
+            say("log = ${l?.let { shown(it) } ?: "DEFAULT"}")
         }
         else -> say(appContext.getString(R.string.set_unknown, name))
     }

@@ -679,6 +679,15 @@
     <string name="sound_reset">Dźwięk Heydrun</string>
     <string name="sound_custom">Używany własny dźwięk</string>
     <string name="setting_enable_logging">Włącz logowanie</string>
+    <string name="setting_log_queries">Loguj rozmowy prywatne</string>
+    <string name="setting_log_events">Loguj wejścia, wyjścia i rozłączenia</string>
+    <string name="setting_log_events_desc">Domyślnie włączone. Ze zmianami nicka i trybu, tematem przy wejściu i CTCP.</string>
+    <string name="setting_log_formatting">Zachowaj kolory i formatowanie</string>
+    <string name="setting_log_formatting_desc">Domyślnie wyłączone: logi to zwykły tekst. Włączone zachowuje kody kolorów i pogrubienia IRC, jak irssi, dla przeglądarki, która je pokaże.</string>
+    <string name="setting_log_split">Nowy plik logu</string>
+    <string name="log_split_none">Jeden na rozmowę</string>
+    <string name="log_split_day">Codziennie</string>
+    <string name="log_split_month">Co miesiąc</string>
     <string name="settings_history_heading">Zachowana historia</string>
     <string name="settings_logs_heading">Logi tekstowe</string>
     <string name="setting_keep_history">Zachowuj historię</string>
@@ -2843,6 +2852,9 @@
     <string name="channel_settings_announce_np">Ogłaszaj, co gra</string>
     <string name="channel_settings_announce_np_desc">Podawaj tu, co gra, przy zmianie utworu, w twoim formacie /np. Kiedy i jak często, ustawisz w Ustawienia, IRC.</string>
     <string name="channel_settings_history">Zachowana historia</string>
+    <string name="channel_settings_log">Log tekstowy</string>
+    <string name="channel_log_always">Zawsze loguj tę rozmowę</string>
+    <string name="channel_log_never">Nigdy nie loguj tej rozmowy</string>
     <string name="channel_history_always">Zawsze zachowuj tę rozmowę</string>
     <string name="channel_history_never">Nigdy nie zachowuj tej rozmowy</string>
     <string name="np_auto_on">Ta rozmowa ogłasza teraz, co gra.</string>

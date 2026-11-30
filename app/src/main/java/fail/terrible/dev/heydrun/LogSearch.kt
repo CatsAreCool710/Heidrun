@@ -180,7 +180,7 @@ object LogSearch {
 
     /** The buffer a log file name belongs to: the reverse of the log writer's naming. */
     fun bufferForFileName(fileName: String): String {
-        val base = fileName.removeSuffix(".txt")
+        val base = undatedLogFileName(fileName).removeSuffix(".txt")
         return when {
             base == "server" -> "*server*"
             base.equals("server_", ignoreCase = true) -> base.dropLast(1)

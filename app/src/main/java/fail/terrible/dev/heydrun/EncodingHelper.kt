@@ -241,6 +241,17 @@ object EncodingHelper {
             }
         }
 
+        // A lowercase Cyrillic letter followed by a capital, inside a word, is almost never real
+        // text, but it's what Arabic in windows-1256 becomes read as windows-1251, and Russian in
+        // KOI8-R too, whose letters are windows-1251's with the case swapped ("пРИВЕТ"). Their
+        // letters score alike otherwise, and windows-1251 won every tie by coming first.
+        var caseBreaks = 0
+        for (k in 1 until text.length) {
+            val a = text[k - 1]; val b = text[k]
+            if (a.code in 0x0400..0x04FF && b.code in 0x0400..0x04FF && a.isLowerCase() && b.isUpperCase()) caseBreaks++
+        }
+        score -= caseBreaks * 8
+
         // Latin Extended penalty: U+00C0–U+00FF (À–ÿ) decoded densely is a strong signal
         // that the encoding is Latin-based (ISO-8859-1/9/15, windows-1252/1254).  On a
         // Cyrillic server those same bytes (0xC0–0xFF) decode to Cyrillic А–я under

@@ -307,6 +307,8 @@
     <string name="event_kicks">Atılmalar</string>
     <string name="event_mode_changes">Mod değişiklikleri</string>
     <string name="setting_hide_away_notify">Uzakta/geri döndü bildirimlerini gizle</string>
+    <string name="setting_away_messages_once">Uzakta mesajlarını bir kez göster</string>
+    <string name="setting_away_messages_once_desc">Sunucu, birine gönderdiğin her mesajla onun uzakta mesajını gönderir. Açık, varsayılan, ilk seferinde gösterir; yeniden yalnızca değiştiğinde ya da arada geri döndüyse gösterir. /whois her zaman gösterir.</string>
     <string name="setting_color_channel_events">Renkli kanal olayları</string>
     <string name="setting_hide_topic_on_entry">Girişte konuyu gizle</string>
     <string name="setting_show_buffers_default">Ağları/kanalları varsayılan olarak göster</string>

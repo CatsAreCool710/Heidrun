@@ -778,6 +778,8 @@ internal fun ChannelEventsCard(s: UiSettings, showWindow: Boolean, onUpdate: (Ui
             SettingToggle(stringResource(R.string.setting_hide_hostnames), s.hideHostnames) { onUpdate { copy(hideHostnames = !hideHostnames) } }
             SettingToggle(stringResource(R.string.setting_hide_topic_on_entry), s.hideTopicOnEntry) { onUpdate { copy(hideTopicOnEntry = !hideTopicOnEntry) } }
             SettingToggle(stringResource(R.string.setting_hide_away_notify), s.hideAwayNotify) { onUpdate { copy(hideAwayNotify = !hideAwayNotify) } }
+            SettingToggle(stringResource(R.string.setting_away_messages_once), s.awayMessagesOnce,
+                description = stringResource(R.string.setting_away_messages_once_desc)) { onUpdate { copy(awayMessagesOnce = !awayMessagesOnce) } }
         }
     }
 }

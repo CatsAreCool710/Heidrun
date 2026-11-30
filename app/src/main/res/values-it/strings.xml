@@ -307,6 +307,8 @@
     <string name="event_kicks">Kick</string>
     <string name="event_mode_changes">Cambi di modalità</string>
     <string name="setting_hide_away_notify">Nascondi notifiche assente/di ritorno</string>
+    <string name="setting_away_messages_once">Mostra i messaggi di assenza una volta</string>
+    <string name="setting_away_messages_once_desc">Il server invia il messaggio di assenza di qualcuno a ogni messaggio che gli mandi. Attivo, l’impostazione predefinita, lo mostra la prima volta e di nuovo solo se cambia o se nel frattempo è tornato. /whois lo mostra sempre.</string>
     <string name="setting_color_channel_events">Eventi del canale colorati</string>
     <string name="setting_hide_topic_on_entry">Nascondi argomento all\'ingresso</string>
     <string name="setting_show_buffers_default">Mostra reti/canali di default</string>

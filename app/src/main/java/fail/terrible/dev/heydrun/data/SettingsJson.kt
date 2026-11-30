@@ -199,6 +199,7 @@ internal object SettingsJson {
                 foldNetsplits = o.optBoolean("foldNetsplits", false),
                 foldLongMessages = o.optBoolean("foldLongMessages", true),
                 hideAwayNotify = o.optBoolean("hideAwayNotify", false),
+                awayMessagesOnce = o.optBoolean("awayMessagesOnce", true),
 
                 highlightOnNick = o.optBoolean("highlightOnNick", true),
                 extraHighlightWords = o.optJSONArray("extraHighlightWords")?.let { arr ->
@@ -501,6 +502,7 @@ internal object SettingsJson {
         o.put("foldNetsplits", s.foldNetsplits)
         o.put("foldLongMessages", s.foldLongMessages)
         o.put("hideAwayNotify", s.hideAwayNotify)
+        o.put("awayMessagesOnce", s.awayMessagesOnce)
 
         o.put("highlightOnNick", s.highlightOnNick)
         o.put("extraHighlightWords", JSONArray(s.extraHighlightWords))

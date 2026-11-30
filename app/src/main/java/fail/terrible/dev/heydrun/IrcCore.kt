@@ -3146,6 +3146,7 @@ class IrcClient(val config: IrcConfig) {
 						code = msg.command,
 						bufferName = modeNumericBuffer ?: whoisTargetBuffer,
 						isWhoisReply = whoisTargetBuffer != null,
+						awayNick = if (msg.command == "301") msg.params.getOrNull(1) else null,
 					))
 				} else if (msg.command.length == 3 && msg.command.all { it.isDigit() }
 					&& msg.command !in setOf(

@@ -307,6 +307,8 @@
     <string name="event_kicks">강퇴</string>
     <string name="event_mode_changes">모드 변경</string>
     <string name="setting_hide_away_notify">자리비움/복귀 알림 숨기기</string>
+    <string name="setting_away_messages_once">자리 비움 메시지 한 번만 표시</string>
+    <string name="setting_away_messages_once_desc">서버는 상대에게 메시지를 보낼 때마다 그 사람의 자리 비움 메시지를 보냅니다. 켜짐(기본값)이면 처음 한 번 표시하고, 메시지가 바뀌거나 그 사이에 돌아왔을 때만 다시 표시합니다. /whois는 항상 표시합니다.</string>
     <string name="setting_color_channel_events">색상이 있는 채널 이벤트</string>
     <string name="setting_hide_topic_on_entry">입장 시 주제 숨기기</string>
     <string name="setting_show_buffers_default">기본으로 네트워크/채널 표시</string>

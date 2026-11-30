@@ -512,6 +512,8 @@ data class UiSettings(
      * nicklist.
      */
     val hideAwayNotify: Boolean = false,
+    /** Someone's away message, which the server sends with each message to them, shown once until it changes. */
+    val awayMessagesOnce: Boolean = true,
     val hideTopicOnEntry: Boolean = false,
     val defaultShowNickList: Boolean = true,
     val defaultShowBufferList: Boolean = true,

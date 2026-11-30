@@ -307,6 +307,8 @@
     <string name="event_kicks">Kicks</string>
     <string name="event_mode_changes">Mode changes</string>
     <string name="setting_hide_away_notify">Hide away/back messages</string>
+    <string name="setting_away_messages_once">Show away messages once</string>
+    <string name="setting_away_messages_once_desc">The server sends someone\'s away message with each message you send them. On, the default, shows it the first time, and again only when it changes or they\'ve been back. A /whois always shows it.</string>
     <string name="setting_color_channel_events">Coloured channel events</string>
     <string name="setting_hide_topic_on_entry">Hide topic on entry</string>
     <string name="setting_show_buffers_default">Show buffer list by default</string>

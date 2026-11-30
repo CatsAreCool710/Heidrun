@@ -307,6 +307,8 @@
     <string name="event_kicks">Expulsões</string>
     <string name="event_mode_changes">Mudanças de modo</string>
     <string name="setting_hide_away_notify">Ocultar notificações de ausente/de volta</string>
+    <string name="setting_away_messages_once">Mostrar mensagens de ausência uma vez</string>
+    <string name="setting_away_messages_once_desc">O servidor envia a mensagem de ausência de alguém com cada mensagem que lhe envia. Ativado, a predefinição, mostra-a da primeira vez e novamente só quando muda ou se a pessoa voltou entretanto. /whois mostra-a sempre.</string>
     <string name="setting_color_channel_events">Eventos de canal coloridos</string>
     <string name="setting_hide_topic_on_entry">Ocultar tópico ao entrar</string>
     <string name="setting_show_buffers_default">Mostrar redes/canais por padrão</string>

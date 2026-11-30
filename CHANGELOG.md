@@ -6,6 +6,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - A new icon and logo: a blue morpho butterfly in a speech bubble, with the braille letter h on one wing, round lower wings with spokes like wheels, antennae sending out sound waves, and a red rose for the bubble's tail. The logo's upper wings are two speech bubbles. It's described in words on the About screen, the website and the README, and works as a themed icon in one colour.
 
 ### Settings
+- Show away messages once, under Channel events, on by default: someone's away message, which the server sends with each message to them, is shown the first time and again only when it changes or they've been back. A /whois always shows it.
 - When Android's Do Not Disturb is on, in In-app sounds under Play sounds in the background: Follow it, the default, keeps Heydrun's sounds in the background quiet during Do Not Disturb or a mode such as Sleep, unless Heydrun is let through it in Android's settings; Play anyway plays them through it. The debug report says why they're quiet.
 - Aliases has a page of its own in Settings, out of Extras: Add an alias at the top, each alias a button that opens its own page, and Remove last. Its help is translated.
 - More actions in groups: the conversation you're in first, then finding things, the network, Heydrun's own, and Exit. A message's actions put Reply near the top and Delete last; a person's put Mention before Whois.

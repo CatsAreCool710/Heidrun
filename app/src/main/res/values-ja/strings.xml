@@ -307,6 +307,8 @@
     <string name="event_kicks">キック</string>
     <string name="event_mode_changes">モード変更</string>
     <string name="setting_hide_away_notify">離席/復帰通知を非表示</string>
+    <string name="setting_away_messages_once">不在メッセージを一度だけ表示</string>
+    <string name="setting_away_messages_once_desc">サーバーは、相手に送るメッセージのたびに相手の不在メッセージを返します。オン（既定）では最初の1回だけ表示し、変わったときや相手が一度戻ったあとにだけ再び表示します。/whois では常に表示します。</string>
     <string name="setting_color_channel_events">色付きチャンネルイベント</string>
     <string name="setting_hide_topic_on_entry">入室時にトピックを非表示</string>
     <string name="setting_show_buffers_default">デフォルトでネットワーク/チャンネルを表示</string>

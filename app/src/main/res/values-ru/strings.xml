@@ -307,6 +307,8 @@
     <string name="event_kicks">Кики</string>
     <string name="event_mode_changes">Смены режимов</string>
     <string name="setting_hide_away_notify">Скрыть уведомления об отсутствии/возвращении</string>
+    <string name="setting_away_messages_once">Показывать сообщения об отсутствии один раз</string>
+    <string name="setting_away_messages_once_desc">Сервер присылает сообщение об отсутствии человека в ответ на каждое ваше сообщение ему. Включено, по умолчанию: показывается в первый раз и снова только если оно изменилось или человек успел вернуться. /whois показывает его всегда.</string>
     <string name="setting_color_channel_events">Цветные события канала</string>
     <string name="setting_hide_topic_on_entry">Скрывать тему при входе</string>
     <string name="setting_show_buffers_default">По умолчанию показывать сети/каналы</string>

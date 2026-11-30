@@ -307,6 +307,8 @@
     <string name="event_kicks">الطرد</string>
     <string name="event_mode_changes">تغيير الأوضاع</string>
     <string name="setting_hide_away_notify">إخفاء إشعارات الغياب/العودة</string>
+    <string name="setting_away_messages_once">إظهار رسائل الغياب مرة واحدة</string>
+    <string name="setting_away_messages_once_desc">يرسل الخادم رسالة غياب الشخص مع كل رسالة ترسلها إليه. عند التشغيل، وهو الافتراضي، تظهر أول مرة، ثم فقط عندما تتغير أو بعد عودته. ويظهرها /whois دائمًا.</string>
     <string name="setting_color_channel_events">أحداث القناة الملونة</string>
     <string name="setting_hide_topic_on_entry">إخفاء الموضوع عند الدخول</string>
     <string name="setting_show_buffers_default">إظهار الشبكات/القنوات افتراضيًا</string>

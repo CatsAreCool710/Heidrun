@@ -307,6 +307,8 @@
     <string name="event_kicks">踢出</string>
     <string name="event_mode_changes">模式变更</string>
     <string name="setting_hide_away_notify">隐藏离开/归来通知</string>
+    <string name="setting_away_messages_once">离开消息只显示一次</string>
+    <string name="setting_away_messages_once_desc">你每次给某人发消息，服务器都会附上对方的离开消息。开启（默认）时只在第一次显示，之后只有在消息变化或对方中途回来过时才再次显示。/whois 始终显示。</string>
     <string name="setting_color_channel_events">彩色频道事件</string>
     <string name="setting_hide_topic_on_entry">进入时隐藏话题</string>
     <string name="setting_show_buffers_default">默认显示网络/频道</string>

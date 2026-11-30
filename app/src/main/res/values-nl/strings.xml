@@ -307,6 +307,8 @@
     <string name="event_kicks">Kicks</string>
     <string name="event_mode_changes">Moduswijzigingen</string>
     <string name="setting_hide_away_notify">Afwezig/terug-meldingen verbergen</string>
+    <string name="setting_away_messages_once">Afwezigheidsberichten één keer tonen</string>
+    <string name="setting_away_messages_once_desc">De server stuurt iemands afwezigheidsbericht mee met elk bericht dat je diegene stuurt. Aan, de standaard, toont het de eerste keer en daarna alleen als het verandert of als diegene tussendoor terug was. /whois toont het altijd.</string>
     <string name="setting_color_channel_events">Gekleurde kanaalgebeurtenissen</string>
     <string name="setting_hide_topic_on_entry">Onderwerp bij binnenkomst verbergen</string>
     <string name="setting_show_buffers_default">Standaard netwerken/kanalen tonen</string>

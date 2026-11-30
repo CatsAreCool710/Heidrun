@@ -307,6 +307,8 @@
     <string name="event_kicks">Kirúgások</string>
     <string name="event_mode_changes">Módváltások</string>
     <string name="setting_hide_away_notify">away/back üzenetek elrejtése</string>
+    <string name="setting_away_messages_once">Távolléti üzenetek egyszeri megjelenítése</string>
+    <string name="setting_away_messages_once_desc">A szerver minden neki küldött üzenetednél elküldi az illető távolléti üzenetét. Bekapcsolva, ez az alapértelmezés, először megjelenik, utána csak akkor, ha megváltozik, vagy közben visszatért. A /whois mindig megmutatja.</string>
     <string name="setting_color_channel_events">Színes csatorna események</string>
     <string name="setting_hide_topic_on_entry">Topik elrejtése belépéskor</string>
     <string name="setting_show_buffers_default">Hálózat/csatornák megjelenítése alapértelmezésben</string>

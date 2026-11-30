@@ -378,6 +378,8 @@ class IrcViewModel(
         var job: Job? = null,
         var suppressMotd: Boolean = false,
         var manualMotdAtMs: Long = 0L,
+        /** Each person's away message last shown, by casefolded nick, for Show away messages once. */
+        val awayShown: MutableMap<String, String> = mutableMapOf(),
         var myNick: String = client.config.nick,
 		val namesRequests: MutableMap<String, NamesRequest> = mutableMapOf(),
         /** Channels just joined whose member WHO waits for the join's member list, by names fold. */

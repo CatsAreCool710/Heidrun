@@ -108,6 +108,49 @@ class VmConversationTest : VmTest() {
         h.hear(":srv 305 me :You are no longer marked as being away")
     }
 
+    private fun VmHarness.awayShownTimes(text: String) =
+        vm.state.value.buffers.values.sumOf { b -> b.messages.count { text in it.text } }
+
+    @Test
+    fun theirAwayMessageIsShownOnceUntilItChanges() {
+        val h = app(caps = "echo-message away-notify")
+        h.type("/msg bob hello")
+        h.sent { it == "PRIVMSG bob :hello" }
+        h.hear(":srv 301 me bob :gone fishing")
+        h.hear(":srv 301 me bob :gone fishing")
+        assertEquals(1, h.awayShownTimes("gone fishing"))
+        // Someone else's is their own.
+        h.hear(":srv 301 me carol :gone fishing")
+        assertEquals(2, h.awayShownTimes("gone fishing"))
+        // A new message shows.
+        h.hear(":srv 301 me bob :at the lake")
+        assertEquals(1, h.awayShownTimes("at the lake"))
+        // Back, then away again with the same message: shown again.
+        h.hear(":bob!b@h AWAY")
+        h.hear(":srv 301 me bob :at the lake")
+        assertEquals(2, h.awayShownTimes("at the lake"))
+    }
+
+    @Test
+    fun aWhoisAlwaysShowsTheirAwayMessage() {
+        val h = app()
+        h.hear(":srv 301 me bob :gone fishing")
+        h.type("/whois bob")
+        h.sent { it.startsWith("WHOIS") && "bob" in it }
+        h.hear(":srv 311 me bob b h * :Bob")
+        h.hear(":srv 301 me bob :gone fishing")
+        h.hear(":srv 318 me bob :End of /WHOIS list.")
+        assertEquals(2, h.awayShownTimes("gone fishing"))
+    }
+
+    @Test
+    fun withTheSettingOffItsShownEachTime() {
+        val h = app { copy(awayMessagesOnce = false) }
+        h.hear(":srv 301 me bob :gone fishing")
+        h.hear(":srv 301 me bob :gone fishing")
+        assertEquals(2, h.awayShownTimes("gone fishing"))
+    }
+
     @Test
     fun aNickInUseAtLoginTriesTheAlternative() {
         val h = app(

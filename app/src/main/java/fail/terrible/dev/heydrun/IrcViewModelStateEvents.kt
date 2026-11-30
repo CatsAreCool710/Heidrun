@@ -149,6 +149,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         // nicklist; the inline line is skipped with hideAwayNotify, which has to be applied
         // here because bouncers forward away-notify regardless of our capabilities.
         is IrcEvent.AwayChanged -> {
+            // Back: their away message shows again the next time they're away.
+            if (ev.awayMessage == null) runtimes[netId]?.awayShown?.remove(casefoldText(netId, ev.nick))
             val awayMap = nickAwayState.getOrPut(netId) { mutableMapOf() }
             // Entries go on QUIT, and on PART or KICK once we share no channel. Anything else
             // left over, such as a nick change seen nowhere we are, is dropped at the cap.

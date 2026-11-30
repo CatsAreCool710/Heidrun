@@ -546,6 +546,12 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 return
                             }
                         }
+                        // Someone's away message, as the server sends it with each message to them:
+                        // shown again only when it's changed, or they came back between. A /whois
+                        // you asked for always shows it.
+                        if (code == "301" && !ev.isWhoisReply && ev.awayNick != null && _state.value.settings.awayMessagesOnce && rt != null) {
+                            if (rt.awayShown.put(casefoldText(netId, ev.awayNick), ev.text) == ev.text) return
+                        }
                         val targetKey = if (!ev.bufferName.isNullOrBlank() && ev.bufferName != "*server*") {
                             resolveBufferKey(netId, ev.bufferName)
                         } else {

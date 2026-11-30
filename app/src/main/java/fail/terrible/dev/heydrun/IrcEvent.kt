@@ -91,6 +91,8 @@ sealed class IrcEvent {
         val bufferName: String? = null,
         /** True when the line was matched to an outstanding WHOIS. */
         val isWhoisReply: Boolean = false,
+        /** Whose away message this is, for an away reply (301). */
+        val awayNick: String? = null,
     ) : IrcEvent()
 
     // CTCP replies

@@ -186,6 +186,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "hostname host ident mask join part quit hide"),
     SettingsSearchEntry(R.string.setting_hide_away_notify, SettingsCategory.CHAT,
         keywords = "away hide"),
+    SettingsSearchEntry(R.string.setting_away_messages_once, SettingsCategory.CHAT,
+        descRes = R.string.setting_away_messages_once_desc, keywords = "away message once repeat 301 reply private"),
     SettingsSearchEntry(R.string.setting_hide_topic_on_entry, SettingsCategory.CHAT,
         keywords = "topic hide"),
     SettingsSearchEntry(R.string.setting_show_buffers_default, SettingsCategory.APPEARANCE,

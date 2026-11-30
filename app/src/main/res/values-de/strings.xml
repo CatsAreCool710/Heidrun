@@ -307,6 +307,8 @@
     <string name="event_kicks">Kicks</string>
     <string name="event_mode_changes">Modusänderungen</string>
     <string name="setting_hide_away_notify">Abwesend-/Zurück-Meldungen ausblenden</string>
+    <string name="setting_away_messages_once">Abwesenheitsnachrichten einmal zeigen</string>
+    <string name="setting_away_messages_once_desc">Der Server schickt die Abwesenheitsnachricht einer Person mit jeder Nachricht, die du ihr sendest. An, die Vorgabe, zeigt sie beim ersten Mal und wieder nur, wenn sie sich ändert oder die Person zwischendurch zurück war. /whois zeigt sie immer.</string>
     <string name="setting_color_channel_events">Farbige Kanalereignisse</string>
     <string name="setting_hide_topic_on_entry">Thema beim Betreten ausblenden</string>
     <string name="setting_show_buffers_default">Netzwerke/Kanäle standardmäßig anzeigen</string>

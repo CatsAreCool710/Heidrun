@@ -307,6 +307,8 @@
     <string name="event_kicks">Wyrzucenia</string>
     <string name="event_mode_changes">Zmiany trybów</string>
     <string name="setting_hide_away_notify">Ukryj powiadomienia nieobecny/wrócił</string>
+    <string name="setting_away_messages_once">Pokazuj wiadomości o nieobecności raz</string>
+    <string name="setting_away_messages_once_desc">Serwer wysyła czyjąś wiadomość o nieobecności przy każdej wiadomości, którą mu wysyłasz. Włączone, domyślnie, pokazuje ją za pierwszym razem i ponownie tylko, gdy się zmieni lub ta osoba w międzyczasie wróciła. /whois zawsze ją pokazuje.</string>
     <string name="setting_color_channel_events">Kolorowe zdarzenia kanału</string>
     <string name="setting_hide_topic_on_entry">Ukryj temat przy wejściu</string>
     <string name="setting_show_buffers_default">Domyślnie pokaż sieci/kanały</string>

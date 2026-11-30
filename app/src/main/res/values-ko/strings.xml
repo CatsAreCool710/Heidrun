@@ -319,6 +319,10 @@
     <string name="snote_hide">숨기기</string>
     <string name="snote_sound">%1$s 소리</string>
     <string name="snote_notify">%1$s 알림</string>
+    <string name="snote_where">%1$s 표시 위치</string>
+    <string name="shown_where_server">서버 버퍼</string>
+    <string name="shown_where_here">서버 버퍼와 지금 있는 버퍼</string>
+    <string name="shown_where_every">모든 버퍼</string>
     <string name="snote_kind_connect">접속</string>
     <string name="snote_kind_exit">종료</string>
     <string name="snote_kind_nick">닉네임 변경</string>

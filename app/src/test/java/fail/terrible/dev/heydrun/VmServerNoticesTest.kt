@@ -18,38 +18,51 @@
 
 package fail.terrible.dev.heydrun
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** An operator's server notices: shown and read, shown only or hidden, and their sounds, as set. */
+/** An operator's server notices: shown and read, shown only or hidden, where they show, and their sounds, as set. */
 class VmServerNoticesTest : VmTest() {
     private val connect = ":srv NOTICE me :*** Notice -- Client connecting: alice (al@host.example) [192.0.2.4] {users} <alice> [Alice]"
     private val kill = ":srv NOTICE me :*** Local kill by oper: bob!b@bad.example (spam)"
+    private val connectKey = ServerNoteKind.CONNECT.key
 
     private fun VmHarness.server() = lines("*server*")
 
     @Test
-    fun connectingIsShownButNotReadOrSoundedToStartWith() {
+    fun connectingIsShownAndReadButNotSoundedToStartWith() {
         val h = app { copy(appSoundsEnabled = true) }
         h.look("*server*")
         h.newSpeech(); h.clearSounds()
         h.hear(connect)
         assertTrue(h.server().toString(), h.server().any { "Client connecting: alice" in it })
         val said = h.newSpeech()
-        assertTrue(said.toString(), said.none { "alice" in it })
+        assertTrue(said.toString(), said.any { "alice" in it })
         assertFalse(h.played(AppSound.SNOTE_CONNECT))
     }
 
     @Test
-    fun showAndReadReadsItShort() {
-        val h = app { copy(snoteRead = snoteRead + ServerNoteKind.CONNECT.key) }
+    fun itsReadShort() {
+        val h = app()
         h.look("*server*")
         h.newSpeech()
         h.hear(connect)
         val said = h.newSpeech()
         assertTrue(said.toString(), said.any { "alice" in it })
         assertTrue(said.toString(), said.none { "*** Notice" in it })
+    }
+
+    @Test
+    fun showOnlyShowsWithoutReading() {
+        val h = app { copy(snoteRead = snoteRead - connectKey) }
+        h.look("*server*")
+        h.newSpeech()
+        h.hear(connect)
+        assertTrue(h.server().any { "Client connecting: alice" in it })
+        val said = h.newSpeech()
+        assertTrue(said.toString(), said.none { "alice" in it })
     }
 
     @Test
@@ -73,12 +86,57 @@ class VmServerNoticesTest : VmTest() {
 
     @Test
     fun showOnlyCanStillSound() {
-        val h = app { copy(appSoundsEnabled = true, snoteSound = snoteSound + ServerNoteKind.CONNECT.key) }
+        val h = app { copy(appSoundsEnabled = true, snoteRead = snoteRead - connectKey, snoteSound = snoteSound + connectKey) }
         h.look("*server*")
         h.newSpeech(); h.clearSounds()
         h.hear(connect)
         assertTrue(h.played(AppSound.SNOTE_CONNECT))
         val said = h.newSpeech()
         assertTrue(said.toString(), said.none { "alice" in it })
+    }
+
+    @Test
+    fun toStartWithItStaysInTheServerBuffer() {
+        val h = app()
+        h.join("#c", "bob")
+        h.look("#c")
+        h.newSpeech()
+        h.hear(connect)
+        assertTrue(h.server().any { "Client connecting: alice" in it })
+        assertTrue(h.lines("#c").none { "Client connecting" in it })
+        val said = h.newSpeech()
+        assertTrue(said.toString(), said.none { "alice" in it })
+    }
+
+    @Test
+    fun inTheBufferYoureInItShowsThereTooAndIsReadOnce() {
+        val h = app { copy(snoteHere = setOf(connectKey), speechBuffers = BufferSounds.ALL) }
+        h.join("#c", "bob")
+        h.join("#d", "bob")
+        h.look("#c")
+        val unread = h.buffer("#c")!!.unread
+        h.newSpeech()
+        h.hear(connect)
+        assertTrue(h.server().any { "Client connecting: alice" in it })
+        assertTrue(h.lines("#c").toString(), h.lines("#c").any { "Client connecting: alice" in it })
+        assertTrue(h.lines("#d").none { "Client connecting" in it })
+        assertEquals(unread, h.buffer("#c")!!.unread)
+        val said = h.newSpeech().filter { "alice" in it }
+        assertEquals(said.toString(), 1, said.size)
+    }
+
+    @Test
+    fun inEveryBufferItShowsInEachAndIsReadOnce() {
+        val h = app { copy(snoteEverywhere = setOf(connectKey), speechBuffers = BufferSounds.ALL) }
+        h.join("#c", "bob")
+        h.join("#d", "bob")
+        h.look("#c")
+        val unreadD = h.buffer("#d")!!.unread
+        h.newSpeech()
+        h.hear(connect)
+        for (b in listOf("*server*", "#c", "#d")) assertTrue(b, h.lines(b).any { "Client connecting: alice" in it })
+        assertEquals(unreadD, h.buffer("#d")!!.unread)
+        val said = h.newSpeech().filter { "alice" in it }
+        assertEquals(said.toString(), 1, said.size)
     }
 }

@@ -319,6 +319,10 @@
     <string name="snote_hide">Masquer</string>
     <string name="snote_sound">Son : %1$s</string>
     <string name="snote_notify">Notification : %1$s</string>
+    <string name="snote_where">Où %1$s s\'affiche</string>
+    <string name="shown_where_server">Tampon du serveur</string>
+    <string name="shown_where_here">Tampon du serveur et celui où vous êtes</string>
+    <string name="shown_where_every">Tous les tampons</string>
     <string name="snote_kind_connect">Connexion</string>
     <string name="snote_kind_exit">Départ</string>
     <string name="snote_kind_nick">Changement de pseudo</string>

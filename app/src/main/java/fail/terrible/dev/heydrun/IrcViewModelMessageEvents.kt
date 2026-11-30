@@ -511,6 +511,19 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val snote = if (ev.isServer && !isBouncerPseudo) recogniseServerNotice(ev.text, ev.unrealJson)
                 .takeIf { it.kind != ServerNoteKind.OTHER } else null
             if (snote != null && snote.kind.key in st.settings.snoteHidden) return
+            val snoteRead = snote == null || snote.kind.key in st.settings.snoteRead
+            // Shown in the buffer you're in or in every buffer as well: copies, read once, in the
+            // buffer on screen, rather than in each.
+            val copiesTo = if (snote != null && !replayedNotice) {
+                alsoShownIn(netId, when (snote.kind.key) {
+                    in st.settings.snoteEverywhere -> ShownWhere.EVERYWHERE
+                    in st.settings.snoteHere -> ShownWhere.HERE
+                    else -> ShownWhere.SERVER
+                })
+            } else {
+                emptyList()
+            }
+            val readInCopy = st.selectedBuffer in copiesTo
             append(
                 destKey,
                 from = null,
@@ -536,8 +549,23 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 },
                 noticeFrom = ev.from.takeIf { !ev.isServer && it.isNotBlank() },
                 spokenText = snote?.let { serverNoteSpoken(it) },
-                readAloud = snote == null || snote.kind.key in st.settings.snoteRead,
+                readAloud = snoteRead && !readInCopy,
             )
+            // Not unread, notified or logged: the server buffer has it.
+            for (key in copiesTo) {
+                append(
+                    key,
+                    from = null,
+                    text = rendered,
+                    speechKind = "snotice",
+                    isLocal = true,
+                    timeMs = ev.timeMs,
+                    doNotify = false,
+                    spokenText = snote?.let { serverNoteSpoken(it) },
+                    readAloud = snoteRead && key == st.selectedBuffer,
+                    logged = false,
+                )
+            }
             // A personal notice has sounded as a private message above. A service's answer with
             // a sound of its own (identify, memos) plays that; any other notice written to you sounds
             // wherever it lands, as in irssi-sound; the rest in the buffer on screen.

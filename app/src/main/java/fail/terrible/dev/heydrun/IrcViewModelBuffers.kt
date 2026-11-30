@@ -1167,6 +1167,8 @@ internal fun IrcViewModel.append(
     spokenText: String? = null,
     /** False to show the line without reading it, as a server notice set to Show only. */
     readAloud: Boolean = true,
+    /** False to keep the line out of the log, as a server notice's copies in every buffer. */
+    logged: Boolean = true,
 ) {
     val nowMs = System.currentTimeMillis()
     val ts = timeMs ?: nowMs
@@ -1365,7 +1367,7 @@ internal fun IrcViewModel.append(
     val alreadyOnDisk =
         (isHistory || staleLive) && (loggedBeforeConnectMs[bufferKey]?.let { ts <= it } == true)
     // A decrypted line, ours or theirs, is kept out unless encrypted conversations are logged.
-    if (!alreadyOnDisk && mayShareDecrypted(encryption, _state.value.settings.logEncrypted)) {
+    if (logged && !alreadyOnDisk && mayShareDecrypted(encryption, _state.value.settings.logEncrypted)) {
         val held = isFromMe && isLocal && !isHistory &&
             holdOwnLogLine(bufferKey, from, text, isAction, ts, encryption)
         if (!held) {

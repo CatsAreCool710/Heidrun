@@ -686,16 +686,29 @@ internal fun IrcViewModel.appendConnStatus(
     return appendedFresh
 }
 
+/** [netId]'s channel and query buffers: not the server buffer or DCC chats. */
+internal fun IrcViewModel.conversationKeys(netId: String): List<String> =
+    _state.value.buffers.keys.filter { key ->
+        val (kNetId, kBufName) = splitKey(key)
+        kNetId == netId && !isPseudoBuffer(kBufName) && !isDccChatBufferName(kBufName)
+    }
+
+/**
+ * Where else a line for [netId] goes as [where] says: the buffer you're in, if it's one of the
+ * network's channels or queries, or all of them.
+ */
+internal fun IrcViewModel.alsoShownIn(netId: String, where: ShownWhere): List<String> = when (where) {
+    ShownWhere.SERVER -> emptyList()
+    ShownWhere.HERE -> listOf(_state.value.selectedBuffer).filter { it in conversationKeys(netId) }
+    ShownWhere.EVERYWHERE -> conversationKeys(netId)
+}
+
 /**
  * Copy a connection-status line into every channel and query buffer on [netId], excluding the
  * server buffer and DCC chats. The copies don't count as unread or notify, but are logged.
  */
 internal fun IrcViewModel.broadcastConnStatusToOtherBuffers(netId: String, text: String, from: String?) {
-    val keys = _state.value.buffers.keys.filter { key ->
-        val (kNetId, kBufName) = splitKey(key)
-        kNetId == netId && !isPseudoBuffer(kBufName) && !isDccChatBufferName(kBufName)
-    }
-    for (key in keys) {
+    for (key in conversationKeys(netId)) {
         append(
             bufferKey = key,
             from = from,

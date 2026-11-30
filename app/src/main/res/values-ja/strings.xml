@@ -319,6 +319,10 @@
     <string name="snote_hide">非表示</string>
     <string name="snote_sound">%1$s のサウンド</string>
     <string name="snote_notify">%1$s の通知</string>
+    <string name="snote_where">%1$s の表示場所</string>
+    <string name="shown_where_server">サーバーバッファ</string>
+    <string name="shown_where_here">サーバーバッファと今いるバッファ</string>
+    <string name="shown_where_every">すべてのバッファ</string>
     <string name="snote_kind_connect">接続</string>
     <string name="snote_kind_exit">切断</string>
     <string name="snote_kind_nick">ニックネーム変更</string>

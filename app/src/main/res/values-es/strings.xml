@@ -319,6 +319,10 @@
     <string name="snote_hide">Ocultar</string>
     <string name="snote_sound">Sonido: %1$s</string>
     <string name="snote_notify">Notificación: %1$s</string>
+    <string name="snote_where">Dónde aparece %1$s</string>
+    <string name="shown_where_server">Búfer del servidor</string>
+    <string name="shown_where_here">Búfer del servidor y el búfer en el que estás</string>
+    <string name="shown_where_every">Todos los búferes</string>
     <string name="snote_kind_connect">Alguien se conecta</string>
     <string name="snote_kind_exit">Alguien se va</string>
     <string name="snote_kind_nick">Cambio de nick</string>

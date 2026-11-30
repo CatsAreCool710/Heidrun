@@ -241,6 +241,12 @@ enum class SpeechTime { OFF, BEFORE, AFTER }
  */
 enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
 
+/**
+ * Where a line for the network shows: the server buffer only; also the buffer you're in, as irssi's
+ * status window and active window; or every channel and query of that network as well.
+ */
+enum class ShownWhere { SERVER, HERE, EVERYWHERE }
+
 /** /sysinfo's sizes: GB counted in 1024s, as it always was; in 1000s, as Android's Settings shows storage; or GiB. */
 enum class SysinfoSizes { GB_1024, GB_1000, GIB }
 
@@ -586,11 +592,17 @@ data class UiSettings(
     val sysinfoUptime: SysinfoUptime = SysinfoUptime.SHORT,
     val sysinfoFahrenheit: Boolean = false,
     val sysinfoSeparator: SysinfoSeparator = SysinfoSeparator.COMMAS,
-    /** Server notices, by [ServerNoteKind.key]: those read aloud, those hidden, those with a sound, those notified. */
+    /**
+     * Server notices, by [ServerNoteKind.key]: those read aloud, those hidden, those with a sound,
+     * those notified, and those shown, besides the server buffer, in the buffer you're in or in
+     * every buffer of their network (see [ShownWhere]).
+     */
     val snoteRead: Set<String> = SNOTE_USUAL_READ,
     val snoteHidden: Set<String> = emptySet(),
     val snoteSound: Set<String> = SNOTE_USUAL_SOUND,
     val snoteNotify: Set<String> = emptySet(),
+    val snoteHere: Set<String> = emptySet(),
+    val snoteEverywhere: Set<String> = emptySet(),
     /** What /np sends, with {track} and the other placeholders; blank for the default. */
     val nowPlayingFormat: String = "",
     /** Scripts see messages in encrypted conversations: incoming lines, notices and what's typed. */

@@ -319,6 +319,10 @@
     <string name="snote_hide">Nascondi</string>
     <string name="snote_sound">Suono: %1$s</string>
     <string name="snote_notify">Notifica: %1$s</string>
+    <string name="snote_where">Dove compare %1$s</string>
+    <string name="shown_where_server">Buffer del server</string>
+    <string name="shown_where_here">Buffer del server e quello in cui sei</string>
+    <string name="shown_where_every">Ogni buffer</string>
     <string name="snote_kind_connect">Connessione</string>
     <string name="snote_kind_exit">Uscita</string>
     <string name="snote_kind_nick">Cambio di nick</string>

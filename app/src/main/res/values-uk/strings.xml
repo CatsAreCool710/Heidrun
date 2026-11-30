@@ -319,6 +319,10 @@
     <string name="snote_hide">Приховувати</string>
     <string name="snote_sound">Звук: %1$s</string>
     <string name="snote_notify">Сповіщення: %1$s</string>
+    <string name="snote_where">Де показувати: %1$s</string>
+    <string name="shown_where_server">Буфер сервера</string>
+    <string name="shown_where_here">Буфер сервера і той, у якому ви</string>
+    <string name="shown_where_every">Усі буфери</string>
     <string name="snote_kind_connect">Підключення</string>
     <string name="snote_kind_exit">Вихід</string>
     <string name="snote_kind_nick">Зміна ніка</string>

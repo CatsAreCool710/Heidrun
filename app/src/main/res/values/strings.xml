@@ -319,6 +319,10 @@
     <string name="snote_hide">Hide</string>
     <string name="snote_sound">%1$s sound</string>
     <string name="snote_notify">%1$s notification</string>
+    <string name="snote_where">Where %1$s shows</string>
+    <string name="shown_where_server">Server buffer</string>
+    <string name="shown_where_here">Server buffer and the one you\'re in</string>
+    <string name="shown_where_every">Every buffer</string>
     <string name="snote_kind_connect">Someone connecting</string>
     <string name="snote_kind_exit">Someone leaving</string>
     <string name="snote_kind_nick">Nick change</string>

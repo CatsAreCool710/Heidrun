@@ -319,6 +319,10 @@
     <string name="snote_hide">إخفاء</string>
     <string name="snote_sound">صوت %1$s</string>
     <string name="snote_notify">إشعار %1$s</string>
+    <string name="snote_where">أين يظهر %1$s</string>
+    <string name="shown_where_server">مخزن الخادم</string>
+    <string name="shown_where_here">مخزن الخادم والمخزن الذي أنت فيه</string>
+    <string name="shown_where_every">كل المخازن</string>
     <string name="snote_kind_connect">اتصال شخص</string>
     <string name="snote_kind_exit">مغادرة شخص</string>
     <string name="snote_kind_nick">تغيير الاسم المستعار</string>

@@ -319,6 +319,10 @@
     <string name="snote_hide">Verbergen</string>
     <string name="snote_sound">Geluid: %1$s</string>
     <string name="snote_notify">Melding: %1$s</string>
+    <string name="snote_where">Waar %1$s verschijnt</string>
+    <string name="shown_where_server">Serverbuffer</string>
+    <string name="shown_where_here">Serverbuffer en de buffer waarin je bent</string>
+    <string name="shown_where_every">Elke buffer</string>
     <string name="snote_kind_connect">Iemand verbindt</string>
     <string name="snote_kind_exit">Iemand vertrekt</string>
     <string name="snote_kind_nick">Nickwijziging</string>

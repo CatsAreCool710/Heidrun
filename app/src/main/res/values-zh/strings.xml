@@ -319,6 +319,10 @@
     <string name="snote_hide">隐藏</string>
     <string name="snote_sound">%1$s 声音</string>
     <string name="snote_notify">%1$s 通知</string>
+    <string name="snote_where">%1$s 的显示位置</string>
+    <string name="shown_where_server">服务器缓冲区</string>
+    <string name="shown_where_here">服务器缓冲区和当前缓冲区</string>
+    <string name="shown_where_every">所有缓冲区</string>
     <string name="snote_kind_connect">有人连接</string>
     <string name="snote_kind_exit">有人离开</string>
     <string name="snote_kind_nick">昵称更改</string>

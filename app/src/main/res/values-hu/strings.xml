@@ -319,6 +319,10 @@
     <string name="snote_hide">Elrejtés</string>
     <string name="snote_sound">Hang: %1$s</string>
     <string name="snote_notify">Értesítés: %1$s</string>
+    <string name="snote_where">Hol jelenik meg: %1$s</string>
+    <string name="shown_where_server">Szerverpuffer</string>
+    <string name="shown_where_here">Szerverpuffer és az, amelyikben vagy</string>
+    <string name="shown_where_every">Minden puffer</string>
     <string name="snote_kind_connect">Csatlakozás</string>
     <string name="snote_kind_exit">Kilépés</string>
     <string name="snote_kind_nick">Névváltás</string>

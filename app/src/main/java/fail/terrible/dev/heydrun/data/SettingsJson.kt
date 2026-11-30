@@ -286,6 +286,10 @@ internal object SettingsJson {
                     ?: fail.terrible.dev.heydrun.SNOTE_USUAL_SOUND,
                 snoteNotify = o.optJSONArray("snoteNotify")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
                     ?: emptySet(),
+                snoteHere = o.optJSONArray("snoteHere")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                    ?: emptySet(),
+                snoteEverywhere = o.optJSONArray("snoteEverywhere")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                    ?: emptySet(),
                 sysinfoParts = o.optJSONArray("sysinfoParts")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
                     // The format text it replaces: the parts it named, in their usual order.
                     ?: o.optString("sysinfoFormat", "").takeIf { it.isNotBlank() }?.let { f ->
@@ -524,6 +528,8 @@ internal object SettingsJson {
         o.put("snoteHidden", org.json.JSONArray(s.snoteHidden.toList()))
         o.put("snoteSound", org.json.JSONArray(s.snoteSound.toList()))
         o.put("snoteNotify", org.json.JSONArray(s.snoteNotify.toList()))
+        o.put("snoteHere", org.json.JSONArray(s.snoteHere.toList()))
+        o.put("snoteEverywhere", org.json.JSONArray(s.snoteEverywhere.toList()))
         o.put("nowPlayingFormat", s.nowPlayingFormat)
         o.put("scriptsReadEncrypted", s.scriptsReadEncrypted)
         o.put("logEncrypted", s.logEncrypted)

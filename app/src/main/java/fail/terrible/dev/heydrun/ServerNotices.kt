@@ -37,14 +37,14 @@ enum class ServerNoteKind {
 /** The kinds Server notices lists: all but [ServerNoteKind.OTHER], which is shown and read as before. */
 val SNOTE_KINDS: List<ServerNoteKind> = ServerNoteKind.entries - ServerNoteKind.OTHER
 
-/** The busiest, people coming and going and changing nick, shown but not read or sounded to start with. */
+/** The busiest, people coming and going and changing nick, without a sound to start with. */
 private val SNOTE_BUSY = setOf(ServerNoteKind.CONNECT, ServerNoteKind.EXIT, ServerNoteKind.NICK)
 
-/** The kinds read aloud to start with. */
-val SNOTE_USUAL_READ: Set<String> = SNOTE_KINDS.filter { it !in SNOTE_BUSY }.map { it.key }.toSet()
+/** The kinds read aloud to start with: all, as irssi's status window shows them all. */
+val SNOTE_USUAL_READ: Set<String> = SNOTE_KINDS.map { it.key }.toSet()
 
 /** The kinds with a sound to start with. */
-val SNOTE_USUAL_SOUND: Set<String> = SNOTE_USUAL_READ
+val SNOTE_USUAL_SOUND: Set<String> = SNOTE_KINDS.filter { it !in SNOTE_BUSY }.map { it.key }.toSet()
 
 /**
  * A server notice as recognised: its [kind] and what it's about, whichever it gives. [text] is the

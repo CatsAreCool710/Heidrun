@@ -319,6 +319,10 @@
     <string name="snote_hide">Gizle</string>
     <string name="snote_sound">Ses: %1$s</string>
     <string name="snote_notify">Bildirim: %1$s</string>
+    <string name="snote_where">%1$s nerede gösterilir</string>
+    <string name="shown_where_server">Sunucu arabelleği</string>
+    <string name="shown_where_here">Sunucu arabelleği ve bulunduğunuz arabellek</string>
+    <string name="shown_where_every">Her arabellek</string>
     <string name="snote_kind_connect">Biri bağlanıyor</string>
     <string name="snote_kind_exit">Biri ayrılıyor</string>
     <string name="snote_kind_nick">Takma ad değişikliği</string>

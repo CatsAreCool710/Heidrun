@@ -319,6 +319,10 @@
     <string name="snote_hide">Ausblenden</string>
     <string name="snote_sound">Ton: %1$s</string>
     <string name="snote_notify">Benachrichtigung: %1$s</string>
+    <string name="snote_where">Wo %1$s erscheint</string>
+    <string name="shown_where_server">Serverpuffer</string>
+    <string name="shown_where_here">Serverpuffer und der Puffer, in dem du bist</string>
+    <string name="shown_where_every">Jeder Puffer</string>
     <string name="snote_kind_connect">Jemand verbindet sich</string>
     <string name="snote_kind_exit">Jemand geht</string>
     <string name="snote_kind_nick">Nickwechsel</string>

@@ -29,6 +29,7 @@ import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.SNOTE_USUAL_READ
 import fail.terrible.dev.heydrun.SNOTE_USUAL_SOUND
 import fail.terrible.dev.heydrun.ServerNoteKind
+import fail.terrible.dev.heydrun.ShownWhere
 import fail.terrible.dev.heydrun.UiSettings
 import fail.terrible.dev.heydrun.labelRes
 import fail.terrible.dev.heydrun.ui.kit.ChoicePicker
@@ -63,13 +64,29 @@ internal fun LazyListScope.serverNoticeSettings(
     }
     item(key = "snote_usual") {
         KitButton(label = stringResource(R.string.snote_usual), onClick = {
-            onUpdate { copy(snoteRead = SNOTE_USUAL_READ, snoteHidden = emptySet(), snoteSound = SNOTE_USUAL_SOUND, snoteNotify = emptySet()) }
+            onUpdate { copy(snoteRead = SNOTE_USUAL_READ, snoteHidden = emptySet(), snoteSound = SNOTE_USUAL_SOUND, snoteNotify = emptySet(), snoteHere = emptySet(), snoteEverywhere = emptySet()) }
         })
     }
     for ((group, kinds) in SNOTE_GROUPS) {
         item(key = "snote_hdr_$group") { SettingsSubheading(stringResource(group)) }
         for (kind in kinds) item(key = "snote_" + kind.key) { KindRows(kind, s, onUpdate) }
     }
+}
+
+/** Where a line shows, as [ShownWhere]: for server notices and invites alike. */
+@androidx.compose.runtime.Composable
+internal fun ShownWherePicker(label: String, current: ShownWhere, onPick: (ShownWhere) -> Unit) {
+    ChoicePicker(
+        label = label,
+        choices = listOf(
+            ShownWhere.SERVER to stringResource(R.string.shown_where_server),
+            ShownWhere.HERE to stringResource(R.string.shown_where_here),
+            ShownWhere.EVERYWHERE to stringResource(R.string.shown_where_every),
+        ),
+        current = current,
+        modifier = Modifier.fillMaxWidth(),
+        onPick = onPick,
+    )
 }
 
 @androidx.compose.runtime.Composable
@@ -99,13 +116,29 @@ private fun KindRows(kind: ServerNoteKind, s: UiSettings, onUpdate: (UiSettings.
                 )
             }
         }
-        // A hidden one makes no sound and doesn't notify.
+        // A hidden one makes no sound, doesn't notify and isn't shown anywhere.
         if (shown != SnoteShown.HIDE) {
             SettingToggle(stringResource(R.string.snote_sound, label), key in s.snoteSound) {
                 onUpdate { copy(snoteSound = if (key in snoteSound) snoteSound - key else snoteSound + key) }
             }
             SettingToggle(stringResource(R.string.snote_notify, label), key in s.snoteNotify) {
                 onUpdate { copy(snoteNotify = if (key in snoteNotify) snoteNotify - key else snoteNotify + key) }
+            }
+            // Read once, in the buffer on screen, when it's read at all.
+            ShownWherePicker(
+                label = stringResource(R.string.snote_where, label),
+                current = when (key) {
+                    in s.snoteEverywhere -> ShownWhere.EVERYWHERE
+                    in s.snoteHere -> ShownWhere.HERE
+                    else -> ShownWhere.SERVER
+                },
+            ) { pick ->
+                onUpdate {
+                    copy(
+                        snoteHere = if (pick == ShownWhere.HERE) snoteHere + key else snoteHere - key,
+                        snoteEverywhere = if (pick == ShownWhere.EVERYWHERE) snoteEverywhere + key else snoteEverywhere - key,
+                    )
+                }
             }
         }
     }

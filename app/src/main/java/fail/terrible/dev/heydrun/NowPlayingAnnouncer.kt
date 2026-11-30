@@ -16,33 +16,97 @@
 * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+
 package fail.terrible.dev.heydrun
 
+import android.content.ComponentName
+import android.content.Context
+import android.media.MediaMetadata
+import android.media.session.MediaController
+import android.media.session.MediaSession
+import android.media.session.MediaSessionManager
+import android.media.session.PlaybackState
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-/** How often what's playing is looked at, while any buffer announces it. */
-private const val NP_CHECK_MS = 10_000L
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Says what's playing in the buffers set to: through the /np template,
- * when a track has played for [UiSettings.npAnnounceAfterSec], so one skipped past isn't, never
- * the same track twice running nor while paused, and in each buffer at most once every
- * [UiSettings.npAnnounceEveryMin] minutes, so a channel isn't flooded. Only connected buffers,
- * and only with access to what's playing, which /np needs too.
+ * Told when what's playing may have changed: a track, a pause, a player starting or going, access
+ * being given, or a buffer set to announce it. Kept to one waiting signal, however many come.
+ */
+internal object NowPlayingChanges {
+    val signals = Channel<Unit>(Channel.CONFLATED)
+    fun poke() { signals.trySend(Unit) }
+}
+
+/**
+ * Follows the media sessions, as Android tells of them, and pokes [NowPlayingChanges] when one
+ * starts, goes, changes track or pauses. Needs the notification access /np does; [attach] does
+ * nothing without it, and is tried again once it's given.
+ */
+private class NowPlayingWatcher(private val ctx: Context) {
+    private val main = Handler(Looper.getMainLooper())
+    private val watched = HashMap<MediaSession.Token, MediaController>()
+    private var attached = false
+
+    private val callback = object : MediaController.Callback() {
+        override fun onMetadataChanged(metadata: MediaMetadata?) = NowPlayingChanges.poke()
+        override fun onPlaybackStateChanged(state: PlaybackState?) = NowPlayingChanges.poke()
+        override fun onSessionDestroyed() = NowPlayingChanges.poke()
+    }
+
+    private val sessionsChanged = MediaSessionManager.OnActiveSessionsChangedListener { list ->
+        follow(list.orEmpty())
+        NowPlayingChanges.poke()
+    }
+
+    /** Starts following the sessions, once, if access is given. */
+    fun attach() = main.post {
+        if (attached || !NowPlayingReader.hasAccess(ctx)) return@post
+        val msm = ctx.getSystemService(MediaSessionManager::class.java) ?: return@post
+        val component = ComponentName(ctx, NowPlayingListener::class.java)
+        attached = runCatching { msm.addOnActiveSessionsChangedListener(sessionsChanged, component, main) }.isSuccess
+        if (attached) follow(runCatching { msm.getActiveSessions(component) }.getOrNull().orEmpty())
+    }
+
+    /** Listens to each of [list], and stops listening to those gone. */
+    private fun follow(list: List<MediaController>) {
+        val now = list.associateBy { it.sessionToken }
+        for ((token, c) in watched.toMap()) if (token !in now) { c.unregisterCallback(callback); watched.remove(token) }
+        for ((token, c) in now) if (token !in watched) { c.registerCallback(callback, main); watched[token] = c }
+    }
+}
+
+/**
+ * Says what's playing in the buffers set to: through the /np template, when a track has played
+ * for [UiSettings.npAnnounceAfterSec], so one skipped past isn't, never the same track twice
+ * running nor while paused, and in each buffer at most once every [UiSettings.npAnnounceEveryMin]
+ * minutes, so a channel isn't flooded. Only connected buffers, and only with access to what's
+ * playing, which /np needs too. It wakes when the player says something changed, or when the
+ * track waited on has played long enough, never on a timer of its own.
  */
 internal fun IrcViewModel.startNowPlayingAnnouncer() = viewModelScope.launch(Dispatchers.Default) {
+    val watcher = NowPlayingWatcher(appContext)
     var candidate: String? = null
     var since = 0L
     var lastKey: String? = null
     val lastAt = HashMap<String, Long>()
+    // When the track being waited on will have played long enough; null when none is.
+    var dueAt: Long? = null
+    watcher.attach()
     while (isActive) {
-        delay(NP_CHECK_MS)
+        val wait = dueAt?.let { (it - SystemClock.elapsedRealtime()).coerceAtLeast(0) }
+        if (wait == null) NowPlayingChanges.signals.receive()
+        else withTimeoutOrNull(wait) { NowPlayingChanges.signals.receive() }
+        watcher.attach()
+        dueAt = null
         val st = _state.value
         val targets = st.buffers.keys.filter { key ->
             channelPrefsFor(key).announceNowPlaying && runtimes[splitKey(key).first]?.client?.registered == true
@@ -61,7 +125,12 @@ internal fun IrcViewModel.startNowPlayingAnnouncer() = viewModelScope.launch(Dis
             candidate = np.key
             since = now
         }
-        if (now - since < st.settings.npAnnounceAfterSec * 1000L || np.key == lastKey) continue
+        if (np.key == lastKey) continue
+        val after = st.settings.npAnnounceAfterSec * 1000L
+        if (now - since < after) {
+            dueAt = since + after
+            continue
+        }
         lastKey = np.key
         val format = st.settings.nowPlayingFormat
         val line = NowPlayingReader.line(format, np)

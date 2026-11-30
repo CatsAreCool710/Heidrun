@@ -37,7 +37,10 @@ import java.util.Locale
  * Android hands it, and what's playing is read when /np asks, or, for a buffer set to announce
  * it, when the track changes.
  */
-class NowPlayingListener : NotificationListenerService()
+class NowPlayingListener : NotificationListenerService() {
+    // Android binds it once access is given, and as Heydrun starts with it: the sessions can be followed.
+    override fun onListenerConnected() = NowPlayingChanges.poke()
+}
 
 /**
  * What /np sends: the track, as the player describes it, the app playing it, and where it's

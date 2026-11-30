@@ -18,7 +18,6 @@
  */
 package fail.terrible.dev.heydrun.crypto
 
-import android.util.Base64
 import org.bouncycastle.crypto.agreement.X25519Agreement
 import org.bouncycastle.crypto.params.Ed25519PrivateKeyParameters
 import org.bouncycastle.crypto.params.Ed25519PublicKeyParameters
@@ -244,10 +243,11 @@ object AgeCodec {
         b[off + 2] = (v ushr 8).toByte(); b[off + 3] = v.toByte()
     }
 
-    // base64 (no wrap) for IRC wire framing
-    fun b64(b: ByteArray): String = Base64.encodeToString(b, Base64.NO_WRAP)
+    // base64 (no wrap) for IRC wire framing: Java's, the same text as Android's NO_WRAP, so it
+    // also runs in tests off the device.
+    fun b64(b: ByteArray): String = java.util.Base64.getEncoder().encodeToString(b)
     fun unb64(s: String): ByteArray =
-        try { Base64.decode(s, Base64.NO_WRAP) } catch (e: Throwable) { throw AgeException("bad base64", e) }
+        try { java.util.Base64.getDecoder().decode(s) } catch (e: Throwable) { throw AgeException("bad base64", e) }
 }
 
 /**

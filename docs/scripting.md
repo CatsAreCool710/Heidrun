@@ -578,7 +578,7 @@ reader users can jump between, and the first heading also names the script's scr
 `live` reads a `text` out whenever it changes, such as a score or whose turn it is. Use it
 for changes that matter, not for text that updates every second, such as a timer: each change
 interrupts the screen reader.
-A script's pictures load only while Settings > IRC > Let scripts load images is on.
+A script's pictures load only while **Let scripts load images**, in Settings, Extras, under Scripts, is on.
 
 On a `button`, `alt "<text>"` is its spoken name, for a label of symbols such as `"♠"` or
 `"▲"`; the label still shows. Quote an `alt` of more than one word. `selected` marks a
@@ -838,11 +838,11 @@ callbacks.
 - Networking goes through the host HTTP with a policy check; there is no raw socket.
 - A script only affects buffers/networks via `echo`/`msg`/`raw`, and UI via
   `view`/`sidebar`/`toast` and the alerts below.
-- `speak` is said only while **Scripts can speak** is on (Settings, Accessibility; on by
+- `speak` is said only while **Scripts can speak** is on (Settings, Extras; on by
   default), Heydrun is open and its Do not disturb is off, and at most 5 lines in 5 seconds.
 - `flash`, `vibrate`, `sound` and `notify` follow the user's own settings for each (§4),
   and each works at most 5 times in 5 seconds, so a script can't flood the user with alerts.
-- With **Scripts can read encrypted messages** off (Settings, Privacy), `on TEXT`,
+- With **Scripts can read encrypted messages** off (Settings, Extras), `on TEXT`,
   `on NOTICE`, `on INPUT`, `on SPEAK` and `on HIGHLIGHT` don't fire for messages in an encrypted channel or query.
   Commands typed there still reach `on INPUT`.
 - Bundled scripts ship **disabled**; the user opts in from the Scripts screen.

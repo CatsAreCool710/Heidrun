@@ -12,7 +12,7 @@ This page lists everything Heydrun stores and everything it sends, and where.
 - Kept history, if you turn on Keep history, which is off by default: your conversations, in Heydrun's own storage, for as long as you set.
 - Chat logs, if you turn on logging. Logging is off by default. Logs are kept in Heydrun's own storage, or in a folder you choose, for as long as you set under Keep logs for. Messages in encrypted channels and queries are kept out of both the history and the logs unless you turn on Keep encrypted messages.
 
-These stay on your phone unless you export a backup or logs yourself. Uninstalling Heydrun deletes them, except logs saved to a folder you chose.
+These stay on your phone unless you export a backup, logs or history yourself. Uninstalling Heydrun deletes them, except logs saved to a folder you chose.
 
 ## What Heydrun sends to IRC servers
 
@@ -22,7 +22,7 @@ Heydrun connects only to the IRC servers you set up, or through the proxy you ch
 - Your nick, username and real name. By default, the username is `heydrun` and the real name is "Heydrun IRC for Android". You can change both for each network.
 - Your IP address, unless you connect through a proxy, Tor or a bouncer.
 - Your account name and password, if you log in. They're sent only to the server, over TLS when TLS is on.
-- Your quit message when you leave. By default, it links to Heydrun's website. You can change it in Settings, under IRC.
+- Your quit message when you leave. By default, it links to Heydrun's website. You can change it in Settings, Connection.
 - Heydrun's name and version, or your own VERSION reply if you set one, to anyone who sends a CTCP VERSION request, and your real name, or your own USERINFO reply, to a USERINFO or FINGER request. Turn off Answer CTCP requests, in Settings under Privacy, to stop this.
 - That you're typing, if you turn on Send typing indicators. Off by default.
 - That you've read a private message, if you turn on Read receipts. Off by default. Only other Heydrun and HexDroid users see it, but it passes through the server, so whoever runs it can see when you read.
@@ -40,10 +40,10 @@ Each of these happens only when you turn it on or ask for it.
 - **Image and video previews**, off by default: when you open a preview, Heydrun fetches the image or video from the site it's on. YouTube thumbnails come from img.youtube.com, and YouTube videos play in YouTube's own player. Twitter and X links are looked up through api.fxtwitter.com.
 - **Pastes**: when you choose Upload as a paste, the text is sent to your paste service. The default is pastebin.cloud.
 - **File uploads**: when you choose Upload file in the message field, the file goes to the file host the IRC server names, such as soju's or Ergo's, and anyone with the link can fetch it.
-- **Push notifications**, off by default: the IRC server sends your messages through the push app you installed, such as ntfy, and that app's server. soju and Ergo encrypt them so that server can't read them. ZNC's push module can't, so when Heydrun sets it up it asks only for who mentioned you and where, never the message.
+- **Push notifications**, off by default: the IRC server sends your messages through the push app you installed, such as ntfy, and that app's server. soju and Ergo encrypt them so that server can't read them. ZNC's push module can't, so when Heydrun sets it up it asks only for who mentioned you and where, not the message, unless you turn on **Show message text in ZNC push** in Settings, Connection.
 - **Avatars**, off by default: with Show avatars on, Heydrun fetches the pictures people set for themselves from the addresses they chose, so those sites see your IP address. Never on a network that uses a proxy.
 - **Scripts** you load can make web requests. Of the scripts that come with Heydrun, imgpaste uploads the images you choose to pastebin.cloud, and translate sends lines to a LibreTranslate server only once you set one; it has none by default.
-- **Backups and logs** go only where you save or share them. Passwords in a backup are included only if you choose to, encrypted with a passphrase you set.
+- **Backups, logs and exported history** go only where you save or share them. Passwords in a backup are included only if you choose to, encrypted with a passphrase you set.
 - **Debug info**, from About, is copied, saved or shared only when you ask. Names are hidden unless you choose otherwise, and raw lines, what was read aloud, changed settings, phone details and the last crash are each left out unless you tick them. The last crash is kept only on your phone, and can be forgotten from there. Read it before you share it.
 
 ## Permissions

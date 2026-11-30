@@ -48,7 +48,7 @@ soju keeps each channel's and private message's history, and Heydrun fetches it 
 
 - When you join, or reconnect, Heydrun fetches recent messages, up to the **History fetch limit** in Settings, History and logs.
 - **Load older messages**, at the top of a buffer, fetches earlier ones. Scrolling to the top does the same.
-- **Search logs**, in More actions, searches soju's history as well as the logs on your phone, for the buffers the search covers. Results from soju are marked Bouncer, a result already in your logs is shown once, and opening one fetches the messages around it if they aren't in the scrollback.
+- **Search logs**, in More actions, called **Search history** with Keep history on, searches soju's history as well as the logs on your phone, for the buffers the search covers. Results from soju are marked Bouncer, a result already in your logs is shown once, and opening one fetches the messages around it if they aren't in the scrollback.
 
 ## What's kept in step with your other devices
 

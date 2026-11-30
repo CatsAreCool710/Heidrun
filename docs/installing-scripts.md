@@ -6,7 +6,7 @@ more. Heydrun comes with none; you add the ones you want, from
 
 ## Browse scripts
 
-Open **Settings**, then **Scripts**, and choose **Browse scripts**. **More actions**, then
+Open **Settings**, then **Extras**, choose **Manage** under Scripts, and choose **Browse scripts**. **More actions**, then
 **Scripts**, opens the same screen. Each script says:
 
 - what it does, its version, who wrote it, and its licence

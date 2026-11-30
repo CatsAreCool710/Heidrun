@@ -70,7 +70,7 @@ In Secure Chat, choose Clear to remove the key, Turn off +AGE, or End Off-the-Re
 
 ## Scripts and encrypted buffers
 
-Scripts see encrypted channels and queries as you do, so a script such as translate works there too. To keep them out, turn off **Scripts can read encrypted messages** in Settings, Privacy. Scripts then see none of the messages you send or receive in a channel or query with a key, +AGE or Off-the-Record, so none can copy them anywhere. Commands you type there still reach scripts.
+Scripts see encrypted channels and queries as you do, so a script such as translate works there too. To keep them out, turn off **Scripts can read encrypted messages** in Settings, Extras, under Scripts. Scripts then see none of the messages you send or receive in a channel or query with a key, +AGE or Off-the-Record, so none can copy them anywhere. Commands you type there still reach scripts.
 
 ## Chat logs and encrypted buffers
 

@@ -10,17 +10,17 @@ If none of this helps, ask in #heydrun on irc.stormux.org, or [report the proble
 - **A server on your home network**: on Android 17 and later, connecting to a local address, such as a bouncer at home, needs the Local Network permission. Heydrun asks for it when you connect.
 - **Through Tor**: make sure Orbot or Tor Browser is running, and that the network allows Tor connections. Many networks require SASL over Tor.
 
-To see exactly what's going on, turn on Raw protocol log in Settings, under IRC. Each network then gets a Raw buffer showing every line sent and received, with passwords hidden.
+To see exactly what's going on, turn on Raw protocol log in Settings, Extras, under Troubleshooting. Each network then gets a Raw buffer showing every line sent and received, with passwords hidden.
 
 ## Times look wrong, or messages arrive out of order
 
-A server whose clock is off stamps everyone else's messages with its own time. Heydrun shows a new message with the time it arrived, by your phone's clock, and keeps messages in the order they arrived, so this only shows if you turn on **Show the server's time**, in Settings, Chat, which shows the server's time instead. Heydrun also measures how far off the server's clock is, so its messages aren't taken for history played back. If one network's times are all a minute or two out, tell its admins: their server's clock needs setting.
+A server whose clock is off stamps everyone else's messages with its own time. Heydrun shows a new message with the time it arrived, by your phone's clock, and keeps messages in the order they arrived, so this only shows if you turn on **Show the server's time**, in Settings, Chat & Messages, which shows the server's time instead. Heydrun also measures how far off the server's clock is, so its messages aren't taken for history played back. If one network's times are all a minute or two out, tell its admins: their server's clock needs setting.
 
 ## Heydrun disconnects in the background
 
 Android stops apps in the background to save battery. To stay connected:
 
-1. Turn on Keep the connection alive in Settings, under IRC. Heydrun then shows a notification while it's connected.
+1. Turn on Keep the connection alive in Settings, Connection. It's on to start with. Heydrun then shows a notification while it's connected.
 2. When you turn on Keep the connection alive, Heydrun offers to let it run unrestricted in the background. Choose Allow, then allow it in Android's prompt. If your phone has no prompt, Heydrun opens the battery optimisation list instead: find Heydrun there and choose not to optimise it.
 3. Some makers, including OnePlus, Samsung and Xiaomi, add their own limits on top of Android's. Choose Tips for your phone to open [dontkillmyapp.com](https://dontkillmyapp.com/)'s page for your phone, which explains them step by step.
 
@@ -31,7 +31,7 @@ If your server supports it, Push notifications can tell you about messages witho
 - Check that Android allows Heydrun to show notifications, in Android's settings for the app.
 - Check Show notifications, Mentions and highlight words, and Private messages in Settings, Notifications, under Alerts.
 - You don't get a notification for messages in the buffer you have open on screen.
-- To be notified when a word other than your nick is said, add it under Highlights.
+- To be notified when a word other than your nick is said, add it under Highlights, in Settings, Notifications, or with `/hilight word`.
 
 ## My nick is taken
 
@@ -50,7 +50,7 @@ If the nick is yours and registered, someone, or an old connection of yours, may
 When you send a file or start a DCC chat, the other person's client connects to your phone. On mobile data, and on most Wi-Fi networks, your phone can't accept incoming connections, so sending fails even though receiving works.
 
 - On your own Wi-Fi, forward the ports set in Lowest incoming port and Highest incoming port to your phone.
-- Set DCC send mode to Passive, so the other person's client listens and your phone connects to it. This works for files and chats, if their client supports passive DCC. Through a proxy, Heydrun always offers passive.
+- Set DCC send mode, on the File transfers screen, to Passive, so the other person's client listens and your phone connects to it. This works for files and chats, if their client supports passive DCC. Through a proxy, Heydrun always offers passive.
 - Receiving needs your phone to reach the sender. If their network blocks incoming connections, their client may offer passive (reverse) DCC instead, which Heydrun accepts.
 - Encrypted transfers (SDCC) only work if both clients support them.
 
@@ -65,7 +65,7 @@ When you send a file or start a DCC chat, the other person's client connects to 
 
 - Heydrun's keys use Ctrl because screen readers keep Alt: TalkBack's and SandFly's shortcut key is Alt unless you change it, and a key held with it goes to the screen reader first. If you've set Heydrun's keys to use Alt, such as irssi's own layout, set your screen reader's key to something else, such as Meta or Insert.
 - Pressing Ctrl on its own stops TalkBack's speech, so a Ctrl shortcut also cuts off whatever was being read. That's expected.
-- Change any key in Settings, Accessibility, under Keyboard shortcuts.
+- Change any key in Settings, Keyboard.
 
 ## Reporting a problem
 

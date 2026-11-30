@@ -89,7 +89,7 @@ If what you'd speak is also shown on screen, in a toast, a live text or an echo 
 
 A script's speech is only said when all of these are true:
 
-- **Scripts can speak** is on, in Settings, Accessibility, under Spoken alerts. It's on by default.
+- **Scripts can speak** is on, in Settings, Extras, under Scripts. It's on by default.
 - Heydrun is open.
 - Heydrun's Do not disturb is off.
 - The script hasn't spoken five times in the last five seconds. Lines past that are dropped.

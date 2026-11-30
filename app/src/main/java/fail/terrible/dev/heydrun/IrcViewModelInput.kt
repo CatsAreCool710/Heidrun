@@ -279,6 +279,16 @@ private suspend fun IrcViewModel.runSingleInput(
             playAppSound(AppSound.OWN_NOTICE)
         }
         val (firstLine, restLines) = SlashInput.splitFirstLine(trimmed)
+        // A paste that starts with a command is held, all of it, before the command runs, as
+        // irssi holds a long paste: with Send lines, the first line then goes as text too.
+        if (restLines != null && fromUser && !pasteConfirmed && st.settings.pasteGuardEnabled) {
+            val lines = trimmed.lines().filter { it.isNotBlank() }
+            if (lines.size > st.settings.pasteGuardLines.coerceAtLeast(1)) {
+                val waitMs = c?.pacedSendEstimateMs(lines.map { it.length + bufferName.length + 10 }) ?: 0L
+                holdForPasteGuard(currentKey, trimmed, lines.size, waitMs, batched = false)
+                return
+            }
+        }
         if (restLines != null) {
             runInput(firstLine, aliasDepth, currentKey, fromUser, pasteConfirmed)
             onRest(restLines, currentKey)

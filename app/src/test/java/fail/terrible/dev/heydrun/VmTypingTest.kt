@@ -160,6 +160,28 @@ class VmTypingTest : VmTest() {
     }
 
     @Test
+    fun aPasteStartingWithACommandIsHeldAndSentAsText() {
+        val h = unpaced()
+        h.join("#c", "me", "bob")
+        h.typeInBox((listOf("/quit bye") + (1..7).map { "line $it" }).joinToString("\n"))
+        h.waitFor { h.vm.state.value.pasteGuard != null }
+        assertEquals(8, h.vm.state.value.pasteGuard!!.lines)
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("QUIT") || it.startsWith("PRIVMSG #c") })
+        h.vm.resolvePasteGuard(PasteChoice.SEND_LINES)
+        assertEquals(listOf("/quit bye") + (1..7).map { "line $it" }, h.sentTexts("#c", 8))
+        assertTrue(h.server.pending().none { it.startsWith("QUIT") })
+    }
+
+    @Test
+    fun aCommandWithAFewLinesAfterItStillRuns() {
+        val h = app()
+        h.join("#c", "me", "bob")
+        h.typeInBox("/me waves\nhello")
+        h.sent { it == "PRIVMSG #c :\u0001ACTION waves\u0001" }
+        h.sent { it == "PRIVMSG #c :hello" }
+    }
+
+    @Test
     fun cancellingAPasteSendsNothingAndGivesItBack() {
         val h = app()
         h.join("#c", "me", "bob")

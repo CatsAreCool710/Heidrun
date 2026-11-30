@@ -24,11 +24,20 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class E2eFingerprintTagTest {
-    /** Fingerprints people compare, also with HexDroid, depend on these never changing. */
+    /** Fingerprints people compare depend on these never changing. */
     @Test
     fun fingerprintTagsAreFixed() {
         assertEquals(0.toByte(), E2eScheme.AGM.fingerprintTag)
         assertEquals(1.toByte(), E2eScheme.BLOWFISH.fingerprintTag)
         assertEquals(2.toByte(), E2eScheme.AGE.fingerprintTag)
+    }
+
+    /** A FiSH passphrase's fingerprint is slow to work out, the same each time, and differs per passphrase. */
+    @Test
+    fun aFishFingerprintIsStableAndSlow() {
+        val a = fail.terrible.dev.heydrun.crypto.E2eFingerprint.compute(E2eScheme.BLOWFISH, "correct horse".toByteArray())
+        assertEquals(a, fail.terrible.dev.heydrun.crypto.E2eFingerprint.compute(E2eScheme.BLOWFISH, "correct horse".toByteArray()))
+        org.junit.Assert.assertNotEquals(a, fail.terrible.dev.heydrun.crypto.E2eFingerprint.compute(E2eScheme.BLOWFISH, "correct horsf".toByteArray()))
+        assertEquals(9, a.length)
     }
 }

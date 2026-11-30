@@ -792,6 +792,8 @@ class IrcViewModel(
     @Volatile internal var channelPrefsLoaded = false
     /** The network used last has been read, so it takes over only from the list's first choice. */
     private var lastNetworkRead = false
+    /** How many times the Mentions list has been cleared, so a load begun before a clear is dropped. */
+    @Volatile internal var mentionsCleared = 0
     /** The kept mentions have been added to the Mentions list since starting. */
     internal var mentionsFromHistory = false
 

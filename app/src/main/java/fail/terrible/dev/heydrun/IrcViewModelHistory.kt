@@ -636,10 +636,16 @@ internal suspend fun IrcViewModel.searchKeptHistory(query: LogSearch.Query, netI
  */
 internal fun IrcViewModel.writeKeptHistoryZip(out: java.io.OutputStream) {
     val networks = _state.value.networks
+    val used = HashSet<String>()
     java.util.zip.ZipOutputStream(out).use { zip ->
         for ((netId, buffer) in history.conversations()) {
             val netName = networks.firstOrNull { it.id == netId }?.name ?: netId
-            zip.putNextEntry(java.util.zip.ZipEntry(logs.networkDirName(netName) + "/" + logs.bufferFileName(buffer)))
+            // Two networks of one name, or names that come out the same as files, get a number.
+            val plain = logs.networkDirName(netName) + "/" + logs.bufferFileName(buffer)
+            var name = plain
+            var n = 2
+            while (!used.add(name.lowercase())) name = plain.removeSuffix(".txt") + " ($n).txt".also { n++ }
+            zip.putNextEntry(java.util.zip.ZipEntry(name))
             val w = zip.bufferedWriter()
             history.forEachLine(netId, buffer, { 0L }) { m ->
                 w.write(formatLogLine(m.timeMs, m.from, m.text, m.isAction))

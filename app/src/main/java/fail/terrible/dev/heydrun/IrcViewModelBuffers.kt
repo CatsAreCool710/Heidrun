@@ -1479,7 +1479,7 @@ internal fun IrcViewModel.append(
 
     // Kept history: what was shown, live or replayed, but not our own notes such as command
     // results, nor a line still waiting to go out.
-    if (logged && !pending && keepsHistory(bufferKey) && !(isLocal && from == null) &&
+    if (logged && !pending && keepsHistory(bufferKey) && !(isLocal && from == null && presence == null && speechKind == null) &&
         !isPseudoBuffer(splitKey(bufferKey).second) && mayShareDecrypted(encryption, st.settings.logEncrypted)
     ) {
         keepInHistory(bufferKey, msg, isFromMe, event = presence != null || speechKind in HISTORY_EVENT_KINDS)

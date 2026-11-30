@@ -43,6 +43,8 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         // Reading scrollback never waits on a line being kept.
         override fun onConfigure(db: SQLiteDatabase) {
             db.enableWriteAheadLogging()
+            // What's deleted, as a deleted message's words, is overwritten rather than left in the file.
+            db.rawQuery("PRAGMA secure_delete = ON", null).use { it.moveToFirst() }
         }
 
         override fun onCreate(db: SQLiteDatabase) {
@@ -50,7 +52,7 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
             // than what people said; mention: a line that mentions you, for the Mentions list.
             db.execSQL(
                 "CREATE TABLE lines (id INTEGER PRIMARY KEY, net TEXT NOT NULL, buffer TEXT NOT NULL, " +
-                    "time INTEGER NOT NULL, msgid TEXT, sender TEXT, text TEXT NOT NULL, " +
+                    "time INTEGER NOT NULL, msgid TEXT, sender TEXT, text TEXT NOT NULL, folded TEXT NOT NULL DEFAULT '', " +
                     "action INTEGER NOT NULL DEFAULT 0, event INTEGER NOT NULL DEFAULT 0, " +
                     "mention INTEGER NOT NULL DEFAULT 0, extra TEXT)"
             )
@@ -89,6 +91,7 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
             put("msgid", m.msgId)
             put("sender", m.from)
             put("text", m.text)
+            put("folded", m.text.lowercase())
             put("action", if (m.isAction) 1 else 0)
             put("event", if (event) 1 else 0)
             put("mention", if (m.isMention) 1 else 0)
@@ -133,6 +136,18 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         db.query("lines", arrayOf("net", "buffer") + COLUMNS, "mention = 1", null, null, null, "time DESC, id DESC", limit.toString())
             .use { c -> buildList { while (c.moveToNext()) add(Found(c.getString(0), c.getString(1), read(c, nextId, offset = 2))) } }
 
+    /** Takes [msgId], or the line from [sender] at [timeMs] saying [text], off the mentions; every one without either. */
+    fun unmarkMentions(netId: String? = null, buffer: String? = null, msgId: String? = null, sender: String? = null, timeMs: Long? = null, text: String? = null) {
+        val values = ContentValues().apply { put("mention", 0) }
+        when {
+            netId == null -> db.update("lines", values, "mention = 1", null)
+            msgId != null -> db.update("lines", values, "net = ? AND buffer = ? AND msgid = ?", arrayOf(netId, buffer.orEmpty().lowercase(), msgId))
+            timeMs != null && text != null -> db.update("lines", values,
+                "net = ? AND buffer = ? AND time BETWEEN ? AND ? AND text = ? AND mention = 1",
+                arrayOf(netId, buffer.orEmpty().lowercase(), (timeMs - SKEW_MS).toString(), (timeMs + SKEW_MS).toString(), text))
+        }
+    }
+
     /** Every conversation with lines kept, as (network id, buffer). */
     fun conversations(): List<Pair<String, String>> =
         db.rawQuery("SELECT DISTINCT net, buffer FROM lines ORDER BY net, buffer", null)
@@ -168,17 +183,15 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
 
     /** Lines of every buffer whose text contains [query], ignoring case, newest first; from [sender] only, with one. */
     fun search(query: String, limit: Int, nextId: () -> Long, netId: String? = null, buffer: String? = null, sender: String? = null, beforeMs: Long? = null): List<Found> {
-        val where = StringBuilder("text LIKE ? ESCAPE '\\'")
-        val args = mutableListOf("%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%")
+        // Against the text in lower case, as Kotlin folds it, since SQLite's own LIKE folds only English letters.
+        val where = StringBuilder("folded LIKE ? ESCAPE '\\'")
+        val args = mutableListOf("%" + query.lowercase().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%")
         if (sender != null) { where.append(" AND sender = ? COLLATE NOCASE"); args.add(sender) }
         if (netId != null) { where.append(" AND net = ?"); args.add(netId) }
         if (buffer != null) { where.append(" AND buffer = ?"); args.add(buffer.lowercase()) }
         if (beforeMs != null) { where.append(" AND time < ?"); args.add(beforeMs.toString()) }
-        // LIKE ignores case for English letters only, so the text is checked again here for the rest.
-        val folded = query.lowercase()
         return db.query("lines", arrayOf("net", "buffer") + COLUMNS, where.toString(), args.toTypedArray(), null, null, "time DESC, id DESC", limit.toString())
             .use { c -> buildList { while (c.moveToNext()) add(Found(c.getString(0), c.getString(1), read(c, nextId, offset = 2))) } }
-            .filter { folded in it.line.text.lowercase() }
     }
 
     /** A line [search] found, with where it was. */
@@ -189,7 +202,10 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
      * message its sender deleted. Returns true when there was one.
      */
     fun replaceText(netId: String, buffer: String, msgId: String, text: String): Boolean {
-        val values = ContentValues().apply { put("text", text); put("sender", null as String?); put("action", 0); put("extra", null as String?) }
+        val values = ContentValues().apply {
+            put("text", text); put("folded", text.lowercase()); put("sender", null as String?)
+            put("action", 0); put("mention", 0); put("extra", null as String?)
+        }
         return db.update("lines", values, "net = ? AND buffer = ? AND msgid = ?", arrayOf(netId, buffer.lowercase(), msgId)) > 0
     }
 
@@ -208,7 +224,7 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
      * Unlike [usedBytes], it falls as soon as lines go, before the file is compacted.
      */
     private fun linesBytes(): Long =
-        db.rawQuery("SELECT IFNULL(SUM(LENGTH(text) + LENGTH(IFNULL(extra, '')) + LENGTH(IFNULL(sender, '')) + " +
+        db.rawQuery("SELECT IFNULL(SUM(LENGTH(text) + LENGTH(folded) + LENGTH(IFNULL(extra, '')) + LENGTH(IFNULL(sender, '')) + " +
             "2 * LENGTH(IFNULL(msgid, '')) + 2 * LENGTH(buffer) + 2 * LENGTH(net) + $ROW_BYTES), 0) FROM lines", null)
             .use { if (it.moveToFirst()) it.getLong(0) else 0L }
 

@@ -59,8 +59,11 @@ fun IrcViewModel.openMentions() {
     // The first time since starting, those kept in the history too, so the list outlasts a restart.
     if (!mentionsFromHistory) {
         mentionsFromHistory = true
+        val clearedBefore = mentionsCleared
         viewModelScope.launch {
             val kept = runCatching { withContext(historyLane) { history.mentions(MAX_MENTIONS, { 0L }) } }.getOrDefault(emptyList())
+            // Cleared while they were read: what was read is what was cleared.
+            if (mentionsCleared != clearedBefore) return@launch
             for (f in kept) {
                 val m = f.line
                 recordMention(resolveBufferKey(f.netId, f.buffer), m.from.orEmpty(), m.text, m.timeMs, m.msgId, seen = true)
@@ -96,9 +99,16 @@ fun IrcViewModel.openMention(entry: MentionEntry) {
 /** Removes one mention from the list. */
 fun IrcViewModel.dismissMention(entry: MentionEntry) {
     _state.update { st -> st.copy(mentions = st.mentions - entry) }
+    // Off the kept mentions too, so it doesn't come back after a restart.
+    val (netId, name) = splitKey(entry.bufferKey)
+    viewModelScope.launch(historyLane) {
+        runCatching { history.unmarkMentions(netId, name, entry.msgId, entry.from, entry.timeMs, entry.text) }
+    }
 }
 
 /** Empties the Mentions view. */
 fun IrcViewModel.clearMentions() {
     _state.update { it.copy(mentions = emptyList(), unseenMentions = 0) }
+    mentionsCleared++
+    viewModelScope.launch(historyLane) { runCatching { history.unmarkMentions() } }
 }

@@ -84,8 +84,11 @@ class HistoryStoreTest {
     @Test
     fun aDeletedMessageKeepsOnlyItsNotice() {
         store.add("n1", "#c", line(1, "alice", "oops", "a1").copy(replyToMsgId = "p"))
+        store.add("n1", "#c", line(2, "bob", "me: hi", "a2").copy(isMention = true))
         assertTrue(store.replaceText("n1", "#C", "a1", "alice deleted a message"))
-        val back = store.lines("n1", "#c", 50, next).single()
+        assertTrue(store.replaceText("n1", "#c", "a2", "bob deleted a message"))
+        assertEquals(emptyList<String>(), store.mentions(5, next).map { it.line.text })
+        val back = store.lines("n1", "#c", 50, next).first()
         assertEquals("alice deleted a message", back.text)
         assertEquals(null, back.from)
         assertEquals(null, back.replyToMsgId)
@@ -149,6 +152,18 @@ class HistoryStoreTest {
         assertEquals(listOf("m3", "m4", "m5", "m6"), store.around("n1", "#c", t0 + 5000, 2, 2, next).map { it.text })
         assertEquals(t0 + 1000, store.oldest("n1", "#c"))
         assertEquals(null, store.oldest("n1", "#none"))
+    }
+
+    @Test
+    fun mentionsCanBeTakenOffOneByOneOrAll() {
+        store.add("n1", "#c", line(1, "bob", "me: one", "m1").copy(isMention = true))
+        store.add("n1", "#c", line(2, "bob", "me: two").copy(isMention = true))
+        store.add("n1", "#d", line(3, "eve", "me: three").copy(isMention = true))
+        store.unmarkMentions("n1", "#c", msgId = "m1")
+        store.unmarkMentions("n1", "#c", sender = "bob", timeMs = t0 + 2000, text = "me: two")
+        assertEquals(listOf("me: three"), store.mentions(10, next).map { it.line.text })
+        store.unmarkMentions()
+        assertEquals(emptyList<String>(), store.mentions(10, next))
     }
 
     @Test
@@ -220,5 +235,9 @@ class HistoryStoreTest {
         assertEquals(listOf("100% sure_thing"), store.search("0% s", 50, next).map { it.line.text })
         assertEquals(emptyList<String>(), store.search("x_t", 50, next).map { it.line.text })
         assertEquals(listOf("Ünïcode Straße"), store.search("straße", 50, next).map { it.line.text })
+        // Letters beyond English in another case too.
+        store.add("n1", "#d", line(5, "b", "Привет всем"))
+        assertEquals(listOf("Привет всем"), store.search("привет", 50, next).map { it.line.text })
+        assertEquals(listOf("Ünïcode Straße"), store.search("ünïcode", 50, next).map { it.line.text })
     }
 }

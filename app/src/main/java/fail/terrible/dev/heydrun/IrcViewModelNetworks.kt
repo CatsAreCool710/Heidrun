@@ -876,8 +876,6 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
 }
 
 fun IrcViewModel.deleteNetwork(id: String) {
-    // Its kept history goes with it.
-    viewModelScope.launch(historyLane) { runCatching { history.forget(id) } }
     viewModelScope.launch {
         // A connected server is told to forget our push endpoint before the network goes,
         // or it keeps pushing to it.

@@ -103,8 +103,6 @@ import fail.terrible.dev.heydrun.rejectDccChat
 import fail.terrible.dev.heydrun.reloadScripts
 import fail.terrible.dev.heydrun.removeScript
 import fail.terrible.dev.heydrun.requestDccSendPick
-import fail.terrible.dev.heydrun.restoreBundledScripts
-import fail.terrible.dev.heydrun.revertScript
 import fail.terrible.dev.heydrun.runScriptLauncher
 import fail.terrible.dev.heydrun.scriptFilePickResult
 import fail.terrible.dev.heydrun.scriptScreenChanged
@@ -695,8 +693,6 @@ fun AppRoot(
                         onImportFile = { importLauncher.launchPicker(scriptCtx, arrayOf("*/*")) },
                         onPaste = { name, source -> vm.installScript(name, source) },
                         onRead = { name -> vm.readScript(name) },
-                        onRevert = { name -> vm.revertScript(name) },
-                        onRestoreDefaults = { vm.restoreBundledScripts() },
                     )
                 }
 

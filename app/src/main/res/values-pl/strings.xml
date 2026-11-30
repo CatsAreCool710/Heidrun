@@ -2367,12 +2367,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">Skrypty</string>
     <string name="scripts_reload">Wczytaj ponownie</string>
-    <string name="scripts_restore_defaults">Przywróć domyślne skrypty (%1$d)</string>
     <string name="scripts_import_file">Importuj plik…</string>
     <string name="scripts_paste">Wklej…</string>
     <string name="scripts_none">Nie zainstalowano jeszcze żadnych skryptów.</string>
     <string name="scripts_none_hint">Zaimportuj plik albo wklej poniżej kod źródłowy, aby dodać skrypt.</string>
-    <string name="scripts_revert">Przywróć</string>
     <string name="editor_label">Kod skryptu</string>
     <string name="editor_tools">Narzędzia</string>
     <string name="editor_where">Gdzie jestem</string>
@@ -2400,8 +2398,6 @@
     <string name="editor_discard_body">Zmiany w %1$s nie zostały zapisane.</string>
     <string name="editor_discard">Odrzuć</string>
     <string name="editor_keep_editing">Edytuj dalej</string>
-    <string name="scripts_revert_title">Przywrócić %1$s?</string>
-    <string name="scripts_revert_body">Zastąpi twoje zmiany dołączoną wersją domyślną. Tego nie można cofnąć.</string>
     <string name="scripts_paste_title">Wklej skrypt</string>
     <string name="scripts_name_hint">Nazwa (.%1$s)</string>
     <string name="scripts_source">Kod źródłowy</string>

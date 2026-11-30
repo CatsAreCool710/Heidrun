@@ -2367,12 +2367,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">Skripte</string>
     <string name="scripts_reload">Neu laden</string>
-    <string name="scripts_restore_defaults">Standardskripte wiederherstellen (%1$d)</string>
     <string name="scripts_import_file">Datei importieren…</string>
     <string name="scripts_paste">Einfügen…</string>
     <string name="scripts_none">Noch keine Skripte installiert.</string>
     <string name="scripts_none_hint">Importiere eine Datei oder füge unten Quelltext ein, um eines hinzuzufügen.</string>
-    <string name="scripts_revert">Zurücksetzen</string>
     <string name="editor_label">Skript-Quelltext</string>
     <string name="editor_tools">Werkzeuge</string>
     <string name="editor_where">Wo bin ich</string>
@@ -2400,8 +2398,6 @@
     <string name="editor_discard_body">Deine Änderungen an %1$s sind nicht gespeichert.</string>
     <string name="editor_discard">Verwerfen</string>
     <string name="editor_keep_editing">Weiter bearbeiten</string>
-    <string name="scripts_revert_title">%1$s zurücksetzen?</string>
-    <string name="scripts_revert_body">Ersetzt deine Änderungen durch die mitgelieferte Vorgabe. Das lässt sich nicht rückgängig machen.</string>
     <string name="scripts_paste_title">Skript einfügen</string>
     <string name="scripts_name_hint">Name (.%1$s)</string>
     <string name="scripts_source">Quelltext</string>

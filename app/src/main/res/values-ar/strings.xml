@@ -2367,12 +2367,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">السكربتات</string>
     <string name="scripts_reload">إعادة التحميل</string>
-    <string name="scripts_restore_defaults">استعادة السكربتات الافتراضية (%1$d)</string>
     <string name="scripts_import_file">استيراد ملف…</string>
     <string name="scripts_paste">لصق…</string>
     <string name="scripts_none">لم تُثبَّت أي سكربتات بعد.</string>
     <string name="scripts_none_hint">استورد ملفاً أو ألصق الكود المصدري أدناه لإضافة سكربت.</string>
-    <string name="scripts_revert">استرجاع</string>
     <string name="editor_label">مصدر النص البرمجي</string>
     <string name="editor_tools">الأدوات</string>
     <string name="editor_where">أين أنا</string>
@@ -2400,8 +2398,6 @@
     <string name="editor_discard_body">لم تُحفظ تغييراتك على %1$s.</string>
     <string name="editor_discard">تجاهل</string>
     <string name="editor_keep_editing">متابعة التعديل</string>
-    <string name="scripts_revert_title">استرجاع %1$s؟</string>
-    <string name="scripts_revert_body">يستبدل تعديلاتك بالنسخة الافتراضية المضمّنة. لا يمكن التراجع عن ذلك.</string>
     <string name="scripts_paste_title">لصق سكربت</string>
     <string name="scripts_name_hint">الاسم (.%1$s)</string>
     <string name="scripts_source">الكود المصدري</string>

@@ -2367,12 +2367,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">Scripts</string>
     <string name="scripts_reload">Recargar</string>
-    <string name="scripts_restore_defaults">Restaurar scripts predeterminados (%1$d)</string>
     <string name="scripts_import_file">Importar archivo…</string>
     <string name="scripts_paste">Pegar…</string>
     <string name="scripts_none">Aún no hay scripts instalados.</string>
     <string name="scripts_none_hint">Importa un archivo o pega el código fuente abajo para añadir uno.</string>
-    <string name="scripts_revert">Revertir</string>
     <string name="editor_label">Código del script</string>
     <string name="editor_tools">Herramientas</string>
     <string name="editor_where">Dónde estoy</string>
@@ -2400,8 +2398,6 @@
     <string name="editor_discard_body">Tus cambios en %1$s no se han guardado.</string>
     <string name="editor_discard">Descartar</string>
     <string name="editor_keep_editing">Seguir editando</string>
-    <string name="scripts_revert_title">¿Revertir %1$s?</string>
-    <string name="scripts_revert_body">Reemplaza tus cambios por la versión predeterminada incluida. Esto no se puede deshacer.</string>
     <string name="scripts_paste_title">Pegar un script</string>
     <string name="scripts_name_hint">Nombre (.%1$s)</string>
     <string name="scripts_source">Código fuente</string>

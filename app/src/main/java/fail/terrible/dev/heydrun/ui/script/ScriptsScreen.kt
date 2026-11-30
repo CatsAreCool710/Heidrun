@@ -112,8 +112,6 @@ fun ScriptsScreen(
     onImportFile: () -> Unit,
     onPaste: (name: String, source: String) -> Unit,
     onRead: (name: String) -> String? = { null },
-    onRevert: (name: String) -> String? = { null },
-    onRestoreDefaults: () -> Unit = {},
 ) {
     var pasting by remember { mutableStateOf(false) }
     var editingName by remember { mutableStateOf<String?>(null) }
@@ -124,12 +122,10 @@ fun ScriptsScreen(
         ScriptEditorScreen(
             name = editing,
             initialSource = onRead(editing) ?: "",
-            canRevert = state.scripts.firstOrNull { it.name == editing }?.bundled == true,
             info = state.scripts.firstOrNull { it.name == editing },
             onBack = { editingName = null },
             // Saving keeps the editor open: it says Saved, and shows a load error with its line.
             onSave = { src -> onPaste(editing, src) },
-            onRevert = { onRevert(editing) },
         )
         return
     }
@@ -155,7 +151,7 @@ fun ScriptsScreen(
                 contentPadding = PaddingValues(bottom = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                item(key = "header") { ScriptsHeader(state, onRestoreDefaults) }
+                item(key = "header") { ScriptsHeader(state) }
                 if (state.scripts.isEmpty()) {
                     item(key = "empty") { ScriptsEmpty() }
                 } else {
@@ -181,7 +177,7 @@ fun ScriptsScreen(
 }
 
 @Composable
-private fun ScriptsHeader(state: ScriptsUiState, onRestoreDefaults: () -> Unit = {}) {
+private fun ScriptsHeader(state: ScriptsUiState) {
     Card(
         Modifier.fillMaxWidth().padding(12.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -205,15 +201,6 @@ private fun ScriptsHeader(state: ScriptsUiState, onRestoreDefaults: () -> Unit =
                     },
                      style = MaterialTheme.typography.labelMedium,
                      color = if (bad > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-                )
-            }
-            // Bundled scripts the user removed stay removed until brought back here.
-            if (state.missingBundled.isNotEmpty()) {
-                KitButton(
-                    label = stringResource(R.string.scripts_restore_defaults, state.missingBundled.size),
-                    onClick = onRestoreDefaults,
-                    style = ButtonStyle.TEXT,
-                    compact = true,
                 )
             }
         }

@@ -28,7 +28,10 @@ data class ScriptInfo(
     val ext: String,             // "hex"
     val enabled: Boolean,
     val error: String?,          // null = loaded OK; else the load/parse error
-    val bundled: Boolean = false,// true = ships in assets (can be reverted to its default)
+    /** The catalogue version it was installed or last updated as; null for one imported or pasted. */
+    val catalogueVersion: String? = null,
+    /** Changed since it came from the catalogue, so an update would replace someone's edits. */
+    val edited: Boolean = false,
     val game: Boolean = false,   // true = its header says "; @game" (see isGameScript)
     /** The switches its header offers (see scriptOptions), with how each is set now. */
     val options: List<ScriptOption> = emptyList(),
@@ -40,8 +43,6 @@ data class ScriptInfo(
 data class ScriptsUiState(
     val scripts: List<ScriptInfo>,
     val backendName: String,     // the active engine's extension, for the "add" hint
-    /** Bundled scripts the user removed, which [ScriptManager.restoreBundled] can bring back. */
-    val missingBundled: List<String> = emptyList(),
 )
 
 /**
@@ -102,69 +103,30 @@ class ScriptManager(
     private fun disabledSet(): MutableSet<String> =
         prefs.getStringSet(KEY_DISABLED, emptySet())!!.toMutableSet()
 
-    private fun editedSet(): MutableSet<String> =
-        prefs.getStringSet(KEY_EDITED, emptySet())!!.toMutableSet()
-
-    private fun suppressedSet(): MutableSet<String> =
-        prefs.getStringSet(KEY_SUPPRESSED, emptySet())!!.toMutableSet()
-
     /**
-     * Copy bundled scripts from assets into the store on first sight, and update installed ones
-     * when a newer version ships, unless the user removed them (KEY_SUPPRESSED). A copy is only
-     * overwritten if it still matches the SHA-256 of the last shipped source (KEY_SHIPPED), so user
-     * edits are kept.
+     * What the catalogue installed, per script: the version, and the SHA-256 of the source as it
+     * came, so a copy someone has edited since is told from one they haven't.
      */
-    fun seedBundled(subdir: String = engine.scriptExtension) {
-        val dot = ".${engine.scriptExtension}"
-        val have = store.list().toSet()
-        val gone = suppressedSet()
-        val legacyEdited = editedSet()
-        val names = runCatching { assetCtx.assets.list(subdir)?.toList() ?: emptyList() }.getOrDefault(emptyList())
-        val seeded = mutableListOf<String>()   // freshly installed this pass (ship disabled)
-        val ed = prefs.edit()
-        for (a in names) {
-            if (!a.endsWith(dot) || a in gone) continue
-            val src = runCatching {
-                assetCtx.assets.open("$subdir/$a").bufferedReader().use { it.readText() }
-            }.getOrNull() ?: continue
-            val srcHash = sha256(src)
-            val baseline = prefs.getString(shippedKey(a), null)
-
-            if (a !in have) {
-                // First sight: install it (ships disabled; the user opts in) and record the baseline.
-                store.write(a, src)
-                ed.putString(shippedKey(a), srcHash)
-                seeded += a
-                continue
-            }
-
-            val onDisk = store.read(a) ?: continue
-            val userEdited = if (baseline != null) {
-                // Primary signal: has the on-disk copy diverged from the source we last shipped?
-                sha256(onDisk) != baseline
-            } else {
-                // No baseline yet (pre-baseline install): trust the legacy flag only. A content
-                // difference here is expected (old shipped version) and must NOT be read as an edit.
-                a in legacyEdited
-            }
-
-            if (!userEdited) {
-                // Unedited: pull the newer shipped source through and advance the baseline. The
-                // write is skipped when content already matches, so steady state does no disk I/O.
-                if (onDisk != src) store.write(a, src)
-                ed.putString(shippedKey(a), srcHash)
-            }
-            // else: user diverged -> keep their copy untouched. Baseline is left as-is so a later
-            // "Revert to default" is what re-opens the update path (see revertToBundled).
-        }
-        // Bundled scripts ship DISABLED by default, the user opts in from the Scripts screen.
-        if (seeded.isNotEmpty()) {
-            ed.putStringSet(KEY_DISABLED, disabledSet().apply { addAll(seeded) })
-        }
-        ed.apply()
+    private fun catalogueRecord(name: String): Pair<String, String>? {
+        val v = prefs.getString(KEY_CATALOGUE_PREFIX + name, null) ?: return null
+        return v.substringBefore(' ') to v.substringAfter(' ', "")
     }
 
-    /** SHA-256 of a script source, hex-encoded. Used as the shipped-version baseline fingerprint. */
+    /**
+     * Install [source] as [name] from the catalogue, at [version]: switched off when it's new, so
+     * it's read and turned on by choice; as it was when it's an update. Then reload.
+     */
+    fun installFromCatalogue(name: String, source: String, version: String) {
+        val real = ensureExt(name)
+        val isNew = store.read(real) == null
+        store.write(real, source)
+        val ed = prefs.edit().putString(KEY_CATALOGUE_PREFIX + real, "$version ${sha256(source)}")
+        if (isNew) ed.putStringSet(KEY_DISABLED, disabledSet().apply { add(real) })
+        ed.apply()
+        reloadAll()
+    }
+
+    /** SHA-256 of a script source, hex-encoded. */
     private fun sha256(s: String): String {
         val d = java.security.MessageDigest.getInstance("SHA-256").digest(s.toByteArray(Charsets.UTF_8))
         val sb = StringBuilder(d.size * 2)
@@ -172,44 +134,19 @@ class ScriptManager(
         return sb.toString()
     }
 
-    private fun shippedKey(name: String): String = "$KEY_SHIPPED_PREFIX$name"
-
     /** Current installed scripts with enabled + last-load status. */
     fun list(): List<ScriptInfo> {
         val disabled = disabledSet()
-        val bundled = bundledNames()
         return store.list().map { name ->
             val source = store.read(name).orEmpty()
-            ScriptInfo(name, engine.scriptExtension, enabled = name !in disabled, error = errors[name], bundled = name in bundled,
+            val record = catalogueRecord(name)
+            ScriptInfo(name, engine.scriptExtension, enabled = name !in disabled, error = errors[name],
+                catalogueVersion = record?.first, edited = record != null && record.second != sha256(source),
                 game = isGameScript(source), options = scriptOptions(source).map { it.copy(on = optionOn(name, it)) })
         }
     }
 
-    /** Names of scripts that ship in assets (so the UI can offer "revert to default"). */
-    private fun bundledNames(): Set<String> =
-        runCatching { assetCtx.assets.list(engine.scriptExtension)?.toSet() ?: emptySet() }.getOrDefault(emptySet())
-
-    fun state(): ScriptsUiState = ScriptsUiState(list(), engine.scriptExtension, missingBundled())
-
-    /** Bundled scripts that aren't installed because the user removed them. */
-    private fun missingBundled(): List<String> {
-        val have = store.list().toSet()
-        val gone = suppressedSet()
-        return bundledNames().filter { it in gone && it !in have }.sorted()
-    }
-
-    /**
-     * Reinstall the bundled scripts the user removed, as shipped and disabled, like a first
-     * install. Returns their names.
-     */
-    fun restoreBundled(): List<String> {
-        val missing = missingBundled()
-        if (missing.isEmpty()) return missing
-        prefs.edit().putStringSet(KEY_SUPPRESSED, suppressedSet().apply { removeAll(missing.toSet()) }).apply()
-        seedBundled()
-        reloadAll()
-        return missing
-    }
+    fun state(): ScriptsUiState = ScriptsUiState(list(), engine.scriptExtension)
 
     /** Drop everything and re-load all enabled scripts; refresh per-script status; fire LOAD. */
     fun reloadAll() {
@@ -227,28 +164,6 @@ class ScriptManager(
         // `on LOAD {}` runs once after (re)load — this is where scripts register sidebar
         // launchers, set up channels, etc. Without it none of that startup code ever runs.
         engine.dispatch("LOAD", EventData(network = "", buffer = ""))
-    }
-
-    /**
-     * Reset a bundled script to its shipped source (discarding any user edits), then reload.
-     * Returns the restored source, or null if there is no bundled asset of that name.
-     */
-    fun revertToBundled(name: String): String? {
-        val src = runCatching {
-            assetCtx.assets.open("${engine.scriptExtension}/$name").bufferedReader().use { it.readText() }
-        }.getOrNull() ?: return null
-        store.write(name, src)
-        // Back to the shipped default -> clear the user-edited flag AND reset the shipped-source
-        // baseline to this source, so a later app update is recognised as unedited and flows again.
-        val real = ensureExt(name)
-        prefs.edit()
-            .putString(shippedKey(real), sha256(src))
-            .apply()
-        if (real in editedSet()) {
-            prefs.edit().putStringSet(KEY_EDITED, editedSet().apply { remove(real) }).apply()
-        }
-        reloadAll()
-        return src
     }
 
     /** Switch [script]'s option [option], kept as its saved variable, and tell the script at once. */
@@ -282,14 +197,6 @@ class ScriptManager(
     fun install(name: String, source: String): ScriptInfo {
         store.write(name, source)
         val real = ensureExt(name)
-        if (real in suppressedSet()) {
-            prefs.edit().putStringSet(KEY_SUPPRESSED, suppressedSet().apply { remove(real) }).apply()
-        }
-        // Editing a BUNDLED script marks it user-edited so a later app update won't overwrite the
-        // edit with the shipped default.
-        if (real in bundledNames()) {
-            prefs.edit().putStringSet(KEY_EDITED, editedSet().apply { add(real) }).apply()
-        }
         reloadAll()
         val disabled = disabledSet()
         return ScriptInfo(real, engine.scriptExtension, real !in disabled, errors[real])
@@ -298,11 +205,10 @@ class ScriptManager(
     fun remove(name: String) {
         store.delete(name)
         val real = ensureExt(name)
-        val ed = prefs.edit().putStringSet(KEY_DISABLED, disabledSet().apply { remove(name); remove(real) })
-        // A removed bundled script stays removed across launches until restored; a user script
-        // has no shipped copy to come back, so its name isn't recorded.
-        if (real in bundledNames()) ed.putStringSet(KEY_SUPPRESSED, suppressedSet().apply { add(real) })
-        ed.apply()
+        prefs.edit()
+            .putStringSet(KEY_DISABLED, disabledSet().apply { remove(name); remove(real) })
+            .remove(KEY_CATALOGUE_PREFIX + real)
+            .apply()
         // What it saved goes with it.
         assetCtx.getSharedPreferences("script_vars", Context.MODE_PRIVATE).edit().remove(name).remove(real).apply()
         reloadAll()
@@ -319,18 +225,11 @@ class ScriptManager(
     companion object {
         const val PREFS = "heydrun_scripts"
         private const val KEY_DISABLED = "disabled"
-        private const val KEY_SUPPRESSED = "suppressed_bundled"
-        private const val KEY_EDITED = "user_edited_bundled"
-        // Per-script "shipped_hash:<name>" -> SHA-256 of the last shipped source we wrote. Lets
-        // seedBundled tell an unedited bundled script from an edited one.
-        private const val KEY_SHIPPED_PREFIX = "shipped_hash:"
+        // Per-script "catalogue:<name>" -> "<version> <sha256>" of what the catalogue installed.
+        private const val KEY_CATALOGUE_PREFIX = "catalogue:"
     }
 }
 
-/**
- * Whether [source] says it's a game: a `; @game` comment among its first lines, before any code.
- * A game is listed as one, and its view (with `game` on its root) keeps its animations.
- */
 /** A switch a script offers on the Scripts screen: `%`[name], read as `true` or `false`, with its [label]. */
 data class ScriptOption(val name: String, val label: String, val on: Boolean)
 
@@ -354,6 +253,10 @@ internal fun scriptOptions(source: String): List<ScriptOption> {
 
 private val OPTION_LINE = Regex("^;+\\s*@option\\s+%?([A-Za-z_][A-Za-z0-9_]*)\\s+(on|off)\\s+(\\S.*)$", RegexOption.IGNORE_CASE)
 
+/**
+ * Whether [source] says it's a game: a `; @game` comment among its first lines, before any code.
+ * A game is listed as one, and its view (with `game` on its root) keeps its animations.
+ */
 internal fun isGameScript(source: String): Boolean {
     for (line in source.lineSequence().take(20)) {
         val t = line.trim()

@@ -2354,12 +2354,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">Scripts</string>
     <string name="scripts_reload">Reload</string>
-    <string name="scripts_restore_defaults">Restore default scripts (%1$d)</string>
     <string name="scripts_import_file">Import file…</string>
     <string name="scripts_paste">Paste…</string>
     <string name="scripts_none">No scripts installed yet.</string>
     <string name="scripts_none_hint">Import a file or paste source below to add one.</string>
-    <string name="scripts_revert">Revert</string>
     <string name="editor_label">Script source</string>
     <string name="editor_tools">Tools</string>
     <string name="editor_where">Where am I</string>
@@ -2387,8 +2385,6 @@
     <string name="editor_discard_body">Your changes to %1$s haven\'t been saved.</string>
     <string name="editor_discard">Discard</string>
     <string name="editor_keep_editing">Keep editing</string>
-    <string name="scripts_revert_title">Revert %1$s?</string>
-    <string name="scripts_revert_body">Replace your edits with the bundled default. This can\'t be undone.</string>
     <string name="scripts_paste_title">Paste a script</string>
     <string name="scripts_name_hint">Name (.%1$s)</string>
     <string name="scripts_source">Source</string>

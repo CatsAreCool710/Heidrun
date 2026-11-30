@@ -873,7 +873,7 @@ fun IrcViewModel.initScripts() {
     if (scriptsStarted) return
     scriptsStarted = true
     _scriptLaunchers.value = emptyList()
-    runCatching { scriptManager.seedBundled(); scriptManager.reloadAll() }
+    runCatching { scriptManager.reloadAll() }
     refreshScripts()
 }
 
@@ -886,19 +886,9 @@ fun IrcViewModel.installScript(name: String, source: String) { beforeScriptReloa
 
 fun IrcViewModel.removeScript(name: String) { beforeScriptReload(); scriptManager.remove(name); refreshScripts() }
 
-fun IrcViewModel.restoreBundledScripts() { beforeScriptReload(); scriptManager.restoreBundled(); refreshScripts() }
-
 fun IrcViewModel.reloadScripts() { beforeScriptReload(); scriptManager.reloadAll(); refreshScripts() }
 
 fun IrcViewModel.readScript(name: String): String? = scriptManager.read(name)
-
-/** Reset a bundled script to its shipped default; returns the restored source (or null). */
-fun IrcViewModel.revertScript(name: String): String? {
-    beforeScriptReload()
-    val src = scriptManager.revertToBundled(name)
-    refreshScripts()
-    return src
-}
 
 /** Called by the UI once the user has picked a file or declined. */
 fun IrcViewModel.scriptFilePickResult(uri: android.net.Uri?) {

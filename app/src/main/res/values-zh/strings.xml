@@ -2367,12 +2367,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">脚本</string>
     <string name="scripts_reload">重新加载</string>
-    <string name="scripts_restore_defaults">恢复默认脚本 (%1$d)</string>
     <string name="scripts_import_file">导入文件…</string>
     <string name="scripts_paste">粘贴…</string>
     <string name="scripts_none">尚未安装任何脚本。</string>
     <string name="scripts_none_hint">导入文件，或在下方粘贴源代码即可添加。</string>
-    <string name="scripts_revert">还原</string>
     <string name="editor_label">脚本源代码</string>
     <string name="editor_tools">工具</string>
     <string name="editor_where">我在哪里</string>
@@ -2400,8 +2398,6 @@
     <string name="editor_discard_body">你对 %1$s 的更改尚未保存。</string>
     <string name="editor_discard">放弃</string>
     <string name="editor_keep_editing">继续编辑</string>
-    <string name="scripts_revert_title">要还原 %1$s 吗？</string>
-    <string name="scripts_revert_body">会用内置的默认版本替换你的修改，且无法撤销。</string>
     <string name="scripts_paste_title">粘贴脚本</string>
     <string name="scripts_name_hint">名称（.%1$s）</string>
     <string name="scripts_source">源代码</string>

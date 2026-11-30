@@ -2367,12 +2367,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">スクリプト</string>
     <string name="scripts_reload">再読み込み</string>
-    <string name="scripts_restore_defaults">既定のスクリプトを復元 (%1$d)</string>
     <string name="scripts_import_file">ファイルをインポート…</string>
     <string name="scripts_paste">貼り付け…</string>
     <string name="scripts_none">スクリプトはまだインストールされていません。</string>
     <string name="scripts_none_hint">ファイルをインポートするか、下にソースを貼り付けて追加してください。</string>
-    <string name="scripts_revert">元に戻す</string>
     <string name="editor_label">スクリプトのソース</string>
     <string name="editor_tools">ツール</string>
     <string name="editor_where">現在の位置</string>
@@ -2400,8 +2398,6 @@
     <string name="editor_discard_body">%1$s への変更は保存されていません。</string>
     <string name="editor_discard">破棄</string>
     <string name="editor_keep_editing">編集を続ける</string>
-    <string name="scripts_revert_title">%1$s を元に戻しますか？</string>
-    <string name="scripts_revert_body">編集内容を同梱の既定版に置き換えます。元に戻せません。</string>
     <string name="scripts_paste_title">スクリプトを貼り付け</string>
     <string name="scripts_name_hint">名前 (.%1$s)</string>
     <string name="scripts_source">ソース</string>

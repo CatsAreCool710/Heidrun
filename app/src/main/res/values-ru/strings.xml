@@ -2367,12 +2367,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">Скрипты</string>
     <string name="scripts_reload">Перезагрузить</string>
-    <string name="scripts_restore_defaults">Восстановить стандартные скрипты (%1$d)</string>
     <string name="scripts_import_file">Импортировать файл…</string>
     <string name="scripts_paste">Вставить…</string>
     <string name="scripts_none">Скрипты пока не установлены.</string>
     <string name="scripts_none_hint">Импортируйте файл или вставьте исходный код ниже, чтобы добавить скрипт.</string>
-    <string name="scripts_revert">Вернуть</string>
     <string name="editor_label">Исходный код скрипта</string>
     <string name="editor_tools">Инструменты</string>
     <string name="editor_where">Где я</string>
@@ -2400,8 +2398,6 @@
     <string name="editor_discard_body">Изменения в %1$s не сохранены.</string>
     <string name="editor_discard">Отменить</string>
     <string name="editor_keep_editing">Продолжить</string>
-    <string name="scripts_revert_title">Вернуть %1$s?</string>
-    <string name="scripts_revert_body">Заменит ваши правки на встроенную версию по умолчанию. Это нельзя отменить.</string>
     <string name="scripts_paste_title">Вставить скрипт</string>
     <string name="scripts_name_hint">Имя (.%1$s)</string>
     <string name="scripts_source">Исходный код</string>

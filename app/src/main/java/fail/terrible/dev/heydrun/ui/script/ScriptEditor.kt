@@ -91,7 +91,6 @@ import androidx.compose.ui.unit.sp
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.script.ScriptInfo
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
-import fail.terrible.dev.heydrun.ui.kit.ConfirmDialog
 import fail.terrible.dev.heydrun.ui.kit.DialogAction
 import fail.terrible.dev.heydrun.ui.kit.FieldKind
 import fail.terrible.dev.heydrun.ui.kit.KitButton
@@ -143,18 +142,15 @@ private fun errorLine(error: String?): Int? =
 internal fun ScriptEditorScreen(
     name: String,
     initialSource: String,
-    canRevert: Boolean,
     info: ScriptInfo?,
     onBack: () -> Unit,
     onSave: (String) -> Unit,
-    onRevert: () -> String?,
 ) {
     var value by remember(name) { mutableStateOf(TextFieldValue(initialSource)) }
     var savedText by remember(name) { mutableStateOf(initialSource) }
     val dirty = value.text != savedText
     var wrap by remember { mutableStateOf(true) }
     var menu by remember { mutableStateOf(false) }
-    var confirmRevert by remember { mutableStateOf(false) }
     var confirmDiscard by remember { mutableStateOf(false) }
     var goToLine by remember { mutableStateOf(false) }
     var finding by remember { mutableStateOf(false) }
@@ -248,9 +244,6 @@ internal fun ScriptEditorScreen(
                                 trailingIcon = { Checkbox(checked = wrap, onCheckedChange = null) },
                                 onClick = { close(); wrap = !wrap },
                             )
-                            if (canRevert) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.scripts_revert)) }, onClick = { close(); confirmRevert = true })
-                            }
                         }
                 },
             )
@@ -429,23 +422,5 @@ internal fun ScriptEditorScreen(
         ) {
             Text(stringResource(R.string.editor_discard_body, name))
         }
-    }
-    if (confirmRevert) {
-        // Undoable from the editor's undo, so not marked as a loss.
-        ConfirmDialog(
-            title = stringResource(R.string.scripts_revert_title, name),
-            body = stringResource(R.string.scripts_revert_body),
-            confirmLabel = stringResource(R.string.scripts_revert),
-            onConfirm = {
-                onRevert()?.let { src ->
-                    undo.add(value)
-                    value = TextFieldValue(src)
-                    savedText = src
-                }
-                confirmRevert = false
-            },
-            onDismiss = { confirmRevert = false },
-            destructive = false,
-        )
     }
 }

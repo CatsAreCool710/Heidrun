@@ -172,17 +172,35 @@ class HexEngineTest {
         assertTrue(h.host.logs.any { it.contains("'on TEXTT' is not an event") })
     }
 
-    // ---- the scripts Heydrun ships ----
+    // ---- the script catalogue ----
 
+    /**
+     * Every script in heydrun-scripts loads, with no warnings, when that repository is beside
+     * Heydrun's (as `../heydrun-scripts`, or where HEYDRUN_SCRIPTS says); skipped otherwise.
+     */
     @Test
-    fun theIncludedScriptsLoadCleanly() {
-        val dir = File("src/main/assets/hex")
+    fun theCataloguesScriptsLoadCleanly() {
+        val dir = File(System.getenv("HEYDRUN_SCRIPTS") ?: "../../heydrun-scripts", "scripts")
+        org.junit.Assume.assumeTrue("no heydrun-scripts at ${dir.absolutePath}", dir.isDirectory)
         val files = dir.listFiles { f -> f.extension == "hex" }.orEmpty().sortedBy { it.name }
         assertTrue("no scripts in ${dir.absolutePath}", files.isNotEmpty())
         val h = Hex(*files.map { it.nameWithoutExtension to it.readText() }.toTypedArray())
         assertEquals(emptyMap<String, String>(), h.errors)
         assertEquals(emptyList<String>(), h.host.logs.filter { "warning" in it })
-        assertTrue(h.engine.hasCommand("tr"))
+
+        // The text effects, as other scripts call them, and a few commands as typed.
+        fun fx(f: String, text: String) = h.engine.evaluate("\$${f}_text(\"$text\")", "net", "#chan")
+        assertEquals("olleh", fx("reverse", "hello"))
+        assertEquals("Uryyb, jbeyq!", fx("rot13", "Hello, world!"))
+        assertEquals("ｈｉ　５", fx("wide", "hi 5"))
+        assertEquals("¡ɥo", fx("upsidedown", "oh!"))
+        assertEquals("hElLo", fx("mock", "hello"))
+        h.cmd("shrug well")
+        h.cmd("roll 2d6")
+        h.cmd("roll 99d6")
+        assertEquals("well ¯\\_(ツ)_/¯", h.host.sent.first().text)
+        assertTrue(h.host.commands.any { Regex("""me rolls 2d6: \d+ \+ \d+ = \d+""").matches(it.text) })
+        assertTrue(h.out.any { it.startsWith("Usage: /roll") })
     }
 
     // ---- views ----

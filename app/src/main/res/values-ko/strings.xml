@@ -2367,12 +2367,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">스크립트</string>
     <string name="scripts_reload">다시 불러오기</string>
-    <string name="scripts_restore_defaults">기본 스크립트 복원 (%1$d)</string>
     <string name="scripts_import_file">파일 가져오기…</string>
     <string name="scripts_paste">붙여넣기…</string>
     <string name="scripts_none">아직 설치된 스크립트가 없습니다.</string>
     <string name="scripts_none_hint">파일을 가져오거나 아래에 소스를 붙여넣어 추가하세요.</string>
-    <string name="scripts_revert">되돌리기</string>
     <string name="editor_label">스크립트 소스</string>
     <string name="editor_tools">도구</string>
     <string name="editor_where">현재 위치</string>
@@ -2400,8 +2398,6 @@
     <string name="editor_discard_body">%1$s의 변경 사항이 저장되지 않았습니다.</string>
     <string name="editor_discard">버리기</string>
     <string name="editor_keep_editing">계속 편집</string>
-    <string name="scripts_revert_title">%1$s을(를) 되돌릴까요?</string>
-    <string name="scripts_revert_body">수정한 내용을 기본 제공 버전으로 바꿉니다. 되돌릴 수 없습니다.</string>
     <string name="scripts_paste_title">스크립트 붙여넣기</string>
     <string name="scripts_name_hint">이름 (.%1$s)</string>
     <string name="scripts_source">소스</string>

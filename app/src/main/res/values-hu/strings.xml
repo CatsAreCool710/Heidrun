@@ -2367,12 +2367,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">Szkriptek</string>
     <string name="scripts_reload">Újratöltés</string>
-    <string name="scripts_restore_defaults">Alapértelmezett szkriptek visszaállítása (%1$d)</string>
     <string name="scripts_import_file">Fájl importálása…</string>
     <string name="scripts_paste">Beillesztés…</string>
     <string name="scripts_none">Még nincs telepített szkript.</string>
     <string name="scripts_none_hint">Importálj egy fájlt, vagy illessz be forráskódot alább egy szkript hozzáadásához.</string>
-    <string name="scripts_revert">Visszaállítás</string>
     <string name="editor_label">Szkript forrása</string>
     <string name="editor_tools">Eszközök</string>
     <string name="editor_where">Hol vagyok</string>
@@ -2400,8 +2398,6 @@
     <string name="editor_discard_body">A(z) %1$s módosításai nincsenek mentve.</string>
     <string name="editor_discard">Elvetés</string>
     <string name="editor_keep_editing">Szerkesztés folytatása</string>
-    <string name="scripts_revert_title">Visszaállítod ezt: %1$s?</string>
-    <string name="scripts_revert_body">A szerkesztéseidet lecseréli a beépített alapértelmezésre. Ez nem vonható vissza.</string>
     <string name="scripts_paste_title">Szkript beillesztése</string>
     <string name="scripts_name_hint">Név (.%1$s)</string>
     <string name="scripts_source">Forráskód</string>

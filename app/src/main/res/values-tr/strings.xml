@@ -2367,12 +2367,10 @@
     <!-- ScriptsScreen -->
     <string name="scripts_title">Betikler</string>
     <string name="scripts_reload">Yeniden yükle</string>
-    <string name="scripts_restore_defaults">Varsayılan betikleri geri yükle (%1$d)</string>
     <string name="scripts_import_file">Dosya içe aktar…</string>
     <string name="scripts_paste">Yapıştır…</string>
     <string name="scripts_none">Henüz betik yüklenmedi.</string>
     <string name="scripts_none_hint">Bir tane eklemek için dosya içe aktarın ya da aşağıya kaynak yapıştırın.</string>
-    <string name="scripts_revert">Geri al</string>
     <string name="editor_label">Betik kaynağı</string>
     <string name="editor_tools">Araçlar</string>
     <string name="editor_where">Neredeyim</string>
@@ -2400,8 +2398,6 @@
     <string name="editor_discard_body">%1$s üzerindeki değişiklikleriniz kaydedilmedi.</string>
     <string name="editor_discard">At</string>
     <string name="editor_keep_editing">Düzenlemeye devam et</string>
-    <string name="scripts_revert_title">%1$s geri alınsın mı?</string>
-    <string name="scripts_revert_body">Düzenlemelerinizi paketle gelen varsayılanla değiştirir. Bu geri alınamaz.</string>
     <string name="scripts_paste_title">Betik yapıştır</string>
     <string name="scripts_name_hint">Ad (.%1$s)</string>
     <string name="scripts_source">Kaynak</string>

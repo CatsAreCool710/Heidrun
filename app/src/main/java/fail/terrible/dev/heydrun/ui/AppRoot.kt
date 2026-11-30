@@ -121,6 +121,7 @@ import fail.terrible.dev.heydrun.setIgnoreTypes
 import fail.terrible.dev.heydrun.setLinksFilter
 import fail.terrible.dev.heydrun.setScriptEnabled
 import fail.terrible.dev.heydrun.setScriptOption
+import fail.terrible.dev.heydrun.setScriptOptionValue
 import fail.terrible.dev.heydrun.setUpZncPush
 import fail.terrible.dev.heydrun.pinSojuClientCert
 import fail.terrible.dev.heydrun.R
@@ -694,6 +695,7 @@ fun AppRoot(
                         onBack = vm::backToChat,
                         onToggle = { name, enabled -> vm.setScriptEnabled(name, enabled) },
                         onOption = { script, option, on -> vm.setScriptOption(script, option, on) },
+                        onOptionValue = { script, option, value -> vm.setScriptOptionValue(script, option, value) },
                         onRemove = { name -> vm.removeScript(name) },
                         onReloadAll = { vm.reloadScripts() },
                         onImportFile = { importLauncher.launchPicker(scriptCtx, arrayOf("*/*")) },

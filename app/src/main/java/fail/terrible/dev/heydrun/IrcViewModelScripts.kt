@@ -880,6 +880,9 @@ fun IrcViewModel.initScripts() {
 /** Switch one of a script's options from the Scripts screen. */
 fun IrcViewModel.setScriptOption(script: String, option: String, on: Boolean) { scriptManager.setOption(script, option, on); refreshScripts() }
 
+/** Set one of a script's text or number options from the Scripts screen. */
+fun IrcViewModel.setScriptOptionValue(script: String, option: String, value: String) { scriptManager.setOptionValue(script, option, value); refreshScripts() }
+
 fun IrcViewModel.setScriptEnabled(name: String, enabled: Boolean) { beforeScriptReload(); scriptManager.setEnabled(name, enabled); refreshScripts() }
 
 fun IrcViewModel.installScript(name: String, source: String) { beforeScriptReload(); scriptManager.install(name, source); refreshScripts() }

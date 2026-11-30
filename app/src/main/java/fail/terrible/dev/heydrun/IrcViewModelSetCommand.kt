@@ -74,8 +74,12 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
     if (name.isEmpty()) {
         if (toggle) { say(appContext.getString(R.string.set_usage)); return }
         values.keys.sortedBy { snake(it) }.forEach { k -> say("${snake(k)} = ${shown(values[k])}") }
+        // Then scripts' options, as script.option.
+        for ((script, o) in scriptOptionsForSet()) say("$script.${o.name} = ${optionShown(o)}")
         return
     }
+    // A script's option: script.option.
+    if ('.' in name) { setScriptOptionCommand(name, value, toggle, reset, say); return }
     val key = values.keys.firstOrNull { folded(it) == folded(name) }
     if (key == null) {
         // No exact name: list the ones containing it.
@@ -118,6 +122,39 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
     if (shown(landed) != shown(newValue)) { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
     updateSettings { next }
     say("${snake(key)} = ${shown(landed)}")
+}
+
+/** Every installed script's options, by script name without .hex, as they're set now. */
+private fun IrcViewModel.scriptOptionsForSet(): List<Pair<String, fail.terrible.dev.heydrun.script.ScriptOption>> =
+    scriptManager.list().flatMap { s -> s.options.map { s.name.removeSuffix(".hex") to it } }
+
+private fun optionShown(o: fail.terrible.dev.heydrun.script.ScriptOption): String =
+    if (o.kind == fail.terrible.dev.heydrun.script.ScriptOption.Kind.SWITCH) (if (o.on) "on" else "off") else o.value
+
+/** /set script.option [value], /set -default script.option, /toggle script.option. */
+private fun IrcViewModel.setScriptOptionCommand(name: String, value: String, toggle: Boolean, reset: Boolean, say: (String) -> Unit) {
+    val script = name.substringBefore('.').lowercase()
+    val option = name.substringAfter('.')
+    val o = scriptOptionsForSet().firstOrNull { (s, opt) -> s.lowercase() == script && opt.name.equals(option, ignoreCase = true) }?.second
+        ?: return say(appContext.getString(R.string.set_unknown, name))
+    val file = "$script.hex"
+    val shownName = "$script.${o.name}"
+    when {
+        reset -> scriptManager.resetOption(file, o.name)
+        value.isEmpty() && !toggle -> return say("$shownName = ${optionShown(o)}")
+        o.kind == fail.terrible.dev.heydrun.script.ScriptOption.Kind.SWITCH -> {
+            val on = if (toggle && value.isEmpty()) !o.on else parseBool(value)
+                ?: return say(appContext.getString(R.string.set_bad_value, value, shownName))
+            scriptManager.setOption(file, o.name, on)
+        }
+        toggle -> return say(appContext.getString(R.string.set_not_boolean, shownName))
+        o.kind == fail.terrible.dev.heydrun.script.ScriptOption.Kind.NUMBER && value.toLongOrNull() == null ->
+            return say(appContext.getString(R.string.set_bad_value, value, shownName))
+        else -> scriptManager.setOptionValue(file, o.name, value)
+    }
+    refreshScripts()
+    val now = scriptOptionsForSet().firstOrNull { (s, opt) -> s.lowercase() == script && opt.name == o.name }?.second ?: o
+    say("$shownName = ${optionShown(now)}")
 }
 
 /** /chanset [name [value]] for the conversation in [bufferKey]: speech, mute, highlight, typing, pin. */

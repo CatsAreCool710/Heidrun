@@ -109,6 +109,7 @@ fun ScriptsScreen(
     onRemove: (name: String) -> Unit,
     onReloadAll: () -> Unit,
     onOption: (script: String, option: String, on: Boolean) -> Unit = { _, _, _ -> },
+    onOptionValue: (script: String, option: String, value: String) -> Unit = { _, _, _ -> },
     onImportFile: () -> Unit,
     onPaste: (name: String, source: String) -> Unit,
     onRead: (name: String) -> String? = { null },
@@ -179,7 +180,7 @@ fun ScriptsScreen(
                 } else {
                     items(state.scripts, key = { it.name }) { s ->
                         Box(Modifier.padding(horizontal = 12.dp)) {
-                            ScriptRow(s, onToggle, onRemove, onEdit = { editingName = it }, onOption = onOption)
+                            ScriptRow(s, onToggle, onRemove, onEdit = { editingName = it }, onOption = onOption, onOptionValue = onOptionValue)
                         }
                     }
                 }
@@ -252,6 +253,7 @@ private fun ScriptRow(
     onRemove: (String) -> Unit,
     onEdit: (String) -> Unit = {},
     onOption: (String, String, Boolean) -> Unit = { _, _, _ -> },
+    onOptionValue: (String, String, String) -> Unit = { _, _, _ -> },
 ) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
@@ -269,9 +271,20 @@ private fun ScriptRow(
                     StatusPill(s)
                 },
             )
-            // Its own switches, as its header offers them, while it's on.
+            // Its own options, as its header offers them, while it's on.
             if (s.enabled) for (o in s.options) {
-                SwitchRow(label = o.label, checked = o.on, onCheckedChange = { onOption(s.name, o.name, it) })
+                when (o.kind) {
+                    fail.terrible.dev.heydrun.script.ScriptOption.Kind.SWITCH ->
+                        SwitchRow(label = o.label, checked = o.on, onCheckedChange = { onOption(s.name, o.name, it) })
+                    else -> fail.terrible.dev.heydrun.ui.kit.KitField(
+                        value = o.value,
+                        onValueChange = { v -> onOptionValue(s.name, o.name, v) },
+                        label = o.label,
+                        kind = if (o.kind == fail.terrible.dev.heydrun.script.ScriptOption.Kind.NUMBER) fail.terrible.dev.heydrun.ui.kit.FieldKind.NUMBER
+                            else fail.terrible.dev.heydrun.ui.kit.FieldKind.TEXT,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
             // Show the load error in full
             if (s.enabled && !s.ok) {

@@ -173,7 +173,9 @@ class ScriptManager(
             val record = catalogueRecord(name)
             ScriptInfo(name, engine.scriptExtension, enabled = name !in disabled, error = errors[name],
                 catalogueVersion = record?.first, edited = record != null && record.second != sha256(source),
-                game = isGameScript(source), options = scriptOptions(source).map { it.copy(on = optionOn(name, it)) })
+                game = isGameScript(source), options = scriptOptions(source).map { o ->
+                    if (o.kind == ScriptOption.Kind.SWITCH) o.copy(on = optionOn(name, o)) else o.copy(value = savedOption(name, o.name) ?: o.value)
+                })
         }
     }
 
@@ -190,7 +192,7 @@ class ScriptManager(
             if (name in disabled) continue
             errors[name] = engine.loadScript(name, source)   // null = ok
             // An option never switched reads as its header says; one switched is saved, so loaded already.
-            for (o in scriptOptions(source)) if (savedOption(name, o.name) == null) engine.setGlobal(o.name, o.on.toString())
+            for (o in scriptOptions(source)) if (savedOption(name, o.name) == null) engine.setGlobal(o.name, o.defaultValue)
         }
         // `on LOAD {}` runs once after (re)load — this is where scripts register sidebar
         // launchers, set up channels, etc. Without it none of that startup code ever runs.
@@ -211,8 +213,28 @@ class ScriptManager(
     private fun savedOf(script: String): org.json.JSONObject =
         runCatching { org.json.JSONObject(savedVars.getString(script, null) ?: "{}") }.getOrDefault(org.json.JSONObject())
 
-    private fun savedOption(script: String, option: String): String? =
-        savedOf(script).optString(option, "").takeIf { it.isNotEmpty() }?.trim('"')
+    /** [script]'s saved [option], as text; null when it was never set. */
+    private fun savedOption(script: String, option: String): String? {
+        val raw = savedOf(script).optString(option, "").takeIf { it.isNotEmpty() } ?: return null
+        return runCatching { org.json.JSONTokener(raw).nextValue()?.toString() }.getOrNull() ?: raw.trim('"')
+    }
+
+    /** Set [script]'s text or number [option] to [value], kept as its saved variable, and tell the script at once. */
+    fun setOptionValue(script: String, option: String, value: String) {
+        val o = savedOf(script)
+        o.put(option, org.json.JSONObject.quote(value))
+        savedVars.edit().putString(script, o.toString()).apply()
+        if (script !in disabledSet()) engine.setGlobal(option, value)
+    }
+
+    /** Put [script]'s [option] back as its header starts it. */
+    fun resetOption(script: String, option: String) {
+        val o = savedOf(script)
+        o.remove(option)
+        savedVars.edit().putString(script, o.toString()).apply()
+        val default = store.read(script)?.let { src -> scriptOptions(src).firstOrNull { it.name == option } } ?: return
+        if (script !in disabledSet()) engine.setGlobal(option, default.defaultValue)
+    }
 
     private fun optionOn(script: String, o: ScriptOption): Boolean =
         savedOption(script, o.name)?.let { it == "true" || it == "1" || it == "on" } ?: o.on
@@ -269,12 +291,21 @@ class ScriptManager(
     }
 }
 
-/** A switch a script offers on the Scripts screen: `%`[name], read as `true` or `false`, with its [label]. */
-data class ScriptOption(val name: String, val label: String, val on: Boolean)
+/**
+ * An option a script offers on the Scripts screen and in /set: `%`[name], with its [label]. A
+ * switch is read as `true` or `false` ([on]); a number or text option as its [value].
+ */
+data class ScriptOption(val name: String, val label: String, val on: Boolean, val kind: Kind = Kind.SWITCH, val value: String = "") {
+    enum class Kind { SWITCH, NUMBER, TEXT }
+
+    /** What the script reads before anyone changes it. */
+    val defaultValue: String get() = if (kind == Kind.SWITCH) on.toString() else value
+}
 
 /**
  * The options a script's header offers, one a line, before its first line of code:
- * `; @option %greet on Say hello when someone joins`, starting on or off.
+ * `; @option %greet on Say hello when someone joins`, a switch starting on or off;
+ * `; @option %count number=5 How many`, a number; `; @option %greeting text="Hello" Greeting`, text.
  */
 internal fun scriptOptions(source: String): List<ScriptOption> {
     val out = ArrayList<ScriptOption>()
@@ -284,13 +315,22 @@ internal fun scriptOptions(source: String): List<ScriptOption> {
         if (!t.startsWith(";")) break
         OPTION_LINE.find(t)?.let { m ->
             val name = m.groupValues[1]
-            if (out.none { it.name == name }) out += ScriptOption(name, m.groupValues[3].trim(), m.groupValues[2].equals("on", ignoreCase = true))
+            val type = m.groupValues[2].lowercase()
+            val label = m.groupValues[5].trim()
+            if (out.none { it.name == name }) out += when {
+                type.startsWith("number") -> ScriptOption(name, label, false, ScriptOption.Kind.NUMBER, m.groupValues[3])
+                type.startsWith("text") -> ScriptOption(name, label, false, ScriptOption.Kind.TEXT, m.groupValues[4])
+                else -> ScriptOption(name, label, type == "on")
+            }
         }
     }
     return out
 }
 
-private val OPTION_LINE = Regex("^;+\\s*@option\\s+%?([A-Za-z_][A-Za-z0-9_]*)\\s+(on|off)\\s+(\\S.*)$", RegexOption.IGNORE_CASE)
+private val OPTION_LINE = Regex(
+    "^;+\\s*@option\\s+%?([A-Za-z_][A-Za-z0-9_]*)\\s+(on|off|number=(-?\\d+)|text(?:=\"([^\"]*)\")?)\\s+(\\S.*)$",
+    RegexOption.IGNORE_CASE,
+)
 
 /**
  * Whether [source] says it's a game: a `; @game` comment among its first lines, before any code.

@@ -42,6 +42,52 @@ class VmScriptOptionsTest : VmTest() {
         assertEquals(emptyList<ScriptOption>(), scriptOptions("alias t { }\n; @option %late on Too late"))
     }
 
+    private val counter = """
+        ; @option %greet on Say hello
+        ; @option %count number=5 How many
+        ; @option %greeting text="Hello there" Greeting
+        ; @help hello Says hello, as often as you set
+        alias hello { echo -a %greeting }
+    """.trimIndent()
+
+    @Test
+    fun numberAndTextOptionsAreRead() {
+        val (_, count, greeting) = scriptOptions(counter)
+        assertEquals(ScriptOption("count", "How many", false, ScriptOption.Kind.NUMBER, "5"), count)
+        assertEquals(ScriptOption("greeting", "Greeting", false, ScriptOption.Kind.TEXT, "Hello there"), greeting)
+    }
+
+    @Test
+    fun setChangesShowsAndResetsAScriptsOptions() {
+        val h = app()
+        h.vm.scriptManager.install("counter.hex", counter)
+        h.vm.scriptManager.setEnabled("counter.hex", true)
+        fun read(v: String) = h.vm.scriptEngine.evaluate("%$v", h.netId, "*server*")
+        fun type(line: String) = h.vm.sendInput(line, h.vm.bufKey(h.netId, "*server*"))
+        fun said(text: String) = h.lines("*server*").any { text in it }
+
+        assertEquals("5", read("count"))
+        assertEquals("Hello there", read("greeting"))
+        type("/set counter.count 7")
+        h.waitFor { said("counter.count = 7") }
+        assertEquals("7", read("count"))
+        type("/set counter.greeting Hi, all")
+        h.waitFor { said("counter.greeting = Hi, all") }
+        assertEquals("Hi, all", read("greeting"))
+        type("/set counter.greet off")
+        h.waitFor { said("counter.greet = off") }
+        assertEquals("false", read("greet"))
+        type("/set counter.count lots")
+        h.waitFor { h.lines("*server*").any { "lots" in it && "counter.count" in it && "=" !in it } }
+        type("/set -default counter.count")
+        h.waitFor { said("counter.count = 5") }
+        assertEquals("5", read("count"))
+
+        // /help reads the script's own words for its command.
+        type("/help hello")
+        h.waitFor { said("/hello: Says hello, as often as you set") }
+    }
+
     @Test
     fun aSwitchIsReadAsTrueOrFalseAndKept() {
         val h = app()

@@ -55,8 +55,22 @@ among the comments at the top, before any code:
 
 That's the variable, `on` or `off` to start with, then the switch's label. Under the script's
 own switch, while it's on, each option is a switch with its label; the script reads `%greet`
-as `true` or `false`, so `if (%greet) {... }` works. A switch someone changes is kept with the
-script's saved variables (see `set -p`), and reaches the script at once.
+as `true` or `false`, so `if (%greet) {... }` works. An option can also hold a number or text:
+
+```
+; @option %count number=5 How many to show
+; @option %greeting text="Hello there" What to say
+```
+
+They show as fields to type in, and the script reads what's typed. Options can be set by
+typing too, as `/set` sets Heydrun's own: `/set greeter.greet off`, `/set greeter.count 7`,
+`/set -default greeter.count`; `/set` alone lists them after Heydrun's settings. A change is
+kept with the script's saved variables (see `set -p`), and reaches the script at once.
+
+### Help for its commands
+
+`; @help hello Says hello` among the comments at the top is what `/help hello` says for the
+script's `/hello`: a line a command.
 
 ---
 

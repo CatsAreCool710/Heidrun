@@ -98,6 +98,19 @@ class HexLanguageTest {
         assertEquals(listOf("42"), h.out)
     }
 
+    @Test
+    fun anAliasNamedLikeABuiltInLeavesTheBuiltInAlone() {
+        // A /calc or /len command of one script mustn't take §calc() or §len from every script.
+        val h = Hex("t" to """
+            alias calc { echo -a my calc }
+            alias len { return 99 }
+            alias chan { return mine }
+            alias t { echo -a §calc(2 + 3) §len(abc) §chan | calc }
+        """)
+        h.cmd("t", buffer = "#heydrun")
+        assertEquals(listOf("5 3 #heydrun", "my calc"), h.out)
+    }
+
     // ---- fields ----
 
     @Test

@@ -653,11 +653,13 @@ class HexScriptBackend : ScriptBackend {
             return callIdVal(name, argExprs, env).asStr() to close + 1
         }
         if (name.startsWith("age.") || name.startsWith("media.") || name.startsWith("screen.")) return cb.capability(name, emptyList()) to after
-        if (aliases.containsKey(name.lowercase())) return (callUser(name, emptyList(), env)?.asStr() ?: "") to after
         if (name in IRC_BARE && name !in env.fields) return callIdVal(name, emptyList(), env).asStr() to after
         if (name == "0") return env.args.size.toString() to after
         clockValue(name)?.let { return it to after }
-        return (env.fields[name] ?: "") to after
+        // The event's own fields, such as $chan or $text, before a script's alias of that name.
+        env.fields[name]?.let { return it to after }
+        if (aliases.containsKey(name.lowercase())) return (callUser(name, emptyList(), env)?.asStr() ?: "") to after
+        return "" to after
     }
 
     /**
@@ -777,7 +779,7 @@ class HexScriptBackend : ScriptBackend {
         "re_replace" -> { val r = reOf(a.getOrNull(1) ?: ""); val src = (a.getOrNull(0) ?: "").take(RE_MAX); val rep = a.getOrNull(2) ?: ""; if (r == null) src else r.replace(src) { rep } }   // literal replacement (no $1 refs; $ is the script sigil)
         // Unknown identifier => empty (the function set is closed). Log it: a call reaches here only
         // when it looks like a function ($name(...)) but no built-in/alias matched
-        else -> { cb.log("hex: unknown function \$$name()"); "" }
+        else -> UNKNOWN_FUNCTION
     }
 
     /**
@@ -1115,8 +1117,6 @@ class HexScriptBackend : ScriptBackend {
         fun str(i: Int, def: String = "") = if (i < argExprs.size) expandArg(argExprs[i], env) else def
         if (name.startsWith("age.") || name.startsWith("media.") || name.startsWith("screen."))
             return HexVal.Str(cb.capability(name, argExprs.map { expandArg(it, env) }))
-        if (aliases.containsKey(name.lowercase()))
-            return callUser(name, argExprs, env) ?: HexVal.EMPTY
         return when (name) {
             "list" -> HexValues.list(argExprs.map { evalVal(it, env) })
             "map" -> {
@@ -1165,7 +1165,16 @@ class HexScriptBackend : ScriptBackend {
             // Where you are on IRC: networks, channels and the people in them, from the host.
             in IRC_LISTS -> HexVal.Lst(cb.ircList(name, argExprs.map { expandArg(it, env) }).map { HexVal.Str(it) as HexVal }.toMutableList())
             in IRC_VALUES -> HexVal.Str(cb.ircValue(name, argExprs.map { expandArg(it, env) }))
-            else -> HexVal.Str(builtin(name, argExprs.map { expandArg(it, env) }, env))
+            else -> {
+                // Built-ins first, then a script's own: an alias named like one, such as a /calc
+                // command, mustn't take $calc() from every script, as mIRC's built-ins come first.
+                val r = builtin(name, argExprs.map { expandArg(it, env) }, env)
+                when {
+                    r !== UNKNOWN_FUNCTION -> HexVal.Str(r)
+                    aliases.containsKey(name.lowercase()) -> callUser(name, argExprs, env) ?: HexVal.EMPTY
+                    else -> { cb.log("hex: unknown function \$$name()"); HexVal.EMPTY }
+                }
+            }
         }
     }
 
@@ -1178,6 +1187,8 @@ class HexScriptBackend : ScriptBackend {
             "address", "account", "away", "awaymsg", "chanmodes", "lag", "server", "sysinfo",
         )
         /** Those that work without brackets too, unless the event has a field of that name. */
+        /** What [builtin] gives for a name it doesn't have, so a script's alias can answer instead. */
+        private val UNKNOWN_FUNCTION = String(charArrayOf('\u0000'))
         val IRC_BARE = setOf("networks", "chans", "account", "away", "awaymsg", "lag", "server", "sysinfo", "timers")
         /** In the order they're looked for: two-character ones before the one-character ones they start with. */
         val COMPARISON_OPS = listOf("===", "!==", "==", "!=", "<=", ">=", "<", ">", "isin", "iswm")

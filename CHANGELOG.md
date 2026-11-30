@@ -5,6 +5,9 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 ### Settings
 - More actions in groups: the conversation you're in first, then finding things, the network, Heydrun's own, and Exit. A message's actions put Reply near the top and Delete last; a person's put Mention before Whois.
 - Settings in twelve pages, ordered as they're most used: Accessibility, Keyboard, Notifications, In-app sounds, Chat, Appearance, Connection, Extras, Privacy, Media and files, History and logs, and Backup. Keyboard shortcuts have a page of their own. Extras holds System info, Now playing, scripts (all their settings together), aliases and the raw protocol log. Highlights and Server notices are under Notifications, the ignore list under Privacy, where the panes show and the topic bar under Appearance, file transfers with media, and server history with logs. IRC is now Connection. Search finds each setting where it is now.
+- Keep history, in Settings, History and logs, off by default: conversations kept on your phone, where no other app can read them, so a buffer opens with what was said before and you can scroll back through it, even offline. Once nothing older is kept, a server that keeps history is asked, as before. Search logs searches it too. Kept for 90 days unless you choose otherwise, with Delete history. The welcome screen asks about history, text logs and encrypted messages, all off unless chosen.
+- Log encrypted messages is now Keep encrypted messages, and covers the kept history as well as the logs.
+- The invite settings are under Chat, and Join channels you're invited to is now Auto-join on invite.
 
 ### Screen readers and braille
 - Keep the screen on, in Settings, Accessibility, under Read aloud, off by default: while reading aloud, so a long message or a run of them isn't cut off by the screen turning off, or all the time Heydrun is on screen.

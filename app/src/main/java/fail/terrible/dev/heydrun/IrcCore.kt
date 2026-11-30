@@ -2934,7 +2934,7 @@ class IrcClient(val config: IrcConfig) {
 								// Each line of the batch is encrypted on its own, as single lines are:
 								// decrypt each, and mark the message encrypted only when all were.
 								val mlDecoded = mlState.parts.map { (part, _) ->
-									e2eCodec?.decryptIncoming(convo, part, currentNick, replay = isHistMl)
+									e2eCodec?.decryptIncoming(convo, part, currentNick, replay = isHistMl, sender = from)
 								}
 								val mlText = if (mlDecoded.none { it?.outcome == fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.DECRYPTED }) joined
 								else buildString {

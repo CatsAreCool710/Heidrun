@@ -2,12 +2,12 @@
 #
 # End-to-end "+AGM" (AES-256-GCM) encryption for irssi.
 #
-# see the spec at https://github.com/boxlabss/HexDroid/tree/main/aes-client-plugins/docs/agm-wire-format.md
+# see the spec at https://github.com/boxlabss/Heydrun/tree/main/aes-client-plugins/docs/agm-wire-format.md
 #
 # Single-purpose: it only speaks the +AGM scheme. For Blowfish/FiSH (+OK) use a
 # dedicated FiSH script.
 #
-# WIRE FORMAT (must match HexDroid byte-for-byte):
+# WIRE FORMAT (must match Heydrun byte-for-byte):
 #   line       = "+AGM " . base64_nopad(payload)
 #   payload    = chr(0x01) . nonce(12) . ciphertext . tag(16)        # AES-256-GCM
 #   AAD        = canonical conversation id (lowercased, UTF-8):
@@ -37,8 +37,9 @@ use Digest::SHA  qw(sha256);
 use JSON::PP     ();
 use Crypt::AuthEnc::GCM qw(gcm_encrypt_authenticate gcm_decrypt_verify);
 use Crypt::PRNG         qw(random_bytes);
+use Time::HiRes         ();
 
-our $VERSION = '1.0.2';
+our $VERSION = '2.0.0';
 our %IRSSI = (
     authors     => 'boxlabs',
     name        => 'hexdroid_agm',
@@ -52,7 +53,8 @@ our %IRSSI = (
 
 use constant {
     WIRE_PREFIX  => '+AGM ',   # any text starting with this is a +AGM payload
-    VERSION_BYTE => "\x01",    # single byte 0x01
+    VERSION_BYTE => "\x02",    # version 2: the sender and the send time are bound in
+    MAX_AGE_MS   => 600_000,   # a live message more than this from now is a replay
     NONCE_LEN    => 12,        # 96-bit GCM nonce
     TAG_LEN      => 16,        # 128-bit GCM tag
     KEY_LEN      => 32,        # AES-256
@@ -80,7 +82,7 @@ sub _is_channel {
 }
 
 # Standard (RFC 4648) base64 without trailing '=' padding, no line breaks - this
-# is exactly what HexDroid emits and what the HexChat plugin emits.
+# is exactly what Heydrun emits and what the HexChat plugin emits.
 sub _b64_encode_nopad {
     my ($bytes) = @_;
     my $b64 = encode_base64($bytes, '');   # '' = no line ending
@@ -176,11 +178,23 @@ sub _aad_context {
     return join("\x00", @pair);
 }
 
+# Version 2's AAD: the version, the conversation and the sender, lowercased, so a message can't be
+# moved to another conversation or passed off as someone else's.
+sub _aad_v2 {
+    my ($aad, $sender) = @_;
+    return "heydrun/+AGM/v2\x00" . lc($aad) . "\x00" . lc($sender);
+}
+
+sub _now_ms { return int(Time::HiRes::time() * 1000); }
+
 sub _encrypt {
-    my ($plaintext, $key, $aad) = @_;
+    my ($plaintext, $key, $aad, $sender) = @_;
     my $nonce = random_bytes(NONCE_LEN);
+    # The send time first, as two 32-bit halves, so a message replayed long after isn't taken as new.
+    my $ms = _now_ms();
+    my $body = pack('NN', int($ms / 4294967296), $ms % 4294967296) . $plaintext;
     # gcm_encrypt_authenticate returns (ciphertext, tag); tag is 16 bytes.
-    my ($ct, $tag) = gcm_encrypt_authenticate('AES', $key, $nonce, $aad, $plaintext);
+    my ($ct, $tag) = gcm_encrypt_authenticate('AES', $key, $nonce, _aad_v2($aad, $sender), $body);
     my $payload = VERSION_BYTE . $nonce . $ct . $tag;
     return WIRE_PREFIX . _b64_encode_nopad($payload);
 }
@@ -188,7 +202,7 @@ sub _encrypt {
 # Returns plaintext, or undef on any failure (bad b64, short, wrong version,
 # bad tag i.e. wrong key / tamper / replay into another conversation).
 sub _decrypt {
-    my ($wire, $key, $aad) = @_;
+    my ($wire, $key, $aad, $sender) = @_;
     return undef unless index($wire, WIRE_PREFIX) == 0;
     my $b64 = substr($wire, length(WIRE_PREFIX));
     $b64 =~ s/^\s+//; $b64 =~ s/\s+$//;
@@ -201,8 +215,12 @@ sub _decrypt {
     my $tag     = substr($raw, -TAG_LEN);
     my $ct      = substr($raw, 1 + NONCE_LEN, length($raw) - 1 - NONCE_LEN - TAG_LEN);
 
-    my $pt = eval { gcm_decrypt_verify('AES', $key, $nonce, $aad, $ct, $tag) };
+    my $pt = eval { gcm_decrypt_verify('AES', $key, $nonce, _aad_v2($aad, $sender), $ct, $tag) };
     return undef unless defined $pt;   # auth failure returns undef
+    return undef if length($pt) < 8;
+    my ($hi, $lo) = unpack('NN', substr($pt, 0, 8));
+    return undef if abs(_now_ms() - ($hi * 4294967296 + $lo)) > MAX_AGE_MS;
+    $pt = substr($pt, 8);
     # Replay guard. Checked only after the tag verifies. A
     # repeated (key, conversation, nonce) means the ciphertext was re-injected into the
     # same conversation. Drop the duplicate.
@@ -269,7 +287,7 @@ sub sig_send_text {
     my $key = _get_key_raw(_net_of($server), $target);
     return unless $key;   # no key -> let irssi send it as normal cleartext
 
-    my $ct = eval { _encrypt($line, $key, _aad_context($target, _nick_of($server))) };
+    my $ct = eval { _encrypt($line, $key, _aad_context($target, _nick_of($server)), _nick_of($server)) };
     if (!defined $ct) {
         # Encryption should never fail, but if it does, drop the line rather than
         # letting irssi fall through and send it in cleartext.
@@ -285,7 +303,7 @@ sub sig_send_text {
 }
 
 # Outbound /me (and /action <target> ...). Only the inner text is encrypted; the
-# CTCP ACTION envelope stays clear, matching HexDroid.
+# CTCP ACTION envelope stays clear, matching Heydrun.
 # Return contract: 1 = handled, caller must suppress the original /me (we either sent
 # the encrypted action OR a key was configured but encryption failed. in both cases
 # the cleartext must NOT go out); 0 = no key configured, caller lets irssi send the
@@ -295,7 +313,7 @@ sub _send_action {
     my $key = _get_key_raw(_net_of($server), $target);
     return 0 unless $key;   # no key -> 0 tells caller to let irssi send cleartext
 
-    my $ct = eval { _encrypt($text, $key, _aad_context($target, _nick_of($server))) };
+    my $ct = eval { _encrypt($text, $key, _aad_context($target, _nick_of($server)), _nick_of($server)) };
     if (!defined $ct) {
         # A key IS configured but encryption failed: fail CLOSED. Return 1 so the caller
         # suppresses the original /me, dropping it rather than leaking the plaintext
@@ -335,24 +353,24 @@ sub cmd_action {
 # with the new args; it does not re-enter this one, so there is no loop.)
 
 sub _inbound {
-    my ($server, $msg, $key_target, $self_nick) = @_;
+    my ($server, $msg, $key_target, $self_nick, $sender) = @_;
     return undef unless index($msg, WIRE_PREFIX) == 0;
     my $key = _get_key_raw(_net_of($server), $key_target);
     return undef unless $key;
-    my $pt = _decrypt($msg, $key, _aad_context($key_target, $self_nick));
+    my $pt = _decrypt($msg, $key, _aad_context($key_target, $self_nick), $sender);
     return undef unless defined $pt;
     return "\00309[+AGM]\003 $pt";
 }
 
 sub sig_msg_public {
     my ($server, $msg, $nick, $address, $target) = @_;   # $target = channel
-    my $pt = _inbound($server, $msg, $target, _nick_of($server));
+    my $pt = _inbound($server, $msg, $target, _nick_of($server), $nick);
     Irssi::signal_continue($server, $pt, $nick, $address, $target) if defined $pt;
 }
 
 sub sig_msg_private {
     my ($server, $msg, $nick, $address) = @_;            # conversation = sender nick
-    my $pt = _inbound($server, $msg, $nick, _nick_of($server));
+    my $pt = _inbound($server, $msg, $nick, _nick_of($server), $nick);
     Irssi::signal_continue($server, $pt, $nick, $address) if defined $pt;
 }
 
@@ -361,7 +379,7 @@ sub sig_msg_action {
     # For a channel action $target is the channel; for a private action it is our
     # own nick, so the conversation key is keyed under the sender.
     my $key_target = _is_channel($target) ? $target : $nick;
-    my $pt = _inbound($server, $msg, $key_target, _nick_of($server));
+    my $pt = _inbound($server, $msg, $key_target, _nick_of($server), $nick);
     Irssi::signal_continue($server, $pt, $nick, $address, $target) if defined $pt;
 }
 

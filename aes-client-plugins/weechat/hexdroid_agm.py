@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-HexDroidIRC - An IRC Client for Android
+HeydrunIRC - An IRC Client for Android
 Copyright (C) 2026 boxlabs
 
 This program is free software: you can redistribute it and/or modify
@@ -20,10 +20,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 hexdroid_agm.py
 
-WeeChat script for HexDroid's +AGM end-to-end encryption.
+WeeChat script for Heydrun's +AGM end-to-end encryption.
 
 Adds AES-256-GCM encrypt/decrypt to WeeChat so desktop/terminal users can
-interoperate with HexDroid mobile users (and with the HexChat and irssi AGM
+interoperate with Heydrun mobile users (and with the HexChat and irssi AGM
 plugins) running the same pre-shared key. The wire format, AAD construction,
 safety numbers and base64 conventions all match those clients byte for byte.
 
@@ -46,11 +46,11 @@ Commands (case-insensitive subcommands of /agm):
 
 Storage: <weechat_data_dir>/hexdroid_agm_keys.json, file mode 0600 on Unix.
 
-Wire format (documented in docs/agm-wire-format.md in the HexDroid repo):
+Wire format (documented in docs/agm-wire-format.md in the Heydrun repo):
 
    +AGM <base64(version || nonce || ciphertext || tag)>
 
-   version    = 1 byte   (0x01)
+   version    = 1 byte   (0x02)
    nonce      = 12 bytes (random per message)
    ciphertext = N bytes  (AES-256-GCM)
    tag        = 16 bytes (GCM auth tag)
@@ -67,12 +67,14 @@ import hashlib
 import json
 import os
 import secrets
+import struct
+import time
 
 SCRIPT_NAME    = "hexdroid_agm"
 SCRIPT_AUTHOR  = "boxlabs"
 SCRIPT_VERSION = "1.0.0"
 SCRIPT_LICENSE = "GPL-3.0-or-later"
-SCRIPT_DESC    = "HexDroid +AGM (AES-256-GCM) end-to-end encryption support"
+SCRIPT_DESC    = "Heydrun +AGM (AES-256-GCM) end-to-end encryption support"
 
 try:
     import weechat  # type: ignore
@@ -92,7 +94,8 @@ except ImportError:
 # Constants
 
 WIRE_PREFIX  = "+AGM "       # any text starting with this is a +AGM payload
-VERSION_BYTE = 0x01
+VERSION_BYTE = 0x02  # version 2: the sender and the send time are bound in
+MAX_AGE_MS = 10 * 60 * 1000  # a live message more than this from now is a replay
 NONCE_LEN    = 12            # 96-bit GCM nonce
 TAG_LEN      = 16            # 128-bit GCM tag
 KEY_LEN      = 32            # AES-256
@@ -144,7 +147,7 @@ def _b64_decode_any(b64):
 
 def _b64_encode_nopad(raw):
     """Standard RFC-4648 base64, no padding, no line breaks - exactly what
-    HexDroid and the HexChat/irssi plugins emit."""
+    Heydrun and the HexChat/irssi plugins emit."""
     return base64.b64encode(raw).decode("ascii").rstrip("=")
 
 
@@ -261,18 +264,26 @@ def _aad_context(my_nick, target):
     return a + "\x00" + b
 
 
-def _encrypt(plaintext, key, aad_context):
+def _aad_v2(aad_context, sender):
+    """Version 2's AAD: the version, the conversation and the sender, lowercased, so a message
+       can't be moved to another conversation or passed off as someone else's."""
+    return ("heydrun/+AGM/v2\x00" + aad_context.lower() + "\x00" + sender.lower()).encode("utf-8")
+
+
+def _encrypt(plaintext, key, aad_context, sender):
     """Encrypt plaintext (str) and return the full wire line, e.g.
        "+AGM AQID...base64...". aad_context is from _aad_context()."""
     nonce = secrets.token_bytes(NONCE_LEN)
     aesgcm = AESGCM(key)
-    aad = aad_context.lower().encode("utf-8")
-    ct = aesgcm.encrypt(nonce, plaintext.encode("utf-8"), aad)
+    aad = _aad_v2(aad_context, sender)
+    # The send time first, so a message replayed long after isn't taken as new.
+    body = struct.pack(">Q", int(time.time() * 1000)) + plaintext.encode("utf-8")
+    ct = aesgcm.encrypt(nonce, body, aad)
     payload = bytes([VERSION_BYTE]) + nonce + ct
     return WIRE_PREFIX + _b64_encode_nopad(payload)
 
 
-def _decrypt(wire, key, aad_context):
+def _decrypt(wire, key, aad_context, sender):
     """Decrypt a "+AGM <base64>" line. Returns the plaintext, or None on any
     failure (malformed payload, wrong key, tampered tag, cross-conversation
     replay, or a replayed/duplicate nonce within a conversation)."""
@@ -291,10 +302,16 @@ def _decrypt(wire, key, aad_context):
     ct_and_tag = raw[1 + NONCE_LEN:]
     try:
         aesgcm = AESGCM(key)
-        aad = aad_context.lower().encode("utf-8")
+        aad = _aad_v2(aad_context, sender)
         pt = aesgcm.decrypt(nonce, ct_and_tag, aad)
     except Exception:
         return None
+    if len(pt) < 8:
+        return None
+    sent_at = struct.unpack(">Q", pt[:8])[0]
+    if abs(int(time.time() * 1000) - sent_at) > MAX_AGE_MS:
+        return None
+    pt = pt[8:]
     # Replay guard, only after the tag verifies. A repeated
     # (key, conversation, nonce) is a re-injected ciphertext - the AAD-bound
     # tag stops cross-conversation replay but not replay back into the SAME
@@ -324,7 +341,7 @@ def _replay_seen(key, aad_context, nonce):
 
 
 # --------------------------------------------------------------------------- #
-# Fingerprint (safety number). Matches HexDroid's E2eFingerprint: SHA-256 over
+# Fingerprint (safety number). Matches Heydrun's E2eFingerprint: SHA-256 over
 # (scheme_byte || key), truncated to 40 bits, Crockford base32 with a hyphen at
 # the midpoint: "K4XR-T9BS". scheme_byte is 0x00 for AGM.
 
@@ -455,7 +472,7 @@ def modifier_out_privmsg(data, modifier, server, string):
         chunks = _chunk_plaintext(inner, max_bytes)
         lines = []
         for piece in chunks:
-            ct = _encrypt(piece, key, aad)
+            ct = _encrypt(piece, key, aad, my_nick)
             if action:
                 lines.append("PRIVMSG %s :\x01ACTION %s\x01" % (target, ct))
             else:
@@ -523,7 +540,7 @@ def modifier_in_privmsg(data, modifier, server, string):
         return string  # no key: leave the +AGM line visible
 
     my_nick = _my_nick(server)
-    pt = _decrypt(inner, key, _aad_context(my_nick, key_target))
+    pt = _decrypt(inner, key, _aad_context(my_nick, key_target), sender)
     if pt is None:
         # Leave the raw +AGM line visible for diagnosis, plus a hint.
         weechat.prnt("", "%sdecrypt failed from %s in %s (wrong key or tampered)"
@@ -702,7 +719,7 @@ if __name__ == "__main__":
 
         weechat.hook_command(
             "agm",
-            "HexDroid +AGM (AES-256-GCM) end-to-end encryption",
+            "Heydrun +AGM (AES-256-GCM) end-to-end encryption",
             "gen [<target>]"
             " || set <target> <base64>"
             " || clear [<target>]"

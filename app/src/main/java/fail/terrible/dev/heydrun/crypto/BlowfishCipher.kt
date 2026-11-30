@@ -48,7 +48,7 @@ internal class BlowfishCipher(private val key: ByteArray) : E2eCipher {
     private val secretKey = SecretKeySpec(key, "Blowfish")
     private val rng = SecureRandom()
 
-    override fun encrypt(plaintext: String, aadContext: String): String {
+    override fun encrypt(plaintext: String, aadContext: String, sender: String): String {
         // Emit CBC mode (`+OK *…`) - more secure than ECB and supported by every
         // modern fishlim build. ECB encoding is deliberately not exposed because
         // there is no upside to producing it for new messages.
@@ -69,7 +69,7 @@ internal class BlowfishCipher(private val key: ByteArray) : E2eCipher {
         return "${scheme.wirePrefix} *$b64"
     }
 
-    override fun decrypt(wireText: String, aadContext: String, allowRepeat: Boolean): String? {
+    override fun decrypt(wireText: String, aadContext: String, allowRepeat: Boolean, sender: String): String? {
         val prefix = "${scheme.wirePrefix} "
         if (!wireText.startsWith(prefix)) return null
         val body = wireText.substring(prefix.length).trim()

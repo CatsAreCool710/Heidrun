@@ -4,7 +4,7 @@ IRC servers can read everything you send. Heydrun can encrypt a channel or query
 
 Encryption is set up for each channel or query separately. Open it, then choose Secure Chat from the More actions menu. Once it's encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [encrypted], [encrypted, forward secret], [Off-the-Record] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
 
-Heydrun supports four kinds of encryption. +AGE, +AGM and FiSH are the same as HexDroid's, so they work between Heydrun and HexDroid users; Off-the-Record works with irssi-otr, Pidgin and other OTR clients.
+Heydrun supports four kinds of encryption. +AGE and +AGM are Heydrun's own; FiSH works with the many older clients that support it, and Off-the-Record with irssi-otr, Pidgin and other OTR clients.
 
 Only one encrypts a channel or query at a time. +AGE comes first when it's on, then Off-the-Record while one is running, then a saved +AGM or FiSH key. A saved key is kept while +AGE or Off-the-Record is in use, and used again once they're off.
 
@@ -24,21 +24,23 @@ If someone's identity changes later, Heydrun doesn't accept it silently. It tell
 - `/age trust nick` accepts the new identity. Do this only if you know why it changed, for example they reinstalled their app.
 - `/age reject nick` refuses it and keeps the old one.
 
-+AGE works only with Heydrun and HexDroid.
++AGE works only with Heydrun.
 
 ## +AGM: a shared key, for channels
 
 +AGM uses one random key that everyone in the channel or query shares. Anyone with the key can read and send messages.
 
+Each message is tied to its channel or query and to who sent it, so it can't be moved elsewhere or passed off as someone else's, and it carries the time it was sent: one arriving more than 10 minutes from now is refused as a replay, unless it comes from history. This is +AGM version 2; messages in version 1, from before, are read only from history. Anyone with the key can still write as anyone, so share it only with people you trust.
+
 1. Open Secure Chat and choose Generate key.
 2. Choose Reveal key to share, and give the key to the others privately, not in the channel.
-3. Each of them adds the key in their own client. In Heydrun or HexDroid, that's Paste a key from another user, in Secure Chat.
+3. Each of them adds the key in their own client. In Heydrun, that's Paste a key from another user, in Secure Chat.
 
 New key makes a new key. The old key stops working at once, so everyone has to add the new one.
 
 The same can be done with commands: `/agm-key gen`, `/agm-key set`, `/agm-key clear` and `/agm-key info`. See [Commands](commands.md#encryption).
 
-+AGM also works with desktop clients. HexDroid's plugins for HexChat, irssi and WeeChat are in the [aes-client-plugins](https://github.com/CatsAreCool710/Heydrun/tree/main/aes-client-plugins) folder, each with instructions.
++AGM also works with desktop clients. Plugins for HexChat, irssi and WeeChat are in the [aes-client-plugins](https://github.com/CatsAreCool710/Heydrun/tree/main/aes-client-plugins) folder, each with instructions.
 
 ## Off-the-Record (OTR), for queries with other clients
 

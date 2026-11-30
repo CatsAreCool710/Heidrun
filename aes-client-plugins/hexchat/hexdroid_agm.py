@@ -1,5 +1,5 @@
 """
-HexDroidIRC - An IRC Client for Android
+HeydrunIRC - An IRC Client for Android
 Copyright (C) 2026 boxlabs
 
 This program is free software: you can redistribute it and/or modify
@@ -19,10 +19,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 hexdroid_agm.py
 
-HexChat plugin for HexDroid's +AGM end-to-end encryption.
+HexChat plugin for Heydrun's +AGM end-to-end encryption.
 
 Adds AES-256-GCM encrypt/decrypt to HexChat so desktop users can interoperate
-with HexDroid mobile users running the same key.
+with Heydrun mobile users running the same key.
 
 This plugin is single-purpose: it only handles the +AGM scheme. For +OK
 (Blowfish / FiSH), install the fishlim plugin that ships with HexChat.
@@ -39,11 +39,11 @@ Storage: ~/.config/hexchat/hexdroid_agm_keys.json (Linux/macOS) or
          %APPDATA%/HexChat/hexdroid_agm_keys.json (Windows).
 File mode 0600 on Unix.
 
-Wire format (documented in docs/agm-wire-format.md in the HexDroid repo):
+Wire format (documented in docs/agm-wire-format.md in the Heydrun repo):
 
    +AGM <base64(version || nonce || ciphertext || tag)>
 
-   version    = 1 byte   (0x01)
+   version    = 1 byte   (0x02)
    nonce      = 12 bytes (random per message)
    ciphertext = N bytes  (AES-256-GCM)
    tag        = 16 bytes (GCM auth tag)
@@ -56,7 +56,7 @@ from __future__ import annotations
 
 __module_name__        = "hexdroid_agm"
 __module_version__     = "1.0.1"
-__module_description__ = "HexDroid +AGM (AES-256-GCM) encryption support"
+__module_description__ = "Heydrun +AGM (AES-256-GCM) encryption support"
 
 import base64
 import collections
@@ -64,7 +64,9 @@ import hashlib
 import json
 import os
 import secrets
+import struct
 import sys
+import time
 
 try:
     import hexchat  # type: ignore
@@ -110,7 +112,8 @@ except ImportError:
 # Constants
 
 WIRE_PREFIX     = "+AGM "       # any text starting with this is +AGM (with trailing spacee)
-VERSION_BYTE    = 0x01
+VERSION_BYTE    = 0x02          # version 2: the sender and the send time are bound in
+MAX_AGE_MS      = 10 * 60 * 1000  # a live message more than this from now is a replay
 NONCE_LEN       = 12
 TAG_LEN         = 16            # GCM tag length in bytes (AES-256-GCM standard)
 KEY_LEN         = 32            # AES-256
@@ -257,20 +260,28 @@ def _aad_context(my_nick, target):
     return a + "\x00" + b
 
 
-def _encrypt(plaintext, key, aad_context):
+def _aad_v2(aad_context, sender):
+    """Version 2's AAD: the version, the conversation and the sender, lowercased, so a message
+       can't be moved to another conversation or passed off as someone else's."""
+    return ("heydrun/+AGM/v2\x00" + aad_context.lower() + "\x00" + sender.lower()).encode("utf-8")
+
+
+def _encrypt(plaintext, key, aad_context, sender):
     """Encrypt `plaintext` (str) and return the full wire line, e.g.
        "+AGM AQID...base64...". `aad_context` is the canonical conversation id
        from _aad_context().
     """
     nonce = secrets.token_bytes(NONCE_LEN)
     aesgcm = AESGCM(key)
-    aad = aad_context.lower().encode("utf-8")
-    ct = aesgcm.encrypt(nonce, plaintext.encode("utf-8"), aad)
+    aad = _aad_v2(aad_context, sender)
+    # The send time first, so a message replayed long after isn't taken as new.
+    body = struct.pack(">Q", int(time.time() * 1000)) + plaintext.encode("utf-8")
+    ct = aesgcm.encrypt(nonce, body, aad)
     payload = bytes([VERSION_BYTE]) + nonce + ct
     return WIRE_PREFIX + base64.b64encode(payload).decode("ascii").rstrip("=")
 
 
-def _decrypt(wire, key, aad_context):
+def _decrypt(wire, key, aad_context, sender):
     """Decrypt a "+AGM <base64>" line. Returns the plaintext, or None on any
     failure (malformed payload, wrong key, tampered tag, replayed across
     conversations, or a replayed/duplicate nonce within a conversation).
@@ -294,10 +305,16 @@ def _decrypt(wire, key, aad_context):
     ct_and_tag = raw[1 + NONCE_LEN:]
     try:
         aesgcm = AESGCM(key)
-        aad = aad_context.lower().encode("utf-8")
+        aad = _aad_v2(aad_context, sender)
         pt = aesgcm.decrypt(nonce, ct_and_tag, aad)
     except Exception:
         return None
+    if len(pt) < 8:
+        return None
+    sent_at = struct.unpack(">Q", pt[:8])[0]
+    if abs(int(time.time() * 1000) - sent_at) > MAX_AGE_MS:
+        return None
+    pt = pt[8:]
     # Replay guard.  Checked only after the tag verifies.
     # A repeated (key, conversation, nonce) means the ciphertext was re-injected
     # the AAD-bound tag stops cross-conversation replay but not a replay back into
@@ -331,7 +348,7 @@ def _replay_seen(key, aad_context, nonce):
 
 
 # --------------------------------------------------------------------------- #
-# Fingerprint (safety number). Matches HexDroid's E2eFingerprint.kt: SHA-256
+# Fingerprint (safety number). Matches Heydrun's E2eFingerprint.kt: SHA-256
 # over (scheme_ordinal_byte || key), truncated to 40 bits, base32-encoded with
 # the Crockford alphabet (no 0/1/I/O) and a hyphen at midpoint: "K4XR-T9BS".
 #
@@ -416,7 +433,7 @@ def _on_send_message(word, word_eol, userdata):
         return hexchat.EAT_NONE  # no encryption configured; let HexChat send as normal
     my_nick = hexchat.get_info("nick") or "me"
     try:
-        ct = _encrypt(cleartext, key, _aad_context(my_nick, target))
+        ct = _encrypt(cleartext, key, _aad_context(my_nick, target), my_nick)
     except Exception as e:
         # Fail CLOSED: eat the input so HexChat does not fall through and send the
         # plaintext.
@@ -426,14 +443,14 @@ def _on_send_message(word, word_eol, userdata):
     # ciphertext); we render the plaintext ourselves below.
     hexchat.command(f"raw PRIVMSG {target} :{ct}")
     # Display the cleartext locally with a lock prefix so the user sees what they
-    # sent, the same way HexDroid renders local echo with a padlock.
+    # sent, the same way Heydrun renders local echo with a padlock.
     hexchat.emit_print("Your Message", my_nick, "\u00033[+AGM]\u0003 " + cleartext)
     return hexchat.EAT_ALL
 
 
 def _on_send_action(word, word_eol, userdata):
     """Fires on /me (hook_command("ME")). Encrypts only the inner action text; the
-    CTCP envelope (\x01ACTION ...\x01) stays cleartext, matching HexDroid.
+    CTCP envelope (\x01ACTION ...\x01) stays cleartext, matching Heydrun.
     """
     # For a "ME" command, word[0] == "me" and word_eol[1] is the action text.
     text = word_eol[1] if len(word_eol) > 1 else ""
@@ -449,7 +466,7 @@ def _on_send_action(word, word_eol, userdata):
         return hexchat.EAT_NONE
     my_nick = hexchat.get_info("nick") or "me"
     try:
-        ct = _encrypt(text, key, _aad_context(my_nick, target))
+        ct = _encrypt(text, key, _aad_context(my_nick, target), my_nick)
     except Exception as e:
         # Fail CLOSED (see _on_send_message). Never let a /me fall through to plaintext.
         _print_status(f"ENCRYPTION FAILED — /me NOT sent: {e}")
@@ -532,7 +549,7 @@ def _on_server_privmsg(word, word_eol, userdata):
         return hexchat.EAT_NONE          # no key: leave the +AGM line visible
 
     my_nick = hexchat.get_info("nick") or ""
-    pt = _decrypt(inner, key, _aad_context(my_nick, key_target))
+    pt = _decrypt(inner, key, _aad_context(my_nick, key_target), sender)
     if pt is None:
         _print_status(f"Decrypt failed for message from {sender} in {key_target}")
         return hexchat.EAT_NONE          # leave the +AGM line visible for diagnosis

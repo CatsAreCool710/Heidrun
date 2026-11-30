@@ -1,8 +1,10 @@
-# HexDroid AGM encryption WeeChat script
+# Heydrun AGM encryption WeeChat script
 
-A WeeChat script that adds support for HexDroid's `+AGM` (AES-256-GCM)
-end-to-end encryption scheme, for chatting securely with HexDroid users from a
-terminal IRC client. It is wire-compatible with HexDroid and with the HexChat
+This is +AGM version 2: each message is tied to its conversation and its sender, and carries the time it was sent, so one replayed more than 10 minutes later is refused. It works with Heydrun's current +AGM; older copies of this plugin, and version 1 messages, don't.
+
+A WeeChat script that adds support for Heydrun's `+AGM` (AES-256-GCM)
+end-to-end encryption scheme, for chatting securely with Heydrun users from a
+terminal IRC client. It is wire-compatible with Heydrun and with the HexChat
 `hexdroid_agm.py` plugin and the irssi `hexdroid_agm.pl` script, the same keys
 and safety numbers work across all of them.
 
@@ -76,9 +78,9 @@ Keys live at `<weechat_data_dir>/hexdroid_agm_keys.json`, written mode-0600
 (readable only by your account). WeeChat does not encrypt its config directory,
 so treat this file like an SSH private key — no shared storage, no cloud backup.
 
-## Pairing with HexDroid
+## Pairing with Heydrun
 
-On HexDroid (mobile):
+On Heydrun (mobile):
 
 1. Open the channel or conversation.
 2. Menu > **Secure Chat**.
@@ -88,7 +90,7 @@ On HexDroid (mobile):
 In WeeChat, with that channel/query as the active buffer:
 
 1. `/agm set #channel <base64>`
-2. Run `/agm info #channel` and check the safety number matches what HexDroid
+2. Run `/agm info #channel` and check the safety number matches what Heydrun
    shows.
 
 Both sides now show a `[+AGM]` marker on messages and the wire traffic is
@@ -140,7 +142,7 @@ nonce cache additionally drops replays back into the *same* conversation.
   without the key still see `* nick`), but the text is `+AGM ..`.
 - **Multiline:** long messages are split into multiple `+AGM` lines, each with
   its own nonce, so they survive the IRC line-length limit. NOTICEs are not
-  encrypted (parity with HexDroid/HexChat/irssi).
+  encrypted (parity with Heydrun/HexChat/irssi).
 - **ASCII nicks assumed** for the query AAD ordering (true for IRC in practice).
 
 ## Threat-model caveats
@@ -155,4 +157,4 @@ nonce cache additionally drops replays back into the *same* conversation.
 
 ## Bug reports
 
-Open an issue at the HexDroid repository.
+Open an issue at the Heydrun repository.

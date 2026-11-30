@@ -452,7 +452,7 @@ internal suspend fun IrcClient.onPrivmsg(
         // Playback repeats ciphertexts already seen; append() deduplicates those.
         val replayedLine = playbackHistory || isHeuristicHistory(buf, serverTimeMs, nowMs) ||
             (serverTimeMs != null && serverTimeMs < serverNowMs(nowMs) - BufferLog.REPLAY_SUSPICION_MS)
-        val codecResult = e2eCodec?.decryptIncoming(buf, rawText, currentNick, replay = replayedLine)
+        val codecResult = e2eCodec?.decryptIncoming(buf, rawText, currentNick, replay = replayedLine, sender = from)
         // One refused as FiSH's older ECB mode says so, in place of its ciphertext.
         val text = if (codecResult?.outcome == fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.REFUSED_WEAK) tr(R.string.core_fish_ecb_refused)
             else codecResult?.text ?: rawText
@@ -616,7 +616,7 @@ internal suspend fun IrcClient.onNotice(
         val noticeLookupTarget = if (isChannel) target else from
         val noticeReplayed = playbackHistory || isHeuristicHistory(histBuf, serverTimeMs, nowMs) ||
             (serverTimeMs != null && serverTimeMs < serverNowMs(nowMs) - BufferLog.REPLAY_SUSPICION_MS)
-        val noticeCodecResult = e2eCodec?.decryptIncoming(noticeLookupTarget, rawNoticeText, currentNick, replay = noticeReplayed)
+        val noticeCodecResult = e2eCodec?.decryptIncoming(noticeLookupTarget, rawNoticeText, currentNick, replay = noticeReplayed, sender = from)
         val noticeText = if (noticeCodecResult?.outcome == fail.terrible.dev.heydrun.crypto.E2eCodec.Outcome.REFUSED_WEAK) tr(R.string.core_fish_ecb_refused)
             else noticeCodecResult?.text ?: rawNoticeText
         val noticeEncryption: fail.terrible.dev.heydrun.crypto.E2eScheme? = noticeCodecResult?.let { r ->

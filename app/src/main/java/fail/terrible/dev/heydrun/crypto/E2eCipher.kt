@@ -31,12 +31,14 @@ internal interface E2eCipher {
      * conversation (see [E2eCodec]); authenticated schemes bind it into the tag so a ciphertext
      * can't be replayed elsewhere. Blowfish ignores it.
      */
-    fun encrypt(plaintext: String, aadContext: String): String
+    fun encrypt(plaintext: String, aadContext: String, sender: String = ""): String
 
     /**
      * Decrypt [wireText], or null for a wrong prefix, a malformed payload or a failed tag.
      * [aadContext] must match the sender's. Callers show the wire text with a tamper hint on null.
      * [allowRepeat] accepts a ciphertext already seen, as history playback delivers one again.
+     * [sender] is who sent it, which authenticated schemes bind in too, so a message can't be
+     * passed off as someone else's; Blowfish ignores it.
      */
-    fun decrypt(wireText: String, aadContext: String, allowRepeat: Boolean = false): String?
+    fun decrypt(wireText: String, aadContext: String, allowRepeat: Boolean = false, sender: String = ""): String?
 }

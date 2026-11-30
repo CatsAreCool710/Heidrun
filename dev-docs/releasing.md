@@ -46,13 +46,20 @@ Once the release is published, run `python tools/release.py --next` on `dev`, wh
 
 ## The website
 
-The guides in `docs` and these developer docs are published twice: the stable release's at dev.terrible.fail/heydrun, built from `main`, and the dev builds' at dev.terrible.fail/heydrun/dev/, built from `dev`, where each page says it's for dev builds. Each links to the other, and each has the developer docs under Developers, with their links to the repository on that branch.
+The guides in `docs` and these developer docs are published twice: the stable release's at dev.terrible.fail/heydrun/docs/, built from `main`, and the dev builds' at dev.terrible.fail/heydrun/docs/dev/, built from `dev`, where each page says it's for dev builds. Each links to the other, and each has the developer docs under Developers, with their links to the repository on that branch.
 
 ```
 sh tools/site/deploy.sh
 ```
 
-builds both from the branches as GitHub has them, so push first, and swaps the new site in on the server at once. After a release, deploy again so the stable guides catch up. To try the site locally: `python tools/site/build.py <folder>`, and `python tools/site/build.py <folder>/dev --dev`.
+builds both from the branches as GitHub has them, so push first, along with the home page and the script catalogue from heydrun-scripts' main branch, and swaps the new site in on the server at once. After a release, deploy again so the stable guides catch up. To try the site locally:
+
+```
+python tools/site/build.py <folder>/docs
+python tools/site/build.py <folder>/docs/dev --dev --site-root ../../
+python tools/site/build.py --home <folder>
+python ../heydrun-scripts/tools/heydrun_scripts.py build <folder>/scripts --css-href ../style.css --home ../
+```
 
 ## Signing
 

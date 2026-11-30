@@ -98,7 +98,7 @@ Heydrun keeps HexDroid's own extras working between the two apps:
 
 ## Documentation
 
-The guides are in [`docs`](docs/index.md), published at [dev.terrible.fail/heydrun](https://dev.terrible.fail/heydrun) for the stable release and [dev.terrible.fail/heydrun/dev](https://dev.terrible.fail/heydrun/dev/) for dev builds, by `sh tools/site/deploy.sh`. Developer documentation is in [`dev-docs`](dev-docs/README.md), and on the site under Developers.
+The guides are in [`docs`](docs/index.md), published at [dev.terrible.fail/heydrun/docs](https://dev.terrible.fail/heydrun/docs/) for the stable release and [dev.terrible.fail/heydrun/docs/dev](https://dev.terrible.fail/heydrun/docs/dev/) for dev builds, with scripts at [dev.terrible.fail/heydrun/scripts](https://dev.terrible.fail/heydrun/scripts/), by `sh tools/site/deploy.sh`. Developer documentation is in [`dev-docs`](dev-docs/README.md), and on the site under Developers.
 
 - [Installing Heydrun](docs/install.md)
 

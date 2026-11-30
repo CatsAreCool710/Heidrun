@@ -224,6 +224,8 @@ class ScriptEngine(
         override fun sendRaw(line: String) = host.sendRaw(curNet, line)
         override fun setting(key: String): String? = host.getSetting(key)
         override fun nick(): String? = host.nick(curNet)
+        override fun ircList(name: String, args: List<String>): List<String> = host.ircList(curNet, name, args)
+        override fun ircValue(name: String, args: List<String>): String = host.ircValue(curNet, name, args)
         override fun log(message: String) = host.logDebug(curNet, message)
 
         override fun httpGet(

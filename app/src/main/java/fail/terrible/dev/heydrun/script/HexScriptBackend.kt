@@ -597,6 +597,7 @@ class HexScriptBackend : ScriptBackend {
         }
         if (name.startsWith("age.") || name.startsWith("media.") || name.startsWith("screen.")) return cb.capability(name, emptyList()) to after
         if (aliases.containsKey(name.lowercase())) return (callUser(name, emptyList(), env)?.asStr() ?: "") to after
+        if (name in IRC_BARE) return callIdVal(name, emptyList(), env).asStr() to after
         if (name == "0") return env.args.size.toString() to after
         clockValue(name)?.let { return it to after }
         return (env.fields[name] ?: "") to after
@@ -949,6 +950,8 @@ class HexScriptBackend : ScriptBackend {
                     return callIdVal(name, argExprs, env)
                 }
             }
+            // $networks and $chans need no brackets, and are lists where a list is wanted.
+            if (after == t.length && name in IRC_BARE) return callIdVal(name, emptyList(), env)
         }
         return HexVal.Str(expand(t, env))
     }
@@ -1031,8 +1034,20 @@ class HexScriptBackend : ScriptBackend {
             "pick" -> { val l = (v(0) as? HexVal.Lst)?.items; if (l.isNullOrEmpty()) HexVal.Str("") else l[kotlin.random.Random.Default.nextInt(l.size)] }
             "shuffle" -> HexVal.Lst(((v(0) as? HexVal.Lst)?.items?.toMutableList() ?: mutableListOf()).also { it.shuffle() })
             "tojson" -> HexVal.Str(JsonLite.write(v(0)))
+            // Where you are on IRC: networks, channels and the people in them, from the host.
+            in IRC_LISTS -> HexVal.Lst(cb.ircList(name, argExprs.map { expandArg(it, env) }).map { HexVal.Str(it) as HexVal }.toMutableList())
+            in IRC_VALUES -> HexVal.Str(cb.ircValue(name, argExprs.map { expandArg(it, env) }))
             else -> HexVal.Str(builtin(name, argExprs.map { expandArg(it, env) }, env))
         }
+    }
+
+    private companion object {
+        /** $networks, $chans([network]), $nicks(#chan[, network]): lists. */
+        val IRC_LISTS = setOf("networks", "chans", "nicks")
+        /** $usercount, $topic, $isop, $ishop, $isvoice, $ison: one value each. */
+        val IRC_VALUES = setOf("usercount", "topic", "isop", "ishop", "isvoice", "ison")
+        /** Those that work without brackets too. */
+        val IRC_BARE = setOf("networks", "chans")
     }
 
     // ---- small helpers ------------------------------------------------------

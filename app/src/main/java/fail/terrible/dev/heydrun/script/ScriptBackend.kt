@@ -76,6 +76,13 @@ interface EngineCallbacks {
     fun sendRaw(line: String)
     fun setting(key: String): String?
     fun nick(): String?
+    /**
+     * Where you are on IRC, as a list: "networks" connected, "chans" you're in on a network (the
+     * script's own when none is named), "nicks" in a channel. Network by name or id.
+     */
+    fun ircList(name: String, args: List<String>): List<String> = emptyList()
+    /** One value about a channel: "usercount", "topic", and "isop", "ishop", "isvoice" and "ison" for a nick, "true" or "false". */
+    fun ircValue(name: String, args: List<String>): String = ""
     fun log(message: String)
 
     /**

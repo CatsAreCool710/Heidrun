@@ -358,6 +358,21 @@ script sigil). An invalid pattern makes `re_match`/`re_find`/`re_group` return e
 > splitter ignores commas and parens inside quotes. Unquoted args behave as before:
 > `$split(%s)` splits on spaces, `$split(%s, ~)` on a bare `~`.
 
+**Where you are on IRC:** `$networks` (the networks you're connected to, by name) · `$chans` or `$chans(network)` (the channels you're in, on the script's network or the one named) · `$nicks(#chan[,network])` (the people in a channel) · `$usercount(#chan[,network])` · `$topic(#chan[,network])` · `$isop(nick,#chan[,network])`, `$ishop(…)`, `$isvoice(…)` and `$ison(…)` (`true` or `false`; an owner or admin counts as op). `$networks` and `$chans` are lists, so `foreach %c $chans {... }` and `$len($chans)` work; a network is named by its name or id. A brag line, as mIRC scripts had:
+
+```
+alias brag {
+  set %ops 0
+  set %users 0
+  foreach %c $chans {
+    set %op $isop($me, %c)
+    if (%op == true) { set %ops $calc(%ops + 1) }
+    set %users $calc(%users + $usercount(%c))
+  }
+  msg $chan I'm in $len($chans) channels, op in %ops, with %users people
+}
+```
+
 **Misc:** `$setting(key)` (host settings; e.g. `applang`/`lang` → device language
 code such as `en`) · `$json(body,path)` (§10) · `$urlencode(s)`
 

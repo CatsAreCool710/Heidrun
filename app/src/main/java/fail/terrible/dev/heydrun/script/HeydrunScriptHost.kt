@@ -30,6 +30,8 @@ import fail.terrible.dev.heydrun.scriptAppCommand
 import fail.terrible.dev.heydrun.scriptDnd
 import fail.terrible.dev.heydrun.scriptEcho
 import fail.terrible.dev.heydrun.scriptFlash
+import fail.terrible.dev.heydrun.scriptIrcList
+import fail.terrible.dev.heydrun.scriptIrcValue
 import fail.terrible.dev.heydrun.scriptMediaPick
 import fail.terrible.dev.heydrun.scriptMediaSource
 import fail.terrible.dev.heydrun.scriptMountView
@@ -86,6 +88,10 @@ class HeydrunScriptHost(
     override fun getSetting(key: String): String? = vm.scriptSetting(key)
 
     override fun nick(network: String?): String? = vm.scriptNick(network)
+
+    override fun ircList(network: String?, name: String, args: List<String>): List<String> = vm.scriptIrcList(network, name, args)
+
+    override fun ircValue(network: String?, name: String, args: List<String>): String = vm.scriptIrcValue(network, name, args)
 
     override fun activeNetwork(): String? = vm.scriptActiveNetwork()
 

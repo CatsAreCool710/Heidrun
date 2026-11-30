@@ -698,6 +698,85 @@ fun IrcViewModel.scriptNick(network: String?): String? {
 
 fun IrcViewModel.scriptActiveNetwork(): String? = _state.value.activeNetworkId
 
+/** The network [named] by its name or id, else the script's own [network], else the active one. */
+private fun IrcViewModel.scriptNetOf(named: String?, network: String?): String? {
+    val st = _state.value
+    val n = named?.trim()?.takeIf { it.isNotEmpty() }
+    if (n != null) {
+        return st.networks.firstOrNull { it.id == n }?.id
+            ?: st.networks.firstOrNull { it.name.equals(n, ignoreCase = true) }?.id
+    }
+    return network ?: st.activeNetworkId
+}
+
+/** Membership prefixes of [netId]: the usual ones and any its PREFIX adds. */
+private fun IrcViewModel.prefixChars(netId: String): String =
+    "~&@%+" + (_state.value.connections[netId]?.prefixSymbols ?: "")
+
+/** [chan]'s nicklist on [netId], each as (prefixes, nick). */
+private fun IrcViewModel.scriptMembers(netId: String, chan: String): List<Pair<String, String>> {
+    val st = _state.value
+    val key = st.nicklists.keys.firstOrNull { k ->
+        val (n, b) = splitKey(k); n == netId && casefoldText(netId, b) == casefoldText(netId, chan)
+    } ?: return emptyList()
+    val prefixes = prefixChars(netId)
+    return st.nicklists[key].orEmpty().map { d -> d.takeWhile { it in prefixes } to d.trimStart { it in prefixes } }
+}
+
+/**
+ * Lists for scripts: "networks", the connected networks by name; "chans", the channels you're in
+ * on a network (args: network); "nicks", the people in a channel (args: channel, network).
+ */
+fun IrcViewModel.scriptIrcList(network: String?, name: String, args: List<String>): List<String> {
+    val st = _state.value
+    return when (name) {
+        "networks" -> st.networks.filter { st.connections[it.id]?.connected == true }.map { it.name }
+        "chans" -> {
+            val net = scriptNetOf(args.getOrNull(0), network) ?: return emptyList()
+            st.nicklists.keys.map { splitKey(it) }.filter { (n, b) -> n == net && b.isNotEmpty() && b[0] in "#&+!" }.map { it.second }.sorted()
+        }
+        "nicks" -> {
+            val chan = args.getOrNull(0)?.trim().orEmpty()
+            val net = scriptNetOf(args.getOrNull(1), network) ?: return emptyList()
+            scriptMembers(net, chan).map { it.second }
+        }
+        else -> emptyList()
+    }
+}
+
+/**
+ * Values for scripts: "usercount" and "topic" of a channel (args: channel, network); "isop",
+ * "ishop", "isvoice" and "ison" for a nick in a channel (args: nick, channel, network), "true" or
+ * "false". An owner or admin counts as op, as they are ops with more.
+ */
+fun IrcViewModel.scriptIrcValue(network: String?, name: String, args: List<String>): String {
+    val st = _state.value
+    return when (name) {
+        "usercount", "topic" -> {
+            val chan = args.getOrNull(0)?.trim().orEmpty()
+            val net = scriptNetOf(args.getOrNull(1), network) ?: return ""
+            if (name == "usercount") scriptMembers(net, chan).size.toString()
+            else st.buffers.entries.firstOrNull { (k, _) ->
+                val (n, b) = splitKey(k); n == net && casefoldText(net, b) == casefoldText(net, chan)
+            }?.value?.topic.orEmpty()
+        }
+        "isop", "ishop", "isvoice", "ison" -> {
+            val nick = args.getOrNull(0)?.trim().orEmpty()
+            val chan = args.getOrNull(1)?.trim().orEmpty()
+            val net = scriptNetOf(args.getOrNull(2), network) ?: return "false"
+            val p = scriptMembers(net, chan).firstOrNull { casefoldText(net, it.second) == casefoldText(net, nick) }?.first
+                ?: return "false"
+            when (name) {
+                "isop" -> p.any { it in "~&@" }
+                "ishop" -> '%' in p
+                "isvoice" -> '+' in p
+                else -> true
+            }.toString()
+        }
+        else -> ""
+    }
+}
+
 fun IrcViewModel.scriptActiveBuffer(): String? = _state.value.selectedBuffer.takeIf { it.isNotBlank() }
 
 fun IrcViewModel.scriptSetting(key: String): String? = when (key) {

@@ -46,6 +46,12 @@ interface ScriptHost {
     /** Our current nick on [network] (or the active network when null). */
     fun nick(network: String?): String?
 
+    /** A list about where you are on IRC, for [EngineCallbacks.ircList]; [network] is the script's own. */
+    fun ircList(network: String?, name: String, args: List<String>): List<String> = emptyList()
+
+    /** A value about a channel or a nick in it, for [EngineCallbacks.ircValue]. */
+    fun ircValue(network: String?, name: String, args: List<String>): String = ""
+
     /** Active network id, or null when nothing is connected. */
     fun activeNetwork(): String?
 

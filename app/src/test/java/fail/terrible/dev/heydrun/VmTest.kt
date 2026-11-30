@@ -29,7 +29,10 @@ import org.robolectric.annotation.Config
 abstract class VmTest {
     private val harnesses = mutableListOf<VmHarness>()
 
-    internal fun app(settings: UiSettings.() -> UiSettings = { this }) = VmHarness(settings = settings).also { harnesses += it }
+    internal fun app(
+        profile: fail.terrible.dev.heydrun.data.NetworkProfile.() -> fail.terrible.dev.heydrun.data.NetworkProfile = { this },
+        settings: UiSettings.() -> UiSettings = { this },
+    ) = VmHarness(settings = settings, profile = profile).also { harnesses += it }
 
     @After
     fun tearDown() = harnesses.forEach { it.close() }

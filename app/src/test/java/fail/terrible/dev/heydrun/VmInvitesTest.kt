@@ -27,7 +27,7 @@ class VmInvitesTest : VmTest() {
     private val invite = ":alice!a@h INVITE me #secret"
 
     /** On #d, with #e open too. */
-    private fun inD(settings: UiSettings.() -> UiSettings = { this }) = app(settings).also { h ->
+    private fun inD(settings: UiSettings.() -> UiSettings = { this }) = app(settings = settings).also { h ->
         h.join("#d", "bob")
         h.join("#e", "bob")
         h.look("#d")

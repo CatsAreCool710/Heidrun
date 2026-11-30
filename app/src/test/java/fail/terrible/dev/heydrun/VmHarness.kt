@@ -102,6 +102,20 @@ internal class VmHarness(
         return server.pending().first(pred)
     }
 
+    /** The notifications posted now, each as its title and text. */
+    fun notifications(): List<String> =
+        shadowOf(ctx.getSystemService(android.app.NotificationManager::class.java)).allNotifications.map { n ->
+            val e = n.extras
+            listOfNotNull(e.getCharSequence("android.title"), e.getCharSequence("android.text"), e.getCharSequence("android.bigText"))
+                .joinToString(" ") + " " + (e.getParcelableArray("android.messages")?.joinToString(" ") { (it as android.os.Bundle).getCharSequence("text").toString() } ?: "")
+        }
+
+    /** Heydrun gone to the background, as when you switch away from it. */
+    fun background() {
+        AppVisibility.isForeground = false
+        AppVisibility.isActivityStarted = false
+    }
+
     /** Opens [name] on screen, as tapping it would. */
     fun look(name: String) {
         val key = vm.bufKey(netId, name)

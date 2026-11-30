@@ -292,10 +292,20 @@ class HexParser(source: String) {
         }
 
         /** A whitespace-delimited token, sigil-aware (reads `%fp`, `$list(2,3)`, `$1-`). */
+        /** A word, such as foreach's `%list`, or a call with spaces in it, such as `$split(a b c)`. */
         fun readToken(): String {
             skipSpacesOnly()
             val start = i
-            while (i < s.length && !s[i].isWhitespace() && s[i] != '{' && s[i] != '|') i++
+            var depth = 0; var inStr = false
+            while (i < s.length) {
+                val c = s[i]
+                if (inStr) { if (c == '"') inStr = false }
+                else if (c == '"') inStr = true
+                else if (c == '(') depth++
+                else if (c == ')') { if (depth > 0) depth-- }
+                else if (depth == 0 && (c.isWhitespace() || c == '{' || c == '|')) break
+                i++
+            }
             return s.substring(start, i)
         }
 

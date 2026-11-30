@@ -42,6 +42,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- Scripts: a comparison no longer splits on an operator inside a function's arguments, such as `$replace(%s,==,-) == x`; `foreach` over text skips runs of spaces instead of giving empty words; and `foreach` takes a call with spaces in it, such as `$split(a b c)`, as its collection.
 - In-app sounds play from the start: with networks connecting as Heydrun opened, no sound, the connected sound included, played until they had connected, as the sounds were still loading.
 - Reacting to a message said nothing to a screen reader, and the message was read without its reactions, so a heart you'd added went unnoticed. Reacting now says "Reacted with" and the reaction, and a message is read with its reactions, yours first, as Google Messages does.
 - A reply in a channel showed in irssi and HexChat, which don't support IRCv3 replies, as a plain line with no sign of whom it answered. Name who you're replying to, in Settings, Chat, on by default, starts it with their nick.

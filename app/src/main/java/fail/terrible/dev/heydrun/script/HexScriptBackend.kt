@@ -99,7 +99,7 @@ class HexScriptBackend : ScriptBackend {
         val block = handler as? HexBlock ?: return
         val event = EventData(
             network = network ?: "", buffer = buffer ?: "", text = args,
-            args = if (args.isBlank()) emptyList() else args.trim().split(Regex("\\s+")),
+            args = if (args.isBlank()) emptyList() else args.trim().split(WHITESPACE),
         )
         runBody(block.body, envForEvent(event, cb, owners[block], userInitiated = true))
     }
@@ -202,7 +202,8 @@ class HexScriptBackend : ScriptBackend {
                     val items: List<HexVal> = when (coll) {
                         is HexVal.Lst -> coll.items.toList()
                         is HexVal.Mp -> coll.map.keys.map { HexVal.Str(it) }
-                        is HexVal.Str -> if (coll.s.isEmpty()) emptyList() else coll.s.split(" ").map { HexVal.Str(it) }
+                        // Words, however many spaces apart.
+                        is HexVal.Str -> coll.s.split(WHITESPACE).filter { it.isNotEmpty() }.map { HexVal.Str(it) }
                     }
                     val nm = varName(s.itemVar)
                     loop@ for (it in items) {
@@ -504,10 +505,10 @@ class HexScriptBackend : ScriptBackend {
             val close = runCatching { matchParen(e, 0) }.getOrNull() ?: -1
             if (close == e.length - 1) return evalCond(e.substring(1, close), env) != negate
         }
-        val ops = listOf("==", "!=", "<=", ">=", "<", ">", "isin", "iswm")
-        for (op in ops) {
+        for (op in COMPARISON_OPS) {
             val pat = if (op[0].isLetter()) " $op " else op
-            val i = e.indexOf(pat)
+            // Outside brackets and quotes: an operator in a function's arguments isn't this one.
+            val i = topLevelIndexOf(e, pat)
             if (i >= 0) {
                 val l = expand(e.substring(0, i).trim(), env)
                 val r = expand(e.substring(i + pat.length).trim(), env)
@@ -519,6 +520,23 @@ class HexScriptBackend : ScriptBackend {
         val v = expand(e, env).trim()
         val truthy = v.isNotEmpty() && v != "false" && v != "0"
         return truthy != negate
+    }
+
+    /** Where [pat] first appears in [s] outside any ( ) and "quotes", or -1. */
+    private fun topLevelIndexOf(s: String, pat: String): Int {
+        var depth = 0; var inStr = false; var i = 0
+        while (i < s.length) {
+            val c = s[i]
+            when {
+                inStr -> if (c == '"') inStr = false
+                c == '"' -> inStr = true
+                c == '(' -> depth++
+                c == ')' -> if (depth > 0) depth--
+                depth == 0 && s.startsWith(pat, i) -> return i
+            }
+            i++
+        }
+        return -1
     }
 
     private fun compare(l: String, r: String, op: String): Boolean {
@@ -1048,6 +1066,9 @@ class HexScriptBackend : ScriptBackend {
         val IRC_VALUES = setOf("usercount", "topic", "isop", "ishop", "isvoice", "ison")
         /** Those that work without brackets too. */
         val IRC_BARE = setOf("networks", "chans")
+        /** In the order they're looked for: two-character ones before the one-character ones they start with. */
+        val COMPARISON_OPS = listOf("==", "!=", "<=", ">=", "<", ">", "isin", "iswm")
+        val WHITESPACE = Regex("\\s+")
     }
 
     // ---- small helpers ------------------------------------------------------

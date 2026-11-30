@@ -22,6 +22,9 @@ Eight groups: Voice, Read aloud, Messages from other buffers, How messages read,
 
 The keyboard shortcuts: which keys with the number keys go to buffers 1 to 20, and which read the last 1 to 10 messages, each action's own key, and **Reset all keyboard shortcuts**.
 
+- **Page Up and Page Down move**: a whole screen (the default), a screen keeping a line in view, or half a screen. With a screen reader on, the line at the top is read once it's moved.
+- **Go to the oldest message kept**, Ctrl+Shift+K to start with, loads the kept history back to its first line, as `/sb home` does; **Jump to the newest message**, Ctrl+Shift+J, is the other end.
+
 ## Notifications
 
 ### How sounds and notifications work
@@ -147,6 +150,7 @@ Heydrun's own sounds and vibrations have a Settings category of their own.
   - **Time format**: as the phone does (the default), following Android's 12- or 24-hour clock; 24-hour; 12-hour; or Custom, with **Custom format**, a Java date pattern such as `HH:mm:ss` or `h:mm a`. Each choice says how 2:05 PM looks in it, and all but Custom have **Show seconds**, on by default.
 - **Day changes**: where the day changes between two lines, a heading that says Today, Yesterday or the date (the default); or irssi's "Day changed to 30 Nov 2026", with the time in front as the chat shows it; or **Not shown**. Either heading is one a screen reader can move by. The time is read aloud only while Show timestamps is on, in the format shown, before or after the message, or not at all, as **Read the time** says; that setting is under Accessibility, greyed out while timestamps aren't shown.
 - **Timestamp brackets**, square by default, and **Timestamp colour**, the same as the message by default: shown while Show timestamps is on.
+- **Show the time only when it changes**: off by default, shown while Show timestamps is on. A line at the same time as the one before it, as the time is shown, leaves the time blank, in its place, so the lines stay lined up. What's read aloud doesn't change.
 - **Nick brackets**: angle brackets by default. A preview below shows how a line looks.
 
 ### Long pastes
@@ -322,7 +326,7 @@ Runs the welcome tour again: your networks, connecting, the buffer list, typing 
 
 ## More actions
 
-Some items in the More actions menu appear only when they apply. It's in groups, each after a divider: first the conversation you're in (Channel settings or Query settings, Secure chat, Pin or Unpin and moving the pin, and on a bouncer, Detach from channel, and soju channel options on soju); then finding things (Mentions and Notify list, while Buffer bar above the message box is on, Links, Find in conversation, Search logs, called Search history with Keep history on, and Channel list); then the network (Edit metadata, Register account, IRCop tools, Networks, Reconnect and Disconnect); then Heydrun's own (Do not disturb, File transfers, Open in a floating window, Scripts, Settings and About); and Exit, last on its own.
+Some items in the More actions menu appear only when they apply. It's in groups, each after a divider: first the conversation you're in (Channel settings or Query settings, Secure chat, Pin or Unpin and moving the pin, and on a bouncer, Detach from channel, and soju channel options on soju); then finding things (Mentions and Notify list, while Buffer bar above the message box is on, Links, Find in conversation, Load older messages, when there are older ones to load, Search logs, called Search history with Keep history on, and Channel list); then the network (Edit metadata, Register account, IRCop tools, Networks, Reconnect and Disconnect); then Heydrun's own (Do not disturb, File transfers, Open in a floating window, Scripts, Settings and About); and Exit, last on its own.
 
 A message's actions start with Send again where the server refused it, then Reply, its reactions, Copy and Copy messages, with Delete last, and the message's links after them. A person's start with Open query, Mention and Whois.
 

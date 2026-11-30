@@ -49,7 +49,7 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/gsearch <text>` | Search messages across all buffers on this network |
 | `/gfind <text>` | Alias for /gsearch |
 | `/lastlog [-before N] [-after N] [-count] [-case] <text> [count]` | List the lines in this buffer that have the text, from those loaded and the kept history, oldest first, as irssi's /lastlog: `-before` and `-after` add lines either side, `-count` says only how many, `-case` matches capitals, and a number shows that many of the newest |
-| `/scrollback goto <time or date> \| home \| end \| clear` | Go to a moment in this buffer: `14:05` today, `2026-11-30`, `11-30` this year, or a date and a time, loading the kept history from there; `home`, the oldest line kept; `end`, the newest; `clear`, as /clear. `/sb` does the same |
+| `/scrollback goto <time or date> \| home \| end \| older \| clear` | Go to a moment in this buffer: `14:05` today, `2026-11-30`, `11-30` this year, or a date and a time, loading the kept history from there; `home`, the oldest line kept; `end`, the newest; `older`, load older messages, as the button at the top of the buffer does, and say when they're in; `clear`, as /clear. `/sb` does the same |
 | `/window <number>` | Go to buffer number 1 to 20, in the order of the buffer list. `/w` or `/win` for short. `/buffer` does the same as `/window` in each of these |
 | `/window goto <name>` | Go to the buffer whose name matches best |
 | `/window next`, `/window prev` | Go to the next or previous buffer |

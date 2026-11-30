@@ -780,7 +780,8 @@ class IrcViewModel(
      * pay zero startup cost.
      */
     val e2eKeyStore = fail.terrible.dev.heydrun.crypto.E2eKeyStore(repo.secretStore)
-    internal val dcc = DccManager(appContext)
+    // Secure DCC certificates are pinned per person from the first one each sends.
+    internal val dcc = DccManager(appContext).also { DccTls.pins = dccPins() }
     internal val dccPartials = DccResumeStore(appContext)
 
     internal data class DccChatSession(

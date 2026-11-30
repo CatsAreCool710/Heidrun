@@ -1887,7 +1887,10 @@
     <string name="vm_quietlist_usage">الاستخدام: ‎/quietlist ‎#channel</string>
     <string name="vm_exceptlist_usage">الاستخدام: ‎/exceptlist ‎#channel</string>
     <string name="vm_invexlist_usage">الاستخدام: ‎/invexlist ‎#channel</string>
-    <string name="vm_dcc_chat_usage">الاستخدام: ‎/dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick]</string>
+    <string name="vm_dcc_chat_usage">الاستخدام: ‎/dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick], /dcc forget &lt;nick&gt;</string>
+    <string name="vm_dcc_cert_changed">شهادة DCC الآمنة لدى %1$s ليست التي استخدمها من قبل، لذا رُفض الاتصال: ربما اتصل شخص آخر. إن أعاد التثبيت أو غيّر جهازه، فاكتب ‎/dcc forget %1$s وحاول مجددًا.</string>
+    <string name="vm_dcc_cert_forgot">نُسيت شهادة DCC الآمنة لدى %1$s. ستُحفظ التالية التي يستخدمها.</string>
+    <string name="vm_dcc_cert_none">لا توجد شهادة DCC آمنة محفوظة لـ %1$s.</string>
     <string name="vm_age_send_failed">فشل الإرسال عبر +AGE؛ لم تُرسل الرسالة.</string>
     <string name="vm_ignoring">يتم تجاهل %1$s</string>
     <string name="vm_unignored">لم يعد %1$s متجاهَلاً</string>

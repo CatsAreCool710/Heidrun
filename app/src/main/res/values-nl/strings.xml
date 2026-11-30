@@ -1887,7 +1887,10 @@
     <string name="vm_quietlist_usage">Gebruik: /quietlist #channel</string>
     <string name="vm_exceptlist_usage">Gebruik: /exceptlist #channel</string>
     <string name="vm_invexlist_usage">Gebruik: /invexlist #channel</string>
-    <string name="vm_dcc_chat_usage">Gebruik: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick]</string>
+    <string name="vm_dcc_chat_usage">Gebruik: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick], /dcc forget &lt;nick&gt;</string>
+    <string name="vm_dcc_cert_changed">Het beveiligde DCC-certificaat van %1$s is niet het eerdere, dus de verbinding is geweigerd: misschien heeft iemand anders verbonden. Als diegene opnieuw heeft geïnstalleerd of een ander apparaat heeft, typ /dcc forget %1$s en probeer het opnieuw.</string>
+    <string name="vm_dcc_cert_forgot">Beveiligd DCC-certificaat van %1$s vergeten. Het volgende wordt bewaard.</string>
+    <string name="vm_dcc_cert_none">Er is geen beveiligd DCC-certificaat bewaard voor %1$s.</string>
     <string name="vm_age_send_failed">+AGE-verzending mislukt; bericht niet verstuurd.</string>
     <string name="vm_ignoring">%1$s wordt genegeerd</string>
     <string name="vm_unignored">%1$s wordt niet meer genegeerd</string>

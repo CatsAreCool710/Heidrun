@@ -1887,7 +1887,10 @@
     <string name="vm_quietlist_usage">Використання: /quietlist #channel</string>
     <string name="vm_exceptlist_usage">Використання: /exceptlist #channel</string>
     <string name="vm_invexlist_usage">Використання: /invexlist #channel</string>
-    <string name="vm_dcc_chat_usage">Використання: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick]</string>
+    <string name="vm_dcc_chat_usage">Використання: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick], /dcc forget &lt;nick&gt;</string>
+    <string name="vm_dcc_cert_changed">Сертифікат захищеного DCC у %1$s не той, що раніше, тож з’єднання відхилено: можливо, під’єднався хтось інший. Якщо людина перевстановила застосунок чи змінила пристрій, введіть /dcc forget %1$s і спробуйте ще раз.</string>
+    <string name="vm_dcc_cert_forgot">Сертифікат захищеного DCC у %1$s забуто. Наступний буде збережено.</string>
+    <string name="vm_dcc_cert_none">Для %1$s сертифікат захищеного DCC не збережено.</string>
     <string name="vm_age_send_failed">Не вдалося надіслати через +AGE; повідомлення не надіслано.</string>
     <string name="vm_ignoring">%1$s ігнорується</string>
     <string name="vm_unignored">%1$s більше не ігнорується</string>

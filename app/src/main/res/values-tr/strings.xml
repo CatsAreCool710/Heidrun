@@ -1887,7 +1887,10 @@
     <string name="vm_quietlist_usage">Kullanım: /quietlist #channel</string>
     <string name="vm_exceptlist_usage">Kullanım: /exceptlist #channel</string>
     <string name="vm_invexlist_usage">Kullanım: /invexlist #channel</string>
-    <string name="vm_dcc_chat_usage">Kullanım: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick]</string>
+    <string name="vm_dcc_chat_usage">Kullanım: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick], /dcc forget &lt;nick&gt;</string>
+    <string name="vm_dcc_cert_changed">%1$s kişisinin güvenli DCC sertifikası öncekiyle aynı değil, bu yüzden bağlantı reddedildi: başka biri bağlanmış olabilir. Yeniden kurduysa veya cihaz değiştirdiyse /dcc forget %1$s yazıp tekrar dene.</string>
+    <string name="vm_dcc_cert_forgot">%1$s kişisinin güvenli DCC sertifikası unutuldu. Kullandığı bir sonraki saklanacak.</string>
+    <string name="vm_dcc_cert_none">%1$s için saklanan güvenli DCC sertifikası yok.</string>
     <string name="vm_age_send_failed">+AGE gönderimi başarısız; mesaj gönderilmedi.</string>
     <string name="vm_ignoring">%1$s yok sayılıyor</string>
     <string name="vm_unignored">%1$s artık yok sayılmıyor</string>

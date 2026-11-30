@@ -1887,7 +1887,10 @@
     <string name="vm_quietlist_usage">使い方: /quietlist #channel</string>
     <string name="vm_exceptlist_usage">使い方: /exceptlist #channel</string>
     <string name="vm_invexlist_usage">使い方: /invexlist #channel</string>
-    <string name="vm_dcc_chat_usage">使い方: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick]</string>
+    <string name="vm_dcc_chat_usage">使い方: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick], /dcc forget &lt;nick&gt;</string>
+    <string name="vm_dcc_cert_changed">%1$s のセキュア DCC 証明書が以前のものと違うため、接続を拒否しました。別の誰かが接続したのかもしれません。再インストールや機種変更をしたのなら、/dcc forget %1$s と入力してやり直してください。</string>
+    <string name="vm_dcc_cert_forgot">%1$s のセキュア DCC 証明書を消しました。次に使われるものを記憶します。</string>
+    <string name="vm_dcc_cert_none">%1$s のセキュア DCC 証明書は記憶されていません。</string>
     <string name="vm_age_send_failed">+AGE での送信に失敗しました。メッセージは送信されていません。</string>
     <string name="vm_ignoring">%1$s を無視します</string>
     <string name="vm_unignored">%1$s の無視を解除しました</string>

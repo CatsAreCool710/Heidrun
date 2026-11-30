@@ -169,6 +169,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | Command | What it does |
 | --- | --- |
 | `/dcc chat\|schat\|send <nick>` | Open a direct DCC chat with a user |
+| `/dcc forget <nick>` | Forget the secure DCC certificate kept for someone, after they reinstall or change device. Each person's is kept the first time; a different one later is refused, as someone else may have connected first |
 
 ## IRC operators
 

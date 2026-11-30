@@ -1887,7 +1887,10 @@
     <string name="vm_quietlist_usage">사용법: /quietlist #channel</string>
     <string name="vm_exceptlist_usage">사용법: /exceptlist #channel</string>
     <string name="vm_invexlist_usage">사용법: /invexlist #channel</string>
-    <string name="vm_dcc_chat_usage">사용법: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick]</string>
+    <string name="vm_dcc_chat_usage">사용법: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick], /dcc forget &lt;nick&gt;</string>
+    <string name="vm_dcc_cert_changed">%1$s의 보안 DCC 인증서가 이전 것과 달라 연결을 거부했습니다. 다른 사람이 연결했을 수 있습니다. 다시 설치했거나 기기를 바꿨다면 /dcc forget %1$s를 입력하고 다시 시도하세요.</string>
+    <string name="vm_dcc_cert_forgot">%1$s의 보안 DCC 인증서를 지웠습니다. 다음에 쓰는 것을 기억합니다.</string>
+    <string name="vm_dcc_cert_none">%1$s의 보안 DCC 인증서는 저장되어 있지 않습니다.</string>
     <string name="vm_age_send_failed">+AGE 전송에 실패했습니다. 메시지를 보내지 않았습니다.</string>
     <string name="vm_ignoring">%1$s을(를) 무시합니다</string>
     <string name="vm_unignored">%1$s 무시를 해제했습니다</string>

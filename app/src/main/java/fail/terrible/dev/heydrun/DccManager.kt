@@ -586,6 +586,8 @@ class DccManager(ctx: Context) {
      * @return The path or URI the file was saved to.
      */
     suspend fun receive(
+        /** Who it's with, "network/nick", whose secure DCC certificate is pinned. */
+        peer: String? = null,
         offer: DccOffer,
         customFolderUri: String?,
         resumeOffset: Long = 0L,
@@ -615,7 +617,7 @@ class DccManager(ctx: Context) {
         // reason — if the connect fails, no file gets created.
         validateRemoteIp(offer.ip)
         val rawSock = openOutbound(offer.ip, offer.port, proxy)
-        val sock = if (offer.secure) DccTls.wrap(rawSock, server = false) else rawSock
+        val sock = if (offer.secure) DccTls.wrap(rawSock, server = false, peer = peer) else rawSock
 
         val (outputStream, savedPath) = try {
             if (resumeOffset > 0L) openDccOutputStreamForResume(resumeSavedPath!!)
@@ -673,6 +675,8 @@ class DccManager(ctx: Context) {
      * and receive on the incoming connection. Parameters as for [receive].
      */
     suspend fun receivePassive(
+        /** Who it's with, "network/nick", whose secure DCC certificate is pinned. */
+        peer: String? = null,
         offer: DccOffer,
         portMin: Int,
         portMax: Int,
@@ -731,7 +735,7 @@ class DccManager(ctx: Context) {
                 else t
             }
             val sock = try {
-                if (offer.secure) DccTls.wrap(rawSock, server = true) else rawSock
+                if (offer.secure) DccTls.wrap(rawSock, server = true, peer = peer) else rawSock
             } catch (t: Throwable) {
                 runCatching { rawSock.close() }
                 runCatching { outputStream.close() }
@@ -830,6 +834,8 @@ class DccManager(ctx: Context) {
      *   offset to start from (e.g. after a RESUME/ACCEPT exchange), or 0.
      */
     suspend fun sendFile(
+        /** Who it's with, "network/nick", whose secure DCC certificate is pinned. */
+        peer: String? = null,
         file: File,
         portMin: Int,
         portMax: Int,
@@ -851,7 +857,7 @@ class DccManager(ctx: Context) {
             } catch (_: java.net.SocketTimeoutException) {
                 throw RuntimeException("DCC SEND timed out waiting for peer to connect")
             }
-            val sock = if (secure) DccTls.wrap(rawSock, server = true) else rawSock
+            val sock = if (secure) DccTls.wrap(rawSock, server = true, peer = peer) else rawSock
 
             sock.use { s ->
                 val sockHandle = coroutineContext[kotlinx.coroutines.Job]?.invokeOnCompletion(onCancelling = true) { runCatching { s.close() } }
@@ -878,6 +884,8 @@ class DccManager(ctx: Context) {
      * See [sendFile] for the [startOffset] semantics.
      */
     suspend fun sendFileConnect(
+        /** Who it's with, "network/nick", whose secure DCC certificate is pinned. */
+        peer: String? = null,
         file: File,
         host: String,
         port: Int,
@@ -890,7 +898,7 @@ class DccManager(ctx: Context) {
         require(startOffset in 0L..size) { "DCC SEND: startOffset ($startOffset) out of range for $size-byte file" }
         validateRemoteIp(host)
         val rawSock = openOutbound(host, port, proxy)
-        val sock = if (secure) DccTls.wrap(rawSock, server = false) else rawSock
+        val sock = if (secure) DccTls.wrap(rawSock, server = false, peer = peer) else rawSock
         val cancelHandle = coroutineContext[kotlinx.coroutines.Job]?.invokeOnCompletion(onCancelling = true) { runCatching { sock.close() } }
         try {
             sock.use { s ->
@@ -907,6 +915,8 @@ class DccManager(ctx: Context) {
      * the socket is closed if the caller is cancelled or fails before it finishes.
      */
     suspend fun startChat(
+        /** Who it's with, "network/nick", whose secure DCC certificate is pinned. */
+        peer: String? = null,
         portMin: Int,
         portMax: Int,
         secure: Boolean = false,
@@ -937,7 +947,7 @@ class DccManager(ctx: Context) {
                 runCatching { rawSock.close() }
                 throw t
             }
-            if (secure) DccTls.wrap(rawSock, server = true) else rawSock
+            if (secure) DccTls.wrap(rawSock, server = true, peer = peer) else rawSock
         }
     }
 
@@ -945,7 +955,7 @@ class DccManager(ctx: Context) {
      * Active DCC CHAT: connect to the offered ip:port, TLS-wrapped as the client for SCHAT. The
      * socket is closed if the caller is cancelled or fails before it finishes.
      */
-    suspend fun connectChat(offer: DccChatOffer, proxy: ProxyConfig = ProxyConfig()): Socket {
+    suspend fun connectChat(offer: DccChatOffer, proxy: ProxyConfig = ProxyConfig(), peer: String? = null): Socket {
         val caller = currentCoroutineContext()[Job]
         return withContext(Dispatchers.IO) {
             validateRemoteIp(offer.ip)
@@ -958,7 +968,7 @@ class DccManager(ctx: Context) {
                 runCatching { rawSock.close() }
                 throw t
             }
-            if (offer.secure) DccTls.wrap(rawSock, server = false) else rawSock
+            if (offer.secure) DccTls.wrap(rawSock, server = false, peer = peer) else rawSock
         }
     }
 

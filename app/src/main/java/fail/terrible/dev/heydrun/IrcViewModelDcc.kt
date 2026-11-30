@@ -157,6 +157,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
             val savedPath = if (offer.isPassive) {
                 // Passive/reverse DCC: we open a port and tell the sender to connect.
                 dcc.receivePassive(
+                    peer = dccPeer(netId, offer.from),
                     offer = offer,
                     portMin = minP,
                     portMax = maxP,
@@ -182,6 +183,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
                 }
             } else {
                 dcc.receive(
+                    peer = dccPeer(netId, offer.from),
                     offer = offer,
                     customFolderUri = customFolder,
                     resumeOffset = effectiveOffset,
@@ -208,7 +210,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
             // triggered. Either way, !isActive is true once cancel() has been called,
             // which is the reliable signal.
             val cancelled = !isActive || t is kotlinx.coroutines.CancellationException
-            val msg = if (cancelled) "Cancelled" else (t.message ?: "error")
+            val msg = if (cancelled) "Cancelled" else dccErrorText(t)
             val cur = _state.value.dccTransfers.firstOrNull {
                 it is DccTransferState.Incoming && it.offer == offer
             } as? DccTransferState.Incoming
@@ -347,7 +349,7 @@ internal fun IrcViewModel.startDccChatSession(netId: String, peer: String, buffe
         } catch (t: Throwable) {
             if (isActive) {
                 withContext(Dispatchers.Main) {
-                    append(bufferKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_failed, t.message ?: t::class.java.simpleName), isHighlight = true)
+                    append(bufferKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_failed, dccErrorText(t)), isHighlight = true)
                 }
             }
         } finally {
@@ -411,7 +413,7 @@ internal fun IrcViewModel.sendDccChatLine(bufferKey: String, line: String, isAct
                 append(
                     bufferKey,
                     from = null,
-                    text = "*** " + appContext.getString(R.string.vm_dcc_chat_send_failed, t.message ?: t::class.java.simpleName),
+                    text = "*** " + appContext.getString(R.string.vm_dcc_chat_send_failed, dccErrorText(t)),
                     isHighlight = true
                 )
                 if (dccChatSessions[bufferKey] === ses) closeDccChatSession(bufferKey, reason = t.message)
@@ -466,6 +468,7 @@ fun IrcViewModel.startDccChatFlow(targetNick: String, secure: Boolean? = null, n
             val secureLabel = if (useTls) " (SDCC/TLS)" else ""
             append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_offering, secureLabel, peer), doNotify = false)
             val socket = dcc.startChat(
+                peer = dccPeer(netId, peer),
                 portMin = minP,
                 portMax = maxP,
                 secure = useTls,
@@ -480,7 +483,7 @@ fun IrcViewModel.startDccChatFlow(targetNick: String, secure: Boolean? = null, n
         } catch (t: Throwable) {
             if (t is kotlinx.coroutines.CancellationException) throw t
             if (isActive) {
-                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_offer_failed, t.message ?: t::class.java.simpleName), isHighlight = true)
+                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_offer_failed, dccErrorText(t)), isHighlight = true)
             }
         }
     }
@@ -568,6 +571,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                 val liveDeferred = CompletableDeferred<Long>()
                 val absolutePath = file.absolutePath
                 dcc.sendFile(
+                    peer = dccPeer(netId, target),
                     file = file,
                     portMin = minP,
                     portMax = maxP,
@@ -666,6 +670,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                     }
 
                     dcc.sendFileConnect(
+                        peer = dccPeer(netId, target),
                         file = file,
                         host = reply.ip,
                         port = reply.port,
@@ -726,7 +731,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
             // "Cancelled" as the error string (not null) so the Transfers screen renders
             // it as a stopped transfer rather than a successful one.
             val cancelled = !isActive || t is kotlinx.coroutines.CancellationException
-            val msg = if (cancelled) "Cancelled" else (t.message ?: t::class.java.simpleName).trim()
+            val msg = if (cancelled) "Cancelled" else dccErrorText(t).trim()
             val stErr = _state.value
             offerNameForState?.let { fn ->
                 outgoingSendJobs.remove("$target/$fn")
@@ -845,13 +850,13 @@ private fun IrcViewModel.startPassiveDccChat(netId: String, peer: String, key: S
             }
             append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_connecting, peer, reply.ip, dccChatPortLabel(reply.port, useTls)), doNotify = false)
             val chatProxy = withContext(Dispatchers.IO) { proxyForNetwork(netId) }
-            val socket = dcc.connectChat(reply.copy(secure = useTls), proxy = chatProxy)
+            val socket = dcc.connectChat(reply.copy(secure = useTls), proxy = chatProxy, peer = dccPeer(netId, peer))
             startDccChatSession(netId, peer, key, socket)
             appendDccTlsInfo(key, socket, server = false)
         } catch (t: Throwable) {
             if (t is kotlinx.coroutines.CancellationException) throw t
             if (isActive) {
-                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_offer_failed, t.message ?: t::class.java.simpleName), isHighlight = true)
+                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_offer_failed, dccErrorText(t)), isHighlight = true)
             }
         } finally {
             pendingPassiveDccChats.remove(token)
@@ -872,6 +877,7 @@ private fun IrcViewModel.acceptPassiveDccChat(netId: String, offer: DccChatOffer
         try {
             val chatVerb = if (offer.secure) "SCHAT" else "CHAT"
             val socket = dcc.startChat(
+                peer = dccPeer(netId, offer.from),
                 portMin = st.settings.dccIncomingPortMin,
                 portMax = st.settings.dccIncomingPortMax,
                 secure = offer.secure,
@@ -885,7 +891,7 @@ private fun IrcViewModel.acceptPassiveDccChat(netId: String, offer: DccChatOffer
         } catch (t: Throwable) {
             if (t is kotlinx.coroutines.CancellationException) throw t
             if (isActive) {
-                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_connect_failed, t.message ?: t::class.java.simpleName), isHighlight = true)
+                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_connect_failed, dccErrorText(t)), isHighlight = true)
             }
         }
     }
@@ -935,13 +941,13 @@ fun IrcViewModel.acceptDccChat(offer: DccChatOffer) {
         try {
             append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_connecting, offer.from, offer.ip, dccChatPortLabel(offer.port, offer.secure)), doNotify = false)
             val chatProxy = withContext(Dispatchers.IO) { proxyForNetwork(netId) }
-            val socket = dcc.connectChat(offer, proxy = chatProxy)
+            val socket = dcc.connectChat(offer, proxy = chatProxy, peer = dccPeer(netId, peer))
             startDccChatSession(netId, peer, key, socket)
             appendDccTlsInfo(key, socket, server = false)
         } catch (t: Throwable) {
             if (t is kotlinx.coroutines.CancellationException) throw t
             if (isActive) {
-                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_connect_failed, t.message ?: t::class.java.simpleName), isHighlight = true)
+                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_connect_failed, dccErrorText(t)), isHighlight = true)
             }
         }
     }
@@ -1130,4 +1136,41 @@ fun IrcViewModel.cancelOutgoingDcc(target: String, filename: String) {
  */
 fun IrcViewModel.cancelIncomingDcc(offer: DccOffer) {
     incomingReceiveJobs[offer]?.cancel()
+}
+
+/** Who a DCC is with, for pinning their secure DCC certificate: the network and the nick. */
+internal fun dccPeer(netId: String, nick: String): String = netId + "/" + nick.lowercase()
+
+/** Secure DCC certificates, pinned the first time each person is met; see DccTls.wrap. */
+internal fun IrcViewModel.dccPins(): DccTls.PeerPins {
+    val prefs = appContext.getSharedPreferences("dcc_pins", android.content.Context.MODE_PRIVATE)
+    return object : DccTls.PeerPins {
+        override fun get(peer: String): String? = prefs.getString(peer, null)
+        override fun set(peer: String, fingerprint: String) { prefs.edit().putString(peer, fingerprint).apply() }
+    }
+}
+
+/** Forget [nick]'s pinned certificate on [netId], after they've reinstalled or changed device. */
+internal fun IrcViewModel.forgetDccPin(netId: String, nick: String): Boolean {
+    val prefs = appContext.getSharedPreferences("dcc_pins", android.content.Context.MODE_PRIVATE)
+    val key = dccPeer(netId, nick)
+    if (!prefs.contains(key)) return false
+    prefs.edit().remove(key).apply()
+    return true
+}
+
+/**
+ * What went wrong with a DCC, in words: a secure DCC whose certificate changed says so and how to
+ * go on, in the user's language; anything else as it was reported.
+ */
+internal fun IrcViewModel.dccErrorText(t: Throwable): String {
+    var c: Throwable? = t
+    while (c != null) {
+        if (c is DccTls.PeerChanged) {
+            val nick = c.peer.substringAfter('/')
+            return appContext.getString(R.string.vm_dcc_cert_changed, nick)
+        }
+        c = c.cause
+    }
+    return t.message ?: t::class.java.simpleName
 }

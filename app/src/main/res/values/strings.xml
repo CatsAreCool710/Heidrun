@@ -1874,7 +1874,10 @@
     <string name="vm_quietlist_usage">Usage: /quietlist #channel</string>
     <string name="vm_exceptlist_usage">Usage: /exceptlist #channel</string>
     <string name="vm_invexlist_usage">Usage: /invexlist #channel</string>
-    <string name="vm_dcc_chat_usage">Usage: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick]</string>
+    <string name="vm_dcc_chat_usage">Usage: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick], /dcc forget &lt;nick&gt;</string>
+    <string name="vm_dcc_cert_changed">%1$s\'s secure DCC certificate isn\'t the one they used before, so the connection was refused: someone else may have connected. If they\'ve reinstalled or changed device, type /dcc forget %1$s and try again.</string>
+    <string name="vm_dcc_cert_forgot">Forgot %1$s\'s secure DCC certificate. The next one they use is kept.</string>
+    <string name="vm_dcc_cert_none">No secure DCC certificate is kept for %1$s.</string>
     <string name="vm_age_send_failed">+AGE send failed; message not sent.</string>
     <string name="vm_ignoring">Ignoring %1$s</string>
     <string name="vm_unignored">Unignored %1$s</string>

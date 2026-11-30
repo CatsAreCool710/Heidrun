@@ -1304,6 +1304,13 @@ private suspend fun IrcViewModel.runSingleInput(
                         for (o in files) say(appContext.getString(R.string.vm_dcc_list_file, o.from, o.filename, formatBytes(o.size)))
                         for (o in chats) say(appContext.getString(R.string.vm_dcc_list_chat, o.from))
                     }
+                    // A person's secure DCC certificate, pinned the first time, forgotten after they
+                    // reinstall or change device, so the next one is taken.
+                    "forget" -> when {
+                        nick.isBlank() -> say(appContext.getString(R.string.vm_dcc_chat_usage))
+                        forgetDccPin(netId, nick) -> say(appContext.getString(R.string.vm_dcc_cert_forgot, nick))
+                        else -> say(appContext.getString(R.string.vm_dcc_cert_none, nick))
+                    }
                     "close" -> {
                         if (nick.isBlank()) {
                             say(appContext.getString(R.string.vm_dcc_chat_usage))

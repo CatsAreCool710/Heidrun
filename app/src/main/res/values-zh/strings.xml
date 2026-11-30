@@ -1887,7 +1887,10 @@
     <string name="vm_quietlist_usage">用法：/quietlist #channel</string>
     <string name="vm_exceptlist_usage">用法：/exceptlist #channel</string>
     <string name="vm_invexlist_usage">用法：/invexlist #channel</string>
-    <string name="vm_dcc_chat_usage">用法：/dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick]</string>
+    <string name="vm_dcc_chat_usage">用法：/dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick], /dcc forget &lt;nick&gt;</string>
+    <string name="vm_dcc_cert_changed">%1$s 的安全 DCC 证书与之前不同，因此拒绝了连接：可能有别人连了进来。如果对方重装或换了设备，请输入 /dcc forget %1$s 再试。</string>
+    <string name="vm_dcc_cert_forgot">已清除 %1$s 的安全 DCC 证书。下次使用的证书会被记住。</string>
+    <string name="vm_dcc_cert_none">没有为 %1$s 保存安全 DCC 证书。</string>
     <string name="vm_age_send_failed">+AGE 发送失败；消息未发出。</string>
     <string name="vm_ignoring">正在忽略 %1$s</string>
     <string name="vm_unignored">已取消忽略 %1$s</string>

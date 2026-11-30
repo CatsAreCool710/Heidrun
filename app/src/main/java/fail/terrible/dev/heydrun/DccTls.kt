@@ -75,11 +75,27 @@ object DccTls {
     @Volatile private var serverCtx: SSLContext? = null
     @Volatile private var clientCtx: SSLContext? = null
 
+    /** Each person's certificate, by network and nick, as first seen; see [wrap]. */
+    interface PeerPins {
+        fun get(peer: String): String?
+        fun set(peer: String, fingerprint: String)
+    }
+
+    /** Where certificates are pinned; set by the app. With none, nothing is pinned or checked. */
+    @Volatile var pins: PeerPins? = null
+
+    /** The other side's certificate isn't the one it used before: someone else may have connected. */
+    class PeerChanged(val peer: String) : IOException("certificate changed for $peer")
+
     /**
      * Handshake over [sock] and return the TLS socket; [server] is true on the accepting side.
      * Closes [sock] and throws [IOException] on failure. Blocking.
+     *
+     * With [peer] ("network/nick"), the other side's certificate is pinned the first time and must
+     * match after: a stranger who connects to an offer first is refused with [PeerChanged]. The
+     * accepting side asks for a certificate without requiring one, as not every client sends one.
      */
-    fun wrap(sock: Socket, server: Boolean): SSLSocket {
+    fun wrap(sock: Socket, server: Boolean, peer: String? = null): SSLSocket {
         val ssl = try {
             val ctx = if (server) serverContext() else clientContext()
             val host = sock.inetAddress?.hostAddress ?: ""
@@ -90,6 +106,7 @@ object DccTls {
         }
         try {
             ssl.useClientMode = !server
+            if (server) ssl.wantClientAuth = true
             val previousTimeout = sock.soTimeout
             ssl.soTimeout = HANDSHAKE_TIMEOUT_MS
             ssl.startHandshake()
@@ -100,7 +117,20 @@ object DccTls {
             val reason = if (t is SocketTimeoutException) "timed out" else (t.message ?: t::class.java.simpleName)
             throw IOException("TLS handshake failed: $reason", t)
         }
+        if (peer != null) checkPin(ssl, peer)
         return ssl
+    }
+
+    /** Pins [peer]'s certificate the first time; refuses a different one after. */
+    private fun checkPin(ssl: SSLSocket, peer: String) {
+        val store = pins ?: return
+        val fp = runCatching { (ssl.session.peerCertificates.firstOrNull() as? X509Certificate)?.let(::fingerprint) }.getOrNull() ?: return
+        val known = store.get(peer)
+        if (known == null) store.set(peer, fp)
+        else if (!known.equals(fp, ignoreCase = true)) {
+            runCatching { ssl.close() }
+            throw PeerChanged(peer)
+        }
     }
 
     /** Protocol and server certificate fingerprint of a socket returned by [wrap]. */

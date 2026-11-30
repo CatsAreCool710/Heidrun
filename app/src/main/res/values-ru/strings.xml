@@ -1887,7 +1887,10 @@
     <string name="vm_quietlist_usage">Использование: /quietlist #channel</string>
     <string name="vm_exceptlist_usage">Использование: /exceptlist #channel</string>
     <string name="vm_invexlist_usage">Использование: /invexlist #channel</string>
-    <string name="vm_dcc_chat_usage">Использование: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick]</string>
+    <string name="vm_dcc_chat_usage">Использование: /dcc chat|schat &lt;nick&gt;, /dcc send &lt;nick&gt; [mime], /dcc accept|reject [nick], /dcc close [nick], /dcc forget &lt;nick&gt;</string>
+    <string name="vm_dcc_cert_changed">Сертификат защищённого DCC у %1$s не тот, что раньше, поэтому соединение отклонено: возможно, подключился кто-то другой. Если человек переустановил приложение или сменил устройство, введите /dcc forget %1$s и повторите.</string>
+    <string name="vm_dcc_cert_forgot">Сертификат защищённого DCC у %1$s забыт. Следующий будет сохранён.</string>
+    <string name="vm_dcc_cert_none">Для %1$s сертификат защищённого DCC не сохранён.</string>
     <string name="vm_age_send_failed">Не удалось отправить через +AGE; сообщение не отправлено.</string>
     <string name="vm_ignoring">%1$s игнорируется</string>
     <string name="vm_unignored">%1$s больше не игнорируется</string>

@@ -77,8 +77,15 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
 
             // Auto-accept: the user has explicitly trusted this nick on this network for
             // unattended receiving.
-            if (st.settings.dccEnabled
-                && isDccAutoAccepted(netId, offer0.from)
+            // A trusted nick is taken at its word only when its sender is logged in to services as
+            // that nick: anyone can use a nick while its owner is away.
+            val trusted = st.settings.dccEnabled && isDccAutoAccepted(netId, offer0.from)
+            val loggedInAsIt = ev.senderAccount?.let { casefoldText(netId, it) == casefoldText(netId, offer0.from) } == true
+            if (trusted && !loggedInAsIt) {
+                append(serverKey(netId), from = null, speechKind = "dcc",
+                    text = "*** " + appContext.getString(R.string.vm_dcc_auto_not_confirmed, offer0.from))
+            }
+            if (trusted && loggedInAsIt
                 // Only a stated size up to the limit: whoever holds a trusted nick could
                 // otherwise fill the phone unattended. Anything else waits for the user.
                 && offer0.size in 1..DCC_AUTO_ACCEPT_MAX_BYTES

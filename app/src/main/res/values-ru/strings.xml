@@ -2953,6 +2953,7 @@
     <string name="vm_dcc_auto_accept_on">Файлы DCC от %1$s теперь принимаются автоматически</string>
     <string name="vm_dcc_auto_accept_off">Файлы DCC от %1$s больше не принимаются автоматически</string>
     <string name="vm_dcc_auto_accepted">Автоматически принимается %2$s от %1$s</string>
+    <string name="vm_dcc_auto_not_confirmed">Не принято автоматически: неизвестно, вошёл ли %1$s в службы как %1$s, поэтому ждёт вашего решения.</string>
     <string name="vm_dcc_offer_dropped">Предложение DCC от %1$s пропущено: ожидающих уже слишком много.</string>
 
     <!-- Trusted senders screen (DCC auto-accept list). -->

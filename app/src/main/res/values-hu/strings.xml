@@ -2953,6 +2953,7 @@
     <string name="vm_dcc_auto_accept_on">%1$s DCC-fájljait mostantól automatikusan fogadjuk</string>
     <string name="vm_dcc_auto_accept_off">%1$s DCC-fájljait többé nem fogadjuk automatikusan</string>
     <string name="vm_dcc_auto_accepted">%1$s %2$s nevű fájljának automatikus fogadása</string>
+    <string name="vm_dcc_auto_not_confirmed">Nem fogadta el automatikusan: nem tudni, hogy %1$s %1$s néven be van-e jelentkezve a szolgáltatásokba, ezért rád vár.</string>
     <string name="vm_dcc_offer_dropped">%1$s DCC-ajánlata figyelmen kívül hagyva: már túl sok vár.</string>
 
     <!-- Trusted senders screen (DCC auto-accept list). -->

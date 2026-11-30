@@ -2943,6 +2943,7 @@
     <string name="vm_dcc_auto_accept_on">Now auto-accepting DCC files from %1$s</string>
     <string name="vm_dcc_auto_accept_off">No longer auto-accepting DCC files from %1$s</string>
     <string name="vm_dcc_auto_accepted">Auto-accepting %2$s from %1$s</string>
+    <string name="vm_dcc_auto_not_confirmed">Not accepted automatically: %1$s isn\'t known to be logged in to services as %1$s, so it waits for you.</string>
     <string name="vm_dcc_offer_dropped">Ignored a DCC offer from %1$s: too many are already waiting.</string>
 
     <!-- Trusted senders screen (DCC auto-accept list). -->

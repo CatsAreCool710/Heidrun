@@ -2953,6 +2953,7 @@
     <string name="vm_dcc_auto_accept_on">D\'ora in poi i file DCC di %1$s vengono accettati automaticamente</string>
     <string name="vm_dcc_auto_accept_off">I file DCC di %1$s non vengono più accettati automaticamente</string>
     <string name="vm_dcc_auto_accepted">Accettazione automatica di %2$s da %1$s</string>
+    <string name="vm_dcc_auto_not_confirmed">Non accettato automaticamente: non risulta che %1$s abbia effettuato l’accesso ai servizi come %1$s, quindi aspetta te.</string>
     <string name="vm_dcc_offer_dropped">Offerta DCC da %1$s ignorata: ce ne sono già troppe in attesa.</string>
 
     <!-- Trusted senders screen (DCC auto-accept list). -->

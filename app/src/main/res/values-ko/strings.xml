@@ -2953,6 +2953,7 @@
     <string name="vm_dcc_auto_accept_on">이제 %1$s의 DCC 파일을 자동으로 수락합니다</string>
     <string name="vm_dcc_auto_accept_off">%1$s의 DCC 파일을 더 이상 자동으로 수락하지 않습니다</string>
     <string name="vm_dcc_auto_accepted">%1$s의 %2$s을(를) 자동으로 수락하는 중</string>
+    <string name="vm_dcc_auto_not_confirmed">자동으로 받지 않음: %1$s이(가) 서비스에 %1$s(으)로 로그인했는지 알 수 없어 확인을 기다립니다.</string>
     <string name="vm_dcc_offer_dropped">%1$s의 DCC 제안을 무시했습니다: 이미 너무 많이 대기 중입니다.</string>
 
     <!-- Trusted senders screen (DCC auto-accept list). -->

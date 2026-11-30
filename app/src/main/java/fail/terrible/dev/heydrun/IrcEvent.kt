@@ -320,7 +320,8 @@ data class Notice(
         val fromUserHost: String? = null,
     ) : IrcEvent()
 
-    data class DccOfferEvent(val offer: DccOffer) : IrcEvent()
+    /** [senderAccount]: the services account the sender is logged in as, from the account tag, if known. */
+    data class DccOfferEvent(val offer: DccOffer, val senderAccount: String? = null) : IrcEvent()
 
     // CTCP DCC CHAT offer
     data class DccChatOfferEvent(val offer: DccChatOffer) : IrcEvent()

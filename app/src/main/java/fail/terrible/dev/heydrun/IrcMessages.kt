@@ -406,7 +406,7 @@ internal suspend fun IrcClient.onPrivmsg(
         val dccSend = parseDccSend(textRaw)
         if (dccSend != null) {
             if (!nickEquals(from, currentNick)) {
-                send(IrcEvent.DccOfferEvent(dccSend.copy(from = from)))
+                send(IrcEvent.DccOfferEvent(dccSend.copy(from = from), senderAccount = msg.tags["account"]?.takeIf { it.isNotBlank() && it != "*" }))
             }
             return
         }

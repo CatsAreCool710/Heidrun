@@ -782,6 +782,7 @@ internal object SettingsJson {
                         autoCommandsText = o.optString("autoCommandsText", ""),
     
                         encoding = o.optString("encoding", "auto"),
+                        sendPace = runCatching { fail.terrible.dev.heydrun.SendPace.valueOf(o.optString("sendPace", "USUAL")) }.getOrDefault(fail.terrible.dev.heydrun.SendPace.USUAL),
                         sortOrder = o.optInt("sortOrder", 0),
                         isFavourite = o.optBoolean("isFavourite", false),
                         showInSidebar = o.optBoolean("showInSidebar", true),
@@ -934,6 +935,7 @@ internal object SettingsJson {
             o.put("autoCommandsText", n.autoCommandsText)
 
             o.put("encoding", n.encoding)
+            o.put("sendPace", n.sendPace.name)
             o.put("sortOrder", n.sortOrder)
             o.put("isFavourite", n.isFavourite)
             o.put("showInSidebar", n.showInSidebar)

@@ -352,6 +352,24 @@ internal fun ColumnScope.ConnectionSection(
                 }
             }
         }
+        // How fast lines go when many are sent at once, as irssi's cmd_queue_speed and ZNC's
+        // FloodRate set it; a bouncer, which paces for us, isn't paced whatever it says.
+        ChoicePicker(
+            label = stringResource(R.string.network_send_pace),
+            choices = listOf(
+                fail.terrible.dev.heydrun.SendPace.USUAL to stringResource(R.string.network_send_pace_usual),
+                fail.terrible.dev.heydrun.SendPace.CAREFUL to stringResource(R.string.network_send_pace_careful),
+                fail.terrible.dev.heydrun.SendPace.QUICK to stringResource(R.string.network_send_pace_quick),
+                fail.terrible.dev.heydrun.SendPace.OFF to stringResource(R.string.network_send_pace_off),
+            ),
+            current = f.sendPace,
+        ) { f.sendPace = it }
+        Text(
+            stringResource(R.string.network_send_pace_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
         // Server type: what kind of server this is, which decides how the login is written,
         // whether channels are auto-joined, and the bouncer's own features.
         // Focus comes back here after "Set Server type to …", which removes its own button,

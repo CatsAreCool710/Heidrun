@@ -1112,6 +1112,12 @@
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">密钥密码（如已加密）</string>
     <string name="network_encoding_label">编码</string>
+    <string name="network_send_pace">发送节奏</string>
+    <string name="network_send_pace_usual">按大多数服务器的预期</string>
+    <string name="network_send_pace_careful">更谨慎，用于严格的服务器</string>
+    <string name="network_send_pace_quick">更快，用于宽松的服务器</string>
+    <string name="network_send_pace_off">关闭，用于无刷屏限制的服务器</string>
+    <string name="network_send_pace_desc">一次发送许多行（如粘贴）时，行的发送速度，以免服务器因刷屏断开你的连接。你输入的内容会先于脚本发送的内容。会自行控制节奏的保镖服务器（bouncer）不受此限制。</string>
     <string name="network_command_delay_label">命令前延迟（秒）</string>
     <string name="network_command_delay_desc">连接后等待此秒数再执行命令</string>
     <string name="network_service_auth_label">服务认证命令</string>

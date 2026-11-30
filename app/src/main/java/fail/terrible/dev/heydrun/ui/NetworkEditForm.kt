@@ -91,6 +91,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
     var sojuShareMutes by mutableStateOf(n0.sojuShareMutes)
     var sojuSharePins by mutableStateOf(n0.sojuSharePins)
     var encoding by mutableStateOf(n0.encoding)
+    var sendPace by mutableStateOf(n0.sendPace)
 
     // Proxy (SOCKS/Tor)
     var proxyType by mutableStateOf(n0.proxyType)
@@ -261,6 +262,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
             nickServHost = nickServHost.trim(),
             autoCommandsText = autoCommandsText,
             encoding = encoding,
+            sendPace = sendPace,
             proxyType = proxyType,
             proxyHost = proxyHost.trim(),
             proxyPort = proxyPort.filter { it.isDigit() }.toIntOrNull()

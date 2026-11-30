@@ -1112,6 +1112,12 @@
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">Пароль ключа (якщо зашифрований)</string>
     <string name="network_encoding_label">Кодування</string>
+    <string name="network_send_pace">Темп надсилання</string>
+    <string name="network_send_pace_usual">Як очікує більшість серверів</string>
+    <string name="network_send_pace_careful">Обережніше, для суворого сервера</string>
+    <string name="network_send_pace_quick">Швидше, для поблажливого сервера</string>
+    <string name="network_send_pace_off">Вимкнено, для сервера без обмежень флуду</string>
+    <string name="network_send_pace_desc">Як швидко йдуть рядки, коли їх надсилається багато разом, наприклад під час вставлення, щоб сервер не відключив вас за флуд. Набране вами йде раніше за те, що надсилають скрипти. Баунсер, який сам задає темп, не сповільнюється.</string>
     <string name="network_command_delay_label">Затримка перед командами (секунди)</string>
     <string name="network_command_delay_desc">Чекати стільки секунд після підключення перед виконанням команд</string>
     <string name="network_service_auth_label">Команда автентифікації в сервісах</string>

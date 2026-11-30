@@ -252,7 +252,7 @@ class IrcClient(val config: IrcConfig) {
         if (unit.background || unit.automatic) return
         val now = System.currentTimeMillis()
         synchronized(queuedPaceLock) {
-            if (!registered || isBouncer || safeRate) {
+            if (!registered || unpaced) {
                 queuedDueAtMs = maxOf(queuedDueAtMs, now)
                 return
             }
@@ -278,7 +278,7 @@ class IrcClient(val config: IrcConfig) {
      * pacing, after anything already queued. Zero where pacing is off.
      */
     fun pacedSendEstimateMs(lineLengths: List<Int>): Long {
-        if (!registered || isBouncer || safeRate) return 0L
+        if (!registered || unpaced) return 0L
         val now = System.currentTimeMillis()
         synchronized(queuedPaceLock) {
             var clock = maxOf(queuedFloodClock, now)
@@ -298,9 +298,14 @@ class IrcClient(val config: IrcConfig) {
 
     // Outbound flood pacing (applied in the writer loop). IRC servers charge a per-line penalty of
     // roughly 2s + length/120s and cut you for "excess flood" once you get ~10s ahead of real time.
-    private val floodPenaltyMs = 2_200L      // base cost charged per outbound line
-    private val floodPerCharMs = 8L          // plus ~length/120s, about 8ms per character
-    private val floodBurstMs = 8_000L        // how far ahead of real time we may burst before pacing
+    // As the network's Sending pace says: by default 2.2 s a line plus about 8 ms a character
+    // (length/120 s), up to 8 s ahead of real time.
+    private val floodPenaltyMs get() = config.sendPace.penaltyMs      // base cost charged per outbound line
+    private val floodPerCharMs get() = config.sendPace.perCharMs      // plus about its length
+    private val floodBurstMs get() = config.sendPace.burstMs          // how far ahead we may burst before pacing
+
+    /** No pacing: a bouncer paces for us, soju says it does (SAFERATE), or the pace is Off. */
+    private val unpaced get() = isBouncer || safeRate || config.sendPace == SendPace.OFF
     private val rng = SecureRandom()
 
     /**
@@ -2424,7 +2429,7 @@ class IrcClient(val config: IrcConfig) {
                             outboundBackground.onReceiveCatching { it.getOrNull() }
                         }
                         ?: break
-                    if (registered && !isBouncer && !safeRate) {
+                    if (registered && !unpaced) {
                         val now = System.currentTimeMillis()
                         if (floodClock < now) floodClock = now
                         // Charge the whole unit, then write its lines back-to-back. Pacing

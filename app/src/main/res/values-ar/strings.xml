@@ -1112,6 +1112,12 @@
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">كلمة مرور المفتاح (إن كان مشفراً)</string>
     <string name="network_encoding_label">الترميز</string>
+    <string name="network_send_pace">سرعة الإرسال</string>
+    <string name="network_send_pace_usual">كما تتوقع معظم الخوادم</string>
+    <string name="network_send_pace_careful">بحذر أكثر، لخادم صارم</string>
+    <string name="network_send_pace_quick">أسرع، لخادم متساهل</string>
+    <string name="network_send_pace_off">متوقف، لخادم بلا حدود للإغراق</string>
+    <string name="network_send_pace_desc">مدى سرعة إرسال الأسطر عند إرسال كثير منها دفعة واحدة، كاللصق، حتى لا يقطع الخادم اتصالك بسبب الإغراق. ما تكتبه يُرسل قبل ما ترسله السكربتات. لا يُضبط إيقاع الوسيط (bouncer) لأنه يتولى ذلك عنك.</string>
     <string name="network_command_delay_label">التأخير قبل الأوامر (ثوانٍ)</string>
     <string name="network_command_delay_desc">انتظر هذه الثواني بعد الاتصال قبل تنفيذ الأوامر</string>
     <string name="network_service_auth_label">أمر مصادقة الخدمة</string>

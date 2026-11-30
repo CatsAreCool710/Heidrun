@@ -1112,6 +1112,12 @@
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">Anahtar şifresi (şifreliyse)</string>
     <string name="network_encoding_label">Kodlama</string>
+    <string name="network_send_pace">Gönderme hızı</string>
+    <string name="network_send_pace_usual">Çoğu sunucunun beklediği gibi</string>
+    <string name="network_send_pace_careful">Daha dikkatli, katı bir sunucu için</string>
+    <string name="network_send_pace_quick">Daha hızlı, hoşgörülü bir sunucu için</string>
+    <string name="network_send_pace_off">Kapalı, flood sınırı olmayan bir sunucu için</string>
+    <string name="network_send_pace_desc">Bir yapıştırma gibi çok sayıda satır bir arada gönderildiğinde satırların ne hızla gittiği; sunucu seni flood yüzünden düşürmesin diye. Yazdıkların, betiklerin gönderdiklerinden önce gider. Hızı senin yerine ayarlayan bir bouncer hiç yavaşlatılmaz.</string>
     <string name="network_command_delay_label">Komutlardan önce gecikme (saniye)</string>
     <string name="network_command_delay_desc">Bağlandıktan sonra komutları çalıştırmadan önce bu kadar saniye bekle</string>
     <string name="network_service_auth_label">Servis kimlik doğrulama komutu</string>

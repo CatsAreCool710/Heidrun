@@ -1112,6 +1112,12 @@
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">Kulcs jelszó (ha titkosított)</string>
     <string name="network_encoding_label">Titkosítás</string>
+    <string name="network_send_pace">Küldési tempó</string>
+    <string name="network_send_pace_usual">Ahogy a legtöbb szerver elvárja</string>
+    <string name="network_send_pace_careful">Óvatosabban, szigorú szerverhez</string>
+    <string name="network_send_pace_quick">Gyorsabban, engedékeny szerverhez</string>
+    <string name="network_send_pace_off">Ki, elárasztási korlát nélküli szerverhez</string>
+    <string name="network_send_pace_desc">Milyen gyorsan mennek a sorok, ha sok megy egyszerre, például beillesztéskor, hogy a szerver ne bontsa a kapcsolatot elárasztás miatt. Amit gépelsz, az a szkriptek üzenetei előtt megy. A bouncert, amely helyetted szabályozza a tempót, sosem lassítja.</string>
     <string name="network_command_delay_label">Parancsok előtti késleltetés (másodperc)</string>
     <string name="network_command_delay_desc">Parancsok futtatása előtt, kapcsolódást követően, várakozás ennyi másodpercig</string>
     <string name="network_service_auth_label">Szolgáltatás hitelesítési parancs</string>

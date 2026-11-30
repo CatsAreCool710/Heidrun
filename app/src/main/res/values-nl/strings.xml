@@ -1112,6 +1112,12 @@
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">Sleutelwachtwoord (indien versleuteld)</string>
     <string name="network_encoding_label">Codering</string>
+    <string name="network_send_pace">Verzendtempo</string>
+    <string name="network_send_pace_usual">Zoals de meeste servers verwachten</string>
+    <string name="network_send_pace_careful">Voorzichtiger, voor een strenge server</string>
+    <string name="network_send_pace_quick">Sneller, voor een soepele server</string>
+    <string name="network_send_pace_off">Uit, voor een server zonder floodlimiet</string>
+    <string name="network_send_pace_desc">Hoe snel regels gaan als er veel tegelijk worden verstuurd, zoals bij plakken, zodat de server je niet verbreekt wegens flooden. Wat je typt gaat vóór wat scripts versturen. Een bouncer, die zelf het tempo regelt, wordt nooit afgeremd.</string>
     <string name="network_command_delay_label">Vertraging voor opdrachten (seconden)</string>
     <string name="network_command_delay_desc">Seconden wachten na verbinden voor uitvoeren opdrachten</string>
     <string name="network_service_auth_label">Serviceauthenticatieopdracht</string>

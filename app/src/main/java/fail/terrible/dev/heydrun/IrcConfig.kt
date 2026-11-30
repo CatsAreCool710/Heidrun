@@ -146,6 +146,19 @@ data class TlsClientCert(
     val keystoreAlias: String? = null,
 )
 
+/**
+ * How fast lines go to a server when many are sent at once, so it doesn't disconnect for
+ * flooding: [penaltyMs] a line plus [perCharMs] a character, with up to [burstMs] sent ahead
+ * at once. Servers charge about 2 seconds a line plus its length over 120; irssi and Quassel
+ * send a line every 2.2 seconds after a burst of 5, ZNC every 2 seconds after 9.
+ */
+enum class SendPace(val penaltyMs: Long, val perCharMs: Long, val burstMs: Long) {
+    USUAL(2_200, 8, 8_000),
+    CAREFUL(3_000, 10, 5_000),
+    QUICK(1_500, 6, 8_000),
+    OFF(0, 0, 0),
+}
+
 data class IrcConfig(
     val host: String,
     val port: Int,
@@ -171,6 +184,8 @@ data class IrcConfig(
      * - Or explicit: "UTF-8", "windows-1251", "ISO-8859-1", etc.
      */
     val encoding: String = "auto",
+    /** How fast lines go out; a bouncer's are never paced. */
+    val sendPace: SendPace = SendPace.USUAL,
     /** True when connecting through a bouncer (ZNC, soju, etc). */
     val isBouncer: Boolean = false,
     /**

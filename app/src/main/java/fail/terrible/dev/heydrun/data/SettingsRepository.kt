@@ -787,6 +787,8 @@ data class NetworkProfile(
      * - Or explicit: "UTF-8", "windows-1251", "ISO-8859-1", etc.
      */
     val encoding: String = "auto",
+    /** How fast lines go to this network's server when many are sent at once. */
+    val sendPace: fail.terrible.dev.heydrun.SendPace = fail.terrible.dev.heydrun.SendPace.USUAL,
 
     /** Sort position in the network list. Lower = higher in list. */
     val sortOrder: Int = 0,
@@ -908,6 +910,7 @@ data class NetworkProfile(
             capPrefs = caps,
             autoJoin = autoJoin,
             encoding = encoding,
+            sendPace = sendPace,
             isBouncer = isBouncer,
             bouncerKind = bouncerKind,
             bouncerNetworkName = bouncerNetworkName?.takeIf { it.isNotBlank() },

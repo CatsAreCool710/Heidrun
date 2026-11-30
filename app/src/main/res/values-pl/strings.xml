@@ -1112,6 +1112,12 @@
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">Hasło klucza (jeśli zaszyfrowany)</string>
     <string name="network_encoding_label">Kodowanie</string>
+    <string name="network_send_pace">Tempo wysyłania</string>
+    <string name="network_send_pace_usual">Jak oczekuje większość serwerów</string>
+    <string name="network_send_pace_careful">Ostrożniej, dla surowego serwera</string>
+    <string name="network_send_pace_quick">Szybciej, dla pobłażliwego serwera</string>
+    <string name="network_send_pace_off">Wyłączone, dla serwera bez limitów floodu</string>
+    <string name="network_send_pace_desc">Jak szybko idą wiersze, gdy wiele wysyłasz naraz, np. przy wklejaniu, aby serwer nie rozłączył cię za flood. To, co piszesz, idzie przed tym, co wysyłają skrypty. Bouncer, który sam reguluje tempo, nigdy nie jest spowalniany.</string>
     <string name="network_command_delay_label">Opóźnienie przed komendami (sekundy)</string>
     <string name="network_command_delay_desc">Czekaj tyle sekund po połączeniu przed wykonaniem komend</string>
     <string name="network_service_auth_label">Komenda uwierzytelnienia usługi</string>

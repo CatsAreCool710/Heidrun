@@ -40,4 +40,19 @@ class VmSendOrderTest : VmTest() {
         // Yours goes as soon as pacing lets one go, ahead of the script's lines still waiting.
         assertTrue(sent.toString(), sent.indexOf("mine") < sent.indexOf("seven"))
     }
+
+    @Test
+    fun withSendingPaceOffNothingWaits() {
+        val h = app(profile = { copy(sendPace = SendPace.OFF) })
+        h.join("#c", "bob")
+        val key = h.vm.bufKey(h.netId, "#c")
+        h.vm.scriptManager.install("chatty.hex", "alias chatty { msg \$chan 1 | msg \$chan 2 | msg \$chan 3 | msg \$chan 4 | msg \$chan 5 | msg \$chan 6 | msg \$chan 7 | msg \$chan 8 }")
+        h.vm.sendInput("/script load chatty", serverKey(h.netId))
+        h.waitFor { h.vm.scriptManager.list().first { it.name == "chatty.hex" }.enabled }
+        val start = System.currentTimeMillis()
+        h.vm.sendInput("/chatty", key)
+        h.waitFor { h.server.pending().any { it == "PRIVMSG #c :8" } }
+        // Paced, the last would wait about 10 seconds.
+        assertTrue(System.currentTimeMillis() - start < 5_000)
+    }
 }

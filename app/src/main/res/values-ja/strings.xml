@@ -1112,6 +1112,12 @@
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">鍵のパスワード (暗号化されている場合)</string>
     <string name="network_encoding_label">エンコーディング</string>
+    <string name="network_send_pace">送信ペース</string>
+    <string name="network_send_pace_usual">多くのサーバーに合わせる</string>
+    <string name="network_send_pace_careful">慎重に（厳しいサーバー向け）</string>
+    <string name="network_send_pace_quick">速く（寛容なサーバー向け）</string>
+    <string name="network_send_pace_off">オフ（フラッド制限のないサーバー向け）</string>
+    <string name="network_send_pace_desc">貼り付けなどで多くの行を一度に送るときの速さです。フラッドでサーバーから切断されないようにします。入力した内容はスクリプトの送信より先に送られます。ペースを自分で調整するバウンサーは遅くしません。</string>
     <string name="network_command_delay_label">コマンド実行前の遅延 (秒)</string>
     <string name="network_command_delay_desc">接続後にコマンドを実行するまで待機する秒数</string>
     <string name="network_service_auth_label">サービス認証コマンド</string>

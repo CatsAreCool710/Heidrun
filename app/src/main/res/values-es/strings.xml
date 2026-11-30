@@ -1112,6 +1112,12 @@
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">Contraseña de clave (si cifrada)</string>
     <string name="network_encoding_label">Codificación</string>
+    <string name="network_send_pace">Ritmo de envío</string>
+    <string name="network_send_pace_usual">Como esperan la mayoría de servidores</string>
+    <string name="network_send_pace_careful">Con más cuidado, para un servidor estricto</string>
+    <string name="network_send_pace_quick">Más rápido, para un servidor permisivo</string>
+    <string name="network_send_pace_off">Desactivado, para un servidor sin límites de flood</string>
+    <string name="network_send_pace_desc">Qué tan rápido salen las líneas cuando se envían muchas a la vez, como al pegar, para que el servidor no te desconecte por flood. Lo que escribes va antes que lo que envían los scripts. Un bouncer, que regula el ritmo por ti, nunca se frena.</string>
     <string name="network_command_delay_label">Retraso antes de comandos (segundos)</string>
     <string name="network_command_delay_desc">Esperar estos segundos tras conectar antes de ejecutar comandos</string>
     <string name="network_service_auth_label">Comando de autenticación de servicio</string>

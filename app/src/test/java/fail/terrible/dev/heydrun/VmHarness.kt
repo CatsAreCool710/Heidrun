@@ -155,12 +155,13 @@ internal class VmHarness(
 
     /**
      * Runs [block] off the main thread, running the main looper meanwhile: the view model's own
-     * coroutines run there, and a write of ours may wait behind theirs.
+     * coroutines run there, and a write of ours may wait behind theirs. Given longer than a wait
+     * for the app, as setting up hundreds of kept lines is slow while every test runs at once.
      */
-    fun <T> suspending(block: suspend () -> T): T {
+    fun <T> suspending(timeoutMs: Long = 4 * TEST_TIMEOUT_MS, block: suspend () -> T): T {
         val result = java.util.concurrent.atomic.AtomicReference<Result<T>?>(null)
         kotlin.concurrent.thread(isDaemon = true) { result.set(runCatching { runBlocking { block() } }) }
-        waitFor { result.get() != null }
+        waitFor(timeoutMs) { result.get() != null }
         return result.get()!!.getOrThrow()
     }
 

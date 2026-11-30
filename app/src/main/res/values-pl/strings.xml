@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">Prosi o zaproszenie na kanał tylko dla zaproszonych</string>
     <string name="cmd_list">Wyświetla wszystkie kanały na serwerze</string>
     <string name="cmd_names">Wyświetla użytkowników kanału</string>
+    <string name="cmd_nicks">Wypisz tutaj osoby z kanału, tak jak zna je Heydrun, bez pytania serwera</string>
     <string name="cmd_clear">Czyści bieżący bufor</string>
     <string name="cmd_close">Zamyka bieżący bufor</string>
     <string name="cmd_window">Przejdź do bufora według numeru lub nazwy</string>

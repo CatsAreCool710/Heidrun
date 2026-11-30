@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">向仅限邀请的频道申请邀请</string>
     <string name="cmd_list">列出服务器上的所有频道</string>
     <string name="cmd_names">列出频道中的用户</string>
+    <string name="cmd_nicks">在此列出频道中的人（按 Heydrun 已知的），不询问服务器</string>
     <string name="cmd_clear">清空当前缓冲区</string>
     <string name="cmd_close">关闭当前缓冲区</string>
     <string name="cmd_window">按编号或名称转到缓冲区</string>

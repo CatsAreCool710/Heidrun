@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">招待制チャンネルへの招待を求めます</string>
     <string name="cmd_list">サーバーのすべてのチャンネルを一覧表示します</string>
     <string name="cmd_names">チャンネルのユーザーを一覧表示します</string>
+    <string name="cmd_nicks">チャンネルの参加者を、Heydrun が把握しているとおりにここに一覧表示（サーバーに問い合わせません）</string>
     <string name="cmd_clear">現在のバッファを消去します</string>
     <string name="cmd_close">現在のバッファを閉じます</string>
     <string name="cmd_window">番号か名前でバッファに移動</string>

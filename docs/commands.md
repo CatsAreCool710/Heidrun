@@ -33,6 +33,8 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/knock <channel> [reason]` | Ask for an invite to an invite-only channel |
 | `/list` | List all channels on the server |
 | `/names [channel]` | List users in a channel |
+| `/nicks [channel]` | List the people in a channel here, as Heydrun has them, without asking the server |
+| `/nlist [on\|off]` | Show or hide the nick list, beside the chat or as the pop-up list, whichever way the chat shows it; on its own it switches |
 
 ## Buffers and searching
 

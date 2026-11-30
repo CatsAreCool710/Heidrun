@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">Запрашивает приглашение в канал только по приглашениям</string>
     <string name="cmd_list">Показывает все каналы сервера</string>
     <string name="cmd_names">Показывает пользователей канала</string>
+    <string name="cmd_nicks">Перечислить здесь людей в канале, как их знает Heydrun, не спрашивая сервер</string>
     <string name="cmd_clear">Очищает текущий буфер</string>
     <string name="cmd_close">Закрывает текущий буфер</string>
     <string name="cmd_window">Перейти к буферу по номеру или имени</string>

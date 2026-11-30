@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">يطلب دعوة لقناة بالدعوة فقط</string>
     <string name="cmd_list">يسرد جميع القنوات على الخادم</string>
     <string name="cmd_names">يسرد مستخدمي قناة</string>
+    <string name="cmd_nicks">سرد الأشخاص في قناة هنا كما يعرفهم Heydrun، دون سؤال الخادم</string>
     <string name="cmd_clear">يمسح المخزن المؤقت الحالي</string>
     <string name="cmd_close">يغلق المخزن المؤقت الحالي</string>
     <string name="cmd_window">انتقل إلى مخزن برقمه أو اسمه</string>

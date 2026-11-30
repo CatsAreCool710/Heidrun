@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">Meghívás kérése csak meghívásos csatornára</string>
     <string name="cmd_list">A kiszolgáló összes csatornájának listázása</string>
     <string name="cmd_names">Egy csatorna felhasználóinak listázása</string>
+    <string name="cmd_nicks">Egy csatorna tagjainak felsorolása itt, ahogy a Heydrun ismeri őket, a szerver megkérdezése nélkül</string>
     <string name="cmd_clear">A jelenlegi puffer törlése</string>
     <string name="cmd_close">A jelenlegi puffer bezárása</string>
     <string name="cmd_window">Ugrás pufferre szám vagy név alapján</string>

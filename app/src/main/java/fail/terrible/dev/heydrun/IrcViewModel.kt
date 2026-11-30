@@ -1289,6 +1289,19 @@ class IrcViewModel(
         launchLogged { repo.updateSettings { it.copy(defaultShowBufferList = _state.value.showBufferList) } }
     }
 
+    /** /nlist asking the chat screen to show (true), hide (false) or switch (null) the nick list, however it shows it. */
+    internal val nickListRequests = kotlinx.coroutines.flow.MutableSharedFlow<Boolean?>(extraBufferCapacity = 4)
+    /** Where /nlist was typed, to say there what it did. */
+    internal var nickListReplyKey: String? = null
+
+    /** The nick list was shown or hidden for /nlist: said where it was typed, and read aloud. */
+    fun nickListAnswered(shown: Boolean) {
+        val said = appContext.getString(if (shown) R.string.vm_nlist_shown else R.string.vm_nlist_hidden)
+        val key = nickListReplyKey ?: _state.value.selectedBuffer ?: return speakNow(said)
+        append(key, from = null, text = "*** $said", isLocal = true, doNotify = false)
+        speakNow(said)
+    }
+
     fun toggleNickList() {
         val st = _state.value
         _state.update { st -> st.copy(showNickList = !st.showNickList) }

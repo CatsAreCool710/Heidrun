@@ -981,16 +981,33 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
             "nlist" -> {
-                // Shows or hides the nick list beside the chat; on or off says which.
-                val want = when (cmdLine.substringAfter(' ', "").trim().lowercase()) {
+                // Shows or hides the nick list, beside the chat or as the sheet, however the chat
+                // screen shows it; on or off says which, and nothing switches it.
+                val asked = when (cmdLine.substringAfter(' ', "").trim().lowercase()) {
                     "on", "show" -> true
                     "off", "hide" -> false
-                    else -> !_state.value.showNickList
+                    else -> null
                 }
+                nickListReplyKey = currentKey
+                // The chat screen does it when it's open; otherwise, the panel's setting.
+                if (nickListRequests.subscriptionCount.value > 0 && nickListRequests.tryEmit(asked)) return
+                val want = asked ?: !_state.value.showNickList
                 if (want != _state.value.showNickList) toggleNickList()
-                val said = appContext.getString(if (want) R.string.vm_nlist_shown else R.string.vm_nlist_hidden)
-                append(currentKey, from = null, text = "*** $said", isLocal = true, doNotify = false)
-                speakNow(said)
+                nickListAnswered(want)
+                return
+            }
+
+            "nicks" -> {
+                // The people in a channel as Heydrun has them, listed here as /names lists them,
+                // without asking the server again.
+                val arg = cmdLine.substringAfter(' ', "").trim().substringBefore(' ')
+                val channel = arg.ifBlank { bufferName }
+                val names = _state.value.nicklists[resolveBufferKey(netId, channel)]
+                if (names == null || isPseudoBuffer(channel)) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_usage), isLocal = true, doNotify = false)
+                    return
+                }
+                appendNamesList(currentKey, channel, names)
                 return
             }
 

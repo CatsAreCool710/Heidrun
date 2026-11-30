@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">Demande une invitation pour un canal sur invitation</string>
     <string name="cmd_list">Liste tous les canaux du serveur</string>
     <string name="cmd_names">Liste les utilisateurs d\'un canal</string>
+    <string name="cmd_nicks">Lister ici les personnes d’un salon, telles que Heydrun les connaît, sans interroger le serveur</string>
     <string name="cmd_clear">Vide le tampon actuel</string>
     <string name="cmd_close">Ferme le tampon actuel</string>
     <string name="cmd_window">Aller à un tampon par numéro ou par nom</string>

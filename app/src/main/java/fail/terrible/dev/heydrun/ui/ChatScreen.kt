@@ -883,6 +883,28 @@ fun ChatScreen(
         if (isWide || !isChannel) showNickSheet = false
     }
 
+    // /nlist: the nick list as this screen shows it, beside the chat or as the sheet.
+    val nlistWide by rememberUpdatedState(isWide)
+    val nlistChannel by rememberUpdatedState(isChannel)
+    val nlistPanel by rememberUpdatedState(state.settings.portraitNicklistOverlay)
+    val nlistShown by rememberUpdatedState(state.showNickList)
+    LaunchedEffect(viewModel) {
+        val vm = viewModel ?: return@LaunchedEffect
+        vm.nickListRequests.collect { asked ->
+            if (nlistWide || nlistPanel) {
+                val want = asked ?: !nlistShown
+                if (want != nlistShown) onToggleNickList()
+                vm.nickListAnswered(want)
+            } else {
+                // The sheet is for a channel's people only.
+                val want = (asked ?: !showNickSheet) && nlistChannel
+                if (want && !showNickSheet) onRefreshNicklist()
+                showNickSheet = want
+                vm.nickListAnswered(want)
+            }
+        }
+    }
+
     fun sendNow() {
         val t = input.text.trim()
         if (t.isEmpty()) return

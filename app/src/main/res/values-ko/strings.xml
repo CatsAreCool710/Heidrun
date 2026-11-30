@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">초대 전용 채널에 초대를 요청합니다</string>
     <string name="cmd_list">서버의 모든 채널을 표시합니다</string>
     <string name="cmd_names">채널의 사용자를 표시합니다</string>
+    <string name="cmd_nicks">채널의 사람들을 Heydrun이 아는 대로 여기에 나열(서버에 묻지 않음)</string>
     <string name="cmd_clear">현재 버퍼를 지웁니다</string>
     <string name="cmd_close">현재 버퍼를 닫습니다</string>
     <string name="cmd_window">번호나 이름으로 버퍼로 이동</string>

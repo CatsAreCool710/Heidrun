@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">Yalnızca davetle girilen bir kanala davet ister</string>
     <string name="cmd_list">Sunucudaki tüm kanalları listeler</string>
     <string name="cmd_names">Bir kanaldaki kullanıcıları listeler</string>
+    <string name="cmd_nicks">Bir kanaldaki kişileri Heydrun\'un bildiği haliyle burada listele, sunucuya sormadan</string>
     <string name="cmd_clear">Geçerli arabelleği temizler</string>
     <string name="cmd_close">Geçerli arabelleği kapatır</string>
     <string name="cmd_window">Numara veya adla bir arabelleğe git</string>

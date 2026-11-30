@@ -50,6 +50,18 @@ class VmCommandsTest : VmTest() {
     }
 
     @Test
+    fun nicksListsTheChannelHere() {
+        val h = app()
+        h.join("#c", "bob", "@carol")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.waitFor { h.vm.state.value.nicklists[h.vm.bufKey(h.netId, "#c")]?.size == 3 }
+        h.type("/nicks", "#c")
+        h.waitFor { h.said("bob", "#c") && h.said("carol", "#c") }
+        h.type("/nicks #c")
+        h.waitFor { h.said("bob") }
+    }
+
+    @Test
     fun echoAndCap() {
         val h = app()
         h.type("/echo just for me")

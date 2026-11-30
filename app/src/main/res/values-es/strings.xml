@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">Pide una invitación a un canal solo por invitación</string>
     <string name="cmd_list">Lista todos los canales del servidor</string>
     <string name="cmd_names">Lista los usuarios de un canal</string>
+    <string name="cmd_nicks">Listar aquí a las personas de un canal, tal como Heydrun las tiene, sin preguntar al servidor</string>
     <string name="cmd_clear">Limpia el búfer actual</string>
     <string name="cmd_close">Cierra el búfer actual</string>
     <string name="cmd_window">Ir a un búfer por número o nombre</string>

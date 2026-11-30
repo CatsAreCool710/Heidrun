@@ -2602,6 +2602,7 @@
     <string name="cmd_knock">Bittet um eine Einladung in einen Kanal mit Einladungspflicht</string>
     <string name="cmd_list">Listet alle Kanäle auf dem Server auf</string>
     <string name="cmd_names">Listet die Benutzer eines Kanals auf</string>
+    <string name="cmd_nicks">Die Leute in einem Kanal hier auflisten, wie Heydrun sie kennt, ohne den Server zu fragen</string>
     <string name="cmd_clear">Leert den aktuellen Puffer</string>
     <string name="cmd_close">Schließt den aktuellen Puffer</string>
     <string name="cmd_window">Zu einem Puffer nach Nummer oder Name wechseln</string>

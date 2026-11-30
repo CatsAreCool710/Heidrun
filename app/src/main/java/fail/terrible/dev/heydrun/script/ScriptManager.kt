@@ -126,6 +126,37 @@ class ScriptManager(
         reloadAll()
     }
 
+    /** Install [source] as [name], switched off, from a link someone gave: not from a catalogue. */
+    fun installOff(name: String, source: String) {
+        val real = ensureExt(name)
+        store.write(real, source)
+        prefs.edit()
+            .putStringSet(KEY_DISABLED, disabledSet().apply { add(real) })
+            .remove(KEY_CATALOGUE_PREFIX + real)
+            .apply()
+        reloadAll()
+    }
+
+    /** The repositories someone added, as (index.json address, name); Heydrun's own isn't among them. */
+    fun repos(): List<Pair<String, String>> {
+        val a = runCatching { org.json.JSONArray(prefs.getString(KEY_REPOS, "[]")) }.getOrDefault(org.json.JSONArray())
+        return (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { it.optString("url") to it.optString("name") } }
+            .filter { it.first.isNotBlank() }
+    }
+
+    fun addRepo(url: String, name: String) {
+        if (repos().any { it.first == url }) return
+        val a = org.json.JSONArray()
+        for ((u, n) in repos() + (url to name)) a.put(org.json.JSONObject().put("url", u).put("name", n))
+        prefs.edit().putString(KEY_REPOS, a.toString()).apply()
+    }
+
+    fun removeRepo(url: String) {
+        val a = org.json.JSONArray()
+        for ((u, n) in repos()) if (u != url) a.put(org.json.JSONObject().put("url", u).put("name", n))
+        prefs.edit().putString(KEY_REPOS, a.toString()).apply()
+    }
+
     /** SHA-256 of a script source, hex-encoded. */
     private fun sha256(s: String): String {
         val d = java.security.MessageDigest.getInstance("SHA-256").digest(s.toByteArray(Charsets.UTF_8))
@@ -193,10 +224,16 @@ class ScriptManager(
         reloadAll()
     }
 
-    /** Add or overwrite a script from local text, then reload. Returns its status row. */
+    /**
+     * Add or overwrite a script from local text, then reload. A new one starts switched off, as
+     * every script does, so it's read and turned on by choice; one changed keeps how it was.
+     * Returns its status row.
+     */
     fun install(name: String, source: String): ScriptInfo {
-        store.write(name, source)
         val real = ensureExt(name)
+        val isNew = store.read(real) == null
+        store.write(name, source)
+        if (isNew) prefs.edit().putStringSet(KEY_DISABLED, disabledSet().apply { add(real) }).apply()
         reloadAll()
         val disabled = disabledSet()
         return ScriptInfo(real, engine.scriptExtension, real !in disabled, errors[real])
@@ -227,6 +264,8 @@ class ScriptManager(
         private const val KEY_DISABLED = "disabled"
         // Per-script "catalogue:<name>" -> "<version> <sha256>" of what the catalogue installed.
         private const val KEY_CATALOGUE_PREFIX = "catalogue:"
+        // The repositories someone added: a JSON array of {url, name}.
+        private const val KEY_REPOS = "repos"
     }
 }
 

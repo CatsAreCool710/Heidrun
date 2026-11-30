@@ -32,7 +32,7 @@ class VmScriptEventsTest : VmTest() {
         on UNLOAD { echo -s unloading }
     """.trimIndent().replace('§', '$')
 
-    private fun watched() = app().also { h -> h.vm.scriptManager.install("watch.hex", watcher) }
+    private fun watched() = app().also { h -> h.vm.scriptManager.install("watch.hex", watcher); h.vm.scriptManager.setEnabled("watch.hex", true) }
 
     private fun VmHarness.said(line: String) = lines("*server*").any { line in it }
 

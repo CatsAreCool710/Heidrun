@@ -1941,6 +1941,9 @@ class IrcViewModel(
         fail.terrible.dev.heydrun.script.ScriptsUiState(emptyList(), "hex")
     )
     val scriptsState: kotlinx.coroutines.flow.StateFlow<fail.terrible.dev.heydrun.script.ScriptsUiState> = _scriptsState
+    /** Browse scripts: the repositories' catalogues, read only when it's opened. */
+    internal val _scriptCatalogue = kotlinx.coroutines.flow.MutableStateFlow(ScriptCatalogueState())
+    val scriptCatalogue: kotlinx.coroutines.flow.StateFlow<ScriptCatalogueState> = _scriptCatalogue
     internal var scriptsStarted = false
 
     // Posted rather than run inline, so it starts once construction has finished.

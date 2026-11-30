@@ -72,6 +72,7 @@ import androidx.compose.ui.res.stringResource
 import fail.terrible.dev.heydrun.Feedback
 import fail.terrible.dev.heydrun.acceptDcc
 import fail.terrible.dev.heydrun.acceptDccResume
+import fail.terrible.dev.heydrun.addScriptRepo
 import fail.terrible.dev.heydrun.addZncNetwork
 import fail.terrible.dev.heydrun.addZncServer
 import fail.terrible.dev.heydrun.answerInvite
@@ -93,7 +94,10 @@ import fail.terrible.dev.heydrun.getPartialFor
 import fail.terrible.dev.heydrun.ignoreNick
 import fail.terrible.dev.heydrun.ignoreNotifications
 import fail.terrible.dev.heydrun.initScripts
+import fail.terrible.dev.heydrun.installCatalogueScript
 import fail.terrible.dev.heydrun.installScript
+import fail.terrible.dev.heydrun.installScriptFromLink
+import fail.terrible.dev.heydrun.loadScriptCatalogue
 import fail.terrible.dev.heydrun.openIgnoreList
 import fail.terrible.dev.heydrun.openLinkSource
 import fail.terrible.dev.heydrun.openUrl
@@ -102,6 +106,7 @@ import fail.terrible.dev.heydrun.rejectDcc
 import fail.terrible.dev.heydrun.rejectDccChat
 import fail.terrible.dev.heydrun.reloadScripts
 import fail.terrible.dev.heydrun.removeScript
+import fail.terrible.dev.heydrun.removeScriptRepo
 import fail.terrible.dev.heydrun.requestDccSendPick
 import fail.terrible.dev.heydrun.runScriptLauncher
 import fail.terrible.dev.heydrun.scriptFilePickResult
@@ -669,6 +674,7 @@ fun AppRoot(
 
                 AppScreen.SCRIPTS -> {
                     val scriptsState by vm.scriptsState.collectAsState()
+                    val catalogue by vm.scriptCatalogue.collectAsState()
                     val scriptCtx = LocalContext.current
                     val importLauncher = rememberLauncherForActivityResult(
                         ActivityResultContracts.OpenDocument()
@@ -693,6 +699,12 @@ fun AppRoot(
                         onImportFile = { importLauncher.launchPicker(scriptCtx, arrayOf("*/*")) },
                         onPaste = { name, source -> vm.installScript(name, source) },
                         onRead = { name -> vm.readScript(name) },
+                        catalogue = catalogue,
+                        onBrowse = { vm.loadScriptCatalogue() },
+                        onInstallFromCatalogue = { vm.installCatalogueScript(it) },
+                        onInstallLink = { vm.installScriptFromLink(it) },
+                        onAddRepo = { vm.addScriptRepo(it) },
+                        onRemoveRepo = { vm.removeScriptRepo(it) },
                     )
                 }
 

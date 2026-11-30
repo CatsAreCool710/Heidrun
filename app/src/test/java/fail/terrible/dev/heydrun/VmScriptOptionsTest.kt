@@ -46,6 +46,7 @@ class VmScriptOptionsTest : VmTest() {
     fun aSwitchIsReadAsTrueOrFalseAndKept() {
         val h = app()
         h.vm.scriptManager.install("greeter.hex", greeter)
+        h.vm.scriptManager.setEnabled("greeter.hex", true)
         fun read(v: String) = h.vm.scriptEngine.evaluate("%$v", h.netId, "*server*")
         fun shown() = h.vm.scriptManager.list().first { it.name == "greeter.hex" }.options.map { it.name to it.on }
 

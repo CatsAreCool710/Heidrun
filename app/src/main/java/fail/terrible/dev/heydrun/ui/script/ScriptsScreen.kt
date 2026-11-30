@@ -112,8 +112,30 @@ fun ScriptsScreen(
     onImportFile: () -> Unit,
     onPaste: (name: String, source: String) -> Unit,
     onRead: (name: String) -> String? = { null },
+    catalogue: fail.terrible.dev.heydrun.ScriptCatalogueState = fail.terrible.dev.heydrun.ScriptCatalogueState(),
+    onBrowse: () -> Unit = {},
+    onInstallFromCatalogue: (fail.terrible.dev.heydrun.CatalogueScript) -> Unit = {},
+    onInstallLink: (String) -> Unit = {},
+    onAddRepo: (String) -> Unit = {},
+    onRemoveRepo: (String) -> Unit = {},
 ) {
     var pasting by remember { mutableStateOf(false) }
+    var browsing by remember { mutableStateOf(false) }
+
+    // Browse scripts, which reads the catalogues only once it's opened.
+    if (browsing) {
+        ScriptCatalogueScreen(
+            state = catalogue,
+            installed = state.scripts,
+            onBack = { browsing = false },
+            onReload = onBrowse,
+            onInstall = onInstallFromCatalogue,
+            onInstallLink = onInstallLink,
+            onAddRepo = onAddRepo,
+            onRemoveRepo = onRemoveRepo,
+        )
+        return
+    }
     var editingName by remember { mutableStateOf<String?>(null) }
 
     // Full-screen source editor
@@ -164,6 +186,11 @@ fun ScriptsScreen(
             }
 
             HorizontalDivider()
+            KitButton(
+                label = stringResource(R.string.scripts_browse),
+                onClick = { browsing = true; onBrowse() },
+                modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp),
+            )
             Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitButton(label = stringResource(R.string.scripts_import_file), onClick = { onImportFile() }, modifier = Modifier.weight(1f))
                 KitButton(label = stringResource(R.string.scripts_paste), onClick = { pasting = true }, modifier = Modifier.weight(1f))

@@ -27,7 +27,7 @@ Heydrun changes quickly. Some things may not work as expected, and some wording 
 
 - Every message reads the same whether you swipe to it, hear it read aloud, or feel it on a braille display, in an order and wording you choose: nick first or message first, the time before, after or not at all, or your own template
 - **Read messages aloud** through TalkBack or a text-to-speech voice of its own, with a choice per buffer (all, only mentions, or nothing), and a short summary instead of every line when a channel gets busy
-- **Brief wording** leaves out the time, the "37 of 400" position and the user@host on joins, so a line fits a braille display sooner; repeated emoji can be counted ("3 face with tears of joy") or left out
+- **Brief wording** leaves out the "37 of 400" position and the user@host on joins, so a line fits a braille display sooner; repeated emoji can be counted ("3 face with tears of joy") or left out
 - What's read aloud is chosen kind by kind: channel and private messages, notices, server replies, each event, and the rest, with `/set speech_levels +JOINS -CRAP` taking irssi's names
 - Mentions and private messages from other buffers can be read as they arrive, each with its own switch, such as "alice in #rust: hi"; a new query opening is said, such as "New query with NickServ"; and someone starting to type can be said or sounded
 - Speech commands: `/ftts` to turn reading aloud on and off, `/speak`, `/stfu`, `/last` and `/catchup` to read back, `/speechignore` for a noisy nick, `/spell`, `/count`, `/lag`, and the speed and pitch of Heydrun's own voice
@@ -82,6 +82,8 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Joins, parts and quits can be hidden, filtered to people who spoke recently, or grouped into one line
 - Channel /list, lag indicator, nick `@` and `/command` autocompletion
 - Light, dark, Matrix, Terminal and high-contrast themes; adjustable fonts; 16 languages
+- History kept on the phone, off until you turn it on: scrollback across restarts, Find in conversation, `/lastlog` and `/scrollback`, a search of everything kept, closed conversations to reopen, and export as text
+- Chat logs as text, a file for each conversation or for each day or month, kept as long as you choose
 - Backup/restore: network profiles and settings exported as JSON
 
 ---
@@ -90,7 +92,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 
 Heydrun keeps HexDroid's own extras working between the two apps:
 
-- **Encrypted chats** (`+AGE`, `+AGM`, `+OK`) work between Heydrun and HexDroid. `+AGM` also works with HexDroid's plugins for HexChat, irssi and WeeChat, in [`aes-client-plugins`](aes-client-plugins). The protocols are documented in [`docs`](docs).
+- **Encrypted chats** (`+AGE`, `+AGM`, `+OK`) work between Heydrun and HexDroid. `+AGM` also works with HexDroid's plugins for HexChat, irssi and WeeChat, in [`aes-client-plugins`](aes-client-plugins). The protocols are documented in [`dev-docs`](dev-docs/README.md).
 - **Read receipts**, a HexDroid feature: in queries, when you both use Heydrun or HexDroid with Read receipts on, each can see when the other has read their messages. It isn't an IRC standard; other clients ignore it.
 - **Backups** made by HexDroid can be restored in Heydrun.
 
@@ -115,6 +117,7 @@ The guides are in [`docs`](docs/index.md), published at [dev.terrible.fail/heydr
 - [Privacy](docs/privacy.md)
 - [Scripting](docs/scripting.md)
 - [Accessible scripts](docs/scripting-for-screen-readers.md)
+- [Installing scripts](docs/installing-scripts.md)
 
 ## Install
 

@@ -45,6 +45,11 @@ val gitCommit: String = gitOut("rev-parse", "--short=12", "HEAD").ifEmpty { "unk
 val gitCommitTime: Long = gitOut("log", "-1", "--format=%ct").toLongOrNull() ?: 0L
 val gitDirty: Boolean = gitOut("status", "--porcelain", "--untracked-files=no").isNotEmpty()
 
+// Test coverage, only when asked, as it slows the tests:
+//   ./gradlew -Pcoverage=true :app:createDebugUnitTestCoverageReport
+// The report is in app/build/reports/coverage/test/debug.
+val coverage: Boolean = providers.gradleProperty("coverage").map { it == "true" }.getOrElse(false)
+
 /** Prints the version name, for the release workflows to name tags and files. */
 tasks.register("printVersionName") {
     val name = appVersionName
@@ -141,6 +146,7 @@ android {
     buildTypes {
         getByName("debug") {
             applicationIdSuffix = ".debug"
+            enableUnitTestCoverage = coverage
         }
         // For testing screens on a phone: a debug build that installs beside the debug app,
         // with data of its own. Block its network before running it, so it can't reach a server:
@@ -165,6 +171,14 @@ android {
     testOptions {
         // Robolectric reads the app's own strings and resources.
         unitTests.isIncludeAndroidResources = true
+        // Robolectric loads the app's classes itself, without the location JaCoCo expects, so
+        // they're counted only with this.
+        unitTests.all { test ->
+            test.extensions.findByType(org.gradle.testing.jacoco.plugins.JacocoTaskExtension::class.java)?.apply {
+                isIncludeNoLocationClasses = true
+                excludes = listOf("jdk.internal.*")
+            }
+        }
     }
 
     compileOptions {

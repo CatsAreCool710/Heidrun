@@ -549,7 +549,7 @@
     <string name="notif_group_invites">Uitnodigingen</string>
     <string name="setting_ask_invites">Vragen om deel te nemen</string>
     <string name="setting_ask_invites_desc">Terwijl Heydrun open is, vraagt een uitnodiging of je wilt deelnemen, met Deelnemen en Negeren. Negeren sluit hem alleen: IRC laat het de uitnodiger niet weten. Je kunt ook verdere uitnodigingen negeren, en dat in de negeerlijst ongedaan maken.</string>
-    <string name="setting_auto_join_invites">Kanalen betreden waarvoor je bent uitgenodigd</string>
+    <string name="setting_auto_join_invites">Automatisch joinen bij uitnodiging</string>
     <string name="setting_auto_join_invites_desc">Betreedt een kanaal zodra je wordt uitgenodigd, zonder te vragen. Niet voor genegeerde uitnodigingen. Eerst uit, omdat iedereen je overal kan uitnodigen.</string>
     <string name="invite_prompt_title">Uitnodiging voor %1$s</string>
     <string name="invite_prompt_body">%1$s nodigt je uit voor %2$s op %3$s.</string>

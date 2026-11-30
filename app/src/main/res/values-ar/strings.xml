@@ -549,7 +549,7 @@
     <string name="notif_group_invites">الدعوات</string>
     <string name="setting_ask_invites">اسأل قبل الانضمام</string>
     <string name="setting_ask_invites_desc">أثناء فتح Heydrun، تسأل الدعوة عن الانضمام، مع «انضمام» و«تجاهل». التجاهل يغلقها فقط: لا يخبر IRC من دعاك. يمكنك أيضًا تجاهل دعواته القادمة، والتراجع عن ذلك في قائمة التجاهل.</string>
-    <string name="setting_auto_join_invites">انضم إلى القنوات التي تُدعى إليها</string>
+    <string name="setting_auto_join_invites">الانضمام التلقائي عند الدعوة</string>
     <string name="setting_auto_join_invites_desc">ينضم إلى القناة فور دعوتك دون سؤال. لا ينطبق على الدعوات التي تتجاهلها. معطل في البداية، لأن أي شخص يمكنه دعوتك إلى أي مكان.</string>
     <string name="invite_prompt_title">دعوة إلى %1$s</string>
     <string name="invite_prompt_body">يدعوك %1$s إلى %2$s على %3$s.</string>

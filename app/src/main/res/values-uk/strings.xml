@@ -549,7 +549,7 @@
     <string name="notif_group_invites">Запрошення</string>
     <string name="setting_ask_invites">Питати про вхід</string>
     <string name="setting_ask_invites_desc">Поки Heydrun відкрито, запрошення питає, чи увійти, з кнопками «Увійти» та «Ігнорувати». Це лише закриває його: IRC не повідомляє того, хто запросив. Можна також ігнорувати подальші запрошення й скасувати це у списку ігнорованих.</string>
-    <string name="setting_auto_join_invites">Входити на канали, куди вас запрошують</string>
+    <string name="setting_auto_join_invites">Автовхід за запрошенням</string>
     <string name="setting_auto_join_invites_desc">Входить на канал одразу після запрошення, не питаючи. Не для запрошень, які ви ігноруєте. Спочатку вимкнено, бо будь-хто може запросити вас будь-куди.</string>
     <string name="invite_prompt_title">Запрошення до %1$s</string>
     <string name="invite_prompt_body">%1$s запрошує вас до %2$s у %3$s.</string>

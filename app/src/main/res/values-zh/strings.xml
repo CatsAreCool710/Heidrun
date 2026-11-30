@@ -549,7 +549,7 @@
     <string name="notif_group_invites">邀请</string>
     <string name="setting_ask_invites">询问是否加入</string>
     <string name="setting_ask_invites_desc">Heydrun 打开时，邀请会询问是否加入，提供“加入”和“忽略”。忽略只是关闭它：IRC 不会告知邀请你的人。你也可以忽略其之后的邀请，并在忽略列表中撤销。</string>
-    <string name="setting_auto_join_invites">加入受邀的频道</string>
+    <string name="setting_auto_join_invites">受邀时自动加入</string>
     <string name="setting_auto_join_invites_desc">一收到邀请就直接加入频道，不再询问。不适用于你忽略的邀请。默认关闭，因为任何人都可以邀请你去任何地方。</string>
     <string name="invite_prompt_title">%1$s 的邀请</string>
     <string name="invite_prompt_body">%1$s 邀请你加入 %3$s 上的 %2$s。</string>

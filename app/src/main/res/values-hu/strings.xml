@@ -549,7 +549,7 @@
     <string name="notif_group_invites">Meghívások</string>
     <string name="setting_ask_invites">Kérdezzen a csatlakozásról</string>
     <string name="setting_ask_invites_desc">Amíg a Heydrun nyitva van, a meghívás megkérdezi, csatlakozol-e, Csatlakozás és Figyelmen kívül gombbal. Ez csak bezárja: az IRC nem szól a meghívónak. A további meghívásait is figyelmen kívül hagyhatod, és ezt a mellőzési listában visszavonhatod.</string>
-    <string name="setting_auto_join_invites">Csatlakozás a csatornákhoz, ahová meghívnak</string>
+    <string name="setting_auto_join_invites">Automatikus belépés meghíváskor</string>
     <string name="setting_auto_join_invites_desc">Csatlakozik a csatornához, amint meghívnak, kérdés nélkül. A figyelmen kívül hagyott meghívásokra nem. Kezdetben ki van kapcsolva, mert bárki bárhová meghívhat.</string>
     <string name="invite_prompt_title">Meghívás ide: %1$s</string>
     <string name="invite_prompt_body">%1$s meghív ide: %2$s, ezen: %3$s.</string>

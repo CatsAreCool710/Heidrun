@@ -549,7 +549,7 @@
     <string name="notif_group_invites">Invitaciones</string>
     <string name="setting_ask_invites">Preguntar si unirse</string>
     <string name="setting_ask_invites_desc">Mientras Heydrun está abierto, una invitación pregunta si unirte, con Unirse e Ignorar. Ignorar solo la cierra: IRC no se lo dice a quien te invitó. También puedes ignorar sus próximas invitaciones, y deshacerlo en la lista de ignorados.</string>
-    <string name="setting_auto_join_invites">Unirse a los canales a los que te invitan</string>
+    <string name="setting_auto_join_invites">Unirse automáticamente al ser invitado</string>
     <string name="setting_auto_join_invites_desc">Se une a un canal en cuanto te invitan, sin preguntar. No para las invitaciones que ignoras. Desactivado al principio, ya que cualquiera puede invitarte a cualquier sitio.</string>
     <string name="invite_prompt_title">Invitación a %1$s</string>
     <string name="invite_prompt_body">%1$s te invita a %2$s en %3$s.</string>

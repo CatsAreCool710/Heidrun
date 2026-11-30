@@ -549,7 +549,7 @@
     <string name="notif_group_invites">Davetler</string>
     <string name="setting_ask_invites">Katılmayı sor</string>
     <string name="setting_ask_invites_desc">Heydrun açıkken bir davet, Katıl ve Yok say ile katılıp katılmayacağınızı sorar. Yok saymak yalnızca kapatır: IRC sizi davet edene bildirmez. Sonraki davetlerini de yok sayabilir, bunu yok sayma listesinden geri alabilirsiniz.</string>
-    <string name="setting_auto_join_invites">Davet edildiğiniz kanallara katıl</string>
+    <string name="setting_auto_join_invites">Davette otomatik katıl</string>
     <string name="setting_auto_join_invites_desc">Davet edilir edilmez sormadan kanala katılır. Yok saydığınız davetler için geçerli değildir. Herkes sizi her yere davet edebileceğinden başta kapalıdır.</string>
     <string name="invite_prompt_title">%1$s daveti</string>
     <string name="invite_prompt_body">%1$s sizi %3$s üzerindeki %2$s kanalına davet ediyor.</string>

@@ -549,7 +549,7 @@
     <string name="notif_group_invites">Convites</string>
     <string name="setting_ask_invites">Perguntar se deseja entrar</string>
     <string name="setting_ask_invites_desc">Enquanto o Heydrun está aberto, um convite pergunta se deseja entrar, com Entrar e Ignorar. Ignorar apenas o fecha: o IRC não avisa quem convidou você. Você também pode ignorar os próximos convites dessa pessoa, e desfazer isso na lista de ignorados.</string>
-    <string name="setting_auto_join_invites">Entrar nos canais para os quais você é convidado</string>
+    <string name="setting_auto_join_invites">Entrar automaticamente ao ser convidado</string>
     <string name="setting_auto_join_invites_desc">Entra em um canal assim que você é convidado, sem perguntar. Não para convites que você ignora. Desativado no início, pois qualquer pessoa pode convidar você para qualquer lugar.</string>
     <string name="invite_prompt_title">Convite para %1$s</string>
     <string name="invite_prompt_body">%1$s convida você para %2$s em %3$s.</string>

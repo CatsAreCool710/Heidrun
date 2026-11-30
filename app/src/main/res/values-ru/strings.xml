@@ -549,7 +549,7 @@
     <string name="notif_group_invites">Приглашения</string>
     <string name="setting_ask_invites">Спрашивать о входе</string>
     <string name="setting_ask_invites_desc">Пока Heydrun открыт, приглашение спрашивает, войти ли, с кнопками «Войти» и «Игнорировать». Это только закрывает его: IRC не сообщает пригласившему. Можно также игнорировать его дальнейшие приглашения и отменить это в списке игнорируемых.</string>
-    <string name="setting_auto_join_invites">Входить на каналы, куда вас приглашают</string>
+    <string name="setting_auto_join_invites">Автовход по приглашению</string>
     <string name="setting_auto_join_invites_desc">Входит на канал сразу после приглашения, не спрашивая. Не для игнорируемых приглашений. Сначала выключено, ведь пригласить вас куда угодно может кто угодно.</string>
     <string name="invite_prompt_title">Приглашение в %1$s</string>
     <string name="invite_prompt_body">%1$s приглашает вас в %2$s на %3$s.</string>

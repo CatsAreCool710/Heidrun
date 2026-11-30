@@ -549,7 +549,7 @@
     <string name="notif_group_invites">Zaproszenia</string>
     <string name="setting_ask_invites">Pytaj o dołączenie</string>
     <string name="setting_ask_invites_desc">Gdy Heydrun jest otwarty, zaproszenie pyta, czy dołączyć, z przyciskami Dołącz i Ignoruj. Ignorowanie tylko je zamyka: IRC nie informuje zapraszającego. Możesz też ignorować kolejne zaproszenia od tej osoby i cofnąć to na liście ignorowanych.</string>
-    <string name="setting_auto_join_invites">Dołączaj do kanałów, na które cię zaproszono</string>
+    <string name="setting_auto_join_invites">Automatyczne dołączanie po zaproszeniu</string>
     <string name="setting_auto_join_invites_desc">Dołącza do kanału, gdy tylko zostaniesz zaproszony, bez pytania. Nie dotyczy ignorowanych zaproszeń. Na początku wyłączone, bo każdy może cię zaprosić wszędzie.</string>
     <string name="invite_prompt_title">Zaproszenie na %1$s</string>
     <string name="invite_prompt_body">%1$s zaprasza cię na %2$s w %3$s.</string>

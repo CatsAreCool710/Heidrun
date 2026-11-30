@@ -549,7 +549,7 @@
     <string name="notif_group_invites">초대</string>
     <string name="setting_ask_invites">참여 여부 묻기</string>
     <string name="setting_ask_invites_desc">Heydrun이 열려 있는 동안 초대가 오면 참여와 무시로 참여 여부를 묻습니다. 무시는 닫기만 하며, IRC는 초대한 사람에게 알리지 않습니다. 이후 초대를 무시할 수도 있으며, 무시 목록에서 되돌릴 수 있습니다.</string>
-    <string name="setting_auto_join_invites">초대받은 채널에 참여</string>
+    <string name="setting_auto_join_invites">초대 시 자동 입장</string>
     <string name="setting_auto_join_invites_desc">초대받는 즉시 묻지 않고 채널에 참여합니다. 무시하는 초대에는 적용되지 않습니다. 누구나 어디로든 초대할 수 있으므로 처음에는 꺼져 있습니다.</string>
     <string name="invite_prompt_title">%1$s 초대</string>
     <string name="invite_prompt_body">%1$s 님이 %3$s의 %2$s에 초대했습니다.</string>

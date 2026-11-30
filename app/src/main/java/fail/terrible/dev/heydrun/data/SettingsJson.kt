@@ -46,7 +46,7 @@ internal object SettingsJson {
 
     /** The default aliases a saved settings [o] says were already offered. */
     private fun aliasesSeen(o: JSONObject): Set<String> =
-        o.optJSONArray("aliasDefaultsSeen")?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() }.toSet() } ?: emptySet()
+        o.strings("aliasDefaultsSeen")?.filter { it.isNotBlank() }?.toSet() ?: emptySet()
 
     // Settings JSON
     internal fun parseSettings(json: String?): UiSettings {
@@ -233,7 +233,7 @@ internal object SettingsJson {
                         else fail.terrible.dev.heydrun.ShownWhere.SERVER
                     },
                 askInvites = o.optBoolean("askInvites", false),
-                lineFilters = o.optJSONArray("lineFilters")?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() } }
+                lineFilters = o.strings("lineFilters")?.filter { it.isNotBlank() }
                     ?: emptyList(),
                 autoJoinInvites = o.optBoolean("autoJoinInvites", false),
                 npAnnounceAfterSec = o.optInt("npAnnounceAfterSec", 30),
@@ -292,22 +292,22 @@ internal object SettingsJson {
                 // BuildConfig.
                 quitMessage = o.optString("quitMessage", UiSettings().quitMessage),
                 partMessage = o.optString("partMessage", UiSettings().partMessage),
-                snoteRead = o.optJSONArray("snoteRead")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                snoteRead = o.strings("snoteRead")?.toSet()
                     ?: fail.terrible.dev.heydrun.SNOTE_USUAL_READ,
                 snoteShort = o.optBoolean("snoteShort", false),
-                snoteHidden = o.optJSONArray("snoteHidden")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                snoteHidden = o.strings("snoteHidden")?.toSet()
                     ?: emptySet(),
-                snoteSound = o.optJSONArray("snoteSound")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                snoteSound = o.strings("snoteSound")?.toSet()
                     ?: fail.terrible.dev.heydrun.SNOTE_USUAL_SOUND,
-                snoteNotify = o.optJSONArray("snoteNotify")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                snoteNotify = o.strings("snoteNotify")?.toSet()
                     ?: emptySet(),
-                snoteHere = o.optJSONArray("snoteHere")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                snoteHere = o.strings("snoteHere")?.toSet()
                     ?: emptySet(),
                 wallopsShown = runCatching { fail.terrible.dev.heydrun.ShownWhere.valueOf(o.optString("wallopsShown", "SERVER")) }
                     .getOrDefault(fail.terrible.dev.heydrun.ShownWhere.SERVER),
-                snoteEverywhere = o.optJSONArray("snoteEverywhere")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                snoteEverywhere = o.strings("snoteEverywhere")?.toSet()
                     ?: emptySet(),
-                sysinfoParts = o.optJSONArray("sysinfoParts")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                sysinfoParts = o.strings("sysinfoParts")?.toSet()
                     // The format text it replaces: the parts it named, in their usual order.
                     ?: o.optString("sysinfoFormat", "").takeIf { it.isNotBlank() }?.let { f ->
                         Regex("""\{([a-z]+)\}""").findAll(f).map { it.groupValues[1] }.filter { it in fail.terrible.dev.heydrun.SYSINFO_PARTS }.toSet().ifEmpty { null }
@@ -1104,3 +1104,7 @@ internal object SettingsJson {
         return AutoJoinChannel(chan, key?.takeIf { it.isNotBlank() })
     }
 }
+
+/** [name]'s strings, in order, or null when it isn't there. */
+private fun org.json.JSONObject.strings(name: String): List<String>? =
+    optJSONArray(name)?.let { a -> (0 until a.length()).map { a.optString(it) } }

@@ -352,7 +352,7 @@ item(key = "pane_w_buffers") {
     // The same as dragging the divider, for anyone who can't drag a thin strip.
     val name = stringResource(R.string.setting_buffer_list_width)
     val frac = s.bufferPaneFracLandscape.coerceIn(0.10f, 0.60f)
-    val spoken = stringResource(R.string.setting_width_spoken, (frac * 100).toInt())
+    val spoken = stringResource(R.string.setting_width_spoken, Math.round(frac * 100))
     Column(Modifier.fillMaxWidth()) {
         Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
         RemoteSafeSlider(frac, { v -> onUpdate { copy(bufferPaneFracLandscape = v) } }, 0.10f..0.60f, 0.02f, name, spoken)
@@ -362,7 +362,7 @@ item(key = "pane_w_nicks") {
     // The same as dragging the divider, for anyone who can't drag a thin strip.
     val name = stringResource(R.string.setting_nicklist_width)
     val frac = s.nickPaneFracLandscape.coerceIn(0.05f, 0.55f)
-    val spoken = stringResource(R.string.setting_width_spoken, (frac * 100).toInt())
+    val spoken = stringResource(R.string.setting_width_spoken, Math.round(frac * 100))
     Column(Modifier.fillMaxWidth()) {
         Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
         RemoteSafeSlider(frac, { v -> onUpdate { copy(nickPaneFracLandscape = v) } }, 0.05f..0.55f, 0.02f, name, spoken)
@@ -385,7 +385,7 @@ item(key = "pane_w_nicks_portrait") {
     // The same as dragging the divider, for anyone who can't drag a thin strip.
     val name = stringResource(R.string.setting_nicklist_width)
     val frac = s.portraitNickPaneFrac.coerceIn(0.20f, 0.55f)
-    val spoken = stringResource(R.string.setting_width_spoken, (frac * 100).toInt())
+    val spoken = stringResource(R.string.setting_width_spoken, Math.round(frac * 100))
     Column(Modifier.fillMaxWidth()) {
         Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
         RemoteSafeSlider(frac, { v -> onUpdate { copy(portraitNickPaneFrac = v) } }, 0.20f..0.55f, 0.02f, name, spoken)

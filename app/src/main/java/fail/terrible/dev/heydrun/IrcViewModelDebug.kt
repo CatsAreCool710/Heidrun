@@ -123,7 +123,7 @@ fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
     }
 
     out.appendLine()
-    out.appendLine("Sounds: ${if (s.appSoundsEnabled) "on" else "off"}, ${s.appSoundStream}, volume ${(s.appSoundVolume * 100).toInt()}%, loaded ${soundsLoaded() ?: "not yet"}")
+    out.appendLine("Sounds: ${if (s.appSoundsEnabled) "on" else "off"}, ${s.appSoundStream}, volume ${Math.round(s.appSoundVolume * 100)}%, loaded ${soundsLoaded() ?: "not yet"}")
     out.appendLine("  In the background: ${s.appSoundsInBackground}, keep alive ${s.keepAliveInBackground}, service running ${KeepAliveService.isRunning}, now ${backgroundSoundsOn()}")
     // Each sound asked for lately, and what became of it: no words of anyone's, only its kind.
     val sounds = synchronized(soundNotes) { soundNotes.toList() }

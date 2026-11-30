@@ -317,7 +317,7 @@ item(key = "app_sound_stream") {
 }
 item(key = "app_sound_volume") {
     val volumeLabel = stringResource(R.string.setting_sound_volume)
-    val volumeValue = "${(s.appSoundVolume * 100).toInt()}%"
+    val volumeValue = "${Math.round(s.appSoundVolume * 100)}%"
     Column(Modifier.fillMaxWidth()) {
         Text(volumeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
         RemoteSafeSlider(s.appSoundVolume, { v -> onUpdate { copy(appSoundVolume = v) } }, 0f..1f, 0.1f,

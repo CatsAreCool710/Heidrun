@@ -360,8 +360,8 @@ internal fun NickColourPickerDialog(
             val satLabel = stringResource(R.string.colour_saturation)
             val brightLabel = stringResource(R.string.colour_brightness)
             ColourSlider(hueLabel, hue, 0f..359f, "${hue.toInt()}°") { hue = it }
-            ColourSlider(satLabel, sat, 0f..1f, "${(sat * 100).toInt()}%") { sat = it }
-            ColourSlider(brightLabel, value, 0f..1f, "${(value * 100).toInt()}%") { value = it }
+            ColourSlider(satLabel, sat, 0f..1f, "${Math.round(sat * 100)}%") { sat = it }
+            ColourSlider(brightLabel, value, 0f..1f, "${Math.round(value * 100)}%") { value = it }
         }
     }
 }

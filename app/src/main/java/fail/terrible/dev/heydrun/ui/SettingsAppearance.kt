@@ -155,10 +155,10 @@ item(key = "set_10") {
             )
             // Both stay enabled, doing nothing at the end, so focus isn't dropped there (as in
             // RemoteSafeSlider), and each says the size, which is read out as it changes.
-            val sizeNow = "${(s.fontScale * 100).toInt()}%"
+            val sizeNow = "${Math.round(s.fontScale * 100)}%"
             StepButton(symbol = "−", description = stringResource(R.string.setting_size_smaller), state = sizeNow, onClick = { if (currentIdx > 0) onUpdate { copy(fontScale = fontSteps[currentIdx - 1]) } })
             Text(
-                "${(s.fontScale * 100).toInt()}%",
+                "${Math.round(s.fontScale * 100)}%",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(horizontal = 10.dp)
             )
@@ -170,7 +170,7 @@ item(key = "set_10") {
         // remote, so the slider is simply not offered there.
         if (!isTvDevice()) {
             val sliderName = stringResource(R.string.setting_font_size_label)
-            val sliderValue = "${(s.fontScale * 100).toInt()}%"
+            val sliderValue = "${Math.round(s.fontScale * 100)}%"
             Slider(
                 value = currentIdx.toFloat(),
                 onValueChange = { v ->

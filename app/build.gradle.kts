@@ -174,6 +174,10 @@ android {
         // Robolectric loads the app's classes itself, without the location JaCoCo expects, so
         // they're counted only with this.
         unitTests.all { test ->
+            // Spread over several processes, each with room for Robolectric: each test cleans up
+            // after itself, so they don't share anything.
+            test.maxParallelForks = (Runtime.getRuntime().availableProcessors() / 3).coerceIn(1, 6)
+            test.maxHeapSize = "2g"
             test.extensions.findByType(org.gradle.testing.jacoco.plugins.JacocoTaskExtension::class.java)?.apply {
                 isIncludeNoLocationClasses = true
                 excludes = listOf("jdk.internal.*")

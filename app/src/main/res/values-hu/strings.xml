@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">Képernyőolvasó</string>
     <string name="speech_engine_tts">Szövegfelolvasó</string>
     <string name="setting_speech_engine_desc">A Képernyőolvasó a képernyőolvasód hangján szól. A Szövegfelolvasó az Android beszédmotorját használja a kisegítő hangerőn, és akkor is működik, ha egy képernyőolvasó nem olvassa fel a bejelentéseket.</string>
+    <string name="setting_keep_screen_on">Képernyő bekapcsolva tartása</string>
+    <string name="keep_screen_off">Ki</string>
+    <string name="keep_screen_reading">Felolvasás közben</string>
+    <string name="keep_screen_open">Amíg a Heydrun nyitva van</string>
+    <string name="setting_keep_screen_on_desc">Hogy a képernyő ne kapcsoljon ki egy hosszú üzenet vagy több egymás utáni közben. Felolvasás közben addig marad bekapcsolva, amíg a Heydrun által felolvasott utolsó sor után egy kicsit. Csak amíg a Heydrun a képernyőn van. Több akkumulátort használ.</string>
     <string name="setting_busy_summary">Forgalmas beszélgetések összegzése</string>
     <string name="setting_busy_summary_desc">Ha a sorok gyorsabban jönnek, mint ahogy felolvashatók, a csend után egy szám hangzik el, például „még 12 üzenet itt: #linux”, minden sor helyett. Az említések mindig elhangzanak.</string>
     <string name="setting_announce_other">Más beszélgetések említéseinek bemondása</string>

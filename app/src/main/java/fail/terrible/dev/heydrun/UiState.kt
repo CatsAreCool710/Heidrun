@@ -241,6 +241,9 @@ enum class SpeechTime { OFF, BEFORE, AFTER }
  */
 enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
 
+/** When the screen stays on while Heydrun is on screen: never, while it reads aloud, or always. */
+enum class KeepScreenOn { OFF, WHILE_READING, WHILE_OPEN }
+
 /**
  * Accent colour for the Light, Dark and System themes. [DYNAMIC] follows the wallpaper on
  * Android 12 and later; [CUSTOM] uses [UiSettings.themeColorCustomInt]. Matrix and Terminal keep
@@ -333,6 +336,8 @@ data class UiSettings(
     /** Read only while [showTimestamps] is on, in [timestampFormat], the format the chat shows. */
     val speechTime: SpeechTime = SpeechTime.BEFORE,
     val speechEngine: SpeechEngine = SpeechEngine.SCREEN_READER,
+    /** Keeps the screen from turning off, so a long message or a run of them is read to the end. */
+    val keepScreenOn: KeepScreenOn = KeepScreenOn.OFF,
     /** Heydrun's own voice: speed and pitch, 1 being the engine's normal. The screen reader keeps its own. */
     val speechRate: Float = 1f,
     val speechPitch: Float = 1f,

@@ -3,6 +3,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 ## [1.8.3] Unreleased
 ### Screen readers and braille
+- Keep the screen on, in Settings, Accessibility, under Read aloud, off by default: while reading aloud, so a long message or a run of them isn't cut off by the screen turning off, or all the time Heydrun is on screen.
 - Read aloud from, under Read aloud: the buffer on screen, the buffer you're in, or every buffer, as mIRC With Speech and AdiSpeak read them, with where each line from another buffer is from, such as "In #rust, alice: hi".
 - Read aloud on this network, in the network editor: all messages, only mentions or off for a whole network, under each buffer's own choice.
 - Caps Lock check, on by default: after a message sent all in capitals, Heydrun asks whether Caps Lock is on.

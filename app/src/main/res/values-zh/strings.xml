@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">屏幕阅读器</string>
     <string name="speech_engine_tts">文字转语音</string>
     <string name="setting_speech_engine_desc">屏幕阅读器使用你的屏幕阅读器的声音朗读。文字转语音以无障碍音量使用 Android 的语音引擎，即使屏幕阅读器不再朗读通知也能工作。</string>
+    <string name="setting_keep_screen_on">保持屏幕常亮</string>
+    <string name="keep_screen_off">关闭</string>
+    <string name="keep_screen_reading">朗读时</string>
+    <string name="keep_screen_open">Heydrun 打开时</string>
+    <string name="setting_keep_screen_on_desc">在长消息或一连串消息期间屏幕不会熄灭。朗读时会保持亮屏，直到 Heydrun 读的最后一行应已读完后片刻。仅在 Heydrun 显示在屏幕上时。耗电更多。</string>
     <string name="setting_busy_summary">汇总繁忙的对话</string>
     <string name="setting_busy_summary_desc">当消息来得太快来不及朗读时，等安静下来后朗读数量，例如“#linux 中又有 12 条消息”，而不是逐行朗读。提及总会朗读。</string>
     <string name="setting_announce_other">播报其他对话中的提及</string>

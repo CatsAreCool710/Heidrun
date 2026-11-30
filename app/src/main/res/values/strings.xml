@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">Screen reader</string>
     <string name="speech_engine_tts">Text-to-speech</string>
     <string name="setting_speech_engine_desc">Screen reader speaks in your screen reader\'s voice. Text-to-speech uses Android\'s speech engine at the accessibility volume, and works even if a screen reader stops reading announcements.</string>
+    <string name="setting_keep_screen_on">Keep the screen on</string>
+    <string name="keep_screen_off">Off</string>
+    <string name="keep_screen_reading">While reading aloud</string>
+    <string name="keep_screen_open">While Heydrun is open</string>
+    <string name="setting_keep_screen_on_desc">So the screen doesn\'t turn off during a long message or a run of them. While reading aloud keeps it on until a little after the last line Heydrun had read should have been said. Only while Heydrun is on screen. Uses more battery.</string>
     <string name="setting_busy_summary">Summarise busy buffers</string>
     <string name="setting_busy_summary_desc">When lines come faster than they can be read, read a count once it quiets down, such as \"12 more messages in #linux\", instead of every line. Mentions are always read.</string>
     <string name="setting_announce_other">Announce mentions from other buffers</string>

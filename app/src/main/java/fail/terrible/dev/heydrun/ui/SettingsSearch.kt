@@ -314,6 +314,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_read_other_private_desc, keywords = "private message query notice nickserv chanserv service other buffer conversation background speech autospeak"),
     SettingsSearchEntry(R.string.setting_busy_summary, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_busy_summary_desc, keywords = "busy channel speech summary count fast flood read aloud"),
+    SettingsSearchEntry(R.string.setting_keep_screen_on, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_keep_screen_on_desc, keywords = "screen timeout sleep awake display off wake read aloud"),
     SettingsSearchEntry(R.string.setting_speech_engine, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_speech_engine_desc, keywords = "accessibility screen reader talkback speech tts text to speech voice engine"),
     SettingsSearchEntry(R.string.setting_speech_order, SettingsCategory.ACCESSIBILITY,

@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">Leitor de tela</string>
     <string name="speech_engine_tts">Conversão de texto em voz</string>
     <string name="setting_speech_engine_desc">Leitor de tela fala com a voz do seu leitor de tela. Conversão de texto em voz usa o mecanismo de voz do Android no volume de acessibilidade e funciona mesmo que um leitor de tela pare de ler os anúncios.</string>
+    <string name="setting_keep_screen_on">Manter o ecrã ligado</string>
+    <string name="keep_screen_off">Desligado</string>
+    <string name="keep_screen_reading">Durante a leitura em voz alta</string>
+    <string name="keep_screen_open">Enquanto o Heydrun está aberto</string>
+    <string name="setting_keep_screen_on_desc">Para o ecrã não se desligar durante uma mensagem longa ou uma série delas. Durante a leitura mantém-no ligado até pouco depois de a última linha lida pelo Heydrun dever ter sido dita. Só com o Heydrun no ecrã. Gasta mais bateria.</string>
     <string name="setting_busy_summary">Resumir conversas movimentadas</string>
     <string name="setting_busy_summary_desc">Quando as linhas chegam mais rápido do que podem ser lidas, uma contagem é lida quando acalma, como \"mais 12 mensagens em #linux\", em vez de cada linha. Menções são sempre lidas.</string>
     <string name="setting_announce_other">Anunciar menções de outras conversas</string>

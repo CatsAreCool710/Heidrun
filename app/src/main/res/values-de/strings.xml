@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">Screenreader</string>
     <string name="speech_engine_tts">Text-in-Sprache</string>
     <string name="setting_speech_engine_desc">Screenreader spricht mit der Stimme deines Screenreaders. Text-in-Sprache nutzt die Sprachausgabe von Android mit der Bedienungshilfen-Lautstärke und funktioniert auch, wenn ein Screenreader keine Ansagen mehr liest.</string>
+    <string name="setting_keep_screen_on">Bildschirm anlassen</string>
+    <string name="keep_screen_off">Aus</string>
+    <string name="keep_screen_reading">Beim Vorlesen</string>
+    <string name="keep_screen_open">Solange Heydrun offen ist</string>
+    <string name="setting_keep_screen_on_desc">Damit der Bildschirm bei einer langen Nachricht oder vielen hintereinander nicht ausgeht. Beim Vorlesen bleibt er an, bis kurz nachdem die letzte von Heydrun vorgelesene Zeile gesagt sein sollte. Nur solange Heydrun angezeigt wird. Braucht mehr Akku.</string>
     <string name="setting_busy_summary">Belebte Unterhaltungen zusammenfassen</string>
     <string name="setting_busy_summary_desc">Kommen Zeilen schneller, als sie gelesen werden können, wird nach einer Pause eine Zahl vorgelesen, etwa „12 weitere Nachrichten in #linux“, statt jeder Zeile. Erwähnungen werden immer vorgelesen.</string>
     <string name="setting_announce_other">Erwähnungen aus anderen Unterhaltungen ansagen</string>

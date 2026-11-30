@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">Програма зчитування з екрана</string>
     <string name="speech_engine_tts">Синтез мовлення</string>
     <string name="setting_speech_engine_desc">Програма зчитування говорить своїм голосом. Синтез мовлення використовує мовний рушій Android з гучністю спеціальних можливостей і працює, навіть якщо програма зчитування перестане читати оголошення.</string>
+    <string name="setting_keep_screen_on">Не вимикати екран</string>
+    <string name="keep_screen_off">Вимк.</string>
+    <string name="keep_screen_reading">Під час читання вголос</string>
+    <string name="keep_screen_open">Поки Heydrun відкрито</string>
+    <string name="setting_keep_screen_on_desc">Щоб екран не згасав під час довгого повідомлення чи низки повідомлень. Під час читання він лишається увімкненим до трохи пізніше, ніж мав прозвучати останній прочитаний Heydrun рядок. Лише поки Heydrun на екрані. Витрачає більше заряду.</string>
     <string name="setting_busy_summary">Підсумки для жвавих розмов</string>
     <string name="setting_busy_summary_desc">Якщо рядки надходять швидше, ніж їх можна прочитати, після затишшя читається число, наприклад «ще 12 повідомлень у #linux», а не кожен рядок. Згадки читаються завжди.</string>
     <string name="setting_announce_other">Оголошувати згадки з інших розмов</string>

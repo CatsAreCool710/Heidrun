@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">Schermlezer</string>
     <string name="speech_engine_tts">Tekst-naar-spraak</string>
     <string name="setting_speech_engine_desc">Schermlezer spreekt met de stem van je schermlezer. Tekst-naar-spraak gebruikt de spraakengine van Android op het toegankelijkheidsvolume en werkt ook als een schermlezer geen meldingen meer voorleest.</string>
+    <string name="setting_keep_screen_on">Scherm aan laten</string>
+    <string name="keep_screen_off">Uit</string>
+    <string name="keep_screen_reading">Tijdens voorlezen</string>
+    <string name="keep_screen_open">Zolang Heydrun open is</string>
+    <string name="setting_keep_screen_on_desc">Zodat het scherm niet uitgaat tijdens een lang bericht of een reeks berichten. Tijdens voorlezen houdt het aan tot kort nadat de laatste regel die Heydrun voorlas gezegd zou moeten zijn. Alleen als Heydrun op het scherm staat. Kost meer batterij.</string>
     <string name="setting_busy_summary">Drukke gesprekken samenvatten</string>
     <string name="setting_busy_summary_desc">Komen regels sneller binnen dan ze voorgelezen kunnen worden, dan wordt na een stilte een aantal voorgelezen, zoals \"12 berichten meer in #linux\". Vermeldingen worden altijd voorgelezen.</string>
     <string name="setting_announce_other">Vermeldingen uit andere gesprekken aankondigen</string>

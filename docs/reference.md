@@ -167,6 +167,7 @@ Heydrun's own sounds and vibrations have a Settings category of their own.
 
 Nine groups: Voice, Read aloud, Messages from other buffers, How messages read, Spoken alerts, Vision, Hearing, Interaction and Keyboard shortcuts. Each is described in [Using Heydrun with a screen reader](screen-readers.md#accessibility-settings). Also:
 
+- **Keep the screen on**, under Read aloud: off by default. So the screen doesn't turn off during a long message or a run of them. **While reading aloud** keeps it on until about ten seconds after the last line Heydrun had read should have been said, reckoned from each line's length, as the screen reader doesn't say when it's done; **While Heydrun is open** keeps it on all the time Heydrun is on screen. Only while Heydrun is on screen, as Android allows, and it uses more battery.
 - **Voice speed** and **Voice pitch**, under Voice: shown with Speak with set to Text-to-speech. Heydrun's own voice only, from 0.5 to 3 and 0.5 to 2, where 1 is normal; your screen reader keeps its own. Also `/ttsrate` and `/ttspitch`.
 - **Caps Lock check**, under Spoken alerts: on by default. After a message of five or more letters sent all in capitals, Heydrun says "Sent in capitals. Is Caps Lock on?", as mIRC With Speech did.
 - **Scripts can speak**, under Spoken alerts: on by default. A script's `speak` is said through your screen reader or Heydrun's voice, for a spoken cue such as "your turn", a few lines at a time at most, while Heydrun is open and Do not disturb is off. See [Accessible scripts](scripting-for-screen-readers.md).

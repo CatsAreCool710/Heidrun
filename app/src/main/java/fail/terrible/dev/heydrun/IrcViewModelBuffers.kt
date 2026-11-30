@@ -1727,6 +1727,7 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
     if (text.isBlank()) return
     // Text-to-speech, unless its engine can't be used right now: then the screen reader.
     val ss = _state.value.settings
+    noteReading(text, ss)
     ttsSpeaker.rate = ss.speechRate
     ttsSpeaker.pitch = ss.speechPitch
     if (ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, key)) return

@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">Lecteur d\'écran</string>
     <string name="speech_engine_tts">Synthèse vocale</string>
     <string name="setting_speech_engine_desc">Lecteur d\'écran parle avec la voix de votre lecteur d\'écran. Synthèse vocale utilise le moteur vocal d\'Android au volume d\'accessibilité, et fonctionne même si un lecteur d\'écran cesse de lire les annonces.</string>
+    <string name="setting_keep_screen_on">Garder l\'écran allumé</string>
+    <string name="keep_screen_off">Désactivé</string>
+    <string name="keep_screen_reading">Pendant la lecture à voix haute</string>
+    <string name="keep_screen_open">Tant que Heydrun est ouvert</string>
+    <string name="setting_keep_screen_on_desc">Pour que l\'écran ne s\'éteigne pas pendant un long message ou une série de messages. Pendant la lecture le garde allumé jusqu\'à peu après que la dernière ligne lue par Heydrun devrait avoir été dite. Seulement quand Heydrun est à l\'écran. Consomme plus de batterie.</string>
     <string name="setting_busy_summary">Résumer les conversations chargées</string>
     <string name="setting_busy_summary_desc">Quand les lignes arrivent plus vite qu\'elles ne peuvent être lues, un décompte est lu au calme, comme « 12 messages de plus dans #linux », au lieu de chaque ligne. Les mentions sont toujours lues.</string>
     <string name="setting_announce_other">Annoncer les mentions des autres conversations</string>

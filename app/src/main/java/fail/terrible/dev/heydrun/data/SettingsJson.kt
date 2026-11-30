@@ -163,6 +163,8 @@ internal object SettingsJson {
                         o.optString("speechEngine", fail.terrible.dev.heydrun.SpeechEngine.SCREEN_READER.name)
                     )
                 }.getOrDefault(fail.terrible.dev.heydrun.SpeechEngine.SCREEN_READER),
+                keepScreenOn = runCatching { fail.terrible.dev.heydrun.KeepScreenOn.valueOf(o.optString("keepScreenOn", "OFF")) }
+                    .getOrDefault(fail.terrible.dev.heydrun.KeepScreenOn.OFF),
                 speechTemplate = o.optString("speechTemplate", ""),
                 speechStripBrackets = o.optBoolean("speechStripBrackets", true),
                 defaultShowNickList = o.optBoolean("defaultShowNickList", true),
@@ -392,6 +394,7 @@ internal object SettingsJson {
         o.put("speechOrder", s.speechOrder.name)
         o.put("speechTime", s.speechTime.name)
         o.put("speechEngine", s.speechEngine.name)
+        o.put("keepScreenOn", s.keepScreenOn.name)
         o.put("speechBusySummary", s.speechBusySummary)
         o.put("announceOtherConversations", s.announceOtherConversations)
         o.put("readOtherPrivate", s.readOtherPrivate)

@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">스크린 리더</string>
     <string name="speech_engine_tts">텍스트 음성 변환</string>
     <string name="setting_speech_engine_desc">스크린 리더는 스크린 리더의 음성으로 읽습니다. 텍스트 음성 변환은 접근성 볼륨으로 Android 음성 엔진을 사용하며, 스크린 리더가 안내를 읽지 않게 되어도 작동합니다.</string>
+    <string name="setting_keep_screen_on">화면 켜짐 유지</string>
+    <string name="keep_screen_off">끔</string>
+    <string name="keep_screen_reading">소리 내어 읽는 동안</string>
+    <string name="keep_screen_open">Heydrun이 열려 있는 동안</string>
+    <string name="setting_keep_screen_on_desc">긴 메시지나 연속된 메시지 도중에 화면이 꺼지지 않게 합니다. 소리 내어 읽는 동안은 Heydrun이 마지막으로 읽은 줄이 끝날 무렵의 조금 뒤까지 켜 둡니다. Heydrun이 화면에 있을 때만 적용됩니다. 배터리를 더 씁니다.</string>
     <string name="setting_busy_summary">바쁜 대화 요약</string>
     <string name="setting_busy_summary_desc">읽을 수 있는 것보다 빨리 줄이 오면, 조용해진 뒤 \"#linux에 메시지 12개 더\"처럼 개수를 읽습니다. 멘션은 항상 읽습니다.</string>
     <string name="setting_announce_other">다른 대화의 멘션 알리기</string>

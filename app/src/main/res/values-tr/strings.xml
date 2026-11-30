@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">Ekran okuyucu</string>
     <string name="speech_engine_tts">Metin okuma</string>
     <string name="setting_speech_engine_desc">Ekran okuyucu, ekran okuyucunuzun sesiyle konuşur. Metin okuma, Android\'in konuşma motorunu erişilebilirlik ses düzeyinde kullanır ve bir ekran okuyucu duyuruları okumayı bıraksa bile çalışır.</string>
+    <string name="setting_keep_screen_on">Ekranı açık tut</string>
+    <string name="keep_screen_off">Kapalı</string>
+    <string name="keep_screen_reading">Sesli okurken</string>
+    <string name="keep_screen_open">Heydrun açıkken</string>
+    <string name="setting_keep_screen_on_desc">Uzun bir mesaj ya da art arda gelen mesajlar sırasında ekran kapanmasın diye. Sesli okurken, Heydrun\'un okuduğu son satırın söylenmiş olması gereken andan biraz sonrasına kadar açık tutar. Yalnızca Heydrun ekrandayken. Daha çok pil kullanır.</string>
     <string name="setting_busy_summary">Yoğun sohbetleri özetle</string>
     <string name="setting_busy_summary_desc">Satırlar okunabileceğinden hızlı gelirse, sakinleşince her satır yerine \"#linux içinde 12 mesaj daha\" gibi bir sayı okunur. Bahsedilmeler her zaman okunur.</string>
     <string name="setting_announce_other">Diğer sohbetlerdeki bahsedilmeleri duyur</string>

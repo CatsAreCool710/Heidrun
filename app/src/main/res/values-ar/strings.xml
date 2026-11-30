@@ -181,6 +181,11 @@
     <string name="speech_engine_screen_reader">قارئ الشاشة</string>
     <string name="speech_engine_tts">تحويل النص إلى كلام</string>
     <string name="setting_speech_engine_desc">يتحدث قارئ الشاشة بصوت قارئ الشاشة لديك. يستخدم تحويل النص إلى كلام محرك الكلام في Android بمستوى صوت إمكانية الوصول، ويعمل حتى إذا توقف قارئ الشاشة عن قراءة الإعلانات.</string>
+    <string name="setting_keep_screen_on">إبقاء الشاشة مضاءة</string>
+    <string name="keep_screen_off">متوقف</string>
+    <string name="keep_screen_reading">أثناء القراءة بصوت عالٍ</string>
+    <string name="keep_screen_open">أثناء فتح Heydrun</string>
+    <string name="setting_keep_screen_on_desc">حتى لا تنطفئ الشاشة أثناء رسالة طويلة أو سلسلة منها. خيار أثناء القراءة يبقيها مضاءة حتى قليل بعد انتهاء آخر سطر قرأه Heydrun. فقط أثناء ظهور Heydrun على الشاشة. يستهلك بطارية أكثر.</string>
     <string name="setting_busy_summary">تلخيص المحادثات المزدحمة</string>
     <string name="setting_busy_summary_desc">عندما تصل الأسطر أسرع من قراءتها، تُقرأ أعدادها عند الهدوء، مثل «12 رسالة أخرى في ‎#linux»، بدلاً من كل سطر. تُقرأ الإشارات دائمًا.</string>
     <string name="setting_announce_other">الإعلان عن الإشارات من المحادثات الأخرى</string>

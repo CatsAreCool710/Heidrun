@@ -593,6 +593,10 @@ class IrcViewModel(
     @Volatile internal var conversationOrder: List<String> = emptyList()
     /** Reads lines aloud when the user chose text-to-speech over the screen reader. */
     internal val ttsSpeaker by lazy { TtsSpeaker(appContext) }
+    /** When the lines handed to the screen reader or Heydrun's voice should have been read: see noteReading. */
+    internal val readingUntilMs = kotlinx.coroutines.flow.MutableStateFlow(0L)
+    /** Whether the screen is kept on now, as Keep the screen on has it; the activity follows it. */
+    internal val keepScreenOnNow: kotlinx.coroutines.flow.StateFlow<Boolean> by lazy { keepScreenOnFlow() }
     /** The app's vibrations, one for each kind of event. */
     internal val appHaptics by lazy { AppHaptics(appContext) }
     /** The app's own sounds, for the volume they follow; made as settings are read, with them on. */

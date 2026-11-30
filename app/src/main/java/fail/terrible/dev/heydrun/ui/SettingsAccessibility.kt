@@ -98,6 +98,20 @@ if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) item(key = "voice_rate") {
 }
 item(key = "a11y_hdr_aloud") { SettingsSubheading(stringResource(R.string.a11y_group_aloud)) }
 item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
+item(key = "keep_screen_on") {
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_keep_screen_on),
+            choices = listOf(
+                fail.terrible.dev.heydrun.KeepScreenOn.OFF to stringResource(R.string.keep_screen_off),
+                fail.terrible.dev.heydrun.KeepScreenOn.WHILE_READING to stringResource(R.string.keep_screen_reading),
+                fail.terrible.dev.heydrun.KeepScreenOn.WHILE_OPEN to stringResource(R.string.keep_screen_open),
+            ),
+            current = s.keepScreenOn,
+        ) { v -> onUpdate { copy(keepScreenOn = v) } }
+        Text(stringResource(R.string.setting_keep_screen_on_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
 if (s.readMessagesAloud) {
     item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
     // Which buffers are read: the one on screen, the one you're in, or all, as mIRC With Speech and

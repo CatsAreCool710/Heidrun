@@ -24,6 +24,8 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import fail.terrible.dev.heydrun.ui.AppRoot
 import fail.terrible.dev.heydrun.ui.FloatingWindow
 
@@ -71,6 +73,14 @@ class MainActivity : ComponentActivity() {
         // A recreated activity still carries the intent it was first started with; acting on it
         // again would repeat a notification action such as Quit.
         if (savedInstanceState == null) processIntent(intent)
+
+        // Keep the screen on, as the setting has it.
+        lifecycleScope.launch {
+            vm.keepScreenOnNow.collect { on ->
+                if (on) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            }
+        }
 
         setContent {
             AppRoot(

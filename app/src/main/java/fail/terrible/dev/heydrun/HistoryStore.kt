@@ -37,15 +37,24 @@ import org.json.JSONObject
  */
 class HistoryStore(context: Context?, name: String? = FILE_NAME) {
     private val helper = object : SQLiteOpenHelper(context, name, null, VERSION) {
+        // Reading scrollback never waits on a line being kept.
+        override fun onConfigure(db: SQLiteDatabase) {
+            db.enableWriteAheadLogging()
+        }
+
         override fun onCreate(db: SQLiteDatabase) {
+            // event: a join, part, quit, nick or mode change and the like, which can go sooner
+            // than what people said; mention: a line that mentions you, for the Mentions list.
             db.execSQL(
                 "CREATE TABLE lines (id INTEGER PRIMARY KEY, net TEXT NOT NULL, buffer TEXT NOT NULL, " +
                     "time INTEGER NOT NULL, msgid TEXT, sender TEXT, text TEXT NOT NULL, " +
-                    "action INTEGER NOT NULL DEFAULT 0, extra TEXT)"
+                    "action INTEGER NOT NULL DEFAULT 0, event INTEGER NOT NULL DEFAULT 0, " +
+                    "mention INTEGER NOT NULL DEFAULT 0, extra TEXT)"
             )
             db.execSQL("CREATE INDEX lines_place ON lines (net, buffer, time, id)")
             db.execSQL("CREATE UNIQUE INDEX lines_msgid ON lines (net, buffer, msgid) WHERE msgid IS NOT NULL")
             db.execSQL("CREATE INDEX lines_time ON lines (time)")
+            db.execSQL("CREATE INDEX lines_mention ON lines (time) WHERE mention = 1")
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
@@ -58,7 +67,7 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
      * message id that arrives again with one, as our own line does when the server replays it,
      * takes the id. Returns true when a line was added.
      */
-    fun add(netId: String, buffer: String, m: UiMessage, skewMs: Long = SKEW_MS): Boolean {
+    fun add(netId: String, buffer: String, m: UiMessage, skewMs: Long = SKEW_MS, event: Boolean = false): Boolean {
         val key = buffer.lowercase()
         if (m.msgId != null) {
             if (exists("msgid = ?", netId, key, m.msgId)) return false
@@ -78,6 +87,8 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
             put("sender", m.from)
             put("text", m.text)
             put("action", if (m.isAction) 1 else 0)
+            put("event", if (event) 1 else 0)
+            put("mention", if (m.isMention) 1 else 0)
             put("extra", extraOf(m))
         }
         return db.insert("lines", null, values) != -1L
@@ -85,15 +96,70 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
 
     /**
      * Up to [limit] lines of [buffer] on [netId], oldest first: the newest ones, or with [beforeMs]
-     * the newest before that moment.
+     * the newest before that moment, or with [fromMs] the first from that moment on. Without
+     * events, with [messagesOnly].
      */
-    fun lines(netId: String, buffer: String, limit: Int, nextId: () -> Long, beforeMs: Long? = null): List<UiMessage> {
+    fun lines(
+        netId: String, buffer: String, limit: Int, nextId: () -> Long,
+        beforeMs: Long? = null, fromMs: Long? = null, messagesOnly: Boolean = false,
+    ): List<UiMessage> {
         val where = StringBuilder("net = ? AND buffer = ?")
         val args = mutableListOf(netId, buffer.lowercase())
         if (beforeMs != null) { where.append(" AND time < ?"); args.add(beforeMs.toString()) }
-        return db.query("lines", COLUMNS, where.toString(), args.toTypedArray(), null, null, "time DESC, id DESC", limit.toString())
+        if (fromMs != null) { where.append(" AND time >= ?"); args.add(fromMs.toString()) }
+        if (messagesOnly) where.append(" AND event = 0")
+        val forward = fromMs != null && beforeMs == null
+        val found = db.query("lines", COLUMNS, where.toString(), args.toTypedArray(), null, null,
+            if (forward) "time ASC, id ASC" else "time DESC, id DESC", limit.toString())
             .use { c -> buildList { while (c.moveToNext()) add(read(c, nextId)) } }
-            .asReversed()
+        return if (forward) found else found.asReversed()
+    }
+
+    /** The lines around [timeMs] in [buffer] on [netId]: [before] before it and [after] from it on, oldest first. */
+    fun around(netId: String, buffer: String, timeMs: Long, before: Int, after: Int, nextId: () -> Long): List<UiMessage> =
+        lines(netId, buffer, before, nextId, beforeMs = timeMs) + lines(netId, buffer, after, nextId, fromMs = timeMs)
+
+    /** The oldest kept moment in [buffer] on [netId], or null with nothing kept. */
+    fun oldest(netId: String, buffer: String): Long? =
+        db.rawQuery("SELECT MIN(time) FROM lines WHERE net = ? AND buffer = ?", arrayOf(netId, buffer.lowercase()))
+            .use { if (it.moveToFirst() && !it.isNull(0)) it.getLong(0) else null }
+
+    /** Lines that mention you, newest first. */
+    fun mentions(limit: Int, nextId: () -> Long): List<Found> =
+        db.query("lines", arrayOf("net", "buffer") + COLUMNS, "mention = 1", null, null, null, "time DESC, id DESC", limit.toString())
+            .use { c -> buildList { while (c.moveToNext()) add(Found(c.getString(0), c.getString(1), read(c, nextId, offset = 2))) } }
+
+    /** Every conversation with lines kept, as (network id, buffer). */
+    fun conversations(): List<Pair<String, String>> =
+        db.rawQuery("SELECT DISTINCT net, buffer FROM lines ORDER BY net, buffer", null)
+            .use { c -> buildList { while (c.moveToNext()) add(c.getString(0) to c.getString(1)) } }
+
+    /** Each kept line of [buffer] on [netId], oldest first, a page at a time, to [each]. */
+    fun forEachLine(netId: String, buffer: String, nextId: () -> Long, each: (UiMessage) -> Unit) {
+        var afterTime = Long.MIN_VALUE
+        var afterId = -1L
+        while (true) {
+            val page = db.query("lines", arrayOf("id") + COLUMNS,
+                "net = ? AND buffer = ? AND (time > ? OR (time = ? AND id > ?))",
+                arrayOf(netId, buffer.lowercase(), afterTime.toString(), afterTime.toString(), afterId.toString()),
+                null, null, "time ASC, id ASC", "500")
+                .use { c -> buildList { while (c.moveToNext()) add(c.getLong(0) to read(c, nextId, offset = 1)) } }
+            if (page.isEmpty()) return
+            page.forEach { each(it.second) }
+            afterTime = page.last().second.timeMs
+            afterId = page.last().first
+        }
+    }
+
+    /** Keeps [reactions] with the kept line [msgId], as they are now. */
+    fun setReactions(netId: String, buffer: String, msgId: String, reactions: Map<String, Set<String>>) {
+        val key = buffer.lowercase()
+        val extra = db.query("lines", arrayOf("extra"), "net = ? AND buffer = ? AND msgid = ?", arrayOf(netId, key, msgId), null, null, null, "1")
+            .use { if (it.moveToFirst()) (it.getString(0) ?: "") else null } ?: return
+        val o = runCatching { JSONObject(extra.ifEmpty { "{}" }) }.getOrElse { JSONObject() }
+        if (reactions.isEmpty()) o.remove("react") else o.put("react", reactionsJson(reactions))
+        db.update("lines", ContentValues().apply { put("extra", if (o.length() == 0) null else o.toString()) },
+            "net = ? AND buffer = ? AND msgid = ?", arrayOf(netId, key, msgId))
     }
 
     /** Lines of every buffer whose text contains [query], ignoring case, newest first; from [sender] only, with one. */
@@ -120,6 +186,44 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
     fun replaceText(netId: String, buffer: String, msgId: String, text: String): Boolean {
         val values = ContentValues().apply { put("text", text); put("sender", null as String?); put("action", 0); put("extra", null as String?) }
         return db.update("lines", values, "net = ? AND buffer = ? AND msgid = ?", arrayOf(netId, buffer.lowercase(), msgId)) > 0
+    }
+
+    /** Forgets events, such as joins and parts, older than [days] days; 0 keeps them all. */
+    fun forgetEventsOlderThan(days: Int, nowMs: Long = System.currentTimeMillis()): Int =
+        if (days <= 0) 0 else db.delete("lines", "event = 1 AND time < ?", arrayOf((nowMs - days * DAY_MS).toString()))
+
+    /** Bytes the database takes. */
+    fun usedBytes(): Long {
+        fun pragma(name: String) = db.rawQuery("PRAGMA $name", null).use { if (it.moveToFirst()) it.getLong(0) else 0L }
+        return pragma("page_count") * pragma("page_size")
+    }
+
+    /**
+     * About what the kept lines take, their text and the rest, with their share of the indexes.
+     * Unlike [usedBytes], it falls as soon as lines go, before the file is compacted.
+     */
+    private fun linesBytes(): Long =
+        db.rawQuery("SELECT IFNULL(SUM(LENGTH(text) + LENGTH(IFNULL(extra, '')) + LENGTH(IFNULL(sender, '')) + " +
+            "2 * LENGTH(IFNULL(msgid, '')) + 2 * LENGTH(buffer) + 2 * LENGTH(net) + $ROW_BYTES), 0) FROM lines", null)
+            .use { if (it.moveToFirst()) it.getLong(0) else 0L }
+
+    /**
+     * Forgets the oldest lines, a batch at a time, until the rest take at most [maxBytes], events
+     * first with [eventsFirst], then compacts the file so it's that size. 0 is no limit. Returns
+     * how many went.
+     */
+    fun trimTo(maxBytes: Long, eventsFirst: Boolean = false): Int {
+        if (maxBytes <= 0 || usedBytes() <= maxBytes) return 0
+        var gone = 0
+        for (which in if (eventsFirst) listOf("event = 1", "1") else listOf("1")) {
+            while (linesBytes() > maxBytes) {
+                val n = db.delete("lines", "id IN (SELECT id FROM lines WHERE $which ORDER BY time ASC LIMIT 500)", null)
+                if (n == 0) break
+                gone += n
+            }
+        }
+        if (gone > 0) db.execSQL("VACUUM")
+        return gone
     }
 
     /** Forgets lines older than [days] days; 0 keeps them all. Returns how many went. */
@@ -177,8 +281,15 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
             relayedBy = text("via"),
             presence = text("presence")?.let { n -> Presence.entries.firstOrNull { it.name == n } },
             isMention = flag("mention"),
+            reactions = extra?.optJSONObject("react")?.let { r ->
+                r.keys().asSequence().associateWith { k -> r.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.getString(it) }.toSet() }.orEmpty() }
+            }.orEmpty(),
             fromLog = true,
         )
+    }
+
+    private fun reactionsJson(reactions: Map<String, Set<String>>) = JSONObject().apply {
+        for ((k, nicks) in reactions) put(k, org.json.JSONArray(nicks.toList()))
     }
 
     /** The rest of what's shown for [m], as JSON, or null when there's none. */
@@ -194,6 +305,7 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         m.relayedBy?.let { o.put("via", it) }
         m.presence?.let { o.put("presence", it.name) }
         if (m.isMention) o.put("mention", true)
+        if (m.reactions.isNotEmpty()) o.put("react", reactionsJson(m.reactions))
         return if (o.length() == 0) null else o.toString()
     }
 
@@ -206,5 +318,7 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         /** The same for our own lines, kept at the phone's time and replayed at the server's. */
         const val OWN_SKEW_MS = BufferLog.OWN_SIGNATURE_SKEW_SECONDS * 1000
         private val COLUMNS = arrayOf("time", "msgid", "sender", "text", "action", "extra")
+        /** What a line takes besides its text: its numbers, its row and its place in each index. */
+        private const val ROW_BYTES = 64
     }
 }

@@ -131,6 +131,71 @@ class HistoryStoreTest {
     }
 
     @Test
+    fun eventsCanGoSoonerAndBeLeftOutOfScrollback() {
+        val day = 24L * 60 * 60 * 1000
+        store.add("n1", "#c", line(0, null, "bob has joined"), event = true)
+        store.add("n1", "#c", line(1, "bob", "hi"))
+        store.add("n1", "#c", UiMessage(id = 0, timeMs = t0 + 5 * day, from = null, text = "eve has joined"), event = true)
+        assertEquals(listOf("hi", "eve has joined"), store.lines("n1", "#c", 50, next, messagesOnly = false).drop(1).map { it.text })
+        assertEquals(listOf("hi"), store.lines("n1", "#c", 50, next, messagesOnly = true).map { it.text })
+        assertEquals(1, store.forgetEventsOlderThan(3, nowMs = t0 + 6 * day))
+        assertEquals(listOf("hi", "eve has joined"), texts())
+    }
+
+    @Test
+    fun linesFromAMomentAndAroundOne() {
+        for (i in 1..10) store.add("n1", "#c", line(i, "a", "m$i"))
+        assertEquals(listOf("m4", "m5", "m6"), store.lines("n1", "#c", 3, next, fromMs = t0 + 4000).map { it.text })
+        assertEquals(listOf("m3", "m4", "m5", "m6"), store.around("n1", "#c", t0 + 5000, 2, 2, next).map { it.text })
+        assertEquals(t0 + 1000, store.oldest("n1", "#c"))
+        assertEquals(null, store.oldest("n1", "#none"))
+    }
+
+    @Test
+    fun mentionsAreFoundNewestFirst() {
+        store.add("n1", "#c", line(1, "bob", "me: hi").copy(isMention = true))
+        store.add("n1", "#c", line(2, "bob", "nothing"))
+        store.add("n2", "#d", line(3, "eve", "hey me").copy(isMention = true))
+        val found = store.mentions(10, next)
+        assertEquals(listOf("hey me", "me: hi"), found.map { it.line.text })
+        assertTrue(found.all { it.line.isMention })
+        assertEquals("#d", found[0].buffer)
+    }
+
+    @Test
+    fun reactionsAreKeptAndFollowChanges() {
+        store.add("n1", "#c", line(1, "bob", "nice", "b1").copy(reactions = mapOf("👍" to setOf("eve"))))
+        assertEquals(mapOf("👍" to setOf("eve")), store.lines("n1", "#c", 5, next).single().reactions)
+        store.setReactions("n1", "#c", "b1", mapOf("👍" to setOf("eve", "me"), "lol" to setOf("dan")))
+        assertEquals(mapOf("👍" to setOf("eve", "me"), "lol" to setOf("dan")), store.lines("n1", "#c", 5, next).single().reactions)
+        store.setReactions("n1", "#c", "b1", emptyMap())
+        assertEquals(emptyMap<String, Set<String>>(), store.lines("n1", "#c", 5, next).single().reactions)
+    }
+
+    @Test
+    fun aSizeLimitForgetsTheOldestEventsFirst() {
+        val words = "x".repeat(400)
+        for (i in 1..300) store.add("n1", "#c", line(i, if (i % 2 == 0) null else "a", "$i $words"), event = i % 2 == 0)
+        val full = store.usedBytes()
+        assertTrue(store.trimTo(full / 2, eventsFirst = true) > 0)
+        assertTrue("${store.usedBytes()} of $full", store.usedBytes() <= full * 6 / 10)
+        val left = store.lines("n1", "#c", 500, next)
+        // The events went before any message did.
+        assertTrue(left.count { it.from == null } < left.count { it.from != null })
+        assertEquals(0, store.trimTo(0))
+    }
+
+    @Test
+    fun everyConversationAndEveryLineInOrder() {
+        for (i in 1..1200) store.add("n1", "#c", line(i, "a", "m$i"))
+        store.add("n2", "#d", line(1, "a", "x"))
+        assertEquals(listOf("n1" to "#c", "n2" to "#d"), store.conversations())
+        val seen = ArrayList<String>()
+        store.forEachLine("n1", "#c", next) { seen += it.text }
+        assertEquals((1..1200).map { "m$it" }, seen)
+    }
+
+    @Test
     fun searchFindsWordsInAnyCaseNewestFirst() {
         store.add("n1", "#c", line(1, "a", "Hello there"))
         store.add("n1", "#d", line(2, "b", "well HELLO"))

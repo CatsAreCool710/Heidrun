@@ -1789,6 +1789,19 @@ class IrcViewModel(
         }
     }
 
+    /** Writes the whole kept history into [uri], a document the user chose to create, as text files in a zip. */
+    fun exportKeptHistory(uri: android.net.Uri) {
+        viewModelScope.launch {
+            val ok = withContext(historyLane) {
+                runCatching {
+                    appContext.contentResolver.openOutputStream(uri)?.use { writeKeptHistoryZip(it) }
+                        ?: throw java.io.IOException("no output stream")
+                }.isSuccess
+            }
+            logsToast(if (ok) R.string.setting_history_exported else R.string.setting_history_export_failed)
+        }
+    }
+
     /** Zip every log kept in app storage into [uri], a document the user chose to create. */
     fun exportInternalLogs(uri: android.net.Uri) {
         viewModelScope.launch {

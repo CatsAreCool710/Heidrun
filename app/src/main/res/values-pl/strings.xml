@@ -686,6 +686,9 @@
     <string name="setting_history_size">Historia zajmuje %1$s</string>
     <string name="setting_history_none">Brak zachowanej historii</string>
     <string name="setting_history_delete">Usuń historię</string>
+    <string name="setting_history_export">Eksportuj historię</string>
+    <string name="setting_history_exported">Historia wyeksportowana</string>
+    <string name="setting_history_export_failed">Nie udało się wyeksportować historii</string>
     <string name="setting_history_delete_title">Usunąć zachowaną historię?</string>
     <string name="setting_history_delete_body">Trwale usuwa zachowaną historię wszystkich sieci; nie można tego cofnąć. Otwarte bufory nadal pokazują to, co już wczytały.</string>
     <string name="setting_history_deleted">Historia usunięta</string>

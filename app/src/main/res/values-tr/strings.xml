@@ -686,6 +686,9 @@
     <string name="setting_history_size">Geçmiş %1$s kullanıyor</string>
     <string name="setting_history_none">Henüz saklanan geçmiş yok</string>
     <string name="setting_history_delete">Geçmişi sil</string>
+    <string name="setting_history_export">Geçmişi dışa aktar</string>
+    <string name="setting_history_exported">Geçmiş dışa aktarıldı</string>
+    <string name="setting_history_export_failed">Geçmiş dışa aktarılamadı</string>
     <string name="setting_history_delete_title">Saklanan geçmiş silinsin mi?</string>
     <string name="setting_history_delete_body">Bu, tüm ağların saklanan geçmişini kalıcı olarak siler ve geri alınamaz. Açık arabellekler yüklediklerini göstermeye devam eder.</string>
     <string name="setting_history_deleted">Geçmiş silindi</string>

@@ -686,6 +686,9 @@
     <string name="setting_history_size">Історія займає %1$s</string>
     <string name="setting_history_none">Історію ще не збережено</string>
     <string name="setting_history_delete">Видалити історію</string>
+    <string name="setting_history_export">Експортувати історію</string>
+    <string name="setting_history_exported">Історію експортовано</string>
+    <string name="setting_history_export_failed">Не вдалося експортувати історію</string>
     <string name="setting_history_delete_title">Видалити збережену історію?</string>
     <string name="setting_history_delete_body">Це назавжди видалить збережену історію всіх мереж, без можливості скасування. Відкриті буфери й далі показуватимуть уже завантажене.</string>
     <string name="setting_history_deleted">Історію видалено</string>

@@ -686,6 +686,9 @@
     <string name="setting_history_size">يستخدم السجل %1$s</string>
     <string name="setting_history_none">لم يُحفظ أي سجل بعد</string>
     <string name="setting_history_delete">حذف السجل</string>
+    <string name="setting_history_export">تصدير السجل</string>
+    <string name="setting_history_exported">صُدّر السجل</string>
+    <string name="setting_history_export_failed">تعذّر تصدير السجل</string>
     <string name="setting_history_delete_title">حذف السجل المحفوظ؟</string>
     <string name="setting_history_delete_body">يحذف هذا السجل المحفوظ لكل الشبكات نهائيًا، ولا يمكن التراجع عنه. تبقى المحادثات المفتوحة تعرض ما حمّلته.</string>
     <string name="setting_history_deleted">حُذف السجل</string>

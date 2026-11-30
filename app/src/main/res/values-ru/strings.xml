@@ -686,6 +686,9 @@
     <string name="setting_history_size">История занимает %1$s</string>
     <string name="setting_history_none">История пока не сохранена</string>
     <string name="setting_history_delete">Удалить историю</string>
+    <string name="setting_history_export">Экспортировать историю</string>
+    <string name="setting_history_exported">История экспортирована</string>
+    <string name="setting_history_export_failed">Не удалось экспортировать историю</string>
     <string name="setting_history_delete_title">Удалить сохранённую историю?</string>
     <string name="setting_history_delete_body">Сохранённая история всех сетей будет удалена навсегда, без возможности отмены. Открытые буферы продолжат показывать уже загруженное.</string>
     <string name="setting_history_deleted">История удалена</string>

@@ -163,6 +163,24 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun exportWritesEachConversationAsItsLog() {
+        val h = app { copy(keepHistory = true) }
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :hello there")
+        h.hear(":bob!b@h PRIVMSG #c :\u0001ACTION waves\u0001")
+        h.waitFor { h.kept("#c").size >= 2 }
+        val bytes = java.io.ByteArrayOutputStream()
+        h.suspending { withContext(h.vm.historyLane) { h.vm.writeKeptHistoryZip(bytes) } }
+        val files = HashMap<String, String>()
+        java.util.zip.ZipInputStream(bytes.toByteArray().inputStream()).use { zip ->
+            while (true) { val e = zip.nextEntry ?: break; files[e.name] = zip.readBytes().decodeToString() }
+        }
+        val log = files.entries.single { "#c" in it.key }.value
+        assertTrue(log, "<bob> hello there" in log)
+        assertTrue(log, "*bob* waves" in log)
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

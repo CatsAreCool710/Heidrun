@@ -686,6 +686,9 @@
     <string name="setting_history_size">L’historique occupe %1$s</string>
     <string name="setting_history_none">Aucun historique conservé pour l’instant</string>
     <string name="setting_history_delete">Supprimer l’historique</string>
+    <string name="setting_history_export">Exporter l’historique</string>
+    <string name="setting_history_exported">Historique exporté</string>
+    <string name="setting_history_export_failed">Impossible d’exporter l’historique</string>
     <string name="setting_history_delete_title">Supprimer l’historique conservé ?</string>
     <string name="setting_history_delete_body">Cela supprime définitivement l’historique conservé de tous les réseaux, sans retour possible. Les tampons ouverts gardent ce qu’ils ont déjà chargé.</string>
     <string name="setting_history_deleted">Historique supprimé</string>

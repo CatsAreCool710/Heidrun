@@ -686,6 +686,9 @@
     <string name="setting_history_size">O histórico ocupa %1$s</string>
     <string name="setting_history_none">Ainda não há histórico guardado</string>
     <string name="setting_history_delete">Apagar histórico</string>
+    <string name="setting_history_export">Exportar histórico</string>
+    <string name="setting_history_exported">Histórico exportado</string>
+    <string name="setting_history_export_failed">Não foi possível exportar o histórico</string>
     <string name="setting_history_delete_title">Apagar o histórico guardado?</string>
     <string name="setting_history_delete_body">Isto apaga para sempre o histórico guardado de todas as redes e não pode ser desfeito. Os buffers abertos continuam a mostrar o que já carregaram.</string>
     <string name="setting_history_deleted">Histórico apagado</string>

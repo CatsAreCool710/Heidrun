@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.UiSettings
 import fail.terrible.dev.heydrun.ui.kit.KitButton
@@ -44,6 +45,7 @@ internal fun LazyListScope.keptHistorySettings(
     onePage: Boolean,
     historyBytesState: androidx.compose.runtime.MutableState<Long?>,
     confirmDeleteHistoryState: androidx.compose.runtime.MutableState<Boolean>,
+    exportHistoryLauncher: androidx.activity.result.ActivityResultLauncher<String>,
 ) {
     val historyBytes by historyBytesState
     var confirmDeleteHistory by confirmDeleteHistoryState
@@ -106,7 +108,14 @@ internal fun LazyListScope.keptHistorySettings(
                 else stringResource(R.string.setting_history_size, android.text.format.Formatter.formatShortFileSize(ctx, bytes)),
                 style = MaterialTheme.typography.bodySmall,
             )
-            if (bytes > 0L) KitButton(label = stringResource(R.string.setting_history_delete), onClick = { confirmDeleteHistory = true })
+            // As text, a file for each conversation, to read elsewhere or keep.
+            if (bytes > 0L) androidx.compose.foundation.layout.FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                KitButton(label = stringResource(R.string.setting_history_export), onClick = {
+                    val ts = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"))
+                    exportHistoryLauncher.launchPicker(ctx, "heydrun_history_$ts.zip")
+                })
+                KitButton(label = stringResource(R.string.setting_history_delete), onClick = { confirmDeleteHistory = true })
+            }
         }
     }
 }

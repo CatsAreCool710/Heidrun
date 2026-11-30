@@ -686,6 +686,9 @@
     <string name="setting_history_size">La cronologia occupa %1$s</string>
     <string name="setting_history_none">Nessuna cronologia conservata per ora</string>
     <string name="setting_history_delete">Elimina la cronologia</string>
+    <string name="setting_history_export">Esporta la cronologia</string>
+    <string name="setting_history_exported">Cronologia esportata</string>
+    <string name="setting_history_export_failed">Impossibile esportare la cronologia</string>
     <string name="setting_history_delete_title">Eliminare la cronologia conservata?</string>
     <string name="setting_history_delete_body">Elimina definitivamente la cronologia conservata di tutte le reti e non si può annullare. I buffer aperti continuano a mostrare ciò che hanno già caricato.</string>
     <string name="setting_history_deleted">Cronologia eliminata</string>

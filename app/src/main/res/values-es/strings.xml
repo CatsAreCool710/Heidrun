@@ -686,6 +686,9 @@
     <string name="setting_history_size">El historial ocupa %1$s</string>
     <string name="setting_history_none">Aún no hay historial guardado</string>
     <string name="setting_history_delete">Borrar historial</string>
+    <string name="setting_history_export">Exportar historial</string>
+    <string name="setting_history_exported">Historial exportado</string>
+    <string name="setting_history_export_failed">No se pudo exportar el historial</string>
     <string name="setting_history_delete_title">¿Borrar el historial guardado?</string>
     <string name="setting_history_delete_body">Esto borra para siempre el historial guardado de todas las redes y no se puede deshacer. Los búferes abiertos siguen mostrando lo que ya cargaron.</string>
     <string name="setting_history_deleted">Historial borrado</string>

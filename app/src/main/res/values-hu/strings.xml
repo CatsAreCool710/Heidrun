@@ -686,6 +686,9 @@
     <string name="setting_history_size">Az előzmények %1$s helyet foglalnak</string>
     <string name="setting_history_none">Még nincs megőrzött előzmény</string>
     <string name="setting_history_delete">Előzmények törlése</string>
+    <string name="setting_history_export">Előzmények exportálása</string>
+    <string name="setting_history_exported">Előzmények exportálva</string>
+    <string name="setting_history_export_failed">Nem sikerült exportálni az előzményeket</string>
     <string name="setting_history_delete_title">Törlöd a megőrzött előzményeket?</string>
     <string name="setting_history_delete_body">Ez véglegesen törli minden hálózat megőrzött előzményeit, és nem vonható vissza. A nyitott pufferek továbbra is mutatják, amit már betöltöttek.</string>
     <string name="setting_history_deleted">Előzmények törölve</string>

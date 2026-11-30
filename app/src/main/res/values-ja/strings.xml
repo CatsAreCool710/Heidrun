@@ -686,6 +686,9 @@
     <string name="setting_history_size">履歴の使用量: %1$s</string>
     <string name="setting_history_none">まだ履歴はありません</string>
     <string name="setting_history_delete">履歴を削除</string>
+    <string name="setting_history_export">履歴を書き出す</string>
+    <string name="setting_history_exported">履歴を書き出しました</string>
+    <string name="setting_history_export_failed">履歴を書き出せませんでした</string>
     <string name="setting_history_delete_title">保存した履歴を削除しますか？</string>
     <string name="setting_history_delete_body">すべてのネットワークの保存済み履歴を完全に削除します。元に戻せません。開いているバッファーは読み込み済みの分を表示し続けます。</string>
     <string name="setting_history_deleted">履歴を削除しました</string>

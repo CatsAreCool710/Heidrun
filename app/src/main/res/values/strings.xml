@@ -686,6 +686,9 @@
     <string name="setting_history_size">History uses %1$s</string>
     <string name="setting_history_none">No history kept yet</string>
     <string name="setting_history_delete">Delete history</string>
+    <string name="setting_history_export">Export history</string>
+    <string name="setting_history_exported">History exported</string>
+    <string name="setting_history_export_failed">Couldn\'t export the history</string>
     <string name="setting_history_delete_title">Delete the kept history?</string>
     <string name="setting_history_delete_body">This permanently deletes the kept history for every network, and can\'t be undone. Open buffers keep showing what they\'ve already loaded.</string>
     <string name="setting_history_deleted">History deleted</string>

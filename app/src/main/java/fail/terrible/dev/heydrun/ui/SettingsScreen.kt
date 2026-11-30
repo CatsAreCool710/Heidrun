@@ -134,6 +134,7 @@ fun SettingsScreen(
     onSettingsRequestDone: () -> Unit = {},
     /** Bytes the kept history takes. */
     onMeasureHistory: suspend () -> Long = { 0L },
+    onExportHistory: (Uri) -> Unit = {},
     onDeleteHistory: (onDone: () -> Unit) -> Unit = {},
     onImportBackup: (Uri) -> Unit = {},
     /** Restore again once the passphrase for a backup's passwords is known, or without them. */
@@ -192,6 +193,11 @@ fun SettingsScreen(
     val confirmDeleteHistoryState = remember { mutableStateOf(false) }
     var confirmDeleteHistory by confirmDeleteHistoryState
     LaunchedEffect(s.keepHistory) { historyBytes = onMeasureHistory() }
+    val exportHistoryLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/zip")
+    ) { uri: Uri? ->
+        if (uri != null) onExportHistory(uri)
+    }
     val exportLogsLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip")
     ) { uri: Uri? ->
@@ -618,7 +624,7 @@ fun SettingsScreen(
             }
 
             if (onePage || current == SettingsCategory.KEPT_HISTORY) {
-                keptHistorySettings(s, ctx, onUpdate, onePage, historyBytesState, confirmDeleteHistoryState)
+                keptHistorySettings(s, ctx, onUpdate, onePage, historyBytesState, confirmDeleteHistoryState, exportHistoryLauncher)
             }
 
             if (onePage || current == SettingsCategory.BACKUP) {

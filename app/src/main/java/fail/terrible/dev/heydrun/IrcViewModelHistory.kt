@@ -605,6 +605,28 @@ internal suspend fun IrcViewModel.searchKeptHistory(query: LogSearch.Query, netI
     }.take(limit)
 }
 
+/**
+ * Writes the whole kept history to [out] as a zip of text files, one for each conversation, in
+ * folders and files named and lines written as the logs are, so either can be read the same way.
+ * A network since deleted keeps its id as its folder's name. On [historyLane].
+ */
+internal fun IrcViewModel.writeKeptHistoryZip(out: java.io.OutputStream) {
+    val networks = _state.value.networks
+    java.util.zip.ZipOutputStream(out).use { zip ->
+        for ((netId, buffer) in history.conversations()) {
+            val netName = networks.firstOrNull { it.id == netId }?.name ?: netId
+            zip.putNextEntry(java.util.zip.ZipEntry(logs.networkDirName(netName) + "/" + logs.bufferFileName(buffer)))
+            val w = zip.bufferedWriter()
+            history.forEachLine(netId, buffer, { 0L }) { m ->
+                w.write(formatLogLine(m.timeMs, m.from, m.text, m.isAction))
+                w.write("\n")
+            }
+            w.flush()
+            zip.closeEntry()
+        }
+    }
+}
+
 /** True when [key]'s history is kept: as its own setting says, or as Keep history does. */
 internal fun IrcViewModel.keepsHistory(key: String): Boolean =
     channelPrefsFor(key).history ?: _state.value.settings.keepHistory

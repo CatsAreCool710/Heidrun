@@ -666,6 +666,7 @@ fun AppRoot(
                     onDeleteLogs = vm::deleteInternalLogs,
                     onSettingsRequestDone = vm::settingsRequestDone,
                     onMeasureHistory = vm::keptHistorySize,
+                    onExportHistory = vm::exportKeptHistory,
                     onDeleteHistory = vm::deleteKeptHistory,
                     onImportBackup = { uri -> vm.importBackup(uri) },
                     onRestoreBackup = { uri, passphrase, withoutPasswords -> vm.restoreBackup(uri, passphrase, withoutPasswords) },

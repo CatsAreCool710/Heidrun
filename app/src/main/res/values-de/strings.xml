@@ -686,6 +686,9 @@
     <string name="setting_history_size">Der Verlauf belegt %1$s</string>
     <string name="setting_history_none">Noch kein Verlauf gespeichert</string>
     <string name="setting_history_delete">Verlauf löschen</string>
+    <string name="setting_history_export">Verlauf exportieren</string>
+    <string name="setting_history_exported">Verlauf exportiert</string>
+    <string name="setting_history_export_failed">Der Verlauf konnte nicht exportiert werden</string>
     <string name="setting_history_delete_title">Gespeicherten Verlauf löschen?</string>
     <string name="setting_history_delete_body">Dadurch wird der gespeicherte Verlauf aller Netzwerke endgültig gelöscht; das lässt sich nicht rückgängig machen. Offene Puffer zeigen weiter, was sie schon geladen haben.</string>
     <string name="setting_history_deleted">Verlauf gelöscht</string>

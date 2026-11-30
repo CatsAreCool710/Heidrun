@@ -686,6 +686,9 @@
     <string name="setting_history_size">历史占用 %1$s</string>
     <string name="setting_history_none">尚未保存历史</string>
     <string name="setting_history_delete">删除历史</string>
+    <string name="setting_history_export">导出历史</string>
+    <string name="setting_history_exported">已导出历史</string>
+    <string name="setting_history_export_failed">无法导出历史</string>
     <string name="setting_history_delete_title">删除保存的历史？</string>
     <string name="setting_history_delete_body">这将永久删除所有网络保存的历史，且无法撤销。已打开的缓冲区仍显示已加载的内容。</string>
     <string name="setting_history_deleted">已删除历史</string>

@@ -686,6 +686,9 @@
     <string name="setting_history_size">Geschiedenis gebruikt %1$s</string>
     <string name="setting_history_none">Nog geen geschiedenis bewaard</string>
     <string name="setting_history_delete">Geschiedenis verwijderen</string>
+    <string name="setting_history_export">Geschiedenis exporteren</string>
+    <string name="setting_history_exported">Geschiedenis geëxporteerd</string>
+    <string name="setting_history_export_failed">Kon de geschiedenis niet exporteren</string>
     <string name="setting_history_delete_title">Bewaarde geschiedenis verwijderen?</string>
     <string name="setting_history_delete_body">Dit verwijdert de bewaarde geschiedenis van elk netwerk definitief en kan niet ongedaan worden gemaakt. Open buffers blijven tonen wat ze al geladen hebben.</string>
     <string name="setting_history_deleted">Geschiedenis verwijderd</string>

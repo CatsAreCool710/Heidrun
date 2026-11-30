@@ -391,6 +391,16 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             if (msg.isNotBlank()) sendRaw("${cmd.uppercase(Locale.ROOT)} :$msg")
         }
 
+        "nctcp", "ctcpreply" -> {
+            // A CTCP reply, as a NOTICE: the command upper-cased, its arguments as typed.
+            val target = parts.getOrNull(1) ?: return
+            val rawPayload = typedFrom(2).trim()
+            if (rawPayload.isBlank()) return
+            val payload = rawPayload.substringBefore(' ').uppercase() +
+                rawPayload.substringAfter(' ', "").let { if (it.isEmpty()) "" else " $it" }
+            sendRaw("NOTICE $target :\u0001$payload\u0001")
+            commandEvents.send(IrcEvent.Status(tr(R.string.core_ctcp_reply_sent, payload, target)))
+        }
         "ctcp" -> {
             val target = parts.getOrNull(1) ?: return
             // Only the CTCP command is case-insensitive; its arguments are sent as typed.

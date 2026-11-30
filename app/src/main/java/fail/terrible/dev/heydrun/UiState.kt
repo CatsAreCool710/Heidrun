@@ -770,6 +770,7 @@ val DEFAULT_ALIASES: Map<String, String> = linkedMapOf(
     "aaway" to "/allserv /away \$*",
     "shelp" to "/quote HELP \$*",
     "sv" to "/say Heydrun \$J",
+    "eval" to "/hexeval \$*",
 )
 
 data class NetConnState(

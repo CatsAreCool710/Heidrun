@@ -117,6 +117,7 @@ Heydrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | Command | What it does |
 | --- | --- |
 | `/kick <nick> [reason]` | Kick a user from the channel |
+| `/knockout <nick> [minutes] [reason]` | Kick and ban from this channel, lifting the ban after the minutes given, 5 if none |
 | `/ban <nick\|mask> [n\|u\|h\|d\|a]` | Ban: host (default), nick, user, domain, account |
 | `/unban <nick\|mask>` | Remove a ban (paste exact mask from /banlist for non-nick bans) |
 | `/kb <nick> [n\|u\|h\|d\|a] [reason]` | Kick and ban a user (same mask types as /ban) |
@@ -153,6 +154,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/time [server]` | Request server or remote time |
 | `/finger <nick>` | CTCP FINGER a user |
 | `/userinfo <nick>` | CTCP USERINFO query |
+| `/nctcp <nick> <command> [text]`, `/ctcpreply` | Send a CTCP reply |
 | `/clientinfo <nick>` | CTCP CLIENTINFO query |
 
 ## Server information
@@ -163,6 +165,11 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/admin [server]` | Show server admin info |
 | `/info [server]` | Show server software info |
 | `/dns <host\|ip>` | Resolve a hostname or IP address |
+| `/lag` | Say the last measured lag on each connected network |
+| `/lagcheck` | Measure the lag to this network now and say it to you; Heydrun also measures it regularly |
+| `/mylag` | Measure the lag to this network now and say it in this conversation |
+| `/charset [encoding \| auto]` | Show or set this network's text encoding, used from the next connection |
+| `/uptime` | Say how long Heydrun and the phone have been running |
 
 ## Direct chats and file transfers (DCC)
 
@@ -196,6 +203,10 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | Command | What it does |
 | --- | --- |
 | `/alias [list \| add <name> <expansion> \| remove <name>]` | List, create, or delete an alias cmd. With no argument, lists your aliases |
+| `/unalias <name>` | Delete an alias, as `/alias remove` does |
+| `/log [on \| off]` | Say whether chat logs are kept, or turn them on or off |
+| `/beep` | Play a short beep |
+| `/eval <code>` | A default alias for `/hexeval`, which runs a line of script |
 | `/slap <nick>` | Slap a user with a fish |
 | `/raw <command>` | Send a raw IRC line to the server |
 | `/quote <command>` | Alias for /raw — send a raw IRC line to the server |

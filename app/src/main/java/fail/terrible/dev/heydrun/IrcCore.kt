@@ -1711,6 +1711,18 @@ class IrcClient(val config: IrcConfig) {
 		runCatching { outboundBackground.close() }
 	}
 
+    /**
+     * Measures the lag now rather than at the next regular check: a PING with its own token, whose
+     * PONG gives a fresh [IrcEvent.LagUpdated]. It goes by the usual send path, prompt when idle.
+     */
+    suspend fun checkLagNow() {
+        val now = System.currentTimeMillis()
+        val token = "heydrunlag-$now"
+        pendingLagPingToken = token
+        pendingLagPingSentAtMs = now
+        sendRaw("PING :$token")
+    }
+
     suspend fun sendRaw(line: String) {
         if (line.startsWith("ISON ", ignoreCase = true)) synchronized(notifyLock) { isonOwners.addLast(false) }
         sendLine(line)

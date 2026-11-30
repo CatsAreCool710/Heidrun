@@ -211,3 +211,96 @@ internal fun lineFiltered(filters: List<String>, text: String): Boolean {
         Regex("(?is)" + if (f.contains('*')) "^$rx$" else ".*$rx.*").matches(plain)
     }
 }
+
+/** /uptime: how long Heydrun and the phone have been running, in words. */
+internal fun IrcViewModel.uptimeCommand(key: String) {
+    val app = android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()
+    val phone = android.os.SystemClock.elapsedRealtime()
+    say(key, appContext.getString(R.string.vm_uptime, spokenDuration(app / 1000), spokenDuration(phone / 1000)))
+}
+
+/** /lagcheck: each connected network's lag, as last measured. */
+internal fun IrcViewModel.lagCheckCommand(key: String) {
+    val st = _state.value
+    val connected = st.networks.filter { st.connections[it.id]?.connected == true }
+    if (connected.isEmpty()) return say(key, appContext.getString(R.string.vm_lag_none))
+    for (n in connected) {
+        val lag = st.connections[n.id]?.lagMs
+        say(key, if (lag != null) appContext.getString(R.string.vm_lag_line, n.name, lag) else appContext.getString(R.string.vm_lag_unknown, n.name))
+    }
+}
+
+/** /knockout <nick> [minutes] [reason]: kick-ban from this channel, the ban lifted after [minutes], 5 if none. */
+internal fun IrcViewModel.knockoutCommand(key: String, arg: String) {
+    val chan = splitKey(key).second
+    val words = arg.split(Regex("\\s+")).filter { it.isNotBlank() }
+    val nick = words.firstOrNull()
+    if (nick == null || !isChannelOnNet(splitKey(key).first, chan)) return say(key, appContext.getString(R.string.vm_knockout_usage))
+    val minutes = words.getOrNull(1)?.toIntOrNull()?.coerceIn(1, 24 * 60)
+    val reason = words.drop(if (minutes != null) 2 else 1).joinToString(" ")
+    sendInput("/kb $chan $nick $reason".trim(), key)
+    timerCommand(key, "knockout_${nick.lowercase()} 1 ${(minutes ?: 5) * 60} /unban $chan $nick")
+}
+
+/** /beep: a short beep, at the notification volume. */
+internal fun IrcViewModel.beepCommand() {
+    runCatching {
+        val tone = android.media.ToneGenerator(android.media.AudioManager.STREAM_NOTIFICATION, 80)
+        tone.startTone(android.media.ToneGenerator.TONE_PROP_BEEP, 200)
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ tone.release() }, 400)
+    }
+}
+
+/** /charset [name]: this network's text encoding, shown or set; "auto" detects it. */
+internal fun IrcViewModel.charsetCommand(key: String, arg: String) {
+    val netId = splitKey(key).first
+    val net = _state.value.networks.firstOrNull { it.id == netId } ?: return
+    if (arg.isBlank()) return say(key, appContext.getString(R.string.vm_charset_now, net.name, net.encoding))
+    val name = if (arg.equals("auto", ignoreCase = true)) "auto" else arg
+    if (name != "auto" && runCatching { java.nio.charset.Charset.isSupported(name) }.getOrDefault(false).not()) {
+        return say(key, appContext.getString(R.string.vm_charset_bad, arg))
+    }
+    viewModelScope.launch {
+        runCatching { repo.updateNetworkProfile(netId) { it.copy(encoding = name) } }
+        say(key, appContext.getString(R.string.vm_charset_set, net.name, name))
+    }
+}
+
+/** /log [on|off]: whether chat logs are kept, shown or switched. */
+internal fun IrcViewModel.logCommand(key: String, arg: String) {
+    when (arg.lowercase()) {
+        "on" -> updateSettings { copy(loggingEnabled = true) }
+        "off" -> updateSettings { copy(loggingEnabled = false) }
+        "" -> {}
+        else -> return say(key, appContext.getString(R.string.vm_log_usage))
+    }
+    val on = when (arg.lowercase()) { "on" -> true; "off" -> false; else -> _state.value.settings.loggingEnabled }
+    say(key, appContext.getString(if (on) R.string.vm_log_on else R.string.vm_log_off))
+}
+
+/**
+ * /lagcheck and /mylag: this network's lag measured now. /lagcheck says it to you; /mylag says it in
+ * the channel or query, for others to see. No answer within 10 seconds is said as well.
+ */
+internal fun IrcViewModel.lagNowCommand(key: String, toChannel: Boolean) {
+    val netId = splitKey(key).first
+    val rt = runtimes[netId]
+    val net = _state.value.networks.firstOrNull { it.id == netId }
+    if (rt == null || net == null || _state.value.connections[netId]?.connected != true) {
+        return say(key, appContext.getString(R.string.vm_lag_none))
+    }
+    lagChecks[netId] = key to toChannel
+    viewModelScope.launch {
+        rt.client.checkLagNow()
+        kotlinx.coroutines.delay(10_000)
+        if (lagChecks.remove(netId) != null) say(key, appContext.getString(R.string.vm_lag_no_answer, net.name))
+    }
+}
+
+/** A fresh lag measured for [netId]: said where /lagcheck or /mylag asked for it, if one did. */
+internal fun IrcViewModel.lagMeasured(netId: String, lagMs: Long) {
+    val (key, toChannel) = lagChecks.remove(netId) ?: return
+    val name = _state.value.networks.firstOrNull { it.id == netId }?.name ?: netId
+    if (toChannel) sendInput("/say Lag to $name: $lagMs ms", key)
+    else say(key, appContext.getString(R.string.vm_lag_line, name, lagMs))
+}

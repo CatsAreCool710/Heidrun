@@ -626,6 +626,20 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
             "timer" -> { timerCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+            "uptime" -> { uptimeCommand(currentKey); return }
+            "lag" -> { lagCheckCommand(currentKey); return }
+            "lagcheck" -> { lagNowCommand(currentKey, toChannel = false); return }
+            "mylag" -> { lagNowCommand(currentKey, toChannel = true); return }
+            "knockout" -> { knockoutCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
+            "beep" -> { beepCommand(); return }
+            "charset" -> { charsetCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
+            "log" -> { logCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
+            "unalias" -> {
+                val name = cmdLine.substringAfter(' ', "").trim()
+                if (name.isBlank()) append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_unalias_usage), isLocal = true, doNotify = false)
+                else sendInputInternal("/alias remove $name", aliasDepth + 1, currentKey)
+                return
+            }
             "allserv" -> { allservCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
             "allchan" -> { allchanCommand(netId, currentKey, cmdLine.substringAfter(' ', "")); return }
             "cap" -> { capCommand(netId, currentKey); return }

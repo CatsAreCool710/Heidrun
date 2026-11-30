@@ -81,6 +81,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         }
                     }
                     is IrcEvent.LagUpdated -> {
+                        ev.lagMs?.let { lagMeasured(netId, it) }
                         if (!AppVisibility.isForeground) {
                             // Backgrounded: skip the startService() IPC call (notification text
                             // never shows lag values) and skip the state write entirely if the

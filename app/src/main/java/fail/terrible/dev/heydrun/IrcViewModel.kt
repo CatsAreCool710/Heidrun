@@ -1889,6 +1889,9 @@ class IrcViewModel(
         runCatching { fail.terrible.dev.heydrun.crypto.BouncyCastleAgePrimitives() }.getOrNull()
     }
     /** +AGE channels' seq reservations, so a restart never repeats a nonce. Counters, not secrets. */
+    /** /lagcheck and /mylag waiting on a lag measurement, by network: where to say it, and whether to the channel. */
+    internal val lagChecks = java.util.concurrent.ConcurrentHashMap<String, Pair<String, Boolean>>()
+
     internal val ageSeqPrefs by lazy { appContext.getSharedPreferences("age_seq", android.content.Context.MODE_PRIVATE) }
 
     internal val ageIdentityStore by lazy {

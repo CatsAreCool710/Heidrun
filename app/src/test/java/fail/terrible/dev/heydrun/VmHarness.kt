@@ -170,7 +170,10 @@ internal class VmHarness(
         val st = vm.state.value
         return "connection=${st.connections[netId]} plaintextWarning=${st.plaintextWarningNetworkId} " +
             "localNetworkWarning=${st.localNetworkWarningNetworkId} server=${lines("*server*").takeLast(10)} " +
-            "fromClient=${server.pending()}"
+            "fromClient=${server.pending()} " +
+            // What each conversation has, so a wait for its history says what came instead.
+            "buffers=${st.buffers.map { (k, b) -> "${k.substringAfter("::")}:${b.messages.size}:${b.messages.lastOrNull()?.text?.take(40)}" }} " +
+            "keepHistory=${st.settings.keepHistory} logging=${st.settings.loggingEnabled} logFolder=${st.settings.logFolderUri}"
     }
 
     /** A line from the server, then everything it set off on the main thread. */

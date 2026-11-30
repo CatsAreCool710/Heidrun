@@ -63,6 +63,9 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- Renaming a network so only its capitals changed, such as Libera to libera, left its logs where Heydrun no longer looked, so it seemed to have none. They now move with it.
+- A DCC file whose name has spaces, sent without quotes, couldn't be resumed: the resume request was misread. And a received file with a name over 120 characters lost its extension when shortened; it now keeps it.
+- A message arriving just as a DCC send finished could vanish from its buffer.
 - The network editor opened on the page you'd last had open, such as Connection, even after saving and coming back, so you had to go back to its list of sections first. It now opens at that list each time; a trip elsewhere in the middle of editing still comes back to where you were.
 - With the encoding on auto-detect, Arabic in windows-1256 is no longer read as Cyrillic, nor Russian in KOI8-R as windows-1251 with every word's case swapped.
 - Commands send their text as typed: /msg, /notice, /topic, /away, /quit, /raw, /oper, /register, kick and ban reasons, CTCP, metadata and the services shorthands no longer close up spaces, so ASCII art, code, a raw line, or a password with two spaces in a row arrive as typed.

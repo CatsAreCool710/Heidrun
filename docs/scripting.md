@@ -2,9 +2,9 @@
 
 A `.hex` script is a small, sandboxed program that reacts to chat events, talks to
 the network, draws UI, and calls HTTP/JSON. The interpreter (parser + backend +
-view renderer) ships inside the APK; **features ship as `.hex` scripts** that the
-engine loads. The scripts that come with Heydrun are `imgpaste.hex`, `translate.hex` and
-`whoisfilter.hex`, in [the script catalogue](installing-scripts.md); the poker table below is an example of a script that draws a screen.
+view renderer) is part of Heydrun; Heydrun comes with no scripts. You add the ones you want,
+such as `imgpaste.hex`, `translate.hex` and `whoisfilter.hex`, from
+[the script catalogue](installing-scripts.md), or write your own. The poker table below is an example of a script that draws a screen.
 
 Scripts can show things, get someone's attention in ways they can see, hear or feel,
 change what's read aloud, and draw screens that work for sighted people and screen
@@ -699,7 +699,7 @@ The callback (and any `signal`/`timer` you fire from a handler) runs on the **sa
 network and buffer** the originating event came from, even if you have since switched
 to another network. So `echo`, `msg`, and `raw` inside the callback go back to where
 the message was, not to whatever window is active when the reply lands. Thread the
-buffer through `ctx` (as `translate.hex` does with `$buffer`) so you know where to echo.
+buffer through `ctx` (as the catalogue's `translate.hex` does with `$buffer`) so you know where to echo.
 
 Read JSON out of the body with `$json(body, path)`. The path is dot-separated and
 supports **object keys and array indices**:
@@ -845,9 +845,9 @@ callbacks.
 - With **Scripts can read encrypted messages** off (Settings, Extras), `on TEXT`,
   `on NOTICE`, `on INPUT`, `on SPEAK` and `on HIGHLIGHT` don't fire for messages in an encrypted channel or query.
   Commands typed there still reach `on INPUT`.
-- Bundled scripts ship **disabled**; the user opts in from the Scripts screen.
-  Editing a bundled script in-app preserves your edits across app updates; unedited
-  bundled scripts are refreshed to the shipped version on update.
+- A script installed from a catalogue or a link starts **off**; the user turns it on from
+  the Scripts screen. Updating it from the catalogue replaces it with the new version and
+  leaves it on or off as it was.
 
 ---
 

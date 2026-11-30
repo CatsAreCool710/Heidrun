@@ -63,11 +63,6 @@ than GitHub, and checks each script against the checksum in its catalogue before
 While any network goes through a proxy, such as Tor, it fetches nothing, as scripts' own requests
 don't; it never reaches your phone or your local network.
 
-## The scripts Heydrun used to come with
-
-imgpaste, translate and whoisfilter are in the catalogue now. If you had them, they're still
-installed, as they were.
-
 ## Writing your own
 
 [Scripting](scripting.md) describes the language, and

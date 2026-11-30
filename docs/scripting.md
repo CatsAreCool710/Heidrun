@@ -34,14 +34,15 @@ alias hello {
 }
 ```
 
-Comments: everything from the first `;` on a line to the newline is stripped before
-parsing. There are no block comments. Because stripping cuts at the first `;`, a
-value containing a literal `;` cannot be written inline with a trailing comment on
-the same line.
+Comments: a `;` at the start of a line, or after a space, starts a comment that runs to
+the end of the line, so `set %n 0   ; the count` keeps its note. A `;` straight after
+other text is kept as text: `echo -a one; two` shows `one; two`, and so does
+`$join(%l, "; ")`. There are no block comments.
 
 Whitespace is not significant beyond separating tokens; `{` / `}` group bodies and
 may span lines. Statements are separated by newlines or by `|` on one line. eg:
-(`poker_deal | return`).
+(`poker_deal | return`). A `|` always separates statements, inside a function's brackets
+too, as in mIRC: write `$chr(124)` for a `|` in text, such as `$split(%s, $chr(124))`.
 
 ### Options
 

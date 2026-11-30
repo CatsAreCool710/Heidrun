@@ -126,6 +126,12 @@ class HexControlTest {
     }
 
     @Test
+    fun aSemicolonRightAfterTextIsText() {
+        // Only one at the start of a line, or after a space, starts a comment.
+        assertEquals(listOf("one; two", "a; b"), run("echo -a one; two\necho -a §join(§list(a, b), \"; \")   ; a note"))
+    }
+
+    @Test
     fun doubleEqualsIgnoresCaseAndTripleIsExact() {
         assertEquals(true, cond("NickServ == nickserv"))
         assertEquals(false, cond("NickServ != nickserv"))

@@ -1080,6 +1080,9 @@ class HexScriptBackend : ScriptBackend {
             }
             // $networks and $chans need no brackets, and are lists where a list is wanted.
             if (after == t.length && name in IRC_BARE && name !in env.fields) return callIdVal(name, emptyList(), env)
+            // A script's alias, with no brackets, gives back what it returned, a list or map too.
+            if (after == t.length && name !in env.fields && name != "0" && clockValue(name) == null &&
+                aliases.containsKey(name.lowercase())) return callUser(name, emptyList(), env) ?: HexVal.EMPTY
         }
         return HexVal.Str(expand(t, env))
     }

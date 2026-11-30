@@ -67,9 +67,16 @@ internal class HexError(message: String) : RuntimeException(message)
  */
 class HexParser(source: String) {
 
-    // Strip comments line-by-line (`;` to EOL), then work on one flat string.
+    // Strip comments line-by-line, then work on one flat string. A `;` starts one at the start of
+    // a line or after a space, so `code   ; note` is a comment, but `scissors; /rps score` in a
+    // message, or `$join(%l, "; ")`, is text.
     private val src: String = source.lineSequence()
-        .joinToString("\n") { line -> val i = line.indexOf(';'); if (i >= 0) line.substring(0, i) else line }
+        .joinToString("\n") { line -> val i = commentStart(line); if (i >= 0) line.substring(0, i) else line }
+
+    private fun commentStart(line: String): Int {
+        for (i in line.indices) if (line[i] == ';' && (i == 0 || line[i - 1].isWhitespace())) return i
+        return -1
+    }
     private var pos = 0
 
     /** 1-based source line containing offset [p] (comments are blanked but newlines preserved). */

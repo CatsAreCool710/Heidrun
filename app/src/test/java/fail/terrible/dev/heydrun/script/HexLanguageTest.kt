@@ -99,6 +99,16 @@ class HexLanguageTest {
     }
 
     @Test
+    fun anAliasGivesBackAListWithOrWithoutBrackets() {
+        val h = Hex("t" to """
+            alias pair { return §list(a, b) }
+            alias t { set -l %l §pair | set -l %m §pair() | echo -a §len(%l) §get(%l, 1) §len(%m) }
+        """)
+        h.cmd("t")
+        assertEquals(listOf("2 b 2"), h.out)
+    }
+
+    @Test
     fun anAliasNamedLikeABuiltInLeavesTheBuiltInAlone() {
         // A /calc or /len command of one script mustn't take §calc() or §len from every script.
         val h = Hex("t" to """

@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">Metin günlükleri</string>
     <string name="setting_keep_history">Geçmişi sakla</string>
     <string name="setting_keep_history_desc">Konuşmaları başka hiçbir uygulamanın okuyamayacağı bu telefonda saklar; böylece Heydrun yeniden başladıktan sonra geriye kaydırabilirsin. Kapatmak, sen silene dek saklananı bırakır.</string>
+    <string name="kept_history_desc">Geriye kaydırmak için bu telefonda saklanan konuşmalar: ne kadar süre, ne kadar ve ne</string>
+    <string name="setting_history_events_sooner">Olayları daha erken sil</string>
+    <string name="setting_history_events_sooner_desc">Varsayılan olarak kapalı. Girişler, çıkışlar, nick ve mod değişiklikleri ve benzerleri aşağıdaki günlerden sonra silinir; insanların söyledikleri geri kalanı kadar saklanır. Boyut sınırında önce bunlar gider.</string>
+    <string name="setting_history_event_days">Olayları sakla (gün)</string>
+    <string name="setting_history_max_mb">Boyut sınırı (MB)</string>
+    <string name="setting_history_max_mb_hint">0 = sınır yok; en eski satırlar önce gider</string>
+    <string name="setting_history_messages_only">Yalnızca mesajlarda geriye kaydır</string>
+    <string name="setting_history_messages_only_desc">Varsayılan olarak kapalı. Saklanan geçmiş, aradaki giriş, çıkış ve diğer olaylar olmadan insanların söylediklerini yükler; böylece her sayfada konuşmanın daha fazlası olur. Olaylar yine saklanır ve aranır.</string>
     <string name="setting_history_days">Geçmişi sakla (gün)</string>
     <string name="setting_history_size">Geçmiş %1$s kullanıyor</string>
     <string name="setting_history_none">Henüz saklanan geçmiş yok</string>

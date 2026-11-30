@@ -539,6 +539,7 @@ enum class SettingsCategory(
     // Opened from Extras and Notifications.
     SYSINFO(R.string.sysinfo_title, R.string.sysinfo_title_desc, Icons.Filled.Info, parent = EXTRAS),
     SNOTES(R.string.snote_title, R.string.snote_title_desc, Icons.Filled.Notifications, parent = NOTIFICATIONS),
+    KEPT_HISTORY(R.string.settings_history_heading, R.string.kept_history_desc, Icons.AutoMirrored.Filled.Article, parent = LOGGING),
 }
 
 /**

@@ -566,7 +566,7 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
             // means no scrollback preload.
             // With Keep history on, the kept lines, as they were shown; otherwise the log's.
             val kept = if (!st.settings.keepHistory) null else try {
-                withContext(historyLane) { history.lines(netId, bufferName, maxLines, { nextUiMsgId.getAndIncrement() }) }
+                withContext(historyLane) { history.lines(netId, bufferName, maxLines, { nextUiMsgId.getAndIncrement() }, messagesOnly = st.settings.historyMessagesOnly) }
             } catch (t: Throwable) {
                 android.util.Log.w("IrcViewModel", "Scrollback preload failed for $key", t)
                 scrollbackRequested.remove(load.key)
@@ -1781,12 +1781,22 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
  */
 internal val HISTORY_EVENT_KINDS = setOf("join", "part", "quit", "nick", "mode", "topicjoin", "ctcp")
 
+/** How many lines are kept between applying the history's limits while Heydrun runs. */
+private const val TIDY_EVERY_LINES = 2000
+
 /** Keeps [msg] in [bufferKey]'s history, on its lane, so the line reaches the screen first. */
 internal fun IrcViewModel.keepInHistory(bufferKey: String, msg: UiMessage, own: Boolean, event: Boolean = false) {
     val (netId, bufferName) = splitKey(bufferKey)
     val skew = if (own) HistoryStore.OWN_SKEW_MS else HistoryStore.SKEW_MS
     viewModelScope.launch(historyLane) {
-        runCatching { history.add(netId, bufferName, msg, skew, event) }
+        runCatching {
+            // The limits again every so many lines, as history grows while Heydrun runs.
+            if (history.add(netId, bufferName, msg, skew, event) && ++keptSinceTidy >= TIDY_EVERY_LINES) {
+                keptSinceTidy = 0
+                val s = _state.value.settings
+                history.tidy(HistoryPolicy(s.historyDays, s.historyEventsSooner, s.historyEventDays, s.historyMaxMb))
+            }
+        }
             .onFailure { android.util.Log.w("IrcViewModel", "Couldn't keep a line in history", it) }
     }
 }

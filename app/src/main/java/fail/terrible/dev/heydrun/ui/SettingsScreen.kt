@@ -612,8 +612,13 @@ fun SettingsScreen(
             }
 
             if (onePage || current == SettingsCategory.LOGGING) {
-                loggingSettings(state, s, ctx, onUpdate, onePage, logsBytesState, confirmDeleteLogsState, exportLogsLauncher, folderPicker, historyBytesState, confirmDeleteHistoryState)
+                loggingSettings(state, s, ctx, onUpdate, onePage, logsBytesState, confirmDeleteLogsState, exportLogsLauncher, folderPicker,
+                    onOpenKeptHistory = { picked = SettingsCategory.KEPT_HISTORY })
                 historySettings(state, s, ctx, onUpdate, onePage)
+            }
+
+            if (onePage || current == SettingsCategory.KEPT_HISTORY) {
+                keptHistorySettings(s, ctx, onUpdate, onePage, historyBytesState, confirmDeleteHistoryState)
             }
 
             if (onePage || current == SettingsCategory.BACKUP) {

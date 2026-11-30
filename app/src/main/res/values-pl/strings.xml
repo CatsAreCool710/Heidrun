@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">Logi tekstowe</string>
     <string name="setting_keep_history">Zachowuj historię</string>
     <string name="setting_keep_history_desc">Zachowuje rozmowy na tym telefonie, gdzie żadna inna aplikacja ich nie odczyta, by można było przewinąć wstecz po ponownym uruchomieniu Heydrun. Wyłączenie zostawia zachowane do czasu usunięcia.</string>
+    <string name="kept_history_desc">Rozmowy zachowane na telefonie do przewijania wstecz: jak długo, ile i co</string>
+    <string name="setting_history_events_sooner">Usuwaj zdarzenia wcześniej</string>
+    <string name="setting_history_events_sooner_desc">Domyślnie wyłączone. Wejścia, wyjścia, zmiany nicka i trybu itp. są usuwane po dniach poniżej, a to, co ludzie napisali, zostaje jak reszta. Przy limicie rozmiaru idą pierwsze.</string>
+    <string name="setting_history_event_days">Zachowuj zdarzenia przez (dni)</string>
+    <string name="setting_history_max_mb">Limit rozmiaru (MB)</string>
+    <string name="setting_history_max_mb_hint">0 = bez limitu; najstarsze wiersze idą pierwsze</string>
+    <string name="setting_history_messages_only">Przewijaj wstecz tylko wiadomości</string>
+    <string name="setting_history_messages_only_desc">Domyślnie wyłączone. Zachowana historia wczytuje to, co ludzie napisali, bez wejść, wyjść i innych zdarzeń pomiędzy, więc każda strona mieści więcej rozmowy. Zdarzenia są nadal zachowane i przeszukiwane.</string>
     <string name="setting_history_days">Zachowuj historię przez (dni)</string>
     <string name="setting_history_size">Historia zajmuje %1$s</string>
     <string name="setting_history_none">Brak zachowanej historii</string>

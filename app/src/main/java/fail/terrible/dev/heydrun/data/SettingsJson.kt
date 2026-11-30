@@ -273,6 +273,10 @@ internal object SettingsJson {
                 retentionDays = o.optInt("retentionDays", 14),
                 keepHistory = o.optBoolean("keepHistory", false),
                 historyDays = o.optInt("historyDays", 90),
+                historyEventsSooner = o.optBoolean("historyEventsSooner", false),
+                historyEventDays = o.optInt("historyEventDays", 7),
+                historyMaxMb = o.optInt("historyMaxMb", 0),
+                historyMessagesOnly = o.optBoolean("historyMessagesOnly", false),
                 maxScrollbackLines = o.optInt("maxScrollbackLines", 800),
                 logFolderUri = o.optString("logFolderUri", "").takeIf { it.isNotBlank() },
 
@@ -531,6 +535,10 @@ internal object SettingsJson {
         o.put("retentionDays", s.retentionDays)
         o.put("keepHistory", s.keepHistory)
         o.put("historyDays", s.historyDays)
+        o.put("historyEventsSooner", s.historyEventsSooner)
+        o.put("historyEventDays", s.historyEventDays)
+        o.put("historyMaxMb", s.historyMaxMb)
+        o.put("historyMessagesOnly", s.historyMessagesOnly)
         o.put("maxScrollbackLines", s.maxScrollbackLines)
         o.put("logFolderUri", s.logFolderUri ?: "")
 

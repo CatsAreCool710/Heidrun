@@ -35,6 +35,9 @@ import org.json.JSONObject
  * message id is kept once whichever way it arrives, live or replayed by the server; one without
  * is kept once per sender, text and moment. Not thread-safe by itself: callers keep to one lane.
  */
+/** How long and how much history is kept: see [HistoryStore.tidy]. */
+data class HistoryPolicy(val days: Int, val eventsSooner: Boolean, val eventDays: Int, val maxMb: Int)
+
 class HistoryStore(context: Context?, name: String? = FILE_NAME) {
     private val helper = object : SQLiteOpenHelper(context, name, null, VERSION) {
         // Reading scrollback never waits on a line being kept.
@@ -224,6 +227,13 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         }
         if (gone > 0) db.execSQL("VACUUM")
         return gone
+    }
+
+    /** Applies [policy]: lines past their days go, events sooner if chosen, then the oldest past the size limit. */
+    fun tidy(policy: HistoryPolicy, nowMs: Long = System.currentTimeMillis()) {
+        forgetOlderThan(policy.days, nowMs)
+        if (policy.eventsSooner) forgetEventsOlderThan(policy.eventDays, nowMs)
+        trimTo(policy.maxMb * 1024L * 1024L, eventsFirst = policy.eventsSooner)
     }
 
     /** Forgets lines older than [days] days; 0 keeps them all. Returns how many went. */

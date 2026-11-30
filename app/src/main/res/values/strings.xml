@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">Text logs</string>
     <string name="setting_keep_history">Keep history</string>
     <string name="setting_keep_history_desc">Keeps conversations on this phone, where no other app can read them, so you can scroll back after Heydrun restarts. Turning it off leaves what\'s kept until you delete it.</string>
+    <string name="kept_history_desc">Conversations kept on this phone to scroll back through: for how long, how much, and what to keep</string>
+    <string name="setting_history_events_sooner">Delete events sooner</string>
+    <string name="setting_history_events_sooner_desc">Off by default. Joins, parts, quits, nick and mode changes and the like go after the days below, while what people said is kept as long as the rest. Under a size limit, they go first.</string>
+    <string name="setting_history_event_days">Keep events for (days)</string>
+    <string name="setting_history_max_mb">Size limit (MB)</string>
+    <string name="setting_history_max_mb_hint">0 = no limit; the oldest lines go first</string>
+    <string name="setting_history_messages_only">Scroll back through messages only</string>
+    <string name="setting_history_messages_only_desc">Off by default. Kept history loads what people said without the joins, parts and other events between, so each page holds more of the conversation. They\'re still kept, and searched.</string>
     <string name="setting_history_days">Keep history for (days)</string>
     <string name="setting_history_size">History uses %1$s</string>
     <string name="setting_history_none">No history kept yet</string>

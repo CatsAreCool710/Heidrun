@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">Registros de texto</string>
     <string name="setting_keep_history">Guardar historial</string>
     <string name="setting_keep_history_desc">Guarda las conversaciones en este teléfono, donde ninguna otra app puede leerlas, para que puedas volver atrás tras reiniciar Heydrun. Al desactivarlo, lo guardado se conserva hasta que lo borres.</string>
+    <string name="kept_history_desc">Conversaciones guardadas en este teléfono para volver atrás: cuánto tiempo, cuánto y qué guardar</string>
+    <string name="setting_history_events_sooner">Borrar antes los eventos</string>
+    <string name="setting_history_events_sooner_desc">Desactivado de forma predeterminada. Entradas, salidas, cambios de nick y de modo y similares se borran tras los días de abajo; lo que dijo la gente se guarda como el resto. Con un límite de tamaño, se borran primero.</string>
+    <string name="setting_history_event_days">Guardar eventos durante (días)</string>
+    <string name="setting_history_max_mb">Límite de tamaño (MB)</string>
+    <string name="setting_history_max_mb_hint">0 = sin límite; las líneas más antiguas se borran primero</string>
+    <string name="setting_history_messages_only">Volver atrás solo por los mensajes</string>
+    <string name="setting_history_messages_only_desc">Desactivado de forma predeterminada. El historial guardado carga lo que dijo la gente sin las entradas, salidas y otros eventos de en medio, así cada página muestra más conversación. Se siguen guardando y buscando.</string>
     <string name="setting_history_days">Guardar historial durante (días)</string>
     <string name="setting_history_size">El historial ocupa %1$s</string>
     <string name="setting_history_none">Aún no hay historial guardado</string>

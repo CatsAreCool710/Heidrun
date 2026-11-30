@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">Journaux texte</string>
     <string name="setting_keep_history">Conserver l’historique</string>
     <string name="setting_keep_history_desc">Conserve les conversations sur ce téléphone, où aucune autre app ne peut les lire, pour remonter après un redémarrage de Heydrun. Le désactiver garde ce qui est conservé jusqu’à ce que vous le supprimiez.</string>
+    <string name="kept_history_desc">Conversations conservées sur ce téléphone pour remonter : combien de temps, combien et quoi garder</string>
+    <string name="setting_history_events_sooner">Supprimer les événements plus tôt</string>
+    <string name="setting_history_events_sooner_desc">Désactivé par défaut. Arrivées, départs, changements de pseudo et de mode et autres sont supprimés après les jours ci-dessous ; ce que les gens ont dit est gardé comme le reste. Avec une taille maximale, ils partent en premier.</string>
+    <string name="setting_history_event_days">Garder les événements (jours)</string>
+    <string name="setting_history_max_mb">Taille maximale (Mo)</string>
+    <string name="setting_history_max_mb_hint">0 = sans limite ; les lignes les plus anciennes partent en premier</string>
+    <string name="setting_history_messages_only">Remonter seulement dans les messages</string>
+    <string name="setting_history_messages_only_desc">Désactivé par défaut. L’historique conservé charge ce que les gens ont dit sans les arrivées, départs et autres événements entre, pour que chaque page montre plus de la conversation. Ils restent conservés et cherchables.</string>
     <string name="setting_history_days">Conserver l’historique (jours)</string>
     <string name="setting_history_size">L’historique occupe %1$s</string>
     <string name="setting_history_none">Aucun historique conservé pour l’instant</string>

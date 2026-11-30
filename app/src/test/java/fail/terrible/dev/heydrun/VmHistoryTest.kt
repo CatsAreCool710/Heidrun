@@ -128,6 +128,21 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun messagesOnlyOpensAChannelWithoutItsEvents() {
+        val h = app { copy(keepHistory = true, historyMessagesOnly = true) }
+        val start = System.currentTimeMillis() - 60_000L
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = start, from = null, text = "dan has joined"), event = true)
+                h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = start + 1000, from = "dan", text = "kept words"))
+            }
+        }
+        h.join("#old", "dan")
+        h.waitFor { h.lines("#old").contains("kept words") }
+        assertTrue(h.lines("#old").none { it == "dan has joined" })
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

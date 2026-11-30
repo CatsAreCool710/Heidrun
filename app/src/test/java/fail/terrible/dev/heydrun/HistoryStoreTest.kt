@@ -196,6 +196,20 @@ class HistoryStoreTest {
     }
 
     @Test
+    fun tidyAppliesEveryLimit() {
+        val day = 24L * 60 * 60 * 1000
+        store.add("n1", "#c", line(0, "a", "ancient"))
+        store.add("n1", "#c", UiMessage(id = 0, timeMs = t0 + 50 * day, from = null, text = "old join"), event = true)
+        store.add("n1", "#c", UiMessage(id = 0, timeMs = t0 + 50 * day, from = "a", text = "old words"))
+        store.add("n1", "#c", UiMessage(id = 0, timeMs = t0 + 59 * day, from = "a", text = "new"))
+        // Events sooner off: only the days apply.
+        store.tidy(HistoryPolicy(days = 30, eventsSooner = false, eventDays = 7, maxMb = 0), nowMs = t0 + 60 * day)
+        assertEquals(listOf("old join", "old words", "new"), texts())
+        store.tidy(HistoryPolicy(days = 30, eventsSooner = true, eventDays = 7, maxMb = 0), nowMs = t0 + 60 * day)
+        assertEquals(listOf("old words", "new"), texts())
+    }
+
+    @Test
     fun searchFindsWordsInAnyCaseNewestFirst() {
         store.add("n1", "#c", line(1, "a", "Hello there"))
         store.add("n1", "#d", line(2, "b", "well HELLO"))

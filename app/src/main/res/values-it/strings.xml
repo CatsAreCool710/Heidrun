@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">Log di testo</string>
     <string name="setting_keep_history">Conserva la cronologia</string>
     <string name="setting_keep_history_desc">Conserva le conversazioni su questo telefono, dove nessun\'altra app può leggerle, per scorrere indietro dopo il riavvio di Heydrun. Disattivandola, ciò che è conservato resta finché non lo elimini.</string>
+    <string name="kept_history_desc">Conversazioni conservate sul telefono per scorrere indietro: per quanto, quanto e cosa conservare</string>
+    <string name="setting_history_events_sooner">Elimina prima gli eventi</string>
+    <string name="setting_history_events_sooner_desc">Disattivato per impostazione predefinita. Ingressi, uscite, cambi di nick e di modo e simili vengono eliminati dopo i giorni qui sotto; ciò che le persone hanno detto resta come il resto. Con un limite di dimensione, vanno per primi.</string>
+    <string name="setting_history_event_days">Conserva gli eventi per (giorni)</string>
+    <string name="setting_history_max_mb">Limite di dimensione (MB)</string>
+    <string name="setting_history_max_mb_hint">0 = nessun limite; le righe più vecchie vanno per prime</string>
+    <string name="setting_history_messages_only">Scorri indietro solo tra i messaggi</string>
+    <string name="setting_history_messages_only_desc">Disattivato per impostazione predefinita. La cronologia conservata carica ciò che le persone hanno detto senza ingressi, uscite e altri eventi in mezzo, così ogni pagina contiene più conversazione. Restano conservati e cercabili.</string>
     <string name="setting_history_days">Conserva la cronologia per (giorni)</string>
     <string name="setting_history_size">La cronologia occupa %1$s</string>
     <string name="setting_history_none">Nessuna cronologia conservata per ora</string>

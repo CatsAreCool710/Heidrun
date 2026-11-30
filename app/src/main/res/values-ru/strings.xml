@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">Текстовые журналы</string>
     <string name="setting_keep_history">Сохранять историю</string>
     <string name="setting_keep_history_desc">Сохраняет беседы на этом телефоне, где их не прочитает другое приложение, чтобы можно было пролистать назад после перезапуска Heydrun. Если выключить, сохранённое останется, пока вы его не удалите.</string>
+    <string name="kept_history_desc">Беседы на этом телефоне для прокрутки назад: как долго, сколько и что хранить</string>
+    <string name="setting_history_events_sooner">Удалять события раньше</string>
+    <string name="setting_history_events_sooner_desc">По умолчанию выключено. Входы, выходы, смены ников и режимов и подобное удаляются через дни ниже, а сказанное людьми хранится как остальное. При ограничении размера они удаляются первыми.</string>
+    <string name="setting_history_event_days">Хранить события (дней)</string>
+    <string name="setting_history_max_mb">Ограничение размера (МБ)</string>
+    <string name="setting_history_max_mb_hint">0 = без ограничения; сначала удаляются самые старые строки</string>
+    <string name="setting_history_messages_only">Прокручивать назад только сообщения</string>
+    <string name="setting_history_messages_only_desc">По умолчанию выключено. Сохранённая история загружает сказанное людьми без входов, выходов и других событий между ними, так что на странице больше беседы. События по-прежнему хранятся и ищутся.</string>
     <string name="setting_history_days">Хранить историю (дней)</string>
     <string name="setting_history_size">История занимает %1$s</string>
     <string name="setting_history_none">История пока не сохранена</string>

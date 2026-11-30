@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">文本日志</string>
     <string name="setting_keep_history">保存历史</string>
     <string name="setting_keep_history_desc">将对话保存在本手机上，其他应用无法读取，Heydrun 重启后仍可向上翻看。关闭后，已保存的内容会保留，直到你删除。</string>
+    <string name="kept_history_desc">保存在本手机上供向上翻看的对话：保存多久、多少以及保存什么</string>
+    <string name="setting_history_events_sooner">更早删除事件</string>
+    <string name="setting_history_events_sooner_desc">默认关闭。加入、离开、退出、昵称和模式变更等在下方天数后删除，大家说过的话与其余内容保存同样久。有大小上限时先删除它们。</string>
+    <string name="setting_history_event_days">事件保存天数</string>
+    <string name="setting_history_max_mb">大小上限（MB）</string>
+    <string name="setting_history_max_mb_hint">0 = 无上限；最早的行先删除</string>
+    <string name="setting_history_messages_only">仅向上翻看消息</string>
+    <string name="setting_history_messages_only_desc">默认关闭。保存的历史只加载大家说过的话，不含其间的加入、离开等事件，每页能容纳更多对话。事件仍会保存并可搜索。</string>
     <string name="setting_history_days">历史保存天数</string>
     <string name="setting_history_size">历史占用 %1$s</string>
     <string name="setting_history_none">尚未保存历史</string>

@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">Tekstlogs</string>
     <string name="setting_keep_history">Geschiedenis bewaren</string>
     <string name="setting_keep_history_desc">Bewaart gesprekken op deze telefoon, waar geen andere app ze kan lezen, zodat je na een herstart van Heydrun terug kunt scrollen. Uitzetten laat het bewaarde staan tot je het verwijdert.</string>
+    <string name="kept_history_desc">Gesprekken op deze telefoon om terug te scrollen: hoe lang, hoeveel en wat</string>
+    <string name="setting_history_events_sooner">Gebeurtenissen eerder verwijderen</string>
+    <string name="setting_history_events_sooner_desc">Standaard uit. Binnenkomen, vertrekken, nick- en moduswijzigingen en dergelijke gaan na de dagen hieronder, wat mensen zeiden blijft zo lang als de rest. Bij een groottelimiet gaan ze eerst.</string>
+    <string name="setting_history_event_days">Gebeurtenissen bewaren (dagen)</string>
+    <string name="setting_history_max_mb">Groottelimiet (MB)</string>
+    <string name="setting_history_max_mb_hint">0 = geen limiet; de oudste regels gaan eerst</string>
+    <string name="setting_history_messages_only">Alleen door berichten terugscrollen</string>
+    <string name="setting_history_messages_only_desc">Standaard uit. Bewaarde geschiedenis laadt wat mensen zeiden zonder de gebeurtenissen ertussen, zodat elke pagina meer van het gesprek toont. Ze blijven bewaard en doorzoekbaar.</string>
     <string name="setting_history_days">Geschiedenis bewaren (dagen)</string>
     <string name="setting_history_size">Geschiedenis gebruikt %1$s</string>
     <string name="setting_history_none">Nog geen geschiedenis bewaard</string>

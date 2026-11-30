@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">Textprotokolle</string>
     <string name="setting_keep_history">Verlauf speichern</string>
     <string name="setting_keep_history_desc">Speichert Unterhaltungen auf diesem Telefon, wo keine andere App sie lesen kann, damit du nach einem Neustart von Heydrun zurückblättern kannst. Ausschalten behält das Gespeicherte, bis du es löschst.</string>
+    <string name="kept_history_desc">Auf diesem Telefon gespeicherte Unterhaltungen zum Zurückblättern: wie lange, wie viel und was</string>
+    <string name="setting_history_events_sooner">Ereignisse früher löschen</string>
+    <string name="setting_history_events_sooner_desc">Standardmäßig aus. Betreten, Verlassen, Nick- und Moduswechsel und Ähnliches werden nach den Tagen unten gelöscht, was Leute gesagt haben bleibt so lange wie der Rest. Bei einer Größengrenze gehen sie zuerst.</string>
+    <string name="setting_history_event_days">Ereignisse behalten (Tage)</string>
+    <string name="setting_history_max_mb">Größengrenze (MB)</string>
+    <string name="setting_history_max_mb_hint">0 = keine Grenze; die ältesten Zeilen gehen zuerst</string>
+    <string name="setting_history_messages_only">Nur durch Nachrichten zurückblättern</string>
+    <string name="setting_history_messages_only_desc">Standardmäßig aus. Der gespeicherte Verlauf lädt, was Leute gesagt haben, ohne die Ereignisse dazwischen, sodass jede Seite mehr von der Unterhaltung zeigt. Sie bleiben gespeichert und durchsuchbar.</string>
     <string name="setting_history_days">Verlauf behalten (Tage)</string>
     <string name="setting_history_size">Der Verlauf belegt %1$s</string>
     <string name="setting_history_none">Noch kein Verlauf gespeichert</string>

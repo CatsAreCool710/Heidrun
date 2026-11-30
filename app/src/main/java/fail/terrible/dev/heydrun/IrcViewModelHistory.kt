@@ -566,7 +566,8 @@ private fun IrcViewModel.loadOlderKept(key: String) {
     viewModelScope.launch {
         val page = runCatching {
             withContext(historyLane) {
-                history.lines(netId, bufferName, ChatHistoryController.PAGE_SIZE, { nextUiMsgId.getAndIncrement() }, beforeMs = oldest)
+                history.lines(netId, bufferName, ChatHistoryController.PAGE_SIZE, { nextUiMsgId.getAndIncrement() }, beforeMs = oldest,
+                    messagesOnly = _state.value.settings.historyMessagesOnly)
             }
         }.getOrDefault(emptyList())
         var added = 0

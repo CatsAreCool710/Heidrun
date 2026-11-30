@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">سجلات نصية</string>
     <string name="setting_keep_history">حفظ السجل</string>
     <string name="setting_keep_history_desc">يحفظ المحادثات على هذا الهاتف حيث لا يستطيع أي تطبيق آخر قراءتها، لتتمكن من التمرير للخلف بعد إعادة تشغيل Heydrun. إيقافه يُبقي ما حُفظ حتى تحذفه.</string>
+    <string name="kept_history_desc">المحادثات المحفوظة على هذا الهاتف للتمرير للخلف: إلى متى وكم وماذا يُحفظ</string>
+    <string name="setting_history_events_sooner">حذف الأحداث أبكر</string>
+    <string name="setting_history_events_sooner_desc">متوقف افتراضيًا. تُحذف الانضمامات والمغادرات وتغييرات الأسماء والأوضاع وما شابه بعد الأيام أدناه، ويُحفظ ما قاله الناس كبقية السجل. ومع حد للحجم تُحذف أولًا.</string>
+    <string name="setting_history_event_days">حفظ الأحداث لمدة (أيام)</string>
+    <string name="setting_history_max_mb">حد الحجم (ميغابايت)</string>
+    <string name="setting_history_max_mb_hint">0 = بلا حد؛ تُحذف الأسطر الأقدم أولًا</string>
+    <string name="setting_history_messages_only">التمرير للخلف عبر الرسائل فقط</string>
+    <string name="setting_history_messages_only_desc">متوقف افتراضيًا. يحمّل السجل المحفوظ ما قاله الناس دون الانضمامات والمغادرات والأحداث الأخرى بينها، فتحمل كل صفحة المزيد من المحادثة. تبقى محفوظة وقابلة للبحث.</string>
     <string name="setting_history_days">حفظ السجل لمدة (أيام)</string>
     <string name="setting_history_size">يستخدم السجل %1$s</string>
     <string name="setting_history_none">لم يُحفظ أي سجل بعد</string>

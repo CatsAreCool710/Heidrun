@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">Szöveges naplók</string>
     <string name="setting_keep_history">Előzmények megőrzése</string>
     <string name="setting_keep_history_desc">A beszélgetéseket ezen a telefonon őrzi meg, ahol más alkalmazás nem olvashatja, így a Heydrun újraindítása után is visszagörgethetsz. Kikapcsolva a megőrzött rész megmarad, amíg nem törlöd.</string>
+    <string name="kept_history_desc">A telefonon megőrzött beszélgetések visszagörgetéshez: meddig, mennyit és mit</string>
+    <string name="setting_history_events_sooner">Események korábbi törlése</string>
+    <string name="setting_history_events_sooner_desc">Alapból ki. A belépések, kilépések, nick- és módváltások és hasonlók az alábbi napok után törlődnek, amit az emberek mondtak, az a többivel együtt marad. Méretkorlátnál ezek mennek el először.</string>
+    <string name="setting_history_event_days">Események megőrzése (nap)</string>
+    <string name="setting_history_max_mb">Méretkorlát (MB)</string>
+    <string name="setting_history_max_mb_hint">0 = nincs korlát; a legrégebbi sorok mennek először</string>
+    <string name="setting_history_messages_only">Visszagörgetés csak az üzeneteken</string>
+    <string name="setting_history_messages_only_desc">Alapból ki. A megőrzött előzmények az emberek üzeneteit a köztes belépések, kilépések és más események nélkül töltik be, így minden oldalon több jut a beszélgetésből. Azok megmaradnak és kereshetők.</string>
     <string name="setting_history_days">Előzmények megőrzése (nap)</string>
     <string name="setting_history_size">Az előzmények %1$s helyet foglalnak</string>
     <string name="setting_history_none">Még nincs megőrzött előzmény</string>

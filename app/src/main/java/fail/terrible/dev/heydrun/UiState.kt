@@ -581,6 +581,13 @@ data class UiSettings(
     val keepHistory: Boolean = false,
     /** Days of kept history; 0 keeps it all. */
     val historyDays: Int = 90,
+    /** Events, such as joins and parts, go after [historyEventDays] rather than with the rest, and first under the size limit. */
+    val historyEventsSooner: Boolean = false,
+    val historyEventDays: Int = 7,
+    /** The most the kept history may take, in MB; 0 is no limit. */
+    val historyMaxMb: Int = 0,
+    /** Scrolling back loads people's messages without the events between them. */
+    val historyMessagesOnly: Boolean = false,
 
     val ircHistoryLimit: Int = 50,
     val ircHistoryCountsAsUnread: Boolean = false,

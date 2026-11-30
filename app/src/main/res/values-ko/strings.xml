@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">텍스트 로그</string>
     <string name="setting_keep_history">기록 보관</string>
     <string name="setting_keep_history_desc">대화를 다른 앱이 읽을 수 없는 이 휴대폰에 보관하여 Heydrun을 다시 시작한 뒤에도 거슬러 볼 수 있습니다. 끄더라도 보관된 내용은 삭제할 때까지 남습니다.</string>
+    <string name="kept_history_desc">거슬러 보기 위해 이 휴대폰에 보관하는 대화: 기간, 양, 보관할 내용</string>
+    <string name="setting_history_events_sooner">이벤트 더 빨리 삭제</string>
+    <string name="setting_history_events_sooner_desc">기본은 꺼짐. 입장, 퇴장, 닉과 모드 변경 등은 아래 일수 후 삭제되고, 사람들이 한 말은 나머지만큼 보관됩니다. 크기 한도가 있으면 먼저 삭제됩니다.</string>
+    <string name="setting_history_event_days">이벤트 보관 기간(일)</string>
+    <string name="setting_history_max_mb">크기 한도(MB)</string>
+    <string name="setting_history_max_mb_hint">0 = 한도 없음. 가장 오래된 줄부터 삭제</string>
+    <string name="setting_history_messages_only">메시지만 거슬러 보기</string>
+    <string name="setting_history_messages_only_desc">기본은 꺼짐. 보관된 기록에서 사이의 입장, 퇴장 등 이벤트 없이 사람들이 한 말만 불러와 한 페이지에 대화가 더 많이 담깁니다. 이벤트는 그대로 보관되고 검색됩니다.</string>
     <string name="setting_history_days">기록 보관 기간(일)</string>
     <string name="setting_history_size">기록이 %1$s 사용 중</string>
     <string name="setting_history_none">아직 보관된 기록이 없습니다</string>

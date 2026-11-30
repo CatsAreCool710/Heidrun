@@ -674,6 +674,14 @@
     <string name="settings_logs_heading">テキストログ</string>
     <string name="setting_keep_history">履歴を保存</string>
     <string name="setting_keep_history_desc">会話をこのスマートフォンに保存し、他のアプリからは読めません。Heydrun を再起動した後もさかのぼれます。オフにしても、削除するまで保存済みの分は残ります。</string>
+    <string name="kept_history_desc">さかのぼるためにこの端末に保存する会話：保存期間、量、保存する内容</string>
+    <string name="setting_history_events_sooner">イベントを早めに削除</string>
+    <string name="setting_history_events_sooner_desc">既定はオフ。入室、退室、ニックやモードの変更などは下の日数で削除され、発言は他と同じ期間保存されます。サイズ上限があるときは先に削除されます。</string>
+    <string name="setting_history_event_days">イベントの保存期間（日）</string>
+    <string name="setting_history_max_mb">サイズ上限（MB）</string>
+    <string name="setting_history_max_mb_hint">0 = 上限なし。古い行から削除</string>
+    <string name="setting_history_messages_only">メッセージだけをさかのぼる</string>
+    <string name="setting_history_messages_only_desc">既定はオフ。保存した履歴から、間の入室・退室などのイベントを除いて発言だけを読み込み、1 ページにより多くの会話が入ります。イベントは保存され、検索もできます。</string>
     <string name="setting_history_days">履歴の保存期間（日）</string>
     <string name="setting_history_size">履歴の使用量: %1$s</string>
     <string name="setting_history_none">まだ履歴はありません</string>

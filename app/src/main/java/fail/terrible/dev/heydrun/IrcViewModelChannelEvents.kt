@@ -145,7 +145,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 !isIgnoredSender(netId, ev.nick, IgnoreType.EVENTS, ev.userHost)
             if ((joinShown || holdJoin) && !(ev.isHistory && isSelfJoin)) {
                 val myNick = myNickJ
-                val msg = if (ev.nick.equals(myNick, ignoreCase = true)) {
+                val msg = if (sameNick(netId, ev.nick, myNick)) {
                     "* " + appContext.getString(R.string.vm_ev_now_talking, ev.channel)
                 } else {
                     val host = ev.userHost ?: "*!*@*"
@@ -390,7 +390,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
 
             run {
                 val myNick = st0.connections[netId]?.myNick ?: st0.myNick
-                val kickedMe = ev.victim.equals(myNick, ignoreCase = true)
+                val kickedMe = sameNick(netId, ev.victim, myNick)
                 if (!kickedMe) smartFilter.left(chanKey, casefoldText(netId, ev.victim))
                 if (!kickedMe && !showsEvent(chanKey, ChannelEventKind.KICK)) return@run
                 // Someone else's kick, and yours, have sounds of their own in the buffer, as
@@ -406,7 +406,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     buffer = ev.channel,
                 )
                 else if (!ev.isHistory && bufferSoundsFor(chanKey)) {
-                    val byMe = ev.byNick?.equals(myNick, ignoreCase = true) == true
+                    val byMe = ev.byNick?.let { sameNick(netId, it, myNick) } == true
                     playAppSound(if (byMe) AppSound.OWN_KICK else AppSound.KICK, ev.victim)
                 }
                 val by = ev.byNick ?: "?"

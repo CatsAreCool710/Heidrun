@@ -1290,7 +1290,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     }
                     "accept", "reject" -> {
                         val offer = _state.value.dccChatOffers.lastOrNull {
-                            it.netId == netId && (nick.isBlank() || it.from.equals(nick, ignoreCase = true))
+                            it.netId == netId && (nick.isBlank() || sameNick(netId, it.from, nick))
                         }
                         when {
                             offer == null -> say(
@@ -1305,7 +1305,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         // A file someone offered: theirs, or the one named, else the latest.
                         val file = args.getOrNull(1)
                         val offer = _state.value.dccOffers.lastOrNull {
-                            it.netId == netId && (nick.isBlank() || it.from.equals(nick, ignoreCase = true)) &&
+                            it.netId == netId && (nick.isBlank() || sameNick(netId, it.from, nick)) &&
                                 (file == null || it.filename.equals(file, ignoreCase = true))
                         }
                         if (offer == null) say(appContext.getString(R.string.vm_dcc_no_file_offer)) else acceptDcc(offer)

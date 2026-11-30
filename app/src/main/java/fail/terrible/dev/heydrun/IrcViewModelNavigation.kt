@@ -425,7 +425,7 @@ internal fun IrcViewModel.attachEchoMsgId(bufferKey: String, text: String, isAct
         val idx = buf.messages.indexOfLast {
             (if (mid != null) it.msgId == null else it.echoedMs == null) &&
                 it.isAction == isAction && echoTextMatches(it.text, text) &&
-                it.from != null && it.from.equals(myNick, ignoreCase = true)
+                it.from != null && sameNick(splitKey(bufferKey).first, it.from, myNick)
         }
         if (idx >= 0) {
             val old = buf.messages[idx]

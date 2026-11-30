@@ -171,7 +171,7 @@ internal fun IrcViewModel.ownLinePredicate(netId: String): (UiMessage) -> Boolea
     val myNick = _state.value.connections[netId]?.myNick ?: runtimes[netId]?.myNick
     return { m ->
         val f = m.from
-        f != null && ((myNick != null && f.equals(myNick, ignoreCase = true)) ||
+        f != null && ((myNick != null && sameNick(netId, f, myNick)) ||
             isRecentOwnNick(netId, f) || isProfileNick(netId, f))
     }
 }
@@ -1263,7 +1263,7 @@ internal fun IrcViewModel.append(
     val (selfNetId, _) = splitKey(bufferKey)
     val myNick = _state.value.connections[selfNetId]?.myNick ?: runtimes[selfNetId]?.myNick
     val isFromMe = from != null && (
-        (myNick != null && from.equals(myNick, ignoreCase = true)) || isRecentOwnNick(selfNetId, from)
+        (myNick != null && sameNick(selfNetId, from, myNick)) || isRecentOwnNick(selfNetId, from)
     )
     // /filter: someone else's message matching a pattern isn't shown, read or kept.
     if (from != null && !isFromMe && !isLocal && lineFiltered(_state.value.settings.lineFilters, text)) return

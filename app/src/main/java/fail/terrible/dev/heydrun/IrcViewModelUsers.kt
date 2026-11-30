@@ -256,6 +256,10 @@ internal fun IrcViewModel.namesKeyFold(channel: String): String {
  * incoming messages, so a buffer key computed here can never disagree with one
  * computed there. Defaults to rfc1459 before 005 arrives, as most ircds do.
  */
+/** Whether [a] and [b] are the same nick on [netId], by its own case rules (CASEMAPPING). */
+internal fun IrcViewModel.sameNick(netId: String, a: String?, b: String?): Boolean =
+    a != null && b != null && casefoldText(netId, a) == casefoldText(netId, b)
+
 internal fun IrcViewModel.casefoldText(netId: String, s: String): String =
     ircCasefold(s, runtimes[netId]?.support?.caseMapping ?: "rfc1459")
 

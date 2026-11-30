@@ -53,5 +53,5 @@ internal fun IrcViewModel.speakRepliesFrom(netId: String, nick: String, ms: Long
 internal fun IrcViewModel.maybeSpeakReply(netId: String, from: String, text: String) {
     val (nick, until) = spokenReplies[netId] ?: return
     if (System.currentTimeMillis() > until) { spokenReplies.remove(netId); return }
-    if (from.equals(nick, ignoreCase = true)) feedback(stripIrcFormatting(text), Feedback.RESULT)
+    if (sameNick(netId, from, nick)) feedback(stripIrcFormatting(text), Feedback.RESULT)
 }

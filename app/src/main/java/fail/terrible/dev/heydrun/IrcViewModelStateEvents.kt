@@ -400,7 +400,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             if (!_state.value.settings.receiveTypingIndicator) return
             // Never show OURSELVES as typing.
             val selfNick = _state.value.connections[netId]?.myNick ?: runtimes[netId]?.myNick
-            if (ev.nick.equals(selfNick, ignoreCase = true) || isRecentOwnNick(netId, ev.nick)) return
+            if (sameNick(netId, ev.nick, selfNick) || isRecentOwnNick(netId, ev.nick)) return
             // ev.target is the conversation, the channel or the other party, since the
             // core resolves a PM's recipient to the sender. Kept as a fallback for a
             // target that is a nick but not the sender.

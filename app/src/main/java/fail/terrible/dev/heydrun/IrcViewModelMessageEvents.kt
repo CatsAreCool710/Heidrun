@@ -271,7 +271,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // blank because of a wrong encoding is kept, so the problem stays visible.
             if (ev.text.isEmpty()) return
             val my = _state.value.connections[netId]?.myNick ?: runtimes[netId]?.myNick ?: _state.value.myNick
-            val fromMe = ev.from.equals(my, ignoreCase = true)
+            val fromMe = sameNick(netId, ev.from, my)
             // ZNC playback starts each buffer from its newest line seen, live or played back.
             if (runtimes[netId]?.client?.isBouncer == true) {
                 zncLastSeen.note(netId, if (!ev.isPrivate || fromMe) ev.target else ev.from, ev.timeMs ?: System.currentTimeMillis())

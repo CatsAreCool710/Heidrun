@@ -3,6 +3,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 ## [1.8.3] Unreleased
 ### Settings
+- More actions in groups: the conversation you're in first, then finding things, the network, Heydrun's own, and Exit. A message's actions put Reply near the top and Delete last; a person's put Mention before Whois.
 - Settings in twelve pages, ordered as they're most used: Accessibility, Keyboard, Notifications, In-app sounds, Chat, Appearance, Connection, Extras, Privacy, Media and files, History and logs, and Backup. Keyboard shortcuts have a page of their own. Extras holds System info, Now playing, scripts (all their settings together), aliases and the raw protocol log. Highlights and Server notices are under Notifications, the ignore list under Privacy, where the panes show and the topic bar under Appearance, file transfers with media, and server history with logs. IRC is now Connection. Search finds each setting where it is now.
 
 ### Screen readers and braille

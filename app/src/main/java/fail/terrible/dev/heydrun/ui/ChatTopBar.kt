@@ -477,95 +477,101 @@ internal fun ChatTopBar(
                             val onClick: () -> Unit,
                         )
 
-                        val entries = buildList {
-                            add(MenuEntry(stringResource(R.string.menu_channel_list)) { onOverflowExpandedChange(false); onOpenList() })
-                            add(MenuEntry(stringResource(R.string.menu_file_transfers)) { onOverflowExpandedChange(false); onOpenTransfers() })
-                            if (viewModel != null) {
-                                add(MenuEntry(stringResource(R.string.menu_search_logs)) { onOverflowExpandedChange(false); onShowLogSearchChange(true) })
-                                // The Links list, as an IRC client's URL catcher.
-                                add(MenuEntry(stringResource(R.string.links_title)) { onOverflowExpandedChange(false); viewModel.openLinks() })
-                                // Mentions and the notify list live in the conversation list's toolbar,
-                                // which tabs at the bottom replace.
-                                if (!isWide && state.settings.networkTabsAtBottom) {
-                                    val unseen = state.unseenMentions
-                                    add(MenuEntry(
-                                        if (unseen > 0) stringResource(R.string.menu_mentions_count, unseen)
-                                        else stringResource(R.string.menu_mentions)
-                                    ) { onOverflowExpandedChange(false); viewModel.openMentions() })
-                                    if (selNetId.isNotBlank() && state.networks.any { it.id == selNetId }) {
-                                        add(MenuEntry(stringResource(R.string.menu_notify_list)) { onOverflowExpandedChange(false); onShowNotifyListChange(true) })
-                                    }
+                        // In groups, a divider above each that has anything in it: this conversation's
+                        // own first, as they're what the menu is opened for most; then finding things;
+                        // then the network; then Heydrun's own, as Android menus end; and Exit last.
+                        val conversation = mutableListOf<MenuEntry>()
+                        val finding = mutableListOf<MenuEntry>()
+                        val network = mutableListOf<MenuEntry>()
+                        val app = mutableListOf<MenuEntry>()
+                        // Encryption is only meaningful for channel/query buffers, not the
+                        // *server*/*status* tab. selNetId can be blank if no networks exist
+                        // yet; viewModel can be null in preview/test.
+                        if (viewModel != null &&
+                            selNetId.isNotBlank() &&
+                            selBufName.isNotBlank() &&
+                            selBufName != "*server*" &&
+                            selBufName != "*status*"
+                        ) {
+                            conversation += MenuEntry(stringResource(
+                                if (isChannel) R.string.menu_channel_settings else R.string.menu_conversation_settings
+                            )) { onOverflowExpandedChange(false); onShowChannelSettingsChange(true) }
+                            conversation += MenuEntry(stringResource(R.string.menu_secure_chat)) { onOverflowExpandedChange(false); onShowEncryptionDialogChange(true) }
+                            val selKey = bufferKey(selNetId, selBufName)
+                            val selPinned = state.channelPrefs[fail.terrible.dev.heydrun.data.ChannelPrefsCodec.keyFor(selKey)]?.pinned == true
+                            conversation += MenuEntry(stringResource(if (selPinned) R.string.menu_unpin else R.string.menu_pin)) {
+                                onOverflowExpandedChange(false); viewModel.setBufferPinned(selKey, !selPinned)
+                            }
+                            if (selPinned) {
+                                val pins = viewModel.pinnedInNetwork(selKey)
+                                val at = pins.indexOf(fail.terrible.dev.heydrun.data.ChannelPrefsCodec.keyFor(selKey))
+                                if (at > 0) conversation += MenuEntry(stringResource(R.string.menu_pin_up)) { onOverflowExpandedChange(false); viewModel.moveBufferPin(selKey, true) }
+                                if (at in 0 until pins.lastIndex) conversation += MenuEntry(stringResource(R.string.menu_pin_down)) { onOverflowExpandedChange(false); viewModel.moveBufferPin(selKey, false) }
+                            }
+                            if (isChannel && canDetach(state, bufferKey(selNetId, selBufName)) { k: String -> splitBufferKey(k) }) {
+                                conversation += MenuEntry(stringResource(R.string.menu_detach)) { onOverflowExpandedChange(false); viewModel.sendInput("/detach") }
+                                // soju's own options for this channel, as set or found by detection.
+                                if (state.bouncerOf(selNetId) == fail.terrible.dev.heydrun.BouncerKind.SOJU) {
+                                    conversation += MenuEntry(stringResource(R.string.menu_soju_channel)) { onOverflowExpandedChange(false); sojuChannelOpen = bufferKey(selNetId, selBufName) }
                                 }
                             }
-                            // Encryption is only meaningful for channel/query buffers, not the
-                            // *server*/*status* tab. selNetId can be blank if no networks exist
-                            // yet; viewModel can be null in preview/test.
-                            if (viewModel != null &&
-                                selNetId.isNotBlank() &&
-                                selBufName.isNotBlank() &&
-                                selBufName != "*server*" &&
-                                selBufName != "*status*"
-                            ) {
-                                add(MenuEntry(stringResource(R.string.menu_secure_chat)) { onOverflowExpandedChange(false); onShowEncryptionDialogChange(true) })
-                                add(MenuEntry(stringResource(
-                                    if (isChannel) R.string.menu_channel_settings else R.string.menu_conversation_settings
-                                )) { onOverflowExpandedChange(false); onShowChannelSettingsChange(true) })
-                                val selKey = bufferKey(selNetId, selBufName)
-                                val selPinned = state.channelPrefs[fail.terrible.dev.heydrun.data.ChannelPrefsCodec.keyFor(selKey)]?.pinned == true
-                                add(MenuEntry(stringResource(if (selPinned) R.string.menu_unpin else R.string.menu_pin)) {
-                                    onOverflowExpandedChange(false); viewModel.setBufferPinned(selKey, !selPinned)
-                                })
-                                if (selPinned) {
-                                    val pins = viewModel.pinnedInNetwork(selKey)
-                                    val at = pins.indexOf(fail.terrible.dev.heydrun.data.ChannelPrefsCodec.keyFor(selKey))
-                                    if (at > 0) add(MenuEntry(stringResource(R.string.menu_pin_up)) { onOverflowExpandedChange(false); viewModel.moveBufferPin(selKey, true) })
-                                    if (at in 0 until pins.lastIndex) add(MenuEntry(stringResource(R.string.menu_pin_down)) { onOverflowExpandedChange(false); viewModel.moveBufferPin(selKey, false) })
-                                }
-                                if (isChannel && canDetach(state, bufferKey(selNetId, selBufName)) { k: String -> splitBufferKey(k) }) {
-                                    add(MenuEntry(stringResource(R.string.menu_detach)) { onOverflowExpandedChange(false); viewModel.sendInput("/detach") })
-                                    // soju's own options for this channel, as set or found by detection.
-                                    if (state.bouncerOf(selNetId) == fail.terrible.dev.heydrun.BouncerKind.SOJU) {
-                                        add(MenuEntry(stringResource(R.string.menu_soju_channel)) { onOverflowExpandedChange(false); sojuChannelOpen = bufferKey(selNetId, selBufName) })
-                                    }
-                                }
-                            }
-                            // draft/metadata-2 editor and draft/account-registration dialog,
-                            // shown only when the connected server negotiated the cap.
-                            if (viewModel != null && selNetId.isNotBlank() &&
-                                viewModel.serverSupportsMetadata(selNetId)) {
-                                add(MenuEntry(stringResource(R.string.menu_edit_metadata)) {
-                                    onOverflowExpandedChange(false); onShowMetadataEditorChange(true)
-                                })
-                            }
-                            if (viewModel != null && selNetId.isNotBlank() &&
-                                viewModel.serverSupportsAccountReg(selNetId) &&
-                                state.connections[selNetId]?.myAccount == null) {
-                                add(MenuEntry(stringResource(R.string.menu_register_account)) {
-                                    onOverflowExpandedChange(false); onShowRegistrationChange(true)
-                                })
-                            }
-                            // Heydrun's own Do not disturb, without typing /dnd.
-                            add(MenuEntry(stringResource(if (fail.terrible.dev.heydrun.dndOn(state.settings.dndUntilMs)) R.string.menu_dnd_off else R.string.menu_dnd_on)) {
-                                onOverflowExpandedChange(false); viewModel?.sendInput("/dnd")
-                            })
-                            if (onEnterFloating != null) {
-                                add(MenuEntry(stringResource(R.string.menu_float)) { onOverflowExpandedChange(false); onEnterFloating() })
-                            }
-                            // Then the connection, then the app's own, as Android menus end, and Exit last.
-                            add(MenuEntry(stringResource(R.string.menu_networks), groupStart = true) { onOverflowExpandedChange(false); onOpenNetworks() })
-                            add(MenuEntry(
-                                stringResource(R.string.menu_reconnect),
-                                enabled = state.networks.isNotEmpty() && !state.connecting
-                            ) { onOverflowExpandedChange(false); onReconnect() })
-                            add(MenuEntry(stringResource(R.string.menu_disconnect)) { onOverflowExpandedChange(false); onDisconnect() })
-                            add(MenuEntry(stringResource(R.string.scripts_title), groupStart = true) { onOverflowExpandedChange(false); onOpenScripts() })
-                            if (isIrcOper) {
-                                add(MenuEntry(stringResource(R.string.menu_ircop_tools)) { onOverflowExpandedChange(false); onShowIrcOpToolsChange(true) })
-                            }
-                            add(MenuEntry(stringResource(R.string.menu_settings)) { onOverflowExpandedChange(false); onOpenSettings() })
-                            add(MenuEntry(stringResource(R.string.menu_about)) { onOverflowExpandedChange(false); onAbout() })
-                            add(MenuEntry(stringResource(R.string.menu_exit), groupStart = true) { onOverflowExpandedChange(false); onExit() })
                         }
+                        if (viewModel != null) {
+                            // Mentions and the notify list live in the conversation list's toolbar,
+                            // which tabs at the bottom replace.
+                            if (!isWide && state.settings.networkTabsAtBottom) {
+                                val unseen = state.unseenMentions
+                                finding += MenuEntry(
+                                    if (unseen > 0) stringResource(R.string.menu_mentions_count, unseen)
+                                    else stringResource(R.string.menu_mentions)
+                                ) { onOverflowExpandedChange(false); viewModel.openMentions() }
+                                if (selNetId.isNotBlank() && state.networks.any { it.id == selNetId }) {
+                                    finding += MenuEntry(stringResource(R.string.menu_notify_list)) { onOverflowExpandedChange(false); onShowNotifyListChange(true) }
+                                }
+                            }
+                            // The Links list, as an IRC client's URL catcher.
+                            finding += MenuEntry(stringResource(R.string.links_title)) { onOverflowExpandedChange(false); viewModel.openLinks() }
+                            finding += MenuEntry(stringResource(R.string.menu_search_logs)) { onOverflowExpandedChange(false); onShowLogSearchChange(true) }
+                        }
+                        finding += MenuEntry(stringResource(R.string.menu_channel_list)) { onOverflowExpandedChange(false); onOpenList() }
+                        // draft/metadata-2 editor and draft/account-registration dialog,
+                        // shown only when the connected server negotiated the cap.
+                        if (viewModel != null && selNetId.isNotBlank() &&
+                            viewModel.serverSupportsMetadata(selNetId)) {
+                            network += MenuEntry(stringResource(R.string.menu_edit_metadata)) {
+                                onOverflowExpandedChange(false); onShowMetadataEditorChange(true)
+                            }
+                        }
+                        if (viewModel != null && selNetId.isNotBlank() &&
+                            viewModel.serverSupportsAccountReg(selNetId) &&
+                            state.connections[selNetId]?.myAccount == null) {
+                            network += MenuEntry(stringResource(R.string.menu_register_account)) {
+                                onOverflowExpandedChange(false); onShowRegistrationChange(true)
+                            }
+                        }
+                        if (isIrcOper) {
+                            network += MenuEntry(stringResource(R.string.menu_ircop_tools)) { onOverflowExpandedChange(false); onShowIrcOpToolsChange(true) }
+                        }
+                        network += MenuEntry(stringResource(R.string.menu_networks)) { onOverflowExpandedChange(false); onOpenNetworks() }
+                        network += MenuEntry(
+                            stringResource(R.string.menu_reconnect),
+                            enabled = state.networks.isNotEmpty() && !state.connecting
+                        ) { onOverflowExpandedChange(false); onReconnect() }
+                        network += MenuEntry(stringResource(R.string.menu_disconnect)) { onOverflowExpandedChange(false); onDisconnect() }
+                        // Heydrun's own Do not disturb, without typing /dnd.
+                        app += MenuEntry(stringResource(if (fail.terrible.dev.heydrun.dndOn(state.settings.dndUntilMs)) R.string.menu_dnd_off else R.string.menu_dnd_on)) {
+                            onOverflowExpandedChange(false); viewModel?.sendInput("/dnd")
+                        }
+                        app += MenuEntry(stringResource(R.string.menu_file_transfers)) { onOverflowExpandedChange(false); onOpenTransfers() }
+                        if (onEnterFloating != null) {
+                            app += MenuEntry(stringResource(R.string.menu_float)) { onOverflowExpandedChange(false); onEnterFloating() }
+                        }
+                        app += MenuEntry(stringResource(R.string.scripts_title)) { onOverflowExpandedChange(false); onOpenScripts() }
+                        app += MenuEntry(stringResource(R.string.menu_settings)) { onOverflowExpandedChange(false); onOpenSettings() }
+                        app += MenuEntry(stringResource(R.string.menu_about)) { onOverflowExpandedChange(false); onAbout() }
+                        val exit = listOf(MenuEntry(stringResource(R.string.menu_exit)) { onOverflowExpandedChange(false); onExit() })
+                        val entries = listOf(conversation, finding, network, app, exit).filter { it.isNotEmpty() }
+                            .flatMapIndexed { g, group -> group.mapIndexed { i, e -> if (i == 0 && g > 0) e.copy(groupStart = true) else e } }
 
                         // Material's own menu rows: 48dp each, and the menu scrolls when they
                         // don't all fit, rather than squeezing rows below a usable size.

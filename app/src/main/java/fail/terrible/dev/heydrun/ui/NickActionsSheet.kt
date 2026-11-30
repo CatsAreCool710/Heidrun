@@ -286,17 +286,18 @@ internal fun NickActionsSheet(
                     subtitle = stringResource(R.string.nick_open_query_desc),
                     onClick = { onSelectBuffer(bufferKey(selNetId, selectedNick)); onShowNickActionsChange(false) }
                 )
-                ActionRow(
-                    icon = Icons.Default.PersonSearch,
-                    label = stringResource(R.string.nick_whois),
-                    subtitle = stringResource(R.string.nick_whois_desc),
-                    onClick = { onWhois(selectedNick); onShowNickActionsChange(false) }
-                )
+                // Mention, used most, before Whois.
                 ActionRow(
                     icon = Icons.Default.AlternateEmail,
                     label = stringResource(R.string.nick_mention),
                     subtitle = stringResource(R.string.nick_mention_desc, selectedNick),
                     onClick = { mention(selectedNick); onShowNickActionsChange(false) }
+                )
+                ActionRow(
+                    icon = Icons.Default.PersonSearch,
+                    label = stringResource(R.string.nick_whois),
+                    subtitle = stringResource(R.string.nick_whois_desc),
+                    onClick = { onWhois(selectedNick); onShowNickActionsChange(false) }
                 )
                 if (viewModel != null && !selectedNick.equals(myNick, ignoreCase = true)) {
                     val watchedNick = state.networks.firstOrNull { it.id == selNetId }?.notifyList.orEmpty()

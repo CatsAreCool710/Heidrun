@@ -248,7 +248,9 @@ Runs the welcome tour again: your networks, connecting, the buffer list, typing 
 
 ## More actions
 
-Some items in the More actions menu appear only when they apply. It ends with three groups: Networks, Reconnect and Disconnect; then Scripts, Settings and About; then Exit, last on its own.
+Some items in the More actions menu appear only when they apply. It's in groups, each after a divider: first the conversation you're in (Channel settings or Conversation settings, Secure chat, Pin or Unpin and moving the pin, and Detach on a bouncer); then finding things (Mentions and Notify list with network tabs at the bottom, Links, Search logs and Channel list); then the network (Edit metadata, Register account, IRCop tools, Networks, Reconnect and Disconnect); then Heydrun's own (Do not disturb, File transfers, Open in a floating window, Scripts, Settings and About); and Exit, last on its own.
+
+A message's actions start with Send again where the server refused it, then Reply, its reactions, Copy and Copy messages, with Delete last, and the message's links after them. A person's start with Open query, Mention and Whois.
 
 - **Edit metadata**: on servers that offer IRCv3 metadata, sets the profile details other clients on the network can see: Display name, Status, Nick colour, Avatar URL, Homepage URL, Pronouns and Bio. Emptying a field and saving removes it from the server.
 - **Register account**: on servers that offer IRCv3 account registration, while you aren't logged in, registers an account with the network directly, without services. Fill in the account name (optional), an email if the server asks for one, and a password. If the server sends a verification code, enter it to finish. **Save this password for automatic login (SASL) next time** saves the account and password as the network's SASL login.

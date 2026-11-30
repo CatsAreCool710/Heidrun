@@ -186,24 +186,6 @@ internal fun MessageActionsSheet(
                     }
                 }
                 HorizontalDivider()
-                if (ctxMsg.reactions.isNotEmpty()) {
-                    val summary = remember(ctxMsg.reactions) {
-                        ctxMsg.reactions.entries
-                            .sortedWith(compareByDescending<Map.Entry<String, Set<String>>> { it.value.size }.thenBy { it.key })
-                            .joinToString("  ") { (text, nicks) -> "$text ${nicks.size}" }
-                    }
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.chat_reactions_who)) },
-                        supportingContent = { Text(summary, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        leadingContent = {
-                            Icon(Icons.Filled.EmojiEmotions, contentDescription = null)
-                        },
-                        modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
-                            onReactionDetailsChange(ReactionDetailsTarget(ctxMsg.id, null))
-                            onLongPressedMessageChange(null)
-                        }
-                    )
-                }
                 // Send again, for one of ours the server refused.
                 if (ctxMsg.failed) {
                     ListItem(
@@ -237,6 +219,51 @@ internal fun MessageActionsSheet(
                         }
                     )
                 }
+                if (ctxMsg.reactions.isNotEmpty()) {
+                    val summary = remember(ctxMsg.reactions) {
+                        ctxMsg.reactions.entries
+                            .sortedWith(compareByDescending<Map.Entry<String, Set<String>>> { it.value.size }.thenBy { it.key })
+                            .joinToString("  ") { (text, nicks) -> "$text ${nicks.size}" }
+                    }
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.chat_reactions_who)) },
+                        supportingContent = { Text(summary, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        leadingContent = {
+                            Icon(Icons.Filled.EmojiEmotions, contentDescription = null)
+                        },
+                        modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
+                            onReactionDetailsChange(ReactionDetailsTarget(ctxMsg.id, null))
+                            onLongPressedMessageChange(null)
+                        }
+                    )
+                }
+                // Copy
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.copy)) },
+                    leadingContent = {
+                        Icon(Icons.Default.ContentCopy, contentDescription = null)
+                    },
+                    modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
+                        copyText(copyCtx, plainCtx, confirmation = null)
+                        announceCopied()
+                        onLongPressedMessageChange(null)
+                    }
+                )
+                // Copy messages range picker
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.chat_copy_messages)) },
+                    supportingContent = { Text(stringResource(R.string.chat_copy_messages_desc)) },
+                    leadingContent = {
+                        Icon(Icons.Default.ContentCopy, contentDescription = null)
+                    },
+                    modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
+                        val m = longPressedMessage
+                        onLongPressedMessageChange(null)
+                        onCopyRangeModeChange(true)
+                        onSelectedMsgIdsChange(if (m != null) setOf(m.id) else emptySet())
+                    }
+                )
+                // Last of the actions, as it can't be taken back.
                 // Delete (message-redaction) on any message in a channel or query: the server
                 // decides who may delete what, and answers FAIL REDACT when we may not. The
                 // buffer updates when the server relays the REDACT back, so a refused delete
@@ -273,32 +300,6 @@ internal fun MessageActionsSheet(
                         }
                     )
                 }
-                // Copy
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.copy)) },
-                    leadingContent = {
-                        Icon(Icons.Default.ContentCopy, contentDescription = null)
-                    },
-                    modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
-                        copyText(copyCtx, plainCtx, confirmation = null)
-                        announceCopied()
-                        onLongPressedMessageChange(null)
-                    }
-                )
-                // Copy messages range picker
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.chat_copy_messages)) },
-                    supportingContent = { Text(stringResource(R.string.chat_copy_messages_desc)) },
-                    leadingContent = {
-                        Icon(Icons.Default.ContentCopy, contentDescription = null)
-                    },
-                    modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
-                        val m = longPressedMessage
-                        onLongPressedMessageChange(null)
-                        onCopyRangeModeChange(true)
-                        onSelectedMsgIdsChange(if (m != null) setOf(m.id) else emptySet())
-                    }
-                )
                 // Links contained in the message, listed here too: a quick path from
                 // the actions sheet, alongside the inline links themselves.
                 val ctxUrls = remember(ctxMsg.id, ctxMsg.text) {

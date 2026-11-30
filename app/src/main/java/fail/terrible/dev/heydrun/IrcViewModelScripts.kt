@@ -263,6 +263,9 @@ internal fun IrcViewModel.ageBridgeFor(netId: String?): fail.terrible.dev.heydru
                 onPmFlushed = { peer -> markAgePmDelivered(net, peer) },
                 saveOutbox = { blob -> runCatching { repo.secretStore.setAgePmOutbox(net, blob.toByteArray(Charsets.UTF_8)) } },
                 loadOutbox = { runCatching { repo.secretStore.getAgePmOutbox(net)?.toString(Charsets.UTF_8) }.getOrNull() },
+                // Saved at once (commit), as nothing under a reservation is sent before it's kept.
+                savedSeq = { slot -> ageSeqPrefs.getInt("$net|$slot", 0) },
+                saveSeq = { slot, through -> ageSeqPrefs.edit().putInt("$net|$slot", through).commit() },
                 debug = { },
                 onPmState = { peer, state, detail ->
                     val line = when (state) {

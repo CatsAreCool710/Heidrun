@@ -414,10 +414,18 @@ class AgeChannel(
     epoch: Int = 0,
     /** The first seq this instance sends. See [initialSendSeq]. */
     firstSeq: Int = initialSendSeq(System.currentTimeMillis()),
+    /**
+     * Saves, before it's used, the seq this channel may send up to, so the next instance for the
+     * same key starts above it ([RESERVE_BLOCK] at a time). Without it, an instance that sent
+     * faster than [initialSendSeq] assumes, then restarted, would repeat nonces.
+     */
+    private val reserve: (throughSeq: Int) -> Unit = {},
 ) {
     private var key: ByteArray = groupKey.copyOf()
     private var epoch: Int = epoch
     private var sendSeq: Int = firstSeq
+    /** The seq up to which [reserve] has been told; nothing at or past it is sent before it is. */
+    private var reservedThrough: Int = firstSeq
 
     /** The seq the next [encrypt] will use. */
     val nextSeq: Int get() = sendSeq
@@ -448,6 +456,11 @@ class AgeChannel(
      */
     fun encrypt(move: ByteArray): EncMessage {
         if (sendSeq == Int.MAX_VALUE) throw AgeException("channel: seq space exhausted")
+        if (sendSeq >= reservedThrough) {
+            val through = (sendSeq.toLong() + RESERVE_BLOCK).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            reserve(through)
+            reservedThrough = through
+        }
         val seq = sendSeq++
         val inner = AgeCodec.Writer().str(gameId).u32(epoch).u32(seq).str(mySigFpHex).bytes(move).build()
         val sig = p.sign(me.sigSeed, MSG_TAG + inner)
@@ -551,6 +564,9 @@ class AgeChannel(
 
         /** 2026-01-01T00:00:00Z. */
         private const val SEQ_EPOCH_MS = 1_767_225_600_000L
+
+        /** How many seqs are reserved, and saved, at a time: one write per this many messages. */
+        const val RESERVE_BLOCK = 1000
 
         /**
          * A starting seq from the clock: half-seconds since 2026, which lasts until 2060.

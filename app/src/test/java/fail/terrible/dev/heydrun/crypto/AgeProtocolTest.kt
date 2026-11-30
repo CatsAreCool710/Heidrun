@@ -180,6 +180,23 @@ class AgeProtocolTest {
     private fun dropped(r: AgeChannel.Decrypted) = (r as? AgeChannel.Decrypted.Dropped)?.reason
 
     @Test
+    fun aRestartedChannelSendsAboveWhatTheLastOneReserved() {
+        // The first run sends fast, far past what the clock alone would allow for, then stops.
+        var saved = 0
+        val first = AgeChannel(p, "game1", alice, fp(alice), key, 0, firstSeq = 100, reserve = { saved = it })
+        val sent = (1..1500).map { first.encrypt(b("m$it")).seq }
+        // Each reservation is saved before anything under it is sent.
+        assertTrue(saved > sent.last())
+        // A restart starts above the saved mark, so no seq, and so no nonce, comes again.
+        val second = AgeChannel(p, "game1", alice, fp(alice), key, 0, firstSeq = maxOf(100, saved))
+        val next = second.encrypt(b("after")).seq
+        assertTrue(next > sent.max())
+        val bb = channel(bob)
+        bb.decrypt(first.encrypt(b("last before")))
+        assertEquals(AgeChannel.Decrypted.Ok::class, bb.decrypt(second.encrypt(b("first after")))::class)
+    }
+
+    @Test
     fun replaysAndOldMovesAreDropped() {
         val a = channel(alice); val bb = channel(bob)
         val m1 = a.encrypt(b("one")); val m2 = a.encrypt(b("two"))

@@ -48,6 +48,10 @@ class AgeScriptCapabilities(
     private val groupKeyFor: (channel: String) -> ByteArray?,
     private val send: (line: String) -> Unit,
     private val raiseSignal: (name: String, fields: Map<String, String>, args: List<String>) -> Unit,
+    /** The seq a channel's earlier instances reserved up to, by [seqSlot]; 0 for none. */
+    private val savedSeq: (slot: String) -> Int = { 0 },
+    /** Saves a channel's reservation, by [seqSlot], before anything under it is sent. */
+    private val saveSeq: (slot: String, throughSeq: Int) -> Unit = { _, _ -> },
 ) {
     private val channels = HashMap<String, AgeChannel>()              // channel -> AgeChannel (keyed)
     /** The seq the next channel built for a name must start at or above, kept across rebuilds. */
@@ -102,8 +106,10 @@ class AgeScriptCapabilities(
     private fun channelFor(channel: String): AgeChannel? {
         channels[channel]?.let { return it }
         val k = groupKeyFor(channel) ?: return null              // not yet established (invite pending)
-        val firstSeq = maxOf(AgeChannel.initialSendSeq(System.currentTimeMillis()), seqFloor[channel] ?: 0)
-        val ch = AgeChannel(p, channel, me, myFp, groupKey = k, firstSeq = firstSeq)
+        // Above the clock, anything this run sent, and anything a run before it reserved.
+        val slot = seqSlot(channel, k)
+        val firstSeq = maxOf(AgeChannel.initialSendSeq(System.currentTimeMillis()), seqFloor[channel] ?: 0, savedSeq(slot))
+        val ch = AgeChannel(p, channel, me, myFp, groupKey = k, firstSeq = firstSeq, reserve = { saveSeq(slot, it) })
         channels[channel] = ch
         pendingMembers.remove(channel)?.forEach { fp -> keyFor(fp)?.let { (sig, _) -> ch.addMember(fp, sig) } }
         return ch
@@ -123,6 +129,10 @@ class AgeScriptCapabilities(
         seqFloor[channel] = existing.nextSeq
         channels.remove(channel)
     }
+
+    /** Where [channel]'s reservation under group key [k] is saved: the channel and a hash of the key, never the key. */
+    private fun seqSlot(channel: String, k: ByteArray): String =
+        channel.lowercase() + "|" + AgeFingerprint.hex(p.sha256(k)).take(16)
 
     /** Stop accepting [fp]'s signatures on [channel] (member left). No-op if the channel isn't built. */
     fun removeMember(channel: String, fp: String) { channels[channel]?.removeMember(fp) }

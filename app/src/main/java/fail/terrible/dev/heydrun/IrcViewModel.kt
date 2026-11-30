@@ -1886,6 +1886,9 @@ class IrcViewModel(
         // unavailable rather than crashing the VM.
         runCatching { fail.terrible.dev.heydrun.crypto.BouncyCastleAgePrimitives() }.getOrNull()
     }
+    /** +AGE channels' seq reservations, so a restart never repeats a nonce. Counters, not secrets. */
+    internal val ageSeqPrefs by lazy { appContext.getSharedPreferences("age_seq", android.content.Context.MODE_PRIVATE) }
+
     internal val ageIdentityStore by lazy {
         fail.terrible.dev.heydrun.crypto.AgeIdentityStore(repo.secretStore)
     }

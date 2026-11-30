@@ -139,17 +139,24 @@ fun DebugInfoDialog(build: (DebugParts) -> String, onDismiss: () -> Unit) {
             shape = RoundedCornerShape(8.dp),
             modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp),
         ) {
+            // A line at a time: one block of text was read by a screen reader as a single item,
+            // with no way through it but reading it all. Still selectable across lines.
             SelectionContainer {
-                Text(
-                    report,
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 11.sp,
-                    lineHeight = 14.sp,
-                    modifier = Modifier
+                androidx.compose.foundation.layout.Column(
+                    Modifier
                         .verticalScroll(rememberScrollState())
                         .horizontalScroll(rememberScrollState())
                         .padding(8.dp),
-                )
+                ) {
+                    for (line in report.lines()) {
+                        Text(
+                            line,
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 11.sp,
+                            lineHeight = 14.sp,
+                        )
+                    }
+                }
             }
         }
         Text(

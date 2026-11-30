@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">권한, 무시 목록, 링크 확인, 입력 중, 읽음 확인, CTCP 응답</string>
     <string name="settings_cat_backup_desc">설정 내보내기 또는 복원</string>
     <string name="settings_go_to_section">섹션으로 이동</string>
+    <string name="settings_more_below">켜면 아래에 설정이 더 나타납니다.</string>
+    <string name="settings_shown_below">관련 설정이 아래에 표시됩니다.</string>
+    <string name="settings_hidden_now">관련 설정이 숨겨졌습니다.</string>
+    <string name="settings_go_to">“%1$s”(으)로 이동</string>
 
     <!-- Theme picker -->
     <string name="theme_label">테마</string>

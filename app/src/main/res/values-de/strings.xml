@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">Berechtigungen, Ignorierliste, Linkprüfung, Tippen, Lesebestätigungen, CTCP-Antworten</string>
     <string name="settings_cat_backup_desc">Einstellungen exportieren oder wiederherstellen</string>
     <string name="settings_go_to_section">Zu Abschnitt springen</string>
+    <string name="settings_more_below">Weitere Einstellungen erscheinen darunter, wenn dies an ist.</string>
+    <string name="settings_shown_below">Die zugehörigen Einstellungen stehen darunter.</string>
+    <string name="settings_hidden_now">Die zugehörigen Einstellungen sind ausgeblendet.</string>
+    <string name="settings_go_to">Zu „%1$s“</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Design</string>

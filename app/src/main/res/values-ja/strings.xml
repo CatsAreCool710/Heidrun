@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">権限、無視リスト、リンク確認、入力中表示、既読、CTCP 応答</string>
     <string name="settings_cat_backup_desc">設定のエクスポートと復元</string>
     <string name="settings_go_to_section">セクションへ移動</string>
+    <string name="settings_more_below">オンにすると、下に設定がさらに表示されます。</string>
+    <string name="settings_shown_below">関連する設定を下に表示しました。</string>
+    <string name="settings_hidden_now">関連する設定を隠しました。</string>
+    <string name="settings_go_to">「%1$s」へ移動</string>
 
     <!-- Theme picker -->
     <string name="theme_label">テーマ</string>

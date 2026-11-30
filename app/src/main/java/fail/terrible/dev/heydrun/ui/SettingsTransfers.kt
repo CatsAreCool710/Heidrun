@@ -58,12 +58,12 @@ internal fun LazyListScope.transferSettings(
 ) {
 item(key = "hdr_TRANSFERS") { SettingsSubheading(stringResource(R.string.section_file_transfers)) }
 
-item(key = "set_86") { SettingToggle(stringResource(R.string.setting_enable_dcc), s.dccEnabled) { onUpdate { copy(dccEnabled = !dccEnabled) } } }
+item(key = "set_86") { SettingToggle(stringResource(R.string.setting_enable_dcc), s.dccEnabled, modifier = Modifier.settingTarget("set_86"), reveals = true) { onUpdate { copy(dccEnabled = !dccEnabled) } } }
 
-// Greyed out with transfers off.
-run {
+// Transfers' own settings, shown with them on.
+if (s.dccEnabled) {
     item(key = "set_87") {
-        SettingToggle(stringResource(R.string.setting_dcc_secure), s.dccSecure, disabledReason = turnOnFirst(s.dccEnabled, R.string.setting_enable_dcc)) {
+        SettingToggle(stringResource(R.string.setting_dcc_secure), s.dccSecure) {
             onUpdate { copy(dccSecure = !dccSecure) }
         }
     }
@@ -76,18 +76,18 @@ run {
     }
 }
 
+if (s.dccEnabled) {
 item(key = "set_89") {
     val dccFolderLabel = if (s.dccDownloadFolderUri.isNullOrBlank()) stringResource(R.string.setting_dcc_downloads_default) else stringResource(R.string.setting_dcc_downloads_custom)
     Column(Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.setting_download_folder), style = MaterialTheme.typography.titleSmall)
         Text(dccFolderLabel, style = MaterialTheme.typography.bodySmall)
-        turnOnFirst(s.dccEnabled, R.string.setting_enable_dcc)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         if (!s.dccDownloadFolderUri.isNullOrBlank()) {
             Text(s.dccDownloadFolderUri, style = MaterialTheme.typography.bodySmall)
         }
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            KitButton(label = stringResource(R.string.setting_choose_folder), onClick = { dccFolderPicker.launchPicker(ctx, null) }, style = ButtonStyle.FILLED, enabled = s.dccEnabled)
+            KitButton(label = stringResource(R.string.setting_choose_folder), onClick = { dccFolderPicker.launchPicker(ctx, null) }, style = ButtonStyle.FILLED)
             if (!s.dccDownloadFolderUri.isNullOrBlank()) {
                 KitButton(label = stringResource(R.string.reset), onClick = {
                     releaseFolderGrant(ctx, s.dccDownloadFolderUri, s.logFolderUri)
@@ -106,8 +106,6 @@ item(key = "set_90") {
             onUpdate { copy(dccIncomingPortMin = n, dccIncomingPortMax = maxOf(dccIncomingPortMax, n)) }
         },
         label = stringResource(R.string.setting_incoming_port_min),
-        enabled = s.dccEnabled,
-        disabledReason = turnOnFirst(s.dccEnabled, R.string.setting_enable_dcc),
     )
 }
 
@@ -119,9 +117,8 @@ item(key = "set_91") {
             onUpdate { copy(dccIncomingPortMax = n, dccIncomingPortMin = minOf(dccIncomingPortMin, n)) }
         },
         label = stringResource(R.string.setting_incoming_port_max),
-        enabled = s.dccEnabled,
-        disabledReason = turnOnFirst(s.dccEnabled, R.string.setting_enable_dcc),
     )
+}
 }
 
 }

@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">Engedélyek, mellőzési lista, linkek, gépelés, olvasási visszaigazolás, CTCP-válaszok</string>
     <string name="settings_cat_backup_desc">Beállítások exportálása vagy visszaállítása</string>
     <string name="settings_go_to_section">Ugrás szakaszhoz</string>
+    <string name="settings_more_below">Bekapcsolva további beállítások jelennek meg alatta.</string>
+    <string name="settings_shown_below">A beállításai alatta láthatók.</string>
+    <string name="settings_hidden_now">A beállításai elrejtve.</string>
+    <string name="settings_go_to">Ugrás ide: „%1$s”</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Téma</string>

@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">الأذونات وقائمة التجاهل وفحص الروابط والكتابة وإيصالات القراءة وردود CTCP</string>
     <string name="settings_cat_backup_desc">تصدير الإعدادات أو استعادتها</string>
     <string name="settings_go_to_section">الانتقال إلى قسم</string>
+    <string name="settings_more_below">تظهر إعدادات أخرى أدناه عند تشغيل هذا.</string>
+    <string name="settings_shown_below">إعداداته ظاهرة أدناه.</string>
+    <string name="settings_hidden_now">أُخفيت إعداداته.</string>
+    <string name="settings_go_to">انتقل إلى „%1$s“</string>
 
     <!-- Theme picker -->
     <string name="theme_label">السمة</string>

@@ -252,17 +252,19 @@ item(key = "background_sound_route") {
     }
 }
 item(key = "notif_group_vibration") { SettingsSubheading(stringResource(R.string.notif_group_vibration)) }
-item(key = "set_65") { SettingToggle(stringResource(R.string.setting_vibrate_highlight), s.vibrateOnHighlight) { onUpdate { copy(vibrateOnHighlight = !vibrateOnHighlight) } } }
-// Greyed out until vibrating is on.
-item(key = "set_66") {
-    VibrateIntensityPicker(current = s.vibrateIntensity, disabledReason = turnOnFirst(s.vibrateOnHighlight, R.string.setting_vibrate_highlight)) { picked ->
-        onUpdate { copy(vibrateIntensity = picked) }
+item(key = "set_65") { SettingToggle(stringResource(R.string.setting_vibrate_highlight), s.vibrateOnHighlight, modifier = Modifier.settingTarget("set_65"), reveals = true) { onUpdate { copy(vibrateOnHighlight = !vibrateOnHighlight) } } }
+// Shown with vibrating on.
+if (s.vibrateOnHighlight) {
+    item(key = "set_66") {
+        VibrateIntensityPicker(current = s.vibrateIntensity) { picked ->
+            onUpdate { copy(vibrateIntensity = picked) }
+        }
     }
-}
-item(key = "highlight_vibration_preview") {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        KitButton(label = stringResource(R.string.vibrate_preview_mention), onClick = { onPreviewHighlightVibration(false) }, enabled = s.vibrateOnHighlight)
-        KitButton(label = stringResource(R.string.vibrate_preview_pm), onClick = { onPreviewHighlightVibration(true) }, enabled = s.vibrateOnHighlight)
+    item(key = "highlight_vibration_preview") {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            KitButton(label = stringResource(R.string.vibrate_preview_mention), onClick = { onPreviewHighlightVibration(false) })
+            KitButton(label = stringResource(R.string.vibrate_preview_pm), onClick = { onPreviewHighlightVibration(true) })
+        }
     }
 }
 
@@ -282,7 +284,7 @@ internal fun LazyListScope.soundSettings(
 if (onePage) item(key = "hdr_SOUNDS") { OnePageHeader(SettingsCategory.SOUNDS) }
 item(key = "app_sounds") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_app_sounds), s.appSoundsEnabled, description = stringResource(R.string.setting_app_sounds_desc)) {
+        SettingToggle(stringResource(R.string.setting_app_sounds), s.appSoundsEnabled, description = stringResource(R.string.setting_app_sounds_desc), modifier = Modifier.settingTarget("app_sounds"), reveals = true) {
             onUpdate { copy(appSoundsEnabled = !appSoundsEnabled) }
         }
     }
@@ -324,8 +326,8 @@ item(key = "app_sound_volume") {
             volumeLabel, volumeValue, steps = 9)
     }
 }
-// Which buffers sound: the one on screen, the one you're in, or all. Greyed out with sounds off.
-item(key = "buffer_sounds") {
+// Which buffers sound: the one on screen, the one you're in, or all.
+if (s.appSoundsEnabled) item(key = "buffer_sounds") {
     Column(Modifier.fillMaxWidth()) {
         ChoicePicker(
             label = stringResource(R.string.setting_buffer_sounds),
@@ -335,8 +337,6 @@ item(key = "buffer_sounds") {
                 fail.terrible.dev.heydrun.BufferSounds.ALL to stringResource(R.string.buffer_sounds_all),
             ),
             current = s.bufferSounds,
-            enabled = s.appSoundsEnabled,
-            disabledReason = turnOnFirst(s.appSoundsEnabled, R.string.setting_app_sounds),
         ) { v -> onUpdate { copy(bufferSounds = v) } }
         Text(stringResource(R.string.setting_buffer_sounds_desc), style = MaterialTheme.typography.bodySmall)
     }
@@ -344,6 +344,7 @@ item(key = "buffer_sounds") {
 item(key = "app_sounds_background") {
     // Android plays an app's sound in the background only from a foreground service, which
     // Keep the connection alive is, so this waits for it.
+    Column(Modifier.fillMaxWidth()) {
     SwitchRow(
         label = stringResource(R.string.setting_app_sounds_background),
         checked = s.appSoundsInBackground,
@@ -352,6 +353,8 @@ item(key = "app_sounds_background") {
         enabled = s.keepAliveInBackground,
         disabledReason = stringResource(R.string.kit_turn_on_first_in, stringResource(R.string.setting_keep_alive), stringResource(R.string.settings_cat_connection)),
     )
+    if (!s.keepAliveInBackground) GoToSettingButton(SettingTargets.keepAlive, R.string.setting_keep_alive)
+    }
 }
 // Every event's own switch at once, rather than thirty switches one by one.
 if (s.appSoundsEnabled) item(key = "sound_packs") { SoundPackButtons(onUpdate) }
@@ -365,7 +368,7 @@ if (s.appSoundsEnabled) item(key = "app_sounds_all") {
 }
 item(key = "app_haptics") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_app_haptics), s.appHapticsEnabled, description = stringResource(R.string.setting_app_haptics_desc)) {
+        SettingToggle(stringResource(R.string.setting_app_haptics), s.appHapticsEnabled, description = stringResource(R.string.setting_app_haptics_desc), modifier = Modifier.settingTarget("app_haptics"), reveals = true) {
             onUpdate { copy(appHapticsEnabled = !appHapticsEnabled) }
         }
     }
@@ -378,8 +381,8 @@ if (s.appHapticsEnabled) item(key = "app_haptics_all") {
         offAll = { onUpdate { copy(appHapticsOff = AppSound.toggles.map { it.toggle }.toSet()) } },
     )
 }
-// Greyed out with vibrations off.
-run {
+// Shown with vibrations on.
+if (s.appHapticsEnabled) {
     item(key = "app_haptic_type") {
         ChoicePicker(
             label = stringResource(R.string.setting_haptic_type),
@@ -389,16 +392,14 @@ run {
                 HapticType.ON_OFF to stringResource(R.string.haptic_type_on_off),
             ),
             current = s.appHapticType,
-            enabled = s.appHapticsEnabled,
-            disabledReason = turnOnFirst(s.appHapticsEnabled, R.string.setting_app_haptics),
         ) { v -> onUpdate { copy(appHapticType = v) } }
         Text(stringResource(R.string.setting_haptic_type_desc), style = MaterialTheme.typography.bodySmall)
     }
     item(key = "app_haptic_strength") {
-        VibrateIntensityPicker(current = s.appHapticStrength, disabledReason = turnOnFirst(s.appHapticsEnabled, R.string.setting_app_haptics)) { picked -> onUpdate { copy(appHapticStrength = picked) } }
+        VibrateIntensityPicker(current = s.appHapticStrength) { picked -> onUpdate { copy(appHapticStrength = picked) } }
     }
     item(key = "app_haptic_silent") {
-        SettingToggle(stringResource(R.string.setting_haptic_silent), s.appHapticWhenSilent, disabledReason = turnOnFirst(s.appHapticsEnabled, R.string.setting_app_haptics)) {
+        SettingToggle(stringResource(R.string.setting_haptic_silent), s.appHapticWhenSilent) {
             onUpdate { copy(appHapticWhenSilent = !appHapticWhenSilent) }
         }
     }

@@ -413,30 +413,47 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
 sealed interface SearchNeed {
     /** Shown only once there are logs: its result is left out until then. */
     data object Logs : SearchNeed
-    /** Shown while the setting [parentRes] is on, as [isOn] reads it: its result says to turn that on first. */
-    class Setting(val parentRes: Int, val isOn: (UiSettings) -> Boolean) : SearchNeed
+    /**
+     * Shown while the setting [parentRes] is on, as [isOn] reads it: its result says to turn that on
+     * first, and opening it goes to that one, at [target].
+     */
+    class Setting(val parentRes: Int, val target: SettingTarget? = null, val isOn: (UiSettings) -> Boolean) : SearchNeed
 }
 
 /** The indexed settings a screen shows only sometimes, by their title. */
 private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.setting_logs_export to SearchNeed.Logs,
     R.string.setting_logs_delete to SearchNeed.Logs,
-    R.string.setting_read_own_messages_aloud to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud },
-    R.string.setting_busy_summary to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud },
-    R.string.setting_collect_own_links to SearchNeed.Setting(R.string.setting_collect_links) { it.collectLinks },
-    R.string.setting_auto_away_bouncers to SearchNeed.Setting(R.string.setting_auto_away) { it.autoAwayEnabled },
-    R.string.setting_znc_push_text to SearchNeed.Setting(R.string.setting_webpush) { it.webPushEnabled },
-    R.string.setting_znc_autoload_push to SearchNeed.Setting(R.string.setting_webpush) { it.webPushEnabled },
-    R.string.setting_haptic_silent to SearchNeed.Setting(R.string.setting_app_haptics) { it.appHapticsEnabled },
-    R.string.setting_dcc_secure to SearchNeed.Setting(R.string.transfers_enable_dcc) { it.dccEnabled },
+    R.string.setting_read_own_messages_aloud to readAloudNeed,
+    R.string.setting_busy_summary to readAloudNeed,
+    R.string.setting_speech_buffers to readAloudNeed,
+    R.string.setting_read_topic_join to readAloudNeed,
+    R.string.setting_collect_own_links to SearchNeed.Setting(R.string.setting_collect_links, SettingTargets.collectLinks) { it.collectLinks },
+    R.string.setting_show_server_time to timestampsNeed,
+    R.string.setting_timestamp_style to timestampsNeed,
+    R.string.setting_timestamp_colour to timestampsNeed,
+    R.string.setting_auto_away_bouncers to SearchNeed.Setting(R.string.setting_auto_away, SettingTargets.autoAway) { it.autoAwayEnabled },
+    R.string.setting_znc_push_text to pushNeed,
+    R.string.setting_znc_autoload_push to pushNeed,
+    R.string.vibration_intensity to SearchNeed.Setting(R.string.setting_vibrate_highlight, SettingTargets.vibrateHighlight) { it.vibrateOnHighlight },
+    R.string.setting_buffer_sounds to SearchNeed.Setting(R.string.setting_app_sounds, SettingTargets.appSounds) { it.appSoundsEnabled },
+    R.string.setting_haptic_silent to SearchNeed.Setting(R.string.setting_app_haptics, SettingTargets.appHaptics) { it.appHapticsEnabled },
+    R.string.setting_dcc_secure to dccNeed,
+    R.string.setting_download_folder to dccNeed,
+    R.string.setting_incoming_port_min to dccNeed,
 )
+
+private val readAloudNeed get() = SearchNeed.Setting(R.string.setting_read_messages_aloud, SettingTargets.readAloud) { it.readMessagesAloud }
+private val timestampsNeed get() = SearchNeed.Setting(R.string.setting_show_timestamps, SettingTargets.showTimestamps) { it.showTimestamps }
+private val pushNeed get() = SearchNeed.Setting(R.string.setting_webpush, SettingTargets.webPush) { it.webPushEnabled }
+private val dccNeed get() = SearchNeed.Setting(R.string.setting_enable_dcc, SettingTargets.dcc) { it.dccEnabled }
 
 /** What [entry] needs before its screen shows it, if anything. */
 val SettingsSearchEntry.need: SearchNeed? get() = SEARCH_NEEDS[titleRes] ?: SPEECH_LEVEL_NEEDS[titleRes]
 
 /** The reading levels' switches, shown while Read messages aloud is on. */
 private val SPEECH_LEVEL_NEEDS: Map<Int, SearchNeed> = SPEECH_LEVEL_GROUPS.flatMap { it.second }.associate { r ->
-    r.label to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud }
+    r.label to readAloudNeed
 }
 
 /** A search entry for each reading level's switch, found by its own name or irssi's. */

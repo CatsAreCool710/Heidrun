@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">Дозволи, список ігнорування, посилання, набір тексту, звіти про прочитання, відповіді CTCP</string>
     <string name="settings_cat_backup_desc">Експорт або відновлення налаштувань</string>
     <string name="settings_go_to_section">Перейти до розділу</string>
+    <string name="settings_more_below">Коли це ввімкнено, нижче з’являються інші налаштування.</string>
+    <string name="settings_shown_below">Його налаштування показано нижче.</string>
+    <string name="settings_hidden_now">Його налаштування приховано.</string>
+    <string name="settings_go_to">Перейти до «%1$s»</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Тема оформлення</string>

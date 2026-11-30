@@ -115,13 +115,13 @@ item(key = "set_81") {
 
 item(key = "set_82") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_ctcp_replies), s.ctcpRepliesEnabled, description = stringResource(R.string.setting_ctcp_replies_desc), modifier = Modifier.padding(bottom = 8.dp)) {
+        SettingToggle(stringResource(R.string.setting_ctcp_replies), s.ctcpRepliesEnabled, description = stringResource(R.string.setting_ctcp_replies_desc), modifier = Modifier.padding(bottom = 8.dp).settingTarget("set_82"), reveals = true) {
             onUpdate { copy(ctcpRepliesEnabled = !ctcpRepliesEnabled) }
         }
     }
 }
-// Greyed out while Heydrun doesn't answer CTCP.
-run {
+// The replies themselves, shown while Heydrun answers CTCP.
+if (s.ctcpRepliesEnabled) {
     item(key = "ctcp_version_reply") {
         KitField(
             value = s.ctcpVersionReply,
@@ -129,8 +129,6 @@ run {
             label = stringResource(R.string.setting_ctcp_version_reply),
             hint = stringResource(R.string.setting_ctcp_reply_blank),
             maxLength = CTCP_VERSION_REPLY_MAX,
-            enabled = s.ctcpRepliesEnabled,
-            disabledReason = turnOnFirst(s.ctcpRepliesEnabled, R.string.setting_ctcp_replies),
         )
     }
     item(key = "ctcp_userinfo_reply") {
@@ -140,8 +138,6 @@ run {
             label = stringResource(R.string.setting_ctcp_userinfo_reply),
             hint = stringResource(R.string.setting_ctcp_reply_blank_name),
             maxLength = CTCP_USERINFO_REPLY_MAX,
-            enabled = s.ctcpRepliesEnabled,
-            disabledReason = turnOnFirst(s.ctcpRepliesEnabled, R.string.setting_ctcp_replies),
         )
     }
     // irssi's variables, which both replies fill in.

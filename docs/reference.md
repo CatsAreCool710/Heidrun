@@ -2,6 +2,14 @@
 
 Settings are grouped into categories, and the longer ones into sections with headings, so a screen reader's heading navigation moves between them. To see every category on one page, choose One page at the top of Settings instead of Categories; **Go to section**, at the top, jumps to any category, and the screen reader lands on its heading. Settings also has a search.
 
+### Settings that depend on another
+
+A switch that several settings belong to, such as **Read messages aloud** or **Auto-away**, has them directly below it, shown only while it's on. While it's off, it says "More settings appear below when this is on." Turning it on or off says "Its settings are shown below" or "Its settings are hidden", and the screen reader stays on the switch.
+
+A setting that depends on just one or two others, or on one on another page, stays in its place, greyed out, saying why, such as "Turn on “Show timestamps”, under Chat & Messages, first." One that waits for a setting on another page has a **Go to** button under it that opens that page on the setting, so each setting is changed in one place.
+
+Search finds settings that are hidden this way too, and says what to turn on first; choosing one goes to that switch.
+
 ## Accessibility
 
 Eight groups: Voice, Read aloud, Messages from other buffers, How messages read, Spoken alerts, Vision, Hearing and Interaction. Keyboard shortcuts have a page of their own, [Keyboard](#keyboard). Each is described in [Using Heydrun with a screen reader](screen-readers.md#accessibility-settings). Also:

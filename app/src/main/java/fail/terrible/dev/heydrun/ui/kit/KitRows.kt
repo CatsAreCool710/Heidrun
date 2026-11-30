@@ -36,15 +36,21 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import fail.terrible.dev.heydrun.R
+import kotlinx.coroutines.delay
 
 // The app's rows for choices. Each row is one item for a screen reader, its label, description
 // and state read together, the whole row a touch target, its role said, its focus shown; the
@@ -75,8 +81,28 @@ fun SwitchRow(
     disabledReason: String? = null,
     tag: String? = null,
     compact: Boolean = false,
+    reveals: Boolean = false,
     extra: (@Composable () -> Unit)? = null,
 ) {
+    // A switch whose settings show below it only while it's on: off, it says more appear; changed,
+    // it says they were shown or hidden, as they appear or go below where the screen reader is.
+    if (reveals) {
+        var changedTo by remember { mutableStateOf<Boolean?>(null) }
+        LaunchedEffect(changedTo) { if (changedTo != null) { delay(4000); changedTo = null } }
+        val more = if (!checked) stringResource(R.string.settings_more_below) else null
+        Column(Modifier.fillMaxWidth()) {
+            SwitchRow(
+                label, checked, { v -> changedTo = v; onCheckedChange(v) }, modifier,
+                description = listOfNotNull(description, more).joinToString(" ").ifEmpty { null },
+                enabled = enabled, disabledReason = disabledReason, tag = tag, extra = extra,
+            )
+            changedTo?.let { on ->
+                val said = stringResource(if (on) R.string.settings_shown_below else R.string.settings_hidden_now)
+                Text(said, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.announced(said))
+            }
+        }
+        return
+    }
     // Compact: smaller text and switch, for several side by side on a list row.
     val shape = RoundedCornerShape(if (compact) 8.dp else 16.dp)
     Row(

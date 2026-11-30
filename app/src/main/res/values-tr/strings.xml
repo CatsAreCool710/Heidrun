@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">İzinler, yoksayma listesi, bağlantılar, yazma, okundu bilgisi, CTCP yanıtları</string>
     <string name="settings_cat_backup_desc">Ayarlarınızı dışa aktarın veya geri yükleyin</string>
     <string name="settings_go_to_section">Bölüme git</string>
+    <string name="settings_more_below">Bu açıkken altında başka ayarlar görünür.</string>
+    <string name="settings_shown_below">Ayarları aşağıda gösteriliyor.</string>
+    <string name="settings_hidden_now">Ayarları gizlendi.</string>
+    <string name="settings_go_to">“%1$s” ayarına git</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Tema</string>

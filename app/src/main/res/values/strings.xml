@@ -707,6 +707,10 @@
     <string name="settings_cat_privacy_desc">Permissions, ignore list, link checks, typing, read receipts, CTCP replies</string>
     <string name="settings_cat_backup_desc">Export or restore your settings</string>
     <string name="settings_go_to_section">Go to section</string>
+    <string name="settings_more_below">More settings appear below when this is on.</string>
+    <string name="settings_shown_below">Its settings are shown below.</string>
+    <string name="settings_hidden_now">Its settings are hidden.</string>
+    <string name="settings_go_to">Go to “%1$s”</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Theme</string>

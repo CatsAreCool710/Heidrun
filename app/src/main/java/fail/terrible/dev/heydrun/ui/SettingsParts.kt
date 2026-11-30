@@ -685,11 +685,52 @@ internal fun SettingToggle(
     description: String? = null,
     modifier: Modifier = Modifier,
     disabledReason: String? = null,
+    reveals: Boolean = false,
     onClick: () -> Unit,
 ) {
     // The kit's switch row: label, description and state read as one item, the whole row tappable.
-    // Greyed out while [disabledReason] is given, which says why.
-    SwitchRow(label, checked, { onClick() }, modifier, description = description, enabled = disabledReason == null, disabledReason = disabledReason)
+    // Greyed out while [disabledReason] is given, which says why. [reveals]: settings show below
+    // it while it's on.
+    SwitchRow(label, checked, { onClick() }, modifier, description = description, enabled = disabledReason == null, disabledReason = disabledReason, reveals = reveals)
+}
+
+/** A setting to go to: its page and its row's key in that page's list. */
+data class SettingTarget(val category: SettingsCategory, val key: String)
+
+/** Opens a [SettingTarget]'s page with that setting in view and the screen reader on it. */
+internal val LocalGoToSetting = androidx.compose.runtime.staticCompositionLocalOf<(SettingTarget) -> Unit> { {} }
+
+/** The row just gone to, by key, which takes the screen reader's focus. */
+internal val LocalTargetSetting = androidx.compose.runtime.compositionLocalOf<String?> { null }
+
+/** Marks the row [key]: once gone to, it takes the screen reader's focus, as a jumped-to heading does. */
+@Composable
+internal fun Modifier.settingTarget(key: String): Modifier =
+    if (LocalTargetSetting.current == key) this.semantics { focused = true } else this
+
+/**
+ * Under a setting greyed out until one on another page is on: a button to go there, "Go to “Keep
+ * alive”", so it's changed in its one place.
+ */
+@Composable
+internal fun GoToSettingButton(target: SettingTarget, label: Int) {
+    val go = LocalGoToSetting.current
+    KitButton(label = stringResource(R.string.settings_go_to, stringResource(label)), onClick = { go(target) }, style = ButtonStyle.TEXT)
+}
+
+/** Where the settings others wait for live, so a greyed-out one can go there. */
+internal object SettingTargets {
+    val readAloud = SettingTarget(SettingsCategory.ACCESSIBILITY, "set_67")
+    val showTimestamps = SettingTarget(SettingsCategory.CHAT, "set_25")
+    val collectLinks = SettingTarget(SettingsCategory.CHAT, "collect_links")
+    val keepAlive = SettingTarget(SettingsCategory.IRC, "set_52")
+    val autoAway = SettingTarget(SettingsCategory.IRC, "set_50")
+    val webPush = SettingTarget(SettingsCategory.IRC, "set_55")
+    val vibrateHighlight = SettingTarget(SettingsCategory.NOTIFICATIONS, "set_65")
+    val appSounds = SettingTarget(SettingsCategory.SOUNDS, "app_sounds")
+    val appHaptics = SettingTarget(SettingsCategory.SOUNDS, "app_haptics")
+    val ctcpReplies = SettingTarget(SettingsCategory.PRIVACY, "set_82")
+    val dcc = SettingTarget(SettingsCategory.MEDIA, "set_86")
 }
 
 /**

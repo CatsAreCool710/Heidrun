@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">Rechten, negeerlijst, links, typen, leesbevestigingen, CTCP-antwoorden</string>
     <string name="settings_cat_backup_desc">Instellingen exporteren of herstellen</string>
     <string name="settings_go_to_section">Naar onderdeel</string>
+    <string name="settings_more_below">Als dit aan staat, verschijnen er meer instellingen hieronder.</string>
+    <string name="settings_shown_below">De bijbehorende instellingen staan hieronder.</string>
+    <string name="settings_hidden_now">De bijbehorende instellingen zijn verborgen.</string>
+    <string name="settings_go_to">Naar ‘%1$s’</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Thema</string>

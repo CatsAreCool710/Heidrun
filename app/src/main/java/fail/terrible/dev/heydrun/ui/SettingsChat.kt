@@ -198,7 +198,7 @@ item(key = "reply_names_nick") {
 }
 item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
 item(key = "collect_links") {
-    SettingToggle(stringResource(R.string.setting_collect_links), s.collectLinks, description = stringResource(R.string.setting_collect_links_desc)) {
+    SettingToggle(stringResource(R.string.setting_collect_links), s.collectLinks, description = stringResource(R.string.setting_collect_links_desc), modifier = Modifier.settingTarget("collect_links")) {
         onUpdate { copy(collectLinks = !collectLinks) }
     }
 }
@@ -209,10 +209,10 @@ item(key = "collect_own_links") {
     }
 }
 item(key = "chat_hdr_format") { SettingsSubheading(stringResource(R.string.chat_group_format)) }
-item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
-item(key = "show_server_time") {
-    SettingToggle(stringResource(R.string.setting_show_server_time), s.showServerTime, description = stringResource(R.string.setting_show_server_time_desc),
-        disabledReason = turnOnFirst(s.showTimestamps, R.string.setting_show_timestamps)) {
+item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps, modifier = Modifier.settingTarget("set_25"), reveals = true) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
+// The time's own settings, shown with it.
+if (s.showTimestamps) item(key = "show_server_time") {
+    SettingToggle(stringResource(R.string.setting_show_server_time), s.showServerTime, description = stringResource(R.string.setting_show_server_time_desc)) {
         onUpdate { copy(showServerTime = !showServerTime) }
     }
 }
@@ -223,11 +223,8 @@ item(key = "set_26") {
         label = stringResource(R.string.setting_timestamp_format),
     )
 }
-item(key = "set_27") {
-    TimestampStylePicker(s.timestampStyle,
-        disabledReason = turnOnFirst(s.showTimestamps, R.string.setting_show_timestamps)) { v -> onUpdate { copy(timestampStyle = v) } }
-}
-item(key = "set_28") {
+if (s.showTimestamps) item(key = "set_27") { TimestampStylePicker(s.timestampStyle) { v -> onUpdate { copy(timestampStyle = v) } } }
+if (s.showTimestamps) item(key = "set_28") {
     var showPicker by remember { mutableStateOf(false) }
     val tsColor = s.timestampColorInt?.let { Color(it) }
 
@@ -257,10 +254,6 @@ item(key = "set_28") {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            // Greyed out, as there's no time to colour.
-            turnOnFirst(s.showTimestamps, R.string.setting_show_timestamps)?.let { why ->
-                Text(why, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
         }
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -278,11 +271,11 @@ item(key = "set_28") {
                         .border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape)
                         .focusHighlight(CircleShape)
                         .semantics { contentDescription = pickLabel; stateDescription = swatchHex }
-                        .clickable(enabled = s.showTimestamps, role = Role.Button) { showPicker = true }
+                        .clickable(role = Role.Button) { showPicker = true }
                 )
-                KitButton(label = stringResource(R.string.setting_own_nick_colour_reset), onClick = { onUpdate { copy(timestampColorInt = null) } }, style = ButtonStyle.TEXT, enabled = s.showTimestamps)
+                KitButton(label = stringResource(R.string.setting_own_nick_colour_reset), onClick = { onUpdate { copy(timestampColorInt = null) } }, style = ButtonStyle.TEXT)
             } else {
-                KitButton(label = stringResource(R.string.setting_own_nick_colour_pick), onClick = { showPicker = true }, enabled = s.showTimestamps)
+                KitButton(label = stringResource(R.string.setting_own_nick_colour_pick), onClick = { showPicker = true })
             }
         }
     }

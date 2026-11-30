@@ -99,7 +99,8 @@ item(key = "irc_hdr_connection") { SettingsSubheading(stringResource(R.string.ir
 item(key = "set_52") {
     SettingToggle(
         stringResource(R.string.setting_keep_alive),
-        s.keepAliveInBackground
+        s.keepAliveInBackground,
+        modifier = Modifier.settingTarget("set_52"),
     ) {
         val newValue = !s.keepAliveInBackground
         // connectOnBoot is inert without the foreground service, so clear it here
@@ -200,11 +201,11 @@ item(key = "set_58") {
 }
 item(key = "set_50") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_auto_away), s.autoAwayEnabled, description = stringResource(R.string.setting_auto_away_desc)) {
+        SettingToggle(stringResource(R.string.setting_auto_away), s.autoAwayEnabled, description = stringResource(R.string.setting_auto_away_desc), modifier = Modifier.settingTarget("set_50"), reveals = true) {
             onUpdate { copy(autoAwayEnabled = !autoAwayEnabled) }
         }
-        // Greyed out until auto-away is on.
-        val awayOff = turnOnFirst(s.autoAwayEnabled, R.string.setting_auto_away)
+        // Its own settings, shown with it on.
+        if (s.autoAwayEnabled) {
         Spacer(Modifier.height(8.dp))
         KitNumberField(
             value = s.autoAwayMinutes,
@@ -212,8 +213,6 @@ item(key = "set_50") {
             onCommit = { n -> onUpdate { copy(autoAwayMinutes = n) } },
             label = stringResource(R.string.setting_auto_away_minutes),
             modifier = Modifier.widthIn(max = 220.dp),
-            enabled = s.autoAwayEnabled,
-            disabledReason = awayOff,
         )
         Spacer(Modifier.height(8.dp))
         KitField(
@@ -222,11 +221,10 @@ item(key = "set_50") {
             label = stringResource(R.string.setting_auto_away_message),
             placeholder = stringResource(R.string.auto_away_default),
             hint = stringResource(R.string.setting_message_vars_hint),
-            enabled = s.autoAwayEnabled,
-            disabledReason = awayOff,
         )
-        SettingToggle(stringResource(R.string.setting_auto_away_bouncers), s.autoAwayOnBouncers, description = stringResource(R.string.setting_auto_away_bouncers_desc), disabledReason = awayOff) {
+        SettingToggle(stringResource(R.string.setting_auto_away_bouncers), s.autoAwayOnBouncers, description = stringResource(R.string.setting_auto_away_bouncers_desc)) {
             onUpdate { copy(autoAwayOnBouncers = !autoAwayOnBouncers) }
+        }
         }
     }
 }
@@ -247,16 +245,17 @@ item(key = "set_55") {
             description = stringResource(R.string.setting_webpush_desc),
             enabled = distributors.isNotEmpty(),
             disabledReason = stringResource(R.string.setting_webpush_no_distributor),
+            modifier = Modifier.settingTarget("set_55"),
+            reveals = distributors.isNotEmpty(),
         )
         // ZNC push leaves the message out unless asked: it can't be encrypted on the way.
-        // Greyed out until push is on, and the length until the text is sent too.
-        val pushOff = turnOnFirst(s.webPushEnabled, R.string.setting_webpush)
-        run {
-            SettingToggle(stringResource(R.string.setting_znc_push_text), s.zncPushText, description = stringResource(R.string.setting_znc_push_text_desc), disabledReason = pushOff) {
+        // Push's own settings, shown with it on; the length is greyed out until the text is sent.
+        if (s.webPushEnabled) {
+            SettingToggle(stringResource(R.string.setting_znc_push_text), s.zncPushText, description = stringResource(R.string.setting_znc_push_text_desc)) {
                 onUpdate { copy(zncPushText = !zncPushText) }
             }
             run {
-                val lengthOff = pushOff ?: turnOnFirst(s.zncPushText, R.string.setting_znc_push_text)
+                val lengthOff = turnOnFirst(s.zncPushText, R.string.setting_znc_push_text)
                 // Typed, as a number of characters; saved once it's a whole number in range.
                 var lengthText by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(s.zncPushTextLength.toString()) }
                 val lengthValue = lengthText.trim().toIntOrNull()
@@ -279,8 +278,10 @@ item(key = "set_55") {
             }
         }
         // Loading ZNC modules: asked first unless these say not to.
-        SettingToggle(stringResource(R.string.setting_znc_autoload_push), s.zncAutoLoadPush, description = stringResource(R.string.setting_znc_autoload_push_desc), disabledReason = pushOff) {
-            onUpdate { copy(zncAutoLoadPush = !zncAutoLoadPush) }
+        if (s.webPushEnabled) {
+            SettingToggle(stringResource(R.string.setting_znc_autoload_push), s.zncAutoLoadPush, description = stringResource(R.string.setting_znc_autoload_push_desc)) {
+                onUpdate { copy(zncAutoLoadPush = !zncAutoLoadPush) }
+            }
         }
         if (s.webPushEnabled && distributors.size > 1) {
             // Only worth asking when there is a choice to make; with one

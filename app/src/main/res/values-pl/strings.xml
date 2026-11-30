@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">Uprawnienia, lista ignorowanych, linki, pisanie, potwierdzenia odczytu, odpowiedzi CTCP</string>
     <string name="settings_cat_backup_desc">Eksportuj lub przywróć ustawienia</string>
     <string name="settings_go_to_section">Przejdź do sekcji</string>
+    <string name="settings_more_below">Po włączeniu poniżej pojawią się kolejne ustawienia.</string>
+    <string name="settings_shown_below">Jego ustawienia są pokazane poniżej.</string>
+    <string name="settings_hidden_now">Jego ustawienia są ukryte.</string>
+    <string name="settings_go_to">Przejdź do „%1$s”</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Motyw</string>

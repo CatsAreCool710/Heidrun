@@ -60,6 +60,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
@@ -69,6 +70,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -262,6 +265,10 @@ fun SettingsScreen(
     // straight there instead of paging down until the heading appears.
     val headingIndex = remember { HashMap<String, Int>() }
     var jumpedTo by remember { mutableStateOf<SettingsCategory?>(null) }
+    // A setting gone to from another page or from search: its page opens, then its row comes into
+    // view and takes the screen reader's focus for a moment.
+    var goneTo by remember { mutableStateOf<SettingTarget?>(null) }
+    var targetKey by remember { mutableStateOf<String?>(null) }
 
     // Search spans every category, so while it is open the field and its results
     // replace both panes. Picking a result opens the category holding that setting.
@@ -371,6 +378,34 @@ fun SettingsScreen(
             if (jumpTo == target) jumpTo = null
             jumpedTo = target
         }
+        // A setting gone to: once its page is open and any heading jump is done, page down to its
+        // row, bring it to the top and give it the screen reader's focus, then let go.
+        LaunchedEffect(goneTo) {
+            val target = goneTo ?: return@LaunchedEffect
+            snapshotFlow { jumpTo }.first { it == null }
+            withFrameNanos { }
+            withFrameNanos { }
+            try {
+                for (step in 0 until 100) {
+                    val hit = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == target.key }
+                    if (hit != null) {
+                        listState.scrollToItem(hit.index)
+                        break
+                    }
+                    if (!listState.canScrollForward) break
+                    listState.scrollBy(listState.layoutInfo.viewportSize.height * 0.9f)
+                    withFrameNanos { }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Best effort, as for headings.
+            }
+            targetKey = target.key
+            delay(1500)
+            targetKey = null
+            if (goneTo == target) goneTo = null
+        }
         // The heading holds the screen reader's focus for a moment after a jump, then lets go.
         LaunchedEffect(jumpedTo) {
             if (jumpedTo != null) {
@@ -427,7 +462,13 @@ fun SettingsScreen(
                 settings = s,
                 hasLogs = (logsBytes ?: 0L) > 0L,
                 onOpen = { entry ->
-                    if (onePage) jumpTo = entry.category else picked = entry.category
+                    // One its screen hides until another is on goes to that one, which says so.
+                    val need = entry.need as? SearchNeed.Setting
+                    val target = need?.target?.takeIf { !need.isOn(s) }
+                    if (target != null) {
+                        if (onePage) jumpTo = target.category else { picked = target.category; lastPicked = target.category }
+                        goneTo = target
+                    } else if (onePage) jumpTo = entry.category else picked = entry.category
                     closeSearch()
                 },
                 modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -462,7 +503,14 @@ fun SettingsScreen(
                 if (sysinfoShown) value = sysinfoPreview()
             }
             if (onePage || current != null) {
-            CompositionLocalProvider(LocalJumpedCategory provides jumpedTo) {
+            CompositionLocalProvider(
+                LocalJumpedCategory provides jumpedTo,
+                LocalTargetSetting provides targetKey,
+                LocalGoToSetting provides { t: SettingTarget ->
+                    if (onePage) jumpTo = t.category else { picked = t.category; lastPicked = t.category }
+                    goneTo = t
+                },
+            ) {
             LazyColumn(
                 state = listState,
                 modifier = Modifier

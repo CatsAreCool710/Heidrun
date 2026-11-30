@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">权限、忽略列表、链接检查、输入状态、已读回执、CTCP 回复</string>
     <string name="settings_cat_backup_desc">导出或恢复你的设置</string>
     <string name="settings_go_to_section">转到分区</string>
+    <string name="settings_more_below">打开后，下方会出现更多设置。</string>
+    <string name="settings_shown_below">相关设置显示在下方。</string>
+    <string name="settings_hidden_now">相关设置已隐藏。</string>
+    <string name="settings_go_to">前往“%1$s”</string>
 
     <!-- Theme picker -->
     <string name="theme_label">主题</string>

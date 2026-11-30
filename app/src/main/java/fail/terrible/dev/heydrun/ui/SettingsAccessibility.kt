@@ -99,25 +99,10 @@ item(key = "voice_rate") {
     }
 }
 item(key = "a11y_hdr_aloud") { SettingsSubheading(stringResource(R.string.a11y_group_aloud)) }
-item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
-item(key = "keep_screen_on") {
-    Column(Modifier.fillMaxWidth()) {
-        ChoicePicker(
-            label = stringResource(R.string.setting_keep_screen_on),
-            choices = listOf(
-                fail.terrible.dev.heydrun.KeepScreenOn.OFF to stringResource(R.string.keep_screen_off),
-                fail.terrible.dev.heydrun.KeepScreenOn.WHILE_READING to stringResource(R.string.keep_screen_reading),
-                fail.terrible.dev.heydrun.KeepScreenOn.WHILE_OPEN to stringResource(R.string.keep_screen_open),
-            ),
-            current = s.keepScreenOn,
-        ) { v -> onUpdate { copy(keepScreenOn = v) } }
-        Text(stringResource(R.string.setting_keep_screen_on_desc), style = MaterialTheme.typography.bodySmall)
-    }
-}
-// Greyed out with reading aloud off; the long list of what's read further down only shows with it on.
-run {
-    val aloud = s.readMessagesAloud
-    item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud, disabledReason = turnOnFirst(aloud, R.string.setting_read_messages_aloud)) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
+item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud, modifier = Modifier.settingTarget("set_67"), reveals = true) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
+// Shown while reading aloud is on, as is the list of what's read further down.
+if (s.readMessagesAloud) {
+    item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
     // Which buffers are read: the one on screen, the one you're in, or all.
     item(key = "speech_buffers") {
         Column(Modifier.fillMaxWidth()) {
@@ -129,20 +114,18 @@ run {
                     fail.terrible.dev.heydrun.BufferSounds.ALL to stringResource(R.string.speech_buffers_all),
                 ),
                 current = s.speechBuffers,
-                enabled = aloud,
-                disabledReason = turnOnFirst(aloud, R.string.setting_read_messages_aloud),
             ) { v -> onUpdate { copy(speechBuffers = v) } }
             Text(stringResource(R.string.setting_speech_buffers_desc), style = MaterialTheme.typography.bodySmall)
         }
     }
     item(key = "read_topic_join") {
-        SettingToggle(stringResource(R.string.setting_read_topic_join), s.readTopicOnJoin, description = stringResource(R.string.setting_read_topic_join_desc), disabledReason = turnOnFirst(aloud, R.string.setting_read_messages_aloud)) {
+        SettingToggle(stringResource(R.string.setting_read_topic_join), s.readTopicOnJoin, description = stringResource(R.string.setting_read_topic_join_desc)) {
             onUpdate { copy(readTopicOnJoin = !readTopicOnJoin) }
         }
     }
     item(key = "speech_busy") {
         Column(Modifier.fillMaxWidth()) {
-            SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary, description = stringResource(R.string.setting_busy_summary_desc), disabledReason = turnOnFirst(aloud, R.string.setting_read_messages_aloud)) {
+            SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary, description = stringResource(R.string.setting_busy_summary_desc)) {
                 onUpdate { copy(speechBusySummary = !speechBusySummary) }
             }
         }
@@ -163,6 +146,21 @@ if (s.readMessagesAloud) {
                 onUpdate { copy(speechLevels = if (r.level in speechLevels) speechLevels - r.level else speechLevels + r.level) }
             }
         }
+    }
+}
+// Not tied to reading aloud, so after what is.
+item(key = "keep_screen_on") {
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_keep_screen_on),
+            choices = listOf(
+                fail.terrible.dev.heydrun.KeepScreenOn.OFF to stringResource(R.string.keep_screen_off),
+                fail.terrible.dev.heydrun.KeepScreenOn.WHILE_READING to stringResource(R.string.keep_screen_reading),
+                fail.terrible.dev.heydrun.KeepScreenOn.WHILE_OPEN to stringResource(R.string.keep_screen_open),
+            ),
+            current = s.keepScreenOn,
+        ) { v -> onUpdate { copy(keepScreenOn = v) } }
+        Text(stringResource(R.string.setting_keep_screen_on_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "a11y_hdr_other") { SettingsSubheading(stringResource(R.string.a11y_group_other)) }
@@ -198,6 +196,7 @@ item(key = "set_71") {
 item(key = "speech_time") {
     val timeOff = if (s.showTimestamps) null
         else stringResource(R.string.kit_turn_on_first_in, stringResource(R.string.setting_show_timestamps), stringResource(R.string.settings_cat_chat))
+    Column(Modifier.fillMaxWidth()) {
     ChoicePicker(
         label = stringResource(R.string.setting_speech_time),
         choices = listOf(
@@ -209,6 +208,8 @@ item(key = "speech_time") {
         enabled = timeOff == null,
         disabledReason = timeOff,
     ) { v -> onUpdate { copy(speechTime = v) } }
+    if (timeOff != null) GoToSettingButton(SettingTargets.showTimestamps, R.string.setting_show_timestamps)
+    }
 }
 item(key = "set_72") {
     Column(Modifier.fillMaxWidth()) {

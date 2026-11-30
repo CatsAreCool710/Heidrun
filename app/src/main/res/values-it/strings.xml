@@ -703,6 +703,10 @@
     <string name="settings_cat_privacy_desc">Permessi, lista ignorati, link, digitazione, conferme di lettura, risposte CTCP</string>
     <string name="settings_cat_backup_desc">Esporta o ripristina le tue impostazioni</string>
     <string name="settings_go_to_section">Vai alla sezione</string>
+    <string name="settings_more_below">Altre impostazioni compaiono sotto quando questa è attiva.</string>
+    <string name="settings_shown_below">Le sue impostazioni sono mostrate sotto.</string>
+    <string name="settings_hidden_now">Le sue impostazioni sono nascoste.</string>
+    <string name="settings_go_to">Vai a «%1$s»</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Tema</string>

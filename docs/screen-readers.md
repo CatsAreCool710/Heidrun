@@ -8,11 +8,11 @@ If something here doesn't work with your screen reader, please tell us in #heydr
 
 Each message is one item, read the way Read messages aloud reads it: your read order, time and bracket settings apply when you swipe through messages too. Your screen reader can also say where you are, such as "37 of 400".
 
-The chat has headings: one for each day (Today, Yesterday, or the date) and one at the unread messages saying how many, so your screen reader's heading navigation moves a day at a time or straight to what's new.
+The chat has headings: one for each day (Today, Yesterday, or the date) and one at the unread messages saying how many, so your screen reader's heading navigation moves a day at a time or straight to what's new. **Day changes**, in Settings, Chat & Messages, can make the day's heading irssi's "Day changed to 30 Nov 2026" line instead, still a heading, or leave it out.
 
 **Double-tap a message** to open Message actions. Depending on the message and the server, it offers:
 
-- Reactions, on servers that support them: common emoji, Custom reaction, and See who reacted. Reacting says "Reacted with" and the reaction, or that you removed it, and a message is read with its reactions after it, such as "Reactions: ❤, reacted by you, Cait", as Google Messages does.
+- Reactions, on servers that support them: common emoji, Custom reaction, and See who reacted. Reacting says "Reacted with" and the reaction, or that you removed it, and a message is read with its reactions after it, such as "Reactions: ❤, reacted by you, Cait".
 - Reply to, followed by the sender's nick.
 - Copy, which copies this message.
 - Copy messages…, which lets you select several messages to copy at once. While selecting, each message says whether it's selected, and double-tapping it selects or unselects it.
@@ -58,7 +58,7 @@ These work from the message field, like any command, and say their answer aloud.
 | `/speechignore <nick or #channel>` | Stop reading that nick, or that channel's messages, aloud. They still show, and connection alerts and command results there are still read. Alone, it lists who's left out. |
 | `/speechunignore <nick or #channel>` | Read them aloud again. |
 | `/count` | Say how many people are in this channel, and how many are ops and voiced. |
-| `/lag` | Say this network's lag, such as "Lag 0.3 seconds". |
+| `/lag` | Say each connected network's lag, as last measured, such as "Lag to Libera.Chat: 300 ms". `/lagcheck` measures this network's now. |
 | `/typing` | Say who's typing here. |
 | `/spell [word]` | Spell a word one character at a time. Alone, it spells the nick of the last person who spoke here, for when a name is hard to make out. |
 
@@ -80,7 +80,7 @@ When you jump to your first unread message, to a mention, or to the message a re
 
 ## Accessibility settings
 
-Settings, Accessibility has seven groups, each a heading, so heading navigation moves between them.
+Settings, Accessibility has eight groups, each a heading, so heading navigation moves between them. Keyboard shortcuts have a page of their own, Settings, Keyboard.
 
 ### Voice
 
@@ -89,16 +89,17 @@ Settings, Accessibility has seven groups, each a heading, so heading navigation 
 
 ### Read aloud
 
-- **Read messages aloud**, on by default: speaks new lines in the buffer on screen, while Heydrun is open. Lines fetched from history aren't read. Once it's on:
-- **Read aloud from**: the buffer on screen, by default; **the buffer you're in, even on other screens**; or **every buffer**. A line from a buffer not on screen starts with where it's from, such as "In #rust, alice: hi" or "Privately, bob: hi", with the network when it isn't the one in view. It works while Heydrun is open, as a screen reader only speaks for the app on screen. Each buffer's own Read aloud choice still applies, and so does each network's, **Read aloud on this network** in the network editor, so a whole network can be quiet at once. With every buffer, muted buffers stay quiet, and what it reads isn't announced again by the other-buffer switches.
-  - **Also read your own messages and actions**.
+- **Read messages aloud**, on by default: speaks new lines in the buffer on screen, while Heydrun is open. Lines fetched from history aren't read. Once it's on, these show below it:
+  - **Also read your own messages and actions**: off by default.
+  - **Read aloud from**: the buffer on screen, by default; **the buffer you're in, even on other screens**; or **every buffer**. A line from a buffer not on screen starts with where it's from, such as "In #rust, alice: hi" or "Privately, bob: hi", with the network when it isn't the one in view. It works while Heydrun is open, as a screen reader only speaks for the app on screen. Each buffer's own Read aloud choice still applies, and so does each network's, **Read aloud on this network** in the network editor, so a whole network can be quiet at once. With every buffer, muted buffers stay quiet, and what it reads isn't announced again by the other-buffer switches.
+  - **Read the topic when you join**: off by default. A channel's topic, and who set it, are read as you join, even with topic changes not read.
   - **Summarise busy buffers**: off by default. When lines come faster than they can be read, Heydrun reads a count once it quiets down, such as "12 more messages in #linux", instead of every line. Mentions are always read.
   - **What's read**, kind by kind, in four groups. `/set speech_levels` knows them by irssi's level names. Mentions of you are always read, and a line that isn't read still shows in the chat.
     - **Messages read aloud**, all on by default: Channel messages, Private messages, Actions (written with `/me`), Channel notices (such as a channel's greeting as you join), Private notices (from people, and from services such as NickServ and ChanServ), CTCP replies, and File transfers and direct chats.
     - **Server lines read aloud**, all on by default: Server replies (WHOIS, the message of the day, and the rest), Server notices (the server's own, including an operator's server notices, which Server notices in Settings, Notifications reads short and kind by kind), Wallops, and Invitations.
     - **Heydrun's lines read aloud**: Heydrun's notices and errors, such as connecting and what went wrong, on by default; and Heydrun's notes, off by default: someone going away, logging in or changing their host, and what scripts echo. In a network's server buffer these notes count as notices, so it reads everything.
     - **Events read aloud**, all off by default: joins, parts, quits, nick changes, topic changes, kicks and mode changes.
-  - **Read the topic when you join**: off by default. A channel's topic, and who set it, are read as you join, even with topic changes not read.
+- **Keep the screen on**: off by default, and shown whether or not Read messages aloud is on. **While reading aloud** keeps the screen on until a little after the last line Heydrun read should have been said, so it doesn't turn off during a long message or a run of them; **While Heydrun is open** keeps it on all the time Heydrun is on screen. Only while Heydrun is on screen, and it uses more battery.
 - **Each buffer's own choice**: in a channel's or query's settings, or with `/chanset speech`, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while queries read everything.
 
 #### Reading levels by command
@@ -137,7 +138,7 @@ Connecting, connected and disconnected, such as "Connecting to Libera.Chat", are
 ### Messages from other buffers
 
 - **Announce mentions from other buffers**: off by default. While Heydrun is open, mentions from buffers you aren't looking at are read, such as "In #rust, alice: hi", worded by the settings in How messages read, with their sound. So are invites, someone on your notify list coming online or going offline, and failed file transfers, when their buffer isn't on screen, and being kicked from a channel, always. Do not disturb holds them back.
-- **Read private messages from other buffers**: off by default. While Heydrun is open, private messages and notices written to you from buffers you aren't looking at are read, such as "Privately, NickServ: …", notices as their reading level says, worded by the settings in How messages read, as a line in view is. Every line of a service's answer is read; with **Summarise busy conversations** on, a flood of them becomes a count. Notices play the notice sound either way. A private buffer opening where you aren't looking is always said, such as "New query with NickServ", unless the message that opened it was just read, as with this switch on.
+- **Read private messages from other buffers**: off by default. While Heydrun is open, private messages and notices written to you from buffers you aren't looking at are read, such as "Privately, NickServ: …", notices as their reading level says, worded by the settings in How messages read, as a line in view is. Every line of a service's answer is read; with **Summarise busy buffers** on, a flood of them becomes a count. Notices play the notice sound either way. A private buffer opening where you aren't looking is always said, such as "New query with NickServ", unless the message that opened it was just read, as with this switch on.
 
 ### How messages read
 
@@ -155,9 +156,10 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 
 ### Spoken alerts
 
-- **Caps Lock check**: on by default. After a message sent all in capitals, Heydrun says "Sent in capitals. Is Caps Lock on?", so a message shouted by accident is caught.
 - **Someone typing**: off by default. When someone starts typing to you in a query while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`.
-- **Scripts can speak**: on by default. Lets scripts say things such as "your turn" aloud, through your screen reader or Heydrun's voice, while Heydrun is open and Do not disturb is off, and only a few lines at a time. Turn it off to keep scripts quiet. See [Accessible scripts](scripting-for-screen-readers.md).
+- **Caps Lock check**: on by default. After a message of five or more letters sent all in capitals, Heydrun says "Sent in capitals. Is Caps Lock on?", so a message shouted by accident is caught.
+
+**Scripts can speak**, in Settings, Extras, under Scripts, is on by default. It lets scripts say things such as "your turn" aloud, through your screen reader or Heydrun's voice, while Heydrun is open and Do not disturb is off, and only a few lines at a time. Turn it off to keep scripts quiet. See [Accessible scripts](scripting-for-screen-readers.md).
 
 ### Vision
 
@@ -178,14 +180,15 @@ Text size, themes and fonts are also in Settings, Appearance; text goes up to 20
 
 ### Interaction
 
-- **Swipe to reply**, in Settings, Chat: off by default, so scrolling can't start a reply by accident. Turn it on to reply by swiping a message sideways; Reply is always in each message's actions.
 - **Larger touch targets**: off by default. Buttons, switches and other controls take touches over at least 56 dp instead of 48, and reply quotes and grouped joins are taller.
+
+**Swipe to reply**, in Settings, Chat & Messages, is off by default, so scrolling can't start a reply by accident. Turn it on to reply by swiping a message sideways; Reply is always in each message's actions.
 
 With the phone's **Remove animations** on (Settings, Accessibility), Heydrun's scrolls jump instead of gliding, the message you jump to is highlighted steadily instead of flashing, and the mention flash appears and goes without fading. Short notices such as "Copied" stay on screen for about four seconds.
 
 ### Keyboard shortcuts
 
-Each chat action's key can be changed: activate one, press the new keys, and Save; Reset goes back to the default and Turn off leaves it without a key. A key another action had moves to the new one. The modifier held with the number keys, for buffers 1 to 20 and for reading recent messages, can be Alt, Ctrl, Ctrl+Alt, Alt+Shift, Ctrl+Shift or off. **Reset all keyboard shortcuts** puts every default back. See [Keyboards](#keyboards) for the defaults.
+Settings, Keyboard, a page of its own, has the keyboard shortcuts. Each chat action's key can be changed: activate one, press the new keys, and Save; Reset goes back to the default and Turn off leaves it without a key. A key another action had moves to the new one. The modifier held with the number keys, for buffers 1 to 20 and for reading recent messages, can be Alt, Ctrl, Ctrl+Alt, Alt+Shift, Ctrl+Shift or off. **Reset all keyboard shortcuts** puts every default back. See [Keyboards](#keyboards) for the defaults.
 
 ## Sounds and vibration
 
@@ -295,7 +298,7 @@ With a Bluetooth or USB keyboard, Heydrun's keys are irssi-style, held with Ctrl
 | Ctrl+W | Delete the word before the cursor |
 | Ctrl+B, Ctrl+K, Ctrl+-, Ctrl+O | Put in bold, a colour code, underline, or reset formatting |
 
-Every key that isn't line editing can be changed in Settings, Accessibility, under Keyboard shortcuts, and Previous buffer with activity can be given a key there too. For irssi's own layout, set the number keys for buffers to Alt: Alt+1 to Alt+0, and Alt+Q to Alt+O for 11 to 19. That works best with your screen reader's key set to something other than Alt, such as Meta or Insert. irssi-style commands work too: `/window 3`, `/window goto rust`, `/window next`, `/window prev`, `/window list` and `/window close`, and the short forms `/w`, `/wc`, `/j` and `/q`.
+Every key that isn't line editing can be changed in Settings, Keyboard, and Previous buffer with activity can be given a key there too. For irssi's own layout, set the number keys for buffers to Alt: Alt+1 to Alt+0, and Alt+Q to Alt+O for 11 to 19. That works best with your screen reader's key set to something other than Alt, such as Meta or Insert. irssi-style commands work too: `/window 3`, `/window goto rust`, `/window next`, `/window prev`, `/window list` and `/window close`, and the short forms `/w`, `/wc`, `/j` and `/q`.
 
 The keys that can be changed are also in Android's keyboard shortcuts list: press Meta+/ (Search+/ on a Chromebook) to hear them, under Heydrun.
 
@@ -305,7 +308,7 @@ Links can be reached with the keyboard.
 
 ## Editing scripts
 
-The script editor, in Settings under IRC, then Scripts, is a normal text field, so your screen reader's reading controls move through it by character, word or line. The keyboard doesn't autocorrect or capitalise, so code stays as you type it. **Tools** in the toolbar has the rest, and each has a keyboard shortcut:
+The script editor, on the Scripts screen (Settings, Extras, then Manage under Scripts, or More actions, Scripts), is a normal text field, so your screen reader's reading controls move through it by character, word or line. The keyboard doesn't autocorrect or capitalise, so code stays as you type it. **Tools** in the toolbar has the rest, and each has a keyboard shortcut:
 
 | Tool | Shortcut | What it does |
 | --- | --- | --- |
@@ -326,4 +329,4 @@ Almost everything in Heydrun's menus is also a slash command, which can be quick
 
 ## The intro tour
 
-The intro tour goes through the main screens one step at a time, as SandFly's tutorial does. Some steps ask you to do something in the app itself: open the buffer list and close it, type in the message field, and open More actions and close it. The step waits until you have, says "Done", and goes on. Each step is read out as it starts, such as "Step 3 of 13: Buffer list. Open the list…", and a step you haven't done yet is read again after 25 seconds, three times at most. The screen stays usable while the tour runs. The step's card, read first, has Back, Next (or Skip step for a step that asks for something) and End tour. With a keyboard, Page Down goes on, Page Up goes back, and Escape ends the tour. Start it again from Settings, with Start tour.
+The intro tour goes through the main screens one step at a time. Some steps ask you to do something in the app itself: open the buffer list and close it, type in the message field, and open More actions and close it. The step waits until you have, says "Done", and goes on. Each step is read out as it starts, such as "Step 3 of 13: Buffer list. Open the list…", and a step you haven't done yet is read again after 25 seconds, three times at most. The screen stays usable while the tour runs. The step's card, read first, has Back, Next (or Skip step for a step that asks for something) and End tour. With a keyboard, Page Down goes on, Page Up goes back, and Escape ends the tour. Start it again from Settings, with Start tour.

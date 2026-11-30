@@ -40,6 +40,8 @@ data class CatalogueScript(
     val repo: ScriptRepo,
     val name: String,
     val version: String,
+    /** A short phrase, shown after its name in the list; its description when it has none. */
+    val summary: String,
     val description: String,
     val authors: List<String>,
     val license: String,
@@ -98,7 +100,8 @@ internal fun parseCatalogue(json: String, repo: ScriptRepo): Pair<List<Catalogue
         val url = runCatching { URL(base, path).toString() }.getOrNull()
         if (!SCRIPT_NAME.matches(name) || !SHA256.matches(sha) || path.isBlank() || url == null || !url.startsWith("https://")) return@mapNotNull null
         CatalogueScript(
-            repo = repo, name = name, version = s.optString("version"), description = s.optString("description"),
+            repo = repo, name = name, version = s.optString("version"),
+            summary = s.optString("summary").ifBlank { s.optString("description") }, description = s.optString("description"),
             authors = strings(s.optJSONArray("authors")), license = s.optString("license"),
             commands = strings(s.optJSONArray("commands")), uses = strings(s.optJSONArray("uses")),
             categories = strings(s.optJSONArray("categories")).map { it.lowercase() },

@@ -56,7 +56,7 @@ class ScriptCatalogueScreenTest {
     private val repo = ScriptRepo("https://example.org/index.json", "Heydrun scripts", official = true)
 
     private fun script(name: String, vararg cats: String, help: Map<String, String> = emptyMap()) = CatalogueScript(
-        repo = repo, name = name, version = "1.0.0", description = "Does $name things.", authors = listOf("A"),
+        repo = repo, name = name, version = "1.0.0", summary = "Do $name", description = "Does $name things.", authors = listOf("A"),
         license = "MIT", commands = listOf(name), uses = emptyList(), categories = cats.toList(), help = help,
         url = "https://example.org/$name.hex", sha256 = "a".repeat(64), size = 10,
     )

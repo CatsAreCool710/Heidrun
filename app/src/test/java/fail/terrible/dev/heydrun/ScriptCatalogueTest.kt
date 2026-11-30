@@ -33,7 +33,7 @@ class ScriptCatalogueTest : VmTest() {
         """{"format":$format,"scripts":[$scripts],"removed":$removed}"""
 
     private fun script(name: String, path: String = "scripts/$name.hex", hash: String = sha) =
-        """{"name":"$name","version":"1.2.0","description":"Does $name.","authors":["A","B"],"license":"MIT",
+        """{"name":"$name","version":"1.2.0","summary":"Do $name","description":"Does $name.","authors":["A","B"],"license":"MIT",
             "commands":["$name"],"uses":["http"],"categories":["Tools","fun"],"help":{"$name":"Says $name","other":""},"path":"$path","sha256":"$hash","size":10}"""
 
     @Test
@@ -43,6 +43,7 @@ class ScriptCatalogueTest : VmTest() {
         assertEquals(listOf("hello", "1.2.0", "Does hello.", "MIT"), listOf(s.name, s.version, s.description, s.license))
         assertEquals(listOf("A", "B"), s.authors)
         assertEquals(listOf("http"), s.uses)
+        assertEquals("Do hello", s.summary)
         // Categories in lower case, and help without an empty entry.
         assertEquals(listOf("tools", "fun"), s.categories)
         assertEquals(mapOf("hello" to "Says hello"), s.help)

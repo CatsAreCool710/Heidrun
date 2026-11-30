@@ -247,7 +247,7 @@ private fun ScriptList(
                     val from = if (s.repo.official) null else s.repo.name
                     SectionRow(
                         label = s.name,
-                        summary = listOfNotNull(stateText(s, mine), from).joinToString(", "),
+                        summary = listOfNotNull(s.summary.takeIf { it.isNotBlank() }, stateText(s, mine), from).joinToString(", "),
                         onClick = { onOpen(s) },
                         // The first heading it's under takes focus back, when it's under two.
                         takeFocus = returnTo == s.key() && c == order.first { it in cats(s) },

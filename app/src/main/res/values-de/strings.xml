@@ -3181,6 +3181,7 @@
     <string name="bubble_send">Senden</string>
     <string name="menu_search_logs">Logs durchsuchen</string>
     <string name="log_search_title">Logs durchsuchen</string>
+    <string name="history_search_title">Verlauf durchsuchen</string>
     <string name="log_search_hint">Nachrichten suchen</string>
     <string name="log_search_help">Alle Wörter müssen vorkommen. Setze eine Wortfolge in Anführungszeichen und nutze from:nick für die Nachrichten einer Person.</string>
     <string name="log_search_scope_network">Dieses Netzwerk</string>

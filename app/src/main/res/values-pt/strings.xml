@@ -3181,6 +3181,7 @@
     <string name="bubble_send">Enviar</string>
     <string name="menu_search_logs">Pesquisar nos logs</string>
     <string name="log_search_title">Pesquisar nos logs</string>
+    <string name="history_search_title">Pesquisar histórico</string>
     <string name="log_search_hint">Pesquisar mensagens</string>
     <string name="log_search_help">Todas as palavras precisam aparecer. Coloque uma frase entre aspas e use from:nick para as mensagens de uma pessoa.</string>
     <string name="log_search_scope_network">Esta rede</string>

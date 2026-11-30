@@ -131,7 +131,8 @@ fun LogSearchDialog(
     // Focus starts in the search box, so typing can begin straight away.
     val fieldFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { fieldFocus.requestFocus() } }
-    val title = stringResource(R.string.log_search_title)
+    // With history kept, it searches that as much as the logs.
+    val title = stringResource(if (viewModel.state.value.settings.keepHistory) R.string.history_search_title else R.string.log_search_title)
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         // Named, so a screen reader says what opened.
@@ -235,7 +236,7 @@ fun LogSearchDialog(
                             terms = terms,
                             showWhere = scope != LogSearchScope.BUFFER,
                             onOpen = { if (viewModel.openLogSearchHit(hit)) onDismiss() },
-                            canOpen = hit.netId != null || viewModel.networkForLogDir(hit.networkDir) != null,
+                            canOpen = viewModel.canOpenLogSearchHit(hit),
                         )
                     }
                 }

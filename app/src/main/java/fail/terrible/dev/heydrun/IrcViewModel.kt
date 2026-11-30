@@ -1201,6 +1201,10 @@ class IrcViewModel(
         _logSearch.value = LogSearchState()
     }
 
+    /** Whether [hit] can be opened: its network is still here. */
+    fun canOpenLogSearchHit(hit: LogSearchHit): Boolean =
+        hit.netId?.let { id -> _state.value.networks.any { it.id == id } } ?: (networkForLogDir(hit.networkDir) != null)
+
     /** The network a log folder belongs to, if a profile still has that name. */
     fun networkForLogDir(dir: String): NetworkProfile? =
         _state.value.networks.firstOrNull { logs.networkDirName(it.name).equals(dir, ignoreCase = true) }
@@ -1225,11 +1229,13 @@ class IrcViewModel(
                 pendingHighlightSetAtMs = System.currentTimeMillis(),
                 pendingHighlightBufferKey = key,
             ) }
-            val loaded = hit.fromServer && _state.value.buffers[key]?.messages?.any { m ->
+            val loaded = _state.value.buffers[key]?.messages?.any { m ->
                 kotlin.math.abs(m.timeMs - atMs) <= 3_000L && m.from.equals(from, ignoreCase = true) &&
                     stripIrcFormatting(m.text).startsWith(text, ignoreCase = true)
             } == true
-            if (hit.fromServer && !loaded) loadMessageContext(key, hit.msgId, timeMs = atMs)
+            // Not loaded: the lines around it from the kept history, or the bouncer's.
+            if (!loaded && hit.kept) loadKeptAround(key, atMs)
+            else if (!loaded && hit.fromServer) loadMessageContext(key, hit.msgId, timeMs = atMs)
         }
         return true
     }

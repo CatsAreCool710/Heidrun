@@ -594,15 +594,29 @@ internal suspend fun IrcViewModel.searchKeptHistory(query: LogSearch.Query, netI
         withContext(historyLane) { history.search(longest, limit * 4, { 0L }, netId, buffer, sender = query.fromTyped) }
     }.getOrDefault(emptyList())
     val networks = _state.value.networks
-    return found.mapNotNull { f ->
-        val netName = networks.firstOrNull { it.id == f.netId }?.name ?: return@mapNotNull null
+    val hits = found.mapNotNull { f ->
+        // A network since deleted is shown by its id; its lines can be read, not opened.
+        val netName = networks.firstOrNull { it.id == f.netId }?.name ?: f.netId
         val m = f.line
         val line = formatLogLine(m.timeMs, m.from, m.text, m.isAction)
         if (!LogSearch.matches(query, line)) return@mapNotNull null
-        // The buffer as the logs name it, so the same line from both is seen as one.
-        val shownBuffer = LogSearch.bufferForFileName(logs.bufferFileName(f.buffer))
-        LogSearchHit(logs.networkDirName(netName), shownBuffer, 0, line, emptyList(), emptyList(), netId = f.netId, msgId = m.msgId)
+        f to line
     }.take(limit)
+    // A line or two either side, as a log's result has.
+    return withContext(historyLane) {
+        hits.map { (f, line) ->
+            val m = f.line
+            val near = runCatching { history.around(f.netId, f.buffer, m.timeMs, SEARCH_CONTEXT, SEARCH_CONTEXT + 1, { 0L }) }.getOrDefault(emptyList())
+            fun shown(l: UiMessage) = formatLogLine(l.timeMs, l.from, l.text, l.isAction)
+            val at = near.indexOfFirst { it.timeMs == m.timeMs && it.text == m.text }
+            val before = if (at < 0) emptyList() else near.take(at).map(::shown)
+            val after = if (at < 0) emptyList() else near.drop(at + 1).map(::shown)
+            val netName = networks.firstOrNull { it.id == f.netId }?.name ?: f.netId
+            // The buffer as the logs name it, so the same line from both is seen as one.
+            val shownBuffer = LogSearch.bufferForFileName(logs.bufferFileName(f.buffer))
+            LogSearchHit(logs.networkDirName(netName), shownBuffer, 0, line, before, after, netId = f.netId, msgId = m.msgId, kept = true)
+        }
+    }
 }
 
 /**
@@ -649,6 +663,9 @@ internal fun IrcViewModel.loadKeptAround(key: String, timeMs: Long, found: (Bool
 
 /** How many kept lines are loaded either side of one gone to. */
 internal const val KEPT_CONTEXT_LINES = 50
+
+/** Lines of context shown either side of a kept line a search found. */
+private const val SEARCH_CONTEXT = 2
 
 /** True when [key]'s history is kept: as its own setting says, or as Keep history does. */
 internal fun IrcViewModel.keepsHistory(key: String): Boolean =

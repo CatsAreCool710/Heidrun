@@ -3181,6 +3181,7 @@
     <string name="bubble_send">送信</string>
     <string name="menu_search_logs">ログを検索</string>
     <string name="log_search_title">ログを検索</string>
+    <string name="history_search_title">履歴を検索</string>
     <string name="log_search_hint">メッセージを検索</string>
     <string name="log_search_help">すべての語を含む行を探します。フレーズは引用符で囲み、特定の人の発言は from:nick で絞り込めます。</string>
     <string name="log_search_scope_network">このネットワーク</string>

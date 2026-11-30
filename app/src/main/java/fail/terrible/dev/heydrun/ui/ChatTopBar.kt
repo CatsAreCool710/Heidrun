@@ -534,7 +534,7 @@ internal fun ChatTopBar(
                             finding += MenuEntry(stringResource(R.string.links_title)) { onOverflowExpandedChange(false); viewModel.openLinks() }
                             // This conversation, its lines loaded and kept; then every conversation's history.
                             finding += MenuEntry(stringResource(R.string.menu_find)) { onOverflowExpandedChange(false); onShowFindChange(true) }
-                            finding += MenuEntry(stringResource(R.string.menu_search_logs)) { onOverflowExpandedChange(false); onShowLogSearchChange(true) }
+                            finding += MenuEntry(stringResource(if (state.settings.keepHistory) R.string.history_search_title else R.string.menu_search_logs)) { onOverflowExpandedChange(false); onShowLogSearchChange(true) }
                         }
                         finding += MenuEntry(stringResource(R.string.menu_channel_list)) { onOverflowExpandedChange(false); onOpenList() }
                         // draft/metadata-2 editor and draft/account-registration dialog,

@@ -240,6 +240,31 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun searchShowsKeptContextAndOpensWhereItWas() {
+        val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }
+        val then = System.currentTimeMillis() - 3_600_000L
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                for (i in 0 until 300) h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = then + i * 1000L, from = "bob", text = if (i == 10) "a rare word" else "line $i"))
+                h.vm.history.add("gone", "#lost", UiMessage(id = 0, timeMs = then, from = "eve", text = "a rare word too"))
+            }
+        }
+        h.join("#old", "bob")
+        h.waitFor { h.lines("#old").contains("line 299") }
+        h.vm.searchLogs("rare", LogSearchScope.ALL, null)
+        h.waitFor { h.vm.logSearch.value.searched }
+        val hits = h.vm.logSearch.value.hits
+        val here = hits.single { "a rare word" in it.line && it.netId == h.netId }
+        assertTrue(here.before.toString(), here.before.last().endsWith("<bob> line 9"))
+        assertTrue(here.after.toString(), here.after.first().endsWith("<bob> line 11"))
+        // The deleted network's line is found, and can't be opened.
+        val lost = hits.single { it.netId == "gone" }
+        assertFalse(h.vm.canOpenLogSearchHit(lost))
+        assertTrue(h.vm.openLogSearchHit(here))
+        h.waitFor { h.lines("#old").contains("a rare word") }
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

@@ -3181,6 +3181,7 @@
     <string name="bubble_send">Küldés</string>
     <string name="menu_search_logs">Keresés a naplókban</string>
     <string name="log_search_title">Keresés a naplókban</string>
+    <string name="history_search_title">Keresés az előzményekben</string>
     <string name="log_search_hint">Üzenetek keresése</string>
     <string name="log_search_help">Minden szónak szerepelnie kell. Tegyél egy kifejezést idézőjelbe, egy ember üzeneteihez használd a from:nick alakot.</string>
     <string name="log_search_scope_network">Ez a hálózat</string>

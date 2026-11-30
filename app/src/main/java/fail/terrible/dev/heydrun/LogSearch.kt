@@ -36,6 +36,8 @@ data class LogSearchHit(
     val fromServer: Boolean = false,
     val netId: String? = null,
     val msgId: String? = null,
+    /** Found in the history kept on the phone. */
+    val kept: Boolean = false,
 ) {
     /** The timestamp text at the start of the line, or empty. Sorts in time order. */
     val stamp: String get() = line.substringBefore('\t', "").takeIf { it.length in 10..25 }.orEmpty()

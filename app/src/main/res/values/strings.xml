@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Ask to join</string>
     <string name="setting_ask_invites_desc">While Heydrun is open, an invite asks whether to join, with Join and Ignore. Ignore only closes it: IRC doesn\'t tell the person who invited you. You can also ignore their further invites, and undo that in the ignore list.</string>
     <string name="setting_auto_join_invites">Auto-join on invite</string>
+    <string name="setting_part_closes">Close the buffer when you part</string>
+    <string name="setting_part_closes_desc">Off by default, so a channel you leave with /part or /leave stays in the list to read back or rejoin. On, it closes, as irssi does; its history is then as When you close a conversation says. Being kicked never closes it.</string>
     <string name="setting_auto_join_invites_desc">Joins a channel as soon as you\'re invited, without asking. Not for invites you ignore. Off to start with, as anyone can invite you anywhere.</string>
     <string name="invite_prompt_title">Invite to %1$s</string>
     <string name="invite_prompt_body">%1$s invites you to %2$s on %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">History uses %1$s</string>
     <string name="setting_history_none">No history kept yet</string>
     <string name="setting_history_delete">Delete history</string>
+    <string name="setting_closed_history">When you close a conversation, its history</string>
+    <string name="closed_history_keep">Is kept</string>
+    <string name="closed_history_delete">Is deleted</string>
+    <string name="closed_history_ask">Ask each time</string>
+    <string name="close_history_title">Close %1$s</string>
+    <string name="close_history_body">Its history is kept on this phone. Keep it to see it again when you reopen this conversation, or delete it. Deleting can\'t be undone.</string>
+    <string name="close_history_keep">Keep history</string>
+    <string name="close_history_delete">Delete history</string>
+    <string name="close_history_export">Export first</string>
+    <string name="close_history_dont_ask">Don\'t ask again</string>
     <string name="setting_history_export">Export history</string>
     <string name="setting_history_exported">History exported</string>
     <string name="setting_history_export_failed">Couldn\'t export the history</string>

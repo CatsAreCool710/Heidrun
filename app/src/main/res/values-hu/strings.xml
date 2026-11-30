@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Kérdezzen a csatlakozásról</string>
     <string name="setting_ask_invites_desc">Amíg a Heydrun nyitva van, a meghívás megkérdezi, csatlakozol-e, Csatlakozás és Figyelmen kívül gombbal. Ez csak bezárja: az IRC nem szól a meghívónak. A további meghívásait is figyelmen kívül hagyhatod, és ezt a mellőzési listában visszavonhatod.</string>
     <string name="setting_auto_join_invites">Automatikus belépés meghíváskor</string>
+    <string name="setting_part_closes">Puffer bezárása kilépéskor</string>
+    <string name="setting_part_closes_desc">Alapból ki, így a /part vagy /leave paranccsal elhagyott csatorna a listában marad visszaolvasáshoz vagy visszalépéshez. Bekapcsolva bezárul, mint az irssi-ben; előzményei a „Beszélgetés bezárásakor” beállítás szerint alakulnak. Kirúgáskor sosem zárul be.</string>
     <string name="setting_auto_join_invites_desc">Csatlakozik a csatornához, amint meghívnak, kérdés nélkül. A figyelmen kívül hagyott meghívásokra nem. Kezdetben ki van kapcsolva, mert bárki bárhová meghívhat.</string>
     <string name="invite_prompt_title">Meghívás ide: %1$s</string>
     <string name="invite_prompt_body">%1$s meghív ide: %2$s, ezen: %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">Az előzmények %1$s helyet foglalnak</string>
     <string name="setting_history_none">Még nincs megőrzött előzmény</string>
     <string name="setting_history_delete">Előzmények törlése</string>
+    <string name="setting_closed_history">Beszélgetés bezárásakor az előzményei</string>
+    <string name="closed_history_keep">Megmarad</string>
+    <string name="closed_history_delete">Törlődik</string>
+    <string name="closed_history_ask">Mindig kérdezzen</string>
+    <string name="close_history_title">%1$s bezárása</string>
+    <string name="close_history_body">Az előzményei ezen a telefonon vannak. Tartsd meg, hogy újranyitáskor lásd, vagy töröld. A törlés nem vonható vissza.</string>
+    <string name="close_history_keep">Előzmények megtartása</string>
+    <string name="close_history_delete">Előzmények törlése</string>
+    <string name="close_history_export">Előbb exportálás</string>
+    <string name="close_history_dont_ask">Ne kérdezze újra</string>
     <string name="setting_history_export">Előzmények exportálása</string>
     <string name="setting_history_exported">Előzmények exportálva</string>
     <string name="setting_history_export_failed">Nem sikerült exportálni az előzményeket</string>

@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Preguntar si unirse</string>
     <string name="setting_ask_invites_desc">Mientras Heydrun está abierto, una invitación pregunta si unirte, con Unirse e Ignorar. Ignorar solo la cierra: IRC no se lo dice a quien te invitó. También puedes ignorar sus próximas invitaciones, y deshacerlo en la lista de ignorados.</string>
     <string name="setting_auto_join_invites">Unirse automáticamente al ser invitado</string>
+    <string name="setting_part_closes">Cerrar el búfer al salir</string>
+    <string name="setting_part_closes_desc">Desactivado de forma predeterminada: un canal que dejas con /part o /leave sigue en la lista para releer o volver. Activado, se cierra como en irssi, y su historial sigue lo que diga «Al cerrar una conversación». Una expulsión nunca lo cierra.</string>
     <string name="setting_auto_join_invites_desc">Se une a un canal en cuanto te invitan, sin preguntar. No para las invitaciones que ignoras. Desactivado al principio, ya que cualquiera puede invitarte a cualquier sitio.</string>
     <string name="invite_prompt_title">Invitación a %1$s</string>
     <string name="invite_prompt_body">%1$s te invita a %2$s en %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">El historial ocupa %1$s</string>
     <string name="setting_history_none">Aún no hay historial guardado</string>
     <string name="setting_history_delete">Borrar historial</string>
+    <string name="setting_closed_history">Al cerrar una conversación, su historial</string>
+    <string name="closed_history_keep">Se guarda</string>
+    <string name="closed_history_delete">Se borra</string>
+    <string name="closed_history_ask">Preguntar cada vez</string>
+    <string name="close_history_title">Cerrar %1$s</string>
+    <string name="close_history_body">Su historial está guardado en este teléfono. Consérvalo para verlo al reabrir esta conversación, o bórralo. Borrar no se puede deshacer.</string>
+    <string name="close_history_keep">Conservar historial</string>
+    <string name="close_history_delete">Borrar historial</string>
+    <string name="close_history_export">Exportar antes</string>
+    <string name="close_history_dont_ask">No volver a preguntar</string>
     <string name="setting_history_export">Exportar historial</string>
     <string name="setting_history_exported">Historial exportado</string>
     <string name="setting_history_export_failed">No se pudo exportar el historial</string>

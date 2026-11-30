@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Vragen om deel te nemen</string>
     <string name="setting_ask_invites_desc">Terwijl Heydrun open is, vraagt een uitnodiging of je wilt deelnemen, met Deelnemen en Negeren. Negeren sluit hem alleen: IRC laat het de uitnodiger niet weten. Je kunt ook verdere uitnodigingen negeren, en dat in de negeerlijst ongedaan maken.</string>
     <string name="setting_auto_join_invites">Automatisch joinen bij uitnodiging</string>
+    <string name="setting_part_closes">Buffer sluiten bij verlaten</string>
+    <string name="setting_part_closes_desc">Standaard uit, zodat een kanaal dat je met /part of /leave verlaat in de lijst blijft om terug te lezen of opnieuw te joinen. Aan sluit het, zoals in irssi; de geschiedenis volgt dan ‘Bij het sluiten van een gesprek’. Een kick sluit het nooit.</string>
     <string name="setting_auto_join_invites_desc">Betreedt een kanaal zodra je wordt uitgenodigd, zonder te vragen. Niet voor genegeerde uitnodigingen. Eerst uit, omdat iedereen je overal kan uitnodigen.</string>
     <string name="invite_prompt_title">Uitnodiging voor %1$s</string>
     <string name="invite_prompt_body">%1$s nodigt je uit voor %2$s op %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">Geschiedenis gebruikt %1$s</string>
     <string name="setting_history_none">Nog geen geschiedenis bewaard</string>
     <string name="setting_history_delete">Geschiedenis verwijderen</string>
+    <string name="setting_closed_history">Bij het sluiten van een gesprek, de geschiedenis</string>
+    <string name="closed_history_keep">Blijft bewaard</string>
+    <string name="closed_history_delete">Wordt verwijderd</string>
+    <string name="closed_history_ask">Elke keer vragen</string>
+    <string name="close_history_title">%1$s sluiten</string>
+    <string name="close_history_body">De geschiedenis staat op deze telefoon. Bewaar hem om hem terug te zien als je het gesprek weer opent, of verwijder hem. Verwijderen kan niet ongedaan worden.</string>
+    <string name="close_history_keep">Geschiedenis bewaren</string>
+    <string name="close_history_delete">Geschiedenis verwijderen</string>
+    <string name="close_history_export">Eerst exporteren</string>
+    <string name="close_history_dont_ask">Niet meer vragen</string>
     <string name="setting_history_export">Geschiedenis exporteren</string>
     <string name="setting_history_exported">Geschiedenis geëxporteerd</string>
     <string name="setting_history_export_failed">Kon de geschiedenis niet exporteren</string>

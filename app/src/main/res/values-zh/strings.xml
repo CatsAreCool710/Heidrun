@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">询问是否加入</string>
     <string name="setting_ask_invites_desc">Heydrun 打开时，邀请会询问是否加入，提供“加入”和“忽略”。忽略只是关闭它：IRC 不会告知邀请你的人。你也可以忽略其之后的邀请，并在忽略列表中撤销。</string>
     <string name="setting_auto_join_invites">受邀时自动加入</string>
+    <string name="setting_part_closes">离开时关闭缓冲区</string>
+    <string name="setting_part_closes_desc">默认关闭：用 /part 或 /leave 离开的频道会留在列表中，便于回看或重新加入。打开后会像 irssi 一样关闭，其历史按「关闭对话时，其历史」处理。被踢出时不会关闭。</string>
     <string name="setting_auto_join_invites_desc">一收到邀请就直接加入频道，不再询问。不适用于你忽略的邀请。默认关闭，因为任何人都可以邀请你去任何地方。</string>
     <string name="invite_prompt_title">%1$s 的邀请</string>
     <string name="invite_prompt_body">%1$s 邀请你加入 %3$s 上的 %2$s。</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">历史占用 %1$s</string>
     <string name="setting_history_none">尚未保存历史</string>
     <string name="setting_history_delete">删除历史</string>
+    <string name="setting_closed_history">关闭对话时，其历史</string>
+    <string name="closed_history_keep">保留</string>
+    <string name="closed_history_delete">删除</string>
+    <string name="closed_history_ask">每次询问</string>
+    <string name="close_history_title">关闭 %1$s</string>
+    <string name="close_history_body">其历史保存在本手机上。保留以便重新打开时查看，或将其删除。删除无法撤销。</string>
+    <string name="close_history_keep">保留历史</string>
+    <string name="close_history_delete">删除历史</string>
+    <string name="close_history_export">先导出</string>
+    <string name="close_history_dont_ask">不再询问</string>
     <string name="setting_history_export">导出历史</string>
     <string name="setting_history_exported">已导出历史</string>
     <string name="setting_history_export_failed">无法导出历史</string>

@@ -77,6 +77,7 @@ import fail.terrible.dev.heydrun.addZncNetwork
 import fail.terrible.dev.heydrun.addZncServer
 import fail.terrible.dev.heydrun.answerInvite
 import fail.terrible.dev.heydrun.answerZncLoad
+import fail.terrible.dev.heydrun.cancelClose
 import fail.terrible.dev.heydrun.cancelIncomingDcc
 import fail.terrible.dev.heydrun.cancelOutgoingDcc
 import fail.terrible.dev.heydrun.checkZncPush
@@ -90,6 +91,7 @@ import fail.terrible.dev.heydrun.dccSendPickUnavailable
 import fail.terrible.dev.heydrun.deleteZncNetwork
 import fail.terrible.dev.heydrun.dismissLink
 import fail.terrible.dev.heydrun.feedback
+import fail.terrible.dev.heydrun.finishClose
 import fail.terrible.dev.heydrun.getPartialFor
 import fail.terrible.dev.heydrun.ignoreNick
 import fail.terrible.dev.heydrun.ignoreNotifications
@@ -436,6 +438,25 @@ fun AppRoot(
         val feedbackHost = remember { androidx.compose.material3.SnackbarHostState() }
         LaunchedEffect(Unit) {
             vm.feedbackMessages.collectLatest { feedbackHost.currentSnackbarData?.dismiss(); feedbackHost.showSnackbar(it) }
+        }
+        // Closing a conversation whose history is kept, with When you close a conversation on Ask.
+        state.closeAsk?.let { ask ->
+            val (askNet, askName) = fail.terrible.dev.heydrun.splitBufferKey(ask.key)
+            val netName = state.networks.firstOrNull { it.id == askNet }?.name ?: askNet
+            CloseHistoryDialog(
+                name = bufferLabel(ask.key, state.networks),
+                fileName = conversationFileName(netName, askName),
+                onKeep = { remember ->
+                    if (remember) vm.updateSettings { copy(closedHistory = closedHistoryFor(delete = false)) }
+                    vm.finishClose(ask.key, deleteHistory = false, ask.parted)
+                },
+                onDelete = { remember ->
+                    if (remember) vm.updateSettings { copy(closedHistory = closedHistoryFor(delete = true)) }
+                    vm.finishClose(ask.key, deleteHistory = true, ask.parted)
+                },
+                onExport = { uri -> vm.exportConversation(uri, askNet, askName) },
+                onCancel = { vm.cancelClose() },
+            )
         }
         androidx.compose.material3.SnackbarHost(
             feedbackHost,

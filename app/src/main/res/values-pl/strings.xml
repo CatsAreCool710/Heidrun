@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Pytaj o dołączenie</string>
     <string name="setting_ask_invites_desc">Gdy Heydrun jest otwarty, zaproszenie pyta, czy dołączyć, z przyciskami Dołącz i Ignoruj. Ignorowanie tylko je zamyka: IRC nie informuje zapraszającego. Możesz też ignorować kolejne zaproszenia od tej osoby i cofnąć to na liście ignorowanych.</string>
     <string name="setting_auto_join_invites">Automatyczne dołączanie po zaproszeniu</string>
+    <string name="setting_part_closes">Zamknij bufor po wyjściu</string>
+    <string name="setting_part_closes_desc">Domyślnie wyłączone, więc kanał opuszczony przez /part lub /leave zostaje na liście do czytania lub powrotu. Włączone zamyka go jak irssi; jego historia działa wtedy wg ustawienia „Po zamknięciu rozmowy”. Wyrzucenie nigdy go nie zamyka.</string>
     <string name="setting_auto_join_invites_desc">Dołącza do kanału, gdy tylko zostaniesz zaproszony, bez pytania. Nie dotyczy ignorowanych zaproszeń. Na początku wyłączone, bo każdy może cię zaprosić wszędzie.</string>
     <string name="invite_prompt_title">Zaproszenie na %1$s</string>
     <string name="invite_prompt_body">%1$s zaprasza cię na %2$s w %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">Historia zajmuje %1$s</string>
     <string name="setting_history_none">Brak zachowanej historii</string>
     <string name="setting_history_delete">Usuń historię</string>
+    <string name="setting_closed_history">Po zamknięciu rozmowy jej historia</string>
+    <string name="closed_history_keep">Zostaje zachowana</string>
+    <string name="closed_history_delete">Zostaje usunięta</string>
+    <string name="closed_history_ask">Pytaj za każdym razem</string>
+    <string name="close_history_title">Zamknij %1$s</string>
+    <string name="close_history_body">Jej historia jest zachowana na tym telefonie. Zachowaj ją, by zobaczyć po ponownym otwarciu, lub usuń. Usunięcia nie można cofnąć.</string>
+    <string name="close_history_keep">Zachowaj historię</string>
+    <string name="close_history_delete">Usuń historię</string>
+    <string name="close_history_export">Najpierw eksportuj</string>
+    <string name="close_history_dont_ask">Nie pytaj ponownie</string>
     <string name="setting_history_export">Eksportuj historię</string>
     <string name="setting_history_exported">Historia wyeksportowana</string>
     <string name="setting_history_export_failed">Nie udało się wyeksportować historii</string>

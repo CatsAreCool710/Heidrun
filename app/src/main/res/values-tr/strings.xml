@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Katılmayı sor</string>
     <string name="setting_ask_invites_desc">Heydrun açıkken bir davet, Katıl ve Yok say ile katılıp katılmayacağınızı sorar. Yok saymak yalnızca kapatır: IRC sizi davet edene bildirmez. Sonraki davetlerini de yok sayabilir, bunu yok sayma listesinden geri alabilirsiniz.</string>
     <string name="setting_auto_join_invites">Davette otomatik katıl</string>
+    <string name="setting_part_closes">Ayrılınca arabelleği kapat</string>
+    <string name="setting_part_closes_desc">Varsayılan olarak kapalı; /part ya da /leave ile ayrıldığın kanal tekrar okumak ya da dönmek için listede kalır. Açıkken irssi\'deki gibi kapanır; geçmişi \"Bir konuşma kapatıldığında\" ayarına göre olur. Atılmak onu asla kapatmaz.</string>
     <string name="setting_auto_join_invites_desc">Davet edilir edilmez sormadan kanala katılır. Yok saydığınız davetler için geçerli değildir. Herkes sizi her yere davet edebileceğinden başta kapalıdır.</string>
     <string name="invite_prompt_title">%1$s daveti</string>
     <string name="invite_prompt_body">%1$s sizi %3$s üzerindeki %2$s kanalına davet ediyor.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">Geçmiş %1$s kullanıyor</string>
     <string name="setting_history_none">Henüz saklanan geçmiş yok</string>
     <string name="setting_history_delete">Geçmişi sil</string>
+    <string name="setting_closed_history">Bir konuşma kapatıldığında geçmişi</string>
+    <string name="closed_history_keep">Saklanır</string>
+    <string name="closed_history_delete">Silinir</string>
+    <string name="closed_history_ask">Her seferinde sor</string>
+    <string name="close_history_title">%1$s kapat</string>
+    <string name="close_history_body">Geçmişi bu telefonda saklanıyor. Yeniden açtığında görmek için sakla ya da sil. Silme geri alınamaz.</string>
+    <string name="close_history_keep">Geçmişi sakla</string>
+    <string name="close_history_delete">Geçmişi sil</string>
+    <string name="close_history_export">Önce dışa aktar</string>
+    <string name="close_history_dont_ask">Bir daha sorma</string>
     <string name="setting_history_export">Geçmişi dışa aktar</string>
     <string name="setting_history_exported">Geçmiş dışa aktarıldı</string>
     <string name="setting_history_export_failed">Geçmiş dışa aktarılamadı</string>

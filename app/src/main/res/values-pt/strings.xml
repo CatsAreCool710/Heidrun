@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Perguntar se deseja entrar</string>
     <string name="setting_ask_invites_desc">Enquanto o Heydrun está aberto, um convite pergunta se deseja entrar, com Entrar e Ignorar. Ignorar apenas o fecha: o IRC não avisa quem convidou você. Você também pode ignorar os próximos convites dessa pessoa, e desfazer isso na lista de ignorados.</string>
     <string name="setting_auto_join_invites">Entrar automaticamente ao ser convidado</string>
+    <string name="setting_part_closes">Fechar o buffer ao sair</string>
+    <string name="setting_part_closes_desc">Desativado por padrão: um canal que deixa com /part ou /leave fica na lista para reler ou voltar. Ativado, fecha como no irssi; o histórico segue «Ao fechar uma conversa». Uma expulsão nunca o fecha.</string>
     <string name="setting_auto_join_invites_desc">Entra em um canal assim que você é convidado, sem perguntar. Não para convites que você ignora. Desativado no início, pois qualquer pessoa pode convidar você para qualquer lugar.</string>
     <string name="invite_prompt_title">Convite para %1$s</string>
     <string name="invite_prompt_body">%1$s convida você para %2$s em %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">O histórico ocupa %1$s</string>
     <string name="setting_history_none">Ainda não há histórico guardado</string>
     <string name="setting_history_delete">Apagar histórico</string>
+    <string name="setting_closed_history">Ao fechar uma conversa, o histórico</string>
+    <string name="closed_history_keep">É guardado</string>
+    <string name="closed_history_delete">É apagado</string>
+    <string name="closed_history_ask">Perguntar sempre</string>
+    <string name="close_history_title">Fechar %1$s</string>
+    <string name="close_history_body">O histórico está guardado neste telemóvel. Mantenha-o para o ver ao reabrir esta conversa, ou apague-o. Apagar não pode ser desfeito.</string>
+    <string name="close_history_keep">Manter histórico</string>
+    <string name="close_history_delete">Apagar histórico</string>
+    <string name="close_history_export">Exportar primeiro</string>
+    <string name="close_history_dont_ask">Não perguntar de novo</string>
     <string name="setting_history_export">Exportar histórico</string>
     <string name="setting_history_exported">Histórico exportado</string>
     <string name="setting_history_export_failed">Não foi possível exportar o histórico</string>

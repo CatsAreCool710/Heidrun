@@ -305,6 +305,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             val isMe = casefoldText(netId, ev.nick) == casefoldText(netId, myNickNow)
             // Our own earlier departures, replayed: nothing to show or act on.
             if (ev.isHistory && isOwnNickForReplay(netId, ev.nick, myNickNow)) return
+            var closeAfter = false
             if (isMe) {
                 val leftKey = resolveBufferKey(netId, ev.channel)
                 chatHistory.releaseCatchup(leftKey)
@@ -324,6 +325,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     )
                     return
                 }
+                closeAfter = !ev.isHistory && st0.settings.partClosesBuffer
             }
 
             val chanKey = resolveBufferKey(netId, ev.channel)
@@ -375,6 +377,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 receivedTypingExpiryJobs.remove("$chanKey/${ev.nick}")?.cancel()
                 _state.value = syncActiveNetworkSummary(st1.copy(nicklists = st1.nicklists + (chanKey to updated), buffers = newBufs))
             }
+            if (closeAfter) requestClose(chanKey, parted = true)
         }
 
         is IrcEvent.Kicked -> {

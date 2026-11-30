@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Питати про вхід</string>
     <string name="setting_ask_invites_desc">Поки Heydrun відкрито, запрошення питає, чи увійти, з кнопками «Увійти» та «Ігнорувати». Це лише закриває його: IRC не повідомляє того, хто запросив. Можна також ігнорувати подальші запрошення й скасувати це у списку ігнорованих.</string>
     <string name="setting_auto_join_invites">Автовхід за запрошенням</string>
+    <string name="setting_part_closes">Закривати буфер під час виходу</string>
+    <string name="setting_part_closes_desc">Типово вимкнено: канал, з якого ви вийшли через /part або /leave, лишається в списку, щоб перечитати чи повернутися. Увімкнено — закривається, як в irssi; його історія тоді за налаштуванням «Під час закриття розмови». Кік ніколи його не закриває.</string>
     <string name="setting_auto_join_invites_desc">Входить на канал одразу після запрошення, не питаючи. Не для запрошень, які ви ігноруєте. Спочатку вимкнено, бо будь-хто може запросити вас будь-куди.</string>
     <string name="invite_prompt_title">Запрошення до %1$s</string>
     <string name="invite_prompt_body">%1$s запрошує вас до %2$s у %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">Історія займає %1$s</string>
     <string name="setting_history_none">Історію ще не збережено</string>
     <string name="setting_history_delete">Видалити історію</string>
+    <string name="setting_closed_history">Під час закриття розмови її історія</string>
+    <string name="closed_history_keep">Зберігається</string>
+    <string name="closed_history_delete">Видаляється</string>
+    <string name="closed_history_ask">Питати щоразу</string>
+    <string name="close_history_title">Закрити %1$s</string>
+    <string name="close_history_body">Її історія зберігається на цьому телефоні. Залиште її, щоб побачити під час повторного відкриття, або видаліть. Видалення не можна скасувати.</string>
+    <string name="close_history_keep">Залишити історію</string>
+    <string name="close_history_delete">Видалити історію</string>
+    <string name="close_history_export">Спершу експортувати</string>
+    <string name="close_history_dont_ask">Більше не питати</string>
     <string name="setting_history_export">Експортувати історію</string>
     <string name="setting_history_exported">Історію експортовано</string>
     <string name="setting_history_export_failed">Не вдалося експортувати історію</string>

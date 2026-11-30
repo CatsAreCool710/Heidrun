@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">اسأل قبل الانضمام</string>
     <string name="setting_ask_invites_desc">أثناء فتح Heydrun، تسأل الدعوة عن الانضمام، مع «انضمام» و«تجاهل». التجاهل يغلقها فقط: لا يخبر IRC من دعاك. يمكنك أيضًا تجاهل دعواته القادمة، والتراجع عن ذلك في قائمة التجاهل.</string>
     <string name="setting_auto_join_invites">الانضمام التلقائي عند الدعوة</string>
+    <string name="setting_part_closes">إغلاق المحادثة عند المغادرة</string>
+    <string name="setting_part_closes_desc">متوقف افتراضيًا، فتبقى القناة التي تغادرها بـ ‎/part أو ‎/leave في القائمة للقراءة أو العودة. عند تفعيله تُغلق كما في irssi، ويُعامل سجلها كما يحدد إعداد إغلاق المحادثة. الطرد لا يغلقها أبدًا.</string>
     <string name="setting_auto_join_invites_desc">ينضم إلى القناة فور دعوتك دون سؤال. لا ينطبق على الدعوات التي تتجاهلها. معطل في البداية، لأن أي شخص يمكنه دعوتك إلى أي مكان.</string>
     <string name="invite_prompt_title">دعوة إلى %1$s</string>
     <string name="invite_prompt_body">يدعوك %1$s إلى %2$s على %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">يستخدم السجل %1$s</string>
     <string name="setting_history_none">لم يُحفظ أي سجل بعد</string>
     <string name="setting_history_delete">حذف السجل</string>
+    <string name="setting_closed_history">عند إغلاق محادثة، سجلها</string>
+    <string name="closed_history_keep">تُحفظ</string>
+    <string name="closed_history_delete">تُحذف</string>
+    <string name="closed_history_ask">السؤال في كل مرة</string>
+    <string name="close_history_title">إغلاق %1$s</string>
+    <string name="close_history_body">سجلها محفوظ على هذا الهاتف. احتفظ به لتراه عند إعادة فتح المحادثة، أو احذفه. لا يمكن التراجع عن الحذف.</string>
+    <string name="close_history_keep">الاحتفاظ بالسجل</string>
+    <string name="close_history_delete">حذف السجل</string>
+    <string name="close_history_export">التصدير أولًا</string>
+    <string name="close_history_dont_ask">عدم السؤال مرة أخرى</string>
     <string name="setting_history_export">تصدير السجل</string>
     <string name="setting_history_exported">صُدّر السجل</string>
     <string name="setting_history_export_failed">تعذّر تصدير السجل</string>

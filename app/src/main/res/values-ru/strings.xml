@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Спрашивать о входе</string>
     <string name="setting_ask_invites_desc">Пока Heydrun открыт, приглашение спрашивает, войти ли, с кнопками «Войти» и «Игнорировать». Это только закрывает его: IRC не сообщает пригласившему. Можно также игнорировать его дальнейшие приглашения и отменить это в списке игнорируемых.</string>
     <string name="setting_auto_join_invites">Автовход по приглашению</string>
+    <string name="setting_part_closes">Закрывать буфер при выходе</string>
+    <string name="setting_part_closes_desc">По умолчанию выключено: канал, покинутый через /part или /leave, остаётся в списке, чтобы перечитать или вернуться. Включено — закрывается, как в irssi; его история следует настройке «При закрытии беседы». Кик никогда его не закрывает.</string>
     <string name="setting_auto_join_invites_desc">Входит на канал сразу после приглашения, не спрашивая. Не для игнорируемых приглашений. Сначала выключено, ведь пригласить вас куда угодно может кто угодно.</string>
     <string name="invite_prompt_title">Приглашение в %1$s</string>
     <string name="invite_prompt_body">%1$s приглашает вас в %2$s на %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">История занимает %1$s</string>
     <string name="setting_history_none">История пока не сохранена</string>
     <string name="setting_history_delete">Удалить историю</string>
+    <string name="setting_closed_history">При закрытии беседы её история</string>
+    <string name="closed_history_keep">Сохраняется</string>
+    <string name="closed_history_delete">Удаляется</string>
+    <string name="closed_history_ask">Спрашивать каждый раз</string>
+    <string name="close_history_title">Закрыть %1$s</string>
+    <string name="close_history_body">Её история хранится на этом телефоне. Сохраните её, чтобы увидеть при повторном открытии, или удалите. Удаление нельзя отменить.</string>
+    <string name="close_history_keep">Сохранить историю</string>
+    <string name="close_history_delete">Удалить историю</string>
+    <string name="close_history_export">Сначала экспортировать</string>
+    <string name="close_history_dont_ask">Больше не спрашивать</string>
     <string name="setting_history_export">Экспортировать историю</string>
     <string name="setting_history_exported">История экспортирована</string>
     <string name="setting_history_export_failed">Не удалось экспортировать историю</string>

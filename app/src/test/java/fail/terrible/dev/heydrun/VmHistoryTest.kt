@@ -265,6 +265,59 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun closingKeepsDeletesOrAsksAboutTheHistory() {
+        val h = app { copy(keepHistory = true) }
+        for (c in listOf("#a", "#b", "#c")) {
+            h.join(c, "bob")
+            h.hear(":bob!b@h PRIVMSG $c :hello $c")
+            h.waitFor { h.kept(c).isNotEmpty() }
+        }
+        // Kept, to start with.
+        h.vm.sendInput("/close", h.vm.bufKey(h.netId, "#a"))
+        h.waitFor { h.buffer("#a") == null }
+        assertEquals(listOf("hello #a"), h.kept("#a").filter { it.startsWith("hello") })
+        // Deleted.
+        h.vm.updateSettings { copy(closedHistory = ClosedHistory.DELETE) }
+        h.vm.sendInput("/close", h.vm.bufKey(h.netId, "#b"))
+        h.waitFor { h.buffer("#b") == null && h.kept("#b").isEmpty() }
+        // Asked: nothing closes until answered.
+        h.vm.updateSettings { copy(closedHistory = ClosedHistory.ASK) }
+        val key = h.vm.bufKey(h.netId, "#c")
+        h.vm.sendInput("/close", key)
+        h.waitFor { h.vm.state.value.closeAsk?.key == key }
+        assertTrue(h.buffer("#c") != null)
+        h.vm.finishClose(key, deleteHistory = true, parted = false)
+        h.waitFor { h.buffer("#c") == null && h.kept("#c").isEmpty() }
+    }
+
+    @Test
+    fun partingClosesTheBufferOnlyWhenChosen() {
+        val h = app()
+        h.join("#a", "bob")
+        h.hear(":me!u@h PART #a")
+        assertTrue(h.buffer("#a") != null)
+        h.vm.updateSettings { copy(partClosesBuffer = true) }
+        h.join("#b", "bob")
+        h.hear(":me!u@h PART #b")
+        h.waitFor { h.buffer("#b") == null }
+        // A kick never closes it.
+        h.join("#c", "bob")
+        h.hear(":bob!b@h KICK #c me :bye")
+        assertTrue(h.buffer("#c") != null)
+    }
+
+    @Test
+    fun oneConversationExportsAsItsLog() {
+        val h = app { copy(keepHistory = true) }
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :just this")
+        h.waitFor { h.kept("#c").isNotEmpty() }
+        val bytes = java.io.ByteArrayOutputStream()
+        h.suspending { withContext(h.vm.historyLane) { h.vm.writeConversationText(h.netId, "#c", bytes) } }
+        assertTrue(bytes.toString(), "<bob> just this" in bytes.toString())
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

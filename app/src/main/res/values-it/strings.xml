@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Chiedi se entrare</string>
     <string name="setting_ask_invites_desc">Mentre Heydrun è aperto, un invito chiede se entrare, con Entra e Ignora. Ignora lo chiude soltanto: IRC non lo dice a chi ti ha invitato. Puoi anche ignorare i suoi inviti successivi, e annullarlo nella lista degli ignorati.</string>
     <string name="setting_auto_join_invites">Entra automaticamente su invito</string>
+    <string name="setting_part_closes">Chiudi il buffer quando esci</string>
+    <string name="setting_part_closes_desc">Disattivato per impostazione predefinita: un canale lasciato con /part o /leave resta nell’elenco da rileggere o in cui rientrare. Attivo, si chiude come in irssi; la sua cronologia segue «Alla chiusura di una conversazione». Un kick non lo chiude mai.</string>
     <string name="setting_auto_join_invites_desc">Entra in un canale appena vieni invitato, senza chiedere. Non per gli inviti che ignori. Disattivato all\'inizio, perché chiunque può invitarti ovunque.</string>
     <string name="invite_prompt_title">Invito a %1$s</string>
     <string name="invite_prompt_body">%1$s ti invita in %2$s su %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">La cronologia occupa %1$s</string>
     <string name="setting_history_none">Nessuna cronologia conservata per ora</string>
     <string name="setting_history_delete">Elimina la cronologia</string>
+    <string name="setting_closed_history">Alla chiusura di una conversazione, la sua cronologia</string>
+    <string name="closed_history_keep">Viene conservata</string>
+    <string name="closed_history_delete">Viene eliminata</string>
+    <string name="closed_history_ask">Chiedi ogni volta</string>
+    <string name="close_history_title">Chiudi %1$s</string>
+    <string name="close_history_body">La sua cronologia è conservata su questo telefono. Tienila per rivederla riaprendo la conversazione, o eliminala. L’eliminazione non si può annullare.</string>
+    <string name="close_history_keep">Tieni la cronologia</string>
+    <string name="close_history_delete">Elimina la cronologia</string>
+    <string name="close_history_export">Esporta prima</string>
+    <string name="close_history_dont_ask">Non chiedere più</string>
     <string name="setting_history_export">Esporta la cronologia</string>
     <string name="setting_history_exported">Cronologia esportata</string>
     <string name="setting_history_export_failed">Impossibile esportare la cronologia</string>

@@ -21,6 +21,7 @@ package fail.terrible.dev.heydrun.data
 
 import fail.terrible.dev.heydrun.CapPrefs
 import fail.terrible.dev.heydrun.ChatFontStyle
+import fail.terrible.dev.heydrun.ClosedHistory
 import fail.terrible.dev.heydrun.SaslConfig
 import fail.terrible.dev.heydrun.SaslMechanism
 import fail.terrible.dev.heydrun.UiSettings
@@ -277,6 +278,8 @@ internal object SettingsJson {
                 historyEventDays = o.optInt("historyEventDays", 7),
                 historyMaxMb = o.optInt("historyMaxMb", 0),
                 historyMessagesOnly = o.optBoolean("historyMessagesOnly", false),
+                closedHistory = runCatching { ClosedHistory.valueOf(o.optString("closedHistory", "KEEP")) }.getOrDefault(ClosedHistory.KEEP),
+                partClosesBuffer = o.optBoolean("partClosesBuffer", false),
                 maxScrollbackLines = o.optInt("maxScrollbackLines", 800),
                 logFolderUri = o.optString("logFolderUri", "").takeIf { it.isNotBlank() },
 
@@ -539,6 +542,8 @@ internal object SettingsJson {
         o.put("historyEventDays", s.historyEventDays)
         o.put("historyMaxMb", s.historyMaxMb)
         o.put("historyMessagesOnly", s.historyMessagesOnly)
+        o.put("closedHistory", s.closedHistory.name)
+        o.put("partClosesBuffer", s.partClosesBuffer)
         o.put("maxScrollbackLines", s.maxScrollbackLines)
         o.put("logFolderUri", s.logFolderUri ?: "")
 

@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Demander s\'il faut rejoindre</string>
     <string name="setting_ask_invites_desc">Quand Heydrun est ouvert, une invitation demande s\'il faut rejoindre, avec Rejoindre et Ignorer. Ignorer la ferme seulement : IRC ne prévient pas la personne qui vous a invité. Vous pouvez aussi ignorer ses prochaines invitations, et l\'annuler dans la liste des ignorés.</string>
     <string name="setting_auto_join_invites">Rejoindre automatiquement sur invitation</string>
+    <string name="setting_part_closes">Fermer le tampon en quittant</string>
+    <string name="setting_part_closes_desc">Désactivé par défaut : un salon quitté avec /part ou /leave reste dans la liste pour relire ou revenir. Activé, il se ferme comme dans irssi ; son historique suit alors « À la fermeture d’une conversation ». Une expulsion ne le ferme jamais.</string>
     <string name="setting_auto_join_invites_desc">Rejoint un salon dès qu\'on vous y invite, sans demander. Pas pour les invitations ignorées. Désactivé au départ, car n\'importe qui peut vous inviter n\'importe où.</string>
     <string name="invite_prompt_title">Invitation à %1$s</string>
     <string name="invite_prompt_body">%1$s vous invite à %2$s sur %3$s.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">L’historique occupe %1$s</string>
     <string name="setting_history_none">Aucun historique conservé pour l’instant</string>
     <string name="setting_history_delete">Supprimer l’historique</string>
+    <string name="setting_closed_history">À la fermeture d’une conversation, son historique</string>
+    <string name="closed_history_keep">Est conservé</string>
+    <string name="closed_history_delete">Est supprimé</string>
+    <string name="closed_history_ask">Demander à chaque fois</string>
+    <string name="close_history_title">Fermer %1$s</string>
+    <string name="close_history_body">Son historique est conservé sur ce téléphone. Gardez-le pour le revoir en rouvrant cette conversation, ou supprimez-le. La suppression est définitive.</string>
+    <string name="close_history_keep">Garder l’historique</string>
+    <string name="close_history_delete">Supprimer l’historique</string>
+    <string name="close_history_export">Exporter d’abord</string>
+    <string name="close_history_dont_ask">Ne plus demander</string>
     <string name="setting_history_export">Exporter l’historique</string>
     <string name="setting_history_exported">Historique exporté</string>
     <string name="setting_history_export_failed">Impossible d’exporter l’historique</string>

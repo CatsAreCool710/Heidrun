@@ -819,6 +819,52 @@ internal fun IrcViewModel.clearZncQuery(netId: String, name: String) {
     launchLogged { c.zncCommand("*playback", "CLEAR $name") }
 }
 
+/**
+ * Closes [key] as you asked to: parts a channel unless it's [parted] already, and does with its
+ * kept history as When you close a conversation says. Asked about, it waits for [finishClose].
+ */
+internal fun IrcViewModel.requestClose(key: String, parted: Boolean = false) {
+    when (_state.value.settings.closedHistory) {
+        ClosedHistory.KEEP -> finishClose(key, deleteHistory = false, parted)
+        ClosedHistory.DELETE -> finishClose(key, deleteHistory = true, parted)
+        ClosedHistory.ASK -> {
+            val (netId, name) = splitKey(key)
+            viewModelScope.launch {
+                val kept = runCatching { withContext(historyLane) { history.oldest(netId, name) != null } }.getOrDefault(false)
+                // Nothing kept, nothing to ask about.
+                if (!kept) finishClose(key, deleteHistory = false, parted)
+                else _state.update { it.copy(closeAsk = CloseAsk(key, parted)) }
+            }
+        }
+    }
+}
+
+/** Closes [key], deleting its kept history with [deleteHistory]; see [requestClose]. */
+fun IrcViewModel.finishClose(key: String, deleteHistory: Boolean, parted: Boolean) {
+    _state.update { if (it.closeAsk?.key == key) it.copy(closeAsk = null) else it }
+    val (netId, name) = splitKey(key)
+    if (deleteHistory) viewModelScope.launch(historyLane) { runCatching { history.forget(netId, name) } }
+    if (isChannelOnNet(netId, name)) {
+        val cli = runtimes[netId]?.client
+        if (cli != null && !parted) {
+            pendingCloseAfterPart.add(key)
+            // Close immediately; we still send PART but suppress recreating the buffer on the echo.
+            removeBuffer(key)
+            viewModelScope.launch { runCatching { cli.sendRaw(cli.partCommand(name)) } }
+        } else {
+            removeBuffer(key)
+        }
+    } else {
+        clearZncQuery(netId, name)
+        removeBuffer(key)
+    }
+}
+
+/** The close asked about wasn't wanted after all: the conversation stays as it is. */
+fun IrcViewModel.cancelClose() {
+    _state.update { it.copy(closeAsk = null) }
+}
+
 internal fun IrcViewModel.removeBuffer(key: String) {
     // If this is a DCC CHAT buffer, close the underlying session.
     val (_, name) = splitKey(key)

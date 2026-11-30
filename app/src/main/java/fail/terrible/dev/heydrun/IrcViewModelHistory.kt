@@ -664,6 +664,16 @@ internal fun IrcViewModel.loadKeptAround(key: String, timeMs: Long, found: (Bool
 /** How many kept lines are loaded either side of one gone to. */
 internal const val KEPT_CONTEXT_LINES = 50
 
+/** Writes [buffer] on [netId]'s kept history to [out] as text, as its log would be. On [historyLane]. */
+internal fun IrcViewModel.writeConversationText(netId: String, buffer: String, out: java.io.OutputStream) {
+    val w = out.bufferedWriter()
+    history.forEachLine(netId, buffer, { 0L }) { m ->
+        w.write(formatLogLine(m.timeMs, m.from, m.text, m.isAction))
+        w.write("\n")
+    }
+    w.flush()
+}
+
 /** Lines of context shown either side of a kept line a search found. */
 private const val SEARCH_CONTEXT = 2
 

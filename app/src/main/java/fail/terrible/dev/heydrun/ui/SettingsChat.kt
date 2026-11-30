@@ -221,6 +221,11 @@ item(key = "collect_own_links") {
         onUpdate { copy(collectOwnLinks = !collectOwnLinks) }
     }
 }
+item(key = "part_closes_buffer") {
+    SettingToggle(stringResource(R.string.setting_part_closes), s.partClosesBuffer, description = stringResource(R.string.setting_part_closes_desc)) {
+        onUpdate { copy(partClosesBuffer = !partClosesBuffer) }
+    }
+}
 // What happens in the chat when someone invites you: where it shows and whether to join.
 item(key = "chat_hdr_invites") { SettingsSubheading(stringResource(R.string.notif_group_invites)) }
 item(key = "invites_where_you_are") {

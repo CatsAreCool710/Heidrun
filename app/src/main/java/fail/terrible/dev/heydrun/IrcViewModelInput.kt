@@ -1184,20 +1184,8 @@ private suspend fun IrcViewModel.runSingleInput(
                 }
                 if (targetName.isBlank() || targetName == "*server*") return
                 val key = if (arg.isBlank()) currentKey else resolveBufferKey(netId, targetName)
-                if (isChannelOnNet(netId, targetName)) {
-                    val cli = runtimes[netId]?.client
-                    if (cli != null) {
-                        pendingCloseAfterPart.add(key)
-                        // Close immediately; we still send PART but suppress recreating the buffer on the echo.
-                        removeBuffer(key)
-                        cli.sendRaw(cli.partCommand(targetName))
-                    } else {
-                        removeBuffer(key)
-                    }
-                } else {
-                    clearZncQuery(netId, targetName)
-                    removeBuffer(key)
-                }
+                // Its kept history as Settings say: kept, deleted, or asked about first.
+                requestClose(key)
                 return
             }
 
@@ -1248,20 +1236,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 // (If we resolve/normalize here, we can end up closing a different buffer when
                 // duplicate buffers exist due to case differences, leaving the clicked one stuck.)
                 val key = arg
-                if (isChannelOnNet(targetNet, targetName)) {
-                    val cli = runtimes[targetNet]?.client
-                    if (cli != null) {
-                        pendingCloseAfterPart.add(key)
-                        // Close immediately; we still send PART but suppress recreating the buffer on the echo.
-                        removeBuffer(key)
-                        cli.sendRaw(cli.partCommand(targetName))
-                    } else {
-                        removeBuffer(key)
-                    }
-                } else {
-                    clearZncQuery(targetNet, targetName)
-                    removeBuffer(key)
-                }
+                requestClose(key)
                 return
             }
 

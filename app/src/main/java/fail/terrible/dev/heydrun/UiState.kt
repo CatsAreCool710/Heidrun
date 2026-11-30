@@ -247,6 +247,12 @@ enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
  */
 enum class ShownWhere { SERVER, HERE, EVERYWHERE }
 
+/** What closing a conversation does with its kept history. */
+enum class ClosedHistory { KEEP, DELETE, ASK }
+
+/** A close waiting on what to do with the conversation's kept history: [key], already [parted] or not. */
+data class CloseAsk(val key: String, val parted: Boolean)
+
 /** An invite to [channel] on [netId] from [from], asking whether to join. */
 data class InvitePrompt(val netId: String, val from: String, val channel: String)
 
@@ -588,6 +594,10 @@ data class UiSettings(
     val historyMaxMb: Int = 0,
     /** Scrolling back loads people's messages without the events between them. */
     val historyMessagesOnly: Boolean = false,
+    /** Closing a conversation keeps its kept history, deletes it, or asks. */
+    val closedHistory: ClosedHistory = ClosedHistory.KEEP,
+    /** Parting a channel, with /part or /leave, closes its buffer too. */
+    val partClosesBuffer: Boolean = false,
 
     val ircHistoryLimit: Int = 50,
     val ircHistoryCountsAsUnread: Boolean = false,
@@ -1103,6 +1113,8 @@ data class UiState(
 
     val showBufferList: Boolean = true,
     val showNickList: Boolean = false,
+    /** A close asking what to do with the conversation's kept history. */
+    val closeAsk: CloseAsk? = null,
     /** A page a command asked Settings to open, until it has. */
     val settingsRequest: SettingsRequest? = null,
     val channelsOnly: Boolean = false,

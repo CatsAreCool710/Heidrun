@@ -1804,6 +1804,19 @@ class IrcViewModel(
         }
     }
 
+    /** Writes one conversation's kept history into [uri], a document the user chose to create, as text. */
+    fun exportConversation(uri: android.net.Uri, netId: String, buffer: String) {
+        viewModelScope.launch {
+            val ok = withContext(historyLane) {
+                runCatching {
+                    appContext.contentResolver.openOutputStream(uri)?.use { writeConversationText(netId, buffer, it) }
+                        ?: throw java.io.IOException("no output stream")
+                }.isSuccess
+            }
+            logsToast(if (ok) R.string.setting_history_exported else R.string.setting_history_export_failed)
+        }
+    }
+
     /** Writes the whole kept history into [uri], a document the user chose to create, as text files in a zip. */
     fun exportKeptHistory(uri: android.net.Uri) {
         viewModelScope.launch {

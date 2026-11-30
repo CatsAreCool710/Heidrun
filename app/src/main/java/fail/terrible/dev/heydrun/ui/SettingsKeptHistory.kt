@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.UiSettings
+import fail.terrible.dev.heydrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heydrun.ui.kit.KitButton
 import fail.terrible.dev.heydrun.ui.kit.KitNumberField
 
@@ -98,6 +99,18 @@ internal fun LazyListScope.keptHistorySettings(
                 onUpdate { copy(historyMessagesOnly = !historyMessagesOnly) }
             }
         }
+    }
+    // A conversation closed: its history kept, deleted, or asked about. Kept to start with.
+    item(key = "closed_history") {
+        ChoicePicker(
+            label = stringResource(R.string.setting_closed_history),
+            choices = listOf(
+                fail.terrible.dev.heydrun.ClosedHistory.KEEP to stringResource(R.string.closed_history_keep),
+                fail.terrible.dev.heydrun.ClosedHistory.DELETE to stringResource(R.string.closed_history_delete),
+                fail.terrible.dev.heydrun.ClosedHistory.ASK to stringResource(R.string.closed_history_ask),
+            ),
+            current = s.closedHistory,
+        ) { v -> onUpdate { copy(closedHistory = v) } }
     }
     // What it takes and a way to delete it, with history on or off: turning it off keeps what's kept.
     item(key = "history_size") {

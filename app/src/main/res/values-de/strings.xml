@@ -560,6 +560,8 @@
     <string name="setting_ask_invites">Fragen, ob beitreten</string>
     <string name="setting_ask_invites_desc">Solange Heydrun geöffnet ist, fragt eine Einladung, ob du beitreten willst, mit Beitreten und Ignorieren. Ignorieren schließt sie nur: IRC teilt es der einladenden Person nicht mit. Du kannst auch weitere Einladungen der Person ignorieren und das in der Ignorierliste rückgängig machen.</string>
     <string name="setting_auto_join_invites">Bei Einladung automatisch beitreten</string>
+    <string name="setting_part_closes">Puffer beim Verlassen schließen</string>
+    <string name="setting_part_closes_desc">Standardmäßig aus, sodass ein mit /part oder /leave verlassener Kanal zum Nachlesen oder Wiederbetreten in der Liste bleibt. An schließt er sich wie in irssi; sein Verlauf richtet sich dann nach „Beim Schließen einer Unterhaltung“. Ein Kick schließt ihn nie.</string>
     <string name="setting_auto_join_invites_desc">Tritt einem Kanal bei, sobald du eingeladen wirst, ohne zu fragen. Nicht für ignorierte Einladungen. Anfangs aus, da dich jeder überallhin einladen kann.</string>
     <string name="invite_prompt_title">Einladung in %1$s</string>
     <string name="invite_prompt_body">%1$s lädt dich in %2$s auf %3$s ein.</string>
@@ -686,6 +688,16 @@
     <string name="setting_history_size">Der Verlauf belegt %1$s</string>
     <string name="setting_history_none">Noch kein Verlauf gespeichert</string>
     <string name="setting_history_delete">Verlauf löschen</string>
+    <string name="setting_closed_history">Beim Schließen einer Unterhaltung ihr Verlauf</string>
+    <string name="closed_history_keep">Bleibt gespeichert</string>
+    <string name="closed_history_delete">Wird gelöscht</string>
+    <string name="closed_history_ask">Jedes Mal fragen</string>
+    <string name="close_history_title">%1$s schließen</string>
+    <string name="close_history_body">Ihr Verlauf ist auf diesem Telefon gespeichert. Behalte ihn, um ihn beim erneuten Öffnen wiederzusehen, oder lösche ihn. Löschen lässt sich nicht rückgängig machen.</string>
+    <string name="close_history_keep">Verlauf behalten</string>
+    <string name="close_history_delete">Verlauf löschen</string>
+    <string name="close_history_export">Zuerst exportieren</string>
+    <string name="close_history_dont_ask">Nicht mehr fragen</string>
     <string name="setting_history_export">Verlauf exportieren</string>
     <string name="setting_history_exported">Verlauf exportiert</string>
     <string name="setting_history_export_failed">Der Verlauf konnte nicht exportiert werden</string>

@@ -43,9 +43,9 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/clear` | Clear current buffer. `/c` for short |
 | `/close [buffer]` | Close the current buffer, or the one named on this network. Its kept history is kept, deleted or asked about, as **When you close a conversation, its history** says, in Settings, History and logs, Kept history |
 | `/closekey <net::buffer>` | Close a specific buffer by key |
-| `/find <text>` | Find text or a nick in this buffer, and move through the matches with the find bar. Past the oldest match loaded, or with none loaded, it looks in the kept history and brings in the lines around the next one |
-| `/grep <text>` | Alias for /find |
-| `/search <text>` | Alias for /find |
+| `/find [text]` | Find text or a nick in this buffer, and move through the matches with the find bar. With no text, it finds the messages that mention you. Past the oldest match loaded, or with none loaded, it looks in the kept history and brings in the lines around the next one |
+| `/grep [text]` | Alias for /find |
+| `/search [text]` | Alias for /find |
 | `/gsearch <text>` | Search messages across all buffers on this network |
 | `/gfind <text>` | Alias for /gsearch |
 | `/lastlog [-before N] [-after N] [-count] [-case] <text> [count]` | List the lines in this buffer that have the text, from those loaded and the kept history, oldest first, as irssi's /lastlog: `-before` and `-after` add lines either side, `-count` says only how many, `-case` matches capitals, and a number shows that many of the newest |

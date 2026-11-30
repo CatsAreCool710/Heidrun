@@ -1952,7 +1952,6 @@
     <string name="vm_react_needs_target">для /%1$s нужен активный канал или личный чат</string>
     <string name="vm_react_no_tags">Этот сервер не поддерживает реакции (нет возможности message-tags)</string>
     <string name="vm_react_no_msgid">/%1$s не удалось найти %2$s с серверным msgId - возможно, сервер не поддерживает message-tags</string>
-    <string name="vm_find_usage">Использование: /find &lt;text&gt;</string>
     <string name="find_no_older">Более старых совпадений нет</string>
     <string name="vm_lastlog_usage">Использование: /lastlog [-before N] [-after N] [-count] [-case] &lt;текст&gt; [число]</string>
     <string name="vm_lastlog_count">Совпадающих строк: %1$d</string>
@@ -1965,8 +1964,10 @@
     <string name="cmd_scrollback">Перейти к времени или дате в этой беседе, к началу или концу, загрузив сохранённое</string>
     <string name="menu_find">Найти в беседе</string>
     <string name="find_go">Найти</string>
-    <string name="find_text_needed">Сначала введите текст или ник.</string>
     <string name="find_searching_older">Поиск в сохранённой истории…</string>
+    <string name="find_your_mentions">Ваши упоминания</string>
+    <string name="find_empty_hint">Оставьте пустым, чтобы найти сообщения, где вас упоминают.</string>
+    <string name="vm_no_mentions_here">Здесь вас не упоминают</string>
     <string name="find_last_match">Последнее совпадение</string>
     <string name="find_text">Текст или ник для поиска</string>
     <string name="vm_gsearch_usage">Использование: /gsearch &lt;text&gt;</string>

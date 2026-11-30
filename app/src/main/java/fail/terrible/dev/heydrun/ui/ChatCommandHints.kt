@@ -123,7 +123,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("window", "/window <number> | <name> | next | prev | list | close", R.string.cmd_window),
     IrcCommand("buffer", "/buffer <number> | <name> | next | prev | list | close", R.string.cmd_window),
     IrcCommand("closekey", "/closekey <net::buffer>", R.string.cmd_closekey),
-    IrcCommand("find", "/find <text>", R.string.cmd_find),
+    IrcCommand("find", "/find [text]", R.string.cmd_find),
     IrcCommand("grep", "/grep <text>", R.string.cmd_grep),
     IrcCommand("search", "/search <text>", R.string.cmd_search),
     IrcCommand("gsearch", "/gsearch <text>", R.string.cmd_gsearch),

@@ -1952,7 +1952,6 @@
     <string name="vm_react_needs_target">для /%1$s потрібен активний канал або приватний чат</string>
     <string name="vm_react_no_tags">Цей сервер не підтримує реакції (немає можливості message-tags)</string>
     <string name="vm_react_no_msgid">/%1$s не вдалося знайти %2$s із серверним msgId - можливо, сервер не підтримує message-tags</string>
-    <string name="vm_find_usage">Використання: /find &lt;text&gt;</string>
     <string name="find_no_older">Старіших збігів немає</string>
     <string name="vm_lastlog_usage">Використання: /lastlog [-before N] [-after N] [-count] [-case] &lt;текст&gt; [кількість]</string>
     <string name="vm_lastlog_count">Збіжних рядків: %1$d</string>
@@ -1965,8 +1964,10 @@
     <string name="cmd_scrollback">Перейти до часу чи дати в цій розмові, до початку чи кінця, завантаживши збережене</string>
     <string name="menu_find">Знайти в розмові</string>
     <string name="find_go">Знайти</string>
-    <string name="find_text_needed">Спершу введіть текст або нік.</string>
     <string name="find_searching_older">Пошук у збереженій історії…</string>
+    <string name="find_your_mentions">Ваші згадки</string>
+    <string name="find_empty_hint">Залиште порожнім, щоб знайти повідомлення, де вас згадують.</string>
+    <string name="vm_no_mentions_here">Тут вас не згадують</string>
     <string name="find_last_match">Останній збіг</string>
     <string name="find_text">Текст або нік для пошуку</string>
     <string name="vm_gsearch_usage">Використання: /gsearch &lt;text&gt;</string>

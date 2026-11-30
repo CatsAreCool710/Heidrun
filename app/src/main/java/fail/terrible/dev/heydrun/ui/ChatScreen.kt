@@ -2316,18 +2316,18 @@ fun ChatScreen(
         var findText by remember { mutableStateOf(state.findOverlay?.query.orEmpty()) }
         val findFocus = remember { androidx.compose.ui.focus.FocusRequester() }
         LaunchedEffect(Unit) { runCatching { findFocus.requestFocus() } }
-        val go = { if (findText.isNotBlank()) { viewModel.searchFromToolbar(findText); showFind = false } }
+        val go = { viewModel.searchFromToolbar(findText); showFind = false }
         fail.terrible.dev.heydrun.ui.kit.KitDialog(
             title = stringResource(R.string.menu_find),
             onDismiss = { showFind = false },
-            confirm = fail.terrible.dev.heydrun.ui.kit.DialogAction(stringResource(R.string.find_go),
-                blockedBy = if (findText.isBlank()) stringResource(R.string.find_text_needed) else null) { go() },
+            confirm = fail.terrible.dev.heydrun.ui.kit.DialogAction(stringResource(R.string.find_go)) { go() },
             contentTakesFocus = true,
         ) {
             fail.terrible.dev.heydrun.ui.kit.KitField(
                 value = findText,
                 onValueChange = { findText = it },
                 label = stringResource(R.string.find_text),
+                hint = stringResource(R.string.find_empty_hint),
                 modifier = Modifier.focusRequester(findFocus),
                 imeAction = androidx.compose.ui.text.input.ImeAction.Search,
                 onImeAction = { go() },

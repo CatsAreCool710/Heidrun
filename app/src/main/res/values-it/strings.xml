@@ -1952,7 +1952,6 @@
     <string name="vm_react_needs_target">/%1$s richiede un canale o un dialogo privato attivo</string>
     <string name="vm_react_no_tags">Questo server non supporta le reazioni (nessuna capability message-tags)</string>
     <string name="vm_react_no_msgid">/%1$s non ha trovato %2$s con un msgId del server - il server potrebbe non supportare message-tags</string>
-    <string name="vm_find_usage">Uso: /find &lt;text&gt;</string>
     <string name="find_no_older">Nessuna corrispondenza più vecchia</string>
     <string name="vm_lastlog_usage">Uso: /lastlog [-before N] [-after N] [-count] [-case] &lt;testo&gt; [numero]</string>
     <string name="vm_lastlog_count">Righe corrispondenti: %1$d</string>
@@ -1965,8 +1964,10 @@
     <string name="cmd_scrollback">Vai a un’ora o data di questa conversazione, all’inizio o alla fine, caricando ciò che è conservato</string>
     <string name="menu_find">Trova nella conversazione</string>
     <string name="find_go">Trova</string>
-    <string name="find_text_needed">Scrivi prima il testo o il nick.</string>
     <string name="find_searching_older">Ricerca nella cronologia conservata…</string>
+    <string name="find_your_mentions">Le tue menzioni</string>
+    <string name="find_empty_hint">Lascialo vuoto per trovare i messaggi che ti menzionano.</string>
+    <string name="vm_no_mentions_here">Nessun messaggio ti menziona qui</string>
     <string name="find_last_match">Ultima corrispondenza</string>
     <string name="find_text">Testo o nick da trovare</string>
     <string name="vm_gsearch_usage">Uso: /gsearch &lt;text&gt;</string>

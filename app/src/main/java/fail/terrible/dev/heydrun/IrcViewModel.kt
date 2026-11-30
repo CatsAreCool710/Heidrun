@@ -645,11 +645,12 @@ class IrcViewModel(
      */
     fun searchFromToolbar(query: String, global: Boolean = false) {
         val q = query.trim()
-        if (q.isBlank()) return
         val st = _state.value
         val currentKey = st.selectedBuffer.takeIf { it.isNotBlank() } ?: return
-        val (netId, _) = splitKey(currentKey)
+        // Nothing typed finds your mentions here; everywhere needs something to find.
         if (!global) return startFind(currentKey, q)
+        if (q.isBlank()) return
+        val (netId, _) = splitKey(currentKey)
         val matches: List<UiMessage> = if (global) {
             st.buffers
                 .filter { (k, _) -> splitKey(k).first == netId }

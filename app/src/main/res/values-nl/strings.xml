@@ -1952,7 +1952,6 @@
     <string name="vm_react_needs_target">/%1$s vereist een actief kanaal of privégesprek</string>
     <string name="vm_react_no_tags">Deze server ondersteunt geen reacties (geen message-tags-capability)</string>
     <string name="vm_react_no_msgid">/%1$s kon %2$s met een server-msgId niet vinden - mogelijk ondersteunt de server message-tags niet</string>
-    <string name="vm_find_usage">Gebruik: /find &lt;text&gt;</string>
     <string name="find_no_older">Geen oudere treffers</string>
     <string name="vm_lastlog_usage">Gebruik: /lastlog [-before N] [-after N] [-count] [-case] &lt;tekst&gt; [aantal]</string>
     <string name="vm_lastlog_count">Overeenkomende regels: %1$d</string>
@@ -1965,8 +1964,10 @@
     <string name="cmd_scrollback">Naar een tijd of datum in dit gesprek gaan, het begin of einde, en bewaarde laden</string>
     <string name="menu_find">Zoeken in gesprek</string>
     <string name="find_go">Zoeken</string>
-    <string name="find_text_needed">Typ eerst de tekst of nick.</string>
     <string name="find_searching_older">Zoeken in de bewaarde geschiedenis…</string>
+    <string name="find_your_mentions">Je vermeldingen</string>
+    <string name="find_empty_hint">Laat het leeg om de berichten te vinden die jou noemen.</string>
+    <string name="vm_no_mentions_here">Hier noemt geen bericht jou</string>
     <string name="find_last_match">Laatste treffer</string>
     <string name="find_text">Te zoeken tekst of nick</string>
     <string name="vm_gsearch_usage">Gebruik: /gsearch &lt;text&gt;</string>

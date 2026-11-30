@@ -1939,7 +1939,6 @@
     <string name="vm_react_needs_target">/%1$s requires an active channel or query</string>
     <string name="vm_react_no_tags">This server doesn\'t support reactions (no message-tags cap)</string>
     <string name="vm_react_no_msgid">/%1$s couldn\'t find %2$s with a server msgId - the server may not support message-tags</string>
-    <string name="vm_find_usage">Usage: /find &lt;text&gt;</string>
     <string name="find_no_older">No older matches</string>
     <string name="vm_lastlog_usage">Usage: /lastlog [-before N] [-after N] [-count] [-case] &lt;text&gt; [count]</string>
     <string name="vm_lastlog_count">Lines that match: %1$d</string>
@@ -1952,8 +1951,10 @@
     <string name="cmd_scrollback">Go to a time or date in this conversation, its start or end, loading what\'s kept</string>
     <string name="menu_find">Find in conversation</string>
     <string name="find_go">Find</string>
-    <string name="find_text_needed">Type the text or nick to find first.</string>
     <string name="find_searching_older">Looking in the kept history…</string>
+    <string name="find_your_mentions">Your mentions</string>
+    <string name="find_empty_hint">Leave it empty to find the messages that mention you.</string>
+    <string name="vm_no_mentions_here">No messages mention you here</string>
     <string name="find_last_match">Last match</string>
     <string name="find_text">Text or nick to find</string>
     <string name="vm_gsearch_usage">Usage: /gsearch &lt;text&gt;</string>

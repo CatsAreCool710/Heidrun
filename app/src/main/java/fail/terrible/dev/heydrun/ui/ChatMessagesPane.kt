@@ -935,7 +935,7 @@ internal fun ChatMessagesPane(
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    text = "\"${findOverlay.query}\"",
+                    text = if (findOverlay.query.isBlank()) stringResource(R.string.find_your_mentions) else "\"${findOverlay.query}\"",
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,

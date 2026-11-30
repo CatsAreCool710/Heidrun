@@ -33,12 +33,14 @@ import java.time.ZoneId
 /** The loaded lines of [key] that [query] is in, by their text or sender, oldest first. */
 internal fun IrcViewModel.findMatches(key: String, query: String): List<UiMessage> =
     _state.value.buffers[key]?.messages.orEmpty().filter {
-        !it.isSessionDivider && (it.text.contains(query, ignoreCase = true) || it.from?.contains(query, ignoreCase = true) == true)
+        !it.isSessionDivider && if (query.isBlank()) it.isMention
+        else it.text.contains(query, ignoreCase = true) || it.from?.contains(query, ignoreCase = true) == true
     }
 
 /**
  * Finds [query] in [key]: among the lines loaded, the newest match first, or with none there, in
- * the kept history, whose lines around the newest match are loaded to show it.
+ * the kept history, whose lines around the newest match are loaded to show it. A blank [query]
+ * finds the lines that mentioned you.
  */
 internal fun IrcViewModel.startFind(key: String, query: String) {
     val matches = findMatches(key, query)
@@ -47,7 +49,7 @@ internal fun IrcViewModel.startFind(key: String, query: String) {
         return
     }
     findOlderKept(key, query, beforeMs = null) {
-        val none = appContext.getString(R.string.vm_no_matches, query)
+        val none = if (query.isBlank()) appContext.getString(R.string.vm_no_mentions_here) else appContext.getString(R.string.vm_no_matches, query)
         append(key, from = null, text = "*** $none", isLocal = true, doNotify = false)
         feedback(none, Feedback.RESULT)
     }
@@ -63,7 +65,7 @@ internal fun IrcViewModel.findOlderKept(key: String, query: String, beforeMs: Lo
     feedback(appContext.getString(R.string.find_searching_older), Feedback.PROGRESS)
     viewModelScope.launch {
         val hit = runCatching {
-            withContext(historyLane) { history.search(query, 1, { 0L }, netId, bufferName, beforeMs = beforeMs) }
+            withContext(historyLane) { history.search(query, 1, { 0L }, netId, bufferName, beforeMs = beforeMs, mentionsOnly = query.isBlank()) }
         }.getOrDefault(emptyList()).firstOrNull()?.line ?: return@launch onNone()
         loadKeptAround(key, hit.timeMs) {
             val matches = findMatches(key, query)

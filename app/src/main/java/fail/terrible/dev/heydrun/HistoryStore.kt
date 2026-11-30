@@ -185,10 +185,13 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
     }
 
     /** Lines of every buffer whose text contains [query], ignoring case, newest first; from [sender] only, with one. */
-    fun search(query: String, limit: Int, nextId: () -> Long, netId: String? = null, buffer: String? = null, sender: String? = null, beforeMs: Long? = null): List<Found> {
+    fun search(query: String, limit: Int, nextId: () -> Long, netId: String? = null, buffer: String? = null, sender: String? = null, beforeMs: Long? = null, mentionsOnly: Boolean = false): List<Found> {
         // Against the text in lower case, as Kotlin folds it, since SQLite's own LIKE folds only English letters.
         val where = StringBuilder("folded LIKE ? ESCAPE '\\'")
         val args = mutableListOf("%" + query.lowercase().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%")
+        // The lines that mentioned you, as they were shown: their own mark, kept when one is taken
+        // off the Mentions list. Quotes in values are escaped in the JSON, so only the key matches.
+        if (mentionsOnly) where.append(" AND extra LIKE '%\"mention\":true%'")
         if (sender != null) { where.append(" AND sender = ? COLLATE NOCASE"); args.add(sender) }
         if (netId != null) { where.append(" AND net = ?"); args.add(netId) }
         if (buffer != null) { where.append(" AND buffer = ?"); args.add(buffer.lowercase()) }

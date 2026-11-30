@@ -229,6 +229,31 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun anEmptyFindGoesToYourMentionsKeptOnesToo() {
+        val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }
+        val then = System.currentTimeMillis() - 3_600_000L
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                for (i in 0 until 300) h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = then + i * 1000L, from = "bob", text = "line $i"))
+                h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = then + 10_500L, from = "bob", text = "me: an old one", isMention = true))
+                // Taken off the Mentions list, still a line that mentioned you.
+                h.vm.history.unmarkMentions()
+            }
+        }
+        h.join("#old", "bob")
+        val key = h.vm.bufKey(h.netId, "#old")
+        h.waitFor { h.lines("#old").contains("line 299") }
+        h.hear(":bob!b@h PRIVMSG #old :me: a new one")
+        h.waitFor { h.lines("#old").contains("me: a new one") }
+        h.vm.sendInput("/find", key)
+        h.waitFor { h.vm.state.value.findOverlay?.matchIds?.size == 1 }
+        // Back past it: the older one, from the kept history.
+        h.vm.findNavigate(-1)
+        h.waitFor { h.lines("#old").contains("me: an old one") }
+        h.waitFor { h.vm.state.value.findOverlay?.matchIds?.size == 2 }
+    }
+
+    @Test
     fun scrollbackTimesAreReadAsIrssiReadsThem() {
         val zone = java.time.ZoneOffset.UTC
         val today = java.time.LocalDate.of(2026, 11, 30)

@@ -1952,7 +1952,6 @@
     <string name="vm_react_needs_target">/%1$s にはアクティブなチャンネルか個人チャットが必要です</string>
     <string name="vm_react_no_tags">このサーバーはリアクションに対応していません (message-tags 機能なし)</string>
     <string name="vm_react_no_msgid">/%1$s はサーバー msgId を持つ %2$s を見つけられませんでした - サーバーが message-tags に対応していない可能性があります</string>
-    <string name="vm_find_usage">使い方: /find &lt;text&gt;</string>
     <string name="find_no_older">これより古い一致はありません</string>
     <string name="vm_lastlog_usage">使い方: /lastlog [-before N] [-after N] [-count] [-case] &lt;テキスト&gt; [件数]</string>
     <string name="vm_lastlog_count">一致した行: %1$d</string>
@@ -1965,8 +1964,10 @@
     <string name="cmd_scrollback">この会話の日時、最初、最後へ移動し、保存分を読み込む</string>
     <string name="menu_find">会話内を検索</string>
     <string name="find_go">検索</string>
-    <string name="find_text_needed">先に検索するテキストかニックを入力してください。</string>
     <string name="find_searching_older">保存した履歴を検索中…</string>
+    <string name="find_your_mentions">あなたへのメンション</string>
+    <string name="find_empty_hint">空のままにすると、あなたへのメンションを含むメッセージを探します。</string>
+    <string name="vm_no_mentions_here">ここにはあなたへのメンションはありません</string>
     <string name="find_last_match">最後の一致</string>
     <string name="find_text">検索するテキストまたはニック</string>
     <string name="vm_gsearch_usage">使い方: /gsearch &lt;text&gt;</string>

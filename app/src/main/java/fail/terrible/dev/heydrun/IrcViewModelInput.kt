@@ -790,11 +790,7 @@ private suspend fun IrcViewModel.runSingleInput(
 
             "find", "grep", "search" -> {
                 val query = cmdLine.substringAfter(' ', "").trim()
-                if (query.isBlank()) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_find_usage), isLocal = true, doNotify = false)
-                    return
-                }
-                // The lines loaded, then the history kept.
+                // The lines loaded, then the history kept; with no text, the lines that mentioned you.
                 startFind(currentKey, query)
                 return
             }

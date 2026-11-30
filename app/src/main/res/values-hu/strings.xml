@@ -1952,7 +1952,6 @@
     <string name="vm_react_needs_target">A /%1$s aktív csatornát vagy privát beszélgetést igényel</string>
     <string name="vm_react_no_tags">Ez a kiszolgáló nem támogatja a reakciókat (nincs message-tags képesség)</string>
     <string name="vm_react_no_msgid">A /%1$s nem találta meg ezt: %2$s kiszolgálói msgId értékkel - lehet, hogy a kiszolgáló nem támogatja a message-tags képességet</string>
-    <string name="vm_find_usage">Használat: /find &lt;text&gt;</string>
     <string name="find_no_older">Nincs régebbi találat</string>
     <string name="vm_lastlog_usage">Használat: /lastlog [-before N] [-after N] [-count] [-case] &lt;szöveg&gt; [darab]</string>
     <string name="vm_lastlog_count">Egyező sorok: %1$d</string>
@@ -1965,8 +1964,10 @@
     <string name="cmd_scrollback">Ugrás a beszélgetés egy időpontjára vagy dátumára, elejére vagy végére, a megőrzött betöltésével</string>
     <string name="menu_find">Keresés a beszélgetésben</string>
     <string name="find_go">Keresés</string>
-    <string name="find_text_needed">Előbb írd be a szöveget vagy a nicket.</string>
     <string name="find_searching_older">Keresés a megőrzött előzményekben…</string>
+    <string name="find_your_mentions">Említéseid</string>
+    <string name="find_empty_hint">Hagyd üresen, hogy megtaláld az üzeneteket, amelyek említenek.</string>
+    <string name="vm_no_mentions_here">Itt egy üzenet sem említ</string>
     <string name="find_last_match">Utolsó találat</string>
     <string name="find_text">Keresett szöveg vagy nick</string>
     <string name="vm_gsearch_usage">Használat: /gsearch &lt;text&gt;</string>

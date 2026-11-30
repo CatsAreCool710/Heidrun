@@ -1952,7 +1952,6 @@
     <string name="vm_react_needs_target">يتطلب ‎/%1$s قناة أو محادثة خاصة نشطة</string>
     <string name="vm_react_no_tags">هذا الخادم لا يدعم التفاعلات (لا توجد قدرة message-tags)</string>
     <string name="vm_react_no_msgid">لم يجد ‎/%1$s الرسالة %2$s ذات msgId من الخادم - قد لا يدعم الخادم message-tags</string>
-    <string name="vm_find_usage">الاستخدام: ‎/find &lt;text&gt;</string>
     <string name="find_no_older">لا توجد نتائج أقدم</string>
     <string name="vm_lastlog_usage">الاستخدام: ‎/lastlog [-before N] [-after N] [-count] [-case] &lt;text&gt; [count]</string>
     <string name="vm_lastlog_count">الأسطر المطابقة: %1$d</string>
@@ -1965,8 +1964,10 @@
     <string name="cmd_scrollback">الانتقال إلى وقت أو تاريخ في هذه المحادثة أو بدايتها أو نهايتها مع تحميل المحفوظ</string>
     <string name="menu_find">البحث في المحادثة</string>
     <string name="find_go">بحث</string>
-    <string name="find_text_needed">اكتب النص أو الاسم أولًا.</string>
     <string name="find_searching_older">جارٍ البحث في السجل المحفوظ…</string>
+    <string name="find_your_mentions">الإشارات إليك</string>
+    <string name="find_empty_hint">اتركه فارغًا للعثور على الرسائل التي تشير إليك.</string>
+    <string name="vm_no_mentions_here">لا توجد رسائل تشير إليك هنا</string>
     <string name="find_last_match">آخر نتيجة</string>
     <string name="find_text">نص أو اسم للبحث عنه</string>
     <string name="vm_gsearch_usage">الاستخدام: ‎/gsearch &lt;text&gt;</string>

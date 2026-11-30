@@ -599,7 +599,7 @@ private fun certIdentities(cert: java.security.cert.X509Certificate): List<Strin
     return out.toList()
 }
 
-private fun dnsNameMatches(host: String, pattern: String): Boolean {
+internal fun dnsNameMatches(host: String, pattern: String): Boolean {
     if (host == pattern) return true
     // Leftmost-only wildcard: "*.example.com" matches "irc.example.com" but not
     // "a.b.example.com" and not "example.com" itself.

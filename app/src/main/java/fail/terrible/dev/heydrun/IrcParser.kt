@@ -104,6 +104,8 @@ class IrcParser {
                 tags[key] = if (eq >= 0) unescapeTagValue(kv.substring(eq + 1)).ifEmpty { null } else null
             }
             i = end + 1
+            // As before the command: extra spaces after the tags are forgiven.
+            while (i < line.length && line[i] == ' ') i++
         }
 
         var prefix: String? = null

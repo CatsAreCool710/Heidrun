@@ -716,10 +716,11 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                 }
             }
 
-            val st3 = _state.value
-            _state.value = st3.copy(dccTransfers = st3.dccTransfers.map {
+            // An atomic update: this runs off the main thread, and a copy written back whole would
+            // undo whatever changed meanwhile, such as a message arriving.
+            _state.update { st3 -> st3.copy(dccTransfers = st3.dccTransfers.map {
                 if (it is DccTransferState.Outgoing && it.target == target && it.filename == offerName) it.copy(done = true, endTimeMs = System.currentTimeMillis()) else it
-            })
+            }) }
             outgoingSendJobs.remove(jobKey)
             append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_send_complete, offerName, target), doNotify = false)
             scriptEvent("FILESENT", netId, "", target, text = offerName, fields = mapOf("filename" to offerName))
@@ -732,21 +733,20 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
             // it as a stopped transfer rather than a successful one.
             val cancelled = !isActive || t is kotlinx.coroutines.CancellationException
             val msg = if (cancelled) "Cancelled" else dccErrorText(t).trim()
-            val stErr = _state.value
             offerNameForState?.let { fn ->
                 outgoingSendJobs.remove("$target/$fn")
-                _state.value = stErr.copy(dccTransfers = stErr.dccTransfers.map {
+                _state.update { stErr -> stErr.copy(dccTransfers = stErr.dccTransfers.map {
                     if (it is DccTransferState.Outgoing && it.target == target && it.filename == fn)
                         it.copy(done = true, error = msg, endTimeMs = System.currentTimeMillis())
                     else it
-                })
+                }) }
                 if (!cancelled) {
                     append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true, doNotify = false)
                     alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, fn), text = msg, key = fn)
                 }
                 else append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_send_cancelled, fn), doNotify = false)
             } ?: run {
-                _state.value = stErr.copy(dccTransfers = stErr.dccTransfers + DccTransferState.Outgoing(target = target, filename = "(unknown)", done = true, error = msg, endTimeMs = System.currentTimeMillis()))
+                _state.update { stErr -> stErr.copy(dccTransfers = stErr.dccTransfers + DccTransferState.Outgoing(target = target, filename = "(unknown)", done = true, error = msg, endTimeMs = System.currentTimeMillis())) }
                 if (!cancelled) {
                     append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true, doNotify = false)
                     alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, targetNick), text = msg, key = targetNick)

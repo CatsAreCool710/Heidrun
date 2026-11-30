@@ -2155,7 +2155,7 @@
     <string name="clear_named">Cancella %1$s</string>
     <string name="cancel_named">Annulla %1$s</string>
     <string name="add">Aggiungi</string>
-    <string name="about_logo_desc">Logo di Heydrun</string>
+    <string name="about_logo_desc">Logo di Heydrun: una farfalla morpho blu in un fumetto color lavanda su viola scuro. Le ali superiori blu sono due fumetti, quello sinistro con la lettera h in braille; le ali inferiori rotonde, rosa e viola, hanno raggi come ruote; le antenne emettono onde sonore; e una rosa rossa forma la punta del fumetto grande.</string>
     <string name="netedit_port_range">La porta deve essere compresa tra 1 e 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (certificato client)</string>
     <string name="netedit_sasl_ecdsa">Chiave ECDSA (ECDSA-NIST256P-CHALLENGE)</string>

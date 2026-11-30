@@ -2,6 +2,9 @@
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork.
 
 ## [1.8.3] Unreleased
+### Heydrun
+- A new icon and logo: a blue morpho butterfly in a speech bubble, with the braille letter h on one wing, round lower wings with spokes like wheels, antennae sending out sound waves, and a red rose for the bubble's tail. The logo's upper wings are two speech bubbles. It's described in words on the About screen, the website and the README, and works as a themed icon in one colour.
+
 ### Settings
 - More actions in groups: the conversation you're in first, then finding things, the network, Heydrun's own, and Exit. A message's actions put Reply near the top and Delete last; a person's put Mention before Whois.
 - Settings in twelve pages, ordered as they're most used: Accessibility, Keyboard, Notifications, In-app sounds, Chat & Messages, Appearance, Connection, Extras, Privacy, Media and files, History and logs, and Backup & Restore. Keyboard shortcuts have a page of their own. Extras holds System info, Now playing, scripts (all their settings together), aliases and the raw protocol log. Highlights and Server notices are under Notifications, the ignore list under Privacy, where the panes show and the topic bar under Appearance, file transfers with media, and server history with logs. IRC is now Connection. Search finds each setting where it is now.

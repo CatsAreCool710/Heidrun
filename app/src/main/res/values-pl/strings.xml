@@ -2155,7 +2155,7 @@
     <string name="clear_named">Wyczyść %1$s</string>
     <string name="cancel_named">Anuluj %1$s</string>
     <string name="add">Dodaj</string>
-    <string name="about_logo_desc">Logo Heydruna</string>
+    <string name="about_logo_desc">Logo Heydruna: niebieski motyl morfo w lawendowym dymku na ciemnym fiolecie. Jego niebieskie przednie skrzydła to dwa dymki, lewy z literą h w brajlu; okrągłe różowo-fioletowe tylne skrzydła mają szprychy jak koła; czułki wysyłają fale dźwięku; a czerwona róża tworzy ogonek dużego dymka.</string>
     <string name="netedit_port_range">Port musi mieścić się w zakresie od 1 do 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (certyfikat klienta)</string>
     <string name="netedit_sasl_ecdsa">Klucz ECDSA (ECDSA-NIST256P-CHALLENGE)</string>

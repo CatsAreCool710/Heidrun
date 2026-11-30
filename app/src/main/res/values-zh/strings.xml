@@ -2155,7 +2155,7 @@
     <string name="clear_named">清除 %1$s</string>
     <string name="cancel_named">取消 %1$s</string>
     <string name="add">添加</string>
-    <string name="about_logo_desc">Heydrun 徽标</string>
+    <string name="about_logo_desc">Heydrun 的徽标：深紫色背景上，一只蓝色大闪蝶停在淡紫色对话气泡里。它的蓝色前翅是两个对话气泡，左边一个有盲文字母 h；圆形的粉紫色后翅带有车轮般的辐条；触角发出声波；一朵红玫瑰构成大气泡的尾巴。</string>
     <string name="netedit_port_range">端口必须介于 1 和 65535 之间</string>
     <string name="netedit_sasl_external">EXTERNAL（客户端证书）</string>
     <string name="netedit_sasl_ecdsa">ECDSA 密钥（ECDSA-NIST256P-CHALLENGE）</string>

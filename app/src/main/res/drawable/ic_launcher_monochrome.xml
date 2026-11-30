@@ -1,21 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Heydrun's icon in one colour, for themed icons. -->
+<!--
+  Heydrun's icon in one colour, for themed icons: the speech bubble as an outline, the morpho
+  solid with its braille dots cut out, and the rose at the bubble's tail.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Speech bubble outline -->
     <path
-        android:pathData="M35,34 H38 A2,2 0 0 1 40,36 V72 A2,2 0 0 1 38,74 H35 A2,2 0 0 1 33,72 V36 A2,2 0 0 1 35,34 Z M48,34 H51 A2,2 0 0 1 53,36 V72 A2,2 0 0 1 51,74 H48 A2,2 0 0 1 46,72 V36 A2,2 0 0 1 48,34 Z M28,44 H58 A2,2 0 0 1 60,46 V49 A2,2 0 0 1 58,51 H28 A2,2 0 0 1 26,49 V46 A2,2 0 0 1 28,44 Z M28,57 H58 A2,2 0 0 1 60,59 V62 A2,2 0 0 1 58,64 H28 A2,2 0 0 1 26,62 V59 A2,2 0 0 1 28,57 Z"
-        android:fillColor="#FF000000" />
+        android:pathData="M40,26 H70 A12,12 0 0 1 82,38 V60 A12,12 0 0 1 70,72 H45 L31,80 L35,69.5 A12,12 0 0 1 28,60 V38 A12,12 0 0 1 40,26 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round" />
+    <!-- Upper wings, the braille dots cut out -->
     <path
-        android:pathData="M65.00,43.28 A14,14 0 0 1 65.00,64.72"
-        android:strokeColor="#FF000000"
-        android:strokeWidth="6.5"
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M53.5,46 C48,38 40,30.5 32.5,28.5 C30,32 29.5,39 31.5,44.5 C34.5,49.5 44,52.5 53.5,51.5 Z M38.7,38.2 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z M38.7,42.4 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z M42.9,42.4 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54.5,46 C60,38 68,30.5 75.5,28.5 C78,32 78.5,39 76.5,44.5 C73.5,49.5 64,52.5 54.5,51.5 Z M66.3,38.2 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z" />
+    <!-- Lower wings, a little apart from the upper ones -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M40.8,59.5 a6.7,6.7 0 1,0 13.4,0 a6.7,6.7 0 1,0 -13.4,0 Z M53.8,59.5 a6.7,6.7 0 1,0 13.4,0 a6.7,6.7 0 1,0 -13.4,0 Z" />
+    <!-- Body and head -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,40 a1.6,1.6 0 0 1 1.6,1.6 V64.4 a1.6,1.6 0 0 1 -3.2,0 V41.6 a1.6,1.6 0 0 1 1.6,-1.6 Z M51.7,39.5 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0 Z" />
+    <!-- Antennae and their sound waves -->
+    <path
+        android:pathData="M53,38 C51.5,35 50,33 48,31.5 M55,38 C56.5,35 58,33 60,31.5 M46.6,33 A2.6,2.6 0 0 1 46.6,29.4 M44.6,34 A4.4,4.4 0 0 1 44.6,28.4 M61.4,33 A2.6,2.6 0 0 0 61.4,29.4 M63.4,34 A4.4,4.4 0 0 0 63.4,28.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.1"
         android:strokeLineCap="round" />
+    <!-- Rose, with its stem and leaf -->
     <path
-        android:pathData="M70.78,36.38 A23,23 0 0 1 70.78,71.62"
-        android:strokeColor="#FF000000"
-        android:strokeWidth="6.5"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M32.3,68.5 C31.7,64.5 35,62.2 37.5,62.8 C40.3,62 43.5,64.4 42.8,68.2 C43.1,71.6 40.3,73.4 37.5,73 C34.5,73.6 31.9,71.6 32.3,68.5 Z M35,75 C37.5,73.5 40.5,74 41.5,76 C39,77.3 36.5,77 35,75 Z" />
+    <path
+        android:pathData="M37.5,72 C36,74.5 34,77 32,79"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round" />
 </vector>

@@ -30,6 +30,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
+# The app icon for the browser tab, and the logo for the home page.
+ICON = ROOT / "app/src/main/res/drawable-nodpi/heydrun_icon.png"
+LOGO = ROOT / "branding/heydrun_logo_1024.png"
 SITE_NAME = "Heydrun"
 
 # ---- inline text ---------------------------------------------------------------------------
@@ -219,6 +222,7 @@ th, td { border: 1px solid var(--rule); padding: 0.5rem 0.6rem; text-align: left
 th { background: var(--nav-bg); }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding: 1rem; color: var(--muted); font-size: 1rem; }
+.logo img { display: block; max-width: 100%; height: auto; }
 .channel { border: 2px solid var(--focus); border-radius: 6px; padding: 0.75rem 1rem; margin: 0 0 1.5rem; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 """
@@ -231,6 +235,7 @@ PAGE = """<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="{up}style.css">
+<link rel="icon" href="{up}icon.png">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -312,6 +317,7 @@ def build(out, dev=False, site_root="../"):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     (out / "style.css").write_text(CSS, encoding="utf-8")
+    shutil.copyfile(ICON, out / "icon.png")
     pages = order()
     devs = dev_order()
     titles = {}
@@ -371,6 +377,7 @@ HOME = """<!doctype html>
 <title>Heydrun, an accessible IRC client for Android</title>
 <meta name="description" content="Heydrun is a free IRC client for Android, built first for screen reader and braille users.">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -387,6 +394,7 @@ HOME = """<!doctype html>
 </header>
 <main id="content" tabindex="-1">
 <h1>Heydrun</h1>
+<p class="logo"><img src="logo.png" width="192" height="192" alt="Heydrun&#39;s logo: a blue morpho butterfly in a lavender speech bubble on deep purple. Its blue upper wings are two speech bubbles, the left one with the braille letter h; its round pink and purple lower wings have spokes like wheels; its antennae send out sound waves; and a red rose makes the big bubble&#39;s tail."></p>
 <p>Heydrun is a free and open source IRC client for Android, built first for screen reader and braille
 users. It talks, plays sounds, vibrates, and has a setting for nearly everything, which you can also
 change by typing. It is based on <a href="https://github.com/boxlabss/HexDroid">HexDroid</a> by boxlabs,
@@ -437,6 +445,8 @@ def build_home(out):
     out.mkdir(parents=True, exist_ok=True)
     (out / "style.css").write_text(CSS, encoding="utf-8")
     (out / "index.html").write_text(HOME, encoding="utf-8")
+    shutil.copyfile(ICON, out / "icon.png")
+    shutil.copyfile(LOGO, out / "logo.png")
     docs = out / "docs"
     for page in sorted(docs.rglob("index.html")) if docs.exists() else []:
         rel = page.relative_to(docs)

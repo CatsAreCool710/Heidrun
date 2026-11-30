@@ -2155,7 +2155,7 @@
     <string name="clear_named">%1$s entfernen</string>
     <string name="cancel_named">%1$s abbrechen</string>
     <string name="add">Hinzufügen</string>
-    <string name="about_logo_desc">Heydrun-Logo</string>
+    <string name="about_logo_desc">Heydruns Logo: ein blauer Morphofalter in einer lavendelfarbenen Sprechblase auf tiefem Violett. Seine blauen Vorderflügel sind zwei Sprechblasen, die linke mit dem Braillebuchstaben h; seine runden rosa-violetten Hinterflügel haben Speichen wie Räder; seine Fühler senden Schallwellen aus; und eine rote Rose bildet den Zipfel der großen Sprechblase.</string>
     <string name="netedit_port_range">Der Port muss zwischen 1 und 65535 liegen</string>
     <string name="netedit_sasl_external">EXTERNAL (Clientzertifikat)</string>
     <string name="netedit_sasl_ecdsa">ECDSA-Schlüssel (ECDSA-NIST256P-CHALLENGE)</string>

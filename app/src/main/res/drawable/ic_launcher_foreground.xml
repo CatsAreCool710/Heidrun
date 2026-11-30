@@ -1,21 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Heydrun: a # for an IRC channel, with two sound waves for reading it aloud. -->
+<!--
+  Heydrun: a blue morpho in a speech bubble, on the plum background. Its upper wings carry
+  braille for h (dots 1, 2 and 5), its round lower wings have spokes like wheels, its antennae
+  end in sound waves, and a red rose makes the bubble's tail.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Speech bubble, its tail at the bottom left -->
     <path
-        android:pathData="M35,34 H38 A2,2 0 0 1 40,36 V72 A2,2 0 0 1 38,74 H35 A2,2 0 0 1 33,72 V36 A2,2 0 0 1 35,34 Z M48,34 H51 A2,2 0 0 1 53,36 V72 A2,2 0 0 1 51,74 H48 A2,2 0 0 1 46,72 V36 A2,2 0 0 1 48,34 Z M28,44 H58 A2,2 0 0 1 60,46 V49 A2,2 0 0 1 58,51 H28 A2,2 0 0 1 26,49 V46 A2,2 0 0 1 28,44 Z M28,57 H58 A2,2 0 0 1 60,59 V62 A2,2 0 0 1 58,64 H28 A2,2 0 0 1 26,62 V59 A2,2 0 0 1 28,57 Z"
-        android:fillColor="#FFC93C" />
+        android:fillColor="#B99BE6"
+        android:pathData="M40,26 H70 A12,12 0 0 1 82,38 V60 A12,12 0 0 1 70,72 H45 L31,80 L35,69.5 A12,12 0 0 1 28,60 V38 A12,12 0 0 1 40,26 Z" />
+    <!-- Rose stem along the tail, and a leaf -->
     <path
-        android:pathData="M65.00,43.28 A14,14 0 0 1 65.00,64.72"
-        android:strokeColor="#FFC93C"
-        android:strokeWidth="6.5"
+        android:pathData="M37.5,70 C36,73.5 34,76.5 32,79"
+        android:strokeColor="#2E8B45"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round" />
     <path
-        android:pathData="M70.78,36.38 A23,23 0 0 1 70.78,71.62"
-        android:strokeColor="#FFC93C"
-        android:strokeWidth="6.5"
+        android:fillColor="#3FAE55"
+        android:pathData="M35,75 C37.5,73.5 40.5,74 41.5,76 C39,77.3 36.5,77 35,75 Z" />
+    <!-- Rose bloom: outer petals, the cup, then the spiral -->
+    <group
+        android:translateX="37.5"
+        android:translateY="68">
+        <path
+            android:fillColor="#9E0B26"
+            android:pathData="M-5.2,0.5 C-5.8,-3.5 -2.5,-5.8 0,-5.2 C2.8,-6 6,-3.6 5.3,0.2 C5.6,3.6 2.8,5.4 0,5 C-3,5.6 -5.6,3.6 -5.2,0.5 Z" />
+        <path
+            android:fillColor="#D2153A"
+            android:pathData="M-4,0.4 C-4.2,-2.7 -1.8,-4.2 0.2,-3.9 C2.4,-4.2 4.3,-2.4 3.9,0.3 C4,2.8 2,4 0,3.8 C-2.2,4.1 -4.1,2.7 -4,0.4 Z" />
+        <path
+            android:pathData="M-2.4,0.2 C-2.4,-1.8 -0.6,-2.6 0.8,-2.2 C2.2,-1.8 2.6,0 2,1.1 C1.2,2.4 -0.6,2.5 -1.5,1.7"
+            android:strokeColor="#8A0820"
+            android:strokeWidth="0.7"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M-0.6,0.2 C-0.6,-0.8 0.6,-1 1,-0.2 C1.2,0.6 0.4,1 -0.1,0.8"
+            android:strokeColor="#8A0820"
+            android:strokeWidth="0.6"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M-3.8,-1.8 C-3,-3.4 -1.6,-4 0,-3.9"
+            android:strokeColor="#F0506B"
+            android:strokeWidth="0.6"
+            android:strokeLineCap="round" />
+    </group>
+    <!-- Upper wings: a dark outer border, morpho blue inside -->
+    <path
+        android:fillColor="#0E1740"
+        android:pathData="M53.5,46 C48,38 40,30.5 32.5,28.5 C30,32 29.5,39 31.5,44.5 C34.5,49.5 44,52.5 53.5,51.5 Z" />
+    <path android:pathData="M53.5,46.5 C48.5,39.5 41.5,33 34.8,31.2 C33,34.5 33,39.5 34.5,43.6 C37.5,48 45,50.6 53.5,50 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="53"
+                android:startY="50"
+                android:endX="33"
+                android:endY="30">
+                <item android:offset="0" android:color="#FF1B2F9E" />
+                <item android:offset="1" android:color="#FF55CCFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#0E1740"
+        android:pathData="M54.5,46 C60,38 68,30.5 75.5,28.5 C78,32 78.5,39 76.5,44.5 C73.5,49.5 64,52.5 54.5,51.5 Z" />
+    <path android:pathData="M54.5,46.5 C59.5,39.5 66.5,33 73.2,31.2 C75,34.5 75,39.5 73.5,43.6 C70.5,48 63,50.6 54.5,50 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="55"
+                android:startY="50"
+                android:endX="75"
+                android:endY="30">
+                <item android:offset="0" android:color="#FF1B2F9E" />
+                <item android:offset="1" android:color="#FF55CCFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Braille h, dots 1, 2 and 5, on the left wing; one dot on the right for balance -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M39,38.2 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z M39,42.2 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z M43,42.2 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z M66.6,38.2 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z" />
+    <!-- Lower wings: round, pink to purple, with spokes like wheels -->
+    <path
+        android:pathData="M40,59 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0 Z"
+        android:strokeColor="#5B1E8C"
+        android:strokeWidth="0.8">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="47.5"
+                android:centerY="59"
+                android:gradientRadius="8">
+                <item android:offset="0" android:color="#FF8E44D9" />
+                <item android:offset="1" android:color="#FFFF6FB8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M53,59 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0 Z"
+        android:strokeColor="#5B1E8C"
+        android:strokeWidth="0.8">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="60.5"
+                android:centerY="59"
+                android:gradientRadius="8">
+                <item android:offset="0" android:color="#FF8E44D9" />
+                <item android:offset="1" android:color="#FFFF6FB8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M47.5,59 L47.5,52.2 M47.5,59 L53.9,56.9 M47.5,59 L51.5,64.5 M47.5,59 L43.5,64.5 M47.5,59 L41.1,56.9 M60.5,59 L60.5,52.2 M60.5,59 L66.9,56.9 M60.5,59 L64.5,64.5 M60.5,59 L56.5,64.5 M60.5,59 L54.1,56.9"
+        android:strokeColor="#FFD3EC"
+        android:strokeAlpha="0.85"
+        android:strokeWidth="0.6"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#FFD3EC"
+        android:pathData="M46.4,59 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 Z M59.4,59 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 Z" />
+    <!-- Body and head -->
+    <path
+        android:fillColor="#101A4F"
+        android:pathData="M54,40 a1.6,1.6 0 0 1 1.6,1.6 V64.4 a1.6,1.6 0 0 1 -3.2,0 V41.6 a1.6,1.6 0 0 1 1.6,-1.6 Z M51.7,39.5 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0 Z" />
+    <!-- Antennae, ending in arcs like sound waves -->
+    <path
+        android:pathData="M53,38 C51.5,35 50,33 48,31.5 M55,38 C56.5,35 58,33 60,31.5"
+        android:strokeColor="#101A4F"
+        android:strokeWidth="1"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M46.6,33 A2.6,2.6 0 0 1 46.6,29.4 M44.6,34 A4.4,4.4 0 0 1 44.6,28.4 M61.4,33 A2.6,2.6 0 0 0 61.4,29.4 M63.4,34 A4.4,4.4 0 0 0 63.4,28.4"
+        android:strokeColor="#101A4F"
+        android:strokeWidth="0.9"
         android:strokeLineCap="round" />
 </vector>

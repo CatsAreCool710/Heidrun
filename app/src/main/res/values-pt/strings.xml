@@ -2155,7 +2155,7 @@
     <string name="clear_named">Limpar %1$s</string>
     <string name="cancel_named">Cancelar %1$s</string>
     <string name="add">Adicionar</string>
-    <string name="about_logo_desc">Logótipo do Heydrun</string>
+    <string name="about_logo_desc">Logótipo do Heydrun: uma borboleta morfo azul num balão de fala lilás sobre roxo escuro. As asas superiores azuis são dois balões, o da esquerda com a letra h em braille; as asas inferiores redondas, cor-de-rosa e roxas, têm raios como rodas; as antenas emitem ondas sonoras; e uma rosa vermelha forma a ponta do balão grande.</string>
     <string name="netedit_port_range">A porta tem de estar entre 1 e 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (certificado de cliente)</string>
     <string name="netedit_sasl_ecdsa">Chave ECDSA (ECDSA-NIST256P-CHALLENGE)</string>

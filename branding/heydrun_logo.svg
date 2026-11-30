@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="wing" x1="10" y1="4" x2="-11" y2="-2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1B2F9E"/>
+      <stop offset="1" stop-color="#55CCFF"/>
+    </linearGradient>
+    <radialGradient id="lowL" cx="47.5" cy="61" r="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8E44D9"/>
+      <stop offset="1" stop-color="#FF6FB8"/>
+    </radialGradient>
+    <radialGradient id="lowR" cx="60.5" cy="61" r="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8E44D9"/>
+      <stop offset="1" stop-color="#FF6FB8"/>
+    </radialGradient>
+    <!-- One speech-bubble wing, its tail at the lower right -->
+    <path id="bwing" d="M0,-8.5 C7.5,-8.5 12,-4.8 12,0 C12,1 11.8,1.8 11.5,2.6 L14.5,4.5 L9.4,5.8 C7,7.7 3.8,8.7 0,8.7 C-7.5,8.7 -12,4.8 -12,0 C-12,-4.8 -7.5,-8.5 0,-8.5 Z"/>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="#2B1145"/>
+  <g transform="translate(54,55) scale(1.22) translate(-54,-52)">
+  <!-- Speech bubble, taller here so the antennae sit inside it -->
+  <path d="M40,21 H70 A12,12 0 0 1 82,33 V62 A12,12 0 0 1 70,74 H45 L31,82 L35,71.5 A12,12 0 0 1 28,62 V33 A12,12 0 0 1 40,21 Z" fill="#B99BE6"/>
+  <!-- Rose stem along the tail, with a leaf -->
+  <path d="M37.5,72 C36,75.5 34,78.5 32,81" stroke="#2E8B45" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M35,77 C37.5,75.5 40.5,76 41.5,78 C39,79.3 36.5,79 35,77 Z" fill="#3FAE55"/>
+  <g transform="translate(37.5,70)">
+    <path d="M-5.2,0.5 C-5.8,-3.5 -2.5,-5.8 0,-5.2 C2.8,-6 6,-3.6 5.3,0.2 C5.6,3.6 2.8,5.4 0,5 C-3,5.6 -5.6,3.6 -5.2,0.5 Z" fill="#9E0B26"/>
+    <path d="M-4,0.4 C-4.2,-2.7 -1.8,-4.2 0.2,-3.9 C2.4,-4.2 4.3,-2.4 3.9,0.3 C4,2.8 2,4 0,3.8 C-2.2,4.1 -4.1,2.7 -4,0.4 Z" fill="#D2153A"/>
+    <path d="M-2.4,0.2 C-2.4,-1.8 -0.6,-2.6 0.8,-2.2 C2.2,-1.8 2.6,0 2,1.1 C1.2,2.4 -0.6,2.5 -1.5,1.7" stroke="#8A0820" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+    <path d="M-0.6,0.2 C-0.6,-0.8 0.6,-1 1,-0.2 C1.2,0.6 0.4,1 -0.1,0.8" stroke="#8A0820" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+    <path d="M-3.8,-1.8 C-3,-3.4 -1.6,-4 0,-3.9" stroke="#F0506B" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Antennae first, so the wings never cover them; they end in sound-wave arcs -->
+  <path d="M53,40 C51.5,35 50,31 48,27.5" stroke="#101A4F" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <path d="M55,40 C56.5,35 58,31 60,27.5" stroke="#101A4F" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <path d="M46.6,29 A2.6,2.6 0 0 1 46.6,25.4" stroke="#101A4F" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+  <path d="M44.6,30 A4.4,4.4 0 0 1 44.6,24.4" stroke="#101A4F" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+  <path d="M61.4,29 A2.6,2.6 0 0 0 61.4,25.4" stroke="#101A4F" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+  <path d="M63.4,30 A4.4,4.4 0 0 0 63.4,24.4" stroke="#101A4F" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+  <!-- Upper wings: two speech bubbles tilted out like forewings, tails touching the body -->
+  <use href="#bwing" transform="translate(40,43) rotate(28)" fill="url(#wing)" stroke="#0E1740" stroke-width="1.5" stroke-linejoin="round"/>
+  <use href="#bwing" transform="translate(68,43) scale(-1,1) rotate(28)" fill="url(#wing)" stroke="#0E1740" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Braille h: dots 1, 2 and 5 on the left wing; one dot on the right for balance -->
+  <circle cx="36" cy="41" r="1.2" fill="#FFFFFF"/>
+  <circle cx="36" cy="45" r="1.2" fill="#FFFFFF"/>
+  <circle cx="40" cy="45" r="1.2" fill="#FFFFFF"/>
+  <circle cx="72" cy="41" r="1.2" fill="#FFFFFF"/>
+  <!-- Lower wings: round, pink to purple, with spokes like wheels -->
+  <circle cx="47.5" cy="61" r="7.5" fill="url(#lowL)" stroke="#5B1E8C" stroke-width="0.8"/>
+  <circle cx="60.5" cy="61" r="7.5" fill="url(#lowR)" stroke="#5B1E8C" stroke-width="0.8"/>
+  <g stroke="#FFD3EC" stroke-width="0.6" stroke-linecap="round" opacity="0.85">
+    <path d="M47.5,61 L47.5,54.2 M47.5,61 L53.9,58.9 M47.5,61 L51.5,66.5 M47.5,61 L43.5,66.5 M47.5,61 L41.1,58.9"/>
+    <path d="M60.5,61 L60.5,54.2 M60.5,61 L66.9,58.9 M60.5,61 L64.5,66.5 M60.5,61 L56.5,66.5 M60.5,61 L54.1,58.9"/>
+  </g>
+  <circle cx="47.5" cy="61" r="1.1" fill="#FFD3EC"/>
+  <circle cx="60.5" cy="61" r="1.1" fill="#FFD3EC"/>
+  <!-- Body -->
+  <rect x="52.4" y="42" width="3.2" height="26" rx="1.6" fill="#101A4F"/>
+  <circle cx="54" cy="41.5" r="2.3" fill="#101A4F"/>
+  </g>
+</svg>

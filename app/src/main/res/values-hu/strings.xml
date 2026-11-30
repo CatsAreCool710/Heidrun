@@ -2155,7 +2155,7 @@
     <string name="clear_named">%1$s törlése</string>
     <string name="cancel_named">%1$s megszakítása</string>
     <string name="add">Hozzáadás</string>
-    <string name="about_logo_desc">Heydrun logó</string>
+    <string name="about_logo_desc">A Heydrun logója: kék morpholepke levendulaszínű szövegbuborékban, mélylila alapon. Kék felső szárnyai két szövegbuborék, a bal oldalin a braille h betűvel; kerek rózsaszín-lila alsó szárnyain küllők vannak, mint a kerekeken; csápjai hanghullámokat küldenek; és egy vörös rózsa alkotja a nagy buborék csücskét.</string>
     <string name="netedit_port_range">A portnak 1 és 65535 között kell lennie</string>
     <string name="netedit_sasl_external">EXTERNAL (kliens tanúsítvány)</string>
     <string name="netedit_sasl_ecdsa">ECDSA-kulcs (ECDSA-NIST256P-CHALLENGE)</string>

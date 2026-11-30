@@ -297,7 +297,8 @@ fun BufferRow(
             contentAlignment = Alignment.Center
         ) {
             Image(
-                painter = painterResource(R.drawable.heydrun_logo),
+                // The app icon, as small as this; the fuller logo is on the About screen.
+                painter = painterResource(R.drawable.heydrun_icon),
                 contentDescription = null,
                 modifier = Modifier
                     .size(24.dp)

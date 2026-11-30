@@ -293,9 +293,17 @@ fun SettingsScreen(
         searchQuery = ""
     }
 
+    // The page a command opened, such as /sysinfo settings: Back from it goes back to the chat,
+    // where the command was typed, rather than up through Settings.
+    var openedByCommand by remember { mutableStateOf<SettingsCategory?>(null) }
+    fun upOrOut() {
+        if (openedByCommand != null && picked == openedByCommand) { openedByCommand = null; onBack() }
+        else picked = picked?.parent
+    }
+
     // Back closes search first, then the open category, then the screen.
     BackHandler(enabled = searchOpen || (!onePage && !railLayout && picked != null)) {
-        if (searchOpen) closeSearch() else picked = picked?.parent
+        if (searchOpen) closeSearch() else upOrOut()
     }
 
     val screenTitle = if (!onePage && !railLayout && current != null) stringResource(current.titleRes)
@@ -313,7 +321,7 @@ fun SettingsScreen(
                         onClick = {
                             when {
                                 searchOpen -> closeSearch()
-                                !onePage && !railLayout && picked != null -> picked = picked?.parent
+                                !onePage && !railLayout && picked != null -> upOrOut()
                                 else -> onBack()
                             }
                         },
@@ -393,7 +401,7 @@ fun SettingsScreen(
             val r = state.settingsRequest ?: return@LaunchedEffect
             val cat = SettingsCategory.entries.firstOrNull { it.name == r.page }
             if (cat != null) {
-                if (onePage) jumpTo = cat else { picked = cat; lastPicked = cat }
+                if (onePage) jumpTo = cat else { picked = cat; lastPicked = cat; openedByCommand = cat }
                 if (r.key != null) goneTo = SettingTarget(cat, r.key)
             }
             onSettingsRequestDone()

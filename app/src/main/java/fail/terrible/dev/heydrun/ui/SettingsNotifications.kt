@@ -169,26 +169,6 @@ item(key = "notify_while_open") {
         }
     }
 }
-// Anyone can be invited, so these are here rather than with an operator's server notices.
-item(key = "notif_group_invites") { SettingsSubheading(stringResource(R.string.notif_group_invites)) }
-item(key = "invites_where_you_are") {
-    Column(Modifier.fillMaxWidth()) {
-        ShownWherePicker(stringResource(R.string.setting_invites_where_you_are), s.invitesShown) { pick ->
-            onUpdate { copy(invitesShown = pick) }
-        }
-        Text(stringResource(R.string.setting_invites_where_you_are_desc), style = MaterialTheme.typography.bodySmall)
-    }
-}
-item(key = "auto_join_invites") {
-    SettingToggle(stringResource(R.string.setting_auto_join_invites), s.autoJoinInvites, description = stringResource(R.string.setting_auto_join_invites_desc)) {
-        onUpdate { copy(autoJoinInvites = !autoJoinInvites) }
-    }
-}
-item(key = "ask_invites") {
-    SettingToggle(stringResource(R.string.setting_ask_invites), s.askInvites, description = stringResource(R.string.setting_ask_invites_desc)) {
-        onUpdate { copy(askInvites = !askInvites) }
-    }
-}
 item(key = "notif_group_sound") { SettingsSubheading(stringResource(R.string.notif_group_sound)) }
 // Android's own settings for each notification category: sound, vibration, importance.
 item(key = "notif_categories") {

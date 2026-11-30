@@ -221,6 +221,26 @@ item(key = "collect_own_links") {
         onUpdate { copy(collectOwnLinks = !collectOwnLinks) }
     }
 }
+// What happens in the chat when someone invites you: where it shows and whether to join.
+item(key = "chat_hdr_invites") { SettingsSubheading(stringResource(R.string.notif_group_invites)) }
+item(key = "invites_where_you_are") {
+    Column(Modifier.fillMaxWidth()) {
+        ShownWherePicker(stringResource(R.string.setting_invites_where_you_are), s.invitesShown) { pick ->
+            onUpdate { copy(invitesShown = pick) }
+        }
+        Text(stringResource(R.string.setting_invites_where_you_are_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
+item(key = "auto_join_invites") {
+    SettingToggle(stringResource(R.string.setting_auto_join_invites), s.autoJoinInvites, description = stringResource(R.string.setting_auto_join_invites_desc)) {
+        onUpdate { copy(autoJoinInvites = !autoJoinInvites) }
+    }
+}
+item(key = "ask_invites") {
+    SettingToggle(stringResource(R.string.setting_ask_invites), s.askInvites, description = stringResource(R.string.setting_ask_invites_desc)) {
+        onUpdate { copy(askInvites = !askInvites) }
+    }
+}
 item(key = "chat_hdr_format") { SettingsSubheading(stringResource(R.string.chat_group_format)) }
 item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps, modifier = Modifier.settingTarget("set_25"), reveals = true) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
 // The time's own settings, shown with it.

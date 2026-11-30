@@ -2327,6 +2327,10 @@ fun ChatScreen(
     }
 
     if (showChannelSettings && viewModel != null && selected.isNotBlank()) {
+        val (selNet, selName) = fail.terrible.dev.heydrun.splitBufferKey(selected)
+        val netName = state.networks.firstOrNull { it.id == selNet }?.name ?: selNet
+        val ctx = LocalContext.current
+        val exportConversation = rememberConversationExport { uri -> viewModel.exportConversation(uri, selNet, selName) }
         ChannelSettingsDialog(
             name = selBufName,
             isChannel = isChannel,
@@ -2337,6 +2341,7 @@ fun ChatScreen(
                 showChannelSettings = false
             },
             onDismiss = { showChannelSettings = false },
+            onExportHistory = { exportConversation.launchPicker(ctx, conversationFileName(netName, selName)) },
         )
     }
 

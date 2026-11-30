@@ -78,6 +78,8 @@ fun ChannelSettingsDialog(
     globalEvents: EventPrefs,
     onSave: (ChannelPrefs) -> Unit,
     onDismiss: () -> Unit,
+    /** Saves this conversation's kept history as text; null when none is kept. */
+    onExportHistory: (() -> Unit)? = null,
 ) {
     var muted by remember { mutableStateOf(prefs.muted) }
     var mutedUntil by remember { mutableLongStateOf(prefs.mutedUntilMs.takeIf { it > System.currentTimeMillis() } ?: 0L) }
@@ -156,6 +158,9 @@ fun ChannelSettingsDialog(
             history,
             onSelect = { history = it },
         )
+        if (onExportHistory != null) {
+            fail.terrible.dev.heydrun.ui.kit.KitButton(label = stringResource(R.string.setting_history_export), onClick = onExportHistory)
+        }
         // What this conversation reads aloud, whatever the app-wide setting.
         HorizontalDivider()
         Heading(stringResource(R.string.channel_settings_speech))

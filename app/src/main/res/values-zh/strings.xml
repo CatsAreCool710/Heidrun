@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">受邀时自动加入</string>
     <string name="setting_part_closes">离开时关闭缓冲区</string>
     <string name="setting_part_closes_desc">默认关闭：用 /part 或 /leave 离开的频道会留在列表中，便于回看或重新加入。打开后会像 irssi 一样关闭，其历史按「关闭对话时，其历史」处理。被踢出时不会关闭。</string>
+    <string name="setting_list_modes_apart">在频道列表中单独显示频道模式</string>
+    <string name="setting_list_modes_apart_desc">默认关闭：频道列表中的频道主题按服务器发送的原样显示，包括服务器放在前面的模式，例如 UnrealIRCd 的 [+nt]。开启后，模式会在主题之后单独显示。</string>
+    <string name="list_modes">模式：%1$s</string>
     <string name="setting_auto_join_invites_desc">一收到邀请就直接加入频道，不再询问。不适用于你忽略的邀请。默认关闭，因为任何人都可以邀请你去任何地方。</string>
     <string name="invite_prompt_title">%1$s 的邀请</string>
     <string name="invite_prompt_body">%1$s 邀请你加入 %3$s 上的 %2$s。</string>

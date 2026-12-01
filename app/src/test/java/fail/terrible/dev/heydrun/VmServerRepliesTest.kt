@@ -82,6 +82,27 @@ class VmServerRepliesTest : VmTest() {
     }
 
     @Test
+    fun modesBeforeATopicAreKeptAsSentAndCanBeTakenApart() {
+        val h = app()
+        h.vm.setActiveNetwork(h.netId)
+        h.vm.requestList()
+        h.sent { it.startsWith("LIST") }
+        // UnrealIRCd's STR_RPL_LIST, "%s %d :%s %s": the modes and the topic in one parameter.
+        h.hear(":srv 321 me Channel :Users  Name")
+        h.hear(":srv 322 me #one 12 :[+nt] The first")
+        h.hear(":srv 322 me #two 3 :Just a topic")
+        h.hear(":srv 323 me :End of /LIST")
+        h.waitFor { !h.vm.state.value.listInProgress && h.vm.state.value.channelDirectory.size == 2 }
+        val (one, two) = h.vm.state.value.channelDirectory
+        assertEquals("[+nt] The first", one.topic)
+        assertEquals("+nt" to "The first", one.modesApart())
+        assertEquals(null to "Just a topic", two.modesApart())
+        assertEquals("+ntk" to "", ChannelListEntry("#k", 1, "[+ntk] ").modesApart())
+        // A topic that only looks like it, not at the start, is left alone.
+        assertEquals(null to "see [+nt] here", ChannelListEntry("#x", 1, "see [+nt] here").modesApart())
+    }
+
+    @Test
     fun theMotdIsShown() {
         val h = app()
         h.hear(":srv 375 me :- irc.example Message of the Day -")

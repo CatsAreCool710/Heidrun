@@ -296,6 +296,7 @@ internal object SettingsJson {
                 historyMessagesOnly = o.optBoolean("historyMessagesOnly", false),
                 closedHistory = runCatching { ClosedHistory.valueOf(o.optString("closedHistory", "KEEP")) }.getOrDefault(ClosedHistory.KEEP),
                 partClosesBuffer = o.optBoolean("partClosesBuffer", false),
+                listModesApart = o.optBoolean("listModesApart", false),
                 maxScrollbackLines = o.optInt("maxScrollbackLines", 800),
                 logFolderUri = o.optString("logFolderUri", "").takeIf { it.isNotBlank() },
 
@@ -572,6 +573,7 @@ internal object SettingsJson {
         o.put("historyMessagesOnly", s.historyMessagesOnly)
         o.put("closedHistory", s.closedHistory.name)
         o.put("partClosesBuffer", s.partClosesBuffer)
+        o.put("listModesApart", s.listModesApart)
         o.put("maxScrollbackLines", s.maxScrollbackLines)
         o.put("logFolderUri", s.logFolderUri ?: "")
 

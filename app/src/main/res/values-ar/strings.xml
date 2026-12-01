@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">الانضمام التلقائي عند الدعوة</string>
     <string name="setting_part_closes">إغلاق المحادثة عند المغادرة</string>
     <string name="setting_part_closes_desc">متوقف افتراضيًا، فتبقى القناة التي تغادرها بـ ‎/part أو ‎/leave في القائمة للقراءة أو العودة. عند تفعيله تُغلق كما في irssi، ويُعامل سجلها كما يحدد إعداد إغلاق المحادثة. الطرد لا يغلقها أبدًا.</string>
+    <string name="setting_list_modes_apart">أوضاع القناة منفصلة في قائمة القنوات</string>
+    <string name="setting_list_modes_apart_desc">معطّل افتراضيًا، فيظهر موضوع القناة في قائمة القنوات كما يرسله الخادم، مع أي أوضاع يضعها قبله، مثل [+nt] على UnrealIRCd. عند التفعيل، تظهر الأوضاع بعد الموضوع، وحدها.</string>
+    <string name="list_modes">الأوضاع: %1$s</string>
     <string name="setting_auto_join_invites_desc">ينضم إلى القناة فور دعوتك دون سؤال. لا ينطبق على الدعوات التي تتجاهلها. معطل في البداية، لأن أي شخص يمكنه دعوتك إلى أي مكان.</string>
     <string name="invite_prompt_title">دعوة إلى %1$s</string>
     <string name="invite_prompt_body">يدعوك %1$s إلى %2$s على %3$s.</string>

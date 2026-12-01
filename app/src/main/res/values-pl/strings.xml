@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">Automatyczne dołączanie po zaproszeniu</string>
     <string name="setting_part_closes">Zamknij bufor po wyjściu</string>
     <string name="setting_part_closes_desc">Domyślnie wyłączone, więc kanał opuszczony przez /part lub /leave zostaje na liście do czytania lub powrotu. Włączone zamyka go jak irssi; jego historia działa wtedy wg ustawienia „Po zamknięciu rozmowy”. Wyrzucenie nigdy go nie zamyka.</string>
+    <string name="setting_list_modes_apart">Tryby kanału osobno na liście kanałów</string>
+    <string name="setting_list_modes_apart_desc">Domyślnie wyłączone: temat kanału na liście jest taki, jak wysyła go serwer, z trybami przed nim, np. [+nt] na UnrealIRCd. Po włączeniu tryby są pokazywane osobno, po temacie.</string>
+    <string name="list_modes">Tryby: %1$s</string>
     <string name="setting_auto_join_invites_desc">Dołącza do kanału, gdy tylko zostaniesz zaproszony, bez pytania. Nie dotyczy ignorowanych zaproszeń. Na początku wyłączone, bo każdy może cię zaprosić wszędzie.</string>
     <string name="invite_prompt_title">Zaproszenie na %1$s</string>
     <string name="invite_prompt_body">%1$s zaprasza cię na %2$s w %3$s.</string>

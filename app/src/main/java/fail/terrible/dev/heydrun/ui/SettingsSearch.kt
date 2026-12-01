@@ -148,6 +148,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "time seconds timestamp clock"),
     SettingsSearchEntry(R.string.setting_part_closes, SettingsCategory.CHAT,
         descRes = R.string.setting_part_closes_desc, keywords = "part leave close buffer window channel weechat irssi"),
+    SettingsSearchEntry(R.string.setting_list_modes_apart, SettingsCategory.CHAT,
+        descRes = R.string.setting_list_modes_apart_desc, keywords = "list channel list modes topic unrealircd inspircd"),
     SettingsSearchEntry(R.string.setting_history_events_sooner, SettingsCategory.KEPT_HISTORY,
         descRes = R.string.setting_history_events_sooner_desc, keywords = "history events joins parts quits delete sooner status"),
     SettingsSearchEntry(R.string.setting_history_event_days, SettingsCategory.KEPT_HISTORY,

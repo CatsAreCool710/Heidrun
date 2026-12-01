@@ -25,5 +25,19 @@ package fail.terrible.dev.heydrun.data
 data class ChannelListEntry(
     val channel: String,
     val users: Int,
+    /** As the server sent it, with any modes it put before it. */
     val topic: String
-)
+) {
+    /**
+     * The modes the server put before the topic, as UnrealIRCd always does and InspIRCd for
+     * operators, "[+nt] the topic", and the topic after them; null modes where there are none.
+     */
+    fun modesApart(): Pair<String?, String> {
+        val m = LIST_MODES.find(topic) ?: return null to topic
+        return m.groupValues[1] to topic.substring(m.range.last + 1)
+    }
+
+    private companion object {
+        val LIST_MODES = Regex("^\\[(\\+[^\\]]*)] ?")
+    }
+}

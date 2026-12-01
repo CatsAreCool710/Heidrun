@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">Automatisch joinen bij uitnodiging</string>
     <string name="setting_part_closes">Buffer sluiten bij verlaten</string>
     <string name="setting_part_closes_desc">Standaard uit, zodat een kanaal dat je met /part of /leave verlaat in de lijst blijft om terug te lezen of opnieuw te joinen. Aan sluit het, zoals in irssi; de geschiedenis volgt dan ‘Bij het sluiten van een gesprek’. Een kick sluit het nooit.</string>
+    <string name="setting_list_modes_apart">Kanaalmodi apart in de kanaallijst</string>
+    <string name="setting_list_modes_apart_desc">Standaard uit: het onderwerp van een kanaal in de lijst staat zoals de server het stuurt, met de modi die hij ervoor zet, zoals [+nt] op UnrealIRCd. Aan, staan de modi apart, na het onderwerp.</string>
+    <string name="list_modes">Modi: %1$s</string>
     <string name="setting_auto_join_invites_desc">Betreedt een kanaal zodra je wordt uitgenodigd, zonder te vragen. Niet voor genegeerde uitnodigingen. Eerst uit, omdat iedereen je overal kan uitnodigen.</string>
     <string name="invite_prompt_title">Uitnodiging voor %1$s</string>
     <string name="invite_prompt_body">%1$s nodigt je uit voor %2$s op %3$s.</string>

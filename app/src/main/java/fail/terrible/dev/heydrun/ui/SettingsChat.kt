@@ -228,6 +228,11 @@ item(key = "part_closes_buffer") {
         onUpdate { copy(partClosesBuffer = !partClosesBuffer) }
     }
 }
+item(key = "list_modes_apart") {
+    SettingToggle(stringResource(R.string.setting_list_modes_apart), s.listModesApart, description = stringResource(R.string.setting_list_modes_apart_desc)) {
+        onUpdate { copy(listModesApart = !listModesApart) }
+    }
+}
 // What happens in the chat when someone invites you: where it shows and whether to join.
 item(key = "chat_hdr_invites") { SettingsSubheading(stringResource(R.string.notif_group_invites)) }
 item(key = "invites_where_you_are") {

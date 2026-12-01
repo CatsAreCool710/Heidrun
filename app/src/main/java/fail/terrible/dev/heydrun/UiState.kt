@@ -664,6 +664,11 @@ data class UiSettings(
     val closedHistory: ClosedHistory = ClosedHistory.KEEP,
     /** Parting a channel, with /part or /leave, closes its buffer too. */
     val partClosesBuffer: Boolean = false,
+    /**
+     * The channel list shows a channel's modes apart from its topic, where the server puts them
+     * before it ("[+nt] topic", as UnrealIRCd does). Off, it's as sent, as other clients show it.
+     */
+    val listModesApart: Boolean = false,
 
     val ircHistoryLimit: Int = 50,
     val ircHistoryCountsAsUnread: Boolean = false,

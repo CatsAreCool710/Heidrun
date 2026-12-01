@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">Автовход по приглашению</string>
     <string name="setting_part_closes">Закрывать буфер при выходе</string>
     <string name="setting_part_closes_desc">По умолчанию выключено: канал, покинутый через /part или /leave, остаётся в списке, чтобы перечитать или вернуться. Включено — закрывается, как в irssi; его история следует настройке «При закрытии беседы». Кик никогда его не закрывает.</string>
+    <string name="setting_list_modes_apart">Режимы канала отдельно в списке каналов</string>
+    <string name="setting_list_modes_apart_desc">По умолчанию выключено: тема канала в списке показывается так, как её прислал сервер, с режимами перед ней, например [+nt] на UnrealIRCd. Если включить, режимы показываются отдельно, после темы.</string>
+    <string name="list_modes">Режимы: %1$s</string>
     <string name="setting_auto_join_invites_desc">Входит на канал сразу после приглашения, не спрашивая. Не для игнорируемых приглашений. Сначала выключено, ведь пригласить вас куда угодно может кто угодно.</string>
     <string name="invite_prompt_title">Приглашение в %1$s</string>
     <string name="invite_prompt_body">%1$s приглашает вас в %2$s на %3$s.</string>

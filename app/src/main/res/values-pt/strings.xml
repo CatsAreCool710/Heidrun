@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">Entrar automaticamente ao ser convidado</string>
     <string name="setting_part_closes">Fechar o buffer ao sair</string>
     <string name="setting_part_closes_desc">Desativado por padrão: um canal que deixa com /part ou /leave fica na lista para reler ou voltar. Ativado, fecha como no irssi; o histórico segue «Ao fechar uma conversa». Uma expulsão nunca o fecha.</string>
+    <string name="setting_list_modes_apart">Modos do canal à parte na lista de canais</string>
+    <string name="setting_list_modes_apart_desc">Desligado por padrão: o tópico de um canal na lista aparece como o servidor envia, com os modos que ele põe antes, como [+nt] no UnrealIRCd. Ligado, os modos aparecem à parte, depois do tópico.</string>
+    <string name="list_modes">Modos: %1$s</string>
     <string name="setting_auto_join_invites_desc">Entra em um canal assim que você é convidado, sem perguntar. Não para convites que você ignora. Desativado no início, pois qualquer pessoa pode convidar você para qualquer lugar.</string>
     <string name="invite_prompt_title">Convite para %1$s</string>
     <string name="invite_prompt_body">%1$s convida você para %2$s em %3$s.</string>

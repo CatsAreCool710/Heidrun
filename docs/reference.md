@@ -137,6 +137,7 @@ Heydrun's own sounds and vibrations have a Settings category of their own.
 - **Collect links**: off by default. Keeps the links people post, on every network, in a **Links** list, opened from More actions or with `/urls`. The newest 200 are kept, newest first, until Heydrun closes; a link posted again moves back to the top. Links in encrypted buffers are kept only while **Keep encrypted messages**, in Settings, History and logs, is on. See [The Links list](screen-readers.md#the-links-list).
 - **Include your own links**: off by default, and greyed out until Collect links is on. Keeps the links you post too.
 - **Close the buffer when you part**: off by default, so a channel you leave with `/part` or `/leave` stays in the list to read back or rejoin. On, it closes, as irssi does, and its history goes as **When you close a conversation, its history** says, under [Kept history](#kept-history). Being kicked never closes it.
+- **Channel modes apart in the channel list**: off by default, so a channel's topic in the channel list is as the server sends it, with any modes it puts before it, such as `[+nt]` on UnrealIRCd. On, the modes are shown after the topic, on their own, as "Modes: +nt".
 
 ### Invites
 

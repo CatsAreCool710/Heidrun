@@ -329,12 +329,21 @@ fun ListScreen(
                                 modifier = Modifier.clearAndSetSemantics {},
                             )
                         }
-                        if (ch.topic.isNotBlank()) {
+                        // As sent, or with the modes the server put before it apart, after it.
+                        val (modes, topic) = if (state.settings.listModesApart) ch.modesApart() else null to ch.topic
+                        if (topic.isNotBlank()) {
                             Text(
-                                ch.topic,
+                                topic,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
+                            )
+                        }
+                        if (modes != null) {
+                            Text(
+                                stringResource(R.string.list_modes, modes),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }

@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">Bei Einladung automatisch beitreten</string>
     <string name="setting_part_closes">Puffer beim Verlassen schließen</string>
     <string name="setting_part_closes_desc">Standardmäßig aus, sodass ein mit /part oder /leave verlassener Kanal zum Nachlesen oder Wiederbetreten in der Liste bleibt. An schließt er sich wie in irssi; sein Verlauf richtet sich dann nach „Beim Schließen einer Unterhaltung“. Ein Kick schließt ihn nie.</string>
+    <string name="setting_list_modes_apart">Kanalmodi getrennt in der Kanalliste</string>
+    <string name="setting_list_modes_apart_desc">Standardmäßig aus: Das Thema eines Kanals erscheint in der Kanalliste so, wie der Server es sendet, mit allen Modi davor, etwa [+nt] bei UnrealIRCd. Ein: Die Modi stehen für sich nach dem Thema.</string>
+    <string name="list_modes">Modi: %1$s</string>
     <string name="setting_auto_join_invites_desc">Tritt einem Kanal bei, sobald du eingeladen wirst, ohne zu fragen. Nicht für ignorierte Einladungen. Anfangs aus, da dich jeder überallhin einladen kann.</string>
     <string name="invite_prompt_title">Einladung in %1$s</string>
     <string name="invite_prompt_body">%1$s lädt dich in %2$s auf %3$s ein.</string>

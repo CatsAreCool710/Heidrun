@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">초대 시 자동 입장</string>
     <string name="setting_part_closes">나갈 때 버퍼 닫기</string>
     <string name="setting_part_closes_desc">기본은 꺼짐이라 /part나 /leave로 나간 채널이 다시 읽거나 들어가도록 목록에 남습니다. 켜면 irssi처럼 닫히고, 기록은 \'대화를 닫을 때 그 기록\' 설정을 따릅니다. 강퇴되면 닫히지 않습니다.</string>
+    <string name="setting_list_modes_apart">채널 목록에서 채널 모드를 따로 표시</string>
+    <string name="setting_list_modes_apart_desc">기본값은 꺼짐이며, 채널 목록의 주제는 서버가 보낸 그대로, UnrealIRCd의 [+nt]처럼 앞에 붙인 모드와 함께 표시됩니다. 켜면 모드가 주제 뒤에 따로 표시됩니다.</string>
+    <string name="list_modes">모드: %1$s</string>
     <string name="setting_auto_join_invites_desc">초대받는 즉시 묻지 않고 채널에 참여합니다. 무시하는 초대에는 적용되지 않습니다. 누구나 어디로든 초대할 수 있으므로 처음에는 꺼져 있습니다.</string>
     <string name="invite_prompt_title">%1$s 초대</string>
     <string name="invite_prompt_body">%1$s 님이 %3$s의 %2$s에 초대했습니다.</string>

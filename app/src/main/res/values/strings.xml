@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">Auto-join on invite</string>
     <string name="setting_part_closes">Close the buffer when you part</string>
     <string name="setting_part_closes_desc">Off by default, so a channel you leave with /part or /leave stays in the list to read back or rejoin. On, it closes, as irssi does; its history is then as When you close a conversation says. Being kicked never closes it.</string>
+    <string name="setting_list_modes_apart">Channel modes apart in the channel list</string>
+    <string name="setting_list_modes_apart_desc">Off by default, so a channel\'s topic in the channel list is as the server sends it, with any modes it puts before it, such as [+nt] on UnrealIRCd. On, the modes are shown after the topic, on their own.</string>
+    <string name="list_modes">Modes: %1$s</string>
     <string name="setting_auto_join_invites_desc">Joins a channel as soon as you\'re invited, without asking. Not for invites you ignore. Off to start with, as anyone can invite you anywhere.</string>
     <string name="invite_prompt_title">Invite to %1$s</string>
     <string name="invite_prompt_body">%1$s invites you to %2$s on %3$s.</string>

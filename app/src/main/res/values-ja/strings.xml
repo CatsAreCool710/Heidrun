@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">招待時に自動参加</string>
     <string name="setting_part_closes">退出時にバッファーを閉じる</string>
     <string name="setting_part_closes_desc">既定はオフ。/part や /leave で退出したチャンネルは、読み返しや再入室のため一覧に残ります。オンにすると irssi と同じく閉じ、履歴は「会話を閉じたときの履歴」に従います。キックでは閉じません。</string>
+    <string name="setting_list_modes_apart">チャンネル一覧でモードを分けて表示</string>
+    <string name="setting_list_modes_apart_desc">既定ではオフで、チャンネル一覧のトピックはサーバーが送ったとおり、UnrealIRCd の [+nt] のように前に付いたモードもそのまま表示します。オンにすると、モードはトピックの後に別に表示されます。</string>
+    <string name="list_modes">モード: %1$s</string>
     <string name="setting_auto_join_invites_desc">招待されるとすぐに確認なしでチャンネルに参加します。無視している招待には適用されません。誰でもどこへでも招待できるため、最初はオフです。</string>
     <string name="invite_prompt_title">%1$s への招待</string>
     <string name="invite_prompt_body">%1$s があなたを %3$s の %2$s に招待しています。</string>

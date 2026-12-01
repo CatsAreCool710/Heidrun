@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">Rejoindre automatiquement sur invitation</string>
     <string name="setting_part_closes">Fermer le tampon en quittant</string>
     <string name="setting_part_closes_desc">Désactivé par défaut : un salon quitté avec /part ou /leave reste dans la liste pour relire ou revenir. Activé, il se ferme comme dans irssi ; son historique suit alors « À la fermeture d’une conversation ». Une expulsion ne le ferme jamais.</string>
+    <string name="setting_list_modes_apart">Modes du salon à part dans la liste des salons</string>
+    <string name="setting_list_modes_apart_desc">Désactivé par défaut : le sujet d\'un salon dans la liste s\'affiche tel que le serveur l\'envoie, avec les modes qu\'il met devant, comme [+nt] sur UnrealIRCd. Activé, les modes sont affichés à part, après le sujet.</string>
+    <string name="list_modes">Modes : %1$s</string>
     <string name="setting_auto_join_invites_desc">Rejoint un salon dès qu\'on vous y invite, sans demander. Pas pour les invitations ignorées. Désactivé au départ, car n\'importe qui peut vous inviter n\'importe où.</string>
     <string name="invite_prompt_title">Invitation à %1$s</string>
     <string name="invite_prompt_body">%1$s vous invite à %2$s sur %3$s.</string>

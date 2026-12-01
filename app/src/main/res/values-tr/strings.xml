@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">Davette otomatik katıl</string>
     <string name="setting_part_closes">Ayrılınca arabelleği kapat</string>
     <string name="setting_part_closes_desc">Varsayılan olarak kapalı; /part ya da /leave ile ayrıldığın kanal tekrar okumak ya da dönmek için listede kalır. Açıkken irssi\'deki gibi kapanır; geçmişi \"Bir konuşma kapatıldığında\" ayarına göre olur. Atılmak onu asla kapatmaz.</string>
+    <string name="setting_list_modes_apart">Kanal listesinde kanal modları ayrı</string>
+    <string name="setting_list_modes_apart_desc">Varsayılan olarak kapalı: kanal listesinde bir kanalın konusu, sunucunun gönderdiği gibi, önüne koyduğu modlarla, örneğin UnrealIRCd\'de [+nt], gösterilir. Açıkken modlar konunun ardından ayrı gösterilir.</string>
+    <string name="list_modes">Modlar: %1$s</string>
     <string name="setting_auto_join_invites_desc">Davet edilir edilmez sormadan kanala katılır. Yok saydığınız davetler için geçerli değildir. Herkes sizi her yere davet edebileceğinden başta kapalıdır.</string>
     <string name="invite_prompt_title">%1$s daveti</string>
     <string name="invite_prompt_body">%1$s sizi %3$s üzerindeki %2$s kanalına davet ediyor.</string>

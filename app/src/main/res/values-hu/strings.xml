@@ -578,6 +578,9 @@
     <string name="setting_auto_join_invites">Automatikus belépés meghíváskor</string>
     <string name="setting_part_closes">Puffer bezárása kilépéskor</string>
     <string name="setting_part_closes_desc">Alapból ki, így a /part vagy /leave paranccsal elhagyott csatorna a listában marad visszaolvasáshoz vagy visszalépéshez. Bekapcsolva bezárul, mint az irssi-ben; előzményei a „Beszélgetés bezárásakor” beállítás szerint alakulnak. Kirúgáskor sosem zárul be.</string>
+    <string name="setting_list_modes_apart">Csatornamódok külön a csatornalistában</string>
+    <string name="setting_list_modes_apart_desc">Alapból ki: a csatorna témája a listában úgy jelenik meg, ahogy a szerver küldi, az elé tett módokkal együtt, például [+nt] UnrealIRCd-n. Bekapcsolva a módok külön, a téma után jelennek meg.</string>
+    <string name="list_modes">Módok: %1$s</string>
     <string name="setting_auto_join_invites_desc">Csatlakozik a csatornához, amint meghívnak, kérdés nélkül. A figyelmen kívül hagyott meghívásokra nem. Kezdetben ki van kapcsolva, mert bárki bárhová meghívhat.</string>
     <string name="invite_prompt_title">Meghívás ide: %1$s</string>
     <string name="invite_prompt_body">%1$s meghív ide: %2$s, ezen: %3$s.</string>

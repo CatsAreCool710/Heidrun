@@ -85,6 +85,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- /op, /deop, /voice, /devoice, /halfop and /dehalfop take several nicks, sent as many to a line as the server allows. Before, a second nick was taken for the channel, so `/op bob carol` sent a mode to a channel named carol.
 - An IRC link written `irc://server/#channel?key=secret` joins #channel with its key. The key was read as part of the channel's name, so the join failed.
 - /knockout lifts the ban it set when the time is up. It banned by host but lifted a ban by nick, which didn't match, so the ban stayed for good.
 - With DCC turned off, a file someone offers can no longer be accepted, as a chat already couldn't: Heydrun says DCC is off in settings, and the offer waits until it's on.

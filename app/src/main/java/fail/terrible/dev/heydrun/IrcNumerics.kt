@@ -227,6 +227,7 @@ internal fun IrcClient.buildNumericHandlers(
                         "TOPICLEN", "KICKLEN", "AWAYLEN", "QUITLEN", "NICKLEN", "MAXNICKLEN",
                         "CHANNELLEN", "NAMELEN" -> lengthLimits.remove(k.drop(1))
                         "KNOCK" -> knockSupported = false
+                        "MODES" -> modesPerLine = 3
                         "CHANLIMIT" -> chanLimits.clear()
                         "BOUNCER_NETID" -> bouncerNetId = null
                         "SOJU.IM/SAFERATE" -> safeRate = false
@@ -286,6 +287,8 @@ internal fun IrcClient.buildNumericHandlers(
                         v?.trim()?.toIntOrNull()?.takeIf { it > 0 }?.let { lengthLimits[k] = it }
                     // KNOCK: server supports /knock on invite-only channels (valueless token).
                     "KNOCK" -> knockSupported = true
+                    // MODES[=n]: modes with a parameter per MODE line; no value, no limit.
+                    "MODES" -> modesPerLine = if (v.isNullOrBlank()) 0 else v.toIntOrNull()?.takeIf { it > 0 } ?: modesPerLine
                     // CHANLIMIT=<pfx>:<n>[,...]: max channels per type prefix.
                     "CHANLIMIT" -> {
                         chanLimits.clear()

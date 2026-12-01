@@ -737,6 +737,12 @@ class IrcClient(val config: IrcConfig) {
         return if (lim in 1 until text.length) text.take(lim) else text
     }
 
+    /**
+     * ISUPPORT MODES: how many modes with a parameter one MODE may set; 0 for no limit, as MODES
+     * without a value says. 3 until the server says, as modern.ircdocs.horse asks.
+     */
+    @Volatile internal var modesPerLine = 3
+
     /** KNOCK ISUPPORT token: server supports the KNOCK command for invite-only channels. */
     @Volatile internal var knockSupported = false
 
@@ -2627,6 +2633,7 @@ class IrcClient(val config: IrcConfig) {
         searchBatches.clear()
         lengthLimits.clear()
         knockSupported = false
+        modesPerLine = 3
         chanLimits.clear()
         pendingVerifyAccount = null
         openMultilineBatches.clear()

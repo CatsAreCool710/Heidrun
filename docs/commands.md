@@ -130,12 +130,12 @@ Heydrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | `/quiet <nick\|mask> [type]` | Alias for /mute |
 | `/unmute <nick\|mask>` | Remove a quiet (-q, or -b on ircds without +q) |
 | `/unquiet <nick\|mask>` | Alias for /unmute |
-| `/op <nick> [channel]` | Grant operator (+o) to a user |
-| `/deop <nick> [channel]` | Remove operator (-o) from a user |
-| `/voice <nick> [channel]` | Grant voice (+v) to a user |
-| `/devoice <nick> [channel]` | Remove voice (-v) from a user |
-| `/halfop <nick> [#channel]` | Give someone half-op (+h). `/hop` for short |
-| `/dehalfop <nick> [#channel]` | Take someone's half-op away. `/dehop` for short |
+| `/op <nick> [nick...] [#channel]` | Grant operator (+o) to one or more people, as many to a line as the server allows. The same goes for the commands below |
+| `/deop <nick> [nick...] [#channel]` | Remove operator (-o) from a user |
+| `/voice <nick> [nick...] [#channel]` | Grant voice (+v) to a user |
+| `/devoice <nick> [nick...] [#channel]` | Remove voice (-v) from a user |
+| `/halfop <nick> [nick...] [#channel]` | Give someone half-op (+h). `/hop` for short |
+| `/dehalfop <nick> [nick...] [#channel]` | Take someone's half-op away. `/dehop` for short |
 | `/mode [target] <modes>` | Set channel or user modes |
 
 For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the host (the default), `n` the nick, `u` the username, `d` the domain, or `a` the account.

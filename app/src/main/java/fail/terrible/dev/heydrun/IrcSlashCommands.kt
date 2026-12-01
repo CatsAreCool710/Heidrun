@@ -528,13 +528,16 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             sendRaw("INVITE $nick $chan")
         }
         "op", "deop", "voice", "devoice", "halfop", "dehalfop" -> {
-            val nick = parts.getOrNull(1)
-            if (nick.isNullOrBlank()) {
+            // /op <nick> [nick...] [#channel], the channel anywhere among them, as HexChat and
+            // irssi take several nicks.
+            val args = parts.drop(1).filter { it.isNotBlank() }
+            val nicks = args.filterNot { isChannelName(it) }
+            if (nicks.isEmpty()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
                     text = tr(R.string.core_usage_mode_target, cmd), isPrivate = true))
                 return
             }
-            val chan = parts.getOrNull(2)
+            val chan = args.firstOrNull { isChannelName(it) }
                 ?: if (currentBuffer != "*server*" && isChannelName(currentBuffer)) currentBuffer
                    else {
                     commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
@@ -547,7 +550,11 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 "halfop" -> "+h"; "dehalfop" -> "-h"
                 else -> return  // unreachable; satisfies the when-expression exhaustiveness check
             }
-            sendRaw("MODE $chan $mode $nick")
+            // As many to a line as the server's MODES allows.
+            val perLine = modesPerLine.takeIf { it > 0 } ?: nicks.size
+            for (group in nicks.chunked(perLine)) {
+                sendRaw("MODE $chan ${mode[0]}${mode[1].toString().repeat(group.size)} ${group.joinToString(" ")}")
+            }
         }
         "ctcpping", "ping" -> {
             val target = parts.getOrNull(1) ?: return

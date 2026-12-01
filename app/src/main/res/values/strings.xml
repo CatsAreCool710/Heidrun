@@ -2604,6 +2604,10 @@
     <string name="catalogue_err_no_name">It has no name: give it an @name in its header, or a file name ending in .hex.</string>
     <string name="scripts_import_file">Import file…</string>
     <string name="scripts_paste">Paste…</string>
+    <string name="scripts_new">New script…</string>
+    <string name="scripts_new_title">New script</string>
+    <string name="scripts_new_write">Write</string>
+    <string name="scripts_new_exists">A script called %1$s is installed already. Choose Edit on it to change it.</string>
     <string name="scripts_none">No scripts installed yet.</string>
     <string name="scripts_none_hint">Import a file or paste source below to add one.</string>
     <string name="editor_label">Script source</string>

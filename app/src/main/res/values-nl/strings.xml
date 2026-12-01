@@ -2617,6 +2617,10 @@
     <string name="catalogue_err_no_name">Het heeft geen naam: geef het een @name in de kop, of een bestandsnaam die op .hex eindigt.</string>
     <string name="scripts_import_file">Bestand importeren…</string>
     <string name="scripts_paste">Plakken…</string>
+    <string name="scripts_new">Nieuw script…</string>
+    <string name="scripts_new_title">Nieuw script</string>
+    <string name="scripts_new_write">Schrijven</string>
+    <string name="scripts_new_exists">Er is al een script met de naam %1$s geïnstalleerd. Kies daar Bewerken om het te wijzigen.</string>
     <string name="scripts_none">Nog geen scripts geïnstalleerd.</string>
     <string name="scripts_none_hint">Importeer een bestand of plak hieronder broncode om er een toe te voegen.</string>
     <string name="editor_label">Scriptbron</string>

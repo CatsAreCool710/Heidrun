@@ -2617,6 +2617,10 @@
     <string name="catalogue_err_no_name">Він не має назви: додайте @name у заголовок або назву файлу на .hex.</string>
     <string name="scripts_import_file">Імпортувати файл…</string>
     <string name="scripts_paste">Вставити…</string>
+    <string name="scripts_new">Новий скрипт…</string>
+    <string name="scripts_new_title">Новий скрипт</string>
+    <string name="scripts_new_write">Написати</string>
+    <string name="scripts_new_exists">Скрипт з назвою %1$s уже встановлено. Щоб змінити його, виберіть у нього «Редагувати».</string>
     <string name="scripts_none">Скриптів ще не встановлено.</string>
     <string name="scripts_none_hint">Імпортуйте файл або вставте вихідний код нижче, щоб додати скрипт.</string>
     <string name="editor_label">Код скрипта</string>

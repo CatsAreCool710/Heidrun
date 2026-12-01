@@ -35,6 +35,7 @@ import fail.terrible.dev.heydrun.ScriptRepo
 import fail.terrible.dev.heydrun.script.ScriptInfo
 import fail.terrible.dev.heydrun.script.ScriptsUiState
 import fail.terrible.dev.heydrun.ui.script.ScriptsScreen
+import fail.terrible.dev.heydrun.ui.script.scriptFileName
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -43,7 +44,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The Scripts screen's ways into the editor: Edit on a card or a script's Browse page. */
+/** The Scripts screen's ways into the editor: Edit on a card or a script's Browse page, and New script. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class ScriptsScreenTest {
@@ -74,6 +75,35 @@ class ScriptsScreenTest {
                 )
             }
         }
+    }
+
+    @Test
+    fun theFileNameGainsItsExtensionOnce() {
+        assertEquals("hello.hex", scriptFileName(" hello ", "hex"))
+        assertEquals("hello.hex", scriptFileName("hello.hex", "hex"))
+    }
+
+    @Test
+    fun aNewScriptIsNamedThenWrittenInTheEditor() {
+        show()
+        rule.onNodeWithText(str(R.string.scripts_new)).performClick()
+        rule.onNodeWithText(str(R.string.scripts_name_hint, "hex"), substring = true).performTextInput("hello")
+        rule.onNodeWithText(str(R.string.scripts_new_write)).performClick()
+        // The editor, titled with the file it saves as, empty.
+        rule.onNodeWithText("hello.hex").assertExists()
+        rule.onNodeWithText(str(R.string.save)).performClick()
+        assertEquals(listOf("hello.hex" to ""), saved)
+    }
+
+    @Test
+    fun aNameAlreadyInstalledIsntOpenedAsNew() {
+        show()
+        rule.onNodeWithText(str(R.string.scripts_new)).performClick()
+        rule.onNodeWithText(str(R.string.scripts_name_hint, "hex"), substring = true).performTextInput("greet")
+        rule.onNodeWithText(str(R.string.scripts_new_write)).performClick()
+        // Still the dialog, saying why.
+        assertTrue(rule.onAllNodesWithText(str(R.string.scripts_new_exists, "greet.hex"), substring = true).fetchSemanticsNodes().isNotEmpty())
+        assertEquals(0, rule.onAllNodesWithText(str(R.string.editor_tools)).fetchSemanticsNodes().size)
     }
 
     @Test

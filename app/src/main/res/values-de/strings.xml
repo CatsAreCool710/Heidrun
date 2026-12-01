@@ -2617,6 +2617,10 @@
     <string name="catalogue_err_no_name">Es hat keinen Namen: Gib ihm ein @name im Kopf oder einen Dateinamen auf .hex.</string>
     <string name="scripts_import_file">Datei importieren…</string>
     <string name="scripts_paste">Einfügen…</string>
+    <string name="scripts_new">Neues Skript…</string>
+    <string name="scripts_new_title">Neues Skript</string>
+    <string name="scripts_new_write">Schreiben</string>
+    <string name="scripts_new_exists">Ein Skript namens %1$s ist schon installiert. Wähle dort Bearbeiten, um es zu ändern.</string>
     <string name="scripts_none">Noch keine Skripte installiert.</string>
     <string name="scripts_none_hint">Importiere eine Datei oder füge unten Quelltext ein, um eines hinzuzufügen.</string>
     <string name="editor_label">Skript-Quelltext</string>

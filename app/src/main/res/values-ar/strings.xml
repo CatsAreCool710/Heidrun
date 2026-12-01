@@ -2617,6 +2617,10 @@
     <string name="catalogue_err_no_name">ليس له اسم: أضف ‎@name في ترويسته أو اسم ملف ينتهي بـ ‎.hex.</string>
     <string name="scripts_import_file">استيراد ملف…</string>
     <string name="scripts_paste">لصق…</string>
+    <string name="scripts_new">نص برمجي جديد…</string>
+    <string name="scripts_new_title">نص برمجي جديد</string>
+    <string name="scripts_new_write">اكتب</string>
+    <string name="scripts_new_exists">يوجد نص برمجي مثبت باسم %1$s. اختر تعديل عليه لتغييره.</string>
     <string name="scripts_none">لم تُثبَّت أي سكربتات بعد.</string>
     <string name="scripts_none_hint">استورد ملفاً أو ألصق الكود المصدري أدناه لإضافة سكربت.</string>
     <string name="editor_label">مصدر النص البرمجي</string>

@@ -122,6 +122,7 @@ fun ScriptsScreen(
     onRemoveRepo: (String) -> Unit = {},
 ) {
     var pasting by remember { mutableStateOf(false) }
+    var naming by remember { mutableStateOf(false) }
     var browsing by remember { mutableStateOf(false) }
     var editingName by remember { mutableStateOf<String?>(null) }
     // Browse scripts keeps its page while a script from it is edited, so Back returns there.
@@ -133,7 +134,8 @@ fun ScriptsScreen(
         if (fromCatalogue && catalogue.scripts.isEmpty() && catalogue.removed.isEmpty() && !catalogue.loading) onBrowse()
     }
 
-    // Full-screen source editor, over the list or Browse scripts.
+    // Full-screen source editor, over the list or Browse scripts. A new script is saved, switched
+    // off as any is, when it's first saved.
     val editing = editingName
     if (editing != null) {
         ScriptEditorScreen(
@@ -207,6 +209,11 @@ fun ScriptsScreen(
                 onClick = { browsing = true; onBrowse() },
                 modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp),
             )
+            KitButton(
+                label = stringResource(R.string.scripts_new),
+                onClick = { naming = true },
+                modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp),
+            )
             Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitButton(label = stringResource(R.string.scripts_import_file), onClick = { onImportFile() }, modifier = Modifier.weight(1f))
                 KitButton(label = stringResource(R.string.scripts_paste), onClick = { pasting = true }, modifier = Modifier.weight(1f))
@@ -216,6 +223,42 @@ fun ScriptsScreen(
 
     if (pasting) PasteDialog(state.backendName, onDismiss = { pasting = false }) { name, src ->
         pasting = false; onPaste(name, src)
+    }
+    if (naming) NewScriptDialog(state.backendName, taken = state.scripts.map { it.name }.toSet(), onDismiss = { naming = false }) { name ->
+        naming = false; editingName = name
+    }
+}
+
+/** The file name a script called [name] is saved as: with its extension, as installing adds it. */
+internal fun scriptFileName(name: String, ext: String): String =
+    name.trim().let { if (it.endsWith(".$ext", ignoreCase = true)) it else "$it.$ext" }
+
+/** Name a new script, then write it in the editor; a name already installed is refused. */
+@Composable
+private fun NewScriptDialog(ext: String, taken: Set<String>, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
+    var name by remember { mutableStateOf("") }
+    val nameLabel = stringResource(R.string.scripts_name_hint, ext)
+    val file = scriptFileName(name, ext)
+    val blocked = when {
+        name.isBlank() -> stringResource(R.string.kit_needed, nameLabel)
+        taken.any { it.equals(file, ignoreCase = true) } -> stringResource(R.string.scripts_new_exists, file)
+        else -> null
+    }
+    KitDialog(
+        title = stringResource(R.string.scripts_new_title),
+        onDismiss = onDismiss,
+        contentTakesFocus = true,
+        confirm = DialogAction(stringResource(R.string.scripts_new_write), blockedBy = blocked) { onConfirm(file) },
+    ) {
+        KitField(
+            value = name,
+            onValueChange = { name = it },
+            label = nameLabel,
+            modifier = Modifier.tvInitialFocus(),
+            kind = FieldKind.IDENTIFIER,
+            required = true,
+            error = if (tried && blocked != null) blocked else null,
+        )
     }
 }
 

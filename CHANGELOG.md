@@ -44,6 +44,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 ### Scripts
 - Browse scripts is a short list: one button for each script, its name, summary and whether it's installed, under a heading for each category, with a category to show and a search. Each opens a page of its own with what it does, its commands and their help, what it reaches, and Install, Update, Turn on or off, Edit and Remove; Back from the editor returns to it. Repositories and installing from a link have their own page, and Update all updates every script you haven't changed.
+- New script, on the Scripts screen, names a script of your own and opens the editor to write it, with Where am I, Go to line and Find, where Paste had only a small box. A name already installed is refused, saying to edit that one instead.
 - Scripts have categories, Fun, Games, Text effects, Tools, Channel moderation and Music and media, and a short summary. A script in Games has the Game badge, in place of @game.
 - Sixteen new scripts in the catalogue: rps, roulette, hangman and slots; fortune, quote and karma; smallcaps; calc, seen, weather, define, remind and tell; greet and poll.
 - The script language: a built-in function or field comes before a script's alias of the same name, so a script's /calc no longer takes $calc() from every script. unsetat takes an entry out of a map or list. A ; straight after text is text, so a message can have one; a note after code still needs a space before it. An alias used without brackets gives back its list or map.

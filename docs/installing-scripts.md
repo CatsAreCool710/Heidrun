@@ -14,8 +14,9 @@ Open **Settings**, then **Extras**, choose **Manage** under Scripts, and choose 
 - what it reaches beyond Heydrun: the internet, a file you pick, notifications, raw IRC lines, or
   nothing at all
 
-Choose **Install**. Every script installs **switched off**, so you can read it first: on the Scripts
-screen, **Edit** shows its source, and its switch turns it on. A script that offers options of its
+Choose **Install**. Every script installs **switched off**, so you can read it first: **Edit**, on its
+page or on the Scripts screen, shows its source, and **Turn on**, or its switch on the Scripts screen,
+turns it on. A script that offers options of its
 own shows them as switches under it, once it's on.
 
 When a newer version is in the catalogue, Browse scripts offers **Update**. If you've edited the
@@ -40,6 +41,8 @@ Anyone can run a repository: see [running your own](https://github.com/CatsAreCo
   `https://` address.
 - **Import file** on the Scripts screen adds one from your phone.
 - **Paste** adds one you've copied.
+- **New script** on the Scripts screen asks for a name, then opens the editor to write one. It's
+  saved when you first choose Save.
 
 These start switched off too.
 

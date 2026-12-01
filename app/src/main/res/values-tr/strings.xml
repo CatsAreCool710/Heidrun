@@ -2617,6 +2617,10 @@
     <string name="catalogue_err_no_name">Adı yok: başlığına bir @name ekleyin ya da .hex ile biten bir dosya adı verin.</string>
     <string name="scripts_import_file">Dosya içe aktar…</string>
     <string name="scripts_paste">Yapıştır…</string>
+    <string name="scripts_new">Yeni betik…</string>
+    <string name="scripts_new_title">Yeni betik</string>
+    <string name="scripts_new_write">Yaz</string>
+    <string name="scripts_new_exists">%1$s adlı bir betik zaten kurulu. Değiştirmek için onda Düzenle\'yi seçin.</string>
     <string name="scripts_none">Henüz betik yüklenmedi.</string>
     <string name="scripts_none_hint">Bir tane eklemek için dosya içe aktarın ya da aşağıya kaynak yapıştırın.</string>
     <string name="editor_label">Betik kaynağı</string>

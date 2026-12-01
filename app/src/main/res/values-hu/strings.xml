@@ -2617,6 +2617,10 @@
     <string name="catalogue_err_no_name">Nincs neve: adj meg @name sort a fejlécében, vagy .hex végű fájlnevet.</string>
     <string name="scripts_import_file">Fájl importálása…</string>
     <string name="scripts_paste">Beillesztés…</string>
+    <string name="scripts_new">Új szkript…</string>
+    <string name="scripts_new_title">Új szkript</string>
+    <string name="scripts_new_write">Megírás</string>
+    <string name="scripts_new_exists">Már telepítve van egy %1$s nevű szkript. A módosításhoz válaszd rajta a Szerkesztést.</string>
     <string name="scripts_none">Még nincs telepített szkript.</string>
     <string name="scripts_none_hint">Importálj egy fájlt, vagy illessz be forráskódot alább egy szkript hozzáadásához.</string>
     <string name="editor_label">Szkript forrása</string>

@@ -2617,6 +2617,10 @@
     <string name="catalogue_err_no_name">它没有名称：请在头部写 @name，或使用以 .hex 结尾的文件名。</string>
     <string name="scripts_import_file">导入文件…</string>
     <string name="scripts_paste">粘贴…</string>
+    <string name="scripts_new">新建脚本…</string>
+    <string name="scripts_new_title">新建脚本</string>
+    <string name="scripts_new_write">编写</string>
+    <string name="scripts_new_exists">已安装名为 %1$s 的脚本。要修改它，请选择它的编辑。</string>
     <string name="scripts_none">尚未安装任何脚本。</string>
     <string name="scripts_none_hint">导入文件，或在下方粘贴源代码即可添加。</string>
     <string name="editor_label">脚本源代码</string>

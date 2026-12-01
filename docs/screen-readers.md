@@ -308,7 +308,7 @@ Links can be reached with the keyboard.
 
 ## Editing scripts
 
-The script editor, on the Scripts screen (Settings, Extras, then Manage under Scripts, or More actions, Scripts), is a normal text field, so your screen reader's reading controls move through it by character, word or line. The keyboard doesn't autocorrect or capitalise, so code stays as you type it. **Tools** in the toolbar has the rest, and each has a keyboard shortcut:
+The script editor opens from **Edit** on a script, on the Scripts screen (Settings, Extras, then Manage under Scripts, or More actions, Scripts) or on its page in Browse scripts, and from **New script** for one of your own. It's a normal text field, so your screen reader's reading controls move through it by character, word or line. The keyboard doesn't autocorrect or capitalise, so code stays as you type it. **Tools** in the toolbar has the rest, and each has a keyboard shortcut:
 
 | Tool | Shortcut | What it does |
 | --- | --- | --- |

@@ -2617,6 +2617,10 @@
     <string name="catalogue_err_no_name">名前がありません。ヘッダーに @name を書くか、.hex で終わるファイル名にしてください。</string>
     <string name="scripts_import_file">ファイルをインポート…</string>
     <string name="scripts_paste">貼り付け…</string>
+    <string name="scripts_new">新しいスクリプト…</string>
+    <string name="scripts_new_title">新しいスクリプト</string>
+    <string name="scripts_new_write">書く</string>
+    <string name="scripts_new_exists">%1$s という名前のスクリプトはすでにインストールされています。変更するにはその編集を選んでください。</string>
     <string name="scripts_none">スクリプトはまだインストールされていません。</string>
     <string name="scripts_none_hint">ファイルをインポートするか、下にソースを貼り付けて追加してください。</string>
     <string name="editor_label">スクリプトのソース</string>

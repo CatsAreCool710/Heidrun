@@ -2617,6 +2617,10 @@
     <string name="catalogue_err_no_name">Não tem nome: dê um @name no cabeçalho ou um nome de arquivo terminado em .hex.</string>
     <string name="scripts_import_file">Importar ficheiro…</string>
     <string name="scripts_paste">Colar…</string>
+    <string name="scripts_new">Novo script…</string>
+    <string name="scripts_new_title">Novo script</string>
+    <string name="scripts_new_write">Escrever</string>
+    <string name="scripts_new_exists">Já existe um script instalado chamado %1$s. Escolha Editar nele para alterá-lo.</string>
     <string name="scripts_none">Ainda não há scripts instalados.</string>
     <string name="scripts_none_hint">Importe um ficheiro ou cole código-fonte abaixo para adicionar um.</string>
     <string name="editor_label">Código do script</string>

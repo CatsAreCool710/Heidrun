@@ -50,6 +50,48 @@ internal class FakeIrcState(
 
     @Synchronized fun account(name: String, password: String) { accounts[fold(name)] = password }
 
+    /**
+     * draft/account-registration: a REGISTER needs a VERIFY with [verifyCode] first, as when
+     * the network emails a code. False registers at once.
+     */
+    @Volatile var registerNeedsVerify = false
+    val verifyCode = "39gvcdg4myvnmdcfhvd6exsv4n"
+    /** The account and password waiting for VERIFY. */
+    private var pendingRegistration: Pair<String, String>? = null
+
+    /** REGISTER {account|*} {email|*} password, answered as the IRCv3 spec words it. */
+    private fun register(p: List<String>): List<String> {
+        val acct = p.getOrNull(0)?.takeIf { it != "*" } ?: nick
+        val pw = p.getOrNull(2) ?: return listOf(":srv FAIL REGISTER UNACCEPTABLE_PASSWORD $acct :No password given")
+        return when {
+            loggedInAs != null -> listOf(":srv FAIL REGISTER ALREADY_AUTHENTICATED $acct :You're already logged in")
+            accounts.containsKey(fold(acct)) -> listOf(":srv FAIL REGISTER ACCOUNT_EXISTS $acct :Account already exists")
+            pw.length < 4 -> listOf(":srv FAIL REGISTER WEAK_PASSWORD $acct :Password is too weak")
+            registerNeedsVerify -> {
+                pendingRegistration = acct to pw
+                listOf(":srv REGISTER VERIFICATION_REQUIRED $acct :Account created, pending verification; verification code has been sent to you@example.org")
+            }
+            else -> {
+                accounts[fold(acct)] = pw
+                loggedInAs = acct
+                listOf(":srv REGISTER SUCCESS $acct :Account successfully registered", ":srv 900 $nick $nick!u@h $acct :You are now logged in as $acct")
+            }
+        }
+    }
+
+    /** VERIFY {account|*} code. */
+    private fun verify(p: List<String>): List<String> {
+        val acct = p.getOrNull(0)?.takeIf { it != "*" } ?: nick
+        val pending = pendingRegistration
+        if (pending == null || fold(pending.first) != fold(acct) || p.getOrNull(1) != verifyCode) {
+            return listOf(":srv FAIL VERIFY INVALID_CODE $acct :Invalid verification code")
+        }
+        pendingRegistration = null
+        accounts[fold(acct)] = pending.second
+        loggedInAs = acct
+        return listOf(":srv VERIFY SUCCESS $acct :Account successfully registered", ":srv 900 $nick $nick!u@h $acct :You are now logged in as $acct")
+    }
+
     /** QuakeNet's Q, at Q@CServe.quakenet.org, logging in [accounts] by AUTH or CHALLENGEAUTH. */
     @Volatile var quakeNetQ = false
     /** The challenge Q last gave, which CHALLENGEAUTH answers. */
@@ -365,6 +407,8 @@ internal class FakeIrcState(
                 }
             }
             "AUTHENTICATE" -> sasl(p.getOrNull(0) ?: return null, acked)
+            "REGISTER" -> if ("draft/account-registration" in acked) register(p) else listOf(":srv 421 $me REGISTER :Unknown command")
+            "VERIFY" -> if ("draft/account-registration" in acked) verify(p) else listOf(":srv 421 $me VERIFY :Unknown command")
             "NICKSERV", "NS" -> nickServ(p.joinToString(" "))
             "PRIVMSG" -> when {
                 p.getOrNull(0)?.let { fold(it.substringBefore('@')) } == "nickserv" -> nickServ(p.getOrNull(1).orEmpty())

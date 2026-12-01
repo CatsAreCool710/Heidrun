@@ -60,6 +60,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 // Logged in, by SASL or NickServ; NickServ may say so too, so once.
                 if (acct != null && _state.value.connections[netId]?.myAccount == null) playAppSoundOnce(netId, AppSound.IDENTIFIED, acct)
                 setNetConn(netId) { it.copy(myAccount = acct) }
+                if (acct != null) identifyAnswered(netId)
             }
             scriptEvent("ACCOUNT", netId, "", ev.nick, ev.account.takeIf { it != "*" }.orEmpty(), isMe,
                 fields = mapOf("account" to ev.account.takeIf { it != "*" }.orEmpty()))

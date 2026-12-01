@@ -165,8 +165,21 @@ internal class FakeIrcState(
         }
     }
 
-    /** NickServ answering [text], in the words of the services package. */
+    /** NickServ slow to answer: its answers wait in [heldNickServ] until [takeHeldNickServ]. */
+    @Volatile var holdNickServ = false
+    private val heldNickServ = mutableListOf<String>()
+
+    @Synchronized fun takeHeldNickServ(): List<String> = heldNickServ.toList().also { heldNickServ.clear() }
+
     private fun nickServ(text: String): List<String> {
+        val answer = nickServAnswer(text)
+        if (!holdNickServ) return answer
+        heldNickServ += answer
+        return emptyList()
+    }
+
+    /** NickServ answering [text], in the words of the services package. */
+    private fun nickServAnswer(text: String): List<String> {
         val s = services ?: return listOf(":srv 401 $nick NickServ :No such nick/channel")
         val words = text.trim().split(Regex("\\s+"))
         val me = nick

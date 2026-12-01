@@ -72,6 +72,14 @@ internal fun serviceNoticeSound(from: String, text: String, nickServ: String = "
     }
 }
 
+/** How long channels wait to be joined for NickServ's answer to the Service auth command. */
+internal const val IDENTIFY_WAIT_MS = 10_000L
+
+/** NickServ has answered the Service auth command, or you're logged in: channels may be joined. */
+internal fun IrcViewModel.identifyAnswered(netId: String) {
+    identifyWaits.remove(netId)?.complete(Unit)
+}
+
 /**
  * Sends a network's Service auth command, such as /msg NickServ IDENTIFY: a /command as typed,
  * anything else as a raw line.

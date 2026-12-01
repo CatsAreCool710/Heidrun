@@ -77,6 +77,9 @@ internal class FakeIrcServer(
         state.observe(line)
     }
 
+    /** Sends what NickServ was holding back, as it answers at last. */
+    fun releaseNickServ() = state.takeHeldNickServ().forEach { send(it) }
+
     /** Closes the client's connection, as a server that went away would; the next is accepted. */
     fun drop() {
         synchronized(this) { runCatching { client?.close() } }

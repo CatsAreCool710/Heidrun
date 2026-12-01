@@ -108,6 +108,46 @@ class VmAuthTest : VmTest() {
         }
     }
 
+    /** As [identifying], with NickServ slow to answer until the test releases it. */
+    private fun slowNickServ(password: String = "hunter2") = app(
+        profile = { copy(serviceAuthCommand = "/msg NickServ IDENTIFY me $password", autoJoin = listOf(AutoJoinChannel("#c"))) },
+        network = { services = FakeIrcState.Services.ATHEME; account("me", "hunter2"); holdNickServ = true },
+    )
+
+    /** [ms] pass on Android's clock, with what was due meanwhile run. */
+    private fun VmHarness.later(ms: Long) {
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(ms))
+        hear(":srv NOTICE me :later")
+    }
+
+    @Test
+    fun channelsWaitForNickServToSayYoureIdentified() {
+        val h = slowNickServ()
+        h.sent { it == "PRIVMSG NickServ :IDENTIFY me hunter2" }
+        h.later(3000)
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("JOIN") })
+        h.server.releaseNickServ()
+        h.sent { it == "JOIN #c" }
+    }
+
+    @Test
+    fun aWrongPasswordJoinsAtOnceToo() {
+        val h = slowNickServ(password = "wrong")
+        h.sent { it.startsWith("PRIVMSG NickServ :IDENTIFY") }
+        h.server.releaseNickServ()
+        h.sent { it == "JOIN #c" }
+    }
+
+    @Test
+    fun aSilentNickServIsWaitedForOnlyAWhile() {
+        val h = slowNickServ()
+        h.sent { it.startsWith("PRIVMSG NickServ :IDENTIFY") }
+        h.later(5000)
+        assertTrue(h.server.pending().none { it.startsWith("JOIN") })
+        h.later(6000)
+        h.sent { it == "JOIN #c" }
+    }
+
     @Test
     fun withoutServicesThereIsNoPrompt() {
         val h = app(profile = { copy(autoJoin = listOf(AutoJoinChannel("#c"))) })

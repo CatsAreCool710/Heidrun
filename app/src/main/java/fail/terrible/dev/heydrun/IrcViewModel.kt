@@ -1826,6 +1826,8 @@ class IrcViewModel(
     internal val authServNetworks: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** When each network's Service auth command was last sent, so NickServ asking just after isn't answered twice. */
     internal val serviceAuthSentAtMs = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    /** Channels waiting to be joined until NickServ answers the Service auth command, by network. */
+    internal val identifyWaits = java.util.concurrent.ConcurrentHashMap<String, kotlinx.coroutines.CompletableDeferred<Unit>>()
     /**
      * The user@host of the NickServ that first spoke on each connection: only it is answered by
      * identifying again, so someone taking the nick while services are away isn't sent the password.

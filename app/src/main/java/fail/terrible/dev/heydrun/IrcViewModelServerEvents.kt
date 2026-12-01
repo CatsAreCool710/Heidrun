@@ -997,7 +997,17 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             // Service auth command (e.g. /msg NickServ IDENTIFY password)
                             //    Runs first, before autojoin, so channels with +r can be joined.
                             profile?.serviceAuthCommand?.takeIf { it.isNotBlank() }?.let { cmd ->
+                                // Not logged in yet, as by SASL: channels wait for NickServ to say
+                                // you're identified, or that the password is wrong, for a while at
+                                // most, as HexChat holds its auto-join until it hears.
+                                val wait = if (_state.value.connections[netId]?.myAccount == null && !rt.client.isBouncer) {
+                                    kotlinx.coroutines.CompletableDeferred<Unit>().also { identifyWaits[netId] = it }
+                                } else null
                                 sendServiceAuth(netId, rt.client, cmd)
+                                if (wait != null) {
+                                    kotlinx.coroutines.withTimeoutOrNull(IDENTIFY_WAIT_MS) { wait.await() }
+                                    identifyWaits.remove(netId, wait)
+                                }
                             }
 
                             // 3. Optional delay before autojoin & commands

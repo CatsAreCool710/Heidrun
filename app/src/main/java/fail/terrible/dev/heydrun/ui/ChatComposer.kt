@@ -278,16 +278,7 @@ internal fun ChatComposer(
     // Nick-hint query: non-null when the word at cursor starts with "@" and has ≥1 char after it.
     // Only active in channel buffers (not server buffers or DCC chat).
     val nickQuery = remember(input.text, completionNicks) {
-        if (completionNicks.isEmpty()) return@remember null
-        val t = input.text
-        // Find the last "@" that starts a word token before the cursor
-        val atIdx = t.lastIndexOf('@')
-        if (atIdx < 0) return@remember null
-        // An @ inside a word, as in an email address, is not a mention.
-        if (atIdx > 0 && t[atIdx - 1].let { it.isLetterOrDigit() || it in "._+-" }) return@remember null
-        val token = t.substring(atIdx + 1)
-        // Only trigger if the token after "@" is non-empty and contains no spaces (still typing)
-        if (token.isNotEmpty() && !token.contains(' ')) token else null
+        if (completionNicks.isEmpty()) null else mentionQuery(input.text)
     }
 
     Column(modifier = Modifier

@@ -20,11 +20,12 @@ package fail.terrible.dev.heydrun
 
 import fail.terrible.dev.heydrun.ui.NickCycle
 import fail.terrible.dev.heydrun.ui.completeNickIn
+import fail.terrible.dev.heydrun.ui.mentionQuery
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Tab completing nicks in the message box, as a physical keyboard's Tab and Shift+Tab do. */
+/** Tab completing nicks in the message box, as a physical keyboard's Tab and Shift+Tab do, and @ mention hints. */
 class NickCompletionTest {
     private val nicks = listOf("@Bob", "+bobby", "alice", "carol", "Bob")
 
@@ -84,5 +85,21 @@ class NickCompletionTest {
         assertNull(tab("@"))
         assertNull(completeNickIn("bo", 2, collapsed = false, nicks = nicks, previous = null, backwards = false))
         assertNull(completeNickIn("bo", 2, collapsed = true, nicks = emptyList(), previous = null, backwards = false))
+    }
+
+    @Test
+    fun aMentionIsWhatFollowsAnAtStartingAWord() {
+        assertEquals("ca", mentionQuery("hi @ca"))
+        assertEquals("bob", mentionQuery("@bob"))
+        assertEquals("x", mentionQuery("(@x"))
+    }
+
+    @Test
+    fun anEmailAddressOrAFinishedMentionIsnt() {
+        assertNull(mentionQuery("mail me@example.org"))
+        assertNull(mentionQuery("a.b@c"))
+        assertNull(mentionQuery("hi @carol and"))
+        assertNull(mentionQuery("hi @"))
+        assertNull(mentionQuery("no at here"))
     }
 }

@@ -115,6 +115,19 @@ internal data class NickCycle(
 )
 
 /**
+ * What's being typed after an @ that starts a mention at the end of [text], for the nick hints:
+ * null when there's none, as for an @ inside a word, such as an email address's, or once a space
+ * follows it.
+ */
+internal fun mentionQuery(text: String): String? {
+    val atIdx = text.lastIndexOf('@')
+    if (atIdx < 0) return null
+    if (atIdx > 0 && text[atIdx - 1].let { it.isLetterOrDigit() || it in "._+-" }) return null
+    val token = text.substring(atIdx + 1)
+    return if (token.isNotEmpty() && !token.contains(' ')) token else null
+}
+
+/**
  * Tab completion of the word before [cursor] in [text] against [nicks], for anyone with a
  * physical keyboard: the first match, alphabetically, or while [previous] is still what the field
  * holds, the next one ([backwards], the one before). A nick at the start of the line gets ": "

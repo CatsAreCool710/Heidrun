@@ -71,8 +71,8 @@ private fun CatalogueScript.key() = repo.url + "\n" + name
 /**
  * Browse scripts, in three pages so a screen reader has little to go through on each: the list,
  * one button a script under a heading for each category, with a category to show and a search;
- * a script's own page, with what it does and reaches and Install, Update, Turn on or off and
- * Remove; and the repositories with installing from a link. Back goes up a page, and to the
+ * a script's own page, with what it does and reaches and Install, Update, Turn on or off, Edit
+ * and Remove; and the repositories with installing from a link. Back goes up a page, and to the
  * script last opened.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -89,6 +89,8 @@ internal fun ScriptCatalogueScreen(
     onToggle: (name: String, enabled: Boolean) -> Unit,
     onRemove: (name: String) -> Unit,
     onUpdateAll: (List<CatalogueScript>) -> Unit = {},
+    /** Open an installed script, by its file name, in the editor. */
+    onEdit: (name: String) -> Unit = {},
 ) {
     // "list", "script" or "sources", and the script open or last opened, by key.
     var page by rememberSaveable { mutableStateOf("list") }
@@ -127,7 +129,7 @@ internal fun ScriptCatalogueScreen(
         when {
             page == "script" && open != null -> ScriptPage(
                 open, installed.firstOrNull { it.name == "${open.name}.hex" }, state,
-                onInstall, onToggle, onRemove, Modifier.padding(pad),
+                onInstall, onToggle, onRemove, onEdit, Modifier.padding(pad),
             )
             page == "sources" -> Column(
                 Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(12.dp),
@@ -300,6 +302,7 @@ private fun ScriptPage(
     onInstall: (CatalogueScript) -> Unit,
     onToggle: (String, Boolean) -> Unit,
     onRemove: (String) -> Unit,
+    onEdit: (String) -> Unit,
     modifier: Modifier,
 ) {
     Column(
@@ -339,6 +342,10 @@ private fun ScriptPage(
                 KitButton(
                     label = stringResource(if (mine.enabled) R.string.catalogue_turn_off else R.string.catalogue_turn_on),
                     onClick = { onToggle(file, !mine.enabled) },
+                )
+                KitButton(
+                    label = stringResource(R.string.edit), onClick = { onEdit(file) },
+                    description = stringResource(R.string.edit_named, s.name), style = ButtonStyle.TEXT,
                 )
                 KitButton(
                     label = stringResource(R.string.remove), onClick = { onRemove(file) },

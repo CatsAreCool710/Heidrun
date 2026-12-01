@@ -123,6 +123,9 @@ fun ScriptsScreen(
 ) {
     var pasting by remember { mutableStateOf(false) }
     var browsing by remember { mutableStateOf(false) }
+    var editingName by remember { mutableStateOf<String?>(null) }
+    // Browse scripts keeps its page while a script from it is edited, so Back returns there.
+    val pages = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     // With scripts from a catalogue installed, its list is read once on opening, so a script it
     // has taken out says so here, and updates are seen. Nothing is fetched without one.
     val fromCatalogue = state.scripts.any { it.catalogueVersion != null }
@@ -130,26 +133,7 @@ fun ScriptsScreen(
         if (fromCatalogue && catalogue.scripts.isEmpty() && catalogue.removed.isEmpty() && !catalogue.loading) onBrowse()
     }
 
-    // Browse scripts, which reads the catalogues only once it's opened.
-    if (browsing) {
-        ScriptCatalogueScreen(
-            state = catalogue,
-            installed = state.scripts,
-            onBack = { browsing = false },
-            onReload = onBrowse,
-            onInstall = onInstallFromCatalogue,
-            onInstallLink = onInstallLink,
-            onAddRepo = onAddRepo,
-            onRemoveRepo = onRemoveRepo,
-            onToggle = onToggle,
-            onRemove = onRemove,
-            onUpdateAll = onUpdateAllFromCatalogue,
-        )
-        return
-    }
-    var editingName by remember { mutableStateOf<String?>(null) }
-
-    // Full-screen source editor
+    // Full-screen source editor, over the list or Browse scripts.
     val editing = editingName
     if (editing != null) {
         ScriptEditorScreen(
@@ -162,6 +146,26 @@ fun ScriptsScreen(
         )
         return
     }
+
+    // Browse scripts, which reads the catalogues only once it's opened.
+    if (browsing) pages.SaveableStateProvider("browse") {
+        ScriptCatalogueScreen(
+            state = catalogue,
+            installed = state.scripts,
+            // Left for the list: opened again, it starts at its list.
+            onBack = { browsing = false; pages.removeState("browse") },
+            onReload = onBrowse,
+            onInstall = onInstallFromCatalogue,
+            onInstallLink = onInstallLink,
+            onAddRepo = onAddRepo,
+            onRemoveRepo = onRemoveRepo,
+            onToggle = onToggle,
+            onRemove = onRemove,
+            onUpdateAll = onUpdateAllFromCatalogue,
+            onEdit = { editingName = it },
+        )
+    }
+    if (browsing) return
 
     Scaffold(
         topBar = {

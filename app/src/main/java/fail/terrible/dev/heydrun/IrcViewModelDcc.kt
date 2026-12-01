@@ -52,6 +52,13 @@ import kotlinx.coroutines.flow.first
 internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: PartialTransfer?) {
     val st = _state.value
 
+    // DCC off: nothing is fetched, as for a chat; the offer waits until it's turned on.
+    if (!st.settings.dccEnabled) {
+        append(serverKey(offer.netId.ifBlank { st.activeNetworkId ?: "" }), from = null,
+            text = "*** " + appContext.getString(R.string.vm_dcc_disabled), isHighlight = true)
+        return
+    }
+
     if (dccBlockedByLanPermission(offer)) {
         // Ask now, as connecting to a server on the network does; accepting goes on if allowed,
         // and only a refusal is explained.

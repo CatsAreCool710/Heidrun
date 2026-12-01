@@ -85,6 +85,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- With DCC turned off, a file someone offers can no longer be accepted, as a chat already couldn't: Heydrun says DCC is off in settings, and the offer waits until it's on.
 - On Ergo, NickServ refusing your password ("Authentication failed: ...") played no Identify failed sound, and accepting it ("You're now logged in as") was missed too. Both are recognised now, as Anope's and Atheme's were. So are OFTC's NickServ, DALnet's (its "This nick is owned by someone else", and IDENTIFY sent to NickServ@services.dal.net), and the services that do NickServ's job under their own names: Undernet's X, QuakeNet's Q and GameSurge's AuthServ.
 - A WHOIS for someone not online said only "No such nick/channel", not who, and its End of WHOIS went to the server buffer rather than where you asked. Now it says the nick, as the server does, and all of it is where you asked. "No such server" and "No such nickname" say what they name too.
 - A notice you sent to a channel with /notice was shown twice on servers with echo-message: once as you sent it, and again as the server sent it back.

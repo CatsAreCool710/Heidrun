@@ -76,6 +76,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- Someone added to the notify list just as you connected wasn't watched until you reconnected, and someone removed then came back.
 - Renaming a network so only its capitals changed, such as Libera to libera, left its logs where Heydrun no longer looked, so it seemed to have none. They now move with it.
 - A DCC file whose name has spaces, sent without quotes, couldn't be resumed: the resume request was misread. And a received file with a name over 120 characters lost its extension when shortened; it now keeps it.
 - A message arriving just as a DCC send finished could vanish from its buffer.

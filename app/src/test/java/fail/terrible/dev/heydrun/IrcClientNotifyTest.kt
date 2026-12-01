@@ -119,6 +119,18 @@ class IrcClientNotifyTest {
     }
 
     @Test
+    fun changesMadeAsYouConnectOutlastTheSavedList() {
+        val h = server("MONITOR=100")
+        // Added and removed before the saved list, not yet updated, is handed over.
+        h.run {
+            h.client.notifyAdd("dave")
+            h.client.notifyRemove("bob")
+            h.client.notifyStart(listOf("alice", "bob"))
+        }
+        assertEquals("MONITOR + dave,alice", h.server.expect { it.startsWith("MONITOR") })
+    }
+
+    @Test
     fun watchIsUsedWithoutMonitor() {
         val h = server("WATCH=128")
         h.run { h.client.notifyStart(listOf("alice", "bob")) }

@@ -44,18 +44,26 @@ private const val MAX_NICKS_CHARS = 400
 
 /** Hands over this connection's notify list; it goes to the server once the method is known. */
 suspend fun IrcClient.notifyStart(nicks: List<String>) {
+    // Added to what's there: a nick added as you connected is kept, and one removed then stays
+    // out, though the saved list may not have caught up. Each connection starts with none.
     synchronized(notifyLock) {
-        notifyWatched.clear()
-        for (n in nicks) clean(n)?.let { notifyWatched[casefold(it)] = it }
+        for (n in nicks) clean(n)?.let {
+            val f = casefold(it)
+            if (f !in notifyRemovedEarly) notifyWatched.putIfAbsent(f, it)
+        }
+        notifyRemovedEarly.clear()
+        notifyListGiven = true
     }
-    notifyListGiven = true
     notifyBegin()
 }
 
 /** Watches [nick] too. */
 suspend fun IrcClient.notifyAdd(nick: String) {
     val n = clean(nick) ?: return
-    synchronized(notifyLock) { notifyWatched[casefold(n)] = n }
+    synchronized(notifyLock) {
+        notifyWatched[casefold(n)] = n
+        notifyRemovedEarly.remove(casefold(n))
+    }
     if (notifyStarted) sendNotify('+', listOf(n))
 }
 
@@ -65,6 +73,7 @@ suspend fun IrcClient.notifyRemove(nick: String) {
     synchronized(notifyLock) {
         notifyWatched.remove(casefold(n))
         isonOnline.remove(casefold(n))
+        if (!notifyListGiven) notifyRemovedEarly.add(casefold(n))
     }
     if (notifyStarted) sendNotify('-', listOf(n))
 }

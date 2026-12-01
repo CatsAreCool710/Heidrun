@@ -487,6 +487,8 @@ class IrcClient(val config: IrcConfig) {
     internal val notifyLock = Any()
     /** Watched nicks as given, by casefold. */
     internal val notifyWatched = LinkedHashMap<String, String>()
+    /** Removed before the list was handed over, by casefold, so the saved list doesn't bring them back. */
+    internal val notifyRemovedEarly = HashSet<String>()
     /** The ViewModel has handed over this connection's list. */
     @Volatile internal var notifyListGiven = false
     /** The list has gone to the server by its method. */
@@ -2564,6 +2566,7 @@ class IrcClient(val config: IrcConfig) {
         watchLimit = -1
         synchronized(notifyLock) {
             notifyWatched.clear()
+            notifyRemovedEarly.clear()
             isonPending = 0
             isonAgain = false
             isonOwners.clear()

@@ -798,8 +798,8 @@ class DccManager(ctx: Context) {
     }
 
     /**
-     * Post-transfer check for an incoming DCC file: an empty file is removed; a truncated one is
-     * deleted when [deleteOnTruncation], else kept for resume, and either way
+     * Post-transfer check for an incoming DCC file: an empty file is removed, and is a failure when
+     * the offer gave a size; a truncated one is deleted when [deleteOnTruncation], else kept for resume, and either way
      * [DccIncompleteException] is thrown; with no advertised size, anything is accepted.
      */
     private fun verifyCompleteOrCleanup(
@@ -810,6 +810,8 @@ class DccManager(ctx: Context) {
     ) {
         if (received == 0L) {
             deleteSavedPathIfEmpty(savedPath)
+            // Nothing came of a file that has a size: not a received file.
+            if (expected > 0L) throw DccIncompleteException(received = 0L, expected = expected)
             return
         }
         if (expected > 0L && received < expected) {

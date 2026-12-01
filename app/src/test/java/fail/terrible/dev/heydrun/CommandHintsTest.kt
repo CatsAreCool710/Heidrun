@@ -62,4 +62,12 @@ class CommandHintsTest {
             .filterNot { it in serverCommands || "\"$it\"" in sources }
         assertEquals(emptyList<String>(), dead.sorted())
     }
+
+    @Test
+    fun everyHintedCommandIsInTheCommandsPage() {
+        val doc = File("../docs/commands.md").readText()
+        val missing = IRC_COMMANDS.map { it.name }.distinct()
+            .filterNot { Regex("`/" + Regex.escape(it) + "[ `]").containsMatchIn(doc) }
+        assertEquals(emptyList<String>(), missing.sorted())
+    }
 }

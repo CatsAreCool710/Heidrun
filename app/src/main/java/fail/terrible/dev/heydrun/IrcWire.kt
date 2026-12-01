@@ -246,7 +246,10 @@ internal fun splitByUtf8Bytes(text: String, maxBytes: Int): List<String> {
     while (off < bytes.size) {
         var len = minOf(maxBytes, bytes.size - off)
         // Back off to a codepoint boundary: continuation bytes are 10xxxxxx.
-        while (len > 1 && off + len < bytes.size && (bytes[off + len].toInt() and 0xC0) == 0x80) len--
+        fun continues(at: Int) = at < bytes.size && (bytes[at].toInt() and 0xC0) == 0x80
+        while (len > 0 && continues(off + len)) len--
+        // One character longer than [maxBytes] goes whole rather than cut into nonsense.
+        if (len == 0) { len = 1; while (continues(off + len)) len++ }
         out += String(bytes, off, len, Charsets.UTF_8)
         off += len
     }
@@ -292,8 +295,8 @@ internal fun multilineBatchTexts(wire: List<String>): List<Pair<String?, String>
 /**
  * Build the lines that send [lines] to [target] as multiline BATCHes. An input line too long for
  * one PRIVMSG is split with `+draft/multiline-concat`. A message larger than one batch's
- * max-lines/max-bytes becomes consecutive batches; [openTags] (label, reply tag) go on the first
- * only.
+ * max-lines/max-bytes becomes consecutive batches; [openTagsFor] is asked for each batch's
+ * opening tags, as each is a labeled response of its own.
  */
 internal fun buildMultilineWireLines(
     target: String,

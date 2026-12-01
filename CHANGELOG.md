@@ -85,6 +85,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- Restoring a backup without a network you were connected to no longer leaves that network's server buffer behind, saying Disconnected, for a network that's gone.
 - A file offered over DCC whose sender connected and hung up without sending any of it is a failed transfer, not a received one. Before, Heydrun said the file was received and a script's FILERCVD event got the path of a file that wasn't there.
 - A password field with Show password chosen is no longer marked as a password, so a screen reader reads what's in it. The dots Android draws kept the mark after Show.
 - Deleting a connected network no longer leaves its server buffer behind, saying Disconnected, for a network that's gone.

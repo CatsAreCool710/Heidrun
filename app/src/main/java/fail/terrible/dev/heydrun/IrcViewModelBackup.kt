@@ -83,6 +83,9 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
             if (orphanedIds.isNotEmpty()) {
                 withContext(Dispatchers.Main) {
                     for (id in orphanedIds) {
+                        // Gone, as deleteNetwork marks it, so the disconnect's own events don't
+                        // bring back its server buffer and connection after they're dropped.
+                        deletedNetworkIds.add(id)
                         // disconnectNetwork is idempotent and safe to call on a netId that
                         // isn't currently connected, so we don't need a connection check.
                         disconnectNetwork(id)

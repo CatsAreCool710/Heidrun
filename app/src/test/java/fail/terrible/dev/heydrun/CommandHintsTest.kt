@@ -51,4 +51,15 @@ class CommandHintsTest {
         val hinted = IRC_COMMANDS.map { it.name }.toSet()
         assertEquals(emptyList<String>(), handled.filterNot { it in hinted }.sorted())
     }
+    /** Server commands hinted without a handler of Heydrun's: they go to the server as typed. */
+    private val serverCommands = setOf("accept", "links", "lusers", "map", "silence", "stats", "whowas")
+
+    @Test
+    fun everyHintIsACommandThatsHandledOrTheServers() {
+        val sources = src.walkTopDown().filter { it.isFile && it.extension == "kt" && it.name != "ChatCommandHints.kt" }
+            .joinToString("\n") { it.readText() }
+        val dead = IRC_COMMANDS.map { it.name }.distinct()
+            .filterNot { it in serverCommands || "\"$it\"" in sources }
+        assertEquals(emptyList<String>(), dead.sorted())
+    }
 }

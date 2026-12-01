@@ -43,8 +43,10 @@ internal class VmHarness(
     /** Settings to start with, before connecting. */
     settings: UiSettings.() -> UiSettings = { this },
     profile: NetworkProfile.() -> NetworkProfile = { this },
+    /** The network as it is before the app connects: its services, accounts and people. */
+    network: FakeIrcState.() -> Unit = {},
 ) {
-    val server = FakeIrcServer(caps, welcome)
+    val server = FakeIrcServer(caps, welcome).also { it.state.network() }
     val ctx: Application = ApplicationProvider.getApplicationContext()
     val repo = SettingsRepository(ctx)
     val vm = IrcViewModel(repo, ctx)
@@ -66,7 +68,10 @@ internal class VmHarness(
             saslEnabled = false, saslMechanism = SaslMechanism.PLAIN, caps = CapPrefs(), autoJoin = emptyList(),
             autoClientCert = false,
         ).profile()
-        suspending { repo.upsertNetwork(net) }
+        // A SASL password is kept in the secret store, as the network's settings save it.
+        FakeAndroidKeyStore.install()
+        net.saslPassword?.let { repo.secretStore.setSaslPassword(netId, it) } ?: repo.secretStore.clearSaslPassword(netId)
+        suspending { repo.upsertNetwork(net.copy(saslPassword = null)) }
         waitFor { vm.state.value.settingsLoaded && vm.state.value.networks.any { it.id == netId } }
         // From the defaults: the store lasts the whole run, so an earlier test's settings are in it.
         vm.updateSettings { UiSettings().settings() }

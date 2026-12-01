@@ -35,8 +35,10 @@ abstract class VmTest {
         caps: String = "echo-message",
         /** What the test server says once logged in. */
         welcome: List<String> = DEFAULT_WELCOME,
+        /** The network as it is before the app connects: its services, accounts and people. */
+        network: FakeIrcState.() -> Unit = {},
         settings: UiSettings.() -> UiSettings = { this },
-    ) = VmHarness(caps = caps, welcome = welcome, settings = settings, profile = profile).also { harnesses += it }
+    ) = VmHarness(caps = caps, welcome = welcome, settings = settings, profile = profile, network = network).also { harnesses += it }
 
     @After
     fun tearDown() = harnesses.forEach { it.close() }

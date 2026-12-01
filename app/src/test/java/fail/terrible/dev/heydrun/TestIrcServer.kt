@@ -104,6 +104,7 @@ internal class FakeIrcServer(
                     client = s
                 }
                 accepted.incrementAndGet()
+                state.newConnection()
                 ready.countDown()
                 runCatching { while (true) handle(reader.readLine() ?: break) }
                 runCatching { s.close() }
@@ -128,7 +129,12 @@ internal class FakeIrcServer(
                     send(":srv CAP * NAK :${asked.joinToString(" ")}")
                 }
             }
-            line == "CAP END" -> welcome.forEach { send(it) }
+            line == "CAP END" -> {
+                // Addressed to the nick the client registered with, which a 433 may have changed.
+                for (w in welcome) send(state.toClient(w))
+                state.registered = true
+                state.afterWelcome().forEach { send(it) }
+            }
             cmd == "PING" -> send(":srv PONG srv :${line.substringAfter(':')}")
             else -> {
                 received.add(line)

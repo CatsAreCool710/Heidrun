@@ -30,6 +30,191 @@ internal class FakeIrcState(
     /** The client's nick, until it changes it. */
     @Volatile var nick: String,
 ) {
+    /** The nick the welcome addresses, the client's until a 433 made it pick another. */
+    private val welcomeNick = nick
+
+    /** Registered: the welcome is sent, and NICK changes the nick rather than choosing it. */
+    @Volatile var registered = false
+
+    /**
+     * Services, as each package words and does it: Atheme (Libera, from upstream), Anope 2.x
+     * and Ergo's own. Null for a network without them, as EFnet.
+     */
+    enum class Services { ATHEME, ANOPE, ERGO }
+    @Volatile var services: Services? = null
+
+    /** Registered accounts, by casefold, and their passwords; an account owns the nick of its name. */
+    private val accounts = HashMap<String, String>()
+    /** The account the client is logged in to, by SASL or NickServ; null before. */
+    @Volatile var loggedInAs: String? = null
+
+    @Synchronized fun account(name: String, password: String) { accounts[fold(name)] = password }
+
+    /** A new connection: not yet registered or logged in, its old session gone from the channels. */
+    @Synchronized fun newConnection() {
+        for (c in channels.values) c.members.remove(fold(nick))
+        registered = false
+        loggedInAs = null
+        saslMech = null
+        scramServerFirst = ""
+        scramAuthMessage = ""
+        nick = welcomeNick
+    }
+
+    /** [line] from the welcome, addressed to the client's nick now. */
+    fun toClient(line: String): String {
+        val words = line.split(' ').toMutableList()
+        if (words.size > 2 && words[2] == welcomeNick) words[2] = nick
+        return words.joinToString(" ")
+    }
+
+    private val nickServ get() = "NickServ!NickServ@services.test"
+    private fun ns(text: String) = ":$nickServ NOTICE $nick :$text"
+
+    /** What services say once the client is welcomed: asking it to identify, if its nick is registered. */
+    @Synchronized fun afterWelcome(): List<String> {
+        val s = services ?: return emptyList()
+        if (!accounts.containsKey(fold(nick)) || loggedInAs?.let { fold(it) } == fold(nick)) return emptyList()
+        return when (s) {
+            // modules/nickserv/main.c
+            Services.ATHEME -> listOf(ns("This nickname is registered. Please choose a different nickname, or identify via \u0002/msg NickServ IDENTIFY $nick <password>\u0002"))
+            // Anope 2.1, modules/nickserv
+            Services.ANOPE -> listOf(
+                ns("This nickname is registered and has protection enabled. If it belongs to you, type \u0002/msg NickServ IDENTIFY $nick \u001Fpassword\u001F\u0002 to identify to your account."),
+                ns("Your nickname will be changed in 1 minute if you do not identify."),
+            )
+            // Ergo holds a reserved nick at registration instead, so says nothing here.
+            Services.ERGO -> emptyList()
+        }
+    }
+
+    /** The mechanism the client chose, and where a SCRAM exchange has got to. */
+    private var saslMech: String? = null
+    private var scramUser = ""
+    private var scramClientFirstBare = ""
+    private var scramServerFirst = ""
+    private var scramSalted: ByteArray? = null
+    private var scramAuthMessage = ""
+
+    private fun ok(user: String): List<String> {
+        loggedInAs = user
+        saslMech = null
+        return listOf(":srv 900 $nick $nick!u@h $user :You are now logged in as $user", ":srv 903 $nick :SASL authentication successful")
+    }
+    private fun failed(): List<String> { saslMech = null; return listOf(":srv 904 $nick :SASL authentication failed") }
+
+    /**
+     * SASL, as the server's side of it: PLAIN, "authzid\0authcid\0password" as base64, and
+     * SCRAM-SHA-256 as RFC 5802 and 7677 have it, where the password itself is never sent.
+     */
+    private fun sasl(param: String, acked: Set<String>): List<String> {
+        if ("sasl" !in acked) return listOf(":srv 421 $nick AUTHENTICATE :Unknown command")
+        if (param == "*") { saslMech = null; return listOf(":srv 906 $nick :SASL authentication aborted") }
+        if (saslMech == null) {
+            return when (param.uppercase()) {
+                "PLAIN", "SCRAM-SHA-256" -> { saslMech = param.uppercase(); listOf("AUTHENTICATE +") }
+                else -> listOf(":srv 908 $nick PLAIN,SCRAM-SHA-256 :are available SASL mechanisms", ":srv 904 $nick :SASL authentication failed")
+            }
+        }
+        val b64 = java.util.Base64.getDecoder()
+        val text = if (param == "+") "" else runCatching { String(b64.decode(param), Charsets.UTF_8) }.getOrNull() ?: return failed()
+        return if (saslMech == "PLAIN") {
+            val parts = text.split('\u0000')
+            if (parts.size == 3 && accounts[fold(parts[1])] == parts[2]) ok(parts[1]) else failed()
+        } else scram(text)
+    }
+
+    private fun hmac(key: ByteArray, data: String): ByteArray =
+        javax.crypto.Mac.getInstance("HmacSHA256").run { init(javax.crypto.spec.SecretKeySpec(key, "HmacSHA256")); doFinal(data.toByteArray()) }
+
+    private fun scram(text: String): List<String> {
+        val b64 = java.util.Base64.getEncoder()
+        return when {
+            // client-first: "n,,n=user,r=nonce"
+            scramServerFirst.isEmpty() -> {
+                scramClientFirstBare = text.substringAfter(",,")
+                val attrs = scramClientFirstBare.split(',').associate { it.substringBefore('=') to it.substringAfter('=') }
+                scramUser = attrs["n"].orEmpty()
+                val password = accounts[fold(scramUser)]
+                val salt = "heydrun-test-salt".toByteArray()
+                // An unknown user is answered all the same, and fails at the proof.
+                scramSalted = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+                    .generateSecret(javax.crypto.spec.PBEKeySpec((password ?: "\u0000none").toCharArray(), salt, 4096, 256)).encoded
+                scramServerFirst = "r=${attrs["r"]}servernonce,s=${b64.encodeToString(salt)},i=4096"
+                listOf("AUTHENTICATE " + b64.encodeToString(scramServerFirst.toByteArray()))
+            }
+            // client-final: "c=biws,r=nonce,p=proof"; answered with the server's signature.
+            scramAuthMessage.isEmpty() -> {
+                val withoutProof = text.substringBeforeLast(",p=")
+                val proof = java.util.Base64.getDecoder().decode(text.substringAfterLast(",p="))
+                scramAuthMessage = "$scramClientFirstBare,$scramServerFirst,$withoutProof"
+                val salted = scramSalted!!
+                val clientKey = hmac(salted, "Client Key")
+                val storedKey = java.security.MessageDigest.getInstance("SHA-256").digest(clientKey)
+                val signature = hmac(storedKey, scramAuthMessage)
+                val expected = ByteArray(clientKey.size) { (clientKey[it].toInt() xor signature[it].toInt()).toByte() }
+                if (accounts[fold(scramUser)] == null || !proof.contentEquals(expected)) {
+                    scramServerFirst = ""; scramAuthMessage = ""
+                    return failed()
+                }
+                val serverSignature = hmac(hmac(salted, "Server Key"), scramAuthMessage)
+                listOf("AUTHENTICATE " + b64.encodeToString("v=${b64.encodeToString(serverSignature)}".toByteArray()))
+            }
+            // The client's "+" once it has checked the server: logged in.
+            else -> { scramServerFirst = ""; scramAuthMessage = ""; ok(scramUser) }
+        }
+    }
+
+    /** NickServ answering [text], in the words of the services package. */
+    private fun nickServ(text: String): List<String> {
+        val s = services ?: return listOf(":srv 401 $nick NickServ :No such nick/channel")
+        val words = text.trim().split(Regex("\\s+"))
+        val me = nick
+        return when (words.firstOrNull()?.uppercase()) {
+            "IDENTIFY" -> {
+                val (acct, pass) = if (words.size >= 3) words[1] to words[2] else me to words.getOrNull(1)
+                if (accounts[fold(acct)] != null && accounts[fold(acct)] == pass) {
+                    loggedInAs = acct
+                    when (s) {
+                        Services.ATHEME -> listOf(ns("You are now identified for \u0002$acct\u0002."))
+                        Services.ANOPE -> listOf(ns("Password accepted - you are now recognized."))
+                        Services.ERGO -> listOf(ns("You're now logged in as $acct"), ":srv 900 $me $me!u@h $acct :You are now logged in as $acct")
+                    }
+                } else when (s) {
+                    Services.ATHEME -> listOf(ns("Invalid password for \u0002$acct\u0002."))
+                    Services.ANOPE -> listOf(ns("Password incorrect."))
+                    Services.ERGO -> listOf(ns("Authentication failed: Invalid account credentials"))
+                }
+            }
+            // Atheme's ghost.c and Ergo's GHOST: whoever holds a nick of your account is disconnected.
+            "GHOST" -> {
+                val target = words.getOrNull(1) ?: return emptyList()
+                // Anope 2 has RECOVER instead. Its unknown-command wording isn't confirmed from its
+                // source; what matters is that it says it doesn't know the command.
+                if (s == Services.ANOPE) return listOf(ns("Unknown command \u0002GHOST\u0002.  \"/msg NickServ HELP\" for help."))
+                val holder = users[fold(target)]
+                when {
+                    loggedInAs?.let { fold(it) } != fold(target) -> listOf(ns(if (s == Services.ERGO) "You don't own that nick" else "You may not ghost \u0002$target\u0002."))
+                    holder == null -> listOf(ns(if (s == Services.ERGO) "No such nick" else "\u0002$target\u0002 is not online."))
+                    s == Services.ERGO -> listOf(":${mask(target)} QUIT :GHOSTed by $me")
+                    else -> listOf(":${mask(target)} QUIT :Killed (NickServ (GHOST command used by $me))", ns("\u0002$target\u0002 has been ghosted."))
+                }
+            }
+            // Anope 2's ns_recover.cpp: the holder, logged in to the same account, is killed.
+            "RECOVER" -> {
+                val target = words.getOrNull(1) ?: return emptyList()
+                // Ergo's from irc/services.go; Atheme's isn't confirmed from its source.
+                if (s != Services.ANOPE) return listOf(ns(if (s == Services.ERGO) "Unknown command. To see available commands, run: /NS HELP" else "Invalid command. Use \u0002/msg NickServ help\u0002 for a command listing."))
+                val holder = users[fold(target)]
+                when {
+                    loggedInAs?.let { fold(it) } != fold(target) -> listOf(ns("Access denied."))
+                    holder == null -> listOf(ns("No one is using your nick, and services are not holding it."))
+                    else -> listOf(":${mask(target)} QUIT :Killed (NickServ (RECOVER command used by $me))", ns("Ghost with your nick has been killed."))
+                }
+            }
+            else -> emptyList()
+        }
+    }
     class User(var nick: String, var user: String = "u", var host: String = "h", var realname: String = "", var account: String? = null, var away: String? = null)
     class Channel(val name: String) {
         /** By casefold, the member's status prefixes, "@" or "" and so on. */
@@ -118,13 +303,19 @@ internal class FakeIrcState(
         val me = nick
         return when (m.command) {
             "NICK" -> {
-                val to = p.getOrNull(0) ?: return listOf(":srv 431 $me :No nickname given")
+                // Before the welcome there's no nick to address: "*".
+                val to = p.getOrNull(0) ?: return listOf(":srv 431 ${if (registered) me else "*"} :No nickname given")
                 when {
-                    !to.matches(Regex("[A-Za-z\\[\\]\\\\`_^{|}][A-Za-z0-9\\[\\]\\\\`_^{|}-]*")) -> listOf(":srv 432 $me $to :Erroneus nickname")
-                    users.containsKey(fold(to)) -> listOf(":srv 433 $me $to :Nickname is already in use")
+                    !to.matches(Regex("[A-Za-z\\[\\]\\\\`_^{|}][A-Za-z0-9\\[\\]\\\\`_^{|}-]*")) -> listOf(":srv 432 ${if (registered) me else "*"} $to :Erroneus nickname")
+                    users.containsKey(fold(to)) -> listOf(":srv 433 ${if (registered) me else "*"} $to :Nickname is already in use")
+                    // During registration a free nick is just taken, with nothing said.
+                    !registered -> { nick = to; emptyList() }
                     else -> listOf(":${mask(me)} NICK :$to")
                 }
             }
+            "AUTHENTICATE" -> sasl(p.getOrNull(0) ?: return null, acked)
+            "NICKSERV", "NS" -> nickServ(p.joinToString(" "))
+            "PRIVMSG" -> if (p.getOrNull(0)?.let { fold(it.substringBefore('@')) } == "nickserv") nickServ(p.getOrNull(1).orEmpty()) else null
             "JOIN" -> p.getOrNull(0)?.split(',')?.flatMap { join(it, acked) }
             "PART" -> p.getOrNull(0)?.split(',')?.map { ch ->
                 if (channels[fold(ch)]?.members?.containsKey(fold(me)) != true) ":srv 442 $me $ch :You're not on that channel"

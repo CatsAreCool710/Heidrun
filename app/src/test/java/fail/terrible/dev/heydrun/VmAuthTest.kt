@@ -1,0 +1,118 @@
+/*
+* Heydrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heydrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+import fail.terrible.dev.heydrun.data.AutoJoinChannel
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * Logging in: SASL, and NickServ answered with the service auth command, against the test
+ * server's services in the words of Atheme, Anope and Ergo.
+ */
+class VmAuthTest : VmTest() {
+    private fun VmHarness.account() = vm.state.value.connections[netId]?.myAccount
+
+    private fun sasl(mechanism: SaslMechanism, password: String) = app(
+        caps = "echo-message sasl=PLAIN,SCRAM-SHA-256",
+        profile = { copy(saslEnabled = true, saslMechanism = mechanism, saslAuthcid = "me", saslPassword = password) },
+        network = { account("me", "hunter2") },
+    )
+
+    @Test
+    fun plainIsRefusedWithoutTlsAndThePasswordNeverSent() {
+        val h = sasl(SaslMechanism.PLAIN, "hunter2")
+        h.sent { it == "AUTHENTICATE *" }
+        val credentials = java.util.Base64.getEncoder().encodeToString("me\u0000me\u0000hunter2".toByteArray())
+        assertTrue(h.server.pending().none { "hunter2" in it || credentials in it })
+        assertEquals(null, h.account())
+    }
+
+    @Test
+    fun scramLogsInWithoutSendingThePassword() {
+        val h = sasl(SaslMechanism.SCRAM_SHA_256, "hunter2")
+        h.waitFor { h.account() == "me" }
+        assertEquals("me", h.server.state.loggedInAs)
+        assertTrue(h.server.pending().any { it == "AUTHENTICATE SCRAM-SHA-256" })
+        assertTrue(h.server.pending().none { "hunter2" in it })
+    }
+
+    @Test
+    fun aWrongScramPasswordSaysLoginFailed() {
+        val h = sasl(SaslMechanism.SCRAM_SHA_256, "wrong")
+        h.waitFor { h.notifications().any { "Login failed" in it || "login failed" in it.lowercase() } || h.lines("*server*").any { "rejected" in it.lowercase() } }
+        assertEquals(null, h.account())
+        assertEquals(null, h.server.state.loggedInAs)
+    }
+
+    /** A registered nick on a network with [services], identified by the service auth command. */
+    private fun identifying(services: FakeIrcState.Services, password: String = "hunter2") = app(
+        profile = {
+            copy(
+                serviceAuthCommand = "/msg NickServ IDENTIFY me $password",
+                autoJoin = listOf(AutoJoinChannel("#c")),
+            )
+        },
+        network = { this.services = services; account("me", "hunter2") },
+        settings = { copy(appSoundsEnabled = true) },
+    )
+
+    @Test
+    fun theServiceAuthCommandIdentifiesBeforeJoiningOnAtheme() {
+        val h = identifying(FakeIrcState.Services.ATHEME)
+        h.sent { it == "JOIN #c" }
+        val sent = h.server.pending()
+        val identify = sent.indexOf("PRIVMSG NickServ :IDENTIFY me hunter2")
+        assertTrue(sent.toString(), identify >= 0 && identify < sent.indexOf("JOIN #c"))
+        h.waitFor { h.server.state.loggedInAs == "me" }
+        h.waitFor { h.played(AppSound.IDENTIFIED) }
+        // NickServ's prompt was answered rather than left to say it again.
+        assertTrue(h.lines("*server*").any { "This nickname is registered" in it })
+    }
+
+    @Test
+    fun aWrongPasswordSoundsAsFailedOnEachServices() {
+        for (s in FakeIrcState.Services.entries) {
+            val h = identifying(s, password = "wrong")
+            h.waitFor { h.played(AppSound.IDENTIFY_FAILED) }
+            assertFalse(s.name, h.played(AppSound.IDENTIFIED))
+            h.close()
+        }
+    }
+
+    @Test
+    fun anopeAndErgoIdentifyToo() {
+        for (s in listOf(FakeIrcState.Services.ANOPE, FakeIrcState.Services.ERGO)) {
+            val h = identifying(s)
+            h.waitFor { h.server.state.loggedInAs == "me" }
+            h.waitFor { h.played(AppSound.IDENTIFIED) }
+            h.close()
+        }
+    }
+
+    @Test
+    fun withoutServicesThereIsNoPrompt() {
+        val h = app(profile = { copy(autoJoin = listOf(AutoJoinChannel("#c"))) })
+        h.sent { it == "JOIN #c" }
+        h.hear(":srv NOTICE me :settled")
+        assertTrue(h.lines("*server*").none { "nickname is registered" in it.lowercase() })
+    }
+}

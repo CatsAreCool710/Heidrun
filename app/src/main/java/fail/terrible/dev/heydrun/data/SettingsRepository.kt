@@ -912,6 +912,7 @@ data class NetworkProfile(
             encoding = encoding,
             sendPace = sendPace,
             isBouncer = isBouncer,
+            nickServ = nickServName.trim().ifBlank { "NickServ" },
             bouncerKind = bouncerKind,
             bouncerNetworkName = bouncerNetworkName?.takeIf { it.isNotBlank() },
             bouncerClientId = bouncerClientId?.takeIf { it.isNotBlank() },

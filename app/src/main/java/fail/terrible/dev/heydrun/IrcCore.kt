@@ -92,6 +92,8 @@ class IrcClient(val config: IrcConfig) {
 
     /** Latched when the server refuses nick changes outright (Ergo strict nick-reservation). */
     @Volatile internal var nickChangeRefused = false
+    /** The account you're logged in to on this connection, from 900; null until then, and after 901. */
+    @Volatile internal var ownAccount: String? = null
     /** A channel MODE query on the wire, and whether the UI sent it. */
     private class ModeQuery(val chanFold: String, val silent: Boolean)
 

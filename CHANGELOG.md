@@ -49,6 +49,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - The script language: a built-in function or field comes before a script's alias of the same name, so a script's /calc no longer takes $calc() from every script. unsetat takes an entry out of a map or list. A ; straight after text is text, so a message can have one; a note after code still needs a space before it. An alias used without brackets gives back its list or map.
 
 ### IRC
+- Regain primary nick asks NickServ to free your nick when you're logged in to your account, as by SASL: GHOST on Atheme and Ergo, then RECOVER on Anope, with no password sent. An old session of yours, left from a reconnect, no longer holds it for minutes until the server drops it.
 - With a Service auth command, channels wait to be joined until NickServ says you're identified, or that the password is wrong, for up to 10 seconds, rather than being joined before it has answered, when a channel that needs you identified would turn you away.
 - Spaces at the start of a message are sent as typed, so an indent in code or text art is kept, and a line that starts with a space, such as " /quit", is sent as text rather than run. Before, they were dropped. Spaces at the end still are.
 - What you type goes before what scripts and now-playing announcements send, so a busy script never holds up your reply. And each network has a Sending pace, in its Connection settings: as most servers expect (the default, as before), more carefully, faster, or off.

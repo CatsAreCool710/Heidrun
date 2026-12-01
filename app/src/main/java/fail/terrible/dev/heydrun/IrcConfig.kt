@@ -188,6 +188,8 @@ data class IrcConfig(
     val sendPace: SendPace = SendPace.USUAL,
     /** True when connecting through a bouncer (ZNC, soju, etc). */
     val isBouncer: Boolean = false,
+    /** The network's NickServ, as it calls it. */
+    val nickServ: String = "NickServ",
     /**
      * Optional away message to set at connection time (pre-away).
      * When non-null and the pre-away CAP is negotiated, AWAY is sent before 001

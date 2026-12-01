@@ -148,6 +148,57 @@ class VmAuthTest : VmTest() {
         h.sent { it == "JOIN #c" }
     }
 
+    /**
+     * An old session of yours holds your nick, as after a reconnect, so you're in as me2, logged
+     * in by SASL ([sasl]) or not.
+     */
+    private fun nickHeld(services: FakeIrcState.Services, sasl: Boolean = true) = app(
+        caps = "echo-message sasl=SCRAM-SHA-256",
+        profile = {
+            copy(altNick = "me2").let {
+                if (sasl) it.copy(saslEnabled = true, saslMechanism = SaslMechanism.SCRAM_SHA_256, saslAuthcid = "me", saslPassword = "hunter2") else it
+            }
+        },
+        network = { this.services = services; account("me", "hunter2"); user("me") },
+    )
+
+    private fun VmHarness.nick() = vm.state.value.connections[netId]?.myNick
+
+    /** Welcomed on the fallback nick: until the welcome is handled, the state shows the one configured. */
+    private fun VmHarness.onFallback() = waitFor { nick() == "me2" }
+
+    @Test
+    fun ghostFreesYourNickOnAthemeAndErgo() {
+        for (s in listOf(FakeIrcState.Services.ATHEME, FakeIrcState.Services.ERGO)) {
+            val h = nickHeld(s)
+            h.onFallback()
+            h.waitFor(20_000) { h.nick() == "me" }
+            assertTrue(s.name, h.server.pending().any { it == "PRIVMSG NickServ :GHOST me" })
+            assertTrue(s.name, h.server.pending().none { "RECOVER" in it || "hunter2" in it })
+            h.close()
+        }
+    }
+
+    @Test
+    fun recoverFreesItOnAnope() {
+        val h = nickHeld(FakeIrcState.Services.ANOPE)
+        h.onFallback()
+        h.waitFor(20_000) { h.nick() == "me" }
+        // GHOST first, which Anope 2 doesn't know, then its own RECOVER.
+        assertTrue(h.server.pending().toString(), h.server.pending().any { it == "PRIVMSG NickServ :GHOST me" })
+        assertTrue(h.server.pending().toString(), h.server.pending().any { it == "PRIVMSG NickServ :RECOVER me" })
+    }
+
+    @Test
+    fun notLoggedInNickServIsntAsked() {
+        val h = nickHeld(FakeIrcState.Services.ATHEME, sasl = false)
+        h.sent { it == "NICK me" }
+        val until = System.currentTimeMillis() + 6_000
+        h.waitFor(10_000) { System.currentTimeMillis() > until }
+        assertTrue(h.server.pending().none { "GHOST" in it || "RECOVER" in it })
+        assertEquals("me2", h.nick())
+    }
+
     @Test
     fun withoutServicesThereIsNoPrompt() {
         val h = app(profile = { copy(autoJoin = listOf(AutoJoinChannel("#c"))) })

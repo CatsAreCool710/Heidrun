@@ -465,6 +465,7 @@
     <string name="setting_identify_again">NickServ가 요청하면 다시 인증</string>
     <string name="setting_identify_again_desc">접속 후 NickServ가 인증을 요청하면(서비스 재시작이나 닉네임을 되찾았을 때 등) 네트워크의 서비스 인증 명령을 다시 보냅니다. 네트워크 본래 닉네임이고 로그인하지 않았을 때만, 30초 안에 두 번은 보내지 않습니다.</string>
     <string name="vm_identifying_again">NickServ가 인증을 요청함: 서비스 인증 명령을 다시 보냅니다</string>
+    <string name="vm_quakenet_no_challenge">Q가 %1$s을(를) 제공하지 않아 비밀번호를 보내지 않았습니다.</string>
     <string name="setting_nick_regain">기본 닉 되찾기</string>
     <string name="setting_nick_regain_desc">닉이 사용 중이라 대체 닉으로 접속한 경우, 몇 분 동안 원래 닉으로 되돌아가기를 계속 시도합니다.</string>
     <string name="setting_enable_notifications">알림 표시</string>

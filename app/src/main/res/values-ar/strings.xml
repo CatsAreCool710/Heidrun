@@ -465,6 +465,7 @@
     <string name="setting_identify_again">التعريف مجددًا عندما يطلب NickServ</string>
     <string name="setting_identify_again_desc">عندما يطلب منك NickServ التعريف بعد اتصالك، كما عند إعادة تشغيل الخدمات أو استعادة اسمك المستعار، يُرسَل أمر مصادقة الخدمات للشبكة مجددًا. فقط باسم الشبكة المستعار نفسه وعندما لا تكون مسجّل الدخول، وليس مرتين خلال 30 ثانية.</string>
     <string name="vm_identifying_again">طلب NickServ تعريفك: يُرسَل أمر مصادقة الخدمات مجددًا</string>
+    <string name="vm_quakenet_no_challenge">لم يعرض Q الخوارزمية %1$s، لذلك لم تُرسل كلمة مرورك.</string>
     <string name="setting_nick_regain">استعادة النيك الأساسي</string>
     <string name="setting_nick_regain_desc">عند الاتصال بنيك بديل لأن نيكك مستخدم، يواصل المحاولة للعودة إليه لبضع دقائق.</string>
     <string name="setting_enable_notifications">إظهار الإشعارات</string>

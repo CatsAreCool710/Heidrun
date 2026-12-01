@@ -465,6 +465,7 @@
     <string name="setting_identify_again">NickServ に求められたら再度認証する</string>
     <string name="setting_identify_again_desc">接続後に NickServ から認証を求められたとき (サービスの再起動やニックネームを取り戻したときなど)、ネットワークのサービス認証コマンドを再送します。ネットワーク本来のニックネームで、ログインしていないときだけ、30 秒以内に 2 回は送りません。</string>
     <string name="vm_identifying_again">NickServ が認証を求めています: サービス認証コマンドを再送します</string>
+    <string name="vm_quakenet_no_challenge">Q が %1$s を提示しなかったため、パスワードは送信されませんでした。</string>
     <string name="setting_nick_regain">主ニックを取り戻す</string>
     <string name="setting_nick_regain_desc">ニックが使用中のため代替ニックで接続した場合、数分間元のニックへの切り替えを試み続けます。</string>
     <string name="setting_enable_notifications">通知を表示</string>

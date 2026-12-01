@@ -88,8 +88,34 @@ internal suspend fun IrcViewModel.sendServiceAuth(netId: String, client: IrcClie
     val trimmed = command.trim()
     if (trimmed.isEmpty()) return
     serviceAuthSentAtMs[netId] = System.currentTimeMillis()
+    // Q's AUTH: asks for a challenge instead, so the password itself is never sent.
+    quakeNetAuth(trimmed)?.let { login ->
+        quakeNetLogins[netId] = login
+        client.sendRaw("PRIVMSG $QUAKENET_Q :CHALLENGE")
+        return
+    }
     if (trimmed.startsWith("/")) client.handleSlashCommand(trimmed.drop(1), "*server*")
     else client.sendRaw(trimmed)
+}
+
+/**
+ * Q's CHALLENGE, from Q itself at CServe.quakenet.org, answered with CHALLENGEAUTH for the login
+ * [sendServiceAuth] kept. True when [text] was Q's challenge.
+ */
+internal fun IrcViewModel.answerQuakeNetChallenge(netId: String, from: String, userHost: String?, text: String): Boolean {
+    if (!from.equals("Q", ignoreCase = true) || userHost?.endsWith("@CServe.quakenet.org", ignoreCase = true) != true) return false
+    val words = text.trim().split(' ')
+    if (words.size < 3 || words[0] != "CHALLENGE") return false
+    val (user, password) = quakeNetLogins.remove(netId) ?: return true
+    val response = if (QUAKENET_ALGORITHM in words.drop(2)) challengeAuthResponse(user, password, words[1], QUAKENET_ALGORITHM) else null
+    if (response == null) {
+        append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_quakenet_no_challenge, QUAKENET_ALGORITHM),
+            doNotify = false, isLocal = true)
+        identifyAnswered(netId)
+        return true
+    }
+    runtimes[netId]?.client?.let { c -> viewModelScope.launch { c.sendRaw("PRIVMSG $QUAKENET_Q :CHALLENGEAUTH $user $response $QUAKENET_ALGORITHM") } }
+    return true
 }
 
 /**

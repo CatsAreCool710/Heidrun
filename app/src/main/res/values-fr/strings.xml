@@ -465,6 +465,7 @@
     <string name="setting_identify_again">S’identifier à nouveau quand NickServ le demande</string>
     <string name="setting_identify_again_desc">Quand NickServ vous demande de vous identifier après la connexion, par exemple au redémarrage des services ou quand vous récupérez votre pseudo, renvoie la commande d’authentification aux services du réseau. Seulement avec le pseudo du réseau et si vous n’êtes pas connecté à un compte, et pas deux fois en 30 secondes.</string>
     <string name="vm_identifying_again">NickServ demande de vous identifier : envoi de votre commande d’authentification</string>
+    <string name="vm_quakenet_no_challenge">Q n\'a pas proposé %1$s, votre mot de passe n\'a donc pas été envoyé.</string>
     <string name="setting_nick_regain">Récupérer le pseudo principal</string>
     <string name="setting_nick_regain_desc">Si vous vous connectez avec un pseudo de secours parce que le vôtre est pris, l\'application tente de le reprendre pendant quelques minutes.</string>
     <string name="setting_enable_notifications">Afficher les notifications</string>

@@ -465,6 +465,7 @@
     <string name="setting_identify_again">NickServ istediğinde yeniden kimlik doğrula</string>
     <string name="setting_identify_again_desc">Bağlandıktan sonra NickServ kimlik doğrulaman istediğinde, örneğin servisler yeniden başladığında ya da takma adını geri aldığında, ağın servis kimlik doğrulama komutunu yeniden gönderir. Yalnızca ağın kendi takma adıyla ve oturum açık değilken, 30 saniye içinde iki kez değil.</string>
     <string name="vm_identifying_again">NickServ kimlik doğrulama istedi: kimlik doğrulama komutu yeniden gönderiliyor</string>
+    <string name="vm_quakenet_no_challenge">Q %1$s sunmadı, bu yüzden parolan gönderilmedi.</string>
     <string name="setting_nick_regain">Birincil nick\'i geri al</string>
     <string name="setting_nick_regain_desc">Nick\'in kullanımda olduğu için yedek bir nick ile bağlandığında, birkaç dakika boyunca kendi nick\'ine dönmeyi dener.</string>
     <string name="setting_enable_notifications">Bildirimleri göster</string>

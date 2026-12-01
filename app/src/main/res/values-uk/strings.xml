@@ -465,6 +465,7 @@
     <string name="setting_identify_again">Повторно ідентифікуватися на запит NickServ</string>
     <string name="setting_identify_again_desc">Коли NickServ просить ідентифікуватися після підключення, наприклад після перезапуску сервісів або коли ви повернули свій нік, знову надсилається команда автентифікації в сервісах для цієї мережі. Лише з ніком цієї мережі й коли ви не ввійшли, і не двічі за 30 секунд.</string>
     <string name="vm_identifying_again">NickServ просить ідентифікуватися: команду автентифікації надіслано знову</string>
+    <string name="vm_quakenet_no_challenge">Q не запропонував %1$s, тому пароль не надіслано.</string>
     <string name="setting_nick_regain">Повертати основний нік</string>
     <string name="setting_nick_regain_desc">Якщо ви підключилися під запасним ніком, бо ваш зайнятий, кілька хвилин намагатися повернути його.</string>
     <string name="setting_enable_notifications">Показувати сповіщення</string>

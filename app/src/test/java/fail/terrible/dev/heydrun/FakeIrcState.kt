@@ -50,6 +50,44 @@ internal class FakeIrcState(
 
     @Synchronized fun account(name: String, password: String) { accounts[fold(name)] = password }
 
+    /** QuakeNet's Q, at Q@CServe.quakenet.org, logging in [accounts] by AUTH or CHALLENGEAUTH. */
+    @Volatile var quakeNetQ = false
+    /** The challenge Q last gave, which CHALLENGEAUTH answers. */
+    private var qChallenge: String? = null
+    private fun q(text: String) = ":Q!TheQBot@CServe.quakenet.org NOTICE $nick :$text"
+
+    /** Q answering [text], in newserv's words (chanserv/authcmds). */
+    private fun qAnswer(text: String): List<String> {
+        val w = text.trim().split(Regex(" +"))
+        fun loggedIn(acct: String): List<String> { loggedInAs = acct; return listOf(q("You are now logged in as $acct.")) }
+        val bad = listOf(q("Username or password incorrect."))
+        return when (w[0].uppercase()) {
+            "CHALLENGE" -> {
+                val c = (1..16).joinToString("") { "%02x".format((it * 37) and 0xff) }
+                qChallenge = c
+                listOf(q("CHALLENGE $c HMAC-MD5 HMAC-SHA-1 HMAC-SHA-256 LEGACY-MD5"))
+            }
+            "AUTH" -> {
+                val user = w.getOrNull(1) ?: return bad
+                if (accounts[fold(user)] == w.getOrNull(2)) loggedIn(user) else bad
+            }
+            "CHALLENGEAUTH" -> {
+                val user = w.getOrNull(1) ?: return bad
+                val c = qChallenge.also { qChallenge = null } ?: return bad
+                val pw = accounts[fold(user)] ?: return bad
+                if (w.getOrNull(3) != "HMAC-SHA-256") return bad
+                // From QuakeNet's own description: key = H(user lowered + ":" + H(password up to 10)),
+                // response = HMAC-H(key, challenge), every hash as lowercase hex.
+                fun hex(b: ByteArray) = b.joinToString("") { "%02x".format(it) }
+                fun h(s: String) = hex(java.security.MessageDigest.getInstance("SHA-256").digest(s.toByteArray()))
+                val key = h(fold(user) + ":" + h(pw.take(10)))
+                val mac = javax.crypto.Mac.getInstance("HmacSHA256").apply { init(javax.crypto.spec.SecretKeySpec(key.toByteArray(), "HmacSHA256")) }
+                if (w.getOrNull(2) == hex(mac.doFinal(c.toByteArray()))) loggedIn(user) else bad
+            }
+            else -> listOf(q("Unknown command ${w[0].uppercase()}.  Type SHOWCOMMANDS for a list of available commands."))
+        }
+    }
+
     /** A new connection: not yet registered or logged in, its old session gone from the channels. */
     @Synchronized fun newConnection() {
         for (c in channels.values) c.members.remove(fold(nick))
@@ -328,7 +366,11 @@ internal class FakeIrcState(
             }
             "AUTHENTICATE" -> sasl(p.getOrNull(0) ?: return null, acked)
             "NICKSERV", "NS" -> nickServ(p.joinToString(" "))
-            "PRIVMSG" -> if (p.getOrNull(0)?.let { fold(it.substringBefore('@')) } == "nickserv") nickServ(p.getOrNull(1).orEmpty()) else null
+            "PRIVMSG" -> when {
+                p.getOrNull(0)?.let { fold(it.substringBefore('@')) } == "nickserv" -> nickServ(p.getOrNull(1).orEmpty())
+                quakeNetQ && p.getOrNull(0)?.let { fold(it) } == "q@cserve.quakenet.org" -> qAnswer(p.getOrNull(1).orEmpty())
+                else -> null
+            }
             "JOIN" -> p.getOrNull(0)?.split(',')?.flatMap { join(it, acked) }
             "PART" -> p.getOrNull(0)?.split(',')?.map { ch ->
                 if (channels[fold(ch)]?.members?.containsKey(fold(me)) != true) ":srv 442 $me $ch :You're not on that channel"

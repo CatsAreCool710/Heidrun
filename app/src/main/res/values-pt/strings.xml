@@ -465,6 +465,7 @@
     <string name="setting_identify_again">Identificar de novo quando o NickServ pedir</string>
     <string name="setting_identify_again_desc">Quando o NickServ pede para você se identificar depois de conectar, como quando os serviços reiniciam ou você recupera seu nick, envia de novo o comando de autenticação de serviços da rede. Só com o nick da própria rede e quando você não está logado, e não duas vezes em 30 segundos.</string>
     <string name="vm_identifying_again">O NickServ pediu identificação: enviando de novo o comando de autenticação</string>
+    <string name="vm_quakenet_no_challenge">Q não ofereceu %1$s, então sua senha não foi enviada.</string>
     <string name="setting_nick_regain">Recuperar o nick principal</string>
     <string name="setting_nick_regain_desc">Se ligar com um nick alternativo porque o seu está ocupado, continua a tentar voltar a ele durante alguns minutos.</string>
     <string name="setting_enable_notifications">Mostrar notificações</string>

@@ -50,6 +50,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 ### IRC
 - Disconnect if the login fails, in each network's SASL settings and on to start with: when SASL login fails, Heydrun quits before finishing connecting, so no channel sees you without your account or its hidden host, and doesn't reconnect until you've fixed it. Off, it carries on connected without logging in, as before.
+- QuakeNet: with a Service auth command of `/msg Q@CServe.quakenet.org AUTH username password`, Heydrun logs in to Q by CHALLENGEAUTH, with HMAC-SHA-256, so your password is never sent, and channels wait for Q's answer as they do for NickServ's.
 - Regain primary nick asks NickServ to free your nick when you're logged in to your account, as by SASL: GHOST on Atheme and Ergo, then RECOVER on Anope, with no password sent. An old session of yours, left from a reconnect, no longer holds it for minutes until the server drops it.
 - With a Service auth command, channels wait to be joined until NickServ says you're identified, or that the password is wrong, for up to 10 seconds, rather than being joined before it has answered, when a channel that needs you identified would turn you away.
 - Spaces at the start of a message are sent as typed, so an indent in code or text art is kept, and a line that starts with a space, such as " /quit", is sent as text rather than run. Before, they were dropped. Spaces at the end still are.

@@ -96,6 +96,33 @@ class VmAuthTest : VmTest() {
         assertEquals(null, h.account())
     }
 
+    /** QuakeNet, with Q's AUTH as the Service auth command. */
+    private fun quakeNet(password: String) = app(
+        profile = { copy(serviceAuthCommand = "/msg Q@CServe.quakenet.org AUTH me $password", autoJoin = listOf(AutoJoinChannel("#c"))) },
+        network = { quakeNetQ = true; account("me", "hunter2") },
+        settings = { copy(appSoundsEnabled = true) },
+    )
+
+    @Test
+    fun qIsAnsweredByChallengeAuthWithoutThePassword() {
+        val h = quakeNet("hunter2")
+        h.waitFor { h.server.state.loggedInAs == "me" }
+        h.waitFor { h.played(AppSound.IDENTIFIED) }
+        h.sent { it == "JOIN #c" }
+        val sent = h.server.pending()
+        assertTrue(sent.toString(), sent.any { it == "PRIVMSG Q@CServe.quakenet.org :CHALLENGE" })
+        assertTrue(sent.toString(), sent.any { it.startsWith("PRIVMSG Q@CServe.quakenet.org :CHALLENGEAUTH me ") && it.endsWith(" HMAC-SHA-256") })
+        assertTrue(sent.none { "hunter2" in it })
+    }
+
+    @Test
+    fun aWrongQPasswordSoundsAsFailed() {
+        val h = quakeNet("wrong")
+        h.waitFor { h.played(AppSound.IDENTIFY_FAILED) }
+        assertEquals(null, h.server.state.loggedInAs)
+        assertTrue(h.server.pending().none { "wrong" in it })
+    }
+
     /** A registered nick on a network with [services], identified by the service auth command. */
     private fun identifying(services: FakeIrcState.Services, password: String = "hunter2") = app(
         profile = {

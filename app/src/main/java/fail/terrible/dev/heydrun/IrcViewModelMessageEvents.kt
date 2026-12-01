@@ -592,6 +592,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 ev.fromUserHost?.let { nickServUserHost.putIfAbsent(netId, it) }
             }
             if (serviceSound == AppSound.IDENTIFY) maybeIdentifyAgain(netId, ev.fromUserHost)
+            if (!replayedNotice && !ev.isServer) answerQuakeNetChallenge(netId, ev.from, ev.fromUserHost, ev.text)
             if (serviceSound == AppSound.IDENTIFIED || serviceSound == AppSound.IDENTIFY_FAILED) identifyAnswered(netId)
             if (ev.isServer && !isBouncerPseudo && snote == null) noteSound("server notice", "not recognised as a kind with a sound")
             if (snote != null) {

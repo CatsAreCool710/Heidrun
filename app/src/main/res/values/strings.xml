@@ -465,6 +465,7 @@
     <string name="setting_identify_again">Identify again when NickServ asks</string>
     <string name="setting_identify_again_desc">When NickServ asks you to identify after you\'ve connected, as when services restart or you get your nick back, sends the network\'s Service auth command again. Only on the network\'s own nick and when you aren\'t logged in, and not twice within 30 seconds.</string>
     <string name="vm_identifying_again">NickServ asked you to identify: sending your Service auth command again</string>
+    <string name="vm_quakenet_no_challenge">Q didn\'t offer %1$s, so your password wasn\'t sent.</string>
     <string name="setting_nick_regain">Regain primary nick</string>
     <string name="setting_nick_regain_desc">When you connect on an alternate nick because yours is taken, keep trying to switch back to it for a few minutes.</string>
     <string name="setting_enable_notifications">Show notifications</string>

@@ -896,6 +896,7 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
 }
 
 fun IrcViewModel.deleteNetwork(id: String) {
+    deletedNetworkIds.add(id)
     viewModelScope.launch {
         // A connected server is told to forget our push endpoint before the network goes,
         // or it keeps pushing to it.

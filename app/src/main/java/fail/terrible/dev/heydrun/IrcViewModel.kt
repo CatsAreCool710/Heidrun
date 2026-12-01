@@ -2356,6 +2356,8 @@ class IrcViewModel(
 
             val wasUp = _state.value.connections[netId]?.connected == true
             tidyAfterConnection(netId, quitMsg)
+            // Deleted meanwhile: its record and buffers are gone, and stay gone.
+            if (netId in deletedNetworkIds) return@withNetLock
 
             val status = appContext.getString(R.string.vm_status_disconnected)
             _state.update { st ->
@@ -2616,7 +2618,14 @@ class IrcViewModel(
 
     // IRC event handling
 
+    /**
+     * Networks deleted this run: what their closing connection still says, such as Disconnected,
+     * is dropped, or it would bring back a server buffer and connection for a network that's gone.
+     */
+    internal val deletedNetworkIds: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
     internal fun handleEvent(netId: String, ev: IrcEvent) {
+        if (netId in deletedNetworkIds) return
         when (ev) {
             is IrcEvent.Status, is IrcEvent.Connected, is IrcEvent.LagUpdated,
             is IrcEvent.Disconnected, is IrcEvent.RawLine, is IrcEvent.SendResolved,

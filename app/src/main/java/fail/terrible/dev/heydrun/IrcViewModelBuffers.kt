@@ -505,6 +505,8 @@ internal fun IrcViewModel.flushOwnSends(netId: String, scope: kotlinx.coroutines
 }
 
 internal fun IrcViewModel.setNetConn(netId: String, f: (NetConnState) -> NetConnState) {
+    // A deleted network's closing connection mustn't bring its record back.
+    if (netId in deletedNetworkIds) return
     var shouldRefresh = false
     var changed = false
     _state.update { st: UiState ->

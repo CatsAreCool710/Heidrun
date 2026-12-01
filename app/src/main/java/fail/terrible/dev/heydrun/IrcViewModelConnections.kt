@@ -759,6 +759,8 @@ internal fun IrcViewModel.resetConnStatusDedup(netId: String) {
 }
 
 internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: Boolean = false) {
+    // Back, as from a backup restored with its ids: its events count again.
+    if (_state.value.networks.any { it.id == netId }) deletedNetworkIds.remove(netId)
     if (!force) {
         val c = _state.value.connections[netId]
         if (c?.connected == true || c?.connecting == true) return

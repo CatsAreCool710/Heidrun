@@ -58,6 +58,25 @@ class ServiceSoundsTest {
         assertEquals(AppSound.IDENTIFIED, ns("You're now logged in as alice"))
         assertEquals(AppSound.IDENTIFY_FAILED, ns("Authentication failed: Invalid account credentials"))
         assertEquals(AppSound.IDENTIFY_FAILED, ns("Authentication failed: Account does not exist"))
+        // OFTC's oftc-ircservices, languages/nickserv.en.lang.
+        assertEquals(AppSound.IDENTIFY, ns("This nickname is registered and protected.  If it is your nickname, you may"))
+        assertEquals(AppSound.IDENTIFIED, ns("You are successfully identified as \u0002alice\u0002."))
+        assertEquals(AppSound.IDENTIFIED, ns("for nickname alice.  You have been automatically identified."))
+        assertEquals(AppSound.IDENTIFY_FAILED, ns("Identify failed as alice.  You may have entered an incorrect password."))
+        // DALnet, docs.dal.net: its NickServ is addressed at its server.
+        assertEquals(AppSound.IDENTIFY, ns("This nick is owned by someone else. Please choose another."))
+        assertEquals(AppSound.IDENTIFY, ns("If this is your nick, type: /msg NickServ@services.dal.net IDENTIFY password"))
+        // Atheme with ENFORCE.
+        assertEquals(AppSound.IDENTIFY, ns("You have 30 seconds to identify to your nickname before it is changed."))
+        // Undernet's X (GNUworld), QuakeNet's Q (newserv) and GameSurge's AuthServ (srvx) do NickServ's job.
+        assertEquals(AppSound.IDENTIFIED, serviceNoticeSound("X", "AUTHENTICATION SUCCESSFUL as alice"))
+        assertEquals(AppSound.IDENTIFY_FAILED, serviceNoticeSound("X", "AUTHENTICATION FAILED as alice (Invalid Password)"))
+        assertEquals(AppSound.IDENTIFIED, serviceNoticeSound("Q", "You are now logged in as alice."))
+        assertEquals(AppSound.IDENTIFY_FAILED, serviceNoticeSound("Q", "Username or password incorrect."))
+        assertEquals(AppSound.IDENTIFIED, serviceNoticeSound("AuthServ", "I recognize you."))
+        assertEquals(AppSound.IDENTIFY_FAILED, serviceNoticeSound("AuthServ", "Incorrect password; please try again."))
+        // Someone else saying the same is nothing.
+        assertNull(serviceNoticeSound("bob", "I recognize you."))
         // Already logged in is neither.
         assertNull(ns("You're already logged into an account"))
         assertNull(ns("You are already logged in as \u0002alice\u0002."))

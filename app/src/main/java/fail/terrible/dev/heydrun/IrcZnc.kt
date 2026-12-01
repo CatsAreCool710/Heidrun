@@ -28,14 +28,29 @@ import kotlinx.coroutines.launch
 // lines, and the network table *status ListNetworks prints. The state they use (zncLastSeen) is
 // IrcClient's.
 
+// DALnet's NickServ is addressed at its server, NickServ@services.dal.net, and says "nick is owned".
 private val NICKSERV_IDENTIFY = Regex(
-    "this nick(?:name)? (?:is|has been) registered|please identify|identify via|/msg nickserv identify|you have \\d+ seconds to identify|nickname is owned",
+    "this nick(?:name)? (?:is|has been) registered|please identify|identify via|/msg nickserv(?:@\\S+)? identify|you have \\d+ seconds to identify|nick(?:name)? is owned",
     RegexOption.IGNORE_CASE,
 )
-// Anope "Password accepted", Atheme "You are now identified for", Ergo "You're now logged in as".
-private val NICKSERV_IDENTIFIED = Regex("(?:you are|you're) now (?:identified|logged in)|password accepted", RegexOption.IGNORE_CASE)
-// Anope "Password incorrect.", Atheme "Invalid password for", Ergo "Authentication failed: ...".
-private val NICKSERV_FAILED = Regex("invalid password|password incorrect|incorrect password|authentication failed", RegexOption.IGNORE_CASE)
+// Anope "Password accepted", Atheme "You are now identified for", Ergo "You're now logged in as",
+// QuakeNet's Q "You are now logged in as", OFTC "You are successfully identified as" and "You
+// have been automatically identified", Undernet's X "AUTHENTICATION SUCCESSFUL as", GameSurge's
+// AuthServ "I recognize you."
+private val NICKSERV_IDENTIFIED = Regex(
+    "(?:you are|you're) now (?:identified|logged in)|password accepted|you are successfully identified|automatically identified|authentication successful|^i recognize you",
+    RegexOption.IGNORE_CASE,
+)
+// Anope "Password incorrect.", Atheme "Invalid password for", Ergo "Authentication failed: ...",
+// X "AUTHENTICATION FAILED as", Q "Username or password incorrect.", OFTC "Identify failed as",
+// AuthServ "Incorrect password; please try again."
+private val NICKSERV_FAILED = Regex(
+    "invalid password|password incorrect|incorrect password|authentication failed|identify failed",
+    RegexOption.IGNORE_CASE,
+)
+
+/** Services that do NickServ's job under their own names: Undernet's X, QuakeNet's Q, GameSurge's AuthServ. */
+private val LOGIN_SERVICES = setOf("x", "q", "authserv")
 private val MEMOSERV_NEW = Regex("you have (?:\\d+ )?new memos?|new memo from", RegexOption.IGNORE_CASE)
 private val NETSPLIT_REASON = Regex("^[\\w*-]+(?:\\.[\\w*-]+)+ [\\w*-]+(?:\\.[\\w*-]+)+$")
 
@@ -49,7 +64,7 @@ internal fun serviceNoticeSound(from: String, text: String, nickServ: String = "
     val t = stripIrcFormatting(text)
     return when {
         who == "memoserv" && MEMOSERV_NEW.containsMatchIn(t) -> AppSound.MEMO
-        who != nickServ.lowercase(java.util.Locale.ROOT) -> null
+        who != nickServ.lowercase(java.util.Locale.ROOT) && who !in LOGIN_SERVICES -> null
         NICKSERV_FAILED.containsMatchIn(t) -> AppSound.IDENTIFY_FAILED
         NICKSERV_IDENTIFIED.containsMatchIn(t) -> AppSound.IDENTIFIED
         NICKSERV_IDENTIFY.containsMatchIn(t) -> AppSound.IDENTIFY

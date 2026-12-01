@@ -54,6 +54,15 @@ jobs:
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' }}
 
+      # Robolectric downloads Android's own libraries into ~/.m2, which the Gradle cache doesn't
+      # keep, so every run fetched them again, and one failed download failed every test using it.
+      - uses: actions/cache@v6
+        if: matrix.name == 'unit-tests'
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
+
       - name: Run ${{ matrix.tasks }}
         run: ./gradlew ${{ matrix.tasks }} --console=plain
 

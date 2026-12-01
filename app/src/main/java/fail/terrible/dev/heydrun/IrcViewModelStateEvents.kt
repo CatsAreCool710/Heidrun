@@ -243,6 +243,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             val targetKey = resolveBufferKey(netId, ev.target)
             val incoming = ev.timestamp.takeIf { it != "*" }?.let { parseMarkReadMs(it) }
             if (incoming != null) {
+                // What the server has: nothing at or before it is worth sending.
+                markReadSentMs.merge(targetKey, incoming, ::maxOf)
                 var readEverything = false
                 _state.update { st ->
                     readEverything = false

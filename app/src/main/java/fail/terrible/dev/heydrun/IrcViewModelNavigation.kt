@@ -329,15 +329,21 @@ internal fun IrcViewModel.openBuffer(key: String, switchToChat: Boolean) {
             if (leavingBuf != null) {
                 val lastMsg = leavingBuf.messages.lastOrNull()
                 if (lastMsg != null) {
-                    val ts = java.time.Instant.ofEpochMilli(lastMsg.timeMs + 1L).toString()
+                    // Here, every line shown is read, Heydrun's own too.
+                    val ts = markReadStamp(lastMsg.timeMs + 1L)
                     buffers = buffers + (leaving to leavingBuf.copy(lastReadTimestamp = ts))
 
+                    // The server is told the time of the last message it sent, exactly, as the
+                    // spec asks: a line of Heydrun's own has only the phone's clock. Only when
+                    // it's later than the server has, as the marker only goes forward.
                     val (leavingNet, leavingName) = splitKey(leaving)
                     val rt = runtimes[leavingNet]
-                    if (rt != null && rt.client.hasReadMarkerCap()) {
+                    val lastReal = leavingBuf.messages.lastOrNull { it.from != null }
+                    if (rt != null && rt.client.hasReadMarkerCap() && lastReal != null &&
+                        lastReal.timeMs > (markReadSentMs[leaving] ?: Long.MIN_VALUE)) {
                         markReadNet = leavingNet
                         markReadName = leavingName
-                        markReadTs = ts
+                        markReadTs = markReadStamp(lastReal.timeMs)
                     }
                 }
             }
@@ -373,6 +379,7 @@ internal fun IrcViewModel.openBuffer(key: String, switchToChat: Boolean) {
         val rt = runtimes[mrNet]
         val verb = rt?.client?.readMarkerVerb()
         if (verb != null) {
+            parseMarkReadMs(mrTs)?.let { markReadSentMs.merge(resolveBufferKey(mrNet, mrName), it, ::maxOf) }
             launchLogged { rt.client.sendBackground("$verb $mrName timestamp=$mrTs") }
         }
     }
@@ -405,6 +412,7 @@ internal fun IrcViewModel.stampReadMarker(key: String) {
     val rt = runtimes[netId] ?: return
     val verb = rt.client.readMarkerVerb()
     if (verb != null && !isPseudoBuffer(bufferName) && !isDccChatBufferName(bufferName)) {
+        markReadSentMs.merge(key, lastMsg.timeMs, ::maxOf)
         viewModelScope.launch { rt.client.sendBackground("$verb $bufferName timestamp=$ts") }
     }
 }

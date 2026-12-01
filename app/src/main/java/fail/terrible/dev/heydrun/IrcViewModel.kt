@@ -492,6 +492,9 @@ class IrcViewModel(
     /** Conversation settings [storeChannelPrefs] has put in the state that aren't saved yet. */
     internal val channelPrefsWritesPending = java.util.concurrent.atomic.AtomicInteger()
 
+    /** By buffer key, the latest read marker sent to or heard from the server, as epoch ms. */
+    internal val markReadSentMs: MutableMap<String, Long> = java.util.concurrent.ConcurrentHashMap()
+
     /**
      * Networks that have registered at least once in this process, so any later registration counts
      * as a reconnect and arms [NetRuntime.suppressAutoJoinSwitchUntilMs]. Not cleared on

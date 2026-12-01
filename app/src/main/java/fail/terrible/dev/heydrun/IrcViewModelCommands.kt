@@ -238,8 +238,12 @@ internal fun IrcViewModel.knockoutCommand(key: String, arg: String) {
     if (nick == null || !isChannelOnNet(splitKey(key).first, chan)) return say(key, appContext.getString(R.string.vm_knockout_usage))
     val minutes = words.getOrNull(1)?.toIntOrNull()?.coerceIn(1, 24 * 60)
     val reason = words.drop(if (minutes != null) 2 else 1).joinToString(" ")
-    sendInput("/kb $chan $nick $reason".trim(), key)
-    timerCommand(key, "knockout_${nick.lowercase()} 1 ${(minutes ?: 5) * 60} /unban $chan $nick")
+    // The ban lifted is the one set: by host when it's known, else by nick, as a host learned
+    // later by WHOIS couldn't be lifted.
+    val host = runtimes[splitKey(key).first]?.client?.userHostOf(nick)?.substringAfter('@')
+    val (type, mask) = if (host != null) "host" to "*!*@$host" else "nick" to "$nick!*@*"
+    sendInput("/kb $chan $nick $type $reason".trim(), key)
+    timerCommand(key, "knockout_${nick.lowercase()} 1 ${(minutes ?: 5) * 60} /unban $chan $mask")
 }
 
 /** /beep: a short beep, at the notification volume. */

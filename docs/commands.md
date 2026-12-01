@@ -121,7 +121,7 @@ Heydrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | Command | What it does |
 | --- | --- |
 | `/kick <nick> [reason]` | Kick a user from the channel |
-| `/knockout <nick> [minutes] [reason]` | Kick and ban from this channel, lifting the ban after the minutes given, 5 if none |
+| `/knockout <nick> [minutes] [reason]` | Kick and ban from this channel, lifting the ban after the minutes given, 5 if none. The ban is by host when Heydrun has seen theirs, else by nick |
 | `/ban <nick\|mask> [n\|u\|h\|d\|a]` | Ban: host (default), nick, user, domain, account |
 | `/unban <nick\|mask>` | Remove a ban (paste exact mask from /banlist for non-nick bans) |
 | `/kb <nick> [n\|u\|h\|d\|a] [reason]` | Kick and ban a user (same mask types as /ban) |

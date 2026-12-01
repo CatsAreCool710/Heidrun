@@ -204,4 +204,91 @@ class VmCommandsTest : VmTest() {
         h.type("/dcc list")
         h.waitFor { h.said("Nothing is on offer") }
     }
+    /** [ms] pass on Android's clock, with what was due meanwhile run. */
+    private fun VmHarness.later(ms: Long) {
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(ms))
+        hear(":srv NOTICE me :later")
+    }
+
+    @Test
+    fun knockoutLiftsTheBanItSet() {
+        val h = app()
+        h.type("/join #new")
+        h.waitFor { "@me" in h.vm.state.value.nicklists[h.vm.bufKey(h.netId, "#new")].orEmpty() }
+        h.hear(":bob!b@bobhost JOIN #new")
+        h.type("/knockout bob 2 calm down", "#new")
+        h.sent { it.startsWith("MODE #new +b ") }
+        h.sent { it.startsWith("KICK #new bob") && "calm down" in it }
+        val ban = h.server.pending().first { it.startsWith("MODE #new +b ") }.removePrefix("MODE #new +b ")
+        h.later(60_000)
+        assertTrue(h.server.pending().none { it.startsWith("MODE #new -b") })
+        h.later(61_000)
+        // The very mask banned is the one lifted, or the ban stays for good.
+        assertEquals("MODE #new -b $ban", h.sent { it.startsWith("MODE #new -b") })
+    }
+
+    @Test
+    fun knockoutOfSomeoneUnseenBansAndLiftsByNick() {
+        val h = app()
+        h.type("/join #new")
+        h.waitFor { "@me" in h.vm.state.value.nicklists[h.vm.bufKey(h.netId, "#new")].orEmpty() }
+        h.type("/knockout carol 1", "#new")
+        h.sent { it == "MODE #new +b carol!*@*" }
+        h.later(61_000)
+        assertEquals("MODE #new -b carol!*@*", h.sent { it.startsWith("MODE #new -b") })
+    }
+
+    @Test
+    fun knockoutOutsideAChannelSaysHow() {
+        val h = app()
+        h.type("/knockout bob")
+        h.waitFor { h.lines("*server*").any { "/knockout" in it } }
+        assertTrue(h.server.pending().none { it.startsWith("MODE") || it.startsWith("KICK") })
+    }
+
+    @Test
+    fun allservRunsOnEachConnectedNetwork() {
+        val h = app()
+        h.type("/allserv /away lunch")
+        h.sent { it == "AWAY :lunch" }
+        h.type("/allserv")
+        h.waitFor { h.lines("*server*").any { "/allserv" in it } }
+    }
+
+    @Test
+    fun charsetShowsSetsAndRefuses() {
+        val h = app()
+        h.type("/charset")
+        h.waitFor { h.said("auto") }
+        h.type("/charset windows-1251")
+        h.waitFor { h.vm.state.value.networks.first { it.id == h.netId }.encoding == "windows-1251" }
+        h.type("/charset klingon-8")
+        h.waitFor { h.said("klingon-8") }
+        assertEquals("windows-1251", h.vm.state.value.networks.first { it.id == h.netId }.encoding)
+    }
+
+    @Test
+    fun logSwitchesAndSays() {
+        val h = app()
+        h.type("/log on")
+        h.waitFor { h.vm.state.value.settings.loggingEnabled }
+        h.type("/log off")
+        h.waitFor { !h.vm.state.value.settings.loggingEnabled }
+        h.type("/log maybe")
+        h.waitFor { h.lines("*server*").any { "/log" in it } }
+    }
+
+    @Test
+    fun uptimeSaysBothInWords() {
+        val h = app()
+        h.type("/uptime")
+        h.waitFor { h.lines("*server*").any { it.startsWith("***") && ("second" in it || "minute" in it || "hour" in it) } }
+    }
+
+    @Test
+    fun lagcheckMeasuresNow() {
+        val h = app()
+        h.type("/lagcheck")
+        h.waitFor { h.lines("*server*").any { "Test" in it && "ms" in it } }
+    }
 }

@@ -32,8 +32,10 @@ private val NICKSERV_IDENTIFY = Regex(
     "this nick(?:name)? (?:is|has been) registered|please identify|identify via|/msg nickserv identify|you have \\d+ seconds to identify|nickname is owned",
     RegexOption.IGNORE_CASE,
 )
-private val NICKSERV_IDENTIFIED = Regex("you are now (?:identified|logged in)|password accepted", RegexOption.IGNORE_CASE)
-private val NICKSERV_FAILED = Regex("invalid password|password incorrect|incorrect password", RegexOption.IGNORE_CASE)
+// Anope "Password accepted", Atheme "You are now identified for", Ergo "You're now logged in as".
+private val NICKSERV_IDENTIFIED = Regex("(?:you are|you're) now (?:identified|logged in)|password accepted", RegexOption.IGNORE_CASE)
+// Anope "Password incorrect.", Atheme "Invalid password for", Ergo "Authentication failed: ...".
+private val NICKSERV_FAILED = Regex("invalid password|password incorrect|incorrect password|authentication failed", RegexOption.IGNORE_CASE)
 private val MEMOSERV_NEW = Regex("you have (?:\\d+ )?new memos?|new memo from", RegexOption.IGNORE_CASE)
 private val NETSPLIT_REASON = Regex("^[\\w*-]+(?:\\.[\\w*-]+)+ [\\w*-]+(?:\\.[\\w*-]+)+$")
 

@@ -38,6 +38,31 @@ class ServiceSoundsTest {
         assertNull(serviceNoticeSound("NickServ", "Information on alice (account alice):"))
     }
 
+    /** As each services package words it, from its source. */
+    @Test
+    fun eachServicesPackagesOwnWords() {
+        fun ns(text: String) = serviceNoticeSound("NickServ", text)
+        // Anope 2.1, modules/nickserv: NOTICE by default.
+        assertEquals(AppSound.IDENTIFY, ns("This nickname is registered and has protection enabled. If it belongs to you, type \u0002/msg NickServ IDENTIFY alice password\u0002 to identify to your account."))
+        assertEquals(AppSound.IDENTIFIED, ns("Password accepted - you are now recognized."))
+        assertEquals(AppSound.IDENTIFY_FAILED, ns("Password incorrect."))
+        // Anope 2.0, include/language.h: NICK_IS_SECURE and NICK_IS_REGISTERED, over several lines.
+        assertEquals(AppSound.IDENTIFY, ns("This nickname is registered and protected.  If it is your"))
+        assertEquals(AppSound.IDENTIFY, ns("(If this is your nick, type \u0002/msg NickServ IDENTIFY \u001Fpassword\u001F\u0002.)"))
+        // Atheme, modules/nickserv/identify.c and main.c, as on Libera.
+        assertEquals(AppSound.IDENTIFY, ns("This nickname is registered. Please choose a different nickname, or identify via \u0002/msg NickServ IDENTIFY alice <password>\u0002"))
+        assertEquals(AppSound.IDENTIFIED, ns("You are now identified for \u0002alice\u0002."))
+        assertEquals(AppSound.IDENTIFIED, ns("You are now logged in as \u0002alice\u0002."))
+        assertEquals(AppSound.IDENTIFY_FAILED, ns("Invalid password for \u0002alice\u0002."))
+        // Ergo, irc/nickserv.go.
+        assertEquals(AppSound.IDENTIFIED, ns("You're now logged in as alice"))
+        assertEquals(AppSound.IDENTIFY_FAILED, ns("Authentication failed: Invalid account credentials"))
+        assertEquals(AppSound.IDENTIFY_FAILED, ns("Authentication failed: Account does not exist"))
+        // Already logged in is neither.
+        assertNull(ns("You're already logged into an account"))
+        assertNull(ns("You are already logged in as \u0002alice\u0002."))
+    }
+
     @Test
     fun memoServsNewMemoHasItsSound() {
         assertEquals(AppSound.MEMO, serviceNoticeSound("MemoServ", "You have 2 new memos."))

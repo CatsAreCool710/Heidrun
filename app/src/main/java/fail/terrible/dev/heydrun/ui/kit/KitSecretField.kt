@@ -40,7 +40,6 @@ import androidx.compose.ui.semantics.password
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.OffsetMapping
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import kotlinx.coroutines.delay
@@ -71,11 +70,13 @@ fun secretTransformation(shown: Boolean, text: String): VisualTransformation {
     return when {
         shown -> VisualTransformation.None
         revealed in text.indices -> RevealOne(revealed)
-        else -> PasswordVisualTransformation()
+        // Dots of its own rather than Compose's: a field shown with Compose's dots stays marked as
+        // a password after Show, so a screen reader still wouldn't read it; [secretField] marks it.
+        else -> RevealOne(-1)
     }
 }
 
-/** Dots, but for the character at [index]. */
+/** Dots, but for the character at [index]; -1 for none. */
 private class RevealOne(private val index: Int) : VisualTransformation {
     override fun filter(text: AnnotatedString) = TransformedText(
         AnnotatedString(String(CharArray(text.length) { if (it == index) text[it] else '\u2022' })),

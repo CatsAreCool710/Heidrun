@@ -486,6 +486,9 @@ class IrcViewModel(
     /** Changes [updateSettings] has made in the state that aren't saved yet. */
     internal val settingsWritesPending = java.util.concurrent.atomic.AtomicInteger()
 
+    /** Network changes [saveNetworkNow] has made in the state that aren't saved yet. */
+    internal val networkWritesPending = java.util.concurrent.atomic.AtomicInteger()
+
     /**
      * Networks that have registered at least once in this process, so any later registration counts
      * as a reconnect and arms [NetRuntime.suppressAutoJoinSwitchUntilMs]. Not cleared on
@@ -1110,8 +1113,10 @@ class IrcViewModel(
             }
         }
         viewModelScope.launch {
-            repo.networksFlow.collect { nets ->
+            repo.networksFlow.collect { saved ->
                 val st = _state.value
+                // Changes made here and not yet saved are kept; see saveNetworkNow.
+                val nets = if (networkWritesPending.get() > 0) st.networks else saved
                 val active = st.activeNetworkId ?: nets.firstOrNull()?.id
                 val next = st.copy(networks = nets, activeNetworkId = active)
 

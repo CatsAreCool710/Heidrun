@@ -19,11 +19,9 @@
 
 package fail.terrible.dev.heydrun
 
-import androidx.lifecycle.viewModelScope
 import fail.terrible.dev.heydrun.data.IgnoreRules
 import fail.terrible.dev.heydrun.data.IgnoreType
 import fail.terrible.dev.heydrun.data.NetworkProfile
-import kotlinx.coroutines.launch
 
 /**
  * Ignoring people: their messages, or only their notifications, kept per network.
@@ -38,9 +36,8 @@ fun IrcViewModel.ignoreNick(netId: String, nick: String) {
         .filter { it.isNotBlank() }
         .distinctBy { it.lowercase() }
     val updated = net.copy(ignoredNicks = nextList)
-    updateNetworkInState(updated)
+    saveNetworkNow(updated)
     syncSilence(netId)
-    viewModelScope.launch { repo.upsertNetwork(updated) }
     val sel = _state.value.selectedBuffer
     val (selNet, _) = splitKey(sel)
     val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
@@ -62,9 +59,8 @@ fun IrcViewModel.ignoreInvitesFrom(netId: String, nick: String) {
         ignoreLevels = if (types == IgnoreRules.DEFAULT_TYPES) net.ignoreLevels - key else net.ignoreLevels + (key to types),
     )
     if (updated == net) return
-    updateNetworkInState(updated)
+    saveNetworkNow(updated)
     syncSilence(netId)
-    viewModelScope.launch { repo.upsertNetwork(updated) }
     val sel = _state.value.selectedBuffer
     val dest = if (sel.isNotBlank() && splitKey(sel).first == netId) sel else serverKey(netId)
     append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_ignoring_invites, base), isLocal = true, doNotify = false)
@@ -79,9 +75,8 @@ fun IrcViewModel.setIgnoreTypes(netId: String, mask: String, types: Set<IgnoreTy
     val levels = if (types == IgnoreRules.DEFAULT_TYPES) net.ignoreLevels - key else net.ignoreLevels + (key to types)
     if (levels == net.ignoreLevels) return
     val updated = net.copy(ignoreLevels = levels)
-    updateNetworkInState(updated)
+    saveNetworkNow(updated)
     syncSilence(netId)
-    viewModelScope.launch { repo.upsertNetwork(updated) }
 }
 
 fun IrcViewModel.unignoreNick(netId: String, nick: String) {
@@ -90,9 +85,8 @@ fun IrcViewModel.unignoreNick(netId: String, nick: String) {
     val net = st.networks.firstOrNull { it.id == netId } ?: return
     val nextList = net.ignoredNicks.filterNot { it.equals(base, ignoreCase = true) }
     val updated = net.copy(ignoredNicks = nextList, ignoreLevels = net.ignoreLevels - IgnoreRules.key(base))
-    updateNetworkInState(updated)
+    saveNetworkNow(updated)
     syncSilence(netId)
-    viewModelScope.launch { repo.upsertNetwork(updated) }
     val sel = _state.value.selectedBuffer
     val (selNet, _) = splitKey(sel)
     val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
@@ -114,8 +108,7 @@ fun IrcViewModel.ignoreNotifications(netId: String, nick: String) {
     .filter { it.isNotBlank() }
     .distinctBy { it.lowercase() }
     val updated = net.copy(highlightIgnoreMasks = nextList)
-    updateNetworkInState(updated)
-    viewModelScope.launch { repo.upsertNetwork(updated) }
+    saveNetworkNow(updated)
     val sel = _state.value.selectedBuffer
     val (selNet, _) = splitKey(sel)
     val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
@@ -132,8 +125,7 @@ fun IrcViewModel.unignoreNotifications(netId: String, nick: String) {
     val net = st.networks.firstOrNull { it.id == netId } ?: return
     val nextList = net.highlightIgnoreMasks.filterNot { it.trim().equals(base, ignoreCase = true) }
     val updated = net.copy(highlightIgnoreMasks = nextList)
-    updateNetworkInState(updated)
-    viewModelScope.launch { repo.upsertNetwork(updated) }
+    saveNetworkNow(updated)
     val sel = _state.value.selectedBuffer
     val (selNet, _) = splitKey(sel)
     val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)

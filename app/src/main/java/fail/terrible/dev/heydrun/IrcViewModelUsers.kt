@@ -19,7 +19,10 @@
 
 package fail.terrible.dev.heydrun
 
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import fail.terrible.dev.heydrun.IrcViewModel.NetRuntime
 import fail.terrible.dev.heydrun.data.IgnoreRules
 import fail.terrible.dev.heydrun.data.IgnoreType
@@ -181,6 +184,26 @@ internal fun IrcViewModel.updateNetworkInState(updated: fail.terrible.dev.heydru
     val st = _state.value
     val next = st.networks.map { if (it.id == updated.id) updated else it }
     _state.update { st -> st.copy(networks = next) }
+}
+
+/**
+ * [updated] in the state at once, and saved after. Until every such change is saved, the
+ * networks read back are left out of the state, as one can be from before a later change; once
+ * they're all saved, what's saved is read in, with any change made elsewhere meanwhile.
+ */
+internal fun IrcViewModel.saveNetworkNow(updated: NetworkProfile) {
+    updateNetworkInState(updated)
+    networkWritesPending.incrementAndGet()
+    viewModelScope.launch {
+        try {
+            runCatching { repo.upsertNetwork(updated) }
+        } finally {
+            if (networkWritesPending.decrementAndGet() == 0) {
+                val saved = runCatching { repo.networksFlow.first() }.getOrNull()
+                if (saved != null && networkWritesPending.get() == 0) _state.update { it.copy(networks = saved) }
+            }
+        }
+    }
 }
 
 /**

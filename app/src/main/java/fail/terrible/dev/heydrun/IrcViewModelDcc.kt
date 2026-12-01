@@ -972,8 +972,7 @@ fun IrcViewModel.setDccAutoAccept(netId: String, nick: String, enabled: Boolean)
         net.dccAutoAcceptNicks.filterNot { it.equals(base, ignoreCase = true) }
     }
     val updated = net.copy(dccAutoAcceptNicks = nextList)
-    updateNetworkInState(updated)
-    viewModelScope.launch { repo.upsertNetwork(updated) }
+    saveNetworkNow(updated)
     val sel = _state.value.selectedBuffer
     val (selNet, _) = splitKey(sel)
     val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)

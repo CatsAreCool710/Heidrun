@@ -104,5 +104,18 @@ internal fun IrcViewModel.storeChannelPrefs(bufferKey: String, prefs: ChannelPre
     _state.update { st ->
         st.copy(channelPrefs = if (cleaned.isDefault) st.channelPrefs - key else st.channelPrefs + (key to cleaned))
     }
-    launchLogged { repo.setChannelPrefs(bufferKey, cleaned) }
+    // In the state at once and saved after; until every such change is saved, what's read back
+    // is left out, as it can be from before a later change. Then what's saved is read in.
+    channelPrefsWritesPending.incrementAndGet()
+    viewModelScope.launch {
+        try {
+            runCatching { repo.setChannelPrefs(bufferKey, cleaned) }
+                .onFailure { android.util.Log.w("IrcViewModel", "Couldn't save a conversation's settings", it) }
+        } finally {
+            if (channelPrefsWritesPending.decrementAndGet() == 0) {
+                val saved = runCatching { repo.channelPrefsFlow.first() }.getOrNull()
+                if (saved != null && channelPrefsWritesPending.get() == 0) _state.update { it.copy(channelPrefs = saved) }
+            }
+        }
+    }
 }

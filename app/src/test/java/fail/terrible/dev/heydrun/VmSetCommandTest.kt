@@ -149,4 +149,18 @@ class VmSetCommandTest : VmTest() {
         h.suspending { h.repo.settingsFlow.first { it.awayMessagesOnce } }
         assertTrue(h.vm.state.value.settings.awayMessagesOnce)
     }
+
+    @Test
+    fun aConversationsSettingChangedQuicklyNeverGoesBack() {
+        val h = app()
+        h.join("#c", "me")
+        val c = h.vm.bufKey(h.netId, "#c")
+        for (i in 1..20) h.vm.setChannelPrefs(c, h.vm.channelPrefsFor(c).copy(muted = i % 2 == 1))
+        // Unmuted last: it mustn't show muted again while the earlier ones are saved.
+        val until = System.currentTimeMillis() + 1500
+        h.waitFor {
+            assertFalse(h.vm.channelPrefsFor(c).muted)
+            System.currentTimeMillis() > until
+        }
+    }
 }

@@ -489,6 +489,9 @@ class IrcViewModel(
     /** Network changes [saveNetworkNow] has made in the state that aren't saved yet. */
     internal val networkWritesPending = java.util.concurrent.atomic.AtomicInteger()
 
+    /** Conversation settings [storeChannelPrefs] has put in the state that aren't saved yet. */
+    internal val channelPrefsWritesPending = java.util.concurrent.atomic.AtomicInteger()
+
     /**
      * Networks that have registered at least once in this process, so any later registration counts
      * as a reconnect and arms [NetRuntime.suppressAutoJoinSwitchUntilMs]. Not cleared on
@@ -1105,7 +1108,8 @@ class IrcViewModel(
         viewModelScope.launch {
             repo.channelPrefsFlow.collect { prefs ->
                 val first = !channelPrefsLoaded
-                _state.update { it.copy(channelPrefs = prefs) }
+                // Changes made here and not yet saved are kept; see storeChannelPrefs.
+                if (first || channelPrefsWritesPending.get() == 0) _state.update { it.copy(channelPrefs = prefs) }
                 channelPrefsLoaded = true
                 syncPushNotifyPolicy()
                 // Buffers made before these were read get their scrollback now, kept or logged as they say.

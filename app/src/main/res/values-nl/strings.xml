@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">Zodra een buffer hier is afgespeeld, vergeet ZNC die berichten, voor al je clients. Laat uit als je ZNC ook vanaf een ander apparaat gebruikt.</string>
     <string name="network_server_password_label">Serverwachtwoord (PASS)</string>
     <string name="network_enable_sasl">SASL inschakelen</string>
+    <string name="network_sasl_disconnect_on_fail">Verbreken als inloggen mislukt</string>
+    <string name="network_sasl_disconnect_on_fail_desc">Stoppen voordat je ergens binnenkomt, zodat je nooit zonder je login of de verborgen host te zien bent. Uit: toch verbinden, niet ingelogd.</string>
     <string name="network_sasl_mechanism_label">Mechanisme</string>
     <string name="network_sasl_username_label">Gebruikersnaam (authcid)</string>
     <string name="network_sasl_password_label">Wachtwoord</string>

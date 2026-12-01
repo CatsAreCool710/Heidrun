@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">Depois que um buffer é reproduzido aqui, o ZNC esquece essas mensagens, para todos os seus clientes. Deixe desligado se você também usa o ZNC em outro aparelho.</string>
     <string name="network_server_password_label">Palavra-passe do servidor (PASS)</string>
     <string name="network_enable_sasl">Ativar SASL</string>
+    <string name="network_sasl_disconnect_on_fail">Desconectar se o login falhar</string>
+    <string name="network_sasl_disconnect_on_fail_desc">Sair antes de entrar em qualquer lugar, para nunca ser visto sem o seu login ou o host oculto dele. Desligado: conecta mesmo assim, sem login.</string>
     <string name="network_sasl_mechanism_label">Mecanismo</string>
     <string name="network_sasl_username_label">Nome de utilizador (authcid)</string>
     <string name="network_sasl_password_label">Palavra-passe</string>

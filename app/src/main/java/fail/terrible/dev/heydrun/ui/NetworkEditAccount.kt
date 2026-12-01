@@ -122,6 +122,7 @@ internal fun ColumnScope.SaslSection(
     var saslMechanism by f::saslMechanism
     var saslAuthcid by f::saslAuthcid
     var saslPassword by f::saslPassword
+    var saslDisconnectOnFail by f::saslDisconnectOnFail
         val mechLabels = mapOf(
             SaslMechanism.PLAIN to "PLAIN",
             SaslMechanism.EXTERNAL to stringResource(R.string.netedit_sasl_external),
@@ -186,6 +187,15 @@ internal fun ColumnScope.SaslSection(
                         stringResource(R.string.network_sasl_external_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                // A bouncer drops the connection itself, so there's nothing to choose.
+                if (!isBouncer) {
+                    SwitchRow(
+                        label = stringResource(R.string.network_sasl_disconnect_on_fail),
+                        checked = saslDisconnectOnFail,
+                        onCheckedChange = { saslDisconnectOnFail = it },
+                        description = stringResource(R.string.network_sasl_disconnect_on_fail_desc),
                     )
                 }
             }

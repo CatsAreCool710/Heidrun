@@ -457,6 +457,13 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                     out += IrcAction.EmitAuthFailed(
                         if (reason.isNotBlank()) "SASL: $reason" else "SASL authentication failed"
                     )
+                    // Quit before registration ends, so no channel is joined without the login's
+                    // cloak; a bouncer drops the connection itself.
+                    if (config.saslDisconnectOnFail && !config.isBouncer && !capEnded) {
+                        capEnded = true
+                        out += IrcAction.Send("QUIT")
+                        return out
+                    }
                 }
                 maybeCapEnd(out)
                 return out

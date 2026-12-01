@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">Une fois un tampon rejoué ici, ZNC oublie ces messages, pour tous vos clients. Laissez désactivé si vous utilisez aussi ZNC depuis un autre appareil.</string>
     <string name="network_server_password_label">Mot de passe serveur (PASS)</string>
     <string name="network_enable_sasl">Activer SASL</string>
+    <string name="network_sasl_disconnect_on_fail">Se déconnecter si la connexion au compte échoue</string>
+    <string name="network_sasl_disconnect_on_fail_desc">Quitter avant de rejoindre quoi que ce soit, pour ne jamais être vu sans votre compte ni son hôte masqué. Désactivé : se connecte quand même, sans compte.</string>
     <string name="network_sasl_mechanism_label">Mécanisme</string>
     <string name="network_sasl_username_label">Nom d\'utilisateur (authcid)</string>
     <string name="network_sasl_password_label">Mot de passe</string>

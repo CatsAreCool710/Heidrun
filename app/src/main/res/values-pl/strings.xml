@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">Po odtworzeniu bufora tutaj ZNC zapomina te wiadomości dla wszystkich twoich klientów. Zostaw wyłączone, jeśli używasz ZNC także z innego urządzenia.</string>
     <string name="network_server_password_label">Hasło serwera (PASS)</string>
     <string name="network_enable_sasl">Włącz SASL</string>
+    <string name="network_sasl_disconnect_on_fail">Rozłącz, jeśli logowanie się nie powiedzie</string>
+    <string name="network_sasl_disconnect_on_fail_desc">Wyjdź przed dołączeniem gdziekolwiek, aby nigdy nie być widocznym bez logowania lub ukrytego hosta. Wyłączone: łączy mimo to, bez logowania.</string>
     <string name="network_sasl_mechanism_label">Mechanizm</string>
     <string name="network_sasl_username_label">Nazwa użytkownika (authcid)</string>
     <string name="network_sasl_password_label">Hasło</string>

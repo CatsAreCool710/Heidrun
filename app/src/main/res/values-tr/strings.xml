@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">Bir arabellek burada oynatıldıktan sonra ZNC bu mesajları tüm istemcileriniz için unutur. ZNC\'yi başka bir cihazdan da kullanıyorsanız kapalı bırakın.</string>
     <string name="network_server_password_label">Sunucu şifresi (PASS)</string>
     <string name="network_enable_sasl">SASL etkinleştir</string>
+    <string name="network_sasl_disconnect_on_fail">Giriş başarısız olursa bağlantıyı kes</string>
+    <string name="network_sasl_disconnect_on_fail_desc">Hiçbir yere katılmadan çık; böylece girişin ya da gizli ana makinen olmadan asla görünmezsin. Kapalıyken giriş yapmadan yine de bağlanır.</string>
     <string name="network_sasl_mechanism_label">Mekanizma</string>
     <string name="network_sasl_username_label">Kullanıcı adı (authcid)</string>
     <string name="network_sasl_password_label">Şifre</string>

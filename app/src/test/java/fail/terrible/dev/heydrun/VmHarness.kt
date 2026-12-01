@@ -45,6 +45,8 @@ internal class VmHarness(
     profile: NetworkProfile.() -> NetworkProfile = { this },
     /** The network as it is before the app connects: its services, accounts and people. */
     network: FakeIrcState.() -> Unit = {},
+    /** Whether the app gets as far as the welcome; false when it's meant to quit before. */
+    registers: Boolean = true,
 ) {
     val server = FakeIrcServer(caps, welcome).also { it.state.network() }
     val ctx: Application = ApplicationProvider.getApplicationContext()
@@ -78,7 +80,8 @@ internal class VmHarness(
         vm.connectNetwork(netId)
         // Connected is said as the socket opens; registered comes after the capabilities are
         // settled. Waiting only for the first let a slow machine join before history was offered.
-        waitFor { vm.state.value.connections[netId]?.connected == true && vm.runtimes[netId]?.client?.registered == true }
+        if (registers) waitFor { vm.state.value.connections[netId]?.connected == true && vm.runtimes[netId]?.client?.registered == true }
+        else waitFor { server.pending().isNotEmpty() }
         soundsLoaded()
     }
 

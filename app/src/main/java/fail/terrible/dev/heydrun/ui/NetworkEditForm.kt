@@ -112,6 +112,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
     var saslMechanism by mutableStateOf(n0.saslMechanism)
     var saslAuthcid by mutableStateOf(n0.saslAuthcid ?: "")
     var saslPassword by mutableStateOf(n0.saslPassword ?: "")
+    var saslDisconnectOnFail by mutableStateOf(n0.saslDisconnectOnFail)
 
     // IRCv3 caps
     var showAdvancedCaps by mutableStateOf(false)
@@ -235,6 +236,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
             saslMechanism = saslMechanism,
             saslAuthcid = saslAuthcid.trim().takeIf { it.isNotBlank() },
             saslPassword = saslPassword.takeIf { it.isNotBlank() },
+            saslDisconnectOnFail = saslDisconnectOnFail,
             caps = caps,
             autoJoin = aj,
             autoConnect = autoConnect,

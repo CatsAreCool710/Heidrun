@@ -370,8 +370,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         /**
                          * Auth failures:
                          *   PASS (464): the server rejects the connection; halt auto-reconnect.
-                         *   SASL on a direct server: only authentication fails and the session continues;
-                         *     warn without halting.
+                         *   SASL on a direct server: the session quits before registering (the
+                         *     network's saslDisconnectOnFail, on by default); halt as for PASS. With it
+                         *     off, only authentication fails and the session continues; warn without halting.
                          *   SASL on a bouncer: the bouncer drops the connection without SASL; halt as for
                          *     PASS.
                          */
@@ -385,7 +386,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         // to change, which reconnecting won't.
                         val isNickFailure = ev.source.equals("NICK", ignoreCase = true)
                         val isSojuMismatch = ev.source.equals("SOJU_MISMATCH", ignoreCase = true)
-                        val shouldHalt = isPassFailure || isAccountRequired || isNickFailure || isSojuMismatch || (isSaslFailure && isBouncerProfile)
+                        val shouldHalt = isPassFailure || isAccountRequired || isNickFailure || isSojuMismatch ||
+                            (isSaslFailure && (isBouncerProfile || profile?.saslDisconnectOnFail != false))
                         if (shouldHalt) {
                             authBlockedReconnect.add(netId)
                         }

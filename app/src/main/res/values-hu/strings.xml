@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">Ha egy puffert itt visszajátszottál, a ZNC elfelejti ezeket az üzeneteket minden kliensed számára. Hagyd kikapcsolva, ha más eszközről is használod a ZNC-t.</string>
     <string name="network_server_password_label">Szerver jelszó (PASS)</string>
     <string name="network_enable_sasl">SASL bekapcsolása</string>
+    <string name="network_sasl_disconnect_on_fail">Bontás, ha a bejelentkezés sikertelen</string>
+    <string name="network_sasl_disconnect_on_fail_desc">Kilépés, mielőtt bárhová belépnél, így sosem látszol a bejelentkezésed vagy annak rejtett hosztja nélkül. Kikapcsolva bejelentkezés nélkül is csatlakozik.</string>
     <string name="network_sasl_mechanism_label">Eljárás</string>
     <string name="network_sasl_username_label">Felhasználónév (authcid)</string>
     <string name="network_sasl_password_label">Jelszó</string>

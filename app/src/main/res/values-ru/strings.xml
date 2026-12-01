@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">Когда буфер воспроизведён здесь, ZNC забывает эти сообщения для всех ваших клиентов. Оставьте выключенным, если используете ZNC и с другого устройства.</string>
     <string name="network_server_password_label">Пароль сервера (PASS)</string>
     <string name="network_enable_sasl">Включить SASL</string>
+    <string name="network_sasl_disconnect_on_fail">Отключаться, если вход не удался</string>
+    <string name="network_sasl_disconnect_on_fail_desc">Выйти до входа куда-либо, чтобы вас никогда не видели без входа или скрытого хоста. Если выключено, подключение продолжится без входа.</string>
     <string name="network_sasl_mechanism_label">Механизм</string>
     <string name="network_sasl_username_label">Имя пользователя (authcid)</string>
     <string name="network_sasl_password_label">Пароль</string>

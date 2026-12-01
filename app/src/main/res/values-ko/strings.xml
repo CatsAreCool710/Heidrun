@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">여기서 버퍼를 재생하면 ZNC는 모든 클라이언트에 대해 그 메시지를 잊습니다. 다른 기기에서도 ZNC를 쓴다면 꺼 두세요.</string>
     <string name="network_server_password_label">서버 비밀번호 (PASS)</string>
     <string name="network_enable_sasl">SASL 활성화</string>
+    <string name="network_sasl_disconnect_on_fail">로그인에 실패하면 연결 끊기</string>
+    <string name="network_sasl_disconnect_on_fail_desc">어디에도 참여하기 전에 종료하므로 로그인이나 숨겨진 호스트 없이 보이는 일이 없습니다. 끄면 로그인하지 않은 채로 연결합니다.</string>
     <string name="network_sasl_mechanism_label">메커니즘</string>
     <string name="network_sasl_username_label">사용자 이름 (authcid)</string>
     <string name="network_sasl_password_label">비밀번호</string>

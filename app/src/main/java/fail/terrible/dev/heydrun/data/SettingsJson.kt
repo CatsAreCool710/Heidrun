@@ -708,6 +708,7 @@ internal object SettingsJson {
                         }.getOrDefault(SaslMechanism.PLAIN),
                         saslAuthcid = o.optString("saslAuthcid", "").takeIf { it.isNotBlank() },
                         saslPassword = null,
+                        saslDisconnectOnFail = o.optBoolean("saslDisconnectOnFail", true),
     
                         caps = CapPrefs(
                             messageTags = o.optBoolean("cap_messageTags", true),
@@ -885,6 +886,7 @@ internal object SettingsJson {
             o.put("saslEnabled", n.saslEnabled)
             o.put("saslMechanism", n.saslMechanism.name)
             o.put("saslAuthcid", n.saslAuthcid ?: "")
+            o.put("saslDisconnectOnFail", n.saslDisconnectOnFail)
             // saslPassword is stored encrypted via SecretStore
 
             o.put("cap_messageTags", n.caps.messageTags)

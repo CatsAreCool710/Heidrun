@@ -718,6 +718,8 @@ data class NetworkProfile(
     val saslMechanism: SaslMechanism,
     val saslAuthcid: String? = null,
     val saslPassword: String? = null,
+    /** Quit before registering when SASL fails, so nothing is joined without the login (and its cloak). */
+    val saslDisconnectOnFail: Boolean = true,
 
     val caps: CapPrefs,
     val autoJoin: List<AutoJoinChannel>,
@@ -906,6 +908,7 @@ data class NetworkProfile(
             realname = realname,
             serverPassword = serverPasswordOverride ?: serverPassword,
             sasl = sasl,
+            saslDisconnectOnFail = saslDisconnectOnFail,
             clientCert = tlsClientCert,
             capPrefs = caps,
             autoJoin = autoJoin,

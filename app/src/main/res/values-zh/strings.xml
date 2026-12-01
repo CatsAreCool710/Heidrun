@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">缓冲区在这里回放后，ZNC 会为你的所有客户端忘掉这些消息。如果你也在其他设备上使用 ZNC，请保持关闭。</string>
     <string name="network_server_password_label">服务器密码 (PASS)</string>
     <string name="network_enable_sasl">启用 SASL</string>
+    <string name="network_sasl_disconnect_on_fail">登录失败时断开连接</string>
+    <string name="network_sasl_disconnect_on_fail_desc">在加入任何频道之前退出，这样别人就不会在你未登录或没有隐藏主机时看到你。关闭时仍会连接，但不登录。</string>
     <string name="network_sasl_mechanism_label">机制</string>
     <string name="network_sasl_username_label">用户名 (authcid)</string>
     <string name="network_sasl_password_label">密码</string>

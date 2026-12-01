@@ -37,8 +37,10 @@ abstract class VmTest {
         welcome: List<String> = DEFAULT_WELCOME,
         /** The network as it is before the app connects: its services, accounts and people. */
         network: FakeIrcState.() -> Unit = {},
+        /** Whether the app gets as far as the welcome; false when it's meant to quit before. */
+        registers: Boolean = true,
         settings: UiSettings.() -> UiSettings = { this },
-    ) = VmHarness(caps = caps, welcome = welcome, settings = settings, profile = profile, network = network).also { harnesses += it }
+    ) = VmHarness(caps = caps, welcome = welcome, settings = settings, profile = profile, network = network, registers = registers).also { harnesses += it }
 
     @After
     fun tearDown() = harnesses.forEach { it.close() }

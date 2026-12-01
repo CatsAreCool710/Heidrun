@@ -170,6 +170,8 @@ data class IrcConfig(
     val realname: String,
     val serverPassword: String? = null,
     val sasl: SaslConfig = SaslConfig.Disabled,
+    /** Quit rather than end registration when SASL fails; a bouncer always does. */
+    val saslDisconnectOnFail: Boolean = true,
     val clientCert: TlsClientCert? = null,
     val capPrefs: CapPrefs = CapPrefs(),
     val autoJoin: List<AutoJoinChannel> = emptyList(),

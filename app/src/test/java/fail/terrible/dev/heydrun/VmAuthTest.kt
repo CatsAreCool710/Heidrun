@@ -35,6 +35,8 @@ class VmAuthTest : VmTest() {
         caps = "echo-message sasl=PLAIN,SCRAM-SHA-256",
         profile = { copy(saslEnabled = true, saslMechanism = mechanism, saslAuthcid = "me", saslPassword = password) },
         network = { account("me", "hunter2") },
+        // A failed login, PLAIN refused without TLS among them, quits before the welcome.
+        registers = mechanism != SaslMechanism.PLAIN && password == "hunter2",
     )
 
     @Test
@@ -61,6 +63,37 @@ class VmAuthTest : VmTest() {
         h.waitFor { h.notifications().any { "Login failed" in it || "login failed" in it.lowercase() } || h.lines("*server*").any { "rejected" in it.lowercase() } }
         assertEquals(null, h.account())
         assertEquals(null, h.server.state.loggedInAs)
+    }
+
+    /** A wrong SCRAM password on a network that joins #c, disconnecting on failure or not. */
+    private fun failingSasl(disconnect: Boolean) = app(
+        caps = "echo-message sasl=SCRAM-SHA-256",
+        profile = {
+            copy(
+                saslEnabled = true, saslMechanism = SaslMechanism.SCRAM_SHA_256, saslAuthcid = "me", saslPassword = "wrong",
+                saslDisconnectOnFail = disconnect, autoJoin = listOf(AutoJoinChannel("#c")),
+            )
+        },
+        network = { account("me", "hunter2") },
+        registers = !disconnect,
+    )
+
+    @Test
+    fun aFailedSaslLoginDisconnectsBeforeRegistering() {
+        val h = failingSasl(disconnect = true)
+        h.sent { it.startsWith("QUIT") }
+        h.waitFor { h.netId in h.vm.authBlockedReconnect }
+        // Registration never ended, so nothing was joined without the login's cloak.
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it == "CAP END" || it.startsWith("JOIN") })
+    }
+
+    @Test
+    fun aFailedSaslLoginCanCarryOnWithoutIt() {
+        val h = failingSasl(disconnect = false)
+        h.sent { it == "JOIN #c" }
+        assertTrue(h.server.pending().none { it.startsWith("QUIT") })
+        assertFalse(h.netId in h.vm.authBlockedReconnect)
+        assertEquals(null, h.account())
     }
 
     /** A registered nick on a network with [services], identified by the service auth command. */

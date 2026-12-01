@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">Sobald ein Puffer hier abgespielt wurde, vergisst ZNC diese Nachrichten für alle deine Clients. Aus lassen, wenn du ZNC auch von einem anderen Gerät nutzt.</string>
     <string name="network_server_password_label">Serverpasswort (PASS)</string>
     <string name="network_enable_sasl">SASL aktivieren</string>
+    <string name="network_sasl_disconnect_on_fail">Trennen, wenn die Anmeldung fehlschlägt</string>
+    <string name="network_sasl_disconnect_on_fail_desc">Vor dem Betreten von Kanälen beenden, damit du nie ohne Anmeldung oder deren verborgenen Host zu sehen bist. Aus: trotzdem verbinden, nicht angemeldet.</string>
     <string name="network_sasl_mechanism_label">Mechanismus</string>
     <string name="network_sasl_username_label">Benutzername (authcid)</string>
     <string name="network_sasl_password_label">Passwort</string>

@@ -1114,6 +1114,8 @@
     <string name="network_znc_clear_desc">Once a buffer is played here, ZNC forgets those messages, for all your clients. Leave off if you also use ZNC from another device.</string>
     <string name="network_server_password_label">Server password (PASS)</string>
     <string name="network_enable_sasl">Enable SASL</string>
+    <string name="network_sasl_disconnect_on_fail">Disconnect if the login fails</string>
+    <string name="network_sasl_disconnect_on_fail_desc">Quit before joining anything, so you are never seen without your login or its hidden host. Off connects anyway, not logged in.</string>
     <string name="network_sasl_mechanism_label">Mechanism</string>
     <string name="network_sasl_username_label">Username (authcid)</string>
     <string name="network_sasl_password_label">Password</string>

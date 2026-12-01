@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">ここでバッファを再生すると、ZNC はすべてのクライアントについてそのメッセージを忘れます。別のデバイスからも ZNC を使うならオフのままにしてください。</string>
     <string name="network_server_password_label">サーバーパスワード (PASS)</string>
     <string name="network_enable_sasl">SASLを有効にする</string>
+    <string name="network_sasl_disconnect_on_fail">ログインに失敗したら切断</string>
+    <string name="network_sasl_disconnect_on_fail_desc">どこにも参加する前に終了するので、ログインや隠しホストなしで見られることはありません。オフの場合はログインせずに接続します。</string>
     <string name="network_sasl_mechanism_label">メカニズム</string>
     <string name="network_sasl_username_label">ユーザー名 (authcid)</string>
     <string name="network_sasl_password_label">パスワード</string>

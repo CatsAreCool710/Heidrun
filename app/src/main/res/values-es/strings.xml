@@ -1127,6 +1127,8 @@
     <string name="network_znc_clear_desc">Cuando un búfer se reproduce aquí, ZNC olvida esos mensajes para todos tus clientes. Déjalo desactivado si también usas ZNC desde otro dispositivo.</string>
     <string name="network_server_password_label">Contraseña del servidor (PASS)</string>
     <string name="network_enable_sasl">Activar SASL</string>
+    <string name="network_sasl_disconnect_on_fail">Desconectar si falla el inicio de sesión</string>
+    <string name="network_sasl_disconnect_on_fail_desc">Salir antes de unirse a nada, para que nunca se te vea sin tu sesión ni su host oculto. Desactivado: conecta igualmente, sin iniciar sesión.</string>
     <string name="network_sasl_mechanism_label">Mecanismo</string>
     <string name="network_sasl_username_label">Usuario (authcid)</string>
     <string name="network_sasl_password_label">Contraseña</string>

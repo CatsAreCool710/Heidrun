@@ -299,6 +299,9 @@ data class CloseAsk(val key: String, val parted: Boolean)
 /** An invite to [channel] on [netId] from [from], asking whether to join. */
 data class InvitePrompt(val netId: String, val from: String, val channel: String)
 
+/** NickServ asking you to identify [nick] on a network with no login set: offered a password field. */
+data class IdentifyPrompt(val netId: String, val nick: String)
+
 /** /sysinfo's sizes: GB counted in 1024s, as it always was; in 1000s, as Android's Settings shows storage; or GiB. */
 enum class SysinfoSizes { GB_1024, GB_1000, GIB }
 
@@ -1245,6 +1248,8 @@ data class UiState(
     val ircLinkPrompt: String? = null,
     /** Invites asking whether to join, with Ask to join on: the first is shown. */
     val invitePrompts: List<InvitePrompt> = emptyList(),
+    /** NickServ asking you to identify, on networks with no login set: the first is shown. */
+    val identifyPrompts: List<IdentifyPrompt> = emptyList(),
 
     val dccOffers: List<DccOffer> = emptyList(),
     val dccChatOffers: List<DccChatOffer> = emptyList(),

@@ -1828,6 +1828,8 @@ class IrcViewModel(
     internal val serviceAuthSentAtMs = java.util.concurrent.ConcurrentHashMap<String, Long>()
     /** Q's username and password, by network, waiting for Q's CHALLENGE to be answered with them. */
     internal val quakeNetLogins = java.util.concurrent.ConcurrentHashMap<String, Pair<String, String>>()
+    /** Networks where identifying has been offered on this connection, so it's asked once. */
+    internal val identifyOffered: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Channels waiting to be joined until NickServ answers the Service auth command, by network. */
     internal val identifyWaits = java.util.concurrent.ConcurrentHashMap<String, kotlinx.coroutines.CompletableDeferred<Unit>>()
     /**

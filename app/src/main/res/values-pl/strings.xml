@@ -599,6 +599,11 @@
     <string name="list_modes">Tryby: %1$s</string>
     <string name="setting_auto_join_invites_desc">Dołącza do kanału, gdy tylko zostaniesz zaproszony, bez pytania. Nie dotyczy ignorowanych zaproszeń. Na początku wyłączone, bo każdy może cię zaprosić wszędzie.</string>
     <string name="invite_prompt_title">Zaproszenie na %1$s</string>
+    <string name="identify_prompt_title">Identyfikacja w NickServ</string>
+    <string name="identify_prompt_body">%1$s jest zarejestrowany w %2$s i NickServ prosi o identyfikację. Wpisz hasło konta.</string>
+    <string name="identify_prompt_identify">Zidentyfikuj</string>
+    <string name="identify_prompt_not_now">Nie teraz</string>
+    <string name="identify_prompt_save">Loguj się nim przy każdym połączeniu</string>
     <string name="invite_prompt_body">%1$s zaprasza cię na %2$s w %3$s.</string>
     <string name="invite_ignore">Ignoruj</string>
     <string name="invite_ignore_more">Ignoruj kolejne zaproszenia od %1$s</string>

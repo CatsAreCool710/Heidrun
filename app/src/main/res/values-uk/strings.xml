@@ -599,6 +599,11 @@
     <string name="list_modes">Режими: %1$s</string>
     <string name="setting_auto_join_invites_desc">Входить на канал одразу після запрошення, не питаючи. Не для запрошень, які ви ігноруєте. Спочатку вимкнено, бо будь-хто може запросити вас будь-куди.</string>
     <string name="invite_prompt_title">Запрошення до %1$s</string>
+    <string name="identify_prompt_title">Ідентифікація в NickServ</string>
+    <string name="identify_prompt_body">%1$s зареєстровано в %2$s, і NickServ просить вас ідентифікуватися. Введіть пароль облікового запису.</string>
+    <string name="identify_prompt_identify">Ідентифікуватися</string>
+    <string name="identify_prompt_not_now">Не зараз</string>
+    <string name="identify_prompt_save">Входити з ним під час кожного з\'єднання</string>
     <string name="invite_prompt_body">%1$s запрошує вас до %2$s у %3$s.</string>
     <string name="invite_ignore">Ігнорувати</string>
     <string name="invite_ignore_more">Ігнорувати подальші запрошення від %1$s</string>

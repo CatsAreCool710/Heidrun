@@ -599,6 +599,11 @@
     <string name="list_modes">Modi: %1$s</string>
     <string name="setting_auto_join_invites_desc">Tritt einem Kanal bei, sobald du eingeladen wirst, ohne zu fragen. Nicht für ignorierte Einladungen. Anfangs aus, da dich jeder überallhin einladen kann.</string>
     <string name="invite_prompt_title">Einladung in %1$s</string>
+    <string name="identify_prompt_title">Bei NickServ identifizieren</string>
+    <string name="identify_prompt_body">%1$s ist auf %2$s registriert, und NickServ bittet dich, dich zu identifizieren. Gib das Passwort des Kontos ein.</string>
+    <string name="identify_prompt_identify">Identifizieren</string>
+    <string name="identify_prompt_not_now">Nicht jetzt</string>
+    <string name="identify_prompt_save">Bei jeder Verbindung damit anmelden</string>
     <string name="invite_prompt_body">%1$s lädt dich in %2$s auf %3$s ein.</string>
     <string name="invite_ignore">Ignorieren</string>
     <string name="invite_ignore_more">Weitere Einladungen von %1$s ignorieren</string>

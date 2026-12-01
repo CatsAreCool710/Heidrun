@@ -22,6 +22,7 @@ package fail.terrible.dev.heydrun
 
 import androidx.lifecycle.viewModelScope
 import fail.terrible.dev.heydrun.data.NetworkProfile
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 // ZNC: commands to its modules, playback requests (znc.in/playback), the buffextras module's
@@ -143,6 +144,49 @@ internal fun IrcViewModel.maybeIdentifyAgain(netId: String, userHost: String?) {
     append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_identifying_again),
         doNotify = false, isLocal = true)
     viewModelScope.launch { sendServiceAuth(netId, client, command) }
+}
+
+/**
+ * NickServ asking you to identify on a network with no login set, neither SASL nor a Service auth
+ * command: offers a password field, once a connection. Only on the network's own nick, from the
+ * NickServ trusted as [maybeIdentifyAgain] trusts it, and not through a bouncer.
+ */
+internal fun IrcViewModel.maybeOfferIdentify(netId: String, userHost: String?) {
+    val st = _state.value
+    val profile = st.networks.firstOrNull { it.id == netId } ?: return
+    if (profile.isBouncer || profile.saslEnabled || !profile.serviceAuthCommand.isNullOrBlank()) return
+    if (userHost == null || !isTrustedNickServ(profile.nickServHost, nickServUserHost[netId], userHost)) return
+    val conn = st.connections[netId] ?: return
+    if (conn.myAccount != null) return
+    val myNick = conn.myNick ?: return
+    if (casefoldText(netId, myNick) != casefoldText(netId, profile.nick)) return
+    if (!identifyOffered.add(netId)) return
+    _state.update { s -> s.copy(identifyPrompts = s.identifyPrompts + IdentifyPrompt(netId, myNick)) }
+}
+
+/**
+ * The identify offer's answer: [password] sent to NickServ, or null for Not now. With [save], the
+ * login is kept for next time: as SASL where the network offers it over TLS, which logs in before
+ * anything is joined, else as the Service auth command.
+ */
+fun IrcViewModel.answerIdentify(password: String?, save: Boolean) {
+    val p = _state.value.identifyPrompts.firstOrNull() ?: return
+    _state.update { s -> s.copy(identifyPrompts = s.identifyPrompts.drop(1)) }
+    if (password.isNullOrEmpty()) return
+    val profile = _state.value.networks.firstOrNull { it.id == p.netId } ?: return
+    val client = runtimes[p.netId]?.client ?: return
+    serviceAuthSentAtMs[p.netId] = System.currentTimeMillis()
+    viewModelScope.launch { client.sendRaw("PRIVMSG ${profile.nickServ} :IDENTIFY ${p.nick} $password") }
+    if (!save) return
+    val sasl = profile.useTls && client.offeredCaps().any { it.substringBefore('=').equals("sasl", ignoreCase = true) }
+    viewModelScope.launch {
+        if (sasl) {
+            repo.secretStore.setSaslPassword(p.netId, password)
+            repo.updateNetworkProfile(p.netId) { it.copy(saslEnabled = true, saslMechanism = SaslMechanism.PLAIN, saslAuthcid = p.nick) }
+        } else {
+            repo.updateNetworkProfile(p.netId) { it.copy(serviceAuthCommand = "/msg ${profile.nickServ} IDENTIFY ${p.nick} $password") }
+        }
+    }
 }
 
 /** The network's NickServ, by the nick its profile gives, NickServ when it gives none. */

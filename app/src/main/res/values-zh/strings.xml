@@ -599,6 +599,11 @@
     <string name="list_modes">模式：%1$s</string>
     <string name="setting_auto_join_invites_desc">一收到邀请就直接加入频道，不再询问。不适用于你忽略的邀请。默认关闭，因为任何人都可以邀请你去任何地方。</string>
     <string name="invite_prompt_title">%1$s 的邀请</string>
+    <string name="identify_prompt_title">向 NickServ 验证身份</string>
+    <string name="identify_prompt_body">%1$s 已在 %2$s 上注册，NickServ 要求你验证身份。请输入该账户的密码。</string>
+    <string name="identify_prompt_identify">验证</string>
+    <string name="identify_prompt_not_now">以后再说</string>
+    <string name="identify_prompt_save">每次连接时用它登录</string>
     <string name="invite_prompt_body">%1$s 邀请你加入 %3$s 上的 %2$s。</string>
     <string name="invite_ignore">忽略</string>
     <string name="invite_ignore_more">忽略 %1$s 之后的邀请</string>

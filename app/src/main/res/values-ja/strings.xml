@@ -599,6 +599,11 @@
     <string name="list_modes">モード: %1$s</string>
     <string name="setting_auto_join_invites_desc">招待されるとすぐに確認なしでチャンネルに参加します。無視している招待には適用されません。誰でもどこへでも招待できるため、最初はオフです。</string>
     <string name="invite_prompt_title">%1$s への招待</string>
+    <string name="identify_prompt_title">NickServ で認証</string>
+    <string name="identify_prompt_body">%1$s は %2$s で登録されており、NickServ が認証を求めています。アカウントのパスワードを入力してください。</string>
+    <string name="identify_prompt_identify">認証</string>
+    <string name="identify_prompt_not_now">今はしない</string>
+    <string name="identify_prompt_save">接続のたびにこれでログイン</string>
     <string name="invite_prompt_body">%1$s があなたを %3$s の %2$s に招待しています。</string>
     <string name="invite_ignore">無視</string>
     <string name="invite_ignore_more">%1$s からの今後の招待を無視</string>

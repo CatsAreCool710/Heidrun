@@ -599,6 +599,11 @@
     <string name="list_modes">Modlar: %1$s</string>
     <string name="setting_auto_join_invites_desc">Davet edilir edilmez sormadan kanala katılır. Yok saydığınız davetler için geçerli değildir. Herkes sizi her yere davet edebileceğinden başta kapalıdır.</string>
     <string name="invite_prompt_title">%1$s daveti</string>
+    <string name="identify_prompt_title">NickServ\'e kimlik doğrula</string>
+    <string name="identify_prompt_body">%1$s, %2$s üzerinde kayıtlı ve NickServ kimliğini doğrulamanı istiyor. Hesabın parolasını gir.</string>
+    <string name="identify_prompt_identify">Doğrula</string>
+    <string name="identify_prompt_not_now">Şimdi değil</string>
+    <string name="identify_prompt_save">Her bağlandığımda bununla giriş yap</string>
     <string name="invite_prompt_body">%1$s sizi %3$s üzerindeki %2$s kanalına davet ediyor.</string>
     <string name="invite_ignore">Yok say</string>
     <string name="invite_ignore_more">%1$s kullanıcısının sonraki davetlerini yok say</string>

@@ -599,6 +599,11 @@
     <string name="list_modes">الأوضاع: %1$s</string>
     <string name="setting_auto_join_invites_desc">ينضم إلى القناة فور دعوتك دون سؤال. لا ينطبق على الدعوات التي تتجاهلها. معطل في البداية، لأن أي شخص يمكنه دعوتك إلى أي مكان.</string>
     <string name="invite_prompt_title">دعوة إلى %1$s</string>
+    <string name="identify_prompt_title">التعريف لدى NickServ</string>
+    <string name="identify_prompt_body">الاسم %1$s مسجّل على %2$s، ويطلب منك NickServ التعريف بنفسك. أدخل كلمة مرور الحساب.</string>
+    <string name="identify_prompt_identify">تعريف</string>
+    <string name="identify_prompt_not_now">ليس الآن</string>
+    <string name="identify_prompt_save">تسجيل الدخول بها في كل اتصال</string>
     <string name="invite_prompt_body">يدعوك %1$s إلى %2$s على %3$s.</string>
     <string name="invite_ignore">تجاهل</string>
     <string name="invite_ignore_more">تجاهل الدعوات القادمة من %1$s</string>

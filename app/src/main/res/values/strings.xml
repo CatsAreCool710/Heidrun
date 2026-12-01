@@ -599,6 +599,11 @@
     <string name="list_modes">Modes: %1$s</string>
     <string name="setting_auto_join_invites_desc">Joins a channel as soon as you\'re invited, without asking. Not for invites you ignore. Off to start with, as anyone can invite you anywhere.</string>
     <string name="invite_prompt_title">Invite to %1$s</string>
+    <string name="identify_prompt_title">Identify to NickServ</string>
+    <string name="identify_prompt_body">%1$s is registered on %2$s, and NickServ asks you to identify. Enter the account\'s password.</string>
+    <string name="identify_prompt_identify">Identify</string>
+    <string name="identify_prompt_not_now">Not now</string>
+    <string name="identify_prompt_save">Log in with it each time I connect</string>
     <string name="invite_prompt_body">%1$s invites you to %2$s on %3$s.</string>
     <string name="invite_ignore">Ignore</string>
     <string name="invite_ignore_more">Ignore further invites from %1$s</string>

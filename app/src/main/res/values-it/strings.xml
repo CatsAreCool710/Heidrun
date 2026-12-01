@@ -599,6 +599,11 @@
     <string name="list_modes">Modi: %1$s</string>
     <string name="setting_auto_join_invites_desc">Entra in un canale appena vieni invitato, senza chiedere. Non per gli inviti che ignori. Disattivato all\'inizio, perché chiunque può invitarti ovunque.</string>
     <string name="invite_prompt_title">Invito a %1$s</string>
+    <string name="identify_prompt_title">Identificati con NickServ</string>
+    <string name="identify_prompt_body">%1$s è registrato su %2$s e NickServ ti chiede di identificarti. Inserisci la password dell\'account.</string>
+    <string name="identify_prompt_identify">Identificati</string>
+    <string name="identify_prompt_not_now">Non ora</string>
+    <string name="identify_prompt_save">Accedi con essa a ogni connessione</string>
     <string name="invite_prompt_body">%1$s ti invita in %2$s su %3$s.</string>
     <string name="invite_ignore">Ignora</string>
     <string name="invite_ignore_more">Ignora altri inviti da %1$s</string>

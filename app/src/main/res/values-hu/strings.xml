@@ -599,6 +599,11 @@
     <string name="list_modes">Módok: %1$s</string>
     <string name="setting_auto_join_invites_desc">Csatlakozik a csatornához, amint meghívnak, kérdés nélkül. A figyelmen kívül hagyott meghívásokra nem. Kezdetben ki van kapcsolva, mert bárki bárhová meghívhat.</string>
     <string name="invite_prompt_title">Meghívás ide: %1$s</string>
+    <string name="identify_prompt_title">Azonosítás a NickServnél</string>
+    <string name="identify_prompt_body">A(z) %1$s regisztrálva van itt: %2$s, és a NickServ azonosítást kér. Add meg a fiók jelszavát.</string>
+    <string name="identify_prompt_identify">Azonosítás</string>
+    <string name="identify_prompt_not_now">Most nem</string>
+    <string name="identify_prompt_save">Bejelentkezés vele minden csatlakozáskor</string>
     <string name="invite_prompt_body">%1$s meghív ide: %2$s, ezen: %3$s.</string>
     <string name="invite_ignore">Figyelmen kívül</string>
     <string name="invite_ignore_more">%1$s további meghívásainak figyelmen kívül hagyása</string>

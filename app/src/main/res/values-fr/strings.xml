@@ -599,6 +599,11 @@
     <string name="list_modes">Modes : %1$s</string>
     <string name="setting_auto_join_invites_desc">Rejoint un salon dès qu\'on vous y invite, sans demander. Pas pour les invitations ignorées. Désactivé au départ, car n\'importe qui peut vous inviter n\'importe où.</string>
     <string name="invite_prompt_title">Invitation à %1$s</string>
+    <string name="identify_prompt_title">S\'identifier auprès de NickServ</string>
+    <string name="identify_prompt_body">%1$s est enregistré sur %2$s, et NickServ vous demande de vous identifier. Saisissez le mot de passe du compte.</string>
+    <string name="identify_prompt_identify">S\'identifier</string>
+    <string name="identify_prompt_not_now">Pas maintenant</string>
+    <string name="identify_prompt_save">S\'en servir à chaque connexion</string>
     <string name="invite_prompt_body">%1$s vous invite à %2$s sur %3$s.</string>
     <string name="invite_ignore">Ignorer</string>
     <string name="invite_ignore_more">Ignorer les prochaines invitations de %1$s</string>

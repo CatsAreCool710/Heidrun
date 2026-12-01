@@ -123,6 +123,60 @@ class VmAuthTest : VmTest() {
         assertTrue(h.server.pending().none { "wrong" in it })
     }
 
+    /** Your nick is registered, and no login is set for the network. */
+    private fun noLogin() = app(network = { services = FakeIrcState.Services.ATHEME; account("me", "hunter2") })
+
+    private fun VmHarness.offered() = vm.state.value.identifyPrompts.any { it.netId == netId && it.nick == "me" }
+    private fun VmHarness.profile() = vm.state.value.networks.first { it.id == netId }
+
+    @Test
+    fun nickServAskingOffersToIdentify() {
+        val h = noLogin()
+        h.waitFor { h.offered() }
+        h.vm.answerIdentify("hunter2", save = false)
+        h.sent { it == "PRIVMSG NickServ :IDENTIFY me hunter2" }
+        h.waitFor { h.server.state.loggedInAs == "me" }
+        assertFalse(h.offered())
+        assertEquals(null, h.profile().serviceAuthCommand)
+        assertFalse(h.profile().saslEnabled)
+    }
+
+    @Test
+    fun theOfferCanSaveTheLoginForNextTime() {
+        val h = noLogin()
+        h.waitFor { h.offered() }
+        h.vm.answerIdentify("hunter2", save = true)
+        // Without TLS, as the service auth command, since SASL PLAIN isn't sent in the clear.
+        h.waitFor { h.profile().serviceAuthCommand == "/msg NickServ IDENTIFY me hunter2" }
+        h.waitFor { h.server.state.loggedInAs == "me" }
+    }
+
+    @Test
+    fun notNowIsntAskedAgainOnThisConnection() {
+        val h = noLogin()
+        h.waitFor { h.offered() }
+        h.vm.answerIdentify(null, save = false)
+        h.hear(":NickServ!NickServ@services.test NOTICE me :This nickname is registered. Please choose a different nickname, or identify via \u0002/msg NickServ IDENTIFY me <password>\u0002")
+        assertFalse(h.offered())
+        assertTrue(h.server.pending().none { it.startsWith("PRIVMSG NickServ") })
+    }
+
+    @Test
+    fun withALoginSetThereIsNoOffer() {
+        val h = identifying(FakeIrcState.Services.ATHEME)
+        h.waitFor { h.played(AppSound.IDENTIFIED) }
+        h.hear(":srv NOTICE me :settled")
+        assertFalse(h.offered())
+    }
+
+    @Test
+    fun aNickServFromElsewhereIsntOffered() {
+        val h = app(profile = { copy(nickServHost = "services.test") })
+        h.hear(":NickServ!evil@else.test NOTICE me :This nickname is registered. Please choose a different nickname, or identify via \u0002/msg NickServ IDENTIFY me <password>\u0002")
+        h.hear(":srv NOTICE me :settled")
+        assertFalse(h.offered())
+    }
+
     /** A registered nick on a network with [services], identified by the service auth command. */
     private fun identifying(services: FakeIrcState.Services, password: String = "hunter2") = app(
         profile = {

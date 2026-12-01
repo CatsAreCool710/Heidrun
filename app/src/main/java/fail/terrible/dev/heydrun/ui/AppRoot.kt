@@ -75,6 +75,7 @@ import fail.terrible.dev.heydrun.acceptDccResume
 import fail.terrible.dev.heydrun.addScriptRepo
 import fail.terrible.dev.heydrun.addZncNetwork
 import fail.terrible.dev.heydrun.addZncServer
+import fail.terrible.dev.heydrun.answerIdentify
 import fail.terrible.dev.heydrun.answerInvite
 import fail.terrible.dev.heydrun.answerZncLoad
 import fail.terrible.dev.heydrun.cancelClose
@@ -185,6 +186,8 @@ import fail.terrible.dev.heydrun.speakNow
 import fail.terrible.dev.heydrun.ui.tour.TourRegistry
 import fail.terrible.dev.heydrun.ui.tour.buildIntroTour
 import fail.terrible.dev.heydrun.ui.kit.CheckRow
+import fail.terrible.dev.heydrun.ui.kit.FieldKind
+import fail.terrible.dev.heydrun.ui.kit.KitField
 import fail.terrible.dev.heydrun.ui.kit.ConfirmDialog
 import fail.terrible.dev.heydrun.ui.kit.DialogAction
 import fail.terrible.dev.heydrun.ui.kit.KitDialog
@@ -932,6 +935,34 @@ fun AppRoot(
         ) {
             Text(stringResource(R.string.invite_prompt_body, p.from, p.channel, netName))
             CheckRow(stringResource(R.string.invite_ignore_more, p.from), ignoreMore, { ignoreMore = it })
+        }
+    }
+
+    // NickServ asking you to identify, on a network with no login set: the password, sent only
+    // once you choose Identify, and kept for next time if ticked.
+    state.identifyPrompts.firstOrNull()?.let { p ->
+        val netName = state.networks.firstOrNull { it.id == p.netId }?.name?.takeIf { it.isNotBlank() } ?: p.netId
+        var password by remember(p) { mutableStateOf("") }
+        var save by remember(p) { mutableStateOf(false) }
+        val passLabel = stringResource(R.string.network_sasl_password_label)
+        KitDialog(
+            title = stringResource(R.string.identify_prompt_title),
+            onDismiss = { vm.answerIdentify(null, false) },
+            dismissLabel = stringResource(R.string.identify_prompt_not_now),
+            confirm = DialogAction(
+                stringResource(R.string.identify_prompt_identify),
+                blockedBy = if (password.isEmpty()) stringResource(R.string.kit_needed, passLabel) else null,
+            ) { vm.answerIdentify(password, save) },
+        ) {
+            Text(stringResource(R.string.identify_prompt_body, p.nick, netName))
+            KitField(
+                value = password,
+                onValueChange = { password = it },
+                label = passLabel,
+                kind = FieldKind.PASSWORD,
+                required = true,
+            )
+            CheckRow(stringResource(R.string.identify_prompt_save), save, { save = it })
         }
     }
 

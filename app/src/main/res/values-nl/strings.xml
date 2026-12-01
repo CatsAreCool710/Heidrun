@@ -599,6 +599,11 @@
     <string name="list_modes">Modi: %1$s</string>
     <string name="setting_auto_join_invites_desc">Betreedt een kanaal zodra je wordt uitgenodigd, zonder te vragen. Niet voor genegeerde uitnodigingen. Eerst uit, omdat iedereen je overal kan uitnodigen.</string>
     <string name="invite_prompt_title">Uitnodiging voor %1$s</string>
+    <string name="identify_prompt_title">Identificeren bij NickServ</string>
+    <string name="identify_prompt_body">%1$s is geregistreerd op %2$s en NickServ vraagt je je te identificeren. Voer het wachtwoord van het account in.</string>
+    <string name="identify_prompt_identify">Identificeren</string>
+    <string name="identify_prompt_not_now">Niet nu</string>
+    <string name="identify_prompt_save">Hiermee inloggen bij elke verbinding</string>
     <string name="invite_prompt_body">%1$s nodigt je uit voor %2$s op %3$s.</string>
     <string name="invite_ignore">Negeren</string>
     <string name="invite_ignore_more">Verdere uitnodigingen van %1$s negeren</string>

@@ -79,6 +79,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- On Ergo, NickServ refusing your password ("Authentication failed: ...") played no Identify failed sound, and accepting it ("You're now logged in as") was missed too. Both are recognised now, as Anope's and Atheme's were.
 - A WHOIS for someone not online said only "No such nick/channel", not who, and its End of WHOIS went to the server buffer rather than where you asked. Now it says the nick, as the server does, and all of it is where you asked. "No such server" and "No such nickname" say what they name too.
 - A notice you sent to a channel with /notice was shown twice on servers with echo-message: once as you sent it, and again as the server sent it back.
 - Your reaction is on the message as soon as you choose it, so the message is read with it. Before, it only appeared once the server sent it back, which some servers don't, so a reaction could make its sound and still never show. Where the server won't pass reactions on, as its CLIENTTAGDENY says, React isn't offered at all, rather than saying "Reacted with" for something that went nowhere.

@@ -111,8 +111,8 @@ fun BubbleChat(
             }
             var text by rememberSaveable { mutableStateOf("") }
             fun send() {
-                val t = text.trim()
-                if (t.isNotEmpty()) {
+                val t = text.trimEnd()
+                if (t.isNotBlank()) {
                     vm.sendUserInput(t, bufferKey, pasteGuard = false)
                     text = ""
                 }

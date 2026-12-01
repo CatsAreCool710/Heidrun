@@ -320,16 +320,16 @@ private fun FloatingComposer(
         dense = true,
         imeAction = ImeAction.Send,
         onImeAction = {
-            val t = text.trim()
-            if (t.isNotEmpty()) { onSend(t); text = "" }
+            val t = text.trimEnd()
+            if (t.isNotBlank()) { onSend(t); text = "" }
         },
     )
     // A Send button too, for keyboards without a send key and for screen readers.
     if (text.isNotBlank()) {
         IconButton(
             onClick = {
-                val t = text.trim()
-                if (t.isNotEmpty()) { onSend(t); text = "" }
+                val t = text.trimEnd()
+                if (t.isNotBlank()) { onSend(t); text = "" }
             },
             modifier = Modifier.focusHighlight(CircleShape),
         ) {

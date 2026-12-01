@@ -194,6 +194,41 @@ class VmTypingTest : VmTest() {
     }
 
     @Test
+    fun spacesAtTheStartAreSentAsTyped() {
+        val h = app()
+        h.join("#c", "me", "bob")
+        h.typeInBox("    indented  ")
+        h.sent { it == "PRIVMSG #c :    indented" }
+        h.typeInBox("if x:\n    y()\nz")
+        assertEquals(listOf("    indented", "if x:", "    y()", "z"), h.sentTexts("#c", 4))
+    }
+
+    @Test
+    fun aSpaceBeforeASlashMakesItText() {
+        val h = app()
+        h.join("#c", "me", "bob")
+        h.typeInBox(" /quit bye")
+        h.sent { it == "PRIVMSG #c : /quit bye" }
+        assertTrue(h.server.pending().none { it.startsWith("QUIT") })
+    }
+
+    @Test
+    fun blankLinesBeforeACommandDontStopIt() {
+        val h = app()
+        h.join("#c", "me", "bob")
+        h.typeInBox("\n  \n/me waves  ")
+        h.sent { it == "PRIVMSG #c :\u0001ACTION waves\u0001" }
+    }
+
+    @Test
+    fun aLongIndentedLineKeepsItsIndent() {
+        val h = unpaced()
+        h.join("#c", "me", "bob")
+        val text = "    " + (1..150).joinToString(" ") { "word$it" }
+        h.checkSplit(text) { it.joinToString(" ") }
+    }
+
+    @Test
     fun aFewLinesGoWithoutAsking() {
         val h = app()
         h.join("#c", "me", "bob")

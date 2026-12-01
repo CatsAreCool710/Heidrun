@@ -203,6 +203,9 @@ internal fun IrcViewModel.expandAlias(
 /** Whether a template takes the arguments itself: $*, $1 and the rest. */
 private val ALIAS_ARGS = Regex("\\$(\\*|[1-9])")
 
+/** Lines with nothing on them at the start of what's sent, and the line break after each. */
+private val LEADING_BLANK_LINES = Regex("^([ \\t]*\\r?\\n|[ \\t]*\\r)+")
+
 /**
  * [targetKey] dispatches the command against a specific buffer instead of the selected one, so a
  * script command runs where it originated rather than wherever the user is looking. Null keeps
@@ -264,7 +267,9 @@ private suspend fun IrcViewModel.runSingleInput(
     val rt = runtimes[netId]
     val c = rt?.client
 
-    val trimmed = raw.trim()
+    // Spaces at the start are kept, as irssi and HexChat keep them: an indent goes as typed, and
+    // a line that starts with a space is text, never a command. Blank lines before it go.
+    val trimmed = raw.trimEnd().replaceFirst(LEADING_BLANK_LINES, "")
     if (trimmed.isEmpty()) return
 
     // Formatting codes lead the input when bold or a colour is active in the composer.
@@ -1680,7 +1685,7 @@ internal fun IrcViewModel.splitMessageByLength(text: String, maxLen: Int): List<
         val lastSpace = slice.lastIndexOf(' ')
         val chunk = if (lastSpace > slice.length / 2) slice.substring(0, lastSpace) else slice
 
-        chunks.add(chunk.trim())
+        chunks.add(chunk.trimEnd())
         // Advance byte offset by the exact byte count of the chunk we actually kept.
         byteOffset += chunk.toByteArray(Charsets.UTF_8).size
         // Skip any leading whitespace at the new offset to avoid empty chunks.

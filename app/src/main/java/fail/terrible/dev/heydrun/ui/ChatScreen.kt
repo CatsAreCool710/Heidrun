@@ -906,8 +906,10 @@ fun ChatScreen(
     }
 
     fun sendNow() {
-        val t = input.text.trim()
-        if (t.isEmpty()) return
+        // Spaces at the start are kept, as typed: an indent, or a line that starts with a slash
+        // sent as text.
+        val t = input.text.trimEnd()
+        if (t.isBlank()) return
 
         // Build IRC formatting prefix based on active formatting state
         // Strip any leading IRC formatting bytes from the raw input for command detection.

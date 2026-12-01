@@ -1965,7 +1965,6 @@
     <string name="vm_agmkey_info">%1$s：方案=%2$s  指纹=%3$s</string>
     <string name="vm_react_usage">用法：/%1$s &lt;emoji&gt; [n]   - n 表示往前第几条消息，默认为 1</string>
     <string name="vm_react_needs_target">/%1$s 需要处于活动的频道或私聊中</string>
-    <string name="vm_react_no_tags">此服务器不支持表态（没有 message-tags 能力）</string>
     <string name="vm_react_no_msgid">/%1$s 未能找到带服务器 msgId 的 %2$s - 服务器可能不支持 message-tags</string>
     <string name="find_no_older">没有更早的匹配</string>
     <string name="vm_lastlog_usage">用法：/lastlog [-before N] [-after N] [-count] [-case] &lt;文本&gt; [数量]</string>

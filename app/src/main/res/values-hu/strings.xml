@@ -1965,7 +1965,6 @@
     <string name="vm_agmkey_info">%1$s: séma=%2$s  ujjlenyomat=%3$s</string>
     <string name="vm_react_usage">Használat: /%1$s &lt;emoji&gt; [n]   - az n azt adja meg, hány üzenettel korábbi, alapértelmezés 1</string>
     <string name="vm_react_needs_target">A /%1$s aktív csatornát vagy privát beszélgetést igényel</string>
-    <string name="vm_react_no_tags">Ez a kiszolgáló nem támogatja a reakciókat (nincs message-tags képesség)</string>
     <string name="vm_react_no_msgid">A /%1$s nem találta meg ezt: %2$s kiszolgálói msgId értékkel - lehet, hogy a kiszolgáló nem támogatja a message-tags képességet</string>
     <string name="find_no_older">Nincs régebbi találat</string>
     <string name="vm_lastlog_usage">Használat: /lastlog [-before N] [-after N] [-count] [-case] &lt;szöveg&gt; [darab]</string>

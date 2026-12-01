@@ -755,6 +755,15 @@ class IrcClient(val config: IrcConfig) {
      * Advisory per the spec, so only consulted for TAGMSG, whose sole tag being stripped leaves an
      * empty message. PRIVMSG keeps its text and is never gated on this.
      */
+    /**
+     * Whether a reaction gets through this server: message-tags, and CLIENTTAGDENY letting
+     * through the react tag and a reply tag to say which message it's on. A server drops a
+     * denied tag, and Ergo a TAGMSG left with none, so otherwise a reaction goes nowhere.
+     */
+    fun reactionsPass(): Boolean =
+        hasCap("message-tags") && clientTagAllowed("draft/react") &&
+            (clientTagAllowed("draft/reply") || clientTagAllowed("reply"))
+
     private fun clientTagAllowed(tag: String): Boolean {
         val policy = clientTagDeny ?: return true
         var allowed = true
@@ -2202,7 +2211,7 @@ class IrcClient(val config: IrcConfig) {
      * which would leave an empty TAGMSG the server doesn't pass on.
      */
     suspend fun sendReaction(target: String, msgId: String, emoji: String, remove: Boolean = false): Boolean {
-        if (!hasCap("message-tags")) return false
+        if (!reactionsPass()) return false
         // Stripped react tag leaves an empty TAGMSG; the reply tag alone carries no reaction.
         // Removal: the react client-tag spec (Feb 2026) uses +draft/unreact; the older
         // message-reactions form is +draft/react-removed. Send every form the server's

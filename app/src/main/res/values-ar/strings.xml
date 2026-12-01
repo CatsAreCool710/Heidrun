@@ -1965,7 +1965,6 @@
     <string name="vm_agmkey_info">‏%1$s: المخطط=%2$s  البصمة=%3$s</string>
     <string name="vm_react_usage">الاستخدام: ‎/%1$s &lt;emoji&gt; [n]   - القيمة n تحدد عدد الرسائل للخلف، والافتراضي 1</string>
     <string name="vm_react_needs_target">يتطلب ‎/%1$s قناة أو محادثة خاصة نشطة</string>
-    <string name="vm_react_no_tags">هذا الخادم لا يدعم التفاعلات (لا توجد قدرة message-tags)</string>
     <string name="vm_react_no_msgid">لم يجد ‎/%1$s الرسالة %2$s ذات msgId من الخادم - قد لا يدعم الخادم message-tags</string>
     <string name="find_no_older">لا توجد نتائج أقدم</string>
     <string name="vm_lastlog_usage">الاستخدام: ‎/lastlog [-before N] [-after N] [-count] [-case] &lt;text&gt; [count]</string>

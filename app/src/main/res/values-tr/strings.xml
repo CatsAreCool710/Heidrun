@@ -1965,7 +1965,6 @@
     <string name="vm_agmkey_info">%1$s: şema=%2$s  parmak izi=%3$s</string>
     <string name="vm_react_usage">Kullanım: /%1$s &lt;emoji&gt; [n]   - n kaç mesaj geriye gidileceğini belirtir, varsayılan 1</string>
     <string name="vm_react_needs_target">/%1$s etkin bir kanal veya özel sohbet gerektirir</string>
-    <string name="vm_react_no_tags">Bu sunucu tepkileri desteklemiyor (message-tags yeteneği yok)</string>
     <string name="vm_react_no_msgid">/%1$s, sunucu msgId değerine sahip %2$s öğesini bulamadı - sunucu message-tags desteklemiyor olabilir</string>
     <string name="find_no_older">Daha eski eşleşme yok</string>
     <string name="vm_lastlog_usage">Kullanım: /lastlog [-before N] [-after N] [-count] [-case] &lt;metin&gt; [sayı]</string>

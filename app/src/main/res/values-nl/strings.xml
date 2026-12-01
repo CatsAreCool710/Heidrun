@@ -1965,7 +1965,6 @@
     <string name="vm_agmkey_info">%1$s: schema=%2$s  vingerafdruk=%3$s</string>
     <string name="vm_react_usage">Gebruik: /%1$s &lt;emoji&gt; [n]   - n geeft aan hoeveel berichten terug, standaard 1</string>
     <string name="vm_react_needs_target">/%1$s vereist een actief kanaal of privégesprek</string>
-    <string name="vm_react_no_tags">Deze server ondersteunt geen reacties (geen message-tags-capability)</string>
     <string name="vm_react_no_msgid">/%1$s kon %2$s met een server-msgId niet vinden - mogelijk ondersteunt de server message-tags niet</string>
     <string name="find_no_older">Geen oudere treffers</string>
     <string name="vm_lastlog_usage">Gebruik: /lastlog [-before N] [-after N] [-count] [-case] &lt;tekst&gt; [aantal]</string>

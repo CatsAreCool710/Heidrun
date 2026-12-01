@@ -782,10 +782,10 @@ private suspend fun IrcViewModel.runSingleInput(
                 }
                 // Match the long-press UI's friendly fail mode: surface a clear message
                 // when the server doesn't support reactions rather than silently no-op.
-                // hasReactionSupport is set on CAP-negotiated -> ack of message-tags.
+                // hasReactionSupport: message-tags, and CLIENTTAGDENY passing the react tags.
                 if (st.connections[netId]?.hasReactionSupport != true) {
                     append(currentKey, from = null, isLocal = true, doNotify = false,
-                        text = "*** " + appContext.getString(R.string.vm_react_no_tags))
+                        text = "*** " + appContext.getString(R.string.chat_reaction_not_sent))
                     return
                 }
                 val nBack = args.getOrNull(1)?.toIntOrNull()?.coerceIn(1, 100) ?: 1

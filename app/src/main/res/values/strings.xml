@@ -1952,7 +1952,6 @@
     <string name="vm_agmkey_info">%1$s: scheme=%2$s  fingerprint=%3$s</string>
     <string name="vm_react_usage">Usage: /%1$s &lt;emoji&gt; [n]   - n is how many messages back, default 1</string>
     <string name="vm_react_needs_target">/%1$s requires an active channel or query</string>
-    <string name="vm_react_no_tags">This server doesn\'t support reactions (no message-tags cap)</string>
     <string name="vm_react_no_msgid">/%1$s couldn\'t find %2$s with a server msgId - the server may not support message-tags</string>
     <string name="find_no_older">No older matches</string>
     <string name="vm_lastlog_usage">Usage: /lastlog [-before N] [-after N] [-count] [-case] &lt;text&gt; [count]</string>

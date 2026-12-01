@@ -1965,7 +1965,6 @@
     <string name="vm_agmkey_info">%1$s: 方式=%2$s  フィンガープリント=%3$s</string>
     <string name="vm_react_usage">使い方: /%1$s &lt;emoji&gt; [n]   - n は何件前のメッセージかを表します。既定値は 1</string>
     <string name="vm_react_needs_target">/%1$s にはアクティブなチャンネルか個人チャットが必要です</string>
-    <string name="vm_react_no_tags">このサーバーはリアクションに対応していません (message-tags 機能なし)</string>
     <string name="vm_react_no_msgid">/%1$s はサーバー msgId を持つ %2$s を見つけられませんでした - サーバーが message-tags に対応していない可能性があります</string>
     <string name="find_no_older">これより古い一致はありません</string>
     <string name="vm_lastlog_usage">使い方: /lastlog [-before N] [-after N] [-count] [-case] &lt;テキスト&gt; [件数]</string>

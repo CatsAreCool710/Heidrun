@@ -1965,7 +1965,6 @@
     <string name="vm_agmkey_info">%1$s: Verfahren=%2$s  Fingerabdruck=%3$s</string>
     <string name="vm_react_usage">Verwendung: /%1$s &lt;emoji&gt; [n]   - n ist die Anzahl der Nachrichten zurück, Standard 1</string>
     <string name="vm_react_needs_target">/%1$s erfordert einen aktiven Kanal oder privaten Chat</string>
-    <string name="vm_react_no_tags">Dieser Server unterstützt keine Reaktionen (keine message-tags-Cap)</string>
     <string name="vm_react_no_msgid">/%1$s konnte %2$s mit einer Server-msgId nicht finden - der Server unterstützt message-tags möglicherweise nicht</string>
     <string name="find_no_older">Keine älteren Treffer</string>
     <string name="vm_lastlog_usage">Verwendung: /lastlog [-before N] [-after N] [-count] [-case] &lt;Text&gt; [Anzahl]</string>

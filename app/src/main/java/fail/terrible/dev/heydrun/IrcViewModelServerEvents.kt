@@ -783,8 +783,11 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         }
 
                         // EXTBAN / ACCOUNTEXTBAN: surface extended-ban syntax to the ban editor.
+                        // Reactions again too, as CLIENTTAGDENY comes after registration.
+                        val reactionsPass = runtimes[netId]?.client?.reactionsPass() == true
                         setNetConn(netId) {
                             it.copy(
+                                hasReactionSupport = reactionsPass,
                                 extbanPrefix = ev.extbanPrefix,
                                 extbanTypes = ev.extbanTypes,
                                 accountExtban = ev.accountExtban,
@@ -888,8 +891,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         runtimes[netId]?.myNick = ev.nick
                         recordOwnNick(netId, ev.nick)
                         val rt0 = runtimes[netId]
-                        val hasReact = rt0 != null &&
-                            rt0.client.hasCap("message-tags")
+                        val hasReact = rt0 != null && rt0.client.reactionsPass()
                         val hasRedact = rt0 != null &&
                             rt0.client.hasCap("draft/message-redaction")
                         setNetConn(netId) { it.copy(myNick = ev.nick, hasReactionSupport = hasReact, hasRedactionSupport = hasRedact) }

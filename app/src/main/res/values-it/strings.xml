@@ -1965,7 +1965,6 @@
     <string name="vm_agmkey_info">%1$s: schema=%2$s  impronta=%3$s</string>
     <string name="vm_react_usage">Uso: /%1$s &lt;emoji&gt; [n]   - n indica quanti messaggi indietro, predefinito 1</string>
     <string name="vm_react_needs_target">/%1$s richiede un canale o un dialogo privato attivo</string>
-    <string name="vm_react_no_tags">Questo server non supporta le reazioni (nessuna capability message-tags)</string>
     <string name="vm_react_no_msgid">/%1$s non ha trovato %2$s con un msgId del server - il server potrebbe non supportare message-tags</string>
     <string name="find_no_older">Nessuna corrispondenza più vecchia</string>
     <string name="vm_lastlog_usage">Uso: /lastlog [-before N] [-after N] [-count] [-case] &lt;testo&gt; [numero]</string>

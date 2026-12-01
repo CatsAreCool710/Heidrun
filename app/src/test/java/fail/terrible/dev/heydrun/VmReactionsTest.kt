@@ -101,6 +101,8 @@ class VmReactionsTest : VmTest() {
             welcome = listOf(":srv 001 me :Welcome", ":srv 005 me CHANTYPES=# PREFIX=(ov)@+ CLIENTTAGDENY=* :are supported", ":srv 376 me :End of MOTD"),
         )
         h.join("#c", "me", "bob")
+        // Known ahead, so React isn't offered.
+        assertEquals(false, h.vm.state.value.connections[h.netId]?.hasReactionSupport)
         h.hear("@msgid=m1 :bob!b@h PRIVMSG #c :hello")
         h.look("#c")
         h.newSpeech()
@@ -108,6 +110,25 @@ class VmReactionsTest : VmTest() {
         h.waitFor { h.newSpeech().any { "doesn't pass reactions on" in it } }
         assertTrue(h.server.pending().none { "TAGMSG" in it })
         assertTrue(h.reactionsOn("#c", "m1").isEmpty())
+    }
+
+    @Test
+    fun reactionsAreOfferedWhereTheServerLetsTheirTagsThrough() {
+        fun offered(deny: String?): Boolean? {
+            val isupport = listOfNotNull("CHANTYPES=#", deny?.let { "CLIENTTAGDENY=$it" }).joinToString(" ")
+            val h = app(
+                caps = "echo-message message-tags",
+                welcome = listOf(":srv 001 me :Welcome", ":srv 005 me $isupport :are supported", ":srv 376 me :End of MOTD"),
+            )
+            h.hear(":srv NOTICE me :settled")
+            return h.vm.state.value.connections[h.netId]?.hasReactionSupport.also { h.close() }
+        }
+        assertEquals(true, offered(null))
+        assertEquals(true, offered("*,-draft/react,-reply"))
+        assertEquals(false, offered("*,-typing"))
+        assertEquals(false, offered("draft/react"))
+        // With no tag to say which message, it's on nothing.
+        assertEquals(false, offered("*,-draft/react"))
     }
 
     @Test

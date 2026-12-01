@@ -1965,7 +1965,6 @@
     <string name="vm_agmkey_info">%1$s: схема=%2$s  отпечаток=%3$s</string>
     <string name="vm_react_usage">Использование: /%1$s &lt;emoji&gt; [n]   - n задаёт, на сколько сообщений назад, по умолчанию 1</string>
     <string name="vm_react_needs_target">для /%1$s нужен активный канал или личный чат</string>
-    <string name="vm_react_no_tags">Этот сервер не поддерживает реакции (нет возможности message-tags)</string>
     <string name="vm_react_no_msgid">/%1$s не удалось найти %2$s с серверным msgId - возможно, сервер не поддерживает message-tags</string>
     <string name="find_no_older">Более старых совпадений нет</string>
     <string name="vm_lastlog_usage">Использование: /lastlog [-before N] [-after N] [-count] [-case] &lt;текст&gt; [число]</string>

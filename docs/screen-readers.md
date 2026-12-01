@@ -12,7 +12,7 @@ The chat has headings: one for each day (Today, Yesterday, or the date) and one 
 
 **Double-tap a message** to open Message actions. Depending on the message and the server, it offers:
 
-- Reactions, on servers that support them: common emoji, Custom reaction, and See who reacted. Reacting says "Reacted with" and the reaction, or that you removed it, and your reaction is on the message at once. A message is read with its reactions after it, such as "Reactions: ❤, reacted by you, Cait". Where the server won't pass reactions on, it says so, and nothing is sent.
+- Reactions, on servers that support them: common emoji, Custom reaction, and See who reacted. Reacting says "Reacted with" and the reaction, or that you removed it, and your reaction is on the message at once. A message is read with its reactions after it, such as "Reactions: ❤, reacted by you, Cait". Where the server won't pass reactions on, React isn't offered.
 - Reply to, followed by the sender's nick.
 - Copy, which copies this message.
 - Copy messages…, which lets you select several messages to copy at once. While selecting, each message says whether it's selected, and double-tapping it selects or unselects it.

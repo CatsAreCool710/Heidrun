@@ -119,10 +119,11 @@ class VmFindTest : VmTest() {
     @Test
     fun theNotifyListAsksTheServerAndSaysWhosOn() {
         val h = app()
+        // bob is on, so the server says so when asked.
+        h.server.state.user("bob")
         h.type("/notify bob")
         h.waitFor { h.vm.notifyListFor(h.netId) == listOf("bob") }
         h.sent { (it.startsWith("ISON") || it.startsWith("MONITOR") || it.startsWith("WATCH")) && "bob" in it }
-        h.hear(":srv 303 me :bob")
         h.waitFor { "bob" in h.vm.state.value.connections[h.netId]!!.watchOnline }
         h.type("/notify")
         h.waitFor { h.said("bob (") }

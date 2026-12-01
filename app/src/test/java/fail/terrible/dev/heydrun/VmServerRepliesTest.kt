@@ -34,18 +34,15 @@ class VmServerRepliesTest : VmTest() {
     @Test
     fun aWhoisIsShownWhereYouAskedIt() {
         val h = app()
+        h.server.state.user("bob", account = "bobacct", realname = "Bob Jones")
+        h.server.state.channel("#other", "bob")
         h.join("#c", "me", "bob")
         h.type("/whois bob")
         h.sent { it.startsWith("WHOIS") && "bob" in it }
-        h.hear(":srv 311 me bob ~b bob.example * :Bob Jones")
-        h.hear(":srv 319 me bob :@#c #other")
-        h.hear(":srv 312 me bob irc.example :An example server")
-        h.hear(":srv 671 me bob :is using a secure connection")
-        h.hear(":srv 317 me bob 42 1700000000 :seconds idle, signon time")
-        h.hear(":srv 330 me bob bobacct :is logged in as")
-        h.hear(":srv 318 me bob :End of /WHOIS list.")
+        // The server's answer: 311, 319, 312, 671, 330, 317 and 318.
+        h.waitFor { h.lines("#c").any { "End of /WHOIS" in it } }
         val here = h.lines("#c").joinToString("\n")
-        for (part in listOf("Bob Jones", "#other", "irc.example", "bobacct")) assertTrue(part, part in here)
+        for (part in listOf("Bob Jones", "#other", "A test server", "bobacct", "secure")) assertTrue("$part in $here", part in here)
         assertTrue(h.lines("*server*").toString(), h.lines("*server*").none { "Bob Jones" in it || "End of /WHOIS" in it })
     }
 
@@ -55,28 +52,25 @@ class VmServerRepliesTest : VmTest() {
         h.join("#c", "me", "bob")
         h.type("/whois ghost")
         h.sent { it.startsWith("WHOIS") && "ghost" in it }
-        // Solanum's do_whois: 401, then 318 all the same.
-        h.hear(":srv 401 me ghost :No such nick/channel")
-        h.hear(":srv 318 me ghost :End of /WHOIS list.")
-        assertTrue(h.lines("#c").toString(), h.lines("#c").any { "ghost" in it })
+        // As Solanum's do_whois answers: 401, then 318 all the same.
+        h.waitFor { h.lines("#c").any { "End of /WHOIS" in it } }
+        assertTrue(h.lines("#c").toString(), h.lines("#c").any { it == "ghost No such nick/channel" })
+        h.hear(":srv NOTICE me :settled")
         assertTrue(h.lines("*server*").toString(), h.lines("*server*").none { "ghost" in it })
     }
 
     @Test
     fun theChannelListFillsIn() {
         val h = app()
+        h.server.state.channel("#one", "alice", "bob", topic = "The first")
+        h.server.state.channel("#two", "carol", topic = "\u0002Bold\u0002 topic")
         // The list is the active network's, as the app always has one while it's shown.
         h.vm.setActiveNetwork(h.netId)
         h.vm.requestList()
         h.sent { it.startsWith("LIST") }
-        h.hear(":srv 321 me Channel :Users  Name")
-        h.hear(":srv 322 me #one 12 :The first")
-        h.hear(":srv 322 me #two 3 :\u0002Bold\u0002 topic")
-        h.waitFor { h.vm.state.value.listInProgress }
-        h.hear(":srv 323 me :End of /LIST")
-        h.waitFor { !h.vm.state.value.listInProgress }
+        h.waitFor { !h.vm.state.value.listInProgress && h.vm.state.value.channelDirectory.size == 2 }
         assertEquals(
-            listOf(ChannelListEntry("#one", 12, "The first"), ChannelListEntry("#two", 3, "Bold topic")),
+            listOf(ChannelListEntry("#one", 2, "The first"), ChannelListEntry("#two", 1, "Bold topic")),
             h.vm.state.value.channelDirectory,
         )
     }
@@ -84,14 +78,12 @@ class VmServerRepliesTest : VmTest() {
     @Test
     fun modesBeforeATopicAreKeptAsSentAndCanBeTakenApart() {
         val h = app()
+        // UnrealIRCd's STR_RPL_LIST, "%s %d :%s %s": the modes and the topic in one parameter.
+        h.server.state.channel("#one", "alice", topic = "[+nt] The first")
+        h.server.state.channel("#two", "bob", topic = "Just a topic")
         h.vm.setActiveNetwork(h.netId)
         h.vm.requestList()
         h.sent { it.startsWith("LIST") }
-        // UnrealIRCd's STR_RPL_LIST, "%s %d :%s %s": the modes and the topic in one parameter.
-        h.hear(":srv 321 me Channel :Users  Name")
-        h.hear(":srv 322 me #one 12 :[+nt] The first")
-        h.hear(":srv 322 me #two 3 :Just a topic")
-        h.hear(":srv 323 me :End of /LIST")
         h.waitFor { !h.vm.state.value.listInProgress && h.vm.state.value.channelDirectory.size == 2 }
         val (one, two) = h.vm.state.value.channelDirectory
         assertEquals("[+nt] The first", one.topic)

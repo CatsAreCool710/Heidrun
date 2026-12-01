@@ -153,18 +153,20 @@ class IrcClientNotifyTest {
     @Test
     fun isonIsPolledWithNeitherAndReportsChanges() {
         val h = server("NICKLEN=30")
+        // Who's on is the server's to say, as it answers each ISON.
+        h.server.state.user("Alice")
         h.run { h.client.notifyStart(listOf("alice", "bob", "carol")) }
         assertEquals("ISON alice bob carol", h.server.expect { it.startsWith("ISON") })
-        h.server.send(":srv 303 me :Alice")
         h.status("alice", true)
         h.status("bob", false)
         h.status("carol", false)
 
         // The next poll reports only what changed.
         val before = h.events.count { it is IrcEvent.MonitorStatus }
+        h.server.send(":Alice!u@h QUIT :bye")
+        h.server.state.user("bob")
         h.run { h.client.notifyAdd("dave") }
         h.server.expect { it.startsWith("ISON") }
-        h.server.send(":srv 303 me :bob")
         h.status("bob", true)
         h.status("alice", false)
         h.status("dave", false)

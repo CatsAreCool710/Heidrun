@@ -53,6 +53,11 @@ internal class FakeIrcServer(
     private val welcome: List<String> = DEFAULT_WELCOME,
     /** Echo as echo-message has it; off for a test that sends each echo itself. */
     private val echoes: Boolean = true,
+    /**
+     * Answer what the client asks, as a network would: JOIN, WHOIS, MODE and the rest, from
+     * [state]. Off for a test that sends every answer itself.
+     */
+    private val simulate: Boolean = true,
 ) {
     private val socket = ServerSocket(0)
     val port: Int get() = socket.localPort
@@ -69,6 +74,7 @@ internal class FakeIrcServer(
     fun send(line: String) {
         check(ready.await(TEST_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)) { "no client connected" }
         synchronized(this) { out.write(line + "\r\n"); out.flush() }
+        state.observe(line)
     }
 
     /** Closes the client's connection, as a server that went away would; the next is accepted. */
@@ -79,8 +85,8 @@ internal class FakeIrcServer(
     /** Capabilities the client has, as acknowledged. One connection's; a reconnect asks again. */
     private val acked = java.util.Collections.synchronizedSet(mutableSetOf<String>())
     private val offered: Set<String> = caps.split(' ').filter { it.isNotBlank() }.map { it.substringBefore('=') }.toSet()
-    /** The client's nick, as the welcome gives it. */
-    private val nick: String = welcome.firstOrNull { " 001 " in it }?.split(' ')?.getOrNull(2) ?: "me"
+    /** The network: its people and channels, and the client's nick, as the welcome gives it. */
+    val state = FakeIrcState(welcome.firstOrNull { " 001 " in it }?.split(' ')?.getOrNull(2) ?: "me")
     /** CLIENTTAGDENY from the welcome's ISUPPORT: client-only tags dropped, as a server drops them. */
     private val tagDeny: List<String> = welcome.firstNotNullOfOrNull { l ->
         l.split(' ').firstOrNull { it.startsWith("CLIENTTAGDENY=") }?.substringAfter('=')
@@ -127,6 +133,11 @@ internal class FakeIrcServer(
             else -> {
                 received.add(line)
                 if (cmd == "PRIVMSG" || cmd == "NOTICE" || cmd == "TAGMSG") echo(line, cmd)
+                if (simulate) state.answer(line, acked.toSet()) {
+                    // As a server answers QUIT: an ERROR, and the connection closed.
+                    send("ERROR :Closing Link: h (Quit: ${FakeIrcState.Line.parse(line)?.params?.getOrNull(0).orEmpty()})")
+                    drop()
+                }?.forEach { send(it) }
             }
         }
     }
@@ -155,7 +166,7 @@ internal class FakeIrcServer(
                 .withZone(java.time.ZoneOffset.UTC).format(java.time.Instant.now())
         }
         val prefix = if (tags.isEmpty()) "" else "@" + tags.joinToString(";") + " "
-        send("$prefix:$nick!u@h $rest")
+        send("$prefix:${state.nick}!u@h $rest")
     }
 
     /** The next received line matching [pred]; lines before it are skipped. */
@@ -183,8 +194,10 @@ internal class IrcTestHarness(
     configure: (IrcConfig) -> IrcConfig = { it },
     /** The server echoes as echo-message has it; off for a test that sends each echo itself. */
     echoes: Boolean = true,
+    /** The server answers as a network would; off for a test that sends every answer itself. */
+    simulate: Boolean = true,
 ) {
-    val server = FakeIrcServer(caps, welcome, echoes)
+    val server = FakeIrcServer(caps, welcome, echoes, simulate)
     val client = IrcClient(
         IrcConfig(
             host = "127.0.0.1", port = server.port, useTls = false, allowInvalidCerts = false,

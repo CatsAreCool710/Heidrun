@@ -134,12 +134,13 @@ class VmConversationTest : VmTest() {
     @Test
     fun aWhoisAlwaysShowsTheirAwayMessage() {
         val h = app()
+        h.server.state.user("bob", away = "gone fishing")
+        // As sent once with a message to them, then the WHOIS's own.
         h.hear(":srv 301 me bob :gone fishing")
         h.type("/whois bob")
         h.sent { it.startsWith("WHOIS") && "bob" in it }
-        h.hear(":srv 311 me bob b h * :Bob")
-        h.hear(":srv 301 me bob :gone fishing")
-        h.hear(":srv 318 me bob :End of /WHOIS list.")
+        h.waitFor { h.awayShownTimes("gone fishing") == 2 }
+        h.hear(":srv NOTICE me :settled")
         assertEquals(2, h.awayShownTimes("gone fishing"))
     }
 
@@ -169,9 +170,10 @@ class VmConversationTest : VmTest() {
     @Test
     fun aNickInUseLaterSaysSoAndKeepsYourNick() {
         val h = app()
+        // Someone has it, so the server says it's in use.
+        h.server.state.user("taken")
         h.type("/nick taken")
         h.sent { it == "NICK taken" }
-        h.hear(":srv 433 me taken :Nickname is already in use")
         h.waitFor { h.vm.state.value.buffers.values.any { b -> b.messages.any { "taken" in it.text && "NICK" !in it.text } } }
         assertEquals("me", h.vm.state.value.connections[h.netId]?.myNick)
         // No new nick tried behind your back.

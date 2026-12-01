@@ -31,8 +31,8 @@ class IrcClientRepliesTest {
 
     private val harnesses = mutableListOf<IrcTestHarness>()
 
-    // Each case sends the server's echo itself, when and as it needs it.
-    private fun harness(caps: String = LABELED) = IrcTestHarness(caps, echoes = false).also { harnesses += it }
+    // Each case sends the server's echoes and answers itself, when and as it needs them.
+    private fun harness(caps: String = LABELED) = IrcTestHarness(caps, echoes = false, simulate = false).also { harnesses += it }
 
     @After
     fun tearDown() = harnesses.forEach { it.close() }

@@ -19,6 +19,7 @@
 package fail.terrible.dev.heydrun
 
 import fail.terrible.dev.heydrun.data.ChannelSpeech
+import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -134,5 +135,18 @@ class VmSetCommandTest : VmTest() {
         h.waitFor { (h.vm.channelPrefsFor(c).mutedUntilMs ?: 0L) > before }
         val until = h.vm.channelPrefsFor(c).mutedUntilMs!!
         assertTrue("until $until", until - before in (2 * 3600_000L - 60_000)..(2 * 3600_000L + 60_000))
+    }
+
+    @Test
+    fun aSettingChangedQuicklyNeverGoesBack() {
+        val h = app()
+        // Each change waits to be saved; one read back from an earlier save mustn't undo a later one.
+        for (i in 1..20) h.vm.updateSettings { copy(awayMessagesOnce = i % 2 == 0) }
+        h.waitFor {
+            assertEquals(true, h.vm.state.value.settings.awayMessagesOnce)
+            h.vm.settingsWritesPending.get() == 0
+        }
+        h.suspending { h.repo.settingsFlow.first { it.awayMessagesOnce } }
+        assertTrue(h.vm.state.value.settings.awayMessagesOnce)
     }
 }

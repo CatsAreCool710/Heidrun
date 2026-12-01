@@ -483,6 +483,9 @@ class IrcViewModel(
     internal val authBlockedReconnect: MutableSet<String> =
         java.util.concurrent.ConcurrentHashMap.newKeySet()
 
+    /** Changes [updateSettings] has made in the state that aren't saved yet. */
+    internal val settingsWritesPending = java.util.concurrent.atomic.AtomicInteger()
+
     /**
      * Networks that have registered at least once in this process, so any later registration counts
      * as a reconnect and arms [NetRuntime.suppressAutoJoinSwitchUntilMs]. Not cleared on
@@ -1017,7 +1020,11 @@ class IrcViewModel(
             var prevLogFolderUri: String? = null
             var lastPurgeKey: Triple<Boolean, Int, String?>? = null
             var lastHistoryPolicy: HistoryPolicy? = null
-            repo.settingsFlow.collect { s ->
+            repo.settingsFlow.collect { saved ->
+                // A change made here is in the state at once, and saved after. Until every one
+                // is saved, what's read back can be from before a later change, which would
+                // undo it for a moment, so the state keeps its own.
+                val s = if (_state.value.settingsLoaded && settingsWritesPending.get() > 0) _state.value.settings else saved
                 val st = _state.value
                 // Once the saved settings are in: a Do not disturb left on picks up its timer.
                 if (!st.settingsLoaded) launch { resumeDnd() }
@@ -1348,9 +1355,9 @@ class IrcViewModel(
     }
 
     fun toggleBufferList() {
-        val st = _state.value
-        _state.update { st -> st.copy(showBufferList = !st.showBufferList) }
-        launchLogged { repo.updateSettings { it.copy(defaultShowBufferList = _state.value.showBufferList) } }
+        val show = !_state.value.showBufferList
+        _state.update { st -> st.copy(showBufferList = show) }
+        updateSettings { copy(defaultShowBufferList = show) }
     }
 
     /** /nlist asking the chat screen to show (true), hide (false) or switch (null) the nick list, however it shows it. */
@@ -1367,9 +1374,9 @@ class IrcViewModel(
     }
 
     fun toggleNickList() {
-        val st = _state.value
-        _state.update { st -> st.copy(showNickList = !st.showNickList) }
-        launchLogged { repo.updateSettings { it.copy(defaultShowNickList = _state.value.showNickList) } }
+        val show = !_state.value.showNickList
+        _state.update { st -> st.copy(showNickList = show) }
+        updateSettings { copy(defaultShowNickList = show) }
     }
 
 	/**
@@ -1602,8 +1609,13 @@ class IrcViewModel(
         _state.update { st -> st.copy(settings = next) }
         if (next.dndUntilMs != st.settings.dndUntilMs || next.dndAwayNow != st.settings.dndAwayNow) onDndChanged(st.settings, next)
 
+        settingsWritesPending.incrementAndGet()
         viewModelScope.launch {
-            runCatching { repo.updateSettings { it.update() } }
+            try {
+                runCatching { repo.updateSettings { it.update() } }
+            } finally {
+                settingsWritesPending.decrementAndGet()
+            }
         }
     }
 

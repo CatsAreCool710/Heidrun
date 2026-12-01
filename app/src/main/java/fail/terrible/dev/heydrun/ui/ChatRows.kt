@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.stripIrcFormatting
+import fail.terrible.dev.heydrun.withoutNickPrefix
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heydrun.ui.kit.KitButton
 import fail.terrible.dev.heydrun.ui.kit.dpadReorder
@@ -112,6 +113,58 @@ internal data class NickCycle(
     val text: String,
     val cursor: Int,
 )
+
+/**
+ * Tab completion of the word before [cursor] in [text] against [nicks], for anyone with a
+ * physical keyboard: the first match, alphabetically, or while [previous] is still what the field
+ * holds, the next one ([backwards], the one before). A nick at the start of the line gets ": "
+ * after it, elsewhere a space; an @ before the word is kept. Null when there's nothing to complete.
+ */
+internal fun completeNickIn(
+    text: String,
+    cursor: Int,
+    collapsed: Boolean,
+    nicks: List<String>,
+    previous: NickCycle?,
+    backwards: Boolean,
+): NickCycle? {
+    if (nicks.isEmpty()) return null
+    // Only while the field still holds exactly what the last completion left, so an edit in
+    // between starts a fresh completion rather than cycling matches for a word no longer there.
+    val cycle = previous?.takeIf { text == it.text && cursor == it.cursor && collapsed }
+    val start: Int
+    val hadAt: Boolean
+    val matches: List<String>
+    val index: Int
+    if (cycle != null) {
+        start = cycle.start
+        hadAt = cycle.hadAt
+        matches = cycle.matches
+        index = if (backwards) (cycle.index - 1 + matches.size) % matches.size else (cycle.index + 1) % matches.size
+    } else {
+        if (!collapsed) return null
+        var wordStart = cursor
+        while (wordStart > 0 && !text[wordStart - 1].isWhitespace()) wordStart--
+        val word = text.substring(wordStart, cursor)
+        if (word.isEmpty()) return null
+        hadAt = word.startsWith("@")
+        val prefix = if (hadAt) word.substring(1) else word
+        if (prefix.isEmpty()) return null
+        matches = nicks
+            .map { it.withoutNickPrefix() }
+            .filter { it.startsWith(prefix, ignoreCase = true) }
+            .distinct()
+            .sortedBy { it.lowercase() }
+        if (matches.isEmpty()) return null
+        start = wordStart
+        index = 0
+    }
+    val nick = matches[index]
+    val suffix = if (start == 0) ": " else " "
+    val replacement = (if (hadAt) "@" else "") + nick + suffix
+    val newText = text.substring(0, start) + replacement + text.substring(cursor)
+    return NickCycle(start, hadAt, matches, index, newText, start + replacement.length)
+}
 
 /** Drag handle for sidebar network rows. Long-press to start drag.
  *  onDrag receives the CUMULATIVE y offset from the drag start position. */

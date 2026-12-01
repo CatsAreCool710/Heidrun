@@ -153,7 +153,6 @@ import fail.terrible.dev.heydrun.stripIrcFormatting
 import fail.terrible.dev.heydrun.ui.theme.LocalAccentColors
 import fail.terrible.dev.heydrun.ui.tour.TourTarget
 import fail.terrible.dev.heydrun.ui.tour.tourTarget
-import fail.terrible.dev.heydrun.withoutNickPrefix
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import fail.terrible.dev.heydrun.data.Draft
@@ -265,65 +264,14 @@ internal fun ChatComposer(
     var nickCycle by remember { mutableStateOf<NickCycle?>(null) }
 
     /**
-     * Completes the word before the cursor against the nicklist.
-     * A repeat press cycles forward through the matches, Shift+Tab backwards.
+     * Completes the word before the cursor against the nicklist, as [completeNickIn] does.
      * Returns false when there is nothing to complete.
      */
     fun completeNick(backwards: Boolean): Boolean {
-        if (completionNicks.isEmpty()) return false
-
-        fun bare(n: String) = n.withoutNickPrefix()
-
-        // Non-null only while the field still holds exactly what the last completion
-        // left, so an edit in between starts a fresh completion rather than cycling
-        // matches for a word that is no longer there.
-        val cycle = nickCycle?.takeIf {
-            input.text == it.text &&
-                input.selection.start == it.cursor &&
-                input.selection.collapsed
-        }
-
-        val start: Int
-        val hadAt: Boolean
-        val matches: List<String>
-        val index: Int
-
-        if (cycle != null) {
-            start = cycle.start
-            hadAt = cycle.hadAt
-            matches = cycle.matches
-            index = if (backwards) {
-                (cycle.index - 1 + matches.size) % matches.size
-            } else {
-                (cycle.index + 1) % matches.size
-            }
-        } else {
-            val cursor = input.selection.start
-            if (!input.selection.collapsed) return false
-            var wordStart = cursor
-            while (wordStart > 0 && !input.text[wordStart - 1].isWhitespace()) wordStart--
-            val word = input.text.substring(wordStart, cursor)
-            if (word.isEmpty()) return false
-            hadAt = word.startsWith("@")
-            val prefix = if (hadAt) word.substring(1) else word
-            if (prefix.isEmpty()) return false
-            matches = completionNicks
-                .map { bare(it) }
-                .filter { it.startsWith(prefix, ignoreCase = true) }
-                .distinct()
-                .sortedBy { it.lowercase() }
-            if (matches.isEmpty()) return false
-            start = wordStart
-            index = 0
-        }
-        val nick = matches[index]
-        val suffix = if (start == 0) ": " else " "
-        val replacement = (if (hadAt) "@" else "") + nick + suffix
-        val end = input.selection.start
-        val newText = input.text.substring(0, start) + replacement + input.text.substring(end)
-        val newCursor = start + replacement.length
-        input = TextFieldValue(newText, TextRange(newCursor))
-        nickCycle = NickCycle(start, hadAt, matches, index, newText, newCursor)
+        val next = completeNickIn(input.text, input.selection.start, input.selection.collapsed, completionNicks, nickCycle, backwards)
+            ?: return false
+        input = TextFieldValue(next.text, TextRange(next.cursor))
+        nickCycle = next
         return true
     }
 

@@ -550,7 +550,8 @@ internal suspend fun IrcClient.onNotice(
         val ownNotice = if (nickEquals(from, currentNick) && !playbackHistory) {
             confirmEcho(notice = true, rawTarget = rawTarget, text = text, label = replyLabel(msg.tags), serverTimeMs = serverTimeMs)
         } else null
-        if (!isChannelName(target) && ownNotice?.suppress == true) return
+        // To a channel too: /notice has printed it, wherever it went.
+        if (ownNotice?.suppress == true) return
 
         // Check for CTCP reply (wrapped in \x01)
         // Only process if it's from someone else, not our own echoed reply

@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">Variables work here, as in CTCP replies, such as $J for Heydrun\'s version or $model and $battery for your phone. They\'re listed under CTCP replies, in Privacy.</string>
     <string name="sysinfo_title">System info (/sysinfo)</string>
     <string name="sysinfo_title_desc">Which parts of your phone\'s details /sysinfo sends</string>
-    <string name="snote_title">Server notices</string>
+    <string name="snote_title">Server notices for IRC operators</string>
     <string name="snote_title_desc">For IRC operators: what each kind of server notice does</string>
     <string name="snote_short">Read server notices shortened</string>
     <string name="snote_short_desc">Off by default, so they\'re read as the server sent them. On, each is read as its kind and who, such as \"Connect: bob\", leaving out the host, address and class. The screen still shows them in full.</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">Server buffer</string>
     <string name="shown_where_here">Server buffer and the one you\'re in</string>
     <string name="shown_where_every">Every buffer</string>
+    <string name="chat_group_server">From the server</string>
+    <string name="setting_errors_shown">Where errors show</string>
+    <string name="setting_errors_shown_desc">The server\'s errors, such as Unknown command, are always in the server buffer; by default also in the one you\'re in, so you hear one where you typed what it\'s about.</string>
+    <string name="setting_channel_errors_shown">Where channel errors show</string>
+    <string name="setting_channel_errors_shown_desc">Errors about a channel, such as You\'re not channel operator, are always in the server buffer; by default also in the one you\'re in and in that channel, when it\'s open.</string>
+    <string name="shown_where_channel">Server buffer and the channel</string>
+    <string name="shown_where_here_channel">Server buffer, the one you\'re in, and the channel</string>
     <string name="snote_kind_connect">Someone connecting</string>
     <string name="snote_kind_exit">Someone leaving</string>
     <string name="snote_kind_nick">Nick change</string>

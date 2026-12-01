@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">这里可以像 CTCP 回复一样使用变量，例如 $J 表示 Heydrun 的版本，$model 和 $battery 表示你的手机。完整列表在隐私中的 CTCP 回复下方。</string>
     <string name="sysinfo_title">系统信息 (/sysinfo)</string>
     <string name="sysinfo_title_desc">/sysinfo 发送手机的哪些信息</string>
-    <string name="snote_title">服务器通知</string>
+    <string name="snote_title">面向 IRC 操作员的服务器通知</string>
     <string name="snote_title_desc">供 IRC 管理员使用：每种服务器通知的处理方式</string>
     <string name="snote_short">简短朗读服务器通知</string>
     <string name="snote_short_desc">默认关闭，按服务器发送的原样朗读。打开后，每条只读出类型和对象，例如“Connect: bob”，省略主机、地址和类别。屏幕上仍显示完整内容。</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">服务器缓冲区</string>
     <string name="shown_where_here">服务器缓冲区和当前缓冲区</string>
     <string name="shown_where_every">所有缓冲区</string>
+    <string name="chat_group_server">来自服务器</string>
+    <string name="setting_errors_shown">错误显示位置</string>
+    <string name="setting_errors_shown_desc">服务器的错误，如“未知命令”，总会显示在服务器缓冲区；默认也显示在你所在的缓冲区，让你在输入的地方听到。</string>
+    <string name="setting_channel_errors_shown">频道错误显示位置</string>
+    <string name="setting_channel_errors_shown_desc">关于某个频道的错误，如“你不是频道操作员”，总会显示在服务器缓冲区；默认也显示在你所在的缓冲区，以及该频道（若已打开）。</string>
+    <string name="shown_where_channel">服务器缓冲区和该频道</string>
+    <string name="shown_where_here_channel">服务器缓冲区、你所在的缓冲区和该频道</string>
     <string name="snote_kind_connect">有人连接</string>
     <string name="snote_kind_exit">有人离开</string>
     <string name="snote_kind_nick">昵称更改</string>

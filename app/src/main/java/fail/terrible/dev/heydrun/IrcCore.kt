@@ -45,6 +45,13 @@ private val SEND_REFUSAL_CODES = setOf("401", "403", "404", "407", "477", "486",
 /** Numerics answering a channel MODE query the server can't serve, naming the channel. */
 private val MODE_QUERY_ERROR_CODES = setOf("401", "403", "442", "476", "479")
 
+/**
+ * Errors about a channel, shown as Where channel errors show says: 403 no such channel, 404 can't
+ * send to it, 441 they aren't on it, 442 you aren't, 443 they're on it already, 467 its key is
+ * set, 482 you aren't its operator. irssi shows these in the channel's window.
+ */
+internal val CHANNEL_ERROR_CODES = setOf("403", "404", "441", "442", "443", "467", "482")
+
 /** App-provided localized-string lookup: (resId, args) -> formatted string. */
 typealias StringLookup = (Int, Array<out Any?>) -> String
 /** Quantity-aware lookup, backed by Resources.getQuantityString. */
@@ -3157,11 +3164,16 @@ class IrcClient(val config: IrcConfig) {
 						}
 					}
 				}
+				// An error about a channel, such as not being its operator, names the channel, so
+				// the view model can show it there too, as Where channel errors show says.
+				val channelErrorBuffer = if (msg.command in CHANNEL_ERROR_CODES) {
+					msg.params.drop(1).firstOrNull { isChannelName(it) }
+				} else null
 				if (numericText != null && msg.command !in specialNumericCodes) {
 					send(IrcEvent.ServerText(
 						numericText,
 						code = msg.command,
-						bufferName = modeNumericBuffer ?: whoisTargetBuffer,
+						bufferName = modeNumericBuffer ?: whoisTargetBuffer ?: channelErrorBuffer,
 						isWhoisReply = whoisTargetBuffer != null,
 						awayNick = if (msg.command == "301") msg.params.getOrNull(1) else null,
 					))

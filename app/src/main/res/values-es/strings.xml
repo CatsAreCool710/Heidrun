@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">Aquí funcionan variables, como en las respuestas CTCP, como $J para la versión de Heydrun o $model y $battery para tu teléfono. Están en las respuestas CTCP, en Privacidad.</string>
     <string name="sysinfo_title">Información del sistema (/sysinfo)</string>
     <string name="sysinfo_title_desc">Qué datos de tu teléfono envía /sysinfo</string>
-    <string name="snote_title">Avisos del servidor</string>
+    <string name="snote_title">Avisos del servidor para operadores de IRC</string>
     <string name="snote_title_desc">Para operadores de IRC: qué hace cada tipo de aviso del servidor</string>
     <string name="snote_short">Leer los avisos del servidor abreviados</string>
     <string name="snote_short_desc">Desactivado de forma predeterminada, así se leen como los envió el servidor. Activado, cada uno se lee como su tipo y a quién afecta, como «Connect: bob», sin el host, la dirección ni la clase. La pantalla los sigue mostrando completos.</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">Búfer del servidor</string>
     <string name="shown_where_here">Búfer del servidor y el búfer en el que estás</string>
     <string name="shown_where_every">Todos los búferes</string>
+    <string name="chat_group_server">Del servidor</string>
+    <string name="setting_errors_shown">Dónde se muestran los errores</string>
+    <string name="setting_errors_shown_desc">Los errores del servidor, como Comando desconocido, siempre están en el búfer del servidor; por defecto también en el que estás, para que los oigas donde escribiste aquello a lo que se refieren.</string>
+    <string name="setting_channel_errors_shown">Dónde se muestran los errores de canal</string>
+    <string name="setting_channel_errors_shown_desc">Los errores sobre un canal, como No eres operador del canal, siempre están en el búfer del servidor; por defecto también en el que estás y en ese canal, si está abierto.</string>
+    <string name="shown_where_channel">Búfer del servidor y el canal</string>
+    <string name="shown_where_here_channel">Búfer del servidor, el que estás y el canal</string>
     <string name="snote_kind_connect">Alguien se conecta</string>
     <string name="snote_kind_exit">Alguien se va</string>
     <string name="snote_kind_nick">Cambio de nick</string>

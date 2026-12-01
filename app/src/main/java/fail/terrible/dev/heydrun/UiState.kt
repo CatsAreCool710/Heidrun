@@ -273,9 +273,10 @@ enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
 
 /**
  * Where a line for the network shows: the server buffer only; also the buffer you're in, so it's
- * seen where you are; or every channel and query of that network as well.
+ * seen where you are; or every channel and query of that network as well. For a line about a
+ * channel, also that channel, or both it and the buffer you're in.
  */
-enum class ShownWhere { SERVER, HERE, EVERYWHERE }
+enum class ShownWhere { SERVER, HERE, EVERYWHERE, CHANNEL, HERE_AND_CHANNEL }
 
 /** A conversation with history kept and no buffer open: on [netId], named [network] while that's still here. */
 data class ClosedConversation(val netId: String, val buffer: String, val network: String?)
@@ -615,6 +616,13 @@ data class UiSettings(
     /** Show an invite in the buffer on screen too, not only in the server buffer. */
     /** Where an invite shows besides the server buffer; and whether it asks to join, while Heydrun is open. */
     val invitesShown: ShownWhere = ShownWhere.HERE,
+    /** Where the server's errors show, such as Unknown command, besides the server buffer. */
+    val errorsShown: ShownWhere = ShownWhere.HERE,
+    /**
+     * Where its errors about a channel show, such as You're not channel operator, besides the
+     * server buffer: by default where you are and that channel, as irssi and HexChat show them there.
+     */
+    val channelErrorsShown: ShownWhere = ShownWhere.HERE_AND_CHANNEL,
     val askInvites: Boolean = false,
     /** Joins at once instead: off, as anyone can invite you anywhere. */
     val autoJoinInvites: Boolean = false,

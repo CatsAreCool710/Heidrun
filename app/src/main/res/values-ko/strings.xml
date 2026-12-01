@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">여기서도 CTCP 응답처럼 변수를 쓸 수 있습니다. 예: Heydrun 버전은 $J, 휴대폰은 $model, $battery. 목록은 개인정보 보호의 CTCP 응답 아래에 있습니다.</string>
     <string name="sysinfo_title">시스템 정보 (/sysinfo)</string>
     <string name="sysinfo_title_desc">/sysinfo가 보내는 휴대폰 정보</string>
-    <string name="snote_title">서버 알림</string>
+    <string name="snote_title">IRC 운영자용 서버 알림</string>
     <string name="snote_title_desc">IRC 운영자용: 서버 알림 종류별 동작</string>
     <string name="snote_short">서버 알림을 줄여서 읽기</string>
     <string name="snote_short_desc">기본은 꺼짐이라 서버가 보낸 그대로 읽습니다. 켜면 \"Connect: bob\"처럼 종류와 대상만 읽고 호스트, 주소, 클래스는 뺍니다. 화면에는 전체가 그대로 보입니다.</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">서버 버퍼</string>
     <string name="shown_where_here">서버 버퍼와 지금 있는 버퍼</string>
     <string name="shown_where_every">모든 버퍼</string>
+    <string name="chat_group_server">서버에서</string>
+    <string name="setting_errors_shown">오류 표시 위치</string>
+    <string name="setting_errors_shown_desc">알 수 없는 명령 같은 서버 오류는 항상 서버 버퍼에 표시됩니다. 기본적으로 지금 있는 버퍼에도 표시되어 입력한 곳에서 들을 수 있습니다.</string>
+    <string name="setting_channel_errors_shown">채널 오류 표시 위치</string>
+    <string name="setting_channel_errors_shown_desc">채널 운영자가 아닙니다 같은 채널 관련 오류는 항상 서버 버퍼에 표시됩니다. 기본적으로 지금 있는 버퍼와, 열려 있으면 그 채널에도 표시됩니다.</string>
+    <string name="shown_where_channel">서버 버퍼와 그 채널</string>
+    <string name="shown_where_here_channel">서버 버퍼, 지금 있는 버퍼, 그 채널</string>
     <string name="snote_kind_connect">접속</string>
     <string name="snote_kind_exit">종료</string>
     <string name="snote_kind_nick">닉네임 변경</string>

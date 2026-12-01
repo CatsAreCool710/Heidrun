@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">Variabelen werken hier, net als in CTCP-antwoorden, zoals $J voor de versie van Heydrun of $model en $battery voor je telefoon. Ze staan onder CTCP-antwoorden, in Privacy.</string>
     <string name="sysinfo_title">Systeeminfo (/sysinfo)</string>
     <string name="sysinfo_title_desc">Welke gegevens van je telefoon /sysinfo stuurt</string>
-    <string name="snote_title">Servermeldingen</string>
+    <string name="snote_title">Servermeldingen voor IRC-operators</string>
     <string name="snote_title_desc">Voor IRC-operators: wat elk soort servermelding doet</string>
     <string name="snote_short">Servermeldingen ingekort voorlezen</string>
     <string name="snote_short_desc">Standaard uit, zodat ze worden voorgelezen zoals de server ze stuurde. Aan wordt elk voorgelezen als soort en wie, zoals ‘Connect: bob’, zonder host, adres en klasse. Het scherm toont ze nog volledig.</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">Serverbuffer</string>
     <string name="shown_where_here">Serverbuffer en de buffer waarin je bent</string>
     <string name="shown_where_every">Elke buffer</string>
+    <string name="chat_group_server">Van de server</string>
+    <string name="setting_errors_shown">Waar fouten verschijnen</string>
+    <string name="setting_errors_shown_desc">Fouten van de server, zoals Onbekend commando, staan altijd in de serverbuffer; standaard ook in de buffer waarin je bent, zodat je ze hoort waar je typte waar ze over gaan.</string>
+    <string name="setting_channel_errors_shown">Waar kanaalfouten verschijnen</string>
+    <string name="setting_channel_errors_shown_desc">Fouten over een kanaal, zoals Je bent geen kanaaloperator, staan altijd in de serverbuffer; standaard ook in de buffer waarin je bent en in dat kanaal, als het open is.</string>
+    <string name="shown_where_channel">Serverbuffer en het kanaal</string>
+    <string name="shown_where_here_channel">Serverbuffer, de buffer waarin je bent, en het kanaal</string>
     <string name="snote_kind_connect">Iemand verbindt</string>
     <string name="snote_kind_exit">Iemand vertrekt</string>
     <string name="snote_kind_nick">Nickwijziging</string>

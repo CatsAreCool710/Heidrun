@@ -697,12 +697,20 @@ internal fun IrcViewModel.conversationKeys(netId: String): List<String> =
 
 /**
  * Where else a line for [netId] goes as [where] says: the buffer you're in, if it's one of the
- * network's channels or queries, or all of them.
+ * network's channels or queries, all of them, or [channelKey], the channel it's about, if open.
  */
-internal fun IrcViewModel.alsoShownIn(netId: String, where: ShownWhere): List<String> = when (where) {
-    ShownWhere.SERVER -> emptyList()
-    ShownWhere.HERE -> listOf(_state.value.selectedBuffer).filter { it in conversationKeys(netId) }
-    ShownWhere.EVERYWHERE -> conversationKeys(netId)
+internal fun IrcViewModel.alsoShownIn(netId: String, where: ShownWhere, channelKey: String? = null): List<String> {
+    val open = conversationKeys(netId)
+    val here = listOf(_state.value.selectedBuffer).filter { it in open }
+    // The channel it's about, where it's open.
+    val channel = listOfNotNull(channelKey).filter { it in open }
+    return when (where) {
+        ShownWhere.SERVER -> emptyList()
+        ShownWhere.HERE -> here
+        ShownWhere.EVERYWHERE -> open
+        ShownWhere.CHANNEL -> channel
+        ShownWhere.HERE_AND_CHANNEL -> (here + channel).distinct()
+    }
 }
 
 /**

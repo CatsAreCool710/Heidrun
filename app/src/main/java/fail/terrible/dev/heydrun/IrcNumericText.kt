@@ -246,6 +246,8 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
         "403" -> asSent() ?: p(1)?.takeIf { it.isNotBlank() }?.let { tr(R.string.core_err_no_such_channel_named, it) } ?: tr(R.string.core_err_no_such_channel)
         "404" -> t ?: tr(R.string.core_err_cannot_send_to_channel)
         "406" -> asSent() ?: tr(R.string.core_err_no_such_nickname)
+        // Channel refusals, as sent: "#c You're not channel operator", "bob #c They aren't on that channel".
+        "441", "443", "467", "482" -> asSent()
         "421" -> asSent() ?: p(1)?.takeIf { it.isNotBlank() }?.let { tr(R.string.core_err_unknown_command_named, it) } ?: tr(R.string.core_err_unknown_command)
         "433" -> t ?: tr(R.string.core_err_nick_in_use)
         "442" -> t ?: tr(R.string.core_not_on_channel)

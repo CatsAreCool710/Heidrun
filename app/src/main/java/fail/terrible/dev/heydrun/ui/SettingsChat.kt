@@ -211,7 +211,6 @@ item(key = "reply_names_nick") {
         onUpdate { copy(replyQuoteUntagged = !replyQuoteUntagged) }
     }
 }
-item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
 item(key = "collect_links") {
     SettingToggle(stringResource(R.string.setting_collect_links), s.collectLinks, description = stringResource(R.string.setting_collect_links_desc), modifier = Modifier.settingTarget("collect_links")) {
         onUpdate { copy(collectLinks = !collectLinks) }
@@ -252,6 +251,30 @@ item(key = "ask_invites") {
     SettingToggle(stringResource(R.string.setting_ask_invites), s.askInvites, description = stringResource(R.string.setting_ask_invites_desc)) {
         onUpdate { copy(askInvites = !askInvites) }
     }
+}
+// What the server tells everyone: its message of the day, its errors (those about a channel
+// apart, as they can show there too) and wallops. Server notices for IRC operators have a page.
+item(key = "chat_hdr_server") { SettingsSubheading(stringResource(R.string.chat_group_server)) }
+item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
+item(key = "errors_shown") {
+    Column(Modifier.fillMaxWidth()) {
+        ShownWherePicker(stringResource(R.string.setting_errors_shown), s.errorsShown) { pick ->
+            onUpdate { copy(errorsShown = pick) }
+        }
+        Text(stringResource(R.string.setting_errors_shown_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
+item(key = "channel_errors_shown") {
+    Column(Modifier.fillMaxWidth()) {
+        ShownWherePicker(stringResource(R.string.setting_channel_errors_shown), s.channelErrorsShown, aboutChannel = true) { pick ->
+            onUpdate { copy(channelErrorsShown = pick) }
+        }
+        Text(stringResource(R.string.setting_channel_errors_shown_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
+// Anyone with user mode +w gets wallops, not only operators.
+item(key = "wallops_where") {
+    ShownWherePicker(stringResource(R.string.wallops_where), s.wallopsShown) { pick -> onUpdate { copy(wallopsShown = pick) } }
 }
 item(key = "chat_hdr_format") { SettingsSubheading(stringResource(R.string.chat_group_format)) }
 item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps, modifier = Modifier.settingTarget("set_25"), reveals = true) { onUpdate { copy(showTimestamps = !showTimestamps) } } }

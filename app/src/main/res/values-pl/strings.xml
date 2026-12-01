@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">Działają tu zmienne, jak w odpowiedziach CTCP, np. $J dla wersji Heydrun albo $model i $battery dla telefonu. Ich lista jest przy odpowiedziach CTCP, w Prywatności.</string>
     <string name="sysinfo_title">Informacje o systemie (/sysinfo)</string>
     <string name="sysinfo_title_desc">Które dane telefonu wysyła /sysinfo</string>
-    <string name="snote_title">Powiadomienia serwera</string>
+    <string name="snote_title">Powiadomienia serwera dla operatorów IRC</string>
     <string name="snote_title_desc">Dla operatorów IRC: co robi każdy rodzaj powiadomienia serwera</string>
     <string name="snote_short">Czytaj komunikaty serwera w skrócie</string>
     <string name="snote_short_desc">Domyślnie wyłączone, więc są czytane tak, jak wysłał je serwer. Po włączeniu każdy jest czytany jako rodzaj i kogo dotyczy, np. „Connect: bob”, bez hosta, adresu i klasy. Ekran nadal pokazuje je w całości.</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">Bufor serwera</string>
     <string name="shown_where_here">Bufor serwera i ten, w którym jesteś</string>
     <string name="shown_where_every">Każdy bufor</string>
+    <string name="chat_group_server">Od serwera</string>
+    <string name="setting_errors_shown">Gdzie pokazywać błędy</string>
+    <string name="setting_errors_shown_desc">Błędy serwera, takie jak Nieznane polecenie, są zawsze w buforze serwera; domyślnie także w tym, w którym jesteś, by słyszeć je tam, gdzie wpisałeś to, czego dotyczą.</string>
+    <string name="setting_channel_errors_shown">Gdzie pokazywać błędy kanałów</string>
+    <string name="setting_channel_errors_shown_desc">Błędy dotyczące kanału, takie jak Nie jesteś operatorem kanału, są zawsze w buforze serwera; domyślnie także w tym, w którym jesteś, i w tym kanale, jeśli jest otwarty.</string>
+    <string name="shown_where_channel">Bufor serwera i kanał</string>
+    <string name="shown_where_here_channel">Bufor serwera, ten, w którym jesteś, i kanał</string>
     <string name="snote_kind_connect">Połączenie</string>
     <string name="snote_kind_exit">Wyjście</string>
     <string name="snote_kind_nick">Zmiana nicka</string>

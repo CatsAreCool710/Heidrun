@@ -242,6 +242,10 @@ internal object SettingsJson {
                         else fail.terrible.dev.heydrun.ShownWhere.SERVER
                     },
                 askInvites = o.optBoolean("askInvites", false),
+                errorsShown = runCatching { fail.terrible.dev.heydrun.ShownWhere.valueOf(o.optString("errorsShown", "HERE")) }
+                    .getOrDefault(fail.terrible.dev.heydrun.ShownWhere.HERE),
+                channelErrorsShown = runCatching { fail.terrible.dev.heydrun.ShownWhere.valueOf(o.optString("channelErrorsShown", "HERE_AND_CHANNEL")) }
+                    .getOrDefault(fail.terrible.dev.heydrun.ShownWhere.HERE_AND_CHANNEL),
                 lineFilters = o.strings("lineFilters")?.filter { it.isNotBlank() }
                     ?: emptyList(),
                 autoJoinInvites = o.optBoolean("autoJoinInvites", false),
@@ -536,6 +540,8 @@ internal object SettingsJson {
         o.put("capsLockCheck", s.capsLockCheck)
         o.put("invitesShown", s.invitesShown.name)
         o.put("askInvites", s.askInvites)
+        o.put("errorsShown", s.errorsShown.name)
+        o.put("channelErrorsShown", s.channelErrorsShown.name)
         o.put("lineFilters", org.json.JSONArray(s.lineFilters))
         o.put("autoJoinInvites", s.autoJoinInvites)
         o.put("npAnnounceAfterSec", s.npAnnounceAfterSec)

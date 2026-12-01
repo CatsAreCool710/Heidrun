@@ -72,9 +72,6 @@ internal fun LazyListScope.serverNoticeSettings(
             onUpdate { copy(snoteShort = !snoteShort) }
         }
     }
-    item(key = "wallops_where") {
-        ShownWherePicker(stringResource(R.string.wallops_where), s.wallopsShown) { pick -> onUpdate { copy(wallopsShown = pick) } }
-    }
     // Every kind's sound, or notification, at once.
     val keys = SNOTE_GROUPS.flatMap { it.second }.map { it.key }.toSet()
     item(key = "snote_all_sounds") {
@@ -99,14 +96,22 @@ internal fun LazyListScope.serverNoticeSettings(
     }
 }
 
-/** Where a line shows, as [ShownWhere]: for server notices and invites alike. */
+/** Where a line shows, as [ShownWhere]: for server notices, invites and errors alike. */
 @androidx.compose.runtime.Composable
-internal fun ShownWherePicker(label: String, current: ShownWhere, onPick: (ShownWhere) -> Unit) {
+internal fun ShownWherePicker(
+    label: String,
+    current: ShownWhere,
+    /** For a line about a channel: that channel, and it with where you are, are offered too. */
+    aboutChannel: Boolean = false,
+    onPick: (ShownWhere) -> Unit,
+) {
     ChoicePicker(
         label = label,
-        choices = listOf(
+        choices = listOfNotNull(
             ShownWhere.SERVER to stringResource(R.string.shown_where_server),
             ShownWhere.HERE to stringResource(R.string.shown_where_here),
+            if (aboutChannel) ShownWhere.CHANNEL to stringResource(R.string.shown_where_channel) else null,
+            if (aboutChannel) ShownWhere.HERE_AND_CHANNEL to stringResource(R.string.shown_where_here_channel) else null,
             ShownWhere.EVERYWHERE to stringResource(R.string.shown_where_every),
         ),
         current = current,

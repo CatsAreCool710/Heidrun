@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">Тут працюють змінні, як у відповідях CTCP, наприклад $J для версії Heydrun або $model і $battery для телефона. Їх перелік — біля відповідей CTCP, у «Конфіденційності».</string>
     <string name="sysinfo_title">Відомості про систему (/sysinfo)</string>
     <string name="sysinfo_title_desc">Які відомості про телефон надсилає /sysinfo</string>
-    <string name="snote_title">Сповіщення сервера</string>
+    <string name="snote_title">Серверні сповіщення для IRC-операторів</string>
     <string name="snote_title_desc">Для операторів IRC: що робити з кожним видом сповіщень сервера</string>
     <string name="snote_short">Читати серверні сповіщення скорочено</string>
     <string name="snote_short_desc">Типово вимкнено, тож вони читаються так, як їх надіслав сервер. Якщо ввімкнути, кожне читається як вид і хто, наприклад «Connect: bob», без хоста, адреси й класу. На екрані вони лишаються повністю.</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">Буфер сервера</string>
     <string name="shown_where_here">Буфер сервера і той, у якому ви</string>
     <string name="shown_where_every">Усі буфери</string>
+    <string name="chat_group_server">Від сервера</string>
+    <string name="setting_errors_shown">Де показувати помилки</string>
+    <string name="setting_errors_shown_desc">Помилки сервера, наприклад Невідома команда, завжди показуються в буфері сервера; типово також у тому, де ви є, щоб ви чули їх там, де ввели команду.</string>
+    <string name="setting_channel_errors_shown">Де показувати помилки каналів</string>
+    <string name="setting_channel_errors_shown_desc">Помилки щодо каналу, наприклад Ви не оператор каналу, завжди показуються в буфері сервера; типово також у тому, де ви є, і в цьому каналі, якщо він відкритий.</string>
+    <string name="shown_where_channel">Буфер сервера і канал</string>
+    <string name="shown_where_here_channel">Буфер сервера, той, у якому ви, і канал</string>
     <string name="snote_kind_connect">Підключення</string>
     <string name="snote_kind_exit">Вихід</string>
     <string name="snote_kind_nick">Зміна ніка</string>

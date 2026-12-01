@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">Variablen funktionieren hier wie in CTCP-Antworten, etwa $J für Heydruns Version oder $model und $battery für dein Telefon. Sie stehen unter CTCP-Antworten, in Datenschutz.</string>
     <string name="sysinfo_title">Systeminfo (/sysinfo)</string>
     <string name="sysinfo_title_desc">Welche Angaben zu deinem Telefon /sysinfo sendet</string>
-    <string name="snote_title">Servermeldungen</string>
+    <string name="snote_title">Servermitteilungen für IRC-Operatoren</string>
     <string name="snote_title_desc">Für IRC-Operatoren: was jede Art von Servermeldung bewirkt</string>
     <string name="snote_short">Servermeldungen gekürzt vorlesen</string>
     <string name="snote_short_desc">Standardmäßig aus, sodass sie so vorgelesen werden, wie der Server sie sendet. An wird jede als Art und Person gelesen, etwa „Connect: bob“, ohne Host, Adresse und Klasse. Der Bildschirm zeigt sie weiterhin vollständig.</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">Serverpuffer</string>
     <string name="shown_where_here">Serverpuffer und der Puffer, in dem du bist</string>
     <string name="shown_where_every">Jeder Puffer</string>
+    <string name="chat_group_server">Vom Server</string>
+    <string name="setting_errors_shown">Wo Fehler erscheinen</string>
+    <string name="setting_errors_shown_desc">Fehler des Servers, etwa Unbekannter Befehl, stehen immer im Serverpuffer, standardmäßig auch im Puffer, in dem du bist, damit du sie dort hörst, wo du getippt hast.</string>
+    <string name="setting_channel_errors_shown">Wo Kanalfehler erscheinen</string>
+    <string name="setting_channel_errors_shown_desc">Fehler zu einem Kanal, etwa Du bist kein Kanaloperator, stehen immer im Serverpuffer, standardmäßig auch im Puffer, in dem du bist, und in diesem Kanal, wenn er offen ist.</string>
+    <string name="shown_where_channel">Serverpuffer und der Kanal</string>
+    <string name="shown_where_here_channel">Serverpuffer, der Puffer, in dem du bist, und der Kanal</string>
     <string name="snote_kind_connect">Jemand verbindet sich</string>
     <string name="snote_kind_exit">Jemand geht</string>
     <string name="snote_kind_nick">Nickwechsel</string>

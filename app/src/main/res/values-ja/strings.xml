@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">ここでは CTCP 返信と同じく変数が使えます。例: Heydrun のバージョンは $J、スマートフォンは $model や $battery。一覧はプライバシーの CTCP 返信の下にあります。</string>
     <string name="sysinfo_title">システム情報 (/sysinfo)</string>
     <string name="sysinfo_title_desc">/sysinfo が送るスマートフォンの情報</string>
-    <string name="snote_title">サーバー通知</string>
+    <string name="snote_title">IRCオペレーター向けサーバー通知</string>
     <string name="snote_title_desc">IRC オペレーター向け: サーバー通知の種類ごとの扱い</string>
     <string name="snote_short">サーバー通知を短く読み上げる</string>
     <string name="snote_short_desc">既定はオフで、サーバーが送ったとおりに読み上げます。オンにすると、種類と対象だけを「Connect: bob」のように読み、ホスト、アドレス、クラスは省きます。画面には全文が表示されたままです。</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">サーバーバッファ</string>
     <string name="shown_where_here">サーバーバッファと今いるバッファ</string>
     <string name="shown_where_every">すべてのバッファ</string>
+    <string name="chat_group_server">サーバーから</string>
+    <string name="setting_errors_shown">エラーの表示先</string>
+    <string name="setting_errors_shown_desc">「不明なコマンド」などサーバーのエラーは常にサーバーバッファに表示されます。既定では今いるバッファにも表示され、入力した場所で聞けます。</string>
+    <string name="setting_channel_errors_shown">チャンネルのエラーの表示先</string>
+    <string name="setting_channel_errors_shown_desc">「チャンネルオペレーターではありません」などチャンネルについてのエラーは常にサーバーバッファに表示されます。既定では今いるバッファと、開いていればそのチャンネルにも表示されます。</string>
+    <string name="shown_where_channel">サーバーバッファとそのチャンネル</string>
+    <string name="shown_where_here_channel">サーバーバッファ、今いるバッファ、そのチャンネル</string>
     <string name="snote_kind_connect">接続</string>
     <string name="snote_kind_exit">切断</string>
     <string name="snote_kind_nick">ニックネーム変更</string>

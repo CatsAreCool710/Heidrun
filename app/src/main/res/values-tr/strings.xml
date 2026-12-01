@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">Burada da CTCP yanıtlarındaki gibi değişkenler çalışır; örneğin Heydrun\'ın sürümü için $J, telefonun için $model ve $battery. Listeleri Gizlilik\'te CTCP yanıtlarının altındadır.</string>
     <string name="sysinfo_title">Sistem bilgisi (/sysinfo)</string>
     <string name="sysinfo_title_desc">/sysinfo\'nun telefonuna dair hangi bilgileri gönderdiği</string>
-    <string name="snote_title">Sunucu bildirimleri</string>
+    <string name="snote_title">IRC operatörleri için sunucu bildirimleri</string>
     <string name="snote_title_desc">IRC operatörleri için: her tür sunucu bildiriminin ne yapacağı</string>
     <string name="snote_short">Sunucu bildirimlerini kısaltarak oku</string>
     <string name="snote_short_desc">Varsayılan olarak kapalı; sunucunun gönderdiği gibi okunur. Açıkken her biri türü ve kişisiyle okunur, örneğin \"Connect: bob\"; ana makine, adres ve sınıf atlanır. Ekran yine tamamını gösterir.</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">Sunucu arabelleği</string>
     <string name="shown_where_here">Sunucu arabelleği ve bulunduğunuz arabellek</string>
     <string name="shown_where_every">Her arabellek</string>
+    <string name="chat_group_server">Sunucudan</string>
+    <string name="setting_errors_shown">Hataların gösterileceği yer</string>
+    <string name="setting_errors_shown_desc">Bilinmeyen komut gibi sunucu hataları her zaman sunucu arabelleğinde görünür; varsayılan olarak bulunduğunuz arabellekte de görünür, böylece yazdığınız yerde duyarsınız.</string>
+    <string name="setting_channel_errors_shown">Kanal hatalarının gösterileceği yer</string>
+    <string name="setting_channel_errors_shown_desc">Kanal operatörü değilsiniz gibi bir kanalla ilgili hatalar her zaman sunucu arabelleğinde görünür; varsayılan olarak bulunduğunuz arabellekte ve açıksa o kanalda da görünür.</string>
+    <string name="shown_where_channel">Sunucu arabelleği ve kanal</string>
+    <string name="shown_where_here_channel">Sunucu arabelleği, bulunduğunuz arabellek ve kanal</string>
     <string name="snote_kind_connect">Biri bağlanıyor</string>
     <string name="snote_kind_exit">Biri ayrılıyor</string>
     <string name="snote_kind_nick">Takma ad değişikliği</string>

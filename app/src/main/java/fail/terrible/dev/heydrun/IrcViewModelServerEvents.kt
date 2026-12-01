@@ -552,7 +552,13 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         if (code == "301" && !ev.isWhoisReply && ev.awayNick != null && _state.value.settings.awayMessagesOnce && rt != null) {
                             if (rt.awayShown.put(casefoldText(netId, ev.awayNick), ev.text) == ev.text) return
                         }
-                        val targetKey = if (!ev.bufferName.isNullOrBlank() && ev.bufferName != "*server*") {
+                        // An error is in the server buffer, and copied as Where errors show, or Where
+                        // channel errors show for one about a channel, which it names.
+                        val channelError = code in CHANNEL_ERROR_CODES && !ev.isWhoisReply &&
+                            !ev.bufferName.isNullOrBlank() && isChannelOnNet(netId, ev.bufferName)
+                        val isError = !channelError && !ev.isWhoisReply && code != null && code.length == 3 &&
+                            code.all { it.isDigit() } && (code[0] == '4' || code[0] == '5')
+                        val targetKey = if (!channelError && !ev.bufferName.isNullOrBlank() && ev.bufferName != "*server*") {
                             resolveBufferKey(netId, ev.bufferName)
                         } else {
                             serverKey(netId)
@@ -577,12 +583,17 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             // A wallops shows in the buffer you're in or every buffer too, as Where
                             // wallops show says; read once, in the one on screen.
                             val st = _state.value
-                            val copiesTo = if (code in WALLOPS_CODES) alsoShownIn(netId, st.settings.wallopsShown) else emptyList()
+                            val copiesTo = when {
+                                code in WALLOPS_CODES -> alsoShownIn(netId, st.settings.wallopsShown)
+                                channelError -> alsoShownIn(netId, st.settings.channelErrorsShown, resolveBufferKey(netId, ev.bufferName!!))
+                                isError -> alsoShownIn(netId, st.settings.errorsShown)
+                                else -> emptyList()
+                            }
                             val text = scripted?.text ?: ev.text
                             val speechKind = when (code) {
                                 "WALLOPS", "GLOBOPS", "LOCOPS", "OPERWALL" -> "wallops"
                                 "SNOTICE" -> "snotice"
-                                else -> null
+                                else -> if (channelError || isError) "server" else null
                             }
                             append(
                                 targetKey,

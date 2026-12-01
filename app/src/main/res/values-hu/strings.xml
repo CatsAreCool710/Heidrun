@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">Itt is működnek a változók, mint a CTCP-válaszokban, például $J a Heydrun verziójához vagy $model és $battery a telefonhoz. Listájuk a CTCP-válaszoknál van, az Adatvédelem alatt.</string>
     <string name="sysinfo_title">Rendszerinformáció (/sysinfo)</string>
     <string name="sysinfo_title_desc">A telefon mely adatait küldi a /sysinfo</string>
-    <string name="snote_title">Szerverüzenetek</string>
+    <string name="snote_title">Szerverértesítések IRC-operátoroknak</string>
     <string name="snote_title_desc">IRC-operátoroknak: mit tegyen az egyes szerverüzenet-fajták</string>
     <string name="snote_short">Szerverüzenetek rövidített felolvasása</string>
     <string name="snote_short_desc">Alapból ki, így úgy hangzanak el, ahogy a szerver küldte. Bekapcsolva mindegyik a fajtájaként és az érintettként hangzik el, például „Connect: bob”, a gazdagép, a cím és az osztály nélkül. A képernyő továbbra is teljesen mutatja.</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">Szerverpuffer</string>
     <string name="shown_where_here">Szerverpuffer és az, amelyikben vagy</string>
     <string name="shown_where_every">Minden puffer</string>
+    <string name="chat_group_server">A szervertől</string>
+    <string name="setting_errors_shown">Hol jelenjenek meg a hibák</string>
+    <string name="setting_errors_shown_desc">A szerver hibái, például Ismeretlen parancs, mindig a szerverpufferben vannak; alapból abban is, ahol vagy, hogy ott halld, ahol beírtad, amire vonatkoznak.</string>
+    <string name="setting_channel_errors_shown">Hol jelenjenek meg a csatornahibák</string>
+    <string name="setting_channel_errors_shown_desc">Egy csatornára vonatkozó hibák, például Nem vagy csatornaoperátor, mindig a szerverpufferben vannak; alapból abban is, ahol vagy, és abban a csatornában, ha nyitva van.</string>
+    <string name="shown_where_channel">Szerverpuffer és a csatorna</string>
+    <string name="shown_where_here_channel">Szerverpuffer, amelyikben vagy, és a csatorna</string>
     <string name="snote_kind_connect">Csatlakozás</string>
     <string name="snote_kind_exit">Kilépés</string>
     <string name="snote_kind_nick">Névváltás</string>

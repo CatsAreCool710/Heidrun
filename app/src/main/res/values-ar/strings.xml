@@ -336,7 +336,7 @@
     <string name="setting_message_vars_hint">تعمل المتغيرات هنا كما في ردود CTCP، مثل $J لإصدار Heydrun أو $model و$battery لهاتفك. تجدها مدرجة تحت ردود CTCP في الخصوصية.</string>
     <string name="sysinfo_title">معلومات النظام (/sysinfo)</string>
     <string name="sysinfo_title_desc">أجزاء تفاصيل هاتفك التي يرسلها /sysinfo</string>
-    <string name="snote_title">إشعارات الخادم</string>
+    <string name="snote_title">إشعارات الخادم لمشغلي IRC</string>
     <string name="snote_title_desc">لمشغّلي IRC: ما يفعله كل نوع من إشعارات الخادم</string>
     <string name="snote_short">قراءة إشعارات الخادم مختصرة</string>
     <string name="snote_short_desc">متوقف افتراضيًا، فتُقرأ كما أرسلها الخادم. عند تشغيله يُقرأ كل منها بنوعه ومن يخصّه، مثل \"Connect: bob\"، دون المضيف والعنوان والفئة. تظل الشاشة تعرضها كاملة.</string>
@@ -358,6 +358,13 @@
     <string name="shown_where_server">مخزن الخادم</string>
     <string name="shown_where_here">مخزن الخادم والمخزن الذي أنت فيه</string>
     <string name="shown_where_every">كل المخازن</string>
+    <string name="chat_group_server">من الخادم</string>
+    <string name="setting_errors_shown">أين تظهر الأخطاء</string>
+    <string name="setting_errors_shown_desc">أخطاء الخادم، مثل أمر غير معروف، تظهر دائمًا في مخزن الخادم؛ وافتراضيًا أيضًا في المخزن الذي أنت فيه، لتسمعها حيث كتبت ما تخصه.</string>
+    <string name="setting_channel_errors_shown">أين تظهر أخطاء القنوات</string>
+    <string name="setting_channel_errors_shown_desc">الأخطاء الخاصة بقناة، مثل لست مشرف القناة، تظهر دائمًا في مخزن الخادم؛ وافتراضيًا أيضًا في المخزن الذي أنت فيه وفي تلك القناة إذا كانت مفتوحة.</string>
+    <string name="shown_where_channel">مخزن الخادم والقناة</string>
+    <string name="shown_where_here_channel">مخزن الخادم، والمخزن الذي أنت فيه، والقناة</string>
     <string name="snote_kind_connect">اتصال شخص</string>
     <string name="snote_kind_exit">مغادرة شخص</string>
     <string name="snote_kind_nick">تغيير الاسم المستعار</string>

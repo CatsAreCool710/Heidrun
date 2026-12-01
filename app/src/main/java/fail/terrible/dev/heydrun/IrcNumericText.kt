@@ -240,11 +240,12 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
         }
 
         // Common errors
-        "401" -> t ?: tr(R.string.core_err_no_such_nick_channel)
-        "402" -> t ?: tr(R.string.core_err_no_such_server)
+        // As sent, with the nick or server they name: "ghost No such nick/channel".
+        "401" -> asSent() ?: tr(R.string.core_err_no_such_nick_channel)
+        "402" -> asSent() ?: tr(R.string.core_err_no_such_server)
         "403" -> asSent() ?: p(1)?.takeIf { it.isNotBlank() }?.let { tr(R.string.core_err_no_such_channel_named, it) } ?: tr(R.string.core_err_no_such_channel)
         "404" -> t ?: tr(R.string.core_err_cannot_send_to_channel)
-        "406" -> t ?: tr(R.string.core_err_no_such_nickname)
+        "406" -> asSent() ?: tr(R.string.core_err_no_such_nickname)
         "421" -> asSent() ?: p(1)?.takeIf { it.isNotBlank() }?.let { tr(R.string.core_err_unknown_command_named, it) } ?: tr(R.string.core_err_unknown_command)
         "433" -> t ?: tr(R.string.core_err_nick_in_use)
         "442" -> t ?: tr(R.string.core_not_on_channel)

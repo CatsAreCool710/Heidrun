@@ -3112,7 +3112,9 @@ class IrcClient(val config: IrcConfig) {
 					val fold = casefold(nick)
 					synchronized(pendingWhoisBufferByNick) {
 						val buf = pendingWhoisBufferByNick[fold]
-						if (buf != null && (msg.command == "318" || msg.command == "401" || msg.command == "406")) {
+						// Not at 401: a server sends 318 after it all the same, as Solanum's
+						// do_whois does, and that belongs here too.
+						if (buf != null && (msg.command == "318" || msg.command == "406")) {
 							pendingWhoisBufferByNick.remove(fold)
 						}
 						buf

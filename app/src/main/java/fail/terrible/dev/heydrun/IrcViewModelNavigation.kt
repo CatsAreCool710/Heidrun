@@ -68,9 +68,13 @@ internal fun IrcViewModel.parseIrcUri(raw: String): IrcUri? {
     val port = uri.port.takeIf { it in 1..65535 } ?: if (useTls) 6697 else 6667
 
     // Channel in path segments (irc://host/channel or irc://host/%23channel).
-    // If '#' was unencoded, android.net.Uri puts it in the fragment instead.
+    // If '#' was unencoded, android.net.Uri puts it in the fragment instead, with any ?key= too.
+    val fragment = uri.fragment?.takeIf { it.isNotBlank() }
+    val fragmentQuery = fragment?.substringAfter('?', "")?.split('&')?.associate {
+        it.substringBefore('=').lowercase() to Uri.decode(it.substringAfter('=', ""))
+    }.orEmpty()
     val rawChannel = uri.pathSegments.firstOrNull()?.takeIf { it.isNotBlank() }
-        ?: uri.fragment?.takeIf { it.isNotBlank() }
+        ?: fragment?.substringBefore('?')?.takeIf { it.isNotBlank() }
 
     val urlFlags = setOf("isnick", "ischannel", "needkey", "needpass", "isserver")
     val pieces = rawChannel?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
@@ -81,7 +85,8 @@ internal fun IrcViewModel.parseIrcUri(raw: String): IrcUri? {
     val channels = if (nick != null) emptyList()
         else targets.map { ch -> if (ch[0] in LIKELY_CHANNEL_PREFIXES) ch else "#$ch" }
 
-    val channelKey = (uri.getQueryParameter("key") ?: uri.getQueryParameter("pass"))?.takeIf { isLinkKey(it) }
+    val channelKey = (uri.getQueryParameter("key") ?: uri.getQueryParameter("pass")
+        ?: fragmentQuery["key"] ?: fragmentQuery["pass"])?.takeIf { isLinkKey(it) }
     val serverPassword = uri.userInfo?.split(":", limit = 2)?.getOrNull(1)
         ?.takeIf { it.isNotEmpty() }
 

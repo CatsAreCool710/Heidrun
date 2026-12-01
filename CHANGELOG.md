@@ -85,6 +85,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- An IRC link written `irc://server/#channel?key=secret` joins #channel with its key. The key was read as part of the channel's name, so the join failed.
 - /knockout lifts the ban it set when the time is up. It banned by host but lifted a ban by nick, which didn't match, so the ban stayed for good.
 - With DCC turned off, a file someone offers can no longer be accepted, as a chat already couldn't: Heydrun says DCC is off in settings, and the offer waits until it's on.
 - On Ergo, NickServ refusing your password ("Authentication failed: ...") played no Identify failed sound, and accepting it ("You're now logged in as") was missed too. Both are recognised now, as Anope's and Atheme's were. So are OFTC's NickServ, DALnet's (its "This nick is owned by someone else", and IDENTIFY sent to NickServ@services.dal.net), and the services that do NickServ's job under their own names: Undernet's X, QuakeNet's Q and GameSurge's AuthServ.

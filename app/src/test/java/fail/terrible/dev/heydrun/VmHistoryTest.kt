@@ -472,7 +472,9 @@ class VmHistoryTest : VmTest() {
         h.waitFor { h.lines("#long").contains("line 399") }
         assertTrue(h.lines("#long").none { it == "line 100" })
         // To line 120: everything from just before it to the newest is there, in order.
-        h.vm.sendInput("/sb goto ${java.time.Instant.ofEpochMilli(then + 120_000L).atZone(java.time.ZoneId.systemDefault()).toLocalTime().withNano(0)}", h.vm.bufKey(h.netId, "#long"))
+        // With its date: just after midnight, an hour ago was yesterday, and a time alone means today.
+        val at = java.time.Instant.ofEpochMilli(then + 120_000L).atZone(java.time.ZoneId.systemDefault())
+        h.vm.sendInput("/sb goto ${at.toLocalDate()} ${at.toLocalTime().withNano(0)}", h.vm.bufKey(h.netId, "#long"))
         h.waitFor { h.lines("#long").contains("line 120") }
         val kept = h.lines("#long").filter { it.startsWith("line ") }.map { it.removePrefix("line ").toInt() }
         assertEquals((kept.first()..399).toList(), kept)

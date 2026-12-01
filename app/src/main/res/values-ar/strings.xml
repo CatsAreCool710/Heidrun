@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">نقاط</string>
     <string name="sysinfo_group_revealing">أجزاء تكشف المزيد</string>
     <string name="sysinfo_revealing_note">مطفأة ما لم تشغّلها: تخبر كل من في المحادثة بالمزيد عنك أو عن هاتفك، مثل مكانك أو شبكتك أو التطبيقات التي تستخدمها.</string>
+    <string name="sysinfo_group_very_revealing">أجزاء تكشف من أنت أو أين أنت</string>
+    <string name="sysinfo_very_revealing_note">معطلة ما لم تفعّلها، كلٌّ على حدة: قد تُعلم الجميع في المحادثة من أنت أو أين أنت، مثل الاسم المعطى لهاتفك، وغالبًا اسمك، أو عناوينك على الإنترنت. تفعيل الأجزاء الكاشفة أعلاه لا يفعّل هذه.</string>
+    <string name="sysinfo_very_revealing_all_on">تشغيل كل هذه</string>
+    <string name="sysinfo_very_revealing_all_off">إيقاف كل هذه</string>
     <string name="sysinfo_sends">يرسل: %1$s</string>
     <string name="sysinfo_sends_nothing">لا يرسل شيئًا من هذا الهاتف</string>
     <string name="sysinfo_sends_reading">جارٍ قراءة ما يرسله…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">محرك الاهتزاز وتأثيراته</string>
     <string name="sysinfo_part_software">One UI وتصحيح الأمان وتحديث نظام Play والنواة واللغة</string>
     <string name="sysinfo_part_sleep">وقت النشاط منذ إعادة التشغيل</string>
+    <string name="sysinfo_part_traffic">البيانات المستخدمة منذ إعادة التشغيل، للهاتف ولـ Heydrun</string>
+    <string name="sysinfo_part_restarts">عدد مرات تشغيل الهاتف</string>
+    <string name="sysinfo_part_wifi">معيار Wi-Fi والنطاق وسرعة الاتصال والأمان</string>
     <string name="sysinfo_part_network">كيف أنت متصل</string>
     <string name="sysinfo_part_netdetail">الاتصال المحدود وسرعة الربط</string>
     <string name="sysinfo_part_screenreader">قارئ الشاشة</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">المنطقة الزمنية</string>
     <string name="sysinfo_part_carrier">شركة الاتصالات</string>
     <string name="sysinfo_part_addresses">عناوين IP</string>
+    <string name="sysinfo_part_devicename">اسم الجهاز الذي اخترته</string>
     <string name="setting_auto_reconnect">إعادة الاتصال تلقائيًا</string>
     <string name="setting_reconnect_interval">فترة إعادة الاتصال (ثوانٍ)</string>
     <string name="setting_reconnect_interval_desc">عدد مرات المحاولة عند انقطاع الاتصال.</string>

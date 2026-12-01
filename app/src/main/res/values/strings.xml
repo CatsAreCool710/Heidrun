@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">Bullets</string>
     <string name="sysinfo_group_revealing">Parts that reveal more</string>
     <string name="sysinfo_revealing_note">Off unless you turn them on: they tell everyone in the conversation more about you or your phone, such as where you are, your network or the apps you use.</string>
+    <string name="sysinfo_group_very_revealing">Parts that say who or where you are</string>
+    <string name="sysinfo_very_revealing_note">Off unless you turn them on, each on its own: they can tell everyone in the conversation who you are or where, such as the name your phone was given, often yours, or your addresses online. Turning on the revealing parts above doesn\'t turn these on.</string>
+    <string name="sysinfo_very_revealing_all_on">All of these on</string>
+    <string name="sysinfo_very_revealing_all_off">All of these off</string>
     <string name="sysinfo_sends">Sends: %1$s</string>
     <string name="sysinfo_sends_nothing">Sends nothing from this phone</string>
     <string name="sysinfo_sends_reading">Reading what it sends…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">Vibration motor and its effects</string>
     <string name="sysinfo_part_software">One UI, security patch, Play system update, kernel and language</string>
     <string name="sysinfo_part_sleep">Time awake since restart</string>
+    <string name="sysinfo_part_traffic">Data used since restart, the phone\'s and Heydrun\'s</string>
+    <string name="sysinfo_part_restarts">Times the phone has started</string>
+    <string name="sysinfo_part_wifi">Wi-Fi standard, band, link speed and security</string>
     <string name="sysinfo_part_network">How you\'re online</string>
     <string name="sysinfo_part_netdetail">Metered and link speed</string>
     <string name="sysinfo_part_screenreader">Screen reader</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">Time zone</string>
     <string name="sysinfo_part_carrier">Mobile carrier</string>
     <string name="sysinfo_part_addresses">IP addresses</string>
+    <string name="sysinfo_part_devicename">Device name you set</string>
     <string name="setting_auto_reconnect">Auto-reconnect</string>
     <string name="setting_reconnect_interval">Reconnect interval (seconds)</string>
     <string name="setting_reconnect_interval_desc">How often to retry when the connection drops.</string>

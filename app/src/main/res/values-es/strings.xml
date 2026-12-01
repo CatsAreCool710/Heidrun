@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">Viñetas</string>
     <string name="sysinfo_group_revealing">Partes que revelan más</string>
     <string name="sysinfo_revealing_note">Desactivadas salvo que las actives: cuentan a todos en la conversación más sobre ti o tu teléfono, como dónde estás, tu red o las apps que usas.</string>
+    <string name="sysinfo_group_very_revealing">Partes que dicen quién o dónde estás</string>
+    <string name="sysinfo_very_revealing_note">Desactivadas salvo que las actives, una a una: pueden decir a todos en la conversación quién eres o dónde estás, como el nombre de tu teléfono, a menudo el tuyo, o tus direcciones en internet. Activar las partes reveladoras de arriba no activa estas.</string>
+    <string name="sysinfo_very_revealing_all_on">Activar todas estas</string>
+    <string name="sysinfo_very_revealing_all_off">Desactivar todas estas</string>
     <string name="sysinfo_sends">Envía: %1$s</string>
     <string name="sysinfo_sends_nothing">No envía nada de este teléfono</string>
     <string name="sysinfo_sends_reading">Leyendo lo que envía…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">Motor de vibración y sus efectos</string>
     <string name="sysinfo_part_software">One UI, parche de seguridad, actualización del sistema de Play, kernel e idioma</string>
     <string name="sysinfo_part_sleep">Tiempo activo desde el reinicio</string>
+    <string name="sysinfo_part_traffic">Datos usados desde el reinicio, del teléfono y de Heydrun</string>
+    <string name="sysinfo_part_restarts">Veces que se ha iniciado el teléfono</string>
+    <string name="sysinfo_part_wifi">Estándar Wi-Fi, banda, velocidad de enlace y seguridad</string>
     <string name="sysinfo_part_network">Cómo estás conectado</string>
     <string name="sysinfo_part_netdetail">Conexión medida y velocidad</string>
     <string name="sysinfo_part_screenreader">Lector de pantalla</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">Zona horaria</string>
     <string name="sysinfo_part_carrier">Operador móvil</string>
     <string name="sysinfo_part_addresses">Direcciones IP</string>
+    <string name="sysinfo_part_devicename">Nombre del dispositivo que pusiste</string>
     <string name="setting_auto_reconnect">Reconexión automática</string>
     <string name="setting_reconnect_interval">Intervalo de reconexión (segundos)</string>
     <string name="setting_reconnect_interval_desc">Con qué frecuencia reintentar cuando se pierde la conexión.</string>

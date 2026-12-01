@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">Opsommingstekens</string>
     <string name="sysinfo_group_revealing">Delen die meer prijsgeven</string>
     <string name="sysinfo_revealing_note">Uit, tenzij je ze aanzet: ze vertellen iedereen in het gesprek meer over jou of je telefoon, zoals waar je bent, je netwerk of de apps die je gebruikt.</string>
+    <string name="sysinfo_group_very_revealing">Delen die zeggen wie of waar je bent</string>
+    <string name="sysinfo_very_revealing_note">Uit tenzij je ze een voor een aanzet: ze kunnen iedereen in het gesprek vertellen wie je bent of waar, zoals de naam van je telefoon, vaak de jouwe, of je adressen online. De onthullende delen hierboven aanzetten zet deze niet aan.</string>
+    <string name="sysinfo_very_revealing_all_on">Al deze aan</string>
+    <string name="sysinfo_very_revealing_all_off">Al deze uit</string>
     <string name="sysinfo_sends">Stuurt: %1$s</string>
     <string name="sysinfo_sends_nothing">Stuurt niets van deze telefoon</string>
     <string name="sysinfo_sends_reading">Lezen wat het stuurt…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">Trilmotor en zijn effecten</string>
     <string name="sysinfo_part_software">One UI, beveiligingspatch, Play-systeemupdate, kernel en taal</string>
     <string name="sysinfo_part_sleep">Wakkere tijd sinds herstart</string>
+    <string name="sysinfo_part_traffic">Data sinds herstart, van de telefoon en van Heydrun</string>
+    <string name="sysinfo_part_restarts">Hoe vaak de telefoon is gestart</string>
+    <string name="sysinfo_part_wifi">Wifi-standaard, band, verbindingssnelheid en beveiliging</string>
     <string name="sysinfo_part_network">Hoe je online bent</string>
     <string name="sysinfo_part_netdetail">Bemeterd en verbindingssnelheid</string>
     <string name="sysinfo_part_screenreader">Schermlezer</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">Tijdzone</string>
     <string name="sysinfo_part_carrier">Mobiele provider</string>
     <string name="sysinfo_part_addresses">IP-adressen</string>
+    <string name="sysinfo_part_devicename">Apparaatnaam die je hebt ingesteld</string>
     <string name="setting_auto_reconnect">Automatisch opnieuw verbinden</string>
     <string name="setting_reconnect_interval">Herverbindingsinterval (seconden)</string>
     <string name="setting_reconnect_interval_desc">Hoe vaak opnieuw proberen als de verbinding wegvalt.</string>

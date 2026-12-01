@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heydrun
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -47,6 +48,37 @@ class VmCommandsTest : VmTest() {
         assertTrue(h.lines("*server*").none { zone in it })
         h.type("/sysinfo -show")
         h.waitFor { h.said(zone) }
+    }
+
+    @Test
+    fun theDeviceNameIsSentOnlyWhenChosenAndNeverAsSafe() {
+        val h = app { copy(sysinfoParts = setOf("app")) }
+        android.provider.Settings.Global.putString(h.ctx.contentResolver, android.provider.Settings.Global.DEVICE_NAME, "Alex's phone")
+        assertEquals("Device name: Alex's phone", h.vm.sysInfoPart("devicename"))
+        // Among those that say who or where you are, apart from the merely revealing.
+        assertEquals(setOf("timezone", "carrier", "addresses", "devicename"),
+            SYSINFO_PART_LIST.filter { it.veryRevealing }.map { it.key }.toSet())
+        assertTrue(SYSINFO_PART_LIST.filter { it.veryRevealing }.all { it.revealing && !it.usual })
+        h.type("/sysinfo -show")
+        h.waitFor { h.said(h.vm.sysInfoPart("app")!!) }
+        assertTrue(h.lines("*server*").none { "Alex's phone" in it })
+        h.vm.updateSettings { copy(sysinfoParts = sysinfoParts + "devicename") }
+        h.type("/sysinfo safe -show")
+        h.type("/sysinfo -show")
+        h.waitFor { h.lines("*server*").any { "Alex's phone" in it } }
+        assertEquals(1, h.lines("*server*").count { "Alex's phone" in it })
+    }
+
+    @Test
+    fun newPartsAreWhereTheyBelong() {
+        val h = app()
+        android.provider.Settings.Global.putInt(h.ctx.contentResolver, android.provider.Settings.Global.BOOT_COUNT, 42)
+        assertEquals("Times started: 42", h.vm.sysInfoPart("restarts"))
+        val byKey = SYSINFO_PART_LIST.associateBy { it.key }
+        assertTrue(byKey.getValue("wifi").revealing && !byKey.getValue("wifi").veryRevealing)
+        assertTrue(!byKey.getValue("traffic").revealing && !byKey.getValue("restarts").revealing)
+        // Off until chosen.
+        assertTrue(listOf("wifi", "traffic", "restarts").none { it in SYSINFO_USUAL })
     }
 
     @Test

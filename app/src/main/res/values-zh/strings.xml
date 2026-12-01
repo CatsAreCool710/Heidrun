@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">圆点</string>
     <string name="sysinfo_group_revealing">透露更多的部分</string>
     <string name="sysinfo_revealing_note">除非你开启，否则保持关闭：它们会让对话中的所有人更多地了解你或你的手机，例如你在哪里、你的网络或你使用的应用。</string>
+    <string name="sysinfo_group_very_revealing">透露你是谁或在哪里的项目</string>
+    <string name="sysinfo_very_revealing_note">除非你逐个开启，否则关闭：它们可能让对话中的所有人知道你是谁或在哪里，例如给手机起的名字（常常是你的名字）或你的网络地址。开启上面的透露项目不会开启这些。</string>
+    <string name="sysinfo_very_revealing_all_on">全部开启这些</string>
+    <string name="sysinfo_very_revealing_all_off">全部关闭这些</string>
     <string name="sysinfo_sends">发送：%1$s</string>
     <string name="sysinfo_sends_nothing">此手机不发送任何内容</string>
     <string name="sysinfo_sends_reading">正在读取发送内容…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">振动马达及其效果</string>
     <string name="sysinfo_part_software">One UI、安全补丁、Play 系统更新、内核和语言</string>
     <string name="sysinfo_part_sleep">自重启以来的唤醒时间</string>
+    <string name="sysinfo_part_traffic">重启后使用的数据（手机和 Heydrun）</string>
+    <string name="sysinfo_part_restarts">手机启动的次数</string>
+    <string name="sysinfo_part_wifi">Wi-Fi 标准、频段、连接速度和安全性</string>
     <string name="sysinfo_part_network">联网方式</string>
     <string name="sysinfo_part_netdetail">按流量计费和连接速度</string>
     <string name="sysinfo_part_screenreader">屏幕阅读器</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">时区</string>
     <string name="sysinfo_part_carrier">移动运营商</string>
     <string name="sysinfo_part_addresses">IP 地址</string>
+    <string name="sysinfo_part_devicename">你设置的设备名称</string>
     <string name="setting_auto_reconnect">自动重连</string>
     <string name="setting_reconnect_interval">重连间隔（秒）</string>
     <string name="setting_reconnect_interval_desc">连接断开后重试的频率。</string>

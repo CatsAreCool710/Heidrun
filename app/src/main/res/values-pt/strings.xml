@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">Marcadores</string>
     <string name="sysinfo_group_revealing">Partes que revelam mais</string>
     <string name="sysinfo_revealing_note">Desligadas, a não ser que as ligue: dizem a todos na conversa mais sobre si ou o telemóvel, como onde está, a sua rede ou as apps que usa.</string>
+    <string name="sysinfo_group_very_revealing">Partes que dizem quem ou onde você está</string>
+    <string name="sysinfo_very_revealing_note">Desligadas até você ligar, uma a uma: podem dizer a todos na conversa quem você é ou onde está, como o nome dado ao telefone, muitas vezes o seu, ou seus endereços na internet. Ligar as partes reveladoras acima não liga estas.</string>
+    <string name="sysinfo_very_revealing_all_on">Todas estas ligadas</string>
+    <string name="sysinfo_very_revealing_all_off">Todas estas desligadas</string>
     <string name="sysinfo_sends">Envia: %1$s</string>
     <string name="sysinfo_sends_nothing">Não envia nada deste telemóvel</string>
     <string name="sysinfo_sends_reading">A ler o que envia…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">Motor de vibração e os seus efeitos</string>
     <string name="sysinfo_part_software">One UI, patch de segurança, atualização do sistema Play, kernel e idioma</string>
     <string name="sysinfo_part_sleep">Tempo ativo desde o reinício</string>
+    <string name="sysinfo_part_traffic">Dados usados desde o reinício, do telefone e do Heydrun</string>
+    <string name="sysinfo_part_restarts">Vezes que o telefone foi iniciado</string>
+    <string name="sysinfo_part_wifi">Padrão Wi-Fi, banda, velocidade do link e segurança</string>
     <string name="sysinfo_part_network">Como está ligado</string>
     <string name="sysinfo_part_netdetail">Limitada e velocidade</string>
     <string name="sysinfo_part_screenreader">Leitor de ecrã</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">Fuso horário</string>
     <string name="sysinfo_part_carrier">Operadora móvel</string>
     <string name="sysinfo_part_addresses">Endereços IP</string>
+    <string name="sysinfo_part_devicename">Nome do aparelho que você definiu</string>
     <string name="setting_auto_reconnect">Reconexão automática</string>
     <string name="setting_reconnect_interval">Intervalo de reconexão (segundos)</string>
     <string name="setting_reconnect_interval_desc">Com que frequência tentar reconectar após queda.</string>

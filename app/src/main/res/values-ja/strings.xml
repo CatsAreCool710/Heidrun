@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">中黒</string>
     <string name="sysinfo_group_revealing">より多くを明かす項目</string>
     <string name="sysinfo_revealing_note">オンにしない限りオフです。今いる場所、ネットワーク、使っているアプリなど、あなたやスマートフォンについて会話の全員により多くを知らせます。</string>
+    <string name="sysinfo_group_very_revealing">あなたが誰か、どこにいるかを伝える項目</string>
+    <string name="sysinfo_very_revealing_note">一つずつオンにしない限りオフです。会話の全員に、あなたが誰か、どこにいるかを伝えることがあります。たとえば電話に付けた名前（多くはあなたの名前）や、ネット上のアドレスです。上の詳しい項目をすべてオンにしても、これらはオンになりません。</string>
+    <string name="sysinfo_very_revealing_all_on">これらをすべてオン</string>
+    <string name="sysinfo_very_revealing_all_off">これらをすべてオフ</string>
     <string name="sysinfo_sends">送信内容：%1$s</string>
     <string name="sysinfo_sends_nothing">この端末からは何も送信しません</string>
     <string name="sysinfo_sends_reading">送信内容を読み込み中…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">バイブレーションモーターと効果</string>
     <string name="sysinfo_part_software">One UI、セキュリティパッチ、Play システムアップデート、カーネル、言語</string>
     <string name="sysinfo_part_sleep">再起動以降の稼働時間</string>
+    <string name="sysinfo_part_traffic">再起動後のデータ使用量（端末と Heydrun）</string>
+    <string name="sysinfo_part_restarts">電話を起動した回数</string>
+    <string name="sysinfo_part_wifi">Wi-Fi 規格、帯域、リンク速度、セキュリティ</string>
     <string name="sysinfo_part_network">接続の種類</string>
     <string name="sysinfo_part_netdetail">従量制と接続速度</string>
     <string name="sysinfo_part_screenreader">スクリーンリーダー</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">タイムゾーン</string>
     <string name="sysinfo_part_carrier">携帯キャリア</string>
     <string name="sysinfo_part_addresses">IP アドレス</string>
+    <string name="sysinfo_part_devicename">設定したデバイス名</string>
     <string name="setting_auto_reconnect">自動再接続</string>
     <string name="setting_reconnect_interval">再接続間隔 (秒)</string>
     <string name="setting_reconnect_interval_desc">接続が切れたときの再試行間隔。</string>

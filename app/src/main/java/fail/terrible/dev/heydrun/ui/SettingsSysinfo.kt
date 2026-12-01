@@ -56,7 +56,8 @@ internal fun LazyListScope.sysinfoSettings(
     item(key = "sysinfo_format") { FormatPickers(s, onUpdate) }
     item(key = "sysinfo_hdr_parts") { SettingsSubheading(stringResource(R.string.sysinfo_group_parts)) }
     val safe = SYSINFO_PART_LIST.filter { !it.revealing }.map { it.key }.toSet()
-    val revealing = SYSINFO_PART_LIST.filter { it.revealing }.map { it.key }.toSet()
+    val revealing = SYSINFO_PART_LIST.filter { it.revealing && !it.veryRevealing }.map { it.key }.toSet()
+    val veryRevealing = SYSINFO_PART_LIST.filter { it.veryRevealing }.map { it.key }.toSet()
     item(key = "sysinfo_parts_all") {
         AllOnOffButtons(
             onLabel = stringResource(R.string.sysinfo_parts_all_on),
@@ -80,7 +81,23 @@ internal fun LazyListScope.sysinfoSettings(
             offAll = { onUpdate { copy(sysinfoParts = sysinfoParts - revealing) } },
         )
     }
-    for (part in SYSINFO_PART_LIST.filter { it.revealing }) {
+    for (part in SYSINFO_PART_LIST.filter { it.revealing && !it.veryRevealing }) {
+        item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }
+    }
+    // Who you are or where: apart, so turning on the revealing parts doesn't send these.
+    item(key = "sysinfo_hdr_very_revealing") { SettingsSubheading(stringResource(R.string.sysinfo_group_very_revealing)) }
+    item(key = "sysinfo_very_revealing_note") {
+        Text(stringResource(R.string.sysinfo_very_revealing_note), style = MaterialTheme.typography.bodySmall)
+    }
+    item(key = "sysinfo_very_revealing_all") {
+        AllOnOffButtons(
+            onLabel = stringResource(R.string.sysinfo_very_revealing_all_on),
+            offLabel = stringResource(R.string.sysinfo_very_revealing_all_off),
+            onAll = { onUpdate { copy(sysinfoParts = sysinfoParts + veryRevealing) } },
+            offAll = { onUpdate { copy(sysinfoParts = sysinfoParts - veryRevealing) } },
+        )
+    }
+    for (part in SYSINFO_PART_LIST.filter { it.veryRevealing }) {
         item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }
     }
 }

@@ -262,9 +262,16 @@ private fun IrcViewModel.screenReaderName(): String {
 
 /**
  * A /sysinfo part: its key, as /sysinfo <part>, its switch's label, whether it's in the usual
- * line, and whether it tells others much about you or your phone, so stays off until chosen.
+ * line, and whether it tells others much about you or your phone, so stays off until chosen;
+ * [veryRevealing] for one that says who you are or where, under a heading of its own.
  */
-internal data class SysinfoPart(val key: String, val labelRes: Int, val usual: Boolean = false, val revealing: Boolean = false)
+internal data class SysinfoPart(
+    val key: String,
+    val labelRes: Int,
+    val usual: Boolean = false,
+    val veryRevealing: Boolean = false,
+    val revealing: Boolean = veryRevealing,
+)
 
 /** Every /sysinfo part, in the order they're sent. None needs a permission Heydrun doesn't have. */
 internal val SYSINFO_PART_LIST = listOf(
@@ -292,11 +299,14 @@ internal val SYSINFO_PART_LIST = listOf(
     SysinfoPart("haptics", R.string.sysinfo_part_haptics),
     SysinfoPart("software", R.string.sysinfo_part_software),
     SysinfoPart("sleep", R.string.sysinfo_part_sleep),
+    SysinfoPart("traffic", R.string.sysinfo_part_traffic),
+    SysinfoPart("restarts", R.string.sysinfo_part_restarts),
     SysinfoPart("heydrun", R.string.sysinfo_part_heydrun),
     // These say more about you: how you're online, through a VPN or not, and a screen reader or
     // other aid tells of a disability. Off until chosen, as all but the usual ones are.
     SysinfoPart("network", R.string.sysinfo_part_network, revealing = true),
     SysinfoPart("netdetail", R.string.sysinfo_part_netdetail, revealing = true),
+    SysinfoPart("wifi", R.string.sysinfo_part_wifi, revealing = true),
     SysinfoPart("screenreader", R.string.sysinfo_part_screenreader, revealing = true),
     SysinfoPart("accessibility", R.string.sysinfo_part_accessibility, revealing = true),
     SysinfoPart("automation", R.string.sysinfo_part_automation, revealing = true),
@@ -310,9 +320,12 @@ internal val SYSINFO_PART_LIST = listOf(
     SysinfoPart("developer", R.string.sysinfo_part_developer, revealing = true),
     SysinfoPart("build", R.string.sysinfo_part_build, revealing = true),
     SysinfoPart("baseband", R.string.sysinfo_part_baseband, revealing = true),
-    SysinfoPart("timezone", R.string.sysinfo_part_timezone, revealing = true),
-    SysinfoPart("carrier", R.string.sysinfo_part_carrier, revealing = true),
-    SysinfoPart("addresses", R.string.sysinfo_part_addresses, revealing = true),
+    // These say who you are or where: the time zone and carrier your region, the addresses
+    // where you're online, and the phone's name often your own.
+    SysinfoPart("timezone", R.string.sysinfo_part_timezone, veryRevealing = true),
+    SysinfoPart("carrier", R.string.sysinfo_part_carrier, veryRevealing = true),
+    SysinfoPart("addresses", R.string.sysinfo_part_addresses, veryRevealing = true),
+    SysinfoPart("devicename", R.string.sysinfo_part_devicename, veryRevealing = true),
 )
 
 /** The parts /sysinfo can send, by key. */
@@ -366,7 +379,8 @@ private val SYSINFO_LABELS = mapOf(
     "sleep" to "Since restart", "network" to "Network", "netdetail" to "Connection",
     "screenreader" to "Screen reader", "accessibility" to "Accessibility", "heydrun" to "Heydrun",
     "automation" to "Automation", "services" to "Other accessibility services", "build" to "Build", "baseband" to "Baseband",
-    "timezone" to "Time zone", "carrier" to "Carrier", "addresses" to "Addresses",
+    "timezone" to "Time zone", "carrier" to "Carrier", "addresses" to "Addresses", "devicename" to "Device name",
+    "traffic" to "Data since restart", "restarts" to "Times started", "wifi" to "Wi-Fi",
 )
 
 /**
@@ -472,7 +486,7 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
         "sensors" -> appContext.getSystemService(android.hardware.SensorManager::class.java)
             ?.getSensorList(android.hardware.Sensor.TYPE_ALL)?.size?.toString()
         "software" -> listOfNotNull(
-            oneUiVersion(), deviceVar("patch")?.let { "security patch $it" }, playSystemUpdate(),
+            oneUiVersion() ?: makerAndroidVersion(), deviceVar("patch")?.let { "security patch $it" }, playSystemUpdate(),
             deviceVar("kernel")?.let { "kernel $it" }, deviceVar("locale"),
         ).joinToString(", ")
         "sleep" -> {
@@ -480,6 +494,10 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             val awake = SystemClock.uptimeMillis()
             "awake ${fmtPct(if (since > 0) awake.toDouble() / since else 0.0)} of ${fmtUptime(since)}"
         }
+        "traffic" -> dataTraffic()
+        "restarts" -> android.provider.Settings.Global.getInt(appContext.contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1)
+            .takeIf { it > 0 }?.let { "$it" }
+        "wifi" -> wifiDetails()
         "network" -> networkKind()
         "netdetail" -> {
             val cm = appContext.getSystemService(android.net.ConnectivityManager::class.java)
@@ -517,6 +535,8 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             val cm = appContext.getSystemService(android.net.ConnectivityManager::class.java)
             cm?.getLinkProperties(cm.activeNetwork)?.linkAddresses?.mapNotNull { it.address?.hostAddress?.substringBefore('%') }?.joinToString(", ")
         }
+        // The name the phone was given in its settings, which is often its owner's.
+        "devicename" -> android.provider.Settings.Global.getString(appContext.contentResolver, android.provider.Settings.Global.DEVICE_NAME)
         else -> null
     }
 }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }

@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">Madde işaretleri</string>
     <string name="sysinfo_group_revealing">Daha fazlasını açığa vuran parçalar</string>
     <string name="sysinfo_revealing_note">Sen açmadıkça kapalıdır: konuşmadaki herkese senin ya da telefonun hakkında daha fazlasını söyler; nerede olduğun, ağın ya da kullandığın uygulamalar gibi.</string>
+    <string name="sysinfo_group_very_revealing">Kim ya da nerede olduğunu söyleyen bölümler</string>
+    <string name="sysinfo_very_revealing_note">Tek tek açmadıkça kapalıdır: konuşmadaki herkese kim ya da nerede olduğunu söyleyebilir, örneğin telefonuna verilen ad, çoğu zaman senin adın, ya da internetteki adreslerin. Yukarıdaki açığa vuran bölümleri açmak bunları açmaz.</string>
+    <string name="sysinfo_very_revealing_all_on">Bunların hepsini aç</string>
+    <string name="sysinfo_very_revealing_all_off">Bunların hepsini kapat</string>
     <string name="sysinfo_sends">Gönderir: %1$s</string>
     <string name="sysinfo_sends_nothing">Bu telefondan bir şey göndermez</string>
     <string name="sysinfo_sends_reading">Gönderdikleri okunuyor…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">Titreşim motoru ve efektleri</string>
     <string name="sysinfo_part_software">One UI, güvenlik yaması, Play sistem güncellemesi, çekirdek ve dil</string>
     <string name="sysinfo_part_sleep">Yeniden başlatmadan beri uyanık süre</string>
+    <string name="sysinfo_part_traffic">Yeniden başlatmadan beri kullanılan veri, telefonun ve Heydrun\'ın</string>
+    <string name="sysinfo_part_restarts">Telefonun kaç kez başlatıldığı</string>
+    <string name="sysinfo_part_wifi">Wi-Fi standardı, bant, bağlantı hızı ve güvenlik</string>
     <string name="sysinfo_part_network">Nasıl çevrimiçisin</string>
     <string name="sysinfo_part_netdetail">Ölçülü ve bağlantı hızı</string>
     <string name="sysinfo_part_screenreader">Ekran okuyucu</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">Saat dilimi</string>
     <string name="sysinfo_part_carrier">Mobil operatör</string>
     <string name="sysinfo_part_addresses">IP adresleri</string>
+    <string name="sysinfo_part_devicename">Verdiğin cihaz adı</string>
     <string name="setting_auto_reconnect">Otomatik yeniden bağlan</string>
     <string name="setting_reconnect_interval">Yeniden bağlanma aralığı (saniye)</string>
     <string name="setting_reconnect_interval_desc">Bağlantı kesildiğinde ne sıklıkla tekrar denenecek.</string>

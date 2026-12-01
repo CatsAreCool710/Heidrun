@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">Крапки</string>
     <string name="sysinfo_group_revealing">Частини, що розкривають більше</string>
     <string name="sysinfo_revealing_note">Вимкнені, доки ви їх не ввімкнете: повідомляють усім у розмові більше про вас чи телефон — де ви, вашу мережу або застосунки, якими ви користуєтеся.</string>
+    <string name="sysinfo_group_very_revealing">Частини, що розкривають, хто ви чи де</string>
+    <string name="sysinfo_very_revealing_note">Вимкнені, доки ви не ввімкнете їх по одній: вони можуть сказати всім у розмові, хто ви чи де, наприклад ім\'я, дане телефону, часто ваше, або ваші адреси в мережі. Увімкнення розкривальних частин вище їх не вмикає.</string>
+    <string name="sysinfo_very_revealing_all_on">Усі ці ввімкнути</string>
+    <string name="sysinfo_very_revealing_all_off">Усі ці вимкнути</string>
     <string name="sysinfo_sends">Надсилає: %1$s</string>
     <string name="sysinfo_sends_nothing">З цього телефона нічого не надсилає</string>
     <string name="sysinfo_sends_reading">Читання того, що надсилається…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">Вібромотор і його ефекти</string>
     <string name="sysinfo_part_software">One UI, патч безпеки, системне оновлення Play, ядро та мова</string>
     <string name="sysinfo_part_sleep">Час активності від перезавантаження</string>
+    <string name="sysinfo_part_traffic">Дані з перезапуску, телефона та Heydrun</string>
+    <string name="sysinfo_part_restarts">Скільки разів телефон запускався</string>
+    <string name="sysinfo_part_wifi">Стандарт Wi-Fi, діапазон, швидкість з\'єднання і захист</string>
     <string name="sysinfo_part_network">Як ви в мережі</string>
     <string name="sysinfo_part_netdetail">Лімітне та швидкість</string>
     <string name="sysinfo_part_screenreader">Програма читання з екрана</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">Часовий пояс</string>
     <string name="sysinfo_part_carrier">Оператор зв\'язку</string>
     <string name="sysinfo_part_addresses">IP-адреси</string>
+    <string name="sysinfo_part_devicename">Задана назва пристрою</string>
     <string name="setting_auto_reconnect">Автоматичне перепідключення</string>
     <string name="setting_reconnect_interval">Інтервал перепідключення (секунди)</string>
     <string name="setting_reconnect_interval_desc">Як часто повторювати спробу після втрати з\'єднання.</string>

@@ -133,6 +133,75 @@ internal fun oneUiVersion(): String? {
     return "One UI ${v / 10_000}.${(v % 10_000) / 100}"
 }
 
+/**
+ * Another maker's own Android, from the system property it sets: Xiaomi's HyperOS or MIUI,
+ * Oppo's and OnePlus's ColorOS, Huawei's EMUI and vivo's; null elsewhere. One UI is read apart.
+ */
+internal fun makerAndroidVersion(): String? {
+    fun prop(name: String): String? = runCatching {
+        Class.forName("android.os.SystemProperties").getMethod("get", String::class.java).invoke(null, name) as? String
+    }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+    prop("ro.mi.os.version.name")?.let { return "HyperOS ${it.removePrefix("OS")}" }
+    prop("ro.miui.ui.version.name")?.let { return "MIUI ${it.removePrefix("V")}" }
+    prop("ro.build.version.opporom")?.let { return "ColorOS ${it.removePrefix("V")}" }
+    prop("ro.build.version.emui")?.let { return it.replace('_', ' ') }
+    prop("ro.vivo.os.build.display.id")?.let { return it }
+    return null
+}
+
+/** The Wi-Fi standard, Wi-Fi 6 and so on, from ScanResult's WIFI_STANDARD_ numbers. */
+private fun wifiStandardName(standard: Int): String? = when (standard) {
+    1 -> "Wi-Fi 1 to 3"
+    4 -> "Wi-Fi 4"
+    5 -> "Wi-Fi 5"
+    6 -> "Wi-Fi 6"
+    7 -> "WiGig"
+    8 -> "Wi-Fi 7"
+    else -> null
+}
+
+/** The security of the Wi-Fi network, from WifiInfo's SECURITY_TYPE_ numbers. */
+private fun wifiSecurityName(type: Int): String? = when (type) {
+    0 -> "open"
+    1 -> "WEP"
+    2 -> "WPA2"
+    3, 9 -> "WPA enterprise"
+    4 -> "WPA3"
+    5 -> "WPA3 enterprise"
+    6 -> "enhanced open"
+    else -> null
+}
+
+/**
+ * The Wi-Fi you're on: its standard, band, link speed and security, without its name, which
+ * would need location. Null off Wi-Fi.
+ */
+internal fun IrcViewModel.wifiDetails(): String? {
+    if (Build.VERSION.SDK_INT < 29) return null
+    val cm = appContext.getSystemService(android.net.ConnectivityManager::class.java) ?: return null
+    val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return null
+    if (!caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) return null
+    val info = caps.transportInfo as? android.net.wifi.WifiInfo ?: return null
+    return listOfNotNull(
+        if (Build.VERSION.SDK_INT >= 30) wifiStandardName(info.wifiStandard) else null,
+        info.frequency.takeIf { it > 0 }?.let { f -> when { f < 3000 -> "2.4 GHz"; f < 5925 -> "5 GHz"; else -> "6 GHz" } },
+        info.linkSpeed.takeIf { it > 0 }?.let { "$it Mbps" },
+        if (Build.VERSION.SDK_INT >= 31) wifiSecurityName(info.currentSecurityType) else null,
+    ).joinToString(", ").takeIf { it.isNotEmpty() }
+}
+
+/** Data received and sent since the phone started, and by Heydrun. */
+internal fun IrcViewModel.dataTraffic(): String? {
+    val inAll = android.net.TrafficStats.getTotalRxBytes()
+    val outAll = android.net.TrafficStats.getTotalTxBytes()
+    if (inAll < 0 || outAll < 0) return null
+    val uid = android.os.Process.myUid()
+    val inOwn = android.net.TrafficStats.getUidRxBytes(uid)
+    val outOwn = android.net.TrafficStats.getUidTxBytes(uid)
+    val own = if (inOwn >= 0 && outOwn >= 0) ", Heydrun ${fmtBytes(inOwn)} in, ${fmtBytes(outOwn)} out" else ""
+    return "${fmtBytes(inAll)} in, ${fmtBytes(outAll)} out$own"
+}
+
 /** Google Play system update, its date, from the module metadata package; null where there is none. */
 internal fun IrcViewModel.playSystemUpdate(): String? {
     val name = runCatching { appContext.packageManager.getPackageInfo("com.google.android.modulemetadata", 0).versionName }.getOrNull()

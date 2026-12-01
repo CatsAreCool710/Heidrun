@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">Puces</string>
     <string name="sysinfo_group_revealing">Parties qui en disent plus</string>
     <string name="sysinfo_revealing_note">Désactivées sauf si vous les activez : elles en disent plus sur vous ou votre téléphone à tous ceux de la conversation, comme où vous êtes, votre réseau ou les applis que vous utilisez.</string>
+    <string name="sysinfo_group_very_revealing">Parties qui disent qui vous êtes ou où</string>
+    <string name="sysinfo_very_revealing_note">Désactivées sauf si vous les activez, une à une : elles peuvent dire à tous dans la conversation qui vous êtes ou où, comme le nom donné à votre téléphone, souvent le vôtre, ou vos adresses en ligne. Activer les parties révélatrices ci-dessus n\'active pas celles-ci.</string>
+    <string name="sysinfo_very_revealing_all_on">Toutes celles-ci activées</string>
+    <string name="sysinfo_very_revealing_all_off">Toutes celles-ci désactivées</string>
     <string name="sysinfo_sends">Envoie : %1$s</string>
     <string name="sysinfo_sends_nothing">N\'envoie rien depuis ce téléphone</string>
     <string name="sysinfo_sends_reading">Lecture de ce qui est envoyé…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">Moteur de vibration et ses effets</string>
     <string name="sysinfo_part_software">One UI, correctif de sécurité, mise à jour du système Play, noyau et langue</string>
     <string name="sysinfo_part_sleep">Temps actif depuis le redémarrage</string>
+    <string name="sysinfo_part_traffic">Données utilisées depuis le redémarrage, par le téléphone et Heydrun</string>
+    <string name="sysinfo_part_restarts">Nombre de démarrages du téléphone</string>
+    <string name="sysinfo_part_wifi">Norme Wi-Fi, bande, débit et sécurité</string>
     <string name="sysinfo_part_network">Comment vous êtes connecté</string>
     <string name="sysinfo_part_netdetail">Limitée et débit</string>
     <string name="sysinfo_part_screenreader">Lecteur d\'écran</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">Fuseau horaire</string>
     <string name="sysinfo_part_carrier">Opérateur mobile</string>
     <string name="sysinfo_part_addresses">Adresses IP</string>
+    <string name="sysinfo_part_devicename">Nom de l\'appareil que vous avez choisi</string>
     <string name="setting_auto_reconnect">Reconnexion automatique</string>
     <string name="setting_reconnect_interval">Intervalle de reconnexion (secondes)</string>
     <string name="setting_reconnect_interval_desc">Fréquence des tentatives de reconnexion.</string>

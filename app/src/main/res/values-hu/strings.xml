@@ -405,6 +405,10 @@
     <string name="sysinfo_between_bullets">Pontok</string>
     <string name="sysinfo_group_revealing">Többet eláruló részek</string>
     <string name="sysinfo_revealing_note">Kikapcsolva, amíg be nem kapcsolod őket: a beszélgetésben mindenkinek többet elárulnak rólad vagy a telefonodról, például hogy hol vagy, a hálózatodat vagy a használt alkalmazásokat.</string>
+    <string name="sysinfo_group_very_revealing">Részek, amelyek elárulják, ki vagy és hol</string>
+    <string name="sysinfo_very_revealing_note">Kikapcsolva, amíg egyenként be nem kapcsolod: elárulhatják mindenkinek a beszélgetésben, ki vagy és hol, például a telefonodnak adott nevet, ami gyakran a sajátod, vagy a címeidet az interneten. A fenti árulkodó részek bekapcsolása ezeket nem kapcsolja be.</string>
+    <string name="sysinfo_very_revealing_all_on">Mind be</string>
+    <string name="sysinfo_very_revealing_all_off">Mind ki</string>
     <string name="sysinfo_sends">Ezt küldi: %1$s</string>
     <string name="sysinfo_sends_nothing">Erről a telefonról semmit sem küld</string>
     <string name="sysinfo_sends_reading">Annak beolvasása, amit küld…</string>
@@ -432,6 +436,9 @@
     <string name="sysinfo_part_haptics">Rezgőmotor és effektusai</string>
     <string name="sysinfo_part_software">One UI, biztonsági javítás, Play rendszerfrissítés, kernel és nyelv</string>
     <string name="sysinfo_part_sleep">Ébren töltött idő újraindítás óta</string>
+    <string name="sysinfo_part_traffic">Újraindítás óta használt adat, a telefoné és a Heydruné</string>
+    <string name="sysinfo_part_restarts">Hányszor indult a telefon</string>
+    <string name="sysinfo_part_wifi">Wi-Fi szabvány, sáv, kapcsolati sebesség és biztonság</string>
     <string name="sysinfo_part_network">Hogyan vagy online</string>
     <string name="sysinfo_part_netdetail">Forgalomkorlátos és kapcsolati sebesség</string>
     <string name="sysinfo_part_screenreader">Képernyőolvasó</string>
@@ -448,6 +455,7 @@
     <string name="sysinfo_part_timezone">Időzóna</string>
     <string name="sysinfo_part_carrier">Mobilszolgáltató</string>
     <string name="sysinfo_part_addresses">IP-címek</string>
+    <string name="sysinfo_part_devicename">Az általad adott eszköznév</string>
     <string name="setting_auto_reconnect">Auto-újrakapcsolódás</string>
     <string name="setting_reconnect_interval">Újrakapcsolódási időköz (másodperc)</string>
     <string name="setting_reconnect_interval_desc">Próbálkozások gyakorisága a kapcsolat megszakadásakor.</string>

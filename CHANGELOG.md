@@ -76,6 +76,8 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- The quiet list on Libera and other Solanum servers showed every quiet as one entry, "q". Each is now listed with its mask, who set it and when.
+- A channel's ban, quiet, exception or invite list left open now follows changes made while it's open, by you or anyone else.
 - A conversation's settings changed quickly, such as muted and unmuted, or pins moved one after another, could go back to an earlier change for a moment while they were saved.
 - Someone unignored just after being ignored, or ignored for only some things such as notices, could be ignored again, or for everything, for a moment while the change was saved, so a message then was hidden. The same held for DCC auto-accept.
 - A setting changed twice quickly, such as Do not disturb turned on and off, could go back to the first change for a moment while it was saved, so a message then was held back as if Do not disturb were still on.

@@ -728,6 +728,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         }
 
         is IrcEvent.ChannelModeChanges -> {
+            if (!ev.isHistory) followModeLists(netId, ev)
             // Scripts: RAWMODE once per line, BAN/UNBAN for each ban change.
             if (!ev.isHistory) {
                 scriptEvent("RAWMODE", netId, ev.channel, ev.byNick, ev.modes, isMyNick(netId, ev.byNick))
@@ -761,6 +762,38 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             openBuffer(key)
         }
         else -> Unit
+    }
+}
+
+/**
+ * A ban, quiet, exception or invite list already fetched for the channel follows [ev]'s changes
+ * to it, so one left open doesn't go stale. One not fetched isn't made from them.
+ */
+private fun IrcViewModel.followModeLists(netId: String, ev: IrcEvent.ChannelModeChanges) {
+    val listModes = _state.value.connections[netId]?.listModes ?: return
+    val key = resolveBufferKey(netId, ev.channel)
+    val now = System.currentTimeMillis()
+    for (c in ev.changes) {
+        val mask = c.arg ?: continue
+        if (c.mode !in listModes) continue
+        _state.update { st ->
+            fun Map<String, List<BanEntry>>.follow(): Map<String, List<BanEntry>> {
+                val list = this[key] ?: return this
+                val next = if (c.adding) {
+                    if (list.any { it.mask.equals(mask, ignoreCase = true) }) list else list + BanEntry(mask, ev.byNick, now)
+                } else {
+                    list.filterNot { it.mask.equals(mask, ignoreCase = true) }
+                }
+                return this + (key to next)
+            }
+            syncActiveNetworkSummary(when (c.mode) {
+                'b' -> st.copy(banlists = st.banlists.follow())
+                'q' -> st.copy(quietlists = st.quietlists.follow())
+                'e' -> st.copy(exceptlists = st.exceptlists.follow())
+                'I' -> st.copy(invexlists = st.invexlists.follow())
+                else -> st
+            })
+        }
     }
 }
 

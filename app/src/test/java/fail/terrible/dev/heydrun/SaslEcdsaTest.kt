@@ -43,7 +43,7 @@ class SaslEcdsaTest {
 
     @Test
     fun theChallengeIsSignedWithTheKey() {
-        val server = FakeIrcServer("sasl=ECDSA-NIST256P-CHALLENGE")
+        val server = FakeIrcServer("sasl=ECDSA-NIST256P-CHALLENGE", simulate = false)
         val client = IrcClient(IrcConfig(
             host = "127.0.0.1", port = server.port, useTls = false, allowInvalidCerts = false,
             nick = "me", altNick = null, username = "u", realname = "r",
@@ -77,7 +77,7 @@ class SaslEcdsaTest {
 
     @Test
     fun loggingInAgainAfterRegistrationEndsNoNegotiation() {
-        val h = IrcTestHarness("echo-message sasl=ECDSA-NIST256P-CHALLENGE").also { harnesses += it }
+        val h = IrcTestHarness("echo-message sasl=ECDSA-NIST256P-CHALLENGE", simulate = false).also { harnesses += it }
         assertTrue(h.client.hasCap("sasl"))
         val sasl = SaslConfig.Enabled(SaslMechanism.ECDSA_NIST256P_CHALLENGE, "acct", null,
             ecdsaSign = { SaslEcdsaKeys.sign(kp.private, it) })

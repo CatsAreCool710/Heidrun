@@ -77,6 +77,10 @@ internal class VmHarness(
         waitFor { vm.state.value.settingsLoaded && vm.state.value.networks.any { it.id == netId } }
         // From the defaults: the store lasts the whole run, so an earlier test's settings are in it.
         vm.updateSettings { UiSettings().settings() }
+        // Channel settings, such as mutes and pins, are kept by network: an earlier test's go.
+        suspending { repo.removeChannelPrefsForNetwork(netId) }
+        val prefix = fail.terrible.dev.heydrun.data.ChannelPrefsCodec.keyFor("$netId::")
+        waitFor { vm.state.value.channelPrefs.keys.none { it.startsWith(prefix) } }
         vm.connectNetwork(netId)
         // Connected is said as the socket opens; registered comes after the capabilities are
         // settled. Waiting only for the first let a slow machine join before history was offered.

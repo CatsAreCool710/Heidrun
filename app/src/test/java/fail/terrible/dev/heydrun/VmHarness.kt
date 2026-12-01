@@ -81,7 +81,8 @@ internal class VmHarness(
         // Connected is said as the socket opens; registered comes after the capabilities are
         // settled. Waiting only for the first let a slow machine join before history was offered.
         if (registers) waitFor { vm.state.value.connections[netId]?.connected == true && vm.runtimes[netId]?.client?.registered == true }
-        else waitFor { server.pending().isNotEmpty() }
+        // Not to the welcome: only as far as starting, as it may be a server other than this one.
+        else waitFor { vm.state.value.connections[netId] != null }
         soundsLoaded()
     }
 

@@ -179,6 +179,9 @@ android {
             test.maxParallelForks = (findProperty("testForks") as String?)?.toInt()
                 ?: (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 8)
             test.maxHeapSize = "2g"
+            // A TLS server in a test (VmTlsPinTest) runs inside Robolectric, whose InetAddress
+            // reaches into java.net by reflection.
+            test.jvmArgs("--add-opens", "java.base/java.net=ALL-UNNAMED")
             test.extensions.findByType(org.gradle.testing.jacoco.plugins.JacocoTaskExtension::class.java)?.apply {
                 isIncludeNoLocationClasses = true
                 excludes = listOf("jdk.internal.*")

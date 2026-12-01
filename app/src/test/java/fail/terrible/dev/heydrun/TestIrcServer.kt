@@ -51,24 +51,42 @@ internal val DEFAULT_WELCOME = listOf(
 internal class FakeIrcServer(private val caps: String, private val welcome: List<String> = DEFAULT_WELCOME) {
     private val socket = ServerSocket(0)
     val port: Int get() = socket.localPort
-    private lateinit var out: BufferedWriter
+    @Volatile private lateinit var out: BufferedWriter
+    @Volatile private var client: java.net.Socket? = null
     // Set once [out] is: the client can count itself connected before this thread has made it.
     private val ready = java.util.concurrent.CountDownLatch(1)
     private val received = LinkedBlockingQueue<String>()
+    private val accepted = java.util.concurrent.atomic.AtomicInteger()
+
+    /** How many times the client has connected, a reconnect counting again. */
+    val connections: Int get() = accepted.get()
 
     init {
+        // One client at a time; after it goes, the next connection is taken, as a reconnect.
         thread(isDaemon = true) {
-            val s = runCatching { socket.accept() }.getOrNull() ?: return@thread
-            val reader = BufferedReader(InputStreamReader(s.getInputStream(), Charsets.UTF_8))
-            out = BufferedWriter(OutputStreamWriter(s.getOutputStream(), Charsets.UTF_8))
-            ready.countDown()
-            while (true) handle(reader.readLine() ?: break)
+            while (true) {
+                val s = runCatching { socket.accept() }.getOrNull() ?: return@thread
+                val reader = BufferedReader(InputStreamReader(s.getInputStream(), Charsets.UTF_8))
+                synchronized(this) {
+                    out = BufferedWriter(OutputStreamWriter(s.getOutputStream(), Charsets.UTF_8))
+                    client = s
+                }
+                accepted.incrementAndGet()
+                ready.countDown()
+                runCatching { while (true) handle(reader.readLine() ?: break) }
+                runCatching { s.close() }
+            }
         }
     }
 
     fun send(line: String) {
         check(ready.await(TEST_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)) { "no client connected" }
         synchronized(this) { out.write(line + "\r\n"); out.flush() }
+    }
+
+    /** Closes the client's connection, as a server that went away would; the next is accepted. */
+    fun drop() {
+        synchronized(this) { runCatching { client?.close() } }
     }
 
     private fun handle(line: String) {

@@ -47,14 +47,17 @@ internal fun IrcClient.buildNumericHandlers(
         itemNumeric: String,
         endNumeric: String,
         makeItem: (chan: String, mask: String, setBy: String?, setAtMs: Long?, timeMs: Long?, isHistory: Boolean) -> IrcEvent,
-        makeEnd: (chan: String, code: String, timeMs: Long?, isHistory: Boolean) -> IrcEvent
+        makeEnd: (chan: String, code: String, timeMs: Long?, isHistory: Boolean) -> IrcEvent,
+        /** A mode letter some servers send before the mask, as Solanum's 728 does: "#chan q mask". */
+        modeLetter: String? = null,
     ): List<Pair<String, NumericHandler>> = listOf(
         itemNumeric to handler@{ msg, serverTimeMs, playbackHistory, nowMs ->
             val p = msg.params + listOfNotNull(msg.trailing)
             val chan = p.getOrNull(1) ?: return@handler
-            val mask = p.getOrNull(2) ?: return@handler
-            val setBy = p.getOrNull(3)
-            val setAtMs = p.getOrNull(4)?.toLongOrNull()?.let { it * 1000L }
+            val at = if (modeLetter != null && p.getOrNull(2) == modeLetter && p.size > 3) 3 else 2
+            val mask = p.getOrNull(at) ?: return@handler
+            val setBy = p.getOrNull(at + 1)
+            val setAtMs = p.getOrNull(at + 2)?.toLongOrNull()?.let { it * 1000L }
             val hist = playbackHistory || isHeuristicHistory(chan, serverTimeMs, nowMs)
             send(makeItem(chan, mask, setBy, setAtMs, serverTimeMs, hist))
         },
@@ -585,7 +588,8 @@ internal fun IrcClient.buildNumericHandlers(
         ).toTypedArray(),
         *listModeHandlers("728", "729",
             makeItem = { c, m, by, at, ts, hist -> IrcEvent.QuietListItem(c, m, by, at, timeMs = ts, isHistory = hist) },
-            makeEnd  = { c, code, ts, hist -> IrcEvent.QuietListEnd(c, code = code, timeMs = ts, isHistory = hist) }
+            makeEnd  = { c, code, ts, hist -> IrcEvent.QuietListEnd(c, code = code, timeMs = ts, isHistory = hist) },
+            modeLetter = "q",
         ).toTypedArray(),
 
         // Join failures (ircu/unreal/inspircd/nefarious all use these)

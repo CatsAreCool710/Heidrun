@@ -62,11 +62,12 @@ private fun IrcViewModel.startAutoAwayTimer() {
     if (!s.autoAwayEnabled) return
     val waitMs = s.autoAwayMinutes.coerceIn(1, 240) * 60_000L
     autoAwayJob = viewModelScope.launch {
-        var idleSince = System.currentTimeMillis()
+        // Time passed, which the clock being set or a time zone change doesn't move.
+        var idleSince = android.os.SystemClock.elapsedRealtime()
         while (true) {
             delay(minOf(AUTO_AWAY_TICK_MS, waitMs))
             if (AppVisibility.isForeground) return@launch
-            val now = System.currentTimeMillis()
+            val now = android.os.SystemClock.elapsedRealtime()
             if (inUseForAutoAway()) idleSince = now
             else if (now - idleSince >= waitMs) break
         }

@@ -86,6 +86,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- A conversation whose name ends in a date, such as #release.2020-01-01, has a log of its own. Its log file was taken for one day's file of #release: deleted whole once that date was older than Keep logs for, and read back as #release's lines.
 - Restoring a backup without a network you were connected to no longer leaves that network's server buffer behind, saying Disconnected, for a network that's gone.
 - A file offered over DCC whose sender connected and hung up without sending any of it is a failed transfer, not a received one. Before, Heydrun said the file was received and a script's FILERCVD event got the path of a file that wasn't there.
 - A password field with Show password chosen is no longer marked as a password, so a screen reader reads what's in it. The dots Android draws kept the mark after Show.

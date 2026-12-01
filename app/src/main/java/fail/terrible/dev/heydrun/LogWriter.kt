@@ -934,7 +934,9 @@ class LogWriter(private val ctx: Context) {
                 .trim()
                 .take(120)
                 val base = if (cleaned.isBlank() || cleaned == "." || cleaned == "..") "buffer" else cleaned
-                return "$base.txt"
+                // A name ending in a date, such as #release.2020-01-01, gets a _ so its log isn't
+                // taken for one day's file of another conversation, and deleted with that day.
+                return if (DATED_LOG.matches("$base.txt")) "${base}_.txt" else "$base.txt"
             }
 
             /** Filename for SAF providers. */

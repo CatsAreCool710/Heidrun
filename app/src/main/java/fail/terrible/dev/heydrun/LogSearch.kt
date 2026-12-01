@@ -190,6 +190,8 @@ object LogSearch {
         return when {
             base == "server" -> "*server*"
             base.equals("server_", ignoreCase = true) -> base.dropLast(1)
+            // A name ending in a date, kept with a _ after it (see LogWriter).
+            base.endsWith("_") && undatedLogFileName(base.dropLast(1) + ".txt") != base.dropLast(1) + ".txt" -> base.dropLast(1)
             else -> base
         }
     }

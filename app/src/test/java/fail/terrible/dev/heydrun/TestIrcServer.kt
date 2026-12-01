@@ -45,10 +45,15 @@ internal val DEFAULT_WELCOME = listOf(
 )
 
 /**
- * A local IRC server that offers [caps], sends [welcome] after CAP END, answers PING, and
- * records every other line.
+ * A local IRC server that offers [caps], acknowledges only those, sends [welcome] after CAP END,
+ * answers PING, echoes what the client says as echo-message has it, and records every other line.
  */
-internal class FakeIrcServer(private val caps: String, private val welcome: List<String> = DEFAULT_WELCOME) {
+internal class FakeIrcServer(
+    private val caps: String,
+    private val welcome: List<String> = DEFAULT_WELCOME,
+    /** Echo as echo-message has it; off for a test that sends each echo itself. */
+    private val echoes: Boolean = true,
+) {
     private val socket = ServerSocket(0)
     val port: Int get() = socket.localPort
     @Volatile private lateinit var out: BufferedWriter
@@ -60,6 +65,27 @@ internal class FakeIrcServer(private val caps: String, private val welcome: List
 
     /** How many times the client has connected, a reconnect counting again. */
     val connections: Int get() = accepted.get()
+
+    fun send(line: String) {
+        check(ready.await(TEST_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)) { "no client connected" }
+        synchronized(this) { out.write(line + "\r\n"); out.flush() }
+    }
+
+    /** Closes the client's connection, as a server that went away would; the next is accepted. */
+    fun drop() {
+        synchronized(this) { runCatching { client?.close() } }
+    }
+
+    /** Capabilities the client has, as acknowledged. One connection's; a reconnect asks again. */
+    private val acked = java.util.Collections.synchronizedSet(mutableSetOf<String>())
+    private val offered: Set<String> = caps.split(' ').filter { it.isNotBlank() }.map { it.substringBefore('=') }.toSet()
+    /** The client's nick, as the welcome gives it. */
+    private val nick: String = welcome.firstOrNull { " 001 " in it }?.split(' ')?.getOrNull(2) ?: "me"
+    /** CLIENTTAGDENY from the welcome's ISUPPORT: client-only tags dropped, as a server drops them. */
+    private val tagDeny: List<String> = welcome.firstNotNullOfOrNull { l ->
+        l.split(' ').firstOrNull { it.startsWith("CLIENTTAGDENY=") }?.substringAfter('=')
+    }?.split(',')?.filter { it.isNotBlank() }.orEmpty()
+    private val msgIds = java.util.concurrent.atomic.AtomicInteger()
 
     init {
         // One client at a time; after it goes, the next connection is taken, as a reconnect.
@@ -79,25 +105,57 @@ internal class FakeIrcServer(private val caps: String, private val welcome: List
         }
     }
 
-    fun send(line: String) {
-        check(ready.await(TEST_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)) { "no client connected" }
-        synchronized(this) { out.write(line + "\r\n"); out.flush() }
-    }
-
-    /** Closes the client's connection, as a server that went away would; the next is accepted. */
-    fun drop() {
-        synchronized(this) { runCatching { client?.close() } }
-    }
+    private fun tagDenied(name: String): Boolean =
+        if ("*" in tagDeny) "-$name" !in tagDeny else name in tagDeny
 
     private fun handle(line: String) {
         val cmd = line.split(' ').dropWhile { it.startsWith("@") }.firstOrNull()
         when {
-            line.startsWith("CAP LS") -> send(":srv CAP * LS :$caps")
-            line.startsWith("CAP REQ") -> send(":srv CAP * ACK :${line.substringAfter(':')}")
+            line.startsWith("CAP LS") -> { acked.clear(); send(":srv CAP * LS :$caps") }
+            line.startsWith("CAP REQ") -> {
+                // All or none, as the spec has it: one not offered and the whole request is refused.
+                val asked = line.substringAfter(':').split(' ').filter { it.isNotBlank() }
+                if (asked.all { it.removePrefix("-") in offered }) {
+                    for (c in asked) if (c.startsWith("-")) acked.remove(c.drop(1)) else acked.add(c)
+                    send(":srv CAP * ACK :${asked.joinToString(" ")}")
+                } else {
+                    send(":srv CAP * NAK :${asked.joinToString(" ")}")
+                }
+            }
             line == "CAP END" -> welcome.forEach { send(it) }
             cmd == "PING" -> send(":srv PONG srv :${line.substringAfter(':')}")
-            else -> received.add(line)
+            else -> {
+                received.add(line)
+                if (cmd == "PRIVMSG" || cmd == "NOTICE" || cmd == "TAGMSG") echo(line, cmd)
+            }
         }
+    }
+
+    /**
+     * With echo-message, what the client sent comes back to it as the server passes it on: from
+     * its full nick!user@host, with its client-only tags as message-tags allows, less those
+     * CLIENTTAGDENY drops, and with a msgid and the server's time. A TAGMSG needs message-tags,
+     * and one left with no tags isn't sent at all, as Ergo does.
+     */
+    private fun echo(line: String, cmd: String) {
+        if (!echoes || "echo-message" !in acked) return
+        val tagged = "message-tags" in acked
+        if (cmd == "TAGMSG" && !tagged) return
+        val sentTags = if (line.startsWith("@")) line.substring(1).substringBefore(' ').split(';') else emptyList()
+        val rest = if (line.startsWith("@")) line.substringAfter(' ') else line
+        val tags = mutableListOf<String>()
+        if (tagged) {
+            tags += sentTags.filter { it.startsWith("+") && !tagDenied(it.drop(1).substringBefore('=')) }
+            if (cmd == "TAGMSG" && tags.isEmpty()) return
+            tags += "msgid=echo${msgIds.incrementAndGet()}"
+            if ("labeled-response" in acked) sentTags.firstOrNull { it.startsWith("label=") }?.let { tags += it }
+        }
+        if ("server-time" in acked) {
+            tags += "time=" + java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
+                .withZone(java.time.ZoneOffset.UTC).format(java.time.Instant.now())
+        }
+        val prefix = if (tags.isEmpty()) "" else "@" + tags.joinToString(";") + " "
+        send("$prefix:$nick!u@h $rest")
     }
 
     /** The next received line matching [pred]; lines before it are skipped. */
@@ -123,8 +181,10 @@ internal class IrcTestHarness(
     welcome: List<String> = DEFAULT_WELCOME,
     /** Changes to the client's config, such as a bouncer's settings. */
     configure: (IrcConfig) -> IrcConfig = { it },
+    /** The server echoes as echo-message has it; off for a test that sends each echo itself. */
+    echoes: Boolean = true,
 ) {
-    val server = FakeIrcServer(caps, welcome)
+    val server = FakeIrcServer(caps, welcome, echoes)
     val client = IrcClient(
         IrcConfig(
             host = "127.0.0.1", port = server.port, useTls = false, allowInvalidCerts = false,

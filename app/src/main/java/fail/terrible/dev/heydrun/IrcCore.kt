@@ -2198,9 +2198,11 @@ class IrcClient(val config: IrcConfig) {
      * Send a draft/message-reactions emoji reaction to [msgId] in [target].
      * Requires the message-tags cap (reactions use client-only tags).
      * Pass [remove] = true to un-react (sends +draft/unreact, plus +draft/react-removed for older receivers).
+     * False when nothing was sent: no message-tags, or the server's CLIENTTAGDENY drops the tag,
+     * which would leave an empty TAGMSG the server doesn't pass on.
      */
-    suspend fun sendReaction(target: String, msgId: String, emoji: String, remove: Boolean = false) {
-        if (!hasCap("message-tags")) return
+    suspend fun sendReaction(target: String, msgId: String, emoji: String, remove: Boolean = false): Boolean {
+        if (!hasCap("message-tags")) return false
         // Stripped react tag leaves an empty TAGMSG; the reply tag alone carries no reaction.
         // Removal: the react client-tag spec (Feb 2026) uses +draft/unreact; the older
         // message-reactions form is +draft/react-removed. Send every form the server's
@@ -2209,7 +2211,7 @@ class IrcClient(val config: IrcConfig) {
         val removalTags = if (remove) {
             listOf("draft/unreact", "draft/react-removed").filter { clientTagAllowed(it) }
         } else emptyList()
-        if (if (remove) removalTags.isEmpty() else !clientTagAllowed("draft/react")) return
+        if (if (remove) removalTags.isEmpty() else !clientTagAllowed("draft/react")) return false
         // Single IRCv3 tag group - the optional label, the react tag, and the reply
         // tag must share one '@...' prefix joined by ';'. Emitting "@label=… @+draft/…"
         // as two groups is malformed and strict servers reject it.
@@ -2225,6 +2227,7 @@ class IrcClient(val config: IrcConfig) {
             add("+reply=${escapeIrcTagValue(msgId)}")
         }
         sendRaw(tagPairs.joinToString(";", prefix = "@", postfix = " ") + "TAGMSG $target")
+        return true
     }
 
     /**

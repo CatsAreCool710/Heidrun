@@ -855,6 +855,7 @@
     <string name="chat_reactions_summary">반응: %1$s</string>
     <string name="chat_reacted_with">%1$s(으)로 반응했습니다</string>
     <string name="chat_reaction_removed">%1$s 반응을 취소했습니다</string>
+    <string name="chat_reaction_not_sent">이 서버는 반응을 전달하지 않아 보내지 않았습니다.</string>
     <string name="chat_reply_not_loaded">이전 메시지에 대한 답장</string>
 
     <!-- Network screens -->

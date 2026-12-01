@@ -76,6 +76,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- Your reaction is on the message as soon as you choose it, so the message is read with it. Before, it only appeared once the server sent it back, which some servers don't, so a reaction could make its sound and still never show. Where the server won't pass reactions on, Heydrun now says so and doesn't send it, rather than saying "Reacted with" for something that went nowhere.
 - Leaving a conversation told the server you had read up to the last line shown, Heydrun's own lines too, by the phone's clock rather than the server's: a phone clock running ahead could mark later messages read on your other devices. It also left out the milliseconds when they were zero, which strict servers refuse, and sent it again with nothing new. Now it sends the time of the last message from the server, exactly, and only when it's later.
 - The quiet list on Libera and other Solanum servers showed every quiet as one entry, "q". Each is now listed with its mask, who set it and when.
 - A channel's ban, quiet, exception or invite list left open now follows changes made while it's open, by you or anyone else.

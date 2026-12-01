@@ -859,6 +859,7 @@
     <string name="chat_reactions_summary">Reactions: %1$s</string>
     <string name="chat_reacted_with">Reacted with %1$s</string>
     <string name="chat_reaction_removed">Removed your %1$s reaction</string>
+    <string name="chat_reaction_not_sent">This server doesn\'t pass reactions on, so it wasn\'t sent.</string>
     <string name="chat_reply_not_loaded">Replying to an earlier message</string>
 
     <!-- Network screens -->

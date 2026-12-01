@@ -802,7 +802,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         text = "*** " + appContext.getString(R.string.vm_react_no_msgid, cmd, noun))
                     return
                 }
-                c.sendReaction(bufferName, target.msgId, emoji, remove = remove)
+                react(currentKey, target.msgId, emoji, remove = remove)
                 return
             }
 

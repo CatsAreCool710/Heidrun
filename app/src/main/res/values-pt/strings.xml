@@ -855,6 +855,7 @@
     <string name="chat_reactions_summary">Reações: %1$s</string>
     <string name="chat_reacted_with">Reagiu com %1$s</string>
     <string name="chat_reaction_removed">Reação %1$s removida</string>
+    <string name="chat_reaction_not_sent">Este servidor não repassa reações, por isso não foi enviada.</string>
     <string name="chat_reply_not_loaded">Resposta a uma mensagem anterior</string>
 
     <!-- Network screens -->

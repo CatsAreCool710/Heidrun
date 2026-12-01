@@ -1483,15 +1483,31 @@ class IrcViewModel(
      * selected buffer. No-op if the server doesn't support message-tags.
      */
     fun sendReaction(msgId: String, emoji: String, remove: Boolean = false) {
-        val st = _state.value
-        val key = st.selectedBuffer.takeIf { it.isNotBlank() } ?: return
+        val key = _state.value.selectedBuffer.takeIf { it.isNotBlank() } ?: return
+        react(key, msgId, emoji, remove)
+    }
+
+    /**
+     * Reacts to [msgId] in [key], or takes the reaction back. Once it's sent it's on the message
+     * at once, so the message says it, as messaging apps show it: a server without echo-message
+     * never sends it back, and with it the echo changes nothing. Said as Google Messages says
+     * "Reacted with heart". When the server wouldn't pass it on, nothing is sent, and that's said.
+     */
+    internal fun react(key: String, msgId: String, emoji: String, remove: Boolean) {
         val (netId, bufferName) = splitKey(key)
         val rt = runtimes[netId] ?: return
-        viewModelScope.launch { rt.client.sendReaction(bufferName, msgId, emoji, remove) }
-        if (!remove) playAppSound(AppSound.OWN_REACTION)
-        // Said at once, as Google Messages says "Reacted with heart": the chip only changes when
-        // the server echoes it, and a screen reader says nothing of that.
-        speakNow(appContext.getString(if (remove) R.string.chat_reaction_removed else R.string.chat_reacted_with, emoji))
+        val reaction = emoji.trim()
+        viewModelScope.launch {
+            val sent = runCatching { rt.client.sendReaction(bufferName, msgId, reaction, remove) }.getOrDefault(false)
+            if (!sent) {
+                speakNow(appContext.getString(R.string.chat_reaction_not_sent))
+                return@launch
+            }
+            val me = _state.value.connections[netId]?.myNick ?: rt.myNick ?: _state.value.myNick
+            applyReaction(key, PendingReaction(msgId, reaction, me, adding = !remove, timeMs = null, isHistory = false))
+            if (!remove) playAppSound(AppSound.OWN_REACTION)
+            speakNow(appContext.getString(if (remove) R.string.chat_reaction_removed else R.string.chat_reacted_with, reaction))
+        }
     }
 
     /**

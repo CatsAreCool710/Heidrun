@@ -69,6 +69,61 @@ class VmReactionsTest : VmTest() {
     }
 
     @Test
+    fun yourReactionIsOnTheMessageAtOnceAndSaidSo() {
+        val h = withTags()
+        h.look("#c")
+        h.newSpeech()
+        h.vm.sendReaction("m1", "👍")
+        h.sent { it == "@+draft/react=👍;+draft/reply=m1;+reply=m1 TAGMSG #c" }
+        h.waitFor { h.reactionsOn("#c", "m1") == mapOf("👍" to setOf("me")) }
+        h.waitFor { h.newSpeech().any { "Reacted with 👍" in it } }
+        // The server's echo of it changes nothing.
+        h.hear(":srv NOTICE me :settled")
+        assertEquals(mapOf("👍" to setOf("me")), h.reactionsOn("#c", "m1"))
+        h.vm.sendReaction("m1", "👍", remove = true)
+        h.waitFor { h.reactionsOn("#c", "m1").isEmpty() }
+    }
+
+    @Test
+    fun withoutEchoesItsStillOnTheMessage() {
+        val h = app(caps = "message-tags")
+        h.join("#c", "me", "bob")
+        h.hear("@msgid=m1 :bob!b@h PRIVMSG #c :hello")
+        h.look("#c")
+        h.vm.sendReaction("m1", "🎉")
+        h.waitFor { h.reactionsOn("#c", "m1") == mapOf("🎉" to setOf("me")) }
+    }
+
+    @Test
+    fun aReactionTheServerWouldDropIsntClaimed() {
+        val h = app(
+            caps = "echo-message message-tags",
+            welcome = listOf(":srv 001 me :Welcome", ":srv 005 me CHANTYPES=# PREFIX=(ov)@+ CLIENTTAGDENY=* :are supported", ":srv 376 me :End of MOTD"),
+        )
+        h.join("#c", "me", "bob")
+        h.hear("@msgid=m1 :bob!b@h PRIVMSG #c :hello")
+        h.look("#c")
+        h.newSpeech()
+        h.vm.sendReaction("m1", "👍")
+        h.waitFor { h.newSpeech().any { "doesn't pass reactions on" in it } }
+        assertTrue(h.server.pending().none { "TAGMSG" in it })
+        assertTrue(h.reactionsOn("#c", "m1").isEmpty())
+    }
+
+    @Test
+    fun aReactionToWhatYouSaidFindsItByTheEchoesId() {
+        val h = withTags()
+        h.type("I made soup")
+        h.sent { it == "PRIVMSG #c :I made soup" }
+        // The echo gives the line its msgid.
+        h.waitFor { h.buffer("#c")?.messages?.any { it.text == "I made soup" && it.msgId != null } == true }
+        val id = h.buffer("#c")!!.messages.last { it.text == "I made soup" }.msgId!!
+        h.hear("@+draft/react=😋;+draft/reply=$id :bob!b@h TAGMSG #c")
+        assertEquals(mapOf("😋" to setOf("bob")), h.reactionsOn("#c", id))
+        assertEquals(1, h.buffer("#c")!!.messages.count { it.text == "I made soup" })
+    }
+
+    @Test
     fun withoutMessageTagsItSaysSo() {
         val h = app()
         h.join("#c", "me", "bob")

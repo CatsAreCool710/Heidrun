@@ -855,6 +855,7 @@
     <string name="chat_reactions_summary">リアクション: %1$s</string>
     <string name="chat_reacted_with">%1$s でリアクションしました</string>
     <string name="chat_reaction_removed">%1$s のリアクションを取り消しました</string>
+    <string name="chat_reaction_not_sent">このサーバーはリアクションを中継しないため、送信されませんでした。</string>
     <string name="chat_reply_not_loaded">以前のメッセージへの返信</string>
 
     <!-- Network screens -->

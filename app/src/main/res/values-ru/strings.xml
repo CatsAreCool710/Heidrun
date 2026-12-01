@@ -855,6 +855,7 @@
     <string name="chat_reactions_summary">Реакции: %1$s</string>
     <string name="chat_reacted_with">Вы отреагировали: %1$s</string>
     <string name="chat_reaction_removed">Ваша реакция %1$s удалена</string>
+    <string name="chat_reaction_not_sent">Этот сервер не передаёт реакции, поэтому она не отправлена.</string>
     <string name="chat_reply_not_loaded">Ответ на более раннее сообщение</string>
 
     <!-- Network screens -->

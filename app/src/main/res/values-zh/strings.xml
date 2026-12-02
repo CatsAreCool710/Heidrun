@@ -3532,4 +3532,40 @@
         <item>浅</item>
         <item>很浅</item>
     </string-array>
+    <string name="terms_title">使用条款</string>
+    <string name="terms_intro">Heydrun 将你连接到由他人运营的 IRC 网络、频道和用户。其开发者不运营这些网络，看不到你发送的内容，也无法删除在那里说过的任何话。</string>
+    <string name="terms_agree_heading">你同意的内容</string>
+    <string name="terms_agree_text">通过 Heydrun 在 IRC 上交谈时，你同意遵守所在地的法律以及所用每个网络和频道的规则，并且不发布不当内容。网络或频道可以警告、移除或封禁违反其规则的人。</string>
+    <string name="terms_objectionable_heading">不当内容</string>
+    <string name="terms_objectionable_text">任何骚扰、欺凌或威胁他人，或煽动针对他人的暴力的内容；因种族、民族、宗教、残疾、年龄、性别、性别认同或性取向等身份而宣扬仇恨的内容；以任何方式对儿童进行性剥削或使其处于危险的内容；在不受欢迎或不被允许的地方出现的色情露骨内容；未经许可分享他人隐私信息的内容；冒充他人或为欺诈而欺骗他人的内容；垃圾信息或刷屏；或传播恶意软件或以其他方式违法的内容。</string>
+    <string name="terms_reporting_heading">举报与屏蔽</string>
+    <string name="terms_reporting_text">消息或用户操作中的「举报」会把举报发送给能采取措施的人：频道操作员或网络管理团队。「忽略」会隐藏某人所说的内容。如果有人因此处于危险之中，也请报警。</string>
+    <string name="terms_warranty">Heydrun 是自由软件，采用 GNU 通用公共许可证第 3 版或更高版本发布，不提供任何担保。这些条款变更时，更新日志会说明。</string>
+    <string name="terms_agreed_already">你已同意这些条款。</string>
+    <string name="terms_agree_send">同意并发送</string>
+    <string name="terms_not_now">以后再说</string>
+    <string name="terms_before_sending">在发送任何内容之前，请同意使用条款。</string>
+    <string name="welcome_terms_text">继续即表示你同意使用条款：不发布不当内容，并遵守每个网络的规则。</string>
+    <string name="welcome_terms_read">阅读使用条款</string>
+    <string name="welcome_agree_continue">同意并继续</string>
+    <string name="about_terms_desc">通过 Heydrun 在 IRC 上交谈时你同意的内容</string>
+    <string name="notif_reply_terms_text">未发送。请打开 Heydrun 并先同意使用条款；你的回复正在消息框中等待。</string>
+    <string name="report_action">举报…</string>
+    <string name="report_message_desc">发送给能采取措施的人：频道操作员或网络管理团队</string>
+    <string name="report_nick_desc">向频道操作员或网络管理团队举报 %1$s</string>
+    <string name="report_title">举报 %1$s</string>
+    <string name="report_intro">Heydrun 不运营 %1$s，因此自己无法移除任何人。举报会发送给能够处理的人。</string>
+    <string name="report_quoted">%1$s：%2$s</string>
+    <string name="report_why_label">原因（可选）</string>
+    <string name="report_send_ops">发送给 %1$s 的操作员</string>
+    <string name="report_copy">复制举报</string>
+    <string name="report_ops_desc">发送给操作员时，他们会收到只有他们能看到的通知，包含所说的内容和原因。或者复制举报，自行发送给网络管理团队；网络的网站会说明如何联系他们。</string>
+    <string name="report_copy_desc">复制举报，自行发送给网络管理团队。网络的网站会说明如何联系他们，通常是通过电子邮件或管理团队频道。</string>
+    <string name="report_ignore_too">同时忽略 %1$s</string>
+    <string name="report_sent">举报已发送给 %1$s 的操作员。</string>
+    <string name="report_copied">举报已复制。</string>
+    <string name="report_about">关于 %2$s 中 %1$s 的举报。</string>
+    <string name="report_said_at">在 %1$s 说：\"%2$s\"</string>
+    <string name="report_said">说：\"%1$s\"</string>
+    <string name="report_why">原因：%1$s</string>
 </resources>

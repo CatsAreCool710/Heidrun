@@ -3532,4 +3532,40 @@
         <item>فاتح</item>
         <item>فاتح جدًا</item>
     </string-array>
+    <string name="terms_title">شروط الاستخدام</string>
+    <string name="terms_intro">يوصلك Heydrun بشبكات وقنوات وأشخاص IRC يديرها آخرون. لا يدير مطوّروه تلك الشبكات، ولا يرون ما ترسله، ولا يستطيعون حذف أي شيء يُقال فيها.</string>
+    <string name="terms_agree_heading">ما توافق عليه</string>
+    <string name="terms_agree_text">عندما تتحدث على IRC عبر Heydrun، فإنك توافق على اتباع القانون حيث أنت وقواعد كل شبكة وقناة تستخدمها، وعلى عدم نشر محتوى مسيء. يمكن للشبكة أو القناة تحذير أو إخراج أو حظر من يخالف قواعدها.</string>
+    <string name="terms_objectionable_heading">المحتوى المسيء</string>
+    <string name="terms_objectionable_text">كل ما يضايق أحدًا أو يتنمّر عليه أو يهدده، أو يحرّض على العنف ضده؛ أو يروّج للكراهية تجاه الناس بسبب هويتهم، مثل العرق أو الأصل أو الدين أو الإعاقة أو العمر أو الجنس أو الهوية الجنسية أو الميول الجنسية؛ أو يستغل الأطفال جنسيًا أو يعرّضهم للخطر بأي شكل؛ أو يكون جنسيًا صريحًا حيث لا يُرغب فيه أو لا يُسمح به؛ أو يشارك معلومات خاصة لأحد دون إذنه؛ أو ينتحل شخصية غيره أو يخدع الناس للاحتيال عليهم؛ أو يكون رسائل مزعجة أو يُغرق قناة؛ أو ينشر برمجيات خبيثة أو يخالف القانون بأي شكل آخر.</string>
+    <string name="terms_reporting_heading">الإبلاغ والحظر</string>
+    <string name="terms_reporting_text">«إبلاغ»، في إجراءات رسالة أو شخص، يرسل بلاغًا إلى من يستطيع التصرف: مشرفي القناة أو فريق الشبكة. «تجاهل» يخفي ما يكتبه شخص ما. إذا عرّض شيء ما أحدًا للخطر، فأبلغ الشرطة أيضًا.</string>
+    <string name="terms_warranty">Heydrun برنامج حر، بموجب رخصة جنو العمومية العامة، الإصدار 3 أو أحدث، ويُقدَّم دون أي ضمان. عندما تتغير هذه الشروط، يذكر ذلك سجل التغييرات.</string>
+    <string name="terms_agreed_already">لقد وافقت على هذه الشروط.</string>
+    <string name="terms_agree_send">موافقة وإرسال</string>
+    <string name="terms_not_now">ليس الآن</string>
+    <string name="terms_before_sending">قبل أن ترسل أي شيء، يُرجى الموافقة على شروط الاستخدام.</string>
+    <string name="welcome_terms_text">بالمتابعة، توافق على شروط الاستخدام: ألا تنشر محتوى مسيئًا، وأن تتبع قواعد كل شبكة.</string>
+    <string name="welcome_terms_read">قراءة شروط الاستخدام</string>
+    <string name="welcome_agree_continue">موافقة ومتابعة</string>
+    <string name="about_terms_desc">ما توافق عليه عندما تتحدث على IRC عبر Heydrun</string>
+    <string name="notif_reply_terms_text">لم يُرسل. افتح Heydrun ووافق أولًا على شروط الاستخدام؛ ردّك بانتظارك في مربع الرسالة.</string>
+    <string name="report_action">إبلاغ…</string>
+    <string name="report_message_desc">إلى من يستطيع التصرف: مشرفي القناة أو فريق الشبكة</string>
+    <string name="report_nick_desc">الإبلاغ عن %1$s إلى مشرفي القناة أو فريق الشبكة</string>
+    <string name="report_title">الإبلاغ عن %1$s</string>
+    <string name="report_intro">لا يدير Heydrun الشبكة %1$s، لذا لا يستطيع إخراج أحد بنفسه. يذهب البلاغ إلى من يستطيع.</string>
+    <string name="report_quoted">%1$s: %2$s</string>
+    <string name="report_why_label">السبب (اختياري)</string>
+    <string name="report_send_ops">إرسال إلى مشرفي %1$s</string>
+    <string name="report_copy">نسخ البلاغ</string>
+    <string name="report_ops_desc">عند إرساله إلى المشرفين، يصلهم إشعار لا يراه غيرهم، فيه ما قيل وسببه. أو انسخ البلاغ لترسله بنفسك إلى فريق الشبكة؛ يوضّح موقع الشبكة كيفية التواصل معهم.</string>
+    <string name="report_copy_desc">انسخ البلاغ لترسله بنفسك إلى فريق الشبكة. يوضّح موقع الشبكة كيفية التواصل معهم، غالبًا بالبريد الإلكتروني أو في قناة الفريق.</string>
+    <string name="report_ignore_too">تجاهل %1$s أيضًا</string>
+    <string name="report_sent">أُرسل البلاغ إلى مشرفي %1$s.</string>
+    <string name="report_copied">نُسخ البلاغ.</string>
+    <string name="report_about">بلاغ عن %1$s في %2$s.</string>
+    <string name="report_said_at">في %1$s كتب: \"%2$s\"</string>
+    <string name="report_said">كتب: \"%1$s\"</string>
+    <string name="report_why">السبب: %1$s</string>
 </resources>

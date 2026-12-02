@@ -1683,11 +1683,12 @@ class IrcViewModel(
         updateSettings { copy(permissionsStepDone = true) }
     }
 
-    fun completeWelcome(languageCode: String, nick: String, keepHistory: Boolean = false, keepLogs: Boolean = false, keepEncrypted: Boolean = false) {
+    fun completeWelcome(languageCode: String, nick: String, keepHistory: Boolean = false, keepLogs: Boolean = false, keepEncrypted: Boolean = false, termsAccepted: Boolean = false) {
         updateAllDefaultNetworkNicks(nick)
         updateSettings {
             copy(
                 welcomeCompleted = true,
+                termsAccepted = termsAccepted || this.termsAccepted,
                 appLanguage = languageCode,
                 keepHistory = keepHistory,
                 loggingEnabled = keepLogs,
@@ -2551,6 +2552,8 @@ class IrcViewModel(
         val st = _state.value
         val key = targetKey?.takeIf { it.isNotBlank() && st.buffers.containsKey(it) } ?: st.selectedBuffer
         if (key.isBlank() || raw.isBlank()) return
+        // Nothing you type is sent before you've agreed to the terms of use; it's held till then.
+        if (!st.settings.termsAccepted) return askTerms(PendingInput(raw, targetKey, pasteGuard))
         val (netId, bufferName) = splitKey(key)
         // Kept out of encrypted conversations, INPUT handlers don't see a message typed there;
         // commands still reach them.

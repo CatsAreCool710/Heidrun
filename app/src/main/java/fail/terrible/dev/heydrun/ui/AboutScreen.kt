@@ -136,6 +136,8 @@ fun AboutScreen(
     onBack: () -> Unit,
     /** Builds the debug report, with the parts chosen. */
     onBuildDebugInfo: ((fail.terrible.dev.heydrun.DebugParts) -> String)? = null,
+    /** Shows the terms of use, in the app. */
+    onShowTerms: () -> Unit = {},
 ) {
     val ctx = LocalContext.current
     var showDebugInfo by remember { mutableStateOf(false) }
@@ -175,7 +177,7 @@ fun AboutScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            AboutContent(ctx, website, sourceUrl, onDebugInfo = onBuildDebugInfo?.let { { showDebugInfo = true } }, onBloom = { bloom++ }, onLicenses = { showLicenses = true })
+            AboutContent(ctx, website, sourceUrl, onDebugInfo = onBuildDebugInfo?.let { { showDebugInfo = true } }, onBloom = { bloom++ }, onLicenses = { showLicenses = true }, onShowTerms = onShowTerms)
         }
     }
     if (bloom > 0) {
@@ -277,7 +279,7 @@ private fun MadeBy(ctx: Context, accent: Color, onBloom: () -> Unit = {}) {
 }
 
 @Composable
-private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDebugInfo: (() -> Unit)? = null, onBloom: () -> Unit = {}, onLicenses: () -> Unit = {}) {
+private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDebugInfo: (() -> Unit)? = null, onBloom: () -> Unit = {}, onLicenses: () -> Unit = {}, onShowTerms: () -> Unit = {}) {
     // Heydrun's amber, used only for links and the version line
     val accent = Color(0xFFFFC93C)
 
@@ -361,6 +363,12 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
             subtitle = stringResource(R.string.about_privacy_policy_desc),
             accent = accent,
         ) { openUrl(ctx, "$website/privacy") }
+        HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
+        LinkRow(
+            title = stringResource(R.string.terms_title),
+            subtitle = stringResource(R.string.about_terms_desc),
+            accent = accent,
+        ) { onShowTerms() }
         HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
         LinkRow(
             title = stringResource(R.string.licenses_title),

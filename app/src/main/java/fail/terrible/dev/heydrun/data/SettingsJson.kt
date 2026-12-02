@@ -369,6 +369,7 @@ internal object SettingsJson {
                 artDetectionEnabled = o.optBoolean("artDetectionEnabled", true),
                 introTourSeenVersion = o.optInt("introTourSeenVersion", 0),
                 welcomeCompleted = o.optBoolean("welcomeCompleted", false),
+                termsAccepted = o.optBoolean("termsAccepted", false),
                 permissionsStepDone = o.optBoolean("permissionsStepDone", false),
                 appLanguage = o.optString("appLanguage", "").takeIf { it.isNotBlank() },
                 portraitNicklistOverlay = o.optBoolean("portraitNicklistOverlay", true),
@@ -629,6 +630,7 @@ internal object SettingsJson {
         o.put("artDetectionEnabled", s.artDetectionEnabled)
         o.put("introTourSeenVersion", s.introTourSeenVersion)
         o.put("welcomeCompleted", s.welcomeCompleted)
+        o.put("termsAccepted", s.termsAccepted)
         o.put("permissionsStepDone", s.permissionsStepDone)
         o.put("appLanguage", s.appLanguage ?: "")
         o.put("portraitNicklistOverlay", s.portraitNicklistOverlay)

@@ -134,7 +134,12 @@ class NotificationReplyReceiver : BroadcastReceiver() {
             vm?.hasLiveConnection(netId) == true
         }
 
-        if (hasLiveConnection && vm != null) {
+        if (vm != null && !vm.state.value.settings.termsAccepted) {
+            // Nothing is sent before the terms of use are agreed to, which needs Heydrun open:
+            // the reply waits in the conversation's message box.
+            runCatching { vm.keepFailedReply(netId, buffer, replyText) }
+            runCatching { NotificationHelper(ctx).notifyReplyNotSent(netId, buffer, ctx.getString(R.string.notif_reply_terms_text)) }
+        } else if (hasLiveConnection && vm != null) {
             vm.sendToBuffer(netId, buffer, replyText, from = from, originalText = originalText, msgId = replyMsgId)
             // Cancel by tag as well as id: message notifications are posted under a
             // per-buffer tag, and an untagged cancel matches nothing.

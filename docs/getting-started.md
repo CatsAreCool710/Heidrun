@@ -2,7 +2,7 @@
 
 ## First run
 
-The first time you open Heydrun, it asks for your language and a nickname. Your nickname is used on all the built-in networks. Heydrun takes up to 16 characters here. IRC itself has no single limit: the original standard allowed 9, and each network now sets its own and tells Heydrun when you connect. On a network with a lower limit, the server cuts your nickname short or asks for another, and Heydrun follows.
+The first time you open Heydrun, it asks for your language and a nickname, and shows the [terms of use](terms.md): **Agree and continue** agrees to them. Anyone who set Heydrun up before they were added is asked once, the first time they send something. Your nickname is used on all the built-in networks. Heydrun takes up to 16 characters here. IRC itself has no single limit: the original standard allowed 9, and each network now sets its own and tells Heydrun when you connect. On a network with a lower limit, the server cuts your nickname short or asks for another, and Heydrun follows.
 
 Under Keeping conversations, it also offers **Keep history**, to keep conversations on the phone to scroll back through, **Keep text logs**, and **Keep encrypted messages**. All three are off to start with. You can change them later in Settings, History and logs.
 

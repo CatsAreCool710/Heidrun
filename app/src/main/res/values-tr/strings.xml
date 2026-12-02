@@ -3532,4 +3532,40 @@
         <item>açık</item>
         <item>çok açık</item>
     </string-array>
+    <string name="terms_title">Kullanım koşulları</string>
+    <string name="terms_intro">Heydrun sizi başkalarının işlettiği IRC ağlarına, kanallarına ve kişilerine bağlar. Geliştiricileri bu ağları işletmez, gönderdiklerinizi görmez ve orada söylenen hiçbir şeyi kaldıramaz.</string>
+    <string name="terms_agree_heading">Neyi kabul ediyorsunuz</string>
+    <string name="terms_agree_text">Heydrun ile IRC\'de konuşurken, bulunduğunuz yerin yasalarına ve kullandığınız her ağ ile kanalın kurallarına uymayı, uygunsuz içerik paylaşmamayı kabul edersiniz. Bir ağ veya kanal, kurallarını çiğneyen herkesi uyarabilir, çıkarabilir veya yasaklayabilir.</string>
+    <string name="terms_objectionable_heading">Uygunsuz içerik</string>
+    <string name="terms_objectionable_text">Birini taciz eden, zorbalık yapan veya tehdit eden ya da birine karşı şiddeti teşvik eden; insanlara kim oldukları için, örneğin ırkları, etnik kökenleri, dinleri, engellilikleri, yaşları, cinsiyetleri, cinsiyet kimlikleri veya cinsel yönelimleri nedeniyle nefreti körükleyen; çocukları herhangi bir şekilde cinsel olarak istismar eden veya tehlikeye atan; istenmediği veya izin verilmediği yerde cinsel açıdan müstehcen olan; birinin özel bilgilerini izni olmadan paylaşan; başkası gibi davranan ya da insanları dolandırmak için kandıran; spam olan veya bir kanalı dolduran; ya da kötü amaçlı yazılım yayan veya başka bir şekilde yasaya aykırı olan her şey.</string>
+    <string name="terms_reporting_heading">Bildirme ve engelleme</string>
+    <string name="terms_reporting_text">Bildir, bir mesajın veya bir kişinin eylemlerinde, işlem yapabilecek olanlara bir bildirim gönderir: kanalın operatörlerine veya ağın ekibine. Yok say, birinin yazdıklarını gizler. Bir şey birini tehlikeye atıyorsa polise de bildirin.</string>
+    <string name="terms_warranty">Heydrun, GNU Genel Kamu Lisansı sürüm 3 veya sonrası altında özgür yazılımdır ve hiçbir garanti olmadan gelir. Bu koşullar değiştiğinde değişiklik günlüğü bunu belirtir.</string>
+    <string name="terms_agreed_already">Bu koşulları kabul ettiniz.</string>
+    <string name="terms_agree_send">Kabul et ve gönder</string>
+    <string name="terms_not_now">Şimdi değil</string>
+    <string name="terms_before_sending">Bir şey göndermeden önce lütfen kullanım koşullarını kabul edin.</string>
+    <string name="welcome_terms_text">Devam ederek kullanım koşullarını kabul edersiniz: uygunsuz içerik paylaşmamak ve her ağın kurallarına uymak.</string>
+    <string name="welcome_terms_read">Kullanım koşullarını oku</string>
+    <string name="welcome_agree_continue">Kabul et ve devam et</string>
+    <string name="about_terms_desc">Heydrun ile IRC\'de konuşurken neyi kabul ettiğiniz</string>
+    <string name="notif_reply_terms_text">Gönderilmedi. Heydrun\'u açın ve önce kullanım koşullarını kabul edin; yanıtınız mesaj kutusunda bekliyor.</string>
+    <string name="report_action">Bildir…</string>
+    <string name="report_message_desc">İşlem yapabilecek olanlara: kanalın operatörlerine veya ağın ekibine</string>
+    <string name="report_nick_desc">%1$s kişisini kanalın operatörlerine veya ağın ekibine bildir</string>
+    <string name="report_title">%1$s kişisini bildir</string>
+    <string name="report_intro">Heydrun %1$s ağını işletmez, bu yüzden kendisi kimseyi çıkaramaz. Bildirim, bunu yapabilenlere gider.</string>
+    <string name="report_quoted">%1$s: %2$s</string>
+    <string name="report_why_label">Neden (isteğe bağlı)</string>
+    <string name="report_send_ops">%1$s operatörlerine gönder</string>
+    <string name="report_copy">Bildirimi kopyala</string>
+    <string name="report_ops_desc">Operatörlere gönderildiğinde, söylenenler ve nedeniyle birlikte yalnızca onların gördüğü bir bildirim alırlar. Ya da bildirimi kopyalayıp ağın ekibine kendiniz gönderin; ağın web sitesi onlara nasıl ulaşılacağını söyler.</string>
+    <string name="report_copy_desc">Bildirimi kopyalayıp ağın ekibine kendiniz gönderin. Ağın web sitesi onlara nasıl ulaşılacağını söyler; çoğu zaman e-postayla veya bir ekip kanalında.</string>
+    <string name="report_ignore_too">%1$s kişisini de yok say</string>
+    <string name="report_sent">Bildirim %1$s operatörlerine gönderildi.</string>
+    <string name="report_copied">Bildirim kopyalandı.</string>
+    <string name="report_about">%2$s içinde %1$s hakkında bildirim.</string>
+    <string name="report_said_at">Saat %1$s\'de şunu yazdı: \"%2$s\"</string>
+    <string name="report_said">Şunu yazdı: \"%1$s\"</string>
+    <string name="report_why">Neden: %1$s</string>
 </resources>

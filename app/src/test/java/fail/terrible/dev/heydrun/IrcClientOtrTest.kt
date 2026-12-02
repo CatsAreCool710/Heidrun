@@ -77,6 +77,15 @@ class IrcClientOtrTest {
         }
     }
 
+    /** Exchanges until [done], as a busy machine can take more rounds than a quiet one. */
+    private fun exchangeUntil(timeoutMs: Long = 10_000, done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (!done()) {
+            check(System.currentTimeMillis() < deadline) { "timed out exchanging OTR lines" }
+            exchange(1)
+        }
+    }
+
     @Test
     fun aConversationBobStartsIsEncryptedBothWays() {
         bob.start("me")
@@ -87,7 +96,7 @@ class IrcClientOtrTest {
 
         // What we send goes out as OTR, and bob reads it.
         h.run { h.client.privmsg("bob", "hello from Heydrun") }
-        exchange(3)
+        exchangeUntil { bobSaw.isNotEmpty() }
         assertEquals(OtrBridge.Received("hello from Heydrun", encrypted = true), bobSaw.last())
 
         // What bob sends arrives as a chat message, decrypted and marked.
@@ -106,7 +115,7 @@ class IrcClientOtrTest {
         exchange()
         val long = "lorem ipsum ".repeat(120).trim()
         h.run { h.client.privmsg("bob", long) }
-        exchange(3)
+        exchangeUntil { bobSaw.isNotEmpty() }
         val sent = bobSaw.last()
         assertEquals(long, sent.text)
         assertTrue(sent.encrypted)

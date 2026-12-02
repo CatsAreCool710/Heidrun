@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">Accessibility features and tools</string>
     <string name="sysinfo_part_heydrun">Heydrun\'s build, running time, networks and channels</string>
     <string name="sysinfo_part_services">Other services using accessibility</string>
-    <string name="sysinfo_part_audio">Where sound can play: speaker, headphones, Bluetooth or hearing aid</string>
+    <string name="sysinfo_part_audio">Where sound plays now: speaker, headphones, Bluetooth or hearing aid</string>
     <string name="sysinfo_part_keyboards">Keyboards attached, such as a braille display\'s keys</string>
     <string name="sysinfo_part_keyboard">The keyboard you type with</string>
     <string name="sysinfo_part_developer">Developer options, USB and wireless debugging</string>

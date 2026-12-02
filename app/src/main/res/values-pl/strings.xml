@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">Funkcje i narzędzia ułatwień dostępu</string>
     <string name="sysinfo_part_heydrun">Wersja Heydrun, czas działania, sieci i kanały</string>
     <string name="sysinfo_part_services">Inne usługi korzystające z ułatwień dostępu</string>
-    <string name="sysinfo_part_audio">Gdzie może grać dźwięk: głośnik, słuchawki, Bluetooth lub aparat słuchowy</string>
+    <string name="sysinfo_part_audio">Gdzie teraz gra dźwięk: głośnik, słuchawki, Bluetooth lub aparat słuchowy</string>
     <string name="sysinfo_part_keyboards">Podłączone klawiatury, np. klawisze monitora brajlowskiego</string>
     <string name="sysinfo_part_keyboard">Klawiatura, na której piszesz</string>
     <string name="sysinfo_part_developer">Opcje programisty, debugowanie USB i bezprzewodowe</string>

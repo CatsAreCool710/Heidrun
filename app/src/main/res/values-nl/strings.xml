@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">Toegankelijkheidsfuncties en -hulpmiddelen</string>
     <string name="sysinfo_part_heydrun">Build van Heydrun, looptijd, netwerken en kanalen</string>
     <string name="sysinfo_part_services">Andere diensten die toegankelijkheid gebruiken</string>
-    <string name="sysinfo_part_audio">Waar geluid kan spelen: luidspreker, koptelefoon, Bluetooth of hoortoestel</string>
+    <string name="sysinfo_part_audio">Waar geluid nu speelt: luidspreker, koptelefoon, Bluetooth of hoortoestel</string>
     <string name="sysinfo_part_keyboards">Aangesloten toetsenborden, zoals de toetsen van een brailleleesregel</string>
     <string name="sysinfo_part_keyboard">Het toetsenbord waarmee je typt</string>
     <string name="sysinfo_part_developer">Ontwikkelaarsopties, USB- en draadloze foutopsporing</string>

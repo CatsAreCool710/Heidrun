@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">无障碍功能和工具</string>
     <string name="sysinfo_part_heydrun">Heydrun 构建、运行时间、网络和频道</string>
     <string name="sysinfo_part_services">使用无障碍功能的其他服务</string>
-    <string name="sysinfo_part_audio">声音可输出到：扬声器、耳机、蓝牙或助听器</string>
+    <string name="sysinfo_part_audio">声音当前输出到：扬声器、耳机、蓝牙或助听器</string>
     <string name="sysinfo_part_keyboards">已连接的键盘，例如点字显示器的按键</string>
     <string name="sysinfo_part_keyboard">你使用的输入法键盘</string>
     <string name="sysinfo_part_developer">开发者选项、USB 与无线调试</string>

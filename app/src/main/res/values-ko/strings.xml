@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">접근성 기능과 도구</string>
     <string name="sysinfo_part_heydrun">Heydrun 빌드, 실행 시간, 네트워크와 채널</string>
     <string name="sysinfo_part_services">접근성을 사용하는 기타 서비스</string>
-    <string name="sysinfo_part_audio">소리 출력 위치: 스피커, 헤드폰, 블루투스, 보청기</string>
+    <string name="sysinfo_part_audio">지금 소리가 나오는 곳: 스피커, 헤드폰, 블루투스, 보청기</string>
     <string name="sysinfo_part_keyboards">연결된 키보드(점자 디스플레이 키 등)</string>
     <string name="sysinfo_part_keyboard">입력에 쓰는 키보드</string>
     <string name="sysinfo_part_developer">개발자 옵션, USB 및 무선 디버깅</string>

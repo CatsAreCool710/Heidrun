@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">Bedienungshilfen und Hilfswerkzeuge</string>
     <string name="sysinfo_part_heydrun">Heydruns Build, Laufzeit, Netzwerke und Kanäle</string>
     <string name="sysinfo_part_services">Andere Dienste, die Bedienungshilfen nutzen</string>
-    <string name="sysinfo_part_audio">Wo Ton laufen kann: Lautsprecher, Kopfhörer, Bluetooth oder Hörgerät</string>
+    <string name="sysinfo_part_audio">Wo Ton gerade läuft: Lautsprecher, Kopfhörer, Bluetooth oder Hörgerät</string>
     <string name="sysinfo_part_keyboards">Angeschlossene Tastaturen, etwa die Tasten einer Braillezeile</string>
     <string name="sysinfo_part_keyboard">Die Tastatur, mit der du tippst</string>
     <string name="sysinfo_part_developer">Entwickleroptionen, USB- und WLAN-Debugging</string>

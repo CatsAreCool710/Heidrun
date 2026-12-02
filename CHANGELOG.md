@@ -86,6 +86,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- System info's sound part says where sound plays now. It named everything connected, so with a Bluetooth hands-free link for calls it said Bluetooth while sound came from the speaker, and never said speaker at all.
 - System info's Wi-Fi security called WPA3 enterprise "WPA enterprise", and its 192-bit form plain "WPA3 enterprise". Both are named as Android names them now.
 - A script's web request that's redirected to another site no longer takes the script's headers with it. A token sent with `-h`, such as an Authorization header, went to wherever the site redirected, and in the clear if that was an http:// address. Headers now follow a redirect only within the same site.
 - A client certificate with an Ed25519 key, as Libera.Chat's CertFP guide makes, can be used. It couldn't be read at all before, and even read, Android only ever asked for an RSA or EC key, so the certificate was never sent. A phone whose Android can't use Ed25519 says so when you save, and suggests Certificate for this network instead.

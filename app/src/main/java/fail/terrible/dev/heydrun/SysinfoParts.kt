@@ -75,23 +75,39 @@ internal fun IrcViewModel.hapticsInfo(): String? {
 }
 
 /**
- * Where sound can go besides the phone's own speaker: wired, Bluetooth, USB, HDMI, a hearing aid,
- * by kind rather than name, as a name may be one you gave it; "speaker" with nothing else.
+ * Where sound plays now: the speaker, wired headphones, Bluetooth, USB, HDMI or a hearing aid,
+ * by kind rather than name, as a name may be one you gave it. A device that's connected but not
+ * playing isn't said: on Android 13 and up, from where media is sent; before, from whether
+ * Bluetooth or wired headphones are in use.
  */
 internal fun IrcViewModel.audioOutInfo(): String? {
     val am = appContext.getSystemService(android.media.AudioManager::class.java) ?: return null
-    val kinds = am.getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS).mapNotNull { d ->
-        when (d.type) {
-            android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES, android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET -> "wired headphones"
-            android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> "Bluetooth"
-            android.media.AudioDeviceInfo.TYPE_HEARING_AID -> "hearing aid"
-            android.media.AudioDeviceInfo.TYPE_USB_HEADSET, android.media.AudioDeviceInfo.TYPE_USB_DEVICE -> "USB audio"
-            android.media.AudioDeviceInfo.TYPE_HDMI -> "HDMI"
-            else -> if (Build.VERSION.SDK_INT >= 31 && (d.type == android.media.AudioDeviceInfo.TYPE_BLE_HEADSET ||
-                    d.type == android.media.AudioDeviceInfo.TYPE_BLE_SPEAKER)) "Bluetooth LE" else null
-        }
-    }.distinct()
-    return kinds.ifEmpty { listOf("speaker") }.joinToString(", ")
+    if (Build.VERSION.SDK_INT >= 33) {
+        val media = android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).build()
+        val kinds = runCatching { am.getAudioDevicesForAttributes(media) }.getOrDefault(emptyList())
+            .mapNotNull { audioOutKind(it.type) }.distinct()
+        if (kinds.isNotEmpty()) return kinds.joinToString(", ")
+    }
+    @Suppress("DEPRECATION")
+    return when {
+        am.isBluetoothA2dpOn -> "Bluetooth"
+        am.isWiredHeadsetOn -> "wired headphones"
+        else -> "speaker"
+    }
+}
+
+/** A sound output's kind, from AudioDeviceInfo's TYPE_ numbers; null for one not said. */
+internal fun audioOutKind(type: Int): String? = when (type) {
+    android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER_SAFE -> "speaker"
+    android.media.AudioDeviceInfo.TYPE_BUILTIN_EARPIECE -> "earpiece"
+    android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES, android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET -> "wired headphones"
+    android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> "Bluetooth"
+    android.media.AudioDeviceInfo.TYPE_HEARING_AID -> "hearing aid"
+    android.media.AudioDeviceInfo.TYPE_USB_HEADSET, android.media.AudioDeviceInfo.TYPE_USB_DEVICE -> "USB audio"
+    android.media.AudioDeviceInfo.TYPE_HDMI -> "HDMI"
+    // TYPE_BLE_HEADSET, TYPE_BLE_SPEAKER and TYPE_BLE_BROADCAST, by number: they're from Android 12 and 13.
+    26, 27, 30 -> "Bluetooth LE"
+    else -> null
 }
 
 /** Keyboards plugged in or paired, such as a Bluetooth keyboard or a braille display's keys, by name; "none" without. */

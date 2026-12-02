@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">Kisegítő funkciók és eszközök</string>
     <string name="sysinfo_part_heydrun">A Heydrun kiadása, futásideje, hálózatai és csatornái</string>
     <string name="sysinfo_part_services">Kisegítő lehetőségeket használó egyéb szolgáltatások</string>
-    <string name="sysinfo_part_audio">Hol szólhat a hang: hangszóró, fejhallgató, Bluetooth vagy hallókészülék</string>
+    <string name="sysinfo_part_audio">Hol szól most a hang: hangszóró, fejhallgató, Bluetooth vagy hallókészülék</string>
     <string name="sysinfo_part_keyboards">Csatlakoztatott billentyűzetek, például egy Braille-kijelző gombjai</string>
     <string name="sysinfo_part_keyboard">A billentyűzet, amellyel gépelsz</string>
     <string name="sysinfo_part_developer">Fejlesztői beállítások, USB- és vezeték nélküli hibakeresés</string>

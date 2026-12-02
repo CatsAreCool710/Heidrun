@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">Funcionalidades e ferramentas de acessibilidade</string>
     <string name="sysinfo_part_heydrun">Compilação do Heydrun, tempo ativo, redes e canais</string>
     <string name="sysinfo_part_services">Outros serviços que usam a acessibilidade</string>
-    <string name="sysinfo_part_audio">Onde o som pode tocar: altifalante, auscultadores, Bluetooth ou aparelho auditivo</string>
+    <string name="sysinfo_part_audio">Onde o som toca agora: altifalante, auscultadores, Bluetooth ou aparelho auditivo</string>
     <string name="sysinfo_part_keyboards">Teclados ligados, como as teclas de uma linha braille</string>
     <string name="sysinfo_part_keyboard">O teclado com que escreve</string>
     <string name="sysinfo_part_developer">Opções de programador, depuração USB e sem fios</string>

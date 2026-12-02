@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">Функції та інструменти спецможливостей</string>
     <string name="sysinfo_part_heydrun">Збірка Heydrun, час роботи, мережі й канали</string>
     <string name="sysinfo_part_services">Інші служби, що використовують спецможливості</string>
-    <string name="sysinfo_part_audio">Куди може йти звук: динамік, навушники, Bluetooth чи слуховий апарат</string>
+    <string name="sysinfo_part_audio">Куди зараз іде звук: динамік, навушники, Bluetooth чи слуховий апарат</string>
     <string name="sysinfo_part_keyboards">Підключені клавіатури, наприклад клавіші брайлівського дисплея</string>
     <string name="sysinfo_part_keyboard">Клавіатура, якою ви друкуєте</string>
     <string name="sysinfo_part_developer">Параметри розробника, налагодження через USB і Wi-Fi</string>

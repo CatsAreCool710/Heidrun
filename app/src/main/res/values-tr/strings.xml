@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">Erişilebilirlik özellikleri ve araçları</string>
     <string name="sysinfo_part_heydrun">Heydrun sürümü, çalışma süresi, ağlar ve kanallar</string>
     <string name="sysinfo_part_services">Erişilebilirliği kullanan diğer hizmetler</string>
-    <string name="sysinfo_part_audio">Sesin çalabileceği yer: hoparlör, kulaklık, Bluetooth ya da işitme cihazı</string>
+    <string name="sysinfo_part_audio">Sesin şu an çaldığı yer: hoparlör, kulaklık, Bluetooth ya da işitme cihazı</string>
     <string name="sysinfo_part_keyboards">Bağlı klavyeler, örneğin bir braille ekranın tuşları</string>
     <string name="sysinfo_part_keyboard">Yazdığınız klavye</string>
     <string name="sysinfo_part_developer">Geliştirici seçenekleri, USB ve kablosuz hata ayıklama</string>

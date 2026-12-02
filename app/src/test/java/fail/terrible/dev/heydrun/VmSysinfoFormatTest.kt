@@ -93,4 +93,22 @@ class VmSysinfoFormatTest : VmTest() {
         assertEquals("Wi-Fi 7", wifiStandardName(android.net.wifi.ScanResult.WIFI_STANDARD_11BE))
         assertEquals("WiGig", wifiStandardName(android.net.wifi.ScanResult.WIFI_STANDARD_11AD))
     }
+
+    @Test
+    fun soundOutputsByKindNotName() {
+        assertEquals("speaker", audioOutKind(android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER))
+        assertEquals("Bluetooth", audioOutKind(android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP))
+        assertEquals("Bluetooth", audioOutKind(android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO))
+        assertEquals("Bluetooth LE", audioOutKind(android.media.AudioDeviceInfo.TYPE_BLE_HEADSET))
+        assertEquals("Bluetooth LE", audioOutKind(android.media.AudioDeviceInfo.TYPE_BLE_BROADCAST))
+        assertEquals("wired headphones", audioOutKind(android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET))
+        assertEquals("hearing aid", audioOutKind(android.media.AudioDeviceInfo.TYPE_HEARING_AID))
+        assertEquals(null, audioOutKind(android.media.AudioDeviceInfo.TYPE_TELEPHONY))
+    }
+
+    /** Nothing playing elsewhere is the speaker, whatever else is connected. */
+    @Test
+    fun soundWithNothingElseInUseIsTheSpeaker() {
+        assertEquals("speaker", with { this }.vm.audioOutInfo())
+    }
 }

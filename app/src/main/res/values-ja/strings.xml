@@ -445,7 +445,7 @@
     <string name="sysinfo_part_accessibility">ユーザー補助の機能とツール</string>
     <string name="sysinfo_part_heydrun">Heydrun のビルド、稼働時間、ネットワークとチャンネル</string>
     <string name="sysinfo_part_services">ユーザー補助を使うその他のサービス</string>
-    <string name="sysinfo_part_audio">音声の出力先：スピーカー、ヘッドホン、Bluetooth、補聴器</string>
+    <string name="sysinfo_part_audio">今の音声の出力先：スピーカー、ヘッドホン、Bluetooth、補聴器</string>
     <string name="sysinfo_part_keyboards">接続されたキーボード（点字ディスプレイのキーなど）</string>
     <string name="sysinfo_part_keyboard">入力に使っているキーボード</string>
     <string name="sysinfo_part_developer">開発者向けオプション、USB とワイヤレスデバッグ</string>

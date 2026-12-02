@@ -791,6 +791,7 @@
     <string name="export_date_order">Du doit être le même jour que Au ou avant</string>
     <string name="export_split">Fichiers</string>
     <string name="export_split_conversation">Un par conversation</string>
+    <string name="export_split_one">Tout dans un seul fichier</string>
     <string name="export_split_day">Un par jour</string>
     <string name="export_split_month">Un par mois</string>
     <string name="export_events">Inclure les arrivées, départs et autres événements</string>

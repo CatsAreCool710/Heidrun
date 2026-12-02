@@ -791,6 +791,7 @@
     <string name="export_date_order">يجب أن يكون «من» في «إلى» أو قبله</string>
     <string name="export_split">الملفات</string>
     <string name="export_split_conversation">ملف لكل محادثة</string>
+    <string name="export_split_one">كلها في ملف واحد</string>
     <string name="export_split_day">ملف لكل يوم</string>
     <string name="export_split_month">ملف لكل شهر</string>
     <string name="export_events">تضمين الانضمام والمغادرة والأحداث الأخرى</string>

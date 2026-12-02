@@ -791,6 +791,7 @@
     <string name="export_date_order">Van moet op of vóór Tot en met liggen</string>
     <string name="export_split">Bestanden</string>
     <string name="export_split_conversation">Eén per gesprek</string>
+    <string name="export_split_one">Alles in één bestand</string>
     <string name="export_split_day">Eén per dag</string>
     <string name="export_split_month">Eén per maand</string>
     <string name="export_events">Komen, gaan en andere gebeurtenissen meenemen</string>

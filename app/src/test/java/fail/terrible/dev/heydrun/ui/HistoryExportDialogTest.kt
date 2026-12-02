@@ -74,6 +74,20 @@ class HistoryExportDialogTest {
     }
 
     @Test
+    fun oneConversationIsAllInOneFile() {
+        rule.setContent {
+            HistoryExportDialog(ctx.getString(R.string.setting_history_export), kept.first(), emptyList(), { _, _ -> }, {})
+        }
+        // The picker shows its choice in a field and says it with its label, so either counts.
+        fun shows(text: String) = rule.onAllNodes(
+            androidx.compose.ui.test.hasText(text, substring = true) or androidx.compose.ui.test.hasContentDescription(text, substring = true),
+            useUnmergedTree = true,
+        ).fetchSemanticsNodes().isNotEmpty()
+        assertTrue(shows(ctx.getString(R.string.export_split_one)))
+        assertTrue(!shows(ctx.getString(R.string.export_split_conversation)))
+    }
+
+    @Test
     fun moreThanOneFileIsAlwaysZipped() {
         show()
         rule.onNodeWithText(ctx.getString(R.string.export_zip)).assertIsOn().assertIsNotEnabled()

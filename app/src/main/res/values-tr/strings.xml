@@ -791,6 +791,7 @@
     <string name="export_date_order">Başlangıç, Bitiş ile aynı gün ya da önce olmalı</string>
     <string name="export_split">Dosyalar</string>
     <string name="export_split_conversation">Her sohbet için bir</string>
+    <string name="export_split_one">Hepsi tek dosyada</string>
     <string name="export_split_day">Her gün için bir</string>
     <string name="export_split_month">Her ay için bir</string>
     <string name="export_events">Girişleri, çıkışları ve diğer olayları ekle</string>

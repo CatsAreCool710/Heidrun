@@ -791,6 +791,7 @@
     <string name="export_date_order">De tem de ser no mesmo dia que Até ou antes</string>
     <string name="export_split">Ficheiros</string>
     <string name="export_split_conversation">Um por conversa</string>
+    <string name="export_split_one">Tudo num só ficheiro</string>
     <string name="export_split_day">Um por dia</string>
     <string name="export_split_month">Um por mês</string>
     <string name="export_events">Incluir entradas, saídas e outros eventos</string>

@@ -791,6 +791,7 @@
     <string name="export_date_order">開始日は終了日と同じか前にしてください</string>
     <string name="export_split">ファイル</string>
     <string name="export_split_conversation">会話ごとに 1 つ</string>
+    <string name="export_split_one">すべて 1 つのファイルに</string>
     <string name="export_split_day">日ごとに 1 つ</string>
     <string name="export_split_month">月ごとに 1 つ</string>
     <string name="export_events">参加・退出などのイベントも含める</string>

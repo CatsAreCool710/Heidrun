@@ -174,7 +174,10 @@ internal fun HistoryExportDialog(
         ChoicePicker(
             label = stringResource(R.string.export_split),
             choices = listOf(
-                ExportSplit.CONVERSATION to stringResource(R.string.export_split_conversation),
+                // With one conversation, its file is the whole export.
+                ExportSplit.CONVERSATION to stringResource(
+                    if (request.conversations.size == 1) R.string.export_split_one else R.string.export_split_conversation
+                ),
                 ExportSplit.DAY to stringResource(R.string.export_split_day),
                 ExportSplit.MONTH to stringResource(R.string.export_split_month),
             ),

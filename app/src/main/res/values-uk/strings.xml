@@ -791,6 +791,7 @@
     <string name="export_date_order">«З» має бути не пізніше «По»</string>
     <string name="export_split">Файли</string>
     <string name="export_split_conversation">По одному на розмову</string>
+    <string name="export_split_one">Усе в одному файлі</string>
     <string name="export_split_day">По одному на день</string>
     <string name="export_split_month">По одному на місяць</string>
     <string name="export_events">Включати входи, виходи та інші події</string>

@@ -791,6 +791,7 @@
     <string name="export_date_order">Dal deve essere uguale o precedente ad Al</string>
     <string name="export_split">File</string>
     <string name="export_split_conversation">Uno per conversazione</string>
+    <string name="export_split_one">Tutto in un file</string>
     <string name="export_split_day">Uno per giorno</string>
     <string name="export_split_month">Uno per mese</string>
     <string name="export_events">Includi ingressi, uscite e altri eventi</string>

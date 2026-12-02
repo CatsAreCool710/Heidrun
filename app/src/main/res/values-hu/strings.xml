@@ -791,6 +791,7 @@
     <string name="export_date_order">Az Ettől nem lehet későbbi az Eddignél</string>
     <string name="export_split">Fájlok</string>
     <string name="export_split_conversation">Egy minden beszélgetéshez</string>
+    <string name="export_split_one">Minden egy fájlban</string>
     <string name="export_split_day">Egy minden naphoz</string>
     <string name="export_split_month">Egy minden hónaphoz</string>
     <string name="export_events">Belépések, kilépések és más események is</string>

@@ -791,6 +791,7 @@
     <string name="export_date_order">“从”必须不晚于“到”</string>
     <string name="export_split">文件</string>
     <string name="export_split_conversation">每个对话一个</string>
+    <string name="export_split_one">全部放在一个文件中</string>
     <string name="export_split_day">每天一个</string>
     <string name="export_split_month">每月一个</string>
     <string name="export_events">包括加入、离开等事件</string>

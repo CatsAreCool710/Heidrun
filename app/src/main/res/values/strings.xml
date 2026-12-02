@@ -791,6 +791,7 @@
     <string name="export_date_order">From must be on or before To</string>
     <string name="export_split">Files</string>
     <string name="export_split_conversation">One for each conversation</string>
+    <string name="export_split_one">All in one file</string>
     <string name="export_split_day">One for each day</string>
     <string name="export_split_month">One for each month</string>
     <string name="export_events">Include joins, parts and other events</string>

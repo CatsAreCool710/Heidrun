@@ -791,6 +791,7 @@
     <string name="export_date_order">시작은 끝과 같거나 그 전이어야 합니다</string>
     <string name="export_split">파일</string>
     <string name="export_split_conversation">대화마다 하나</string>
+    <string name="export_split_one">모두 파일 하나에</string>
     <string name="export_split_day">날마다 하나</string>
     <string name="export_split_month">달마다 하나</string>
     <string name="export_events">입장, 퇴장 등 이벤트 포함</string>

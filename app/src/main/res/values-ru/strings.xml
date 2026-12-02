@@ -791,6 +791,7 @@
     <string name="export_date_order">«С» должно быть не позже «По»</string>
     <string name="export_split">Файлы</string>
     <string name="export_split_conversation">По одному на разговор</string>
+    <string name="export_split_one">Всё в одном файле</string>
     <string name="export_split_day">По одному на день</string>
     <string name="export_split_month">По одному на месяц</string>
     <string name="export_events">Включать входы, выходы и другие события</string>

@@ -37,8 +37,10 @@ class VmHistoryExportTest : VmTest() {
         h.suspending {
             withContext(h.vm.historyLane) {
                 h.vm.history.add(h.netId, "#c", UiMessage(id = 0, timeMs = at("2026-01-01", "10:00:00"), from = "bob", text = "first day"))
-                h.vm.history.add(h.netId, "#c", UiMessage(id = 0, timeMs = at("2026-01-02", "09:00:00"), from = null, text = "* carol has joined"), event = true)
+                h.vm.history.add(h.netId, "#c", UiMessage(id = 0, timeMs = at("2026-01-02", "09:00:00"), from = null,
+                    text = "* carol (c@host.example) has joined #c", presence = Presence.JOIN), event = true)
                 h.vm.history.add(h.netId, "#c", UiMessage(id = 0, timeMs = at("2026-01-02", "11:30:05"), from = "bob", text = "second day"))
+                h.vm.history.add(h.netId, "#c", UiMessage(id = 0, timeMs = at("2026-01-02", "11:31:00"), from = "bob", text = "\u0002hi\u0002 carol"))
                 h.vm.history.add(h.netId, "#c", UiMessage(id = 0, timeMs = at("2026-02-03", "23:59:59"), from = "bob", text = "next month"))
                 h.vm.history.add(h.netId, "#d", UiMessage(id = 0, timeMs = at("2026-01-01", "12:00:00"), from = "dan", text = "elsewhere"))
             }
@@ -90,10 +92,68 @@ class VmHistoryExportTest : VmTest() {
     }
 
     @Test
-    fun messagesOnlyLeavesOutEvents() {
+    fun onlyTheKindsOfLineAskedFor() {
         val h = seeded()
-        val text = export(h, HistoryExport(listOf(h.netId to "#c"), messagesOnly = true)).decodeToString()
-        assertTrue(text, "carol" !in text && "second day" in text)
+        val messages = export(h, HistoryExport(listOf(h.netId to "#c"), kinds = setOf(ExportKind.MESSAGES))).decodeToString()
+        assertTrue(messages, "has joined" !in messages && "second day" in messages)
+        val joins = export(h, HistoryExport(listOf(h.netId to "#c"), kinds = setOf(ExportKind.JOINS_PARTS))).decodeToString()
+        assertEquals(1, joins.lines().count { it.isNotEmpty() })
+        assertTrue(joins, "has joined" in joins)
+    }
+
+    @Test
+    fun coloursAndBoldStrippedOrKept() {
+        val h = seeded()
+        val day = LocalDate.parse("2026-01-02")
+        fun of(keep: Boolean) = export(h, HistoryExport(listOf(h.netId to "#c"), range = ExportRange.CUSTOM, from = day, to = day,
+            kinds = setOf(ExportKind.MESSAGES), keepFormatting = keep)).decodeToString()
+        assertTrue(of(false), "<bob> hi carol" in of(false))
+        assertTrue(of(true), "<bob> \u0002hi\u0002 carol" in of(true))
+    }
+
+    @Test
+    fun hostsHiddenFromJoins() {
+        val h = seeded()
+        val text = export(h, HistoryExport(listOf(h.netId to "#c"), hideHosts = true)).decodeToString()
+        assertTrue(text, "* carol has joined #c" in text && "host.example" !in text)
+    }
+
+    @Test
+    fun namesBecomeTheSameStandInEverywhere() {
+        val h = seeded()
+        val files = unzip(export(h, HistoryExport(listOf(h.netId to "#c", h.netId to "#d"), hideNames = true)))
+        val all = files.values.joinToString("")
+        // bob speaks first, then carol joins and dan speaks: each keeps one stand-in, in each file.
+        assertTrue(all, listOf("bob", "carol", "dan", "host.example").none { it in all })
+        assertTrue(all, "<nick1> second day" in all && "* nick2 has joined #c" in all && "<nick1> hi nick2" in all && "<nick3> elsewhere" in all)
+    }
+
+    @Test
+    fun aHeaderSaysWhatEachFileIs() {
+        val h = seeded()
+        val text = export(h, HistoryExport(listOf(h.netId to "#d"), header = true)).decodeToString()
+        assertTrue(text, text.startsWith("--- #d on Test, from 2026-01-01, exported "))
+        assertTrue(text, text.lines()[1] == "2026-01-01 12:00:00\t<dan> elsewhere")
+    }
+
+    @Test
+    fun aNewDayIsMarkedAsIrssiDoes() {
+        val h = seeded()
+        val lines = export(h, HistoryExport(listOf(h.netId to "#c"), dayChanged = true)).decodeToString().lines()
+        assertEquals(listOf("--- Day changed Fri Jan 02 2026", "--- Day changed Tue Feb 03 2026"), lines.filter { it.startsWith("---") })
+        assertTrue(lines.toString(), lines[1] == "--- Day changed Fri Jan 02 2026")
+    }
+
+    @Test
+    fun timesInUtcRatherThanThePhones() {
+        val h = seeded()
+        val bytes = java.io.ByteArrayOutputStream()
+        val alaska = java.time.ZoneId.of("America/Anchorage")
+        h.suspending { withContext(h.vm.historyLane) { h.vm.writeHistoryExport(HistoryExport(listOf(h.netId to "#d")), bytes, alaska) } }
+        assertEquals("2026-01-01 03:00:00\t<dan> elsewhere\n", bytes.toByteArray().decodeToString())
+        bytes.reset()
+        h.suspending { withContext(h.vm.historyLane) { h.vm.writeHistoryExport(HistoryExport(listOf(h.netId to "#d"), utc = true), bytes, alaska) } }
+        assertEquals("2026-01-01 12:00:00\t<dan> elsewhere\n", bytes.toByteArray().decodeToString())
     }
 
     @Test

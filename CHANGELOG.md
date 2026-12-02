@@ -3,7 +3,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 ## [1.8.6] Unreleased
 ### Added
-- History exports have options: whole networks or any conversations, a time range, a file for each day or month, events or messages only, how times are written, and a zip protected with an AES-256 password. A conversation's own export is just that conversation.
+- History exports have options: whole networks or any conversations, a time range, a file for each day or month, which kinds of line, colours and bold kept or not, hosts or names hidden, header and Day changed lines, UTC, how times are written, and a zip protected with an AES-256 password. A conversation's own export is just that conversation.
 ### Fixed
 - A new message no longer makes the screen reader play its scroll sound: the conversation shows it without scrolling to it.
 - Voice speed and Voice pitch show only with Speak with set to Text-to-speech, as the user guide says, not greyed out with the screen reader.

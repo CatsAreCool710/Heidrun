@@ -53,10 +53,30 @@ enum class ExportTime(val pattern: String, val separator: String = "\t", val nee
 }
 
 /**
+ * The kinds of line an export can take: what people say, their actions, joins and parts, quits,
+ * and the rest of the events, such as nick changes, modes, topics and kicks. Notices are kept as
+ * messages are, so they go with them.
+ */
+enum class ExportKind { MESSAGES, ACTIONS, JOINS_PARTS, QUITS, OTHER }
+
+/** Which [ExportKind] [m] is. */
+internal fun exportKindOf(m: UiMessage): ExportKind = when {
+    m.presence == Presence.JOIN || m.presence == Presence.PART -> ExportKind.JOINS_PARTS
+    m.presence == Presence.QUIT -> ExportKind.QUITS
+    m.from == null -> ExportKind.OTHER
+    m.isAction -> ExportKind.ACTIONS
+    else -> ExportKind.MESSAGES
+}
+
+/**
  * What to export: [conversations] as (network id, buffer), the lines from [range] ([from] to
- * [to], both days included, with [ExportRange.CUSTOM]), cut into files by [split], with events
- * or [messagesOnly], times written as [time], and zipped with [zip], or encrypted with AES-256
- * under [password]. More than one file is always zipped.
+ * [to], both days included, with [ExportRange.CUSTOM]) of the [kinds] asked for, cut into files
+ * by [split], times written as [time], and zipped with [zip], or encrypted with AES-256 under
+ * [password]. More than one file is always zipped. [keepFormatting] keeps colours and bold as
+ * IRC codes; [hideHosts] leaves out the user@host in joins, parts and quits, and [hideNames]
+ * writes each nick as nick1, nick2 and on, hosts with them; [header] starts each file with what
+ * it is; [dayChanged] marks each new day as irssi does, where a file has more than one; [utc]
+ * writes and counts days in UTC rather than the phone's time zone.
  */
 data class HistoryExport(
     val conversations: List<Pair<String, String>>,
@@ -64,10 +84,16 @@ data class HistoryExport(
     val from: LocalDate? = null,
     val to: LocalDate? = null,
     val split: ExportSplit = ExportSplit.CONVERSATION,
-    val messagesOnly: Boolean = false,
+    val kinds: Set<ExportKind> = ExportKind.entries.toSet(),
     val time: ExportTime = ExportTime.LOG,
     /** The pattern for [ExportTime.CUSTOM], as java.time writes dates. */
     val customTime: String? = null,
+    val keepFormatting: Boolean = false,
+    val hideHosts: Boolean = false,
+    val hideNames: Boolean = false,
+    val header: Boolean = false,
+    val dayChanged: Boolean = false,
+    val utc: Boolean = false,
     val zip: Boolean = false,
     val password: String? = null,
 ) {
@@ -138,21 +164,72 @@ fun exportTimeWriter(e: HistoryExport, zone: ZoneId): (Long) -> String {
     return { ms -> Instant.ofEpochMilli(ms).atZone(zone).format(formatter) }
 }
 
-/** [m] as its log writes it, with its time written by [time] and then [separator], as the export asks. */
-internal fun IrcViewModel.exportLineOf(m: UiMessage, time: (Long) -> String, separator: String): String =
-    time(m.timeMs) + separator + logLineOf(m).substringAfter('\t')
+/** A user@host in brackets, as joins, parts and quits show it. */
+private val HOST_IN_BRACKETS = Regex("""\s\([^()\s@]+@[^()\s]+\)""")
+
+/** The nick an event line is about: its first word after the asterisks. */
+private val EVENT_NICK = Regex("""^\*+\s+(\S+)""")
+
+/** What a nick can hold, so a stand-in replaces whole nicks only. */
+private const val NICK_CHARS = """A-Za-z0-9_\[\]\\^{}|`-"""
+
+/** Writes each nick as nick1, nick2 and on, in the order first met, and anywhere else it's written. */
+internal class NickHider(nicks: Collection<String>) {
+    private val names = LinkedHashMap<String, String>().apply {
+        for (n in nicks) putIfAbsent(n.lowercase(), "nick${size + 1}")
+    }
+    private val pattern = names.keys.sortedByDescending { it.length }.takeIf { it.isNotEmpty() }?.let { keys ->
+        Regex("(?<![$NICK_CHARS])(?:" + keys.joinToString("|") { Regex.escape(it) } + ")(?![$NICK_CHARS])", RegexOption.IGNORE_CASE)
+    }
+    fun nick(n: String): String = names[n.lowercase()] ?: n
+    fun text(t: String): String = pattern?.replace(t) { names[it.value.lowercase()] ?: it.value } ?: t
+}
+
+/** The nicks in [m]: who said it, or who an event is about. */
+internal fun nicksIn(m: UiMessage): List<String> =
+    listOfNotNull(m.from, if (m.from == null) EVENT_NICK.find(m.text)?.groupValues?.get(1) else null)
+
+/**
+ * [m] as its log writes it, as [e] asks: its time written by [time] and then [separator], its
+ * colours and bold kept or not, and its hosts and nicks hidden with [hider].
+ */
+internal fun IrcViewModel.exportLineOf(m: UiMessage, e: HistoryExport, time: (Long) -> String, hider: NickHider?): String {
+    var text = m.text
+    if (m.from == null && (e.hideHosts || hider != null)) text = text.replace(HOST_IN_BRACKETS, "")
+    val from = m.from?.let { hider?.nick(it) ?: it }
+    if (hider != null) text = hider.text(text)
+    val body = formatLogLine(m.timeMs, from, text, m.isAction, keepFormatting = e.keepFormatting).substringAfter('\t')
+    return time(m.timeMs) + e.time.separator + body
+}
 
 /**
  * Writes what [e] asks for to [out]: one text file, or a zip of a folder for each network with a
  * file for each conversation, or a folder of its days or months, named as the logs are. A file
  * with nothing in its time is left out. On [historyLane].
  */
-internal fun IrcViewModel.writeHistoryExport(e: HistoryExport, out: OutputStream, zone: ZoneId = ZoneId.systemDefault()) {
+internal fun IrcViewModel.writeHistoryExport(e: HistoryExport, out: OutputStream, phoneZone: ZoneId = ZoneId.systemDefault()) {
+    val zone: ZoneId = if (e.utc) java.time.ZoneOffset.UTC else phoneZone
     val networks = _state.value.networks
     val (fromMs, beforeMs) = e.bounds(zone)
     val time = exportTimeWriter(e, zone)
     val dayName = DateTimeFormatter.ofPattern("yyyy-MM-dd", Locale.US)
     val monthName = DateTimeFormatter.ofPattern("yyyy-MM", Locale.US)
+    // As irssi writes it, in English, as Heydrun's logs do.
+    val dayChangedName = DateTimeFormatter.ofPattern("EEE MMM dd yyyy", Locale.US)
+    val stamp = java.time.ZonedDateTime.now(zone).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm", Locale.US))
+    // Events only when asked for: without them, the store need not read them at all.
+    val messagesOnly = e.kinds.none { it == ExportKind.JOINS_PARTS || it == ExportKind.QUITS || it == ExportKind.OTHER }
+    fun read(netId: String, buffer: String, each: (UiMessage) -> Unit) =
+        history.forEachLine(netId, buffer, { 0L }, fromMs = fromMs, beforeMs = beforeMs, messagesOnly = messagesOnly) { m ->
+            if (exportKindOf(m) in e.kinds) each(m)
+        }
+    // Hiding names needs every nick first, so each is the same stand-in in every file.
+    val hider = if (!e.hideNames) null else NickHider(buildList {
+        for ((netId, buffer) in e.conversations) {
+            if (!isChannelOnNet(netId, buffer)) add(buffer)
+            read(netId, buffer) { m -> addAll(nicksIn(m)) }
+        }
+    })
     val used = HashSet<String>()
     fun unique(plain: String): String {
         var name = plain
@@ -168,22 +245,25 @@ internal fun IrcViewModel.writeHistoryExport(e: HistoryExport, out: OutputStream
     sink.use {
         for ((netId, buffer) in e.conversations) {
             val netName = networks.firstOrNull { it.id == netId }?.name ?: netId
+            // A private conversation is named for the other person, so it's hidden with them.
+            val shownBuffer = if (hider != null && !isChannelOnNet(netId, buffer)) hider.nick(buffer) else buffer
             val folder = logs.networkDirName(netName)
-            val file = logs.bufferFileName(buffer)
+            val file = logs.bufferFileName(shownBuffer)
             var open: String? = null
             var writer: java.io.Writer? = null
+            var lastDay: LocalDate? = null
             fun finish() {
                 writer?.flush()
                 if (open != null) sink.end()
                 open = null
                 writer = null
             }
-            history.forEachLine(netId, buffer, { 0L }, fromMs = fromMs, beforeMs = beforeMs, messagesOnly = e.messagesOnly) { m ->
-                val day = Instant.ofEpochMilli(m.timeMs).atZone(zone)
+            read(netId, buffer) { m ->
+                val at = Instant.ofEpochMilli(m.timeMs).atZone(zone)
                 val key = when (e.split) {
                     ExportSplit.CONVERSATION -> ""
-                    ExportSplit.DAY -> day.format(dayName)
-                    ExportSplit.MONTH -> day.format(monthName)
+                    ExportSplit.DAY -> at.format(dayName)
+                    ExportSplit.MONTH -> at.format(monthName)
                 }
                 if (writer == null || key != open) {
                     finish()
@@ -194,8 +274,17 @@ internal fun IrcViewModel.writeHistoryExport(e: HistoryExport, out: OutputStream
                     // Not closed: the zip goes on to its next entry.
                     writer = sink.begin(unique(name)).bufferedWriter()
                     open = key
+                    lastDay = null
+                    if (e.header) {
+                        writer!!.write("--- $shownBuffer on $netName, from ${at.format(dayName)}, exported $stamp by Heydrun ${BuildConfig.VERSION_NAME}\n")
+                    }
                 }
-                writer!!.write(exportLineOf(m, time, e.time.separator))
+                val day = at.toLocalDate()
+                if (e.dayChanged && lastDay != null && day != lastDay) {
+                    writer!!.write(LOG_DAY_CHANGED + at.format(dayChangedName) + "\n")
+                }
+                lastDay = day
+                writer!!.write(exportLineOf(m, e, time, hider))
                 writer!!.write("\n")
             }
             finish()

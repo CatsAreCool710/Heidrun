@@ -94,6 +94,12 @@ import fail.terrible.dev.heydrun.dismissLink
 import fail.terrible.dev.heydrun.feedback
 import fail.terrible.dev.heydrun.finishClose
 import fail.terrible.dev.heydrun.getPartialFor
+import fail.terrible.dev.heydrun.sendReportToOps
+import fail.terrible.dev.heydrun.reportText
+import fail.terrible.dev.heydrun.closeReport
+import fail.terrible.dev.heydrun.canReportToOps
+import fail.terrible.dev.heydrun.answerTerms
+import fail.terrible.dev.heydrun.showTerms
 import fail.terrible.dev.heydrun.ignoreNick
 import fail.terrible.dev.heydrun.ignoreNotifications
 import fail.terrible.dev.heydrun.initScripts
@@ -471,7 +477,7 @@ fun AppRoot(
         if (showWelcome) {
             WelcomeScreen(
                 onContinue = { langCode, nick, keepHistory, keepLogs, keepEncrypted ->
-                    vm.completeWelcome(langCode, nick, keepHistory, keepLogs, keepEncrypted)
+                    vm.completeWelcome(langCode, nick, keepHistory, keepLogs, keepEncrypted, termsAccepted = true)
                     welcomeCompletedThisSession = true
                 }
             )
@@ -780,6 +786,7 @@ fun AppRoot(
                 AppScreen.ABOUT -> AboutScreen(
                     onBack = vm::backToChat,
                     onBuildDebugInfo = vm::buildDebugInfo,
+                    onShowTerms = { vm.showTerms() },
                 )
 
                 AppScreen.DCC_TRUSTED -> DccTrustedScreen(
@@ -936,6 +943,22 @@ fun AppRoot(
             Text(stringResource(R.string.invite_prompt_body, p.from, p.channel, netName))
             CheckRow(stringResource(R.string.invite_ignore_more, p.from), ignoreMore, { ignoreMore = it })
         }
+    }
+
+    // The terms of use, before anything typed is sent, or to read from About; and a report.
+    state.termsPrompt?.let { TermsDialog(it, state.settings.termsAccepted) { agreed -> vm.answerTerms(agreed) } }
+    state.reportTarget?.let { t ->
+        val net = state.networks.firstOrNull { it.id == t.netId }
+        ReportDialog(
+            target = t,
+            netName = net?.name?.takeIf { it.isNotBlank() } ?: t.netId,
+            alreadyIgnored = net?.ignoredNicks.orEmpty().any { it.equals(t.nick, ignoreCase = true) },
+            toOps = vm.canReportToOps(t),
+            reportText = { why -> vm.reportText(t, why) },
+            onSendToOps = { why -> vm.sendReportToOps(t, why) },
+            onIgnore = { vm.ignoreNick(t.netId, t.nick) },
+            onClose = { vm.closeReport() },
+        )
     }
 
     // NickServ asking you to identify, on a network with no login set: the password, sent only

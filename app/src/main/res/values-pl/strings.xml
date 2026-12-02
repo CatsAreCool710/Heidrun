@@ -3532,4 +3532,40 @@
         <item>jasny</item>
         <item>bardzo jasny</item>
     </string-array>
+    <string name="terms_title">Warunki korzystania</string>
+    <string name="terms_intro">Heydrun łączy cię z sieciami, kanałami i ludźmi IRC prowadzonymi przez innych. Jego twórcy nie prowadzą tych sieci, nie widzą, co wysyłasz, i nie mogą usunąć niczego, co tam napisano.</string>
+    <string name="terms_agree_heading">Na co się zgadzasz</string>
+    <string name="terms_agree_text">Rozmawiając na IRC przez Heydrun, zgadzasz się przestrzegać prawa tam, gdzie jesteś, oraz zasad każdej sieci i kanału, z których korzystasz, i nie publikować treści niedopuszczalnych. Sieć lub kanał może ostrzec, usunąć lub zbanować każdego, kto łamie zasady.</string>
+    <string name="terms_objectionable_heading">Treści niedopuszczalne</string>
+    <string name="terms_objectionable_text">Wszystko, co nęka, zastrasza lub komuś grozi albo zachęca do przemocy wobec kogoś; szerzy nienawiść do ludzi za to, kim są, np. ze względu na rasę, pochodzenie, religię, niepełnosprawność, wiek, płeć, tożsamość płciową lub orientację seksualną; w jakikolwiek sposób seksualnie wykorzystuje lub naraża dzieci; jest seksualnie dosadne tam, gdzie nie jest chciane ani dozwolone; udostępnia czyjeś prywatne informacje bez zgody; podszywa się pod kogoś lub wprowadza ludzi w błąd, by ich oszukać; jest spamem lub zalewa kanał; albo rozpowszechnia złośliwe oprogramowanie lub w inny sposób łamie prawo.</string>
+    <string name="terms_reporting_heading">Zgłaszanie i blokowanie</string>
+    <string name="terms_reporting_text">Zgłoś, w akcjach wiadomości lub osoby, wysyła zgłoszenie do tych, którzy mogą działać: operatorów kanału lub zespołu sieci. Ignoruj ukrywa to, co ktoś pisze. Jeśli coś naraża kogoś na niebezpieczeństwo, zgłoś to także policji.</string>
+    <string name="terms_warranty">Heydrun jest wolnym oprogramowaniem na licencji GNU General Public License w wersji 3 lub późniejszej i jest dostarczany bez żadnej gwarancji. Gdy te warunki się zmienią, powie o tym dziennik zmian.</string>
+    <string name="terms_agreed_already">Zgodziłeś się na te warunki.</string>
+    <string name="terms_agree_send">Zgadzam się i wyślij</string>
+    <string name="terms_not_now">Nie teraz</string>
+    <string name="terms_before_sending">Zanim cokolwiek wyślesz, zaakceptuj warunki korzystania.</string>
+    <string name="welcome_terms_text">Kontynuując, zgadzasz się na warunki korzystania: nie publikować treści niedopuszczalnych i przestrzegać zasad każdej sieci.</string>
+    <string name="welcome_terms_read">Przeczytaj warunki korzystania</string>
+    <string name="welcome_agree_continue">Zgadzam się i kontynuuj</string>
+    <string name="about_terms_desc">Na co się zgadzasz, rozmawiając na IRC przez Heydrun</string>
+    <string name="notif_reply_terms_text">Nie wysłano. Otwórz Heydrun i najpierw zaakceptuj warunki korzystania; twoja odpowiedź czeka w polu wiadomości.</string>
+    <string name="report_action">Zgłoś…</string>
+    <string name="report_message_desc">Do tych, którzy mogą działać: operatorów kanału lub zespołu sieci</string>
+    <string name="report_nick_desc">Zgłoś %1$s operatorom kanału lub zespołowi sieci</string>
+    <string name="report_title">Zgłoś %1$s</string>
+    <string name="report_intro">Heydrun nie prowadzi sieci %1$s, więc sam nikogo nie usunie. Zgłoszenie trafia do tych, którzy mogą.</string>
+    <string name="report_quoted">%1$s: %2$s</string>
+    <string name="report_why_label">Dlaczego (opcjonalnie)</string>
+    <string name="report_send_ops">Wyślij operatorom %1$s</string>
+    <string name="report_copy">Skopiuj zgłoszenie</string>
+    <string name="report_ops_desc">Wysłane do operatorów trafia do nich jako notka widoczna tylko dla nich, z tym, co napisano, i powodem. Możesz też skopiować zgłoszenie i samodzielnie wysłać je zespołowi sieci; strona sieci mówi, jak się z nim skontaktować.</string>
+    <string name="report_copy_desc">Skopiuj zgłoszenie, by samodzielnie wysłać je zespołowi sieci. Strona sieci mówi, jak się z nim skontaktować, często przez e-mail lub na kanale zespołu.</string>
+    <string name="report_ignore_too">Ignoruj też %1$s</string>
+    <string name="report_sent">Zgłoszenie wysłane do operatorów %1$s.</string>
+    <string name="report_copied">Zgłoszenie skopiowane.</string>
+    <string name="report_about">Zgłoszenie dotyczące %1$s w %2$s.</string>
+    <string name="report_said_at">O %1$s ta osoba napisała: \"%2$s\"</string>
+    <string name="report_said">Ta osoba napisała: \"%1$s\"</string>
+    <string name="report_why">Powód: %1$s</string>
 </resources>

@@ -299,6 +299,21 @@ data class CloseAsk(val key: String, val parted: Boolean)
 /** An invite to [channel] on [netId] from [from], asking whether to join. */
 data class InvitePrompt(val netId: String, val from: String, val channel: String)
 
+/**
+ * The terms of use, shown with Agree before something you typed is sent, or only to read when
+ * [readOnly]. [pending] is what's sent once you agree, from a composer that has already let it go.
+ */
+data class TermsPrompt(val readOnly: Boolean = false, val pending: PendingInput? = null)
+
+/** Something typed, held until the terms of use are agreed to, then sent as [IrcViewModel.sendUserInput] would. */
+data class PendingInput(val raw: String, val targetKey: String?, val pasteGuard: Boolean)
+
+/**
+ * [nick] on [netId], reported from [buffer]: a channel, a private conversation, or null from
+ * elsewhere. [text] and [timeMs] are the message reported, if it's a message.
+ */
+data class ReportTarget(val netId: String, val buffer: String?, val nick: String, val text: String? = null, val timeMs: Long? = null)
+
 /** NickServ asking you to identify [nick] on a network with no login set: offered a password field. */
 data class IdentifyPrompt(val netId: String, val nick: String)
 
@@ -768,6 +783,8 @@ data class UiSettings(
     val artDetectionEnabled: Boolean = true,
 
     val welcomeCompleted: Boolean = false,
+    /** Agreed to the terms of use, which sending anything you type needs; asked on the welcome screen or first send. */
+    val termsAccepted: Boolean = false,
     /** The setup step after the welcome screen, asking for notifications. */
     val permissionsStepDone: Boolean = false,
     val appLanguage: String? = null,
@@ -1250,6 +1267,10 @@ data class UiState(
     val invitePrompts: List<InvitePrompt> = emptyList(),
     /** NickServ asking you to identify, on networks with no login set: the first is shown. */
     val identifyPrompts: List<IdentifyPrompt> = emptyList(),
+    /** The terms of use, shown to agree to before sending, or just to read. */
+    val termsPrompt: TermsPrompt? = null,
+    /** Someone, or a message of theirs, being reported. */
+    val reportTarget: ReportTarget? = null,
 
     val dccOffers: List<DccOffer> = emptyList(),
     val dccChatOffers: List<DccChatOffer> = emptyList(),

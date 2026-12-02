@@ -2,6 +2,9 @@
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.8.4] Unreleased
+### Added
+- Terms of use, in About and the user guide: the welcome screen's Agree and continue agrees to them, and anyone who set up earlier is asked once, the first time they send something. Reading never needs them.
+- Report, in a message's actions and a person's: sends a report to the channel's operators, as a notice only they see, or copies it for the network's staff, with your reason, and can ignore them too.
 
 ## [1.8.3] 2026-12-02
 ### Added

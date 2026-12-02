@@ -80,7 +80,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - DCC SEND/CHAT, including TLS-encrypted SSEND/SCHAT. RESUME support for file transfers and IPv6 support
 - An optional Links list (URL catcher) across every network, with `/urls` and `/url`
 - `irc://` / `ircs://` link handling, image/video previews, mIRC + ANSI colour and ASCII art rendering
-- Per-network ignore list, mute list, channel op tools, IRCop panel
+- Per-network ignore list, mute list, channel op tools, IRCop panel; Report sends a message or person to a channel's operators, or copies it for the network's staff
 - Joins, parts and quits can be hidden, filtered to people who spoke recently, or grouped into one line
 - Channel /list, lag indicator, nick `@` and `/command` autocompletion
 - Light, dark, Matrix, Terminal and high-contrast themes; adjustable fonts; 16 languages

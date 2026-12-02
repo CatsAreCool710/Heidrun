@@ -3532,4 +3532,40 @@
         <item>світлий</item>
         <item>дуже світлий</item>
     </string-array>
+    <string name="terms_title">Умови використання</string>
+    <string name="terms_intro">Heydrun з\'єднує вас із мережами, каналами й людьми IRC, якими керують інші. Його розробники не керують цими мережами, не бачать, що ви надсилаєте, і не можуть видалити нічого зі сказаного там.</string>
+    <string name="terms_agree_heading">На що ви погоджуєтеся</string>
+    <string name="terms_agree_text">Спілкуючись в IRC через Heydrun, ви погоджуєтеся дотримуватися законів там, де ви є, і правил кожної мережі й каналу, якими користуєтеся, та не публікувати неприйнятний вміст. Мережа чи канал може попередити, видалити або забанити того, хто порушує їхні правила.</string>
+    <string name="terms_objectionable_heading">Неприйнятний вміст</string>
+    <string name="terms_objectionable_text">Усе, що переслідує, цькує чи погрожує комусь або закликає до насильства проти когось; розпалює ненависть до людей за те, ким вони є, як-от за расу, етнічне походження, релігію, інвалідність, вік, стать, гендерну ідентичність чи сексуальну орієнтацію; будь-яким чином сексуально експлуатує дітей або наражає їх на небезпеку; відверто сексуальне там, де це небажано чи заборонено; поширює чиїсь приватні дані без дозволу; видає себе за іншого або обманює людей, щоб ошукати; є спамом чи флудить у каналі; або поширює шкідливе ПЗ чи іншим чином порушує закон.</string>
+    <string name="terms_reporting_heading">Скарги й блокування</string>
+    <string name="terms_reporting_text">«Поскаржитися», у діях повідомлення чи людини, надсилає скаргу тим, хто може вжити заходів: операторам каналу або команді мережі. «Ігнорувати» приховує те, що хтось пише. Якщо щось наражає когось на небезпеку, повідомте й поліцію.</string>
+    <string name="terms_warranty">Heydrun — вільна програма за GNU General Public License версії 3 або новішої й постачається без жодних гарантій. Коли ці умови змінюються, про це сказано в журналі змін.</string>
+    <string name="terms_agreed_already">Ви прийняли ці умови.</string>
+    <string name="terms_agree_send">Прийняти й надіслати</string>
+    <string name="terms_not_now">Не зараз</string>
+    <string name="terms_before_sending">Перш ніж щось надіслати, прийміть умови використання.</string>
+    <string name="welcome_terms_text">Продовжуючи, ви приймаєте умови використання: не публікувати неприйнятний вміст і дотримуватися правил кожної мережі.</string>
+    <string name="welcome_terms_read">Прочитати умови використання</string>
+    <string name="welcome_agree_continue">Прийняти й продовжити</string>
+    <string name="about_terms_desc">На що ви погоджуєтеся, спілкуючись в IRC через Heydrun</string>
+    <string name="notif_reply_terms_text">Не надіслано. Відкрийте Heydrun і спершу прийміть умови використання; ваша відповідь чекає в полі повідомлення.</string>
+    <string name="report_action">Поскаржитися…</string>
+    <string name="report_message_desc">Тим, хто може вжити заходів: операторам каналу або команді мережі</string>
+    <string name="report_nick_desc">Поскаржитися на %1$s операторам каналу або команді мережі</string>
+    <string name="report_title">Поскаржитися на %1$s</string>
+    <string name="report_intro">Heydrun не керує мережею %1$s, тож сам нікого видалити не може. Скарга йде тим, хто може.</string>
+    <string name="report_quoted">%1$s: %2$s</string>
+    <string name="report_why_label">Чому (необов\'язково)</string>
+    <string name="report_send_ops">Надіслати операторам %1$s</string>
+    <string name="report_copy">Скопіювати скаргу</string>
+    <string name="report_ops_desc">Надіслана операторам, скарга прийде їм сповіщенням, яке бачать лише вони, зі сказаним і причиною. Або скопіюйте скаргу, щоб самим надіслати її команді мережі; сайт мережі підкаже, як із нею зв\'язатися.</string>
+    <string name="report_copy_desc">Скопіюйте скаргу, щоб самим надіслати її команді мережі. Сайт мережі підкаже, як із нею зв\'язатися, часто поштою або в каналі команди.</string>
+    <string name="report_ignore_too">Ігнорувати й %1$s</string>
+    <string name="report_sent">Скаргу надіслано операторам %1$s.</string>
+    <string name="report_copied">Скаргу скопійовано.</string>
+    <string name="report_about">Скарга на %1$s у %2$s.</string>
+    <string name="report_said_at">О %1$s написав(ла): \"%2$s\"</string>
+    <string name="report_said">Написав(ла): \"%1$s\"</string>
+    <string name="report_why">Причина: %1$s</string>
 </resources>

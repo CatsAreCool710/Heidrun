@@ -279,6 +279,7 @@ import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.PersonRemove
 import androidx.compose.material3.BadgedBox
+import fail.terrible.dev.heydrun.askTerms
 import fail.terrible.dev.heydrun.ChatAction
 import fail.terrible.dev.heydrun.ChatFontStyle
 import fail.terrible.dev.heydrun.KeyCombo
@@ -905,11 +906,19 @@ fun ChatScreen(
         }
     }
 
+    var sendAfterTerms by remember { mutableStateOf(false) }
     fun sendNow() {
         // Spaces at the start are kept, as typed: an indent, or a line that starts with a slash
         // sent as text.
         val t = input.text.trimEnd()
         if (t.isBlank()) return
+        // Nothing is sent before the terms of use are agreed to: they're asked for, and what's
+        // typed stays in the box, sent once they're agreed to.
+        if (viewModel != null && !state.settings.termsAccepted) {
+            sendAfterTerms = true
+            viewModel.askTerms()
+            return
+        }
 
         // Build IRC formatting prefix based on active formatting state
         // Strip any leading IRC formatting bytes from the raw input for command detection.
@@ -965,6 +974,13 @@ fun ChatScreen(
             if (reply == null || !isCommand) pendingReply = null
             onSend(formattedText)
         }
+    }
+
+    // Agreed to: send what was waiting. Not now: it stays in the box, unsent.
+    LaunchedEffect(state.settings.termsAccepted, state.termsPrompt) {
+        if (!sendAfterTerms || state.termsPrompt != null) return@LaunchedEffect
+        sendAfterTerms = false
+        if (state.settings.termsAccepted) sendNow()
     }
 
     fun openNickActions(nickDisplay: String) {

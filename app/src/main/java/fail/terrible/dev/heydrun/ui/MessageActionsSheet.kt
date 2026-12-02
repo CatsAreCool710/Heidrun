@@ -65,6 +65,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.filled.Flag
+import fail.terrible.dev.heydrun.openReport
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.UiMessage
 import fail.terrible.dev.heydrun.UiState
@@ -263,6 +265,23 @@ internal fun MessageActionsSheet(
                         onSelectedMsgIdsChange(if (m != null) setOf(m.id) else emptySet())
                     }
                 )
+                // Report, for someone else's message: to those who can act on it, as Heydrun
+                // runs no network.
+                if (viewModel != null && ctxMsg.from != null && !ctxMsg.isMotd && selBufName != "*server*" &&
+                    !ctxMsg.from.equals(myNick, ignoreCase = true)
+                ) {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.report_action)) },
+                        supportingContent = { Text(stringResource(R.string.report_message_desc)) },
+                        leadingContent = {
+                            Icon(Icons.Default.Flag, contentDescription = null)
+                        },
+                        modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
+                            viewModel.openReport(selNetId, selBufName, ctxMsg.from, ctxMsg.text, ctxMsg.timeMs)
+                            onLongPressedMessageChange(null)
+                        }
+                    )
+                }
                 // Last of the actions, as it can't be taken back.
                 // Delete (message-redaction) on any message in a channel or query: the server
                 // decides who may delete what, and answers FAIL REDACT when we may not. The

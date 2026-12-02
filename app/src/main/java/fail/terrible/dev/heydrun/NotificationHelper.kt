@@ -1014,7 +1014,8 @@ class NotificationHelper(private val ctx: Context) {
      * Report an inline reply to [buffer] that could not be sent. The conversation is reposted so
      * it stops showing the reply as sending, or removed when this process never posted it.
      */
-    fun notifyReplyNotSent(networkId: String, buffer: String) {
+    /** A reply from a notification wasn't sent: [text] says why, by default that it wasn't connected. */
+    fun notifyReplyNotSent(networkId: String, buffer: String, text: String? = null) {
         ensureChannels()
         val tag = notifTagFor(networkId, buffer)
         val mgr = NotificationManagerCompat.from(ctx)
@@ -1022,7 +1023,7 @@ class NotificationHelper(private val ctx: Context) {
         val builder = NotificationCompat.Builder(ctx, CH_HIGHLIGHT_SILENT)
             .setSmallIcon(android.R.drawable.stat_notify_chat)
             .setContentTitle(ctx.getString(R.string.notif_reply_not_sent_title))
-            .setContentText(ctx.getString(R.string.notif_reply_not_sent_text, buffer))
+            .setContentText(text ?: ctx.getString(R.string.notif_reply_not_sent_text, buffer))
             .setAutoCancel(true)
         openBufferPendingIntent(networkId, buffer)?.let { builder.setContentIntent(it) }
         post(tag, nextNotifId(), builder.build())

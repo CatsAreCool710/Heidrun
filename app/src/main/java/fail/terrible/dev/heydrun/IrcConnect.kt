@@ -37,6 +37,7 @@ import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.TrustManager
+import javax.net.ssl.X509KeyManager
 import javax.net.ssl.X509TrustManager
 
 /**
@@ -188,7 +189,7 @@ internal fun IrcClient.openSocket(): Socket {
                         ByteArrayInputStream(cert.pkcs12).use { ks.load(it, pwdChars) }
                         val kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm())
                         kmf.init(ks, pwdChars)
-                        kmf.keyManagers
+                        arrayOf<KeyManager>(StoredCertKeyManager(kmf.keyManagers.filterIsInstance<X509KeyManager>().first(), ks, pwdChars))
                     }
                 } catch (t: Throwable) {
                     throw IllegalStateException(

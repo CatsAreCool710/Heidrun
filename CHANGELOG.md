@@ -86,6 +86,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- A client certificate with an Ed25519 key, as Libera.Chat's CertFP guide makes, can be used. It couldn't be read at all before, and even read, Android only ever asked for an RSA or EC key, so the certificate was never sent. A phone whose Android can't use Ed25519 says so when you save, and suggests Certificate for this network instead.
 - Replacing a network's client certificate with a file that couldn't be used deleted the certificate it had, so it connected with none. The old one now stays until the new one is in.
 - A client certificate chosen with a key that isn't its own is refused when you save the network, saying the key doesn't match. Before, it was saved, and the server only turned it away when connecting. A certificate file with its chain in another order works too: the one the key is for goes first.
 - A client certificate's key in the form `openssl ec` and `openssl ecparam -genkey` write, beginning EC PRIVATE KEY, is accepted. Before, only the PRIVATE KEY form was, and Heydrun asked for that.

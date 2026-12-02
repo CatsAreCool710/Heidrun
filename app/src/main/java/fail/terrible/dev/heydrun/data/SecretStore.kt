@@ -423,7 +423,7 @@ class SecretStore(private val ctx: Context) {
 
     private fun decodePkcs8PrivateKey(pkcs8: ByteArray): PrivateKey {
         val spec = PKCS8EncodedKeySpec(pkcs8)
-        val algs = listOf("RSA", "EC", "DSA")
+        val algs = listOf("RSA", "EC", "DSA", "Ed25519")
         var last: Throwable? = null
         for (a in algs) {
             try {
@@ -432,6 +432,9 @@ class SecretStore(private val ctx: Context) {
                 last = t
             }
         }
+        // Ed25519, as Libera's guide makes, needs Android's crypto from 2025 or later.
+        if (isEd25519(pkcs8)) throw IllegalArgumentException(
+            "This phone can't use an Ed25519 key yet. Use Certificate for this network instead, or make the key with -newkey ec or -newkey rsa", last)
         throw IllegalArgumentException("Unable to parse private key", last)
     }
 
@@ -454,9 +457,16 @@ class SecretStore(private val ctx: Context) {
         return out.toByteArray()
     }
 
+    /** Whether a PKCS#8 key is Ed25519: its algorithm is OID 1.3.101.112. */
+    private fun isEd25519(pkcs8: ByteArray): Boolean = runCatching {
+        org.bouncycastle.asn1.pkcs.PrivateKeyInfo.getInstance(pkcs8).privateKeyAlgorithm.algorithm.id == "1.3.101.112"
+    }.getOrDefault(false)
+
     /** Whether [key] signs what [cert]'s public key verifies: they're a pair. */
     private fun signsFor(key: PrivateKey, cert: X509Certificate): Boolean = runCatching {
         val alg = when (key.algorithm) {
+            // Android names it by its OID.
+            "Ed25519", "EdDSA", "1.3.101.112" -> "Ed25519"
             "EC" -> "SHA256withECDSA"
             "DSA" -> "SHA256withDSA"
             else -> "SHA256with" + key.algorithm

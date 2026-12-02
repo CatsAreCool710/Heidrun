@@ -31,6 +31,8 @@ import java.security.SecureRandom
 import java.security.cert.X509Certificate
 import java.security.spec.ECGenParameterSpec
 import java.util.Date
+import javax.net.ssl.SSLEngine
+import javax.net.ssl.X509ExtendedKeyManager
 import javax.net.ssl.X509KeyManager
 import javax.security.auth.x500.X500Principal
 
@@ -109,4 +111,39 @@ internal class KeystoreKeyManager(private val alias: String) : X509KeyManager {
         (ks.getCertificate(this.alias) as? X509Certificate)?.let { arrayOf(it) }
 
     override fun getPrivateKey(alias: String?): PrivateKey? = ks.getKey(this.alias, null) as? PrivateKey
+}
+
+/**
+ * A stored client certificate's key manager ([inner], made from [ks]), which also offers the
+ * file's one key when [inner] finds none for the key types asked for. Android asks only for EC
+ * or RSA keys, even of a server that takes Ed25519, so an Ed25519 key was never sent. A file
+ * with several keys gets no such choice made for it.
+ */
+internal class StoredCertKeyManager(
+    private val inner: X509KeyManager,
+    private val ks: KeyStore,
+    private val password: CharArray?,
+) : X509ExtendedKeyManager() {
+    private val only: String? = ks.aliases().toList().singleOrNull { ks.isKeyEntry(it) }
+
+    override fun chooseClientAlias(keyType: Array<out String>?, issuers: Array<out Principal>?, socket: Socket?): String? =
+        inner.chooseClientAlias(keyType, issuers, socket) ?: only
+
+    override fun chooseEngineClientAlias(keyType: Array<out String>?, issuers: Array<out Principal>?, engine: SSLEngine?): String? =
+        (inner as? X509ExtendedKeyManager)?.chooseEngineClientAlias(keyType, issuers, engine) ?: only
+
+    override fun getClientAliases(keyType: String?, issuers: Array<out Principal>?): Array<String>? =
+        inner.getClientAliases(keyType, issuers)
+
+    override fun chooseServerAlias(keyType: String?, issuers: Array<out Principal>?, socket: Socket?): String? = null
+
+    override fun getServerAliases(keyType: String?, issuers: Array<out Principal>?): Array<String>? = null
+
+    override fun getCertificateChain(alias: String?): Array<X509Certificate>? =
+        if (alias != null && alias == only) ks.getCertificateChain(only)?.map { it as X509Certificate }?.toTypedArray()
+        else inner.getCertificateChain(alias)
+
+    override fun getPrivateKey(alias: String?): PrivateKey? =
+        if (alias != null && alias == only) ks.getKey(only, password) as? PrivateKey
+        else inner.getPrivateKey(alias)
 }

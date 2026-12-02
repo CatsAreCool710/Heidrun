@@ -42,7 +42,8 @@ import javax.net.ssl.X509KeyManager
 
 /**
  * Client certificates as they're picked on the network screen, in each form openssl writes them:
- * one PEM file, a certificate and key apart (PKCS#8, encrypted, or RSA's older form), or a .p12.
+ * one PEM file (Ed25519 too, as Libera's guide makes it), a certificate and key apart (PKCS#8,
+ * encrypted, or RSA's and EC's older forms), or a .p12.
  * What's stored is opened as a connection opens it, and its key has to sign for its certificate.
  * The files are under test resources, made with openssl 3 at its defaults.
  */
@@ -79,7 +80,11 @@ class ClientCertImportTest {
     }
 
     private fun signsFor(key: PrivateKey, cert: X509Certificate): Boolean {
-        val alg = if (key.algorithm == "EC") "SHA256withECDSA" else "SHA256withRSA"
+        val alg = when (key.algorithm) {
+            "EC" -> "SHA256withECDSA"
+            "EdDSA", "Ed25519", "1.3.101.112" -> "Ed25519"
+            else -> "SHA256withRSA"
+        }
         val data = "heydrun".toByteArray()
         val sig = Signature.getInstance(alg).apply { initSign(key); update(data) }.sign()
         return Signature.getInstance(alg).apply { initVerify(cert.publicKey); update(data) }.verify(sig)
@@ -162,6 +167,40 @@ class ClientCertImportTest {
         }
         // Nothing kept of it.
         assertEquals(before, stored())
+    }
+
+    @Test
+    fun anEd25519KeyAsLiberasGuideMakesIt() {
+        // openssl req -x509 -new -newkey ed25519 -sha256 -nodes -out libera.pem -keyout libera.pem
+        importAndOpen(draft(ClientCertFormat.PEM_BUNDLE, uri("libera-ed25519.pem")), "heydrun-test-ed")
+    }
+
+    /** Android asks a key manager for EC or RSA keys only, whatever the server takes. */
+    @Test
+    fun anEd25519KeyIsOfferedWhenOnlyEcOrRsaIsAskedFor() {
+        val cert = store.loadTlsClientCert(net, store.importClientCert(net, draft(ClientCertFormat.PEM_BUNDLE, uri("libera-ed25519.pem"))).certId)!!
+        val pwd = cert.password?.toCharArray()
+        val ks = KeyStore.getInstance("PKCS12").apply { cert.pkcs12.inputStream().use { load(it, pwd) } }
+        val inner = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm())
+            .apply { init(ks, pwd) }.keyManagers.single() as X509KeyManager
+        assertNull(inner.chooseClientAlias(arrayOf("EC", "RSA"), null, null))
+        val km = StoredCertKeyManager(inner, ks, pwd)
+        val alias = km.chooseClientAlias(arrayOf("EC", "RSA"), null, null)
+        assertTrue(signsFor(km.getPrivateKey(alias)!!, km.getCertificateChain(alias)!![0]))
+        assertEquals("CN=heydrun-test-ed", km.getCertificateChain(alias)!![0].subjectX500Principal.name)
+    }
+
+    @Test
+    fun anRsaKeyIsStillChosenAsBefore() {
+        val cert = store.loadTlsClientCert(net, store.importClientCert(net, draft(ClientCertFormat.PEM_BUNDLE, uri("rsa.crt", "rsa.key"))).certId)!!
+        val pwd = cert.password?.toCharArray()
+        val ks = KeyStore.getInstance("PKCS12").apply { cert.pkcs12.inputStream().use { load(it, pwd) } }
+        val inner = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm())
+            .apply { init(ks, pwd) }.keyManagers.single() as X509KeyManager
+        val km = StoredCertKeyManager(inner, ks, pwd)
+        assertEquals(inner.chooseClientAlias(arrayOf("RSA"), null, null), km.chooseClientAlias(arrayOf("RSA"), null, null))
+        val alias = km.chooseClientAlias(arrayOf("RSA"), null, null)
+        assertTrue(signsFor(km.getPrivateKey(alias)!!, km.getCertificateChain(alias)!![0]))
     }
 
     @Test

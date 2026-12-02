@@ -10,6 +10,9 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - The welcome screen's terms are shorter: servers are run by others, not Heydrun's maker; follow their rules and etiquette.
 ### Removed
 - The intro tour, and Intro tour in Settings. After the welcome and permissions steps, Heydrun goes straight to your networks.
+### Fixed
+- Opening a conversation no longer says Loading older messages when Heydrun fetches its history by itself; pressing Load older messages still says so, and when they arrive.
+- A channel opened just after turning on Keep history shows its log again, rather than only Now talking.
 
 ## [1.8.3] 2026-12-02
 ### Added

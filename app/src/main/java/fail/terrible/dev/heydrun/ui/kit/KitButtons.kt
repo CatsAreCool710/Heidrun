@@ -72,8 +72,9 @@ enum class ButtonStyle { FILLED, TONAL, OUTLINED, TEXT }
  *
  * While [loading], the button shows a spinner and [loadingLabel] in place of [label], and a press
  * does nothing; it stays enabled, so keyboard and screen reader focus isn't dropped. When loading
- * ends, [doneLabel] is said as its state for a few seconds. With a [loadingLabel], the label is a
- * polite live region, so the change is heard without moving focus.
+ * ends, [doneLabel] is said as its state for a few seconds. With a [loadingLabel], once the button
+ * is pressed the label is a polite live region until the load ends, so the change is heard without
+ * moving focus; a load started some other way changes the label silently.
  */
 @Composable
 fun KitButton(
@@ -95,25 +96,31 @@ fun KitButton(
 ) {
     var wasLoading by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(loading) }
     var justDone by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    // Only a load this button started is said: one the app starts by itself, such as the history
+    // fetched on opening a conversation, changes the label without speaking.
+    var pressed by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(loading) {
-        if (wasLoading && !loading && doneLabel != null) {
-            justDone = true
-            wasLoading = false
-            kotlinx.coroutines.delay(4_000)
-            justDone = false
+        if (wasLoading && !loading) {
+            if (doneLabel != null) {
+                justDone = true
+                wasLoading = false
+                kotlinx.coroutines.delay(4_000)
+                justDone = false
+            }
+            pressed = false
         }
         wasLoading = loading
     }
     val shownLabel = if (loading && loadingLabel != null) loadingLabel else label
-    val click: () -> Unit = { if (!loading) onClick() }
+    val click: () -> Unit = { if (!loading) { pressed = true; onClick() } }
     val m = modifier
         .then(if (large) Modifier.heightIn(min = 52.dp) else Modifier)
         .focusHighlight(RoundedCornerShape(if (large) 14.dp else 50.dp))
         .then(if (description != null && !loading) Modifier.semantics { contentDescription = description } else Modifier)
         .then(if (loadingLabel != null) Modifier.semantics {
             // While loading, the label itself says so; a state too would read it twice.
-            if (!loading && justDone && doneLabel != null) stateDescription = doneLabel
-            liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+            if (!loading && justDone && doneLabel != null && pressed) stateDescription = doneLabel
+            if (pressed) liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
         } else Modifier)
     val error = MaterialTheme.colorScheme.error
     val shape = if (large) RoundedCornerShape(14.dp) else ButtonDefaults.shape

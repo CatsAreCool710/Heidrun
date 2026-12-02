@@ -104,17 +104,31 @@ class KitAccessibilityTest {
     @Test
     fun aLoadingButtonSaysSoStaysFocusableAndIgnoresPresses() {
         var pressed = 0
-        var loading by mutableStateOf(true)
-        rule.setContent { KitButton("Connect", { pressed++ }, loading = loading, loadingLabel = "Connecting…", doneLabel = "Connected") }
+        var loading by mutableStateOf(false)
+        rule.setContent { KitButton("Connect", { pressed++; loading = true }, loading = loading, loadingLabel = "Connecting…", doneLabel = "Connected") }
+        rule.onNodeWithText("Connect").performClick()
         rule.onNodeWithText("Connecting…").assertIsEnabled()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
             .performClick()
-        assertEquals(0, pressed)
+        assertEquals(1, pressed)
         loading = false
         rule.waitForIdle()
         // Done: said as its state for a moment, without moving focus.
         rule.onNodeWithText("Connect")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Connected"))
+    }
+
+    @Test
+    fun aLoadTheButtonDidntStartIsntSaid() {
+        // As when opening a conversation fetches its history by itself.
+        var loading by mutableStateOf(true)
+        rule.setContent { KitButton("Load older", {}, loading = loading, loadingLabel = "Loading…", doneLabel = "Loaded") }
+        rule.onNodeWithText("Loading…").assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.LiveRegion))
+        loading = false
+        rule.waitForIdle()
+        rule.onNodeWithText("Load older")
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.LiveRegion))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.StateDescription))
     }
 
     @Test

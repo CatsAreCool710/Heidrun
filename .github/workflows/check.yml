@@ -56,11 +56,15 @@ jobs:
 
       # Robolectric downloads Android's own libraries into ~/.m2, which the Gradle cache doesn't
       # keep, so every run fetched them again, and one failed download failed every test using it.
+      # A cache is never saved over, so its key names the Android versions the tests run on
+      # (@Config(sdk = ...)): a test on a new one changes the key, and the next passing run keeps
+      # that version's libraries too. Without that, DccTransferTest's Android 9 was fetched anew
+      # on every run.
       - uses: actions/cache@v6
         if: matrix.name == 'unit-tests'
         with:
           path: ~/.m2/repository/org/robolectric
-          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          key: robolectric-sdk28-35-${{ hashFiles('gradle/libs.versions.toml') }}
           restore-keys: robolectric-
 
       - name: Run ${{ matrix.tasks }}

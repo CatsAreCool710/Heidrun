@@ -1,6 +1,8 @@
 # Changelog
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
+## [1.8.6] Unreleased
+
 ## [1.8.5] 2026-12-02
 ### Added
 - /sysinfo parts for charging, video formats in hardware, the Widevine DRM level, other input devices, phone state, region, security and DNS, and more in memory, storage, graphics, heat, display, screen, hardware, software and carrier. None needs a new permission.

@@ -150,7 +150,7 @@ internal fun makerAndroidVersion(): String? {
 }
 
 /** The Wi-Fi standard, Wi-Fi 6 and so on, from ScanResult's WIFI_STANDARD_ numbers. */
-private fun wifiStandardName(standard: Int): String? = when (standard) {
+internal fun wifiStandardName(standard: Int): String? = when (standard) {
     1 -> "Wi-Fi 1 to 3"
     4 -> "Wi-Fi 4"
     5 -> "Wi-Fi 5"
@@ -161,13 +161,14 @@ private fun wifiStandardName(standard: Int): String? = when (standard) {
 }
 
 /** The security of the Wi-Fi network, from WifiInfo's SECURITY_TYPE_ numbers. */
-private fun wifiSecurityName(type: Int): String? = when (type) {
+internal fun wifiSecurityName(type: Int): String? = when (type) {
     0 -> "open"
     1 -> "WEP"
     2 -> "WPA2"
-    3, 9 -> "WPA enterprise"
+    3 -> "WPA enterprise"
     4 -> "WPA3"
-    5 -> "WPA3 enterprise"
+    5 -> "WPA3 enterprise 192-bit"
+    9 -> "WPA3 enterprise"
     6 -> "enhanced open"
     else -> null
 }

@@ -79,4 +79,18 @@ class VmSysinfoFormatTest : VmTest() {
         assertEquals("1.0GB total, 0B (0.0%) used, 2.0GB (100.0%) free", with { this }.vm.fmtAmounts(gib, 2 * gib))
         assertEquals("0B total, 0B (0.0%) used, 0B (100.0%) free", with { this }.vm.fmtAmounts(0, 0))
     }
+
+    /** Named by Android's own numbers for them, not by guesses at them. */
+    @Test
+    fun wifiSecurityAndStandardsByAndroidsNumbers() {
+        assertEquals("WPA2", wifiSecurityName(android.net.wifi.WifiInfo.SECURITY_TYPE_PSK))
+        assertEquals("WPA3", wifiSecurityName(android.net.wifi.WifiInfo.SECURITY_TYPE_SAE))
+        assertEquals("WPA enterprise", wifiSecurityName(android.net.wifi.WifiInfo.SECURITY_TYPE_EAP))
+        assertEquals("WPA3 enterprise", wifiSecurityName(android.net.wifi.WifiInfo.SECURITY_TYPE_EAP_WPA3_ENTERPRISE))
+        assertEquals("WPA3 enterprise 192-bit", wifiSecurityName(android.net.wifi.WifiInfo.SECURITY_TYPE_EAP_WPA3_ENTERPRISE_192_BIT))
+        assertEquals("enhanced open", wifiSecurityName(android.net.wifi.WifiInfo.SECURITY_TYPE_OWE))
+        assertEquals("Wi-Fi 6", wifiStandardName(android.net.wifi.ScanResult.WIFI_STANDARD_11AX))
+        assertEquals("Wi-Fi 7", wifiStandardName(android.net.wifi.ScanResult.WIFI_STANDARD_11BE))
+        assertEquals("WiGig", wifiStandardName(android.net.wifi.ScanResult.WIFI_STANDARD_11AD))
+    }
 }

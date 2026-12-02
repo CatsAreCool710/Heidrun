@@ -38,6 +38,7 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("fail.terrible.dev.heydrun", appContext.packageName)
+        // Debug and test builds add a suffix, such as .debug, so they install beside the release.
+        assertEquals("fail.terrible.dev.heydrun", appContext.packageName.substringBefore(".debug").substringBefore(".uitest"))
     }
 }

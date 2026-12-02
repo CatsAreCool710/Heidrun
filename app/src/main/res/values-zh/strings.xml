@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">基带版本</string>
     <string name="sysinfo_part_timezone">时区</string>
     <string name="sysinfo_part_carrier">移动运营商</string>
-    <string name="sysinfo_part_addresses">IP 地址</string>
+    <string name="sysinfo_part_private_addresses">私有 IP 地址</string>
+    <string name="sysinfo_part_public_addresses">公共 IP 地址</string>
     <string name="sysinfo_part_devicename">你设置的设备名称</string>
     <string name="setting_auto_reconnect">自动重连</string>
     <string name="setting_reconnect_interval">重连间隔（秒）</string>

@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">إصدار النطاق الأساسي</string>
     <string name="sysinfo_part_timezone">المنطقة الزمنية</string>
     <string name="sysinfo_part_carrier">شركة الاتصالات</string>
-    <string name="sysinfo_part_addresses">عناوين IP</string>
+    <string name="sysinfo_part_private_addresses">عناوين IP الخاصة</string>
+    <string name="sysinfo_part_public_addresses">عناوين IP العامة</string>
     <string name="sysinfo_part_devicename">اسم الجهاز الذي اخترته</string>
     <string name="setting_auto_reconnect">إعادة الاتصال تلقائيًا</string>
     <string name="setting_reconnect_interval">فترة إعادة الاتصال (ثوانٍ)</string>

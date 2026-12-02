@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">Baseband version</string>
     <string name="sysinfo_part_timezone">Time zone</string>
     <string name="sysinfo_part_carrier">Mobile carrier</string>
-    <string name="sysinfo_part_addresses">IP addresses</string>
+    <string name="sysinfo_part_private_addresses">Private IP addresses</string>
+    <string name="sysinfo_part_public_addresses">Public IP addresses</string>
     <string name="sysinfo_part_devicename">Device name you set</string>
     <string name="setting_auto_reconnect">Auto-reconnect</string>
     <string name="setting_reconnect_interval">Reconnect interval (seconds)</string>

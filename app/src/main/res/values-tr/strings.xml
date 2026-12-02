@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">Ana bant sürümü</string>
     <string name="sysinfo_part_timezone">Saat dilimi</string>
     <string name="sysinfo_part_carrier">Mobil operatör</string>
-    <string name="sysinfo_part_addresses">IP adresleri</string>
+    <string name="sysinfo_part_private_addresses">Özel IP adresleri</string>
+    <string name="sysinfo_part_public_addresses">Genel IP adresleri</string>
     <string name="sysinfo_part_devicename">Verdiğin cihaz adı</string>
     <string name="setting_auto_reconnect">Otomatik yeniden bağlan</string>
     <string name="setting_reconnect_interval">Yeniden bağlanma aralığı (saniye)</string>

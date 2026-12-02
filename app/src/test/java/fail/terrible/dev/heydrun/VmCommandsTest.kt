@@ -51,12 +51,23 @@ class VmCommandsTest : VmTest() {
     }
 
     @Test
+    fun privateAndPublicAddressesAreToldApart() {
+        fun ip(s: String) = java.net.InetAddress.getByName(s)
+        for (a in listOf("192.168.1.5", "10.0.0.2", "172.20.1.1", "100.70.3.4", "169.254.1.1", "fe80::1", "fd12:3456::1")) {
+            assertTrue(a, isPrivateAddress(ip(a)))
+        }
+        for (a in listOf("8.8.8.8", "172.32.0.1", "100.128.0.1", "2001:db8::1", "2a00:1450:4001::1")) {
+            assertTrue(a, !isPrivateAddress(ip(a)))
+        }
+    }
+
+    @Test
     fun theDeviceNameIsSentOnlyWhenChosenAndNeverAsSafe() {
         val h = app { copy(sysinfoParts = setOf("app")) }
         android.provider.Settings.Global.putString(h.ctx.contentResolver, android.provider.Settings.Global.DEVICE_NAME, "Alex's phone")
         assertEquals("Device name: Alex's phone", h.vm.sysInfoPart("devicename"))
         // Among those that say who or where you are, apart from the merely revealing.
-        assertEquals(setOf("timezone", "carrier", "addresses", "devicename"),
+        assertEquals(setOf("timezone", "carrier", "privateaddresses", "publicaddresses", "devicename"),
             SYSINFO_PART_LIST.filter { it.veryRevealing }.map { it.key }.toSet())
         assertTrue(SYSINFO_PART_LIST.filter { it.veryRevealing }.all { it.revealing && !it.usual })
         h.type("/sysinfo -show")

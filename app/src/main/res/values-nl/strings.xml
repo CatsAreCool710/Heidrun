@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">Basebandversie</string>
     <string name="sysinfo_part_timezone">Tijdzone</string>
     <string name="sysinfo_part_carrier">Mobiele provider</string>
-    <string name="sysinfo_part_addresses">IP-adressen</string>
+    <string name="sysinfo_part_private_addresses">Privé-IP-adressen</string>
+    <string name="sysinfo_part_public_addresses">Openbare IP-adressen</string>
     <string name="sysinfo_part_devicename">Apparaatnaam die je hebt ingesteld</string>
     <string name="setting_auto_reconnect">Automatisch opnieuw verbinden</string>
     <string name="setting_reconnect_interval">Herverbindingsinterval (seconden)</string>

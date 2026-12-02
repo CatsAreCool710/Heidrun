@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">Wersja pasma podstawowego</string>
     <string name="sysinfo_part_timezone">Strefa czasowa</string>
     <string name="sysinfo_part_carrier">Operator komórkowy</string>
-    <string name="sysinfo_part_addresses">Adresy IP</string>
+    <string name="sysinfo_part_private_addresses">Prywatne adresy IP</string>
+    <string name="sysinfo_part_public_addresses">Publiczne adresy IP</string>
     <string name="sysinfo_part_devicename">Nadana nazwa urządzenia</string>
     <string name="setting_auto_reconnect">Automatyczne ponowne łączenie</string>
     <string name="setting_reconnect_interval">Interwał ponownego łączenia (sekundy)</string>

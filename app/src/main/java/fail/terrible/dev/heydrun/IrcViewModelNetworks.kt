@@ -324,9 +324,22 @@ internal val SYSINFO_PART_LIST = listOf(
     // where you're online, and the phone's name often your own.
     SysinfoPart("timezone", R.string.sysinfo_part_timezone, veryRevealing = true),
     SysinfoPart("carrier", R.string.sysinfo_part_carrier, veryRevealing = true),
-    SysinfoPart("addresses", R.string.sysinfo_part_addresses, veryRevealing = true),
+    SysinfoPart("privateaddresses", R.string.sysinfo_part_private_addresses, veryRevealing = true),
+    SysinfoPart("publicaddresses", R.string.sysinfo_part_public_addresses, veryRevealing = true),
     SysinfoPart("devicename", R.string.sysinfo_part_devicename, veryRevealing = true),
 )
+
+/**
+ * Whether [a] is reached only from its own network: home and office ranges, a carrier's shared
+ * 100.64.0.0/10, link-local addresses, and unique local IPv6 (fc00::/7).
+ */
+internal fun isPrivateAddress(a: java.net.InetAddress): Boolean = when (a) {
+    is java.net.Inet4Address -> a.isSiteLocalAddress || a.isLinkLocalAddress || a.isLoopbackAddress ||
+        ((a.address[0].toInt() and 0xff) == 100 && (a.address[1].toInt() and 0xc0) == 64)
+    is java.net.Inet6Address -> a.isSiteLocalAddress || a.isLinkLocalAddress || a.isLoopbackAddress ||
+        (a.address[0].toInt() and 0xfe) == 0xfc
+    else -> false
+}
 
 /** The parts /sysinfo can send, by key. */
 internal val SYSINFO_PARTS: List<String> = SYSINFO_PART_LIST.map { it.key }
@@ -379,7 +392,7 @@ private val SYSINFO_LABELS = mapOf(
     "sleep" to "Since restart", "network" to "Network", "netdetail" to "Connection",
     "screenreader" to "Screen reader", "accessibility" to "Accessibility", "heydrun" to "Heydrun",
     "automation" to "Automation", "services" to "Other accessibility services", "build" to "Build", "baseband" to "Baseband",
-    "timezone" to "Time zone", "carrier" to "Carrier", "addresses" to "Addresses", "devicename" to "Device name",
+    "timezone" to "Time zone", "carrier" to "Carrier", "privateaddresses" to "Private addresses", "publicaddresses" to "Public addresses", "devicename" to "Device name",
     "traffic" to "Data since restart", "restarts" to "Times started", "wifi" to "Wi-Fi",
 )
 
@@ -531,9 +544,16 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             "${zone.id} (UTC$offset)"
         }
         "carrier" -> appContext.getSystemService(android.telephony.TelephonyManager::class.java)?.networkOperatorName
-        "addresses" -> {
+        // Those only the network itself reaches, and those reachable from the internet. The
+        // address a router or carrier shows the internet for IPv4 isn't the phone's to know.
+        "privateaddresses", "publicaddresses" -> {
             val cm = appContext.getSystemService(android.net.ConnectivityManager::class.java)
-            cm?.getLinkProperties(cm.activeNetwork)?.linkAddresses?.mapNotNull { it.address?.hostAddress?.substringBefore('%') }?.joinToString(", ")
+            val private = key == "privateaddresses"
+            cm?.getLinkProperties(cm.activeNetwork)?.linkAddresses
+                ?.mapNotNull { it.address }
+                ?.filter { isPrivateAddress(it) == private }
+                ?.mapNotNull { it.hostAddress?.substringBefore('%') }
+                ?.joinToString(", ")
         }
         // The name the phone was given in its settings, which is often its owner's.
         "devicename" -> android.provider.Settings.Global.getString(appContext.contentResolver, android.provider.Settings.Global.DEVICE_NAME)

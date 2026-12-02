@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">Версія модему</string>
     <string name="sysinfo_part_timezone">Часовий пояс</string>
     <string name="sysinfo_part_carrier">Оператор зв\'язку</string>
-    <string name="sysinfo_part_addresses">IP-адреси</string>
+    <string name="sysinfo_part_private_addresses">Приватні IP-адреси</string>
+    <string name="sysinfo_part_public_addresses">Публічні IP-адреси</string>
     <string name="sysinfo_part_devicename">Задана назва пристрою</string>
     <string name="setting_auto_reconnect">Автоматичне перепідключення</string>
     <string name="setting_reconnect_interval">Інтервал перепідключення (секунди)</string>

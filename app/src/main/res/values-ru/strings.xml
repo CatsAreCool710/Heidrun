@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">Версия прошивки модуля связи</string>
     <string name="sysinfo_part_timezone">Часовой пояс</string>
     <string name="sysinfo_part_carrier">Оператор связи</string>
-    <string name="sysinfo_part_addresses">IP-адреса</string>
+    <string name="sysinfo_part_private_addresses">Частные IP-адреса</string>
+    <string name="sysinfo_part_public_addresses">Публичные IP-адреса</string>
     <string name="sysinfo_part_devicename">Заданное имя устройства</string>
     <string name="setting_auto_reconnect">Автоматическое переподключение</string>
     <string name="setting_reconnect_interval">Интервал переподключения (сек.)</string>

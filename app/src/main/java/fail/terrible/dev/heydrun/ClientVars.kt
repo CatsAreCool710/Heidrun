@@ -31,7 +31,7 @@ internal val CLIENT_VAR_NAMES = listOf(
     // As /sysinfo's parts give them.
     "graphics", "batteryhealth", "power", "chip", "cpufreq", "gles", "display", "screen", "screens", "fold", "hardware", "features", "cameras", "haptics", "audio", "keyboards", "keyboard", "developer",
     "sensors", "software", "sleep", "netdetail", "accessibility", "heydrun", "automation", "services", "build", "baseband",
-    "timezone", "carrier", "addresses", "devicename", "traffic", "restarts", "wifi",
+    "timezone", "carrier", "privateaddresses", "publicaddresses", "devicename", "traffic", "restarts", "wifi",
     // What's playing, as /np has it.
     "track", "title", "artist", "album", "player", "albumartist", "genre", "year", "tracknumber", "disc",
     "composer", "show", "length", "position", "remaining", "progress", "playstate", "speed", "output", "volume", "link",

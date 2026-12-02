@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">Alapsáv-verzió</string>
     <string name="sysinfo_part_timezone">Időzóna</string>
     <string name="sysinfo_part_carrier">Mobilszolgáltató</string>
-    <string name="sysinfo_part_addresses">IP-címek</string>
+    <string name="sysinfo_part_private_addresses">Privát IP-címek</string>
+    <string name="sysinfo_part_public_addresses">Nyilvános IP-címek</string>
     <string name="sysinfo_part_devicename">Az általad adott eszköznév</string>
     <string name="setting_auto_reconnect">Auto-újrakapcsolódás</string>
     <string name="setting_reconnect_interval">Újrakapcsolódási időköz (másodperc)</string>

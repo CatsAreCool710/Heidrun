@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">ベースバンドバージョン</string>
     <string name="sysinfo_part_timezone">タイムゾーン</string>
     <string name="sysinfo_part_carrier">携帯キャリア</string>
-    <string name="sysinfo_part_addresses">IP アドレス</string>
+    <string name="sysinfo_part_private_addresses">プライベート IP アドレス</string>
+    <string name="sysinfo_part_public_addresses">パブリック IP アドレス</string>
     <string name="sysinfo_part_devicename">設定したデバイス名</string>
     <string name="setting_auto_reconnect">自動再接続</string>
     <string name="setting_reconnect_interval">再接続間隔 (秒)</string>

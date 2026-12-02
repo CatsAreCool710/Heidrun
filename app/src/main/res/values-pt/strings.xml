@@ -452,7 +452,8 @@
     <string name="sysinfo_part_baseband">Versão de banda base</string>
     <string name="sysinfo_part_timezone">Fuso horário</string>
     <string name="sysinfo_part_carrier">Operadora móvel</string>
-    <string name="sysinfo_part_addresses">Endereços IP</string>
+    <string name="sysinfo_part_private_addresses">Endereços IP privados</string>
+    <string name="sysinfo_part_public_addresses">Endereços IP públicos</string>
     <string name="sysinfo_part_devicename">Nome do aparelho que você definiu</string>
     <string name="setting_auto_reconnect">Reconexão automática</string>
     <string name="setting_reconnect_interval">Intervalo de reconexão (segundos)</string>

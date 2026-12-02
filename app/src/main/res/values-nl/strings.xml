@@ -10,7 +10,7 @@
     <string name="welcome_nick_helper">Dit wordt gebruikt in alle standaard serverprofielen.</string>
     <string name="welcome_continue">Doorgaan</string>
     <string name="welcome_keeping_heading">Gesprekken bewaren</string>
-    <string name="welcome_keeping_intro">Alles staat eerst uit. Je kunt het later wijzigen in Instellingen, Geschiedenis en logs.</string>
+    <string name="welcome_keeping_intro">Je kunt dit later wijzigen in Instellingen, Geschiedenis en logs.</string>
     <string name="welcome_keep_logs">Tekstlogs bijhouden</string>
     <string name="welcome_keep_logs_desc">Een tekstbestand per gesprek, om te exporteren of in andere apps te lezen.</string>
     <string name="welcome_nick_error_empty">Bijnaam mag niet leeg zijn</string>
@@ -3510,7 +3510,7 @@
     <string name="terms_agree_send">Akkoord en versturen</string>
     <string name="terms_not_now">Niet nu</string>
     <string name="terms_before_sending">Stem eerst in met de gebruiksvoorwaarden voordat je iets verstuurt.</string>
-    <string name="welcome_terms_text">Door verder te gaan stem je in met de gebruiksvoorwaarden: geen aanstootgevende inhoud plaatsen en de regels van elk netwerk volgen.</string>
+    <string name="welcome_terms_text">Heydrun verbindt je met IRC-servers die door anderen worden beheerd, niet door de maker van Heydrun. Volg de regels en omgangsvormen van elke server en elk kanaal waar je komt, en plaats niets kwetsends of beledigends.</string>
     <string name="welcome_terms_read">Gebruiksvoorwaarden lezen</string>
     <string name="welcome_agree_continue">Akkoord en doorgaan</string>
     <string name="about_terms_desc">Waarmee je instemt als je via Heydrun op IRC praat</string>

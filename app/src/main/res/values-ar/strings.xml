@@ -10,7 +10,7 @@
     <string name="welcome_nick_helper">سيتم استخدامه في جميع ملفات تعريف الخوادم الافتراضية.</string>
     <string name="welcome_continue">متابعة</string>
     <string name="welcome_keeping_heading">حفظ المحادثات</string>
-    <string name="welcome_keeping_intro">كلها متوقفة في البداية. يمكنك تغييرها لاحقًا من الإعدادات، السجل والسجلات.</string>
+    <string name="welcome_keeping_intro">يمكنك تغييرها لاحقًا من الإعدادات، السجل والسجلات.</string>
     <string name="welcome_keep_logs">حفظ سجلات نصية</string>
     <string name="welcome_keep_logs_desc">ملف نصي بسيط لكل محادثة، لتصديره أو قراءته في تطبيقات أخرى.</string>
     <string name="welcome_nick_error_empty">لا يمكن أن يكون الاسم المستعار فارغًا</string>
@@ -3510,7 +3510,7 @@
     <string name="terms_agree_send">موافقة وإرسال</string>
     <string name="terms_not_now">ليس الآن</string>
     <string name="terms_before_sending">قبل أن ترسل أي شيء، يُرجى الموافقة على شروط الاستخدام.</string>
-    <string name="welcome_terms_text">بالمتابعة، توافق على شروط الاستخدام: ألا تنشر محتوى مسيئًا، وأن تتبع قواعد كل شبكة.</string>
+    <string name="welcome_terms_text">يوصلك Heydrun بخوادم IRC يديرها أشخاص آخرون، لا صانع Heydrun. اتبع قواعد وآداب كل خادم وقناة تنضم إليها، ولا تنشر أي شيء مؤذٍ أو مسيء.</string>
     <string name="welcome_terms_read">قراءة شروط الاستخدام</string>
     <string name="welcome_agree_continue">موافقة ومتابعة</string>
     <string name="about_terms_desc">ما توافق عليه عندما تتحدث على IRC عبر Heydrun</string>

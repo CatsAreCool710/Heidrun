@@ -10,7 +10,7 @@
     <string name="welcome_nick_helper">Bu, tüm varsayılan sunucu profillerinde kullanılacaktır.</string>
     <string name="welcome_continue">Devam</string>
     <string name="welcome_keeping_heading">Konuşmaları saklama</string>
-    <string name="welcome_keeping_intro">Başlangıçta hepsi kapalı. Daha sonra Ayarlar, Geçmiş ve günlükler bölümünden değiştirebilirsin.</string>
+    <string name="welcome_keeping_intro">Daha sonra Ayarlar, Geçmiş ve günlükler bölümünden değiştirebilirsin.</string>
     <string name="welcome_keep_logs">Metin günlükleri tut</string>
     <string name="welcome_keep_logs_desc">Her konuşma için düz metin dosyası; dışa aktarmak ya da başka uygulamalarda okumak için.</string>
     <string name="welcome_nick_error_empty">Takma ad boş olamaz</string>
@@ -3510,7 +3510,7 @@
     <string name="terms_agree_send">Kabul et ve gönder</string>
     <string name="terms_not_now">Şimdi değil</string>
     <string name="terms_before_sending">Bir şey göndermeden önce lütfen kullanım koşullarını kabul edin.</string>
-    <string name="welcome_terms_text">Devam ederek kullanım koşullarını kabul edersiniz: uygunsuz içerik paylaşmamak ve her ağın kurallarına uymak.</string>
+    <string name="welcome_terms_text">Heydrun seni, Heydrun\'un yapımcısının değil başkalarının işlettiği IRC sunucularına bağlar. Katıldığın her sunucunun ve kanalın kurallarına ve görgü kurallarına uy, zarar verici ya da taciz edici hiçbir şey paylaşma.</string>
     <string name="welcome_terms_read">Kullanım koşullarını oku</string>
     <string name="welcome_agree_continue">Kabul et ve devam et</string>
     <string name="about_terms_desc">Heydrun ile IRC\'de konuşurken neyi kabul ettiğiniz</string>

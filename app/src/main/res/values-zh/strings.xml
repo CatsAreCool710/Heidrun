@@ -10,7 +10,7 @@
     <string name="welcome_nick_helper">将在所有默认服务器配置中使用。</string>
     <string name="welcome_continue">继续</string>
     <string name="welcome_keeping_heading">保存对话</string>
-    <string name="welcome_keeping_intro">初始全部关闭。之后可在 设置 > 历史和日志 中更改。</string>
+    <string name="welcome_keeping_intro">之后可在 设置 > 历史和日志 中更改。</string>
     <string name="welcome_keep_logs">保存文本日志</string>
     <string name="welcome_keep_logs_desc">每个对话一个纯文本文件，可导出或在其他应用中阅读。</string>
     <string name="welcome_nick_error_empty">昵称不能为空</string>
@@ -3510,7 +3510,7 @@
     <string name="terms_agree_send">同意并发送</string>
     <string name="terms_not_now">以后再说</string>
     <string name="terms_before_sending">在发送任何内容之前，请同意使用条款。</string>
-    <string name="welcome_terms_text">继续即表示你同意使用条款：不发布不当内容，并遵守每个网络的规则。</string>
+    <string name="welcome_terms_text">Heydrun 会将你连接到由他人运营的 IRC 服务器，而不是由 Heydrun 的作者运营。请遵守你加入的每个服务器和频道的规则与礼仪，不要发布任何有害或辱骂性的内容。</string>
     <string name="welcome_terms_read">阅读使用条款</string>
     <string name="welcome_agree_continue">同意并继续</string>
     <string name="about_terms_desc">通过 Heydrun 在 IRC 上交谈时你同意的内容</string>

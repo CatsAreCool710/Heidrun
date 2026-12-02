@@ -10,7 +10,7 @@
     <string name="welcome_nick_helper">Dieser wird für alle Standard-Serverprofile verwendet.</string>
     <string name="welcome_continue">Weiter</string>
     <string name="welcome_keeping_heading">Unterhaltungen aufbewahren</string>
-    <string name="welcome_keeping_intro">Anfangs alles aus. Du kannst das später unter Einstellungen, Verlauf und Protokolle ändern.</string>
+    <string name="welcome_keeping_intro">Du kannst das später unter Einstellungen, Verlauf und Protokolle ändern.</string>
     <string name="welcome_keep_logs">Textprotokolle führen</string>
     <string name="welcome_keep_logs_desc">Eine einfache Textdatei pro Unterhaltung, zum Exportieren oder Lesen in anderen Apps.</string>
     <string name="welcome_nick_error_empty">Der Nickname darf nicht leer sein</string>
@@ -3510,7 +3510,7 @@
     <string name="terms_agree_send">Zustimmen und senden</string>
     <string name="terms_not_now">Nicht jetzt</string>
     <string name="terms_before_sending">Bevor du etwas sendest, stimme bitte den Nutzungsbedingungen zu.</string>
-    <string name="welcome_terms_text">Mit dem Fortfahren stimmst du den Nutzungsbedingungen zu: keine anstößigen Inhalte zu posten und die Regeln jedes Netzwerks zu befolgen.</string>
+    <string name="welcome_terms_text">Heydrun verbindet dich mit IRC-Servern, die andere betreiben, nicht der Macher von Heydrun. Halte dich an die Regeln und Umgangsformen jedes Servers und Kanals, dem du beitrittst, und poste nichts Verletzendes oder Beleidigendes.</string>
     <string name="welcome_terms_read">Nutzungsbedingungen lesen</string>
     <string name="welcome_agree_continue">Zustimmen und fortfahren</string>
     <string name="about_terms_desc">Dem stimmst du zu, wenn du über Heydrun im IRC schreibst</string>

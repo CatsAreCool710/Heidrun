@@ -4,6 +4,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 ## [1.8.6] Unreleased
 ### Fixed
 - A new message no longer makes the screen reader play its scroll sound: the conversation shows it without scrolling to it.
+- Voice speed and Voice pitch show only with Speak with set to Text-to-speech, as the user guide says, not greyed out with the screen reader.
 
 ## [1.8.5] 2026-12-02
 ### Added

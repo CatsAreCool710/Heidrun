@@ -43,7 +43,6 @@
     <string name="kit_turn_on_first_in">Спершу увімкніть «%1$s» у розділі %2$s.</string>
     <string name="kit_turn_on_either">Спершу увімкніть «%1$s» або «%2$s».</string>
     <string name="kit_not_used_while_filled">Не використовується, поки заповнено «%1$s».</string>
-    <string name="kit_choose_first">Спершу виберіть «%2$s» у «%1$s».</string>
     <string name="save">Зберегти</string>
     <string name="delete">Видалити</string>
     <string name="close">Закрити</string>

@@ -43,7 +43,6 @@
     <string name="kit_turn_on_first_in">Zet eerst ‘%1$s’ aan, onder %2$s.</string>
     <string name="kit_turn_on_either">Zet eerst ‘%1$s’ of ‘%2$s’ aan.</string>
     <string name="kit_not_used_while_filled">Niet gebruikt zolang ‘%1$s’ is ingevuld.</string>
-    <string name="kit_choose_first">Kies eerst ‘%2$s’ bij ‘%1$s’.</string>
     <string name="save">Opslaan</string>
     <string name="delete">Verwijderen</string>
     <string name="close">Sluiten</string>

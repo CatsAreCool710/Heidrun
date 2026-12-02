@@ -43,7 +43,6 @@
     <string name="kit_turn_on_first_in">먼저 %2$s에서 “%1$s”을(를) 켜세요.</string>
     <string name="kit_turn_on_either">먼저 “%1$s” 또는 “%2$s”을(를) 켜세요.</string>
     <string name="kit_not_used_while_filled">“%1$s”에 내용이 있는 동안에는 쓰이지 않습니다.</string>
-    <string name="kit_choose_first">먼저 “%1$s”에서 “%2$s”을(를) 고르세요.</string>
     <string name="save">저장</string>
     <string name="delete">삭제</string>
     <string name="close">닫기</string>

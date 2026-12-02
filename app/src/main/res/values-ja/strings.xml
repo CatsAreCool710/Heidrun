@@ -43,7 +43,6 @@
     <string name="kit_turn_on_first_in">先に%2$sの「%1$s」をオンにしてください。</string>
     <string name="kit_turn_on_either">先に「%1$s」か「%2$s」をオンにしてください。</string>
     <string name="kit_not_used_while_filled">「%1$s」に入力がある間は使われません。</string>
-    <string name="kit_choose_first">先に「%1$s」で「%2$s」を選んでください。</string>
     <string name="save">保存</string>
     <string name="delete">削除</string>
     <string name="close">閉じる</string>

@@ -43,7 +43,6 @@
     <string name="kit_turn_on_first_in">Najpierw włącz „%1$s” w sekcji %2$s.</string>
     <string name="kit_turn_on_either">Najpierw włącz „%1$s” lub „%2$s”.</string>
     <string name="kit_not_used_while_filled">Nieużywane, gdy „%1$s” jest wypełnione.</string>
-    <string name="kit_choose_first">Najpierw wybierz „%2$s” w „%1$s”.</string>
     <string name="save">Zapisz</string>
     <string name="delete">Usuń</string>
     <string name="close">Zamknij</string>

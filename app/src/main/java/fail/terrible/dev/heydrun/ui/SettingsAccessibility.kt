@@ -84,17 +84,15 @@ item(key = "set_70") {
         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
-// Heydrun's own voice only: the screen reader keeps its own speed and pitch, so greyed out with it.
-item(key = "voice_rate") {
+// Heydrun's own voice only, so shown only with it: the screen reader keeps its own speed and pitch.
+if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) item(key = "voice_rate") {
     val rateName = stringResource(R.string.setting_voice_rate)
     val pitchName = stringResource(R.string.setting_voice_pitch)
-    val notVoice = if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) null
-        else stringResource(R.string.kit_choose_first, stringResource(R.string.setting_speech_engine), stringResource(R.string.speech_engine_tts))
     Column(Modifier.fillMaxWidth()) {
         Text(rateName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.speechRate, { v -> onUpdate { copy(speechRate = (v * 10).roundToInt() / 10f) } }, 0.5f..3f, 0.1f, rateName, "${"%.1f".format(s.speechRate)}", disabledReason = notVoice)
+        RemoteSafeSlider(s.speechRate, { v -> onUpdate { copy(speechRate = (v * 10).roundToInt() / 10f) } }, 0.5f..3f, 0.1f, rateName, "${"%.1f".format(s.speechRate)}")
         Text(pitchName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.speechPitch, { v -> onUpdate { copy(speechPitch = (v * 10).roundToInt() / 10f) } }, 0.5f..2f, 0.1f, pitchName, "${"%.1f".format(s.speechPitch)}", disabledReason = notVoice)
+        RemoteSafeSlider(s.speechPitch, { v -> onUpdate { copy(speechPitch = (v * 10).roundToInt() / 10f) } }, 0.5f..2f, 0.1f, pitchName, "${"%.1f".format(s.speechPitch)}")
         Text(stringResource(R.string.setting_voice_rate_desc), style = MaterialTheme.typography.bodySmall)
     }
 }

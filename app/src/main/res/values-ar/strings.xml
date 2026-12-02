@@ -43,7 +43,6 @@
     <string name="kit_turn_on_first_in">شغّل „%1$s“ أولًا، ضمن %2$s.</string>
     <string name="kit_turn_on_either">شغّل „%1$s“ أو „%2$s“ أولًا.</string>
     <string name="kit_not_used_while_filled">لا يُستخدم ما دام „%1$s“ غير فارغ.</string>
-    <string name="kit_choose_first">اختر „%2$s“ في „%1$s“ أولًا.</string>
     <string name="save">حفظ</string>
     <string name="delete">حذف</string>
     <string name="close">إغلاق</string>

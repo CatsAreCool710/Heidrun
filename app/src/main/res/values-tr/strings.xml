@@ -43,7 +43,6 @@
     <string name="kit_turn_on_first_in">Önce %2$s altında “%1$s” seçeneğini açın.</string>
     <string name="kit_turn_on_either">Önce “%1$s” veya “%2$s” seçeneğini açın.</string>
     <string name="kit_not_used_while_filled">“%1$s” doluyken kullanılmaz.</string>
-    <string name="kit_choose_first">Önce “%1$s” altında “%2$s” seçin.</string>
     <string name="save">Kaydet</string>
     <string name="delete">Sil</string>
     <string name="close">Kapat</string>

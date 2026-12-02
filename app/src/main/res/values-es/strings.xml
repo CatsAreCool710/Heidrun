@@ -43,7 +43,6 @@
     <string name="kit_turn_on_first_in">Activa primero «%1$s», en %2$s.</string>
     <string name="kit_turn_on_either">Activa primero «%1$s» o «%2$s».</string>
     <string name="kit_not_used_while_filled">No se usa mientras «%1$s» tenga texto.</string>
-    <string name="kit_choose_first">Elige primero «%2$s» en «%1$s».</string>
     <string name="save">Guardar</string>
     <string name="delete">Eliminar</string>
     <string name="close">Cerrar</string>

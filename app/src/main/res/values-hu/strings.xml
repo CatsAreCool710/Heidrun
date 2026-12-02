@@ -43,7 +43,6 @@
     <string name="kit_turn_on_first_in">Előbb kapcsold be ezt: „%1$s” (%2$s).</string>
     <string name="kit_turn_on_either">Előbb kapcsold be ezt: „%1$s” vagy „%2$s”.</string>
     <string name="kit_not_used_while_filled">Nincs használatban, amíg ez ki van töltve: „%1$s”.</string>
-    <string name="kit_choose_first">Előbb válaszd ezt: „%2$s” itt: „%1$s”.</string>
     <string name="save">Mentés</string>
     <string name="delete">Törlés</string>
     <string name="close">Bezár</string>

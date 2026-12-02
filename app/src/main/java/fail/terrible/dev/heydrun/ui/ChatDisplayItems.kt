@@ -233,7 +233,9 @@ internal sealed class DisplayItem {
     }
     /** Joins, parts and quits in a row, folded into one line. Oldest first. */
     data class Presence(val msgs: List<UiMessage>) : DisplayItem() {
-        override val key: Any = "P:${msgs.first().id}:${msgs.size}"
+        // The same key as it grows: a new key is a new row, and a screen reader on the row,
+        // as on a channel's newest line while someone joins and leaves, would lose its place.
+        override val key: Any = "P:${msgs.first().id}"
     }
 }
 

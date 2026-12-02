@@ -27,6 +27,8 @@ signing.properties
 .env
 .env.*
 google-services.json
+# except the throwaway ones the tests import, made for them and used nowhere else
+!app/src/test/resources/client_certs/*
 
 # Android Studio and other editors (settings shared on purpose go in .editorconfig)
 *.iml

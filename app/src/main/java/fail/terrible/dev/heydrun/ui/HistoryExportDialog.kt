@@ -72,13 +72,14 @@ internal fun HistoryExportDialog(
     var split by remember { mutableStateOf(ExportSplit.CONVERSATION) }
     var events by remember { mutableStateOf(true) }
     var time by remember { mutableStateOf(ExportTime.LOG) }
+    var pattern by remember { mutableStateOf("") }
     var zip by remember { mutableStateOf(false) }
     var protect by remember { mutableStateOf(false) }
     var password by remember { mutableStateOf("") }
     var again by remember { mutableStateOf("") }
 
-    // The time alone says nothing without the day, so only with a file for each day.
-    val shownTime = if (time == ExportTime.TIME_ONLY && split != ExportSplit.DAY) ExportTime.LOG else time
+    // A time without its date says nothing without the day, so only with a file for each day.
+    val shownTime = if (time.needsDay && split != ExportSplit.DAY) ExportTime.LOG else time
     fun parse(t: String): LocalDate? = t.trim().takeIf { it.isNotEmpty() }?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
     val fromBad = range == ExportRange.CUSTOM && fromText.isNotBlank() && parse(fromText) == null
     val toBad = range == ExportRange.CUSTOM && toText.isNotBlank() && parse(toText) == null
@@ -93,16 +94,22 @@ internal fun HistoryExportDialog(
         split = split,
         messagesOnly = !events,
         time = shownTime,
+        customTime = if (shownTime == ExportTime.CUSTOM) pattern.trim() else null,
         zip = zip,
         password = if (protect) password else null,
     )
     val zipForced = request.copy(zip = false, password = null).zipped || protect
+    // What the custom pattern writes now, or null when java.time can't use it.
+    val patternSample = if (shownTime != ExportTime.CUSTOM) null
+        else runCatching { fail.terrible.dev.heydrun.exportTimeWriter(request, java.time.ZoneId.systemDefault())(System.currentTimeMillis()) }.getOrNull()
+    val patternBad = shownTime == ExportTime.CUSTOM && patternSample == null
 
     val dateBad = stringResource(R.string.export_date_bad)
     val problem = when {
         request.conversations.isEmpty() -> stringResource(R.string.export_choose_one)
         fromBad || toBad -> dateBad
         outOfOrder -> stringResource(R.string.export_date_order)
+        patternBad -> stringResource(R.string.export_time_pattern_bad)
         protect && password.isEmpty() -> stringResource(R.string.export_password_empty)
         protect && password != again -> stringResource(R.string.export_password_mismatch)
         else -> null
@@ -188,17 +195,32 @@ internal fun HistoryExportDialog(
 
         // Each choice shown as it would write now.
         val now = ZonedDateTime.now()
-        fun sample(t: ExportTime) = now.format(DateTimeFormatter.ofPattern(t.pattern, Locale.US))
+        fun sample(t: ExportTime) =
+            if (t == ExportTime.UNIX) (now.toEpochSecond()).toString() else now.format(DateTimeFormatter.ofPattern(t.pattern, Locale.US))
+        val daily = split == ExportSplit.DAY
         ChoicePicker(
             label = stringResource(R.string.export_time),
             choices = listOfNotNull(
                 ExportTime.LOG to stringResource(R.string.export_time_log, sample(ExportTime.LOG)),
-                if (split == ExportSplit.DAY) ExportTime.TIME_ONLY to stringResource(R.string.export_time_only, sample(ExportTime.TIME_ONLY)) else null,
+                if (daily) ExportTime.TIME_ONLY to stringResource(R.string.export_time_only, sample(ExportTime.TIME_ONLY)) else null,
                 ExportTime.TWELVE_HOUR to stringResource(R.string.export_time_12, sample(ExportTime.TWELVE_HOUR)),
                 ExportTime.ISO to stringResource(R.string.export_time_iso, sample(ExportTime.ISO)),
+                if (daily) ExportTime.IRSSI to stringResource(R.string.export_time_irssi, sample(ExportTime.IRSSI)) else null,
+                if (daily) ExportTime.MIRC to stringResource(R.string.export_time_mirc, sample(ExportTime.MIRC)) else null,
+                if (daily) ExportTime.ZNC to stringResource(R.string.export_time_znc, sample(ExportTime.ZNC)) else null,
+                ExportTime.HEXCHAT to stringResource(R.string.export_time_hexchat, sample(ExportTime.HEXCHAT)),
+                ExportTime.UNIX to stringResource(R.string.export_time_unix, sample(ExportTime.UNIX)),
+                ExportTime.CUSTOM to stringResource(R.string.export_time_custom),
             ),
             current = shownTime,
         ) { time = it }
+        if (shownTime == ExportTime.CUSTOM) {
+            KitField(pattern, { pattern = it }, stringResource(R.string.export_time_pattern),
+                hint = stringResource(R.string.export_time_pattern_hint),
+                error = if ((tried || pattern.isNotBlank()) && patternBad) stringResource(R.string.export_time_pattern_bad) else null)
+            if (patternSample != null) Text(stringResource(R.string.export_time_pattern_sample, patternSample),
+                style = MaterialTheme.typography.bodySmall)
+        }
 
         CheckRow(stringResource(R.string.export_zip), zip || zipForced, { zip = it },
             enabled = !zipForced, disabledReason = if (zipForced) stringResource(R.string.export_zip_needed) else null)

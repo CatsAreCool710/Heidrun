@@ -31,14 +31,25 @@ enum class ExportRange { ALL, TODAY, LAST_7_DAYS, LAST_30_DAYS, THIS_YEAR, CUSTO
 /** How an export is cut into files: one for each conversation, or for each day or month of each. */
 enum class ExportSplit { CONVERSATION, DAY, MONTH }
 
-/** How an export writes each line's time. */
-enum class ExportTime(val pattern: String) {
-    /** As the logs write it, so Heydrun reads an export back as a log. */
+/**
+ * How an export writes each line's time: with [pattern], then [separator] before the line, as
+ * the client it's named for writes its logs. One that [needsDay] has no date, so it's offered
+ * only with a file for each day, whose name says which. [UNIX] writes seconds since 1970, and
+ * [CUSTOM] the export's own pattern.
+ */
+enum class ExportTime(val pattern: String, val separator: String = "\t", val needsDay: Boolean = false) {
+    /** As the logs write it, and WeeChat's, so Heydrun reads an export back as a log. */
     LOG("yyyy-MM-dd HH:mm:ss"),
-    /** The time alone, for files of one day, whose names say which. */
-    TIME_ONLY("HH:mm:ss"),
+    TIME_ONLY("HH:mm:ss", needsDay = true),
     TWELVE_HOUR("yyyy-MM-dd h:mm:ss a"),
     ISO("yyyy-MM-dd'T'HH:mm:ssXXX"),
+    IRSSI("HH:mm", " ", needsDay = true),
+    MIRC("'['HH:mm']'", " ", needsDay = true),
+    /** ZNC's log module, KVIrc and Textual. */
+    ZNC("'['HH:mm:ss']'", " ", needsDay = true),
+    HEXCHAT("MMM dd HH:mm:ss", " "),
+    UNIX(""),
+    CUSTOM(""),
 }
 
 /**
@@ -55,6 +66,8 @@ data class HistoryExport(
     val split: ExportSplit = ExportSplit.CONVERSATION,
     val messagesOnly: Boolean = false,
     val time: ExportTime = ExportTime.LOG,
+    /** The pattern for [ExportTime.CUSTOM], as java.time writes dates. */
+    val customTime: String? = null,
     val zip: Boolean = false,
     val password: String? = null,
 ) {
@@ -113,9 +126,21 @@ private class EncryptedZipSink(out: OutputStream, password: CharArray) : ExportS
     override fun close() = zip.close()
 }
 
-/** [m] as its log writes it, with its time in [zone] written with [formatter], as the export asks. */
-internal fun IrcViewModel.exportLineOf(m: UiMessage, formatter: DateTimeFormatter, zone: ZoneId): String =
-    Instant.ofEpochMilli(m.timeMs).atZone(zone).format(formatter) + "\t" + logLineOf(m).substringAfter('\t')
+/**
+ * How [e] writes a moment in [zone]: its pattern, seconds since 1970 for [ExportTime.UNIX], or
+ * its own pattern for [ExportTime.CUSTOM]. Throws for a custom pattern java.time can't use.
+ */
+fun exportTimeWriter(e: HistoryExport, zone: ZoneId): (Long) -> String {
+    if (e.time == ExportTime.UNIX) return { ms -> (ms / 1000).toString() }
+    val pattern = if (e.time == ExportTime.CUSTOM) e.customTime.orEmpty() else e.time.pattern
+    require(pattern.isNotBlank()) { "no pattern" }
+    val formatter = DateTimeFormatter.ofPattern(pattern, Locale.US)
+    return { ms -> Instant.ofEpochMilli(ms).atZone(zone).format(formatter) }
+}
+
+/** [m] as its log writes it, with its time written by [time] and then [separator], as the export asks. */
+internal fun IrcViewModel.exportLineOf(m: UiMessage, time: (Long) -> String, separator: String): String =
+    time(m.timeMs) + separator + logLineOf(m).substringAfter('\t')
 
 /**
  * Writes what [e] asks for to [out]: one text file, or a zip of a folder for each network with a
@@ -125,7 +150,7 @@ internal fun IrcViewModel.exportLineOf(m: UiMessage, formatter: DateTimeFormatte
 internal fun IrcViewModel.writeHistoryExport(e: HistoryExport, out: OutputStream, zone: ZoneId = ZoneId.systemDefault()) {
     val networks = _state.value.networks
     val (fromMs, beforeMs) = e.bounds(zone)
-    val formatter = DateTimeFormatter.ofPattern(e.time.pattern, Locale.US)
+    val time = exportTimeWriter(e, zone)
     val dayName = DateTimeFormatter.ofPattern("yyyy-MM-dd", Locale.US)
     val monthName = DateTimeFormatter.ofPattern("yyyy-MM", Locale.US)
     val used = HashSet<String>()
@@ -170,7 +195,7 @@ internal fun IrcViewModel.writeHistoryExport(e: HistoryExport, out: OutputStream
                     writer = sink.begin(unique(name)).bufferedWriter()
                     open = key
                 }
-                writer!!.write(exportLineOf(m, formatter, zone))
+                writer!!.write(exportLineOf(m, time, e.time.separator))
                 writer!!.write("\n")
             }
             finish()

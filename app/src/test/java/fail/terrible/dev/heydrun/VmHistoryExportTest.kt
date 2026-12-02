@@ -108,6 +108,20 @@ class VmHistoryExportTest : VmTest() {
     }
 
     @Test
+    fun otherClientsFormatsAreWrittenAsTheyWriteThem() {
+        val h = seeded()
+        fun daily(t: ExportTime) = unzip(export(h, HistoryExport(listOf(h.netId to "#d"), split = ExportSplit.DAY, time = t))).values.single()
+        fun whole(t: ExportTime, custom: String? = null) =
+            export(h, HistoryExport(listOf(h.netId to "#d"), time = t, customTime = custom)).decodeToString()
+        assertEquals("12:00 <dan> elsewhere\n", daily(ExportTime.IRSSI))
+        assertEquals("[12:00] <dan> elsewhere\n", daily(ExportTime.MIRC))
+        assertEquals("[12:00:00] <dan> elsewhere\n", daily(ExportTime.ZNC))
+        assertEquals("Jan 01 12:00:00 <dan> elsewhere\n", whole(ExportTime.HEXCHAT))
+        assertEquals("1767268800\t<dan> elsewhere\n", whole(ExportTime.UNIX))
+        assertEquals("01/01/2026 12:00\t<dan> elsewhere\n", whole(ExportTime.CUSTOM, "dd/MM/yyyy HH:mm"))
+    }
+
+    @Test
     fun onlyTheConversationsChosen() {
         val h = seeded()
         val files = unzip(export(h, HistoryExport(listOf(h.netId to "#c", h.netId to "#d"))))

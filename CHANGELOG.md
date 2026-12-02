@@ -1,136 +1,96 @@
 # Changelog
-All notable changes to Heydrun are documented here, including HexDroid's history from before the fork.
+All notable changes to Heydrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.8.3] Unreleased
-### Heydrun
-- A new icon and logo: a blue morpho butterfly in a speech bubble, with the braille letter h on one wing, round lower wings with spokes like wheels, antennae sending out sound waves, and a red rose for the bubble's tail. The logo's upper wings are two speech bubbles. It's described in words on the About screen, the website and the README, and works as a themed icon in one colour.
-
-### Settings
-- System info has a heading of its own, Parts that say who or where you are, for the time zone, mobile carrier and IP addresses, moved from Parts that reveal more, and a new Device name part: the name the phone was given in its settings, often its owner's. New parts too: data used since restart, the phone's and Heydrun's, and how many times the phone has started; under the revealing ones, the Wi-Fi standard, band, link speed and security, never its name. Software names HyperOS, MIUI, ColorOS, EMUI and vivo's own, as it did One UI. Each is off until chosen, with its own All on and All off, which the revealing parts' buttons leave alone.
-- From the server, a new part of Chat & Messages, gathers what the server tells everyone: Hide MOTD on connect, Where wallops show (moved from Server notices, as anyone with +w gets wallops) and the two settings below. Server notices is now Server notices for IRC operators, as it's only theirs.
-- Where errors show and Where channel errors show, under Chat & Messages, From the server: the server's errors were only in the server buffer, so one about what you typed, such as You're not channel operator after a /kick, wasn't heard where you were. Now they show in the buffer you're in too, and those about a channel in that channel as well, by default; each can be the server buffer only, the channel, or every buffer.
-- Channel modes apart in the channel list, under Chat & Messages, off by default: where the server puts a channel's modes before its topic, such as [+nt] on UnrealIRCd, they're shown after it, on their own. Off, the topic is as the server sends it.
-- A paste of many lines that starts with a command, such as /quit, is held by Ask before sending long pastes before the command runs, and Send lines sends it as text. Before, the command ran at once.
-- Show away messages once, under Channel events, on by default: someone's away message, which the server sends with each message to them, is shown the first time and again only when it changes or they've been back. A /whois always shows it.
-- When Android's Do Not Disturb is on, in In-app sounds under Play sounds in the background: Follow it, the default, keeps Heydrun's sounds in the background quiet during Do Not Disturb or a mode such as Sleep, unless Heydrun is let through it in Android's settings; Play anyway plays them through it. The debug report says why they're quiet.
-- Aliases has a page of its own in Settings, out of Extras: Add an alias at the top, each alias a button that opens its own page, and Remove last. Its help is translated.
-- More actions in groups: the conversation you're in first, then finding things, the network, Heydrun's own, and Exit. A message's actions put Reply near the top and Delete last; a person's put Mention before Whois.
-- Settings in twelve pages, ordered as they're most used: Accessibility, Keyboard, Notifications, In-app sounds, Chat & Messages, Appearance, Connection, Extras, Privacy, Media and files, History and logs, and Backup & Restore. Keyboard shortcuts have a page of their own. Extras holds System info, Now playing, scripts (all their settings together), aliases and the raw protocol log. Highlights and Server notices are under Notifications, the ignore list under Privacy, where the panes show and the topic bar under Appearance, file transfers with media, and server history with logs. IRC is now Connection. Search finds each setting where it is now.
-- Keep history, in Settings, History and logs, off by default: conversations kept on your phone, where no other app can read them, so a buffer opens with what was said before and you can scroll back through it, even offline. Once nothing older is kept, a server that keeps history is asked, as before. Search logs searches it too. Kept for 90 days unless you choose otherwise, with Delete history. The welcome screen asks about history, text logs and encrypted messages, all off unless chosen.
-- Kept history has a page of its own in History and logs, with Delete events sooner (off by default), a size limit, Scroll back through messages only (off), Export all history, as text files, and each conversation set to follow it, always keep or never keep, in its settings or with `/chanset history`. Reactions are kept, and the Mentions list outlasts a restart.
-- Find in conversation, in More actions and `/find`, reaches into the kept history past what's loaded; `/lastlog` and `/scrollback` (`/sb`) work as irssi's. Search history finds kept lines with the lines around them, opens them where they were, and still finds lines from channels left and networks deleted.
-- Close the buffer when you part, under Chat & Messages, off by default. Closing a conversation keeps its history, deletes it, or asks, with Export first; Kept history lists closed conversations to open, export or delete, and each conversation's settings can export its own.
-- Find in conversation left empty, or `/find` on its own, finds the messages that mention you, older ones in the kept history too.
-- `in:#channel` in Search history and Search logs, beside `from:nick`, narrows it to one conversation.
-- Going to a search result, a mention, a time or an older match before what's loaded brings in every kept line between, up to 5000, so none is skipped.
-- Load older messages in More actions, and `/sb older`, from anywhere in a conversation, saying when the older lines are in or that there are none.
-- Page Up and Page Down move a whole screen by default, or, under Keyboard, a screen keeping a line in view, as before, or half a screen; with a screen reader on, the line at the top is read. Go to the oldest message kept, Ctrl+Shift+K.
-- Show the time only when it changes, under Show timestamps, off by default.
-- Time format, under Show timestamps: as the phone does (12- or 24-hour), 24-hour, 12-hour, each with or without seconds, or a pattern of your own, used for the chat, the unread marker and reading aloud.
-- Day changes: Today, Yesterday or the date as a heading, irssi's "Day changed to" line as a heading with the time in front, or nothing.
-- Logging, once on: a new file each day or month, joins and the like, private conversations, colours and formatting, and irssi's day-changed lines, each a setting; each conversation can follow, always or never log, with `/chanset log`. Keep logs for now deletes whole days or months, and trims old lines from a conversation's one file; before, a quiet log went whole and a busy one was never trimmed.
-- Log encrypted messages is now Keep encrypted messages, and covers the kept history as well as the logs.
-- The invite settings are under Chat & Messages, and Join channels you're invited to is now Auto-join on invite.
-- System info has All parts on and off, and All revealing parts on and off; `/sysinfo safe` sends the parts you have on without those that reveal more. `/sysinfo settings` opens System info, and `/np settings` the Now playing settings. Server notices has All sounds on and off, and All notifications on and off.
-- Buttons that turn many switches on or off say so at once, and a new message replaces the one showing rather than waiting for it to go.
-- `/nlist` shows or hides the nick list however the chat shows it, as the pop-up list too, where before it changed only the side panel's setting. `/names`, and `/n` and `/nicks` with it, lists a channel's people as irssi does, in columns that fit the screen with the total after, from Heydrun's own list for a channel you're in; `-ops`, `-halfops`, `-voices`, `-normal` and `-count` narrow it.
-
-### Screen readers and braille
-- In the script editor, Where am I, Read line and the other answers are said after the menu closes, where before the screen reader read the menu closing instead. Copy debug info shows its report a line at a time, where it was one item to read all at once.
-- Keep the screen on, in Settings, Accessibility, under Read aloud, off by default: while reading aloud, so a long message or a run of them isn't cut off by the screen turning off, or all the time Heydrun is on screen.
-- Read aloud from, under Read aloud: the buffer on screen, the buffer you're in, or every buffer, as mIRC With Speech and AdiSpeak read them, with where each line from another buffer is from, such as "In #rust, alice: hi".
-- Read aloud on this network, in the network editor: all messages, only mentions or off for a whole network, under each buffer's own choice.
+### Added
+- A new icon and logo: a blue morpho butterfly in a speech bubble, with the braille letter h on one wing, described in words on the About screen. It works as a themed icon in one colour.
+- Keep history, in Settings, History and logs, off by default: conversations kept on your phone, where no other app can read them, so a buffer opens with what was said before, even offline. The welcome screen asks about it, text logs and encrypted messages, all off unless chosen.
+- Kept history's own page: delete events sooner, a size limit, scroll back through messages only, export as text, and each conversation set to follow, always or never keep (`/chanset history`). Reactions are kept, and the Mentions list outlasts a restart.
+- Find in conversation and `/find` reach into kept history; `/find` on its own finds the messages that mention you.
+- Search history finds kept lines with the lines around them, from channels left and networks deleted too, and `in:#channel` narrows it, beside `from:nick`.
+- `/lastlog`, `/scrollback` (`/sb`), and Load older messages in More actions (`/sb older`).
+- Going to a search result, a mention or a time loads every kept line in between, up to 5000.
+- Close the buffer when you part, off by default. Closing a conversation keeps its history, deletes it or asks, with Export first.
+- Under Show timestamps: Time format, Show the time only when it changes, Day changes, and Show the server's time (off: a message shows when it arrived, by your phone's clock).
+- Logging: a file each day or month, joins and the like, private conversations, colours, and day-changed lines, each a setting; `/chanset log` for each conversation.
+- Read aloud from the buffer on screen, the buffer you're in, or every buffer, saying where each line is from, such as "In #rust, alice: hi".
+- Read aloud on this network, in the network editor: all messages, only mentions or off.
+- Keep the screen on, under Read aloud, off by default: while reading aloud, or all the time Heydrun is on screen.
 - Caps Lock check, on by default: after a message sent all in capitals, Heydrun asks whether Caps Lock is on.
+- Page Up and Page Down move a whole screen, a screen keeping a line in view, or half a screen; with a screen reader, the top line is read. Ctrl+Shift+K goes to the oldest message kept.
+- From the server, under Chat & Messages: Hide MOTD on connect, Where wallops show, and Where errors show and Where channel errors show, so an error about what you did is heard where you are.
+- Channel modes apart in the channel list, off by default, and Show away messages once, on by default.
+- Where invites show, under Chat & Messages, and invite notifications with a Join button while you're using Heydrun.
+- Name who you're replying to, on by default, so clients without IRCv3 replies show whom you answered.
+- When NickServ asks you to identify on a network with no login set, Heydrun offers to, and can keep the password as the SASL login or Service auth command.
+- Identify again when NickServ asks, for each network, on to start with and off for a bouncer.
+- Disconnect if the login fails, in each network's SASL settings, on to start with.
+- QuakeNet: a Service auth command for Q logs in by CHALLENGEAUTH, so your password is never sent.
+- Regain primary nick asks NickServ for your nick when you're logged in, with no password sent.
+- A Sending pace for each network, and what you type goes before what scripts and now-playing announcements send.
+- `/knockout <nick> [minutes] [reason]`: kick and ban, lifting the ban after the time, 5 minutes if none.
+- `/names`, `/n` and `/nicks` list a channel's people in columns, narrowed with `-ops`, `-halfops`, `-voices`, `-normal` and `-count`.
+- Server notices for IRC operators, on UnrealIRCd, InspIRCd, Solanum and Ergo: each kind shown and read, shown only, or hidden, with its own sound and notification.
+- Twelve new sounds: given or losing op or voice, banned, a channel locked, a netsplit, a knock, NickServ asking you to identify, logging in or failing to, and a new memo; kicks have sounds of their own; and four for server notices. NickServ's answers are recognised on Anope, Atheme, Ergo, OFTC and DALnet, and from Undernet's X, QuakeNet's Q and GameSurge's AuthServ.
+- Play sounds in the background, off by default, with Keep the connection alive on; When Do Not Disturb is on chooses whether they follow it.
+- Sounds for messages and events from the buffer on screen, the buffer you're in, or every buffer.
+- Use in-app sounds for notifications, which gives the notification categories your in-app sounds after asking.
+- Sound packs: a folder or zip of sounds named after events; packs for mIRC With Speech, AdiIRC and irssi-sound work too.
+- System info, in Settings, Extras: a switch for each `/sysinfo` part with what it sends, All on and off buttons, How it's written for sizes, decimals, times and temperature, `/sysinfo safe` and `/sysinfo settings`.
+- Many new `/sysinfo` parts, such as battery health, chip, graphics, screens (a flip phone's cover screen too), cameras, the vibration motor, data used, Wi-Fi details, where sound plays now, keyboards, the screen reader and developer options. Those that reveal more, or say who or where you are, are off until chosen; none needs a permission.
+- Variables in CTCP replies, quit, part and away messages, aliases and post-connect commands: irssi's `$J`, `$N`, `$Y` and `$Z`, and your phone's, such as `$model`, `$battery` and `$screenreader`.
+- `/np` gives more of what's playing, such as album artist, year, length, progress and a link, each a variable too; Announce what's playing (`/np auto`) says it in a buffer when the track changes.
+- BitlBee: typing notices both ways once `typing_notice` is on, and `/bitlbee <command>`.
+- New script, on the Scripts screen, writes a script of your own in the editor, and Edit is on each script's page in Browse scripts.
+- Scripts have categories and a short summary, games a Game badge, and the catalogue sixteen new scripts.
+- Scripts can read `$networks`, `$chans`, `$nicks(#chan)`, `$usercount`, `$topic`, and `$isop`, `$ishop`, `$isvoice` and `$ison`.
+- Client certificates with an Ed25519 key, as Libera.Chat's CertFP guide makes, and EC keys written as EC PRIVATE KEY. A phone that can't use Ed25519 says so when you save.
 
-### Scripts
-- Browse scripts is a short list: one button for each script, its name, summary and whether it's installed, under a heading for each category, with a category to show and a search. Each opens a page of its own with what it does, its commands and their help, what it reaches, and Install, Update, Turn on or off, Edit and Remove; Back from the editor returns to it. Repositories and installing from a link have their own page, and Update all updates every script you haven't changed.
-- New script, on the Scripts screen, names a script of your own and opens the editor to write it, with Where am I, Go to line and Find, where Paste had only a small box. A name already installed is refused, saying to edit that one instead.
-- Scripts have categories, Fun, Games, Text effects, Tools, Channel moderation and Music and media, and a short summary. A script in Games has the Game badge, in place of @game.
-- Sixteen new scripts in the catalogue: rps, roulette, hangman and slots; fortune, quote and karma; smallcaps; calc, seen, weather, define, remind and tell; greet and poll.
-- The script language: a built-in function or field comes before a script's alias of the same name, so a script's /calc no longer takes $calc() from every script. unsetat takes an entry out of a map or list. A ; straight after text is text, so a message can have one; a note after code still needs a space before it. An alias used without brackets gives back its list or map.
-
-### IRC
-- When NickServ says your nick is registered and asks you to identify, on a network with no login set, Heydrun offers to: enter the password and choose Identify. Ticked, Log in with it each time I connect keeps it, as the SASL login where the network offers SASL over TLS, else as the Service auth command. Not now isn't asked again until you reconnect.
-- Disconnect if the login fails, in each network's SASL settings and on to start with: when SASL login fails, Heydrun quits before finishing connecting, so no channel sees you without your account or its hidden host, and doesn't reconnect until you've fixed it. Off, it carries on connected without logging in, as before.
-- QuakeNet: with a Service auth command of `/msg Q@CServe.quakenet.org AUTH username password`, Heydrun logs in to Q by CHALLENGEAUTH, with HMAC-SHA-256, so your password is never sent, and channels wait for Q's answer as they do for NickServ's.
-- Regain primary nick asks NickServ to free your nick when you're logged in to your account, as by SASL: GHOST on Atheme and Ergo, then RECOVER on Anope, with no password sent. An old session of yours, left from a reconnect, no longer holds it for minutes until the server drops it.
-- With a Service auth command, channels wait to be joined until NickServ says you're identified, or that the password is wrong, for up to 10 seconds, rather than being joined before it has answered, when a channel that needs you identified would turn you away.
-- Spaces at the start of a message are sent as typed, so an indent in code or text art is kept, and a line that starts with a space, such as " /quit", is sent as text rather than run. Before, they were dropped. Spaces at the end still are.
-- What you type goes before what scripts and now-playing announcements send, so a busy script never holds up your reply. And each network has a Sending pace, in its Connection settings: as most servers expect (the default, as before), more carefully, faster, or off.
-- Scripts can see where you are on IRC: `$networks`, `$chans`, `$nicks(#chan)`, `$usercount`, `$topic`, and `$isop`, `$ishop`, `$isvoice` and `$ison` for a nick in a channel, as mIRC scripts can, so a brag script can count your channels, ops and people.
-- How /sysinfo writes its values, in System info's How it's written, as other clients' sysinfo scripts let you choose: sizes in GB counted in 1024s, in 1000s or GiB; 0 to 2 decimal places; memory and storage as the total, with used and free, or with percentages; time since restart as 2d 3h 4m 5s, without seconds or in words; temperature in °C or °F; and commas, bars or bullets between parts. Each starts as it always was.
-- /sysinfo has more parts: cameras and their megapixels, and the vibration motor; and under Parts that reveal more, where sound can play (a hearing aid among them), keyboards attached such as a braille display's, the keyboard you type with, and developer options with USB and wireless debugging. Software adds One UI on a Samsung and the Play system update; features add dual SIM and AV1; screen adds how long it waits before turning off; build adds the bootloader. Under each part's switch in System info, read with it, is what it sends from your phone.
-- /sysinfo's Screens part, and $screens: how many screens and each one's size, resolution and top refresh rate, and whether it's off; from Android 16 QPR2, a flip or fold phone's other screen too, while it's off. No permission needed.
-- /np has more of what's playing: album artist, genre, year, track and disc number, composer, show, length, position, time left and progress, playing or paused, speed, where it's heard, volume, and a Spotify or YouTube link; one the player doesn't give leaves no empty brackets. Each is a variable too.
-- Announce what's playing, per buffer, in its settings or with /np auto, as AMIP does: what's playing is said there when the track changes, once it has played a while, never twice running or while paused, and at most once every few minutes, as set in Settings, Extras, Now playing.
-- BitlBee: typing works both ways with your IM contacts, as BitlBee's own TYPING messages, once `typing_notice` is on in BitlBee, directly or through ZNC; and `/bitlbee <command>` sends to its root, with its commands suggested as you type.
-- Variables, as in irssi, in your own CTCP replies, quit, part and away messages, and aliases: irssi's `$J` for the version, `$N`, `$Y` and `$Z`, and your phone's, such as `$model`, `$battery`, `$network` and `$screenreader`. None needs a new permission, and each is sent only where you put it.
-- /sysinfo has a page of its own, Settings, Extras, System info, with a switch for each part in place of the format text, and many new parts: battery health and power, chip, processor speed, OpenGL ES and Vulkan, display and screen, whether the phone folds and how, hardware and its features, sensors, security patch and kernel, time awake, Heydrun's own build and connections, and, under Parts that reveal more, off until chosen: how you're online, screen reader, accessibility features and tools, automation apps such as Tasker, other services using accessibility, build, baseband, time zone, carrier and IP addresses. None needs a permission; each is a variable too.
-- Identify again when NickServ asks, for each network in its editor, with its Service auth command: when NickServ asks you to identify after you've connected, as when services restart or you get your nick back, the command is sent again, on the network's own nick only, only to its own NickServ, and not twice within 30 seconds. On to start with, but off for a bouncer, whose own NickServ module can do it. With it, NickServ's name, for networks where it's called something else, and the services host NickServ is answered from; blank trusts the NickServ that first speaks after connecting.
-- Post-connect commands fill in variables, as quit messages do; a line with a password in it, such as identifying, /oper or GHOST, is sent as written, so a password with a $ in it isn't changed.
-- /sysinfo names the screen reader on, by its own name, as Heydrun now asks Android to show it the accessibility services on, which needs no permission.
-- Server notices, for IRC operators, in Settings, Notifications: each kind of server notice, on UnrealIRCd, InspIRCd, Solanum (Libera, OFTC) and Ergo, is shown and read aloud, shown only or hidden, with its own sound and notification: people connecting, leaving and changing nick, a whois on you, oper up and failed attempts, oper override, rehash, kills, bans and their removal, floods, netsplits and servers linking. A notice is read short, such as "Kill: spammer, by alice, Spamming". People coming and going are shown only to start with. Nothing changes on the server, so a bouncer and other clients, such as irssi, still get every notice. On UnrealIRCd, Heydrun asks for `unrealircd.org/json-log` and goes by the server's own name for each.
-
-### Sound and vibration
-- Kicks have sounds of their own, no longer part's: someone kicked, part's two tones and the door slammed behind them, and you kicking someone, your shove and part's tones as they go, each with its own vibration. Parts keep part's sound, and its switch is now just Parts.
-- Play sounds in the background, in Settings, In-app sounds, off by default: with Keep the connection alive on, Heydrun's own sounds play while it isn't on screen too, instead of notification sounds, as irssi-sound does. Android's Do Not Disturb keeps them quiet, and after the phone restarts they wait until Heydrun has been opened once, as Android 17 requires.
-- Use in-app sounds for notifications, in Settings, Notifications, under Notification categories: gives the notification categories the in-app sounds as you've set them, after asking first, as Android only lets an app change a category's sound by making it again. Importance, vibration, lights, badge, lock screen and Do Not Disturb are kept; anything else set in Android's settings is reset.
-- In-app sounds have a Settings category of their own, with each event's sound under a heading for its kind.
-- Twelve new sounds: being made an operator or given voice and losing either, being banned or finding a channel locked, a netsplit, a knock, NickServ asking you to identify, logging in or failing to, and a new memo.
-- Four sounds for an operator's server notices, in irssi-sound's style: someone connecting, someone leaving, trouble such as a kill, ban or flood, and the rest, each with a vibration of its own.
-- Heydrun's own sounds are made again in irssi-sound's style, from the same four textures: two triangle tones for arriving and leaving, layered sweeps for something said or changed, plucked strings for something for you, and noise knocks for the server or a shut door.
-- Every sound's vibration follows the sound: irssi-sound's are timed from the sounds themselves, and Heydrun's own come from their notes, a tone or knock a thud, a pluck a click, a run of plucks a spin, and a note higher or lower than the last a rise or a fall.
-- Sound volume and Sound level are in Settings, In-app sounds, with the sounds they set; Notifications says where each set of sounds is changed.
-- Sound packs: a folder or zip of sounds named after events sets them all at once; packs for mIRC With Speech, AdiIRC and irssi-sound work too.
-- Sounds for messages and events, in Settings, In-app sounds: the buffer on screen, as before; the buffer you're in, even in the background; or every buffer, as irssi-sound and AdiIRC play them.
-
+### Changed
+- Settings in twelve pages, ordered as they're most used; IRC is now Connection, and Aliases and Keyboard shortcuts have pages of their own. Search finds each setting where it is now.
+- More actions are grouped: the conversation first, then finding things, the network, Heydrun's own, and Exit.
+- Browse scripts is a short list under a heading for each category, each script with a page of its own; Update all updates every script you haven't changed.
+- Heydrun's own sounds are made again in irssi-sound's style, and every sound's vibration follows it, each event with a shape of its own. On and off pulses are at least 40 ms long and 60 ms apart.
+- In-app sounds is a Settings category of its own, with Sound volume and Sound level.
+- Log encrypted messages is now Keep encrypted messages, and covers kept history too; Join channels you're invited to is now Auto-join on invite.
+- Keep logs for deletes whole days or months, and trims old lines from a conversation's one file.
+- Spaces at the start of a message are sent as typed, and a line starting with a space is sent as text, not run.
+- A paste of many lines that starts with a command is held by Ask before sending long pastes, rather than run at once.
+- With a Service auth command, channels wait up to 10 seconds for NickServ's answer before joining.
+- Post-connect commands fill in variables, and a line with a password in it is sent as written.
+- `/nlist` shows or hides the nick list however the chat shows it.
+- The script language: a built-in comes before a script's alias of the same name, `unsetat` removes an entry, a `;` straight after text is text, and `$name` without brackets runs your alias and gives back what it returns.
+- Copy debug info shows its report a line at a time, and buttons that change many switches say so at once.
 
 ### Fixed
-- System info's sound part says where sound plays now. It named everything connected, so with a Bluetooth hands-free link for calls it said Bluetooth while sound came from the speaker, and never said speaker at all.
-- System info's Wi-Fi security called WPA3 enterprise "WPA enterprise", and its 192-bit form plain "WPA3 enterprise". Both are named as Android names them now.
-- A script's web request that's redirected to another site no longer takes the script's headers with it. A token sent with `-h`, such as an Authorization header, went to wherever the site redirected, and in the clear if that was an http:// address. Headers now follow a redirect only within the same site.
-- A client certificate with an Ed25519 key, as Libera.Chat's CertFP guide makes, can be used. It couldn't be read at all before, and even read, Android only ever asked for an RSA or EC key, so the certificate was never sent. A phone whose Android can't use Ed25519 says so when you save, and suggests Certificate for this network instead.
-- Replacing a network's client certificate with a file that couldn't be used deleted the certificate it had, so it connected with none. The old one now stays until the new one is in.
-- A client certificate chosen with a key that isn't its own is refused when you save the network, saying the key doesn't match. Before, it was saved, and the server only turned it away when connecting. A certificate file with its chain in another order works too: the one the key is for goes first.
-- A client certificate's key in the form `openssl ec` and `openssl ecparam -genkey` write, beginning EC PRIVATE KEY, is accepted. Before, only the PRIVATE KEY form was, and Heydrun asked for that.
-- A conversation whose name ends in a date, such as #release.2020-01-01, has a log of its own. Its log file was taken for one day's file of #release: deleted whole once that date was older than Keep logs for, and read back as #release's lines.
-- Restoring a backup without a network you were connected to no longer leaves that network's server buffer behind, saying Disconnected, for a network that's gone.
-- A file offered over DCC whose sender connected and hung up without sending any of it is a failed transfer, not a received one. Before, Heydrun said the file was received and a script's FILERCVD event got the path of a file that wasn't there.
-- A password field with Show password chosen is no longer marked as a password, so a screen reader reads what's in it. The dots Android draws kept the mark after Show.
-- Deleting a connected network no longer leaves its server buffer behind, saying Disconnected, for a network that's gone.
-- /op, /deop, /voice, /devoice, /halfop and /dehalfop take several nicks, sent as many to a line as the server allows. Before, a second nick was taken for the channel, so `/op bob carol` sent a mode to a channel named carol.
-- An IRC link written `irc://server/#channel?key=secret` joins #channel with its key. The key was read as part of the channel's name, so the join failed.
-- /knockout lifts the ban it set when the time is up. It banned by host but lifted a ban by nick, which didn't match, so the ban stayed for good.
-- With DCC turned off, a file someone offers can no longer be accepted, as a chat already couldn't: Heydrun says DCC is off in settings, and the offer waits until it's on.
-- On Ergo, NickServ refusing your password ("Authentication failed: ...") played no Identify failed sound, and accepting it ("You're now logged in as") was missed too. Both are recognised now, as Anope's and Atheme's were. So are OFTC's NickServ, DALnet's (its "This nick is owned by someone else", and IDENTIFY sent to NickServ@services.dal.net), and the services that do NickServ's job under their own names: Undernet's X, QuakeNet's Q and GameSurge's AuthServ.
-- A WHOIS for someone not online said only "No such nick/channel", not who, and its End of WHOIS went to the server buffer rather than where you asked. Now it says the nick, as the server does, and all of it is where you asked. "No such server" and "No such nickname" say what they name too.
-- A notice you sent to a channel with /notice was shown twice on servers with echo-message: once as you sent it, and again as the server sent it back.
-- Your reaction is on the message as soon as you choose it, so the message is read with it. Before, it only appeared once the server sent it back, which some servers don't, so a reaction could make its sound and still never show. Where the server won't pass reactions on, as its CLIENTTAGDENY says, React isn't offered at all, rather than saying "Reacted with" for something that went nowhere.
-- Leaving a conversation told the server you had read up to the last line shown, Heydrun's own lines too, by the phone's clock rather than the server's: a phone clock running ahead could mark later messages read on your other devices. It also left out the milliseconds when they were zero, which strict servers refuse, and sent it again with nothing new. Now it sends the time of the last message from the server, exactly, and only when it's later.
-- The quiet list on Libera and other Solanum servers showed every quiet as one entry, "q". Each is now listed with its mask, who set it and when.
-- A channel's ban, quiet, exception or invite list left open now follows changes made while it's open, by you or anyone else.
-- A conversation's settings changed quickly, such as muted and unmuted, or pins moved one after another, could go back to an earlier change for a moment while they were saved.
-- Someone unignored just after being ignored, or ignored for only some things such as notices, could be ignored again, or for everything, for a moment while the change was saved, so a message then was hidden. The same held for DCC auto-accept.
-- A setting changed twice quickly, such as Do not disturb turned on and off, could go back to the first change for a moment while it was saved, so a message then was held back as if Do not disturb were still on.
-- Someone added to the notify list just as you connected wasn't watched until you reconnected, and someone removed then came back.
-- Renaming a network so only its capitals changed, such as Libera to libera, left its logs where Heydrun no longer looked, so it seemed to have none. They now move with it.
-- A DCC file whose name has spaces, sent without quotes, couldn't be resumed: the resume request was misread. And a received file with a name over 120 characters lost its extension when shortened; it now keeps it.
-- A message arriving just as a DCC send finished could vanish from its buffer.
-- The network editor opened on the page you'd last had open, such as Connection, even after saving and coming back, so you had to go back to its list of sections first. It now opens at that list each time; a trip elsewhere in the middle of editing still comes back to where you were.
-- With the encoding on auto-detect, Arabic in windows-1256 is no longer read as Cyrillic, nor Russian in KOI8-R as windows-1251 with every word's case swapped.
-- Commands send their text as typed: /msg, /notice, /topic, /away, /quit, /raw, /oper, /register, kick and ban reasons, CTCP, metadata and the services shorthands no longer close up spaces, so ASCII art, code, a raw line, or a password with two spaces in a row arrive as typed.
-- Scripts: a comparison no longer splits on an operator inside a function's arguments, such as `$replace(%s,==,-) == x`; `foreach` over text skips runs of spaces instead of giving empty words; and `foreach` takes a call with spaces in it, such as `$split(a b c)`, as its collection.
-- In-app sounds play from the start: with networks connecting as Heydrun opened, no sound, the connected sound included, played until they had connected, as the sounds were still loading.
-- Reacting to a message said nothing to a screen reader, and the message was read without its reactions, so a heart you'd added went unnoticed. Reacting now says "Reacted with" and the reaction, and a message is read with its reactions, yours first, as Google Messages does.
-- A reply in a channel showed in irssi and HexChat, which don't support IRCv3 replies, as a plain line with no sign of whom it answered. Name who you're replying to, in Settings, Chat & Messages, on by default, starts it with their nick.
-- An invite while Heydrun was open only added a line to the server buffer, so someone in a channel saw nothing. It now shows in the buffer you're in too, as in HexChat and irssi, as Where invites show, under Chat & Messages, sets, and notifies with its Join button, with While you're using Heydrun, under Notifications; both do by default.
-- Exit could end Heydrun before your quit message was sent; it now waits for every network's, up to two seconds.
-- Part message, in Settings, Connection, was never sent; `/part` without a reason and closing a channel now send it.
-- Notices and your own, being opped and voiced, and other pairs vibrated alike, differing only in strength: every event's vibration now has its own shape and follows its sound, notice four quick clicks like its machine-gun bursts. The file and chat offer has a sound of its own, no longer close to a join's, and someone quitting sounds cleaner on a phone speaker, quieter as in irssi-sound.
-- On and off, the vibration type for a phone with a simple motor, makes each pulse at least 40 ms and 60 ms apart, so they don't run together; the vibration types are described in Settings.
-- On a server whose clock is off, live messages and notices are no longer taken for replayed ones, which kept NickServ's and MemoServ's sounds quiet: Heydrun measures the server's clock from the welcome, PING and PONG, as Textual does, and behind a bouncer from the echo of each message you send.
-- Show the server's time, in Settings, Chat, under Show timestamps, off by default: a new message shows when it arrived, by your phone's clock, as in irssi, rather than the server's time beside your own lines' phone time. On, every message shows the server's time, yours from its echo, as in Textual.
-- Messages you send no longer stay at the bottom of a channel while replies collect above them, on a server whose clock runs behind: a live line keeps the place it arrived in.
+- In the script editor, Where am I, Read line and the other answers are said after the menu closes, instead of being cut off by it.
+- A password field with Show password chosen is read by a screen reader.
+- Reacting says "Reacted with" and the reaction, a message is read with its reactions, and your reaction shows at once. React isn't offered where the server won't pass reactions on.
+- Deleting a connected network, or restoring a backup without it, no longer leaves its server buffer behind.
+- Replacing a network's client certificate with a file that can't be used no longer deletes the one it had.
+- A client certificate with a key that isn't its own is refused when you save, instead of failing when you connect.
+- `/op`, `/deop`, `/voice`, `/devoice`, `/halfop` and `/dehalfop` take several nicks.
+- An `irc://` link with `?key=` joins the channel with its key.
+- DCC: a sender that sends nothing is a failed transfer, not a received file; an offer can't be accepted with DCC off; a file with spaces in its name can be resumed; a long name keeps its extension; and a message arriving as a send finishes no longer vanishes.
+- A WHOIS for someone not online names them, and all of it shows where you asked.
+- A notice you sent to a channel is no longer shown twice on servers with echo-message.
+- Leaving a conversation marks it read by the server's time, exactly, and only when that's later.
+- Quiet lists on Solanum servers, such as Libera, show each quiet with its mask, who set it and when.
+- An open ban, quiet, exception or invite list follows changes made while it's open.
+- A setting, mute, pin, ignore or DCC auto-accept changed twice quickly no longer goes back to the first change for a moment.
+- Someone added to or removed from the notify list as you connect is watched, or not, at once.
+- Renaming a network so only its capitals change keeps its logs.
+- The network editor opens at its list of sections.
+- Encoding auto-detect reads Arabic in windows-1256 and Russian in KOI8-R correctly.
+- Commands keep spaces as typed: `/msg`, `/notice`, `/topic`, `/away`, `/quit`, `/raw`, `/oper`, kick and ban reasons, CTCP and the rest.
+- Scripts: a comparison with an operator inside a function's arguments, `foreach` over text with runs of spaces, and `foreach` over a call with spaces.
+- In-app sounds play from the start, while networks are still connecting.
+- Exit waits up to two seconds for every network's quit message.
+- The Part message is sent by `/part` without a reason and by closing a channel.
+- On a server whose clock is off, live messages are no longer taken for replayed ones, and messages you send no longer stay below the replies.
+
+### Security
+- A script's web request redirected to another site no longer takes the script's headers, such as an Authorization token, with it.
 
 ## [1.8.2] 2026-11-28
 ### Heydrun

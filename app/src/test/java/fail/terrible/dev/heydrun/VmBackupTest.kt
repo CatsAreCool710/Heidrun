@@ -60,6 +60,15 @@ class VmBackupTest : VmTest() {
         return f.readText()
     }
 
+    /**
+     * Turn DCC off and wait until that's saved, not only shown: a save still running when a
+     * restore writes the backup's settings would land after it and turn DCC off again.
+     */
+    private fun VmHarness.dccOff() {
+        vm.setDccEnabled(false)
+        waitFor { !vm.state.value.settings.dccEnabled && vm.settingsWritesPending.get() == 0 }
+    }
+
     private fun VmHarness.network() = vm.state.value.networks.single { it.id == netId }
 
     /** This test's network in a backup's JSON; others are there from earlier tests. */
@@ -98,8 +107,7 @@ class VmBackupTest : VmTest() {
         // Things change after the backup.
         h.repo.secretStore.setSaslPassword(h.netId, "changed")
         h.repo.secretStore.clearServerPassword(h.netId)
-        h.vm.setDccEnabled(false)
-        h.waitFor { !h.vm.state.value.settings.dccEnabled }
+        h.dccOff()
 
         h.vm.restoreBackup(Uri.fromFile(f), pass, withoutPasswords = false)
         val (msg, err) = h.message()
@@ -119,8 +127,7 @@ class VmBackupTest : VmTest() {
         val h = backedUp()
         val f = h.file()
         h.export(f, pass)
-        h.vm.setDccEnabled(false)
-        h.waitFor { !h.vm.state.value.settings.dccEnabled }
+        h.dccOff()
 
         h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
         h.waitFor { h.vm.state.value.restorePassphraseUri != null }
@@ -136,8 +143,7 @@ class VmBackupTest : VmTest() {
         val h = backedUp()
         val f = h.file()
         h.export(f, pass)
-        h.vm.setDccEnabled(false)
-        h.waitFor { !h.vm.state.value.settings.dccEnabled }
+        h.dccOff()
         h.repo.secretStore.setSaslPassword(h.netId, "changed")
 
         h.vm.restoreBackup(Uri.fromFile(f), "not the passphrase", withoutPasswords = false)
@@ -153,8 +159,7 @@ class VmBackupTest : VmTest() {
         val h = backedUp()
         val f = h.file()
         h.export(f, pass)
-        h.vm.setDccEnabled(false)
-        h.waitFor { !h.vm.state.value.settings.dccEnabled }
+        h.dccOff()
 
         h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = true)
         assertEquals(h.ctx.getString(R.string.vm_restore_done_no_passwords), h.message().first)
@@ -208,8 +213,7 @@ class VmBackupTest : VmTest() {
         val f = h.file()
         val json = JSONObject(h.export(f)).apply { put("minCompatVersion", 99); put("version", 99) }
         f.writeText(json.toString())
-        h.vm.setDccEnabled(false)
-        h.waitFor { !h.vm.state.value.settings.dccEnabled }
+        h.dccOff()
         h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
         val (msg, err) = h.message()
         assertTrue(err)

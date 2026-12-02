@@ -4,7 +4,8 @@ A `.hex` script is a small, sandboxed program that reacts to chat events, talks 
 the network, draws UI, and calls HTTP/JSON. The interpreter (parser + backend +
 view renderer) is part of Heydrun; Heydrun comes with no scripts. You add the ones you want,
 such as `imgpaste.hex`, `translate.hex` and `whoisfilter.hex`, from
-[the script catalogue](installing-scripts.md), or write your own. The poker table below is an example of a script that draws a screen.
+[the script catalogue](installing-scripts.md), or write your own with **New script** on the
+Scripts screen, in Settings, Extras. The poker table below is an example of a script that draws a screen.
 
 Scripts can show things, get someone's attention in ways they can see, hear or feel,
 change what's read aloud, and draw screens that work for sighted people and screen
@@ -327,7 +328,7 @@ One command per statement (verb first). Full set:
 | `foreach %x %collection {... }` | iterate a list/map (§7) |
 | `while (<cond>) {... }` | loop while the condition holds (§7) |
 | `if / elseif / else` | conditionals (§6) |
-| `return` / `halt` / `break` / `continue` | control flow (§7) |
+| `return [value]` / `halt` / `break` / `continue` | control flow (§7); `return <value>` gives a value back to a `$name()` call |
 | `<aliasname> [args…]` | call another alias |
 | `toast <text>` | show a brief on-screen notice; TalkBack usually reads it |
 | `notify <text>` | post a notification in Heydrun's Scripts category, whether Heydrun is open or not; its title is the buffer the script ran in, such as the channel of the message or where its command was typed, and tapping it opens that buffer. A script that ran with no buffer, such as from a timer, uses the buffer on screen. Needs Show notifications on; posted without sound during Do not disturb. Colour codes are removed and the text cut to 1000 characters |
@@ -369,6 +370,12 @@ Call as `$name(arg, arg,...)`. Args are comma-separated and trimmed; they may
 themselves be `$`/`%` expressions. Functions never mutate their inputs. Because args
 are trimmed, a separator with surrounding spaces can't be passed literally - e.g.
 `$join(%xs, , )` yields an empty separator, not `", "`.
+
+Your own aliases are functions too: `$name(a, b)` runs `alias name` with `$1` as `a` and
+`$2` as `b`, and gives back what it `return`s, a list or map too; `$name` without
+brackets runs it with no arguments. A built-in function, the clock and the event's own
+fields, such as `$chan`, come first, so an alias named like one, such as `calc`, still
+works as the `/calc` command, but `$calc()` is the built-in.
 
 **String:** `$len(s)` `$lower(s)` `$upper(s)` `$left(s,n)` `$right(s,n)`
 `$substr(s,start[,len])` `$replace(s,find,to)` `$trim(s)` `$contains(s,sub)`→bool
@@ -448,7 +455,7 @@ shows as JSON. It runs as in a script in the buffer you're in, so `$chan` and yo
 **Misc:** `$setting(key)` (host settings; e.g. `applang`/`lang` → device language
 code such as `en`) · `$json(body,path)` (§10) · `$urlencode(s)`
 
-Calling an unknown `$name(...)` yields an empty string (the function set is closed) and
+Calling a `$name(...)` that's neither built in nor one of your aliases yields an empty string and
 logs `hex: unknown function $name()` - check the log if a value comes back mysteriously
 blank.
 
@@ -492,7 +499,7 @@ the result with `x`.
 
 ## 7. Control flow
 
-- `return` leave the current handler/alias.
+- `return` leaves the current handler or alias; `return <value>` also gives that value, a list or map too, back to a `$name()` call (§5).
 - `halt` suppress the current event's line (TEXT/ACTION/INPUT) and stop.
 - `foreach %item %collection {... }` iterate a list's items, a map's keys, or the words of text,
   however many spaces apart. The collection may be a call, such as `foreach %w $split(%line) {... }`.
@@ -664,6 +671,11 @@ That is what makes `-b` the way to send JSON: the positional body is one
 space-delimited token, so anything with a space in it has to arrive through `-b`.
 Write a header whose value has spaces the same way (`set %auth Authorization:
 Bearer $token`, then `-h %auth`).
+
+Redirects are followed, up to five, and each address is checked as the first was.
+Your `-h` headers go along only while the redirect stays on the same site, the same
+scheme, host and port; one to another site, or from https to http, drops them, so a
+token sent to an API isn't handed to wherever the API sends you.
 
 Both are **asynchronous**: they fire the request and return immediately; when it
 completes, `SIGNAL:<signal>` runs with these extra fields plus your `ctx` as

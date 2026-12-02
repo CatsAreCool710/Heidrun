@@ -28,7 +28,7 @@ Heydrun changes quickly. Some things may not work as expected, and some wording 
 ### Screen readers and braille
 
 - Every message reads the same whether you swipe to it, hear it read aloud, or feel it on a braille display, in an order and wording you choose: nick first or message first, the time before, after or not at all, or your own template
-- **Read messages aloud** through TalkBack or a text-to-speech voice of its own, with a choice per buffer (all, only mentions, or nothing), and a short summary instead of every line when a channel gets busy
+- **Read messages aloud** through TalkBack or a text-to-speech voice of its own, from the buffer on screen, the buffer you're in, or every buffer, with a choice per buffer and per network (all, only mentions, or nothing), and a short summary instead of every line when a channel gets busy
 - **Brief wording** leaves out the "37 of 400" position and the user@host on joins, so a line fits a braille display sooner; repeated emoji can be counted ("3 face with tears of joy") or left out
 - What's read aloud is chosen kind by kind: channel and private messages, notices, server replies, each event, and the rest, with `/set speech_levels +JOINS -CRAP` taking irssi's names
 - Mentions and private messages from other buffers can be read as they arrive, each with its own switch, such as "alice in #rust: hi"; a new query opening is said, such as "New query with NickServ"; and someone starting to type can be said or sounded
@@ -41,7 +41,7 @@ Heydrun changes quickly. Some things may not work as expected, and some wording 
 
 ### Sound and vibration
 
-- Short sounds for what happens in the buffer on screen, mostly from [irssi-sound](https://git.stormux.org/storm/irssi-sound), levelled to be heard through a phone speaker, on the audio channel you choose
+- Short sounds for what happens in the buffer on screen, the buffer you're in, or every buffer, and in the background if you like, mostly from [irssi-sound](https://git.stormux.org/storm/irssi-sound), levelled to be heard through a phone speaker, on the audio channel you choose; sound packs set them all at once
 - A distinct vibration for each kind of event, using the phone's rich haptics and textures TalkBack doesn't, so a message, a mention, a private message, a join and a part can be told apart by touch alone
 - Each event has its own sound switch and vibration switch, with Play and Preview, so anything can sound, vibrate, both, or neither
 
@@ -86,6 +86,8 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Light, dark, Matrix, Terminal and high-contrast themes; adjustable fonts; 16 languages
 - History kept on the phone, off until you turn it on: scrollback across restarts, Find in conversation, `/lastlog` and `/scrollback`, a search of everything kept, closed conversations to reopen, and export as text
 - Chat logs as text, a file for each conversation or for each day or month, kept as long as you choose
+- `/sysinfo`, with a switch for each part and what it sends, those that reveal more off until chosen; and `/np` for what's playing, announced in a buffer if you like
+- Server notices for IRC operators, sorted by kind, each shown and read aloud, shown only or hidden, with its own sound
 - Backup/restore: network profiles and settings exported as JSON
 
 ---

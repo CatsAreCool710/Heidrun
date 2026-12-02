@@ -500,30 +500,41 @@ private fun TwitterVideoPlayer(videoUrl: String, onClose: () -> Unit) {
  */
 @Composable
 private fun AnimatedGif(bytes: ByteArray, modifier: Modifier = Modifier, description: String? = null) {
-    AndroidView(
-        factory = { ctx ->
-            android.widget.ImageView(ctx).apply {
-                contentDescription = description
-                scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    // Decoded off the main thread, where a large GIF would hold up the screen; shown once ready.
+    val decoded = androidx.compose.runtime.produceState<android.graphics.drawable.Drawable?>(null, bytes) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            runCatching {
                 if (android.os.Build.VERSION.SDK_INT >= 28) {
-                    val source = android.graphics.ImageDecoder.createSource(
-                        java.nio.ByteBuffer.wrap(bytes)
+                    android.graphics.ImageDecoder.decodeDrawable(
+                        android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes))
                     )
-                    runCatching {
-                        val drawable = android.graphics.ImageDecoder.decodeDrawable(source)
-                        setImageDrawable(drawable)
-                        (drawable as? android.graphics.drawable.AnimatedImageDrawable)?.start()
-                    }
                 } else {
-                    // API 26/27: use Movie for GIF playback via a custom drawable.
-                    // Movie is deprecated in API 29 but is the only option below API 28.
+                    // API 26/27: Movie for GIF playback via a custom drawable. Movie is
+                    // deprecated in API 29 but is the only option below API 28.
                     @Suppress("DEPRECATION")
                     val movie = android.graphics.Movie.decodeByteArray(bytes, 0, bytes.size)
-                    if (movie != null) {
-                        setImageDrawable(MovieDrawable(movie))
-                    } else {
-                        setImageBitmap(android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
-                    }
+                    if (movie != null) MovieDrawable(movie)
+                    else android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        ?.let { android.graphics.drawable.BitmapDrawable(ctx.resources, it) }
+                }
+            }.getOrNull()
+        }
+    }
+    AndroidView(
+        factory = { c ->
+            android.widget.ImageView(c).apply {
+                contentDescription = description
+                scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+            }
+        },
+        update = { view ->
+            val drawable = decoded.value
+            view.contentDescription = description
+            if (drawable != null && view.drawable !== drawable) {
+                view.setImageDrawable(drawable)
+                if (android.os.Build.VERSION.SDK_INT >= 28) {
+                    (drawable as? android.graphics.drawable.AnimatedImageDrawable)?.start()
                 }
             }
         },

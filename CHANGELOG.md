@@ -1,7 +1,7 @@
 # Changelog
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
-## [1.8.3] Unreleased
+## [1.8.3] 2026-12-02
 ### Added
 - A new icon and logo: a blue morpho butterfly in a speech bubble, with the braille letter h on one wing, described in words on the About screen. It works as a themed icon in one colour.
 - Keep history, in Settings, History and logs, off by default: conversations kept on your phone, where no other app can read them, so a buffer opens with what was said before, even offline. The welcome screen asks about it, text logs and encrypted messages, all off unless chosen.

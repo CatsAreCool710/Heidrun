@@ -1,0 +1,11 @@
+New:
+- A new icon, and Settings in twelve pages
+- Keep history: conversations kept on your phone, searchable
+- Read aloud from any buffer, and per network
+- New script: write your own in the editor; 16 new catalogue scripts
+- Sounds for kicks, ops, netsplits and more, in irssi-sound's style
+- /sysinfo has its own page and many new parts
+
+Fixed:
+- Ed25519 client certificates, as Libera's CertFP guide makes
+- DCC, backup restore and logging fixes

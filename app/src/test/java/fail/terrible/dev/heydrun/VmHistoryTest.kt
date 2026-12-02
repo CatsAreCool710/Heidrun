@@ -450,7 +450,13 @@ class VmHistoryTest : VmTest() {
         }
         h.join("#same", "bob")
         val key = h.vm.bufKey(h.netId, "#same")
-        h.waitFor { h.lines("#same").count { it.startsWith("line ") } == 100 }
+        // Rarely, under a full run's load, this has settled on a count other than 100: say which.
+        try {
+            h.waitFor { h.lines("#same").count { it.startsWith("line ") } == 100 }
+        } catch (e: IllegalStateException) {
+            val got = h.lines("#same").filter { it.startsWith("line ") }.map { it.removePrefix("line ").toInt() }
+            throw AssertionError("${got.size} lines: ${got.sorted()}; others: ${h.lines("#same").filterNot { it.startsWith("line ") }}", e)
+        }
         // Asked again whenever nothing's loading: a request while the opening load is still
         // finishing is turned away, as it was on a slow machine.
         h.waitFor {

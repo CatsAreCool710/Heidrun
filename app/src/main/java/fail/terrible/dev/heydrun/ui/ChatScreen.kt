@@ -2354,8 +2354,15 @@ fun ChatScreen(
     if (showChannelSettings && viewModel != null && selected.isNotBlank()) {
         val (selNet, selName) = fail.terrible.dev.heydrun.splitBufferKey(selected)
         val netName = state.networks.firstOrNull { it.id == selNet }?.name ?: selNet
-        val ctx = LocalContext.current
-        val exportConversation = rememberConversationExport { uri -> viewModel.exportConversation(uri, selNet, selName) }
+        // Just this conversation, with the export's options.
+        var exporting by remember { mutableStateOf(false) }
+        if (exporting) HistoryExportDialog(
+            title = stringResource(R.string.setting_history_export),
+            only = fail.terrible.dev.heydrun.ClosedConversation(selNet, selName, netName),
+            choices = emptyList(),
+            onExport = { uri, e -> viewModel.exportHistory(uri, e) },
+            onDismiss = { exporting = false },
+        )
         // Offered only when something of it is kept.
         val hasKept by androidx.compose.runtime.produceState(false, selected) { value = viewModel.hasKeptHistory(selected) }
         ChannelSettingsDialog(
@@ -2368,7 +2375,7 @@ fun ChatScreen(
                 showChannelSettings = false
             },
             onDismiss = { showChannelSettings = false },
-            onExportHistory = if (!hasKept) null else ({ exportConversation.launchPicker(ctx, conversationFileName(netName, selName)) }),
+            onExportHistory = if (!hasKept) null else ({ exporting = true }),
         )
     }
 

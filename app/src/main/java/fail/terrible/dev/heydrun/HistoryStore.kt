@@ -156,13 +156,25 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         db.rawQuery("SELECT DISTINCT net, buffer FROM lines ORDER BY net, buffer", null)
             .use { c -> buildList { while (c.moveToNext()) add(c.getString(0) to c.getString(1)) } }
 
-    /** Each kept line of [buffer] on [netId], oldest first, a page at a time, to [each]. */
-    fun forEachLine(netId: String, buffer: String, nextId: () -> Long, each: (UiMessage) -> Unit) {
+    /**
+     * Each kept line of [buffer] on [netId], oldest first, a page at a time, to [each]: from
+     * [fromMs] on and before [beforeMs] where given, and without events with [messagesOnly].
+     */
+    fun forEachLine(
+        netId: String, buffer: String, nextId: () -> Long,
+        fromMs: Long? = null, beforeMs: Long? = null, messagesOnly: Boolean = false,
+        each: (UiMessage) -> Unit,
+    ) {
         var afterTime = Long.MIN_VALUE
         var afterId = -1L
+        val bounds = buildString {
+            if (fromMs != null) append(" AND time >= $fromMs")
+            if (beforeMs != null) append(" AND time < $beforeMs")
+            if (messagesOnly) append(" AND event = 0")
+        }
         while (true) {
             val page = db.query("lines", arrayOf("id") + COLUMNS,
-                "net = ? AND buffer = ? AND (time > ? OR (time = ? AND id > ?))",
+                "net = ? AND buffer = ? AND (time > ? OR (time = ? AND id > ?))$bounds",
                 arrayOf(netId, buffer.lowercase(), afterTime.toString(), afterTime.toString(), afterId.toString()),
                 null, null, "time ASC, id ASC", "500")
                 .use { c -> buildList { while (c.moveToNext()) add(c.getLong(0) to read(c, nextId, offset = 1)) } }

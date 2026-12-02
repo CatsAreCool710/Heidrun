@@ -46,7 +46,7 @@ internal fun LazyListScope.keptHistorySettings(
     onePage: Boolean,
     historyBytesState: androidx.compose.runtime.MutableState<Long?>,
     confirmDeleteHistoryState: androidx.compose.runtime.MutableState<Boolean>,
-    exportHistoryLauncher: androidx.activity.result.ActivityResultLauncher<String>,
+    onExportAll: () -> Unit,
     closed: List<fail.terrible.dev.heydrun.ClosedConversation>?,
     onOpenClosed: (fail.terrible.dev.heydrun.ClosedConversation) -> Unit,
     onExportClosed: (fail.terrible.dev.heydrun.ClosedConversation) -> Unit,
@@ -149,10 +149,7 @@ internal fun LazyListScope.keptHistorySettings(
             )
             // As text, a file for each conversation, to read elsewhere or keep.
             if (bytes > 0L) androidx.compose.foundation.layout.FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
-                KitButton(label = stringResource(R.string.setting_history_export_all), onClick = {
-                    val ts = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"))
-                    exportHistoryLauncher.launchPicker(ctx, "heydrun_history_$ts.zip")
-                })
+                KitButton(label = stringResource(R.string.setting_history_export_all), onClick = onExportAll)
                 KitButton(label = stringResource(R.string.setting_history_delete_all), onClick = { confirmDeleteHistory = true }, destructive = true)
             }
         }

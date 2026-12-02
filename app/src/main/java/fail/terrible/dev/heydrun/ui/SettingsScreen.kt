@@ -129,10 +129,11 @@ fun SettingsScreen(
     onSettingsRequestDone: () -> Unit = {},
     /** Bytes the kept history takes. */
     onMeasureHistory: suspend () -> Long = { 0L },
-    onExportHistory: (Uri) -> Unit = {},
+    onExportHistory: (Uri, fail.terrible.dev.heydrun.HistoryExport) -> Unit = { _, _ -> },
+    /** Every conversation with history kept, to choose what to export. */
+    onListKept: suspend () -> List<fail.terrible.dev.heydrun.ClosedConversation> = { emptyList() },
     onListClosed: suspend () -> List<fail.terrible.dev.heydrun.ClosedConversation> = { emptyList() },
     onOpenClosed: (fail.terrible.dev.heydrun.ClosedConversation) -> Unit = {},
-    onExportClosed: (Uri, fail.terrible.dev.heydrun.ClosedConversation) -> Unit = { _, _ -> },
     onDeleteClosed: (fail.terrible.dev.heydrun.ClosedConversation, () -> Unit) -> Unit = { _, _ -> },
     onDeleteHistory: (onDone: () -> Unit) -> Unit = {},
     onImportBackup: (Uri) -> Unit = {},
@@ -194,14 +195,10 @@ fun SettingsScreen(
     LaunchedEffect(s.keepHistory) { historyBytes = onMeasureHistory() }
     // Closed conversations with history kept, read when Kept history opens and after one goes.
     var closedConversations by remember { mutableStateOf<List<fail.terrible.dev.heydrun.ClosedConversation>?>(null) }
-    var exportingClosed by remember { mutableStateOf<fail.terrible.dev.heydrun.ClosedConversation?>(null) }
+    // The history export sheet: for one closed conversation, or to choose among all kept.
+    var exportOnly by remember { mutableStateOf<fail.terrible.dev.heydrun.ClosedConversation?>(null) }
+    var exportChoices by remember { mutableStateOf<List<fail.terrible.dev.heydrun.ClosedConversation>?>(null) }
     var confirmDeleteClosed by remember { mutableStateOf<fail.terrible.dev.heydrun.ClosedConversation?>(null) }
-    val exportClosedLauncher = rememberConversationExport { uri -> exportingClosed?.let { onExportClosed(uri, it) } }
-    val exportHistoryLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("application/zip")
-    ) { uri: Uri? ->
-        if (uri != null) onExportHistory(uri)
-    }
     val exportLogsLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip")
     ) { uri: Uri? ->
@@ -624,13 +621,11 @@ fun SettingsScreen(
             }
 
             if (onePage || current == SettingsCategory.KEPT_HISTORY) {
-                keptHistorySettings(s, ctx, onUpdate, onePage, historyBytesState, confirmDeleteHistoryState, exportHistoryLauncher,
+                keptHistorySettings(s, ctx, onUpdate, onePage, historyBytesState, confirmDeleteHistoryState,
+                    onExportAll = { logsScope.launch { exportChoices = onListKept() } },
                     closed = closedConversations,
                     onOpenClosed = onOpenClosed,
-                    onExportClosed = { c ->
-                        exportingClosed = c
-                        exportClosedLauncher.launchPicker(ctx, conversationFileName(c.network ?: c.netId, c.buffer))
-                    },
+                    onExportClosed = { c -> exportOnly = c },
                     onDeleteClosed = { c -> confirmDeleteClosed = c },
                 )
             }
@@ -724,6 +719,24 @@ fun SettingsScreen(
         )
     }
 
+    exportOnly?.let { c ->
+        HistoryExportDialog(
+            title = stringResource(R.string.setting_history_export),
+            only = c,
+            choices = emptyList(),
+            onExport = onExportHistory,
+            onDismiss = { exportOnly = null },
+        )
+    }
+    exportChoices?.let { all ->
+        HistoryExportDialog(
+            title = stringResource(R.string.setting_history_export_all),
+            only = null,
+            choices = all,
+            onExport = onExportHistory,
+            onDismiss = { exportChoices = null },
+        )
+    }
     confirmDeleteClosed?.let { c ->
         ConfirmDialog(
             title = stringResource(R.string.closed_delete_title, c.buffer),

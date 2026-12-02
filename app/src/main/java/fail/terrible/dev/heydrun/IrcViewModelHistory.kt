@@ -640,25 +640,12 @@ internal suspend fun IrcViewModel.searchKeptHistory(query: LogSearch.Query, netI
 /**
  * Writes the whole kept history to [out] as a zip of text files, one for each conversation, in
  * folders and files named and lines written as the logs are, so either can be read the same way.
- * A network since deleted keeps its id as its folder's name. On [historyLane].
+ * A network since deleted keeps its id as its folder's name. Two networks of one name, or names
+ * that come out the same as files, get a number. What an export gives with nothing changed. On
+ * [historyLane].
  */
-internal fun IrcViewModel.writeKeptHistoryZip(out: java.io.OutputStream) {
-    val networks = _state.value.networks
-    val used = HashSet<String>()
-    java.util.zip.ZipOutputStream(out).use { zip ->
-        for ((netId, buffer) in history.conversations()) {
-            val netName = networks.firstOrNull { it.id == netId }?.name ?: netId
-            // Two networks of one name, or names that come out the same as files, get a number.
-            val plain = logs.networkDirName(netName) + "/" + logs.bufferFileName(buffer)
-            var name = plain
-            var n = 2
-            while (!used.add(name.lowercase())) name = plain.removeSuffix(".txt") + " ($n).txt".also { n++ }
-            zip.putNextEntry(java.util.zip.ZipEntry(name))
-            writeConversationText(netId, buffer, zip)
-            zip.closeEntry()
-        }
-    }
-}
+internal fun IrcViewModel.writeKeptHistoryZip(out: java.io.OutputStream) =
+    writeHistoryExport(HistoryExport(history.conversations(), zip = true), out)
 
 /**
  * Puts the kept lines around [timeMs] into [key], as for a mention or search result older than

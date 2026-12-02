@@ -1955,9 +1955,17 @@ class IrcViewModel(
     fun exportConversation(uri: android.net.Uri, netId: String, buffer: String) =
         exportTo(uri, historyLane, R.string.setting_history_exported, R.string.setting_history_export_failed) { writeConversationText(netId, buffer, it) }
 
-    /** Writes the whole kept history into [uri] as text files in a zip. */
-    fun exportKeptHistory(uri: android.net.Uri) =
-        exportTo(uri, historyLane, R.string.setting_history_exported, R.string.setting_history_export_failed) { writeKeptHistoryZip(it) }
+    /** Writes the kept history [e] asks for into [uri]: a text file, or a zip, plain or encrypted. */
+    fun exportHistory(uri: android.net.Uri, e: HistoryExport) =
+        exportTo(uri, historyLane, R.string.setting_history_exported, R.string.setting_history_export_failed) { writeHistoryExport(e, it) }
+
+    /** Every conversation with history kept, open or not, by network then name, to choose what to export. */
+    suspend fun keptConversations(): List<ClosedConversation> {
+        val kept = runCatching { withContext(historyLane) { history.conversations() } }.getOrDefault(emptyList())
+        val st = _state.value
+        return kept.map { (netId, buffer) -> ClosedConversation(netId, buffer, st.networks.firstOrNull { it.id == netId }?.name) }
+            .sortedWith(compareBy({ it.network ?: it.netId }, { it.buffer }))
+    }
 
     /** Zip every log kept in app storage into [uri]. */
     fun exportInternalLogs(uri: android.net.Uri) =

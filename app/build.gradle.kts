@@ -263,6 +263,9 @@ dependencies {
     // Off-the-Record messaging (OTR 2 and 3) for private conversations. Apache-2.0, pure Java
     // over the platform's JCA (DSA, DH, AES, SHA), with no dependencies of its own.
     implementation("org.jitsi:org.otr4j:0.23")
+    // Password-protected zips of exported history: AES-256 entries written as a stream. Apache-2.0,
+    // with no dependencies of its own.
+    implementation("net.lingala.zip4j:zip4j:2.11.6")
     // UnifiedPush connector: Web Push transport for the draft/webpush IRC extension.
     implementation("org.unifiedpush.android:connector:3.0.10")
     testImplementation(libs.junit)

@@ -70,10 +70,11 @@ internal class VmHarness(
             saslEnabled = false, saslMechanism = SaslMechanism.PLAIN, caps = CapPrefs(), autoJoin = emptyList(),
             autoClientCert = false,
         ).profile()
-        // A SASL password is kept in the secret store, as the network's settings save it.
+        // Passwords are kept in the secret store, as the network's settings save them.
         FakeAndroidKeyStore.install()
         net.saslPassword?.let { repo.secretStore.setSaslPassword(netId, it) } ?: repo.secretStore.clearSaslPassword(netId)
-        suspending { repo.upsertNetwork(net.copy(saslPassword = null)) }
+        net.serverPassword?.let { repo.secretStore.setServerPassword(netId, it) } ?: repo.secretStore.clearServerPassword(netId)
+        suspending { repo.upsertNetwork(net.copy(saslPassword = null, serverPassword = null)) }
         waitFor { vm.state.value.settingsLoaded && vm.state.value.networks.any { it.id == netId } }
         // From the defaults: the store lasts the whole run, so an earlier test's settings are in it.
         vm.updateSettings { UiSettings().settings() }

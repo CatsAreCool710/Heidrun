@@ -42,6 +42,8 @@ If software made with AI isn't for you, that's completely fine, and no hard feel
 
 Join #heydrun on irc.stormux.org (port 6697, TLS). Heydrun has it in its network list as Stormux.
 
+You can also email [jticket@terrible.fail](mailto:jticket@terrible.fail) or find Jeremiah on Mastodon, [@jticket@kuupiaq.social](https://kuupiaq.social/@jticket).
+
 [Report problems on GitHub](https://github.com/CatsAreCool710/Heydrun/issues). If something doesn't work with your screen reader, say which screen reader and Android version you use.
 
 ## License

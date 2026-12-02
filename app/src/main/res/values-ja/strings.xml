@@ -3513,6 +3513,14 @@
     <string name="welcome_terms_text">Heydrun は、Heydrun の作者ではなく他の人が運営する IRC サーバーに接続します。参加する各サーバーやチャンネルのルールとマナーを守り、人を傷つけたり攻撃したりする投稿はしないでください。</string>
     <string name="welcome_terms_read">利用規約を読む</string>
     <string name="welcome_agree_continue">同意して続ける</string>
+    <string name="help_title">ヘルプ</string>
+    <string name="help_intro">困ったときや、うまく動かないときは、こちらからご連絡ください。</string>
+    <string name="help_channel_desc">Jeremiah や、そこにいる誰にでも質問できます。%1$s、ポート 6697。</string>
+    <string name="help_guide">ユーザーガイド</string>
+    <string name="help_guide_desc">Heydrun の使い方（ウェブサイト）。</string>
+    <string name="help_email">メール</string>
+    <string name="help_mastodon">Mastodon</string>
+    <string name="help_later">これらはすべて %1$s の %2$s からいつでも確認できます</string>
     <string name="about_terms_desc">Heydrun で IRC で話すときに同意する内容</string>
     <string name="notif_reply_terms_text">送信されていません。Heydrun を開いて先に利用規約に同意してください。返信はメッセージ欄で待っています。</string>
     <string name="report_action">報告…</string>

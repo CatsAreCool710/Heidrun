@@ -370,6 +370,8 @@ internal object SettingsJson {
                 welcomeCompleted = o.optBoolean("welcomeCompleted", false),
                 termsAccepted = o.optBoolean("termsAccepted", false),
                 permissionsStepDone = o.optBoolean("permissionsStepDone", false),
+                // Shown only in a new setup: whoever got past permissions before it came is done.
+                helpStepDone = o.optBoolean("helpStepDone", o.optBoolean("permissionsStepDone", false)),
                 appLanguage = o.optString("appLanguage", "").takeIf { it.isNotBlank() },
                 portraitNicklistOverlay = o.optBoolean("portraitNicklistOverlay", true),
                 portraitNickPaneFrac = o.optDouble("portraitNickPaneFrac", 0.20).toFloat(),
@@ -630,6 +632,7 @@ internal object SettingsJson {
         o.put("welcomeCompleted", s.welcomeCompleted)
         o.put("termsAccepted", s.termsAccepted)
         o.put("permissionsStepDone", s.permissionsStepDone)
+        o.put("helpStepDone", s.helpStepDone)
         o.put("appLanguage", s.appLanguage ?: "")
         o.put("portraitNicklistOverlay", s.portraitNicklistOverlay)
         o.put("portraitNickPaneFrac", s.portraitNickPaneFrac.toDouble())

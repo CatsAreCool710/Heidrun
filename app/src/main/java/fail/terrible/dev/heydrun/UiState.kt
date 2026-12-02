@@ -786,6 +786,8 @@ data class UiSettings(
     val termsAccepted: Boolean = false,
     /** The setup step after the welcome screen, asking for notifications. */
     val permissionsStepDone: Boolean = false,
+    /** The last setup step, saying where to get help. */
+    val helpStepDone: Boolean = false,
     val appLanguage: String? = null,
     val portraitNicklistOverlay: Boolean = true,
     // Same intent as nickPaneFracLandscape: start at the narrowest allowed.

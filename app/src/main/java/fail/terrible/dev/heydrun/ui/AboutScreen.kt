@@ -100,8 +100,6 @@ private val CONTENT_MAX_WIDTH = 420.dp
  * Fixed links: the support channel and Heydrun's website
  *
  */
-private const val SUPPORT_IRC_URL = "ircs://irc.stormux.org:6697/heydrun"
-private const val SUPPORT_CHANNEL_LABEL = "#heydrun on irc.stormux.org"
 private const val WEBSITE_LABEL = "dev.terrible.fail/heydrun"
 private const val AUTHOR_NAME = "Terrible Fail"
 private const val AUTHOR_URL = "https://dev.terrible.fail"
@@ -141,7 +139,7 @@ fun AboutScreen(
 ) {
     val ctx = LocalContext.current
     var showDebugInfo by remember { mutableStateOf(false) }
-    val website = "https://dev.terrible.fail/heydrun"
+    val website = HEYDRUN_WEBSITE
     val sourceUrl = "https://github.com/CatsAreCool710/Heydrun"
     val scroll = rememberScrollState()
     // The Cait Cait's easter egg: each tap of her name starts the bloom again.
@@ -349,6 +347,18 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
             subtitle = stringResource(R.string.about_report_issue_desc),
             accent = accent,
         ) { openUrl(ctx, "$sourceUrl/issues") }
+        HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
+        LinkRow(
+            title = stringResource(R.string.help_email),
+            subtitle = SUPPORT_EMAIL,
+            accent = accent,
+        ) { ctx.openSupportEmail() }
+        HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
+        LinkRow(
+            title = stringResource(R.string.help_mastodon),
+            subtitle = SUPPORT_MASTODON,
+            accent = accent,
+        ) { openUrl(ctx, SUPPORT_MASTODON_URL) }
         if (onDebugInfo != null) {
             HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
             LinkRow(

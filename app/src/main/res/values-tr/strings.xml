@@ -3513,6 +3513,14 @@
     <string name="welcome_terms_text">Heydrun seni, Heydrun\'un yapımcısının değil başkalarının işlettiği IRC sunucularına bağlar. Katıldığın her sunucunun ve kanalın kurallarına ve görgü kurallarına uy, zarar verici ya da taciz edici hiçbir şey paylaşma.</string>
     <string name="welcome_terms_read">Kullanım koşullarını oku</string>
     <string name="welcome_agree_continue">Kabul et ve devam et</string>
+    <string name="help_title">Yardım alma</string>
+    <string name="help_intro">Takılırsan ya da bir şey çalışmazsa bize buradan ulaşabilirsin.</string>
+    <string name="help_channel_desc">Jeremiah\'a ya da oradaki herhangi birine sor. %1$s, port 6697.</string>
+    <string name="help_guide">Kullanım kılavuzu</string>
+    <string name="help_guide_desc">Heydrun nasıl kullanılır, web sitesinde.</string>
+    <string name="help_email">E-posta</string>
+    <string name="help_mastodon">Mastodon</string>
+    <string name="help_later">Bunların hepsini daha sonra %1$s içinde, %2$s altında bulabilirsin</string>
     <string name="about_terms_desc">Heydrun ile IRC\'de konuşurken neyi kabul ettiğiniz</string>
     <string name="notif_reply_terms_text">Gönderilmedi. Heydrun\'u açın ve önce kullanım koşullarını kabul edin; yanıtınız mesaj kutusunda bekliyor.</string>
     <string name="report_action">Bildir…</string>

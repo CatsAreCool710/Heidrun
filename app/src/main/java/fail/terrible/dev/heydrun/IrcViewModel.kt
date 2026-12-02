@@ -1683,6 +1683,10 @@ class IrcViewModel(
         updateSettings { copy(permissionsStepDone = true) }
     }
 
+    fun completeHelpStep() {
+        updateSettings { copy(helpStepDone = true) }
+    }
+
     fun completeWelcome(languageCode: String, nick: String, keepHistory: Boolean = false, keepLogs: Boolean = false, keepEncrypted: Boolean = false, termsAccepted: Boolean = false) {
         updateAllDefaultNetworkNicks(nick)
         updateSettings {

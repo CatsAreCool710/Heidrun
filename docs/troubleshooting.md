@@ -1,6 +1,6 @@
 # Troubleshooting
 
-If none of this helps, ask in #heydrun on irc.stormux.org, or [report the problem on GitHub](https://github.com/CatsAreCool710/Heydrun/issues). See [Reporting a problem](#reporting-a-problem) for what to include.
+If none of this helps, ask in #heydrun on irc.stormux.org, email [jticket@terrible.fail](mailto:jticket@terrible.fail), or [report the problem on GitHub](https://github.com/CatsAreCool710/Heydrun/issues). See [Reporting a problem](#reporting-a-problem) for what to include.
 
 ## Heydrun won't connect
 

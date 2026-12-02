@@ -3513,6 +3513,14 @@
     <string name="welcome_terms_text">Heydrun은 Heydrun 제작자가 아닌 다른 사람들이 운영하는 IRC 서버에 연결합니다. 참여하는 각 서버와 채널의 규칙과 예절을 지키고, 해롭거나 모욕적인 내용은 올리지 마세요.</string>
     <string name="welcome_terms_read">이용 약관 읽기</string>
     <string name="welcome_agree_continue">동의하고 계속</string>
+    <string name="help_title">도움 받기</string>
+    <string name="help_intro">막히거나 무언가가 작동하지 않으면 여기에서 저희를 찾으세요.</string>
+    <string name="help_channel_desc">Jeremiah나 그곳의 누구에게나 물어보세요. %1$s, 포트 6697.</string>
+    <string name="help_guide">사용자 가이드</string>
+    <string name="help_guide_desc">웹사이트에 있는 Heydrun 사용법.</string>
+    <string name="help_email">이메일</string>
+    <string name="help_mastodon">Mastodon</string>
+    <string name="help_later">이 모든 내용은 %1$s의 %2$s에서 다시 찾을 수 있습니다</string>
     <string name="about_terms_desc">Heydrun으로 IRC에서 대화할 때 동의하는 내용</string>
     <string name="notif_reply_terms_text">보내지 않았습니다. Heydrun을 열고 먼저 이용 약관에 동의하세요. 답장은 메시지 입력란에서 기다리고 있습니다.</string>
     <string name="report_action">신고…</string>

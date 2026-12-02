@@ -3513,6 +3513,14 @@
     <string name="welcome_terms_text">Heydrun подключает вас к IRC-серверам, которыми управляют другие люди, а не создатель Heydrun. Соблюдайте правила и этикет каждого сервера и канала, к которым присоединяетесь, и не публикуйте ничего оскорбительного или вредного.</string>
     <string name="welcome_terms_read">Прочитать условия использования</string>
     <string name="welcome_agree_continue">Принять и продолжить</string>
+    <string name="help_title">Помощь</string>
+    <string name="help_intro">Если что-то не получается или не работает, вот где нас найти.</string>
+    <string name="help_channel_desc">Спросите Jeremiah или любого, кто там есть. %1$s, порт 6697.</string>
+    <string name="help_guide">Руководство пользователя</string>
+    <string name="help_guide_desc">Как пользоваться Heydrun, на сайте.</string>
+    <string name="help_email">Эл. почта</string>
+    <string name="help_mastodon">Mastodon</string>
+    <string name="help_later">Всё это можно найти и позже: %1$s, %2$s</string>
     <string name="about_terms_desc">С чем вы соглашаетесь, общаясь в IRC через Heydrun</string>
     <string name="notif_reply_terms_text">Не отправлено. Откройте Heydrun и сначала примите условия использования; ваш ответ ждёт в поле сообщения.</string>
     <string name="report_action">Пожаловаться…</string>

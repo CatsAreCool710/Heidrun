@@ -61,6 +61,6 @@ Each of these happens only when you turn it on or ask for it.
 
 ## Contact
 
-Ask questions in #heydrun on irc.stormux.org, or [on GitHub](https://github.com/CatsAreCool710/Heydrun/issues).
+Ask questions in #heydrun on irc.stormux.org, by email to [jticket@terrible.fail](mailto:jticket@terrible.fail), or [on GitHub](https://github.com/CatsAreCool710/Heydrun/issues).
 
 This policy covers Heydrun, made by Terrible Fail. Heydrun is based on HexDroid, which has its own privacy policy.

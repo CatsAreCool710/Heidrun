@@ -267,6 +267,8 @@ fun AppRoot(
     // Then the permissions step. It is saved, since choosing a language on the welcome screen
     // can recreate the activity.
     val showPermissions = state.settingsLoaded && !showWelcome && !state.settings.permissionsStepDone
+    // Last, where to get help.
+    val showHelp = state.settingsLoaded && !showWelcome && !showPermissions && !state.settings.helpStepDone
 
 
     // Keep connection state in sync when returning to foreground.
@@ -381,6 +383,15 @@ fun AppRoot(
             )
         } else if (showPermissions) {
             PermissionsScreen(onContinue = { vm.completePermissionsStep() })
+        } else if (showHelp) {
+            val helpCtx = LocalContext.current
+            HelpScreen(
+                onContinue = { vm.completeHelpStep() },
+                onJoinChannel = {
+                    vm.completeHelpStep()
+                    helpCtx.openLink(SUPPORT_IRC_URL)
+                },
+            )
         } else {
 
         CompositionLocalProvider(

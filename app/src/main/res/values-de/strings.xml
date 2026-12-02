@@ -3513,6 +3513,14 @@
     <string name="welcome_terms_text">Heydrun verbindet dich mit IRC-Servern, die andere betreiben, nicht der Macher von Heydrun. Halte dich an die Regeln und Umgangsformen jedes Servers und Kanals, dem du beitrittst, und poste nichts Verletzendes oder Beleidigendes.</string>
     <string name="welcome_terms_read">Nutzungsbedingungen lesen</string>
     <string name="welcome_agree_continue">Zustimmen und fortfahren</string>
+    <string name="help_title">Hilfe bekommen</string>
+    <string name="help_intro">Wenn du nicht weiterkommst oder etwas nicht funktioniert, findest du uns hier.</string>
+    <string name="help_channel_desc">Frag Jeremiah oder sonst jemanden dort. %1$s, Port 6697.</string>
+    <string name="help_guide">Benutzerhandbuch</string>
+    <string name="help_guide_desc">So benutzt du Heydrun, auf der Website.</string>
+    <string name="help_email">E-Mail</string>
+    <string name="help_mastodon">Mastodon</string>
+    <string name="help_later">Du findest all das auch unter %1$s, bei %2$s</string>
     <string name="about_terms_desc">Dem stimmst du zu, wenn du über Heydrun im IRC schreibst</string>
     <string name="notif_reply_terms_text">Nicht gesendet. Öffne Heydrun und stimme zuerst den Nutzungsbedingungen zu; deine Antwort wartet im Eingabefeld.</string>
     <string name="report_action">Melden…</string>

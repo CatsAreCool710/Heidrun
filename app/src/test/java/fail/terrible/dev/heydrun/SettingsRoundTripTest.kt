@@ -163,4 +163,11 @@ class SettingsRoundTripTest {
         assertEquals(ShownWhere.SERVER, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":false}""").invitesShown)
         assertEquals(ShownWhere.EVERYWHERE, SettingsJson.parseSettings("""{"invitesShown":"EVERYWHERE","showInvitesWhereYouAre":false}""").invitesShown)
     }
+
+    @Test
+    fun onlyANewSetupShowsTheHelpStep() {
+        assertTrue(!SettingsJson.parseSettings("{}").helpStepDone)
+        assertTrue(SettingsJson.parseSettings("""{"permissionsStepDone":true}""").helpStepDone)
+        assertTrue(!SettingsJson.parseSettings("""{"permissionsStepDone":true,"helpStepDone":false}""").helpStepDone)
+    }
 }

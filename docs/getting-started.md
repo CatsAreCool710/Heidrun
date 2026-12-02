@@ -15,6 +15,8 @@ Next, the Permissions screen offers these. Nothing is asked until you choose it:
 
 Choose Continue when you're done. You can change them later in Android's settings.
 
+Last, **Getting help** lists where to ask: **Join the support channel**, #heydrun on irc.stormux.org, where Jeremiah and others can help; the user guide; **Report an issue** on GitHub; email, [jticket@terrible.fail](mailto:jticket@terrible.fail); and Mastodon, [@jticket@kuupiaq.social](https://kuupiaq.social/@jticket). About has them all again, under **Need help?**
+
 ## Connect to a network
 
 1. Open the Networks screen. Heydrun comes with a few networks already set up, with Stormux at the top.

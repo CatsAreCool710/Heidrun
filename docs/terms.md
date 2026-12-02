@@ -37,4 +37,4 @@ Heydrun is free software, under the GNU General Public License, version 3 or lat
 
 ## Changes
 
-When these terms change, the [changelog](https://github.com/CatsAreCool710/Heydrun/blob/main/CHANGELOG.md) says so. Questions about them are welcome [on GitHub](https://github.com/CatsAreCool710/Heydrun/issues).
+When these terms change, the [changelog](https://github.com/CatsAreCool710/Heydrun/blob/main/CHANGELOG.md) says so. Questions about them are welcome by email to [jticket@terrible.fail](mailto:jticket@terrible.fail), or [on GitHub](https://github.com/CatsAreCool710/Heydrun/issues).

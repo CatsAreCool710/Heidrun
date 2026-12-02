@@ -3513,6 +3513,14 @@
     <string name="welcome_terms_text">A Heydrun mások által üzemeltetett IRC-szerverekhez kapcsol, nem a Heydrun készítője üzemelteti őket. Tartsd be minden szerver és csatorna szabályait és illemét, ahová belépsz, és ne tegyél közzé semmi bántót vagy sértőt.</string>
     <string name="welcome_terms_read">Felhasználási feltételek elolvasása</string>
     <string name="welcome_agree_continue">Elfogadom és folytatom</string>
+    <string name="help_title">Segítség</string>
+    <string name="help_intro">Ha elakadsz, vagy valami nem működik, itt találsz meg minket.</string>
+    <string name="help_channel_desc">Kérdezd Jeremiah-t vagy bárkit ott. %1$s, 6697-es port.</string>
+    <string name="help_guide">Felhasználói útmutató</string>
+    <string name="help_guide_desc">A Heydrun használata, a weboldalán.</string>
+    <string name="help_email">E-mail</string>
+    <string name="help_mastodon">Mastodon</string>
+    <string name="help_later">Mindezt később is megtalálod itt: %1$s, %2$s</string>
     <string name="about_terms_desc">Amibe beleegyezel, ha a Heydrunon keresztül beszélsz IRC-n</string>
     <string name="notif_reply_terms_text">Nincs elküldve. Nyisd meg a Heydrunt, és előbb fogadd el a felhasználási feltételeket; a válaszod az üzenetmezőben vár.</string>
     <string name="report_action">Jelentés…</string>

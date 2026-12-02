@@ -3513,6 +3513,14 @@
     <string name="welcome_terms_text">Heydrun 会将你连接到由他人运营的 IRC 服务器，而不是由 Heydrun 的作者运营。请遵守你加入的每个服务器和频道的规则与礼仪，不要发布任何有害或辱骂性的内容。</string>
     <string name="welcome_terms_read">阅读使用条款</string>
     <string name="welcome_agree_continue">同意并继续</string>
+    <string name="help_title">获取帮助</string>
+    <string name="help_intro">如果遇到困难或有功能无法使用，可以在这里找到我们。</string>
+    <string name="help_channel_desc">可以问 Jeremiah 或那里的任何人。%1$s，端口 6697。</string>
+    <string name="help_guide">用户指南</string>
+    <string name="help_guide_desc">在网站上了解如何使用 Heydrun。</string>
+    <string name="help_email">电子邮件</string>
+    <string name="help_mastodon">Mastodon</string>
+    <string name="help_later">你之后可以在 %1$s 的 %2$s 中再次找到这些内容</string>
     <string name="about_terms_desc">通过 Heydrun 在 IRC 上交谈时你同意的内容</string>
     <string name="notif_reply_terms_text">未发送。请打开 Heydrun 并先同意使用条款；你的回复正在消息框中等待。</string>
     <string name="report_action">举报…</string>

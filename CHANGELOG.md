@@ -2,6 +2,8 @@
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.8.5] Unreleased
+### Fixed
+- The screen reader no longer falls to the message field while you read a busy conversation: new messages don't move the list while it's on a message, and a folded line of joins and leaves stays the same line as it grows.
 
 ## [1.8.4] 2026-12-02
 ### Added

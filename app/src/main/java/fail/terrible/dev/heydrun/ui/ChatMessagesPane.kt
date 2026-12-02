@@ -83,6 +83,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
@@ -150,6 +152,8 @@ import fail.terrible.dev.heydrun.ui.kit.focusHighlight
 @Composable
 internal fun ChatMessagesPane(
     modifier: Modifier = Modifier,
+    /** Where the list is, in the window, as it's laid out. */
+    onListPlaced: (androidx.compose.ui.geometry.Rect) -> Unit = {},
     a11yFocusKey: Any?,
     onA11yFocusKeyChange: (Any?) -> Unit,
     announceCopied: () -> Unit,
@@ -418,6 +422,7 @@ internal fun ChatMessagesPane(
             modifier = Modifier
                 // How many items, so the screen reader can say where in the backlog it is.
                 .semantics { collectionInfo = CollectionInfo(rowCount = displayItems.size, columnCount = 1) }
+                .onGloballyPositioned { onListPlaced(it.boundsInWindow()) }
                 .padding(8.dp)
                 .fillMaxSize(),
             contentPadding = PaddingValues(top = 4.dp, bottom = 8.dp)

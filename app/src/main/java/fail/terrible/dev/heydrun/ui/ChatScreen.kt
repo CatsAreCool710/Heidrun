@@ -1180,8 +1180,15 @@ fun ChatScreen(
     // (same buffer, same lastMsgId) is always a no-op and never races with the switch above.
     val lastMsgId = messages.lastOrNull()?.id
     val baselineMsgId = remember(selected) { lastMsgId }
+    // Nor while the screen reader is on a message: moving the list could take that message off
+    // the screen, and the screen reader with it, to the message field. Swiping on, or the button
+    // to the newest, goes on from there.
+    val chatView = androidx.compose.ui.platform.LocalView.current
+    val listArea = remember { arrayOfNulls<androidx.compose.ui.geometry.Rect>(1) }
     LaunchedEffect(selected, lastMsgId) {
-        if (lastMsgId != baselineMsgId && !userScrolledUp) listState.scrollToItem(0)
+        if (lastMsgId != baselineMsgId && !userScrolledUp &&
+            listArea[0]?.let { screenReaderFocusIsIn(chatView, it) } != true
+        ) listState.scrollToItem(0)
     }
 
     val reversedMessages = remember(messages) { messages.reversed() }
@@ -1702,6 +1709,7 @@ fun ChatScreen(
     fun MessagesPane(modifier: Modifier = Modifier) {
         ChatMessagesPane(
             modifier = modifier,
+            onListPlaced = { listArea[0] = it },
             a11yFocusKey = a11yFocusKey,
             onA11yFocusKeyChange = { a11yFocusKey = it },
             announceCopied = announceCopied,

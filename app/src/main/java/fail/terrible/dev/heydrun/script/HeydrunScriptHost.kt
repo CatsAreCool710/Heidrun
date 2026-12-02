@@ -163,6 +163,7 @@ class HeydrunScriptHost(
             var url = req.url
             var method = req.method.uppercase()
             var body: String? = req.body
+            var headers = req.headers
             var hops = 0
             while (true) {
                 if (!vm.scriptNetworkAllowedResolved(url)) {
@@ -176,7 +177,7 @@ class HeydrunScriptHost(
                         connectTimeout = 15_000
                         readTimeout = 20_000
                         instanceFollowRedirects = false
-                        req.headers.forEach { (k, v) -> setRequestProperty(k, v) }
+                        headers.forEach { (k, v) -> setRequestProperty(k, v) }
                         if (method == "POST" && body != null) {
                             doOutput = true
                             // An explicit type from the script wins. Otherwise pick from the body
@@ -207,6 +208,7 @@ class HeydrunScriptHost(
                             method = "GET"
                             body = null
                         }
+                        headers = headersForRedirect(url, next, headers)
                         url = next
                         hops++
                         continue
@@ -476,4 +478,17 @@ class HeydrunScriptHost(
         /** A script's saved variables, all together, as JSON. */
         const val MAX_SAVED_CHARS = 256 * 1024
     }
+}
+
+/**
+ * The script's headers kept for a redirect from [from] to [to]: all of them to the same origin
+ * (scheme, host and port), none to another. A token a script sends its API, as `-h %auth` does,
+ * isn't handed to wherever that API redirects, nor sent in the clear after https.
+ */
+internal fun headersForRedirect(from: String, to: String, headers: Map<String, String>): Map<String, String> {
+    fun origin(u: String) = runCatching {
+        URL(u).let { Triple(it.protocol.lowercase(), it.host.lowercase(), if (it.port == -1) it.defaultPort else it.port) }
+    }.getOrNull()
+    val a = origin(from)
+    return if (a != null && a == origin(to)) headers else emptyMap()
 }

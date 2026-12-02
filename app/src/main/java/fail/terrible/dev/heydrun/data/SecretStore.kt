@@ -34,6 +34,7 @@ import java.security.KeyFactory
 import java.security.KeyStore
 import java.security.PrivateKey
 import java.security.SecureRandom
+import java.security.Signature
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.security.spec.PKCS8EncodedKeySpec
@@ -437,16 +438,33 @@ class SecretStore(private val ctx: Context) {
     private fun buildPkcs12FromPem(certBytes: ByteArray, keyBytes: ByteArray, keyPassword: String?): ByteArray {
         val certs = parseCertificates(certBytes)
         val key = parsePrivateKey(keyBytes, keyPassword)
+        // The key's own certificate first, then the rest of the chain. A key that signs for
+        // none of them would only fail later, at the server, without saying why.
+        val leaf = certs.firstOrNull { signsFor(key, it) }
+            ?: throw IllegalArgumentException("The private key doesn't match the certificate; please choose the key made with it")
+        val chain = listOf(leaf) + (certs - leaf)
 
         val pwdChars = charArrayOf() // empty
         val ks = KeyStore.getInstance("PKCS12")
         ks.load(null, pwdChars)
-        ks.setKeyEntry("client", key, pwdChars, certs.toTypedArray())
+        ks.setKeyEntry("client", key, pwdChars, chain.toTypedArray())
 
         val out = ByteArrayOutputStream()
         ks.store(out, pwdChars)
         return out.toByteArray()
     }
+
+    /** Whether [key] signs what [cert]'s public key verifies: they're a pair. */
+    private fun signsFor(key: PrivateKey, cert: X509Certificate): Boolean = runCatching {
+        val alg = when (key.algorithm) {
+            "EC" -> "SHA256withECDSA"
+            "DSA" -> "SHA256withDSA"
+            else -> "SHA256with" + key.algorithm
+        }
+        val data = "heydrun".toByteArray()
+        val sig = Signature.getInstance(alg).apply { initSign(key); update(data) }.sign()
+        Signature.getInstance(alg).apply { initVerify(cert.publicKey); update(data) }.verify(sig)
+    }.getOrDefault(false)
 
     // Minimal DER encoder utilities (for wrapping RSA PKCS#1 into PKCS#8).
     private fun derLen(len: Int): ByteArray {

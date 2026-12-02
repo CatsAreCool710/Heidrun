@@ -86,6 +86,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- A client certificate chosen with a key that isn't its own is refused when you save the network, saying the key doesn't match. Before, it was saved, and the server only turned it away when connecting. A certificate file with its chain in another order works too: the one the key is for goes first.
 - A client certificate's key in the form `openssl ec` and `openssl ecparam -genkey` write, beginning EC PRIVATE KEY, is accepted. Before, only the PRIVATE KEY form was, and Heydrun asked for that.
 - A conversation whose name ends in a date, such as #release.2020-01-01, has a log of its own. Its log file was taken for one day's file of #release: deleted whole once that date was older than Keep logs for, and read back as #release's lines.
 - Restoring a backup without a network you were connected to no longer leaves that network's server buffer behind, saying Disconnected, for a network that's gone.

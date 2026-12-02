@@ -94,9 +94,9 @@ Found something that doesn't work with your screen reader? Please report it, alo
 
 ## Shared with HexDroid
 
-Heydrun keeps HexDroid's own extras working between the two apps:
+Most of HexDroid's own extras still work between the two apps:
 
-- **Encrypted chats** (`+AGE`, `+AGM`, `+OK`) work between Heydrun and HexDroid. `+AGM` also works with HexDroid's plugins for HexChat, irssi and WeeChat, in [`aes-client-plugins`](aes-client-plugins). The protocols are documented in [`dev-docs`](dev-docs/README.md).
+- **Encrypted chats** with `+AGE` and `+OK` work between Heydrun and HexDroid. `+AGM` doesn't any more: Heydrun's is version 2, which ties each message to its sender and refuses old ones replayed live, and HexDroid speaks version 1, which Heydrun reads only from history. Heydrun's plugins for HexChat, irssi and WeeChat, in [`aes-client-plugins`](aes-client-plugins), speak version 2. The protocols are documented in [`dev-docs`](dev-docs/README.md).
 - **Read receipts**, a HexDroid feature: in queries, when you both use Heydrun or HexDroid with Read receipts on, each can see when the other has read their messages. It isn't an IRC standard; other clients ignore it.
 - **Backups** made by HexDroid can be restored in Heydrun.
 

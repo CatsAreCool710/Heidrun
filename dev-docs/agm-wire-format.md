@@ -1,10 +1,14 @@
-# HexDroid `+AGM` wire format
+# `+AGM` wire format
 
-Version 1. AES-256-GCM end-to-end encryption for IRC messages.
+Version 2. AES-256-GCM end-to-end encryption for IRC messages.
 
-This document is the authoritative reference for the `+AGM` scheme. Any client
-that wants to interoperate with HexDroid AGM-encrypted channels needs to
-implement this exactly.
+This document is the authoritative reference for the `+AGM` scheme as Heydrun
+speaks it. Any client that wants to interoperate with Heydrun's AGM-encrypted
+channels needs to implement this exactly.
+
+`+AGM` began in HexDroid as version 1. Version 2 binds each message to its
+sender and its send time; see [Version 1](#version-1) for what changed. HexDroid
+speaks version 1, so the two no longer read each other's live messages.
 
 ## Goal
 
@@ -24,13 +28,22 @@ without changing the IRC protocol.
 +AGM <base64(version || nonce || ciphertext || tag)>
 ```
 
+The ciphertext is of the body, not the bare text:
+
+```
+body = be64(send_time_ms) || utf8(plaintext)
+```
+
+`send_time_ms` is the sender's clock, in milliseconds since the Unix epoch, as a
+big-endian signed 64-bit integer.
+
 Where:
 
 | Field        | Size       | Description                                          |
 | ------------ | ---------- | ---------------------------------------------------- |
-| `version`    | 1 byte     | Format version. `0x01` for this spec.                |
+| `version`    | 1 byte     | Format version. `0x02` for this spec.                |
 | `nonce`      | 12 bytes   | Random per message, from a CSPRNG.                   |
-| `ciphertext` | N bytes    | AES-256-GCM of the UTF-8-encoded plaintext.          |
+| `ciphertext` | N bytes    | AES-256-GCM of the body: the send time, then the text. |
 | `tag`        | 16 bytes   | GCM authentication tag.                              |
 
 The base64 alphabet is the standard RFC 4648 alphabet. Padding (`=`) is
@@ -49,17 +62,26 @@ require exactly one space and MUST reject any other separator.
 
 ## Additional Authenticated Data (AAD)
 
-The AAD binds a ciphertext to its conversation, so a ciphertext for one
-conversation fails to authenticate if replayed into another. The AAD is the
-lowercase UTF-8 encoding of a **canonical conversation identifier**, which both
-endpoints MUST be able to compute identically regardless of message direction.
+The AAD binds a ciphertext to its conversation and its sender, so a ciphertext
+for one conversation fails to authenticate if replayed into another, and one
+person's message can't be passed off as someone else's:
+
+```python
+aad = ("heydrun/+AGM/v2\x00" + conversation + "\x00" + sender.lower()).encode('utf-8')
+```
+
+`sender` is the nick that sent the message: your own when encrypting, the
+message's source when decrypting. `conversation` is a **canonical conversation
+identifier**, lowercased, which both endpoints MUST be able to compute
+identically regardless of message direction, as below. Lowercasing is a
+locale-independent casefold.
 
 ### Channels
 
 For a channel the identifier is simply the channel name, lowercased:
 
 ```python
-aad = channel.lower().encode('utf-8')   # e.g. b'#secret'
+conversation = channel.lower()   # e.g. '#secret'
 ```
 
 The channel name is the same string for every participant, so no further
@@ -75,7 +97,7 @@ differ, and **every query would fail to decrypt**. Instead, bind to the
 
 ```python
 a, b = sorted([my_nick.lower(), peer_nick.lower()])
-aad = (a + "\x00" + b).encode('utf-8')   # e.g. b'alice\x00bob'
+conversation = a + "\x00" + b   # e.g. 'alice\x00bob'
 ```
 
 where `peer_nick` is the recipient when encrypting and the sender when
@@ -91,6 +113,23 @@ so this ordering is stable across platforms.
 This still binds the ciphertext to the conversation — a ciphertext from the
 `{alice, bob}` conversation will not authenticate under the `{alice, carol}`
 conversation — while remaining symmetric, so the message actually decrypts.
+
+## Time
+
+A receiver decrypts, then reads the send time from the first 8 bytes of the
+body. A live message whose send time is more than 10 minutes from the
+receiver's clock, either way, is refused: it's taken as a replay, which the
+nonce cache below can't catch after a restart, when the cache is empty. History
+played back by a server or bouncer is old by nature, so it's read whatever its
+time.
+
+## Version 1
+
+Version 1, HexDroid's, is the same but for three things: the version byte is
+`0x01`, the body is the plaintext alone, with no send time, and the AAD is the
+conversation identifier alone. Receivers SHOULD read version 1 only from
+history, never live, so it can't be used to get round version 2's sender and
+time checks. Senders MUST send version 2.
 
 ## Key material
 
@@ -129,12 +168,12 @@ batch mechanism.
 The IRC line-length budget after base64 overhead is approximately:
 
 ```
-plaintext_max ≈ (max_payload_bytes − 5 − 4) × 3/4 − 13
-              ≈ 354 bytes (UTF-8) for the typical 400-byte PRIVMSG budget
+plaintext_max ≈ (max_payload_bytes − 5 − 4) × 3/4 − 13 − 8
+              ≈ 346 bytes (UTF-8) for the typical 400-byte PRIVMSG budget
 ```
 
 (5 bytes for `+AGM `, ~4 bytes for base64 rounding, 3/4 for base64 inflation,
-13 for version+nonce header.)
+13 for version+nonce header, and 8 more for the send time in the body.)
 
 ## CTCP framing
 
@@ -161,6 +200,8 @@ since there is no content to protect.
 | ---------------------------------- | --------------------------------------------------- |
 | Wrong key (tag mismatch)           | Display the raw `+AGM ...` line with a tamper hint  |
 | Wrong scheme version               | Same as above                                       |
+| Version 1 arriving live            | Same as above; read only from history               |
+| Send time over 10 minutes away     | Drop as a replay, unless it's history               |
 | Malformed base64                   | Same as above                                       |
 | Truncated payload                  | Same as above                                       |
 | Cross-conversation replay (AAD)    | Same as above (tag fails)                           |
@@ -182,13 +223,16 @@ rather than transmitting it as plaintext.
 
 ## Threat model
 
-AGM v1 protects:
+AGM v2 protects:
 - Message content confidentiality against passive eavesdroppers (IRC ops,
   ISPs, bouncer operators if the IRC connection is TLS-terminated at the
   client).
 - Integrity (a tampered message is rejected, not silently mangled).
 - Cross-channel replay, plus replay back into the same conversation (via the
-  receiver-side nonce cache described under Failure handling).
+  receiver-side nonce cache described under Failure handling, and the send time,
+  which outlasts the cache across restarts).
+- The sender: a message can't be passed off as someone else's, as the AAD names
+  who sent it. Anyone with the key can still write as themselves.
 - Accidental plaintext leakage on the sender side (senders fail closed on any
   encryption error rather than transmitting cleartext).
 
@@ -200,5 +244,7 @@ while `+AGE` is the asymmetric, no-PSK path for group/game traffic and private m
 
 ## Reference implementations
 
-**HexDroid**: `app/src/main/java/fail/terrible/dev/heydrun/crypto/AesGcmCipher.kt`
-**HexChat plugin**: `aes-client-plugins/hexchat/hexdroid_agm.py` in the HexDroid repo.
+**Heydrun**: `app/src/main/java/fail/terrible/dev/heydrun/crypto/AesGcmCipher.kt`
+**HexChat, irssi and WeeChat plugins**: `aes-client-plugins/hexchat/hexdroid_agm.py`,
+`aes-client-plugins/irssi/hexdroid_agm.pl` and `aes-client-plugins/weechat/hexdroid_agm.py`
+in Heydrun's repository, all version 2.

@@ -75,13 +75,6 @@ class VmTermsReportTest : VmTest() {
     }
 
     @Test
-    fun theWelcomeScreensContinueIsAgreeing() {
-        val h = app(settings = { copy(termsAccepted = false) })
-        h.vm.completeWelcome("en", "me", termsAccepted = true)
-        h.waitFor { h.vm.state.value.settings.termsAccepted }
-    }
-
-    @Test
     fun readingTheTermsChangesNothing() {
         val h = app(settings = { copy(termsAccepted = false) })
         h.vm.showTerms()

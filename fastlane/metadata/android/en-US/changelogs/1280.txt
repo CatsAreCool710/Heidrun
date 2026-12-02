@@ -1,0 +1,8 @@
+New:
+- More /sysinfo parts: charging, video formats, Widevine DRM, phone state, region, other input, security and DNS, all without a new permission
+
+Changed:
+- /sysinfo's IP addresses are two parts, private and public
+
+Fixed:
+- The screen reader no longer falls to the message field while you read a busy channel

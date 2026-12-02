@@ -1185,10 +1185,17 @@ fun ChatScreen(
     // to the newest, goes on from there.
     val chatView = androidx.compose.ui.platform.LocalView.current
     val listArea = remember { arrayOfNulls<androidx.compose.ui.geometry.Rect>(1) }
-    LaunchedEffect(selected, lastMsgId) {
-        if (lastMsgId != baselineMsgId && !userScrolledUp &&
-            listArea[0]?.let { screenReaderFocusIsIn(chatView, it) } != true
-        ) listState.scrollToItem(0)
+    // Asked for before the frame's layout, which places the new message, so the list shows it in
+    // the same layout rather than keeping the line before and scrolling after: a scroll the
+    // screen reader didn't make plays its scroll sound, once for every message.
+    val followedMsgId = remember(selected) { arrayOf(lastMsgId) }
+    SideEffect {
+        if (lastMsgId != followedMsgId[0]) {
+            followedMsgId[0] = lastMsgId
+            if (lastMsgId != baselineMsgId && !userScrolledUp &&
+                listArea[0]?.let { screenReaderFocusIsIn(chatView, it) } != true
+            ) listState.requestScrollToItem(0)
+        }
     }
 
     val reversedMessages = remember(messages) { messages.reversed() }

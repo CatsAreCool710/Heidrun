@@ -2,6 +2,8 @@
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.8.6] Unreleased
+### Fixed
+- A new message no longer makes the screen reader play its scroll sound: the conversation shows it without scrolling to it.
 
 ## [1.8.5] 2026-12-02
 ### Added

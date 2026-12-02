@@ -77,7 +77,7 @@ Plain language, sentence case, as Android's own settings write it. A label start
 
 ### Docs
 
-Update the guides in `docs` and the Unreleased section at the top of `CHANGELOG.md` when something people notice changes, including renamed settings.
+Update the guides in `docs` and the Unreleased section at the top of `CHANGELOG.md` when something people notice changes, including renamed settings. Changelog lines go under Added, Changed, Removed, Fixed or Security, one line each; Fixed is only for what was wrong in a release (see `dev-docs/releasing.md`). Commit subjects are listed in each dev build's notes, so say what changed for someone using Heydrun.
 
 ## Before you finish
 

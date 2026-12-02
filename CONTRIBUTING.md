@@ -78,7 +78,7 @@ In string resources, escape apostrophes as `\'`, and keep placeholders such as `
 
 ### Documentation
 
-A change people will notice gets a line in the section marked Unreleased at the top of [CHANGELOG.md](CHANGELOG.md), on `dev`, and an update to the guides in [docs](docs) when it changes how something works.
+A change people will notice gets a line in the section marked Unreleased at the top of [CHANGELOG.md](CHANGELOG.md), on `dev`, under Added, Changed, Removed, Fixed or Security, and an update to the guides in [docs](docs) when it changes how something works.
 
 ## Using AI tools
 

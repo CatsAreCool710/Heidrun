@@ -406,6 +406,11 @@ class SecretStore(private val ctx: Context) {
                 return kf.generatePrivate(PKCS8EncodedKeySpec(pkcs8))
             }
 
+            // EC key in SEC1 form, as `openssl ec` and `openssl ecparam -genkey` write it.
+            blocks.firstOrNull { it.type.equals("EC PRIVATE KEY", ignoreCase = true) }?.let { b ->
+                return KeyFactory.getInstance("EC").generatePrivate(PKCS8EncodedKeySpec(wrapEcSec1ToPkcs8(b.der)))
+            }
+
             // If we got here, it's a PEM we don't support yet.
             val t = blocks.first().type
             throw IllegalArgumentException("Unsupported PEM key type: $t. Please use a PKCS#8 PRIVATE KEY.")
@@ -491,6 +496,15 @@ class SecretStore(private val ctx: Context) {
     private fun wrapRsaPkcs1ToPkcs8(pkcs1: ByteArray): ByteArray {
         val algId = derSeq(derOidRsaEncryption(), derNull())
         return derSeq(derIntZero(), algId, derOctetString(pkcs1))
+    }
+
+    /** A SEC1 EC key in PKCS#8, naming the curve the key names. */
+    private fun wrapEcSec1ToPkcs8(sec1: ByteArray): ByteArray {
+        val curve = org.bouncycastle.asn1.sec.ECPrivateKey.getInstance(sec1).parametersObject
+            ?: throw IllegalArgumentException("This EC private key doesn't name its curve; please use a PKCS#8 PRIVATE KEY")
+        val algId = org.bouncycastle.asn1.x509.AlgorithmIdentifier(
+            org.bouncycastle.asn1.x9.X9ObjectIdentifiers.id_ecPublicKey, curve)
+        return org.bouncycastle.asn1.pkcs.PrivateKeyInfo(algId, org.bouncycastle.asn1.sec.ECPrivateKey.getInstance(sec1)).encoded
     }
 
     data class StoredClientCert(val certId: String, val label: String?)

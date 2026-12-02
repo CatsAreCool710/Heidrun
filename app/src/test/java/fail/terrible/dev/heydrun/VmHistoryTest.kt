@@ -450,9 +450,11 @@ class VmHistoryTest : VmTest() {
         }
         h.join("#same", "bob")
         val key = h.vm.bufKey(h.netId, "#same")
-        // Rarely, under a full run's load, this has settled on a count other than 100: say which.
+        // The newest 100 open it, or 99 when "Now talking" comes after them and the buffer's limit
+        // of 100 lets the oldest go, as CI's runs show it can. Either way, all of 51 to 149.
+        val newest = (51..149).map { "line $it" }
         try {
-            h.waitFor { h.lines("#same").count { it.startsWith("line ") } == 100 }
+            h.waitFor { h.lines("#same").let { l -> l.count { it.startsWith("line ") } in 99..100 && l.containsAll(newest) } }
         } catch (e: IllegalStateException) {
             val got = h.lines("#same").filter { it.startsWith("line ") }.map { it.removePrefix("line ").toInt() }
             throw AssertionError("${got.size} lines: ${got.sorted()}; others: ${h.lines("#same").filterNot { it.startsWith("line ") }}", e)

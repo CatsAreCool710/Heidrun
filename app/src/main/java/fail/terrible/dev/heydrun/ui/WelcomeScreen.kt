@@ -133,6 +133,7 @@ fun WelcomeScreen(
     var keepEncrypted by remember { mutableStateOf(false) }
     var showContent by remember { mutableStateOf(false) }
     var showTerms by remember { mutableStateOf(false) }
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
 
     LaunchedEffect(Unit) { showContent = true }
 
@@ -233,7 +234,9 @@ fun WelcomeScreen(
                         error = nickError,
                         announceError = true,
                         imeAction = ImeAction.Done,
-                        onImeAction = { submit() },
+                        // Only closes the keyboard: the page goes on to what's kept and the terms
+                        // of use, and Agree and continue is pressed on purpose, not by Done.
+                        onImeAction = { focusManager.clearFocus() },
                     )
 
                     // Whether conversations are kept, asked once here: all off unless chosen.

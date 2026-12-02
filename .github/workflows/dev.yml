@@ -2,9 +2,9 @@ name: Build Dev Pre-release
 
 # Every push to the dev branch publishes a signed pre-release, v<version>-dev.<version code>, for
 # anyone following dev builds (Obtainium with "Include prereleases" on), once check.yml passes.
-# Stable releases come from main, in build.yml. Only the newest dev pre-release is kept:
-# Obtainium reads the version from the tag, so each build keeps a tag of its own rather than one
-# rolling "dev" tag.
+# Stable releases come from main, in build.yml. The newest three dev pre-releases are kept, so a
+# build that breaks something can be stepped back from: Obtainium reads the version from the tag,
+# so each build keeps a tag of its own rather than one rolling "dev" tag.
 
 on:
   push:
@@ -23,7 +23,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  # A newer push supersedes an older one's build; only the newest pre-release is kept anyway.
+  # A newer push supersedes an older one's build, which no one would install over it anyway.
   group: dev-prerelease
   cancel-in-progress: true
 
@@ -137,13 +137,16 @@ jobs:
           files: heydrun-v*.apk
           body_path: ${{ runner.temp }}/notes.md
 
-      - name: Keep only the newest dev pre-release
+      # The newest three, this one among them, so a broken build can be stepped back from.
+      - name: Keep the newest three dev pre-releases
         env:
           GH_TOKEN: ${{ github.token }}
           CURRENT: v${{ env.VERSION }}
+          KEEP: 3
         run: |
-          gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName,isPrerelease \
-            --jq '.[] | select(.isPrerelease and (.tagName | test("-dev[.]"))) | .tagName' |
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName,isPrerelease,createdAt \
+            --jq '[.[] | select(.isPrerelease and (.tagName | test("-dev[.]")))] | sort_by(.createdAt) | reverse | .[].tagName' |
+          tail -n +"$((KEEP + 1))" |
           while read -r tag; do
             if [ "$tag" != "$CURRENT" ]; then gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag; fi
           done

@@ -139,7 +139,8 @@ class VmTlsPinTest : VmTest() {
             registers = false,
         )
         h.waitFor { s.lines.any { it.startsWith("NICK me") } }
-        assertTrue(h.lines("*server*").any { "(pinned)" in it })
+        // Said as the connection goes on, which may be just after NICK is sent.
+        h.waitFor { h.lines("*server*").any { "(pinned)" in it } }
     }
 
     @Test

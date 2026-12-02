@@ -167,6 +167,16 @@ android {
             // the signingConfigs block.
             signingConfig = if (signingRequested) signingConfigs.getByName("release") else null
         }
+        // Shrunk by R8 exactly as release is, but signed with the debug key and installed beside
+        // the release app, with data of its own, to try a release build on a phone before
+        // publishing: tests run the code before R8, so only this shows what R8 made of it.
+        //   ./gradlew :app:assembleReleasetest -Pdev=true
+        create("releasetest") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".releasetest"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+        }
     }
     testOptions {
         // Robolectric reads the app's own strings and resources.

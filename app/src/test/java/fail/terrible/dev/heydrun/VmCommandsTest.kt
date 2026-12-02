@@ -67,7 +67,7 @@ class VmCommandsTest : VmTest() {
         android.provider.Settings.Global.putString(h.ctx.contentResolver, android.provider.Settings.Global.DEVICE_NAME, "Alex's phone")
         assertEquals("Device name: Alex's phone", h.vm.sysInfoPart("devicename"))
         // Among those that say who or where you are, apart from the merely revealing.
-        assertEquals(setOf("timezone", "carrier", "privateaddresses", "publicaddresses", "devicename"),
+        assertEquals(setOf("timezone", "carrier", "privateaddresses", "publicaddresses", "dns", "devicename"),
             SYSINFO_PART_LIST.filter { it.veryRevealing }.map { it.key }.toSet())
         assertTrue(SYSINFO_PART_LIST.filter { it.veryRevealing }.all { it.revealing && !it.usual })
         h.type("/sysinfo -show")

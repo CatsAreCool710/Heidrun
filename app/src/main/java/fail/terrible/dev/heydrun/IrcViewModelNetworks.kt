@@ -285,9 +285,12 @@ internal val SYSINFO_PART_LIST = listOf(
     SysinfoPart("battery", R.string.sysinfo_part_battery),
     SysinfoPart("batteryhealth", R.string.sysinfo_part_batteryhealth),
     SysinfoPart("power", R.string.sysinfo_part_power),
+    SysinfoPart("charging", R.string.sysinfo_part_charging),
     SysinfoPart("chip", R.string.sysinfo_part_chip),
     SysinfoPart("cpufreq", R.string.sysinfo_part_cpufreq),
     SysinfoPart("gles", R.string.sysinfo_part_gles),
+    SysinfoPart("codecs", R.string.sysinfo_part_codecs),
+    SysinfoPart("drm", R.string.sysinfo_part_drm),
     SysinfoPart("display", R.string.sysinfo_part_display),
     SysinfoPart("screen", R.string.sysinfo_part_screen),
     SysinfoPart("screens", R.string.sysinfo_part_screens),
@@ -316,6 +319,11 @@ internal val SYSINFO_PART_LIST = listOf(
     SysinfoPart("audio", R.string.sysinfo_part_audio, revealing = true),
     SysinfoPart("keyboards", R.string.sysinfo_part_keyboards, revealing = true),
     SysinfoPart("keyboard", R.string.sysinfo_part_keyboard, revealing = true),
+    SysinfoPart("inputs", R.string.sysinfo_part_inputs, revealing = true),
+    // What the phone is set to, its languages and region, and how it's secured.
+    SysinfoPart("state", R.string.sysinfo_part_state, revealing = true),
+    SysinfoPart("region", R.string.sysinfo_part_region, revealing = true),
+    SysinfoPart("security", R.string.sysinfo_part_security, revealing = true),
     // Whether the phone can be reached over USB or Wi-Fi debugging.
     SysinfoPart("developer", R.string.sysinfo_part_developer, revealing = true),
     SysinfoPart("build", R.string.sysinfo_part_build, revealing = true),
@@ -326,6 +334,8 @@ internal val SYSINFO_PART_LIST = listOf(
     SysinfoPart("carrier", R.string.sysinfo_part_carrier, veryRevealing = true),
     SysinfoPart("privateaddresses", R.string.sysinfo_part_private_addresses, veryRevealing = true),
     SysinfoPart("publicaddresses", R.string.sysinfo_part_public_addresses, veryRevealing = true),
+    // The DNS servers often name the internet provider, and so roughly where.
+    SysinfoPart("dns", R.string.sysinfo_part_dns, veryRevealing = true),
     SysinfoPart("devicename", R.string.sysinfo_part_devicename, veryRevealing = true),
 )
 
@@ -368,13 +378,13 @@ internal fun IrcViewModel.sysInfoPart(key: String): String? = runCatching {
         "memory" -> {
             val mi = ActivityManager.MemoryInfo()
             (appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(mi)
-            "Memory: " + fmtAmounts(mi.totalMem, mi.availMem)
+            "Memory: " + fmtAmounts(mi.totalMem, mi.availMem) + (swapTotalBytes()?.let { ", swap ${fmtBytes(it)}" } ?: "")
         }
         "storage" -> {
             val stat = StatFs(android.os.Environment.getDataDirectory().absolutePath)
             val total = stat.blockCountLong * stat.blockSizeLong
             val free = stat.availableBlocksLong * stat.blockSizeLong
-            "Storage: " + fmtAmounts(total, free)
+            "Storage: " + fmtAmounts(total, free) + (appContext.removableStorage()?.let { ", $it" } ?: "")
         }
         "graphics" -> "Graphics: " + (cachedGpu ?: readGpuRendererBestEffort().also { cachedGpu = it })
         "uptime" -> "Uptime: ${fmtUptime(SystemClock.elapsedRealtime())}"
@@ -394,6 +404,8 @@ private val SYSINFO_LABELS = mapOf(
     "automation" to "Automation", "services" to "Other accessibility services", "build" to "Build", "baseband" to "Baseband",
     "timezone" to "Time zone", "carrier" to "Carrier", "privateaddresses" to "Private addresses", "publicaddresses" to "Public addresses", "devicename" to "Device name",
     "traffic" to "Data since restart", "restarts" to "Times started", "wifi" to "Wi-Fi",
+    "charging" to "Charging", "codecs" to "Video", "drm" to "DRM", "inputs" to "Other input", "state" to "Phone state",
+    "region" to "Region", "security" to "Security", "dns" to "DNS",
 )
 
 /**
@@ -436,7 +448,7 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
                 android.os.PowerManager.THERMAL_STATUS_EMERGENCY, android.os.PowerManager.THERMAL_STATUS_SHUTDOWN -> "about to shut down from heat"
                 else -> null
             } else null
-            listOfNotNull(saver, heat).joinToString(", ")
+            listOfNotNull(saver, heat, appContext.thermalHeadroom()).joinToString(", ")
         }
         "chip" -> chipName()
         "cpufreq" -> {
@@ -449,9 +461,9 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             val am = appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
             val gl = am.deviceConfigurationInfo.glEsVersion?.let { "OpenGL ES $it" }
             val vulkan = if (appContext.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_VULKAN_HARDWARE_LEVEL)) "Vulkan" else null
-            listOfNotNull(gl, vulkan).joinToString(", ")
+            listOfNotNull(gl, appContext.vulkanVersion() ?: vulkan).joinToString(", ")
         }
-        "display" -> listOfNotNull(deviceVar("resolution"), deviceVar("refresh"), "${appContext.resources.displayMetrics.densityDpi} dpi").joinToString(", ")
+        "display" -> listOfNotNull(deviceVar("resolution"), appContext.refreshRange() ?: deviceVar("refresh"), "${appContext.resources.displayMetrics.densityDpi} dpi").joinToString(", ")
         "screen" -> {
             val display = appContext.getSystemService(android.hardware.display.DisplayManager::class.java)?.getDisplay(android.view.Display.DEFAULT_DISPLAY)
             val mode = display?.mode
@@ -468,7 +480,7 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             val dark = if (night == android.content.res.Configuration.UI_MODE_NIGHT_YES) "dark mode" else "light mode"
             val font = "font ${kotlin.math.round(config.fontScale * 100).toInt()}%"
             val size = "display size ${kotlin.math.round(metrics.densityDpi * 100.0 / android.util.DisplayMetrics.DENSITY_DEVICE_STABLE).toInt()}%"
-            listOfNotNull(inches, hdr, dark, font, size, screenTimeout()).joinToString(", ")
+            listOfNotNull(inches, appContext.hdrKinds() ?: hdr, appContext.wideColour(), appContext.brightness(), dark, font, size, screenTimeout()).joinToString(", ")
         }
         "screens" -> screensInfo()
         "fold" -> foldState()
@@ -488,7 +500,7 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
                 android.content.pm.PackageManager.FEATURE_WIFI_AWARE to "Wi-Fi Aware",
                 android.content.pm.PackageManager.FEATURE_BLUETOOTH_LE to "Bluetooth LE",
                 android.content.pm.PackageManager.FEATURE_SENSOR_HINGE_ANGLE to "hinge",
-            ).filter { pm.hasSystemFeature(it.first) }.map { it.second }.plus(listOfNotNull(dualSim(), av1Video())).joinToString(", ")
+            ).filter { pm.hasSystemFeature(it.first) }.map { it.second }.plus(listOfNotNull(dualSim())).plus(appContext.audioFeatures()).joinToString(", ")
         }
         "cameras" -> camerasInfo()
         "haptics" -> hapticsInfo()
@@ -501,7 +513,7 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
         "software" -> listOfNotNull(
             oneUiVersion() ?: makerAndroidVersion(), deviceVar("patch")?.let { "security patch $it" }, playSystemUpdate(),
             deviceVar("kernel")?.let { "kernel $it" }, deviceVar("locale"),
-        ).joinToString(", ")
+        ).plus(appContext.moreSoftware()).joinToString(", ")
         "sleep" -> {
             val since = SystemClock.elapsedRealtime()
             val awake = SystemClock.uptimeMillis()
@@ -543,7 +555,17 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             val offset = zone.rules.getOffset(java.time.Instant.now()).id.let { if (it == "Z") "+00:00" else it }
             "${zone.id} (UTC$offset)"
         }
-        "carrier" -> appContext.getSystemService(android.telephony.TelephonyManager::class.java)?.networkOperatorName
+        "carrier" -> listOfNotNull(
+            appContext.getSystemService(android.telephony.TelephonyManager::class.java)?.networkOperatorName?.takeIf { it.isNotBlank() },
+        ).plus(appContext.carrierMore()).joinToString(", ")
+        "charging" -> appContext.chargingInfo()
+        "codecs" -> videoCodecs()
+        "drm" -> widevineInfo()
+        "inputs" -> appContext.otherInputs()
+        "state" -> appContext.phoneState()
+        "region" -> appContext.regionInfo()
+        "security" -> appContext.securityInfo()
+        "dns" -> appContext.dnsInfo()
         // Those only the network itself reaches, and those reachable from the internet. The
         // address a router or carrier shows the internet for IPv4 isn't the phone's to know.
         "privateaddresses", "publicaddresses" -> {

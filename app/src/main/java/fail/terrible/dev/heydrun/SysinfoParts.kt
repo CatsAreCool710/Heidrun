@@ -235,16 +235,6 @@ internal fun IrcViewModel.dualSim(): String? {
     return if (n >= 2) "dual SIM" else null
 }
 
-/** "AV1 video" with a hardware AV1 decoder. */
-internal fun av1Video(): String? {
-    val list = android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS).codecInfos
-    val has = list.any { c ->
-        !c.isEncoder && c.supportedTypes.any { it.equals("video/av01", ignoreCase = true) } &&
-            (Build.VERSION.SDK_INT < 29 || c.isHardwareAccelerated)
-    }
-    return if (has) "AV1 video" else null
-}
-
 /** How long the screen waits before turning off, such as "turns off after 30 s". */
 internal fun IrcViewModel.screenTimeout(): String? {
     val ms = android.provider.Settings.System.getLong(appContext.contentResolver, android.provider.Settings.System.SCREEN_OFF_TIMEOUT, -1L)

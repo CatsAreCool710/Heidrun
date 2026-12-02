@@ -134,7 +134,9 @@ jobs:
           name: Heydrun ${{ env.VERSION }} (dev)
           prerelease: true
           make_latest: false
-          files: heydrun-v*.apk
+          files: |
+            heydrun-v*.apk
+            heydrun-v*-mapping.txt.gz
           body_path: ${{ runner.temp }}/notes.md
 
       # The newest three, this one among them, so a broken build can be stepped back from.

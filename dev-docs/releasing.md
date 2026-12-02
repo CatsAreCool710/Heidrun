@@ -45,6 +45,18 @@ It runs those checks before any push to `dev` or `main`, and stops the push if t
 
 Once the release is published, run `python tools/release.py --next` on `dev`, which starts the next version's notes under `## [<next patch>] Unreleased`, and push `dev`. That's the first dev build after the release; the release commit itself isn't published again as a dev build.
 
+## Reading a crash from a release build
+
+Release and dev builds are shrunk by R8, which renames classes and methods, so a crash trace from one reads like `at jm5.a(SourceFile:40)`. Each stable and dev release has R8's map from those names back to the source beside its APK, as `heydrun-v<version>-mapping.txt.gz`. Use the one from the same release as the crash: each build's names are its own.
+
+1. Download it from the release and unzip it, with `gunzip heydrun-v<version>-mapping.txt.gz` or 7-Zip.
+2. Save the trace as a text file, such as `trace.txt`.
+3. Run Android's retrace, from the SDK's command-line tools: `retrace heydrun-v<version>-mapping.txt trace.txt` (`retrace.bat` on Windows, in `cmdline-tools/latest/bin`).
+
+It prints the trace with the real names and line numbers, such as `at fail.terrible.dev.heydrun.ui.WelcomeScreenKt.WelcomeScreen(WelcomeScreen.kt:118)`.
+
+To try R8's output on a phone before publishing, build `./gradlew :app:assembleReleasetest -Pdev=true`. It's shrunk as a release is, signed with the debug key and installed beside the release app with its own data; uninstall it afterwards. The tests run the code before R8, so a fault R8 brings in only shows there or in a release.
+
 ## The website
 
 The guides in `docs` and these developer docs are published twice: the stable release's at dev.terrible.fail/heydrun/docs/, built from `main`, and the dev builds' at dev.terrible.fail/heydrun/docs/dev/, built from `dev`, where each page says it's for dev builds. Each links to the other, and each has the developer docs under Developers, with their links to the repository on that branch.

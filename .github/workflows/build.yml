@@ -105,5 +105,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Heydrun ${{ env.VERSION }}
           make_latest: true
-          files: heydrun-v*.apk
+          files: |
+            heydrun-v*.apk
+            heydrun-v*-mapping.txt.gz
           body_path: ${{ runner.temp }}/notes.md

@@ -6,7 +6,7 @@
 
 On dev, CHANGELOG.md's newest notes are under "## [<next version>] Unreleased". The release turns
 that heading into "## [<version>] <date>", so main, which holds only releases, never says
-Unreleased. It also sets baseVersionName in app/build.gradle.kts, updates the version in F-Droid's
+Unreleased. It also sets baseVersionName in app/build.gradle.kts, fills in the version, its code and its tag as the commit in F-Droid's
 metadata, and writes F-Droid's short notes, fastlane/metadata/android/en-US/changelogs/<version
 code>.txt. The version code is the commit count, so everything goes in one commit, and the notes
 are named for the count that commit makes. Without --notes they're drafted from the changelog's
@@ -123,9 +123,15 @@ def release(version, date, notes_path):
         fail("CHANGELOG.md's unreleased section is empty, so there's nothing to release.")
     changelog = changelog[:m.start()] + f"## [{version}] {date}\n" + notes + "\n\n" + changelog[m.end():]
 
+    # The build F-Droid makes: this version, its code, and the tag the release workflow gives
+    # this commit, which F-Droid takes in place of the commit's own hash, not known until it's made.
+    fdroid_code = int(git("rev-list", "--count", "HEAD")) + 1
     fdroid, fdroid_nl = read(FDROID)
     fdroid = re.sub(r"^(  - versionName: ).*$", rf"\g<1>{version}", fdroid, count=1, flags=re.M)
+    fdroid = re.sub(r"^(    versionCode: ).*$", rf"\g<1>{fdroid_code}", fdroid, count=1, flags=re.M)
+    fdroid = re.sub(r"^(    commit: ).*$", rf"\g<1>v{version}", fdroid, count=1, flags=re.M)
     fdroid = re.sub(r"^(CurrentVersion: ).*$", rf"\g<1>{version}", fdroid, count=1, flags=re.M)
+    fdroid = re.sub(r"^(CurrentVersionCode: ).*$", rf"\g<1>{fdroid_code}", fdroid, count=1, flags=re.M)
 
     if notes_path:
         short = notes_path.read_text(encoding="utf-8").strip()

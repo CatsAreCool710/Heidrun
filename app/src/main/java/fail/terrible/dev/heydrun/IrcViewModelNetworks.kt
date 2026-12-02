@@ -852,8 +852,10 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
             val oldCertId = updated.tlsClientCertId
             val stored = try {
                 withContext(Dispatchers.IO) {
-                    repo.secretStore.removeClientCert(profile.id, oldCertId)
+                    // The old one goes only once the new one is in: a file that won't import
+                    // leaves the network with the certificate it had, not none.
                     repo.secretStore.importClientCert(profile.id, clientCertDraft)
+                        .also { repo.secretStore.removeClientCert(profile.id, oldCertId) }
                 }
             } catch (t: Throwable) {
                 _state.update { st -> st.copy(

@@ -130,4 +130,28 @@ class VmNetworkSaveDeleteTest : VmTest() {
         // Still connected: only not brought back by itself.
         assertTrue(h.vm.state.value.connections[h.netId]?.connected == true)
     }
+
+    /** A client certificate file from test resources, as the picker gives it. */
+    private fun VmHarness.certFile(vararg names: String): android.net.Uri {
+        val out = java.io.File(ctx.cacheDir, names.joinToString("+")).apply { delete() }
+        for (n in names) out.appendBytes(javaClass.getResourceAsStream("/client_certs/$n")!!.readBytes())
+        return android.net.Uri.fromFile(out)
+    }
+
+    @Test
+    fun aCertificateThatWontImportLeavesTheOneBefore() {
+        val h = app()
+        val good = ClientCertDraft(ClientCertFormat.PEM_BUNDLE, h.certFile("rsa.crt", "rsa.key"))
+        h.vm.saveEditingNetwork(h.profile(), good, false)
+        h.waitFor { h.vm.state.value.screen == AppScreen.NETWORKS && h.profile().tlsClientCertId != null }
+        val certId = h.profile().tlsClientCertId
+
+        // Its key isn't the certificate's.
+        val bad = ClientCertDraft(ClientCertFormat.CERT_AND_KEY, h.certFile("rsa.crt"), keyUri = h.certFile("ec.key"))
+        h.vm.saveEditingNetwork(h.profile(), bad, false)
+        h.waitFor { h.vm.state.value.networkEditError != null }
+        assertTrue(h.vm.state.value.networkEditError!!, "match" in h.vm.state.value.networkEditError!!)
+        assertEquals(certId, h.profile().tlsClientCertId)
+        assertTrue(secrets(h).loadTlsClientCert(h.netId, certId) != null)
+    }
 }

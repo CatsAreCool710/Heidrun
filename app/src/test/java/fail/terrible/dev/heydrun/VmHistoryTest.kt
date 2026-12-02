@@ -399,6 +399,9 @@ class VmHistoryTest : VmTest() {
         h.join("#c", "bob")
         h.join("#quiet", "bob")
         h.vm.sendInput("/chanset log off", h.vm.bufKey(h.netId, "#quiet"))
+        // The command runs in its own time; until it has, a line here could still be logged.
+        val quietKey = fail.terrible.dev.heydrun.data.ChannelPrefsCodec.keyFor(h.vm.bufKey(h.netId, "#quiet"))
+        h.waitFor { h.vm.state.value.channelPrefs[quietKey]?.log == false }
         h.hear(":carol!c@h JOIN #c")
         h.hear(":bob!b@h PRIVMSG #c :said in the channel")
         h.hear(":bob!b@h PRIVMSG #quiet :not logged")

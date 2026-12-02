@@ -3532,40 +3532,4 @@
         <item>clair</item>
         <item>très clair</item>
     </string-array>
-    <string name="terms_title">Conditions d\'utilisation</string>
-    <string name="terms_intro">Heydrun vous connecte à des réseaux, salons et personnes IRC gérés par d\'autres. Ses développeurs ne gèrent pas ces réseaux, ne voient pas ce que vous envoyez et ne peuvent rien supprimer de ce qui y est dit.</string>
-    <string name="terms_agree_heading">Ce que vous acceptez</string>
-    <string name="terms_agree_text">En discutant sur IRC avec Heydrun, vous acceptez de respecter la loi là où vous êtes et les règles de chaque réseau et salon que vous utilisez, et de ne pas publier de contenu répréhensible. Un réseau ou un salon peut avertir, exclure ou bannir quiconque enfreint ses règles.</string>
-    <string name="terms_objectionable_heading">Contenu répréhensible</string>
-    <string name="terms_objectionable_text">Tout ce qui harcèle, intimide ou menace quelqu\'un, ou encourage la violence contre quelqu\'un ; incite à la haine envers des personnes pour ce qu\'elles sont, comme leur origine, leur religion, leur handicap, leur âge, leur sexe, leur identité de genre ou leur orientation sexuelle ; exploite ou met en danger sexuellement des enfants, de quelque façon que ce soit ; est sexuellement explicite là où ce n\'est ni voulu ni permis ; partage des informations privées sur quelqu\'un sans son accord ; usurpe l\'identité de quelqu\'un ou trompe des gens pour les escroquer ; est du spam ou inonde un salon ; ou diffuse des logiciels malveillants ou est autrement illégal.</string>
-    <string name="terms_reporting_heading">Signaler et bloquer</string>
-    <string name="terms_reporting_text">Signaler, dans les actions d\'un message ou d\'une personne, envoie un signalement à ceux qui peuvent agir : les opérateurs du salon ou l\'équipe du réseau. Ignorer masque ce que dit quelqu\'un. Si quelque chose met quelqu\'un en danger, signalez-le aussi à la police.</string>
-    <string name="terms_warranty">Heydrun est un logiciel libre, sous licence publique générale GNU, version 3 ou ultérieure, fourni sans aucune garantie. Quand ces conditions changent, le journal des modifications l\'indique.</string>
-    <string name="terms_agreed_already">Vous avez accepté ces conditions.</string>
-    <string name="terms_agree_send">Accepter et envoyer</string>
-    <string name="terms_not_now">Pas maintenant</string>
-    <string name="terms_before_sending">Avant d\'envoyer quoi que ce soit, veuillez accepter les conditions d\'utilisation.</string>
-    <string name="welcome_terms_text">En continuant, vous acceptez les conditions d\'utilisation : ne pas publier de contenu répréhensible et respecter les règles de chaque réseau.</string>
-    <string name="welcome_terms_read">Lire les conditions d\'utilisation</string>
-    <string name="welcome_agree_continue">Accepter et continuer</string>
-    <string name="about_terms_desc">Ce que vous acceptez en discutant sur IRC avec Heydrun</string>
-    <string name="notif_reply_terms_text">Non envoyé. Ouvrez Heydrun et acceptez d\'abord les conditions d\'utilisation ; votre réponse attend dans la zone de saisie.</string>
-    <string name="report_action">Signaler…</string>
-    <string name="report_message_desc">À ceux qui peuvent agir : les opérateurs du salon ou l\'équipe du réseau</string>
-    <string name="report_nick_desc">Signaler %1$s aux opérateurs du salon ou à l\'équipe du réseau</string>
-    <string name="report_title">Signaler %1$s</string>
-    <string name="report_intro">Heydrun ne gère pas %1$s et ne peut donc exclure personne lui-même. Un signalement va à ceux qui le peuvent.</string>
-    <string name="report_quoted">%1$s : %2$s</string>
-    <string name="report_why_label">Pourquoi (facultatif)</string>
-    <string name="report_send_ops">Envoyer aux opérateurs de %1$s</string>
-    <string name="report_copy">Copier le signalement</string>
-    <string name="report_ops_desc">Envoyé aux opérateurs, il leur arrive sous forme de notice qu\'eux seuls voient, avec ce qui a été dit et pourquoi. Ou copiez le signalement pour l\'envoyer vous-même à l\'équipe du réseau ; le site du réseau indique comment la joindre.</string>
-    <string name="report_copy_desc">Copiez le signalement pour l\'envoyer vous-même à l\'équipe du réseau. Le site du réseau indique comment la joindre, souvent par e-mail ou dans un salon de l\'équipe.</string>
-    <string name="report_ignore_too">Ignorer aussi %1$s</string>
-    <string name="report_sent">Signalement envoyé aux opérateurs de %1$s.</string>
-    <string name="report_copied">Signalement copié.</string>
-    <string name="report_about">Signalement concernant %1$s dans %2$s.</string>
-    <string name="report_said_at">À %1$s, cette personne a dit : \"%2$s\"</string>
-    <string name="report_said">Cette personne a dit : \"%1$s\"</string>
-    <string name="report_why">Pourquoi : %1$s</string>
 </resources>

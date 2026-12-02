@@ -3519,40 +3519,4 @@
         <item>light</item>
         <item>very light</item>
     </string-array>
-    <string name="terms_title">Terms of use</string>
-    <string name="terms_intro">Heydrun connects you to IRC networks, channels and people that others run. Its developers don\'t run those networks, don\'t see what you send, and can\'t remove anything said there.</string>
-    <string name="terms_agree_heading">What you agree to</string>
-    <string name="terms_agree_text">When you talk on IRC through Heydrun, you agree to follow the law where you are and the rules of each network and channel you use, and not to post objectionable content. A network or channel can warn, remove or ban anyone who breaks its rules.</string>
-    <string name="terms_objectionable_heading">Objectionable content</string>
-    <string name="terms_objectionable_text">Anything that harasses, bullies or threatens anyone, or encourages violence against them; promotes hatred of people for who they are, such as their race, ethnicity, religion, disability, age, sex, gender identity or sexual orientation; sexually exploits or endangers children, in any way; is sexually explicit where it isn\'t wanted or allowed; shares someone\'s private information without their permission; pretends to be someone else, or deceives people to cheat them; is spam, or floods a channel; or spreads malware, or is otherwise against the law.</string>
-    <string name="terms_reporting_heading">Reporting and blocking</string>
-    <string name="terms_reporting_text">Report, in a message\'s actions or a person\'s, sends a report to those who can act on it: the channel\'s operators, or the network\'s staff. Ignore hides what someone says. If something puts anyone in danger, report it to the police as well.</string>
-    <string name="terms_warranty">Heydrun is free software, under the GNU General Public License, version 3 or later, and comes without any warranty. When these terms change, the changelog says so.</string>
-    <string name="terms_agreed_already">You\'ve agreed to these terms.</string>
-    <string name="terms_agree_send">Agree and send</string>
-    <string name="terms_not_now">Not now</string>
-    <string name="terms_before_sending">Before you send anything, please agree to the terms of use.</string>
-    <string name="welcome_terms_text">Continuing means you agree to the terms of use: not to post objectionable content, and to follow each network\'s rules.</string>
-    <string name="welcome_terms_read">Read the terms of use</string>
-    <string name="welcome_agree_continue">Agree and continue</string>
-    <string name="about_terms_desc">What you agree to when you talk on IRC through Heydrun</string>
-    <string name="notif_reply_terms_text">Not sent. Open Heydrun and agree to the terms of use first; your reply is waiting in its message box.</string>
-    <string name="report_action">Report…</string>
-    <string name="report_message_desc">To those who can act on it: the channel\'s operators or the network\'s staff</string>
-    <string name="report_nick_desc">Report %1$s to the channel\'s operators or the network\'s staff</string>
-    <string name="report_title">Report %1$s</string>
-    <string name="report_intro">Heydrun doesn\'t run %1$s, so it can\'t remove anyone itself. A report goes to those who can.</string>
-    <string name="report_quoted">%1$s: %2$s</string>
-    <string name="report_why_label">Why (optional)</string>
-    <string name="report_send_ops">Send to %1$s\'s operators</string>
-    <string name="report_copy">Copy the report</string>
-    <string name="report_ops_desc">Sending to the operators gives them a notice only they see, with what was said and why. Or copy the report, to send to the network\'s staff yourself; the network\'s website says how to reach them.</string>
-    <string name="report_copy_desc">Copy the report to send it to the network\'s staff yourself. The network\'s website says how to reach them, often by email or in a staff channel.</string>
-    <string name="report_ignore_too">Ignore %1$s too</string>
-    <string name="report_sent">Report sent to %1$s\'s operators.</string>
-    <string name="report_copied">Report copied.</string>
-    <string name="report_about">Report about %1$s in %2$s.</string>
-    <string name="report_said_at">At %1$s, they said: \"%2$s\"</string>
-    <string name="report_said">They said: \"%1$s\"</string>
-    <string name="report_why">Why: %1$s</string>
 </resources>

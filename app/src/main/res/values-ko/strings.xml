@@ -3532,40 +3532,4 @@
         <item>밝음</item>
         <item>아주 밝음</item>
     </string-array>
-    <string name="terms_title">이용 약관</string>
-    <string name="terms_intro">Heydrun은 다른 사람들이 운영하는 IRC 네트워크, 채널, 사람들과 연결해 줍니다. 개발자는 그 네트워크를 운영하지 않고, 보내는 내용을 보지 않으며, 그곳에서 한 말을 삭제할 수 없습니다.</string>
-    <string name="terms_agree_heading">동의하는 내용</string>
-    <string name="terms_agree_text">Heydrun으로 IRC에서 대화할 때, 현재 있는 곳의 법과 사용하는 각 네트워크와 채널의 규칙을 따르고 부적절한 콘텐츠를 올리지 않는 데 동의합니다. 네트워크나 채널은 규칙을 어긴 사람에게 경고하거나, 내보내거나, 차단할 수 있습니다.</string>
-    <string name="terms_objectionable_heading">부적절한 콘텐츠</string>
-    <string name="terms_objectionable_text">누군가를 괴롭히거나 위협하거나 그에 대한 폭력을 부추기는 것; 인종, 민족, 종교, 장애, 나이, 성별, 성 정체성, 성적 지향 등 사람들이 누구인지를 이유로 증오를 조장하는 것; 어떤 방식으로든 아동을 성적으로 착취하거나 위험에 빠뜨리는 것; 원하지 않거나 허용되지 않는 곳에서 노골적으로 성적인 것; 다른 사람의 개인 정보를 허락 없이 공유하는 것; 다른 사람을 사칭하거나 사람들을 속여 사기 치는 것; 스팸이거나 채널을 도배하는 것; 또는 악성 코드를 퍼뜨리거나 그 밖에 법에 어긋나는 것.</string>
-    <string name="terms_reporting_heading">신고와 차단</string>
-    <string name="terms_reporting_text">메시지나 사람의 동작에 있는 신고는 조치할 수 있는 사람, 즉 채널 운영자나 네트워크 운영진에게 신고를 보냅니다. 무시는 누군가의 말을 숨깁니다. 누군가가 위험에 처했다면 경찰에도 신고하세요.</string>
-    <string name="terms_warranty">Heydrun은 GNU 일반 공중 사용 허가서 버전 3 이상에 따른 자유 소프트웨어이며, 어떠한 보증도 없습니다. 이 약관이 바뀌면 변경 기록에 적힙니다.</string>
-    <string name="terms_agreed_already">이 약관에 동의했습니다.</string>
-    <string name="terms_agree_send">동의하고 보내기</string>
-    <string name="terms_not_now">나중에</string>
-    <string name="terms_before_sending">무엇이든 보내기 전에 이용 약관에 동의해 주세요.</string>
-    <string name="welcome_terms_text">계속하면 이용 약관에 동의하게 됩니다. 부적절한 콘텐츠를 올리지 않고 각 네트워크의 규칙을 따르세요.</string>
-    <string name="welcome_terms_read">이용 약관 읽기</string>
-    <string name="welcome_agree_continue">동의하고 계속</string>
-    <string name="about_terms_desc">Heydrun으로 IRC에서 대화할 때 동의하는 내용</string>
-    <string name="notif_reply_terms_text">보내지 않았습니다. Heydrun을 열고 먼저 이용 약관에 동의하세요. 답장은 메시지 입력란에서 기다리고 있습니다.</string>
-    <string name="report_action">신고…</string>
-    <string name="report_message_desc">조치할 수 있는 사람에게: 채널 운영자 또는 네트워크 운영진</string>
-    <string name="report_nick_desc">%1$s 님을 채널 운영자나 네트워크 운영진에게 신고</string>
-    <string name="report_title">%1$s 님 신고</string>
-    <string name="report_intro">Heydrun은 %1$s 네트워크를 운영하지 않으므로 직접 누구도 내보낼 수 없습니다. 신고는 그럴 수 있는 사람에게 갑니다.</string>
-    <string name="report_quoted">%1$s: %2$s</string>
-    <string name="report_why_label">이유 (선택)</string>
-    <string name="report_send_ops">%1$s 운영자에게 보내기</string>
-    <string name="report_copy">신고 내용 복사</string>
-    <string name="report_ops_desc">운영자에게 보내면, 한 말과 이유가 운영자만 볼 수 있는 알림으로 전달됩니다. 또는 신고 내용을 복사해 네트워크 운영진에게 직접 보내세요. 연락 방법은 네트워크 웹사이트에 있습니다.</string>
-    <string name="report_copy_desc">신고 내용을 복사해 네트워크 운영진에게 직접 보내세요. 연락 방법은 네트워크 웹사이트에 있으며, 보통 이메일이나 운영진 채널입니다.</string>
-    <string name="report_ignore_too">%1$s 님도 무시</string>
-    <string name="report_sent">%1$s 운영자에게 신고를 보냈습니다.</string>
-    <string name="report_copied">신고 내용을 복사했습니다.</string>
-    <string name="report_about">%2$s에서 %1$s 님에 대한 신고.</string>
-    <string name="report_said_at">%1$s에 이렇게 말함: \"%2$s\"</string>
-    <string name="report_said">이렇게 말함: \"%1$s\"</string>
-    <string name="report_why">이유: %1$s</string>
 </resources>

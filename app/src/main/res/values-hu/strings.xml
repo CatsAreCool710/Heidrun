@@ -3532,40 +3532,4 @@
         <item>világos</item>
         <item>nagyon világos</item>
     </string-array>
-    <string name="terms_title">Felhasználási feltételek</string>
-    <string name="terms_intro">A Heydrun mások által üzemeltetett IRC-hálózatokhoz, csatornákhoz és emberekhez kapcsol. A fejlesztői nem üzemeltetik ezeket a hálózatokat, nem látják, mit küldesz, és nem tudnak eltávolítani semmit, ami ott elhangzik.</string>
-    <string name="terms_agree_heading">Amibe beleegyezel</string>
-    <string name="terms_agree_text">Ha a Heydrunon keresztül beszélsz IRC-n, beleegyezel, hogy betartod a lakóhelyed törvényeit és minden használt hálózat és csatorna szabályait, és nem teszel közzé kifogásolható tartalmat. Egy hálózat vagy csatorna figyelmeztetheti, eltávolíthatja vagy kitilthatja azt, aki megszegi a szabályait.</string>
-    <string name="terms_objectionable_heading">Kifogásolható tartalom</string>
-    <string name="terms_objectionable_text">Bármi, ami valakit zaklat, megfélemlít vagy fenyeget, vagy erőszakra buzdít ellene; gyűlöletet kelt emberek iránt azért, akik, például fajuk, származásuk, vallásuk, fogyatékosságuk, koruk, nemük, nemi identitásuk vagy szexuális irányultságuk miatt; bármilyen módon szexuálisan kizsákmányol vagy veszélyeztet gyermekeket; szexuálisan explicit ott, ahol ez nem kívánatos vagy nem megengedett; valaki magánadatait engedélye nélkül megosztja; másnak adja ki magát, vagy megtéveszt embereket, hogy becsapja őket; spam, vagy elárasztja a csatornát; vagy kártevőt terjeszt, illetve egyéb módon törvénybe ütközik.</string>
-    <string name="terms_reporting_heading">Jelentés és letiltás</string>
-    <string name="terms_reporting_text">A Jelentés, egy üzenet vagy egy személy műveleteiben, jelentést küld azoknak, akik tehetnek valamit: a csatorna operátorainak vagy a hálózat stábjának. A Figyelmen kívül hagyás elrejti, amit valaki ír. Ha valami bárkit veszélybe sodor, jelentsd a rendőrségnek is.</string>
-    <string name="terms_warranty">A Heydrun szabad szoftver a GNU General Public License 3-as vagy újabb változata alatt, és mindenféle garancia nélkül érkezik. Ha ezek a feltételek változnak, a változásnapló jelzi.</string>
-    <string name="terms_agreed_already">Elfogadtad ezeket a feltételeket.</string>
-    <string name="terms_agree_send">Elfogadom és küldés</string>
-    <string name="terms_not_now">Most nem</string>
-    <string name="terms_before_sending">Mielőtt bármit elküldenél, fogadd el a felhasználási feltételeket.</string>
-    <string name="welcome_terms_text">A folytatással elfogadod a felhasználási feltételeket: nem teszel közzé kifogásolható tartalmat, és betartod minden hálózat szabályait.</string>
-    <string name="welcome_terms_read">Felhasználási feltételek elolvasása</string>
-    <string name="welcome_agree_continue">Elfogadom és folytatom</string>
-    <string name="about_terms_desc">Amibe beleegyezel, ha a Heydrunon keresztül beszélsz IRC-n</string>
-    <string name="notif_reply_terms_text">Nincs elküldve. Nyisd meg a Heydrunt, és előbb fogadd el a felhasználási feltételeket; a válaszod az üzenetmezőben vár.</string>
-    <string name="report_action">Jelentés…</string>
-    <string name="report_message_desc">Azoknak, akik tehetnek valamit: a csatorna operátorainak vagy a hálózat stábjának</string>
-    <string name="report_nick_desc">%1$s jelentése a csatorna operátorainak vagy a hálózat stábjának</string>
-    <string name="report_title">%1$s jelentése</string>
-    <string name="report_intro">A Heydrun nem üzemelteti a(z) %1$s hálózatot, így maga senkit sem tud eltávolítani. A jelentés azokhoz kerül, akik igen.</string>
-    <string name="report_quoted">%1$s: %2$s</string>
-    <string name="report_why_label">Miért (nem kötelező)</string>
-    <string name="report_send_ops">Küldés a(z) %1$s operátorainak</string>
-    <string name="report_copy">Jelentés másolása</string>
-    <string name="report_ops_desc">Az operátoroknak küldve csak ők látják az értesítést, azzal, ami elhangzott, és az okkal. Vagy másold ki a jelentést, és küldd el magad a hálózat stábjának; a hálózat weboldala megmondja, hogyan érheted el őket.</string>
-    <string name="report_copy_desc">Másold ki a jelentést, és küldd el magad a hálózat stábjának. A hálózat weboldala megmondja, hogyan érheted el őket, gyakran e-mailben vagy egy stábcsatornán.</string>
-    <string name="report_ignore_too">%1$s figyelmen kívül hagyása is</string>
-    <string name="report_sent">Jelentés elküldve a(z) %1$s operátorainak.</string>
-    <string name="report_copied">Jelentés kimásolva.</string>
-    <string name="report_about">Jelentés %1$s felhasználóról itt: %2$s.</string>
-    <string name="report_said_at">%1$s-kor ezt írta: \"%2$s\"</string>
-    <string name="report_said">Ezt írta: \"%1$s\"</string>
-    <string name="report_why">Ok: %1$s</string>
 </resources>

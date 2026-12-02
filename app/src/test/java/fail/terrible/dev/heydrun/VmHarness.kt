@@ -77,8 +77,7 @@ internal class VmHarness(
         suspending { repo.upsertNetwork(net.copy(saslPassword = null, serverPassword = null)) }
         waitFor { vm.state.value.settingsLoaded && vm.state.value.networks.any { it.id == netId } }
         // From the defaults: the store lasts the whole run, so an earlier test's settings are in it.
-        // Terms of use agreed to, as by anyone who has sent before; tests of asking turn it off.
-        vm.updateSettings { UiSettings(termsAccepted = true).settings() }
+        vm.updateSettings { UiSettings().settings() }
         // Channel settings, such as mutes and pins, are kept by network: an earlier test's go.
         suspending { repo.removeChannelPrefsForNetwork(netId) }
         val prefix = fail.terrible.dev.heydrun.data.ChannelPrefsCodec.keyFor("$netId::")

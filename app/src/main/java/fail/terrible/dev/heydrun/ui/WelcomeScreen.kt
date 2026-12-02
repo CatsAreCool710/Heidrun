@@ -57,7 +57,6 @@ import fail.terrible.dev.heydrun.ui.kit.AnnotatedChoicePicker
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heydrun.ui.kit.FieldKind
 import fail.terrible.dev.heydrun.ui.kit.KitButton
-import fail.terrible.dev.heydrun.ui.kit.KitDialog
 import fail.terrible.dev.heydrun.ui.kit.KitField
 import fail.terrible.dev.heydrun.ui.kit.focusHighlight
 
@@ -132,7 +131,6 @@ fun WelcomeScreen(
     var keepLogs by remember { mutableStateOf(false) }
     var keepEncrypted by remember { mutableStateOf(false) }
     var showContent by remember { mutableStateOf(false) }
-    var showTerms by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) { showContent = true }
 
@@ -158,14 +156,6 @@ fun WelcomeScreen(
         }
     }
 
-    if (showTerms) {
-        KitDialog(
-            title = stringResource(R.string.terms_title),
-            onDismiss = { showTerms = false },
-            confirm = null,
-            dismissLabel = stringResource(R.string.close),
-        ) { TermsText() }
-    }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -257,24 +247,6 @@ fun WelcomeScreen(
                         description = stringResource(R.string.setting_log_encrypted_desc),
                         enabled = keepHistory || keepLogs,
                         disabledReason = stringResource(R.string.kit_turn_on_either, stringResource(R.string.setting_keep_history), stringResource(R.string.welcome_keep_logs)))
-                    // Agreed to by continuing, as the button says; to read in full first.
-                    Spacer(Modifier.height(24.dp))
-                    Text(
-                        stringResource(R.string.terms_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.fillMaxWidth().semantics { heading() },
-                    )
-                    Text(
-                        stringResource(R.string.welcome_terms_text),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-                    )
-                    KitButton(
-                        label = stringResource(R.string.welcome_terms_read),
-                        onClick = { showTerms = true },
-                        style = ButtonStyle.TEXT,
-                    )
 
                     Spacer(Modifier.height(24.dp))
                 }
@@ -282,7 +254,7 @@ fun WelcomeScreen(
                 // Outside the scroll, so it is on screen from the moment the page opens
                 // whatever the window height.
                 KitButton(
-                    label = stringResource(R.string.welcome_agree_continue),
+                    label = stringResource(R.string.welcome_continue),
                     onClick = { submit() },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
                     style = ButtonStyle.FILLED,

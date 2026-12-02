@@ -20,7 +20,6 @@ Heydrun is still in development. Some things may not work as expected, and some 
 - [Using Ergo](ergo.md): Ergo servers' always-on, device names and push.
 - [Troubleshooting](troubleshooting.md): connection, notification and battery problems.
 - [Privacy](privacy.md): what Heydrun stores and what it sends.
-- [Terms of use](terms.md): what you agree to when you talk on IRC through Heydrun, and how to report and block.
 
 ## Scripts
 

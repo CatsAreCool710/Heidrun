@@ -3532,40 +3532,4 @@
         <item>chiaro</item>
         <item>molto chiaro</item>
     </string-array>
-    <string name="terms_title">Condizioni d\'uso</string>
-    <string name="terms_intro">Heydrun ti collega a reti, canali e persone IRC gestiti da altri. I suoi sviluppatori non gestiscono quelle reti, non vedono ciò che invii e non possono rimuovere nulla di ciò che vi si dice.</string>
-    <string name="terms_agree_heading">Cosa accetti</string>
-    <string name="terms_agree_text">Parlando su IRC con Heydrun, accetti di rispettare la legge del luogo in cui ti trovi e le regole di ogni rete e canale che usi, e di non pubblicare contenuti inappropriati. Una rete o un canale può avvisare, allontanare o bandire chi infrange le sue regole.</string>
-    <string name="terms_objectionable_heading">Contenuti inappropriati</string>
-    <string name="terms_objectionable_text">Tutto ciò che molesta, bullizza o minaccia qualcuno, o incita alla violenza contro qualcuno; promuove l\'odio verso le persone per ciò che sono, come razza, etnia, religione, disabilità, età, sesso, identità di genere o orientamento sessuale; sfrutta o mette sessualmente in pericolo minori, in qualsiasi modo; è sessualmente esplicito dove non è voluto o permesso; condivide informazioni private di qualcuno senza il suo permesso; si spaccia per qualcun altro o inganna le persone per truffarle; è spam o inonda un canale; oppure diffonde malware o è altrimenti contro la legge.</string>
-    <string name="terms_reporting_heading">Segnalare e bloccare</string>
-    <string name="terms_reporting_text">Segnala, nelle azioni di un messaggio o di una persona, invia una segnalazione a chi può intervenire: gli operatori del canale o lo staff della rete. Ignora nasconde ciò che qualcuno scrive. Se qualcosa mette qualcuno in pericolo, segnalalo anche alla polizia.</string>
-    <string name="terms_warranty">Heydrun è software libero, sotto la GNU General Public License, versione 3 o successiva, ed è fornito senza alcuna garanzia. Quando queste condizioni cambiano, il registro delle modifiche lo dice.</string>
-    <string name="terms_agreed_already">Hai accettato queste condizioni.</string>
-    <string name="terms_agree_send">Accetta e invia</string>
-    <string name="terms_not_now">Non ora</string>
-    <string name="terms_before_sending">Prima di inviare qualcosa, accetta le condizioni d\'uso.</string>
-    <string name="welcome_terms_text">Continuando, accetti le condizioni d\'uso: non pubblicare contenuti inappropriati e rispettare le regole di ogni rete.</string>
-    <string name="welcome_terms_read">Leggi le condizioni d\'uso</string>
-    <string name="welcome_agree_continue">Accetta e continua</string>
-    <string name="about_terms_desc">Cosa accetti parlando su IRC con Heydrun</string>
-    <string name="notif_reply_terms_text">Non inviato. Apri Heydrun e accetta prima le condizioni d\'uso; la tua risposta ti aspetta nella casella del messaggio.</string>
-    <string name="report_action">Segnala…</string>
-    <string name="report_message_desc">A chi può intervenire: gli operatori del canale o lo staff della rete</string>
-    <string name="report_nick_desc">Segnala %1$s agli operatori del canale o allo staff della rete</string>
-    <string name="report_title">Segnala %1$s</string>
-    <string name="report_intro">Heydrun non gestisce %1$s, quindi non può allontanare nessuno da solo. Una segnalazione va a chi può farlo.</string>
-    <string name="report_quoted">%1$s: %2$s</string>
-    <string name="report_why_label">Perché (facoltativo)</string>
-    <string name="report_send_ops">Invia agli operatori di %1$s</string>
-    <string name="report_copy">Copia la segnalazione</string>
-    <string name="report_ops_desc">Inviandola agli operatori, ricevono un avviso visibile solo a loro, con ciò che è stato detto e il motivo. Oppure copia la segnalazione per inviarla tu allo staff della rete; il sito della rete spiega come contattarlo.</string>
-    <string name="report_copy_desc">Copia la segnalazione per inviarla tu allo staff della rete. Il sito della rete spiega come contattarlo, spesso via email o in un canale dello staff.</string>
-    <string name="report_ignore_too">Ignora anche %1$s</string>
-    <string name="report_sent">Segnalazione inviata agli operatori di %1$s.</string>
-    <string name="report_copied">Segnalazione copiata.</string>
-    <string name="report_about">Segnalazione su %1$s in %2$s.</string>
-    <string name="report_said_at">Alle %1$s ha scritto: \"%2$s\"</string>
-    <string name="report_said">Ha scritto: \"%1$s\"</string>
-    <string name="report_why">Motivo: %1$s</string>
 </resources>

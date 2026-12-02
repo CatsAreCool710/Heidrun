@@ -3532,40 +3532,4 @@
         <item>明るい</item>
         <item>とても明るい</item>
     </string-array>
-    <string name="terms_title">利用規約</string>
-    <string name="terms_intro">Heydrun は、他の人が運営する IRC のネットワーク、チャンネル、人々にあなたをつなぎます。開発者はそれらのネットワークを運営しておらず、あなたが送る内容を見ることも、そこで発言されたものを削除することもできません。</string>
-    <string name="terms_agree_heading">同意する内容</string>
-    <string name="terms_agree_text">Heydrun で IRC で話すとき、あなたは自分のいる場所の法律と、使う各ネットワークとチャンネルのルールに従い、不適切なコンテンツを投稿しないことに同意します。ネットワークやチャンネルは、ルールを破った人に警告、退出、追放を行うことができます。</string>
-    <string name="terms_objectionable_heading">不適切なコンテンツ</string>
-    <string name="terms_objectionable_text">誰かへの嫌がらせ、いじめ、脅迫、または暴力の扇動。人種、民族、宗教、障害、年齢、性別、性自認、性的指向など、その人が何者であるかを理由にした憎悪の助長。いかなる形であれ子どもを性的に搾取したり危険にさらしたりするもの。望まれていない、または許されていない場所での露骨な性的表現。本人の許可のない個人情報の共有。なりすまし、または人をだますための欺瞞。スパムやチャンネルの荒らし。マルウェアの拡散、その他法律に反するもの。</string>
-    <string name="terms_reporting_heading">報告とブロック</string>
-    <string name="terms_reporting_text">メッセージや人の操作にある「報告」は、対処できる人、つまりチャンネルのオペレーターやネットワークのスタッフに報告を送ります。「無視」は相手の発言を非表示にします。誰かが危険にさらされているときは、警察にも通報してください。</string>
-    <string name="terms_warranty">Heydrun は GNU 一般公衆利用許諾書バージョン 3 以降のもとで提供されるフリーソフトウェアで、いかなる保証もありません。この規約が変わるときは変更履歴に記載されます。</string>
-    <string name="terms_agreed_already">この規約に同意済みです。</string>
-    <string name="terms_agree_send">同意して送信</string>
-    <string name="terms_not_now">今はしない</string>
-    <string name="terms_before_sending">何かを送信する前に、利用規約に同意してください。</string>
-    <string name="welcome_terms_text">続行すると利用規約に同意したことになります。不適切なコンテンツを投稿せず、各ネットワークのルールに従ってください。</string>
-    <string name="welcome_terms_read">利用規約を読む</string>
-    <string name="welcome_agree_continue">同意して続ける</string>
-    <string name="about_terms_desc">Heydrun で IRC で話すときに同意する内容</string>
-    <string name="notif_reply_terms_text">送信されていません。Heydrun を開いて先に利用規約に同意してください。返信はメッセージ欄で待っています。</string>
-    <string name="report_action">報告…</string>
-    <string name="report_message_desc">対処できる人へ: チャンネルのオペレーターまたはネットワークのスタッフ</string>
-    <string name="report_nick_desc">%1$s をチャンネルのオペレーターまたはネットワークのスタッフに報告</string>
-    <string name="report_title">%1$s を報告</string>
-    <string name="report_intro">Heydrun は %1$s を運営していないため、自分では誰も退出させられません。報告は対処できる人に届きます。</string>
-    <string name="report_quoted">%1$s: %2$s</string>
-    <string name="report_why_label">理由 (任意)</string>
-    <string name="report_send_ops">%1$s のオペレーターに送信</string>
-    <string name="report_copy">報告をコピー</string>
-    <string name="report_ops_desc">オペレーターに送ると、発言内容と理由が、オペレーターだけに見えるお知らせとして届きます。または報告をコピーして、自分でネットワークのスタッフに送ってください。連絡方法はネットワークのウェブサイトに載っています。</string>
-    <string name="report_copy_desc">報告をコピーして、自分でネットワークのスタッフに送ってください。連絡方法はネットワークのウェブサイトに載っており、多くはメールかスタッフ用チャンネルです。</string>
-    <string name="report_ignore_too">%1$s も無視する</string>
-    <string name="report_sent">%1$s のオペレーターに報告を送りました。</string>
-    <string name="report_copied">報告をコピーしました。</string>
-    <string name="report_about">%2$s での %1$s についての報告。</string>
-    <string name="report_said_at">%1$s の発言: \"%2$s\"</string>
-    <string name="report_said">発言: \"%1$s\"</string>
-    <string name="report_why">理由: %1$s</string>
 </resources>

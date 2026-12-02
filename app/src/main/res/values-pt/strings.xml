@@ -3532,40 +3532,4 @@
         <item>claro</item>
         <item>muito claro</item>
     </string-array>
-    <string name="terms_title">Termos de utilização</string>
-    <string name="terms_intro">O Heydrun liga-o a redes, canais e pessoas de IRC geridos por outros. Os seus programadores não gerem essas redes, não veem o que envia e não podem remover nada do que lá é dito.</string>
-    <string name="terms_agree_heading">O que aceita</string>
-    <string name="terms_agree_text">Ao falar no IRC com o Heydrun, aceita cumprir a lei do local onde está e as regras de cada rede e canal que usa, e não publicar conteúdo impróprio. Uma rede ou canal pode avisar, remover ou banir quem infringir as suas regras.</string>
-    <string name="terms_objectionable_heading">Conteúdo impróprio</string>
-    <string name="terms_objectionable_text">Tudo o que assedie, intimide ou ameace alguém, ou incentive a violência contra alguém; promova o ódio contra pessoas por quem são, como a sua raça, etnia, religião, deficiência, idade, sexo, identidade de género ou orientação sexual; explore ou ponha em perigo sexualmente crianças, de qualquer forma; seja sexualmente explícito onde não é desejado nem permitido; partilhe informação privada de alguém sem autorização; se faça passar por outra pessoa ou engane pessoas para as defraudar; seja spam ou inunde um canal; ou espalhe malware ou seja de outra forma ilegal.</string>
-    <string name="terms_reporting_heading">Denunciar e bloquear</string>
-    <string name="terms_reporting_text">Denunciar, nas ações de uma mensagem ou de uma pessoa, envia uma denúncia a quem pode agir: os operadores do canal ou a equipa da rede. Ignorar oculta o que alguém diz. Se algo puser alguém em perigo, denuncie também à polícia.</string>
-    <string name="terms_warranty">O Heydrun é software livre, sob a Licença Pública Geral GNU, versão 3 ou posterior, e é fornecido sem qualquer garantia. Quando estes termos mudarem, o registo de alterações di-lo-á.</string>
-    <string name="terms_agreed_already">Aceitou estes termos.</string>
-    <string name="terms_agree_send">Aceitar e enviar</string>
-    <string name="terms_not_now">Agora não</string>
-    <string name="terms_before_sending">Antes de enviar qualquer coisa, aceite os termos de utilização.</string>
-    <string name="welcome_terms_text">Ao continuar, aceita os termos de utilização: não publicar conteúdo impróprio e cumprir as regras de cada rede.</string>
-    <string name="welcome_terms_read">Ler os termos de utilização</string>
-    <string name="welcome_agree_continue">Aceitar e continuar</string>
-    <string name="about_terms_desc">O que aceita ao falar no IRC com o Heydrun</string>
-    <string name="notif_reply_terms_text">Não enviado. Abra o Heydrun e aceite primeiro os termos de utilização; a sua resposta espera na caixa de mensagem.</string>
-    <string name="report_action">Denunciar…</string>
-    <string name="report_message_desc">A quem pode agir: os operadores do canal ou a equipa da rede</string>
-    <string name="report_nick_desc">Denunciar %1$s aos operadores do canal ou à equipa da rede</string>
-    <string name="report_title">Denunciar %1$s</string>
-    <string name="report_intro">O Heydrun não gere %1$s, por isso não pode remover ninguém sozinho. A denúncia vai para quem pode.</string>
-    <string name="report_quoted">%1$s: %2$s</string>
-    <string name="report_why_label">Porquê (opcional)</string>
-    <string name="report_send_ops">Enviar aos operadores de %1$s</string>
-    <string name="report_copy">Copiar a denúncia</string>
-    <string name="report_ops_desc">Enviada aos operadores, recebem um aviso que só eles veem, com o que foi dito e porquê. Ou copie a denúncia para a enviar à equipa da rede; o site da rede diz como a contactar.</string>
-    <string name="report_copy_desc">Copie a denúncia para a enviar à equipa da rede. O site da rede diz como a contactar, muitas vezes por e-mail ou num canal da equipa.</string>
-    <string name="report_ignore_too">Ignorar também %1$s</string>
-    <string name="report_sent">Denúncia enviada aos operadores de %1$s.</string>
-    <string name="report_copied">Denúncia copiada.</string>
-    <string name="report_about">Denúncia sobre %1$s em %2$s.</string>
-    <string name="report_said_at">Às %1$s, disse: \"%2$s\"</string>
-    <string name="report_said">Disse: \"%1$s\"</string>
-    <string name="report_why">Porquê: %1$s</string>
 </resources>

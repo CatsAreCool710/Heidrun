@@ -84,8 +84,6 @@ import androidx.compose.material.icons.filled.PersonRemove
 import fail.terrible.dev.heydrun.addToNotifyList
 import fail.terrible.dev.heydrun.bufferKey
 import fail.terrible.dev.heydrun.removeFromNotifyList
-import androidx.compose.material.icons.filled.Flag
-import fail.terrible.dev.heydrun.openReport
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.UiState
 import fail.terrible.dev.heydrun.ui.kit.ActionRow
@@ -414,22 +412,6 @@ internal fun NickActionsSheet(
                         onShowNickActionsChange(false)
                     }
                 )
-
-                // Report them to those who can act on it: this channel's operators or the
-                // network's staff, as Heydrun runs no network.
-                if (viewModel != null && canIgnore) {
-                    ActionRow(
-                        icon = Icons.Default.Flag,
-                        label = stringResource(R.string.report_action),
-                        subtitle = stringResource(R.string.report_nick_desc, selectedNick),
-                        enabled = true,
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        onClick = {
-                            onShowNickActionsChange(false)
-                            viewModel.openReport(selNetId, selBufName.takeIf { it != "*server*" }, selectedNick)
-                        }
-                    )
-                }
 
                 // Notification mute is independent of a full ignore: the user's messages still
                 // appear in the buffer, only the highlight/PM alert is suppressed. State is the

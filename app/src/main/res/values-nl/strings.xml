@@ -3532,40 +3532,4 @@
         <item>licht</item>
         <item>zeer licht</item>
     </string-array>
-    <string name="terms_title">Gebruiksvoorwaarden</string>
-    <string name="terms_intro">Heydrun verbindt je met IRC-netwerken, kanalen en mensen die anderen beheren. De ontwikkelaars beheren die netwerken niet, zien niet wat je verstuurt en kunnen niets verwijderen wat daar gezegd wordt.</string>
-    <string name="terms_agree_heading">Waarmee je instemt</string>
-    <string name="terms_agree_text">Als je via Heydrun op IRC praat, stem je ermee in de wet te volgen waar je bent en de regels van elk netwerk en kanaal dat je gebruikt, en geen aanstootgevende inhoud te plaatsen. Een netwerk of kanaal kan iedereen die de regels breekt waarschuwen, verwijderen of verbannen.</string>
-    <string name="terms_objectionable_heading">Aanstootgevende inhoud</string>
-    <string name="terms_objectionable_text">Alles wat iemand lastigvalt, pest of bedreigt, of aanzet tot geweld tegen iemand; haat tegen mensen aanwakkert om wie ze zijn, zoals hun ras, afkomst, religie, beperking, leeftijd, geslacht, genderidentiteit of seksuele geaardheid; kinderen op welke manier ook seksueel uitbuit of in gevaar brengt; seksueel expliciet is waar dat niet gewenst of toegestaan is; privégegevens van iemand deelt zonder toestemming; zich voordoet als iemand anders of mensen misleidt om ze op te lichten; spam is of een kanaal overspoelt; of malware verspreidt of anderszins tegen de wet is.</string>
-    <string name="terms_reporting_heading">Melden en blokkeren</string>
-    <string name="terms_reporting_text">Melden, in de acties van een bericht of een persoon, stuurt een melding naar wie er iets aan kan doen: de operators van het kanaal of het team van het netwerk. Negeren verbergt wat iemand zegt. Brengt iets iemand in gevaar, meld het dan ook bij de politie.</string>
-    <string name="terms_warranty">Heydrun is vrije software, onder de GNU General Public License, versie 3 of later, en komt zonder enige garantie. Als deze voorwaarden veranderen, staat dat in de wijzigingslog.</string>
-    <string name="terms_agreed_already">Je hebt met deze voorwaarden ingestemd.</string>
-    <string name="terms_agree_send">Akkoord en versturen</string>
-    <string name="terms_not_now">Niet nu</string>
-    <string name="terms_before_sending">Stem eerst in met de gebruiksvoorwaarden voordat je iets verstuurt.</string>
-    <string name="welcome_terms_text">Door verder te gaan stem je in met de gebruiksvoorwaarden: geen aanstootgevende inhoud plaatsen en de regels van elk netwerk volgen.</string>
-    <string name="welcome_terms_read">Gebruiksvoorwaarden lezen</string>
-    <string name="welcome_agree_continue">Akkoord en doorgaan</string>
-    <string name="about_terms_desc">Waarmee je instemt als je via Heydrun op IRC praat</string>
-    <string name="notif_reply_terms_text">Niet verstuurd. Open Heydrun en stem eerst in met de gebruiksvoorwaarden; je antwoord wacht in het berichtvak.</string>
-    <string name="report_action">Melden…</string>
-    <string name="report_message_desc">Aan wie er iets aan kan doen: de operators van het kanaal of het team van het netwerk</string>
-    <string name="report_nick_desc">%1$s melden bij de operators van het kanaal of het team van het netwerk</string>
-    <string name="report_title">%1$s melden</string>
-    <string name="report_intro">Heydrun beheert %1$s niet en kan dus zelf niemand verwijderen. Een melding gaat naar wie dat wel kan.</string>
-    <string name="report_quoted">%1$s: %2$s</string>
-    <string name="report_why_label">Waarom (optioneel)</string>
-    <string name="report_send_ops">Naar de operators van %1$s sturen</string>
-    <string name="report_copy">Melding kopiëren</string>
-    <string name="report_ops_desc">Verstuurd naar de operators krijgen alleen zij een notice met wat er gezegd is en waarom. Of kopieer de melding om die zelf naar het team van het netwerk te sturen; de website van het netwerk zegt hoe je het bereikt.</string>
-    <string name="report_copy_desc">Kopieer de melding om die zelf naar het team van het netwerk te sturen. De website van het netwerk zegt hoe je het bereikt, vaak per e-mail of in een teamkanaal.</string>
-    <string name="report_ignore_too">%1$s ook negeren</string>
-    <string name="report_sent">Melding verstuurd naar de operators van %1$s.</string>
-    <string name="report_copied">Melding gekopieerd.</string>
-    <string name="report_about">Melding over %1$s in %2$s.</string>
-    <string name="report_said_at">Om %1$s zei die persoon: \"%2$s\"</string>
-    <string name="report_said">Die persoon zei: \"%1$s\"</string>
-    <string name="report_why">Waarom: %1$s</string>
 </resources>

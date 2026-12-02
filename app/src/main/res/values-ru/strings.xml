@@ -3532,40 +3532,4 @@
         <item>светлый</item>
         <item>очень светлый</item>
     </string-array>
-    <string name="terms_title">Условия использования</string>
-    <string name="terms_intro">Heydrun подключает вас к сетям, каналам и людям IRC, которыми управляют другие. Его разработчики не управляют этими сетями, не видят, что вы отправляете, и не могут удалить ничего из сказанного там.</string>
-    <string name="terms_agree_heading">С чем вы соглашаетесь</string>
-    <string name="terms_agree_text">Общаясь в IRC через Heydrun, вы соглашаетесь соблюдать законы там, где находитесь, и правила каждой сети и канала, которыми пользуетесь, и не публиковать недопустимый контент. Сеть или канал может предупредить, удалить или забанить того, кто нарушает их правила.</string>
-    <string name="terms_objectionable_heading">Недопустимый контент</string>
-    <string name="terms_objectionable_text">Всё, что преследует, травит или угрожает кому-либо или призывает к насилию против кого-либо; разжигает ненависть к людям за то, кто они, например за расу, этническое происхождение, религию, инвалидность, возраст, пол, гендерную идентичность или сексуальную ориентацию; любым образом сексуально эксплуатирует детей или подвергает их опасности; откровенно сексуально там, где это нежелательно или запрещено; раскрывает чьи-то личные данные без разрешения; выдаёт себя за другого или обманывает людей, чтобы их надуть; является спамом или флудит в канале; либо распространяет вредоносные программы или иным образом нарушает закон.</string>
-    <string name="terms_reporting_heading">Жалобы и блокировка</string>
-    <string name="terms_reporting_text">«Пожаловаться», в действиях сообщения или человека, отправляет жалобу тем, кто может принять меры: операторам канала или команде сети. «Игнорировать» скрывает то, что кто-то пишет. Если что-то угрожает кому-либо, сообщите и в полицию.</string>
-    <string name="terms_warranty">Heydrun — свободная программа под GNU General Public License версии 3 или более поздней и поставляется без каких-либо гарантий. Когда эти условия меняются, об этом говорится в журнале изменений.</string>
-    <string name="terms_agreed_already">Вы приняли эти условия.</string>
-    <string name="terms_agree_send">Принять и отправить</string>
-    <string name="terms_not_now">Не сейчас</string>
-    <string name="terms_before_sending">Прежде чем что-либо отправить, примите условия использования.</string>
-    <string name="welcome_terms_text">Продолжая, вы принимаете условия использования: не публиковать недопустимый контент и соблюдать правила каждой сети.</string>
-    <string name="welcome_terms_read">Прочитать условия использования</string>
-    <string name="welcome_agree_continue">Принять и продолжить</string>
-    <string name="about_terms_desc">С чем вы соглашаетесь, общаясь в IRC через Heydrun</string>
-    <string name="notif_reply_terms_text">Не отправлено. Откройте Heydrun и сначала примите условия использования; ваш ответ ждёт в поле сообщения.</string>
-    <string name="report_action">Пожаловаться…</string>
-    <string name="report_message_desc">Тем, кто может принять меры: операторам канала или команде сети</string>
-    <string name="report_nick_desc">Пожаловаться на %1$s операторам канала или команде сети</string>
-    <string name="report_title">Пожаловаться на %1$s</string>
-    <string name="report_intro">Heydrun не управляет сетью %1$s, поэтому сам никого удалить не может. Жалоба идёт тем, кто может.</string>
-    <string name="report_quoted">%1$s: %2$s</string>
-    <string name="report_why_label">Почему (необязательно)</string>
-    <string name="report_send_ops">Отправить операторам %1$s</string>
-    <string name="report_copy">Скопировать жалобу</string>
-    <string name="report_ops_desc">Отправленная операторам, жалоба придёт им уведомлением, которое видят только они, со сказанным и причиной. Или скопируйте жалобу, чтобы самим отправить её команде сети; сайт сети подскажет, как с ней связаться.</string>
-    <string name="report_copy_desc">Скопируйте жалобу, чтобы самим отправить её команде сети. Сайт сети подскажет, как с ней связаться, часто по почте или в канале команды.</string>
-    <string name="report_ignore_too">Игнорировать и %1$s</string>
-    <string name="report_sent">Жалоба отправлена операторам %1$s.</string>
-    <string name="report_copied">Жалоба скопирована.</string>
-    <string name="report_about">Жалоба на %1$s в %2$s.</string>
-    <string name="report_said_at">В %1$s написал(а): \"%2$s\"</string>
-    <string name="report_said">Написал(а): \"%1$s\"</string>
-    <string name="report_why">Причина: %1$s</string>
 </resources>

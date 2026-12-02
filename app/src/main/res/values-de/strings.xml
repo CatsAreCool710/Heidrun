@@ -3532,40 +3532,4 @@
         <item>hell</item>
         <item>sehr hell</item>
     </string-array>
-    <string name="terms_title">Nutzungsbedingungen</string>
-    <string name="terms_intro">Heydrun verbindet dich mit IRC-Netzwerken, Kanälen und Menschen, die andere betreiben. Seine Entwickler betreiben diese Netzwerke nicht, sehen nicht, was du sendest, und können dort Gesagtes nicht entfernen.</string>
-    <string name="terms_agree_heading">Dem stimmst du zu</string>
-    <string name="terms_agree_text">Wenn du über Heydrun im IRC schreibst, stimmst du zu, die Gesetze an deinem Ort und die Regeln jedes Netzwerks und Kanals zu befolgen und keine anstößigen Inhalte zu posten. Ein Netzwerk oder Kanal kann jeden verwarnen, entfernen oder sperren, der gegen seine Regeln verstößt.</string>
-    <string name="terms_objectionable_heading">Anstößige Inhalte</string>
-    <string name="terms_objectionable_text">Alles, was jemanden belästigt, mobbt oder bedroht oder zu Gewalt gegen jemanden aufruft; Hass gegen Menschen dafür schürt, wer sie sind, etwa wegen Herkunft, Religion, Behinderung, Alter, Geschlecht, Geschlechtsidentität oder sexueller Orientierung; Kinder in irgendeiner Weise sexuell ausbeutet oder gefährdet; sexuell eindeutig ist, wo das nicht erwünscht oder erlaubt ist; private Informationen anderer ohne deren Erlaubnis teilt; sich als jemand anderes ausgibt oder Menschen täuscht, um sie zu betrügen; Spam ist oder einen Kanal flutet; oder Schadsoftware verbreitet oder sonst gegen das Gesetz verstößt.</string>
-    <string name="terms_reporting_heading">Melden und Blockieren</string>
-    <string name="terms_reporting_text">Melden, in den Aktionen einer Nachricht oder einer Person, schickt eine Meldung an die, die handeln können: die Operatoren des Kanals oder das Team des Netzwerks. Ignorieren blendet aus, was jemand schreibt. Bringt etwas jemanden in Gefahr, melde es auch der Polizei.</string>
-    <string name="terms_warranty">Heydrun ist freie Software unter der GNU General Public License, Version 3 oder später, und kommt ohne jede Gewährleistung. Ändern sich diese Bedingungen, steht es im Änderungsprotokoll.</string>
-    <string name="terms_agreed_already">Du hast diesen Bedingungen zugestimmt.</string>
-    <string name="terms_agree_send">Zustimmen und senden</string>
-    <string name="terms_not_now">Nicht jetzt</string>
-    <string name="terms_before_sending">Bevor du etwas sendest, stimme bitte den Nutzungsbedingungen zu.</string>
-    <string name="welcome_terms_text">Mit dem Fortfahren stimmst du den Nutzungsbedingungen zu: keine anstößigen Inhalte zu posten und die Regeln jedes Netzwerks zu befolgen.</string>
-    <string name="welcome_terms_read">Nutzungsbedingungen lesen</string>
-    <string name="welcome_agree_continue">Zustimmen und fortfahren</string>
-    <string name="about_terms_desc">Dem stimmst du zu, wenn du über Heydrun im IRC schreibst</string>
-    <string name="notif_reply_terms_text">Nicht gesendet. Öffne Heydrun und stimme zuerst den Nutzungsbedingungen zu; deine Antwort wartet im Eingabefeld.</string>
-    <string name="report_action">Melden…</string>
-    <string name="report_message_desc">An die, die handeln können: die Operatoren des Kanals oder das Team des Netzwerks</string>
-    <string name="report_nick_desc">%1$s den Operatoren des Kanals oder dem Team des Netzwerks melden</string>
-    <string name="report_title">%1$s melden</string>
-    <string name="report_intro">Heydrun betreibt %1$s nicht und kann daher selbst niemanden entfernen. Eine Meldung geht an die, die es können.</string>
-    <string name="report_quoted">%1$s: %2$s</string>
-    <string name="report_why_label">Warum (optional)</string>
-    <string name="report_send_ops">An die Operatoren von %1$s senden</string>
-    <string name="report_copy">Meldung kopieren</string>
-    <string name="report_ops_desc">An die Operatoren gesendet, bekommen nur sie einen Hinweis mit dem Gesagten und dem Grund. Oder kopiere die Meldung, um sie selbst an das Team des Netzwerks zu schicken; die Website des Netzwerks sagt, wie man es erreicht.</string>
-    <string name="report_copy_desc">Kopiere die Meldung, um sie selbst an das Team des Netzwerks zu schicken. Die Website des Netzwerks sagt, wie man es erreicht, oft per E-Mail oder in einem Team-Kanal.</string>
-    <string name="report_ignore_too">%1$s auch ignorieren</string>
-    <string name="report_sent">Meldung an die Operatoren von %1$s gesendet.</string>
-    <string name="report_copied">Meldung kopiert.</string>
-    <string name="report_about">Meldung über %1$s in %2$s.</string>
-    <string name="report_said_at">Um %1$s schrieb diese Person: \"%2$s\"</string>
-    <string name="report_said">Diese Person schrieb: \"%1$s\"</string>
-    <string name="report_why">Grund: %1$s</string>
 </resources>

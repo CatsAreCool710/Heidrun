@@ -438,6 +438,24 @@ class VmHistoryTest : VmTest() {
         h.waitFor { h.lines("#logged").contains("from the log") }
     }
 
+    /**
+     * The join's own line can be kept before the buffer's history is read, on a busy phone; what
+     * was kept this session isn't history from before, so the log is still read.
+     */
+    @Test
+    fun aLineKeptJustNowDoesntHideTheLog() {
+        val h = app { copy(keepHistory = true) }
+        val dir = java.io.File(java.io.File(h.ctx.filesDir, "logs"), h.vm.logs.networkDirName("Test")).apply { mkdirs() }
+        java.io.File(dir, h.vm.logs.bufferFileName("#fresh")).writeText("2026-01-02 10:00:00\t<bob> from the log\n")
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                h.vm.history.add(h.netId, "#fresh", UiMessage(id = 0, timeMs = System.currentTimeMillis(), from = null, text = "Now talking on #fresh"), event = true)
+            }
+        }
+        h.join("#fresh", "bob")
+        h.waitFor { h.lines("#fresh").contains("from the log") }
+    }
+
     @Test
     fun pagingBackKeepsLinesThatShareAMoment() {
         val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }

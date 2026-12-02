@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">Leer mensajes privados de otras conversaciones</string>
     <string name="setting_read_other_private_desc">Con Heydrun abierto, lee los mensajes privados y los avisos dirigidos a ti de las conversaciones que no estás mirando, como «NickServ en privado: …». De la respuesta de un servicio se lee una línea por tanda.</string>
     <string name="setting_typing_alert">Alguien escribe</string>
-    <string name="setting_typing_alert_desc">Cuando alguien empieza a escribirte en una conversación privada, con Heydrun abierto. Solo algunos servidores y apps lo envían. Cada conversación, también los canales, puede elegir lo suyo en sus ajustes.</string>
+    <string name="setting_typing_alert_desc">Cuando alguien empieza a escribirte en una conversación privada, con Heydrun abierto. Solo algunos servidores y apps lo envían. Cada conversación, también los canales, puede elegir lo suyo en sus ajustes. Necesita Mostrar indicadores de escritura activado, en Privacidad.</string>
     <string name="setting_speech_brief">Redacción breve</string>
     <string name="setting_speech_brief_desc">Mensajes más cortos para líneas braille y voz: sin «37 de 400» y sin user@host en entradas, salidas y desconexiones. La pantalla los sigue mostrando.</string>
     <string name="setting_units_in_full">Leer las unidades completas</string>

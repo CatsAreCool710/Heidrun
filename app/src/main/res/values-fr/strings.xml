@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">Lire les messages privés des autres conversations</string>
     <string name="setting_read_other_private_desc">Quand Heydrun est ouvert, lit les messages privés et les notices qui vous sont adressées depuis les conversations que vous ne regardez pas, comme « NickServ en privé : … ». De la réponse d\'un service, une ligne par salve est lue.</string>
     <string name="setting_typing_alert">Quelqu\'un écrit</string>
-    <string name="setting_typing_alert_desc">Quand quelqu\'un commence à vous écrire en privé, Heydrun ouvert. Seuls certains serveurs et applis l\'envoient. Chaque conversation, salons compris, peut choisir le sien dans ses réglages.</string>
+    <string name="setting_typing_alert_desc">Quand quelqu\'un commence à vous écrire en privé, Heydrun ouvert. Seuls certains serveurs et applis l\'envoient. Chaque conversation, salons compris, peut choisir le sien dans ses réglages. Nécessite Afficher les indicateurs de frappe des autres, dans Confidentialité.</string>
     <string name="setting_speech_brief">Formulation brève</string>
     <string name="setting_speech_brief_desc">Messages plus courts pour les plages braille et la parole : sans « 37 sur 400 » et sans user@host dans les arrivées, départs et déconnexions. L\'écran les affiche toujours.</string>
     <string name="setting_units_in_full">Lire les unités en entier</string>

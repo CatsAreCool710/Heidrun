@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">Private Nachrichten aus anderen Unterhaltungen vorlesen</string>
     <string name="setting_read_other_private_desc">Während Heydrun geöffnet ist, werden private Nachrichten und an dich gerichtete Hinweise aus Unterhaltungen vorgelesen, die du gerade nicht ansiehst, etwa „NickServ privat: …“. Von der Antwort eines Dienstes wird je Schwall eine Zeile gelesen.</string>
     <string name="setting_typing_alert">Jemand tippt</string>
-    <string name="setting_typing_alert_desc">Wenn jemand in einer privaten Unterhaltung an dich zu tippen beginnt, solange Heydrun offen ist. Nur manche Server und Apps senden das. Jede Unterhaltung, auch Kanäle, kann in ihren Einstellungen eigenes wählen.</string>
+    <string name="setting_typing_alert_desc">Wenn jemand in einer privaten Unterhaltung an dich zu tippen beginnt, solange Heydrun offen ist. Nur manche Server und Apps senden das. Jede Unterhaltung, auch Kanäle, kann in ihren Einstellungen eigenes wählen. Dafür muss „Schreibhinweise anderer anzeigen“ unter Privatsphäre an sein.</string>
     <string name="setting_speech_brief">Kurze Formulierung</string>
     <string name="setting_speech_brief_desc">Kürzere Nachrichten für Braillezeilen und Sprache: kein „37 von 400“ und kein user@host bei Beitritten, Austritten und Quits. Der Bildschirm zeigt sie weiterhin.</string>
     <string name="setting_units_in_full">Einheiten ausschreiben</string>

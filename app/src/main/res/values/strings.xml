@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">Read private messages from other buffers</string>
     <string name="setting_read_other_private_desc">While Heydrun is open, read private messages and notices written to you from buffers you aren\'t looking at, such as \"NickServ privately: …\". A service\'s answer is read one line per burst.</string>
     <string name="setting_typing_alert">Someone typing</string>
-    <string name="setting_typing_alert_desc">When someone starts typing to you in a query, while Heydrun is open. Only some servers and apps send this. Each buffer, channels too, can choose its own in its settings.</string>
+    <string name="setting_typing_alert_desc">When someone starts typing to you in a query, while Heydrun is open. Only some servers and apps send this. Each buffer, channels too, can choose its own in its settings. Needs Show others\' typing indicators on, under Privacy.</string>
     <string name="setting_speech_brief">Brief wording</string>
     <string name="setting_speech_brief_desc">Shorter messages for braille displays and speech: no \"37 of 400\", and no user@host in joins, parts and quits. The screen still shows them.</string>
     <string name="setting_units_in_full">Read units in full</string>

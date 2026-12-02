@@ -157,7 +157,7 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 
 ### Spoken alerts
 
-- **Someone typing**: off by default. When someone starts typing to you in a query while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`.
+- **Someone typing**: off by default. When someone starts typing to you in a query while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`. It needs **Show others' typing indicators** on, under Privacy, which lets typing notices through at all; channels stay off unless one is set, whatever this says.
 - **Caps Lock check**: on by default. After a message of five or more letters sent all in capitals, Heydrun says "Sent in capitals. Is Caps Lock on?", so a message shouted by accident is caught.
 
 **Scripts can speak**, in Settings, Extras, under Scripts, is on by default. It lets scripts say things such as "your turn" aloud, through your screen reader or Heydrun's voice, while Heydrun is open and Do not disturb is off, and only a few lines at a time. Turn it off to keep scripts quiet. See [Accessible scripts](scripting-for-screen-readers.md).

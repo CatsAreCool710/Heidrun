@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">다른 대화의 개인 메시지 읽기</string>
     <string name="setting_read_other_private_desc">Heydrun이 열려 있는 동안 보고 있지 않은 대화의 개인 메시지와 나에게 온 알림을 \"NickServ 개인: …\"처럼 읽습니다. 서비스의 답변은 연속된 알림마다 한 줄만 읽습니다.</string>
     <string name="setting_typing_alert">누군가 입력 중</string>
-    <string name="setting_typing_alert_desc">Heydrun이 열려 있을 때 개인 대화에서 누군가 입력을 시작하면 알립니다. 일부 서버와 앱만 이를 보냅니다. 각 대화(채널 포함)는 설정에서 따로 고를 수 있습니다.</string>
+    <string name="setting_typing_alert_desc">Heydrun이 열려 있을 때 개인 대화에서 누군가 입력을 시작하면 알립니다. 일부 서버와 앱만 이를 보냅니다. 각 대화(채널 포함)는 설정에서 따로 고를 수 있습니다. 개인정보에서 \'다른 사람의 입력 중 표시 보기\'를 켜야 합니다.</string>
     <string name="setting_speech_brief">간결한 표현</string>
     <string name="setting_speech_brief_desc">점자 디스플레이와 음성을 위해 메시지를 짧게 합니다. \"400개 중 37\", 입장·퇴장·종료의 user@host를 뺍니다. 화면에는 계속 보입니다.</string>
     <string name="setting_units_in_full">단위를 줄이지 않고 읽기</string>

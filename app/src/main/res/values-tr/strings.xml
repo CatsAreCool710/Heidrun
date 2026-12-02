@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">Diğer sohbetlerdeki özel mesajları oku</string>
     <string name="setting_read_other_private_desc">Heydrun açıkken bakmadığın sohbetlerdeki özel mesajları ve sana gelen bildirimleri \"NickServ özelden: …\" gibi okur. Bir servisin yanıtından her dizide bir satır okunur.</string>
     <string name="setting_typing_alert">Biri yazıyor</string>
-    <string name="setting_typing_alert_desc">Heydrun açıkken biri özel sohbette size yazmaya başladığında. Bunu yalnızca bazı sunucular ve uygulamalar gönderir. Her sohbet, kanallar da, ayarlarında kendininkini seçebilir.</string>
+    <string name="setting_typing_alert_desc">Heydrun açıkken biri özel sohbette size yazmaya başladığında. Bunu yalnızca bazı sunucular ve uygulamalar gönderir. Her sohbet, kanallar da, ayarlarında kendininkini seçebilir. Gizlilik altındaki Diğerlerinin yazma göstergelerini göster açık olmalıdır.</string>
     <string name="setting_speech_brief">Kısa ifade</string>
     <string name="setting_speech_brief_desc">Braille ekranlar ve konuşma için daha kısa: \"400\'de 37\" yok, katılma/ayrılma/çıkışlarda user@host yok. Ekran yine gösterir.</string>
     <string name="setting_units_in_full">Birimleri tam oku</string>

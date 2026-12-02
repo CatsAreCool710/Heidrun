@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">Privéberichten uit andere gesprekken voorlezen</string>
     <string name="setting_read_other_private_desc">Terwijl Heydrun open is, worden privéberichten en mededelingen aan jou voorgelezen uit gesprekken die je niet bekijkt, zoals \"NickServ privé: …\". Van het antwoord van een dienst wordt per reeks één regel gelezen.</string>
     <string name="setting_typing_alert">Iemand typt</string>
-    <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heydrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen.</string>
+    <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heydrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen. Hiervoor moet Typtindicatoren van anderen weergeven aan staan, onder Privacy.</string>
     <string name="setting_speech_brief">Beknopte bewoording</string>
     <string name="setting_speech_brief_desc">Kortere berichten voor brailleleesregels en spraak: geen \"37 van 400\" en geen user@host bij joins, parts en quits. Het scherm toont ze nog.</string>
     <string name="setting_units_in_full">Eenheden voluit lezen</string>

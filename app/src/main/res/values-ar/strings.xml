@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">قراءة الرسائل الخاصة من المحادثات الأخرى</string>
     <string name="setting_read_other_private_desc">أثناء فتح Heydrun، تُقرأ الرسائل الخاصة والإشعارات الموجّهة إليك من المحادثات التي لا تنظر إليها، مثل «NickServ بشكل خاص: …». يُقرأ من رد الخدمة سطر واحد لكل دفعة.</string>
     <string name="setting_typing_alert">شخص يكتب</string>
-    <string name="setting_typing_alert_desc">عندما يبدأ أحدهم الكتابة إليك في محادثة خاصة، أثناء فتح Heydrun. ترسل ذلك بعض الخوادم والتطبيقات فقط. يمكن لكل محادثة، والقنوات أيضًا، اختيار ما يخصها في إعداداتها.</string>
+    <string name="setting_typing_alert_desc">عندما يبدأ أحدهم الكتابة إليك في محادثة خاصة، أثناء فتح Heydrun. ترسل ذلك بعض الخوادم والتطبيقات فقط. يمكن لكل محادثة، والقنوات أيضًا، اختيار ما يخصها في إعداداتها. يحتاج إلى تشغيل «عرض مؤشرات كتابة الآخرين» في الخصوصية.</string>
     <string name="setting_speech_brief">صياغة موجزة</string>
     <string name="setting_speech_brief_desc">رسائل أقصر لأسطر برايل والكلام: بلا «37 من 400»، وبلا user@host في الانضمام والمغادرة والخروج. تبقى ظاهرة على الشاشة.</string>
     <string name="setting_units_in_full">قراءة الوحدات كاملة</string>

@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">他の会話のプライベートメッセージを読み上げる</string>
     <string name="setting_read_other_private_desc">Heydrun を開いている間、見ていない会話から、プライベートメッセージとあなた宛ての通知を「NickServ からの個人宛: …」のように読み上げます。サービスの返答は、ひと続きにつき 1 行だけ読み上げます。</string>
     <string name="setting_typing_alert">誰かが入力中</string>
-    <string name="setting_typing_alert_desc">Heydrun を開いている間、プライベート会話で誰かが入力を始めたとき。一部のサーバーとアプリだけが送信します。各会話（チャンネルも）は設定で個別に選べます。</string>
+    <string name="setting_typing_alert_desc">Heydrun を開いている間、プライベート会話で誰かが入力を始めたとき。一部のサーバーとアプリだけが送信します。各会話（チャンネルも）は設定で個別に選べます。プライバシーの「他のユーザーの入力中インジケーターを表示する」をオンにする必要があります。</string>
     <string name="setting_speech_brief">簡潔な表現</string>
     <string name="setting_speech_brief_desc">点字ディスプレイと音声向けに短くします。「400 件中 37」、参加・退出・切断の user@host を省きます。画面には表示されたままです。</string>
     <string name="setting_units_in_full">単位を省略せずに読み上げる</string>

@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">Czytaj prywatne wiadomości z innych rozmów</string>
     <string name="setting_read_other_private_desc">Gdy Heydrun jest otwarty, czyta prywatne wiadomości i powiadomienia skierowane do ciebie z rozmów, na które nie patrzysz, np. „NickServ prywatnie: …”. Z odpowiedzi usługi czyta jeden wiersz na serię.</string>
     <string name="setting_typing_alert">Ktoś pisze</string>
-    <string name="setting_typing_alert_desc">Gdy ktoś zaczyna do ciebie pisać w rozmowie prywatnej, gdy Heydrun jest otwarty. Wysyłają to tylko niektóre serwery i aplikacje. Każda rozmowa, także kanały, może wybrać własne w ustawieniach.</string>
+    <string name="setting_typing_alert_desc">Gdy ktoś zaczyna do ciebie pisać w rozmowie prywatnej, gdy Heydrun jest otwarty. Wysyłają to tylko niektóre serwery i aplikacje. Każda rozmowa, także kanały, może wybrać własne w ustawieniach. Wymaga włączenia opcji Pokaż wskaźniki pisania innych w sekcji Prywatność.</string>
     <string name="setting_speech_brief">Zwięzłe sformułowania</string>
     <string name="setting_speech_brief_desc">Krótsze wiadomości dla monitorów brajlowskich i mowy: bez „37 z 400” i bez user@host przy wejściach i wyjściach. Ekran nadal je pokazuje.</string>
     <string name="setting_units_in_full">Czytaj pełne nazwy jednostek</string>

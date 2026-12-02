@@ -208,7 +208,7 @@
     <string name="setting_read_other_private">Más beszélgetések privát üzeneteinek felolvasása</string>
     <string name="setting_read_other_private_desc">Amíg a Heydrun nyitva van, felolvassa a privát üzeneteket és a neked szóló értesítéseket azokból a beszélgetésekből, amelyeket nem nézel, például „NickServ privátban: …”. Egy szolgáltatás válaszából sorozatonként egy sort olvas fel.</string>
     <string name="setting_typing_alert">Valaki gépel</string>
-    <string name="setting_typing_alert_desc">Amikor valaki privát beszélgetésben írni kezd neked, amíg a Heydrun nyitva van. Csak néhány szerver és alkalmazás küldi ezt. Minden beszélgetés, a csatornák is, a saját beállításaiban választhat.</string>
+    <string name="setting_typing_alert_desc">Amikor valaki privát beszélgetésben írni kezd neked, amíg a Heydrun nyitva van. Csak néhány szerver és alkalmazás küldi ezt. Minden beszélgetés, a csatornák is, a saját beállításaiban választhat. Ehhez be kell kapcsolni a Többiek gépelési jelének megjelenítése beállítást az Adatvédelem alatt.</string>
     <string name="setting_speech_brief">Tömör megfogalmazás</string>
     <string name="setting_speech_brief_desc">Rövidebb üzenetek Braille-kijelzőhöz és beszédhez: „37 / 400” és user@host nélkül a belépéseknél, kilépéseknél. A képernyő továbbra is mutatja őket.</string>
     <string name="setting_units_in_full">Mértékegységek teljes kiolvasása</string>

@@ -1,0 +1,12 @@
+New:
+- Terms of use, agreed to on the welcome screen, or once before your first send
+- Report a message or person to the channel's operators or the network's staff
+- Getting help, the last setup step: support channel, guide, email and Mastodon
+
+Changed:
+- Shorter terms on the welcome screen
+- The intro tour is removed
+
+Fixed:
+- Opening a conversation no longer says Loading older messages unless you ask
+- A channel opened just after turning on Keep history shows its log

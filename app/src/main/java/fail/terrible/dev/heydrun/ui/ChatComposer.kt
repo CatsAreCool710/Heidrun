@@ -151,8 +151,6 @@ import fail.terrible.dev.heydrun.UiState
 import fail.terrible.dev.heydrun.speakNow
 import fail.terrible.dev.heydrun.stripIrcFormatting
 import fail.terrible.dev.heydrun.ui.theme.LocalAccentColors
-import fail.terrible.dev.heydrun.ui.tour.TourTarget
-import fail.terrible.dev.heydrun.ui.tour.tourTarget
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import fail.terrible.dev.heydrun.data.Draft
@@ -700,7 +698,6 @@ internal fun ChatComposer(
 					modifier = Modifier
 						.weight(1f)
 						.heightIn(min = 40.dp)
-						.tourTarget(TourTarget.CHAT_INPUT)
 						.appendTextContextMenuComponents(formatMenu)
 						.focusRequester(inputFocus)
 						.onFocusChanged { onInputHasFocusChange(it.isFocused) }

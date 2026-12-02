@@ -773,7 +773,6 @@ data class UiSettings(
      */
     val ownNickColorInt: Int? = null,
 
-    val introTourSeenVersion: Int = 0,
     val mircColorsEnabled: Boolean = true,
     val ansiColorsEnabled: Boolean = true,
     /**

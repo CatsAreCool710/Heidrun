@@ -134,8 +134,6 @@ import fail.terrible.dev.heydrun.TimestampStyle
 import fail.terrible.dev.heydrun.UiSettings
 import fail.terrible.dev.heydrun.VibrateIntensity
 import fail.terrible.dev.heydrun.data.ThemeMode
-import fail.terrible.dev.heydrun.ui.tour.TourTarget
-import fail.terrible.dev.heydrun.ui.tour.tourTarget
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.Chat
@@ -554,7 +552,6 @@ internal fun SettingsNavPanel(
     current: SettingsCategory?,
     rail: Boolean,
     onSelect: (SettingsCategory) -> Unit,
-    onRunTour: () -> Unit,
     modifier: Modifier = Modifier,
     returnTo: SettingsCategory? = null,
 ) {
@@ -565,37 +562,9 @@ internal fun SettingsNavPanel(
         label = { stringResource(it.titleRes) },
         summary = if (rail) null else ({ stringResource(it.summaryRes) }),
         icon = { it.icon },
-        entryModifier = {
-            if (it == SettingsCategory.APPEARANCE) {
-                Modifier.tourTarget(TourTarget.SETTINGS_APPEARANCE_SECTION)
-            } else {
-                Modifier
-            }
-        },
         onSelect = onSelect,
         modifier = modifier,
-        header = { IntroTourCard(onRunTour) },
     )
-}
-
-/** The intro tour card, at the top of the category list or of the one page. */
-@Composable
-internal fun IntroTourCard(onRunTour: () -> Unit) {
-    Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-        Row(
-            Modifier.fillMaxWidth().padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.setting_intro_tour), style = MaterialTheme.typography.titleSmall)
-                Text(
-                    stringResource(R.string.setting_intro_tour_desc),
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-            KitButton(label = stringResource(R.string.intro_tour_start), onClick = onRunTour, modifier = Modifier .tourTarget(TourTarget.SETTINGS_RUN_TOUR))
-        }
-    }
 }
 
 /** A heading within a settings section, so heading navigation can move between groups. */

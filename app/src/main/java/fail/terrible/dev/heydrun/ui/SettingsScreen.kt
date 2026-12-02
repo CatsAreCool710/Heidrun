@@ -89,8 +89,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import fail.terrible.dev.heydrun.UiSettings
 import fail.terrible.dev.heydrun.UiState
-import fail.terrible.dev.heydrun.ui.tour.TourTarget
-import fail.terrible.dev.heydrun.ui.tour.tourTarget
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
@@ -118,12 +116,9 @@ fun SettingsScreen(
     state: UiState,
     onBack: () -> Unit,
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
-    onRunTour: () -> Unit,
     onOpenNetworks: () -> Unit,
     onOpenIgnoreList: () -> Unit,
     onOpenScripts: () -> Unit = {},
-    tourActive: Boolean = false,
-    tourTarget: TourTarget? = null,
     /** Export a backup to the picked file, with passwords encrypted by the passphrase when one is given. */
     onExportBackup: (Uri, String?) -> Unit = { _, _ -> },
     /** Bytes used by logs in app storage. */
@@ -282,9 +277,8 @@ fun SettingsScreen(
     var lastPicked by rememberSaveable { mutableStateOf<SettingsCategory?>(null) }
     val current = if (railLayout) (picked ?: SettingsCategory.entries.first()) else picked
 
-    // One page: every category in one continuous list. The tour points at the category
-    // panel, so it runs in the categorised layout.
-    val onePage = s.settingsOnePage && !tourActive
+    // One page: every category in one continuous list.
+    val onePage = s.settingsOnePage
     LaunchedEffect(current, onePage) {
         if (onePage || current == SettingsCategory.KEPT_HISTORY) closedConversations = onListClosed()
     }
@@ -372,20 +366,6 @@ fun SettingsScreen(
             )
         }
     ) { padding ->
-
-        // Tour: both settings steps point at the category panel, so make sure it is
-        // the visible pane before the overlay measures its target.
-        LaunchedEffect(tourActive, tourTarget) {
-            if (!tourActive) return@LaunchedEffect
-            when (tourTarget) {
-                TourTarget.SETTINGS_APPEARANCE_SECTION,
-                TourTarget.SETTINGS_RUN_TOUR -> {
-                    closeSearch()
-                    if (!railLayout) picked = null
-                }
-                else -> Unit
-            }
-        }
 
         // Reset the scroll position when the open category changes, otherwise a short
         // page opens scrolled past its own content.
@@ -538,7 +518,6 @@ fun SettingsScreen(
                     rail = railLayout,
                     returnTo = if (current == null) lastPicked else null,
                     onSelect = { picked = it; lastPicked = it },
-                    onRunTour = onRunTour,
                     modifier = if (railLayout) {
                         Modifier.width(RAIL_WIDTH).fillMaxHeight()
                     } else {
@@ -576,7 +555,6 @@ fun SettingsScreen(
             headingIndex.clear()
             with(IndexingListScope(this, headingIndex)) {
             if (onePage) item(key = "one_page_jump") { OnePageJumpMenu { jumpTo = it } }
-            if (onePage) item(key = "set_1") { IntroTourCard(onRunTour) }
             if (onePage || current == SettingsCategory.ACCESSIBILITY) {
                 accessibilitySettings(state, s, ctx, onUpdate, onePage)
             }

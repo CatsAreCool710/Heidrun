@@ -314,10 +314,6 @@ import fail.terrible.dev.heydrun.timePattern
 import fail.terrible.dev.heydrun.ui.components.LagBar
 import fail.terrible.dev.heydrun.ui.theme.LocalAccentColors
 import fail.terrible.dev.heydrun.ui.theme.fontFamilyForChoice
-import fail.terrible.dev.heydrun.ui.tour.TourTarget
-import fail.terrible.dev.heydrun.ui.tour.tourTarget
-import fail.terrible.dev.heydrun.ui.tour.LocalTourEvents
-import fail.terrible.dev.heydrun.ui.tour.TourEvent
 import fail.terrible.dev.heydrun.watchStatus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -409,8 +405,6 @@ fun ChatScreen(
      * hidden when this is null.
      */
     viewModel: fail.terrible.dev.heydrun.IrcViewModel? = null,
-    tourActive: Boolean = false,
-    tourTarget: TourTarget? = null,
 ) {
     val ui = rememberChatScreenState()
     val scope = rememberCoroutineScope()
@@ -442,9 +436,6 @@ fun ChatScreen(
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
-    val tourWantsBuffers =
-        tourActive && (tourTarget == TourTarget.CHAT_BUFFER_DRAWER || tourTarget == TourTarget.CHAT_DRAWER_BUTTON)
-
 
     // Back closes the conversation list when it's open, as Android's drawers do, rather than
     // leaving the app with it open.
@@ -455,7 +446,7 @@ fun ChatScreen(
     // A buffer opened from outside the drawer (a notification, a link, a shortcut) is shown,
     // not left underneath a drawer that was open when the app was left.
     LaunchedEffect(state.selectedBuffer) {
-        if (!isWide && !tourWantsBuffers && drawerState.isOpen) drawerState.close()
+        if (!isWide && drawerState.isOpen) drawerState.close()
     }
 
     /** Membership prefix symbols: the common set plus any the selected network adds in PREFIX. */
@@ -857,26 +848,6 @@ fun ChatScreen(
     var showNotifyList by networkUi::showNotifyList
     var showEmojiPicker by ui::showEmojiPicker
 
-    // The tour asks the user to open and close the conversation list and the menu, and to type;
-    // these tell it when they have. Nothing is opened for them.
-    val reportTour by rememberUpdatedState(LocalTourEvents.current)
-    // Each starts again with the step, so it says how things already are: a step asking to
-    // open something already open is done.
-    LaunchedEffect(drawerState, tourTarget) {
-        snapshotFlow { drawerState.isOpen }.collect { open ->
-            reportTour(if (open) TourEvent.DRAWER_OPENED else TourEvent.DRAWER_CLOSED)
-        }
-    }
-    LaunchedEffect(tourTarget) {
-        snapshotFlow { overflowExpanded }.collect { open ->
-            reportTour(if (open) TourEvent.OVERFLOW_OPENED else TourEvent.OVERFLOW_CLOSED)
-        }
-    }
-    LaunchedEffect(inputState, tourTarget) {
-        snapshotFlow { inputState.value.text.isNotBlank() }.collect { typed ->
-            if (typed) reportTour(TourEvent.INPUT_TYPED)
-        }
-    }
 
     // Nick list default settings should only apply in landscape (split pane).
     // In portrait we show the nick list as a temporary bottom sheet when the user taps the icon.
@@ -2086,7 +2057,7 @@ fun ChatScreen(
             Row(Modifier
                 .fillMaxSize()
                 .padding(padding)) {
-                if (state.showBufferList || tourWantsBuffers) {
+                if (state.showBufferList) {
                     Surface(tonalElevation = 1.dp) {
                         BufferDrawer(Modifier
                             .width(bufferPaneW)

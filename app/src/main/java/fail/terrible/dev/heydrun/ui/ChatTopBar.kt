@@ -108,8 +108,6 @@ import fail.terrible.dev.heydrun.serverSupportsAccountReg
 import fail.terrible.dev.heydrun.serverSupportsMetadata
 import fail.terrible.dev.heydrun.setBufferPinned
 import fail.terrible.dev.heydrun.splitBufferKey
-import fail.terrible.dev.heydrun.ui.tour.TourTarget
-import fail.terrible.dev.heydrun.ui.tour.tourTarget
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -253,15 +251,13 @@ internal fun ChatTopBar(
                     BarIconButton(
                         size = iconBtnSize,
                         onClick = onToggleBufferList,
-                        modifier = Modifier.tourTarget(TourTarget.CHAT_DRAWER_BUTTON),
-                    ) { MentionsDot(state.unseenMentions > 0) { SymbolIcon("☰", stringResource(R.string.tour_switcher_title)) } }
+                    ) { MentionsDot(state.unseenMentions > 0) { SymbolIcon("☰", stringResource(R.string.conversation_list_button)) } }
                 } else if (!state.settings.networkTabsAtBottom) {
                     // The bottom bar replaces the drawer in this mode, so drop the opener.
                     BarIconButton(
                         size = iconBtnSize,
                         onClick = { scope.launch { drawerState.open() } },
-                        modifier = Modifier.tourTarget(TourTarget.CHAT_DRAWER_BUTTON),
-                    ) { MentionsDot(state.unseenMentions > 0) { SymbolIcon("☰", stringResource(R.string.tour_switcher_title)) } }
+                    ) { MentionsDot(state.unseenMentions > 0) { SymbolIcon("☰", stringResource(R.string.conversation_list_button)) } }
                 }
 
                 Column(Modifier.weight(1f)) {
@@ -464,9 +460,8 @@ internal fun ChatTopBar(
                     BarIconButton(
                         size = iconBtnSize,
                         onClick = { openMenu { onOverflowExpandedChange(true) } },
-                        modifier = Modifier.tourTarget(TourTarget.CHAT_OVERFLOW_BUTTON),
                         initialFocus = false,
-                    ) { SymbolIcon("⋮", stringResource(R.string.tour_more_title)) }
+                    ) { SymbolIcon("⋮", stringResource(R.string.more_actions_button)) }
                     DropdownMenu(
                         expanded = overflowExpanded,
                         onDismissRequest = { onOverflowExpandedChange(false) }

@@ -15,8 +15,6 @@ Next, the Permissions screen offers these. Nothing is asked until you choose it:
 
 Choose Continue when you're done. You can change them later in Android's settings.
 
-A short tour follows. It walks through the main screens. You can run it again at any time from Settings, under Intro tour.
-
 ## Connect to a network
 
 1. Open the Networks screen. Heydrun comes with a few networks already set up, with Stormux at the top.

@@ -59,8 +59,6 @@
     <string name="card_diamonds">الديناري</string>
     <string name="card_clubs">السباتي</string>
     <string name="done">تم</string>
-    <string name="next">التالي</string>
-    <string name="intro_tour_start">بدء الجولة</string>
     <string name="set">تطبيق</string>
     <string name="reset">إعادة تعيين</string>
     <string name="manage">إدارة</string>
@@ -914,40 +912,9 @@
     <string name="network_username">اسم المستخدم</string>
     <string name="network_realname">الاسم الحقيقي</string>
 
-    <!-- Tour steps -->
-    <string name="tour_add_network_title">شبكاتك</string>
-    <string name="tour_add_network_body">«إضافة شبكة»، أسفل اليمين، تضيف خادمًا؛ اختر شبكة في القائمة لتغييرها. يأتي Heydrun ببعض الشبكات للبدء.</string>
-    <string name="tour_connect_title">اتصال</string>
-    <string name="tour_connect_body">اختر «اتصال» بجانب شبكة للاتصال بها. يمكنك الاتصال بعدة شبكات في الوقت نفسه.</string>
-    <string name="tour_switcher_title">قائمة المحادثات</string>
-    <string name="tour_switcher_body">افتح قائمة محادثاتك بزر «قائمة المحادثات» أعلى اليسار. تضم كل خادم وقناة ومحادثة خاصة مفتوحة، مع أعداد غير المقروء. باستخدام لوحة المفاتيح، ينتقل Ctrl+G إلى إحداها بالاسم.</string>
-    <string name="tour_send_title">اكتب رسالة</string>
-    <string name="tour_send_body">اكتب شيئًا في حقل الرسالة بالأسفل. لا يُرسل شيء حتى تختار «إرسال»، فجرّب ما تشاء. تعمل الأوامر بالشرطة المائلة هناك أيضًا، مثل /join #channel و/msg nick text.</string>
-    <string name="tour_more_title">إجراءات إضافية</string>
-    <string name="tour_step_of">الخطوة %1$d من %2$d</string>
-    <string name="tour_more_body">افتح «إجراءات أخرى»، الزر أعلى اليمين.</string>
-    <string name="tour_close_list_title">إغلاق القائمة</string>
-    <string name="tour_close_list_body">أغلق القائمة مرة أخرى: اضغط رجوع، أو اسحبها إلى اليسار.</string>
-    <string name="tour_close_more_body">يضم «إجراءات أخرى»، أعلى اليمين، قائمة القنوات ونقل الملفات والبحث في السجلات والإشارات إليك وإعدادات هذه المحادثة والدردشة الآمنة والإعدادات والشبكات والمزيد. وفي القناة، تضم «أدوات القناة» بجانب حقل الرسالة الموضوع والأوضاع وأدوات المشرفين. أغلق القائمة بزر الرجوع.</string>
-    <string name="tour_skip_step">تخطي الخطوة</string>
-    <string name="tour_end">إنهاء الجولة</string>
-    <string name="tour_back_hint">زر الرجوع لا يُنهي الجولة. لإنهائها استخدم «إنهاء الجولة».</string>
-    <string name="tour_step_done">تم.</string>
-    <string name="tour_step_announce">الخطوة %1$d من %2$d: %3$s. %4$s</string>
-    <string name="tour_settings_title">المظهر والإعدادات</string>
-    <string name="tour_settings_body">اختر نسقاً، اضبط حجم الخط، أصوات الإشعارات، خيارات الخصوصية وأكثر بكثير. تُطبَّق التغييرات فوراً.</string>
-    <string name="tour_dcc_title">نقل الملفات (DCC)</string>
-    <string name="tour_dcc_body">فعّل DCC لإرسال واستقبال الملفات مباشرةً بين المستخدمين. إذا كنت خلف موجّه، فإن DCC السلبي يتجنب متاعب توجيه المنافذ. ‏SDCC مدعوم أيضاً.</string>
-    <string name="tour_send_file_title">إرسال ملف</string>
-    <string name="tour_send_file_body">أدخل اللقب المستهدف، ثم اختر ملفاً من التخزين. تصل عروض DCC الواردة هنا أيضاً، اقبلها أو ارفضها من الإشعارات.</string>
-    <string name="tour_support_title">تحتاج إلى مساعدة؟</string>
-    <string name="tour_support_body">اتصل بـ Stormux وانضم إلى ‎#heydrun للدعم أو طلبات الميزات أو مجرد الدردشة مع مستخدمي Heydrun الآخرين.</string>
-    <string name="tour_support_fallback">Stormux ليست في قائمتك بعد: اضغط على إضافة Stormux لإضافتها، ثم اتصل وانضم إلى ‎#heydrun للدعم.</string>
-    <string name="tour_support_action">إضافة Stormux</string>
-    <string name="tour_replay_title">إعادة تشغيل الجولة</string>
-    <string name="tour_replay_body">يمكنك تشغيل الجولة التعريفية مجدداً في أي وقت من الإعدادات، ضمن الجولة التعريفية. اختر تم للإنهاء.</string>
-    <string name="tour_a11y_title">قارئات الشاشة ولوحات المفاتيح</string>
-    <string name="tour_a11y_body">يمكن لإعدادات إمكانية الوصول قراءة الرسائل الجديدة بصوت عالٍ، وإخبارك بمن يكتب، وإضافة تسميات توضيحية ووميض عند الإشارة إليك وأهداف لمس أكبر. أصوات Heydrun واهتزازاته في الأصوات داخل التطبيق، وأصوات الإشعارات في الإشعارات. باستخدام لوحة المفاتيح، تقرأ Ctrl+Shift+1 إلى Ctrl+Shift+0 الرسائل الأخيرة، وتنتقل Ctrl+Shift+A إلى المحادثة التالية ذات النشاط، وتعرض Meta+/ الاختصارات، ويغيّر /set أي إعداد. يسرد دليل المستخدم كل شيء.</string>
+    <!-- Chat top bar buttons -->
+    <string name="conversation_list_button">قائمة المحادثات</string>
+    <string name="more_actions_button">إجراءات إضافية</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->
@@ -1401,8 +1368,6 @@
     <string name="network_encoding_manual_desc">اختيار الترميز يدويًا للشبكات القديمة.</string>
     <string name="network_cert_error">الرجاء اختيار شهادة ومفتاح</string>
     <!-- SettingsScreen -->
-    <string name="setting_intro_tour">جولة تعريفية</string>
-    <string name="setting_intro_tour_desc">جولة سريعة في الشاشات الرئيسية والاختصارات.</string>
     <string name="setting_ui_font">خط التطبيق</string>
     <string name="setting_chat_font">خط المحادثة</string>
     <string name="setting_font_size_label">حجم الخط</string>

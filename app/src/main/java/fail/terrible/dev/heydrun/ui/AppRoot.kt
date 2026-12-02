@@ -41,7 +41,6 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -177,20 +176,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import fail.terrible.dev.heydrun.INTRO_TOUR_VERSION
-import fail.terrible.dev.heydrun.ui.tour.IntroTourOverlay
-import fail.terrible.dev.heydrun.ui.tour.IntroTourActionId
-import androidx.compose.ui.platform.LocalWindowInfo
 import fail.terrible.dev.heydrun.unignoreNick
 import fail.terrible.dev.heydrun.unignoreNotifications
 import fail.terrible.dev.heydrun.updateCatalogueScripts
-import kotlinx.coroutines.delay
-import fail.terrible.dev.heydrun.ui.tour.LocalTourRegistry
-import fail.terrible.dev.heydrun.ui.tour.LocalTourEvents
-import fail.terrible.dev.heydrun.ui.tour.TourEvent
 import fail.terrible.dev.heydrun.speakNow
-import fail.terrible.dev.heydrun.ui.tour.TourRegistry
-import fail.terrible.dev.heydrun.ui.tour.buildIntroTour
 import fail.terrible.dev.heydrun.ui.kit.CheckRow
 import fail.terrible.dev.heydrun.ui.kit.FieldKind
 import fail.terrible.dev.heydrun.ui.kit.KitField
@@ -246,12 +235,6 @@ fun AppRoot(
         )
     }
 
-    val tourRegistry = remember { TourRegistry() }
-    var tourActive by rememberSaveable { mutableStateOf(false) }
-    var tourStepIndex by rememberSaveable { mutableIntStateOf(0) }
-    var tourReturnScreen by rememberSaveable { mutableStateOf<AppScreen?>(null) }
-    var tourSuppressedThisSession by rememberSaveable { mutableStateOf(false) }
-
     // Android 17+: request ACCESS_LOCAL_NETWORK when user tries to connect to a LAN server.
     var localNetworkPermissionNetId by remember { mutableStateOf<String?>(null) }
     val requestLocalNetwork = rememberLauncherForActivityResult(
@@ -276,7 +259,7 @@ fun AppRoot(
     var welcomeCompletedThisSession by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) { vm.initScripts() }
 
-    // Show the welcome screen on first launch (before the tour).
+    // Show the welcome screen on first launch.
     // It's gated on settingsLoaded so we don't flash it before prefs are read.
     val showWelcome = state.settingsLoaded &&
         !state.settings.welcomeCompleted &&
@@ -284,91 +267,6 @@ fun AppRoot(
     // Then the permissions step. It is saved, since choosing a language on the welcome screen
     // can recreate the activity.
     val showPermissions = state.settingsLoaded && !showWelcome && !state.settings.permissionsStepDone
-
-    // Keep the step list stable while the tour is running.
-    // (Dynamic insertion/removal can cause the tour to "jump" screens unexpectedly.)
-    val tourContext = LocalContext.current
-    val tourSteps = remember { buildIntroTour(tourContext) }
-    // Resources rather than the context, so the step announced follows a language change.
-    val tourRes = androidx.compose.ui.platform.LocalResources.current
-    val currentTourStep = tourSteps.getOrNull(tourStepIndex).takeIf { tourActive }
-
-    val startTour: (auto: Boolean) -> Unit = { auto ->
-        // Remember where the user was so we can return them when the tour ends.
-        tourReturnScreen = state.screen
-        tourActive = true
-        tourStepIndex = 0
-        // Mark as seen immediately so it doesn't replay forever if the app is closed mid-tour,
-        // and so a user who skips it won't see it again on next startup.
-        if (state.settings.introTourSeenVersion < INTRO_TOUR_VERSION) {
-            vm.updateSettings { copy(introTourSeenVersion = INTRO_TOUR_VERSION) }
-        }
-    }
-
-    val finishTour: () -> Unit = {
-        tourSuppressedThisSession = true
-        tourActive = false
-        vm.updateSettings { copy(introTourSeenVersion = INTRO_TOUR_VERSION) }
-        tourReturnScreen?.let { vm.goTo(it) }
-        tourReturnScreen = null
-    }
-
-    // Auto-run on first launch (or after a tour bump).
-    LaunchedEffect(state.settingsLoaded, state.settings.introTourSeenVersion) {
-        if (state.settingsLoaded && !tourActive && !tourSuppressedThisSession && state.settings.introTourSeenVersion < INTRO_TOUR_VERSION && tourSteps.isNotEmpty()) {
-            startTour(true)
-        }
-    }
-
-    // Keep navigation in sync with the active tour step.
-    LaunchedEffect(tourActive, tourStepIndex, state.screen) {
-        if (!tourActive) return@LaunchedEffect
-        val desired = currentTourStep?.screen ?: return@LaunchedEffect
-        if (state.screen != desired) vm.goTo(desired)
-    }
-
-    // Clear stale target rects when the tour step changes, not on every screen change.
-    // Clearing on screen change was too aggressive: lazy-column items off-screen never
-    // re-register, leaving the registry permanently empty for those steps.
-    LaunchedEffect(tourStepIndex) { tourRegistry.targets.clear() }
-
-    // The interactive steps: a step asking for something goes on once the app reports it done.
-    var tourJustDone by remember { mutableStateOf(false) }
-    val advanceTour: () -> Unit = {
-        val next = tourStepIndex + 1
-        if (next >= tourSteps.size) finishTour() else tourStepIndex = next
-    }
-    val reportTourEvent: (TourEvent) -> Unit = { ev ->
-        if (tourActive && tourSteps.getOrNull(tourStepIndex)?.waitFor == ev) {
-            tourJustDone = true
-            advanceTour()
-        }
-    }
-    // Each step is spoken as it comes, "Step 3 of 13: title. What to do.", after "Done." when
-    // the last one was done, as SandFly's tutorial does; a task's step again after 25 seconds,
-    // three times at most. On a wide screen, where the list is always shown, its steps are left out.
-    val tourWide = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() } >= 600.dp
-    val tourDone = stringResource(R.string.tour_step_done)
-    LaunchedEffect(tourActive, tourStepIndex) {
-        if (!tourActive) return@LaunchedEffect
-        val s = tourSteps.getOrNull(tourStepIndex) ?: return@LaunchedEffect
-        if (s.skipWhenWide && tourWide) {
-            advanceTour()
-            return@LaunchedEffect
-        }
-        delay(350)
-        // A step with a task leaves the screen reader where it is, so it's spoken. Any other
-        // moves the screen reader to its title, which reads it; speaking it too read it twice.
-        val text = tourRes.getString(R.string.tour_step_announce, tourStepIndex + 1, tourSteps.size, s.title, s.body)
-        if (s.waitFor != null) {
-            vm.speakNow(if (tourJustDone) "$tourDone $text" else text)
-        } else if (tourJustDone) vm.speakNow(tourDone)
-        tourJustDone = false
-        if (s.waitFor != null) repeat(3) {
-            delay(25_000)
-            vm.speakNow(text)
-        }
-    }
 
 
     // Keep connection state in sync when returning to foreground.
@@ -488,8 +386,6 @@ fun AppRoot(
         CompositionLocalProvider(
             LocalFeedback provides { text -> vm.feedback(text, Feedback.RESULT) },
             LocalDensity provides scaledDensity,
-            LocalTourRegistry provides tourRegistry,
-            LocalTourEvents provides reportTourEvent,
             LocalReduceMotion provides reduceMotion,
             LocalThickFocus provides state.settings.thickFocus,
             LocalNickMarkers provides state.settings.nickMarkers,
@@ -500,21 +396,8 @@ fun AppRoot(
             fail.terrible.dev.heydrun.ui.script.LocalScriptImagesAllowed provides state.settings.scriptImagesEnabled,
         ) {
 
-            // Tour back handling: step back, or exit the tour on the first step.
-            // Back steps back through the tour. While a step asks for something, the app's own Back
-            // (closing the list or the menu, which is what the step wants) comes first; Back that
-            // would leave the app says how to leave the tour instead, as SandFly's tutorial does.
-            val tourBackHint = stringResource(R.string.tour_back_hint)
-            BackHandler(enabled = tourActive) {
-                if (currentTourStep?.waitFor != null) {
-                    vm.speakNow(tourBackHint)
-                    return@BackHandler
-                }
-                if (tourStepIndex > 0) tourStepIndex -= 1 else finishTour()
-            }
-
             // Only intercept back when we have an in-app screen to pop.
-            BackHandler(enabled = !tourActive && state.screen != AppScreen.CHAT) {
+            BackHandler(enabled = state.screen != AppScreen.CHAT) {
                 when (state.screen) {
                     AppScreen.NETWORK_EDIT -> vm.cancelEditNetwork()
                     AppScreen.LIST,
@@ -561,7 +444,6 @@ fun AppRoot(
             LaunchedEffect(editingNetwork) {
                 if (!editingNetwork) screenStateHolder.removeState(AppScreen.NETWORK_EDIT)
             }
-            // The screen stays usable and readable during the tour, which asks the user to use it.
             Box(Modifier.fillMaxSize()) {
             screenStateHolder.SaveableStateProvider(state.screen) {
 
@@ -616,8 +498,6 @@ fun AppRoot(
                     draftFor = vm::draftFor,
                     onDraftChanged = vm::saveDraft,
                     viewModel = vm,
-                    tourActive = tourActive,
-                    tourTarget = currentTourStep?.target,
                 )
 
                 AppScreen.NETWORKS -> NetworksScreen(
@@ -643,8 +523,6 @@ fun AppRoot(
                     onToggleFavourite = vm::toggleFavourite,
                     bouncerActions = bouncerActions,
                     onDismissBouncerCloneMessage = vm::clearBouncerCloneMessage,
-                    tourActive = tourActive,
-                    tourTarget = currentTourStep?.target,
                 )
 
                 AppScreen.NETWORK_EDIT -> NetworkEditScreen(
@@ -689,14 +567,9 @@ fun AppRoot(
                     state = state,
                     onBack = vm::backToChat,
                     onUpdate = vm::updateSettings,
-                    onRunTour = {
-	                        startTour(false)
-                    },
                     onOpenNetworks = { vm.goTo(AppScreen.NETWORKS) },
                     onOpenIgnoreList = vm::openIgnoreList,
                     onOpenScripts = { vm.goTo(AppScreen.SCRIPTS) },
-                    tourActive = tourActive,
-                    tourTarget = currentTourStep?.target,
                     onExportBackup = { uri, passphrase -> vm.exportBackup(uri, passphrase) },
                     onMeasureLogs = vm::internalLogsSize,
                     onExportLogs = vm::exportInternalLogs,
@@ -779,8 +652,6 @@ fun AppRoot(
                     onClearTransfer = vm::clearDccTransfer,
                     onAcceptResume = vm::acceptDccResume,
                     partialFor = vm::getPartialFor,
-                    tourActive = tourActive,
-                    tourTarget = currentTourStep?.target
                 )
 
                 AppScreen.ABOUT -> AboutScreen(
@@ -825,34 +696,6 @@ fun AppRoot(
             }
             } // end screen content
 
-
-    val step = currentTourStep
-    if (tourActive && step != null) {
-        IntroTourOverlay(
-            step = step,
-            stepIndex = tourStepIndex,
-            stepCount = tourSteps.size,
-            registry = tourRegistry,
-            onBack = if (tourStepIndex > 0) ({ tourStepIndex -= 1 }) else null,
-            onNext = {
-                val next = tourStepIndex + 1
-                if (next >= tourSteps.size) {
-	                    finishTour()
-	                } else {
-	                    tourStepIndex = next
-	                }
-            },
-            onSkip = {
-	                finishTour()
-            },
-            onSkipStep = advanceTour,
-            onAction = { actionId ->
-                when (actionId) {
-                    IntroTourActionId.ADD_SUPPORT_NETWORK -> vm.addSupportNetwork()
-                }
-            },
-        )
-    }
 
     // A script asked for a file. The picker only opens once the user agrees here, so a script
     // cannot put a file chooser on screen by itself, and declining answers the script with

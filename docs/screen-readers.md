@@ -327,7 +327,3 @@ On the Scripts screen, a script that's a game has a **Game** badge, read as part
 ## Commands instead of menus
 
 Almost everything in Heydrun's menus is also a slash command, which can be quicker than finding a button. For example `/join #channel`, `/whois nick`, `/find text` or `/close`. See [Commands](commands.md).
-
-## The intro tour
-
-The intro tour goes through the main screens one step at a time. Some steps ask you to do something in the app itself: open the buffer list and close it, type in the message field, and open More actions and close it. The step waits until you have, says "Done", and goes on. Each step is read out as it starts, such as "Step 3 of 13: Buffer list. Open the list…", and a step you haven't done yet is read again after 25 seconds, three times at most. The screen stays usable while the tour runs. The step's card, read first, has Back, Next (or Skip step for a step that asks for something) and End tour. With a keyboard, Page Down goes on, Page Up goes back, and Escape ends the tour. Start it again from Settings, with Start tour.

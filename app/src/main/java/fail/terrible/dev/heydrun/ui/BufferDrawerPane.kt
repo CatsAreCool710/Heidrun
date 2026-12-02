@@ -103,8 +103,6 @@ import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.UiState
 import fail.terrible.dev.heydrun.setBufferPinned
 import fail.terrible.dev.heydrun.ui.components.LagBar
-import fail.terrible.dev.heydrun.ui.tour.TourTarget
-import fail.terrible.dev.heydrun.ui.tour.tourTarget
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -585,8 +583,7 @@ fun BufferRow(
                 LazyColumn(
                     state = listState,
                     modifier = Modifier
-                        .fillMaxSize()
-                        .tourTarget(TourTarget.CHAT_BUFFER_DRAWER),
+                        .fillMaxSize(),
                     contentPadding = PaddingValues(vertical = 6.dp)
                 ) {
                     item(key = "tabsrv:$serverKey") {
@@ -612,8 +609,7 @@ fun BufferRow(
         LazyColumn(
             state = listState,
             modifier = Modifier
-                .fillMaxSize()
-                .tourTarget(TourTarget.CHAT_BUFFER_DRAWER),
+                .fillMaxSize(),
             contentPadding = PaddingValues(vertical = 6.dp)
         ) {
             items(sidebarItems.distinctBy { it.stableKey }, key = { it.stableKey }) { item ->

@@ -367,7 +367,6 @@ internal object SettingsJson {
                 mircColorsEnabled = o.optBoolean("mircColorsEnabled", true),
                 ansiColorsEnabled = o.optBoolean("ansiColorsEnabled", true),
                 artDetectionEnabled = o.optBoolean("artDetectionEnabled", true),
-                introTourSeenVersion = o.optInt("introTourSeenVersion", 0),
                 welcomeCompleted = o.optBoolean("welcomeCompleted", false),
                 termsAccepted = o.optBoolean("termsAccepted", false),
                 permissionsStepDone = o.optBoolean("permissionsStepDone", false),
@@ -628,7 +627,6 @@ internal object SettingsJson {
         o.put("mircColorsEnabled", s.mircColorsEnabled)
         o.put("ansiColorsEnabled", s.ansiColorsEnabled)
         o.put("artDetectionEnabled", s.artDetectionEnabled)
-        o.put("introTourSeenVersion", s.introTourSeenVersion)
         o.put("welcomeCompleted", s.welcomeCompleted)
         o.put("termsAccepted", s.termsAccepted)
         o.put("permissionsStepDone", s.permissionsStepDone)

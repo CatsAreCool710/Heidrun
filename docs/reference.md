@@ -327,10 +327,6 @@ The **Kept history** page, opened from History and logs.
 - **Export backup**: saves your networks and settings to a file. With **Include passwords**, the server, SASL and proxy passwords, and each network's services login and on-connect commands, are encrypted with a passphrase you choose. Without it they're left out, and you add them again in each network's settings after restoring.
 - **Restore backup**: replaces all your networks and settings with the ones in the file. Backups made by HexDroid can be restored too. Afterwards Heydrun names any networks that run commands when they connect, so you can check them first.
 
-## Intro tour
-
-Runs the welcome tour again: your networks, connecting, the buffer list, typing a message, More actions, settings, file transfers, screen readers and keyboards, and **Need help?**, which points to #heydrun on irc.stormux.org and offers to add Stormux back if you removed it.
-
 ## About
 
 - **Need help?**, with **Join the support channel**, #heydrun on irc.stormux.org.

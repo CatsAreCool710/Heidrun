@@ -59,8 +59,6 @@
     <string name="card_diamonds">方块</string>
     <string name="card_clubs">梅花</string>
     <string name="done">完成</string>
-    <string name="next">下一步</string>
-    <string name="intro_tour_start">开始导览</string>
     <string name="set">设置</string>
     <string name="reset">重置</string>
     <string name="manage">管理</string>
@@ -914,40 +912,9 @@
     <string name="network_username">用户名</string>
     <string name="network_realname">真实姓名</string>
 
-    <!-- Tour steps -->
-    <string name="tour_add_network_title">你的网络</string>
-    <string name="tour_add_network_body">右下角的“添加网络”用于添加服务器；在列表中选择一个网络即可修改。Heydrun 自带几个网络供你开始使用。</string>
-    <string name="tour_connect_title">连接</string>
-    <string name="tour_connect_body">选择网络旁的“连接”即可连接。你可以同时连接多个网络。</string>
-    <string name="tour_switcher_title">对话列表</string>
-    <string name="tour_switcher_body">用左上角的“对话列表”按钮打开对话列表。其中有你打开的每个服务器、频道和私聊，并显示未读数。使用键盘时，Ctrl+G 可按名称前往。</string>
-    <string name="tour_send_title">输入消息</string>
-    <string name="tour_send_body">在底部的消息框中输入一些内容。在你选择“发送”之前不会发出任何内容，尽管尝试。斜杠命令也可以用，例如 /join #channel 和 /msg nick text。</string>
-    <string name="tour_more_title">更多操作</string>
-    <string name="tour_step_of">第 %1$d 步，共 %2$d 步</string>
-    <string name="tour_more_body">打开右上角的“更多操作”按钮。</string>
-    <string name="tour_close_list_title">关闭列表</string>
-    <string name="tour_close_list_body">再次关闭列表：按“返回”，或将其向左滑动。</string>
-    <string name="tour_close_more_body">右上角的“更多操作”包含频道列表、文件传输、日志搜索、提及你的消息、此对话的设置、安全聊天、设置、网络等。在频道中，消息框旁的“频道工具”包含主题、模式和管理员工具。 按“返回”关闭菜单。</string>
-    <string name="tour_skip_step">跳过此步</string>
-    <string name="tour_end">结束导览</string>
-    <string name="tour_back_hint">“返回”不会退出导览。要退出，请使用“结束导览”。</string>
-    <string name="tour_step_done">完成。</string>
-    <string name="tour_step_announce">第 %1$d 步，共 %2$d 步：%3$s。%4$s</string>
-    <string name="tour_settings_title">外观与设置</string>
-    <string name="tour_settings_body">选择主题、调整字体大小、通知声音、隐私选项等等。更改即时生效。</string>
-    <string name="tour_dcc_title">文件传输 (DCC)</string>
-    <string name="tour_dcc_body">启用 DCC 以在用户间直接收发文件。若你处于路由器后方，被动 DCC 可避免端口转发的麻烦。同样支持 SDCC。</string>
-    <string name="tour_send_file_title">发送文件</string>
-    <string name="tour_send_file_body">输入目标昵称，然后从存储中选择文件。接收到的 DCC 邀请也会出现在此，可从通知中接受或拒绝。</string>
-    <string name="tour_support_title">需要帮助？</string>
-    <string name="tour_support_body">连接到 Stormux 并加入 #heydrun 获取支持、提交功能请求，或与其他 Heydrun 用户聊天。</string>
-    <string name="tour_support_fallback">Stormux 还不在你的列表中：点按“添加 Stormux”以添加，然后连接并加入 #heydrun 获取支持。</string>
-    <string name="tour_support_action">添加 Stormux</string>
-    <string name="tour_replay_title">重新播放本导览</string>
-    <string name="tour_replay_body">你随时可以在“设置”的“入门导览”中再次运行此向导。选择“完成”结束。</string>
-    <string name="tour_a11y_title">屏幕阅读器与键盘</string>
-    <string name="tour_a11y_body">设置中的“无障碍”可以朗读新消息、提示谁在输入，并添加字幕、提及时闪烁和更大的触控区域。Heydrun 自己的声音和振动在“应用内声音”中，通知声音在“通知”中。使用键盘时，Ctrl+Shift+1 至 Ctrl+Shift+0 朗读最近的消息，Ctrl+Shift+A 转到下一个有活动的对话，Meta+/ 列出快捷键，/set 可更改任何设置。用户指南列出了全部内容。</string>
+    <!-- Chat top bar buttons -->
+    <string name="conversation_list_button">对话列表</string>
+    <string name="more_actions_button">更多操作</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->
@@ -1401,8 +1368,6 @@
     <string name="network_encoding_manual_desc">为旧版网络手动选择编码。</string>
     <string name="network_cert_error">请同时选择证书和密钥</string>
     <!-- SettingsScreen -->
-    <string name="setting_intro_tour">入门导览</string>
-    <string name="setting_intro_tour_desc">主要界面和快捷键的快速指引。</string>
     <string name="setting_ui_font">应用字体</string>
     <string name="setting_chat_font">聊天字体</string>
     <string name="setting_font_size_label">字体大小</string>

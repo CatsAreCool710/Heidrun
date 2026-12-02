@@ -59,8 +59,6 @@
     <string name="card_diamonds">karo</string>
     <string name="card_clubs">sinek</string>
     <string name="done">Tamam</string>
-    <string name="next">İleri</string>
-    <string name="intro_tour_start">Turu başlat</string>
     <string name="set">Uygula</string>
     <string name="reset">Sıfırla</string>
     <string name="manage">Yönet</string>
@@ -914,40 +912,9 @@
     <string name="network_username">Kullanıcı adı</string>
     <string name="network_realname">Gerçek ad</string>
 
-    <!-- Tour steps -->
-    <string name="tour_add_network_title">Ağlarınız</string>
-    <string name="tour_add_network_body">Sağ alttaki Ağ ekle bir sunucu ekler; değiştirmek için listeden bir ağ seçin. Heydrun başlamak için birkaç ağla gelir.</string>
-    <string name="tour_connect_title">Bağlan</string>
-    <string name="tour_connect_body">Bağlanmak için ağın yanındaki Bağlan\'ı seçin. Aynı anda birden fazla ağa bağlı olabilirsiniz.</string>
-    <string name="tour_switcher_title">Sohbet listesi</string>
-    <string name="tour_switcher_body">Sohbetlerinizin listesini sol üstteki Sohbet listesi düğmesiyle açın. Açık her sunucu, kanal ve özel sohbet, okunmamış sayılarıyla oradadır. Klavyeyle Ctrl+G ada göre birine gider.</string>
-    <string name="tour_send_title">Bir mesaj yazın</string>
-    <string name="tour_send_body">Alttaki mesaj alanına bir şey yazın. Gönder\'i seçene kadar hiçbir şey gönderilmez, rahatça deneyin. /join #channel ve /msg nick text gibi eğik çizgili komutlar da orada çalışır.</string>
-    <string name="tour_more_title">Daha fazla eylem</string>
-    <string name="tour_step_of">%2$d adımdan %1$d.</string>
-    <string name="tour_more_body">Sağ üstteki Diğer işlemler düğmesini açın.</string>
-    <string name="tour_close_list_title">Listeyi kapat</string>
-    <string name="tour_close_list_body">Listeyi yeniden kapatın: Geri\'ye basın veya sola kaydırın.</string>
-    <string name="tour_close_more_body">Sağ üstteki Diğer işlemler; kanal listesi, dosya aktarımları, günlük araması, bahsedilmeleriniz, bu sohbetin ayarları, Güvenli sohbet, Ayarlar, Ağlar ve daha fazlasını içerir. Bir kanalda, mesaj alanının yanındaki Kanal araçları konu, modlar ve operatör araçlarını içerir. Menüyü Geri ile kapatın.</string>
-    <string name="tour_skip_step">Adımı atla</string>
-    <string name="tour_end">Turu bitir</string>
-    <string name="tour_back_hint">Geri, turdan çıkmaz. Çıkmak için Turu bitir\'i kullanın.</string>
-    <string name="tour_step_done">Tamam.</string>
-    <string name="tour_step_announce">Adım %1$d/%2$d: %3$s. %4$s</string>
-    <string name="tour_settings_title">Görünüm ve ayarlar</string>
-    <string name="tour_settings_body">Bir tema seçin, yazı tipi boyutunu, bildirim seslerini, gizlilik seçeneklerini ve çok daha fazlasını ayarlayın. Değişiklikler anında uygulanır.</string>
-    <string name="tour_dcc_title">Dosya transferleri (DCC)</string>
-    <string name="tour_dcc_body">Kullanıcılar arasında doğrudan dosya göndermek ve almak için DCC\'yi etkinleştirin. Bir yönlendiricinin arkasındaysanız, Pasif DCC port yönlendirme sorunlarını önler. SDCC de desteklenir.</string>
-    <string name="tour_send_file_title">Dosya gönder</string>
-    <string name="tour_send_file_body">Hedef nick\'i girin, ardından depolamadan bir dosya seçin. Gelen DCC teklifleri de burada gelir, bildirimlerden kabul edin veya reddedin.</string>
-    <string name="tour_support_title">Yardım mı lazım?</string>
-    <string name="tour_support_body">Stormux\'a bağlanın ve destek, özellik istekleri için veya diğer Heydrun kullanıcılarıyla sohbet etmek için #heydrun kanalına katılın.</string>
-    <string name="tour_support_fallback">Stormux henüz listenizde değil: Stormux Ekle\'ye dokunun, ardından bağlanıp destek için #heydrun kanalına katılın.</string>
-    <string name="tour_support_action">Stormux Ekle</string>
-    <string name="tour_replay_title">Bu turu tekrar oynat</string>
-    <string name="tour_replay_body">Tanıtımı istediğiniz zaman Ayarlar\'daki Tanıtım turu bölümünden tekrar başlatabilirsiniz. Bitirmek için Bitti\'yi seçin.</string>
-    <string name="tour_a11y_title">Ekran okuyucular ve klavyeler</string>
-    <string name="tour_a11y_body">Ayarlar, Erişilebilirlik yeni mesajları sesli okuyabilir, kimin yazdığını söyleyebilir ve altyazı, bahsedilince flaş ve daha büyük dokunma alanları ekleyebilir. Heydrun\'ın kendi sesleri ve titreşimleri Uygulama içi sesler\'de, bildirim sesleri Bildirimler\'dedir. Klavyeyle Ctrl+Shift+1 ile Ctrl+Shift+0 son mesajları okur, Ctrl+Shift+A etkinliği olan sonraki sohbete gider, Meta+/ kısayolları listeler ve /set her ayarı değiştirir. Kullanıcı kılavuzu her şeyi listeler.</string>
+    <!-- Chat top bar buttons -->
+    <string name="conversation_list_button">Sohbet listesi</string>
+    <string name="more_actions_button">Daha fazla eylem</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->
@@ -1401,8 +1368,6 @@
     <string name="network_encoding_manual_desc">Eski ağlar için manuel kodlama seçimi.</string>
     <string name="network_cert_error">Lütfen hem bir sertifika hem de bir anahtar seçin</string>
     <!-- SettingsScreen -->
-    <string name="setting_intro_tour">Tanıtım turu</string>
-    <string name="setting_intro_tour_desc">Ana ekranlar ve kısayolların hızlı bir tanıtımı.</string>
     <string name="setting_ui_font">Uygulama yazı tipi</string>
     <string name="setting_chat_font">Sohbet yazı tipi</string>
     <string name="setting_font_size_label">Yazı tipi boyutu</string>

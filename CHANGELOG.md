@@ -5,6 +5,8 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 ### Added
 - Terms of use, in About and the user guide: the welcome screen's Agree and continue agrees to them, and anyone who set up earlier is asked once, the first time they send something. Reading never needs them.
 - Report, in a message's actions and a person's: sends a report to the channel's operators, as a notice only they see, or copies it for the network's staff, with your reason, and can ignore them too.
+### Removed
+- The intro tour, and Intro tour in Settings. After the welcome and permissions steps, Heydrun goes straight to your networks.
 
 ## [1.8.3] 2026-12-02
 ### Added

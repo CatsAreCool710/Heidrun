@@ -106,7 +106,7 @@ val SupportedLanguage.spokenName: androidx.compose.ui.text.AnnotatedString
 private val NICK_REGEX = Regex("^[A-Za-z_\\\\\\[\\]{}^`|][A-Za-z0-9_\\\\\\[\\]{}^`|\\-]{0,15}$")
 
 /**
- * Welcome / setup screen displayed before the intro tour on first launch.
+ * Welcome / setup screen displayed on first launch.
  *
  * Lets the user pick a display language and set their IRC nickname, which is then applied
  * to all default server profiles.

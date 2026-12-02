@@ -21,8 +21,6 @@
 package fail.terrible.dev.heydrun.ui
 
 import androidx.compose.ui.semantics.selected
-import fail.terrible.dev.heydrun.ui.tour.TourTarget
-import fail.terrible.dev.heydrun.ui.tour.tourTarget
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -196,7 +194,6 @@ private fun NetworkRow(
     onSetAutoConnect: (Boolean) -> Unit,
     onSetShowInSidebar: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    connectModifier: Modifier = Modifier,
     showControls: Boolean = true,
     dragHandle: (@Composable () -> Unit)? = null,
     /** Announce connection changes; off while this network's details are open, which announce them. */
@@ -305,7 +302,6 @@ private fun NetworkRow(
                     KitButton(
                         label = connectWord,
                         onClick = if (disconnects) onDisconnect else onConnect,
-                        modifier = connectModifier,
                         description = connectWord + ", " + profile.name,
                         style = if (disconnects) ButtonStyle.TONAL else ButtonStyle.FILLED,
                         compact = true,
@@ -355,7 +351,6 @@ private fun NetworkDetailPane(
     bouncerActions: BouncerNetworkActions,
     onActionTaken: () -> Unit,
     modifier: Modifier = Modifier,
-    connectModifier: Modifier = Modifier,
 ) {
     val conn = state.connections[profile.id]
     val isConn = conn?.connected == true
@@ -396,7 +391,7 @@ private fun NetworkDetailPane(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
-        val connectMod = connectModifier
+        val connectMod = Modifier
             .fillMaxWidth()
             .focusHighlight(RoundedCornerShape(50))
 
@@ -524,8 +519,6 @@ fun NetworksScreen(
     bouncerActions: BouncerNetworkActions = BouncerNetworkActions(),
     /** Acknowledge the transient clone-result message so the snackbar can dismiss. */
     onDismissBouncerCloneMessage: () -> Unit = {},
-    tourActive: Boolean = false,
-    tourTarget: TourTarget? = null,
 ) {
     val active = state.activeNetworkId
 
@@ -629,7 +622,7 @@ fun NetworksScreen(
                 actions = {
                     IconButton(
                         onClick = onOpenSettings,
-                        modifier = Modifier.tourTarget(TourTarget.NETWORKS_SETTINGS).focusHighlight()
+                        modifier = Modifier.focusHighlight()
                     ) { SymbolIcon("⚙", stringResource(R.string.menu_settings)) }
                 }
             )
@@ -640,7 +633,6 @@ fun NetworksScreen(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
-                    .tourTarget(TourTarget.NETWORKS_ADD_FAB)
                     .focusHighlight(RoundedCornerShape(16.dp))
                     .then(if (sortedNetworks.isEmpty()) Modifier.tvInitialFocus() else Modifier)
             ) {
@@ -653,25 +645,6 @@ fun NetworksScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
-        // Tour: scroll the support network into view when highlighted
-        LaunchedEffect(tourActive, tourTarget, state.networks) {
-            if (!tourActive) return@LaunchedEffect
-            if (tourTarget == TourTarget.NETWORKS_SUPPORT_ITEM ||
-                tourTarget == TourTarget.NETWORKS_CONNECT_BUTTON
-            ) {
-                val idx = sortedNetworks.indexOfFirst {
-                    it.id.equals("Stormux", ignoreCase = true) ||
-                    it.name.equals("Stormux", ignoreCase = true)
-                }
-                if (idx >= 0) {
-                    runCatching { listState.animateScrollToItem(idx) }
-                    // The connect button lives in the detail pane, so the tour step
-                    // only has a target once that network is the selected one.
-                    selectedId = sortedNetworks[idx].id
-                }
-            }
-        }
-
         Row(
             Modifier
                 .fillMaxSize()
@@ -730,9 +703,6 @@ fun NetworksScreen(
                         val isConnecting = conn?.connecting == true
                         val status = conn?.status ?: stringResource(R.string.vm_status_disconnected)
 
-                        val isSupportNetwork = n.id.equals("Stormux", ignoreCase = true) ||
-                                               n.name.equals("Stormux", ignoreCase = true)
-
                         val isDragging = reorder.isDragging(n.id)
 
                         val iconUrl = state.connections[n.id]?.networkIconUrl
@@ -768,18 +738,7 @@ fun NetworksScreen(
                                 onSetAutoConnect = { onSetAutoConnect(n.id, it) },
                                 onSetShowInSidebar = { onSetShowInSidebar(n.id, it) },
                                 showControls = !railLayout,
-                                // Beside a detail pane the connect button lives there, so
-                                // the tour target follows it rather than being claimed twice.
-                                connectModifier = if (!railLayout && n.id == active) {
-                                    Modifier.tourTarget(TourTarget.NETWORKS_CONNECT_BUTTON)
-                                } else {
-                                    Modifier
-                                },
-                                modifier = (if (isSupportNetwork) {
-                                    Modifier.tourTarget(TourTarget.NETWORKS_SUPPORT_ITEM)
-                                } else {
-                                    Modifier
-                                })
+                                modifier = Modifier
                                     .then(if (idx == 0) Modifier.tvInitialFocus() else Modifier)
                                     .then(if (isDragging) Modifier.shadow(8.dp) else Modifier),
                                 // Touch reorder lives on its own handle so the row body
@@ -871,11 +830,6 @@ fun NetworksScreen(
                         bouncerActions = bouncerActions,
                         onActionTaken = { },
                         modifier = Modifier.weight(1f).fillMaxHeight(),
-                        connectModifier = if (detailProfile.id == active) {
-                            Modifier.tourTarget(TourTarget.NETWORKS_CONNECT_BUTTON)
-                        } else {
-                            Modifier
-                        },
                     )
                 } else {
                     Box(

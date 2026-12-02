@@ -59,8 +59,6 @@
     <string name="card_diamonds">káró</string>
     <string name="card_clubs">treff</string>
     <string name="done">Kész</string>
-    <string name="next">Következő</string>
-    <string name="intro_tour_start">Bemutató indítása</string>
     <string name="set">Beállít</string>
     <string name="reset">Újrakezd</string>
     <string name="manage">Kezelés</string>
@@ -914,40 +912,9 @@
     <string name="network_username">Felhasználónév</string>
     <string name="network_realname">Valódi név</string>
 
-    <!-- Tour steps -->
-    <string name="tour_add_network_title">Hálózataid</string>
-    <string name="tour_add_network_body">A jobb alsó Hálózat hozzáadás gomb szervert ad hozzá; a listában egy hálózatot választva módosíthatod. A Heydrun néhánnyal érkezik.</string>
-    <string name="tour_connect_title">Kapcsolódás</string>
-    <string name="tour_connect_body">Válaszd a Csatlakozás gombot egy hálózat mellett. Egyszerre több hálózathoz is kapcsolódhatsz.</string>
-    <string name="tour_switcher_title">Beszélgetéslista</string>
-    <string name="tour_switcher_body">Nyisd meg a beszélgetéseid listáját a bal felső Beszélgetéslista gombbal. Benne van minden megnyitott szerver, csatorna és privát beszélgetés, az olvasatlanok számával. Billentyűzettel a Ctrl+G név szerint ugrik egyhez.</string>
-    <string name="tour_send_title">Írj egy üzenetet</string>
-    <string name="tour_send_body">Írj valamit a lenti üzenetmezőbe. Semmi sem megy el, amíg nem választod a Küldést, úgyhogy nyugodtan próbálkozz. A perjeles parancsok is működnek, például /join #channel és /msg nick text.</string>
-    <string name="tour_more_title">További műveletek</string>
-    <string name="tour_step_of">%1$d. lépés a(z) %2$d közül</string>
-    <string name="tour_more_body">Nyisd meg a További műveletek gombot jobb felül.</string>
-    <string name="tour_close_list_title">Lista bezárása</string>
-    <string name="tour_close_list_body">Zárd be újra a listát: nyomd meg a Vissza gombot, vagy húzd balra.</string>
-    <string name="tour_close_more_body">A További műveletek, jobb felül, tartalmazza a csatornalistát, a fájlátviteleket, a naplókeresést, az említéseidet, a beszélgetés beállításait, a Biztonságos csevegést, a Beállításokat, a Hálózatokat és még többet. Csatornában a Csatornaeszközök, az üzenetmező mellett, tartalmazza a témát, a módokat és az operátori eszközöket. Zárd be a menüt a Vissza gombbal.</string>
-    <string name="tour_skip_step">Lépés kihagyása</string>
-    <string name="tour_end">Bemutató vége</string>
-    <string name="tour_back_hint">A Vissza nem lép ki a bemutatóból. Kilépéshez használd a Bemutató vége gombot.</string>
-    <string name="tour_step_done">Kész.</string>
-    <string name="tour_step_announce">%1$d. lépés / %2$d: %3$s. %4$s</string>
-    <string name="tour_settings_title">Megjelenés &amp; beállítások</string>
-    <string name="tour_settings_body">Válassz témát, állítsd be a betűméretet, értesítési hangokat, adatvédelmi lehetőségeket és még sok egyebet. A módosítások azonnaliak.</string>
-    <string name="tour_dcc_title">Fájlátvitelek (DCC)</string>
-    <string name="tour_dcc_body">Közvetlenül DCC segítségével küldhetők és fogadhatók fájlok felhasználók között. Router mögül, a Passzív DCC nyújthat megoldást port-továbbítási gondokra. Az SDCC szintén támogatott.</string>
-    <string name="tour_send_file_title">Fájlküldés</string>
-    <string name="tour_send_file_body">Add meg a címzett becenevét, majd válassz fájt a tárhelyről. A bejövő DCC kérések is ide érkeznek, melyeket értesítésekből elfogadhatsz, vagy elutasíthatsz.</string>
-    <string name="tour_support_title">További segítség</string>
-    <string name="tour_support_body">Támogatásért, javaslatokhoz, vagy csak csevegni a többi Heydrun felhasználóval, kapcsolódj a Stormux szerverhez és lépj be a #heydrun csatornára.</string>
-    <string name="tour_support_fallback">A Stormux még nincs a listádon: támogatásért koppints a Stormux hozzáadására, majd kapcsolódj és lépj be a #heydrun csatornára.</string>
-    <string name="tour_support_action">Stormux hozzáadása</string>
-    <string name="tour_replay_title">Bemutató újrakezdése</string>
-    <string name="tour_replay_body">Az áttekintést bármikor újrakezdheted a Beállításokban, a Bemutató résznél. Befejezéshez válaszd a Kész gombot.</string>
-    <string name="tour_a11y_title">Képernyőolvasók és billentyűzetek</string>
-    <string name="tour_a11y_body">A Beállítások, Kisegítő lehetőségek felolvashatja az új üzeneteket, megmondhatja, ki gépel, és feliratokat, említéskor villanást és nagyobb érintési területeket adhat. A Heydrun saját hangjai és rezgései az Alkalmazáshangok alatt vannak, az értesítési hangok az Értesítésekben. Billentyűzettel a Ctrl+Shift+1–Ctrl+Shift+0 felolvassa a legutóbbi üzeneteket, a Ctrl+Shift+A a következő aktív beszélgetésre ugrik, a Meta+/ felsorolja a billentyűparancsokat, a /set pedig bármely beállítást megváltoztat. A felhasználói útmutató mindent felsorol.</string>
+    <!-- Chat top bar buttons -->
+    <string name="conversation_list_button">Beszélgetéslista</string>
+    <string name="more_actions_button">További műveletek</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->
@@ -1401,8 +1368,6 @@
     <string name="network_encoding_manual_desc">Kézi kódolás választás régi hálózatokhoz.</string>
     <string name="network_cert_error">Válassz tanúsítványt és kulcsot</string>
     <!-- SettingsScreen -->
-    <string name="setting_intro_tour">Bevezető</string>
-    <string name="setting_intro_tour_desc">Főbb ablakok és vezérlők áttekintése.</string>
     <string name="setting_ui_font">Alkalmazás betűtípusa</string>
     <string name="setting_chat_font">Csevegés betűtípus</string>
     <string name="setting_font_size_label">Betűméret</string>

@@ -28,8 +28,6 @@ import fail.terrible.dev.heydrun.spokenBytes
 import fail.terrible.dev.heydrun.spokenDuration
 import fail.terrible.dev.heydrun.spokenSpeed
 import fail.terrible.dev.heydrun.ui.kit.announced
-import fail.terrible.dev.heydrun.ui.tour.TourTarget
-import fail.terrible.dev.heydrun.ui.tour.tourTarget
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -84,7 +82,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -697,8 +694,6 @@ fun TransfersScreen(
     onOpenBuffer: ((String) -> Unit)? = null,
     /** Open the list of nicks whose file offers are auto-accepted. */
     onOpenTrusted: (() -> Unit)? = null,
-    tourActive: Boolean = false,
-    tourTarget: TourTarget? = null,
 ) {
     var target by remember { mutableStateOf("") }
     var chatTarget by remember { mutableStateOf("") }
@@ -713,17 +708,6 @@ fun TransfersScreen(
     var picked by rememberSaveable { mutableStateOf<TransfersSection?>(null) }
     val section = picked ?: if (offerCount > 0) TransfersSection.OFFERS else TransfersSection.ACTIVE
     val sections = TransfersSection.values().toList()
-
-    // The tour points at controls on two different pages, so open the page holding the
-    // step's target before the overlay measures it.
-    LaunchedEffect(tourActive, tourTarget) {
-        if (!tourActive) return@LaunchedEffect
-        when (tourTarget) {
-            TourTarget.TRANSFERS_ENABLE_DCC -> picked = TransfersSection.SETTINGS
-            TourTarget.TRANSFERS_PICK_FILE -> picked = TransfersSection.SEND
-            else -> Unit
-        }
-    }
 
     Scaffold(
         topBar = {
@@ -878,7 +862,7 @@ fun TransfersScreen(
                             )
                         }
                         item {
-                            KitButton(label = stringResource(R.string.transfers_pick_file), onClick = { onSendFile(target.trim()) }, modifier = Modifier .tourTarget(TourTarget.TRANSFERS_PICK_FILE), enabled = dccEnabled && target.trim().isNotBlank(), style = ButtonStyle.FILLED)
+                            KitButton(label = stringResource(R.string.transfers_pick_file), onClick = { onSendFile(target.trim()) }, enabled = dccEnabled && target.trim().isNotBlank(), style = ButtonStyle.FILLED)
                         }
 
                         item { HorizontalDivider(Modifier.padding(vertical = 4.dp)) }
@@ -904,7 +888,6 @@ fun TransfersScreen(
                                 label = stringResource(R.string.transfers_enable_dcc),
                                 checked = dccEnabled,
                                 onCheckedChange = { onSetDccEnabled(it) },
-                                modifier = Modifier.tourTarget(TourTarget.TRANSFERS_ENABLE_DCC),
                             )
                         }
 

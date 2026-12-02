@@ -37,7 +37,7 @@ Heydrun changes quickly. Some things may not work as expected, and some wording 
 - Days and the first unread message are headings, so heading navigation moves through the backlog a day at a time; buffers can open at the first unread
 - Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do buffers (close) and people in the nicklist (query, whois, mention); failed sends say so and offer Send again; deleting asks first
 - Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words; screens, sheets and dialogs announce themselves, and focus follows you after a jump
-- The intro tour, the setup steps and the script editor all work with a screen reader
+- The setup steps and the script editor work with a screen reader
 
 ### Sound and vibration
 

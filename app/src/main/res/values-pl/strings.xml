@@ -59,8 +59,6 @@
     <string name="card_diamonds">karo</string>
     <string name="card_clubs">trefl</string>
     <string name="done">Gotowe</string>
-    <string name="next">Dalej</string>
-    <string name="intro_tour_start">Rozpocznij przewodnik</string>
     <string name="set">Ustaw</string>
     <string name="reset">Resetuj</string>
     <string name="manage">Zarządzaj</string>
@@ -914,40 +912,9 @@
     <string name="network_username">Nazwa użytkownika</string>
     <string name="network_realname">Prawdziwe imię</string>
 
-    <!-- Tour steps -->
-    <string name="tour_add_network_title">Twoje sieci</string>
-    <string name="tour_add_network_body">Dodaj sieć, w prawym dolnym rogu, dodaje serwer; wybierz sieć z listy, by ją zmienić. Heydrun ma kilka na start.</string>
-    <string name="tour_connect_title">Połącz</string>
-    <string name="tour_connect_body">Wybierz Połącz obok sieci, by się połączyć. Możesz być połączony z kilkoma sieciami naraz.</string>
-    <string name="tour_switcher_title">Lista rozmów</string>
-    <string name="tour_switcher_body">Otwórz listę rozmów przyciskiem Lista rozmów w lewym górnym rogu. Są na niej wszystkie otwarte serwery, kanały i rozmowy prywatne, z liczbą nieprzeczytanych. Na klawiaturze Ctrl+G przechodzi do rozmowy po nazwie.</string>
-    <string name="tour_send_title">Napisz wiadomość</string>
-    <string name="tour_send_body">Wpisz coś w polu wiadomości na dole. Nic nie zostanie wysłane, dopóki nie wybierzesz Wyślij, więc próbuj śmiało. Działają tam też polecenia z ukośnikiem, np. /join #channel i /msg nick text.</string>
-    <string name="tour_more_title">Więcej akcji</string>
-    <string name="tour_step_of">krok %1$d z %2$d</string>
-    <string name="tour_more_body">Otwórz Więcej działań, przycisk w prawym górnym rogu.</string>
-    <string name="tour_close_list_title">Zamknij listę</string>
-    <string name="tour_close_list_body">Zamknij listę: naciśnij Wstecz lub przesuń ją w lewo.</string>
-    <string name="tour_close_more_body">Więcej działań, w prawym górnym rogu, zawiera listę kanałów, przesyłanie plików, wyszukiwanie w logach, twoje wzmianki, ustawienia tej rozmowy, Bezpieczny czat, Ustawienia, Sieci i więcej. Na kanale Narzędzia kanału, obok pola wiadomości, zawierają temat, tryby i narzędzia operatora. Zamknij menu przyciskiem Wstecz.</string>
-    <string name="tour_skip_step">Pomiń krok</string>
-    <string name="tour_end">Zakończ przewodnik</string>
-    <string name="tour_back_hint">Wstecz nie kończy przewodnika. Aby wyjść, użyj Zakończ przewodnik.</string>
-    <string name="tour_step_done">Gotowe.</string>
-    <string name="tour_step_announce">Krok %1$d z %2$d: %3$s. %4$s</string>
-    <string name="tour_settings_title">Wygląd i ustawienia</string>
-    <string name="tour_settings_body">Wybierz motyw, dostosuj rozmiar czcionki, dźwięki powiadomień, opcje prywatności i wiele więcej. Zmiany stosowane są natychmiast.</string>
-    <string name="tour_dcc_title">Transfery plików (DCC)</string>
-    <string name="tour_dcc_body">Włącz DCC, aby wysyłać i odbierać pliki bezpośrednio między użytkownikami. Pasywny DCC unika problemów z przekierowaniem portów za routerem. SDCC też jest obsługiwany.</string>
-    <string name="tour_send_file_title">Wyślij plik</string>
-    <string name="tour_send_file_body">Wpisz docelowy nick, potem wybierz plik z pamięci. Przychodzące oferty DCC pojawią się tutaj, akceptuj lub odrzucaj je z powiadomień.</string>
-    <string name="tour_support_title">Potrzebujesz pomocy?</string>
-    <string name="tour_support_body">Połącz się ze Stormux i wejdź na #heydrun, aby uzyskać wsparcie, zgłosić sugestie lub porozmawiać z innymi użytkownikami Heydrun.</string>
-    <string name="tour_support_fallback">Stormux nie jest jeszcze na twojej liście: dotknij Dodaj Stormux, aby dodać, potem połącz się i wejdź na #heydrun.</string>
-    <string name="tour_support_action">Dodaj Stormux</string>
-    <string name="tour_replay_title">Powtórz przewodnik</string>
-    <string name="tour_replay_body">Przewodnik możesz uruchomić ponownie w dowolnym momencie w Ustawieniach, w sekcji Przewodnik. Wybierz Gotowe, aby zakończyć.</string>
-    <string name="tour_a11y_title">Czytniki ekranu i klawiatury</string>
-    <string name="tour_a11y_body">Ustawienia, Ułatwienia dostępu mogą czytać nowe wiadomości na głos, mówić, kto pisze, i dodać napisy, błysk przy wzmiankach oraz większe obszary dotyku. Własne dźwięki i wibracje Heydrun są w Dźwiękach w aplikacji, a dźwięki powiadomień w Powiadomieniach. Na klawiaturze Ctrl+Shift+1 do Ctrl+Shift+0 czytają ostatnie wiadomości, Ctrl+Shift+A przechodzi do następnej rozmowy z aktywnością, Meta+/ pokazuje skróty, a /set zmienia dowolne ustawienie. Przewodnik użytkownika opisuje wszystko.</string>
+    <!-- Chat top bar buttons -->
+    <string name="conversation_list_button">Lista rozmów</string>
+    <string name="more_actions_button">Więcej akcji</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->
@@ -1401,8 +1368,6 @@
     <string name="network_encoding_manual_desc">Ręczny wybór kodowania dla starszych sieci.</string>
     <string name="network_cert_error">Wybierz zarówno certyfikat, jak i klucz</string>
     <!-- SettingsScreen -->
-    <string name="setting_intro_tour">Przewodnik wprowadzający</string>
-    <string name="setting_intro_tour_desc">Szybki przewodnik po głównych ekranach i skrótach.</string>
     <string name="setting_ui_font">Czcionka aplikacji</string>
     <string name="setting_chat_font">Czcionka czatu</string>
     <string name="setting_font_size_label">Rozmiar czcionki</string>

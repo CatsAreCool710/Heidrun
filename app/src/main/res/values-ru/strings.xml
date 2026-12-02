@@ -59,8 +59,6 @@
     <string name="card_diamonds">бубен</string>
     <string name="card_clubs">треф</string>
     <string name="done">Готово</string>
-    <string name="next">Далее</string>
-    <string name="intro_tour_start">Начать тур</string>
     <string name="set">Установить</string>
     <string name="reset">Сбросить</string>
     <string name="manage">Управление</string>
@@ -914,40 +912,9 @@
     <string name="network_username">Имя пользователя</string>
     <string name="network_realname">Настоящее имя</string>
 
-    <!-- Tour steps -->
-    <string name="tour_add_network_title">Ваши сети</string>
-    <string name="tour_add_network_body">«Добавить сеть» справа внизу добавляет сервер; выберите сеть в списке, чтобы изменить её. В Heydrun уже есть несколько для начала.</string>
-    <string name="tour_connect_title">Подключиться</string>
-    <string name="tour_connect_body">Выберите «Подключиться» рядом с сетью. Можно быть подключённым к нескольким сетям сразу.</string>
-    <string name="tour_switcher_title">Список разговоров</string>
-    <string name="tour_switcher_body">Откройте список разговоров кнопкой «Список разговоров» слева вверху. В нём все открытые серверы, каналы и личные разговоры с числом непрочитанных. С клавиатуры Ctrl+G переходит к разговору по имени.</string>
-    <string name="tour_send_title">Наберите сообщение</string>
-    <string name="tour_send_body">Наберите что-нибудь в поле сообщения внизу. Ничего не отправится, пока вы не выберете «Отправить», так что пробуйте. Там работают и команды с косой чертой, например /join #channel и /msg nick text.</string>
-    <string name="tour_more_title">Больше действий</string>
-    <string name="tour_step_of">шаг %1$d из %2$d</string>
-    <string name="tour_more_body">Откройте «Другие действия», кнопку справа вверху.</string>
-    <string name="tour_close_list_title">Закрыть список</string>
-    <string name="tour_close_list_body">Снова закройте список: нажмите «Назад» или смахните его влево.</string>
-    <string name="tour_close_more_body">«Другие действия» справа вверху: список каналов, передача файлов, поиск по журналам, ваши упоминания, настройки этого разговора, защищённый чат, настройки, сети и другое. В канале «Инструменты канала» рядом с полем сообщения содержат тему, режимы и инструменты оператора. Закройте меню кнопкой «Назад».</string>
-    <string name="tour_skip_step">Пропустить шаг</string>
-    <string name="tour_end">Завершить тур</string>
-    <string name="tour_back_hint">«Назад» не выходит из тура. Чтобы выйти, используйте «Завершить тур».</string>
-    <string name="tour_step_done">Готово.</string>
-    <string name="tour_step_announce">Шаг %1$d из %2$d: %3$s. %4$s</string>
-    <string name="tour_settings_title">Внешний вид и настройки</string>
-    <string name="tour_settings_body">Выберите тему, настройте размер шрифта, звуки уведомлений, параметры конфиденциальности и многое другое. Изменения применяются мгновенно.</string>
-    <string name="tour_dcc_title">Передача файлов (DCC)</string>
-    <string name="tour_dcc_body">Включите DCC, чтобы отправлять и получать файлы напрямую между пользователями. Если вы за маршрутизатором, пассивный DCC избавит от настройки проброса портов. SDCC также поддерживается.</string>
-    <string name="tour_send_file_title">Отправить файл</string>
-    <string name="tour_send_file_body">Введите ник получателя, затем выберите файл из хранилища. Входящие предложения DCC также приходят сюда, принимайте или отклоняйте их через уведомления.</string>
-    <string name="tour_support_title">Нужна помощь?</string>
-    <string name="tour_support_body">Подключитесь к Stormux и зайдите в #heydrun за поддержкой, для предложений или просто пообщаться с другими пользователями Heydrun.</string>
-    <string name="tour_support_fallback">Stormux ещё нет в вашем списке: нажмите Добавить Stormux, чтобы добавить, затем подключитесь и зайдите в #heydrun за поддержкой.</string>
-    <string name="tour_support_action">Добавить Stormux</string>
-    <string name="tour_replay_title">Повторить тур</string>
-    <string name="tour_replay_body">Тур можно пройти снова в любое время в Настройках, в разделе «Вводный тур». Выберите «Готово», чтобы завершить.</string>
-    <string name="tour_a11y_title">Программы чтения с экрана и клавиатуры</string>
-    <string name="tour_a11y_body">В разделе «Специальные возможности» можно включить чтение новых сообщений вслух, сообщения о том, кто печатает, субтитры, вспышку при упоминаниях и увеличенные области касания. Собственные звуки и вибрации Heydrun — в «Звуках в приложении», звуки уведомлений — в «Уведомлениях». С клавиатуры Ctrl+Shift+1…Ctrl+Shift+0 читают последние сообщения, Ctrl+Shift+A переходит к следующему разговору с активностью, Meta+/ показывает сочетания клавиш, а /set меняет любую настройку. Всё описано в руководстве пользователя.</string>
+    <!-- Chat top bar buttons -->
+    <string name="conversation_list_button">Список разговоров</string>
+    <string name="more_actions_button">Больше действий</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->
@@ -1401,8 +1368,6 @@
     <string name="network_encoding_manual_desc">Ручной выбор кодировки для устаревших сетей.</string>
     <string name="network_cert_error">Выберите и сертификат, и ключ</string>
     <!-- SettingsScreen -->
-    <string name="setting_intro_tour">Вводный тур</string>
-    <string name="setting_intro_tour_desc">Краткое руководство по основным экранам и горячим клавишам.</string>
     <string name="setting_ui_font">Шрифт приложения</string>
     <string name="setting_chat_font">Шрифт чата</string>
     <string name="setting_font_size_label">Размер шрифта</string>

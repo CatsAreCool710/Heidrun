@@ -59,8 +59,6 @@
     <string name="card_diamonds">ダイヤ</string>
     <string name="card_clubs">クラブ</string>
     <string name="done">完了</string>
-    <string name="next">次へ</string>
-    <string name="intro_tour_start">ツアーを開始</string>
     <string name="set">設定</string>
     <string name="reset">リセット</string>
     <string name="manage">管理</string>
@@ -914,40 +912,9 @@
     <string name="network_username">ユーザー名</string>
     <string name="network_realname">本名</string>
 
-    <!-- Tour steps -->
-    <string name="tour_add_network_title">ネットワーク</string>
-    <string name="tour_add_network_body">右下の「ネットワーク追加」でサーバーを追加します。一覧のネットワークを選ぶと変更できます。最初からいくつか用意されています。</string>
-    <string name="tour_connect_title">接続</string>
-    <string name="tour_connect_body">ネットワーク横の「接続」を選ぶと接続します。複数のネットワークに同時に接続できます。</string>
-    <string name="tour_switcher_title">会話リスト</string>
-    <string name="tour_switcher_body">左上のボタン「会話リスト」で会話の一覧を開いてください。開いているサーバー、チャンネル、個人の会話がすべて、未読数とともに並びます。キーボードでは Ctrl+G で名前から移動できます。</string>
-    <string name="tour_send_title">メッセージを入力</string>
-    <string name="tour_send_body">下のメッセージ欄に何か入力してください。「送信」を選ぶまで何も送られないので、自由に試せます。/join #channel や /msg nick text などのスラッシュコマンドも使えます。</string>
-    <string name="tour_more_title">その他の操作</string>
-    <string name="tour_step_of">%2$d 中 %1$d 番目のステップ</string>
-    <string name="tour_more_body">右上のボタン「その他の操作」を開いてください。</string>
-    <string name="tour_close_list_title">リストを閉じる</string>
-    <string name="tour_close_list_body">リストをもう一度閉じてください。「戻る」を押すか、左へスワイプします。</string>
-    <string name="tour_close_more_body">右上の「その他の操作」には、チャンネル一覧、ファイル転送、ログ検索、あなたへのメンション、この会話の設定、セキュアチャット、設定、ネットワークなどがあります。チャンネルでは、メッセージ欄の横の「チャンネルツール」にトピック、モード、オペレーター用ツールがあります。 「戻る」でメニューを閉じてください。</string>
-    <string name="tour_skip_step">ステップをスキップ</string>
-    <string name="tour_end">ツアーを終了</string>
-    <string name="tour_back_hint">「戻る」ではツアーを終了しません。終了するには「ツアーを終了」を使ってください。</string>
-    <string name="tour_step_done">できました。</string>
-    <string name="tour_step_announce">ステップ %1$d/%2$d: %3$s。%4$s</string>
-    <string name="tour_settings_title">外観と設定</string>
-    <string name="tour_settings_body">テーマの選択、フォントサイズ、通知音、プライバシーオプションなど多数を調整できます。変更は即座に反映されます。</string>
-    <string name="tour_dcc_title">ファイル転送 (DCC)</string>
-    <string name="tour_dcc_body">DCC を有効にすると、ユーザー間で直接ファイルを送受信できます。ルーターの背後にいる場合は、Passive DCC でポート転送の手間を回避できます。SDCC もサポートされています。</string>
-    <string name="tour_send_file_title">ファイルを送信</string>
-    <string name="tour_send_file_body">宛先のニックを入力し、ストレージからファイルを選びます。受信した DCC のオファーもここに届きます。通知から承認または拒否できます。</string>
-    <string name="tour_support_title">サポートが必要ですか？</string>
-    <string name="tour_support_body">Stormux に接続して #heydrun に参加してください。サポート、機能リクエスト、または他のユーザーとの雑談にどうぞ。</string>
-    <string name="tour_support_fallback">Stormux はまだ一覧にありません。「Stormux を追加」をタップして追加し、接続して #heydrun に参加してください。</string>
-    <string name="tour_support_action">Stormux を追加</string>
-    <string name="tour_replay_title">ツアーを再生</string>
-    <string name="tour_replay_body">ウォークスルーは設定の「イントロツアー」からいつでも再実行できます。「完了」を選んで終了します。</string>
-    <string name="tour_a11y_title">スクリーンリーダーとキーボード</string>
-    <string name="tour_a11y_body">設定の「ユーザー補助」では、新しいメッセージの読み上げ、入力中の人の通知、字幕、メンション時のフラッシュ、大きなタッチ領域を設定できます。Heydrun 独自の音とバイブレーションは「アプリ内サウンド」に、通知音は「通知」にあります。キーボードでは Ctrl+Shift+1〜Ctrl+Shift+0 で最近のメッセージを読み上げ、Ctrl+Shift+A で次の動きのある会話へ移動し、Meta+/ でショートカット一覧を表示し、/set で任意の設定を変更できます。すべてはユーザーガイドにあります。</string>
+    <!-- Chat top bar buttons -->
+    <string name="conversation_list_button">会話リスト</string>
+    <string name="more_actions_button">その他の操作</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->
@@ -1401,8 +1368,6 @@
     <string name="network_encoding_manual_desc">レガシーネットワーク用の手動エンコーディング選択。</string>
     <string name="network_cert_error">証明書とキーの両方を選択してください</string>
     <!-- SettingsScreen -->
-    <string name="setting_intro_tour">イントロツアー</string>
-    <string name="setting_intro_tour_desc">主要画面とショートカットの簡単なガイド。</string>
     <string name="setting_ui_font">アプリのフォント</string>
     <string name="setting_chat_font">チャットフォント</string>
     <string name="setting_font_size_label">フォントサイズ</string>

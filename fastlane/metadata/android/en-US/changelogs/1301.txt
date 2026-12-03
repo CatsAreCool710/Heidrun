@@ -1,0 +1,3 @@
+Also read with each message, under How messages read: a switch each for Operator, Bot, Encrypted or Off-the-Record, Display name, Read receipts, Reactions and Place in the list, for the list, braille and the review keys. Read aloud says these too, off by default, adds them to messages read aloud.
+
+See the full changelog on GitHub.

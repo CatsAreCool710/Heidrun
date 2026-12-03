@@ -1,7 +1,7 @@
 # Changelog
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
-## [1.9.1] Unreleased
+## [1.9.1] 2026-12-03
 ### Added
 - Also read with each message, under How messages read: a switch each for Operator, Bot, Encrypted or Off-the-Record, Display name, Read receipts, Reactions and Place in the list, for the list, braille and the review keys. Read aloud says these too, off by default, adds them to messages read aloud.
 ### Changed

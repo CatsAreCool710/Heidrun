@@ -645,7 +645,7 @@
     <string name="notif_apply_app_sounds_done">사운드 테마로 바꾼 알림 카테고리: %1$d</string>
     <string name="notif_sounds_out_of_date">알림에는 아직 마지막 변경 전의 소리가 있습니다. 새 소리를 주려면 사운드 테마를 알림에 사용을 다시 누르세요.</string>
     <string name="setting_app_sounds">앱 내 소리</string>
-    <string name="setting_app_sounds_desc">메시지와 이벤트를 위한 Heidrun 고유의 짧은 소리로, 각각 아래에 스위치, 재생, 변경이 있습니다. Heidrun이 열려 있을 때 아래에서 고른 버퍼에서 울리며, 백그라운드에서 소리 재생을 켜면 열려 있지 않을 때도 울립니다.</string>
+    <string name="setting_app_sounds_desc">사운드 테마에서 가져온 메시지와 이벤트용 짧은 소리로, 각각 아래에 스위치, 재생, 변경이 있습니다. Heidrun이 열려 있을 때 아래에서 고른 버퍼에서 울리며, 백그라운드에서 소리 재생을 켜면 열려 있지 않을 때도 울립니다.</string>
     <string name="sound_theme">사운드 테마</string>
     <string name="sound_theme_desc">Heidrun의 앱 내 소리를 한 번에 설정합니다. 테마는 zip에서 추가합니다. 만드는 방법은 사용자 안내서의 사운드 테마 만들기 페이지에 있습니다.</string>
     <string name="sound_theme_by">%1$s, 만든 이 %2$s</string>
@@ -673,7 +673,7 @@
     <string name="buffer_sounds_all">모든 버퍼</string>
     <string name="setting_buffer_sounds_desc">어떤 대화에서 메시지, 행동, 입장, 퇴장, 종료, 강퇴, 닉네임과 주제 변경 소리를 낼지 정합니다. 모든 대화로 하면 큰 채널에서는 시끄럽습니다. 아래에서 소리를 하나씩 끄거나 대화를 음소거하세요. Heidrun이 화면에 없을 때는 백그라운드에서 소리 재생이 켜져 있어야만 납니다.</string>
     <string name="setting_app_sounds_background">백그라운드에서 소리 재생</string>
-    <string name="setting_app_sounds_background_desc">Heidrun이 화면에 없을 때도 알림 소리 대신 Heidrun의 소리가 납니다. 멘션, 개인 메시지, 나에게 온 알림, 초대, 강퇴, 알림 목록, 연결과 연결 끊김입니다. Android의 방해 금지 모드에서는 나지 않습니다. 휴대폰을 다시 시작한 뒤에는 Heidrun을 한 번 열 때까지 나지 않습니다.</string>
+    <string name="setting_app_sounds_background_desc">Heidrun이 화면에 없을 때도 알림 소리 대신 앱 내 소리가 납니다. 멘션, 개인 메시지, 나에게 온 알림, 초대, 강퇴, 알림 목록, 연결과 연결 끊김입니다. Android의 방해 금지 모드에서는 나지 않습니다. 휴대폰을 다시 시작한 뒤에는 Heidrun을 한 번 열 때까지 나지 않습니다.</string>
     <string name="setting_app_sounds_android_dnd">Android 방해 금지 모드가 켜져 있을 때</string>
     <string name="android_dnd_sounds_follow">따르기</string>
     <string name="android_dnd_sounds_play">그래도 재생</string>

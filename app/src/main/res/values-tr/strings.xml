@@ -645,7 +645,7 @@
     <string name="notif_apply_app_sounds_done">Ses teması verilen kategoriler: %1$d</string>
     <string name="notif_sounds_out_of_date">Bildirimlerde hâlâ son değişikliğinden önceki sesler var. Yenilerini vermek için ses temasını bildirimlerde yeniden kullan.</string>
     <string name="setting_app_sounds">Uygulama içi sesler</string>
-    <string name="setting_app_sounds_desc">Heidrun\'ın mesajlar ve olaylar için kendi kısa sesleri; her birinin aşağıda anahtarı, Çal ve Değiştir düğmesi var. Heidrun açıkken, aşağıda seçtiğin arabelleklerden çalarlar; Sesleri arka planda çal ile açık değilken de çalarlar.</string>
+    <string name="setting_app_sounds_desc">Ses temandan gelen, mesajlar ve olaylar için kısa sesler; her birinin aşağıda anahtarı, Çal ve Değiştir düğmesi var. Heidrun açıkken, aşağıda seçtiğin arabelleklerden çalarlar; Sesleri arka planda çal ile açık değilken de çalarlar.</string>
     <string name="sound_theme">Ses teması</string>
     <string name="sound_theme_desc">Heidrun\'ın tüm uygulama içi seslerini bir kerede ayarlar. Bir zip dosyasından tema ekle; kılavuzdaki Ses teması yapma sayfası nasıl yapılacağını anlatır.</string>
     <string name="sound_theme_by">%1$s, yapan: %2$s</string>
@@ -673,7 +673,7 @@
     <string name="buffer_sounds_all">Her arabellek</string>
     <string name="setting_buffer_sounds_desc">Hangi sohbetlerin mesaj, eylem, katılma, ayrılma, çıkma, atılma ile takma ad ve konu değişikliği seslerini çalacağı. Her sohbet büyük kanallarda gürültülüdür; aşağıdan tek tek sesleri kapat ya da bir sohbeti sessize al. Heidrun ekranda değilken yalnızca Sesleri arka planda çal açıkken çalarlar.</string>
     <string name="setting_app_sounds_background">Sesleri arka planda çal</string>
-    <string name="setting_app_sounds_background_desc">Heidrun ekranda değilken de bildirim sesleri yerine kendi sesleri çalar: bahsedilmeler, özel mesajlar, sana gelen bildirimler, davetler, atılma, bildirim listen ve bağlanma ile bağlantının kesilmesi. Android\'in Rahatsız Etmeyin modu onları susturur. Telefon yeniden başlatıldıktan sonra Heidrun\'ı bir kez açana kadar beklerler.</string>
+    <string name="setting_app_sounds_background_desc">Heidrun ekranda değilken de bildirim sesleri yerine uygulama içi sesler çalar: bahsedilmeler, özel mesajlar, sana gelen bildirimler, davetler, atılma, bildirim listen ve bağlanma ile bağlantının kesilmesi. Android\'in Rahatsız Etmeyin modu onları susturur. Telefon yeniden başlatıldıktan sonra Heidrun\'ı bir kez açana kadar beklerler.</string>
     <string name="setting_app_sounds_android_dnd">Android\'in Rahatsız Etmeyin modu açıkken</string>
     <string name="android_dnd_sounds_follow">Ona uy</string>
     <string name="android_dnd_sounds_play">Yine de çal</string>

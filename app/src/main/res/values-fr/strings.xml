@@ -645,7 +645,7 @@
     <string name="notif_apply_app_sounds_done">Catégories dotées de votre thème sonore : %1$d</string>
     <string name="notif_sounds_out_of_date">Les notifications ont encore les sons d\'avant votre dernier changement. Utilisez à nouveau le thème sonore pour les notifications pour leur donner les nouveaux.</string>
     <string name="setting_app_sounds">Sons dans l\'appli</string>
-    <string name="setting_app_sounds_desc">Les sons courts de Heidrun pour les messages et les événements, chacun avec son interrupteur, Écouter et Changer ci-dessous. Ils jouent quand Heidrun est ouvert, pour les tampons choisis ci-dessous, et avec Jouer les sons en arrière-plan, aussi quand il ne l\'est pas.</string>
+    <string name="setting_app_sounds_desc">Des sons courts pour les messages et les événements, issus de votre thème sonore, chacun avec son interrupteur, Écouter et Changer ci-dessous. Ils jouent quand Heidrun est ouvert, pour les tampons choisis ci-dessous, et avec Jouer les sons en arrière-plan, aussi quand il ne l\'est pas.</string>
     <string name="sound_theme">Thème sonore</string>
     <string name="sound_theme_desc">Change tous les sons de Heidrun d\'un coup. Ajoutez un thème depuis un zip ; la page Créer un thème sonore du guide explique comment en faire un.</string>
     <string name="sound_theme_by">%1$s, par %2$s</string>
@@ -673,7 +673,7 @@
     <string name="buffer_sounds_all">Tous les tampons</string>
     <string name="setting_buffer_sounds_desc">Les conversations dont les messages, actions, arrivées, départs, déconnexions, expulsions et changements de pseudo et de sujet jouent leur son. Toutes les conversations, c\'est bruyant dans les grands salons ; désactivez des sons un par un plus bas, ou mettez une conversation en sourdine. Quand Heidrun n\'est pas à l\'écran, ils ne jouent qu\'avec Jouer les sons en arrière-plan activé.</string>
     <string name="setting_app_sounds_background">Jouer les sons en arrière-plan</string>
-    <string name="setting_app_sounds_background_desc">Les sons propres à Heidrun sont joués aussi quand il n\'est pas à l\'écran, à la place des sons de notification : mentions, messages privés, notices qui vous sont adressées, invitations, expulsions, votre liste de suivi, connexion et déconnexion. Le mode Ne pas déranger d\'Android les rend silencieux. Après un redémarrage du téléphone, ils attendent que vous ayez ouvert Heidrun une fois.</string>
+    <string name="setting_app_sounds_background_desc">Les sons de l\'app sont joués aussi quand Heidrun n\'est pas à l\'écran, à la place des sons de notification : mentions, messages privés, notices qui vous sont adressées, invitations, expulsions, votre liste de suivi, connexion et déconnexion. Le mode Ne pas déranger d\'Android les rend silencieux. Après un redémarrage du téléphone, ils attendent que vous ayez ouvert Heidrun une fois.</string>
     <string name="setting_app_sounds_android_dnd">Quand le Ne pas déranger d’Android est activé</string>
     <string name="android_dnd_sounds_follow">Le respecter</string>
     <string name="android_dnd_sounds_play">Jouer quand même</string>

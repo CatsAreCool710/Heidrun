@@ -645,7 +645,7 @@
     <string name="notif_apply_app_sounds_done">Notification categories given your sound theme: %1$d</string>
     <string name="notif_sounds_out_of_date">Notifications still have the sounds from before your last change. Use the sound theme for notifications again to give them the new ones.</string>
     <string name="setting_app_sounds">In-app sounds</string>
-    <string name="setting_app_sounds_desc">Heidrun\'s own short sounds for messages and events, each with its switch, Play and Change below. They play while Heidrun is open, from the buffers you choose below, and with Play sounds in the background, while it isn\'t too.</string>
+    <string name="setting_app_sounds_desc">Short sounds for messages and events, from your sound theme, each with its switch, Play and Change below. They play while Heidrun is open, from the buffers you choose below, and with Play sounds in the background, while it isn\'t too.</string>
     <string name="sound_theme">Sound theme</string>
     <string name="sound_theme_desc">Sets all of Heidrun\'s in-app sounds at once. Add a theme from a zip; the user guide\'s Making a sound theme page shows how to make one.</string>
     <string name="sound_theme_by">%1$s, by %2$s</string>
@@ -673,7 +673,7 @@
     <string name="buffer_sounds_all">Every buffer</string>
     <string name="setting_buffer_sounds_desc">Which buffers\' messages, actions, joins, parts, quits, kicks, and nick and topic changes make their sound. Every buffer is busy in large channels; turn single sounds off below, or mute a buffer. While Heidrun isn\'t on screen, they play only with Play sounds in the background on.</string>
     <string name="setting_app_sounds_background">Play sounds in the background</string>
-    <string name="setting_app_sounds_background_desc">Heidrun\'s own sounds play while it isn\'t on screen too, instead of notification sounds: mentions, private messages, notices to you, invites, being kicked, your notify list, and connecting and disconnecting. Android\'s Do Not Disturb keeps them quiet. After the phone restarts, they wait until you\'ve opened Heidrun once.</string>
+    <string name="setting_app_sounds_background_desc">In-app sounds play while Heidrun isn\'t on screen too, instead of notification sounds: mentions, private messages, notices to you, invites, being kicked, your notify list, and connecting and disconnecting. Android\'s Do Not Disturb keeps them quiet. After the phone restarts, they wait until you\'ve opened Heidrun once.</string>
     <string name="setting_app_sounds_android_dnd">When Android\'s Do Not Disturb is on</string>
     <string name="android_dnd_sounds_follow">Follow it</string>
     <string name="android_dnd_sounds_play">Play anyway</string>

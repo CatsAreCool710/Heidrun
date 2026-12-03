@@ -645,7 +645,7 @@
     <string name="notif_apply_app_sounds_done">Categorías con tu tema de sonidos: %1$d</string>
     <string name="notif_sounds_out_of_date">Las notificaciones aún tienen los sonidos de antes de tu último cambio. Vuelve a usar el tema de sonidos en las notificaciones para darles los nuevos.</string>
     <string name="setting_app_sounds">Sonidos en la app</string>
-    <string name="setting_app_sounds_desc">Los sonidos cortos propios de Heidrun para mensajes y eventos, cada uno con su interruptor, Reproducir y Cambiar abajo. Suenan con Heidrun abierto, de los búferes que elijas abajo, y con Reproducir sonidos en segundo plano, también cuando no lo está.</string>
+    <string name="setting_app_sounds_desc">Sonidos cortos para mensajes y eventos, de tu tema de sonidos, cada uno con su interruptor, Reproducir y Cambiar abajo. Suenan con Heidrun abierto, de los búferes que elijas abajo, y con Reproducir sonidos en segundo plano, también cuando no lo está.</string>
     <string name="sound_theme">Tema de sonidos</string>
     <string name="sound_theme_desc">Cambia todos los sonidos de Heidrun a la vez. Añade un tema desde un zip; la página Crear un tema de sonidos de la guía explica cómo hacer uno.</string>
     <string name="sound_theme_by">%1$s, de %2$s</string>
@@ -673,7 +673,7 @@
     <string name="buffer_sounds_all">Todos los búferes</string>
     <string name="setting_buffer_sounds_desc">Qué conversaciones reproducen el sonido de sus mensajes, acciones, entradas, salidas, desconexiones, expulsiones y cambios de apodo y tema. Todas las conversaciones resultan ruidosas en canales grandes; desactiva sonidos sueltos abajo o silencia una conversación. Cuando Heidrun no está en pantalla, solo suenan con Reproducir sonidos en segundo plano activado.</string>
     <string name="setting_app_sounds_background">Reproducir sonidos en segundo plano</string>
-    <string name="setting_app_sounds_background_desc">Los sonidos propios de Heidrun también suenan cuando no está en pantalla, en lugar de los de las notificaciones: menciones, mensajes privados, avisos dirigidos a ti, invitaciones, expulsiones, tu lista de avisos y la conexión y desconexión. El modo No molestar de Android los silencia. Tras reiniciar el teléfono, esperan a que abras Heidrun una vez.</string>
+    <string name="setting_app_sounds_background_desc">Los sonidos de la app también suenan cuando Heidrun no está en pantalla, en lugar de los de las notificaciones: menciones, mensajes privados, avisos dirigidos a ti, invitaciones, expulsiones, tu lista de avisos y la conexión y desconexión. El modo No molestar de Android los silencia. Tras reiniciar el teléfono, esperan a que abras Heidrun una vez.</string>
     <string name="setting_app_sounds_android_dnd">Cuando el No molestar de Android está activado</string>
     <string name="android_dnd_sounds_follow">Respetarlo</string>
     <string name="android_dnd_sounds_play">Reproducir igualmente</string>

@@ -645,7 +645,7 @@
     <string name="notif_apply_app_sounds_done">サウンドテーマにした通知カテゴリ: %1$d</string>
     <string name="notif_sounds_out_of_date">通知はまだ最後の変更前のサウンドです。新しいサウンドにするには、もう一度「サウンドテーマを通知に使う」を使ってください。</string>
     <string name="setting_app_sounds">アプリ内サウンド</string>
-    <string name="setting_app_sounds_desc">メッセージやイベント用の Heidrun 独自の短いサウンドで、それぞれ下にスイッチ、再生、変更があります。Heidrun を開いている間、下で選んだバッファで鳴り、「バックグラウンドでサウンドを再生」をオンにすると開いていないときも鳴ります。</string>
+    <string name="setting_app_sounds_desc">サウンドテーマに含まれる、メッセージやイベント用の短いサウンドで、それぞれ下にスイッチ、再生、変更があります。Heidrun を開いている間、下で選んだバッファで鳴り、「バックグラウンドでサウンドを再生」をオンにすると開いていないときも鳴ります。</string>
     <string name="sound_theme">サウンドテーマ</string>
     <string name="sound_theme_desc">Heidrun のアプリ内サウンドをまとめて設定します。テーマは zip から追加します。作り方はユーザーガイドの「サウンドテーマを作る」で説明しています。</string>
     <string name="sound_theme_by">%1$s (作成: %2$s)</string>
@@ -673,7 +673,7 @@
     <string name="buffer_sounds_all">すべてのバッファ</string>
     <string name="setting_buffer_sounds_desc">どの会話で、メッセージ、アクション、参加、退出、切断、キック、ニックネームやトピックの変更のサウンドを鳴らすか。すべての会話にすると大きなチャンネルではにぎやかです。下で個別のサウンドをオフにするか、会話をミュートしてください。Heidrun が画面にないときは、「バックグラウンドでサウンドを再生」がオンのときだけ鳴ります。</string>
     <string name="setting_app_sounds_background">バックグラウンドでサウンドを再生</string>
-    <string name="setting_app_sounds_background_desc">Heidrun が画面に表示されていないときも、通知音の代わりに Heidrun 独自のサウンドを再生します。メンション、プライベートメッセージ、あなた宛ての通知、招待、キック、通知リスト、接続と切断です。Android のサイレントモード中は鳴りません。スマートフォンの再起動後は、Heidrun を一度開くまで鳴りません。</string>
+    <string name="setting_app_sounds_background_desc">Heidrun が画面に表示されていないときも、通知音の代わりにアプリ内サウンドを再生します。メンション、プライベートメッセージ、あなた宛ての通知、招待、キック、通知リスト、接続と切断です。Android のサイレントモード中は鳴りません。スマートフォンの再起動後は、Heidrun を一度開くまで鳴りません。</string>
     <string name="setting_app_sounds_android_dnd">Android のおやすみモードがオンのとき</string>
     <string name="android_dnd_sounds_follow">従う</string>
     <string name="android_dnd_sounds_play">それでも鳴らす</string>

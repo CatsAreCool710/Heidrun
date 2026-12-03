@@ -645,7 +645,7 @@
     <string name="notif_apply_app_sounds_done">Benachrichtigungskategorien mit deinem Tonthema: %1$d</string>
     <string name="notif_sounds_out_of_date">Benachrichtigungen haben noch die Töne von vor deiner letzten Änderung. Verwende das Tonthema erneut für Benachrichtigungen, damit sie die neuen bekommen.</string>
     <string name="setting_app_sounds">Töne in der App</string>
-    <string name="setting_app_sounds_desc">Heidruns eigene kurze Töne für Nachrichten und Ereignisse, jeder unten mit Schalter, Abspielen und Ändern. Sie spielen, solange Heidrun offen ist, aus den unten gewählten Puffern, und mit „Töne im Hintergrund abspielen“ auch, wenn es nicht offen ist.</string>
+    <string name="setting_app_sounds_desc">Kurze Töne für Nachrichten und Ereignisse aus deinem Tonthema, jeder unten mit Schalter, Abspielen und Ändern. Sie spielen, solange Heidrun offen ist, aus den unten gewählten Puffern, und mit „Töne im Hintergrund abspielen“ auch, wenn es nicht offen ist.</string>
     <string name="sound_theme">Tonthema</string>
     <string name="sound_theme_desc">Setzt alle Töne in Heidrun auf einmal. Ein Thema wird aus einer Zip-Datei hinzugefügt; die Seite „Ein Tonthema erstellen“ im Handbuch zeigt, wie man eins macht.</string>
     <string name="sound_theme_by">%1$s, von %2$s</string>
@@ -673,7 +673,7 @@
     <string name="buffer_sounds_all">Jeder Puffer</string>
     <string name="setting_buffer_sounds_desc">Welche Unterhaltungen ihre Töne für Nachrichten, Aktionen, Betreten, Verlassen, Beenden, Rauswürfe sowie Nick- und Themenänderungen abspielen. Jede Unterhaltung ist in großen Kanälen laut; schalte unten einzelne Töne ab oder stummschalte eine Unterhaltung. Wenn Heidrun nicht auf dem Bildschirm ist, spielen sie nur mit „Töne im Hintergrund abspielen“.</string>
     <string name="setting_app_sounds_background">Töne im Hintergrund abspielen</string>
-    <string name="setting_app_sounds_background_desc">Heidruns eigene Töne spielen auch, wenn es nicht auf dem Bildschirm ist, statt der Benachrichtigungstöne: Erwähnungen, private Nachrichten, Hinweise an dich, Einladungen, Rauswürfe, deine Benachrichtigungsliste sowie Verbinden und Trennen. „Bitte nicht stören“ von Android hält sie still. Nach einem Neustart des Telefons warten sie, bis du Heidrun einmal geöffnet hast.</string>
+    <string name="setting_app_sounds_background_desc">Die App-Töne spielen auch, wenn Heidrun nicht auf dem Bildschirm ist, statt der Benachrichtigungstöne: Erwähnungen, private Nachrichten, Hinweise an dich, Einladungen, Rauswürfe, deine Benachrichtigungsliste sowie Verbinden und Trennen. „Bitte nicht stören“ von Android hält sie still. Nach einem Neustart des Telefons warten sie, bis du Heidrun einmal geöffnet hast.</string>
     <string name="setting_app_sounds_android_dnd">Wenn Androids Nicht stören an ist</string>
     <string name="android_dnd_sounds_follow">Folgen</string>
     <string name="android_dnd_sounds_play">Trotzdem abspielen</string>

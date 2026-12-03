@@ -5,13 +5,14 @@
 ## Setting up a ZNC network
 
 1. On the Networks screen, choose Add network, or edit an existing one.
-2. Under Connection, fill in ZNC's **Host** and **Port**, and **Use TLS** if your ZNC has it.
-3. Set **Server type** to **ZNC bouncer**.
-4. Fill in the fields that appear:
+2. Under Connection, fill in ZNC's **Host** and **Port**.
+3. Enter your ZNC password in **Server password (PASS)**, just after Port. This is the usual way to log in to ZNC, and works with every version.
+4. Set **Server type** to **ZNC bouncer**.
+5. Fill in the fields that appear:
    - **Username**: your ZNC user name.
    - **Network name (optional)**: which of your ZNC networks this profile connects to, such as `libera`.
    - **Client ID (optional)**: a short name for this device, such as `phone`. See [Client ID](#client-id).
-5. Under Auto-connect & Password, enter your ZNC password in **Server password (PASS)**. This is the usual way to log in to ZNC, and works with every version.
+6. Leave **Use TLS** on if your ZNC has it, else turn it off.
 
 Enter only the password. Heidrun writes the login as ZNC expects it, `user@clientid/network`, such as `alice@phone/libera`, and sends it with the password. Typing the whole `user/network:password` yourself works too.
 

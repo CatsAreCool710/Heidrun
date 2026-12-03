@@ -5,7 +5,7 @@
 ## Setting up soju in Heidrun
 
 1. On the Networks screen, choose Add network, or edit an existing one.
-2. Under Connection, fill in soju's **Host** and **Port**, and **Use TLS** if your soju has it.
+2. Under Connection, fill in soju's **Host** and **Port**, leaving **Server password** empty: soju's login goes in SASL, below. Leave **Use TLS** on if your soju has it.
 3. Set **Server type** to **soju bouncer**.
 4. Fill in the fields that appear:
    - **Username**: your soju user name.

@@ -31,12 +31,15 @@ Stormux joins #heidrun for you when it connects. That's Heidrun's support channe
 
 On the Networks screen, choose Add network. The fields you need are:
 
-- **Network name**: what Heidrun calls the network.
-- **Host**: the server's address, for example irc.libera.chat.
-- **Port**: usually 6697 for TLS.
-- **Use TLS**: leave this on unless the network has no TLS.
-- **Nickname** and **Alternate nick**: the alternate is used if your nickname is taken.
-- **Auto-join channels**: one per line. A channel with a key is written `#channel key`.
+- Under **Connection**:
+  - **Network name**: what Heidrun calls the network.
+  - **Host**: the server's address, for example irc.libera.chat.
+  - **Port**: usually 6697 for TLS.
+  - **Server password (PASS)**: only if the server, or your bouncer, asks for one. Most networks don't, and it isn't your NickServ password.
+  - **Server type**: leave it at IRC server for a network. For a bouncer, choose ZNC or soju; see [Use a bouncer](#use-a-bouncer).
+  - **Use TLS**: leave this on unless the network has no TLS.
+- Under **Identity**: **Nickname** and **Alternate nick**, used if your nickname is taken, and **NickServ password** if your nickname is registered; see [Log in to your account](#log-in-to-your-account).
+- Under **Auto-join channels**: one per line. A channel with a key is written `#channel key`.
 
 Everything else can be left as it is. The [settings reference](reference.md#network-options) describes each option.
 
@@ -58,12 +61,16 @@ The buffer list holds every server, channel and query you have open. Each one sa
 
 ## Log in to your account
 
-Most networks let you register your nickname, so nobody else can use it. Once you have an account, let Heidrun log you in as you connect:
+Most networks let you register your nickname, so nobody else can use it. Once you have an account, let Heidrun log you in as you connect, in one of two ways.
+
+SASL logs you in before anything else, where the network offers it, as most do:
 
 1. Edit the network.
 2. Under SASL authentication, turn on Enable SASL.
 3. Leave the Mechanism as PLAIN unless the network recommends another.
 4. Enter your account name as the Username and your Password.
+
+Or, without SASL, edit the network and enter your password under Identity, in **NickServ password**. Heidrun sends it to NickServ as you connect, and joins channels once NickServ says you're identified. If NickServ asks you to identify on a network with no login set, Heidrun offers to, and **Log in with it each time I connect** keeps the password for next time.
 
 To register a new account, use `/register` on networks that support it, or `/ns REGISTER password email` on networks with NickServ. Each network's website says which.
 

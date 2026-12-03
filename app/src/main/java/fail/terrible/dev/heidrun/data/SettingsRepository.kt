@@ -20,6 +20,7 @@
 package fail.terrible.dev.heidrun.data
 
 import android.content.Context
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -29,10 +30,12 @@ import fail.terrible.dev.heidrun.ChatFontStyle
 import fail.terrible.dev.heidrun.SaslConfig
 import fail.terrible.dev.heidrun.SaslMechanism
 import fail.terrible.dev.heidrun.UiSettings
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.Instant
@@ -40,6 +43,15 @@ import java.time.Instant
 
 
 private val Context.dataStore by preferencesDataStore(name = "heidrun_prefs")
+
+/**
+ * Writes to the store from a background thread, whoever asks. DataStore applies a change on the
+ * caller's own dispatcher, so a write asked for on the main thread made its writer wait for the
+ * main thread while holding the store: work there for nothing in the app, and in tests, where the
+ * main thread is stopped when one ends, a write left mid-way held every later write up for good.
+ */
+private suspend fun Context.editStore(transform: suspend (MutablePreferences) -> Unit) =
+    withContext(Dispatchers.IO) { dataStore.edit(transform) }
 
 
 /**
@@ -78,7 +90,7 @@ class SettingsRepository(private val ctx: Context) {
 
     /** Sets or, with [value] null or default, clears one buffer's settings. */
     suspend fun setChannelPrefs(bufferKey: String, value: ChannelPrefs?) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             val all = ChannelPrefsCodec.decode(prefs[Keys.CHANNEL_PREFS_JSON]).toMutableMap()
             val key = ChannelPrefsCodec.keyFor(bufferKey)
             if (value == null || value.isDefault) all.remove(key) else all[key] = value
@@ -88,7 +100,7 @@ class SettingsRepository(private val ctx: Context) {
 
     /** Applies [transform] to one buffer's stored settings in a single read and write. */
     suspend fun updateChannelPrefs(bufferKey: String, transform: (ChannelPrefs) -> ChannelPrefs) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             val all = ChannelPrefsCodec.decode(prefs[Keys.CHANNEL_PREFS_JSON]).toMutableMap()
             val key = ChannelPrefsCodec.keyFor(bufferKey)
             val next = transform(all[key] ?: ChannelPrefs())
@@ -99,7 +111,7 @@ class SettingsRepository(private val ctx: Context) {
 
     /** Clears the settings of every buffer on [networkId]. */
     suspend fun removeChannelPrefsForNetwork(networkId: String) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             val all = ChannelPrefsCodec.decode(prefs[Keys.CHANNEL_PREFS_JSON])
             val prefix = ChannelPrefsCodec.keyFor("$networkId::")
             val kept = all.filterKeys { !it.startsWith(prefix) }
@@ -129,10 +141,10 @@ class SettingsRepository(private val ctx: Context) {
      * - Remove saslPassword from persisted JSON so it is not backed up / copied in cleartext.
      */
     suspend fun migrateLegacySecretsIfNeeded() {
-    ctx.dataStore.edit { prefs ->
+    ctx.editStore { prefs ->
         val v1Done = prefs[Keys.SECRETS_MIGRATED_V1] == true
         val v2Done = prefs[Keys.SECRETS_MIGRATED_V2] == true
-        if (v1Done && v2Done) return@edit
+        if (v1Done && v2Done) return@editStore
 
         val raw = prefs[Keys.NETWORKS_JSON]
         if (!raw.isNullOrBlank()) {
@@ -185,7 +197,7 @@ class SettingsRepository(private val ctx: Context) {
 
 
 	suspend fun updateSettings(update: (UiSettings) -> UiSettings) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             val current = parseSettings(prefs[Keys.SETTINGS_JSON])
             val next = update(current)
             prefs[Keys.SETTINGS_JSON] = toSettingsJson(next).toString()
@@ -196,13 +208,13 @@ class SettingsRepository(private val ctx: Context) {
      *  Use this instead of calling upsertNetwork() in a loop, which can race when
      *  multiple coroutines interleave their read-modify-write cycles. */
     suspend fun saveNetworks(profiles: List<NetworkProfile>) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             prefs[Keys.NETWORKS_JSON] = toNetworksJson(profiles).toString()
         }
     }
 
     suspend fun upsertNetwork(profile: NetworkProfile) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             val list = parseNetworks(prefs[Keys.NETWORKS_JSON]).toMutableList()
             val idx = list.indexOfFirst { it.id == profile.id }
             if (idx >= 0) list[idx] = profile else list.add(profile)
@@ -216,7 +228,7 @@ class SettingsRepository(private val ctx: Context) {
      * targeted single-field updates that don't require a full profile replace.
      */
     suspend fun updateNetworkProfile(id: String, transform: (NetworkProfile) -> NetworkProfile) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             val list = parseNetworks(prefs[Keys.NETWORKS_JSON]).toMutableList()
             val idx = list.indexOfFirst { it.id == id }
             if (idx >= 0) {
@@ -227,7 +239,7 @@ class SettingsRepository(private val ctx: Context) {
     }
 
     suspend fun deleteNetwork(id: String) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             val list = parseNetworks(prefs[Keys.NETWORKS_JSON]).filterNot { it.id == id }
             prefs[Keys.NETWORKS_JSON] = toNetworksJson(list).toString()
             if (prefs[Keys.LAST_NETWORK_ID] == id) prefs.remove(Keys.LAST_NETWORK_ID)
@@ -235,14 +247,14 @@ class SettingsRepository(private val ctx: Context) {
     }
 
     suspend fun setLastNetworkId(id: String?) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             if (id == null) prefs.remove(Keys.LAST_NETWORK_ID) else prefs[Keys.LAST_NETWORK_ID] = id
         }
     }
 
 
     suspend fun setDesiredNetworkIds(ids: Set<String>) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             prefs[Keys.DESIRED_NETWORK_IDS_JSON] = toDesiredNetworkIdsJson(ids).toString()
         }
     }
@@ -482,7 +494,7 @@ class SettingsRepository(private val ctx: Context) {
 
         var restoredNetworkIds: Set<String> = emptySet()
         var runCommands: List<String> = emptyList()
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             if (settingsJson != null) {
                 val restoredSettings = parseSettings(settingsJson.toString())
                 prefs[Keys.SETTINGS_JSON] = toSettingsJson(restoredSettings).toString()
@@ -569,7 +581,7 @@ class SettingsRepository(private val ctx: Context) {
 
     /** Persist the full flap-paused map atomically. */
     suspend fun writeFlapPaused(map: Map<String, Long>) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             prefs[flapKey()] = toFlapJson(map)
         }
     }
@@ -611,7 +623,7 @@ class SettingsRepository(private val ctx: Context) {
     }
 
     suspend fun writeOwnMetadata(map: Map<String, Map<String, String>>) {
-        ctx.dataStore.edit { prefs -> prefs[ownMetadataKey()] = toOwnMetadataJson(map) }
+        ctx.editStore { prefs -> prefs[ownMetadataKey()] = toOwnMetadataJson(map) }
     }
 
     private fun parseOwnMetadataJson(json: String?): Map<String, Map<String, String>> {
@@ -652,7 +664,7 @@ class SettingsRepository(private val ctx: Context) {
 
     /** Persist the full STS policy map atomically. */
     suspend fun writeStsPolicies(map: Map<String, fail.terrible.dev.heidrun.StsPolicyEntry>) {
-        ctx.dataStore.edit { prefs ->
+        ctx.editStore { prefs ->
             prefs[stsKey()] = toStsJson(map)
         }
     }

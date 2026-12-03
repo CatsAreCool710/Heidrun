@@ -74,9 +74,15 @@ data class ChannelPrefs(
     val history: Boolean? = null,
     /** Log this conversation whatever Enable logging says (true), never (false), or as it says (null). */
     val log: Boolean? = null,
+    /**
+     * When this private conversation was closed, as the server's time of its last line (epoch
+     * ms), or 0. A bouncer's list of conversations with history brings it back only for a line
+     * newer than that, so closing it stays closed until someone writes again.
+     */
+    val closedAtMs: Long = 0L,
 ) {
     val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null && typing == null &&
-        !pinned && !syncedPin && !notifyAll && !announceNowPlaying && history == null && log == null
+        !pinned && !syncedPin && !notifyAll && !announceNowPlaying && history == null && log == null && closedAtMs <= 0L
 
     /** True when notifications from this buffer are silenced at [nowMs]. */
     fun isMutedAt(nowMs: Long): Boolean = muted || mutedUntilMs > nowMs
@@ -127,6 +133,7 @@ object ChannelPrefsCodec {
             p.history?.let { o.put("history", it) }
             p.log?.let { o.put("log", it) }
             if (p.mutedUntilMs > 0L) o.put("mutedUntilMs", p.mutedUntilMs)
+            if (p.closedAtMs > 0L) o.put("closedAtMs", p.closedAtMs)
             p.speech?.let { o.put("speech", it.name) }
             p.typing?.let { o.put("typing", it.name) }
             if (p.highlightWords.isNotEmpty()) o.put("highlightWords", JSONArray(p.highlightWords))
@@ -183,6 +190,7 @@ object ChannelPrefsCodec {
                 history = if (o.has("history")) o.optBoolean("history") else null,
                 log = if (o.has("log")) o.optBoolean("log") else null,
                 mutedUntilMs = o.optLong("mutedUntilMs", 0L),
+                closedAtMs = o.optLong("closedAtMs", 0L),
                 speech = o.optString("speech", "").takeIf { it.isNotBlank() }
                     ?.let { runCatching { ChannelSpeech.valueOf(it) }.getOrNull() },
                 typing = o.optString("typing", "").takeIf { it.isNotBlank() }

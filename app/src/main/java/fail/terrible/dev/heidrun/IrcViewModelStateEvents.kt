@@ -328,6 +328,13 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             // CHATHISTORY TARGETS: the server holds stored history for this buffer.
             if (isChannelOnNet(netId, ev.target)) return
             val targetKey = resolveBufferKey(netId, ev.target)
+            // A conversation closed here comes back only when its latest line is newer than
+            // that: someone wrote after it was closed.
+            if (targetKey !in _state.value.buffers) {
+                val closedAt = channelPrefsFor(targetKey).closedAtMs
+                val latest = runCatching { java.time.Instant.parse(ev.timestamp).toEpochMilli() }.getOrNull()
+                if (closedAt > 0L && latest != null && latest <= closedAt) return
+            }
             ensureBuffer(targetKey)
             requestHistoryCatchup(netId, targetKey, ev.target)
         }

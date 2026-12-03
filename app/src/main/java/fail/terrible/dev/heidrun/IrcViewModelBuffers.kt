@@ -869,8 +869,19 @@ fun IrcViewModel.finishClose(key: String, deleteHistory: Boolean, parted: Boolea
         }
     } else {
         clearZncQuery(netId, name)
+        markClosed(key)
         removeBuffer(key)
     }
+}
+
+/**
+ * Remembers when private conversation [key] was closed: the server's time of its last line from
+ * someone, so the phone's clock doesn't come into it, or now when it has none.
+ */
+private fun IrcViewModel.markClosed(key: String) {
+    val last = _state.value.buffers[key]?.messages?.lastOrNull { it.from != null && !it.pending && !it.failed }
+    val at = last?.let { it.echoedMs ?: it.timeMs } ?: System.currentTimeMillis()
+    storeChannelPrefs(key, channelPrefsFor(key).copy(closedAtMs = at))
 }
 
 /** The close asked about wasn't wanted after all: the conversation stays as it is. */

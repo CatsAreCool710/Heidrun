@@ -1,7 +1,7 @@
 New:
 - Notify list: know when friends come online
 - Mentions view
-- Share text, images and videos to Heydrun
+- Share text, images and videos to Heidrun
 - Mark read and Mute actions on notifications
 - Paste guard for long pastes
 - Optional auto-away

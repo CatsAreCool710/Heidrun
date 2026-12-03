@@ -1,16 +1,16 @@
-# Contributing to Heydrun
+# Contributing to Heidrun
 
-Thank you for helping. Heydrun is built first for people who use a screen reader or a braille display, so reports and changes from them are especially welcome.
+Thank you for helping. Heidrun is built first for people who use a screen reader or a braille display, so reports and changes from them are especially welcome.
 
 By taking part, you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Reporting a bug
 
-Open an issue, or ask on #heydrun at irc.stormux.org. Please include:
+Open an issue, or ask on #heidrun at irc.stormux.org. Please include:
 
 - Your phone's model and Android version
 - Your screen reader and its version, if you use one, and whether you use a braille display
-- Heydrun's version, from Settings, About
+- Heidrun's version, from Settings, About
 - What you did, what you expected, and what happened instead
 
 Copy debug info, in Settings, About, puts most of this on the clipboard for you.
@@ -19,7 +19,7 @@ Found a security problem? Please don't post the details publicly. Report it priv
 
 ## Suggesting a feature
 
-Open an issue and say what you want to do, not only how. If another app does it well, name it: Heydrun often follows what good apps and Android itself already do.
+Open an issue and say what you want to do, not only how. If another app does it well, name it: Heidrun often follows what good apps and Android itself already do.
 
 ## Making a change
 
@@ -40,16 +40,16 @@ You need JDK 17 and the Android SDK; Android Studio includes both.
 
 If you push to `dev` yourself, `git config core.hooksPath tools/hooks` makes Git run the same checks as CI before every push to `dev` or `main`, and stop it if they fail.
 
-The debug build is a separate app, `fail.terrible.dev.heydrun.debug`, so it installs beside a release one and you can try a change without touching your everyday settings.
+The debug build is a separate app, `fail.terrible.dev.heidrun.debug`, so it installs beside a release one and you can try a change without touching your everyday settings.
 
 ### Code
 
 - Follow the style of the file you're changing. The code is Kotlin with Jetpack Compose.
-- The package is `fail.terrible.dev.heydrun`, the same as the application id. Heydrun began as HexDroid by boxlabs, and has gone its own way since; the +AGE, +AGM and read-receipt protocols stay compatible with it.
+- The package is `fail.terrible.dev.heidrun`, the same as the application id. Heidrun began as HexDroid by boxlabs, and has gone its own way since; the +AGE, +AGM and read-receipt protocols stay compatible with it.
 - Prefer small changes. One fix or feature per commit, with a message saying what changed and why.
 - Keep shared state safe across threads. UI state changes through `_state.update`; maps used from several threads are concurrent ones.
 - Text from outside, such as servers, links, other apps, files and scripts, must never become a command or a second line sent to the server. Use the checks in `InputSafety.kt`.
-- Don't change the protocol labels, such as `hexdroid/+AGE/...`, or the wire formats in [docs](docs). HexDroid users rely on them to read Heydrun's messages.
+- Don't change the protocol labels, such as `hexdroid/+AGE/...`, or the wire formats in [docs](docs). HexDroid users rely on them to read Heidrun's messages.
 - Add unit tests under `app/src/test` for logic you add. Tests run against a fake IRC server on the phone or computer itself and never connect to a real one.
 
 ### Accessibility
@@ -72,7 +72,7 @@ Every change has to work with a screen reader, with a keyboard, and at large tex
 
 ### Translations
 
-Heydrun is in 16 languages. A new string needs an entry in `app/src/main/res/values/strings.xml` and in every `values-*` folder. If you can't translate it, say so in the pull request, and a translator will fill it in. Improvements to existing translations are very welcome.
+Heidrun is in 16 languages. A new string needs an entry in `app/src/main/res/values/strings.xml` and in every `values-*` folder. If you can't translate it, say so in the pull request, and a translator will fill it in. Improvements to existing translations are very welcome.
 
 In string resources, escape apostrophes as `\'`, and keep placeholders such as `%1$s` exactly as they are.
 
@@ -82,7 +82,7 @@ A change people will notice gets a line in the section marked Unreleased at the 
 
 ## Using AI tools
 
-Heydrun itself is written with a lot of help from AI coding tools; see the [README](README.md#how-heydrun-is-made). Contributions made with them are welcome too, on the same terms as any other:
+Heidrun itself is written with a lot of help from AI coding tools; see the [README](README.md#how-heidrun-is-made). Contributions made with them are welcome too, on the same terms as any other:
 
 - Say in the pull request that you used one, and which.
 - You're responsible for the change: read all of it, build it, test it, and be ready to explain it.
@@ -92,6 +92,6 @@ Heydrun itself is written with a lot of help from AI coding tools; see the [READ
 
 ## Licence
 
-Heydrun is licensed under the GNU General Public License, version 3 or later. By contributing, you agree that your contribution is released under the same licence.
+Heidrun is licensed under the GNU General Public License, version 3 or later. By contributing, you agree that your contribution is released under the same licence.
 
-Fixes that aren't specific to Heydrun may be offered back to [HexDroid](https://github.com/boxlabss/HexDroid).
+Fixes that aren't specific to Heidrun may be offered back to [HexDroid](https://github.com/boxlabss/HexDroid).

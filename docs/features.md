@@ -2,22 +2,22 @@
 
 ## Made for screen readers
 
-Heydrun is built and tested with TalkBack, for screen reader and braille users first. See [Using Heydrun with a screen reader](screen-readers.md).
+Heidrun is built and tested with TalkBack, for screen reader and braille users first. See [Using Heidrun with a screen reader](screen-readers.md).
 
 - New messages read aloud through the screen reader or a voice of its own, in the wording you choose, per buffer, with busy buffers summarised. What's read is chosen kind by kind, from channel messages and notices to joins and server replies. Mentions and private messages from other buffers, a new query opening, and someone typing can be announced.
 - Messages read the same when swiped to or on a braille display, with Brief wording and emoji counted or left out. Days and the first unread are headings; mentions are marked.
 - Every message has screen reader actions, as do buffers and the people in the nicklist. Every control has a spoken name, and focus follows you when you jump and comes back when a sheet closes.
 - irssi-style keys and commands, on Ctrl so they don't clash with screen readers, Ctrl+Shift+1 to Ctrl+Shift+0 to read recent messages, and every shortcut adjustable and listed in Android's shortcuts list (Meta+/).
-- Speech commands: `/ftts`, `/speak`, `/stfu`, `/last`, `/catchup`, `/unread`, `/speechignore`, `/spell`, `/count`, `/lag` and more, and Heydrun's own voice's speed and pitch.
-- Heydrun's own Do not disturb, for a while or until turned off, with private messages and chosen nicks let through, and away set if you like. See [Do not disturb](screen-readers.md#do-not-disturb).
+- Speech commands: `/ftts`, `/speak`, `/stfu`, `/last`, `/catchup`, `/unread`, `/speechignore`, `/spell`, `/count`, `/lag` and more, and Heidrun's own voice's speed and pitch.
+- Heidrun's own Do not disturb, for a while or until turned off, with private messages and chosen nicks let through, and away set if you like. See [Do not disturb](screen-readers.md#do-not-disturb).
 - Sounds and a distinct vibration for each event, each with its own switch and preview.
 - High contrast themes, text up to 200%, Atkinson Hyperlegible, bold text, shapes before nicks, captions for sounds, a flash and the camera light for mentions, and larger touch targets.
 
 ## Networks
 
 - Connect to several networks at once. Each has its own nick, login, channels and settings.
-- Stormux, home of Heydrun's support channel, is set up already, along with other popular networks.
-- Log in with SASL: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, EXTERNAL, which uses a client certificate, or an ECDSA key kept on the phone (ECDSA-NIST256P-CHALLENGE). Heydrun can make a certificate for each network.
+- Stormux, home of Heidrun's support channel, is set up already, along with other popular networks.
+- Log in with SASL: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, EXTERNAL, which uses a client certificate, or an ECDSA key kept on the phone (ECDSA-NIST256P-CHALLENGE). Heidrun can make a certificate for each network.
 - Connect through a SOCKS proxy or Tor, including .onion addresses.
 - Use a ZNC or soju bouncer, with history replay and a separate history for each device. With soju, manage its networks from the app, load older messages, and keep your read position and mutes in step across devices; Ergo servers can keep you always on without a bouncer. With ZNC, choose per network whether to play back missed messages, everything ZNC kept, or neither; queries are played back too, your messages from other devices show up, and buffextras' joins and parts show as events. See [Using ZNC](znc.md), [Using soju](soju.md) and [Using Ergo](ergo.md).
 - Open `irc://` and `ircs://` links from other apps.
@@ -45,13 +45,13 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 
 ## IRCv3
 
-Heydrun supports a wide range of IRCv3 features, including chat history, read markers, account registration, message tags, replies, reactions, redaction, multiline messages, MONITOR and Strict Transport Security. The [settings reference](reference.md#network-options) explains how to choose which ones Heydrun asks for.
+Heidrun supports a wide range of IRCv3 features, including chat history, read markers, account registration, message tags, replies, reactions, redaction, multiline messages, MONITOR and Strict Transport Security. The [settings reference](reference.md#network-options) explains how to choose which ones Heidrun asks for.
 
 ## Security and privacy
 
 - TLS by default, with a warning before any unencrypted connection.
 - End-to-end encryption for channels and private messages: +AGE, +AGM and FiSH, and Off-the-Record (OTR) for queries with irssi-otr, Pidgin and other OTR clients. See [Encryption](encryption.md).
-- About, Licences lists Heydrun's licence and those of every library, font and sound it includes.
+- About, Licences lists Heidrun's licence and those of every library, font and sound it includes.
 - Trust on first use for self-signed certificates.
 - No ads, no trackers, no account. See [Privacy](privacy.md).
 
@@ -59,7 +59,7 @@ Heydrun supports a wide range of IRCv3 features, including chat history, read ma
 
 - Kick, ban, quiet, op and voice with commands or menus, and see the ban, quiet and exception lists.
 - An IRCop tools screen and commands for network operators.
-- Server notices for IRC operators, told apart by kind on UnrealIRCd, InspIRCd, Solanum and Ergo (people connecting and leaving, kills, bans, floods, netsplits and more): each shown and read, shown only or hidden, with its own sound and notification. Only in Heydrun, so your bouncer and other clients still get them all.
+- Server notices for IRC operators, told apart by kind on UnrealIRCd, InspIRCd, Solanum and Ergo (people connecting and leaving, kills, bans, floods, netsplits and more): each shown and read, shown only or hidden, with its own sound and notification. Only in Heidrun, so your bouncer and other clients still get them all.
 
 ## File transfers
 

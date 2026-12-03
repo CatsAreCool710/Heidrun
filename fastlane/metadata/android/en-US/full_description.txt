@@ -1,4 +1,4 @@
-Heydrun is an accessible, overengineered open-source IRC client for Android. It's built first for screen reader and braille users, and then taken rather too far: it talks, plays sounds, vibrates in distinct patterns, takes irssi-style keys and commands, and has a setting for nearly everything.
+Heidrun is an accessible, overengineered open-source IRC client for Android. It's built first for screen reader and braille users, and then taken rather too far: it talks, plays sounds, vibrates in distinct patterns, takes irssi-style keys and commands, and has a setting for nearly everything.
 
 <b>Made for screen readers and braille</b>
 - Messages read the same swiped, read aloud or on a braille display, in the order and wording you choose
@@ -55,7 +55,7 @@ No ads, no analytics and no tracking. Your messages and credentials are sent onl
 IRCv3 features depend on server support. Background connectivity may vary depending on your device's battery settings.
 
 <b>Works with HexDroid</b>
-Heydrun is based on HexDroid by boxlabs. Encrypted chats and read receipts work between Heydrun and HexDroid, and with HexDroid's encryption plugins for HexChat, irssi and WeeChat.
+Heidrun is based on HexDroid by boxlabs. Encrypted chats and read receipts work between Heidrun and HexDroid, and with HexDroid's encryption plugins for HexChat, irssi and WeeChat.
 
 Free and open source software, licensed under GPLv3.
-Source: https://github.com/CatsAreCool710/Heydrun
+Source: https://github.com/CatsAreCool710/Heidrun

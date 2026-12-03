@@ -1,6 +1,6 @@
 name: Signed APK
 
-# Builds Heydrun's signed release APK, checks it's signed with Heydrun's key, and keeps it as the
+# Builds Heidrun's signed release APK, checks it's signed with Heidrun's key, and keeps it as the
 # "apk" artifact for dev.yml and build.yml to publish. It runs alongside check.yml rather than
 # after it; the callers publish only once both pass.
 
@@ -25,9 +25,9 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     env:
-      # SHA-256 of Heydrun's signing certificate, a repository variable. When set, a build signed
+      # SHA-256 of Heidrun's signing certificate, a repository variable. When set, a build signed
       # with any other key isn't published.
-      HEYDRUN_CERT_SHA256: ${{ vars.HEYDRUN_CERT_SHA256 }}
+      HEIDRUN_CERT_SHA256: ${{ vars.HEIDRUN_CERT_SHA256 }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -68,13 +68,13 @@ jobs:
         run: rm -f "$RUNNER_TEMP/release.keystore"
 
       - name: Check the signing key
-        if: env.HEYDRUN_CERT_SHA256 != ''
+        if: env.HEIDRUN_CERT_SHA256 != ''
         run: |
           apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
           certs=$("$apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk)
-          if ! grep -qi "certificate SHA-256 digest: $HEYDRUN_CERT_SHA256" <<< "$certs"; then
+          if ! grep -qi "certificate SHA-256 digest: $HEIDRUN_CERT_SHA256" <<< "$certs"; then
             echo "$certs" >&2
-            echo "The APK isn't signed with Heydrun's key, so it isn't published." >&2
+            echo "The APK isn't signed with Heidrun's key, so it isn't published." >&2
             exit 1
           fi
 
@@ -82,17 +82,17 @@ jobs:
         id: version
         run: |
           VERSION=$(./gradlew -q -Pdev=${{ inputs.dev }} :app:printVersionName | tail -n 1)
-          mv app/build/outputs/apk/release/app-release.apk "heydrun-v$VERSION.apk"
+          mv app/build/outputs/apk/release/app-release.apk "heidrun-v$VERSION.apk"
           # R8's map from the shrunk names back to the source, to read a crash trace from this
           # build; see dev-docs/releasing.md. Gzipped: 117 MB of text comes to about 7.
-          gzip -9 -c app/build/outputs/mapping/release/mapping.txt > "heydrun-v$VERSION-mapping.txt.gz"
+          gzip -9 -c app/build/outputs/mapping/release/mapping.txt > "heidrun-v$VERSION-mapping.txt.gz"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
         with:
           name: apk
           path: |
-            heydrun-v*.apk
-            heydrun-v*-mapping.txt.gz
+            heidrun-v*.apk
+            heidrun-v*-mapping.txt.gz
           if-no-files-found: error
           retention-days: 7

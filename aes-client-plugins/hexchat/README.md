@@ -1,14 +1,14 @@
-# Heydrun AGM encryption HexChat plugin
+# Heidrun AGM encryption HexChat plugin
 
-This is +AGM version 2: each message is tied to its conversation and its sender, and carries the time it was sent, so one replayed more than 10 minutes later is refused. It works with Heydrun's current +AGM; older copies of this plugin, and version 1 messages, don't.
+This is +AGM version 2: each message is tied to its conversation and its sender, and carries the time it was sent, so one replayed more than 10 minutes later is refused. It works with Heidrun's current +AGM; older copies of this plugin, and version 1 messages, don't.
 
-A HexChat plugin that adds support for Heydrun's `+AGM` (AES-256-GCM) end-to-end
-encryption scheme, for chatting securely with Heydrun users from a desktop IRC
+A HexChat plugin that adds support for Heidrun's `+AGM` (AES-256-GCM) end-to-end
+encryption scheme, for chatting securely with Heidrun users from a desktop IRC
 client.
 
 This plugin handles only the modern `+AGM` scheme. For legacy `+OK` Blowfish
 encryption, install the **fishlim** plugin that ships with HexChat. Both plugins
-can coexist, fishlim handles `+OK`, this plugin handles `+AGM`, and Heydrun
+can coexist, fishlim handles `+OK`, this plugin handles `+AGM`, and Heidrun
 can speak either when paired with a matching key.
 
 ## Installation
@@ -58,9 +58,9 @@ shared storage, no backup-to-cloud.
 If you want stronger storage, integrate with your OS keyring (gnome-keyring,
 macOS Keychain, Windows Credential Manager) patches welcome.
 
-## Pairing with Heydrun
+## Pairing with Heidrun
 
-On Heydrun (the mobile side):
+On Heidrun (the mobile side):
 
 1. Open the channel
 2. menu > "Secure Chat"
@@ -70,7 +70,7 @@ On Heydrun (the mobile side):
 On HexChat (the desktop side), in the same channel:
 
 1. Paste the base64 line into `/AGM-SET #channel <base64>`
-2. Verify the safety number from `/AGM-INFO #channel` matches what Heydrun
+2. Verify the safety number from `/AGM-INFO #channel` matches what Heidrun
    shows
 
 That's it. Both sides now show a lock indicator on messages and the wire
@@ -79,7 +79,7 @@ traffic is `PRIVMSG #channel :+AGM <ciphertext>`.
 ## Wire format
 
 The plugin implements the format documented in `dev-docs/agm-wire-format.md` in
-the Heydrun repository. Summary:
+the Heidrun repository. Summary:
 
 ```
 +AGM <base64(version || nonce || ciphertext || tag)>
@@ -107,7 +107,7 @@ query decrypts identically in both directions.
   messages encrypted under it. Rotate keys periodically and on suspicion.
 - **CTCP ACTION is encrypted** (the `/me`-style messages). The CTCP framing
   itself stays cleartext so non-`+AGM` peers still see "`* nick`" but the
-  text is `+AGM ..`. Matches what Heydrun does.
+  text is `+AGM ..`. Matches what Heidrun does.
 - **No multiline.** Long messages are split at the IRC line-length limit and
   each chunk is its own GCM payload with its own nonce.
 
@@ -124,4 +124,4 @@ query decrypts identically in both directions.
 
 ## Bug reports
 
-Open an issue at the Heydrun repository.
+Open an issue at the Heidrun repository.

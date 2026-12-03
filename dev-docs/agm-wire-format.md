@@ -2,8 +2,8 @@
 
 Version 2. AES-256-GCM end-to-end encryption for IRC messages.
 
-This document is the authoritative reference for the `+AGM` scheme as Heydrun
-speaks it. Any client that wants to interoperate with Heydrun's AGM-encrypted
+This document is the authoritative reference for the `+AGM` scheme as Heidrun
+speaks it. Any client that wants to interoperate with Heidrun's AGM-encrypted
 channels needs to implement this exactly.
 
 `+AGM` began in HexDroid as version 1. Version 2 binds each message to its
@@ -67,7 +67,7 @@ for one conversation fails to authenticate if replayed into another, and one
 person's message can't be passed off as someone else's:
 
 ```python
-aad = ("heydrun/+AGM/v2\x00" + conversation + "\x00" + sender.lower()).encode('utf-8')
+aad = ("heidrun/+AGM/v2\x00" + conversation + "\x00" + sender.lower()).encode('utf-8')
 ```
 
 `sender` is the nick that sent the message: your own when encrypting, the
@@ -244,7 +244,7 @@ while `+AGE` is the asymmetric, no-PSK path for group/game traffic and private m
 
 ## Reference implementations
 
-**Heydrun**: `app/src/main/java/fail/terrible/dev/heydrun/crypto/AesGcmCipher.kt`
+**Heidrun**: `app/src/main/java/fail/terrible/dev/heidrun/crypto/AesGcmCipher.kt`
 **HexChat, irssi and WeeChat plugins**: `aes-client-plugins/hexchat/hexdroid_agm.py`,
 `aes-client-plugins/irssi/hexdroid_agm.pl` and `aes-client-plugins/weechat/hexdroid_agm.py`
-in Heydrun's repository, all version 2.
+in Heidrun's repository, all version 2.

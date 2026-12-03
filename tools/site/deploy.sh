@@ -2,22 +2,22 @@
 # Builds the site and publishes it: a home page at its root; the guides under docs/, main's for
 # the stable release and dev's under docs/dev/ for dev builds, each built from that branch as GitHub
 # has it, so what's published matches what people have installed; and the script catalogue under
-# scripts/, built from heydrun-scripts' main branch, which Heydrun installs scripts from. The guides'
+# scripts/, built from heidrun-scripts' main branch, which Heidrun installs scripts from. The guides'
 # old addresses, before they moved into docs/, send people on.
 #
 #     sh tools/site/deploy.sh
 #
-# HEYDRUN_SITE_HOST and HEYDRUN_SITE_PATH name the server and folder, by default
-# root@kuupiaq.social and /var/www/dev.terrible.fail/heydrun. The new site is copied beside the
+# HEIDRUN_SITE_HOST and HEIDRUN_SITE_PATH name the server and folder, by default
+# root@kuupiaq.social and /var/www/dev.terrible.fail/heidrun. The new site is copied beside the
 # old one and swapped in at once, so nobody is served half of it.
 #
-# With HEYDRUN_SITE_RECEIVE=1, as the site workflow runs it, the site is only sent: the host is
-# the heydrun-deploy account, whose key runs nothing but tools/site/receive.sh on the server, which
+# With HEIDRUN_SITE_RECEIVE=1, as the site workflow runs it, the site is only sent: the host is
+# the heidrun-deploy account, whose key runs nothing but tools/site/receive.sh on the server, which
 # does the swapping (see dev-docs/site-deploy.md).
 set -eu
 
-host=${HEYDRUN_SITE_HOST:-root@kuupiaq.social}
-dest=${HEYDRUN_SITE_PATH:-/var/www/dev.terrible.fail/heydrun}
+host=${HEIDRUN_SITE_HOST:-root@kuupiaq.social}
+dest=${HEIDRUN_SITE_PATH:-/var/www/dev.terrible.fail/heidrun}
 root=$(git rev-parse --show-toplevel)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -33,12 +33,12 @@ done
 python "$tmp/main/tools/site/build.py" "$tmp/site/docs" > /dev/null
 python "$tmp/dev/tools/site/build.py" "$tmp/site/docs/dev" --dev --site-root ../../ > /dev/null
 python "$tmp/dev/tools/site/build.py" --home "$tmp/site"
-scripts_repo=${HEYDRUN_SCRIPTS_REPO:-https://github.com/CatsAreCool710/heydrun-scripts}
+scripts_repo=${HEIDRUN_SCRIPTS_REPO:-https://github.com/CatsAreCool710/heidrun-scripts}
 git clone -q --depth 1 "$scripts_repo" "$tmp/scripts"
-python "$tmp/scripts/tools/heydrun_scripts.py" build "$tmp/site/scripts" --css-href ../style.css --home ../
+python "$tmp/scripts/tools/heidrun_scripts.py" build "$tmp/site/scripts" --css-href ../style.css --home ../
 echo "Built $(find "$tmp/site" -name index.html | wc -l) pages."
 
-if [ "${HEYDRUN_SITE_RECEIVE:-}" = 1 ]; then
+if [ "${HEIDRUN_SITE_RECEIVE:-}" = 1 ]; then
     tar -C "$tmp/site" -cf - . | ssh "$host"
     echo "Sent to $host, which publishes it."
     exit 0

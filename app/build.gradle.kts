@@ -56,10 +56,10 @@ tasks.register("printVersionName") {
     doLast { println(name) }
 }
 android {
-    namespace = "fail.terrible.dev.heydrun"
+    namespace = "fail.terrible.dev.heidrun"
     compileSdk = 37
     defaultConfig {
-        applicationId = "fail.terrible.dev.heydrun"
+        applicationId = "fail.terrible.dev.heidrun"
         minSdk = 26
         targetSdk = 37
         versionCode = appVersionCode
@@ -126,9 +126,9 @@ android {
     // and so "why won't this install" answers itself.
     logger.lifecycle(
         when {
-            signingRequested -> "Heydrun: release will be signed with the configured keystore."
-            injectedSigning -> "Heydrun: release will be signed with the injected (IDE wizard) keystore."
-            else -> "Heydrun: release will be UNSIGNED (no signing environment set). " +
+            signingRequested -> "Heidrun: release will be signed with the configured keystore."
+            injectedSigning -> "Heidrun: release will be signed with the injected (IDE wizard) keystore."
+            else -> "Heidrun: release will be UNSIGNED (no signing environment set). " +
                 "Use apksigcopier to attach the published signature when verifying."
         }
     )
@@ -150,7 +150,7 @@ android {
         }
         // For testing screens on a phone: a debug build that installs beside the debug app,
         // with data of its own. Block its network before running it, so it can't reach a server:
-        //   adb shell cmd connectivity set-package-networking-enabled false fail.terrible.dev.heydrun.uitest
+        //   adb shell cmd connectivity set-package-networking-enabled false fail.terrible.dev.heidrun.uitest
         create("uitest") {
             initWith(getByName("debug"))
             applicationIdSuffix = ".uitest"

@@ -1,0 +1,1696 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 boxlabs
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import androidx.lifecycle.viewModelScope
+import fail.terrible.dev.heidrun.IrcViewModel.Companion.ALIAS_VAR
+import fail.terrible.dev.heidrun.IrcViewModel.Companion.AWAY_POLL_INTERVAL_MS
+import fail.terrible.dev.heidrun.IrcViewModel.Companion.AWAY_POLL_MAX_MEMBERS
+import fail.terrible.dev.heidrun.IrcViewModel.Companion.DCC_MIME_FILTER
+import fail.terrible.dev.heidrun.IrcViewModel.Companion.MAX_ALIAS_DEPTH
+import fail.terrible.dev.heidrun.IrcViewModel.Companion.SLAP_FISH
+import fail.terrible.dev.heidrun.IrcViewModel.NamesRequest
+import fail.terrible.dev.heidrun.data.IgnoreRules
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.Locale
+
+/** Called when the app goes to background: flush log buffers to disk. */
+fun IrcViewModel.flushLogs() {
+    if (_state.value.settings.loggingEnabled) {
+        viewModelScope.launch(Dispatchers.IO) { runCatching { logs.flushAll() } }
+    }
+}
+
+/**
+ * Called when the app goes to background: sends "done" so we don't appear to be typing
+ * forever, and cancels the pending paused/done timer.
+ */
+fun IrcViewModel.cancelTypingOnBackground() {
+    typingDoneJob?.cancel()
+    typingDoneJob = null
+    val prevKey = typingLastKey ?: return
+    typingLastKey = null
+    sendTypingDone(prevKey)
+}
+
+/** Sends typing [state] to buffer [key] now and records the time. */
+internal fun IrcViewModel.sendTypingNow(key: String, state: String) {
+    val (netId, bufferName) = splitKey(key)
+    typingSentAtMs[key] = System.currentTimeMillis()
+    launchLogged { runtimes[netId]?.client?.sendTypingStatus(bufferName, state) }
+}
+
+/** Sends "done" to buffer [key], waiting out the 3 s spacing if a notification went out more recently. */
+internal fun IrcViewModel.sendTypingDone(key: String) {
+    pendingTypingDone.remove(key)?.cancel()
+    val wait = (typingSentAtMs[key] ?: 0L) + TYPING_MIN_INTERVAL_MS - System.currentTimeMillis()
+    if (wait <= 0) {
+        sendTypingNow(key, "done")
+        return
+    }
+    pendingTypingDone[key] = viewModelScope.launch {
+        delay(wait)
+        pendingTypingDone.remove(key)
+        sendTypingNow(key, "done")
+    }
+}
+
+/**
+ * Called from [HeidrunApp.onActivityStarted] on returning to the foreground. Clears unread and
+ * highlights on the selected buffer (anchoring lastReadTimestamp so the separator stays put),
+ * and clears [appExitRequested] so auto-reconnect works again.
+ */
+fun IrcViewModel.onAppForegrounded() {
+    appExitRequested = false
+}
+
+fun IrcViewModel.consumeUnreadOnForeground() {
+    // Returning to the app with a conversation already on screen is reading it, so its
+    // notifications go too. Same condition as the unread reset below: only on the chat
+    // screen, since Settings or Networks means the messages have not been seen.
+    _state.value.let { st ->
+        val key = st.selectedBuffer
+        if (key.isNotBlank() && st.screen == AppScreen.CHAT) {
+            val (netId, bufName) = splitKey(key)
+            notifier.cancelBuffer(netId, bufName)
+        }
+    }
+    _state.update { st ->
+        val key = st.selectedBuffer
+        if (key.isBlank()) return@update st
+        // Only reset when actually on the chat screen - foregrounding while on
+        // Settings or Networks shouldn't clear unread counters because the
+        // user isn't seeing the chat content yet.
+        if (st.screen != AppScreen.CHAT) return@update st
+        val buf = st.buffers[key] ?: return@update st
+        if (buf.unread == 0 && buf.highlights == 0) return@update st
+        val updated = buf.copy(unread = 0, highlights = 0)
+        st.copy(buffers = st.buffers + (key to updated))
+    }
+    _state.value.let { st ->
+        if (st.selectedBuffer.isNotBlank() && st.screen == AppScreen.CHAT) sendReadReceipt(st.selectedBuffer)
+    }
+}
+
+/**
+ * Poll the visible channel's member list so away status stays current where the server lacks
+ * away-notify. Only while the member list is open, in the foreground, on the chat screen, for
+ * the channel being viewed.
+ */
+internal fun IrcViewModel.startAwayPolling() {
+    viewModelScope.launch {
+        while (true) {
+            delay(AWAY_POLL_INTERVAL_MS)
+            if (!AppVisibility.isForeground) continue
+            val st = _state.value
+            if (st.screen != AppScreen.CHAT) continue
+            // The presence dots are the only reader, so nothing to do when hidden.
+            if (!st.showNickList || !st.settings.showNickIcons) continue
+            val key = st.selectedBuffer.takeIf { it.isNotBlank() } ?: continue
+            val (netId, chan) = splitKey(key)
+            if (!isChannelOnNet(netId, chan)) continue
+            if (st.connections[netId]?.connected != true) continue
+            // A sweep of a very large channel is a lot of traffic for a status column.
+            if ((st.nicklists[key]?.size ?: 0) > AWAY_POLL_MAX_MEMBERS) continue
+            val rt = runtimes[netId] ?: continue
+            runCatching { rt.client.refreshChannelWho(chan) }
+        }
+    }
+}
+
+/**
+ * Empty [bufferKey] and mark its history exhausted, so the emptied view doesn't
+ * immediately fetch back what was cleared.
+ */
+fun IrcViewModel.clearBuffer(bufferKey: String) {
+    chatHistory.forget(bufferKey)
+    keptHistoryDone.remove(bufferKey)
+    historyAnchors.remove(bufferKey)
+    sessionFirstLive.remove(bufferKey)
+    catchupAnchorMs.remove(bufferKey)
+    catchupCursor.remove(bufferKey)
+    gapMarkers.remove(bufferKey)
+    _state.update { s ->
+        val buf = s.buffers[bufferKey] ?: return@update s
+        s.copy(buffers = s.buffers + (bufferKey to buf.copy(
+            log = buf.log.cleared(),
+            unread = 0,
+            highlights = 0,
+            historyLoading = false,
+            historyExhausted = true,
+            historyGapOpen = false,
+        )))
+    }
+}
+
+/**
+ * Expand a user alias template (see [UiSettings.commandAliases]). Substitutes $channel/$chan
+ * (current buffer), $network/$net (network name), $server (server host), $1..$9 (positional
+ * args), $2- (from the second on), $* (all args), $me/$nick (own nick), $$ (a literal dollar),
+ * and from [vars] the variables CTCP replies have, such as $J, $model or $battery, empty where
+ * there's no value. A template that takes no arguments has what was typed added after it.
+ */
+internal fun IrcViewModel.expandAlias(
+    template: String,
+    channel: String,
+    argString: String,
+    myNick: String,
+    network: String,
+    server: String,
+    vars: (String) -> String? = { null },
+): String {
+    val args = if (argString.isBlank()) emptyList() else argString.split(Regex("\\s+"))
+    return ALIAS_VAR.replace(template) { m ->
+        val tok = m.groupValues[1]
+        if (tok.isEmpty()) "\$"
+        else when (tok.lowercase()) {
+            "channel", "chan" -> channel
+            "network", "net" -> network
+            "server" -> server
+            "nick", "me" -> myNick
+            "*" -> argString
+            else -> tok.removeSuffix("-").toIntOrNull()?.takeIf { tok.endsWith("-") }?.let { args.drop(it - 1).joinToString(" ") }
+                ?: tok.toIntOrNull()?.let { args.getOrNull(it - 1) }
+                // irssi's letters are capitals ($J, $Y, $Z); the named ones lower case.
+                ?: vars(if (tok.length == 1) tok.uppercase() else tok.lowercase()).orEmpty()
+        }
+    }.trim().let { if (argString.isBlank() || ALIAS_ARGS.containsMatchIn(template)) it else "$it $argString" }
+}
+
+/** Whether a template takes the arguments itself: $*, $1 and the rest. */
+private val ALIAS_ARGS = Regex("\\$(\\*|[1-9])")
+
+/** Lines with nothing on them at the start of what's sent, and the line break after each. */
+private val LEADING_BLANK_LINES = Regex("^([ \\t]*\\r?\\n|[ \\t]*\\r)+")
+
+/**
+ * [targetKey] dispatches the command against a specific buffer instead of the selected one, so a
+ * script command runs where it originated rather than wherever the user is looking. Null keeps
+ * the composer's behaviour (the selected buffer). [fromUser] input passes through the paste guard
+ * unless [pasteConfirmed].
+ */
+internal fun IrcViewModel.sendInputInternal(
+    raw: String,
+    aliasDepth: Int,
+    targetKey: String? = null,
+    fromUser: Boolean = false,
+    pasteConfirmed: Boolean = false,
+    /** Said for the user, as by a script: what it sends waits for what they type. */
+    automatic: Boolean = false,
+) {
+    val context = if (automatic) IrcClient.AutomaticSend() else kotlin.coroutines.EmptyCoroutineContext
+    viewModelScope.launch(context) { runInput(raw, aliasDepth, targetKey, fromUser, pasteConfirmed) }
+}
+
+/**
+ * Runs an input: a command, or text for the buffer. A command followed by more lines runs
+ * first and the remaining lines follow it, in the same buffer, as the next input. "//" sends
+ * a line starting with a slash as text.
+ */
+internal suspend fun IrcViewModel.runInput(
+    raw: String,
+    aliasDepth: Int,
+    targetKey: String?,
+    fromUser: Boolean,
+    pasteConfirmed: Boolean,
+) {
+    var pending: String? = raw
+    var key = targetKey
+    while (true) {
+        val input = pending ?: break
+        pending = null
+        runSingleInput(input, aliasDepth, key, fromUser, pasteConfirmed) { rest, restKey ->
+            pending = rest
+            key = restKey
+        }
+    }
+}
+
+/** Runs one input. Lines after a leading command are handed to [onRest] with the buffer key. */
+private suspend fun IrcViewModel.runSingleInput(
+    raw: String,
+    aliasDepth: Int,
+    targetKey: String?,
+    fromUser: Boolean,
+    pasteConfirmed: Boolean,
+    onRest: (String, String) -> Unit,
+) {
+    val st = _state.value
+    val currentKey = targetKey?.takeIf { it.isNotBlank() && st.buffers.containsKey(it) } ?: st.selectedBuffer
+    if (currentKey.isBlank()) return
+    val (netId, bufferName) = splitKey(currentKey)
+    // Some commands (/SYSINFO) should work even when disconnected.
+    // For network-bound commands, we'll surface a friendly "Not connected" message.
+    val rt = runtimes[netId]
+    val c = rt?.client
+
+    // Spaces at the start are kept, as irssi and HexChat keep them: an indent goes as typed, and
+    // a line that starts with a space is text, never a command. Blank lines before it go.
+    val trimmed = raw.trimEnd().replaceFirst(LEADING_BLANK_LINES, "")
+    if (trimmed.isEmpty()) return
+
+    // Formatting codes lead the input when bold or a colour is active in the composer.
+    val strippedForCommandCheck = SlashInput.stripLeadingFormatting(trimmed)
+
+    if (SlashInput.isCommand(strippedForCommandCheck)) {
+        if (fromUser) lastUserCommandAtMs = System.currentTimeMillis()
+        // /notice sounds as your notice, and its echo as a message line stays quiet.
+        if (fromUser && strippedForCommandCheck.startsWith("/notice ", ignoreCase = true) &&
+            isBufferInView(currentKey)) {
+            ownSoundQuietUntilMs = System.currentTimeMillis() + 1_000
+            playAppSound(AppSound.OWN_NOTICE)
+        }
+        val (firstLine, restLines) = SlashInput.splitFirstLine(trimmed)
+        // A paste that starts with a command is held, all of it, before the command runs, as
+        // irssi holds a long paste: with Send lines, the first line then goes as text too.
+        if (restLines != null && fromUser && !pasteConfirmed && st.settings.pasteGuardEnabled) {
+            val lines = trimmed.lines().filter { it.isNotBlank() }
+            if (lines.size > st.settings.pasteGuardLines.coerceAtLeast(1)) {
+                val waitMs = c?.pacedSendEstimateMs(lines.map { it.length + bufferName.length + 10 }) ?: 0L
+                holdForPasteGuard(currentKey, trimmed, lines.size, waitMs, batched = false)
+                return
+            }
+        }
+        if (restLines != null) {
+            runInput(firstLine, aliasDepth, currentKey, fromUser, pasteConfirmed)
+            onRest(restLines, currentKey)
+            return
+        }
+        val cmdLine = strippedForCommandCheck.drop(1).trim()
+        val cmd = cmdLine.substringBefore(' ').lowercase()
+
+        // Records a typed /join so the JOIN handler switches to the channel even during
+        // post-reconnect suppression. Only the channel list of /join #a,#b [key] is used.
+        if (cmd == "join") {
+            cmdLine.substringAfter(' ', "").trim().substringBefore(' ')
+                .split(",")
+                .forEach { ch ->
+                    ch.trim().takeIf { it.isNotBlank() }
+                        ?.let { rt?.pendingUserJoinSwitch?.add(casefoldText(netId, it)) }
+                }
+        }
+
+        when (cmd) {
+            "age" -> {
+                // /age trust <nick> | /age reject <nick> | /age pending
+                // Resolves an identity conflict that onIdentConflict parked. Deliberately a
+                // typed command: accepting a new key for a known nick is a trust decision, so
+                // it should be deliberate rather than a tap someone can fire off reflexively.
+                val rest = cmdLine.substringAfter(' ', "").trim()
+                val sub = rest.substringBefore(' ').lowercase()
+                val who = rest.substringAfter(' ', "").trim()
+                val br = ageBridgeFor(netId)
+                val say = { t: String -> append(currentKey, from = null, text = t, isLocal = true, doNotify = false) }
+                when {
+                    br == null -> say("*** " + appContext.getString(R.string.vm_age_unavailable))
+                    sub == "pending" -> {
+                        val ps = br.pendingIdentNicks()
+                        say(if (ps.isEmpty()) "*** " + appContext.getString(R.string.vm_age_none_pending)
+                            else "*** " + appContext.getString(R.string.vm_age_pending_list) + " " +
+                                ps.joinToString(", ") { n -> "$n (${br.pendingIdentFp(n)?.take(16)})" })
+                    }
+                    who.isEmpty() -> say("*** " + appContext.getString(R.string.vm_age_usage))
+                    sub == "trust" -> say(
+                        if (br.trustPendingIdent(who)) "*** " + appContext.getString(R.string.vm_age_trusted, who)
+                        else "*** " + appContext.getString(R.string.vm_age_nothing_pending, who)
+                    )
+                    sub == "reject" -> say(
+                        if (br.rejectPendingIdent(who)) "*** " + appContext.getString(R.string.vm_age_rejected, who)
+                        else "*** " + appContext.getString(R.string.vm_age_nothing_pending, who)
+                    )
+                    else -> say("*** " + appContext.getString(R.string.vm_age_usage))
+                }
+            }
+            "otr" -> {
+                otrCommand(netId, bufferName, currentKey, cmdLine.substringAfter(' ', "").trim())
+                return
+            }
+            "sasl" -> {
+                saslLoginAgain(netId, currentKey)
+                return
+            }
+            "set", "toggle" -> {
+                val say = { t: String -> append(currentKey, from = null, text = t, isLocal = true, doNotify = false) }
+                setCommand(cmdLine.substringAfter(' ', ""), toggle = cmd == "toggle", say = say)
+                return
+            }
+            "chanset" -> {
+                val say = { t: String -> append(currentKey, from = null, text = t, isLocal = true, doNotify = false) }
+                chansetCommand(currentKey, cmdLine.substringAfter(' ', ""), say)
+                return
+            }
+            "window", "buffer" -> {
+                // /window <n>, /window goto <name> or just /window <name>, /window next | prev,
+                // /window list, /window close closes this buffer. Numbers follow the conversation
+                // list. Each move says where you are, as the screen alone may not.
+                // The conversation list's order, or the buffers as they are when it isn't on screen.
+                val order = conversationOrder.ifEmpty { _state.value.buffers.keys.toList() }
+                val args = cmdLine.substringAfter(' ', "").trim()
+                val sub = args.substringBefore(' ').lowercase()
+                val arg = args.substringAfter(' ', "").trim()
+                val say = { t: String -> append(currentKey, from = null, text = "*** $t", isLocal = true, doNotify = false) }
+                fun go(k: String) {
+                    openBuffer(k)
+                    speakNow(spokenBufferName(k))
+                }
+                fun step(by: Int) {
+                    if (order.isEmpty()) return
+                    val i = order.indexOf(currentKey).coerceAtLeast(0)
+                    go(order[(i + by).mod(order.size)])
+                }
+                fun nameOf(k: String): String {
+                    val (n, b) = splitKey(k)
+                    return if (b == "*server*") (_state.value.networks.firstOrNull { it.id == n }?.name ?: n) else b
+                }
+                fun goTo(name: String) {
+                    val want = name.lowercase()
+                    // The exact name first, then one that starts with it, then one containing it.
+                    val hit = order.firstOrNull { nameOf(it).lowercase() == want }
+                        ?: order.firstOrNull { nameOf(it).lowercase().trimStart('#', '&').startsWith(want.trimStart('#', '&')) }
+                        ?: order.firstOrNull { nameOf(it).lowercase().contains(want.trimStart('#', '&')) }
+                    if (hit != null) go(hit) else say(appContext.getString(R.string.window_no_such, name))
+                }
+                when {
+                    sub.toIntOrNull() != null -> order.getOrNull(sub.toInt() - 1)?.let { go(it) }
+                        ?: say(appContext.getString(R.string.window_no_such, sub))
+                    sub == "next" || sub == "n" -> step(1)
+                    sub == "prev" || sub == "previous" || sub == "p" -> step(-1)
+                    sub == "close" || sub == "kill" -> runInput("/close", aliasDepth, currentKey, fromUser, pasteConfirmed)
+                    sub == "list" || sub.isEmpty() -> say(order.withIndex().joinToString(", ") { (i, k) -> "${i + 1} ${nameOf(k)}" })
+                    sub == "goto" || sub == "g" -> {
+                        if (arg.isEmpty()) { say(appContext.getString(R.string.window_usage)); return }
+                        goTo(arg)
+                    }
+                    // A name on its own goes there too.
+                    else -> goTo(args)
+                }
+                return
+            }
+            "quit", "disconnect" -> {
+                // User-initiated disconnect: send QUIT and mark the network as manually
+                // disconnecting before the socket closes, so the Disconnected handler
+                // doesn't treat it as a drop and reconnect.
+                //
+                // Everything after the verb is the quit message, with its original casing:
+                //   /quit                -> settings.quitMessage
+                //   /quit gone for tea   -> "gone for tea"
+                val reason = cmdLine.substringAfter(' ', missingDelimiterValue = "")
+                    .trim()
+                    .takeIf { it.isNotBlank() }
+                disconnectNetwork(netId, reasonOverride = reason)
+                return
+            }
+            "agm-key" -> {
+                // Per-target AES-256-GCM keys:
+                //   /agm-key gen [target]        generate, store and print a 32-byte key
+                //   /agm-key set <target> <b64>  install a base64 key (padding optional)
+                //   /agm-key clear <target>      remove the key
+                //   /agm-key info [target]       show scheme and fingerprint
+                // The target defaults to the current buffer.
+                val parts = cmdLine.split(Regex("\\s+"), limit = 4)
+                val sub = parts.getOrNull(1)?.lowercase() ?: ""
+                fun usage() {
+                    append(currentKey, from = null, isLocal = true, doNotify = false,
+                        text = "*** " + appContext.getString(R.string.vm_agmkey_usage))
+                }
+                val defaultTarget = if (bufferName == "*server*") null else bufferName
+                when (sub) {
+                    "gen" -> {
+                        val target = parts.getOrNull(2)?.takeIf { it.isNotBlank() } ?: defaultTarget
+                        if (target == null) {
+                            append(currentKey, from = null, isLocal = true, doNotify = false,
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_gen_needs_target))
+                            return
+                        }
+                        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+                        e2eKeyStore.set(netId, target, fail.terrible.dev.heidrun.crypto.E2eKeyStore.Entry(
+                            fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, key))
+                        bumpE2eKeyVersion()
+                        val b64 = android.util.Base64.encodeToString(key, android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING)
+                        val fp = fail.terrible.dev.heidrun.crypto.E2eFingerprint.compute(fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, key)
+                        append(currentKey, from = null, isLocal = true, doNotify = false,
+                            text = "*** " + appContext.getString(R.string.vm_agmkey_generated, target, fp))
+                        append(currentKey, from = null, isLocal = true, doNotify = false,
+                            text = "*** " + appContext.getString(R.string.vm_agmkey_run_other, target, b64))
+                        append(currentKey, from = null, isLocal = true, doNotify = false,
+                            text = "*** " + appContext.getString(R.string.vm_agmkey_verify))
+                        return
+                    }
+                    "set" -> {
+                        val target = parts.getOrNull(2)?.takeIf { it.isNotBlank() }
+                        val b64 = parts.getOrNull(3)?.trim()
+                        if (target == null || b64.isNullOrBlank()) {
+                            append(currentKey, from = null, isLocal = true, doNotify = false,
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_set_usage))
+                            return
+                        }
+                        val keyBytes = try {
+                            android.util.Base64.decode(b64, android.util.Base64.DEFAULT)
+                        } catch (_: IllegalArgumentException) {
+                            append(currentKey, from = null, isLocal = true, doNotify = false,
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_bad_base64))
+                            return
+                        }
+                        if (keyBytes.size != 32) {
+                            append(currentKey, from = null, isLocal = true, doNotify = false,
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_bad_len, keyBytes.size.toString()))
+                            return
+                        }
+                        try {
+                            e2eKeyStore.set(netId, target, fail.terrible.dev.heidrun.crypto.E2eKeyStore.Entry(
+                                fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, keyBytes))
+                            bumpE2eKeyVersion()
+                            val fp = fail.terrible.dev.heidrun.crypto.E2eFingerprint.compute(fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, keyBytes)
+                            append(currentKey, from = null, isLocal = true, doNotify = false,
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_installed, target, fp))
+                        } catch (t: Throwable) {
+                            append(currentKey, from = null, isLocal = true, doNotify = false,
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_store_fail, t.message ?: t.javaClass.simpleName))
+                        }
+                        return
+                    }
+                    "clear" -> {
+                        val target = parts.getOrNull(2)?.takeIf { it.isNotBlank() } ?: defaultTarget
+                        if (target == null) {
+                            append(currentKey, from = null, isLocal = true, doNotify = false,
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_clear_needs_target))
+                            return
+                        }
+                        e2eKeyStore.clear(netId, target)
+                        bumpE2eKeyVersion()
+                        append(currentKey, from = null, isLocal = true, doNotify = false,
+                            text = "*** " + appContext.getString(R.string.vm_agmkey_cleared, target))
+                        return
+                    }
+                    "info" -> {
+                        val target = parts.getOrNull(2)?.takeIf { it.isNotBlank() } ?: defaultTarget
+                        if (target == null) {
+                            append(currentKey, from = null, isLocal = true, doNotify = false,
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_info_needs_target))
+                            return
+                        }
+                        val entry = e2eKeyStore.get(netId, target)
+                        if (entry == null) {
+                            append(currentKey, from = null, isLocal = true, doNotify = false,
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_none, target))
+                        } else {
+                            val fp = fail.terrible.dev.heidrun.crypto.E2eFingerprint.compute(entry.scheme, entry.key)
+                            append(currentKey, from = null, isLocal = true, doNotify = false,
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_info, target, entry.scheme.displayName, fp))
+                        }
+                        return
+                    }
+                    else -> {
+                        usage()
+                        return
+                    }
+                }
+            }
+            "list" -> {
+                goTo(AppScreen.LIST)
+                return
+            }
+
+            in LINK_COMMANDS -> {
+                // The Links list; see IrcViewModelLinks.kt.
+                linkCommand(cmd, cmdLine.substringAfter(' ', ""))?.let {
+                    append(currentKey, from = null, text = "*** " + it, isLocal = true, doNotify = false)
+                }
+                return
+            }
+
+            in SPEECH_COMMANDS -> {
+                // Speech commands; see IrcViewModelSpeech.kt.
+                speechCommand(cmd, cmdLine.substringAfter(' ', ""), currentKey)?.let {
+                    append(currentKey, from = null, text = "*** " + it, isLocal = true, doNotify = false)
+                }
+                return
+            }
+
+            "dnd" -> {
+                // Heidrun's own Do not disturb; see Dnd.kt.
+                append(currentKey, from = null, text = "*** " + dndCommand(cmdLine.substringAfter(' ', "")), isLocal = true, doNotify = false)
+                return
+            }
+
+            "say" -> {
+                // /say <text>: send text as typed, even when it starts with a slash.
+                val text = cmdLine.substringAfter(' ', "").trim()
+                if (text.isEmpty()) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_say_usage), isLocal = true, doNotify = false)
+                    return
+                }
+                // Escaped by the same test the send path uses, so formatting codes in front of a
+                // slash (as /np's song title might carry) can't turn the text into a command.
+                runInput(SlashInput.escapeIfCommand(text), aliasDepth, currentKey, fromUser, pasteConfirmed)
+                return
+            }
+
+            "notify", "unnotify" -> {
+                handleNotifyCommand(netId, currentKey, cmd, cmdLine.substringAfter(' ', "").trim())
+                return
+            }
+
+            "mentions" -> {
+                openMentions()
+                return
+            }
+
+            "clear" -> {
+                clearBuffer(currentKey)
+                return
+            }
+
+            "alias" -> {
+                // /alias                         - list aliases
+                // /alias add <name> <expansion>  - define (expansion is a command line)
+                // /alias remove <name>           - delete
+                fun info(text: String) = append(currentKey, from = null, text = text, doNotify = false)
+                val rest = cmdLine.substringAfter(' ', "").trim()
+                val sub = rest.substringBefore(' ').lowercase()
+                val subArg = rest.substringAfter(' ', "").trim()
+                when (sub) {
+                    "", "list" -> {
+                        val aliases = st.settings.commandAliases
+                        if (aliases.isEmpty()) {
+                            info("*** " + appContext.getString(R.string.vm_alias_none))
+                        } else {
+                            info("*** Aliases (${aliases.size}):")
+                            aliases.toSortedMap().forEach { (k, v) -> info("***   /$k  >  $v") }
+                        }
+                    }
+                    "add", "set" -> {
+                        val name = subArg.substringBefore(' ').trim().removePrefix("/").lowercase()
+                        val expansion = subArg.substringAfter(' ', "").trim()
+                        when {
+                            name.isBlank() || expansion.isBlank() ->
+                                info("*** " + appContext.getString(R.string.vm_alias_usage_add))
+                            name.any { it.isWhitespace() || it == '/' } ->
+                                info("*** " + appContext.getString(R.string.vm_alias_bad_name))
+                            else -> {
+                                updateSettings { copy(commandAliases = commandAliases + (name to expansion)) }
+                                info("*** " + appContext.getString(R.string.vm_alias_saved, name, expansion))
+                            }
+                        }
+                    }
+                    "defaults", "missing" -> {
+                        // The default aliases someone removed, back; their own changes are kept.
+                        val missing = DEFAULT_ALIASES.filterKeys { it !in st.settings.commandAliases }
+                        if (missing.isNotEmpty()) updateSettings { copy(commandAliases = commandAliases + missing) }
+                        info("*** " + appContext.getString(R.string.vm_alias_defaults, missing.size))
+                    }
+                    "remove", "rm", "del", "delete" -> {
+                        val name = subArg.substringBefore(' ').trim().removePrefix("/").lowercase()
+                        when {
+                            name.isBlank() -> info("*** " + appContext.getString(R.string.vm_alias_usage_remove))
+                            !st.settings.commandAliases.containsKey(name) -> info("*** " + appContext.getString(R.string.vm_alias_no_such, name))
+                            else -> {
+                                updateSettings { copy(commandAliases = commandAliases - name) }
+                                info("*** " + appContext.getString(R.string.vm_alias_removed, name))
+                            }
+                        }
+                    }
+                    else -> info("*** " + appContext.getString(R.string.vm_alias_usage))
+                }
+                return
+            }
+            "help" -> { helpCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+            "echo" -> {
+                cmdLine.substringAfter(' ', "").takeIf { it.isNotBlank() }?.let {
+                    append(currentKey, from = null, text = it, isLocal = true, doNotify = false)
+                }
+                return
+            }
+            "timer" -> { timerCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+            "uptime" -> { uptimeCommand(currentKey); return }
+            "lag" -> { lagCheckCommand(currentKey); return }
+            "lagcheck" -> { lagNowCommand(currentKey, toChannel = false); return }
+            "mylag" -> { lagNowCommand(currentKey, toChannel = true); return }
+            "knockout" -> { knockoutCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
+            "beep" -> { beepCommand(); return }
+            "charset" -> { charsetCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
+            "log" -> { logCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
+            "unalias" -> {
+                val name = cmdLine.substringAfter(' ', "").trim()
+                if (name.isBlank()) append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_unalias_usage), isLocal = true, doNotify = false)
+                else sendInputInternal("/alias remove $name", aliasDepth + 1, currentKey)
+                return
+            }
+            "allserv" -> { allservCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+            "allchan" -> { allchanCommand(netId, currentKey, cmdLine.substringAfter(' ', "")); return }
+            "cap" -> { capCommand(netId, currentKey); return }
+            "reconnect" -> { reconnectNetwork(netId); return }
+            "hilight", "dehilight" -> { hilightCommand(currentKey, cmd, cmdLine.substringAfter(' ', "")); return }
+            "filter" -> { filterCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+
+            "script" -> {
+                // /script list | load <name> | unload <name> | reload | install <name>
+                val words = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+                val sub = words.firstOrNull()?.lowercase() ?: "list"
+                val name = words.getOrNull(1)?.removeSuffix(".hex")
+                fun say(text: String) = append(currentKey, from = null, text = "*** $text", isLocal = true, doNotify = false)
+                val installed = scriptManager.list()
+                when (sub) {
+                    "list" -> if (installed.isEmpty()) say(appContext.getString(R.string.script_cmd_none)) else for (s in installed) {
+                        val how = when {
+                            !s.enabled -> appContext.getString(R.string.script_cmd_off)
+                            s.error != null -> appContext.getString(R.string.script_cmd_failed, s.error)
+                            else -> appContext.getString(R.string.script_cmd_on)
+                        }
+                        say(s.name.removeSuffix(".hex") + (s.catalogueVersion?.let { " $it" } ?: "") + ": " + how)
+                    }
+                    "load", "unload" -> {
+                        val s = installed.firstOrNull { it.name == "$name.hex" }
+                        if (name == null) say(appContext.getString(R.string.script_cmd_usage))
+                        else if (s == null) say(appContext.getString(R.string.script_cmd_unknown, name))
+                        else {
+                            setScriptEnabled(s.name, sub == "load")
+                            val error = scriptManager.list().firstOrNull { it.name == s.name }?.error
+                            say(when {
+                                sub == "unload" -> appContext.getString(R.string.script_cmd_unloaded, name)
+                                error != null -> appContext.getString(R.string.script_cmd_load_failed, name, error)
+                                else -> appContext.getString(R.string.script_cmd_loaded, name)
+                            })
+                        }
+                    }
+                    "reload" -> {
+                        reloadScripts()
+                        say(appContext.getString(R.string.script_cmd_reloaded))
+                    }
+                    "install" -> if (name == null) say(appContext.getString(R.string.script_cmd_usage)) else installScriptNamed(name, currentKey)
+                    else -> say(appContext.getString(R.string.script_cmd_usage))
+                }
+                return
+            }
+
+            "hexeval" -> {
+                // /hexeval <expression>: what it works out to, as a script would; shown only here.
+                val expr = cmdLine.substringAfter(' ', "").trim()
+                val text = if (expr.isEmpty()) appContext.getString(R.string.cmd_hexeval)
+                    else "$expr = " + scriptEngine.evaluate(expr, netId, bufferName)
+                append(currentKey, from = null, text = "*** $text", isLocal = true, doNotify = false)
+                return
+            }
+
+            "sysinfo" -> {
+                // /sysinfo [part | safe] [-show]: one part, or the line the format setting makes;
+                // safe leaves out the parts that reveal more; -show shows it here without sending it.
+                val words = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+                val show = words.any { it.equals("-show", ignoreCase = true) }
+                val part = words.firstOrNull { !it.startsWith("-") }?.lowercase()
+                // /sysinfo settings: its page, to choose the parts.
+                if (part == "settings") {
+                    withContext(Dispatchers.Main) { openSettingsAt("SYSINFO") }
+                    return
+                }
+                val safeOnly = part == "safe"
+                if (part != null && !safeOnly && part !in SYSINFO_PARTS) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.sysinfo_unknown_part, part), isLocal = true, doNotify = false)
+                    return
+                }
+                val line = withContext(Dispatchers.Default) {
+                    when {
+                        safeOnly -> buildSysInfoLine(st.settings.sysinfoParts - SYSINFO_PART_LIST.filter { it.revealing }.map { it.key }.toSet())
+                        part != null -> sysInfoPart(part).orEmpty()
+                        else -> buildSysInfoLine(st.settings.sysinfoParts)
+                    }
+                }
+                if (line.isBlank()) return
+                if (show) {
+                    append(currentKey, from = null, text = "*** $line", isLocal = true, doNotify = false)
+                    return
+                }
+                val fromNick = st.connections[netId]?.myNick ?: st.myNick
+                // If we're in a channel/query and connected, send it as a normal message.
+                if (isDccChatBufferName(bufferName)) {
+                    sendDccChatLine(currentKey, line, isAction = false)
+                } else if (ageOn(netId, bufferName)) {
+                    if (c != null) sendAgeText(netId, currentKey, bufferName, line)
+                    else append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                } else if (!isPseudoBuffer(bufferName) && c != null) {
+                    val enc = localEncryption(netId, bufferName)
+                    for (chunk in outgoingChunks(netId, bufferName, line)) {
+                        val siId = c.privmsg(bufferName, chunk)
+                        recordLocalSend(netId, currentKey, chunk, isAction = false, sendIds = listOf(siId))
+                        append(currentKey, from = fromNick, text = chunk, isLocal = true, encryption = enc)
+                    }
+                } else {
+                    append(currentKey, from = fromNick, text = line, isLocal = true)
+                }
+                return
+            }
+
+            "react", "unreact" -> {
+                // /react <emoji> [n] and /unreact <emoji> [n]: react to, or remove a
+                // reaction from, the n-th most recent message (default 1). Only messages
+                // with a server msgid count.
+                val remove = (cmd == "unreact")
+                val args = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+"))
+                val emoji = args.getOrNull(0)?.takeIf { it.isNotBlank() }
+                if (emoji == null) {
+                    append(currentKey, from = null, isLocal = true, doNotify = false,
+                        text = "*** " + appContext.getString(R.string.vm_react_usage, cmd))
+                    return
+                }
+                if (bufferName == "*server*" || c == null) {
+                    append(currentKey, from = null, isLocal = true, doNotify = false,
+                        text = "*** " + appContext.getString(R.string.vm_react_needs_target, cmd))
+                    return
+                }
+                // Match the long-press UI's friendly fail mode: surface a clear message
+                // when the server doesn't support reactions rather than silently no-op.
+                // hasReactionSupport: message-tags, and CLIENTTAGDENY passing the react tags.
+                if (st.connections[netId]?.hasReactionSupport != true) {
+                    append(currentKey, from = null, isLocal = true, doNotify = false,
+                        text = "*** " + appContext.getString(R.string.chat_reaction_not_sent))
+                    return
+                }
+                val nBack = args.getOrNull(1)?.toIntOrNull()?.coerceIn(1, 100) ?: 1
+                val msgs = _state.value.buffers[currentKey]?.messages ?: emptyList()
+                // Walk newest-first, collect messages with msgIds, pick the nBack-th one.
+                val withMsgId = msgs.asReversed().asSequence()
+                    .filter { !it.msgId.isNullOrBlank() }
+                    .take(nBack)
+                    .toList()
+                val target = withMsgId.getOrNull(nBack - 1)
+                if (target?.msgId == null) {
+                    val noun = if (nBack == 1) appContext.getString(R.string.vm_react_latest) else appContext.getString(R.string.vm_react_nback, nBack)
+                    append(currentKey, from = null, isLocal = true, doNotify = false,
+                        text = "*** " + appContext.getString(R.string.vm_react_no_msgid, cmd, noun))
+                    return
+                }
+                react(currentKey, target.msgId, emoji, remove = remove)
+                return
+            }
+
+            "find", "grep", "search" -> {
+                val query = cmdLine.substringAfter(' ', "").trim()
+                // The lines loaded, then the history kept; with no text, the lines that mentioned you.
+                startFind(currentKey, query)
+                return
+            }
+            "lastlog" -> { lastlogCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+            "scrollback" -> { scrollbackCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+
+            "gsearch", "gfind" -> {
+                // Global search across all loaded buffers on the current network.
+                val query = cmdLine.substringAfter(' ', "").trim()
+                if (query.isBlank()) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_gsearch_usage), isLocal = true, doNotify = false)
+                    return
+                }
+                val allMatches = _state.value.buffers
+                    .filter { (k, _) -> splitKey(k).first == netId }
+                    .flatMap { (_, buf) ->
+                        buf.messages.filter {
+                            it.text.contains(query, ignoreCase = true) ||
+                                it.from?.contains(query, ignoreCase = true) == true
+                        }
+                    }
+                    .sortedBy { it.timeMs }
+                if (allMatches.isEmpty()) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_no_matches_buffers, query, _state.value.buffers.count { splitKey(it.key).first == netId }.toString()), isLocal = true, doNotify = false)
+                    return
+                }
+                _state.update { st -> st.copy(
+                    findOverlay = FindOverlay(
+                        query = query,
+                        matchIds = allMatches.map { it.id },
+                        currentIndex = allMatches.lastIndex,
+                        bufferKey = "GLOBAL:$netId",
+                    )
+                ) }
+                append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_found_matches, allMatches.size.toString(), query), isLocal = true, doNotify = false)
+                return
+            }
+
+            "np", "nowplaying" -> {
+                // What's playing, through the template; -show shows it here only. A template
+                // that isn't a command goes through /say, so a title can't become one.
+                val arg = cmdLine.substringAfter(' ', "").trim()
+                val show = arg.equals("-show", ignoreCase = true)
+                val info = { t: String -> append(currentKey, from = null, text = "*** $t", isLocal = true, doNotify = false) }
+                // /np settings: its settings, in Extras.
+                if (arg.equals("settings", ignoreCase = true)) {
+                    withContext(Dispatchers.Main) { openSettingsAt("EXTRAS", "np_format") }
+                    return
+                }
+                // /np auto [on|off]: whether this buffer says what's playing as it changes.
+                if (arg.split(Regex("\\s+")).firstOrNull().equals("auto", ignoreCase = true)) {
+                    val prefs = channelPrefsFor(currentKey)
+                    val want = when (arg.split(Regex("\\s+")).getOrNull(1)?.lowercase()) {
+                        "on" -> true
+                        "off" -> false
+                        else -> !prefs.announceNowPlaying
+                    }
+                    setChannelPrefs(currentKey, prefs.copy(announceNowPlaying = want))
+                    info(appContext.getString(if (want) R.string.np_auto_on else R.string.np_auto_off))
+                    if (want && !NowPlayingReader.hasAccess(appContext)) info(appContext.getString(R.string.np_no_access))
+                    return
+                }
+                if (!NowPlayingReader.hasAccess(appContext)) {
+                    info(appContext.getString(R.string.np_no_access))
+                    return
+                }
+                val np = withContext(Dispatchers.Default) { NowPlayingReader.current(appContext) }
+                if (np == null) {
+                    info(appContext.getString(R.string.np_nothing))
+                    return
+                }
+                val line = NowPlayingReader.line(st.settings.nowPlayingFormat, np)
+                if (line.isBlank()) return
+                if (show) {
+                    info(line)
+                    return
+                }
+                runInput(if (NowPlayingReader.isCommand(st.settings.nowPlayingFormat)) line else "/say $line", aliasDepth + 1, currentKey, fromUser = false, pasteConfirmed = true)
+                return
+            }
+
+            "flip" -> {
+                // secret table-flip easter egg
+                if (isPseudoBuffer(bufferName)) return
+                val frames = listOf("(╯°□°)╯┬─┬", "(ノ°□°)ノ┻━┻")
+                if (isDccChatBufferName(bufferName)) {
+                    frames.forEachIndexed { i, f ->
+                        if (i > 0) delay(800L)
+                        sendDccChatLine(currentKey, f, isAction = false)
+                    }
+                    return
+                }
+                val rt = runtimes[netId] ?: return
+                if (ageOn(netId, bufferName)) {
+                    frames.forEachIndexed { i, f ->
+                        if (i > 0) delay(800L)
+                        sendAgeText(netId, currentKey, bufferName, f)
+                    }
+                    return
+                }
+                val myNick = _state.value.connections[netId]?.myNick ?: _state.value.myNick
+                val enc = localEncryption(netId, bufferName)
+                frames.forEachIndexed { i, f ->
+                    if (i > 0) delay(800L)
+                    val id = rt.client.privmsg(bufferName, f)
+                    recordLocalSend(netId, currentKey, f, isAction = false, sendIds = listOf(id))
+                    append(currentKey, from = myNick, text = f, isLocal = true, doNotify = false, encryption = enc)
+                }
+                return
+            }
+
+            "ignore" -> {
+                val arg = cmdLine.substringAfter(' ', "").trim()
+                val listOnly = arg.isBlank() || arg.equals("list", ignoreCase = true) || arg.equals("ls", ignoreCase = true)
+                if (listOnly) {
+                    val net = _state.value.networks.firstOrNull { it.id == netId }
+                    val items = net?.ignoredNicks.orEmpty()
+                    if (items.isEmpty()) {
+                        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_ignore_empty), isLocal = true, doNotify = false)
+                    } else {
+                        val shown = items.map { m ->
+                            val types = IgnoreRules.typesFor(net?.ignoreLevels.orEmpty(), m)
+                            if (types == IgnoreRules.DEFAULT_TYPES) m else "$m [${IgnoreRules.describe(types)}]"
+                        }
+                        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_ignored_list, items.size.toString(), shown.joinToString(", ")), isLocal = true, doNotify = false)
+                    }
+                    return
+                }
+                val words = arg.split(Regex("\\s+")).filter { it.isNotBlank() }
+                val canon = canonicalIgnoreNick(words.first())
+                val types = IgnoreRules.parseTypes(words.drop(1))
+                if (canon == null || types == null || types.isEmpty()) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_ignore_usage) + " " + appContext.getString(R.string.vm_ignore_types_usage), isLocal = true, doNotify = false)
+                    return
+                }
+                ignoreNick(netId, canon)
+                setIgnoreTypes(netId, canon, types)
+                return
+            }
+
+            "unignore" -> {
+                val arg = cmdLine.substringAfter(' ', "").trim()
+                if (arg.isBlank()) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_unignore_usage), isLocal = true, doNotify = false)
+                    return
+                }
+                val nick = arg.substringBefore(' ').trim()
+                val canon = canonicalIgnoreNick(nick)
+                if (canon == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_unignore_usage), isLocal = true, doNotify = false)
+                    return
+                }
+                unignoreNick(netId, canon)
+                return
+            }
+
+            "markread" -> {
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+                // Without a timestamp, mark read up to the newest message: the spec requires
+                // a real message time, which only the buffer knows.
+                val args = cmdLine.substringAfter(' ', "").trim().split(' ').filter { it.isNotBlank() }
+                if (args.size <= 1 && c.hasReadMarkerCap()) {
+                    stampReadMarker(args.firstOrNull()?.let { resolveBufferKey(netId, it) } ?: currentKey)
+                    return
+                }
+                c.handleSlashCommand(cmdLine, bufferName)
+                return
+            }
+            "motd" -> {
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+                // If user explicitly requests MOTD, show it even if we hide on connect
+                runtimes[netId]?.apply { manualMotdAtMs = System.currentTimeMillis(); suppressMotd = false }
+                val args = cmdLine.substringAfter(' ', "").trim()
+                val line = if (args.isBlank()) "MOTD" else "MOTD $args"
+                c.sendRaw(line)
+                return
+            }
+            "nlist" -> {
+                // Shows or hides the nick list, beside the chat or as the sheet, however the chat
+                // screen shows it; on or off says which, and nothing switches it.
+                val asked = when (cmdLine.substringAfter(' ', "").trim().lowercase()) {
+                    "on", "show" -> true
+                    "off", "hide" -> false
+                    else -> null
+                }
+                nickListReplyKey = currentKey
+                // The chat screen does it when it's open; otherwise, the panel's setting.
+                if (nickListRequests.subscriptionCount.value > 0 && nickListRequests.tryEmit(asked)) return
+                val want = asked ?: !_state.value.showNickList
+                if (want != _state.value.showNickList) toggleNickList()
+                nickListAnswered(want)
+                return
+            }
+
+            "names" -> {
+                // /names [-ops -halfops -voices -normal -count] [channel], as irssi's: a channel
+                // you're in from the list Heidrun keeps, any other from the server.
+                val words = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+                val options = words.filter { it.startsWith("-") }.map { it.drop(1).lowercase() }.toSet()
+                val target = words.firstOrNull { !it.startsWith("-") }
+                    ?: bufferName.takeIf { it != "*server*" && !isPseudoBuffer(it) }.orEmpty()
+
+                if (target.isBlank()) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_usage), isLocal = true, doNotify = false)
+                    return
+                }
+                val known = _state.value.nicklists[resolveBufferKey(netId, target)]
+                val me = st.connections[netId]?.myNick ?: st.myNick
+                if (known != null && known.any { sameNick(netId, parseNickWithPrefixes(netId, it).first, me) }) {
+                    appendNamesList(currentKey, target, known, options)
+                    return
+                }
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+
+                // Track this request so we can print a clean consolidated list.
+                rt.namesRequests[namesKeyFold(target)] = NamesRequest(replyBufferKey = currentKey, options = options)
+                c.sendRaw("NAMES $target")
+                return
+            }
+
+            "me" -> {
+                val msg = cmdLine.drop(2).trim()
+                if (msg.isBlank()) return
+
+                // DCC CHAT buffer: send over the DCC socket instead of IRC.
+                if (isDccChatBufferName(bufferName)) {
+                    sendDccChatLine(currentKey, msg, isAction = true)
+                    return
+                }
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+
+                val target = if (bufferName == "*server*") return else bufferName
+                if (ageOn(netId, target)) {
+                    append(currentKey, from = null, doNotify = false,
+                        text = "*** " + appContext.getString(R.string.vm_age_no_action, target))
+                    return
+                }
+                // Route through ctcp() so privmsg()'s E2E hook gets to encrypt
+                // the ACTION body when a per-target key is configured. Direct
+                // c.sendRaw("PRIVMSG …") would bypass that hook and ship the
+                // ACTION text in clear, which would silently break encryption
+                // for /me lines only - a particularly confusing partial-failure
+                // for anyone debugging "why does my chat message look encrypted
+                // but my /me line doesn't?".
+                val actionEnc = localEncryption(netId, target)
+                val meNick = st.connections[netId]?.myNick ?: st.myNick
+                // "ACTION " and the CTCP framing ride inside the payload.
+                val actionBudget = (outgoingByteBudget(netId, target) - 9).coerceAtLeast(64)
+                for (chunk in splitMessageByLength(msg, actionBudget)) {
+                    val id = c.ctcp(target, "ACTION $chunk")
+                    recordLocalSend(netId, currentKey, chunk, isAction = true, sendIds = listOf(id))
+                    append(currentKey, from = meNick, text = chunk, isAction = true, isLocal = true, encryption = actionEnc)
+                }
+                return
+            }
+
+            "slap" -> {
+                val victim = cmdLine.substringAfter(' ', "").trim().substringBefore(' ').trim()
+                if (victim.isBlank()) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_slap_usage), doNotify = false)
+                    return
+                }
+                val msg = "slaps $victim around a bit with ${SLAP_FISH.random()}"
+
+                // DCC CHAT buffer: send over the DCC socket instead of IRC.
+                if (isDccChatBufferName(bufferName)) {
+                    sendDccChatLine(currentKey, msg, isAction = true)
+                    return
+                }
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+
+                val target = if (bufferName == "*server*") return else bufferName
+                if (ageOn(netId, target)) {
+                    append(currentKey, from = null, doNotify = false,
+                        text = "*** " + appContext.getString(R.string.vm_age_no_action, target))
+                    return
+                }
+                // Route through ctcp() so privmsg()'s E2E hook can encrypt the ACTION
+                // body when a per-target key is set, exactly like /me above.
+                val id = c.ctcp(target, "ACTION $msg")
+                val actionEnc = localEncryption(netId, target)
+                recordLocalSend(netId, currentKey, msg, isAction = true, sendIds = listOf(id))
+                append(currentKey, from = st.connections[netId]?.myNick ?: st.myNick, text = msg, isAction = true, isLocal = true, encryption = actionEnc)
+                return
+            }
+
+            "banlist" -> {
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+                val arg = cmdLine.substringAfter(' ', "").trim()
+                val chan = when {
+                    arg.isNotBlank() -> arg.substringBefore(' ')
+                    isChannelOnNet(netId, bufferName) -> bufferName
+                    else -> ""
+                }
+                if (chan.isBlank() || !isChannelOnNet(netId, chan)) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_banlist_usage), doNotify = false)
+                    return
+                }
+                startBanList(netId, chan)
+                c.sendRaw("MODE $chan +b")
+                return
+            }
+
+            "quietlist" -> {
+                val arg = cmdLine.substringAfter(' ', "").trim()
+                val chan = when {
+                    arg.isNotBlank() -> arg.substringBefore(' ')
+                    isChannelOnNet(netId, bufferName) -> bufferName
+                    else -> ""
+                }
+                if (chan.isBlank() || !isChannelOnNet(netId, chan)) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_quietlist_usage), doNotify = false)
+                    return
+                }
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+                startQuietList(netId, chan)
+                c.sendRaw("MODE $chan +q")
+                return
+            }
+
+            "exceptlist" -> {
+                val arg = cmdLine.substringAfter(' ', "").trim()
+                val chan = when {
+                    arg.isNotBlank() -> arg.substringBefore(' ')
+                    isChannelOnNet(netId, bufferName) -> bufferName
+                    else -> ""
+                }
+                if (chan.isBlank() || !isChannelOnNet(netId, chan)) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_exceptlist_usage), doNotify = false)
+                    return
+                }
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+                startExceptList(netId, chan)
+                c.sendRaw("MODE $chan +e")
+                return
+            }
+
+            "invexlist" -> {
+                val arg = cmdLine.substringAfter(' ', "").trim()
+                val chan = when {
+                    arg.isNotBlank() -> arg.substringBefore(' ')
+                    isChannelOnNet(netId, bufferName) -> bufferName
+                    else -> ""
+                }
+                if (chan.isBlank() || !isChannelOnNet(netId, chan)) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_invexlist_usage), doNotify = false)
+                    return
+                }
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+                startInvexList(netId, chan)
+                c.sendRaw("MODE $chan +I")
+                return
+            }
+
+            "close" -> {
+                // Close the current buffer, or a specific buffer name on this network.
+                val arg = cmdLine.substringAfter(' ', "").trim()
+                val targetName = when {
+                    arg.isNotBlank() -> arg.substringBefore(' ')
+                    else -> bufferName
+                }
+                if (targetName.isBlank() || targetName == "*server*") return
+                val key = if (arg.isBlank()) currentKey else resolveBufferKey(netId, targetName)
+                // Its kept history as Settings say: kept, deleted, or asked about first.
+                requestClose(key)
+                return
+            }
+
+            "pin", "unpin" -> {
+                // Pin the current conversation to the top of its network, or unpin it.
+                if (bufferName.isBlank() || bufferName == "*server*") {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.cmd_pin_not_here), isLocal = true, doNotify = false)
+                } else {
+                    // /pin up and /pin down move a pin among its network's pins.
+                    when (if (cmd == "pin") cmdLine.substringAfter(' ', "").trim().lowercase() else "") {
+                        "up" -> moveBufferPin(currentKey, up = true)
+                        "down" -> moveBufferPin(currentKey, up = false)
+                        else -> setBufferPinned(currentKey, cmd == "pin")
+                    }
+                }
+                return
+            }
+
+            "detach" -> {
+                // /detach [#chan | net::#chan]: leave the channel here while the bouncer stays in
+                // it. soju takes "PART #chan detach", ZNC its own DETACH; /join reattaches.
+                val arg = cmdLine.substringAfter(' ', "").trim().substringBefore(' ')
+                val (targetNet, chan) = when {
+                    arg.contains("::") -> splitKey(arg)
+                    arg.isNotBlank() -> netId to arg
+                    else -> netId to bufferName
+                }
+                if (!isChannelOnNet(targetNet, chan)) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.cmd_detach), isLocal = true, doNotify = false)
+                    return
+                }
+                val cli = runtimes[targetNet]?.client
+                when (detachBouncer(targetNet)) {
+                    BouncerKind.SOJU -> cli?.let { launchLogged { it.sendRaw("PART $chan detach") } }
+                    BouncerKind.ZNC -> cli?.let { launchLogged { it.sendRaw("DETACH $chan") } }
+                    else -> append(currentKey, from = null, text = "*** " + appContext.getString(R.string.detach_not_bouncer), isLocal = true, doNotify = false)
+                }
+                return
+            }
+
+            "closekey" -> {
+                // Internal helper used by the sidebar X button: /closekey <netId>::<buffer>
+                val arg = cmdLine.substringAfter(' ', "").trim()
+                if (arg.isBlank() || !arg.contains("::")) return
+                val (targetNet, targetName) = splitKey(arg)
+                if (targetNet.isBlank() || targetName.isBlank() || targetName == "*server*") return
+                // IMPORTANT: keep the *exact* buffer key the user clicked.
+                // (If we resolve/normalize here, we can end up closing a different buffer when
+                // duplicate buffers exist due to case differences, leaving the clicked one stuck.)
+                val key = arg
+                requestClose(key)
+                return
+            }
+
+            "dcc" -> {
+                // /dcc chat|schat <nick>, /dcc send <nick> [type], /dcc accept|reject [nick],
+                // /dcc get [nick] [file], /dcc list, /dcc close [nick]. The nick defaults to the
+                // peer of the DCC chat or query typed in.
+                val rest = cmdLine.substringAfter(' ', "").trim()
+                val sub = rest.substringBefore(' ').lowercase(Locale.ROOT)
+                val args = rest.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+                val defaultNick = when {
+                    isDccChatBufferName(bufferName) -> bufferName.removePrefix("DCCCHAT:")
+                    !bufferName.startsWith("*") && !isPseudoBuffer(bufferName) && !isChannelOnNet(netId, bufferName) -> bufferName
+                    else -> ""
+                }
+                val nick = args.firstOrNull() ?: defaultNick
+                val say = { t: String -> append(currentKey, from = null, text = "*** $t", doNotify = false) }
+                when (sub) {
+                    "send" -> {
+                        // Optional MIME filter for the picker, e.g. image/*. Nicks can't
+                        // contain '/', so on its own it means the default nick.
+                        val mimeArg = args.getOrNull(if (args.size == 1) 0 else 1)?.takeIf { DCC_MIME_FILTER.matches(it) }
+                        val target = if (args.size == 1 && mimeArg != null) defaultNick else nick
+                        val mime = mimeArg ?: "*/*"
+                        when {
+                            target.isBlank() || isChannelOnNet(netId, target) -> say(appContext.getString(R.string.vm_dcc_chat_usage))
+                            !_state.value.settings.dccEnabled -> say(appContext.getString(R.string.vm_dcc_disabled))
+                            c?.isConnectedNow() != true && _state.value.connections[netId]?.connected != true ->
+                                say(appContext.getString(R.string.vm_not_connected))
+                            else -> requestDccSendPick(target, netIdArg = netId, mimeFilter = mime, confirm = true, statusKey = currentKey)
+                        }
+                    }
+                    "chat", "schat" -> {
+                        if (nick.isBlank()) say(appContext.getString(R.string.vm_dcc_chat_usage))
+                        else startDccChatFlow(nick, secure = if (sub == "schat") true else null, netIdArg = netId)
+                    }
+                    "accept", "reject" -> {
+                        val offer = _state.value.dccChatOffers.lastOrNull {
+                            it.netId == netId && (nick.isBlank() || sameNick(netId, it.from, nick))
+                        }
+                        when {
+                            offer == null -> say(
+                                if (nick.isBlank()) appContext.getString(R.string.vm_dcc_chat_usage)
+                                else appContext.getString(R.string.vm_dcc_no_chat_offer, nick)
+                            )
+                            sub == "accept" -> acceptDccChat(offer)
+                            else -> rejectDccChat(offer)
+                        }
+                    }
+                    "get" -> {
+                        // A file someone offered: theirs, or the one named, else the latest.
+                        val file = args.getOrNull(1)
+                        val offer = _state.value.dccOffers.lastOrNull {
+                            it.netId == netId && (nick.isBlank() || sameNick(netId, it.from, nick)) &&
+                                (file == null || it.filename.equals(file, ignoreCase = true))
+                        }
+                        if (offer == null) say(appContext.getString(R.string.vm_dcc_no_file_offer)) else acceptDcc(offer)
+                    }
+                    "list" -> {
+                        val st = _state.value
+                        val files = st.dccOffers.filter { it.netId == netId }
+                        val chats = st.dccChatOffers.filter { it.netId == netId }
+                        if (files.isEmpty() && chats.isEmpty()) say(appContext.getString(R.string.vm_dcc_list_none))
+                        for (o in files) say(appContext.getString(R.string.vm_dcc_list_file, o.from, o.filename, formatBytes(o.size)))
+                        for (o in chats) say(appContext.getString(R.string.vm_dcc_list_chat, o.from))
+                    }
+                    // A person's secure DCC certificate, pinned the first time, forgotten after they
+                    // reinstall or change device, so the next one is taken.
+                    "forget" -> when {
+                        nick.isBlank() -> say(appContext.getString(R.string.vm_dcc_chat_usage))
+                        forgetDccPin(netId, nick) -> say(appContext.getString(R.string.vm_dcc_cert_forgot, nick))
+                        else -> say(appContext.getString(R.string.vm_dcc_cert_none, nick))
+                    }
+                    "close" -> {
+                        if (nick.isBlank()) {
+                            say(appContext.getString(R.string.vm_dcc_chat_usage))
+                        } else {
+                            val key = findDccChatKey(netId, nick)
+                            val pending = dccChatPending.remove(key)?.also { it.cancel() }
+                            when {
+                                dccChatSessions.containsKey(key) -> closeDccChatSession(key)
+                                pending != null -> say(appContext.getString(R.string.vm_dcc_chat_closed))
+                                else -> say(appContext.getString(R.string.vm_dcc_chat_not_connected))
+                            }
+                        }
+                    }
+                    else -> say(appContext.getString(R.string.vm_dcc_chat_usage))
+                }
+                return
+            }
+
+            "mode" -> {
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+
+                // Intercept MODE list requests (e.g. +b, +q, +e, +I) so we can populate the list UI.
+                val args = cmdLine.substringAfter(' ', "").trim()
+                val toks = args.split(Regex("\\s+")).filter { it.isNotBlank() }
+                if (toks.isNotEmpty()) {
+                    val t0 = toks.getOrNull(0).orEmpty()
+                    val t1 = toks.getOrNull(1)
+                    val t2 = toks.getOrNull(2)
+
+                    val (chan, modeTok, maskTok) = if (isChannelOnNet(netId, t0)) {
+                        Triple(t0, t1, t2)
+                    } else if (isChannelOnNet(netId, bufferName)) {
+                        Triple(bufferName, t0, t1)
+                    } else {
+                        Triple("", null, null)
+                    }
+
+                    val modeNorm = modeTok?.trim()
+                    val isListQuery = (maskTok == null)
+                    if (chan.isNotBlank() && isListQuery) {
+                        when (modeNorm) {
+                            "+b", "b" -> {
+                                startBanList(netId, chan)
+                                c.sendRaw("MODE $chan +b")
+                                return
+                            }
+                            "+q", "q" -> {
+                                startQuietList(netId, chan)
+                                c.sendRaw("MODE $chan +q")
+                                return
+                            }
+                            "+e", "e" -> {
+                                startExceptList(netId, chan)
+                                c.sendRaw("MODE $chan +e")
+                                return
+                            }
+                            "+I", "I" -> {
+                                startInvexList(netId, chan)
+                                c.sendRaw("MODE $chan +I")
+                                return
+                            }
+                        }
+                    }
+                }
+
+                // Default MODE handling
+                c.handleSlashCommand(cmdLine, bufferName)
+                return
+            }
+
+            else -> {
+                // Unknown command: first see if it's a user alias. Built-in commands
+                // matched their own case above and never reach here, so an alias can
+                // never shadow a built-in. Expand one level per re-dispatch, bounded by
+                // aliasDepth so an alias-invokes-alias chain can't loop forever.
+                val aliasTemplate = st.settings.commandAliases[cmd]
+                if (aliasTemplate != null && aliasDepth < MAX_ALIAS_DEPTH) {
+                    val aliasArgs = cmdLine.substringAfter(' ', "").trim()
+                    val profile = st.networks.firstOrNull { it.id == netId }
+                    val expanded = expandAlias(
+                        aliasTemplate, bufferName, aliasArgs,
+                        st.connections[netId]?.myNick ?: st.myNick,
+                        profile?.name ?: "",
+                        profile?.host ?: "",
+                        vars = { name -> runtimes[netId]?.client?.clientVar(name) ?: deviceVar(name) },
+                    )
+                    // The expansion runs as a command whether or not it was written with a leading slash.
+                    val asCommand = "/" + expanded.trimStart().removePrefix("/")
+                    if (asCommand.length > 1) runInput(asCommand, aliasDepth + 1, currentKey, fromUser, pasteConfirmed)
+                    return
+                }
+                // A loaded .hex script may register this as a command (every script `alias`
+                // becomes one via registerCommand). Route it to the engine before handing off
+                // to the server, so a script command like /tr reaches its handler. This runs
+                // even when offline, since script commands (translate, tools, ...) don't need
+                // an IRC connection.
+                if (scriptEngine.hasCommand(cmd)) {
+                    scriptEngine.runCommand(cmd, cmdLine.substringAfter(' ', "").trim(), netId, bufferName)
+                    return
+                }
+                if (c == null) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+                // A part of your own, so Close the buffer when you part closes it when it's done.
+                if (cmd == "part") {
+                    val arg1 = cmdLine.substringAfter(' ', "").trim().substringBefore(' ').takeIf { it.isNotBlank() }
+                    val chan = arg1?.takeIf { isChannelOnNet(netId, it) } ?: bufferName.takeIf { it != "*server*" }
+                    chan?.let { ownParts.add(resolveBufferKey(netId, it)) }
+                }
+                // Let the IRC client handle it
+                c.handleSlashCommand(cmdLine, bufferName)
+                return
+            }
+        }
+    }
+
+    // Text for the buffer. "//" sends a line that starts with a slash.
+    val textBody = if (SlashInput.isEscaped(strippedForCommandCheck)) SlashInput.unescape(trimmed) else trimmed
+
+    // Keep the user's line structure: the send path below sends one PRIVMSG per line, or
+    // one multiline BATCH where the server supports it. DCC CHAT and +AGE still use the
+    // flattened form.
+    val messageLines = textBody
+        .replace("\r\n", "\n")
+        .replace('\r', '\n')
+        .split('\n')
+        .dropWhile { it.isBlank() }
+        .dropLastWhile { it.isBlank() }
+    val fullMessage = messageLines.joinToString(" ") { it.trim() }
+        .replace(Regex("\\s{2,}"), " ")
+        .trim()
+
+    if (fullMessage.isEmpty()) return
+
+    // The server window and the raw log are not message targets.
+    if (isPseudoBuffer(bufferName)) {
+        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_server_buffer_text), isLocal = true, doNotify = false)
+        return
+    }
+
+    if (isDccChatBufferName(bufferName)) {
+        sendDccChatLine(currentKey, fullMessage, isAction = false)
+        return
+    }
+    // Refuses to send when neither the socket nor the UI state reports a connection,
+    // since a stale client can remain in `runtimes` after a failed reconnect.
+    val liveConnected = c?.isConnectedNow() == true
+    val stateConnected = _state.value.connections[netId]?.connected == true
+    if (c == null || (!liveConnected && !stateConnected)) {
+        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+        return
+    }
+    if (ageOn(netId, bufferName)) {
+        sendAgeText(netId, currentKey, bufferName, fullMessage)
+        return
+    }
+    // They ended the Off-the-Record conversation: nothing goes out until it's ended or restarted here.
+    if (otrState(netId, bufferName) == fail.terrible.dev.heidrun.crypto.OtrBridge.State.FINISHED) {
+        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_otr_not_sent, bufferName), doNotify = false)
+        return
+    }
+
+    val myNick = st.connections[netId]?.myNick ?: st.myNick
+    val sendEncryption = localEncryption(netId, bufferName)
+    val maxMsgLen = outgoingByteBudget(netId, bufferName)
+
+    // Paste guard: text that would go out as more lines than the limit waits for the user.
+    if (fromUser && !pasteConfirmed && st.settings.pasteGuardEnabled) {
+        val textLines = messageLines.filter { it.isNotBlank() }
+        val chunks = textLines.flatMap { splitMessageByLength(it, maxMsgLen) }
+        if (chunks.size > st.settings.pasteGuardLines.coerceAtLeast(1)) {
+            val batched = textLines.size > 1 && c.multilineSendAvailable(bufferName)
+            val waitMs = if (batched) 0L else c.pacedSendEstimateMs(chunks.map { it.length + bufferName.length + 10 })
+            holdForPasteGuard(currentKey, textBody, chunks.size, waitMs, batched)
+            return
+        }
+    }
+
+    // All in capitals, as Caps Lock left on writes: said as it goes, so it can be put right.
+    if (fromUser && st.settings.capsLockCheck && looksLikeCapsLock(textBody)) {
+        speakNow(appContext.getString(R.string.caps_lock_check))
+    }
+
+    // Sending the message ends our typing state for receivers, so no "done" follows it.
+    typingDoneJob?.cancel()
+    typingDoneJob = null
+    pendingTypingDone.remove(currentKey)?.cancel()
+    if (typingLastKey == currentKey) typingLastKey = null
+
+    // Multi-line input over a server that speaks IRCv3 multiline: one BATCH, so
+    // the far side renders it as the single logical message the user typed
+    // instead of N unrelated lines interleaved with other people's chatter.
+    // multilineSendAvailable() returns false for encrypted targets, which fall
+    // through to the per-line path below.
+    if (messageLines.size > 1 && c.multilineSendAvailable(bufferName)) {
+        // Null means nothing was sent (no usable content); fall through to the
+        // per-line path. Otherwise one send id per batch, all of which need
+        // recording or the echoes of batches 2..n show up as duplicates.
+        val batchIds = c.privmsgMultiline(bufferName, messageLines)
+        if (batchIds != null) {
+            val joined = messageLines.joinToString("\n")
+            recordLocalSend(netId, currentKey, joined, isAction = false, sendIds = batchIds)
+            append(currentKey, from = myNick, text = joined, isLocal = true, encryption = sendEncryption, multiline = true)
+            return
+        }
+    }
+
+    // One PRIVMSG per input line, each split again if it exceeds the wire limit.
+    for (line in messageLines) {
+        if (line.isBlank()) continue
+        for (chunk in splitMessageByLength(line, maxMsgLen)) {
+            if (chunk.isEmpty()) continue
+            val id = c.privmsg(bufferName, chunk)
+            recordLocalSend(netId, currentKey, chunk, isAction = false, sendIds = listOf(id))
+            append(currentKey, from = myNick, text = chunk, isLocal = true, encryption = sendEncryption)
+        }
+    }
+}
+
+/**
+ * Whether [text] looks typed with Caps Lock on: at least five letters, every one a capital. Scripts
+ * without capitals, such as Chinese, never do.
+ */
+internal fun looksLikeCapsLock(text: String): Boolean {
+    val letters = stripIrcFormatting(text).filter { it.isLetter() }
+    return letters.length >= 5 && letters.all { it.isUpperCase() }
+}
+
+/**
+ * Payload budget in UTF-8 bytes for one PRIVMSG to [bufferName]: LINELEN minus an estimate of
+ * the prefix and CRLF. For an encrypted target the budget is solved for the plaintext, since
+ * splitting on the ciphertext would break decryption.
+ */
+internal fun IrcViewModel.outgoingByteBudget(netId: String, bufferName: String): Int {
+    val serverLimit = runtimes[netId]?.support?.linelen ?: 512
+    // What the server adds around the text when it passes it on:
+    // ":nick!user@host PRIVMSG <target> :" and CRLF. The host is unknown here, so a cloak's
+    // usual 63, and a user's 10; a long nick or channel name leaves less room.
+    val nick = runtimes[netId]?.myNick ?: ""
+    val overhead = 1 + nick.length + 1 + 10 + 1 + 63 + " PRIVMSG ".length + bufferName.toByteArray(Charsets.UTF_8).size + 2 + 2
+    val baseBudget = (serverLimit - overhead).coerceIn(200, serverLimit - 10)
+    return when (e2eKeyStore.get(netId, bufferName)?.scheme) {
+        fail.terrible.dev.heidrun.crypto.E2eScheme.AGM ->
+            ((baseBudget - 5) * 3 / 4) - 29 - 2          // "+AGM " + base64(1+12+P+16)
+        fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH ->
+            ((baseBudget - 5) * 3 / 4) - 15 - 2          // "+OK *" + base64(8 IV + P + <=7 pad)
+        fail.terrible.dev.heidrun.crypto.E2eScheme.AGE ->
+            ((baseBudget - 5) * 3 / 4) - 29 - 2          // +AGE is framed by AgeChannel and never
+                                                         // reaches this path; mirrors AGM as a
+                                                         // conservative fallback
+        // OTR splits its own ciphertext into fragments that fit a line.
+        fail.terrible.dev.heidrun.crypto.E2eScheme.OTR, null -> baseBudget
+    }.coerceAtLeast(64)
+}
+
+/**
+ * Split [text] into pieces that each fit one PRIVMSG to [bufferName]. Every path sending
+ * user text goes through this: an over-long line is silently truncated by the server,
+ * and on a keyed target that loses the whole message rather than its tail.
+ */
+internal fun IrcViewModel.outgoingChunks(netId: String, bufferName: String, text: String): List<String> =
+    splitMessageByLength(text, outgoingByteBudget(netId, bufferName))
+
+/** True when +AGE is switched on for [target] on [netId]. */
+internal fun IrcViewModel.ageOn(netId: String, target: String): Boolean =
+    ageEnabledPrefs.getBoolean(ageKey(netId, target), false)
+
+/**
+ * Send [text] to [bufferName] over +AGE and echo it into [currentKey]: the channel group key
+ * when keyed, or the PM ratchet (sent, or held until the handshake completes). Never puts
+ * plaintext on the wire. If the secure session isn't running, key agreement is (re)started.
+ */
+internal fun IrcViewModel.sendAgeText(netId: String, currentKey: String, bufferName: String, text: String) {
+    val bridge = ageBridgeFor(netId)
+    if (bridge?.isActive(bufferName) != true) {
+        if (isChannelTarget(bufferName)) bridge?.enableChat(bufferName) else bridge?.enablePm(bufferName)
+    }
+    val myNickNow = _state.value.connections[netId]?.myNick ?: _state.value.myNick
+    if (isChannelTarget(bufferName) && bridge?.chatReady(bufferName) == true) {
+        for (chunk in splitMessageByLength(text, 120)) {
+            if (chunk.isEmpty()) continue
+            if (bridge.sendChat(bufferName, chunk)) {
+                append(currentKey, from = myNickNow, text = chunk, isLocal = true,
+                       encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.AGE)
+            } else append(currentKey, from = null, doNotify = false,
+                       text = "*** " + appContext.getString(R.string.vm_age_send_failed))
+        }
+    } else if (!isChannelTarget(bufferName)) {
+        // PM. sendOrHoldPm chooses: send now over the ratchet if it's up; self-key + AGE CHAT
+        // if we've already decided the peer has no +AGE; otherwise HOLD the message. Held
+        // messages are flushed through the ratchet the moment the handshake completes (so a
+        // +AGE peer decrypts them properly), or self-keyed as garbled AGE CHAT if the grace
+        // period below lapses with no AGE IDENT from the peer. We echo locally either way,
+        // since it's our own text. Fail-closed throughout: nothing plaintext hits the wire.
+        var anyHeldOrSent = false
+        for (chunk in splitMessageByLength(text, 120)) {
+            if (chunk.isEmpty()) continue
+            when (bridge?.sendOrHoldPm(bufferName, chunk)) {
+                fail.terrible.dev.heidrun.script.cap.AgeScriptBridge.PmSend.SENT -> {
+                    anyHeldOrSent = true
+                    append(currentKey, from = myNickNow, text = chunk, isLocal = true,
+                           encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.AGE)
+                }
+                fail.terrible.dev.heidrun.script.cap.AgeScriptBridge.PmSend.HELD -> {
+                    anyHeldOrSent = true
+                    // Echo now, but marked pending: it's queued behind the handshake, not yet
+                    // on the wire. onPmFlushed -> markAgePmDelivered clears it once it ships.
+                    append(currentKey, from = myNickNow, text = chunk, isLocal = true,
+                           encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.AGE, pending = true)
+                }
+                else -> append(currentKey, from = null, doNotify = false,
+                           text = "*** " + appContext.getString(R.string.vm_age_send_failed))
+            }
+        }
+        if (anyHeldOrSent) scheduleAgePmGrace(netId, bufferName, bridge)
+    } else {
+        // Channel that isn't keyed for us yet. With owner self-keying this only happens to a
+        // non-owner during the brief window before the owner's invite arrives; it resolves on
+        // its own, so keep the message short and transient rather than a hard failure.
+        append(currentKey, from = null, doNotify = false, text =
+            "*** " + appContext.getString(R.string.vm_age_still_keying, bufferName))
+    }
+}
+
+/**
+ * Split a message into chunks that don't exceed [maxLen] bytes (UTF-8).
+ *
+ * Uses a single-pass byte-slice strategy instead of repeated toByteArray() calls,
+ * keeping allocations O(n) regardless of how many chunks the message produces.
+ * Tries to split on a word boundary (space) when one falls in the back half of a chunk.
+ */
+internal fun IrcViewModel.splitMessageByLength(text: String, maxLen: Int): List<String> {
+    val bytes = text.toByteArray(Charsets.UTF_8)
+    if (bytes.size <= maxLen) return listOf(text)
+
+    val chunks = mutableListOf<String>()
+    var byteOffset = 0
+
+    while (byteOffset < bytes.size) {
+        val remaining = bytes.size - byteOffset
+        if (remaining <= maxLen) {
+            chunks.add(String(bytes, byteOffset, remaining, Charsets.UTF_8))
+            break
+        }
+
+        // End candidate: maxLen bytes from current offset.
+        var end = byteOffset + maxLen
+
+        // Walk back to a UTF-8 character boundary (continuation bytes start with 10xxxxxx).
+        while (end > byteOffset && (bytes[end].toInt() and 0xC0) == 0x80) end--
+
+        // Decode the candidate slice to find a word-boundary split point.
+        val slice = String(bytes, byteOffset, end - byteOffset, Charsets.UTF_8)
+        val lastSpace = slice.lastIndexOf(' ')
+        val chunk = if (lastSpace > slice.length / 2) slice.substring(0, lastSpace) else slice
+
+        chunks.add(chunk.trimEnd())
+        // Advance byte offset by the exact byte count of the chunk we actually kept.
+        byteOffset += chunk.toByteArray(Charsets.UTF_8).size
+        // Skip any leading whitespace at the new offset to avoid empty chunks.
+        while (byteOffset < bytes.size && bytes[byteOffset] == ' '.code.toByte()) byteOffset++
+    }
+
+    return chunks.filter { it.isNotEmpty() }
+}

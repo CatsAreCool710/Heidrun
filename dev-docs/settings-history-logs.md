@@ -1,6 +1,6 @@
 # Settings, history and logs
 
-For developers. How a setting is added to a page and to the search, the rules every settings page follows, and how the history kept on the phone and the text logs are stored. Paths are under `app/src/main/java/fail/terrible/dev/heydrun/`.
+For developers. How a setting is added to a page and to the search, the rules every settings page follows, and how the history kept on the phone and the text logs are stored. Paths are under `app/src/main/java/fail/terrible/dev/heidrun/`.
 
 ## Adding a setting
 

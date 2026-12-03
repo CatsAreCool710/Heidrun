@@ -1,10 +1,10 @@
 # The accessibility kit
 
-For developers. Heydrun's screens are built from a small set of shared parts, so every control works the same way with every screen reader. Use them instead of building rows, dialogs and fields by hand. This page says what each part does and why, from how Android, Google TalkBack, Samsung TalkBack, SandFly, Jieshuo and others actually read apps.
+For developers. Heidrun's screens are built from a small set of shared parts, so every control works the same way with every screen reader. Use them instead of building rows, dialogs and fields by hand. This page says what each part does and why, from how Android, Google TalkBack, Samsung TalkBack, SandFly, Jieshuo and others actually read apps.
 
 ## The parts
 
-The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heydrun.ui.kit` package; the logic helpers at the top of the table sit with the view model.
+The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit` package; the logic helpers at the top of the table sit with the view model.
 
 | Part | Use it for | File |
 |---|---|---|
@@ -45,7 +45,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heydrun.ui.kit
 
 **Every action can be reached without custom actions.** A row's custom actions (Pin, Close, Move up) are handy, but Jieshuo hides them unless the user turns them on, and not everyone hears "actions available". Each one must also be in a visible menu or screen.
 
-**Feedback is a snackbar, not an announcement.** `feedback(text, kind)` shows a snackbar while Heydrun is in front: text everyone sees, and a polite live region every reader reads. Android 16 deprecates `announceForAccessibility` and `TYPE_ANNOUNCEMENT`, which readers may ignore. In the background it's a toast. Only report what isn't already plain: a switch that flipped says so itself. When a bouncer answers a command started from a screen, `speakRepliesFrom` shows its answer the same way.
+**Feedback is a snackbar, not an announcement.** `feedback(text, kind)` shows a snackbar while Heidrun is in front: text everyone sees, and a polite live region every reader reads. Android 16 deprecates `announceForAccessibility` and `TYPE_ANNOUNCEMENT`, which readers may ignore. In the background it's a toast. Only report what isn't already plain: a switch that flipped says so itself. When a bouncer answers a command started from a screen, `speakRepliesFrom` shows its answer the same way.
 
 **Keep the reader's place.** When the control just used disappears, such as Import turning into "Imported", Compose clears accessibility focus rather than moving it. Put `Refocus.target` on the neighbour that should take focus and call `request()`.
 
@@ -63,7 +63,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heydrun.ui.kit
 
 ## Checking
 
-Unit tests guard what the kit can't: `AccessibilityKitTest` (dialogs, rows, buttons and fields are the kit's, field errors are read, no deprecated announcements, keys built in one place), `SettingsSearchTest` (every settings switch can be searched), `CommandHintsTest` (every command Heydrun handles has a hint), `OnePlaceTest` (copying, toasts and background work each in one place), `CaseMappingTest`, `TranslationsTest` (every language has every string, with the same arguments, and every string is used) and `SettingsRoundTripTest` (every setting is saved).
+Unit tests guard what the kit can't: `AccessibilityKitTest` (dialogs, rows, buttons and fields are the kit's, field errors are read, no deprecated announcements, keys built in one place), `SettingsSearchTest` (every settings switch can be searched), `CommandHintsTest` (every command Heidrun handles has a hint), `OnePlaceTest` (copying, toasts and background work each in one place), `CaseMappingTest`, `TranslationsTest` (every language has every string, with the same arguments, and every string is used) and `SettingsRoundTripTest` (every setting is saved).
 
 Test with Google TalkBack, Samsung TalkBack on One UI, SandFly, and Jieshuo with actions in its menu both off and on, with a braille display, and with a keyboard.
 

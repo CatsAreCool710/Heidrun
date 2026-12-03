@@ -118,7 +118,7 @@ jobs:
           awk '/^## \[[0-9.]+\] Unreleased/ { on = 1; next } on && /^## \[/ { exit } on { print }' CHANGELOG.md \
             > "$RUNNER_TEMP/unreleased.md"
           {
-            echo "A development build of Heydrun, from the dev branch. It may have bugs; stable releases are the ones not marked pre-release. It updates, and is updated by, the stable app."
+            echo "A development build of Heidrun, from the dev branch. It may have bugs; stable releases are the ones not marked pre-release. It updates, and is updated by, the stable app."
             echo
             if [ -n "$from" ]; then
               count=$(git rev-list --no-merges --count "$from..HEAD")
@@ -147,12 +147,12 @@ jobs:
         with:
           tag_name: v${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
-          name: Heydrun ${{ env.VERSION }} (dev)
+          name: Heidrun ${{ env.VERSION }} (dev)
           prerelease: true
           make_latest: false
           files: |
-            heydrun-v*.apk
-            heydrun-v*-mapping.txt.gz
+            heidrun-v*.apk
+            heidrun-v*-mapping.txt.gz
           body_path: ${{ runner.temp }}/notes.md
 
       # The newest three, this one among them, so a broken build can be stepped back from.

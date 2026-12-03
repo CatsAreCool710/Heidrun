@@ -1,0 +1,103 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.net.Socket
+import kotlin.concurrent.thread
+
+/**
+ * A file offered by passive DCC, accepted and received through the app: it answers with the port
+ * it listens on, takes the file when the sender connects, and says whether it came.
+ */
+class VmDccTransferTest : VmTest() {
+    private fun dcc() = app(settings = { copy(dccEnabled = true, dccIncomingPortMin = 41_700, dccIncomingPortMax = 41_800) })
+
+    /** bob offering [file] of [size] bytes by passive DCC, token 77, and it accepted. */
+    private fun VmHarness.acceptPassive(file: String, size: Long): DccOffer {
+        hear(":bob!b@host PRIVMSG me :\u0001DCC SEND $file 2130706433 0 $size 77\u0001")
+        val offer = vm.state.value.dccOffers.single()
+        assertTrue(offer.isPassive)
+        vm.acceptDcc(offer)
+        return offer
+    }
+
+    /** The port the app says, in its CTCP reply to bob, that it listens on for [file]. */
+    private fun VmHarness.listeningPort(file: String): Int {
+        val reply = sent { it.startsWith("PRIVMSG bob :\u0001DCC SEND $file ") }
+        val f = reply.trimEnd('\u0001').split(' ')
+        // DCC SEND <file> <addr> <port> <size> <token>
+        assertEquals("77", f.last())
+        return f[f.size - 3].toInt()
+    }
+
+    private fun VmHarness.incoming(offer: DccOffer) =
+        vm.state.value.dccTransfers.filterIsInstance<DccTransferState.Incoming>().single { it.offer == offer }
+
+    @Test
+    fun aPassiveFileIsReceivedAndSaidToBeDone() {
+        val h = dcc()
+        val data = ByteArray(300) { it.toByte() }
+        val offer = h.acceptPassive("notes.bin", 300)
+        val port = h.listeningPort("notes.bin")
+        val sender = thread(isDaemon = true) {
+            Socket("127.0.0.1", port).use { s ->
+                s.getOutputStream().write(data)
+                s.shutdownOutput()
+                // Read the ACKs until the app closes.
+                runCatching { while (s.getInputStream().read() >= 0) Unit }
+            }
+        }
+        h.waitFor { h.incoming(offer).let { it.done || it.error != null } }
+        sender.join(2_000)
+        val t = h.incoming(offer)
+        assertEquals(null, t.error)
+        assertTrue(t.done)
+        assertEquals(300L, t.received)
+        assertNotNull(t.savedPath)
+        assertTrue(h.lines("*server*").toString(), h.lines("*server*").any { "notes.bin" in it && port.toString() in it })
+    }
+
+    @Test
+    fun aSenderThatSendsNothingIsAFailedTransfer() {
+        val h = dcc()
+        val offer = h.acceptPassive("empty.bin", 300)
+        val port = h.listeningPort("empty.bin")
+        thread(isDaemon = true) { Socket("127.0.0.1", port).close() }
+        h.waitFor { h.incoming(offer).let { it.done || it.error != null } }
+        val t = h.incoming(offer)
+        assertFalse("taken as received", t.done)
+        assertTrue(t.error!!, "0" in t.error!!)
+    }
+
+    @Test
+    fun cancellingStopsTheListenAndSaysCancelled() {
+        val h = dcc()
+        val offer = h.acceptPassive("later.bin", 300)
+        h.listeningPort("later.bin")
+        h.vm.cancelIncomingDcc(offer)
+        h.waitFor { h.incoming(offer).error != null }
+        assertEquals("Cancelled", h.incoming(offer).error)
+        assertFalse(h.incoming(offer).done)
+    }
+}

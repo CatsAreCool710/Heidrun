@@ -364,7 +364,7 @@ still warrants an independent cryptographic review before it is relied on.
 
 ## Reference implementation
 
-**HexDroid** (`app/src/main/java/fail/terrible/dev/heydrun/crypto/`)
+**HexDroid** (`app/src/main/java/fail/terrible/dev/heidrun/crypto/`)
 
 - **`AgeCore.kt`** primitives (`AgePrimitives`, `JcaAgePrimitives`,
   `BouncyCastleAgePrimitives`), the canonical TLV writer/reader and base64 (`AgeCodec`),

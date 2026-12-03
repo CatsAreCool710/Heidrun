@@ -2,12 +2,12 @@
 #
 # End-to-end "+AGM" (AES-256-GCM) encryption for irssi.
 #
-# see the spec at https://github.com/boxlabss/Heydrun/tree/main/aes-client-plugins/docs/agm-wire-format.md
+# see the spec at https://github.com/boxlabss/Heidrun/tree/main/aes-client-plugins/docs/agm-wire-format.md
 #
 # Single-purpose: it only speaks the +AGM scheme. For Blowfish/FiSH (+OK) use a
 # dedicated FiSH script.
 #
-# WIRE FORMAT (must match Heydrun byte-for-byte):
+# WIRE FORMAT (must match Heidrun byte-for-byte):
 #   line       = "+AGM " . base64_nopad(payload)
 #   payload    = chr(0x01) . nonce(12) . ciphertext . tag(16)        # AES-256-GCM
 #   AAD        = canonical conversation id (lowercased, UTF-8):
@@ -82,7 +82,7 @@ sub _is_channel {
 }
 
 # Standard (RFC 4648) base64 without trailing '=' padding, no line breaks - this
-# is exactly what Heydrun emits and what the HexChat plugin emits.
+# is exactly what Heidrun emits and what the HexChat plugin emits.
 sub _b64_encode_nopad {
     my ($bytes) = @_;
     my $b64 = encode_base64($bytes, '');   # '' = no line ending
@@ -182,7 +182,7 @@ sub _aad_context {
 # moved to another conversation or passed off as someone else's.
 sub _aad_v2 {
     my ($aad, $sender) = @_;
-    return "heydrun/+AGM/v2\x00" . lc($aad) . "\x00" . lc($sender);
+    return "heidrun/+AGM/v2\x00" . lc($aad) . "\x00" . lc($sender);
 }
 
 sub _now_ms { return int(Time::HiRes::time() * 1000); }
@@ -303,7 +303,7 @@ sub sig_send_text {
 }
 
 # Outbound /me (and /action <target> ...). Only the inner text is encrypted; the
-# CTCP ACTION envelope stays clear, matching Heydrun.
+# CTCP ACTION envelope stays clear, matching Heidrun.
 # Return contract: 1 = handled, caller must suppress the original /me (we either sent
 # the encrypted action OR a key was configured but encryption failed. in both cases
 # the cleartext must NOT go out); 0 = no key configured, caller lets irssi send the

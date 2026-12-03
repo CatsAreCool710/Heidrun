@@ -30,5 +30,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Heydrun"
+rootProject.name = "Heidrun"
 include(":app")

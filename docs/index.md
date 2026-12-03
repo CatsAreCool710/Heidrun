@@ -1,26 +1,26 @@
-# Heydrun documentation
+# Heidrun documentation
 
-Heydrun is an IRC client for Android, built to work well with TalkBack and other screen readers. It is based on HexDroid by boxlabs.
+Heidrun is an IRC client for Android, built to work well with TalkBack and other screen readers. It is based on HexDroid by boxlabs.
 
-Heydrun is still in development. Some things may not work as expected, and some wording may be unclear or wrong, in English or in translation. Please [report what you find](https://github.com/CatsAreCool710/Heydrun/issues).
+Heidrun is still in development. Some things may not work as expected, and some wording may be unclear or wrong, in English or in translation. Please [report what you find](https://github.com/CatsAreCool710/Heidrun/issues).
 
-## Using Heydrun
+## Using Heidrun
 
-- [Installing Heydrun](install.md): download it, and keep it up to date.
+- [Installing Heidrun](install.md): download it, and keep it up to date.
 - [Getting started](getting-started.md): connect to a network, join channels and log in to your account.
-- [Using Heydrun with a screen reader](screen-readers.md): message actions, reading messages aloud, and keyboard use.
-- [Features](features.md): what Heydrun does.
+- [Using Heidrun with a screen reader](screen-readers.md): message actions, reading messages aloud, and keyboard use.
+- [Features](features.md): what Heidrun does.
 - [IRC basics](irc-basics.md): channels, nicknames and the commands most people use, for anyone new to IRC.
 - [Commands](commands.md): every slash command.
 - [Settings reference](reference.md): every setting and network option.
 - [Encryption](encryption.md): encrypted channels and private messages.
 - [Using ZNC](znc.md): setting up the ZNC bouncer, playback, client IDs and detaching.
-- [Push notifications through ZNC](znc-push.md): be told about mentions while Heydrun isn't connected.
+- [Push notifications through ZNC](znc-push.md): be told about mentions while Heidrun isn't connected.
 - [Using soju](soju.md): the soju bouncer's networks, history, read markers, push and certificates.
 - [Using Ergo](ergo.md): Ergo servers' always-on, device names and push.
 - [Troubleshooting](troubleshooting.md): connection, notification and battery problems.
-- [Privacy](privacy.md): what Heydrun stores and what it sends.
-- [Terms of use](terms.md): what you agree to when you talk on IRC through Heydrun, and how to report and block.
+- [Privacy](privacy.md): what Heidrun stores and what it sends.
+- [Terms of use](terms.md): what you agree to when you talk on IRC through Heidrun, and how to report and block.
 
 ## Scripts
 
@@ -30,22 +30,22 @@ Heydrun is still in development. Some things may not work as expected, and some 
 
 ## For developers
 
-Building Heydrun, the accessibility kit its screens are made from, releasing, and the +AGE and +AGM encryption protocols are documented [in the repository's dev-docs folder](https://github.com/CatsAreCool710/Heydrun/tree/main/dev-docs).
+Building Heidrun, the accessibility kit its screens are made from, releasing, and the +AGE and +AGM encryption protocols are documented [in the repository's dev-docs folder](https://github.com/CatsAreCool710/Heidrun/tree/main/dev-docs).
 
-## How Heydrun is made
+## How Heidrun is made
 
-Much of Heydrun's code, these guides and its translations are written with AI coding tools, mainly Claude, directed by its maintainer, a programmer who uses a screen reader every day. The maintainer reviews all of the AI's code before it goes in, and changes are tested before they're released. AI can still get things wrong in ways that aren't obvious, so if something looks wrong or reads oddly, please report it.
+Much of Heidrun's code, these guides and its translations are written with AI coding tools, mainly Claude, directed by its maintainer, a programmer who uses a screen reader every day. The maintainer reviews all of the AI's code before it goes in, and changes are tested before they're released. AI can still get things wrong in ways that aren't obvious, so if something looks wrong or reads oddly, please report it.
 
 If software made with AI isn't for you, that's completely fine, and no hard feelings: there are plenty of other good IRC clients.
 
 ## Getting help
 
-Join #heydrun on irc.stormux.org (port 6697, TLS). Heydrun has it in its network list as Stormux.
+Join #heidrun on irc.stormux.org (port 6697, TLS). Heidrun has it in its network list as Stormux.
 
 You can also email [jticket@terrible.fail](mailto:jticket@terrible.fail) or find Jeremiah on Mastodon, [@jticket@kuupiaq.social](https://kuupiaq.social/@jticket).
 
-[Report problems on GitHub](https://github.com/CatsAreCool710/Heydrun/issues). If something doesn't work with your screen reader, say which screen reader and Android version you use.
+[Report problems on GitHub](https://github.com/CatsAreCool710/Heidrun/issues). If something doesn't work with your screen reader, say which screen reader and Android version you use.
 
 ## License
 
-Heydrun and these docs are free software under the GNU General Public License, version 3 or later. The scripting guide and the protocol documents come from HexDroid, by boxlabs. The libraries, fonts and sounds Heydrun includes, and their licences, are listed in the app under About, Licences.
+Heidrun and these docs are free software under the GNU General Public License, version 3 or later. The scripting guide and the protocol documents come from HexDroid, by boxlabs. The libraries, fonts and sounds Heidrun includes, and their licences, are listed in the app under About, Licences.

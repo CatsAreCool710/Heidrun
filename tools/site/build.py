@@ -1,4 +1,4 @@
-"""Builds Heydrun's website from the guides in docs/, into build/site (or the folder given).
+"""Builds Heidrun's website from the guides in docs/, into build/site (or the folder given).
 
 Plain Python, no packages: it reads the Markdown the guides use (headings, paragraphs, lists,
 tables, code, quotes, rules, links, bold, italics) and writes one page per guide. Each page is
@@ -32,9 +32,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
 # The app icon for the browser tab, and the logo for the home page, from branding/, which
 # deploy.sh takes out of each branch along with the guides.
-ICON = ROOT / "branding/heydrun_icon.png"
-LOGO = ROOT / "branding/heydrun_logo_1024.png"
-SITE_NAME = "Heydrun"
+ICON = ROOT / "branding/heidrun_icon.png"
+LOGO = ROOT / "branding/heidrun_logo_1024.png"
+SITE_NAME = "Heidrun"
 
 # ---- inline text ---------------------------------------------------------------------------
 
@@ -252,7 +252,7 @@ PAGE = """<!doctype html>
 {notice}{body}
 </main>
 <footer>
-<p>{site} is free software under the GNU General Public License, version 3 or later. <a href="https://github.com/CatsAreCool710/Heydrun">Heydrun on GitHub</a>. {other}</p>
+<p>{site} is free software under the GNU General Public License, version 3 or later. <a href="https://github.com/CatsAreCool710/Heidrun">Heidrun on GitHub</a>. {other}</p>
 </footer>
 </body>
 </html>
@@ -283,7 +283,7 @@ def description(md):
 
 
 # Dev guides say what they are first, and each site links to the other.
-DEV_NOTICE = ("<p class=\"channel\" role=\"note\">These guides are for Heydrun's dev builds, and may describe "
+DEV_NOTICE = ("<p class=\"channel\" role=\"note\">These guides are for Heidrun's dev builds, and may describe "
               "what isn't in a release yet. <a href=\"{stable}\">Guides for the stable release</a>.</p>\n")
 TO_DEV = '<a href="{dev}">Guides for dev builds</a>.'
 TO_STABLE = '<a href="{stable}">Guides for the stable release</a>.'
@@ -308,7 +308,7 @@ def dev_markdown(md, branch):
     md = re.sub(r"\]\(README\.md(#[^)]*)?\)", lambda m: "](index.md%s)" % (m.group(1) or ""), md)
     md = re.sub(r"\]\(\.\./docs/([\w-]+)\.md(#[^)]*)?\)", lambda m: "](%s%s%s)" % (
         GUIDES_ROOT, "" if m.group(1) == "index" else m.group(1) + "/", m.group(2) or ""), md)
-    return re.sub(r"\]\(\.\./([^)\s]+)\)", lambda m: "](https://github.com/CatsAreCool710/Heydrun/blob/%s/%s)" % (
+    return re.sub(r"\]\(\.\./([^)\s]+)\)", lambda m: "](https://github.com/CatsAreCool710/Heidrun/blob/%s/%s)" % (
         branch, m.group(1)), md)
 
 
@@ -375,15 +375,15 @@ HOME = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heydrun, an accessible IRC client for Android</title>
-<meta name="description" content="Heydrun is a free IRC client for Android, built first for screen reader and braille users.">
+<title>Heidrun, an accessible IRC client for Android</title>
+<meta name="description" content="Heidrun is a free IRC client for Android, built first for screen reader and braille users.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="icon.png">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header>
-<a class="site" href="./">Heydrun</a>
+<a class="site" href="./">Heidrun</a>
 <nav aria-label="Site">
 <ul>
 <li><a href="./" aria-current="page">Home</a></li>
@@ -394,16 +394,16 @@ HOME = """<!doctype html>
 </nav>
 </header>
 <main id="content" tabindex="-1">
-<h1>Heydrun</h1>
-<p class="logo"><img src="logo.png" width="192" height="192" alt="Heydrun&#39;s logo: a blue morpho butterfly in a lavender speech bubble on deep purple. Its blue upper wings are two speech bubbles, the left one with the braille letter h; its round blue lower wings have spokes like wheels; its antennae send out sound waves; and a red rose makes the big bubble&#39;s tail."></p>
-<p>Heydrun is a free and open source IRC client for Android, built first for screen reader and braille
+<h1>Heidrun</h1>
+<p class="logo"><img src="logo.png" width="192" height="192" alt="Heidrun&#39;s logo: a blue morpho butterfly in a lavender speech bubble on deep purple. Its blue upper wings are two speech bubbles, the left one with the braille letter h; its round blue lower wings have spokes like wheels; its antennae send out sound waves; and a red rose makes the big bubble&#39;s tail."></p>
+<p>Heidrun is a free and open source IRC client for Android, built first for screen reader and braille
 users. It talks, plays sounds, vibrates, and has a setting for nearly everything, which you can also
 change by typing. It is based on <a href="https://github.com/boxlabss/HexDroid">HexDroid</a> by boxlabs,
 and keeps all of HexDroid's features: IRCv3, SASL, TLS, bouncers, DCC file transfers, end-to-end
 encrypted chat, Tor, scripting and more.</p>
-<h2>Get Heydrun</h2>
-<p>Heydrun needs Android 8.0 or later. Download it from
-<a href="https://github.com/CatsAreCool710/Heydrun/releases">its releases on GitHub</a>, and see
+<h2>Get Heidrun</h2>
+<p>Heidrun needs Android 8.0 or later. Download it from
+<a href="https://github.com/CatsAreCool710/Heidrun/releases">its releases on GitHub</a>, and see
 <a href="docs/getting-started/">Getting started</a> for installing it and keeping it up to date.</p>
 <h2>Guides</h2>
 <p><a href="docs/">The guides</a> cover everything from your first connection to scripting, for the stable
@@ -412,13 +412,13 @@ release; <a href="docs/dev/">the dev builds' guides</a> are there too.</p>
 <p><a href="scripts/">Scripts</a> add commands and features: games, text effects, translations and more.
 Install them from Settings, Scripts, Browse scripts, or write your own.</p>
 <h2>Taking part</h2>
-<p>Heydrun is free software under the GNU General Public License, version 3 or later.
-<a href="https://github.com/CatsAreCool710/Heydrun">The source is on GitHub</a>, where you can
-<a href="https://github.com/CatsAreCool710/Heydrun/issues">report a problem or suggest something</a>,
+<p>Heidrun is free software under the GNU General Public License, version 3 or later.
+<a href="https://github.com/CatsAreCool710/Heidrun">The source is on GitHub</a>, where you can
+<a href="https://github.com/CatsAreCool710/Heidrun/issues">report a problem or suggest something</a>,
 and <a href="docs/developers/">the developer docs</a> say how it's built.</p>
 </main>
 <footer>
-<p>Heydrun is free software under the GNU General Public License, version 3 or later.</p>
+<p>Heidrun is free software under the GNU General Public License, version 3 or later.</p>
 </footer>
 </body>
 </html>

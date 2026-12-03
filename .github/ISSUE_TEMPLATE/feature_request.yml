@@ -1,5 +1,5 @@
 name: Suggest a feature
-description: Something you'd like Heydrun to do.
+description: Something you'd like Heidrun to do.
 labels: [enhancement]
 body:
   - type: textarea

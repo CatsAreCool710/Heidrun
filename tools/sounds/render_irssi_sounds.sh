@@ -1,6 +1,6 @@
 #!/bin/sh
 # Renders irssi-sound's SoX commands (storm/irssi-sound, by Jeremiah Ticket and Storm Dragon,
-# WTFPL) to WAVs for Heydrun. Each line is the script's own command with `play -qnV0` swapped
+# WTFPL) to WAVs for Heidrun. Each line is the script's own command with `play -qnV0` swapped
 # for writing a 44.1 kHz 16-bit file, mixed to mono at the end. Final levels are 12 dB above
 # irssi-sound's, which suit a desktop but are faint on a phone; the notice, quiet by design,
 # is brought up to -10 dBFS.

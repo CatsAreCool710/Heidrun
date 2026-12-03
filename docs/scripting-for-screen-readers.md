@@ -1,6 +1,6 @@
 # Accessible scripts
 
-This guide is about writing `.hex` scripts that work for everyone who uses Heydrun: people who look at the screen, people who listen to it with a screen reader, people who can't hear it, and people with the sound off. It covers how to show things, how to get someone's attention, how to draw a screen that reads well and looks clear, and how to test. It ends with complete examples to copy and change.
+This guide is about writing `.hex` scripts that work for everyone who uses Heidrun: people who look at the screen, people who listen to it with a screen reader, people who can't hear it, and people with the sound off. It covers how to show things, how to get someone's attention, how to draw a screen that reads well and looks clear, and how to test. It ends with complete examples to copy and change.
 
 The language itself is described in [Scripting](scripting.md). Everything used here is in it.
 
@@ -9,7 +9,7 @@ The language itself is described in [Scripting](scripting.md). Everything used h
 - **Show it.** Put what a script has to say on screen, with `echo`, `toast` or a view. A screen reader already reads what's on screen, so showing it is how it reaches a screen reader user too.
 - **Get attention in more than one way.** A flash can't be heard, and a sound can't be seen. When something needs attention, use two or three of `notify`, `flash`, `vibrate` and `sound`.
 - **Speak only what isn't shown.** `speak` is for a spoken cue that has no place on screen, or that someone would otherwise have to go looking for. Most scripts never need it.
-- **Respect the person's settings.** Do not disturb, Remove animations and the sound switches are there for a reason. Heydrun follows them for you, as far as it can.
+- **Respect the person's settings.** Do not disturb, Remove animations and the sound switches are there for a reason. Heidrun follows them for you, as far as it can.
 
 ## Showing things
 
@@ -24,9 +24,9 @@ When in doubt, echo. A line in the chat can be found again with a swipe, `/last`
 
 ### When an echo is read aloud
 
-An echo is a local line, like Heydrun's own command results. An echo into the buffer on screen within a few seconds of a command you typed is read aloud as that command's result, as Heydrun's own are: even with reading aloud off, and during Do not disturb. So a script's answer to its own command, such as `/roll`, is heard at once.
+An echo is a local line, like Heidrun's own command results. An echo into the buffer on screen within a few seconds of a command you typed is read aloud as that command's result, as Heidrun's own are: even with reading aloud off, and during Do not disturb. So a script's answer to its own command, such as `/roll`, is heard at once.
 
-Any other echo is one of Heydrun's notes, so it's read aloud only when **Read messages aloud** and **Heydrun's notes**, under Heydrun's lines read aloud, are both on. In a server buffer it's one of Heydrun's notices, which are read by default. Otherwise a screen reader user finds the line the way they find any other: by swiping to it, or with `/last` or Ctrl+Shift+1.
+Any other echo is one of Heidrun's notes, so it's read aloud only when **Read messages aloud** and **Heidrun's notes**, under Heidrun's lines read aloud, are both on. In a server buffer it's one of Heidrun's notices, which are read by default. Otherwise a screen reader user finds the line the way they find any other: by swiping to it, or with `/last` or Ctrl+Shift+1.
 
 So for the answer to something the person just did, such as a command or a button, either:
 
@@ -42,18 +42,18 @@ Different people notice different things. A flash is no use to someone who can't
 
 | Command | What happens | Who it reaches |
 | --- | --- | --- |
-| `notify <text>` | A notification in Heydrun's **Scripts** category, titled with the buffer the script ran in. Tapping it opens that buffer. | Everyone, whether Heydrun is open or not. Android and the screen reader handle it like any other notification. |
+| `notify <text>` | A notification in Heidrun's **Scripts** category, titled with the buffer the script ran in. Tapping it opens that buffer. | Everyone, whether Heidrun is open or not. Android and the screen reader handle it like any other notification. |
 | `flash` | The edge of the screen flashes once, as it does for a mention. | People who can see the screen: deaf and hard-of-hearing people, and anyone in a noisy place or with the sound off. |
-| `vibrate` | One of Heydrun's vibrations: `vibrate mention`, `vibrate private`, or just `vibrate` for a short knock. | Anyone holding the phone, including in a quiet room or a loud one. |
-| `sound <name>` | One of Heydrun's own sounds, such as `sound mention` or `sound join`, with its caption when **Captions for sounds** is on. | People who can hear it, and, through the caption, people who can't. |
-| `speak <text>` | Said through the screen reader or Heydrun's voice. | People listening. See [Speaking](#speaking-for-what-isnt-on-screen). |
+| `vibrate` | One of Heidrun's vibrations: `vibrate mention`, `vibrate private`, or just `vibrate` for a short knock. | Anyone holding the phone, including in a quiet room or a loud one. |
+| `sound <name>` | One of Heidrun's own sounds, such as `sound mention` or `sound join`, with its caption when **Captions for sounds** is on. | People who can hear it, and, through the caption, people who can't. |
+| `speak <text>` | Said through the screen reader or Heidrun's voice. | People listening. See [Speaking](#speaking-for-what-isnt-on-screen). |
 
 The names `sound` knows are: message, action, notice, private, mention, highlight, join, part, quit, nick, topic, typing, invite, kick, dcc, online, offline, connected and disconnected. A name it doesn't know is ignored.
 
 Each one follows the person's own settings:
 
-- `notify` needs **Show notifications** on. Its sound, vibration and importance are the Scripts category's, which the person can change or turn off in Android's notification settings for Heydrun. It's posted while Heydrun is open too. Its title, and the buffer tapping it opens, is where the script ran, such as the channel a message came from or where its command was typed; a script running with no buffer, such as from a timer, uses the buffer on screen. Colour codes are taken out, and only the first 1000 characters are kept.
-- `flash`, `vibrate` and `sound` only work while Heydrun is open. When it isn't, use `notify`.
+- `notify` needs **Show notifications** on. Its sound, vibration and importance are the Scripts category's, which the person can change or turn off in Android's notification settings for Heidrun. It's posted while Heidrun is open too. Its title, and the buffer tapping it opens, is where the script ran, such as the channel a message came from or where its command was typed; a script running with no buffer, such as from a timer, uses the buffer on screen. Colour codes are taken out, and only the first 1000 characters are kept.
+- `flash`, `vibrate` and `sound` only work while Heidrun is open. When it isn't, use `notify`.
 - `flash` works whether or not **Flash for mentions** is on, and with Remove animations on it shows and goes without fading.
 - `vibrate` needs **In-app vibration** on, and follows **Vibration type**, **Vibration strength** and **Vibrate even on silent**.
 - `sound` follows **In-app sounds** and that sound's own switch, and vibrates as that sound does when its vibration is on.
@@ -64,9 +64,9 @@ None of these make an error when they're held back, so a script carries on as us
 ### Choosing
 
 - **Something the person asked for, and will want even if they're away**, such as a reminder: `notify`. It waits in the notification shade.
-- **Something happening now, while they're in Heydrun**: `flash` and `vibrate`, and a `sound` if it suits. Together they reach the eye, the hand and the ear.
+- **Something happening now, while they're in Heidrun**: `flash` and `vibrate`, and a `sound` if it suits. Together they reach the eye, the hand and the ear.
 - **Something that matters but isn't urgent**: an echo is enough. People check the chat.
-- **Don't add to what Heydrun already does.** A mention or a private message already notifies, sounds, flashes and vibrates as the person has chosen. A script that alerts for the same line again makes it twice as loud.
+- **Don't add to what Heidrun already does.** A mention or a private message already notifies, sounds, flashes and vibrates as the person has chosen. A script that alerts for the same line again makes it twice as loud.
 
 ### Speaking, for what isn't on screen
 
@@ -76,7 +76,7 @@ speak -i Your turn
 stfu
 ```
 
-- `speak <text>` says the text through **Speak with**: the screen reader, or Heydrun's own voice with its **Voice speed** and **Voice pitch**. With Speak with set to Screen reader and no screen reader running, nothing is said.
+- `speak <text>` says the text through **Speak with**: the screen reader, or Heidrun's own voice with its **Voice speed** and **Voice pitch**. With Speak with set to Screen reader and no screen reader running, nothing is said.
 - `speak -i <text>` stops whatever is being said first, the screen reader included, then says the text.
 - `stfu` stops speaking, as the `/stfu` command does.
 
@@ -90,8 +90,8 @@ If what you'd speak is also shown on screen, in a toast, a live text or an echo 
 A script's speech is only said when all of these are true:
 
 - **Scripts can speak** is on, in Settings, Extras, under Scripts. It's on by default.
-- Heydrun is open.
-- Heydrun's Do not disturb is off.
+- Heidrun is open.
+- Heidrun's Do not disturb is off.
 - The script hasn't spoken five times in the last five seconds. Lines past that are dropped.
 
 Colour and bold codes are taken out, and only the first 500 characters are said.
@@ -110,7 +110,7 @@ Three read-only values say how the person is using their phone. They're read whe
 | Field | Value |
 | --- | --- |
 | `$screen.reader` | `1` while a screen reader using explore by touch, such as TalkBack, is on; otherwise `0`. |
-| `$screen.dnd` | `1` while Heydrun's Do not disturb is on; otherwise `0`. |
+| `$screen.dnd` | `1` while Heidrun's Do not disturb is on; otherwise `0`. |
 | `$screen.motion` | `0` when the phone's **Remove animations** is on; otherwise `1`. |
 
 Use `$screen.reader` to change how something is worded, not whether it's shown. For example, a script that decorates its output with emoji might leave them out for a screen reader, where each one is read by name:
@@ -122,9 +122,9 @@ else { echo $chan 🏆 Score: %score 🏆 }
 
 ### Do not disturb
 
-While Heydrun's Do not disturb is on, a script's `speak`, `flash`, `vibrate` and `sound` are held, as Heydrun's own are. A held `sound` still shows its caption, with Captions for sounds on. `connected` and `disconnected` sound anyway, as Heydrun's own connection alerts do, and `private` sounds when **Let private messages through** is on. `notify` is still posted, without sound, so it's there afterwards.
+While Heidrun's Do not disturb is on, a script's `speak`, `flash`, `vibrate` and `sound` are held, as Heidrun's own are. A held `sound` still shows its caption, with Captions for sounds on. `connected` and `disconnected` sound anyway, as Heidrun's own connection alerts do, and `private` sounds when **Let private messages through** is on. `notify` is still posted, without sound, so it's there afterwards.
 
-Heydrun holds those for you. What it can't know about is anything else a script does to get attention, such as sending a message that makes someone else's phone sound. Check `$screen.dnd` first.
+Heidrun holds those for you. What it can't know about is anything else a script does to get attention, such as sending a message that makes someone else's phone sound. Check `$screen.dnd` first.
 
 A script can turn Do not disturb on and off itself:
 
@@ -147,17 +147,17 @@ alias focus {
 
 ### Motion
 
-Heydrun follows the phone's **Remove animations**: with it on, cards in a view appear without dropping in, and the flash shows without fading. A game can keep its animations; see [Games](#games). A script that moves things itself, such as by redrawing a view on a timer, should check `$screen.motion` and do less, or nothing, when it's `0`.
+Heidrun follows the phone's **Remove animations**: with it on, cards in a view appear without dropping in, and the flash shows without fading. A game can keep its animations; see [Games](#games). A script that moves things itself, such as by redrawing a view on a timer, should check `$screen.motion` and do less, or nothing, when it's `0`.
 
 ## Changing what's read aloud: the SPEAK event
 
-`on SPEAK` runs just before Heydrun reads a line from the buffer on screen aloud: a new message when **Read messages aloud**, or the buffer's own Read aloud choice, reads it; an event, when events are read; the result of a command you typed; a connection alert. A handler can:
+`on SPEAK` runs just before Heidrun reads a line from the buffer on screen aloud: a new message when **Read messages aloud**, or the buffer's own Read aloud choice, reads it; an event, when events are read; the result of a command you typed; a connection alert. A handler can:
 
 - `rewrite <text>` to say something else instead,
 - `halt` to say nothing at all,
 - or return, to leave it as it was.
 
-The line in the chat is never changed, only what's said. SPEAK changes Heydrun's reading aloud only; when the person swipes to the line with their screen reader, they hear the line as it is.
+The line in the chat is never changed, only what's said. SPEAK changes Heidrun's reading aloud only; when the person swipes to the line with their screen reader, they hear the line as it is.
 
 In a SPEAK handler:
 
@@ -269,7 +269,7 @@ Three things mark a script as a game:
 - `game` on the outermost container of its view keeps the view's animations when the phone's **Remove animations** is on, as Android games do. Other views follow that setting: cards appear without dropping in. `game` only works on the outermost container, so the view needs a single one, such as a `column`, holding everything else.
 - `$screen.motion` tells the script whether Remove animations is on, should it want to do less itself.
 
-Whose turn it is matters most in a game. Put it in a live text while the game is on screen. When the person may be elsewhere in Heydrun, `flash` and `vibrate` reach those who are looking or holding the phone, and a short `speak -i` reaches those who are listening, when nothing on screen would say it.
+Whose turn it is matters most in a game. Put it in a live text while the game is on screen. When the person may be elsewhere in Heidrun, `flash` and `vibrate` reach those who are looking or holding the phone, and a short `speak -i` reaches those who are listening, when nothing on screen would say it.
 
 ## Testing
 
@@ -283,7 +283,7 @@ Turn your script on in Settings, Extras, Scripts, and reload it after each chang
 4. **Double-tap each button**, and listen. You should hear what happened, from a live text or a toast, once. Note where focus is afterwards.
 5. **Check states.** A chosen button should say selected; one that can't be used, disabled. Double-tap a disabled one: nothing should happen.
 6. **Explore by touch**, dragging a finger round the screen, to find anything a swipe skipped, or anything read twice.
-7. **Try the settings that change speech**: Speak with set to Screen reader and to Text-to-speech, Scripts can speak off, and Heydrun's notes read aloud on and off. With them off, can you still find every echo?
+7. **Try the settings that change speech**: Speak with set to Screen reader and to Text-to-speech, Scripts can speak off, and Heidrun's notes read aloud on and off. With them off, can you still find every echo?
 
 ### With the sound off
 
@@ -365,10 +365,10 @@ on SIGNAL:remind_due {
 - `$int` makes the minutes a whole number; anything that isn't a number becomes 0, which the next line turns away.
 - `timer` waits that many milliseconds (60000 to a minute), then runs `SIGNAL:remind_due`, handing it everything after the minutes, `$2-`.
 - The echo confirms it, in the chat, where you can check it later.
-- When the time comes, `on SIGNAL:remind_due` puts the reminder in the same buffer you set it from, and posts it as a notification. The notification is what alerts you, with the sound and vibration of the Scripts category, whether Heydrun is open or not, and it waits in the shade until you've seen it.
-- `flash` is for when you're looking at Heydrun with the sound off. With Heydrun closed, it does nothing.
+- When the time comes, `on SIGNAL:remind_due` puts the reminder in the same buffer you set it from, and posts it as a notification. The notification is what alerts you, with the sound and vibration of the Scripts category, whether Heidrun is open or not, and it waits in the shade until you've seen it.
+- `flash` is for when you're looking at Heidrun with the sound off. With Heidrun closed, it does nothing.
 
-During Do not disturb, the notification comes without sound and the flash is held, so the reminder waits for you quietly. A reminder is lost if scripts are reloaded or Android closes Heydrun.
+During Do not disturb, the notification comes without sound and the flash is held, so the reminder waits for you quietly. A reminder is lost if scripts are reloaded or Android closes Heidrun.
 
 ### Turn cue
 
@@ -396,7 +396,7 @@ on TEXT:*to play* {
 - `flash` and `vibrate mention` are for everyone looking at the screen or holding the phone.
 - `speak -i` is the one place in these examples where speaking is right. The bot's line is already on screen, so an echo or a toast would only repeat "Red to play". What it doesn't say is that red is you, and someone listening would have to stop, find the line and work that out while the game moves on. "Your turn", said at once, cutting in, is the part that matters, and it isn't anywhere on screen.
 
-Because the bot's line doesn't contain your nick, Heydrun doesn't treat it as a mention, so none of this doubles up with its own alerts. None of it happens while Heydrun is closed, or during Do not disturb.
+Because the bot's line doesn't contain your nick, Heidrun doesn't treat it as a mention, so none of this doubles up with its own alerts. None of it happens while Heidrun is closed, or during Do not disturb.
 
 ### What I missed
 
@@ -419,7 +419,7 @@ on DND:off {
 }
 ```
 
-- `on HIGHLIGHT` runs for a live line from someone else that mentions you, or a private message, in any buffer, whether Heydrun is open or not.
+- `on HIGHLIGHT` runs for a live line from someone else that mentions you, or a private message, in any buffer, whether Heidrun is open or not.
 - While Do not disturb is on, `push` adds the time, the buffer, the nick and the message to a list.
 - `on DND:off` runs as Do not disturb ends. With nothing kept, it stops.
 - `toast` says how many, on screen, where TalkBack usually reads it too.
@@ -477,7 +477,7 @@ on SPEAK {
 - `on SPEAK` runs just before a line is read aloud.
 - A message has a sender in `$nick`; events don't. The first line leaves messages alone.
 - `$re_replace` takes out the user@host in brackets before "has". The pattern is in quotes so its brackets and spaces are kept as written.
-- The three `$replace` lines shorten the wording. They only match Heydrun's English wording; in another language, change the words to match what you hear.
+- The three `$replace` lines shorten the wording. They only match Heidrun's English wording; in another language, change the words to match what you hear.
 - `rewrite` says the shorter version. The chat still shows the full line.
 
 **Brief wording** and **Hide hostnames in join/part/quit messages** also take out the user@host, without a script; this one shortens the rest.

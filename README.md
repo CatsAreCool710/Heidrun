@@ -1,8 +1,8 @@
-# Heydrun
+# Heidrun
 
 <div align="center">
 
-<img src="branding/heydrun_logo_1024.png" width="160" height="160" alt="Heydrun's logo: a blue morpho butterfly in a lavender speech bubble on deep purple. Its blue upper wings are two speech bubbles, the left one with the braille letter h; its round blue lower wings have spokes like wheels; its antennae send out sound waves; and a red rose makes the big bubble's tail.">
+<img src="branding/heidrun_logo_1024.png" width="160" height="160" alt="Heidrun's logo: a blue morpho butterfly in a lavender speech bubble on deep purple. Its blue upper wings are two speech bubbles, the left one with the braille letter h; its round blue lower wings have spokes like wheels; its antennae send out sound waves; and a red rose makes the big bubble's tail.">
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://developer.android.com)
@@ -13,13 +13,13 @@
 
 ---
 
-Heydrun is a free and open source IRC client for Android, built first for screen reader and braille users, and then taken rather too far: it talks, plays sounds, vibrates in a dozen distinct patterns, takes irssi-style keys and commands, and has a setting for nearly everything, which you can also change by typing. It is based on [HexDroid](https://github.com/boxlabss/HexDroid) by boxlabs, and keeps all of HexDroid's features: IRCv3, SASL, TLS, bouncers, DCC file transfers, end-to-end encrypted chat, Tor, scripting and more.
+Heidrun is a free and open source IRC client for Android, built first for screen reader and braille users, and then taken rather too far: it talks, plays sounds, vibrates in a dozen distinct patterns, takes irssi-style keys and commands, and has a setting for nearly everything, which you can also change by typing. It is based on [HexDroid](https://github.com/boxlabss/HexDroid) by boxlabs, and keeps all of HexDroid's features: IRCv3, SASL, TLS, bouncers, DCC file transfers, end-to-end encrypted chat, Tor, scripting and more.
 
 > **Requirements:** Android 8.0 (API 26) or higher &nbsp;·&nbsp; **License:** GPLv3
 
 ## Still in development
 
-Heydrun changes quickly. Some things may not work as expected, and some wording may be unclear or wrong, in English or in translation. Please [report what you find](https://github.com/CatsAreCool710/Heydrun/issues). It's written with AI help; see [How Heydrun is made](#how-heydrun-is-made).
+Heidrun changes quickly. Some things may not work as expected, and some wording may be unclear or wrong, in English or in translation. Please [report what you find](https://github.com/CatsAreCool710/Heidrun/issues). It's written with AI help; see [How Heidrun is made](#how-heidrun-is-made).
 
 ---
 
@@ -32,8 +32,8 @@ Heydrun changes quickly. Some things may not work as expected, and some wording 
 - **Brief wording** leaves out the "37 of 400" position and the user@host on joins, so a line fits a braille display sooner; repeated emoji can be counted ("3 face with tears of joy") or left out
 - What's read aloud is chosen kind by kind: channel and private messages, notices, server replies, each event, and the rest, with `/set speech_levels +JOINS -CRAP` taking irssi's names
 - Mentions and private messages from other buffers can be read as they arrive, each with its own switch, such as "alice in #rust: hi"; a new query opening is said, such as "New query with NickServ"; and someone starting to type can be said or sounded
-- Speech commands: `/ftts` to turn reading aloud on and off, `/speak`, `/stfu`, `/last` and `/catchup` to read back, `/speechignore` for a noisy nick, `/spell`, `/count`, `/lag`, and the speed and pitch of Heydrun's own voice
-- **Do not disturb** of Heydrun's own: `/dnd 30`, `/dnd until 14:30` or More actions quietens its sounds, speech, vibration and flashes, while connection alerts, private messages and chosen nicks still get through
+- Speech commands: `/ftts` to turn reading aloud on and off, `/speak`, `/stfu`, `/last` and `/catchup` to read back, `/speechignore` for a noisy nick, `/spell`, `/count`, `/lag`, and the speed and pitch of Heidrun's own voice
+- **Do not disturb** of Heidrun's own: `/dnd 30`, `/dnd until 14:30` or More actions quietens its sounds, speech, vibration and flashes, while connection alerts, private messages and chosen nicks still get through
 - Days and the first unread message are headings, so heading navigation moves through the backlog a day at a time; buffers can open at the first unread
 - Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do buffers (close) and people in the nicklist (query, whois, mention); failed sends say so and offer Send again; deleting asks first
 - Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words; screens, sheets and dialogs announce themselves, and focus follows you after a jump
@@ -96,20 +96,20 @@ Found something that doesn't work with your screen reader? Please report it, alo
 
 Most of HexDroid's own extras still work between the two apps:
 
-- **Encrypted chats** with `+AGE` and `+OK` work between Heydrun and HexDroid. `+AGM` doesn't any more: Heydrun's is version 2, which ties each message to its sender and refuses old ones replayed live, and HexDroid speaks version 1, which Heydrun reads only from history. Heydrun's plugins for HexChat, irssi and WeeChat, in [`aes-client-plugins`](aes-client-plugins), speak version 2. The protocols are documented in [`dev-docs`](dev-docs/README.md).
-- **Read receipts**, a HexDroid feature: in queries, when you both use Heydrun or HexDroid with Read receipts on, each can see when the other has read their messages. It isn't an IRC standard; other clients ignore it.
-- **Backups** made by HexDroid can be restored in Heydrun.
+- **Encrypted chats** with `+AGE` and `+OK` work between Heidrun and HexDroid. `+AGM` doesn't any more: Heidrun's is version 2, which ties each message to its sender and refuses old ones replayed live, and HexDroid speaks version 1, which Heidrun reads only from history. Heidrun's plugins for HexChat, irssi and WeeChat, in [`aes-client-plugins`](aes-client-plugins), speak version 2. The protocols are documented in [`dev-docs`](dev-docs/README.md).
+- **Read receipts**, a HexDroid feature: in queries, when you both use Heidrun or HexDroid with Read receipts on, each can see when the other has read their messages. It isn't an IRC standard; other clients ignore it.
+- **Backups** made by HexDroid can be restored in Heidrun.
 
 ---
 
 ## Documentation
 
-The guides are in [`docs`](docs/index.md), published at [dev.terrible.fail/heydrun/docs](https://dev.terrible.fail/heydrun/docs/) for the stable release and [dev.terrible.fail/heydrun/docs/dev](https://dev.terrible.fail/heydrun/docs/dev/) for dev builds, with scripts at [dev.terrible.fail/heydrun/scripts](https://dev.terrible.fail/heydrun/scripts/), by `sh tools/site/deploy.sh`. Developer documentation is in [`dev-docs`](dev-docs/README.md), and on the site under Developers.
+The guides are in [`docs`](docs/index.md), published at [dev.terrible.fail/heidrun/docs](https://dev.terrible.fail/heidrun/docs/) for the stable release and [dev.terrible.fail/heidrun/docs/dev](https://dev.terrible.fail/heidrun/docs/dev/) for dev builds, with scripts at [dev.terrible.fail/heidrun/scripts](https://dev.terrible.fail/heidrun/scripts/), by `sh tools/site/deploy.sh`. Developer documentation is in [`dev-docs`](dev-docs/README.md), and on the site under Developers.
 
-- [Installing Heydrun](docs/install.md)
+- [Installing Heidrun](docs/install.md)
 
 - [Getting started](docs/getting-started.md)
-- [Using Heydrun with a screen reader](docs/screen-readers.md)
+- [Using Heidrun with a screen reader](docs/screen-readers.md)
 - [Features](docs/features.md)
 - [Commands](docs/commands.md)
 - [Settings reference](docs/reference.md)
@@ -125,14 +125,14 @@ The guides are in [`docs`](docs/index.md), published at [dev.terrible.fail/heydr
 
 ## Install
 
-Download the [latest stable release](https://github.com/CatsAreCool710/Heydrun/releases/latest).
+Download the [latest stable release](https://github.com/CatsAreCool710/Heidrun/releases/latest).
 
-- **Stable:** the [latest release](https://github.com/CatsAreCool710/Heydrun/releases/latest) that isn't marked pre-release.
-- **Dev:** pre-releases named like `v1.8.0-dev.300` on the [releases page](https://github.com/CatsAreCool710/Heydrun/releases), built from the `dev` branch on every change. They have the newest features and fixes, and may have new bugs, or features still pretending to be bugs.
+- **Stable:** the [latest release](https://github.com/CatsAreCool710/Heidrun/releases/latest) that isn't marked pre-release.
+- **Dev:** pre-releases named like `v1.8.0-dev.300` on the [releases page](https://github.com/CatsAreCool710/Heidrun/releases), built from the `dev` branch on every change. They have the newest features and fixes, and may have new bugs, or features still pretending to be bugs.
 
 Both are the same app, signed with the same key, so you can move from stable to dev, and back to the next stable release, without uninstalling.
 
-**Keeping up to date with [Obtainium](https://github.com/ImranR98/Obtainium):** add Heydrun with [this link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/CatsAreCool710/Heydrun), or add `https://github.com/CatsAreCool710/Heydrun` in Obtainium yourself. For dev builds, turn on **Include prereleases** in Heydrun's settings in Obtainium.
+**Keeping up to date with [Obtainium](https://github.com/ImranR98/Obtainium):** add Heidrun with [this link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/CatsAreCool710/Heidrun), or add `https://github.com/CatsAreCool710/Heidrun` in Obtainium yourself. For dev builds, turn on **Include prereleases** in Heidrun's settings in Obtainium.
 
 ---
 
@@ -148,8 +148,8 @@ Both are the same app, signed with the same key, so you can move from stable to 
 ## Build from source
 
 ```bash
-git clone https://github.com/CatsAreCool710/Heydrun.git
-cd Heydrun
+git clone https://github.com/CatsAreCool710/Heidrun.git
+cd Heidrun
 ./gradlew assembleRelease
 ```
 
@@ -165,13 +165,13 @@ No ads, analytics, crash reporters, or third-party SDKs. The app communicates on
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). It includes HexDroid's history, which Heydrun shares.
+See [CHANGELOG.md](CHANGELOG.md). It includes HexDroid's history, which Heidrun shares.
 
 ---
 
-## How Heydrun is made
+## How Heidrun is made
 
-Much of Heydrun's code, guides and translations are written with AI coding tools, mainly Claude, directed by its maintainer, a programmer who uses a screen reader every day. The maintainer reviews all of the AI's code before it goes in. Changes are built and unit-tested before they're committed, and many are tried on a real phone with a screen reader.
+Much of Heidrun's code, guides and translations are written with AI coding tools, mainly Claude, directed by its maintainer, a programmer who uses a screen reader every day. The maintainer reviews all of the AI's code before it goes in. Changes are built and unit-tested before they're committed, and many are tried on a real phone with a screen reader.
 
 Even so, AI can get things wrong in ways that aren't obvious, and most translations haven't been checked by a native speaker yet. If something looks wrong, reads oddly or doesn't work with your screen reader, please report it.
 
@@ -181,13 +181,13 @@ If software made with AI isn't for you, that's completely fine, and no hard feel
 
 ## Support
 
-Ask in #heydrun on irc.stormux.org (port 6697, TLS). Stormux is first in Heydrun's network list and joins #heydrun for you. Bugs and feature requests are welcome [on GitHub](https://github.com/CatsAreCool710/Heydrun/issues) too.
+Ask in #heidrun on irc.stormux.org (port 6697, TLS). Stormux is first in Heidrun's network list and joins #heidrun for you. Bugs and feature requests are welcome [on GitHub](https://github.com/CatsAreCool710/Heidrun/issues) too.
 
 You can also email [jticket@terrible.fail](mailto:jticket@terrible.fail), or find Jeremiah on Mastodon, [@jticket@kuupiaq.social](https://kuupiaq.social/@jticket).
 
 ## Contributing
 
-Bug reports, translations and pull requests are welcome, especially from screen reader and braille users. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to report a bug, build Heydrun and make a change, and everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). AI coding agents also have [AGENTS.md](AGENTS.md).
+Bug reports, translations and pull requests are welcome, especially from screen reader and braille users. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to report a bug, build Heidrun and make a change, and everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). AI coding agents also have [AGENTS.md](AGENTS.md).
 
 Work goes to the `dev` branch, which publishes a dev pre-release on every push; `main` holds stable releases. See [dev-docs/releasing.md](dev-docs/releasing.md).
 
@@ -195,15 +195,15 @@ Work goes to the `dev` branch, which publishes a dev pre-release on every push; 
 
 ## Credits and license
 
-Heydrun is a fork of [HexDroid](https://github.com/boxlabss/HexDroid), © boxlabs and contributors. Thank you to them for the client this is built on.
+Heidrun is a fork of [HexDroid](https://github.com/boxlabss/HexDroid), © boxlabs and contributors. Thank you to them for the client this is built on.
 
-Heydrun is a modified version of HexDroid, changed throughout since 23 November 2026. Its code is copyright © 2026 boxlabs and © 2026 Heydrun contributors, under the GNU General Public License, version 3 or later, as each source file says.
+Heidrun is a modified version of HexDroid, changed throughout since 23 November 2026. Its code is copyright © 2026 boxlabs and © 2026 Heidrun contributors, under the GNU General Public License, version 3 or later, as each source file says.
 
-Most of Heydrun's sounds come from [irssi-sound](https://git.stormux.org/storm/irssi-sound), by Jeremiah Ticket and Storm Dragon, released under the WTFPL. The rest are Heydrun's own, made in irssi-sound's style.
+Most of Heidrun's sounds come from [irssi-sound](https://git.stormux.org/storm/irssi-sound), by Jeremiah Ticket and Storm Dragon, released under the WTFPL. The rest are Heidrun's own, made in irssi-sound's style.
 
 Off-the-Record uses [otr4j](https://github.com/jitsi/otr4j), under the Apache License 2.0.
 
-Every library, font and sound Heydrun includes, with its licence, is listed in About, Licences; the texts are in [app/src/main/assets/licenses](app/src/main/assets/licenses).
+Every library, font and sound Heidrun includes, with its licence, is listed in About, Licences; the texts are in [app/src/main/assets/licenses](app/src/main/assets/licenses).
 
 ```
 This program is free software: you can redistribute it and/or modify
@@ -216,4 +216,4 @@ Full license text in [LICENSE](LICENSE).
 
 ## Fonts
 
-Heydrun bundles Open Sans, Inter, JetBrains Mono and Atkinson Hyperlegible, unmodified, each under the SIL Open Font License 1.1. Their licences and copyrights are in [app/src/main/assets/licenses](app/src/main/assets/licenses), which ship inside the app.
+Heidrun bundles Open Sans, Inter, JetBrains Mono and Atkinson Hyperlegible, unmodified, each under the SIL Open Font License 1.1. Their licences and copyrights are in [app/src/main/assets/licenses](app/src/main/assets/licenses), which ship inside the app.

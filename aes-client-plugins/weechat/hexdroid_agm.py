@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-HeydrunIRC - An IRC Client for Android
+HeidrunIRC - An IRC Client for Android
 Copyright (C) 2026 boxlabs
 
 This program is free software: you can redistribute it and/or modify
@@ -20,10 +20,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 hexdroid_agm.py
 
-WeeChat script for Heydrun's +AGM end-to-end encryption.
+WeeChat script for Heidrun's +AGM end-to-end encryption.
 
 Adds AES-256-GCM encrypt/decrypt to WeeChat so desktop/terminal users can
-interoperate with Heydrun mobile users (and with the HexChat and irssi AGM
+interoperate with Heidrun mobile users (and with the HexChat and irssi AGM
 plugins) running the same pre-shared key. The wire format, AAD construction,
 safety numbers and base64 conventions all match those clients byte for byte.
 
@@ -46,7 +46,7 @@ Commands (case-insensitive subcommands of /agm):
 
 Storage: <weechat_data_dir>/hexdroid_agm_keys.json, file mode 0600 on Unix.
 
-Wire format (documented in docs/agm-wire-format.md in the Heydrun repo):
+Wire format (documented in docs/agm-wire-format.md in the Heidrun repo):
 
    +AGM <base64(version || nonce || ciphertext || tag)>
 
@@ -74,7 +74,7 @@ SCRIPT_NAME    = "hexdroid_agm"
 SCRIPT_AUTHOR  = "boxlabs"
 SCRIPT_VERSION = "1.0.0"
 SCRIPT_LICENSE = "GPL-3.0-or-later"
-SCRIPT_DESC    = "Heydrun +AGM (AES-256-GCM) end-to-end encryption support"
+SCRIPT_DESC    = "Heidrun +AGM (AES-256-GCM) end-to-end encryption support"
 
 try:
     import weechat  # type: ignore
@@ -147,7 +147,7 @@ def _b64_decode_any(b64):
 
 def _b64_encode_nopad(raw):
     """Standard RFC-4648 base64, no padding, no line breaks - exactly what
-    Heydrun and the HexChat/irssi plugins emit."""
+    Heidrun and the HexChat/irssi plugins emit."""
     return base64.b64encode(raw).decode("ascii").rstrip("=")
 
 
@@ -267,7 +267,7 @@ def _aad_context(my_nick, target):
 def _aad_v2(aad_context, sender):
     """Version 2's AAD: the version, the conversation and the sender, lowercased, so a message
        can't be moved to another conversation or passed off as someone else's."""
-    return ("heydrun/+AGM/v2\x00" + aad_context.lower() + "\x00" + sender.lower()).encode("utf-8")
+    return ("heidrun/+AGM/v2\x00" + aad_context.lower() + "\x00" + sender.lower()).encode("utf-8")
 
 
 def _encrypt(plaintext, key, aad_context, sender):
@@ -341,7 +341,7 @@ def _replay_seen(key, aad_context, nonce):
 
 
 # --------------------------------------------------------------------------- #
-# Fingerprint (safety number). Matches Heydrun's E2eFingerprint: SHA-256 over
+# Fingerprint (safety number). Matches Heidrun's E2eFingerprint: SHA-256 over
 # (scheme_byte || key), truncated to 40 bits, Crockford base32 with a hyphen at
 # the midpoint: "K4XR-T9BS". scheme_byte is 0x00 for AGM.
 
@@ -719,7 +719,7 @@ if __name__ == "__main__":
 
         weechat.hook_command(
             "agm",
-            "Heydrun +AGM (AES-256-GCM) end-to-end encryption",
+            "Heidrun +AGM (AES-256-GCM) end-to-end encryption",
             "gen [<target>]"
             " || set <target> <base64>"
             " || clear [<target>]"

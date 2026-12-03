@@ -1,0 +1,29 @@
+Categories:
+  - Internet
+  - Connectivity
+License: GPL-3.0-or-later
+AuthorName: Terrible Fail
+WebSite: https://dev.terrible.fail/heidrun
+SourceCode: https://github.com/CatsAreCool710/Heidrun
+IssueTracker: https://github.com/CatsAreCool710/Heidrun/issues
+Changelog: https://github.com/CatsAreCool710/Heidrun/blob/HEAD/CHANGELOG.md
+
+RepoType: git
+Repo: https://github.com/CatsAreCool710/Heidrun.git
+
+Binaries: https://github.com/CatsAreCool710/Heidrun/releases/download/v%v/heidrun-v%v.apk
+
+AllowedAPKSigningKeys: FILL_IN
+
+Builds:
+  - versionName: 1.8.6
+    versionCode: 1291
+    commit: v1.8.6
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 1.8.6
+CurrentVersionCode: 1291

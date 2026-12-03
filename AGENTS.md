@@ -1,14 +1,14 @@
 # Notes for AI coding agents
 
-These are the rules for AI agents working on Heydrun, such as Claude Code, Codex or Copilot. Human contributors follow the same ones, in [CONTRIBUTING.md](CONTRIBUTING.md); this file adds what an agent needs to know.
+These are the rules for AI agents working on Heidrun, such as Claude Code, Codex or Copilot. Human contributors follow the same ones, in [CONTRIBUTING.md](CONTRIBUTING.md); this file adds what an agent needs to know.
 
-## What Heydrun is
+## What Heidrun is
 
 An accessible, overengineered IRC client for Android, built first for screen reader and braille users. It's a fork of [HexDroid](https://github.com/boxlabss/HexDroid) and still talks to it. The maintainer is blind and reviews changes by ear and braille, so describe anything visual in words.
 
 ## Layout
 
-- `app/src/main/java/fail/terrible/dev/heydrun/`: the app. The package and the application id are both `fail.terrible.dev.heydrun`. Protocol labels named for HexDroid (`hexdroid/+AGE/...`, `hexdroid.org/read`) stay as they are, so Heydrun stays compatible with HexDroid and the plugins.
+- `app/src/main/java/fail/terrible/dev/heidrun/`: the app. The package and the application id are both `fail.terrible.dev.heidrun`. Protocol labels named for HexDroid (`hexdroid/+AGE/...`, `hexdroid.org/read`) stay as they are, so Heidrun stays compatible with HexDroid and the plugins.
   - `IrcCore.kt`, `IrcSession.kt`, `IrcMessages.kt`, `IrcMessageHandler.kt`: the IRC protocol
   - `IrcViewModel*.kt`: app state and behaviour, split by area as extension functions
   - `ui/`: Jetpack Compose screens; `ui/Settings*.kt` are the settings categories, and `ui/NetworkEdit*.kt` the network editor, one function per section
@@ -77,7 +77,7 @@ Plain language, sentence case, as Android's own settings write it. A label start
 
 ### Docs
 
-Update the guides in `docs` and the Unreleased section at the top of `CHANGELOG.md` when something people notice changes, including renamed settings. Changelog lines go under Added, Changed, Removed, Fixed or Security, one line each; Fixed is only for what was wrong in a release (see `dev-docs/releasing.md`). Commit subjects are listed in each dev build's notes, so say what changed for someone using Heydrun.
+Update the guides in `docs` and the Unreleased section at the top of `CHANGELOG.md` when something people notice changes, including renamed settings. Changelog lines go under Added, Changed, Removed, Fixed or Security, one line each; Fixed is only for what was wrong in a release (see `dev-docs/releasing.md`). Commit subjects are listed in each dev build's notes, so say what changed for someone using Heidrun.
 
 ## Before you finish
 

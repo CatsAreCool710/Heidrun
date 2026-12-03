@@ -1,8 +1,8 @@
-# Heydrun's scripting
+# Heidrun's scripting
 
 A `.hex` script is a small, sandboxed program that reacts to chat events, talks to
 the network, draws UI, and calls HTTP/JSON. The interpreter (parser + backend +
-view renderer) is part of Heydrun; Heydrun comes with no scripts. You add the ones you want,
+view renderer) is part of Heidrun; Heidrun comes with no scripts. You add the ones you want,
 such as `imgpaste.hex`, `translate.hex` and `whoisfilter.hex`, from
 [the script catalogue](installing-scripts.md), or write your own with **New script** on the
 Scripts screen, in Settings, Extras. The poker table below is an example of a script that draws a screen.
@@ -13,7 +13,7 @@ reader users alike. [Accessible scripts](scripting-for-screen-readers.md) shows 
 complete examples; §16 sums it up.
 
 Implementations: (`HexParser`, `HexScriptBackend`,
-`HexView`, `ScriptSurface`, `ScriptEngine`, `HeydrunScriptHost`)
+`HexView`, `ScriptSurface`, `ScriptEngine`, `HeidrunScriptHost`)
 
 ---
 
@@ -65,8 +65,8 @@ as `true` or `false`, so `if (%greet) {... }` works. An option can also hold a n
 ```
 
 They show as fields to type in, and the script reads what's typed. Options can be set by
-typing too, as `/set` sets Heydrun's own: `/set greeter.greet off`, `/set greeter.count 7`,
-`/set -default greeter.count`; `/set` alone lists them after Heydrun's settings. A change is
+typing too, as `/set` sets Heidrun's own: `/set greeter.greet off`, `/set greeter.count 7`,
+`/set -default greeter.count`; `/set` alone lists them after Heidrun's settings. A change is
 kept with the script's saved variables (see `set -p`), and reaches the script at once.
 
 ### Help for its commands
@@ -101,10 +101,10 @@ unset %count
 `inc`, `dec` and `unset` take the variable **name** (`inc %count`), not its value.
 
 ### Saved `set -p`
-`set -p %name <value>` sets a global and saves it, so it's there again after Heydrun
+`set -p %name <value>` sets a global and saves it, so it's there again after Heidrun
 restarts or the script reloads: a counter, a score, a setting someone chose. Lists and maps
 are saved whole. Each script keeps its own, and they go when the script is removed; `unset`
-forgets one. Saved values stay on the phone, in Heydrun's own storage, up to 256 KB a script.
+forgets one. Saved values stay on the phone, in Heidrun's own storage, up to 256 KB a script.
 
 ```
 on LOAD { if ($len(%greeted) == 0) { set -p %greeted 0 } }
@@ -152,7 +152,7 @@ These read the same in any handler:
 | `$screen.landscape` / `$screen.tv` | `1` or `0` |
 | `$screen.width` / `$screen.height` | the display size in dp, for choosing a `view` layout |
 | `$screen.reader` | `1` while a screen reader using explore by touch, such as TalkBack, is on, otherwise `0` |
-| `$screen.dnd` | `1` while Heydrun's Do not disturb is on, otherwise `0` |
+| `$screen.dnd` | `1` while Heidrun's Do not disturb is on, otherwise `0` |
 | `$screen.motion` | `0` when the phone's Remove animations is on, otherwise `1` |
 
 ### Positional arguments `$0 $1 $2...`
@@ -197,7 +197,7 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | `RAWMODE` | any channel MODE line, once | `$text` e.g. `+bv *!*@host alice` |
 | `TOPIC` | the topic changes | `$text` is the new topic |
 | `INVITE` | you're invited | `$nick` invited you to `$chan`; `echo $chan` would open that buffer, so use `echo -a` |
-| `CTCP` | a CTCP request (not `/me`) | `$text` e.g. `VERSION` or `PING 1234`; Heydrun still answers the ones it knows |
+| `CTCP` | a CTCP request (not `/me`) | `$text` e.g. `VERSION` or `PING 1234`; Heidrun still answers the ones it knows |
 | `CTCPREPLY` | a reply to a CTCP you sent | `$text` is the command and reply |
 | `SNOTICE` | a server notice, alongside NOTICE | |
 | `NOTIFY` / `UNOTIFY` | someone on your `/monitor` list comes online / goes offline | `$nick` |
@@ -208,10 +208,10 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | `CONNECT` | registration completes on a network | identify or join channels here |
 | `DISCONNECT` | a connection that was up closes | `$text` is the reason; a failed connect attempt doesn't count |
 | `SPEAK` | a line in the buffer on screen is about to be read aloud | `$text` is what would be said, `$nick` the sender (empty for events and alerts), `$isme` true for your own line; can `rewrite` or `halt` it. Encrypted lines only while Scripts can read encrypted messages is on |
-| `HIGHLIGHT` | a live line from someone else mentions you, or a private message arrives, in any buffer | `$nick`, `$text`, `$chan` (for a private message, the query), `$isprivate`. Not for history or your own lines; encrypted lines only while Scripts can read encrypted messages is on. Runs whether Heydrun is open or not |
+| `HIGHLIGHT` | a live line from someone else mentions you, or a private message arrives, in any buffer | `$nick`, `$text`, `$chan` (for a private message, the query), `$isprivate`. Not for history or your own lines; encrypted lines only while Scripts can read encrypted messages is on. Runs whether Heidrun is open or not |
 | `TYPING` | someone starts typing in a channel or query | `$nick`, `$chan` (for a query, their nick), `$isprivate`; `$text` is empty. Only while Show others' typing indicators is on, and only on servers that send typing notices |
-| `BUFFER` | you move to another buffer | `$chan` and `$network` are the buffer you moved to; `$text` is empty. Not when Heydrun opens or comes to the front (see APPACTIVE) |
-| `DND` | Heydrun's Do not disturb turns on or off, however it was done | `$text` is `on` or `off`, so `on DND:off` runs only as it ends; `$chan` is the buffer you're in |
+| `BUFFER` | you move to another buffer | `$chan` and `$network` are the buffer you moved to; `$text` is empty. Not when Heidrun opens or comes to the front (see APPACTIVE) |
+| `DND` | Heidrun's Do not disturb turns on or off, however it was done | `$text` is `on` or `off`, so `on DND:off` runs only as it ends; `$chan` is the buffer you're in |
 | `URL` | a link is added to the Links list | `$url` is the link, `$text` the whole message, `$nick` who posted it, `$chan` where. Once for each link in a line. Only while **Collect links** is on, so only for live lines, and your own only with **Include your own links**; links in encrypted buffers only while Keep encrypted messages is on. An `on URL:<pattern>` filter matches `$text`, so `on URL:*youtube*` works |
 | `AWAY` | you go away or come back, or someone does, on servers with away-notify | `$nick`, `$away` is `true` or `false`, `$text` the away message, `$isme` when it's you. Not for a changed message |
 | `ACCOUNT` | someone logs in to or out of their services account, you included, on servers with account-notify | `$nick`, `$account` (empty when logged out), `$isme` |
@@ -228,12 +228,12 @@ filter and test `$chan` or `$nick` in the body instead.
 
 Headers pasted from mIRC work too: `on *:TEXT:*hello*:#:{` is read as
 `<level>:<event>:<match>:<target>:`. The level (and prefixes such as `@` or `!`) is
-ignored, since Heydrun has no user levels. The match text works like a filter (it may
+ignored, since Heidrun has no user levels. The match text works like a filter (it may
 contain spaces and colons); with a `$` in the level it's a regex instead, as in
 `on $*:TEXT:/^!seen (\S+)/i:#:{`. The target is `#` for channels, `?` for private
 messages, `*` for both, or a comma list such as `#help,#dev`. `on *:SIGNAL:name:` and
 `on *:START:` work too, as `on SIGNAL:name` and `on LOAD`. For JOIN, PART, KICK and MODE the target is
-the channel list. A handler for an event Heydrun never raises is reported in the script
+the channel list. A handler for an event Heidrun never raises is reported in the script
 log at load, rather than silently never running.
 
 The IRC events (JOIN through DISCONNECT) fire only for live traffic, never for history
@@ -279,7 +279,7 @@ on SPEAK:*http* { rewrite $re_replace($text, "https?://\S+", "link") }
 ```
 
 `HIGHLIGHT`, `TYPING`, `BUFFER`, `DND` and `URL` report what happened, like the IRC events, and
-can't `rewrite` or `halt` anything. HIGHLIGHT comes alongside Heydrun's own alerts for a
+can't `rewrite` or `halt` anything. HIGHLIGHT comes alongside Heidrun's own alerts for a
 mention, not instead of them, so a handler that alerts again makes it twice as loud; use it
 to keep, forward or count mentions rather than to sound them. BUFFER is how a script knows
 which buffer you're in, as there's no field for it:
@@ -313,7 +313,7 @@ One command per statement (verb first). Full set:
 | `setat %map <key> <value>` | set a map/list entry |
 | `unsetat %map <key>` | take a map's entry out, or a list's item at that index |
 | `rewrite <text>` | replace the current event's text (TEXT/ACTION/INPUT/NUMERIC), or what's said (SPEAK) |
-| `echo <buffer> <text>` | print a local line into `<buffer>` (not sent to the server). `-a` is the buffer you're in, `-s` the server buffer; a variable that's empty (like `$chan` in QUIT) also means the one you're in. An echo into the buffer on screen just after a command you typed is read aloud as that command's result, as Heydrun's own are |
+| `echo <buffer> <text>` | print a local line into `<buffer>` (not sent to the server). `-a` is the buffer you're in, `-s` the server buffer; a variable that's empty (like `$chan` in QUIT) also means the one you're in. An echo into the buffer on screen just after a command you typed is read aloud as that command's result, as Heidrun's own are |
 | `msg <buffer> <text>` | send a PRIVMSG to `<buffer>`; if `<buffer>` is a variable that's empty, nothing is sent |
 | `raw <line>` | send a raw IRC line |
 | `signal <name> [args…]` | fire `SIGNAL:<name>` now |
@@ -331,19 +331,19 @@ One command per statement (verb first). Full set:
 | `return [value]` / `halt` / `break` / `continue` | control flow (§7); `return <value>` gives a value back to a `$name()` call |
 | `<aliasname> [args…]` | call another alias |
 | `toast <text>` | show a brief on-screen notice; TalkBack usually reads it |
-| `notify <text>` | post a notification in Heydrun's Scripts category, whether Heydrun is open or not; its title is the buffer the script ran in, such as the channel of the message or where its command was typed, and tapping it opens that buffer. A script that ran with no buffer, such as from a timer, uses the buffer on screen. Needs Show notifications on; posted without sound during Do not disturb. Colour codes are removed and the text cut to 1000 characters |
+| `notify <text>` | post a notification in Heidrun's Scripts category, whether Heidrun is open or not; its title is the buffer the script ran in, such as the channel of the message or where its command was typed, and tapping it opens that buffer. A script that ran with no buffer, such as from a timer, uses the buffer on screen. Needs Show notifications on; posted without sound during Do not disturb. Colour codes are removed and the text cut to 1000 characters |
 | `flash` | flash the edge of the screen once, as for a mention, whether or not Flash for mentions is on; with Remove animations on it shows and goes without fading |
-| `vibrate [mention\|private]` | play Heydrun's mention or private message vibration; with anything else, or nothing, a short knock. Needs In-app vibration on, and follows Vibration type, Vibration strength and Vibrate even on silent |
-| `sound <name>` | play one of Heydrun's in-app sounds: `message`, `action`, `notice`, `private`, `mention`, `highlight`, `join`, `part`, `quit`, `nick`, `topic`, `typing`, `invite`, `kick`, `dcc`, `online`, `offline`, `connected`, `disconnected`, `op`, `deop`, `voice`, `devoice`, `banned`, `locked`, `netsplit`, `knock`, `identify`, `identified`, `identifyfailed` or `memo`. Follows In-app sounds and that sound's own switch, vibrates as that sound does, and shows its caption when Captions for sounds is on (all but message, action and notice have one). An unknown name is ignored |
-| `speak <text>` | say `<text>` aloud through the user's Speak with choice (screen reader or Heydrun's voice), for a spoken cue that isn't on screen. Not for ordinary output: a screen reader already reads what's shown. Only while Scripts can speak is on; colour codes removed, cut to 500 characters |
+| `vibrate [mention\|private]` | play Heidrun's mention or private message vibration; with anything else, or nothing, a short knock. Needs In-app vibration on, and follows Vibration type, Vibration strength and Vibrate even on silent |
+| `sound <name>` | play one of Heidrun's in-app sounds: `message`, `action`, `notice`, `private`, `mention`, `highlight`, `join`, `part`, `quit`, `nick`, `topic`, `typing`, `invite`, `kick`, `dcc`, `online`, `offline`, `connected`, `disconnected`, `op`, `deop`, `voice`, `devoice`, `banned`, `locked`, `netsplit`, `knock`, `identify`, `identified`, `identifyfailed` or `memo`. Follows In-app sounds and that sound's own switch, vibrates as that sound does, and shows its caption when Captions for sounds is on (all but message, action and notice have one). An unknown name is ignored |
+| `speak <text>` | say `<text>` aloud through the user's Speak with choice (screen reader or Heidrun's voice), for a spoken cue that isn't on screen. Not for ordinary output: a screen reader already reads what's shown. Only while Scripts can speak is on; colour codes removed, cut to 500 characters |
 | `speak -i <text>` | the same, stopping whatever is being said first. Keep it for what can't wait, such as "your turn" |
 | `stfu` | stop speaking now, as `/stfu` does |
-| `dnd on\|off\|<minutes>` | turn Heydrun's Do not disturb on until turned off, off, or on for 1 to 10080 minutes; sets away when Set away while on is on. Anything else is ignored |
+| `dnd on\|off\|<minutes>` | turn Heidrun's Do not disturb on until turned off, off, or on for 1 to 10080 minutes; sets away when Set away while on is on. Anything else is ignored |
 
-`flash`, `vibrate`, `sound` and `speak` work only while Heydrun is open, and are held
+`flash`, `vibrate`, `sound` and `speak` work only while Heidrun is open, and are held
 while its Do not disturb is on: a held `sound` still shows its caption, and `connected`,
 `disconnected`, and `private` with Let private messages through on, sound anyway, as
-Heydrun's own do. `notify` works with Heydrun closed, and during Do not disturb is posted
+Heidrun's own do. `notify` works with Heidrun closed, and during Do not disturb is posted
 silently. Each of `speak`, `flash`, `vibrate`, `sound` and `notify` works at most 5 times in
 any 5 seconds; past that they're dropped, not queued, and none of them makes an error when
 held, so the script carries on.
@@ -749,7 +749,7 @@ media.pick   [-m <mime>] <signal> [ctx…]
 media.upload [-h <name:value>] [-p <name=value>] [-f <field>] [-r] <url> <token> <signal> [ctx…]
 ```
 
-`media.pick` does not open anything by itself. Heydrun shows a prompt naming the
+`media.pick` does not open anything by itself. Heidrun shows a prompt naming the
 buffer and network the script is running in, and only if the user agrees does the
 system file picker appear. The script is then handed a **token** for that one file,
 never a path, and can read nothing else on the device. Tokens last until scripts are
@@ -853,7 +853,7 @@ callbacks.
 - A script only affects buffers/networks via `echo`/`msg`/`raw`, and UI via
   `view`/`sidebar`/`toast` and the alerts below.
 - `speak` is said only while **Scripts can speak** is on (Settings, Extras; on by
-  default), Heydrun is open and its Do not disturb is off, and at most 5 lines in 5 seconds.
+  default), Heidrun is open and its Do not disturb is off, and at most 5 lines in 5 seconds.
 - `flash`, `vibrate`, `sound` and `notify` follow the user's own settings for each (§4),
   and each works at most 5 times in 5 seconds, so a script can't flood the user with alerts.
 - With **Scripts can read encrypted messages** off (Settings, Extras), `on TEXT`,
@@ -865,7 +865,7 @@ callbacks.
 
 ---
 
-## 14. `age.*` encrypted transport for scripted games **(Heydrun)**
+## 14. `age.*` encrypted transport for scripted games **(Heidrun)**
 
 These are part of the app, not core language, used by games eg: `poker.hex` to run over the `+AGE`
 encrypted channel/among peers (and to drive practice bots locally):
@@ -909,7 +909,7 @@ on TEXT {
 
 ## 16. Accessibility
 
-People use Heydrun by eye, by ear with a screen reader, without sound, and in noisy or
+People use Heidrun by eye, by ear with a screen reader, without sound, and in noisy or
 quiet places, so a script should work for all of them. In short:
 
 - Show what a script has to say, with `echo`, `toast` or a view. A screen reader reads

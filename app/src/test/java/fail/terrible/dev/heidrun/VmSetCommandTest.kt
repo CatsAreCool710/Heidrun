@@ -1,0 +1,166 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import fail.terrible.dev.heidrun.data.ChannelSpeech
+import kotlinx.coroutines.flow.first
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** /set, /toggle and /chanset: settings read and changed by name, and bad values refused. */
+class VmSetCommandTest : VmTest() {
+    private fun VmHarness.type(line: String, where: String = "*server*") = vm.sendInput(line, vm.bufKey(netId, where))
+    private fun VmHarness.saidLine(text: String, where: String = "*server*") = lines(where).any { it == text }
+    private fun VmHarness.said(text: String, where: String = "*server*") = lines(where).any { text in it }
+    private val VmHarness.settings get() = vm.state.value.settings
+
+    @Test
+    fun setTurnsASwitchOnAndToggleFlipsIt() {
+        val h = app()
+        h.type("/set smart_filter on")
+        h.waitFor { h.saidLine("smart_filter = ON") }
+        h.waitFor { h.settings.smartFilter }
+        h.type("/toggle smart_filter")
+        h.waitFor { h.saidLine("smart_filter = OFF") }
+        h.waitFor { !h.settings.smartFilter }
+        // Any spelling of the name: dashes, no underscores, capitals.
+        h.type("/set Smart-Filter yes")
+        h.waitFor { h.settings.smartFilter }
+    }
+
+    @Test
+    fun aValueTheSettingCantTakeIsRefused() {
+        val h = app()
+        h.type("/set smart_filter maybe")
+        h.waitFor { h.said("maybe") }
+        assertFalse(h.settings.smartFilter)
+        h.type("/set smart_filter_minutes lots")
+        h.waitFor { h.said("lots") }
+        assertEquals(10, h.settings.smartFilterMinutes)
+        h.type("/toggle smart_filter_minutes")
+        h.waitFor { h.lines("*server*").count { "smart_filter_minutes" in it } >= 2 }
+        assertEquals(10, h.settings.smartFilterMinutes)
+    }
+
+    @Test
+    fun numbersAndDefaults() {
+        val h = app()
+        h.type("/set smart_filter_minutes 5")
+        h.waitFor { h.settings.smartFilterMinutes == 5 }
+        h.type("/set smart_filter_minutes")
+        h.waitFor { h.saidLine("smart_filter_minutes = 5") }
+        h.type("/set -default smart_filter_minutes")
+        h.waitFor { h.settings.smartFilterMinutes == 10 }
+    }
+
+    @Test
+    fun aChoiceTakesAnyCase() {
+        val h = app()
+        h.type("/set time_format h24")
+        h.waitFor { h.settings.timeFormat == TimeFormat.H24 }
+        h.type("/set time_format nonsense")
+        h.waitFor { h.said("nonsense") }
+        assertEquals(TimeFormat.H24, h.settings.timeFormat)
+    }
+
+    @Test
+    fun partOfANameListsTheMatchesAndAnUnknownOneSaysSo() {
+        val h = app()
+        h.type("/set smart_filter_min")
+        h.waitFor { h.saidLine("smart_filter_minutes = 10") }
+        h.type("/set no_such_setting_here")
+        h.waitFor { h.said("no_such_setting_here") }
+        // Part of a name with a value changes nothing.
+        h.type("/set smart_fil on")
+        h.waitFor { h.said("smart_fil") }
+        assertFalse(h.settings.smartFilter)
+    }
+
+    @Test
+    fun setOnItsOwnListsEverySettingButBookkeeping() {
+        val h = app()
+        h.type("/set")
+        h.waitFor { h.saidLine("smart_filter = OFF") }
+        assertTrue(h.lines("*server*").none { it.startsWith("welcome_completed") || it.startsWith("log_folder_uri") })
+    }
+
+    @Test
+    fun chansetChangesOneConversation() {
+        val h = app()
+        h.join("#c", "me", "bob")
+        h.join("#d", "me", "bob")
+        val c = h.vm.bufKey(h.netId, "#c")
+        h.type("/chanset speech mentions", "#c")
+        h.waitFor { h.vm.channelPrefsFor(c).speech == ChannelSpeech.MENTIONS }
+        h.type("/chanset pin on", "#c")
+        h.waitFor { h.vm.channelPrefsFor(c).pinned }
+        h.type("/chanset mute yes", "#c")
+        h.waitFor { h.vm.channelPrefsFor(c).muted }
+        // The other channel keeps its own.
+        val d = h.vm.bufKey(h.netId, "#d")
+        assertEquals(null, h.vm.channelPrefsFor(d).speech)
+        assertFalse(h.vm.channelPrefsFor(d).pinned)
+        h.type("/chanset speech loud", "#c")
+        h.waitFor { h.said("loud", "#c") }
+        assertEquals(ChannelSpeech.MENTIONS, h.vm.channelPrefsFor(c).speech)
+        h.type("/chanset speech default", "#c")
+        h.waitFor { h.vm.channelPrefsFor(c).speech == null }
+    }
+
+    @Test
+    fun chansetMuteForAWhile() {
+        val h = app()
+        h.join("#c", "me")
+        val c = h.vm.bufKey(h.netId, "#c")
+        val before = System.currentTimeMillis()
+        h.type("/chanset mute 2h", "#c")
+        h.waitFor { (h.vm.channelPrefsFor(c).mutedUntilMs ?: 0L) > before }
+        val until = h.vm.channelPrefsFor(c).mutedUntilMs!!
+        assertTrue("until $until", until - before in (2 * 3600_000L - 60_000)..(2 * 3600_000L + 60_000))
+    }
+
+    @Test
+    fun aSettingChangedQuicklyNeverGoesBack() {
+        val h = app()
+        // Each change waits to be saved; one read back from an earlier save mustn't undo a later one.
+        for (i in 1..20) h.vm.updateSettings { copy(awayMessagesOnce = i % 2 == 0) }
+        h.waitFor {
+            assertEquals(true, h.vm.state.value.settings.awayMessagesOnce)
+            h.vm.settingsWritesPending.get() == 0
+        }
+        h.suspending { h.repo.settingsFlow.first { it.awayMessagesOnce } }
+        assertTrue(h.vm.state.value.settings.awayMessagesOnce)
+    }
+
+    @Test
+    fun aConversationsSettingChangedQuicklyNeverGoesBack() {
+        val h = app()
+        h.join("#c", "me")
+        val c = h.vm.bufKey(h.netId, "#c")
+        for (i in 1..20) h.vm.setChannelPrefs(c, h.vm.channelPrefsFor(c).copy(muted = i % 2 == 1))
+        // Unmuted last: it mustn't show muted again while the earlier ones are saved.
+        val until = System.currentTimeMillis() + 1500
+        h.waitFor {
+            assertFalse(h.vm.channelPrefsFor(c).muted)
+            System.currentTimeMillis() > until
+        }
+    }
+}

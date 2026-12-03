@@ -1,0 +1,203 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 boxlabs
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun.ui
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
+
+/**
+ * Nick colours. Every nick gets a stable hash-based colour ([colorForNick]) everywhere. The sidebar
+ * also nudges a nick whose hue is within [MIN_HUE_GAP] of its neighbour's ([nicklistColors]). The
+ * palette skips the hard-to-read yellow-green and cyan bands.
+ */
+object NickColors {
+
+    /**
+     * 45 hue slots about 6 degrees apart across three arcs (reds to ambers, greens to teals, blues
+     * to pinks), avoiding the two muddy bands. With 8 lightness/saturation bands, 360 colours
+     * before a repeat.
+     */
+    private val hueSlots = floatArrayOf(
+        // Arc 1: reds → ambers (0–50°)
+          0f,   6f,  12f,  18f,  24f,  30f,  36f,  43f,  50f,
+        // Arc 2: chartreuse → teal (91–163°)
+         91f,  97f, 103f, 109f, 115f, 121f, 127f, 133f, 139f, 145f, 151f, 157f, 163f,
+        // Arc 3: azure → deep rose (204–347°)
+        204f, 210f, 217f, 223f, 230f, 236f, 243f, 249f, 256f, 262f,
+        269f, 275f, 282f, 288f, 295f, 301f, 308f, 314f, 321f, 327f, 334f, 340f, 347f,
+    )
+
+    // 11 is coprime with 45 (45 = 3²×5; gcd(11,45)=1) and gives near-golden-angle
+    // jumps across the slot array, so consecutive hash indices land far apart.
+    // Kept for reference; the hash function uses a multiplicative probe, not this stride.
+    @Suppress("unused")
+    private const val HUE_STRIDE = 11
+
+    /**
+     * Minimum hue distance (°, shortest arc) between two adjacent sidebar nicks
+     * before the later one is nudged away.
+     */
+    private const val MIN_HUE_GAP = 40f
+
+    /**
+     * Rotation applied when a sidebar conflict is detected.  167° (not exactly 180°)
+     * avoids accidentally landing on a hue that is perceptually very similar at a
+     * different saturation/lightness, and keeps the nudged colour in a clearly
+     * distinct region of the wheel.
+     */
+    private const val CONFLICT_NUDGE_DEG = 167f
+
+    private data class Band(val lightness: Float, val saturation: Float)
+
+    /** Dark background (near-black): bright vivid colours. */
+    private val darkBgBands = arrayOf(
+        Band(0.72f, 0.92f),  // bright vivid
+        Band(0.60f, 0.87f),  // deep rich
+        Band(0.80f, 0.74f),  // bright soft
+        Band(0.65f, 0.88f),  // mid vivid
+        Band(0.56f, 0.94f),  // deep saturated
+        Band(0.76f, 0.70f),  // soft medium
+        Band(0.68f, 0.80f),  // balanced mid
+        Band(0.82f, 0.84f),  // palest vivid
+    )
+
+    /** Light background (white/cream): darker rich colours. */
+    private val lightBgBands = arrayOf(
+        Band(0.28f, 0.82f),  // dark vivid
+        Band(0.18f, 0.68f),  // very dark
+        Band(0.38f, 0.55f),  // medium muted
+        Band(0.22f, 0.90f),  // dark saturated
+        Band(0.33f, 0.47f),  // dark smoky
+        Band(0.13f, 0.78f),  // near-black vivid
+        Band(0.26f, 0.62f),  // balanced dark
+        Band(0.42f, 0.72f),  // medium vivid
+    )
+
+    /** Stable colour for [baseNick], depending only on the nick and the background luminance. */
+    fun colorForNick(baseNick: String, bgLum: Float): Color {
+        val bands   = if (bgLum < 0.5f) darkBgBands else lightBgBands
+        val h       = mixHash(baseNick.lowercase().hashCode())
+        val hueIdx  = positiveMod(h * 0x9e3779b9.toInt(), hueSlots.size)
+        val bandIdx = positiveMod(mixHash(h xor 0x517cc1b7), bands.size)
+        val band    = bands[bandIdx]
+        val hueJitter = (positiveMod(mixHash(h xor 0x2f6a8b3c), 7) - 3) * 1.2f
+        val satJitter = (positiveMod(mixHash(h xor 0x45678901), 7) - 3) * 0.012f
+        val lumJitter = (positiveMod(mixHash(h xor 0x6b43a9b5), 5) - 2) * 0.012f
+        return readable(Color.hsl(
+            (hueSlots[hueIdx] + hueJitter + 360f) % 360f,
+            (band.saturation + satJitter).coerceIn(0.30f, 0.98f),
+            (band.lightness  + lumJitter).coerceIn(0.10f, 0.93f),
+        ), bgLum)
+    }
+
+    /**
+     * [c] stepped lighter (on a dark background) or darker (on a light one) until it has the
+     * 4.5:1 contrast text needs against a background of luminance [bgLum]. Most colours already
+     * have it and come back unchanged.
+     */
+    private fun readable(c: Color, bgLum: Float): Color {
+        fun ratio(x: Color): Float {
+            val l = x.luminance()
+            return (maxOf(l, bgLum) + 0.05f) / (minOf(l, bgLum) + 0.05f)
+        }
+        if (ratio(c) >= 4.5f) return c
+        val hsl = FloatArray(3)
+        androidx.core.graphics.ColorUtils.colorToHSL(c.toArgb(), hsl)
+        val step = if (bgLum < 0.5f) 0.02f else -0.02f
+        repeat(50) {
+            hsl[2] = (hsl[2] + step).coerceIn(0f, 1f)
+            val next = Color(androidx.core.graphics.ColorUtils.HSLToColor(hsl))
+            if (ratio(next) >= 4.5f) return next
+        }
+        return if (bgLum < 0.5f) Color.White else Color.Black
+    }
+
+    /**
+     * Sidebar colours for a sorted nicklist in one pass: each nick starts from [colorForNick], and
+     * a nick within [MIN_HUE_GAP] of the previous one is rotated by [CONFLICT_NUDGE_DEG]. The
+     * result is parallel to [sortedBaseNicks]; unnudged nicks keep their message colour.
+     */
+    fun nicklistColors(sortedBaseNicks: List<String>, bgLum: Float): List<Color> {
+        if (sortedBaseNicks.isEmpty()) return emptyList()
+
+        val n = sortedBaseNicks.size
+
+        // Step 1: compute the raw hue for every nick including its per-nick jitter,
+        // so comparisons between neighbours use the same hue that will be rendered.
+        val hues = FloatArray(n) { i -> rawHueForNick(sortedBaseNicks[i]) }
+
+        // Step 2: forward scan — nudge any nick that is too close to its predecessor.
+        for (i in 1 until n) {
+            if (hueDist(hues[i], hues[i - 1]) < MIN_HUE_GAP) {
+                hues[i] = (hues[i] + CONFLICT_NUDGE_DEG) % 360f
+            }
+        }
+
+        // Step 3: apply saturation/lightness bands and per-nick jitter to produce Colors.
+        val bands = if (bgLum < 0.5f) darkBgBands else lightBgBands
+        return List(n) { i ->
+            val nick      = sortedBaseNicks[i]
+            val h         = mixHash(nick.lowercase().hashCode())
+            val bandIdx   = positiveMod(mixHash(h xor 0x517cc1b7), bands.size)
+            val band      = bands[bandIdx]
+            val satJitter = (positiveMod(mixHash(h xor 0x45678901), 7) - 3) * 0.012f
+            val lumJitter = (positiveMod(mixHash(h xor 0x6b43a9b5), 5) - 2) * 0.012f
+            readable(Color.hsl(
+                hues[i],
+                (band.saturation + satJitter).coerceIn(0.30f, 0.98f),
+                (band.lightness  + lumJitter).coerceIn(0.10f, 0.93f),
+            ), bgLum)
+        }
+    }
+
+    /**
+     * Raw hue (0–360°) for a nick, including per-nick jitter but before any sidebar
+     * conflict nudging.  Used internally by [nicklistColors] to compare adjacent hues.
+     */
+    private fun rawHueForNick(baseNick: String): Float {
+        val h      = mixHash(baseNick.lowercase().hashCode())
+        val hueIdx = positiveMod(h * 0x9e3779b9.toInt(), hueSlots.size)
+        val jitter = (positiveMod(mixHash(h xor 0x2f6a8b3c), 7) - 3) * 1.2f
+        return (hueSlots[hueIdx] + jitter + 360f) % 360f
+    }
+
+    /** Shortest angular distance between two hues on the 360° wheel. */
+    private fun hueDist(a: Float, b: Float): Float {
+        val d = kotlin.math.abs(a - b) % 360f
+        return if (d > 180f) 360f - d else d
+    }
+
+    /** Murmur3 finaliser — good avalanche on short strings. */
+    private fun mixHash(h: Int): Int {
+        var x = h
+        x = x xor (x ushr 16)
+        x *= 0x85ebca6b.toInt()
+        x = x xor (x ushr 13)
+        x *= 0xc2b2ae35.toInt()
+        x = x xor (x ushr 16)
+        return x
+    }
+
+    private fun positiveMod(x: Int, m: Int): Int {
+        val r = x % m
+        return if (r < 0) r + m else r
+    }
+}

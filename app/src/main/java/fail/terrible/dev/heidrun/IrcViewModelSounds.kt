@@ -1,0 +1,239 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 boxlabs
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+/**
+ * Plays [sound], and its vibration, as far as the app's sounds and vibrations and that kind of
+ * event are on, while the app is in the foreground: in the background, notifications do it.
+ */
+/**
+ * Whether Heidrun's own sounds play while it isn't on screen: Play sounds in the background is on,
+ * Keep the connection alive is running (Android 17 lets an app in the background play sound only
+ * from a foreground service), and Android's Do Not Disturb isn't on.
+ */
+internal fun IrcViewModel.backgroundSoundsOn(): Boolean = backgroundSoundsOffWhy() == null
+
+/**
+ * Why Heidrun's own sounds don't play in the background now, for the sound report, or null when
+ * they do: one of the settings, the keep-alive service not running, or Android's Do Not Disturb,
+ * or a mode such as Sleep or Driving, with the filter Android reports.
+ */
+internal fun IrcViewModel.backgroundSoundsOffWhy(): String? {
+    val s = _state.value.settings
+    if (!s.appSoundsInBackground) return "Play sounds in the background is off"
+    if (!s.keepAliveInBackground) return "Keep the connection alive is off"
+    if (!KeepAliveService.isRunning) return "the keep-alive service isn't running"
+    val nm = appContext.getSystemService(android.app.NotificationManager::class.java) ?: return null
+    val filter = nm.currentInterruptionFilter
+    if (filter == android.app.NotificationManager.INTERRUPTION_FILTER_ALL || filter == android.app.NotificationManager.INTERRUPTION_FILTER_UNKNOWN) return null
+    // Chosen to play through it, or let through it in Android's settings, where a phone lets an
+    // app override Do Not Disturb.
+    if (s.appSoundsAndroidDnd == AndroidDndSounds.PLAY) return null
+    if (runCatching { nm.notificationChannels.any { it.canBypassDnd() } }.getOrDefault(false)) return null
+    return when (filter) {
+        android.app.NotificationManager.INTERRUPTION_FILTER_ALL, android.app.NotificationManager.INTERRUPTION_FILTER_UNKNOWN -> null
+        android.app.NotificationManager.INTERRUPTION_FILTER_PRIORITY -> "Android's Do Not Disturb or a mode is on (priority only)"
+        android.app.NotificationManager.INTERRUPTION_FILTER_ALARMS -> "Android's Do Not Disturb or a mode is on (alarms only)"
+        android.app.NotificationManager.INTERRUPTION_FILTER_NONE -> "Android's Do Not Disturb or a mode is on (total silence)"
+        else -> "Android's Do Not Disturb or a mode is on"
+    }
+}
+
+internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null) {
+    val s = _state.value.settings
+    // In the background, only with Play sounds in the background on, and without vibrating:
+    // notifications still vibrate as Android has them set.
+    val inApp = AppVisibility.isForeground
+    if (!inApp) backgroundSoundsOffWhy()?.let { return noteSound(sound.name, "not played in the background: $it") }
+    captionSound(sound, detail)
+    // Do not disturb: shown as a caption, but not sounded or felt.
+    if (dndHoldsSound(sound, detail)) return noteSound(sound.name, "not played: Do not disturb")
+    // Sound and vibration each have their own switch per event.
+    val withSound = s.appSoundsEnabled && sound.toggle !in s.appSoundsOff
+    val withHaptic = inApp && s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
+    if (!withSound && !withHaptic) return noteSound(sound.name, "not played: its sound and vibration are off")
+    noteSound(sound.name, if (withSound) "played" + (if (inApp) "" else " in the background") else "vibrated only")
+    if (System.currentTimeMillis() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
+    if (withSound) {
+        val player = appSoundsFor(s.appSoundStream)
+        player.applyCustom(s.appSoundCustom)
+        player.play(sound, s.appSoundVolume)
+    }
+    if (withHaptic) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
+}
+
+/**
+ * Plays [sound] for a line from a conversation not on screen, as Announce mentions from other
+ * conversations does: [playAppSound] is otherwise only for the conversation in view.
+ */
+internal fun IrcViewModel.appSoundForOther(sound: AppSound, detail: String? = null) = playAppSound(sound, detail)
+
+/** Events whose caption says something the screen doesn't already show. */
+private val CAPTIONED = setOf(
+    AppSound.MENTION, AppSound.HIGHLIGHT, AppSound.PRIVATE, AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.QUIT, AppSound.TYPING,
+    AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.INVITE, AppSound.KICKED, AppSound.DCC_OFFER,
+    AppSound.NICK, AppSound.TOPIC, AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.REACTED,
+    AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.BANNED, AppSound.LOCKED,
+    AppSound.NETSPLIT, AppSound.KNOCK, AppSound.IDENTIFY, AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.MEMO,
+)
+
+/**
+ * Captions for sounds: "Joins: alice", for those who can't hear them. Shown whether or not
+ * sounds are on, since that's who it's for, but not for an event switched off.
+ */
+internal fun IrcViewModel.captionSound(sound: AppSound, detail: String?) {
+    val s = _state.value.settings
+    if (!s.soundCaptions || !AppVisibility.isForeground || sound !in CAPTIONED) return
+    if (s.appSoundsEnabled && sound.toggle in s.appSoundsOff) return
+    val label = appContext.getString(sound.labelRes)
+    soundCaption.tryEmit(if (detail.isNullOrBlank()) label else "$label: $detail")
+}
+
+/**
+ * Plays a mention or private message's sound where no notification will: in the conversation on
+ * screen, or elsewhere with Notify while open off. Plays even with in-app sounds off, unless they're
+ * on and this one is switched off; vibrates as in-app vibration, or Vibrate on highlight, say.
+ */
+internal fun IrcViewModel.playAlertSound(sound: AppSound, detail: String? = null) {
+    val s = _state.value.settings
+    val inApp = AppVisibility.isForeground
+    if (!inApp && !backgroundSoundsOn()) return
+    captionSound(sound, detail)
+    if (dndHoldsSound(sound, detail)) return
+    if (!(s.appSoundsEnabled && sound.toggle in s.appSoundsOff)) {
+        val player = appSoundsFor(s.appSoundStream)
+        player.applyCustom(s.appSoundCustom)
+        player.play(sound, s.appSoundVolume)
+    }
+    val haptic = if (s.appHapticsEnabled) sound.toggle !in s.appHapticsOff else s.vibrateOnHighlight
+    // In the background the alert's own vibration is played where it's posted.
+    if (haptic && inApp) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
+}
+
+/** "Unread: 3 buffers, 1 with mentions", for Ctrl+Alt+S. */
+fun IrcViewModel.speakUnreadSummary() {
+    val bufs = _state.value.buffers
+    val unread = bufs.count { it.value.unread > 0 }
+    val mentions = bufs.count { it.value.highlights > 0 }
+    speakNow(
+        if (unread == 0) appContext.getString(R.string.unread_summary_none)
+        else appContext.resources.getQuantityString(R.plurals.unread_summary, unread, unread, mentions)
+    )
+}
+
+/** Plays [sound] as it's set now, for Settings' Play button, whatever the switches say. */
+fun IrcViewModel.previewAppSound(sound: AppSound) {
+    val s = _state.value.settings
+    val player = appSoundsFor(s.appSoundStream)
+    player.applyCustom(s.appSoundCustom)
+    player.preview(sound, s.appSoundVolume)
+}
+
+/** Vibrates for [sound] as it's set now, for the Preview button beside each vibrate switch, whatever the switches say. */
+fun IrcViewModel.previewAppHaptic(sound: AppSound) {
+    val s = _state.value.settings
+    // A screen reader vibrates as the button is activated, and a new vibration cuts off the one
+    // playing; so wait for its tap to finish, or the preview is lost under it.
+    val a11y = appContext.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
+    val wait = if (a11y?.isTouchExplorationEnabled == true) 350L else 0L
+    viewModelScope.launch {
+        kotlinx.coroutines.delay(wait)
+        appHaptics.play(sound, s.appHapticType, s.appHapticStrength, whenSilent = true)
+    }
+}
+
+/** Whether [bufferKey] is the conversation on screen, with the app in the foreground. */
+/**
+ * Plays [sound] for [netId] at most once in [windowMs], for what can arrive twice or in a burst:
+ * a login said by both the server and NickServ, or a netsplit's many quits.
+ */
+internal fun IrcViewModel.playAppSoundOnce(netId: String, sound: AppSound, detail: String? = null, windowMs: Long = 5_000L) {
+    val now = System.currentTimeMillis()
+    val key = "$netId|${sound.name}"
+    val last = soundOnceAtMs[key]
+    if (last != null && now - last < windowMs) return
+    soundOnceAtMs[key] = now
+    playAppSound(sound, detail)
+}
+
+/**
+ * Whether [bufferKey]'s messages and events make their sound, by Sounds for messages and events:
+ * the buffer on screen, the buffer you're in even while Heidrun isn't on screen, or every buffer.
+ * A muted buffer is quiet unless it's on screen. While Heidrun isn't on
+ * screen they play only with Play sounds in the background on (see [playAppSound]).
+ */
+internal fun IrcViewModel.bufferSoundsFor(bufferKey: String): Boolean {
+    if (isBufferInView(bufferKey)) return true
+    return when (_state.value.settings.bufferSounds) {
+        BufferSounds.ON_SCREEN -> false
+        BufferSounds.CURRENT -> _state.value.selectedBuffer == bufferKey && !isBufferMuted(bufferKey)
+        BufferSounds.ALL -> !isBufferMuted(bufferKey)
+    }
+}
+
+internal fun IrcViewModel.isBufferInView(bufferKey: String): Boolean {
+    val st = _state.value
+    return st.selectedBuffer == bufferKey && st.screen == AppScreen.CHAT && AppVisibility.isForeground
+}
+
+/**
+ * Loads the sounds as soon as Settings are read, in the volume they follow. Made on the first sound
+ * wanted, they were still loading as networks connected on start, and a sound more than a moment
+ * late is skipped, so the first ones, connected among them, were never heard. Loaded with in-app
+ * sounds off too, as a mention or private message sounds either way. Not before Settings are
+ * read, which would load them for the default volume and then again for the chosen one.
+ */
+internal fun IrcViewModel.launchSoundLoading() {
+    viewModelScope.launch {
+        _state
+            .filter { it.settingsLoaded }
+            .map { it.settings.appSoundStream to it.settings.appSoundCustom }
+            .distinctUntilChanged()
+            .collect { (stream, custom) -> appSoundsFor(stream).applyCustom(custom) }
+    }
+}
+
+/**
+ * Plays the connected and disconnected sounds as networks come and go. Watches the
+ * connection state rather than each place that changes it.
+ */
+internal fun IrcViewModel.launchConnectionSounds() {
+    viewModelScope.launch {
+        var previous: Map<String, Boolean>? = null
+        _state
+            .map { st -> st.connections.mapValues { it.value.connected } }
+            .distinctUntilChanged()
+            .collect { now ->
+                val before = previous
+                previous = now
+                if (before == null) return@collect
+                when {
+                    now.any { (id, up) -> up && before[id] != true } -> playAppSound(AppSound.CONNECTED)
+                    now.any { (id, up) -> !up && before[id] == true } -> playAppSound(AppSound.DISCONNECTED)
+                }
+            }
+    }
+}

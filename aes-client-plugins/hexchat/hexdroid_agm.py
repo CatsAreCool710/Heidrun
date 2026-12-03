@@ -1,5 +1,5 @@
 """
-HeydrunIRC - An IRC Client for Android
+HeidrunIRC - An IRC Client for Android
 Copyright (C) 2026 boxlabs
 
 This program is free software: you can redistribute it and/or modify
@@ -19,10 +19,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 hexdroid_agm.py
 
-HexChat plugin for Heydrun's +AGM end-to-end encryption.
+HexChat plugin for Heidrun's +AGM end-to-end encryption.
 
 Adds AES-256-GCM encrypt/decrypt to HexChat so desktop users can interoperate
-with Heydrun mobile users running the same key.
+with Heidrun mobile users running the same key.
 
 This plugin is single-purpose: it only handles the +AGM scheme. For +OK
 (Blowfish / FiSH), install the fishlim plugin that ships with HexChat.
@@ -39,7 +39,7 @@ Storage: ~/.config/hexchat/hexdroid_agm_keys.json (Linux/macOS) or
          %APPDATA%/HexChat/hexdroid_agm_keys.json (Windows).
 File mode 0600 on Unix.
 
-Wire format (documented in docs/agm-wire-format.md in the Heydrun repo):
+Wire format (documented in docs/agm-wire-format.md in the Heidrun repo):
 
    +AGM <base64(version || nonce || ciphertext || tag)>
 
@@ -56,7 +56,7 @@ from __future__ import annotations
 
 __module_name__        = "hexdroid_agm"
 __module_version__     = "1.0.1"
-__module_description__ = "Heydrun +AGM (AES-256-GCM) encryption support"
+__module_description__ = "Heidrun +AGM (AES-256-GCM) encryption support"
 
 import base64
 import collections
@@ -263,7 +263,7 @@ def _aad_context(my_nick, target):
 def _aad_v2(aad_context, sender):
     """Version 2's AAD: the version, the conversation and the sender, lowercased, so a message
        can't be moved to another conversation or passed off as someone else's."""
-    return ("heydrun/+AGM/v2\x00" + aad_context.lower() + "\x00" + sender.lower()).encode("utf-8")
+    return ("heidrun/+AGM/v2\x00" + aad_context.lower() + "\x00" + sender.lower()).encode("utf-8")
 
 
 def _encrypt(plaintext, key, aad_context, sender):
@@ -348,7 +348,7 @@ def _replay_seen(key, aad_context, nonce):
 
 
 # --------------------------------------------------------------------------- #
-# Fingerprint (safety number). Matches Heydrun's E2eFingerprint.kt: SHA-256
+# Fingerprint (safety number). Matches Heidrun's E2eFingerprint.kt: SHA-256
 # over (scheme_ordinal_byte || key), truncated to 40 bits, base32-encoded with
 # the Crockford alphabet (no 0/1/I/O) and a hyphen at midpoint: "K4XR-T9BS".
 #
@@ -443,14 +443,14 @@ def _on_send_message(word, word_eol, userdata):
     # ciphertext); we render the plaintext ourselves below.
     hexchat.command(f"raw PRIVMSG {target} :{ct}")
     # Display the cleartext locally with a lock prefix so the user sees what they
-    # sent, the same way Heydrun renders local echo with a padlock.
+    # sent, the same way Heidrun renders local echo with a padlock.
     hexchat.emit_print("Your Message", my_nick, "\u00033[+AGM]\u0003 " + cleartext)
     return hexchat.EAT_ALL
 
 
 def _on_send_action(word, word_eol, userdata):
     """Fires on /me (hook_command("ME")). Encrypts only the inner action text; the
-    CTCP envelope (\x01ACTION ...\x01) stays cleartext, matching Heydrun.
+    CTCP envelope (\x01ACTION ...\x01) stays cleartext, matching Heidrun.
     """
     # For a "ME" command, word[0] == "me" and word_eol[1] is the action text.
     text = word_eol[1] if len(word_eol) > 1 else ""

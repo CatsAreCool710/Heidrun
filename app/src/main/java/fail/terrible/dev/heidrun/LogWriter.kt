@@ -1,0 +1,948 @@
+/*
+ * Heidrun, an accessible IRC client for Android, based on HexDroid
+ * Copyright (C) 2026 boxlabs
+ * Copyright (C) 2026 Heidrun contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package fail.terrible.dev.heidrun
+
+import android.content.ContentResolver
+import android.content.Context
+import android.net.Uri
+import android.provider.DocumentsContract
+import android.provider.DocumentsContract.Document
+import java.io.BufferedWriter
+import java.io.File
+import java.io.FileWriter
+import java.util.concurrent.ConcurrentHashMap
+
+private const val MAX_OPEN_WRITERS = 32
+
+/**
+ * Access-ordered cache of open handles, holding at most [max] of them.
+ *
+ * A handle is marked in use for the length of a write and is not evicted while it is, so a
+ * write cannot have its handle closed underneath it. [onEvict] runs for each key dropped.
+ */
+private class HandleCache<T : java.io.Closeable>(
+    private val max: Int,
+    private val onEvict: (String) -> Unit = {},
+) {
+    private val open = LinkedHashMap<String, T>(64, 0.75f, true)
+    private val inUse = HashSet<String>()
+    private val lock = Any()
+
+    /** The handle for [key], created by [create] if absent, marked in use. */
+    fun acquire(key: String, create: () -> T): T = synchronized(lock) {
+        val handle = open.getOrPut(key, create)
+        inUse.add(key)
+        evictIdle()
+        handle
+    }
+
+    /** The handle for [key] if one is open, marked in use. */
+    fun acquireExisting(key: String): T? = synchronized(lock) {
+        val handle = open[key] ?: return@synchronized null
+        inUse.add(key)
+        handle
+    }
+
+    /** Mark the handle for [key] no longer in use. */
+    fun release(key: String) {
+        synchronized(lock) { inUse.remove(key) }
+    }
+
+    /** The handle for [key] if one is open, without marking it. */
+    fun peek(key: String): T? = synchronized(lock) { open[key] }
+
+    /** Remove the handle for [key] and return it. The caller closes it. */
+    fun take(key: String): T? = synchronized(lock) {
+        inUse.remove(key)
+        open.remove(key)
+    }
+
+    /** A snapshot of every open handle. */
+    fun snapshot(): List<Pair<String, T>> = synchronized(lock) { open.map { it.key to it.value } }
+
+    /** A snapshot of the open keys. */
+    fun keys(): List<String> = synchronized(lock) { open.keys.toList() }
+
+    /** Remove every handle and return them. The caller closes them. */
+    fun drain(): List<Pair<String, T>> = synchronized(lock) {
+        val all = open.map { it.key to it.value }
+        open.clear()
+        inUse.clear()
+        all
+    }
+
+    private fun evictIdle() {
+        if (open.size <= max) return
+        val entries = open.entries.iterator()
+        while (open.size > max && entries.hasNext()) {
+            val entry = entries.next()
+            val key = entry.key
+            if (key in inUse) continue
+            runCatching { entry.value.close() }
+            entries.remove()
+            onEvict(key)
+        }
+    }
+}
+
+/** A log file named with the day or month its lines are from: "#rust.2026-11-30.txt". */
+private val DATED_LOG = Regex("""^(.*)\.(\d{4}-\d{2}(?:-\d{2})?)\.txt$""")
+
+/** [plain], a conversation's log file name, with the day or month of [timeMs] in it as [split] says. */
+internal fun datedLogFileName(plain: String, split: LogSplit, timeMs: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String {
+    if (split == LogSplit.NONE) return plain
+    val d = java.time.Instant.ofEpochMilli(timeMs).atZone(zone).toLocalDate()
+    val stamp = if (split == LogSplit.DAY) d.toString() else String.format(java.util.Locale.ROOT, "%04d-%02d", d.year, d.monthValue)
+    return plain.removeSuffix(".txt") + ".$stamp.txt"
+}
+
+/** The conversation's log file name [name] is one of, without a date. */
+internal fun undatedLogFileName(name: String): String = DATED_LOG.find(name)?.let { it.groupValues[1] + ".txt" } ?: name
+
+/** The moment after the day or month a dated log file [name] covers ends, or null for an undated one. */
+internal fun datedLogFileEndMs(name: String, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): Long? {
+    val stamp = DATED_LOG.find(name)?.groupValues?.get(2) ?: return null
+    val end = if (stamp.length == 10) java.time.LocalDate.parse(stamp).plusDays(1)
+        else java.time.LocalDate.parse("$stamp-01").plusMonths(1)
+    return end.atStartOfDay(zone).toInstant().toEpochMilli()
+}
+
+/** [files] of one conversation, newest first: dated ones by their date, then the undated one. */
+internal fun <T> newestLogFilesFirst(files: List<T>, name: (T) -> String): List<T> =
+    files.sortedByDescending { DATED_LOG.find(name(it))?.groupValues?.get(2) ?: "" }
+
+/** When a log [line] was written, from the date and time it starts with, or null. */
+internal fun logLineTimeMs(line: String, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): Long? =
+    if (line.length < 19) null else runCatching {
+        java.time.LocalDateTime.parse(line.substring(0, 19).replace(' ', 'T')).atZone(zone).toInstant().toEpochMilli()
+    }.getOrNull()
+
+/**
+ * [lines] without those older than [cutoffMs]: from the first line at or after it. Lines
+ * without a time of their own go with the line before them.
+ */
+internal fun logLinesSince(lines: List<String>, cutoffMs: Long): List<String> {
+    // Nothing dated to go by: left as it is, rather than emptied.
+    if (lines.none { logLineTimeMs(it) != null }) return lines
+    val first = lines.indexOfFirst { l -> logLineTimeMs(l)?.let { it >= cutoffMs } == true }
+    return if (first < 0) emptyList() else lines.subList(first, lines.size)
+}
+
+/**
+ * Line-based log writer, a file per buffer, or per buffer and day or month,, under <filesDir>/logs/<network>/ or
+ * <treeUri>/<network>/. Keeps a bounded set of handles open; [closeAll] flushes and releases them.
+ */
+class LogWriter(private val ctx: Context) {
+    /** How lines are split into files, as Settings say: one file for each conversation, or one each day or month. */
+    @Volatile var split: LogSplit = LogSplit.NONE
+
+    /** The file [buffer]'s line from [timeMs] goes in: its day's or month's, as [split] says. */
+    private fun fileNameAt(buffer: String, timeMs: Long): String = datedLogFileName(safeBufferFileName(buffer), split, timeMs)
+
+
+    // Last time each log file was flushed to disk. Flushing periodically rather than per line
+    // costs one fewer write call per message; flushAll() covers the process being killed.
+    private val lastFlushMs = ConcurrentHashMap<String, Long>()
+    private val FLUSH_INTERVAL_MS = 5_000L
+
+    // Open handles for internal log files, so a line does not reopen the file.
+    private val openWriters = HandleCache<BufferedWriter>(MAX_OPEN_WRITERS) { lastFlushMs.remove(it) }
+
+    private fun closeWriter(cacheKey: String) {
+        openWriters.take(cacheKey)?.runCatching { close() }
+        lastFlushMs.remove(cacheKey)
+    }
+
+    /** Close and forget the writer for [key]'s log file, if one is open. */
+    fun releaseBuffer(networkName: String, buffer: String) {
+        val plain = logFileInternal(networkName, buffer)
+        // Its files of every day or month that are open.
+        for (key in openWriters.keys()) {
+            val f = File(key)
+            if (f.parentFile == plain.parentFile && undatedLogFileName(f.name) == plain.name) {
+                synchronized(writeLockFor(key)) { closeWriter(key) }
+            }
+        }
+    }
+
+    // One lock per log file, so two coroutines writing the same buffer cannot interleave
+    // lines. computeIfAbsent, not getOrPut, because only the former is atomic here.
+    private val writeLocks = ConcurrentHashMap<String, Any>()
+    private fun writeLockFor(key: String): Any = writeLocks.computeIfAbsent(key) { Any() }
+
+    // Resolved SAF file URIs, keyed "$treeUri|$netDir|$fileName", so a message does not
+    // rescan the directory tree. Dropped when a write to that URI fails.
+    private val safFileCache = ConcurrentHashMap<String, Uri>()
+
+    // Open handles for SAF log documents, keyed as safFileCache is.
+    private val safWriters = HandleCache<java.io.BufferedOutputStream>(MAX_OPEN_WRITERS)
+
+    private fun internalRoot(): File = File(ctx.filesDir, "logs").apply { mkdirs() }
+
+    fun append(networkName: String, buffer: String, line: String, logFolderUri: String?, timeMs: Long = System.currentTimeMillis()): String? {
+        return runCatching {
+            if (logFolderUri.isNullOrBlank()) {
+                appendInternal(networkName, buffer, line, timeMs)
+            } else {
+                appendSaf(Uri.parse(logFolderUri), networkName, buffer, line, timeMs)
+            }
+            null
+        }.getOrElse { it.message ?: it.javaClass.simpleName }
+    }
+
+    // Keep a BufferedWriter open per log file
+    private fun appendInternal(networkName: String, buffer: String, line: String, timeMs: Long) {
+        val dir = File(internalRoot(), safeNetworkDirName(networkName))
+        dir.mkdirs()
+        val f = File(dir, fileNameAt(buffer, timeMs))
+        val cacheKey = f.absolutePath
+        synchronized(writeLockFor(cacheKey)) {
+            // A file deleted while the app runs is only unlinked, so the old writer keeps
+            // succeeding into an orphaned inode. Drop it and let the path be recreated.
+            if (!f.exists()) {
+                closeWriter(cacheKey)
+                dir.mkdirs()
+            }
+            val writer = openWriters.acquire(cacheKey) { BufferedWriter(FileWriter(f, /* append = */ true), 8192) }
+            try {
+                writer.write(line)
+                writer.newLine()
+                val now = System.currentTimeMillis()
+                if (now - (lastFlushMs[cacheKey] ?: 0L) >= FLUSH_INTERVAL_MS) {
+                    writer.flush()
+                    lastFlushMs[cacheKey] = now
+                }
+            } finally {
+                openWriters.release(cacheKey)
+            }
+        }
+    }
+
+    /**
+     * Flush all open log file handles without closing them.
+     * Call when the app goes to background so buffered lines reach disk before
+     * the process might be killed by the OS.
+     */
+    fun flushAll() {
+        val now = System.currentTimeMillis()
+        for ((key, writer) in openWriters.snapshot()) {
+            synchronized(writeLockFor(key)) {
+                runCatching { writer.flush() }
+                lastFlushMs[key] = now
+            }
+        }
+        // Locked as appendSaf is, so a flush cannot race a write on the same stream.
+        for ((key, stream) in safWriters.snapshot()) {
+            synchronized(writeLockFor(key)) {
+                runCatching { stream.flush() }
+            }
+        }
+    }
+
+    /** Bytes used by logs in app storage (not a chosen folder). */
+    fun internalLogsSize(): Long =
+        File(ctx.filesDir, "logs").walkTopDown().filter { it.isFile }.sumOf { it.length() }
+
+    /**
+     * Delete every log in app storage. Open files are closed before and again after, so a line
+     * written meanwhile can't leave a handle to a deleted file; later lines start fresh files.
+     */
+    fun deleteInternalLogs() {
+        closeAll()
+        File(ctx.filesDir, "logs").deleteRecursively()
+        closeAll()
+    }
+
+    /**
+     * Zip every log in app storage into [out], with paths relative to the logs folder
+     * (`<network>/<buffer>.txt`). Open files are closed first so buffered lines are included.
+     * Returns the number of files written.
+     */
+    fun exportInternalLogs(out: java.io.OutputStream): Int {
+        closeAll()
+        val root = File(ctx.filesDir, "logs")
+        var count = 0
+        java.util.zip.ZipOutputStream(out.buffered()).use { zip ->
+            root.walkTopDown().filter { it.isFile }.forEach { f ->
+                zip.putNextEntry(java.util.zip.ZipEntry(f.relativeTo(root).invariantSeparatorsPath))
+                f.inputStream().use { it.copyTo(zip) }
+                zip.closeEntry()
+                count++
+            }
+        }
+        return count
+    }
+
+    /**
+     * Flush and close all open log file handles (internal and SAF). Each is closed under its
+     * file's write lock, so a line being written finishes first. Call when logging is disabled or
+     * the app exits.
+     */
+    fun closeAll() {
+        // Handles leave the caches first, so a later write opens a fresh, tracked one.
+        val internalSnapshot = openWriters.drain()
+        lastFlushMs.clear()
+        for ((key, writer) in internalSnapshot) {
+            synchronized(writeLockFor(key)) { runCatching { writer.close() } }
+        }
+
+        val safSnapshot = safWriters.drain()
+        safFileCache.clear()
+        for ((key, stream) in safSnapshot) {
+            synchronized(writeLockFor(key)) { runCatching { stream.close() } }
+        }
+    }
+
+    /**
+     * Moves [oldName]'s logs to where [newName]'s are kept, in app storage and in the chosen
+     * folder, so renaming a network keeps its history and its log search. Logs are kept by
+     * network name, so without this a rename would start an empty folder. Where both already
+     * exist, files [newName] lacks are moved and the rest are left as they are.
+     */
+    fun renameNetwork(oldName: String, newName: String, logFolderUri: String?) {
+        val from = safeNetworkDirName(oldName)
+        val to = safeNetworkDirName(newName)
+        if (from == to) return
+        // Only the capitals changed: the phone's storage tells them apart, so the folder must
+        // follow, by way of another name where a file system doesn't.
+        val caseOnly = from.equals(to, ignoreCase = true)
+        closeAll()
+        runCatching {
+            val src = File(internalRoot(), from)
+            val dst = File(internalRoot(), to)
+            if (src.isDirectory) {
+                if (caseOnly) {
+                    val step = File(internalRoot(), "$to.renaming")
+                    if (src.renameTo(step)) step.renameTo(dst)
+                } else if (!dst.exists()) src.renameTo(dst)
+                else {
+                    src.listFiles()?.forEach { f -> val t = File(dst, f.name); if (!t.exists()) f.renameTo(t) }
+                    if (src.listFiles().isNullOrEmpty()) src.delete()
+                }
+            }
+        }
+        if (!logFolderUri.isNullOrBlank()) runCatching {
+            val treeUri = Uri.parse(logFolderUri)
+            if (isTreeUriUnreadable(treeUri)) return@runCatching
+            val resolver = ctx.contentResolver
+            val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
+            val old = findChild(resolver, treeUri, rootDocId, from) ?: return@runCatching
+            if (caseOnly || findChild(resolver, treeUri, rootDocId, to) == null) {
+                DocumentsContract.renameDocument(resolver, DocumentsContract.buildDocumentUriUsingTree(treeUri, old.first), to)
+            }
+        }
+    }
+
+    /** The folder name a network's logs are kept under. */
+    fun networkDirName(networkName: String): String = safeNetworkDirName(networkName)
+
+    /** The file name a buffer's log is kept under. */
+    fun bufferFileName(buffer: String): String = safeBufferFileName(buffer)
+
+    /**
+     * Search the logs for [query], newest hits first: those in app storage and, with
+     * [logFolderUri], those in the chosen folder. [networkName] and [buffer] narrow the search to
+     * one network or one buffer's log. Files are read in full; [cancelled] stops early. Returns
+     * the hits and whether more were found than [limit].
+     */
+    fun search(
+        query: LogSearch.Query,
+        networkName: String?,
+        buffer: String?,
+        logFolderUri: String?,
+        limit: Int = 300,
+        context: Int = 2,
+        cancelled: () -> Boolean = { false },
+    ): Pair<List<LogSearchHit>, Boolean> {
+        flushAll()
+        val netDir = networkName?.let { safeNetworkDirName(it) }
+        val fileName = buffer?.let { safeBufferFileName(it) }
+        val all = ArrayList<LogSearchHit>()
+        searchInternal(query, netDir, fileName, limit + 1, context, cancelled, all)
+        if (!logFolderUri.isNullOrBlank()) {
+            searchSaf(Uri.parse(logFolderUri), query, netDir, fileName, limit + 1, context, cancelled, all)
+        }
+        return LogSearch.newestFirst(all, limit) to (all.size > limit)
+    }
+
+    private fun searchInternal(
+        query: LogSearch.Query,
+        netDir: String?,
+        fileName: String?,
+        perFile: Int,
+        context: Int,
+        cancelled: () -> Boolean,
+        out: MutableList<LogSearchHit>,
+    ) {
+        val root = File(ctx.filesDir, "logs")
+        val nets = root.listFiles()?.filter { it.isDirectory && (netDir == null || it.name.equals(netDir, ignoreCase = true)) }.orEmpty()
+        for (dir in nets) {
+            val files = dir.listFiles()?.filter { it.isFile && it.name.endsWith(".txt") && (fileName == null || undatedLogFileName(it.name).equals(fileName, ignoreCase = true)) }.orEmpty()
+            for (f in files) {
+                if (cancelled()) return
+                runCatching {
+                    f.bufferedReader().useLines { lines ->
+                        out += LogSearch.searchLines(lines, query, dir.name, LogSearch.bufferForFileName(f.name), context, perFile, cancelled)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun searchSaf(
+        treeUri: Uri,
+        query: LogSearch.Query,
+        netDir: String?,
+        fileName: String?,
+        perFile: Int,
+        context: Int,
+        cancelled: () -> Boolean,
+        out: MutableList<LogSearchHit>,
+    ) {
+        if (isTreeUriUnreadable(treeUri)) return
+        val resolver = ctx.contentResolver
+        val rootDocId = runCatching { DocumentsContract.getTreeDocumentId(treeUri) }.getOrNull() ?: return
+        val nets = queryChildren(resolver, treeUri, rootDocId)
+            .filter { it.mime == Document.MIME_TYPE_DIR && (netDir == null || it.name.trim().equals(netDir, ignoreCase = true)) }
+        for (net in nets) {
+            val files = queryChildren(resolver, treeUri, net.docId)
+                .filter { it.mime != Document.MIME_TYPE_DIR && it.name.endsWith(".txt") && (fileName == null || undatedLogFileName(it.name.trim()).equals(fileName, ignoreCase = true)) }
+            for (f in files) {
+                if (cancelled()) return
+                val uri = DocumentsContract.buildDocumentUriUsingTree(treeUri, f.docId)
+                runCatching {
+                    resolver.openInputStream(uri)?.bufferedReader()?.useLines { lines ->
+                        out += LogSearch.searchLines(lines, query, net.name.trim(), LogSearch.bufferForFileName(f.name.trim()), context, perFile, cancelled)
+                    }
+                }
+            }
+        }
+    }
+
+    fun readTail(networkName: String, buffer: String, maxLines: Int, logFolderUri: String?): List<String> {
+        val n = maxLines.coerceIn(1, 5000)
+        return if (logFolderUri.isNullOrBlank()) {
+            readTailInternal(networkName, buffer, n)
+        } else {
+            readTailSaf(Uri.parse(logFolderUri), networkName, buffer, n)
+        }
+    }
+
+    private fun readTailInternal(networkName: String, buffer: String, maxLines: Int): List<String> {
+        val dir = File(internalRoot(), safeNetworkDirName(networkName))
+        val plain = safeBufferFileName(buffer)
+        // Its files, newest first, read back until there are enough lines.
+        val files = newestLogFilesFirst(dir.listFiles()?.filter { it.isFile && undatedLogFileName(it.name) == plain }.orEmpty()) { it.name }
+        val out = ArrayList<String>()
+        for (f in files) {
+            // Flush this file's writer first, under the write lock, so the tail is current.
+            val absPath = f.absolutePath
+            openWriters.peek(absPath)?.let { w ->
+                synchronized(writeLockFor(absPath)) { runCatching { w.flush() } }
+            }
+            val tail = java.io.RandomAccessFile(f, "r").use { raf -> readTailFromChannel(raf.channel, maxLines - out.size) }
+            out.addAll(0, tail)
+            if (out.size >= maxLines) break
+        }
+        return out
+    }
+
+    private fun readTailSaf(treeUri: Uri, networkName: String, buffer: String, maxLines: Int): List<String> {
+        // Flush any buffered SAF writer for this file so the tail includes the latest lines.
+        val netDirName = safeNetworkDirName(networkName)
+        val fileName = safBufferFileName(buffer)
+        val cacheKey = "$treeUri|$netDirName|$fileName"
+        safWriters.peek(cacheKey)?.let { s ->
+            synchronized(writeLockFor(cacheKey)) { runCatching { s.flush() } }
+        }
+
+        val resolver = ctx.contentResolver
+        val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
+        val net = findChild(resolver, treeUri, rootDocId, safeNetworkDirName(networkName)) ?: return emptyList()
+        if (net.second != Document.MIME_TYPE_DIR) return emptyList()
+        val plain = safBufferFileName(buffer)
+        val files = newestLogFilesFirst(
+            queryChildren(resolver, treeUri, net.first).filter { it.mime != Document.MIME_TYPE_DIR && undatedLogFileName(it.name.trim()) == plain }
+        ) { it.name.trim() }
+        val out = ArrayList<String>()
+        for (file in files) {
+            val fileUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, file.docId)
+            val want = maxLines - out.size
+            // Seek from the end where the provider allows it; a provider that only streams
+            // is read from the start.
+            val tail = runCatching {
+                resolver.openFileDescriptor(fileUri, "r")?.use { pfd ->
+                    java.io.FileInputStream(pfd.fileDescriptor).use { readTailFromChannel(it.channel, want) }
+                }
+            }.getOrNull() ?: runCatching {
+                resolver.openInputStream(fileUri)?.use { readTailFromStream(it, want) } ?: emptyList()
+            }.getOrDefault(emptyList())
+            out.addAll(0, tail)
+            if (out.size >= maxLines) break
+        }
+        return out
+    }
+
+    private companion object {
+        /** Size of each block [readTailFromChannel] reads. */
+        const val TAIL_BLOCK_BYTES = 64 * 1024
+    }
+
+    /**
+     * The last [maxLines] lines of a file, read backwards from its end in blocks, so a large
+     * log costs what the tail costs rather than the whole file.
+     */
+    internal fun readTailFromChannel(channel: java.nio.channels.FileChannel, maxLines: Int): List<String> {
+        val size = channel.size()
+        if (size <= 0L) return emptyList()
+        val blocks = java.util.ArrayDeque<ByteArray>()
+        var pos = size
+        var newlines = 0
+        // One newline more than the lines wanted, so the first line kept is whole.
+        while (pos > 0 && newlines <= maxLines) {
+            val len = minOf(TAIL_BLOCK_BYTES.toLong(), pos).toInt()
+            pos -= len
+            val buf = java.nio.ByteBuffer.allocate(len)
+            while (buf.hasRemaining()) {
+                if (channel.read(buf, pos + buf.position()) < 0) break
+            }
+            val bytes = buf.array()
+            for (i in 0 until buf.position()) if (bytes[i] == '\n'.code.toByte()) newlines++
+            blocks.addFirst(if (buf.position() == len) bytes else bytes.copyOf(buf.position()))
+        }
+        val total = blocks.sumOf { it.size }
+        val all = ByteArray(total)
+        var off = 0
+        for (b in blocks) { System.arraycopy(b, 0, all, off, b.size); off += b.size }
+        var lines = String(all, Charsets.UTF_8).split('\n')
+        // A read that stopped part way into the file starts mid-line.
+        if (pos > 0 && lines.isNotEmpty()) lines = lines.drop(1)
+        if (lines.isNotEmpty() && lines.last().isEmpty()) lines = lines.dropLast(1)
+        return lines.takeLast(maxLines).map { it.removeSuffix("\r") }
+    }
+
+    private fun readTailFromStream(input: java.io.InputStream, maxLines: Int): List<String> {
+        val dq = java.util.ArrayDeque<String>(maxLines)
+        input.bufferedReader(Charsets.UTF_8).useLines { seq ->
+            seq.forEach { line ->
+                if (dq.size >= maxLines) dq.removeFirst()
+                    dq.addLast(line)
+            }
+        }
+        return dq.toList()
+    }
+
+    // Purge logs according to the retention policy
+    fun purgeOlderThan(days: Int, logFolderUri: String?) {
+        // 0 means "keep logs forever"
+        if (days <= 0) return
+        val cutoff = System.currentTimeMillis() - days.coerceIn(1, 365) * 24L * 60L * 60L * 1000L
+        if (logFolderUri.isNullOrBlank()) {
+            // Internal storage: a day's or month's file goes once all of it is older than the
+            // cutoff; a conversation's one file loses the lines older than it.
+            internalRoot().walkTopDown().filter { it.isFile }.toList().forEach { f ->
+                val end = datedLogFileEndMs(f.name)
+                val absPath = f.absolutePath
+                // Close the cached writer for this file first, under the file's lock so a line
+                // being written finishes first.
+                synchronized(writeLockFor(absPath)) {
+                    when {
+                        end != null -> if (end <= cutoff) { closeWriter(absPath); runCatching { f.delete() } }
+                        f.lastModified() < cutoff -> { closeWriter(absPath); runCatching { f.delete() } }
+                        else -> runCatching {
+                            closeWriter(absPath)
+                            val lines = f.readLines()
+                            val kept = logLinesSince(lines, cutoff)
+                            if (kept.size < lines.size) {
+                                closeWriter(absPath)
+                                val tmp = File(f.parentFile, f.name + ".tmp")
+                                tmp.writeText(if (kept.isEmpty()) "" else kept.joinToString("\n", postfix = "\n"))
+                                if (!tmp.renameTo(f)) tmp.delete()
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            // SAF storage: query children and delete documents older than the cutoff.
+            runCatching { purgeOlderThanSaf(Uri.parse(logFolderUri), cutoff) }
+        }
+    }
+
+    private fun purgeOlderThanSaf(treeUri: Uri, cutoffMs: Long) {
+        val resolver = ctx.contentResolver
+        val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
+        // Walk one level of network-name subdirectories.
+        val netDirs = queryChildren(resolver, treeUri, rootDocId)
+        for ((netDocId, netName, netMime) in netDirs) {
+            if (netMime != Document.MIME_TYPE_DIR) continue
+            val files = queryChildren(resolver, treeUri, netDocId)
+            for ((fileDocId, _, _) in files) {
+                // Per file, so one document the provider objects to does not end the sweep.
+                runCatching {
+                    val fileUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, fileDocId)
+                    val modMs = runCatching {
+                        resolver.query(
+                            fileUri,
+                            arrayOf(Document.COLUMN_LAST_MODIFIED),
+                            null, null, null
+                        )?.use { c ->
+                            if (c.moveToFirst()) c.getLong(0) else null
+                        }
+                    }.getOrNull()
+                    val name = files.firstOrNull { it.docId == fileDocId }?.name?.trim().orEmpty()
+                    val end = datedLogFileEndMs(name)
+                    // A conversation's one file, still written to: only its old lines go.
+                    if (end == null && modMs != null && modMs >= cutoffMs) {
+                        trimSafFile(resolver, fileUri, cutoffMs, "$treeUri|${netName.trim()}|$name")
+                        return@runCatching
+                    }
+                    if ((end != null && end <= cutoffMs) || (end == null && modMs != null && modMs < cutoffMs)) {
+                        // Resolve the writer key before dropping the URI from safFileCache,
+                        // which is what the lookup matches on. Most expired files have no
+                        // open handle, so no key is the normal case.
+                        val writerKey = safWriters.keys().firstOrNull { safFileCache[it] == fileUri }
+                        if (writerKey != null) {
+                            synchronized(writeLockFor(writerKey)) {
+                                safWriters.take(writerKey)?.runCatching { close() }
+                            }
+                        }
+                        safFileCache.entries.removeIf { it.value == fileUri }
+                        runCatching { DocumentsContract.deleteDocument(resolver, fileUri) }
+                    }
+                }
+            }
+        }
+    }
+
+    /** Rewrites a SAF log [fileUri] without its lines older than [cutoffMs], when it has any. */
+    private fun trimSafFile(resolver: ContentResolver, fileUri: Uri, cutoffMs: Long, cacheKey: String) {
+        // The lock its lines are written under, and its open stream closed first, so none is lost.
+        synchronized(writeLockFor(cacheKey)) {
+            safWriters.take(cacheKey)?.runCatching { close() }
+            val lines = resolver.openInputStream(fileUri)?.bufferedReader()?.use { it.readLines() } ?: return
+            val kept = logLinesSince(lines, cutoffMs)
+            if (kept.size == lines.size) return
+            resolver.openOutputStream(fileUri, "wt")?.use { out ->
+                out.write((if (kept.isEmpty()) "" else kept.joinToString("\n", postfix = "\n")).toByteArray(Charsets.UTF_8))
+            }
+        }
+    }
+
+    // SAF helpers
+    private fun appendSaf(treeUri: Uri, networkName: String, buffer: String, line: String, timeMs: Long) {
+        val resolver = ctx.contentResolver
+        val netDirName = safeNetworkDirName(networkName)
+        val fileName = fileNameAt(buffer, timeMs)
+        val cacheKey = "$treeUri|$netDirName|$fileName"
+
+        // Per-file lock, shared with the internal path. The two key namespaces are distinct
+        // (absolute paths against "$treeUri|…" composites) so they cannot collide.
+        synchronized(writeLockFor(cacheKey)) {
+            // Fast path: write through the open stream.
+            val cached = safWriters.acquireExisting(cacheKey)
+            if (cached != null) {
+                val writeOk = try {
+                    runCatching {
+                        cached.write((line + "\n").toByteArray(Charsets.UTF_8))
+                        cached.flush()
+                    }.isSuccess
+                } finally {
+                    safWriters.release(cacheKey)
+                }
+                if (writeOk) return
+                // The document was probably deleted externally. Drop it and re-resolve, which
+                // recreates the file.
+                safWriters.take(cacheKey)?.runCatching { close() }
+                safFileCache.remove(cacheKey)
+            }
+
+            // Slow path: resolve (or create) the document URI, open and cache a new stream.
+            val fileUri = resolveOrCreateSafFile(resolver, treeUri, netDirName, fileName, cacheKey)
+            ?: return   // provider refused to create; silently drop this line
+
+            val stream = runCatching {
+                resolver.openOutputStream(fileUri, "wa")
+                ?.let { java.io.BufferedOutputStream(it, 8192) }
+            }.getOrNull() ?: return  // couldn't open; drop this line
+
+            safWriters.acquire(cacheKey) { stream }
+            val writeOk = try {
+                runCatching {
+                    stream.write((line + "\n").toByteArray(Charsets.UTF_8))
+                    stream.flush()
+                }.isSuccess
+            } finally {
+                safWriters.release(cacheKey)
+            }
+            if (!writeOk) {
+                // Opened but the first write failed, so drop it and let the next call retry.
+                safWriters.take(cacheKey)?.runCatching { close() }
+                safFileCache.remove(cacheKey)
+            }
+        }
+    }
+
+    /**
+     * Resolve the SAF document URI for [fileName] inside the [netDirName] subdirectory of
+     * [treeUri], creating the directory and/or file if they do not yet exist.
+     * Updates [safFileCache] on success. Returns null if the provider rejects creation,
+     * or if the tree URI has been flagged unreadable for this install (e.g. after a
+     * backup-restore that brought over the URI string without its persisted permission).
+     */
+    private fun resolveOrCreateSafFile(
+        resolver: ContentResolver,
+        treeUri: Uri,
+        netDirName: String,
+        fileName: String,
+        cacheKey: String,
+    ): Uri? {
+        if (isTreeUriUnreadable(treeUri)) return null
+        val rootDocId  = DocumentsContract.getTreeDocumentId(treeUri)
+        val rootDocUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, rootDocId)
+
+        val netDirUri  = findOrCreateChildDir(resolver, treeUri, rootDocUri, rootDocId, netDirName)
+        ?: return null
+        val netDirDocId = DocumentsContract.getDocumentId(netDirUri)
+
+        val fileUri = findChild(resolver, treeUri, netDirDocId, fileName)
+        ?.let { (docId, _) -> DocumentsContract.buildDocumentUriUsingTree(treeUri, docId) }
+        ?: findOrCreateChildFile(resolver, treeUri, netDirUri, netDirDocId, fileName)
+        ?: return null
+
+        // netDirUri == fileUri only when createDocument returned null (provider error).
+        if (fileUri == netDirUri) return null
+
+        safFileCache[cacheKey] = fileUri
+        return fileUri
+    }
+
+    private fun findOrCreateChildDir(
+        resolver: ContentResolver,
+        treeUri: Uri,
+        parentDocUri: Uri,
+        parentDocId: String,
+        displayName: String,
+    ): Uri? {
+        if (isTreeUriUnreadable(treeUri)) return null
+        findChild(resolver, treeUri, parentDocId, displayName)?.let { (docId, _) ->
+            return DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+        }
+        // createDocument throws SecurityException for the same reason findChild does
+        // (the persisted SAF grant isn't valid for this process). Treat the URI as
+        // unreadable from now on so we don't keep hammering the provider.
+        return try {
+            DocumentsContract.createDocument(resolver, parentDocUri, Document.MIME_TYPE_DIR, displayName)
+            ?: parentDocUri
+        } catch (_: SecurityException) {
+            markTreeUriUnreadable(treeUri)
+            null
+        } catch (_: IllegalArgumentException) {
+            markTreeUriUnreadable(treeUri)
+            null
+        }
+    }
+
+    private fun findOrCreateChildFile(
+        resolver: ContentResolver,
+        treeUri: Uri,
+        parentDocUri: Uri,
+        parentDocId: String,
+        displayName: String,
+    ): Uri? {
+        if (isTreeUriUnreadable(treeUri)) return null
+        findChild(resolver, treeUri, parentDocId, displayName)?.let { (docId, _) ->
+            return DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+        }
+        return try {
+            DocumentsContract.createDocument(resolver, parentDocUri, "text/plain", displayName)
+            ?: parentDocUri
+        } catch (_: SecurityException) {
+            markTreeUriUnreadable(treeUri)
+            null
+        } catch (_: IllegalArgumentException) {
+            markTreeUriUnreadable(treeUri)
+            null
+        }
+    }
+
+    /**
+     * SAF tree URIs found unreadable in this process (usually a backup restored on a fresh install,
+     * whose SAF grant didn't carry over), so later reads skip them. Exposed as
+     * [unreadableTreeUrisFlow] for the Settings warning.
+     */
+    private val unreadableTreeUris = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+    private val _unreadableTreeUrisFlow = kotlinx.coroutines.flow.MutableStateFlow<Set<String>>(emptySet())
+
+    /** Observe the set of SAF tree URIs that the current install can't read. Updated
+     *  whenever [findChild] / [queryChildren] / [findOrCreateChildDir] / [findOrCreateChildFile]
+     *  hit SecurityException (or IllegalArgumentException on a malformed URI). */
+    val unreadableTreeUrisFlow: kotlinx.coroutines.flow.StateFlow<Set<String>>
+    get() = _unreadableTreeUrisFlow
+
+    /** Clear the unreadable flag for [treeUri]. Call when the user has re-picked the
+     *  log folder in Settings so the next read attempt actually tries the provider
+     *  again. Not strictly required (a re-pick almost always produces a NEW URI string
+     *  even for "the same" folder, because Android mints fresh tree-doc-ids), but
+     *  protects against the edge case where the URI happens to match. */
+    fun clearUnreadable(treeUri: String) {
+        if (unreadableTreeUris.remove(treeUri)) {
+            _unreadableTreeUrisFlow.value = unreadableTreeUris.toSet()
+        }
+    }
+
+    private fun isTreeUriUnreadable(treeUri: Uri): Boolean =
+        unreadableTreeUris.contains(treeUri.toString())
+
+        private fun markTreeUriUnreadable(treeUri: Uri) {
+            if (unreadableTreeUris.add(treeUri.toString())) {
+                android.util.Log.w(
+                    "LogWriter",
+                    "SAF tree URI is not readable by this install (probably a stale logFolderUri " +
+                    "after backup-restore - SAF permissions don't transfer across reinstalls). " +
+                    "Will silently skip log reads/writes for this URI: $treeUri"
+                )
+                _unreadableTreeUrisFlow.value = unreadableTreeUris.toSet()
+            }
+        }
+
+        private fun findChild(
+            resolver: ContentResolver,
+            treeUri: Uri,
+            parentDocId: String,
+            displayName: String,
+        ): Pair<String, String>? {
+            if (isTreeUriUnreadable(treeUri)) return null
+            val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentDocId)
+            val projection = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE)
+            // ContentResolver.query throws SecurityException when the tree URI's persisted
+            // grant isn't valid for this process, typically after a backup restore on a fresh
+            // install, since SAF grants don't travel with the data.
+            try {
+                resolver.query(childrenUri, projection, null, null, null)?.use { c ->
+                    val idCol   = c.getColumnIndex(Document.COLUMN_DOCUMENT_ID)
+                    val nameCol = c.getColumnIndex(Document.COLUMN_DISPLAY_NAME)
+                    val mimeCol = c.getColumnIndex(Document.COLUMN_MIME_TYPE)
+                    while (c.moveToNext()) {
+                        val name = c.getString(nameCol) ?: continue
+                        if (name.trim().equals(displayName, ignoreCase = true))
+                            return c.getString(idCol) to c.getString(mimeCol)
+                    }
+                }
+            } catch (_: SecurityException) {
+                markTreeUriUnreadable(treeUri)
+                return null
+            } catch (_: IllegalArgumentException) {
+                // Provider rejected the URI shape (very rarely seen with malformed tree URIs
+                // after a corrupt restore). Treat the same as a missing folder.
+                markTreeUriUnreadable(treeUri)
+                return null
+            }
+            return null
+        }
+
+        /** Returns list of (docId, displayName, mimeType) triples for the direct children of [parentDocId]. */
+        private data class DocEntry(val docId: String, val name: String, val mime: String)
+            private fun queryChildren(resolver: ContentResolver, treeUri: Uri, parentDocId: String): List<DocEntry> {
+                if (isTreeUriUnreadable(treeUri)) return emptyList()
+                val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentDocId)
+                val projection = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE)
+                val result = mutableListOf<DocEntry>()
+                // Same SecurityException-catch rationale as findChild above.
+                try {
+                    resolver.query(childrenUri, projection, null, null, null)?.use { c ->
+                        val idCol   = c.getColumnIndex(Document.COLUMN_DOCUMENT_ID)
+                        val nameCol = c.getColumnIndex(Document.COLUMN_DISPLAY_NAME)
+                        val mimeCol = c.getColumnIndex(Document.COLUMN_MIME_TYPE)
+                        while (c.moveToNext()) {
+                            result += DocEntry(
+                                c.getString(idCol) ?: continue,
+                                               c.getString(nameCol) ?: "",
+                                               c.getString(mimeCol) ?: ""
+                            )
+                        }
+                    }
+                } catch (_: SecurityException) {
+                    markTreeUriUnreadable(treeUri)
+                    return emptyList()
+                } catch (_: IllegalArgumentException) {
+                    markTreeUriUnreadable(treeUri)
+                    return emptyList()
+                }
+                return result
+            }
+
+            // Filename helpers
+            private fun safeNetworkDirName(networkName: String): String {
+                // Network names usually come from the user's profile-name field which is hand-typed
+                // and rarely contains FAT/NTFS-illegal characters, but a paranoid pass costs nothing.
+                // See safeBufferFileName below for the rationale on the wider character set.
+                val cleaned = networkName.trim()
+                .replace("\\", "_")
+                .replace("/", "_")
+                .replace(":", "_")
+                .replace("*", "_")
+                .replace("?", "_")
+                .replace("\"", "_")
+                .replace("<", "_")
+                .replace(">", "_")
+                .replace("|", "_")
+                .replace("\u0000", "")
+                .trim()
+                .take(80)
+                return if (cleaned.isBlank() || cleaned == "." || cleaned == "..") "network" else cleaned
+            }
+
+            /** Canonical filename for internal storage. '#' is valid on EXT4/F2FS. */
+            private fun safeBufferFileName(buffer: String): String {
+                // "server.txt" belongs to the server buffer; a query with a nick of that name gets its own file.
+                val name = when {
+                    buffer == "*server*" -> "server"
+                    buffer.trim().equals("server", ignoreCase = true) -> "${buffer.trim()}_"
+                    else -> buffer
+                }
+                // Strip characters that FAT/NTFS-backed storage rejects (SD cards, cloud-synced SAF
+                // providers), so the same names work on every storage backend.
+                val cleaned = name.trim()
+                .replace("\\", "_")
+                .replace("/", "_")
+                .replace(":", "_")
+                .replace("*", "_")
+                .replace("?", "_")
+                .replace("\"", "_")
+                .replace("<", "_")
+                .replace(">", "_")
+                .replace("|", "_")
+                .replace("\u0000", "")
+                .trim()
+                .take(120)
+                val base = if (cleaned.isBlank() || cleaned == "." || cleaned == "..") "buffer" else cleaned
+                // A name ending in a date, such as #release.2020-01-01, gets a _ so its log isn't
+                // taken for one day's file of another conversation, and deleted with that day.
+                return if (DATED_LOG.matches("$base.txt")) "${base}_.txt" else "$base.txt"
+            }
+
+            /** Filename for SAF providers. */
+            private fun safBufferFileName(buffer: String): String = safeBufferFileName(buffer)
+
+                /** Expose internal log file path for display/sharing purposes. */
+                fun logFileInternal(networkName: String, buffer: String): File =
+                File(File(internalRoot(), safeNetworkDirName(networkName)), safeBufferFileName(buffer))
+}

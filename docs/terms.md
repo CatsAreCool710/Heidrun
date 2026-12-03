@@ -1,10 +1,10 @@
 # Terms of use
 
-Heydrun connects you to IRC networks, channels and people that others run. Its developers don't run those networks, don't see what you send, and can't remove anything said there. Heydrun asks you to agree to these terms before you first send anything, on the welcome screen or when you first send.
+Heidrun connects you to IRC networks, channels and people that others run. Its developers don't run those networks, don't see what you send, and can't remove anything said there. Heidrun asks you to agree to these terms before you first send anything, on the welcome screen or when you first send.
 
 ## What you agree to
 
-When you talk on IRC through Heydrun, you agree:
+When you talk on IRC through Heidrun, you agree:
 
 - To follow the law where you are, and the rules of each network and channel you use. Each network has its own rules and staff, and its rules apply as well as these.
 - Not to post objectionable content, as described below.
@@ -33,8 +33,8 @@ If something puts a child or anyone else in danger, report it to the police or y
 
 ## No warranty
 
-Heydrun is free software, under the GNU General Public License, version 3 or later. It comes without any warranty, as the licence says.
+Heidrun is free software, under the GNU General Public License, version 3 or later. It comes without any warranty, as the licence says.
 
 ## Changes
 
-When these terms change, the [changelog](https://github.com/CatsAreCool710/Heydrun/blob/main/CHANGELOG.md) says so. Questions about them are welcome by email to [jticket@terrible.fail](mailto:jticket@terrible.fail), or [on GitHub](https://github.com/CatsAreCool710/Heydrun/issues).
+When these terms change, the [changelog](https://github.com/CatsAreCool710/Heidrun/blob/main/CHANGELOG.md) says so. Questions about them are welcome by email to [jticket@terrible.fail](mailto:jticket@terrible.fail), or [on GitHub](https://github.com/CatsAreCool710/Heidrun/issues).

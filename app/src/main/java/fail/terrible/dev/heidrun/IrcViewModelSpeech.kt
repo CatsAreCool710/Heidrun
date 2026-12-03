@@ -1,0 +1,153 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 boxlabs
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import fail.terrible.dev.heidrun.data.ChannelSpeech
+import java.util.Locale
+
+/*
+ * Speech commands, for using Heidrun by ear:
+ * turning reading aloud on and off, speaking, stopping, reading back, and quick facts read out.
+ */
+
+/** The commands handled here. */
+internal val SPEECH_COMMANDS = setOf(
+    "ftts", "tts", "ttsrate", "ttspitch", "speak", "stfu", "last", "catchup", "unread",
+    "speechignore", "speechunignore", "count", "lag", "typing", "spell",
+)
+
+/** Whether /speechignore's [entries] leave out a line from [from] in [bufferName]. Lines without a sender always read. */
+internal fun speechIgnores(entries: Collection<String>, from: String?, bufferName: String): Boolean =
+    from != null && entries.any { it.equals(from, ignoreCase = true) || it.equals(bufferName, ignoreCase = true) }
+
+/** [word] one character at a time, for /spell. */
+internal fun spellOut(word: String): String = word.toList().joinToString(" ")
+
+/** "/last [#chan] [n]": the buffer named, if any, and which line back (1 is the newest). */
+internal fun parseLastArgs(args: String): Pair<String?, Int> {
+    var target: String? = null
+    var n = 1
+    for (w in args.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }) {
+        val num = w.toIntOrNull()
+        if (num != null) n = num.coerceIn(1, 100) else target = w
+    }
+    return target to n
+}
+
+/** The speed or pitch from [text], within [range], or null. */
+internal fun parseVoiceValue(text: String, range: ClosedFloatingPointRange<Float>): Float? =
+    text.trim().replace(',', '.').toFloatOrNull()?.takeIf { it in range }
+
+/**
+ * Runs the speech command [cmd] with [args] in [currentKey]. Returns a line to show there (read
+ * aloud as a command's result), or null when it has already said what it had to.
+ */
+internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: String): String? {
+    val st = _state.value
+    val s = st.settings
+    val a = args.trim()
+    val netId = splitKey(currentKey).first
+    fun str(id: Int, vararg f: Any) = appContext.getString(id, *f)
+    return when (cmd) {
+        "ftts" -> when (a.lowercase(Locale.ROOT)) {
+            "here" -> {
+                val p = channelPrefsFor(currentKey)
+                val all = p.speech == ChannelSpeech.ALL
+                setChannelPrefs(currentKey, p.copy(speech = if (all) null else ChannelSpeech.ALL))
+                str(if (all) R.string.speech_ftts_here_default else R.string.speech_ftts_here_all)
+            }
+            "on", "off", "" -> {
+                val on = when (a.lowercase(Locale.ROOT)) { "on" -> true; "off" -> false; else -> !s.readMessagesAloud }
+                updateSettings { copy(readMessagesAloud = on) }
+                str(if (on) R.string.speech_ftts_on else R.string.speech_ftts_off)
+            }
+            else -> str(R.string.cmd_ftts)
+        }
+        "tts" -> when (a.lowercase(Locale.ROOT)) {
+            "voice" -> { updateSettings { copy(speechEngine = SpeechEngine.TEXT_TO_SPEECH) }; str(R.string.speech_engine_voice) }
+            "reader" -> { updateSettings { copy(speechEngine = SpeechEngine.SCREEN_READER) }; str(R.string.speech_engine_reader) }
+            else -> str(R.string.speech_tts_usage)
+        }
+        "ttsrate" -> parseVoiceValue(a, 0.5f..3f)?.let { v ->
+            updateSettings { copy(speechRate = v) }
+            str(R.string.speech_rate_set, v.toString())
+        } ?: str(R.string.speech_rate_usage)
+        "ttspitch" -> parseVoiceValue(a, 0.5f..2f)?.let { v ->
+            updateSettings { copy(speechPitch = v) }
+            str(R.string.speech_pitch_set, v.toString())
+        } ?: str(R.string.speech_pitch_usage)
+        "speak" -> if (a.isEmpty()) str(R.string.speech_speak_usage) else { speakNow(a); null }
+        "stfu" -> { stopSpeaking(); null }
+        "last" -> {
+            val (target, n) = parseLastArgs(a)
+            val key = target?.let { resolveBufferKey(netId, it) } ?: currentKey
+            val lines = st.buffers[key]?.messages.orEmpty().filter { it.text.isNotBlank() }
+            val m = lines.getOrNull(lines.size - n) ?: return str(R.string.speech_nothing)
+            speakNow(spokenMessage(m))
+            null
+        }
+        "catchup" -> {
+            val n = a.toIntOrNull()?.coerceIn(1, 200) ?: 20
+            val buf = st.buffers[currentKey]
+            val unread = buf?.unread ?: 0
+            if (buf == null || unread <= 0) return str(R.string.speech_no_unread)
+            // Oldest first, from the first unread, up to n lines.
+            val lines = buf.messages.filter { it.text.isNotBlank() }.takeLast(unread).take(n)
+            if (lines.isEmpty()) return str(R.string.speech_no_unread)
+            for (m in lines) speakNow(spokenMessage(m))
+            null
+        }
+        "unread" -> { speakUnreadSummary(); null }
+        "speechignore" -> {
+            if (a.isEmpty()) {
+                if (s.speechIgnore.isEmpty()) str(R.string.speech_ignore_none)
+                else str(R.string.speech_ignore_list, s.speechIgnore.joinToString(", "))
+            } else if (!isIrcName(a)) str(R.string.speech_ignore_none)
+            else {
+                updateSettings { copy(speechIgnore = speechIgnore.filterNot { it.equals(a, ignoreCase = true) } + a) }
+                str(R.string.speech_ignored, a)
+            }
+        }
+        "speechunignore" -> {
+            updateSettings { copy(speechIgnore = speechIgnore.filterNot { it.equals(a, ignoreCase = true) }) }
+            str(R.string.speech_unignored, a)
+        }
+        "count" -> {
+            val nicks = st.nicklists[currentKey] ?: return str(R.string.speech_count_none)
+            val ops = nicks.count { it.firstOrNull() in setOf('~', '&', '@', '%') }
+            val voiced = nicks.count { it.firstOrNull() == '+' }
+            str(R.string.speech_count, nicks.size, ops, voiced)
+        }
+        "lag" -> st.connections[netId]?.lagMs?.let { ms ->
+            str(R.string.lag_spoken, String.format(Locale.getDefault(), "%.1f", ms / 1000f))
+        } ?: str(R.string.lag_not_measured)
+        "typing" -> st.buffers[currentKey]?.typingNicks.orEmpty().let {
+            if (it.isEmpty()) str(R.string.speech_typing_none) else str(R.string.speech_typing, it.joinToString(", "))
+        }
+        "spell" -> {
+            val word = a.ifEmpty {
+                val me = st.connections[netId]?.myNick ?: st.myNick
+                st.buffers[currentKey]?.messages?.lastOrNull { it.from != null && !it.from.equals(me, ignoreCase = true) }?.from.orEmpty()
+            }
+            if (word.isEmpty()) str(R.string.speech_nothing) else { speakNow(spellOut(word)); null }
+        }
+        else -> null
+    }
+}

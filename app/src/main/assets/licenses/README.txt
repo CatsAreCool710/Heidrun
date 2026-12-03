@@ -1,6 +1,6 @@
-Licences of Heydrun and of the work it includes. The Licences screen in About lists them.
+Licences of Heidrun and of the work it includes. The Licences screen in About lists them.
 
-- GPL-3.0.txt: Heydrun itself, and HexDroid, which it is based on
+- GPL-3.0.txt: Heidrun itself, and HexDroid, which it is based on
 - Apache-2.0.txt: AndroidX, Jetpack Compose, Material 3, Media3, Material Components for Android,
   Kotlin and kotlinx, OkHttp, the UnifiedPush connector, otr4j, and the Material Symbols robot icon
 - MIT-bouncycastle.txt: Bouncy Castle

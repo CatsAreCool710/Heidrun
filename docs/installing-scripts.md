@@ -1,8 +1,8 @@
 # Installing scripts
 
-Scripts add commands and features to Heydrun: games, text effects, translations, image sharing and
-more. Heydrun comes with none; you add the ones you want, from
-[Heydrun's script catalogue](https://dev.terrible.fail/heydrun/scripts/) or anywhere else.
+Scripts add commands and features to Heidrun: games, text effects, translations, image sharing and
+more. Heidrun comes with none; you add the ones you want, from
+[Heidrun's script catalogue](https://dev.terrible.fail/heidrun/scripts/) or anywhere else.
 
 ## Browse scripts
 
@@ -11,7 +11,7 @@ Open **Settings**, then **Extras**, choose **Manage** under Scripts, and choose 
 
 - what it does, its version, who wrote it, and its licence
 - the commands it adds
-- what it reaches beyond Heydrun: the internet, a file you pick, notifications, raw IRC lines, or
+- what it reaches beyond Heidrun: the internet, a file you pick, notifications, raw IRC lines, or
   nothing at all
 
 Choose **Install**. Every script installs **switched off**, so you can read it first: **Edit**, on its
@@ -28,12 +28,12 @@ it; with none, nothing is fetched until you open Browse scripts.
 
 ## Repositories
 
-Heydrun's own repository is reviewed: every script in it was checked and read before it was added.
+Heidrun's own repository is reviewed: every script in it was checked and read before it was added.
 Under **Repositories**, at the bottom of Browse scripts, you can add others by the address of their
 `index.json`, such as one your channel or network keeps, and remove any you added. Scripts from a
-repository you added say they weren't reviewed by Heydrun, so read one before turning it on.
+repository you added say they weren't reviewed by Heidrun, so read one before turning it on.
 
-Anyone can run a repository: see [running your own](https://github.com/CatsAreCool710/heydrun-scripts/blob/main/docs/your-own-repository.md).
+Anyone can run a repository: see [running your own](https://github.com/CatsAreCool710/heidrun-scripts/blob/main/docs/your-own-repository.md).
 
 ## Other ways to add one
 
@@ -56,12 +56,12 @@ These start switched off too.
 | `/script load <name>` | turns a script on |
 | `/script unload <name>` | turns it off |
 | `/script reload` | reloads them all |
-| `/script install <name>` | installs a script from the catalogues, Heydrun's first, switched off |
+| `/script install <name>` | installs a script from the catalogues, Heidrun's first, switched off |
 
 ## What's fetched, and when
 
-Heydrun reads the catalogues only when you open Browse scripts or type `/script install`, never in the
-background. It uses `https://` only, reads the catalogue and its scripts from Heydrun's site rather
+Heidrun reads the catalogues only when you open Browse scripts or type `/script install`, never in the
+background. It uses `https://` only, reads the catalogue and its scripts from Heidrun's site rather
 than GitHub, and checks each script against the checksum in its catalogue before installing it.
 While any network goes through a proxy, such as Tor, it fetches nothing, as scripts' own requests
 don't; it never reaches your phone or your local network.
@@ -70,4 +70,4 @@ don't; it never reaches your phone or your local network.
 
 [Scripting](scripting.md) describes the language, and
 [Scripting for screen readers](scripting-for-screen-readers.md) walks through writing one. To share
-yours, send it to [heydrun-scripts](https://github.com/CatsAreCool710/heydrun-scripts) by pull request.
+yours, send it to [heidrun-scripts](https://github.com/CatsAreCool710/heidrun-scripts) by pull request.

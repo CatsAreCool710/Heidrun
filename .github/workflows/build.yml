@@ -81,7 +81,7 @@ jobs:
         env:
           BUILT: ${{ needs.apk.outputs.version }}
         run: |
-          if [ "$BUILT" != "$VERSION" ] || [ ! -f "heydrun-v$VERSION.apk" ]; then
+          if [ "$BUILT" != "$VERSION" ] || [ ! -f "heidrun-v$VERSION.apk" ]; then
             echo "The APK is version $BUILT, but main's version is $VERSION." >&2
             exit 1
           fi
@@ -103,9 +103,9 @@ jobs:
         with:
           tag_name: v${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
-          name: Heydrun ${{ env.VERSION }}
+          name: Heidrun ${{ env.VERSION }}
           make_latest: true
           files: |
-            heydrun-v*.apk
-            heydrun-v*-mapping.txt.gz
+            heidrun-v*.apk
+            heidrun-v*-mapping.txt.gz
           body_path: ${{ runner.temp }}/notes.md

@@ -1,4 +1,4 @@
-Heydrun's first release under its own name: HexDroid, rebuilt for screen reader and braille users.
+Heidrun's first release under its own name: HexDroid, rebuilt for screen reader and braille users.
 
 New:
 - Messages read aloud, with irssi-style reading levels

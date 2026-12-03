@@ -1,4 +1,4 @@
-"""Prepares a stable release of Heydrun on dev, as one commit, ready to bring main up to:
+"""Prepares a stable release of Heidrun on dev, as one commit, ready to bring main up to:
 
     python tools/release.py 1.8.1
     python tools/release.py 1.8.1 --notes short-notes.txt
@@ -30,7 +30,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GRADLE = ROOT / "app" / "build.gradle.kts"
 CHANGELOG = ROOT / "CHANGELOG.md"
-FDROID = ROOT / "fastlane" / "metadata" / "fail.terrible.dev.heydrun.yml"
+FDROID = ROOT / "fastlane" / "metadata" / "fail.terrible.dev.heidrun.yml"
 NOTES_DIR = ROOT / "fastlane" / "metadata" / "android" / "en-US" / "changelogs"
 NOTES_LIMIT = 500  # F-Droid's limit for the short notes, in characters
 # The heading of the notes not released yet, on dev: "## [1.8.1] Unreleased", or "## [Unreleased]".
@@ -167,7 +167,7 @@ def release(version, date, notes_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Prepare a stable release of Heydrun.")
+    parser = argparse.ArgumentParser(description="Prepare a stable release of Heidrun.")
     parser.add_argument("version", nargs="?", help="the new version, such as 1.8.1")
     parser.add_argument("--next", action="store_true",
                         help="after a release, start the next version's notes on dev")

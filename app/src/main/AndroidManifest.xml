@@ -23,7 +23,7 @@
                      tools:ignore="ProtectedPermissions" />
 
     <!--
-    Android TV support. Heydrun is fully usable with a D-pad/remote via Compose
+    Android TV support. Heidrun is fully usable with a D-pad/remote via Compose
     focus navigation, so declare that neither a touchscreen nor the Leanback UI
     library is required. LEANBACK_LAUNCHER (below) makes the app appear in the TV
     home screen; touch-only launchers ignore it.
@@ -72,12 +72,12 @@
     </queries>
 
     <application
-        android:name=".HeydrunApp"
+        android:name=".HeidrunApp"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/tv_banner"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:theme="@style/Theme.Heydrun"
+        android:theme="@style/Theme.Heidrun"
         android:supportsRtl="true"
         android:allowBackup="false"
         android:usesCleartextTraffic="false"
@@ -108,7 +108,7 @@
                 <!--
                 Only so /np can see which media is playing, which Android allows to an app with a
                 notification listener the user has turned on. It keeps nothing it's given. No label
-                of its own: Notification access then lists it as Heydrun, where people look for it.
+                of its own: Notification access then lists it as Heidrun, where people look for it.
                 -->
                 <service
                     android:name=".NowPlayingListener"

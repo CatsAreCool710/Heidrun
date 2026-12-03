@@ -1,6 +1,6 @@
 # Commands
 
-Type a command in the message field, starting with `/`. As you type, Heydrun suggests matching commands with a short description. New to IRC? Start with [IRC basics](irc-basics.md).
+Type a command in the message field, starting with `/`. As you type, Heidrun suggests matching commands with a short description. New to IRC? Start with [IRC basics](irc-basics.md).
 
 In the usage column, `<angle brackets>` mark something you must give, and `[square brackets]` mark something you can leave out. A `|` separates choices.
 
@@ -16,7 +16,7 @@ To send a message that starts with `/`, use `/say`, or put a space before the `/
 | `/notice <target> <text>` | Send a NOTICE to a user or channel |
 | `/react <emoji> [n]` | Add an emoji reaction to a recent message (n = how many back; default 1) |
 | `/unreact <emoji> [n]` | Remove your emoji reaction from a recent message |
-| `/np [settings \| auto [on\|off]] [-show]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent; `/np settings` opens it. Needs notification access, which Heydrun asks for the first time. |
+| `/np [settings \| auto [on\|off]] [-show]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent; `/np settings` opens it. Needs notification access, which Heidrun asks for the first time. |
 | `/nowplaying [-show]` | Another name for /np |
 | `/amsg <message>` | Send a message to all open channels |
 | `/ame <action>` | Send an action to all open channels |
@@ -33,7 +33,7 @@ To send a message that starts with `/`, use `/say`, or put a space before the `/
 | `/invite <nick> [channel]` | Invite a user to a channel |
 | `/knock <channel> [reason]` | Ask for an invite to an invite-only channel |
 | `/list` | List all channels on the server |
-| `/names [-ops\|-halfops\|-voices\|-normal\|-count] [channel]` | List the people in a channel: `[Users #channel]`, each as `[@nick  ]` in columns as wide as your screen, ops first, then `#channel: Total of 5 nicks [1 ops, 0 halfops, 1 voices, 3 normal]`. A channel you're in comes from the list Heydrun keeps, any other from the server. `-ops`, `-halfops`, `-voices` and `-normal` list only those, and `-count` only the total. `/n` and `/nicks` do the same |
+| `/names [-ops\|-halfops\|-voices\|-normal\|-count] [channel]` | List the people in a channel: `[Users #channel]`, each as `[@nick  ]` in columns as wide as your screen, ops first, then `#channel: Total of 5 nicks [1 ops, 0 halfops, 1 voices, 3 normal]`. A channel you're in comes from the list Heidrun keeps, any other from the server. `-ops`, `-halfops`, `-voices` and `-normal` list only those, and `-count` only the total. `/n` and `/nicks` do the same |
 | `/nlist [on\|off]` | Show or hide the nick list, beside the chat or as the pop-up list, whichever way the chat shows it; on its own it switches. `show` and `hide` work too |
 
 ## Buffers and searching
@@ -69,9 +69,9 @@ These say their answer aloud. See [Speech commands](screen-readers.md#speech-com
 | Command | What it does |
 | --- | --- |
 | `/ftts [on\|off\|here]` | Turn reading new messages aloud on or off; alone, the other way. `here` reads every message in this buffer aloud, and again follows the app setting |
-| `/tts voice\|reader` | Speak with Heydrun's own voice or through your screen reader |
-| `/ttsrate <0.5 to 3>` | Set how fast Heydrun's own voice speaks; 1 is normal |
-| `/ttspitch <0.5 to 2>` | Set the pitch of Heydrun's own voice; 1 is normal |
+| `/tts voice\|reader` | Speak with Heidrun's own voice or through your screen reader |
+| `/ttsrate <0.5 to 3>` | Set how fast Heidrun's own voice speaks; 1 is normal |
+| `/ttspitch <0.5 to 2>` | Set the pitch of Heidrun's own voice; 1 is normal |
 | `/speak <text>` | Say text aloud |
 | `/stfu` | Stop speaking now, and drop what was waiting |
 | `/last [#channel] [n]` | Read a recent line, here or in another buffer; 1 is the newest |
@@ -86,7 +86,7 @@ These say their answer aloud. See [Speech commands](screen-readers.md#speech-com
 
 ## Do not disturb
 
-Heydrun's own Do not disturb holds back its sounds, reading aloud, vibration and flashes until a time or until you turn it off. See [Do not disturb](screen-readers.md#do-not-disturb).
+Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and flashes until a time or until you turn it off. See [Do not disturb](screen-readers.md#do-not-disturb).
 
 | Command | What it does |
 | --- | --- |
@@ -121,7 +121,7 @@ Heydrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | Command | What it does |
 | --- | --- |
 | `/kick <nick> [reason]` | Kick a user from the channel |
-| `/knockout <nick> [minutes] [reason]` | Kick and ban from this channel, lifting the ban after the minutes given, 5 if none. The ban is by host when Heydrun has seen theirs, else by nick |
+| `/knockout <nick> [minutes] [reason]` | Kick and ban from this channel, lifting the ban after the minutes given, 5 if none. The ban is by host when Heidrun has seen theirs, else by nick |
 | `/ban <nick\|mask> [n\|u\|h\|d\|a]` | Ban: host (default), nick, user, domain, account |
 | `/unban <nick\|mask>` | Remove a ban (paste exact mask from /banlist for non-nick bans) |
 | `/kb <nick> [n\|u\|h\|d\|a] [reason]` | Kick and ban a user (same mask types as /ban) |
@@ -171,10 +171,10 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/admin [server]` | Show server admin info |
 | `/info [server]` | Show server software info |
 | `/dns <host\|ip>` | Resolve a hostname or IP address |
-| `/lagcheck` | Measure the lag to this network now and say it to you; Heydrun also measures it regularly |
+| `/lagcheck` | Measure the lag to this network now and say it to you; Heidrun also measures it regularly |
 | `/mylag` | Measure the lag to this network now and say it in this conversation |
 | `/charset [encoding \| auto]` | Show or set this network's text encoding, used from the next connection |
-| `/uptime` | Say how long Heydrun and the phone have been running |
+| `/uptime` | Say how long Heidrun and the phone have been running |
 | `/cap` | Show the IRCv3 capabilities in use on this network |
 | `/whowas <nick>` | Ask the server about someone who has left. `/ww` for short |
 | `/lusers` | Ask the server how many people and servers there are |
@@ -230,7 +230,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/allchan <command>` | Run a command in every channel on this network |
 | `/hilight [word \| -word]` | List the words that highlight you, add one, or with `-word` remove it. These are the **Extra highlight words** in Settings, Notifications |
 | `/dehilight <word>` | Stop a word highlighting you |
-| `/filter [pattern \| -pattern \| clear]` | Hide others' messages that have the text in them, ignoring case; with a `*` in it, the whole message must match, `*` standing for anything. `-pattern` removes one, `clear` removes them all, and alone it lists them. Your own lines and Heydrun's are never hidden |
+| `/filter [pattern \| -pattern \| clear]` | Hide others' messages that have the text in them, ignoring case; with a `*` in it, the whole message must match, `*` standing for anything. `-pattern` removes one, `clear` removes them all, and alone it lists them. Your own lines and Heidrun's are never hidden |
 | `/script [list \| load <name> \| unload <name> \| reload \| install <name>]` | List your scripts, turn one on or off, reload them, or install one from the catalogue. See [Installing scripts](installing-scripts.md) |
 | `/hexeval <expression>` | Work out a script expression, such as `/hexeval $calc(6 * 7)`, and show what it gives only to you. `/eval` for short |
 | `/slap <nick>` | Slap a user with a fish |
@@ -258,7 +258,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 
 ## Bouncers
 
-These are Heydrun's own shortcuts. Each sends the rest of the line to the bouncer, as a private message to it, and the bouncer answers in the server buffer or a query. After the shortcut and a space, Heydrun suggests some of the bouncer's common commands as you type. What the bouncer accepts, and what each command does, is up to the bouncer, so see its own documentation, linked below.
+These are Heidrun's own shortcuts. Each sends the rest of the line to the bouncer, as a private message to it, and the bouncer answers in the server buffer or a query. After the shortcut and a space, Heidrun suggests some of the bouncer's common commands as you type. What the bouncer accepts, and what each command does, is up to the bouncer, so see its own documentation, linked below.
 
 | Command | What it does |
 | --- | --- |
@@ -276,7 +276,7 @@ The bouncers' own commands:
 - soju: the BouncerServ commands are in [soju's manual](https://soju.im/doc/soju.1.html), and more is on [soju.im](https://soju.im/).
 - Ergo: Ergo is a server, so its services are reached with `/ns` and `/cs` as on other networks. See [Ergo's manual](https://github.com/ergochat/ergo/blob/stable/docs/MANUAL.md) and [ergo.chat](https://ergo.chat/).
 
-What Heydrun itself does with each is in [ZNC](znc.md), [soju](soju.md) and [Ergo](ergo.md).
+What Heidrun itself does with each is in [ZNC](znc.md), [soju](soju.md) and [Ergo](ergo.md).
 
 ## IRCv3
 
@@ -284,7 +284,7 @@ What Heydrun itself does with each is in [ZNC](znc.md), [soju](soju.md) and [Erg
 | --- | --- |
 | `/setname <realname>` | Change your realname without reconnecting (SETNAME cap) |
 | `/clientcert list\|delete [fingerprint]` | On soju, list the certificates it logs you in by, with each one's name, fingerprint, when it was added and from where, or unpin one. `delete` alone unpins the one this phone connects with |
-| `/bot on\|off` | Mark yourself as a bot, or not, on a server with bot mode, so other clients can show it. Scripts that answer for you can use it. Heydrun uses the mode letter the server names, usually `B` |
+| `/bot on\|off` | Mark yourself as a bot, or not, on a server with bot mode, so other clients can show it. Scripts that answer for you can use it. Heidrun uses the mode letter the server names, usually `B` |
 | `/persistence [on\|off\|default]` | On Ergo, show whether the server keeps you connected while no app is (always-on), or set it. `default` follows the server's own setting. See [Ergo](ergo.md) |
 | `/markread [target] [timestamp]` | Mark a buffer as read (IRCv3 read-marker) |
 | `/monitor +nick \| -nick \| C \| L \| S` | Watch for nicks coming online (IRCv3 MONITOR) |
@@ -320,7 +320,7 @@ Most people set up encryption from Secure Chat in the More actions menu. See [En
 
 ## Services commands
 
-After `/ns`, `/cs` and the other services commands, Heydrun suggests the common commands for that service. These are the ones it suggests. Services accept others too: send `HELP` to the service to see them all. Which ones work depends on the network's services. For the bouncers' commands after `/znc`, `/playback`, `/controlpanel` and `/bouncerserv`, see [Bouncers](#bouncers).
+After `/ns`, `/cs` and the other services commands, Heidrun suggests the common commands for that service. These are the ones it suggests. Services accept others too: send `HELP` to the service to see them all. Which ones work depends on the network's services. For the bouncers' commands after `/znc`, `/playback`, `/controlpanel` and `/bouncerserv`, see [Bouncers](#bouncers).
 
 ### NickServ (/ns)
 
@@ -439,7 +439,7 @@ After `/ns`, `/cs` and the other services commands, Heydrun suggests the common 
 
 ## Default aliases
 
-Heydrun starts with these aliases, short names for other commands. Change or remove any of them with `/alias` or in Settings, Extras, Custom aliases, and `/alias defaults` brings back those you removed.
+Heidrun starts with these aliases, short names for other commands. Change or remove any of them with `/alias` or in Settings, Extras, Custom aliases, and `/alias defaults` brings back those you removed.
 
 - `/j` for `/join`, `/q` for `/query`, `/m` for `/msg`, `/t` for `/topic`, `/k` for `/kick`, `/ub` for `/unban` and `/c` for `/clear`.
 - `/w` and `/win` for `/window`, `/wc` for `/close`, and `/sb` for `/scrollback`.
@@ -453,7 +453,7 @@ Heydrun starts with these aliases, short names for other commands. Change or rem
 - `/hop` for `/halfop`, and `/dehop` for `/dehalfop`.
 - `/anick` changes your nick, and `/aaway` marks you away, on every network you're connected to.
 - `/shelp` asks the server for its own help, as `/quote HELP`.
-- `/sv` sends Heydrun's version to the conversation, such as "Heydrun 1.8.3".
+- `/sv` sends Heidrun's version to the conversation, such as "Heidrun 1.8.3".
 - `/eval` for `/hexeval`.
 
 ## Commands from scripts

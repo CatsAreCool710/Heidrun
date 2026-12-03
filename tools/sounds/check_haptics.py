@@ -4,7 +4,7 @@ For every sound it finds the bursts in the audio, in 5 ms steps, smoothed over 2
 jitter in a noise burst isn't counted as separate hits, and lays them beside the pulses of the
 sound's vibration in HapticPatterns.kt. It warns where the vibration has fewer pulses than the
 sound has separate bursts, as notice's four would lose their machine-gun feel, or runs on well
-past the sound. render_heydrun_sounds.py runs it after writing the vibrations; it also runs alone:
+past the sound. render_heidrun_sounds.py runs it after writing the vibrations; it also runs alone:
 
     python tools/sounds/check_haptics.py app/src/main/res/raw
 """
@@ -16,7 +16,7 @@ import wave
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
-KOTLIN = HERE.parent.parent / "app/src/main/java/fail/terrible/dev/heydrun/HapticPatterns.kt"
+KOTLIN = HERE.parent.parent / "app/src/main/java/fail/terrible/dev/heidrun/HapticPatterns.kt"
 STEP = 0.005
 
 

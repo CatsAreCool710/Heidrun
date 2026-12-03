@@ -1,0 +1,173 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 boxlabs
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+
+package fail.terrible.dev.heidrun
+
+import fail.terrible.dev.heidrun.data.AutoJoinChannel
+import fail.terrible.dev.heidrun.data.IgnoreType
+import fail.terrible.dev.heidrun.data.NetworkProfile
+import fail.terrible.dev.heidrun.data.SettingsJson
+import fail.terrible.dev.heidrun.connection.ProxyType
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.lang.reflect.Modifier
+
+/**
+ * Every setting survives being saved and read back. Each field of [UiSettings] is changed from
+ * its default in turn, saved as JSON and parsed again; a field that comes back different isn't
+ * being kept, so a new setting can't be added without being saved.
+ */
+class SettingsRoundTripTest {
+
+    private val fields = UiSettings::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }
+        .onEach { it.isAccessible = true }
+    private val ctor = UiSettings::class.java.declaredConstructors.first { it.parameterCount == fields.size }
+
+    /**
+     * Values a setting only takes from the app, not the user: speech's time OFF follows whether
+     * timestamps are shown, so the saved choice is only ever before or after. Reading levels
+     * are levels, not any text.
+     */
+    private val choices = mapOf<String, Any>(
+        "speechTime" to SpeechTime.AFTER,
+        "speechLevels" to DEFAULT_SPEECH_LEVELS + SpeechLevel.JOINS,
+    )
+
+    /** A value of the same type as [v] that differs from it, or null for a type this test doesn't vary. */
+    private fun changed(type: Class<*>, v: Any?): Any? = when {
+        type == Boolean::class.javaPrimitiveType -> !(v as Boolean)
+        type == java.lang.Boolean::class.java -> if (v == true) false else true
+        type == Int::class.javaPrimitiveType -> (v as Int) + 1
+        type == java.lang.Integer::class.java -> ((v as Int?) ?: 0) + 1
+        type == Long::class.javaPrimitiveType -> (v as Long) + 1
+        type == java.lang.Long::class.java -> ((v as Long?) ?: 0L) + 1
+        type == Float::class.javaPrimitiveType -> (v as Float) * 0.9f
+        type == String::class.java -> ((v as String?) ?: "") + "x"
+        type.isEnum -> type.enumConstants.first { it != v }
+        Set::class.java.isAssignableFrom(type) -> (v as Set<*>) + "x"
+        List::class.java.isAssignableFrom(type) -> (v as List<*>) + "x"
+        Map::class.java.isAssignableFrom(type) -> (v as Map<*, *>) + ("k" to "v")
+        else -> null
+    }
+
+    @Test
+    fun everySettingIsKept() {
+        val base = UiSettings()
+        val values = fields.map { it.get(base) }
+        val lost = mutableListOf<String>()
+        val unchecked = mutableListOf<String>()
+        for ((i, f) in fields.withIndex()) {
+            val next = choices[f.name] ?: changed(f.type, values[i])
+            if (next == null) { unchecked += f.name; continue }
+            val args = values.toTypedArray().also { it[i] = next }
+            val s = ctor.newInstance(*args) as UiSettings
+            val back = SettingsJson.parseSettings(SettingsJson.toSettingsJson(s).toString())
+            if (f.get(back) != next) lost += "${f.name}: ${next} came back as ${f.get(back)}"
+        }
+        assertEquals("Settings not kept", emptyList<String>(), lost)
+        assertEquals("Settings this test can't vary", emptyList<String>(), unchecked)
+    }
+
+    @Test
+    fun everyNetworkFieldIsKept() {
+        val nf = NetworkProfile::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }
+            .onEach { it.isAccessible = true }
+        val nctor = NetworkProfile::class.java.declaredConstructors.first { it.parameterCount == nf.size }
+        // A proxy chosen and someone ignored, so the fields kept only then are kept.
+        val base = SettingsJson.defaultNetworks().first().copy(
+            proxyType = ProxyType.entries.first { it != ProxyType.NONE },
+            ignoredNicks = listOf("bob"),
+        )
+        // Kept encrypted in SecretStore, never in the JSON.
+        val secrets = setOf("serverPassword", "saslPassword", "proxyPassword")
+        val values = nf.map { it.get(base) }
+        val lost = mutableListOf<String>()
+        val unchecked = mutableListOf<String>()
+        for ((i, f) in nf.withIndex()) {
+            val next = when (f.name) {
+                "autoJoin" -> listOf(AutoJoinChannel("#x", "key"))
+                "ignoreLevels" -> mapOf("bob" to setOf(IgnoreType.entries.first()))
+                "caps" -> (values[i] as CapPrefs).copy(serverTime = !(values[i] as CapPrefs).serverTime)
+                else -> changed(f.type, values[i])
+            }
+            if (f.name in secrets) continue
+            if (next == null) { unchecked += f.name; continue }
+            val args = values.toTypedArray().also { it[i] = next }
+            val n = nctor.newInstance(*args) as NetworkProfile
+            val back = SettingsJson.parseNetworks(SettingsJson.toNetworksJson(listOf(n)).toString()).single()
+            if (f.get(back) != next) lost += "${f.name}: ${next} came back as ${f.get(back)}"
+        }
+        assertEquals("Network fields not kept", emptyList<String>(), lost)
+        assertEquals("Network fields this test can't vary", emptyList<String>(), unchecked)
+    }
+
+    @Test
+    fun everyCapChoiceIsKept() {
+        val cf = CapPrefs::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }
+            .onEach { it.isAccessible = true }
+        val cctor = CapPrefs::class.java.declaredConstructors.first { it.parameterCount == cf.size }
+        val net = SettingsJson.defaultNetworks().first()
+        val values = cf.map { it.get(net.caps) }
+        val lost = mutableListOf<String>()
+        for ((i, f) in cf.withIndex()) {
+            val next = changed(f.type, values[i]) ?: run { lost += "${f.name}: not varied"; null } ?: continue
+            val caps = cctor.newInstance(*values.toTypedArray().also { it[i] = next }) as CapPrefs
+            val back = SettingsJson.parseNetworks(SettingsJson.toNetworksJson(listOf(net.copy(caps = caps))).toString()).single()
+            if (f.get(back.caps) != next) lost += "${f.name}: ${next} came back as ${f.get(back.caps)}"
+        }
+        assertEquals("Capability choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
+    fun defaultsReadBackAsDefaults() {
+        val d = UiSettings()
+        assertEquals(d, SettingsJson.parseSettings(SettingsJson.toSettingsJson(d).toString()))
+        assertEquals(d, SettingsJson.parseSettings(null))
+        assertTrue(fields.isNotEmpty())
+    }
+
+    @Test
+    fun defaultAliasesComeOnceAndARemovedOneStaysRemoved() {
+        // Settings from before the defaults: they're added, yours kept.
+        val before = SettingsJson.parseSettings("""{"commandAliases":{"hi":"/say hello"}}""")
+        assertEquals("/say hello", before.commandAliases["hi"])
+        assertEquals("/msg \$*", before.commandAliases["m"])
+        // One removed since isn't put back.
+        val removed = before.copy(commandAliases = before.commandAliases - "m")
+        val again = SettingsJson.parseSettings(SettingsJson.toSettingsJson(removed).toString())
+        assertTrue(!again.commandAliases.containsKey("m"))
+        assertTrue(again.commandAliases.containsKey("j") || again.commandAliases.containsKey("n"))
+    }
+
+    @Test
+    fun theOldInviteSwitchCarriesOver() {
+        assertEquals(ShownWhere.HERE, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":true}""").invitesShown)
+        assertEquals(ShownWhere.SERVER, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":false}""").invitesShown)
+        assertEquals(ShownWhere.EVERYWHERE, SettingsJson.parseSettings("""{"invitesShown":"EVERYWHERE","showInvitesWhereYouAre":false}""").invitesShown)
+    }
+
+    @Test
+    fun onlyANewSetupShowsTheHelpStep() {
+        assertTrue(!SettingsJson.parseSettings("{}").helpStepDone)
+        assertTrue(SettingsJson.parseSettings("""{"permissionsStepDone":true}""").helpStepDone)
+        assertTrue(!SettingsJson.parseSettings("""{"permissionsStepDone":true,"helpStepDone":false}""").helpStepDone)
+    }
+}

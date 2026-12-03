@@ -1,0 +1,778 @@
+/*
+ * Heidrun, an accessible IRC client for Android, based on HexDroid
+ * Copyright (C) 2026 boxlabs
+ * Copyright (C) 2026 Heidrun contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package fail.terrible.dev.heidrun.ui
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.res.stringResource
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import fail.terrible.dev.heidrun.IrcViewModel
+import fail.terrible.dev.heidrun.OtrUiInfo
+import fail.terrible.dev.heidrun.clearE2eKeyForTarget
+import fail.terrible.dev.heidrun.crypto.E2eScheme
+import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.crypto.OtrBridge
+import fail.terrible.dev.heidrun.disableAge
+import fail.terrible.dev.heidrun.enableAge
+import fail.terrible.dev.heidrun.generateE2eKey
+import fail.terrible.dev.heidrun.getAgeUiInfo
+import fail.terrible.dev.heidrun.getE2eKeyInfo
+import fail.terrible.dev.heidrun.importE2eKey
+import fail.terrible.dev.heidrun.markAgeContactVerified
+import fail.terrible.dev.heidrun.otrAnswer
+import fail.terrible.dev.heidrun.otrEnd
+import fail.terrible.dev.heidrun.otrPrepare
+import fail.terrible.dev.heidrun.otrSetTrusted
+import fail.terrible.dev.heidrun.otrStart
+import fail.terrible.dev.heidrun.otrStateWords
+import fail.terrible.dev.heidrun.otrUiInfo
+import fail.terrible.dev.heidrun.otrVerify
+import fail.terrible.dev.heidrun.setE2eBlowfishPassphrase
+import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
+import fail.terrible.dev.heidrun.ui.kit.DialogAction
+import fail.terrible.dev.heidrun.ui.kit.FieldKind
+import fail.terrible.dev.heidrun.ui.kit.Heading
+import fail.terrible.dev.heidrun.ui.kit.KitButton
+import fail.terrible.dev.heidrun.ui.kit.KitDialog
+import fail.terrible.dev.heidrun.ui.kit.KitField
+import fail.terrible.dev.heidrun.ui.kit.SwitchRow
+import fail.terrible.dev.heidrun.ui.kit.announced
+import fail.terrible.dev.heidrun.ui.kit.copyText
+import fail.terrible.dev.heidrun.ui.kit.focusHighlight
+
+/**
+ * Per-target encryption settings dialog for three schemes: +AGM (AES-256-GCM, a shared key
+ * exchanged out of band), +AGE (per-device identities, TOFU-pinned and verified by safety number,
+ * no key to paste) and Blowfish (FiSH, for fishlim interop). +AGE's panel shows the safety number,
+ * the contact's pin status and an enable toggle instead of a key field.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun EncryptionDialog(
+    networkId: String,
+    target: String,
+    viewModel: IrcViewModel,
+    onDismiss: () -> Unit,
+) {
+    val ctx = LocalContext.current
+
+    // All dialog state is keyed to (networkId, target) so reopening the dialog for a different
+    // conversation always starts from that conversation's real state instead of a stale snapshot.
+    var current by remember(networkId, target) { mutableStateOf(viewModel.getE2eKeyInfo(networkId, target)) }
+    var ageInfo by remember(networkId, target) { mutableStateOf(viewModel.getAgeUiInfo(networkId, target)) }
+    // Off-the-Record, for private conversations: refreshed as it changes, since the other side's
+    // client answers in its own time.
+    val isPrivate = targetTypeLabel(target) == "query"
+    val encVersion = viewModel.state.collectAsState().value.e2eKeyVersion
+    val otrInfo = remember(networkId, target, encVersion) { viewModel.otrUiInfo(networkId, target) }
+    val otrOn = otrInfo.state != OtrBridge.State.PLAINTEXT
+
+    // Scheme the user has selected for the next action. Defaults to whatever is actually active for
+    // sending: +AGE wins when it is on (the send path checks it first), otherwise the configured keyed
+    // scheme, otherwise AGM. Landing on the active scheme's panel avoids the dialog opening on AGM while
+    // +AGE is the thing really encrypting the conversation.
+    var pickedScheme by remember(networkId, target) {
+        mutableStateOf(if (ageInfo.enabled) E2eScheme.AGE else if (otrOn) E2eScheme.OTR else current?.scheme ?: E2eScheme.AGM)
+    }
+    // The OTR key is made the first time OTR is looked at, in the background.
+    LaunchedEffect(networkId, pickedScheme) {
+        if (pickedScheme == E2eScheme.OTR) viewModel.otrPrepare(networkId)
+    }
+
+    var revealKey by remember(networkId, target) { mutableStateOf(false) }
+    var importText by remember(networkId, target) { mutableStateOf("") }
+    var importError by remember(networkId, target) { mutableStateOf<String?>(null) }
+    var blowfishPassphrase by remember(networkId, target) { mutableStateOf("") }
+    var pendingClear by remember(networkId, target) { mutableStateOf(false) }
+    var pendingRegen by remember(networkId, target) { mutableStateOf(false) }
+
+    fun resync() {
+        current = viewModel.getE2eKeyInfo(networkId, target)
+        ageInfo = viewModel.getAgeUiInfo(networkId, target)
+        revealKey = false
+        importText = ""
+        importError = null
+        blowfishPassphrase = ""
+        pendingClear = false
+        pendingRegen = false
+    }
+
+    // What is actually used for sending right now, for the title + header line. +AGE takes precedence
+    // over a keyed scheme because the send path checks +AGE first, so report it first too rather than
+    // letting a leftover AGM/Blowfish key claim to be active while +AGE is really doing the work.
+    // Off-the-Record comes next: while it's on, it encrypts instead of a saved key.
+    val activeLabel: String? = if (ageInfo.enabled) E2eScheme.AGE.displayName
+        else if (otrOn) E2eScheme.OTR.displayName else current?.scheme?.displayName
+    val anythingActive = activeLabel != null
+
+    val generateKey = current == null && pickedScheme == E2eScheme.AGM
+    // The lock, closed while something encrypts, says the state in its shape; the content says it in words.
+    KitDialog(
+        title = stringResource(R.string.enc_title),
+        icon = if (anythingActive) Icons.Default.Lock else Icons.Default.LockOpen,
+        onDismiss = {
+            pendingClear = false
+            pendingRegen = false
+            onDismiss()
+        },
+        dismissLabel = stringResource(R.string.close),
+        // Only AGM's first key lives in the button row.
+        confirm = if (generateKey) DialogAction(stringResource(R.string.enc_generate_key)) {
+            val info = viewModel.generateE2eKey(networkId, target)
+            current = info
+            revealKey = true
+        } else null,
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.enc_for_target, target), style = MaterialTheme.typography.labelMedium)
+
+        // ── Current state ─────────────────────────────────────────────────
+        val cur = current
+        if (!anythingActive) {
+            Text(
+                stringResource(R.string.enc_cleartext_desc, targetKind(target)),
+                 style = MaterialTheme.typography.bodyMedium,
+            )
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.enc_active), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    activeLabel,
+                     style = MaterialTheme.typography.bodyMedium,
+                     color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            when {
+                // Both configured: +AGE is what the send path uses, so the keyed scheme's key is
+                // dormant. Say so plainly instead of showing that key's safety number as if it were
+                // the active one (the +AGE safety number lives in the +AGE panel below).
+                ageInfo.enabled && cur != null -> Text(
+                    stringResource(R.string.enc_age_dormant_key, cur.scheme.displayName),
+                     style = MaterialTheme.typography.bodySmall,
+                     color = MaterialTheme.colorScheme.tertiary,
+                )
+                // OTR encrypts instead of the saved key until it ends; its fingerprints are in its panel.
+                otrOn && cur != null -> Text(
+                    stringResource(R.string.enc_otr_dormant_key, cur.scheme.displayName),
+                     style = MaterialTheme.typography.bodySmall,
+                     color = MaterialTheme.colorScheme.tertiary,
+                )
+                // A keyed scheme is active (no +AGE): show its safety number to compare out of band.
+                cur != null -> {
+                    Text(stringResource(R.string.enc_safety_number), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    SelectionContainer {
+                        Text(
+                            cur.fingerprint,
+                             style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Monospace),
+                        )
+                    }
+                    Text(
+                        stringResource(R.string.enc_verify_match),
+                         style = MaterialTheme.typography.bodySmall,
+                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+
+        HorizontalDivider()
+
+        // ── Scheme picker ─────────────────────────────────────────────────
+        Text(stringResource(R.string.enc_cipher), style = MaterialTheme.typography.labelMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            FilterChip(
+                modifier = Modifier.focusHighlight(),
+                selected = pickedScheme == E2eScheme.AGM,
+                onClick = { pickedScheme = E2eScheme.AGM; importError = null },
+                label = { Text("AES-GCM") },
+                       leadingIcon = if (pickedScheme == E2eScheme.AGM) {
+                           { Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+                       } else null,
+            )
+            FilterChip(
+                modifier = Modifier.focusHighlight(),
+                selected = pickedScheme == E2eScheme.AGE,
+                onClick = { pickedScheme = E2eScheme.AGE; importError = null },
+                label = { Text("+AGE") },
+                       leadingIcon = if (pickedScheme == E2eScheme.AGE) {
+                           { Text("🛡", Modifier.clearAndSetSemantics {}) }
+                       } else null,
+            )
+            FilterChip(
+                modifier = Modifier.focusHighlight(),
+                selected = pickedScheme == E2eScheme.BLOWFISH,
+                onClick = { pickedScheme = E2eScheme.BLOWFISH; importError = null },
+                label = { Text("FiSH") },
+            )
+            if (isPrivate) {
+                FilterChip(
+                    modifier = Modifier.focusHighlight(),
+                    selected = pickedScheme == E2eScheme.OTR,
+                    onClick = { pickedScheme = E2eScheme.OTR; importError = null },
+                    label = { Text("OTR") },
+                )
+            }
+        }
+        when (pickedScheme) {
+            E2eScheme.AGM -> Text(
+                stringResource(R.string.enc_agm_desc),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            E2eScheme.AGE -> Text(
+                stringResource(R.string.enc_age_desc),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            E2eScheme.BLOWFISH -> Text(
+                stringResource(R.string.enc_fish_desc),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.tertiary,
+            )
+            E2eScheme.OTR -> Text(
+                stringResource(R.string.enc_otr_desc),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        HorizontalDivider()
+
+        // ── Per-scheme controls ───────────────────────────────────────────
+        when (pickedScheme) {
+            E2eScheme.AGM -> AgmControls(
+                ctx = ctx,
+                cur = if (cur?.scheme == E2eScheme.AGM) cur else null,
+                                         revealKey = revealKey,
+                                         onRevealKey = { revealKey = true },
+                                         importText = importText,
+                                         onImportTextChange = { importText = it; importError = null },
+                                         importError = importError,
+                                         onPasteFromClipboard = {
+                                             val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                             val pasted = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString().orEmpty()
+                                             if (pasted.isNotBlank()) {
+                                                 importText = pasted
+                                                 importError = null
+                                             }
+                                         },
+                                         onImport = {
+                                             when (val r = viewModel.importE2eKey(networkId, target, importText)) {
+                                                 is IrcViewModel.E2eImportResult.Success -> resync()
+                                                 is IrcViewModel.E2eImportResult.Failure -> { importError = r.reason }
+                                             }
+                                         },
+            )
+            E2eScheme.AGE -> AgeControls(
+                ctx = ctx,
+                target = target,
+                info = ageInfo,
+                onEnable = { viewModel.enableAge(networkId, target); resync() },
+                onDisable = { viewModel.disableAge(networkId, target); resync() },
+                onVerify = { viewModel.markAgeContactVerified(networkId, target); resync() },
+            )
+            E2eScheme.BLOWFISH -> BlowfishControls(
+                ctx = ctx,
+                cur = if (cur?.scheme == E2eScheme.BLOWFISH) cur else null,
+                                                   passphrase = blowfishPassphrase,
+                                                   onPassphraseChange = { blowfishPassphrase = it; importError = null },
+                                                   revealKey = revealKey,
+                                                   onRevealKey = { revealKey = true },
+                                                   importError = importError,
+                                                   onPasteFromClipboard = {
+                                                       val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                                       val pasted = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString().orEmpty()
+                                                       if (pasted.isNotBlank()) {
+                                                           blowfishPassphrase = pasted
+                                                           importError = null
+                                                       }
+                                                   },
+                                                   onSetPassphrase = {
+                                                       when (val r = viewModel.setE2eBlowfishPassphrase(networkId, target, blowfishPassphrase)) {
+                                                           is IrcViewModel.E2eImportResult.Success -> resync()
+                                                           is IrcViewModel.E2eImportResult.Failure -> { importError = r.reason }
+                                                       }
+                                                   },
+            )
+            E2eScheme.OTR -> OtrControls(
+                target = target,
+                info = otrInfo,
+                stateWords = viewModel.otrStateWords(otrInfo),
+                onStart = { viewModel.otrStart(networkId, target) },
+                onEnd = { viewModel.otrEnd(networkId, target) },
+                onTrust = { viewModel.otrSetTrusted(networkId, target, it) },
+                onVerify = { q, a -> viewModel.otrVerify(networkId, target, q, a) },
+                onAnswer = { viewModel.otrAnswer(networkId, target, it) },
+            )
+        }
+
+        // ── Manage existing keyed scheme (regenerate / clear) ─────────────
+        val curManage = current
+        if (curManage != null && !pendingClear && !pendingRegen) {
+            HorizontalDivider()
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                if (curManage.scheme == E2eScheme.AGM) {
+                    KitButton(label = stringResource(R.string.enc_regen), onClick = { pendingRegen = true }, modifier = Modifier.weight(1f))
+                }
+                KitButton(
+                    label = stringResource(R.string.clear),
+                    onClick = { pendingClear = true },
+                    modifier = Modifier.weight(1f),
+                    destructive = true,
+                )
+            }
+        }
+        if (pendingRegen) {
+            HorizontalDivider()
+            val regenText = stringResource(R.string.enc_regen_confirm)
+            Text(
+                regenText,
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.error,
+                 modifier = Modifier.announced(regenText),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                KitButton(label = stringResource(R.string.cancel), onClick = { pendingRegen = false }, modifier = Modifier.weight(1f))
+                KitButton(label = stringResource(R.string.confirm), onClick = {
+                        val info = viewModel.generateE2eKey(networkId, target)
+                        current = info
+                        revealKey = true
+                        pendingRegen = false
+                    }, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
+            }
+        }
+        if (pendingClear) {
+            HorizontalDivider()
+            val clearText = stringResource(R.string.enc_clear_confirm, targetKind(target))
+            Text(
+                clearText,
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.error,
+                 modifier = Modifier.announced(clearText),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                KitButton(label = stringResource(R.string.cancel), onClick = { pendingClear = false }, modifier = Modifier.weight(1f))
+                KitButton(label = stringResource(R.string.confirm), onClick = {
+                        viewModel.clearE2eKeyForTarget(networkId, target)
+                        resync()
+                    }, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
+            }
+        }
+    
+        }
+    }
+}
+
+@Composable
+private fun AgeControls(
+    ctx: Context,
+    target: String,
+    info: IrcViewModel.AgeUiInfo,
+    onEnable: () -> Unit,
+    onDisable: () -> Unit,
+    onVerify: () -> Unit,
+) {
+    if (!info.available) {
+        Text(
+            stringResource(R.string.enc_age_unavailable),
+             style = MaterialTheme.typography.bodyMedium,
+             color = MaterialTheme.colorScheme.error,
+        )
+        return
+    }
+
+    // Your identity safety number.
+    Text(stringResource(R.string.enc_age_safety_number), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = RoundedCornerShape(6.dp),
+            modifier = Modifier.fillMaxWidth(),
+    ) {
+        SelectionContainer {
+            Text(
+                info.myFingerprint,
+                 style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Monospace),
+                 modifier = Modifier.padding(8.dp),
+            )
+        }
+    }
+    KitButton(label = stringResource(R.string.enc_copy_safety_number), onClick = { copyText(ctx, info.myFingerprint, "+AGE safety number") }, modifier = Modifier.fillMaxWidth())
+    Text(
+        stringResource(R.string.enc_share_safety_desc),
+         style = MaterialTheme.typography.bodySmall,
+         color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+
+    HorizontalDivider()
+
+    if (info.isChannel) {
+        Text(stringResource(R.string.enc_this_channel), style = MaterialTheme.typography.labelMedium)
+        Text(
+            "+AGE encrypts to a per-channel group key shared by invite; every member's messages are signed with their own identity, and the key is rotated when a member leaves.",
+             style = MaterialTheme.typography.bodySmall,
+             color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    } else {
+        Text(stringResource(R.string.enc_this_contact), style = MaterialTheme.typography.labelMedium)
+        Text(
+            "+AGE runs a short handshake, then seals each message with its own key (a double ratchet), so earlier messages stay protected even if a later key is exposed.",
+             style = MaterialTheme.typography.bodySmall,
+             color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (!info.peerKnown || info.peerFingerprint == null) {
+            Text(
+                stringResource(R.string.enc_no_identity, target),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = RoundedCornerShape(6.dp),
+                    modifier = Modifier.fillMaxWidth(),
+            ) {
+                SelectionContainer {
+                    Text(
+                        info.peerFingerprint,
+                         style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                         modifier = Modifier.padding(8.dp),
+                    )
+                }
+            }
+            if (info.peerVerified) {
+                Text(
+                    stringResource(R.string.enc_verified),
+                     style = MaterialTheme.typography.bodySmall,
+                     color = MaterialTheme.colorScheme.primary,
+                )
+            } else {
+                Text(
+                    stringResource(R.string.enc_pinned_unverified, target),
+                     style = MaterialTheme.typography.bodySmall,
+                     color = MaterialTheme.colorScheme.tertiary,
+                )
+                KitButton(label = stringResource(R.string.enc_mark_verified), onClick = onVerify, modifier = Modifier.fillMaxWidth())
+            }
+        }
+    }
+
+    HorizontalDivider()
+
+    if (info.enabled) {
+        Text(
+            "+AGE is on for this ${targetTypeLabel(target)}.",
+             style = MaterialTheme.typography.bodyMedium,
+             color = MaterialTheme.colorScheme.primary,
+        )
+        KitButton(
+            label = stringResource(R.string.enc_turn_off_age),
+            onClick = onDisable,
+            modifier = Modifier.fillMaxWidth(),
+            destructive = true,
+        )
+    } else {
+        Text(
+            stringResource(R.string.enc_age_enable_desc),
+             style = MaterialTheme.typography.bodySmall,
+             color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        KitButton(label = stringResource(R.string.enc_turn_on_age), onClick = onEnable, modifier = Modifier.fillMaxWidth(), style = ButtonStyle.FILLED)
+    }
+}
+
+/**
+ * Off-the-Record: start or end it, the fingerprints to compare, trusting theirs once checked,
+ * and verifying by a question only they can answer, or answering theirs.
+ */
+@Composable
+private fun OtrControls(
+    target: String,
+    info: OtrUiInfo,
+    stateWords: String,
+    onStart: () -> Unit,
+    onEnd: () -> Unit,
+    onTrust: (Boolean) -> Unit,
+    onVerify: (String, String) -> Unit,
+    onAnswer: (String) -> Unit,
+) {
+    var question by remember(target) { mutableStateOf("") }
+    var answer by remember(target) { mutableStateOf("") }
+    Text(stringResource(R.string.enc_otr_state_label, stateWords), style = MaterialTheme.typography.bodyMedium)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        if (info.state != OtrBridge.State.ENCRYPTED) {
+            KitButton(label = stringResource(R.string.enc_otr_start), onClick = onStart, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
+        }
+        if (info.state != OtrBridge.State.PLAINTEXT) {
+            KitButton(label = stringResource(R.string.enc_otr_end), onClick = onEnd, modifier = Modifier.weight(1f))
+        }
+    }
+    info.theirFingerprint?.let { fp ->
+        Text(stringResource(R.string.enc_otr_their_fp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        SelectionContainer { Text(fp, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)) }
+    }
+    info.ourFingerprint?.let { fp ->
+        Text(stringResource(R.string.enc_otr_your_fp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        SelectionContainer { Text(fp, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)) }
+    }
+    if (info.state != OtrBridge.State.ENCRYPTED) return
+    SwitchRow(stringResource(R.string.enc_otr_trust), info.verified, onTrust)
+    HorizontalDivider()
+    if (info.asked) {
+        Text(
+            if (info.question != null) stringResource(R.string.enc_otr_asks, target, info.question)
+            else stringResource(R.string.enc_otr_asks_secret, target),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        var showAnswer by remember { mutableStateOf(false) }
+        KitField(
+            value = answer,
+            onValueChange = { answer = it },
+            label = stringResource(R.string.enc_otr_answer),
+            kind = FieldKind.PASSWORD,
+        )
+        KitButton(label = stringResource(R.string.enc_otr_reply), onClick = { onAnswer(answer.trim()); answer = "" }, modifier = Modifier.fillMaxWidth(), enabled = answer.isNotBlank(), style = ButtonStyle.FILLED)
+    } else {
+        Heading(stringResource(R.string.enc_otr_verify_heading), style = MaterialTheme.typography.labelMedium, fontWeight = null)
+        KitField(
+            value = question,
+            onValueChange = { question = it },
+            label = stringResource(R.string.enc_otr_question),
+        )
+        var showAnswer by remember { mutableStateOf(false) }
+        KitField(
+            value = answer,
+            onValueChange = { answer = it },
+            label = stringResource(R.string.enc_otr_answer),
+            kind = FieldKind.PASSWORD,
+        )
+        KitButton(label = stringResource(R.string.enc_otr_ask), onClick = { onVerify(question.trim(), answer.trim()); question = ""; answer = "" }, modifier = Modifier.fillMaxWidth(), enabled = answer.isNotBlank(), style = ButtonStyle.FILLED)
+    }
+}
+
+@Composable
+private fun AgmControls(
+    ctx: Context,
+    cur: IrcViewModel.E2eKeyInfo?,
+    revealKey: Boolean,
+    onRevealKey: () -> Unit,
+                        importText: String,
+                        onImportTextChange: (String) -> Unit,
+                        importError: String?,
+                        onPasteFromClipboard: () -> Unit,
+                        onImport: () -> Unit,
+) {
+    if (cur != null) {
+        if (!revealKey) {
+            KitButton(label = stringResource(R.string.enc_reveal_key), onClick = onRevealKey, modifier = Modifier.fillMaxWidth())
+        } else {
+            Text(stringResource(R.string.enc_key_bytes), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = RoundedCornerShape(6.dp),
+                    modifier = Modifier.fillMaxWidth(),
+            ) {
+                SelectionContainer {
+                    Text(
+                        cur.keyB64,
+                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                         modifier = Modifier.padding(8.dp),
+                    )
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                KitButton(label = stringResource(R.string.copy), onClick = { copyText(ctx, cur.keyB64, "Heidrun encryption key", sensitive = true) }, modifier = Modifier.weight(1f))
+                KitButton(label = stringResource(R.string.share), onClick = { shareAgmKey(ctx, cur.keyB64, cur.fingerprint) }, modifier = Modifier.weight(1f))
+            }
+            Text(
+                stringResource(R.string.enc_key_leak_warn),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.error,
+            )
+        }
+        HorizontalDivider()
+    }
+
+    KitField(
+        value = importText,
+        onValueChange = onImportTextChange,
+        label = stringResource(R.string.enc_paste_key),
+        placeholder = stringResource(R.string.enc_key_placeholder),
+        error = importError,
+        announceError = true,
+        singleLine = false,
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        KitButton(label = stringResource(R.string.paste), onClick = onPasteFromClipboard, modifier = Modifier.weight(1f))
+        KitButton(label = stringResource(R.string.action_import), onClick = onImport, modifier = Modifier.weight(1f), enabled = importText.isNotBlank(), style = ButtonStyle.FILLED)
+    }
+}
+
+@Composable
+private fun BlowfishControls(
+    ctx: Context,
+    cur: IrcViewModel.E2eKeyInfo?,
+    passphrase: String,
+    onPassphraseChange: (String) -> Unit,
+                             revealKey: Boolean,
+                             onRevealKey: () -> Unit,
+                             importError: String?,
+                             onPasteFromClipboard: () -> Unit,
+                             onSetPassphrase: () -> Unit,
+) {
+    if (cur != null) {
+        if (!revealKey) {
+            KitButton(label = stringResource(R.string.enc_reveal_passphrase), onClick = onRevealKey, modifier = Modifier.fillMaxWidth())
+        } else {
+            val decoded = remember(cur.keyB64) {
+                try {
+                    String(android.util.Base64.decode(cur.keyB64, android.util.Base64.DEFAULT), Charsets.UTF_8)
+                } catch (_: Throwable) { "" }
+            }
+            Text(stringResource(R.string.enc_passphrase), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = RoundedCornerShape(6.dp),
+                    modifier = Modifier.fillMaxWidth(),
+            ) {
+                SelectionContainer {
+                    Text(
+                        decoded,
+                         style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                         modifier = Modifier.padding(8.dp),
+                    )
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                KitButton(label = stringResource(R.string.copy), onClick = { copyText(ctx, decoded, "Blowfish passphrase", sensitive = true) }, modifier = Modifier.weight(1f))
+            }
+        }
+        HorizontalDivider()
+    }
+
+    Text(
+        stringResource(R.string.enc_passphrase_desc),
+         style = MaterialTheme.typography.bodySmall,
+         color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    var showPassphrase by remember { mutableStateOf(false) }
+    KitField(
+        value = passphrase,
+        onValueChange = onPassphraseChange,
+        label = stringResource(R.string.enc_passphrase_placeholder),
+        kind = FieldKind.PASSWORD,
+        error = importError,
+        announceError = true,
+    )
+    if (importError == null && passphrase.isNotEmpty() && passphrase.length < 8) {
+        Text(
+            stringResource(R.string.enc_passphrase_weak),
+             color = MaterialTheme.colorScheme.tertiary,
+             style = MaterialTheme.typography.bodySmall,
+        )
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        KitButton(label = stringResource(R.string.paste), onClick = onPasteFromClipboard, modifier = Modifier.weight(1f))
+        KitButton(label = if (cur == null) stringResource(R.string.set) else stringResource(R.string.replace), onClick = onSetPassphrase, modifier = Modifier.weight(1f), enabled = passphrase.isNotBlank(), style = ButtonStyle.FILLED)
+    }
+}
+
+/** Localized "channel"/"query" word for [target], for use in composable text. */
+@androidx.compose.runtime.Composable
+private fun targetKind(target: String): String =
+    stringResource(if (target.firstOrNull() in setOf('#', '&', '+', '!')) R.string.enc_kind_channel else R.string.enc_kind_query)
+
+/** Returns "channel" or "query" based on whether [target] looks like a channel name. */
+private fun targetTypeLabel(target: String): String =
+    if (target.firstOrNull() in setOf('#', '&', '+', '!')) "channel" else "query"
+
+private fun shareAgmKey(ctx: Context, keyB64: String, fingerprint: String) {
+    val body = buildString {
+        appendLine("Heidrun end-to-end encryption key")
+        appendLine()
+        appendLine("Scheme: AES-256-GCM (+AGM)")
+        appendLine("Safety number: $fingerprint")
+        appendLine()
+        appendLine("Key (base64):")
+        appendLine(keyB64)
+    }
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, body)
+        putExtra(Intent.EXTRA_SUBJECT, "Heidrun encryption key")
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    ctx.startActivity(Intent.createChooser(intent, "Share encryption key").apply {
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    })
+}

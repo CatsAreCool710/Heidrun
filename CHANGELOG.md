@@ -1,7 +1,9 @@
 # Changelog
-All notable changes to Heydrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
+All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
-## [1.8.7] Unreleased
+## [1.9.0] Unreleased
+### Changed
+- The app is now Heidrun, spelled as the goat of Norse myth, with a new app ID, fail.terrible.dev.heidrun. It installs as a new app: export a backup from the old one, Heydrun, and restore it here.
 
 ## [1.8.6] 2026-12-02
 ### Added
@@ -24,11 +26,11 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - Report, in a message's actions and a person's: sends a report to the channel's operators, as a notice only they see, or copies it for the network's staff, with your reason, and can ignore them too.
 - Getting help, the last setup step: the support channel, the user guide, Report an issue, email and Mastodon. About's Need help? has email and Mastodon too.
 ### Changed
-- The welcome screen's terms are shorter: servers are run by others, not Heydrun's maker; follow their rules and etiquette.
+- The welcome screen's terms are shorter: servers are run by others, not Heidrun's maker; follow their rules and etiquette.
 ### Removed
-- The intro tour, and Intro tour in Settings. After the welcome and permissions steps, Heydrun goes straight to your networks.
+- The intro tour, and Intro tour in Settings. After the welcome and permissions steps, Heidrun goes straight to your networks.
 ### Fixed
-- Opening a conversation no longer says Loading older messages when Heydrun fetches its history by itself; pressing Load older messages still says so, and when they arrive.
+- Opening a conversation no longer says Loading older messages when Heidrun fetches its history by itself; pressing Load older messages still says so, and when they arrive.
 - A channel opened just after turning on Keep history shows its log again, rather than only Now talking.
 
 ## [1.8.3] 2026-12-02
@@ -45,14 +47,14 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - Logging: a file each day or month, joins and the like, private conversations, colours, and day-changed lines, each a setting; `/chanset log` for each conversation.
 - Read aloud from the buffer on screen, the buffer you're in, or every buffer, saying where each line is from, such as "In #rust, alice: hi".
 - Read aloud on this network, in the network editor: all messages, only mentions or off.
-- Keep the screen on, under Read aloud, off by default: while reading aloud, or all the time Heydrun is on screen.
-- Caps Lock check, on by default: after a message sent all in capitals, Heydrun asks whether Caps Lock is on.
+- Keep the screen on, under Read aloud, off by default: while reading aloud, or all the time Heidrun is on screen.
+- Caps Lock check, on by default: after a message sent all in capitals, Heidrun asks whether Caps Lock is on.
 - Page Up and Page Down move a whole screen, a screen keeping a line in view, or half a screen; with a screen reader, the top line is read. Ctrl+Shift+K goes to the oldest message kept.
 - From the server, under Chat & Messages: Hide MOTD on connect, Where wallops show, and Where errors show and Where channel errors show, so an error about what you did is heard where you are.
 - Channel modes apart in the channel list, off by default, and Show away messages once, on by default.
-- Where invites show, under Chat & Messages, and invite notifications with a Join button while you're using Heydrun.
+- Where invites show, under Chat & Messages, and invite notifications with a Join button while you're using Heidrun.
 - Name who you're replying to, on by default, so clients without IRCv3 replies show whom you answered.
-- When NickServ asks you to identify on a network with no login set, Heydrun offers to, and can keep the password as the SASL login or Service auth command.
+- When NickServ asks you to identify on a network with no login set, Heidrun offers to, and can keep the password as the SASL login or Service auth command.
 - Identify again when NickServ asks, for each network, on to start with and off for a bouncer.
 - Disconnect if the login fails, in each network's SASL settings, on to start with.
 - QuakeNet: a Service auth command for Q logs in by CHALLENGEAUTH, so your password is never sent.
@@ -78,9 +80,9 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 ### Changed
 - Settings in twelve pages, ordered as they're most used; IRC is now Connection, and Aliases and Keyboard shortcuts have pages of their own. Search finds each setting where it is now.
-- More actions are grouped: the conversation first, then finding things, the network, Heydrun's own, and Exit.
+- More actions are grouped: the conversation first, then finding things, the network, Heidrun's own, and Exit.
 - Browse scripts is a short list under a heading for each category, each script with a page of its own; Update all updates every script you haven't changed.
-- Heydrun's own sounds are made again in irssi-sound's style, and every sound's vibration follows it, each event with a shape of its own. On and off pulses are at least 40 ms long and 60 ms apart.
+- Heidrun's own sounds are made again in irssi-sound's style, and every sound's vibration follows it, each event with a shape of its own. On and off pulses are at least 40 ms long and 60 ms apart.
 - In-app sounds is a Settings category of its own, with Sound volume and Sound level.
 - Log encrypted messages is now Keep encrypted messages, and covers kept history too; Join channels you're invited to is now Auto-join on invite.
 - Keep logs for deletes whole days or months, and trims old lines from a conversation's one file.
@@ -123,14 +125,14 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - A script's web request redirected to another site no longer takes the script's headers, such as an Authorization token, with it.
 
 ## [1.8.2] 2026-11-28
-### Heydrun
-- Heydrun has a support channel, #heydrun on irc.stormux.org. Stormux, first in the network list, joins it for you; the intro tour has a Need help? step pointing to it, which offers to add Stormux back if you removed it; and About has Join the support channel.
+### Heidrun
+- Heidrun has a support channel, #heidrun on irc.stormux.org. Stormux, first in the network list, joins it for you; the intro tour has a Need help? step pointing to it, which offers to add Stormux back if you removed it; and About has Join the support channel.
 
 ### Fixed
 - In a section of the network editor, such as Connection, the button at the top that goes back to the list of sections was read as Cancel, so it seemed there was no way back but the back gesture. It's now read as Back.
 - Leaving the network editor without saving, with Cancel or Back, now asks "Discard changes?" when you've changed something, instead of losing the changes at once.
 - Turning the phone while typing, such as a braille keyboard switching to landscape, rebuilt the chat screen when it became wide enough for the buffer list beside it, so the message field lost focus and the keyboard closed. The keyboard now stays open.
-- With ZNC, Heydrun asked for playback on every channel it joined, as messages to `*playback` that ZNC copied to your other clients, so irssi opened a query for it; so did setting up push and ZNC networks. It now asks for everything once after connecting, from the newest line seen, as Textual does, and sends its own module commands with ZNC's `ZNC` command, which other clients don't see. Showing the member list no longer asks ZNC for NAMES again, which irssi printed as a member list.
+- With ZNC, Heidrun asked for playback on every channel it joined, as messages to `*playback` that ZNC copied to your other clients, so irssi opened a query for it; so did setting up push and ZNC networks. It now asks for everything once after connecting, from the newest line seen, as Textual does, and sends its own module commands with ZNC's `ZNC` command, which other clients don't see. Showing the member list no longer asks ZNC for NAMES again, which irssi printed as a member list.
 - Regain primary nick no longer runs through a bouncer, which keeps the nick itself, so it doesn't fight the bouncer and your other clients for it. Closing a private message on ZNC clears ZNC's copy of it, as Textual does, so playback doesn't bring it back.
 
 ## [1.8.1] 2026-11-28
@@ -142,14 +144,14 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - Day headings and the first unread line were shown below the message they belong to, so a screen reader read the day's first message before its heading. They now come before it.
 
 ## [1.8.0] 2026-11-28
-Heydrun's first release under its own name: HexDroid, taken rather too far for screen reader and braille users.
+Heidrun's first release under its own name: HexDroid, taken rather too far for screen reader and braille users.
 
-### Heydrun
-- Heydrun is a fork of HexDroid by boxlabs, with its own name, icon, package (`fail.terrible.dev.heydrun`), guides and website (dev.terrible.fail/heydrun). HexDroid's own extras still work between the two: encrypted chats, read receipts, and restoring HexDroid backups.
+### Heidrun
+- Heidrun is a fork of HexDroid by boxlabs, with its own name, icon, package (`fail.terrible.dev.heidrun`), guides and website (dev.terrible.fail/heidrun). HexDroid's own extras still work between the two: encrypted chats, read receipts, and restoring HexDroid backups.
 - Releases come in two channels on GitHub: stable, and dev pre-releases built from the `dev` branch on every change. Obtainium can follow either.
 - The setup asks for notifications and unrestricted battery on a permissions step, explaining each, with phone makers' own battery limits and a link to dontkillmyapp.com, instead of at launch.
 
-- Connect when Heydrun starts, in Settings, IRC, on by default: whether the networks set to connect automatically connect when you open Heydrun. Off, you connect them yourself, and Reconnect after device restart still connects them after a restart.
+- Connect when Heidrun starts, in Settings, IRC, on by default: whether the networks set to connect automatically connect when you open Heidrun. Off, you connect them yourself, and Reconnect after device restart still connects them after a restart.
 - Settings search finds ten more switches, among them Read the topic when you join, Do not disturb's away and private messages, and Ask before opening IRC links.
 ### Screen readers and braille
 - With events read aloud, each kind (joins, parts, quits, nick changes, topics, kicks, modes) can be on or off, and Read the topic when you join reads a channel's topic and who set it as you join.
@@ -159,7 +161,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Notify for every message, in a channel's settings, notifies for all of its messages, in a Channel messages category of their own; muting still wins.
 - A reply to one of your messages counts as a mention, so it notifies and sounds as one, even without your nick in it.
 - Disconnecting yourself shows the server's goodbye in its own words, as irssi and HexChat do, then Disconnected, instead of the goodbye twice as a "Server error".
-- What's read aloud is chosen kind by kind, as irssi's message levels under plainer names: channel and private messages, actions, channel and private notices, CTCP replies, DCC, server replies, server notices, wallops, invitations, Heydrun's notices and notes, and each event. Mentions are always read. `/set speech_levels +JOINS -CRAP` changes them with irssi's names. These replace the events switch and its event chips, and earlier choices carry over.
+- What's read aloud is chosen kind by kind, as irssi's message levels under plainer names: channel and private messages, actions, channel and private notices, CTCP replies, DCC, server replies, server notices, wallops, invitations, Heidrun's notices and notes, and each event. Mentions are always read. `/set speech_levels +JOINS -CRAP` changes them with irssi's names. These replace the events switch and its event chips, and earlier choices carry over.
 - Server and service notices, such as NickServ's, are read aloud as messages rather than held back as events, and in the server buffer everything is read, as in a status window. Connecting says "Connecting to" the network at once.
 - Move to top and Move to bottom join Move up and Move down for reordering networks, as drag handle actions and on TV's network page. Stormux is first in the network list.
 - More actions ends in groups: Networks, Reconnect and Disconnect; Scripts, Settings and About; then Exit, last.
@@ -167,8 +169,8 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Announce mentions from other buffers also says invites, the notify list, failed transfers and being kicked, which otherwise only sounded.
 - Losing the phone's network, Reconnect and Disconnect tidy up as a server's disconnect does: scripts' on DISCONNECT runs, channels' member lists clear, and messages still waiting for the server's echo are logged.
 - A server closing the connection, as for a ping timeout or a ban, shows its reason once instead of twice.
-- A failed connection, a failed login and a connection Heydrun stops retrying are said wherever you are too, once, with the network's name.
-- Connecting and disconnecting are said wherever you are in Heydrun, "Connected to Libera.Chat" and "Disconnected from Libera.Chat", the Networks screen included; in a buffer on screen, its own line with the reason is read instead.
+- A failed connection, a failed login and a connection Heidrun stops retrying are said wherever you are too, once, with the network's name.
+- Connecting and disconnecting are said wherever you are in Heidrun, "Connected to Libera.Chat" and "Disconnected from Libera.Chat", the Networks screen included; in a buffer on screen, its own line with the reason is read instead.
 - Read new messages aloud, on by default, through the screen reader or a text-to-speech voice of its own, with the word order, time, brackets and a template of your choosing. Each buffer can read everything, only mentions, or nothing. Busy buffers can be summarised instead of read line by line. Events and your own messages can be read too.
 - Messages are read the same way when you swipe to them or feel them on a braille display. Brief wording leaves out the time, the "37 of 400" position and user@host on joins. Repeated emoji can be counted ("3 face with tears of joy") or left out.
 - Mentions and private messages from other buffers can be announced, such as "alice in #rust: hi", and someone starting to type can be said or sounded, per buffer.
@@ -185,7 +187,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Each network's drag handle is named for it and says where a move put it; each tour step is read once; the floating window's tabs are larger; errors in the bouncer network form and the hex colour field are announced.
 - Password fields have a Show button and follow Android's Show passwords; the overflow menu's rows are full size; away nicks and two icons keep full contrast.
 - Speech commands, as in mIRC With Speech and AddiSpeak: `/ftts [on|off|here]`, `/tts voice|reader`, `/ttsrate`, `/ttspitch`, `/speak`, `/stfu`, `/last [#chan] [n]`, `/catchup [n]`, `/unread`, `/speechignore` and `/speechunignore` for a nick or channel, `/count`, `/lag`, `/typing` and `/spell [word]`.
-- Voice speed and Voice pitch, under Accessibility, Spoken alerts, for Heydrun's own voice; the screen reader keeps its own.
+- Voice speed and Voice pitch, under Accessibility, Spoken alerts, for Heidrun's own voice; the screen reader keeps its own.
 
 - Dialogs work one way everywhere: Cancel first and the main button last, the title read as a heading, and a main button that can't be used yet saying what's missing instead of sitting greyed out. Risky choices, such as connecting without encryption or accepting files without asking, are marked, and on a TV focus starts on Cancel for them.
 - A switch that's off because of another says which to turn on first, as Reconnect after device restart does for Keep the connection alive, and Push notifications says a push app is needed.
@@ -195,10 +197,10 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - In a conversation with encryption on, a message someone sent unencrypted is marked with an open padlock and [not encrypted], said first when read aloud.
 - Log encrypted messages, in Settings, Logging, is on by default; turned off, messages in encrypted conversations stay out of chat logs.
 - Scripts can read encrypted messages, in Settings, Privacy, is on by default; turned off, scripts see none of the messages in an encrypted conversation.
-- Off-the-Record (OTR 2 and 3) for private conversations, working with irssi-otr, Pidgin and other OTR clients. It sits in Secure Chat beside +AGE, +AGM and FiSH, with the same padlock and [Off-the-Record] before each message; start, end, compare fingerprints and verify by a question there or with irssi-otr's `/otr` commands. Heydrun answers when someone else starts it, keeps it across reconnects, and sends nothing unencrypted after the other side ends it.
+- Off-the-Record (OTR 2 and 3) for private conversations, working with irssi-otr, Pidgin and other OTR clients. It sits in Secure Chat beside +AGE, +AGM and FiSH, with the same padlock and [Off-the-Record] before each message; start, end, compare fingerprints and verify by a question there or with irssi-otr's `/otr` commands. Heidrun answers when someone else starts it, keeps it across reconnects, and sends nothing unencrypted after the other side ends it.
 
 ### Links
-- An optional Links list, as IRC clients' URL catchers keep: Collect links, in Settings, Chat & Messages, off by default, keeps the links people post on every network, and Include your own links adds yours. Open it from More actions or with `/urls [filter]`; each link reads with who posted it, where and when, and can be opened, copied, shared, removed or followed to its message. `/url [n]` opens the newest or nth newest, `/url copy [n]` copies it and `/url clear` empties the list. The newest 200 are kept until Heydrun closes, and links in encrypted buffers only while encrypted messages are logged.
+- An optional Links list, as IRC clients' URL catchers keep: Collect links, in Settings, Chat & Messages, off by default, keeps the links people post on every network, and Include your own links adds yours. Open it from More actions or with `/urls [filter]`; each link reads with who posted it, where and when, and can be opened, copied, shared, removed or followed to its message. `/url [n]` opens the newest or nth newest, `/url copy [n]` copies it and `/url clear` empties the list. The newest 200 are kept until Heidrun closes, and links in encrypted buffers only while encrypted messages are logged.
 - Scripts get an `on URL` event for each link added, with `$url`.
 
 ### Keyboard
@@ -212,19 +214,19 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Settings are sorted into sections with headings in Appearance, Chat and IRC, as in Notifications and Accessibility; Swipe to reply moves to Chat. One-page settings has Go to section, and jumps straight to a section, putting the screen reader on its heading.
 - Network tabs read as the network's name, connection and unread count, in that order, and a network's lag reads in seconds ("Lag 0.3 seconds").
 - **Read units in full**, under Accessibility, Reading, off by default, reads file transfer sizes, speeds and times as words ("823 kilobytes per second, 4 minutes, 30 seconds left"), for speech engines that spell "KB/s" out letter by letter.
-- Settings, Notifications, Sound explains that notification sounds are Android's, changed in each network's categories, and in-app sounds Heydrun's; Play now plays the sound your network's notifications really use.
+- Settings, Notifications, Sound explains that notification sounds are Android's, changed in each network's categories, and in-app sounds Heidrun's; Play now plays the sound your network's notifications really use.
 - Repeat alerts, under Notifications, alerts again every 2 minutes for a mention or private message still unread, once up to ten times, as Signal's does.
 - Mute a conversation for 1 hour, 8 hours, 1 day, 1 week, or until you turn it back on, in its settings, or with `/chanset mute 8h`. A pause that ends another day shows its date.
 - Pin a conversation to the top of its network, from More actions, its settings, its actions in the buffer list or `/pin`. On soju, pins are shared with your other clients through soju.im/pinned, as mutes are; Share mutes with soju and Share pins with soju, in the network's settings, turn either off, at once. Pins can be put in order with Move up and Move down, or `/pin up` and `/pin down`.
-- Notifications in Settings is grouped under Alerts, Sound, Vibration and While Heydrun is open, with plainer names: Show notifications, In-app sounds, Sound volume and Sound level, and background sounds Like other apps or At Heydrun's sound volume. Notification categories are named plainly too, such as Mentions and File and chat offers.
-- Sounds for what happens in the buffer on screen, mostly from irssi-sound by Jeremiah Ticket and Storm Dragon, plus Heydrun's own for the notify list, invites, being kicked, file offers, nick and topic changes and someone typing. They're levelled to be heard through a phone speaker, on the audio channel you choose (notification, media, accessibility or alarm), and can each be played, changed or turned off.
-- All sounds on and All sounds off, and the same for vibrations, under Notifications, While Heydrun is open, set every event's switch at once.
+- Notifications in Settings is grouped under Alerts, Sound, Vibration and While Heidrun is open, with plainer names: Show notifications, In-app sounds, Sound volume and Sound level, and background sounds Like other apps or At Heidrun's sound volume. Notification categories are named plainly too, such as Mentions and File and chat offers.
+- Sounds for what happens in the buffer on screen, mostly from irssi-sound by Jeremiah Ticket and Storm Dragon, plus Heidrun's own for the notify list, invites, being kicked, file offers, nick and topic changes and someone typing. They're levelled to be heard through a phone speaker, on the audio channel you choose (notification, media, accessibility or alarm), and can each be played, changed or turned off.
+- All sounds on and All sounds off, and the same for vibrations, under Notifications, While Heidrun is open, set every event's switch at once.
 - A distinct vibration for each event, built from the phone's rich haptics in textures TalkBack doesn't use, with its own switch and a Preview for each. Vibrate for mentions and private messages uses the same patterns and can be previewed.
 - Highlight words have their own sound, two quick rising chirps, and their own notification category, apart from irssi-sound's hilight, which is kept for your nick.
-- While Heydrun is open, every sound is the app's own, at the Sound volume you choose, including mentions and private messages in other conversations, whose notifications appear silently. While it isn't, notifications follow Android's settings by default; Notification sounds in the background can play mentions and private messages at Heydrun's volume instead, so with the accessibility or alarm volume they sound through silent mode and Do Not Disturb.
-- New notifications while Heydrun isn't open, each in its own category with its own sound: Connection lost, then Reconnected or Login failed; Kicked from a channel; Invites, with a Join button; Notify list offline as well as online; and Transfer failed.
-- Mentions and private messages in the buffer on screen still sound, as most chat apps do, and notifications while Heydrun is open can be turned off in favour of the sound alone. The mention and private message notification sounds can be previewed.
-- Heydrun's own Do not disturb, separate from Android's: `/dnd`, `/dnd 30`, `/dnd 2h`, `/dnd until 14:30` or `/dnd off`, with `-a` to set away; More actions and Settings, Notifications, Do not disturb turn it on too. It holds back Heydrun's sounds, reading aloud, vibration, flashes and repeat alerts, and posts notifications, push ones included, without sound, while connection alerts, errors and the results of what you type get through. Private messages and chosen nicks can be let through (`/dnd allow`, `/dnd deny`, `/dnd list`, or Let through Do not disturb on a nick), and those nicks' notifications are marked important for Android's priority conversations. The top bar says when it's on, and it's kept across a restart.
+- While Heidrun is open, every sound is the app's own, at the Sound volume you choose, including mentions and private messages in other conversations, whose notifications appear silently. While it isn't, notifications follow Android's settings by default; Notification sounds in the background can play mentions and private messages at Heidrun's volume instead, so with the accessibility or alarm volume they sound through silent mode and Do Not Disturb.
+- New notifications while Heidrun isn't open, each in its own category with its own sound: Connection lost, then Reconnected or Login failed; Kicked from a channel; Invites, with a Join button; Notify list offline as well as online; and Transfer failed.
+- Mentions and private messages in the buffer on screen still sound, as most chat apps do, and notifications while Heidrun is open can be turned off in favour of the sound alone. The mention and private message notification sounds can be previewed.
+- Heidrun's own Do not disturb, separate from Android's: `/dnd`, `/dnd 30`, `/dnd 2h`, `/dnd until 14:30` or `/dnd off`, with `-a` to set away; More actions and Settings, Notifications, Do not disturb turn it on too. It holds back Heidrun's sounds, reading aloud, vibration, flashes and repeat alerts, and posts notifications, push ones included, without sound, while connection alerts, errors and the results of what you type get through. Private messages and chosen nicks can be let through (`/dnd allow`, `/dnd deny`, `/dnd list`, or Let through Do not disturb on a nick), and those nicks' notifications are marked important for Android's priority conversations. The top bar says when it's on, and it's kept across a restart.
 
 ### Vision, hearing and interaction
 - High contrast dark and light themes (every pairing at least 7:1), text up to 200%, Atkinson Hyperlegible, bold chat text, Don't dim text, a thicker focus outline, and shapes before nicks for telling people apart without colour.
@@ -239,17 +241,17 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - On Ergo, a Device name in the network's settings is added to the SASL PLAIN login (account@phone), so Ergo tracks what each device missed while always-on.
 - Set up push notifications, in a ZNC network's settings, points znc-push at your UnifiedPush app, with a key only the phone knows. It asks whether to set it up for this network only or for all networks on the ZNC account, which also covers networks added later; asks ZNC which modules are loaded, loads push if needed, and says why if ZNC can't; and sets the service last, so no mention errors in between. Each network says how push is set up, and a ZNC network connected without it is pointed out. Show the commands writes the same steps into the server buffer, to send by hand. As those pushes aren't encrypted, they say who and where, not the message, unless Show message text in ZNC push (up to 300 characters), under Push notifications in Settings, IRC, is on; it's off by default, as the text then passes the push server readable, so it's only for a push server you trust or run yourself.
 
-- Heydrun asks before loading ZNC's push or controlpanel module on your ZNC, with Don't ask again; Settings, IRC has a switch for each to load it without asking.
+- Heidrun asks before loading ZNC's push or controlpanel module on your ZNC, with Don't ask again; Settings, IRC has a switch for each to load it without asking.
 ### soju and Ergo
 - soju: manage its networks from the Networks screen, load older messages on demand, search its history, and keep your read position in step with other devices.
 - Upload a file from the message field on servers that offer it, such as soju and Ergo.
 - Detach from a channel through ZNC or soju, with `/detach`, More actions or, with a screen reader, the channel's actions in the buffer list: the bouncer stays in it and keeps its history, and `/join` brings it back. soju also gets older read markers through soju.im/read, and file uploads check what types the server takes before sending.
-- On a soju that offers soju.im/client-cert, Use this phone's certificate for soju, in the network's settings, asks soju to remember the certificate Heydrun connects with, so SASL EXTERNAL can replace the password.
-- Ergo: `/persistence` shows or sets always-on, and after push is set up Heydrun says how to turn it on if Ergo wouldn't push otherwise.
+- On a soju that offers soju.im/client-cert, Use this phone's certificate for soju, in the network's settings, asks soju to remember the certificate Heidrun connects with, so SASL EXTERNAL can replace the password.
+- Ergo: `/persistence` shows or sets always-on, and after push is set up Heidrun says how to turn it on if Ergo wouldn't push otherwise.
 - soju's Bouncer networks Actions can turn a network off and on, set the login soju uses for it (SASL), its connect commands, a login certificate and its auto-away, through BouncerServ, and the list shows which networks are turned off. `/clientcert` lists and unpins the certificates soju logs you in by, and the network's settings have both.
 - soju channel options, in a soju channel's More actions, set what soju does while it's detached: which messages show, what rejoins it, and how long it's quiet before soju detaches it.
 - soju server (admins) has soju's server status, its users, and adding, turning off and deleting a user, and a notice to everyone.
-- ZNC: add networks to your account, add servers to them and delete them from the Bouncer networks section, through *status and controlpanel, which Heydrun loads if needed, after asking. ZNC push can be checked, tested and turned off from the network's settings.
+- ZNC: add networks to your account, add servers to them and delete them from the Bouncer networks section, through *status and controlpanel, which Heidrun loads if needed, after asking. ZNC push can be checked, tested and turned off from the network's settings.
 - Server type starts at IRC server, which still recognises ZNC and soju once connected and offers to set the type to the one found; IRC server, never a bouncer, is for a server wrongly taken for one.
 
 ### Compatibility
@@ -260,24 +262,24 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - On servers with SILENCE, people you ignore in private are blocked on the server too, so their messages never reach the phone.
 - Your own CTCP VERSION and USERINFO replies, as irssi's `ctcp_version_reply` and `ctcp_userinfo_reply`, in Settings, Privacy.
 - `/sysinfo` can send one part, such as `/sysinfo memory`, show the details only to you with `-show`, and include the battery; System info format, in Settings, IRC, picks the parts and their order.
-- `/np` sends the music or podcast that's playing, worded by a template of your own. It's opt in: it needs Android's notification access, which the permissions screen explains and offers, and Heydrun keeps nothing from other apps' notifications.
-- Passive DCC chat, both ways: Heydrun accepts passive chat offers by listening and answering with its port, and offers passive chats itself when DCC send mode is Passive or a proxy is on, instead of refusing to chat through a proxy.
+- `/np` sends the music or podcast that's playing, worded by a template of your own. It's opt in: it needs Android's notification access, which the permissions screen explains and offers, and Heidrun keeps nothing from other apps' notifications.
+- Passive DCC chat, both ways: Heidrun accepts passive chat offers by listening and answering with its port, and offers passive chats itself when DCC send mode is Passive or a proxy is on, instead of refusing to chat through a proxy.
 - `/bot on|off` marks you as a bot on servers with bot mode. Being forwarded to another channel (470) is explained, and someone in a query going away or coming back is shown there, which with extended-monitor includes your notify list.
 - User mode +g (CALLERID) is explained in words: who was blocked and how to let them through with `/accept`, and why a message to someone with +g wasn't delivered.
 - The side-by-side layout goes by width, so cover screens get the phone layout and tablets get the panes upright too. The chat keeps clear of camera cutouts, and folding, switching dark mode or connecting a keyboard no longer restarts the screen.
 
 ### Scripts
-- Scripts can get your attention in ways you can see, hear or feel: `notify <text>` posts a notification in a new Scripts category, titled with the buffer the script ran in, or the one on screen for a script with none, such as a timer, and opening that buffer when tapped; `flash` flashes the edge of the screen as a mention does; `vibrate` plays Heydrun's mention or private message vibration, or a short knock; and `sound <name>` plays one of Heydrun's sounds, such as `sound mention` or `sound join`, with its caption when captions are on. Each follows its own settings and Do not disturb, and works at most 5 times in 5 seconds; `flash`, `vibrate` and `sound` only while Heydrun is open.
-- Scripts can speak a cue that isn't on screen, such as "your turn": `speak <text>`, `speak -i <text>` to interrupt, and `stfu`, through the screen reader or Heydrun's voice. Ordinary output is still shown, with echo, toast or a view, which the screen reader reads; an echo just after a command you typed is read aloud as that command's result, as Heydrun's own are. Scripts can speak, under Accessibility, is on by default; speech is only said while Heydrun is open and Do not disturb is off, at most 5 lines in 5 seconds.
+- Scripts can get your attention in ways you can see, hear or feel: `notify <text>` posts a notification in a new Scripts category, titled with the buffer the script ran in, or the one on screen for a script with none, such as a timer, and opening that buffer when tapped; `flash` flashes the edge of the screen as a mention does; `vibrate` plays Heidrun's mention or private message vibration, or a short knock; and `sound <name>` plays one of Heidrun's sounds, such as `sound mention` or `sound join`, with its caption when captions are on. Each follows its own settings and Do not disturb, and works at most 5 times in 5 seconds; `flash`, `vibrate` and `sound` only while Heidrun is open.
+- Scripts can speak a cue that isn't on screen, such as "your turn": `speak <text>`, `speak -i <text>` to interrupt, and `stfu`, through the screen reader or Heidrun's voice. Ordinary output is still shown, with echo, toast or a view, which the screen reader reads; an echo just after a command you typed is read aloud as that command's result, as Heidrun's own are. Scripts can speak, under Accessibility, is on by default; speech is only said while Heidrun is open and Do not disturb is off, at most 5 lines in 5 seconds.
 - New events: `on HIGHLIGHT`, a live line that mentions you or a private message, in any buffer; `on TYPING`, someone starting to type; `on BUFFER`, moving to another buffer; and `on DND`, Do not disturb turning on or off, with `$text` on or off.
 - `on SPEAK` can reword (`rewrite`) or silence (`halt`) a line just before it's read aloud, leaving the chat as it was, with `$isme` for your own lines; encrypted lines reach it only while Scripts can read encrypted messages is on.
 - `dnd on|off|<minutes>` sets Do not disturb, and `$screen.reader`, `$screen.dnd` and `$screen.motion` say whether a screen reader, Do not disturb and Remove animations are on.
 - Views: `alt` names a button, `selected` and `disabled` give its state (a selected button is outlined in the theme's primary colour; a disabled one is drawn faded, keeps focus and does nothing), `merge` reads a container as one item, named by `alt`, which can be several words in quotes, and `game` on the root keeps animations with Remove animations on. Ring seats are read in seat order. A `; @game` comment at the top of a script gives it a Game badge on the Scripts screen.
 - A new guide, Accessible scripts, on scripts and screens that work for everyone, with or without a screen reader or sound, with examples.
-- New guides for ZNC, soju and Ergo, on what Heydrun does with each. The commands page now lists only Heydrun's own bouncer shortcuts, and links to each bouncer's documentation for its commands.
+- New guides for ZNC, soju and Ergo, on what Heidrun does with each. The commands page now lists only Heidrun's own bouncer shortcuts, and links to each bouncer's documentation for its commands.
 
 ### Fixed
-- Heydrun asked servers for capabilities that don't exist, such as monitor, message-ids and unprefixed names of draft specifications, and showed switches for them that did nothing. It now asks only for real capability names.
+- Heidrun asked servers for capabilities that don't exist, such as monitor, message-ids and unprefixed names of draft specifications, and showed switches for them that did nothing. It now asks only for real capability names.
 - Ergo was taken for a ZNC bouncer, skipping auto-join. soju was sent the server password with the user name in front, which soju doesn't read. A ZNC found by detection didn't fill in its network list, and networks imported from a bouncer lost the client ID.
 - A nick the server refuses or holds during connecting (432, 437) is retried with the alternate nick, then Guest and four digits, instead of waiting for the registration timeout.
 - Passwords and push keys in commands sent to BouncerServ, *push, *controlpanel and *status are shown as dots in the server buffer and its log.
@@ -291,7 +293,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Mention and private message notifications played the wrong sound after sounds were added; sounds are now linked by name.
 - Renaming a network lost its log history from the scrollback and search, and left its notification categories behind.
 - Encryption key fingerprints no longer depend on the order schemes are listed in the code.
-- A Licences screen in About lists Heydrun's licence and those of every library, font and sound it includes, each readable in full.
+- A Licences screen in About lists Heidrun's licence and those of every library, font and sound it includes, each readable in full.
 - Upload as a paste goes to the paste service (pastebin.cloud by default) instead of the network's file host, which asked for a login on servers where you were not authenticated. Clearing the paste service setting uses the file host again.
 
 - Nicks on the notify list and the ignore list, and DCC offers, are matched as the server matches them, so an entry saved as `foo{m}` now matches `Foo[m]` on servers where those are one nick.

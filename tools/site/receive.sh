@@ -1,13 +1,13 @@
 #!/bin/sh
-# Runs on the web server as the heydrun-deploy user, as the only command its SSH key may run (see
+# Runs on the web server as the heidrun-deploy user, as the only command its SSH key may run (see
 # dev-docs/site-deploy.md). Reads the built site as a tar on standard input, unpacks it beside the
 # one being served, and switches to it at once, so nobody is served half of it; the old one is then
-# removed. It writes nowhere but HEYDRUN_SITE_BASE, by default /srv/heydrun-site, and the web server
+# removed. It writes nowhere but HEIDRUN_SITE_BASE, by default /srv/heidrun-site, and the web server
 # serves its "current" link.
 set -eu
 umask 022
 
-base=${HEYDRUN_SITE_BASE:-/srv/heydrun-site}
+base=${HEIDRUN_SITE_BASE:-/srv/heidrun-site}
 new="$base/site.$(date +%Y%m%d%H%M%S).$$"
 
 mkdir "$new"

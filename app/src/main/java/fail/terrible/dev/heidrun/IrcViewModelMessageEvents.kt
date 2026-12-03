@@ -287,6 +287,10 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 return
             }
 
+            // A replayed line from before a private conversation was closed here doesn't open it
+            // again, whether a bouncer's playback or the server's own. A live line always does.
+            if (ev.isPrivate && ev.isHistory && closedSince(targetKey, ev.timeMs)) return
+
             // A conversation someone else opened, for `on OPEN`.
             val opening = ev.isPrivate && !fromMe && !ev.isHistory && targetKey !in _state.value.buffers
             ensureBuffer(targetKey)

@@ -24,15 +24,24 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Private conversations closed here stay closed when a bouncer such as soju lists the
- * conversations it holds history for (CHATHISTORY TARGETS), as it does on every reconnect:
- * one comes back only when its latest line is newer than when it was closed.
+ * Private conversations closed here stay closed when a server or bouncer such as soju or ergo
+ * lists the conversations it holds history for (CHATHISTORY TARGETS), as it does on every
+ * reconnect, or replays old lines, as ZNC's playback does: one comes back only when someone
+ * writes after it was closed. A live line always brings it back.
  */
 class VmClosedQueryTest : VmTest() {
     private fun soju() = app(caps = "echo-message batch server-time draft/chathistory")
+    private fun znc() = app(caps = "echo-message batch message-tags server-time znc.in/playback znc.in/self-message")
     private fun VmHarness.key(name: String) = vm.bufKey(netId, name)
     private fun VmHarness.isOpen(name: String) = key(name) in vm.state.value.buffers
     private fun VmHarness.listed(name: String, time: String) = hear(":srv CHATHISTORY TARGETS $name timestamp=$time")
+
+    /** bob's [time] line, replayed in a batch of [type]. */
+    private fun VmHarness.replayed(type: String, time: String) {
+        hear(":srv BATCH +r1 $type bob")
+        hear("@batch=r1;time=$time :bob!b@h PRIVMSG me :old")
+        hear(":srv BATCH -r1")
+    }
 
     /** bob writes at [time], then the conversation is closed. */
     private fun VmHarness.closedAfter(time: String) {
@@ -72,5 +81,40 @@ class VmClosedQueryTest : VmTest() {
         val h = soju()
         h.listed("carol", "2026-12-01T10:00:00.000Z")
         assertTrue(h.isOpen("carol"))
+    }
+
+    @Test
+    fun zncPlaybackFromBeforeTheCloseDoesntReopenIt() {
+        val h = znc()
+        h.closedAfter("2026-12-01T10:00:00.000Z")
+        h.replayed("znc.in/playback", "2026-11-30T09:00:00.000Z")
+        h.replayed("znc.in/playback", "2026-12-01T10:00:00.000Z")
+        assertFalse(h.isOpen("bob"))
+    }
+
+    @Test
+    fun zncPlaybackFromAfterTheCloseReopensIt() {
+        val h = znc()
+        h.closedAfter("2026-12-01T10:00:00.000Z")
+        h.replayed("znc.in/playback", "2026-12-01T10:00:01.000Z")
+        assertTrue(h.isOpen("bob"))
+    }
+
+    @Test
+    fun chathistoryReplayFromBeforeTheCloseDoesntReopenIt() {
+        val h = soju()
+        h.closedAfter("2026-12-01T10:00:00.000Z")
+        h.replayed("chathistory", "2026-11-30T09:00:00.000Z")
+        assertFalse(h.isOpen("bob"))
+    }
+
+    @Test
+    fun aLiveLineReopensItThoughStampedBeforeTheClose() {
+        // Clocks a few seconds apart: bob's live line is stamped just before the close.
+        val now = java.time.Instant.now()
+        val h = znc()
+        h.closedAfter(now.plusSeconds(5).toString())
+        h.hear("@time=${now.plusSeconds(2)} :bob!b@h PRIVMSG me :now")
+        assertTrue(h.isOpen("bob"))
     }
 }

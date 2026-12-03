@@ -884,6 +884,17 @@ private fun IrcViewModel.markClosed(key: String) {
     storeChannelPrefs(key, channelPrefsFor(key).copy(closedAtMs = at))
 }
 
+/**
+ * True when private conversation [key] is closed and was closed after a line from [atMs]: a line
+ * that old, replayed or listed by the server, doesn't open it again. Only someone writing after
+ * it was closed does.
+ */
+internal fun IrcViewModel.closedSince(key: String, atMs: Long?): Boolean {
+    if (atMs == null || key in _state.value.buffers) return false
+    val closedAt = channelPrefsFor(key).closedAtMs
+    return closedAt > 0L && atMs <= closedAt
+}
+
 /** The close asked about wasn't wanted after all: the conversation stays as it is. */
 fun IrcViewModel.cancelClose() {
     nextCloseAsk(_state.value.closeAsk?.key)

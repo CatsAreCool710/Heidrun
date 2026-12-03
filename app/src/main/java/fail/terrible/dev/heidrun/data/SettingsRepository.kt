@@ -49,9 +49,15 @@ private val Context.dataStore by preferencesDataStore(name = "heidrun_prefs")
  * caller's own dispatcher, so a write asked for on the main thread made its writer wait for the
  * main thread while holding the store: work there for nothing in the app, and in tests, where the
  * main thread is stopped when one ends, a write left mid-way held every later write up for good.
+ *
+ * One lane, not the whole IO pool: writes reach the store in the order they were asked for, as
+ * they did from the main thread. Many write a whole snapshot, such as a network saved twice in a
+ * row, so one overtaking another would put the older back.
  */
+private val storeLane = Dispatchers.IO.limitedParallelism(1)
+
 private suspend fun Context.editStore(transform: suspend (MutablePreferences) -> Unit) =
-    withContext(Dispatchers.IO) { dataStore.edit(transform) }
+    withContext(storeLane) { dataStore.edit(transform) }
 
 
 /**

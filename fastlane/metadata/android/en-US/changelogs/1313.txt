@@ -1,0 +1,3 @@
+Sound themes: add a zip of sounds with a theme.txt giving its name, and choose it under Sound theme, in In-app sounds. Heidrun's own sounds are the Heidrun theme, and sound packs are now added as themes. Sound level is now App volume. A private conversation you close now stays closed when Heidrun reconnects to soju, ergo or ZNC, until someone writes after you closed it.
+
+See the full changelog on GitHub.

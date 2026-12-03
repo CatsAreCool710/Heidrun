@@ -1,7 +1,7 @@
 # Changelog
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
-## [1.9.2] Unreleased
+## [1.9.2] 2026-12-03
 ### Added
 - Sound themes: a zip of sounds, each named as the user guide lists, with a theme.txt giving its name, its author and, if you like, a short description, added and chosen under Sound theme, in In-app sounds. Heidrun's own sounds are the Heidrun theme. The user guide's new Making a sound theme page shows how to make one.
 - Under Use the sound theme for notifications, a line says when notifications still have the sounds from before your last change.

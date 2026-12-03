@@ -74,6 +74,7 @@ internal class VmHarness(
         FakeAndroidKeyStore.install()
         net.saslPassword?.let { repo.secretStore.setSaslPassword(netId, it) } ?: repo.secretStore.clearSaslPassword(netId)
         net.serverPassword?.let { repo.secretStore.setServerPassword(netId, it) } ?: repo.secretStore.clearServerPassword(netId)
+        net.nickServPassword?.let { repo.secretStore.setNickServPassword(netId, it) } ?: repo.secretStore.clearNickServPassword(netId)
         suspending { repo.upsertNetwork(net.copy(saslPassword = null, serverPassword = null)) }
         waitFor { vm.state.value.settingsLoaded && vm.state.value.networks.any { it.id == netId } }
         // From the defaults: the store lasts the whole run, so an earlier test's settings are in it.

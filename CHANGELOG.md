@@ -4,6 +4,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ## [1.9.1] Unreleased
 ### Changed
 - A network's Server password is in its Connection settings, after the port, with Server type and the bouncer's login fields next. Auto-connect has just the connecting switches.
+- A network's NickServ password has its own field, under Identity, kept encrypted like its other passwords: Heidrun identifies with it as you connect, and saves there the one you give when NickServ asks. The Service auth command is now the Custom login command, for other services, sent only while NickServ password is empty.
 
 ## [1.9.0] 2026-12-02
 ### Changed

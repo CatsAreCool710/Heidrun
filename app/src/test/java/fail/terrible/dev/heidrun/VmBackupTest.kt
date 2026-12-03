@@ -40,6 +40,7 @@ class VmBackupTest : VmTest() {
     ).also { h ->
         h.repo.secretStore.setSaslPassword(h.netId, "sasl-pw")
         h.repo.secretStore.setServerPassword(h.netId, "server-pw")
+        h.repo.secretStore.setNickServPassword(h.netId, "nickserv-pw")
     }
 
     private fun VmHarness.file(name: String = "backup.json") =
@@ -107,6 +108,7 @@ class VmBackupTest : VmTest() {
         // Things change after the backup.
         h.repo.secretStore.setSaslPassword(h.netId, "changed")
         h.repo.secretStore.clearServerPassword(h.netId)
+        h.repo.secretStore.clearNickServPassword(h.netId)
         h.dccOff()
 
         h.vm.restoreBackup(Uri.fromFile(f), pass, withoutPasswords = false)
@@ -117,6 +119,7 @@ class VmBackupTest : VmTest() {
         assertTrue(msg, h.ctx.getString(R.string.vm_restore_commands, h.network().name) in msg)
         assertEquals("sasl-pw", h.repo.secretStore.getSaslPassword(h.netId))
         assertEquals("server-pw", h.repo.secretStore.getServerPassword(h.netId))
+        assertEquals("nickserv-pw", h.repo.secretStore.getNickServPassword(h.netId))
         h.waitFor { h.vm.state.value.settings.dccEnabled }
         h.waitFor { h.network().autoCommandsText == "/join #ops" }
         assertEquals("/msg NickServ IDENTIFY sekrit", h.network().serviceAuthCommand)

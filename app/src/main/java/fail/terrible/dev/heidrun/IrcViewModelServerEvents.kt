@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Connection, registration, TLS and server reply events. */
 internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
@@ -997,9 +998,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         nickServUserHost.remove(netId)
                         identifyOffered.remove(netId)
                         viewModelScope.launch {
-                            // Service auth command (e.g. /msg NickServ IDENTIFY password)
+                            // The services login: the NickServ password, or the Custom login command.
                             //    Runs first, before autojoin, so channels with +r can be joined.
-                            profile?.serviceAuthCommand?.takeIf { it.isNotBlank() }?.let { cmd ->
+                            profile?.let { p -> withContext(Dispatchers.IO) { serviceLogin(p) } }?.let { cmd ->
                                 // Not logged in yet, as by SASL: channels wait for NickServ to say
                                 // you're identified, or that the password is wrong, for a while at
                                 // most, as HexChat holds its auto-join until it hears.

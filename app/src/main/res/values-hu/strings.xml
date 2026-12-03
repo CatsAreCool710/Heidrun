@@ -469,8 +469,8 @@
     <string name="setting_rejoin_on_kick">Visszalépés kirúgáskor</string>
     <string name="setting_rejoin_on_kick_desc">Kirúgást követő automatikus visszalépés csatornára. Ugyanazon csatornáról 60 mp-en belüli második kirúgáskor nincs visszalépés, elkerülendő a +i/+k/+b módok miatti végtelen ismétlődést.</string>
     <string name="setting_identify_again">Újra azonosítás, ha a NickServ kéri</string>
-    <string name="setting_identify_again_desc">Ha a NickServ csatlakozás után azonosítást kér, például a szolgáltatások újraindulásakor vagy amikor visszakapod a nevedet, újra elküldi a hálózat szolgáltatás-hitelesítő parancsát. Csak a hálózat saját nevével, ha nem vagy bejelentkezve, és 30 másodpercen belül nem kétszer.</string>
-    <string name="vm_identifying_again">A NickServ azonosítást kér: a hitelesítő parancs újraküldése</string>
+    <string name="setting_identify_again_desc">Ha a NickServ csatlakozás után azonosítást kér, például a szolgáltatások újraindulásakor vagy amikor visszakapod a nevedet, újra elküldi a NickServ jelszavadat vagy az egyéni bejelentkezési parancsot. Csak a hálózat saját nevével, ha nem vagy bejelentkezve, és 30 másodpercen belül nem kétszer.</string>
+    <string name="vm_identifying_again">A NickServ azonosítást kér: újbóli bejelentkezés</string>
     <string name="vm_quakenet_no_challenge">Q nem kínálta a(z) %1$s módszert, így a jelszavad nem lett elküldve.</string>
     <string name="setting_nick_regain">Elsődleges becenév visszaszerzése</string>
     <string name="setting_nick_regain_desc">Ha foglalt a beceneved, és tartalék becenévvel csatlakozol, néhány percig próbál visszaváltani rá.</string>
@@ -1172,7 +1172,7 @@
     <string name="network_znc_clear_label">A ZNC példányának törlése visszajátszás után</string>
     <string name="network_znc_clear_desc">Ha egy puffert itt visszajátszottál, a ZNC elfelejti ezeket az üzeneteket minden kliensed számára. Hagyd kikapcsolva, ha más eszközről is használod a ZNC-t.</string>
     <string name="network_server_password_label">Szerver jelszó (PASS)</string>
-    <string name="network_server_password_hint">Csak ha a szerver vagy a bouncered kér egyet.</string>
+    <string name="network_server_password_hint">Csak ha a szerver vagy a bouncered kér egyet. A NickServ jelszavad az Identitás alá kerül.</string>
     <string name="network_enable_sasl">SASL bekapcsolása</string>
     <string name="network_sasl_disconnect_on_fail">Bontás, ha a bejelentkezés sikertelen</string>
     <string name="network_sasl_disconnect_on_fail_desc">Kilépés, mielőtt bárhová belépnél, így sosem látszol a bejelentkezésed vagy annak rejtett hosztja nélkül. Kikapcsolva bejelentkezés nélkül is csatlakozik.</string>
@@ -1194,8 +1194,11 @@
     <string name="network_send_pace_desc">Milyen gyorsan mennek a sorok, ha sok megy egyszerre, például beillesztéskor, hogy a szerver ne bontsa a kapcsolatot elárasztás miatt. Amit gépelsz, az a szkriptek üzenetei előtt megy. A bouncert, amely helyetted szabályozza a tempót, sosem lassítja.</string>
     <string name="network_command_delay_label">Parancsok előtti késleltetés (másodperc)</string>
     <string name="network_command_delay_desc">Parancsok futtatása előtt, kapcsolódást követően, várakozás ennyi másodpercig</string>
-    <string name="network_service_auth_label">Szolgáltatás hitelesítési parancs</string>
-    <string name="network_service_auth_hint">pl. /msg NickServ IDENTIFY jelszó</string>
+    <string name="network_service_auth_label">Egyéni bejelentkezési parancs</string>
+    <string name="network_service_auth_hint">NickServtől eltérő szolgáltatáshoz, például /msg AuthServ AUTH fiók jelszó. Csak addig küldi el, amíg a NickServ jelszó üres.</string>
+    <string name="network_nickserv_password_label">NickServ jelszó</string>
+    <string name="network_nickserv_password_hint">Ha a beceneved regisztrálva van: csatlakozáskor elküldi a NickServnek, mielőtt csatornákba lépne.</string>
+    <string name="network_nickserv_password_sasl">A SASL már bejelentkeztet, így ez üresen maradhat.</string>
     <string name="network_identify_again_bouncer">Bouncer esetén alapból ki van kapcsolva, mert ott a saját NickServ modulja is megteheti.</string>
     <string name="network_nickserv_host_label">Szolgáltatások hosztja</string>
     <string name="network_nickserv_host_hint">Csak az erről a user@host címről vagy hosztról érkező NickServ kap választ, például NickServ@services.libera.chat. Üresen a csatlakozás után elsőként megszólaló NickServ a megbízható.</string>
@@ -1367,7 +1370,7 @@
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Kapcsolat</string>
     <string name="network_section_connection_desc">Szervercím, port, jelszó, szerver típusa, TLS</string>
-    <string name="network_section_identity_desc">Becenév, tartalék becenév, felhasználónév, valódi név</string>
+    <string name="network_section_identity_desc">Becenév, tartalék becenév, felhasználónév, valódi név, NickServ jelszó</string>
     <string name="network_section_autoconnect_desc">Kapcsolódás indításkor, újrakapcsolódás</string>
     <string name="network_section_sasl_desc">Bejelentkezés a szolgáltatásokba kapcsolódáskor</string>
     <string name="network_section_tls_cert_desc">A téged azonosító tanúsítvány</string>

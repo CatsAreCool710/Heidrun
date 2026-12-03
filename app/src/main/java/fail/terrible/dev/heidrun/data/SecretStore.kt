@@ -225,6 +225,24 @@ class SecretStore(private val ctx: Context) {
         prefs.edit().remove("proxypass:$networkId").apply()
     }
 
+    /** The NickServ password, sent as IDENTIFY on connecting; stored encrypted like the others. */
+    fun getNickServPassword(networkId: String): String? {
+        val enc = prefs.getString("nickservpass:$networkId", null) ?: return null
+        val bytes = decryptFromB64(enc) ?: run {
+            clearNickServPassword(networkId)
+            return null
+        }
+        return bytes.toString(Charsets.UTF_8)
+    }
+
+    fun setNickServPassword(networkId: String, password: String) {
+        prefs.edit().putString("nickservpass:$networkId", encryptToB64(password.toByteArray(Charsets.UTF_8))).apply()
+    }
+
+    fun clearNickServPassword(networkId: String) {
+        prefs.edit().remove("nickservpass:$networkId").apply()
+    }
+
 
     /**
      * Import a client certificate/key selection from the Network Edit screen.

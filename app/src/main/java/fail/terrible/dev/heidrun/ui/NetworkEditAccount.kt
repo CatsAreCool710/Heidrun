@@ -69,6 +69,10 @@ internal fun ColumnScope.IdentitySection(
     var altNick by f::altNick
     var username by f::username
     var realname by f::realname
+    var nickServPassword by f::nickServPassword
+    var identifyAgain by f::identifyAgain
+    var nickServName by f::nickServName
+    var nickServHost by f::nickServHost
 
     CardSection(stringResource(R.string.network_section_identity), visible = visible) {
         KitField(
@@ -105,6 +109,39 @@ internal fun ColumnScope.IdentitySection(
             value = realname,
             onValueChange = { realname = it },
             label = stringResource(R.string.network_realname_label),
+            imeAction = ImeAction.Next,
+        )
+        // The NickServ login, sent as IDENTIFY on connecting; with SASL on, SASL logs in instead.
+        KitField(
+            value = nickServPassword,
+            onValueChange = { nickServPassword = it },
+            label = stringResource(R.string.network_nickserv_password_label),
+            kind = FieldKind.PASSWORD,
+            hint = stringResource(if (f.saslEnabled) R.string.network_nickserv_password_sasl else R.string.network_nickserv_password_hint),
+            imeAction = ImeAction.Next,
+        )
+        // NickServ asking again, and which NickServ: only with a login to answer it with.
+        if (nickServPassword.isNotBlank() || f.serviceAuthCommand.isNotBlank()) {
+            SwitchRow(
+                label = stringResource(R.string.setting_identify_again),
+                checked = identifyAgain ?: !f.isBouncer,
+                onCheckedChange = { identifyAgain = it },
+                description = stringResource(R.string.setting_identify_again_desc) + " " +
+                    stringResource(R.string.network_identify_again_bouncer),
+            )
+            KitField(
+                value = nickServHost,
+                onValueChange = { nickServHost = it },
+                label = stringResource(R.string.network_nickserv_host_label),
+                hint = stringResource(R.string.network_nickserv_host_hint),
+                imeAction = ImeAction.Next,
+            )
+        }
+        KitField(
+            value = nickServName,
+            onValueChange = { nickServName = it },
+            label = stringResource(R.string.network_nickserv_name_label),
+            hint = stringResource(R.string.network_nickserv_name_hint),
             imeAction = ImeAction.Next,
         )
     }

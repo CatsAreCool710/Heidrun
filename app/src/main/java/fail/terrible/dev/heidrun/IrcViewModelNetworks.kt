@@ -853,6 +853,13 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
             } else {
                 repo.secretStore.clearProxyPassword(profile.id)
             }
+
+            val np = profile.nickServPassword?.trim()
+            if (!np.isNullOrBlank()) {
+                repo.secretStore.setNickServPassword(profile.id, np)
+            } else {
+                repo.secretStore.clearNickServPassword(profile.id)
+            }
         } }
         if (secretsResult.isFailure) {
             val t = secretsResult.exceptionOrNull()
@@ -868,6 +875,7 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
             saslPassword = null,
             serverPassword = null,
             proxyPassword = null,
+            nickServPassword = null,
             tlsClientCertLabel = profile.tlsClientCertLabel
         )
 
@@ -952,6 +960,7 @@ fun IrcViewModel.deleteNetwork(id: String) {
         repo.secretStore.clearSaslPassword(id)
         repo.secretStore.clearServerPassword(id)
         repo.secretStore.clearProxyPassword(id)
+        repo.secretStore.clearNickServPassword(id)
         // Drop every E2E key configured for this network's targets - the profile
         // is gone, the keys would dangle and leak storage (and confusing UI if
         // the same network slug is later re-created).

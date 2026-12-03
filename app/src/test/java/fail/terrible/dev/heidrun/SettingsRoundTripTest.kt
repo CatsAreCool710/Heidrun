@@ -97,7 +97,7 @@ class SettingsRoundTripTest {
             ignoredNicks = listOf("bob"),
         )
         // Kept encrypted in SecretStore, never in the JSON.
-        val secrets = setOf("serverPassword", "saslPassword", "proxyPassword")
+        val secrets = setOf("serverPassword", "saslPassword", "proxyPassword", "nickServPassword")
         val values = nf.map { it.get(base) }
         val lost = mutableListOf<String>()
         val unchecked = mutableListOf<String>()

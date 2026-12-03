@@ -469,8 +469,8 @@
     <string name="setting_rejoin_on_kick">キック時に再参加</string>
     <string name="setting_rejoin_on_kick_desc">キックされた後に自動的にチャンネルに再参加します。同じチャンネルで 60 秒以内に 2 回目のキックがあった場合は、+i/+k/+b モードによるループを避けるため再参加しません。</string>
     <string name="setting_identify_again">NickServ に求められたら再度認証する</string>
-    <string name="setting_identify_again_desc">接続後に NickServ から認証を求められたとき (サービスの再起動やニックネームを取り戻したときなど)、ネットワークのサービス認証コマンドを再送します。ネットワーク本来のニックネームで、ログインしていないときだけ、30 秒以内に 2 回は送りません。</string>
-    <string name="vm_identifying_again">NickServ が認証を求めています: サービス認証コマンドを再送します</string>
+    <string name="setting_identify_again_desc">接続後に NickServ から認証を求められたとき (サービスの再起動やニックネームを取り戻したときなど)、NickServ パスワード、または独自のログインコマンドを再送します。ネットワーク本来のニックネームで、ログインしていないときだけ、30 秒以内に 2 回は送りません。</string>
+    <string name="vm_identifying_again">NickServ が認証を求めています: 再ログインします</string>
     <string name="vm_quakenet_no_challenge">Q が %1$s を提示しなかったため、パスワードは送信されませんでした。</string>
     <string name="setting_nick_regain">主ニックを取り戻す</string>
     <string name="setting_nick_regain_desc">ニックが使用中のため代替ニックで接続した場合、数分間元のニックへの切り替えを試み続けます。</string>
@@ -1172,7 +1172,7 @@
     <string name="network_znc_clear_label">再生後に ZNC の保存分を消去</string>
     <string name="network_znc_clear_desc">ここでバッファを再生すると、ZNC はすべてのクライアントについてそのメッセージを忘れます。別のデバイスからも ZNC を使うならオフのままにしてください。</string>
     <string name="network_server_password_label">サーバーパスワード (PASS)</string>
-    <string name="network_server_password_hint">サーバーやバウンサーが求める場合のみ。</string>
+    <string name="network_server_password_hint">サーバーやバウンサーが求める場合のみ。NickServ パスワードは「アイデンティティ」に入力します。</string>
     <string name="network_enable_sasl">SASLを有効にする</string>
     <string name="network_sasl_disconnect_on_fail">ログインに失敗したら切断</string>
     <string name="network_sasl_disconnect_on_fail_desc">どこにも参加する前に終了するので、ログインや隠しホストなしで見られることはありません。オフの場合はログインせずに接続します。</string>
@@ -1194,8 +1194,11 @@
     <string name="network_send_pace_desc">貼り付けなどで多くの行を一度に送るときの速さです。フラッドでサーバーから切断されないようにします。入力した内容はスクリプトの送信より先に送られます。ペースを自分で調整するバウンサーは遅くしません。</string>
     <string name="network_command_delay_label">コマンド実行前の遅延 (秒)</string>
     <string name="network_command_delay_desc">接続後にコマンドを実行するまで待機する秒数</string>
-    <string name="network_service_auth_label">サービス認証コマンド</string>
-    <string name="network_service_auth_hint">例: /msg NickServ IDENTIFY パスワード</string>
+    <string name="network_service_auth_label">独自のログインコマンド</string>
+    <string name="network_service_auth_hint">NickServ 以外のサービス用。例: /msg AuthServ AUTH アカウント パスワード。NickServ パスワードが空のときだけ送ります。</string>
+    <string name="network_nickserv_password_label">NickServ パスワード</string>
+    <string name="network_nickserv_password_hint">ニックネームを登録している場合: 接続時、チャンネルに参加する前に NickServ に送ります。</string>
+    <string name="network_nickserv_password_sasl">SASL ですでにログインするので、空のままで構いません。</string>
     <string name="network_identify_again_bouncer">バウンサーでは最初はオフです。バウンサー自身の NickServ モジュールがそれを行えます。</string>
     <string name="network_nickserv_host_label">サービスのホスト</string>
     <string name="network_nickserv_host_hint">この user@host またはホストからの NickServ にだけ応答します（例: NickServ@services.libera.chat）。空欄なら接続後に最初に話した NickServ を信頼します。</string>
@@ -1367,7 +1370,7 @@
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">接続</string>
     <string name="network_section_connection_desc">サーバーアドレス、ポート、パスワード、サーバーの種類、TLS</string>
-    <string name="network_section_identity_desc">ニック、代替ニック、ユーザー名、本名</string>
+    <string name="network_section_identity_desc">ニック、代替ニック、ユーザー名、本名、NickServ パスワード</string>
     <string name="network_section_autoconnect_desc">起動時に接続、再接続</string>
     <string name="network_section_sasl_desc">接続時にサービスへログイン</string>
     <string name="network_section_tls_cert_desc">あなたを識別するための証明書</string>

@@ -138,6 +138,7 @@ class VmAuthTest : VmTest() {
         h.waitFor { h.server.state.loggedInAs == "me" }
         assertFalse(h.offered())
         assertEquals(null, h.profile().serviceAuthCommand)
+        assertEquals(null, h.repo.secretStore.getNickServPassword(h.netId))
         assertFalse(h.profile().saslEnabled)
     }
 
@@ -146,8 +147,9 @@ class VmAuthTest : VmTest() {
         val h = noLogin()
         h.waitFor { h.offered() }
         h.vm.answerIdentify("hunter2", save = true)
-        // Without TLS, as the service auth command, since SASL PLAIN isn't sent in the clear.
-        h.waitFor { h.profile().serviceAuthCommand == "/msg NickServ IDENTIFY me hunter2" }
+        // Without TLS, as the NickServ password, since SASL PLAIN isn't sent in the clear.
+        h.waitFor { h.repo.secretStore.getNickServPassword(h.netId) == "hunter2" }
+        assertEquals(null, h.profile().serviceAuthCommand)
         h.waitFor { h.server.state.loggedInAs == "me" }
     }
 
@@ -200,6 +202,29 @@ class VmAuthTest : VmTest() {
         h.waitFor { h.played(AppSound.IDENTIFIED) }
         // NickServ's prompt was answered rather than left to say it again.
         assertTrue(h.lines("*server*").any { "This nickname is registered" in it })
+    }
+
+    @Test
+    fun theNickServPasswordIdentifiesBeforeJoining() {
+        val h = app(
+            profile = { copy(nickServPassword = "hunter2", autoJoin = listOf(AutoJoinChannel("#c"))) },
+            network = { services = FakeIrcState.Services.ATHEME; account("me", "hunter2") },
+        )
+        h.sent { it == "JOIN #c" }
+        val sent = h.server.pending()
+        val identify = sent.indexOf("PRIVMSG NickServ :IDENTIFY me hunter2")
+        assertTrue(sent.toString(), identify >= 0 && identify < sent.indexOf("JOIN #c"))
+        h.waitFor { h.server.state.loggedInAs == "me" }
+    }
+
+    @Test
+    fun theNickServPasswordGoesBeforeTheCustomCommand() {
+        val h = app(
+            profile = { copy(nickServPassword = "hunter2", serviceAuthCommand = "/msg NickServ IDENTIFY me wrong") },
+            network = { services = FakeIrcState.Services.ATHEME; account("me", "hunter2") },
+        )
+        h.waitFor { h.server.state.loggedInAs == "me" }
+        assertFalse(h.server.pending().toString(), h.server.pending().any { "wrong" in it })
     }
 
     @Test

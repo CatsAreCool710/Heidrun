@@ -290,6 +290,7 @@ class SettingsRepository(private val ctx: Context) {
         val proxy: String?,
         val serviceAuth: String? = null,
         val autoCommands: String? = null,
+        val nickServ: String? = null,
     )
 
     /** What [importBackup] did: profiles it removed, and which restored networks run commands on connect. */
@@ -308,8 +309,9 @@ class SettingsRepository(private val ctx: Context) {
                 proxy = runCatching { secretStore.getProxyPassword(n.id) }.getOrNull()?.takeIf { it.isNotEmpty() },
                 serviceAuth = n.serviceAuthCommand?.takeIf { it.isNotBlank() },
                 autoCommands = n.autoCommandsText.takeIf { it.isNotBlank() },
+                nickServ = runCatching { secretStore.getNickServPassword(n.id) }.getOrNull()?.takeIf { it.isNotEmpty() },
             )
-        }.filterValues { it.server != null || it.sasl != null || it.proxy != null || it.serviceAuth != null || it.autoCommands != null }
+        }.filterValues { it.server != null || it.sasl != null || it.proxy != null || it.serviceAuth != null || it.autoCommands != null || it.nickServ != null }
 
     /**
      * Produce a JSON string representing the current networks, settings and per-buffer settings.
@@ -368,6 +370,7 @@ class SettingsRepository(private val ctx: Context) {
                     sec.proxy?.let { put("proxy", it) }
                     sec.serviceAuth?.let { put("serviceAuth", it) }
                     sec.autoCommands?.let { put("autoCommands", it) }
+                    sec.nickServ?.let { put("nickServ", it) }
                 })
             }
             val bytes = plain.toString().toByteArray(Charsets.UTF_8)
@@ -419,6 +422,7 @@ class SettingsRepository(private val ctx: Context) {
                     proxy = e.optString("proxy", "").takeIf { it.isNotEmpty() },
                     serviceAuth = e.optString("serviceAuth", "").takeIf { it.isNotBlank() },
                     autoCommands = e.optString("autoCommands", "").takeIf { it.isNotBlank() },
+                    nickServ = e.optString("nickServ", "").takeIf { it.isNotEmpty() },
                 )
             }
             return out
@@ -545,6 +549,7 @@ class SettingsRepository(private val ctx: Context) {
             sec.server?.let { pw -> runCatching { secretStore.setServerPassword(id, pw) } }
             sec.sasl?.let { pw -> runCatching { secretStore.setSaslPassword(id, pw) } }
             sec.proxy?.let { pw -> runCatching { secretStore.setProxyPassword(id, pw) } }
+            sec.nickServ?.let { pw -> runCatching { secretStore.setNickServPassword(id, pw) } }
         }
 
         val passwordsRestored = restoredSecrets.isNotEmpty() || pendingServerPasswords.isNotEmpty() || pendingSaslPasswords.isNotEmpty()
@@ -770,6 +775,8 @@ data class NetworkProfile(
     // Post-connect commands
     val autoCommandDelaySeconds: Int = 0,
     val serviceAuthCommand: String? = null,
+    /** The NickServ password: kept in SecretStore, never in the networks JSON; loaded here for the editor. */
+    val nickServPassword: String? = null,
     /**
      * Send [serviceAuthCommand] again when NickServ asks you to identify after connecting; null for
      * the usual, on except through a bouncer, whose own module (ZNC's nickserv) can do it there.

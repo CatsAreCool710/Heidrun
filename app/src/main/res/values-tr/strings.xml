@@ -469,8 +469,8 @@
     <string name="setting_rejoin_on_kick">Atılınca yeniden katıl</string>
     <string name="setting_rejoin_on_kick_desc">Bir kanaldan atıldıktan sonra otomatik olarak yeniden katılır. +i/+k/+b modlarına karşı döngüleri önlemek için aynı kanaldan 60 saniye içinde alınan ikinci atılma yeniden katılma denemesi yapmaz.</string>
     <string name="setting_identify_again">NickServ istediğinde yeniden kimlik doğrula</string>
-    <string name="setting_identify_again_desc">Bağlandıktan sonra NickServ kimlik doğrulaman istediğinde, örneğin servisler yeniden başladığında ya da takma adını geri aldığında, ağın servis kimlik doğrulama komutunu yeniden gönderir. Yalnızca ağın kendi takma adıyla ve oturum açık değilken, 30 saniye içinde iki kez değil.</string>
-    <string name="vm_identifying_again">NickServ kimlik doğrulama istedi: kimlik doğrulama komutu yeniden gönderiliyor</string>
+    <string name="setting_identify_again_desc">Bağlandıktan sonra NickServ kimlik doğrulaman istediğinde, örneğin servisler yeniden başladığında ya da takma adını geri aldığında, NickServ şifreni veya özel giriş komutunu yeniden gönderir. Yalnızca ağın kendi takma adıyla ve oturum açık değilken, 30 saniye içinde iki kez değil.</string>
+    <string name="vm_identifying_again">NickServ kimlik doğrulama istedi: yeniden giriş yapılıyor</string>
     <string name="vm_quakenet_no_challenge">Q %1$s sunmadı, bu yüzden parolan gönderilmedi.</string>
     <string name="setting_nick_regain">Birincil nick\'i geri al</string>
     <string name="setting_nick_regain_desc">Nick\'in kullanımda olduğu için yedek bir nick ile bağlandığında, birkaç dakika boyunca kendi nick\'ine dönmeyi dener.</string>
@@ -1172,7 +1172,7 @@
     <string name="network_znc_clear_label">Oynatmadan sonra ZNC\'nin kopyasını temizle</string>
     <string name="network_znc_clear_desc">Bir arabellek burada oynatıldıktan sonra ZNC bu mesajları tüm istemcileriniz için unutur. ZNC\'yi başka bir cihazdan da kullanıyorsanız kapalı bırakın.</string>
     <string name="network_server_password_label">Sunucu şifresi (PASS)</string>
-    <string name="network_server_password_hint">Yalnızca sunucu veya bouncer\'ınız isterse.</string>
+    <string name="network_server_password_hint">Yalnızca sunucu veya bouncer\'ınız isterse. NickServ şifren Kimlik bölümüne girilir.</string>
     <string name="network_enable_sasl">SASL etkinleştir</string>
     <string name="network_sasl_disconnect_on_fail">Giriş başarısız olursa bağlantıyı kes</string>
     <string name="network_sasl_disconnect_on_fail_desc">Hiçbir yere katılmadan çık; böylece girişin ya da gizli ana makinen olmadan asla görünmezsin. Kapalıyken giriş yapmadan yine de bağlanır.</string>
@@ -1194,8 +1194,11 @@
     <string name="network_send_pace_desc">Bir yapıştırma gibi çok sayıda satır bir arada gönderildiğinde satırların ne hızla gittiği; sunucu seni flood yüzünden düşürmesin diye. Yazdıkların, betiklerin gönderdiklerinden önce gider. Hızı senin yerine ayarlayan bir bouncer hiç yavaşlatılmaz.</string>
     <string name="network_command_delay_label">Komutlardan önce gecikme (saniye)</string>
     <string name="network_command_delay_desc">Bağlandıktan sonra komutları çalıştırmadan önce bu kadar saniye bekle</string>
-    <string name="network_service_auth_label">Servis kimlik doğrulama komutu</string>
-    <string name="network_service_auth_hint">ör. /msg NickServ IDENTIFY şifre</string>
+    <string name="network_service_auth_label">Özel giriş komutu</string>
+    <string name="network_service_auth_hint">NickServ dışındaki bir servis için, örneğin /msg AuthServ AUTH hesap şifre. Yalnızca NickServ şifresi boşken gönderilir.</string>
+    <string name="network_nickserv_password_label">NickServ şifresi</string>
+    <string name="network_nickserv_password_hint">Takma adın kayıtlıysa: bağlanırken, kanallara girmeden önce NickServ\'e gönderilir.</string>
+    <string name="network_nickserv_password_sasl">SASL zaten oturum açıyor, bu yüzden bu boş kalabilir.</string>
     <string name="network_identify_again_bouncer">Bouncer\'da başta kapalıdır; bouncer\'ın kendi NickServ modülü bunu orada yapabilir.</string>
     <string name="network_nickserv_host_label">Servis sunucusu</string>
     <string name="network_nickserv_host_hint">Yalnızca bu user@host ya da sunucudan gelen NickServ\'e yanıt verilir, örneğin NickServ@services.libera.chat. Boşsa bağlandıktan sonra ilk konuşan NickServ\'e güvenilir.</string>
@@ -1367,7 +1370,7 @@
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Bağlantı</string>
     <string name="network_section_connection_desc">Sunucu adresi, bağlantı noktası, şifre, sunucu türü, TLS</string>
-    <string name="network_section_identity_desc">Takma ad, yedek takma ad, kullanıcı adı, gerçek ad</string>
+    <string name="network_section_identity_desc">Takma ad, yedek takma ad, kullanıcı adı, gerçek ad, NickServ şifresi</string>
     <string name="network_section_autoconnect_desc">Başlangıçta bağlan, yeniden bağlan</string>
     <string name="network_section_sasl_desc">Bağlanırken servislere giriş yap</string>
     <string name="network_section_tls_cert_desc">Sizi tanımlamak için kullanılan sertifika</string>

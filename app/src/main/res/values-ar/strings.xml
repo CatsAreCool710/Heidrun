@@ -469,8 +469,8 @@
     <string name="setting_rejoin_on_kick">إعادة الانضمام بعد الطرد</string>
     <string name="setting_rejoin_on_kick_desc">يعيد الانضمام تلقائياً إلى قناة بعد الطرد. الطرد الثاني من نفس القناة خلال 60 ثانية لا يُتبع بإعادة انضمام، لتجنب الحلقات مع أوضاع +i/+k/+b.</string>
     <string name="setting_identify_again">التعريف مجددًا عندما يطلب NickServ</string>
-    <string name="setting_identify_again_desc">عندما يطلب منك NickServ التعريف بعد اتصالك، كما عند إعادة تشغيل الخدمات أو استعادة اسمك المستعار، يُرسَل أمر مصادقة الخدمات للشبكة مجددًا. فقط باسم الشبكة المستعار نفسه وعندما لا تكون مسجّل الدخول، وليس مرتين خلال 30 ثانية.</string>
-    <string name="vm_identifying_again">طلب NickServ تعريفك: يُرسَل أمر مصادقة الخدمات مجددًا</string>
+    <string name="setting_identify_again_desc">عندما يطلب منك NickServ التعريف بعد اتصالك، كما عند إعادة تشغيل الخدمات أو استعادة اسمك المستعار، تُرسَل كلمة مرور NickServ، أو أمر تسجيل الدخول المخصّص، مجددًا. فقط باسم الشبكة المستعار نفسه وعندما لا تكون مسجّل الدخول، وليس مرتين خلال 30 ثانية.</string>
+    <string name="vm_identifying_again">طلب NickServ تعريفك: يُعاد تسجيل الدخول</string>
     <string name="vm_quakenet_no_challenge">لم يعرض Q الخوارزمية %1$s، لذلك لم تُرسل كلمة مرورك.</string>
     <string name="setting_nick_regain">استعادة النيك الأساسي</string>
     <string name="setting_nick_regain_desc">عند الاتصال بنيك بديل لأن نيكك مستخدم، يواصل المحاولة للعودة إليه لبضع دقائق.</string>
@@ -1172,7 +1172,7 @@
     <string name="network_znc_clear_label">مسح نسخة ZNC بعد إعادة التشغيل</string>
     <string name="network_znc_clear_desc">بعد إعادة تشغيل مخزن هنا، ينسى ZNC تلك الرسائل لجميع عملائك. اتركه معطّلًا إن كنت تستخدم ZNC من جهاز آخر أيضًا.</string>
     <string name="network_server_password_label">كلمة مرور الخادم (PASS)</string>
-    <string name="network_server_password_hint">فقط إذا طلبها الخادم أو الوسيط.</string>
+    <string name="network_server_password_hint">فقط إذا طلبها الخادم أو الوسيط. كلمة مرور NickServ مكانها في الهوية.</string>
     <string name="network_enable_sasl">تمكين SASL</string>
     <string name="network_sasl_disconnect_on_fail">قطع الاتصال إذا فشل تسجيل الدخول</string>
     <string name="network_sasl_disconnect_on_fail_desc">الخروج قبل الانضمام إلى أي شيء، حتى لا تظهر أبدًا دون تسجيل دخولك أو مضيفك المخفي. عند الإيقاف يتم الاتصال على أي حال دون تسجيل الدخول.</string>
@@ -1194,8 +1194,11 @@
     <string name="network_send_pace_desc">مدى سرعة إرسال الأسطر عند إرسال كثير منها دفعة واحدة، كاللصق، حتى لا يقطع الخادم اتصالك بسبب الإغراق. ما تكتبه يُرسل قبل ما ترسله السكربتات. لا يُضبط إيقاع الوسيط (bouncer) لأنه يتولى ذلك عنك.</string>
     <string name="network_command_delay_label">التأخير قبل الأوامر (ثوانٍ)</string>
     <string name="network_command_delay_desc">انتظر هذه الثواني بعد الاتصال قبل تنفيذ الأوامر</string>
-    <string name="network_service_auth_label">أمر مصادقة الخدمة</string>
-    <string name="network_service_auth_hint">مثال: /msg NickServ IDENTIFY كلمة_المرور</string>
+    <string name="network_service_auth_label">أمر تسجيل دخول مخصّص</string>
+    <string name="network_service_auth_hint">لخدمة غير NickServ، مثل /msg AuthServ AUTH الحساب كلمة_المرور. يُرسَل فقط ما دامت كلمة مرور NickServ فارغة.</string>
+    <string name="network_nickserv_password_label">كلمة مرور NickServ</string>
+    <string name="network_nickserv_password_hint">إذا كان اسمك المستعار مسجّلًا: تُرسَل إلى NickServ عند الاتصال، قبل الانضمام إلى القنوات.</string>
+    <string name="network_nickserv_password_sasl">SASL يسجّل دخولك بالفعل، لذا يمكن ترك هذا فارغًا.</string>
     <string name="network_identify_again_bouncer">متوقف في البداية على الوسيط (bouncer)، إذ يمكن لوحدة NickServ الخاصة به أن تفعل ذلك هناك.</string>
     <string name="network_nickserv_host_label">مضيف الخدمات</string>
     <string name="network_nickserv_host_hint">لا يُرد إلا على NickServ من هذا user@host أو المضيف، مثل NickServ@services.libera.chat. اتركه فارغًا للوثوق بأول NickServ يتحدث بعد الاتصال.</string>
@@ -1367,7 +1370,7 @@
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">الاتصال</string>
     <string name="network_section_connection_desc">عنوان الخادم، المنفذ، كلمة المرور، نوع الخادم، TLS</string>
-    <string name="network_section_identity_desc">النيك، النيك البديل، اسم المستخدم، الاسم الحقيقي</string>
+    <string name="network_section_identity_desc">النيك، النيك البديل، اسم المستخدم، الاسم الحقيقي، كلمة مرور NickServ</string>
     <string name="network_section_autoconnect_desc">الاتصال عند البدء، إعادة الاتصال</string>
     <string name="network_section_sasl_desc">تسجيل الدخول إلى الخدمات عند الاتصال</string>
     <string name="network_section_tls_cert_desc">الشهادة المستخدمة للتعريف بك</string>

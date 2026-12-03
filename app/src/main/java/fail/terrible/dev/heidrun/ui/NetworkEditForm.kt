@@ -159,6 +159,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
     // Post-connect commands
     var postDelayText by mutableStateOf(n0.autoCommandDelaySeconds.toString())
     var serviceAuthCommand by mutableStateOf(n0.serviceAuthCommand ?: "")
+    var nickServPassword by mutableStateOf(n0.nickServPassword ?: "")
     /** Null until switched: then the usual, on except through a bouncer, follows Is a bouncer. */
     var identifyAgain by mutableStateOf(n0.identifyAgain)
     var nickServName by mutableStateOf(n0.nickServName)
@@ -259,6 +260,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
             sojuSharePins = sojuSharePins,
             autoCommandDelaySeconds = postDelayText.toIntOrNull() ?: 0,
             serviceAuthCommand = serviceAuthCommand.trim().takeIf { it.isNotBlank() },
+            nickServPassword = nickServPassword.trim().takeIf { it.isNotBlank() },
             identifyAgain = identifyAgain,
             nickServName = nickServName.trim(),
             nickServHost = nickServHost.trim(),

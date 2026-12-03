@@ -132,7 +132,7 @@ internal fun IrcViewModel.maybeIdentifyAgain(netId: String, userHost: String?) {
     val profile = st.networks.firstOrNull { it.id == netId } ?: return
     if (!profile.identifiesAgain) return
     if (userHost == null || !isTrustedNickServ(profile.nickServHost, nickServUserHost[netId], userHost)) return
-    val command = profile.serviceAuthCommand?.takeIf { it.isNotBlank() } ?: return
+    val command = serviceLogin(profile) ?: return
     val conn = st.connections[netId] ?: return
     if (conn.myAccount != null) return
     val myNick = conn.myNick ?: return
@@ -147,14 +147,14 @@ internal fun IrcViewModel.maybeIdentifyAgain(netId: String, userHost: String?) {
 }
 
 /**
- * NickServ asking you to identify on a network with no login set, neither SASL nor a Service auth
- * command: offers a password field, once a connection. Only on the network's own nick, from the
+ * NickServ asking you to identify on a network with no login set, neither SASL, a NickServ password
+ * nor a Custom login command: offers a password field, once a connection. Only on the network's own nick, from the
  * NickServ trusted as [maybeIdentifyAgain] trusts it, and not through a bouncer.
  */
 internal fun IrcViewModel.maybeOfferIdentify(netId: String, userHost: String?) {
     val st = _state.value
     val profile = st.networks.firstOrNull { it.id == netId } ?: return
-    if (profile.isBouncer || profile.saslEnabled || !profile.serviceAuthCommand.isNullOrBlank()) return
+    if (profile.isBouncer || profile.saslEnabled || serviceLogin(profile) != null) return
     if (userHost == null || !isTrustedNickServ(profile.nickServHost, nickServUserHost[netId], userHost)) return
     val conn = st.connections[netId] ?: return
     if (conn.myAccount != null) return
@@ -167,7 +167,7 @@ internal fun IrcViewModel.maybeOfferIdentify(netId: String, userHost: String?) {
 /**
  * The identify offer's answer: [password] sent to NickServ, or null for Not now. With [save], the
  * login is kept for next time: as SASL where the network offers it over TLS, which logs in before
- * anything is joined, else as the Service auth command.
+ * anything is joined, else as the network's NickServ password.
  */
 fun IrcViewModel.answerIdentify(password: String?, save: Boolean) {
     val p = _state.value.identifyPrompts.firstOrNull() ?: return
@@ -184,9 +184,19 @@ fun IrcViewModel.answerIdentify(password: String?, save: Boolean) {
             repo.secretStore.setSaslPassword(p.netId, password)
             repo.updateNetworkProfile(p.netId) { it.copy(saslEnabled = true, saslMechanism = SaslMechanism.PLAIN, saslAuthcid = p.nick) }
         } else {
-            repo.updateNetworkProfile(p.netId) { it.copy(serviceAuthCommand = "/msg ${profile.nickServ} IDENTIFY ${p.nick} $password") }
+            repo.secretStore.setNickServPassword(p.netId, password)
         }
     }
+}
+
+/**
+ * The login sent to services on connecting and when NickServ asks again: the network's NickServ
+ * password as an IDENTIFY for its nick, else its Custom login command; null with neither.
+ */
+internal fun IrcViewModel.serviceLogin(profile: NetworkProfile): String? {
+    val password = runCatching { repo.secretStore.getNickServPassword(profile.id) }.getOrNull()?.takeIf { it.isNotEmpty() }
+    return password?.let { "/msg ${profile.nickServ} IDENTIFY ${profile.nick} $it" }
+        ?: profile.serviceAuthCommand?.takeIf { it.isNotBlank() }
 }
 
 /** The network's NickServ, by the nick its profile gives, NickServ when it gives none. */

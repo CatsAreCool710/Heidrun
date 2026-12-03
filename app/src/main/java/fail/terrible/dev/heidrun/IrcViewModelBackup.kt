@@ -72,6 +72,7 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
                 runCatching { repo.secretStore.clearSaslPassword(id) }
                 runCatching { repo.secretStore.clearServerPassword(id) }
                 runCatching { repo.secretStore.clearProxyPassword(id) }
+                runCatching { repo.secretStore.clearNickServPassword(id) }
                 // Client cert lookup requires the certId stored on the (now-deleted) profile;
                 // we no longer have that reference after the import overwrites NETWORKS_JSON,
                 // so cert files under /client_certs/*.bin for deleted profiles may still

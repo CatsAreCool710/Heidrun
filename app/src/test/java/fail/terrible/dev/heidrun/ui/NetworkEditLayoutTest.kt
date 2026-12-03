@@ -69,6 +69,18 @@ class NetworkEditLayoutTest {
     }
 
     @Test
+    fun theNickServPasswordIsUnderIdentity() {
+        var saved: NetworkProfile? = null
+        show { saved = it }
+        open(R.string.network_section_identity)
+        rule.onNodeWithText(ctx.getString(R.string.network_nickserv_password_label)).performScrollTo().performTextInput("hunter2")
+        // With a password to answer with, NickServ asking again can be answered.
+        rule.onNodeWithText(ctx.getString(R.string.setting_identify_again)).assertExists()
+        rule.onNodeWithText(ctx.getString(R.string.save)).performClick()
+        assertEquals("hunter2", saved?.nickServPassword)
+    }
+
+    @Test
     fun autoConnectHasNoPassword() {
         show()
         open(R.string.network_section_autoconnect)

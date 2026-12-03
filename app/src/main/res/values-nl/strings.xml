@@ -469,8 +469,8 @@
     <string name="setting_rejoin_on_kick">Opnieuw deelnemen na kick</string>
     <string name="setting_rejoin_on_kick_desc">Automatisch opnieuw deelnemen aan een kanaal na een kick. Een tweede kick in hetzelfde kanaal binnen 60 seconden wordt niet opgevolgd, om lussen tegen de modi +i/+k/+b te voorkomen.</string>
     <string name="setting_identify_again">Opnieuw identificeren als NickServ erom vraagt</string>
-    <string name="setting_identify_again_desc">Als NickServ na het verbinden vraagt je te identificeren, zoals wanneer services herstarten of je je nick terugkrijgt, wordt het service-authenticatiecommando van het netwerk opnieuw verstuurd. Alleen met de eigen nick van het netwerk en als je niet bent ingelogd, en niet twee keer binnen 30 seconden.</string>
-    <string name="vm_identifying_again">NickServ vraagt je te identificeren: authenticatiecommando wordt opnieuw verstuurd</string>
+    <string name="setting_identify_again_desc">Als NickServ na het verbinden vraagt je te identificeren, zoals wanneer services herstarten of je je nick terugkrijgt, wordt je NickServ-wachtwoord of het eigen inlogcommando opnieuw verstuurd. Alleen met de eigen nick van het netwerk en als je niet bent ingelogd, en niet twee keer binnen 30 seconden.</string>
+    <string name="vm_identifying_again">NickServ vraagt je te identificeren: opnieuw inloggen</string>
     <string name="vm_quakenet_no_challenge">Q bood %1$s niet aan, dus je wachtwoord is niet verstuurd.</string>
     <string name="setting_nick_regain">Primaire nick heroveren</string>
     <string name="setting_nick_regain_desc">Als je verbindt met een alternatieve nick omdat de jouwe bezet is, wordt een paar minuten lang geprobeerd terug te wisselen.</string>
@@ -1172,7 +1172,7 @@
     <string name="network_znc_clear_label">ZNC\'s kopie wissen na afspelen</string>
     <string name="network_znc_clear_desc">Zodra een buffer hier is afgespeeld, vergeet ZNC die berichten, voor al je clients. Laat uit als je ZNC ook vanaf een ander apparaat gebruikt.</string>
     <string name="network_server_password_label">Serverwachtwoord (PASS)</string>
-    <string name="network_server_password_hint">Alleen als de server of je bouncer erom vraagt.</string>
+    <string name="network_server_password_hint">Alleen als de server of je bouncer erom vraagt. Je NickServ-wachtwoord hoort bij Identiteit.</string>
     <string name="network_enable_sasl">SASL inschakelen</string>
     <string name="network_sasl_disconnect_on_fail">Verbreken als inloggen mislukt</string>
     <string name="network_sasl_disconnect_on_fail_desc">Stoppen voordat je ergens binnenkomt, zodat je nooit zonder je login of de verborgen host te zien bent. Uit: toch verbinden, niet ingelogd.</string>
@@ -1194,8 +1194,11 @@
     <string name="network_send_pace_desc">Hoe snel regels gaan als er veel tegelijk worden verstuurd, zoals bij plakken, zodat de server je niet verbreekt wegens flooden. Wat je typt gaat vóór wat scripts versturen. Een bouncer, die zelf het tempo regelt, wordt nooit afgeremd.</string>
     <string name="network_command_delay_label">Vertraging voor opdrachten (seconden)</string>
     <string name="network_command_delay_desc">Seconden wachten na verbinden voor uitvoeren opdrachten</string>
-    <string name="network_service_auth_label">Serviceauthenticatieopdracht</string>
-    <string name="network_service_auth_hint">bijv. /msg NickServ IDENTIFY wachtwoord</string>
+    <string name="network_service_auth_label">Eigen inlogcommando</string>
+    <string name="network_service_auth_hint">Voor een andere dienst dan NickServ, zoals /msg AuthServ AUTH account wachtwoord. Alleen verstuurd zolang het NickServ-wachtwoord leeg is.</string>
+    <string name="network_nickserv_password_label">NickServ-wachtwoord</string>
+    <string name="network_nickserv_password_hint">Als je nick geregistreerd is: wordt bij het verbinden naar NickServ gestuurd, voordat kanalen worden betreden.</string>
+    <string name="network_nickserv_password_sasl">SASL logt je al in, dus dit kan leeg blijven.</string>
     <string name="network_identify_again_bouncer">Bij een bouncer eerst uit, omdat diens eigen NickServ-module het daar kan doen.</string>
     <string name="network_nickserv_host_label">Host van de services</string>
     <string name="network_nickserv_host_hint">Alleen NickServ van deze user@host of host krijgt antwoord, zoals NickServ@services.libera.chat. Leeg om de NickServ te vertrouwen die na het verbinden als eerste spreekt.</string>
@@ -1367,7 +1370,7 @@
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Verbinding</string>
     <string name="network_section_connection_desc">Serveradres, poort, wachtwoord, servertype, TLS</string>
-    <string name="network_section_identity_desc">Nick, alternatieve nick, gebruikersnaam, echte naam</string>
+    <string name="network_section_identity_desc">Nick, alternatieve nick, gebruikersnaam, echte naam, NickServ-wachtwoord</string>
     <string name="network_section_autoconnect_desc">Verbinden bij start, opnieuw verbinden</string>
     <string name="network_section_sasl_desc">Bij verbinden inloggen bij services</string>
     <string name="network_section_tls_cert_desc">Certificaat waarmee je je identificeert</string>

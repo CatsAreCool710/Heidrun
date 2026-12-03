@@ -1737,11 +1737,13 @@ class IrcViewModel(
                     repo.secretStore.getProxyPassword(id),
                 )
             }
+            val nickServPass = withContext(Dispatchers.IO) { repo.secretStore.getNickServPassword(id) }
 
             val withSecrets = n.copy(
                 serverPassword = serverPass,
                 saslPassword = saslPass,
-                proxyPassword = proxyPass
+                proxyPassword = proxyPass,
+                nickServPassword = nickServPass,
             )
 
             _state.update { st1 -> st1.copy(

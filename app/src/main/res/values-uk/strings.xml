@@ -469,8 +469,8 @@
     <string name="setting_rejoin_on_kick">Повторно входити після кіку</string>
     <string name="setting_rejoin_on_kick_desc">Автоматично повертатися до каналу після кіку. Другий кік у тому самому каналі протягом 60 секунд не призводить до повторного входу, щоб уникнути циклів через режими +i/+k/+b.</string>
     <string name="setting_identify_again">Повторно ідентифікуватися на запит NickServ</string>
-    <string name="setting_identify_again_desc">Коли NickServ просить ідентифікуватися після підключення, наприклад після перезапуску сервісів або коли ви повернули свій нік, знову надсилається команда автентифікації в сервісах для цієї мережі. Лише з ніком цієї мережі й коли ви не ввійшли, і не двічі за 30 секунд.</string>
-    <string name="vm_identifying_again">NickServ просить ідентифікуватися: команду автентифікації надіслано знову</string>
+    <string name="setting_identify_again_desc">Коли NickServ просить ідентифікуватися після підключення, наприклад після перезапуску сервісів або коли ви повернули свій нік, знову надсилається ваш пароль NickServ або власна команда входу. Лише з ніком цієї мережі й коли ви не ввійшли, і не двічі за 30 секунд.</string>
+    <string name="vm_identifying_again">NickServ просить ідентифікуватися: повторний вхід</string>
     <string name="vm_quakenet_no_challenge">Q не запропонував %1$s, тому пароль не надіслано.</string>
     <string name="setting_nick_regain">Повертати основний нік</string>
     <string name="setting_nick_regain_desc">Якщо ви підключилися під запасним ніком, бо ваш зайнятий, кілька хвилин намагатися повернути його.</string>
@@ -1172,7 +1172,7 @@
     <string name="network_znc_clear_label">Очищати копію ZNC після відтворення</string>
     <string name="network_znc_clear_desc">Коли буфер відтворено тут, ZNC забуває ці повідомлення для всіх ваших клієнтів. Залиште вимкненим, якщо користуєтеся ZNC і з іншого пристрою.</string>
     <string name="network_server_password_label">Пароль сервера (PASS)</string>
-    <string name="network_server_password_hint">Лише якщо його просить сервер або ваш баунсер.</string>
+    <string name="network_server_password_hint">Лише якщо його просить сервер або ваш баунсер. Пароль NickServ вказується в розділі «Ідентифікація».</string>
     <string name="network_enable_sasl">Увімкнути SASL</string>
     <string name="network_sasl_disconnect_on_fail">Від\'єднуватися, якщо вхід не вдався</string>
     <string name="network_sasl_disconnect_on_fail_desc">Вийти до входу будь-куди, щоб вас ніколи не бачили без входу чи прихованого хоста. Якщо вимкнено, з\'єднання триватиме без входу.</string>
@@ -1194,8 +1194,11 @@
     <string name="network_send_pace_desc">Як швидко йдуть рядки, коли їх надсилається багато разом, наприклад під час вставлення, щоб сервер не відключив вас за флуд. Набране вами йде раніше за те, що надсилають скрипти. Баунсер, який сам задає темп, не сповільнюється.</string>
     <string name="network_command_delay_label">Затримка перед командами (секунди)</string>
     <string name="network_command_delay_desc">Чекати стільки секунд після підключення перед виконанням команд</string>
-    <string name="network_service_auth_label">Команда автентифікації в сервісах</string>
-    <string name="network_service_auth_hint">напр., /msg NickServ IDENTIFY password</string>
+    <string name="network_service_auth_label">Власна команда входу</string>
+    <string name="network_service_auth_hint">Для іншого сервісу, не NickServ, наприклад /msg AuthServ AUTH акаунт пароль. Надсилається, лише поки пароль NickServ порожній.</string>
+    <string name="network_nickserv_password_label">Пароль NickServ</string>
+    <string name="network_nickserv_password_hint">Якщо ваш нік зареєстровано: надсилається NickServ під час підключення, до входу в канали.</string>
+    <string name="network_nickserv_password_sasl">SASL уже виконує вхід, тож це поле можна залишити порожнім.</string>
     <string name="network_identify_again_bouncer">Для баунсера спочатку вимкнено: його власний модуль NickServ може робити це сам.</string>
     <string name="network_nickserv_host_label">Хост сервісів</string>
     <string name="network_nickserv_host_hint">Відповідати лише NickServ з цього user@host або хоста, наприклад NickServ@services.libera.chat. Порожньо — довіряти NickServ, що першим заговорить після підключення.</string>
@@ -1367,7 +1370,7 @@
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">З\'єднання</string>
     <string name="network_section_connection_desc">Адреса сервера, порт, пароль, тип сервера, TLS</string>
-    <string name="network_section_identity_desc">Нік, запасний нік, ім\'я користувача, справжнє ім\'я</string>
+    <string name="network_section_identity_desc">Нік, запасний нік, ім\'я користувача, справжнє ім\'я, пароль NickServ</string>
     <string name="network_section_autoconnect_desc">Підключення під час запуску, перепідключення</string>
     <string name="network_section_sasl_desc">Вхід у служби під час підключення</string>
     <string name="network_section_tls_cert_desc">Сертифікат для вашої ідентифікації</string>

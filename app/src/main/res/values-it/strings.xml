@@ -469,8 +469,8 @@
     <string name="setting_rejoin_on_kick">Rientra dopo un kick</string>
     <string name="setting_rejoin_on_kick_desc">Rientra automaticamente in un canale dopo essere stato espulso. Un secondo kick sullo stesso canale entro 60 secondi non viene seguito da un rientro, per evitare loop contro le modalità +i/+k/+b.</string>
     <string name="setting_identify_again">Identificati di nuovo quando NickServ lo chiede</string>
-    <string name="setting_identify_again_desc">Quando NickServ ti chiede di identificarti dopo la connessione, come al riavvio dei servizi o quando riottieni il tuo nick, invia di nuovo il comando di autenticazione ai servizi della rete. Solo con il nick della rete e se non hai effettuato l’accesso, e non due volte in 30 secondi.</string>
-    <string name="vm_identifying_again">NickServ chiede di identificarti: invio di nuovo del comando di autenticazione</string>
+    <string name="setting_identify_again_desc">Quando NickServ ti chiede di identificarti dopo la connessione, come al riavvio dei servizi o quando riottieni il tuo nick, invia di nuovo la tua password NickServ o il comando di accesso personalizzato. Solo con il nick della rete e se non hai effettuato l’accesso, e non due volte in 30 secondi.</string>
+    <string name="vm_identifying_again">NickServ chiede di identificarti: nuovo accesso in corso</string>
     <string name="vm_quakenet_no_challenge">Q non ha offerto %1$s, quindi la tua password non è stata inviata.</string>
     <string name="setting_nick_regain">Recupera il nick principale</string>
     <string name="setting_nick_regain_desc">Se ti connetti con un nick alternativo perché il tuo è occupato, continua a provare a tornare al tuo per qualche minuto.</string>
@@ -1172,7 +1172,7 @@
     <string name="network_znc_clear_label">Cancella la copia di ZNC dopo la riproduzione</string>
     <string name="network_znc_clear_desc">Una volta riprodotto qui un buffer, ZNC dimentica quei messaggi, per tutti i tuoi client. Lascia disattivato se usi ZNC anche da un altro dispositivo.</string>
     <string name="network_server_password_label">Password server (PASS)</string>
-    <string name="network_server_password_hint">Solo se il server o il tuo bouncer la chiede.</string>
+    <string name="network_server_password_hint">Solo se il server o il tuo bouncer la chiede. La password NickServ va in Identità.</string>
     <string name="network_enable_sasl">Abilita SASL</string>
     <string name="network_sasl_disconnect_on_fail">Disconnetti se l\'accesso fallisce</string>
     <string name="network_sasl_disconnect_on_fail_desc">Esci prima di entrare ovunque, così non sei mai visto senza il tuo accesso o il suo host nascosto. Disattivato: si connette comunque, senza accesso.</string>
@@ -1194,8 +1194,11 @@
     <string name="network_send_pace_desc">Quanto velocemente partono le righe quando ne invii molte insieme, come un incolla, così il server non ti disconnette per flood. Ciò che scrivi parte prima di ciò che inviano gli script. Un bouncer, che regola il ritmo per te, non viene mai rallentato.</string>
     <string name="network_command_delay_label">Ritardo prima dei comandi (secondi)</string>
     <string name="network_command_delay_desc">Attendere questi secondi dopo la connessione prima di eseguire i comandi</string>
-    <string name="network_service_auth_label">Comando autenticazione servizio</string>
-    <string name="network_service_auth_hint">es. /msg NickServ IDENTIFY password</string>
+    <string name="network_service_auth_label">Comando di accesso personalizzato</string>
+    <string name="network_service_auth_hint">Per un servizio diverso da NickServ, come /msg AuthServ AUTH account password. Inviato solo finché la password NickServ è vuota.</string>
+    <string name="network_nickserv_password_label">Password NickServ</string>
+    <string name="network_nickserv_password_hint">Se il tuo nick è registrato: inviata a NickServ alla connessione, prima di entrare nei canali.</string>
+    <string name="network_nickserv_password_sasl">SASL ti fa già accedere, quindi questo può restare vuoto.</string>
     <string name="network_identify_again_bouncer">Disattivato all\'inizio su un bouncer, il cui modulo NickServ può farlo lì.</string>
     <string name="network_nickserv_host_label">Host dei servizi</string>
     <string name="network_nickserv_host_hint">Si risponde solo a NickServ da questo user@host o host, come NickServ@services.libera.chat. Vuoto per fidarsi del NickServ che parla per primo dopo la connessione.</string>
@@ -1367,7 +1370,7 @@
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Connessione</string>
     <string name="network_section_connection_desc">Indirizzo del server, porta, password, tipo di server, TLS</string>
-    <string name="network_section_identity_desc">Nick, nick alternativo, nome utente, nome reale</string>
+    <string name="network_section_identity_desc">Nick, nick alternativo, nome utente, nome reale, password NickServ</string>
     <string name="network_section_autoconnect_desc">Connessione all\'avvio, riconnessione</string>
     <string name="network_section_sasl_desc">Accedi ai servizi alla connessione</string>
     <string name="network_section_tls_cert_desc">Certificato usato per identificarti</string>

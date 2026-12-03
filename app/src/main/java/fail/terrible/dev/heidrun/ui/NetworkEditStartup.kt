@@ -95,9 +95,6 @@ internal fun ColumnScope.PostCommandsSection(
 ) {
     var postDelayText by f::postDelayText
     var serviceAuthCommand by f::serviceAuthCommand
-    var identifyAgain by f::identifyAgain
-    var nickServName by f::nickServName
-    var nickServHost by f::nickServHost
     var autoCommandsText by f::autoCommandsText
 
     CardSection(stringResource(R.string.network_section_postcmds), visible = visible) {
@@ -116,31 +113,6 @@ internal fun ColumnScope.PostCommandsSection(
             label = stringResource(R.string.network_service_auth_label),
             hint = stringResource(R.string.network_service_auth_hint),
             singleLine = false,
-        )
-
-        // NickServ asking again, and which NickServ: only with a command to answer it with.
-        if (serviceAuthCommand.isNotBlank()) {
-            SwitchRow(
-                label = stringResource(R.string.setting_identify_again),
-                checked = identifyAgain ?: !f.isBouncer,
-                onCheckedChange = { identifyAgain = it },
-                description = stringResource(R.string.setting_identify_again_desc) + " " +
-                    stringResource(R.string.network_identify_again_bouncer),
-            )
-            KitField(
-                value = nickServHost,
-                onValueChange = { nickServHost = it },
-                label = stringResource(R.string.network_nickserv_host_label),
-                hint = stringResource(R.string.network_nickserv_host_hint),
-                imeAction = ImeAction.Next,
-            )
-        }
-        KitField(
-            value = nickServName,
-            onValueChange = { nickServName = it },
-            label = stringResource(R.string.network_nickserv_name_label),
-            hint = stringResource(R.string.network_nickserv_name_hint),
-            imeAction = ImeAction.Next,
         )
 
         Text(

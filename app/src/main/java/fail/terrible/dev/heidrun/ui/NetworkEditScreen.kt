@@ -131,6 +131,7 @@ fun NetworkEditScreen(
     LaunchedEffect(f, n0.serverPassword) { f.serverPassword = n0.serverPassword ?: "" }
     LaunchedEffect(f, n0.proxyPassword) { f.proxyPassword = n0.proxyPassword ?: "" }
     LaunchedEffect(f, n0.saslPassword) { f.saslPassword = n0.saslPassword ?: "" }
+    LaunchedEffect(f, n0.nickServPassword) { f.nickServPassword = n0.nickServPassword ?: "" }
 
     var port by f::port
     var portError by f::portError

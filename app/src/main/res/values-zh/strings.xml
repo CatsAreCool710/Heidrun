@@ -469,8 +469,8 @@
     <string name="setting_rejoin_on_kick">被踢后重新加入</string>
     <string name="setting_rejoin_on_kick_desc">在被踢出后自动重新加入频道。同一频道在 60 秒内的第二次被踢不会重新加入,以避免与 +i/+k/+b 模式形成循环。</string>
     <string name="setting_identify_again">NickServ 要求时重新验证</string>
-    <string name="setting_identify_again_desc">连接后 NickServ 要求你验证时（例如服务重启或你取回昵称时），再次发送该网络的服务认证命令。仅在使用该网络本身的昵称且未登录时，30 秒内不会发送两次。</string>
-    <string name="vm_identifying_again">NickServ 要求验证：正在重新发送服务认证命令</string>
+    <string name="setting_identify_again_desc">连接后 NickServ 要求你验证时（例如服务重启或你取回昵称时），再次发送你的 NickServ 密码或自定义登录命令。仅在使用该网络本身的昵称且未登录时，30 秒内不会发送两次。</string>
+    <string name="vm_identifying_again">NickServ 要求验证：正在重新登录</string>
     <string name="vm_quakenet_no_challenge">Q 未提供 %1$s，因此未发送你的密码。</string>
     <string name="setting_nick_regain">取回主昵称</string>
     <string name="setting_nick_regain_desc">因昵称被占用而使用备用昵称连接时，在几分钟内持续尝试切换回原昵称。</string>
@@ -1172,7 +1172,7 @@
     <string name="network_znc_clear_label">回放后清除 ZNC 的副本</string>
     <string name="network_znc_clear_desc">缓冲区在这里回放后，ZNC 会为你的所有客户端忘掉这些消息。如果你也在其他设备上使用 ZNC，请保持关闭。</string>
     <string name="network_server_password_label">服务器密码 (PASS)</string>
-    <string name="network_server_password_hint">仅在服务器或中转要求时填写。</string>
+    <string name="network_server_password_hint">仅在服务器或中转要求时填写。NickServ 密码请填在“身份”中。</string>
     <string name="network_enable_sasl">启用 SASL</string>
     <string name="network_sasl_disconnect_on_fail">登录失败时断开连接</string>
     <string name="network_sasl_disconnect_on_fail_desc">在加入任何频道之前退出，这样别人就不会在你未登录或没有隐藏主机时看到你。关闭时仍会连接，但不登录。</string>
@@ -1194,8 +1194,11 @@
     <string name="network_send_pace_desc">一次发送许多行（如粘贴）时，行的发送速度，以免服务器因刷屏断开你的连接。你输入的内容会先于脚本发送的内容。会自行控制节奏的保镖服务器（bouncer）不受此限制。</string>
     <string name="network_command_delay_label">命令前延迟（秒）</string>
     <string name="network_command_delay_desc">连接后等待此秒数再执行命令</string>
-    <string name="network_service_auth_label">服务认证命令</string>
-    <string name="network_service_auth_hint">例如 /msg NickServ IDENTIFY 密码</string>
+    <string name="network_service_auth_label">自定义登录命令</string>
+    <string name="network_service_auth_hint">用于 NickServ 以外的服务，例如 /msg AuthServ AUTH 账号 密码。仅在 NickServ 密码为空时发送。</string>
+    <string name="network_nickserv_password_label">NickServ 密码</string>
+    <string name="network_nickserv_password_hint">如果你的昵称已注册：连接时、加入频道之前发送给 NickServ。</string>
+    <string name="network_nickserv_password_sasl">SASL 已经会让你登录，所以这里可以留空。</string>
     <string name="network_identify_again_bouncer">在 bouncer 上默认关闭，因为它自己的 NickServ 模块可以在那里完成。</string>
     <string name="network_nickserv_host_label">服务主机</string>
     <string name="network_nickserv_host_hint">只回应来自此 user@host 或主机的 NickServ，例如 NickServ@services.libera.chat。留空则信任连接后第一个发言的 NickServ。</string>
@@ -1367,7 +1370,7 @@
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">连接</string>
     <string name="network_section_connection_desc">服务器地址、端口、密码、服务器类型、TLS</string>
-    <string name="network_section_identity_desc">昵称、备用昵称、用户名、真实姓名</string>
+    <string name="network_section_identity_desc">昵称、备用昵称、用户名、真实姓名、NickServ 密码</string>
     <string name="network_section_autoconnect_desc">启动时连接、重新连接</string>
     <string name="network_section_sasl_desc">连接时登录服务</string>
     <string name="network_section_tls_cert_desc">用于识别你身份的证书</string>

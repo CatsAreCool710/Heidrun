@@ -39,7 +39,7 @@ internal fun hapticPattern(sound: AppSound, p: HapticPrimitives): List<Pulse> = 
     AppSound.DISCONNECTED -> listOf(Pulse(90, 1f, 40, p.thud), Pulse(50, 1f, 50, p.fall), Pulse(50, 1f, 0, p.fall))
     AppSound.NICK -> listOf(Pulse(50, 0.5f, 40, p.rise), Pulse(50, 0.5f, 0, p.fall))
     AppSound.TOPIC -> listOf(Pulse(120, 0.5f, 80, p.slowRise), Pulse(50, 0.5f, 0, p.rise))
-    AppSound.HIGHLIGHT -> listOf(Pulse(40, 1f, 80, p.click), Pulse(40, 1f, 40, p.click), Pulse(50, 1f, 0, p.rise))
+    AppSound.HIGHLIGHT_WORD -> listOf(Pulse(40, 1f, 80, p.click), Pulse(40, 1f, 40, p.click), Pulse(50, 1f, 0, p.rise))
     AppSound.TYPING -> listOf(Pulse(15, 1f, 85, p.lowTick), Pulse(15, 1f, 0, p.lowTick))
     AppSound.OP -> listOf(Pulse(50, 1f, 60, p.rise), Pulse(50, 1f, 60, p.rise), Pulse(40, 1f, 0, p.click))
     AppSound.DEOP -> listOf(Pulse(50, 1f, 60, p.fall), Pulse(50, 1f, 60, p.fall), Pulse(40, 1f, 0, p.click))

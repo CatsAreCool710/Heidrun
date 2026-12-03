@@ -42,7 +42,9 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     OWN_PRIVATE(R.raw.snd_own_private, "OWN_PRIVATE", R.string.setting_sound_own_private),
     MENTION(R.raw.snd_mention, "MENTION", R.string.setting_sound_mentions),
     // A highlight word: Heidrun's own relative of irssi-sound's hilight, which is kept for your nick.
-    HIGHLIGHT(R.raw.snd_highlight, "HIGHLIGHT", R.string.setting_sound_highlight_words),
+    // A highlight, in IRC, is your nick, so a theme's highlight sound is a mention's, and this is
+    // highlight_word. Its file keeps its name, as notification categories made with it link to it.
+    HIGHLIGHT_WORD(R.raw.snd_highlight, "HIGHLIGHT_WORD", R.string.setting_sound_highlight_words),
     JOIN(R.raw.snd_join, "JOIN", R.string.setting_sound_joins),
     PART(R.raw.snd_part, "PART", R.string.setting_sound_parts),
     // Someone else kicked, and you kicking someone; being kicked yourself is KICKED.

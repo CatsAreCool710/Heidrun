@@ -38,6 +38,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import fail.terrible.dev.heidrun.AppSound
@@ -186,7 +187,7 @@ item(key = "notif_categories") {
         Text(stringResource(R.string.setting_notif_categories_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
-item(key = "notif_apply_app_sounds") { ApplyAppSoundsButton(s) }
+item(key = "notif_apply_app_sounds") { ApplyAppSoundsButton(s, onUpdate) }
 item(key = "set_64") { SettingToggle(stringResource(R.string.setting_sound_highlight), s.playSoundOnHighlight) { onUpdate { copy(playSoundOnHighlight = !playSoundOnHighlight) } } }
 // The notification sounds as Android has them now, which may be the user's own choice.
 item(key = "notif_sound_preview") {
@@ -352,8 +353,8 @@ item(key = "app_sounds_android_dnd") {
         Text(stringResource(R.string.setting_app_sounds_android_dnd_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
+if (s.appSoundsEnabled) item(key = "sound_theme") { SoundThemePicker(s, onUpdate) }
 // Every event's own switch at once, rather than thirty switches one by one.
-if (s.appSoundsEnabled) item(key = "sound_packs") { SoundPackButtons(onUpdate) }
 if (s.appSoundsEnabled) item(key = "app_sounds_all") {
     AllOnOffButtons(
         onLabel = stringResource(R.string.setting_all_sounds_on),
@@ -418,7 +419,7 @@ internal val SOUND_GROUPS: List<Pair<Int, List<AppSound>>> = listOf(
         AppSound.MESSAGE, AppSound.OWN_MESSAGE, AppSound.ACTION, AppSound.OWN_ACTION, AppSound.NOTICE, AppSound.OWN_NOTICE,
     ),
     R.string.sound_group_private to listOf(
-        AppSound.PRIVATE, AppSound.OWN_PRIVATE, AppSound.MENTION, AppSound.HIGHLIGHT, AppSound.REACTED,
+        AppSound.PRIVATE, AppSound.OWN_PRIVATE, AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.REACTED,
         AppSound.OWN_REACTION, AppSound.TYPING,
     ),
     R.string.sound_group_channel to listOf(
@@ -444,7 +445,7 @@ internal val SOUND_GROUPS: List<Pair<Int, List<AppSound>>> = listOf(
  * what may be reset: Android lets an app set a category's sound only by making it again.
  */
 @androidx.compose.runtime.Composable
-private fun ApplyAppSoundsButton(s: UiSettings) {
+private fun ApplyAppSoundsButton(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val res = androidx.compose.ui.platform.LocalResources.current
     val feedback = LocalFeedback.current
@@ -453,6 +454,11 @@ private fun ApplyAppSoundsButton(s: UiSettings) {
     Column(Modifier.fillMaxWidth()) {
         KitButton(label = stringResource(R.string.notif_apply_app_sounds), onClick = { confirm = true })
         Text(stringResource(R.string.notif_apply_app_sounds_desc), style = MaterialTheme.typography.bodySmall)
+        // Given once, the categories keep those sounds: say so when the theme or a sound has changed since.
+        val now = fail.terrible.dev.heidrun.soundsFingerprint(fail.terrible.dev.heidrun.soundsInUse(ctx, s))
+        if (s.notifSoundsApplied.isNotEmpty() && s.notifSoundsApplied != now) {
+            Text(stringResource(R.string.notif_sounds_out_of_date), style = MaterialTheme.typography.bodySmall)
+        }
     }
     if (confirm) {
         fail.terrible.dev.heidrun.ui.kit.ConfirmDialog(
@@ -461,11 +467,12 @@ private fun ApplyAppSoundsButton(s: UiSettings) {
             confirmLabel = stringResource(R.string.notif_apply_app_sounds_confirm),
             onConfirm = {
                 confirm = false
-                val chosen = s.appSoundCustom
+                val chosen = fail.terrible.dev.heidrun.soundsInUse(ctx, s)
                 scope.launch {
                     val n = withContext(Dispatchers.IO) {
                         runCatching { fail.terrible.dev.heidrun.NotificationHelper(ctx).applyAppSounds(chosen) }.getOrDefault(0)
                     }
+                    if (n > 0) onUpdate { copy(notifSoundsApplied = fail.terrible.dev.heidrun.soundsFingerprint(chosen)) }
                     feedback(res.getString(R.string.notif_apply_app_sounds_done, n))
                 }
             },
@@ -475,45 +482,76 @@ private fun ApplyAppSoundsButton(s: UiSettings) {
 }
 
 /**
- * A sound pack, from a folder or a zip, sets every sound it has a file for at once;
- * Use Heidrun's sounds puts them all back. Each says what it did.
+ * The sound theme: Heidrun's own or one added from a zip, by name and author, with what it has;
+ * Add a theme, and Remove for an added one. Each says what it did.
  */
 @androidx.compose.runtime.Composable
-private fun SoundPackButtons(onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
+private fun SoundThemePicker(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val res = androidx.compose.ui.platform.LocalResources.current
     val feedback = LocalFeedback.current
     val scope = rememberCoroutineScope()
-    fun use(load: () -> Map<String, String>) {
-        scope.launch {
-            val found = withContext(Dispatchers.IO) { runCatching(load).getOrDefault(emptyMap()) }
-            if (found.isEmpty()) feedback(res.getString(R.string.sound_pack_none))
-            else {
-                onUpdate { copy(appSoundCustom = appSoundCustom + found) }
-                feedback(res.getString(R.string.sound_pack_set, found.size))
+    var themes by remember { mutableStateOf(fail.terrible.dev.heidrun.installedThemes(ctx)) }
+    var removing by remember { mutableStateOf<fail.terrible.dev.heidrun.SoundTheme?>(null) }
+    // A theme no longer installed, such as after restoring a backup on another phone, is Heidrun's.
+    val current = themes.firstOrNull { it.id == s.soundTheme }
+    fun label(t: fail.terrible.dev.heidrun.SoundTheme) = res.getString(R.string.sound_theme_by, t.info.name, t.info.author)
+    val zipPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            val r = withContext(Dispatchers.IO) {
+                runCatching { fail.terrible.dev.heidrun.installThemeZip(ctx, uri) }
+                    .getOrDefault(fail.terrible.dev.heidrun.ThemeInstall.NoSounds)
+            }
+            when (r) {
+                is fail.terrible.dev.heidrun.ThemeInstall.Added -> {
+                    themes = fail.terrible.dev.heidrun.installedThemes(ctx)
+                    onUpdate { copy(soundTheme = r.theme.id) }
+                    feedback(res.getString(R.string.sound_theme_added, label(r.theme), r.theme.sounds.size))
+                }
+                fail.terrible.dev.heidrun.ThemeInstall.NoInfo -> feedback(res.getString(R.string.sound_theme_no_info))
+                fail.terrible.dev.heidrun.ThemeInstall.NoSounds -> feedback(res.getString(R.string.sound_theme_none))
             }
         }
     }
-    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) {
-            runCatching { ctx.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
-            use { fail.terrible.dev.heidrun.soundPackFromFolder(ctx, uri) }
-        }
-    }
-    val zipPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) use { fail.terrible.dev.heidrun.soundPackFromZip(ctx, uri) }
-    }
-    val resetLabel = stringResource(R.string.sound_pack_reset)
-    val resetDone = stringResource(R.string.sound_pack_reset_done)
     Column(Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.sound_pack_desc), style = MaterialTheme.typography.bodySmall)
+        ChoicePicker(
+            label = stringResource(R.string.sound_theme),
+            choices = listOf(fail.terrible.dev.heidrun.HEIDRUN_THEME to
+                stringResource(R.string.sound_theme_by, "Heidrun", stringResource(R.string.sound_theme_heidrun_author))) +
+                themes.map { it.id to label(it) },
+            current = current?.id ?: fail.terrible.dev.heidrun.HEIDRUN_THEME,
+        ) { v -> onUpdate { copy(soundTheme = v) } }
+        // What the theme is, and how much of it is its own.
+        Text(
+            if (current == null) stringResource(R.string.sound_theme_heidrun_desc)
+            else listOfNotNull(
+                current.info.description,
+                stringResource(R.string.sound_theme_coverage, current.sounds.size, fail.terrible.dev.heidrun.AppSound.toggles.size),
+            ).joinToString(" "),
+            style = MaterialTheme.typography.bodySmall,
+        )
+        Text(stringResource(R.string.sound_theme_desc), style = MaterialTheme.typography.bodySmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            KitButton(label = stringResource(R.string.sound_pack_folder), onClick = { folderPicker.launch(null) })
-            KitButton(label = stringResource(R.string.sound_pack_zip), onClick = {
+            KitButton(label = stringResource(R.string.sound_theme_add), onClick = {
                 zipPicker.launch(arrayOf("application/zip", "application/x-zip-compressed"))
             })
-            KitButton(label = resetLabel, onClick = { onUpdate { copy(appSoundCustom = emptyMap()) }; feedback(resetDone) })
+            if (current != null) KitButton(label = stringResource(R.string.sound_theme_remove), onClick = { removing = current })
         }
+    }
+    removing?.let { t ->
+        fail.terrible.dev.heidrun.ui.kit.ConfirmDialog(
+            title = stringResource(R.string.sound_theme_remove_title, label(t)),
+            body = stringResource(R.string.sound_theme_remove_body),
+            confirmLabel = stringResource(R.string.sound_theme_remove),
+            onConfirm = {
+                removing = null
+                fail.terrible.dev.heidrun.removeTheme(ctx, t.id)
+                themes = fail.terrible.dev.heidrun.installedThemes(ctx)
+                onUpdate { copy(soundTheme = fail.terrible.dev.heidrun.HEIDRUN_THEME) }
+                feedback(res.getString(R.string.sound_theme_removed, label(t)))
+            },
+            onDismiss = { removing = null },
+        )
     }
 }
 

@@ -280,6 +280,8 @@ internal object SettingsJson {
                 appSoundCustom = o.optJSONObject("appSoundCustom")?.let { m ->
                     m.keys().asSequence().mapNotNull { k -> m.optString(k).takeIf { it.isNotBlank() }?.let { k to it } }.toMap()
                 } ?: emptyMap(),
+                soundTheme = o.optString("soundTheme", fail.terrible.dev.heidrun.HEIDRUN_THEME),
+                notifSoundsApplied = o.optString("notifSoundsApplied", ""),
                 appSoundVolume = o.optDouble("appSoundVolume", 1.0).toFloat().coerceIn(0f, 1f),
                 appHapticsEnabled = o.optBoolean("appHapticsEnabled", false),
                 appHapticType = runCatching { fail.terrible.dev.heidrun.HapticType.valueOf(o.optString("appHapticType", "EFFECTS")) }
@@ -567,6 +569,8 @@ internal object SettingsJson {
         o.put("notifyWhileOpen", s.notifyWhileOpen)
         o.put("notificationSoundRoute", s.backgroundSoundRoute.name)
         o.put("appSoundCustom", JSONObject(s.appSoundCustom))
+        o.put("soundTheme", s.soundTheme)
+        o.put("notifSoundsApplied", s.notifSoundsApplied)
         o.put("appSoundVolume", s.appSoundVolume.toDouble())
         o.put("appSoundStream", s.appSoundStream.name)
         o.put("appHapticsEnabled", s.appHapticsEnabled)

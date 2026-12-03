@@ -7,6 +7,6 @@
     <cache-path name="dcc_out" path="dcc_out/" />
     <!-- Only the debug report being shared, written there just before. -->
     <cache-path name="debug" path="debug/" />
-    <!-- A zip sound pack's sounds, handed to the system to play from notification categories. -->
-    <files-path name="soundpack" path="soundpack/" />
+    <!-- Sound themes' sounds, handed to the system to play from notification categories. -->
+    <files-path name="sounds" path="sounds/" />
 </paths>

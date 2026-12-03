@@ -548,7 +548,7 @@ fun IrcViewModel.scriptSound(name: String) {
 /** The app sound a script names, or null. */
 internal fun scriptSoundNamed(name: String): AppSound? = when (name.lowercase(java.util.Locale.ROOT)) {
     "message" -> AppSound.MESSAGE; "action" -> AppSound.ACTION; "notice" -> AppSound.NOTICE
-    "private" -> AppSound.PRIVATE; "mention" -> AppSound.MENTION; "highlight" -> AppSound.HIGHLIGHT
+    "private" -> AppSound.PRIVATE; "mention" -> AppSound.MENTION; "highlight" -> AppSound.HIGHLIGHT_WORD
     "join" -> AppSound.JOIN; "part" -> AppSound.PART; "quit" -> AppSound.QUIT; "nick" -> AppSound.NICK
     "topic" -> AppSound.TOPIC; "typing" -> AppSound.TYPING; "invite" -> AppSound.INVITE
     "kick" -> AppSound.KICKED; "dcc" -> AppSound.DCC_OFFER; "online" -> AppSound.NOTIFY_ONLINE

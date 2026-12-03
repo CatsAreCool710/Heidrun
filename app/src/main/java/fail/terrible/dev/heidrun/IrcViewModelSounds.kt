@@ -79,7 +79,7 @@ internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null) 
     if (System.currentTimeMillis() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
     if (withSound) {
         val player = appSoundsFor(s.appSoundStream)
-        player.applyCustom(s.appSoundCustom)
+        player.applyCustom(soundsInUse(appContext, s))
         player.play(sound, s.appSoundVolume)
     }
     if (withHaptic) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
@@ -93,7 +93,7 @@ internal fun IrcViewModel.appSoundForOther(sound: AppSound, detail: String? = nu
 
 /** Events whose caption says something the screen doesn't already show. */
 private val CAPTIONED = setOf(
-    AppSound.MENTION, AppSound.HIGHLIGHT, AppSound.PRIVATE, AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.QUIT, AppSound.TYPING,
+    AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.PRIVATE, AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.QUIT, AppSound.TYPING,
     AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.INVITE, AppSound.KICKED, AppSound.DCC_OFFER,
     AppSound.NICK, AppSound.TOPIC, AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.REACTED,
     AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.BANNED, AppSound.LOCKED,
@@ -125,7 +125,7 @@ internal fun IrcViewModel.playAlertSound(sound: AppSound, detail: String? = null
     if (dndHoldsSound(sound, detail)) return
     if (!(s.appSoundsEnabled && sound.toggle in s.appSoundsOff)) {
         val player = appSoundsFor(s.appSoundStream)
-        player.applyCustom(s.appSoundCustom)
+        player.applyCustom(soundsInUse(appContext, s))
         player.play(sound, s.appSoundVolume)
     }
     val haptic = if (s.appHapticsEnabled) sound.toggle !in s.appHapticsOff else s.vibrateOnHighlight
@@ -148,7 +148,7 @@ fun IrcViewModel.speakUnreadSummary() {
 fun IrcViewModel.previewAppSound(sound: AppSound) {
     val s = _state.value.settings
     val player = appSoundsFor(s.appSoundStream)
-    player.applyCustom(s.appSoundCustom)
+    player.applyCustom(soundsInUse(appContext, s))
     player.preview(sound, s.appSoundVolume)
 }
 
@@ -210,7 +210,7 @@ internal fun IrcViewModel.launchSoundLoading() {
     viewModelScope.launch {
         _state
             .filter { it.settingsLoaded }
-            .map { it.settings.appSoundStream to it.settings.appSoundCustom }
+            .map { it.settings.appSoundStream to soundsInUse(appContext, it.settings) }
             .distinctUntilChanged()
             .collect { (stream, custom) -> appSoundsFor(stream).applyCustom(custom) }
     }

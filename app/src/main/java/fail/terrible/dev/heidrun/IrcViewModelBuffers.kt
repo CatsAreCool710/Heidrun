@@ -1331,7 +1331,7 @@ internal fun IrcViewModel.append(
     // A highlight word has its own sound; irssi-sound's hilight is kept for your nick.
     val mentionSound = if (effectiveHighlight && !isPrivate &&
         highlightKind(splitKey(bufferKey).first, text, isPrivate = false, bufferKey = bufferKey) == HighlightKind.WORD
-    ) AppSound.HIGHLIGHT else AppSound.MENTION
+    ) AppSound.HIGHLIGHT_WORD else AppSound.MENTION
     val msg = UiMessage(
         id = nextUiMsgId.getAndIncrement(),
         timeMs = ts,
@@ -1719,7 +1719,7 @@ internal fun IrcViewModel.append(
                 if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = true)
             }
             effectiveHighlight && st.settings.notifyOnHighlights -> {
-                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, word = mentionSound == AppSound.HIGHLIGHT) }
+                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, word = mentionSound == AppSound.HIGHLIGHT_WORD) }
                     .getOrDefault(false)
                 if (posted && ownSound && st.settings.playSoundOnHighlight) playAlertSound(mentionSound, from)
                 if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {

@@ -394,7 +394,7 @@ class NotificationHelper(private val ctx: Context) {
         val out = LinkedHashMap<String, AppSound>()
         out[CH_HIGHLIGHT_SOUND] = AppSound.MENTION
         out[CH_PM] = AppSound.PRIVATE
-        out[CH_HIGHLIGHT_WORD] = AppSound.HIGHLIGHT
+        out[CH_HIGHLIGHT_WORD] = AppSound.HIGHLIGHT_WORD
         out[CH_CHANNEL_MESSAGES] = AppSound.MESSAGE
         for (e in AlertEvent.entries) {
             out[e.channelId] = e.sound ?: AppSound.entries.firstOrNull { it.res == e.raw } ?: continue
@@ -406,7 +406,7 @@ class NotificationHelper(private val ctx: Context) {
             when {
                 base.endsWith("_sound_v2") -> out[base] = AppSound.MENTION
                 base.endsWith("_pm_v2") -> out[base] = AppSound.PRIVATE
-                base.endsWith("_word_v1") -> out[base] = AppSound.HIGHLIGHT
+                base.endsWith("_word_v1") -> out[base] = AppSound.HIGHLIGHT_WORD
             }
         }
         return out

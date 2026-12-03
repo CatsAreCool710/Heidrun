@@ -1,0 +1,241 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import android.content.Context
+import android.net.Uri
+import java.io.File
+import java.util.Locale
+import java.util.zip.ZipInputStream
+
+// Sound themes: a zip of sounds named after events, with a theme.txt saying its name and who made
+// it. Heidrun's own sounds are the built-in theme, and a sound a theme has no file for plays
+// Heidrun's. A sound set with Change plays over the theme's.
+
+/** The built-in theme, Heidrun's own sounds: the setting's value for it. */
+const val HEIDRUN_THEME = ""
+
+/** The audio files a theme may hold. */
+private val THEME_EXTENSIONS = setOf("wav", "ogg", "mp3", "flac", "m4a", "opus")
+
+/** The file in a theme's zip that names it. */
+private const val THEME_INFO = "theme.txt"
+
+/**
+ * A theme file's name with case, punctuation, the extension and Heidrun's snd_ prefix gone:
+ * "Notify-Online.WAV" is "notifyonline", and so is "snd_notify_online.wav".
+ */
+private fun soundKey(fileName: String): String =
+    fileName.substringBeforeLast('.').lowercase(Locale.ROOT).removePrefix("snd_").filter { it.isLetterOrDigit() }
+
+/**
+ * Other names for Heidrun's sounds: IRC's for a mention, and mIRC With Speech's and AdiIRC's, so
+ * sounds made for them work too. Heidrun's own names (the sound's setting name, or its file name
+ * without snd_) always match.
+ */
+private val SOUND_ALIASES: Map<String, AppSound> = mapOf(
+    // A highlight, in IRC, is your nick being said.
+    "highlight" to AppSound.MENTION, "hilight" to AppSound.MENTION,
+    // mIRC With Speech.
+    "nickhighlight" to AppSound.MENTION, "bann" to AppSound.BANNED, "kick" to AppSound.KICKED,
+    "inputpassword" to AppSound.IDENTIFY, "passwordaccepted" to AppSound.IDENTIFIED,
+    "incorrectpassword" to AppSound.IDENTIFY_FAILED, "connecting" to AppSound.CONNECTED,
+    "open" to AppSound.PRIVATE,
+    // AdiIRC.
+    "connect" to AppSound.CONNECTED, "disconnect" to AppSound.DISCONNECTED,
+    "privmsg" to AppSound.PRIVATE, "privatemessage" to AppSound.PRIVATE,
+    "chanmsg" to AppSound.MESSAGE, "channelmessage" to AppSound.MESSAGE,
+    "dccsend" to AppSound.DCC_OFFER, "dccchat" to AppSound.DCC_OFFER,
+)
+
+/** The sound [fileName] stands for in a theme, or null when it's none of Heidrun's. */
+internal fun soundForThemeFile(fileName: String): AppSound? {
+    if (fileName.substringAfterLast('.', "").lowercase(Locale.ROOT) !in THEME_EXTENSIONS) return null
+    val key = soundKey(fileName)
+    AppSound.entries.firstOrNull { s ->
+        key == s.toggle.lowercase(Locale.ROOT).filter { it.isLetterOrDigit() } ||
+            key == s.name.lowercase(Locale.ROOT).filter { it.isLetterOrDigit() }
+    }?.let { return it }
+    return SOUND_ALIASES[key]
+}
+
+/**
+ * Which of [fileNames] a theme sets each sound to, by setting name; Heidrun's own name wins over
+ * another when a theme has both.
+ */
+internal fun themeSoundMatches(fileNames: List<String>): Map<String, String> {
+    val out = LinkedHashMap<String, String>()
+    // Heidrun's own names first, so they win.
+    val (own, other) = fileNames.partition { n -> soundForThemeFile(n)?.let { SOUND_ALIASES[soundKey(n)] == null } == true }
+    for (name in own + other) {
+        val sound = soundForThemeFile(name) ?: continue
+        out.putIfAbsent(sound.toggle, name)
+    }
+    return out
+}
+
+/** What a theme.txt says. Name and Author are required, so every theme says whose it is. */
+data class ThemeInfo(val name: String, val author: String, val description: String? = null)
+
+/**
+ * Reads a theme.txt: "Name: Retro Beeps" and "Author: Jane Doe" lines, and an optional
+ * "Description:", in any case, with = for : too. Null without both a name and an author.
+ */
+internal fun parseThemeInfo(text: String): ThemeInfo? {
+    val fields = HashMap<String, String>()
+    for (line in text.removePrefix("\uFEFF").lineSequence()) {
+        val at = line.indexOfFirst { it == ':' || it == '=' }
+        if (at <= 0) continue
+        val value = line.substring(at + 1).trim()
+        if (value.isNotEmpty()) fields.putIfAbsent(line.substring(0, at).trim().lowercase(Locale.ROOT), value)
+    }
+    val name = fields["name"] ?: return null
+    val author = fields["author"] ?: return null
+    return ThemeInfo(name.take(80), author.take(80), fields["description"]?.take(400))
+}
+
+/** An installed theme: its folder, as its id; what its theme.txt says; and its sounds, setting name to file name. */
+data class SoundTheme(val id: String, val info: ThemeInfo, val sounds: Map<String, String>)
+
+/** What adding a theme came to. */
+sealed interface ThemeInstall {
+    data class Added(val theme: SoundTheme) : ThemeInstall
+    /** No theme.txt with both a name and an author. */
+    data object NoInfo : ThemeInstall
+    /** No sound named as one of Heidrun's. */
+    data object NoSounds : ThemeInstall
+}
+
+private fun themesDir(context: Context) = File(context.filesDir, "sounds/themes")
+
+/** The installed themes, read once and kept until one is added or removed. */
+@Volatile private var themeCache: List<SoundTheme>? = null
+
+/** The themes added, by name, read from their folders. */
+internal fun installedThemes(context: Context): List<SoundTheme> = themeCache ?: run {
+    val dirs = themesDir(context).listFiles { f -> f.isDirectory }.orEmpty()
+    dirs.mapNotNull { dir ->
+        val info = runCatching { parseThemeInfo(File(dir, THEME_INFO).readText()) }.getOrNull() ?: return@mapNotNull null
+        SoundTheme(dir.name, info, themeSoundMatches(dir.list().orEmpty().sorted()))
+    }.sortedBy { it.info.name.lowercase(Locale.ROOT) }.also { themeCache = it }
+}
+
+/** The sounds theme [id] has, setting name to each file's Uri; none for Heidrun's or a theme not installed. */
+internal fun themeSounds(context: Context, id: String): Map<String, String> {
+    if (id == HEIDRUN_THEME) return emptyMap()
+    val theme = installedThemes(context).firstOrNull { it.id == id } ?: return emptyMap()
+    val dir = File(themesDir(context), id)
+    return theme.sounds.mapValues { (_, file) -> Uri.fromFile(File(dir, file)).toString() }
+}
+
+/** Every sound in place of Heidrun's own: the theme's, then those set with Change over them. */
+internal fun soundsInUse(context: Context, s: UiSettings): Map<String, String> =
+    themeSounds(context, s.soundTheme) + s.appSoundCustom
+
+/** Largest sound taken from a zip, and largest theme. */
+private const val ZIP_SOUND_MAX_BYTES = 5L * 1024 * 1024
+private const val ZIP_THEME_MAX_BYTES = 50L * 1024 * 1024
+
+/**
+ * Adds the theme a zip holds, copying its sounds and theme.txt into Heidrun's own storage. Only
+ * the file names are used, never the zip's paths. A theme with the same name and author as one
+ * added before replaces it, as an update; each is given a new folder, so sounds loaded from the
+ * old one aren't taken for the new.
+ */
+internal fun installThemeZip(context: Context, zip: Uri): ThemeInstall {
+    val root = themesDir(context).also { it.mkdirs() }
+    val incoming = File(root.parentFile, "incoming")
+    incoming.deleteRecursively()
+    incoming.mkdirs()
+    val written = mutableListOf<String>()
+    var infoText: String? = null
+    var total = 0L
+    context.contentResolver.openInputStream(zip)?.use { input ->
+        ZipInputStream(input).use { z ->
+            while (true) {
+                val e = z.nextEntry ?: break
+                val name = e.name.substringAfterLast('/').substringAfterLast('\\')
+                if (e.isDirectory) continue
+                if (name.equals(THEME_INFO, ignoreCase = true)) {
+                    if (infoText == null) infoText = String(z.readNBytesCompat(64 * 1024), Charsets.UTF_8)
+                    continue
+                }
+                if (soundForThemeFile(name) == null || name in written) continue
+                val out = File(incoming, name)
+                var size = 0L
+                out.outputStream().use { o ->
+                    val buf = ByteArray(16 * 1024)
+                    while (true) {
+                        val n = z.read(buf)
+                        if (n < 0) break
+                        size += n
+                        if (size > ZIP_SOUND_MAX_BYTES || total + size > ZIP_THEME_MAX_BYTES) break
+                        o.write(buf, 0, n)
+                    }
+                }
+                if (size > ZIP_SOUND_MAX_BYTES || total + size > ZIP_THEME_MAX_BYTES) { out.delete(); continue }
+                total += size
+                written += name
+            }
+        }
+    }
+    val info = infoText?.let(::parseThemeInfo)
+    val sounds = themeSoundMatches(written)
+    if (info == null || sounds.isEmpty()) {
+        incoming.deleteRecursively()
+        return if (info == null) ThemeInstall.NoInfo else ThemeInstall.NoSounds
+    }
+    File(incoming, THEME_INFO).writeText(infoText!!)
+    // The same theme added again replaces the one before.
+    installedThemes(context).filter { it.info.name == info.name && it.info.author == info.author }
+        .forEach { File(root, it.id).deleteRecursively() }
+    val slug = (info.name + "-" + info.author).lowercase(Locale.ROOT)
+        .map { if (it in 'a'..'z' || it in '0'..'9') it else '-' }.joinToString("")
+        .split('-').filter { it.isNotEmpty() }.joinToString("-").take(40).ifEmpty { "theme" }
+    val id = slug + "-" + java.lang.Long.toString(System.currentTimeMillis(), 36)
+    val dest = File(root, id)
+    if (!incoming.renameTo(dest)) { incoming.deleteRecursively(); return ThemeInstall.NoSounds }
+    // The sound packs before themes kept their sounds here.
+    File(context.filesDir, "soundpack").deleteRecursively()
+    themeCache = null
+    return ThemeInstall.Added(SoundTheme(id, info, sounds))
+}
+
+/** Removes theme [id] and its sounds. Heidrun's own can't be removed. */
+internal fun removeTheme(context: Context, id: String) {
+    if (id == HEIDRUN_THEME || id.contains('/') || id.contains('\\') || id.startsWith(".")) return
+    File(themesDir(context), id).deleteRecursively()
+    themeCache = null
+}
+
+/** Reads at most [limit] bytes of the entry, the rest skipped. */
+private fun ZipInputStream.readNBytesCompat(limit: Int): ByteArray {
+    val out = java.io.ByteArrayOutputStream()
+    val buf = ByteArray(8 * 1024)
+    while (true) {
+        val n = read(buf)
+        if (n < 0) break
+        if (out.size() < limit) out.write(buf, 0, minOf(n, limit - out.size()))
+    }
+    return out.toByteArray()
+}
+
+/** A short fingerprint of [sounds], to tell whether notification categories still have them. */
+internal fun soundsFingerprint(sounds: Map<String, String>): String =
+    "s" + java.lang.Integer.toString(sounds.toSortedMap().toString().hashCode(), 36)

@@ -655,8 +655,12 @@ data class UiSettings(
     val backgroundSoundRoute: BackgroundSoundRoute = BackgroundSoundRoute.ANDROID,
     /** Events whose vibration is off, by the same names as [appSoundsOff]; separate, so one can vibrate without a sound. */
     val appHapticsOff: Set<String> = emptySet(),
-    /** Sounds the user picked in place of Heidrun's, by [AppSound.toggle], as content URIs. */
+    /** Sounds the user picked in place of the theme's, by [AppSound.toggle], as content URIs. */
     val appSoundCustom: Map<String, String> = emptyMap(),
+    /** The sound theme in use, by its folder; [HEIDRUN_THEME] for Heidrun's own sounds. */
+    val soundTheme: String = HEIDRUN_THEME,
+    /** The sounds last given to notification categories, as [soundsFingerprint]; empty if never. */
+    val notifSoundsApplied: String = "",
     val appSoundVolume: Float = 1.0f,
     /** The audio channel the app's sounds play on. */
     val appSoundStream: AppSoundStream = AppSoundStream.NOTIFICATION,

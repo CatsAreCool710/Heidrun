@@ -13,6 +13,7 @@ Heidrun is still in development. Some things may not work as expected, and some 
 - [IRC basics](irc-basics.md): channels, nicknames and the commands most people use, for anyone new to IRC.
 - [Commands](commands.md): every slash command.
 - [Settings reference](reference.md): every setting and network option.
+- [Making a sound theme](sound-themes.md): change all of Heidrun's sounds at once, with a zip of your own.
 - [Encryption](encryption.md): encrypted channels and private messages.
 - [Using ZNC](znc.md): setting up the ZNC bouncer, playback, client IDs and detaching.
 - [Push notifications through ZNC](znc-push.md): be told about mentions while Heidrun isn't connected.

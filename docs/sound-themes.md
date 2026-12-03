@@ -24,80 +24,63 @@ Use only sounds you're allowed to use, especially if you share your theme.
 
 ## 2. Name each file
 
-Name each file after the sound it replaces, with its own extension, such as `mention.ogg` or
-`notify_online.wav`. Case, spaces, hyphens and underscores don't matter: `Notify-Online.WAV`,
-`notify online.wav` and `snd_notify_online.wav` all match Notify list: online. A file whose name
-Heidrun doesn't know is left out, so a readme or a picture in the zip does no harm.
+Name each file exactly as below, in lowercase, followed by its extension, such as `mention.ogg` or
+`notify_online.wav`. The extension's case doesn't matter, so `notify_online.WAV` works too. If a
+theme has two files for the same sound, such as `join.wav` and `join.ogg`, only one is used.
 
-These are the names, with each sound as Settings, In-app sounds lists it:
+The setting is the sound's name in Settings, In-app sounds.
 
-| File name | Sound |
-|---|---|
-| `message` | New messages |
-| `own_message` | Messages you send |
-| `action` | Actions |
-| `own_action` | Your actions |
-| `notice` | Notices |
-| `own_notice` | Your notices |
-| `private` | Private messages |
-| `own_private` | Your private messages |
-| `mention` | Mentions |
-| `highlight_word` | Highlight words |
-| `join` | Joins |
-| `part` | Parts |
-| `kick` | Kicks |
-| `own_kick` | You kick someone |
-| `quit` | Quits |
-| `typing` | Someone typing |
-| `notify_online` | Notify list: online |
-| `notify_offline` | Notify list: offline |
-| `invite` | Invites |
-| `kicked` | You're kicked |
-| `dcc_offer` | File and chat offers |
-| `reacted` | Reactions to you |
-| `own_reaction` | Your reactions |
-| `nick` | Nick changes |
-| `topic` | Topic changes |
-| `connected` | Connected |
-| `disconnected` | Disconnected |
-| `op` | You're made an operator |
-| `deop` | You're no longer an operator |
-| `voice` | You're given voice |
-| `devoice` | Your voice is taken away |
-| `banned` | Banned from a channel |
-| `locked` | A channel needs a key or an invite |
-| `netsplit` | Netsplit |
-| `knock` | Someone knocks on a channel |
-| `identify` | Asked to identify |
-| `identified` | Logged in to your account |
-| `identify_failed` | Login failed |
-| `memo` | A new memo |
-| `snote_connect` | Someone connects to the server |
-| `snote_exit` | Someone leaves the server |
-| `snote_alert` | A kill, ban, flood or failed oper attempt |
-| `snote` | Other server notices for operators |
-
-A few other names mean the same sounds, so sounds made for mIRC With Speech and AdiIRC work too:
-
-- `highlight` and `hilight` are Mentions, as a highlight on IRC is your nick being said. Highlight
-  words are `highlight_word`.
-- `nickhighlight` is Mentions too.
-- `open`, `privmsg` and `privatemessage` are Private messages.
-- `chanmsg` and `channelmessage` are New messages.
-- `kick` is Kicks in Heidrun; mIRC With Speech's `kick` means you were kicked, so rename it
-  `kicked` if that's what it's for.
-- `bann` is Banned from a channel.
-- `connect` and `connecting` are Connected; `disconnect` is Disconnected.
-- `inputpassword` is Asked to identify, `passwordaccepted` is Logged in to your account and
-  `incorrectpassword` is Login failed.
-- `dccsend` and `dccchat` are File and chat offers.
-
-When a theme has both Heidrun's name and another for the same sound, Heidrun's wins.
+| File name | Setting | Plays when |
+|---|---|---|
+| `message` | New messages | Someone says something in a channel. |
+| `own_message` | Messages you send | You say something in a channel. |
+| `action` | Actions | Someone sends an action, as with `/me`. |
+| `own_action` | Your actions | You send an action. |
+| `notice` | Notices | A notice arrives. |
+| `own_notice` | Your notices | You send a notice. |
+| `private` | Private messages | Someone sends you a private message. |
+| `own_private` | Your private messages | You send a private message. |
+| `mention` | Mentions | Someone says your nick. |
+| `highlight_word` | Highlight words | A message has one of your highlight words. |
+| `join` | Joins | Someone joins a channel. |
+| `part` | Parts | Someone leaves a channel. |
+| `kick` | Kicks | Someone else is kicked from a channel. |
+| `own_kick` | You kick someone | You kick someone from a channel. |
+| `quit` | Quits | Someone quits IRC. |
+| `typing` | Someone typing | Someone starts typing. |
+| `notify_online` | Notify list: online | Someone on your notify list comes online. |
+| `notify_offline` | Notify list: offline | Someone on your notify list goes offline. |
+| `invite` | Invites | You're invited to a channel. |
+| `kicked` | You're kicked | You're kicked from a channel. |
+| `dcc_offer` | File and chat offers | Someone offers you a file or a direct chat. |
+| `reacted` | Reactions to you | Someone reacts to one of your messages. |
+| `own_reaction` | Your reactions | You react to a message. |
+| `nick` | Nick changes | Someone changes their nick. |
+| `topic` | Topic changes | A channel's topic changes. |
+| `connected` | Connected | You connect to a network. |
+| `disconnected` | Disconnected | You're disconnected from a network. |
+| `op` | You're made an operator | You're made a channel operator. |
+| `deop` | You're no longer an operator | Your operator status is taken away. |
+| `voice` | You're given voice | You're given voice in a channel. |
+| `devoice` | Your voice is taken away | Your voice in a channel is taken away. |
+| `banned` | Banned from a channel | You can't join a channel because you're banned. |
+| `locked` | A channel needs a key or an invite | You can't join a channel without its key or an invite. |
+| `netsplit` | Netsplit | Servers split apart, once for all the quits it brings. |
+| `knock` | Someone knocks on a channel | Someone asks to be let into a channel. |
+| `identify` | Asked to identify | NickServ asks you to log in to your nick. |
+| `identified` | Logged in to your account | You log in to your account, by SASL or NickServ. |
+| `identify_failed` | Login failed | Logging in to your account fails. |
+| `memo` | A new memo | MemoServ has a new memo for you. |
+| `snote_connect` | Someone connects to the server | For operators: a server notice that someone connected. |
+| `snote_exit` | Someone leaves the server | For operators: a server notice that someone left. |
+| `snote_alert` | A kill, ban, flood or failed oper attempt | For operators: a server notice of trouble. |
+| `snote` | Other server notices for operators | For operators: any other server notice. |
 
 ## 3. Write theme.txt
 
-Every theme needs a plain text file named `theme.txt`, with a `Name:` line and an `Author:` line.
-A `Description:` line is optional. For example:
+Every theme needs a plain text file named `theme.txt`, with a `Name:` line and an `Author:` line,
+each up to 80 characters. A `Description:` line is optional: a sentence or two on one line, up to
+200 characters, saying what the theme sounds like. For example:
 
 ```
 Name: Retro Beeps

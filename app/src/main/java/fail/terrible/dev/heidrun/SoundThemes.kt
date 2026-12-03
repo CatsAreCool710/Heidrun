@@ -24,7 +24,7 @@ import java.io.File
 import java.util.Locale
 import java.util.zip.ZipInputStream
 
-// Sound themes: a zip of sounds named after events, with a theme.txt saying its name and who made
+// Sound themes: a zip of sounds named for Heidrun's events, with a theme.txt saying its name and who made
 // it. Heidrun's own sounds are the built-in theme, and a sound a theme has no file for plays
 // Heidrun's. A sound set with Change plays over the theme's.
 
@@ -38,59 +38,52 @@ private val THEME_EXTENSIONS = setOf("wav", "ogg", "mp3", "flac", "m4a", "opus")
 private const val THEME_INFO = "theme.txt"
 
 /**
- * A theme file's name with case, punctuation, the extension and Heidrun's snd_ prefix gone:
- * "Notify-Online.WAV" is "notifyonline", and so is "snd_notify_online.wav".
+ * The file name, without its extension, of each sound in a theme. These are fixed: a theme's files
+ * must be named exactly so, as the user guide's Making a sound theme page lists them.
  */
-private fun soundKey(fileName: String): String =
-    fileName.substringBeforeLast('.').lowercase(Locale.ROOT).removePrefix("snd_").filter { it.isLetterOrDigit() }
-
-/**
- * Other names for Heidrun's sounds: IRC's for a mention, and mIRC With Speech's and AdiIRC's, so
- * sounds made for them work too. Heidrun's own names (the sound's setting name, or its file name
- * without snd_) always match.
- */
-private val SOUND_ALIASES: Map<String, AppSound> = mapOf(
-    // A highlight, in IRC, is your nick being said.
-    "highlight" to AppSound.MENTION, "hilight" to AppSound.MENTION,
-    // mIRC With Speech.
-    "nickhighlight" to AppSound.MENTION, "bann" to AppSound.BANNED, "kick" to AppSound.KICKED,
-    "inputpassword" to AppSound.IDENTIFY, "passwordaccepted" to AppSound.IDENTIFIED,
-    "incorrectpassword" to AppSound.IDENTIFY_FAILED, "connecting" to AppSound.CONNECTED,
-    "open" to AppSound.PRIVATE,
-    // AdiIRC.
-    "connect" to AppSound.CONNECTED, "disconnect" to AppSound.DISCONNECTED,
-    "privmsg" to AppSound.PRIVATE, "privatemessage" to AppSound.PRIVATE,
-    "chanmsg" to AppSound.MESSAGE, "channelmessage" to AppSound.MESSAGE,
-    "dccsend" to AppSound.DCC_OFFER, "dccchat" to AppSound.DCC_OFFER,
+internal val THEME_FILE_NAMES: Map<String, AppSound> = mapOf(
+    "message" to AppSound.MESSAGE, "own_message" to AppSound.OWN_MESSAGE,
+    "action" to AppSound.ACTION, "own_action" to AppSound.OWN_ACTION,
+    "notice" to AppSound.NOTICE, "own_notice" to AppSound.OWN_NOTICE,
+    "private" to AppSound.PRIVATE, "own_private" to AppSound.OWN_PRIVATE,
+    "mention" to AppSound.MENTION, "highlight_word" to AppSound.HIGHLIGHT_WORD,
+    "join" to AppSound.JOIN, "part" to AppSound.PART,
+    "kick" to AppSound.KICK, "own_kick" to AppSound.OWN_KICK,
+    "quit" to AppSound.QUIT, "typing" to AppSound.TYPING,
+    "notify_online" to AppSound.NOTIFY_ONLINE, "notify_offline" to AppSound.NOTIFY_OFFLINE,
+    "invite" to AppSound.INVITE, "kicked" to AppSound.KICKED,
+    "dcc_offer" to AppSound.DCC_OFFER,
+    "reacted" to AppSound.REACTED, "own_reaction" to AppSound.OWN_REACTION,
+    "nick" to AppSound.NICK, "topic" to AppSound.TOPIC,
+    "connected" to AppSound.CONNECTED, "disconnected" to AppSound.DISCONNECTED,
+    "op" to AppSound.OP, "deop" to AppSound.DEOP,
+    "voice" to AppSound.VOICE, "devoice" to AppSound.DEVOICE,
+    "banned" to AppSound.BANNED, "locked" to AppSound.LOCKED,
+    "netsplit" to AppSound.NETSPLIT, "knock" to AppSound.KNOCK,
+    "identify" to AppSound.IDENTIFY, "identified" to AppSound.IDENTIFIED,
+    "identify_failed" to AppSound.IDENTIFY_FAILED, "memo" to AppSound.MEMO,
+    "snote_connect" to AppSound.SNOTE_CONNECT, "snote_exit" to AppSound.SNOTE_EXIT,
+    "snote_alert" to AppSound.SNOTE_ALERT, "snote" to AppSound.SNOTE,
 )
 
-/** The sound [fileName] stands for in a theme, or null when it's none of Heidrun's. */
+/** The sound [fileName] is for in a theme, or null when it isn't one of [THEME_FILE_NAMES]. */
 internal fun soundForThemeFile(fileName: String): AppSound? {
+    // The extension in any case, as some recorders write .WAV.
     if (fileName.substringAfterLast('.', "").lowercase(Locale.ROOT) !in THEME_EXTENSIONS) return null
-    val key = soundKey(fileName)
-    AppSound.entries.firstOrNull { s ->
-        key == s.toggle.lowercase(Locale.ROOT).filter { it.isLetterOrDigit() } ||
-            key == s.name.lowercase(Locale.ROOT).filter { it.isLetterOrDigit() }
-    }?.let { return it }
-    return SOUND_ALIASES[key]
+    return THEME_FILE_NAMES[fileName.substringBeforeLast('.')]
 }
 
-/**
- * Which of [fileNames] a theme sets each sound to, by setting name; Heidrun's own name wins over
- * another when a theme has both.
- */
+/** Which of [fileNames] a theme sets each sound to, by setting name; the first wins for a sound named twice. */
 internal fun themeSoundMatches(fileNames: List<String>): Map<String, String> {
     val out = LinkedHashMap<String, String>()
-    // Heidrun's own names first, so they win.
-    val (own, other) = fileNames.partition { n -> soundForThemeFile(n)?.let { SOUND_ALIASES[soundKey(n)] == null } == true }
-    for (name in own + other) {
+    for (name in fileNames) {
         val sound = soundForThemeFile(name) ?: continue
         out.putIfAbsent(sound.toggle, name)
     }
     return out
 }
 
-/** What a theme.txt says. Name and Author are required, so every theme says whose it is. */
+/** What a theme.txt says. Name and Author are required, so every theme says whose it is; Description is a short line. */
 data class ThemeInfo(val name: String, val author: String, val description: String? = null)
 
 /**
@@ -107,7 +100,7 @@ internal fun parseThemeInfo(text: String): ThemeInfo? {
     }
     val name = fields["name"] ?: return null
     val author = fields["author"] ?: return null
-    return ThemeInfo(name.take(80), author.take(80), fields["description"]?.take(400))
+    return ThemeInfo(name.take(80), author.take(80), fields["description"]?.take(200))
 }
 
 /** An installed theme: its folder, as its id; what its theme.txt says; and its sounds, setting name to file name. */

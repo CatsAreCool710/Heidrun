@@ -3,14 +3,13 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 
 ## [1.9.2] Unreleased
 ### Added
-- Sound themes: a zip of sounds with a theme.txt giving its name and author, added and chosen under Sound theme, in In-app sounds. Heidrun's own sounds are the Heidrun theme. The user guide's new Making a sound theme page shows how to make one.
+- Sound themes: a zip of sounds, each named as the user guide lists, with a theme.txt giving its name, its author and, if you like, a short description, added and chosen under Sound theme, in In-app sounds. Heidrun's own sounds are the Heidrun theme. The user guide's new Making a sound theme page shows how to make one.
 - Under Use the sound theme for notifications, a line says when notifications still have the sounds from before your last change.
 ### Changed
-- A theme's `highlight` or `hilight` sound is for mentions, as on IRC; highlight words are `highlight_word`.
 - Use in-app sounds for notifications is now Use the sound theme for notifications, and Heidrun's sound, under Change, is now The theme's sound.
 - Sound level is now App volume, and says what it does: it turns down only Heidrun's sounds, from the Sound volume chosen above it, which says it's their base volume.
 ### Removed
-- Sound packs, and Use Heidrun's sounds: a zip of sounds is now added as a sound theme, and Heidrun's theme puts its own back. Sounds a pack set before stay as sounds set with Change; The theme's sound clears one.
+- Sound packs, and Use Heidrun's sounds: a zip of sounds is now added as a sound theme, and Heidrun's theme puts its own back. Sounds a pack set before stay as sounds set with Change; The theme's sound clears one. Other clients' file names no longer match.
 
 ## [1.9.1] 2026-12-03
 ### Added

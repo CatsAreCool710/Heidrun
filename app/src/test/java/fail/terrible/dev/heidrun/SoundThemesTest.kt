@@ -58,29 +58,27 @@ class SoundThemesTest {
     }
 
     @Test
-    fun filesMatchHeidrunsAndOtherClientsNames() {
+    fun everySoundHasOneFileName() {
+        assertEquals(AppSound.entries.toSet(), THEME_FILE_NAMES.values.toSet())
+        assertEquals(AppSound.entries.size, THEME_FILE_NAMES.size)
+    }
+
+    @Test
+    fun onlyHeidrunsExactNamesMatch() {
         assertEquals(AppSound.NETSPLIT, soundForThemeFile("netsplit.wav"))
-        assertEquals(AppSound.NOTIFY_ONLINE, soundForThemeFile("Notify-Online.OGG"))
-        assertEquals(AppSound.IDENTIFY_FAILED, soundForThemeFile("snd_identify_failed.wav"))
-        assertEquals(AppSound.MENTION, soundForThemeFile("NickHighlight.wav"))
-        assertEquals(AppSound.MESSAGE, soundForThemeFile("channel-message.wav"))
+        assertEquals(AppSound.NOTIFY_ONLINE, soundForThemeFile("notify_online.WAV"))
+        assertEquals(AppSound.HIGHLIGHT_WORD, soundForThemeFile("highlight_word.ogg"))
+        assertNull(soundForThemeFile("Notify-Online.wav"))
+        assertNull(soundForThemeFile("snd_notify_online.wav"))
+        assertNull(soundForThemeFile("highlight.wav"))
+        assertNull(soundForThemeFile("NickHighlight.wav"))
         assertNull(soundForThemeFile("join.txt"))
-        assertNull(soundForThemeFile("Intro.mp3"))
     }
 
     @Test
-    fun aHighlightIsAMentionAsInIrc() {
-        assertEquals(AppSound.MENTION, soundForThemeFile("highlight.wav"))
-        assertEquals(AppSound.MENTION, soundForThemeFile("hilight.ogg"))
-        assertEquals(AppSound.HIGHLIGHT_WORD, soundForThemeFile("highlight_word.wav"))
-    }
-
-    @Test
-    fun heidrunsOwnNameWins() {
-        val m = themeSoundMatches(listOf("hilight.wav", "mention.wav", "join.wav", "readme.txt"))
-        assertEquals("mention.wav", m["MENTION"])
-        assertEquals("join.wav", m["JOIN"])
-        assertEquals(2, m.size)
+    fun aSoundNamedTwiceUsesTheFirst() {
+        val m = themeSoundMatches(listOf("join.ogg", "join.wav", "readme.txt", "mention.wav"))
+        assertEquals(mapOf("JOIN" to "join.ogg", "MENTION" to "mention.wav"), m)
     }
 
     @Test

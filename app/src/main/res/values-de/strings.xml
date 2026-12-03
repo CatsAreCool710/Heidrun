@@ -1172,6 +1172,7 @@
     <string name="network_znc_clear_label">ZNCs Kopie nach der Wiedergabe leeren</string>
     <string name="network_znc_clear_desc">Sobald ein Puffer hier abgespielt wurde, vergisst ZNC diese Nachrichten für alle deine Clients. Aus lassen, wenn du ZNC auch von einem anderen Gerät nutzt.</string>
     <string name="network_server_password_label">Serverpasswort (PASS)</string>
+    <string name="network_server_password_hint">Nur wenn der Server oder dein Bouncer eins verlangt.</string>
     <string name="network_enable_sasl">SASL aktivieren</string>
     <string name="network_sasl_disconnect_on_fail">Trennen, wenn die Anmeldung fehlschlägt</string>
     <string name="network_sasl_disconnect_on_fail_desc">Vor dem Betreten von Kanälen beenden, damit du nie ohne Anmeldung oder deren verborgenen Host zu sehen bist. Aus: trotzdem verbinden, nicht angemeldet.</string>
@@ -1365,9 +1366,9 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Verbindung</string>
-    <string name="network_section_connection_desc">Serveradresse, Port, TLS, Servertyp</string>
+    <string name="network_section_connection_desc">Serveradresse, Port, Passwort, Servertyp, TLS</string>
     <string name="network_section_identity_desc">Nick, Ausweich-Nick, Benutzername, echter Name</string>
-    <string name="network_section_autoconnect_desc">Beim Start verbinden, neu verbinden, Serverpasswort</string>
+    <string name="network_section_autoconnect_desc">Beim Start verbinden, neu verbinden</string>
     <string name="network_section_sasl_desc">Beim Verbinden bei den Services anmelden</string>
     <string name="network_section_tls_cert_desc">Zertifikat, mit dem du dich ausweist</string>
     <string name="network_section_autojoin_desc">Kanäle, die beim Verbinden betreten werden</string>
@@ -1377,7 +1378,7 @@
     <string name="network_section_notifications_desc">Fehlerhinweise und ignorierte Highlights</string>
     <string name="network_section_ircv3_desc">Capabilities, die beim Server angefragt werden</string>
     <string name="network_section_identity">Identität</string>
-    <string name="network_section_autoconnect">Automatisch verbinden &amp; Passwort</string>
+    <string name="network_section_autoconnect">Automatisch verbinden</string>
     <string name="network_section_sasl">SASL-Authentifizierung</string>
     <string name="network_section_tls_cert">TLS-Clientzertifikat</string>
     <string name="network_section_autojoin">Kanäle automatisch betreten</string>

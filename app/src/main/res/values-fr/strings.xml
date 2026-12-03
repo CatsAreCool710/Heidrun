@@ -1172,6 +1172,7 @@
     <string name="network_znc_clear_label">Effacer la copie de ZNC après la relecture</string>
     <string name="network_znc_clear_desc">Une fois un tampon rejoué ici, ZNC oublie ces messages, pour tous vos clients. Laissez désactivé si vous utilisez aussi ZNC depuis un autre appareil.</string>
     <string name="network_server_password_label">Mot de passe serveur (PASS)</string>
+    <string name="network_server_password_hint">Seulement si le serveur ou votre bouncer en demande un.</string>
     <string name="network_enable_sasl">Activer SASL</string>
     <string name="network_sasl_disconnect_on_fail">Se déconnecter si la connexion au compte échoue</string>
     <string name="network_sasl_disconnect_on_fail_desc">Quitter avant de rejoindre quoi que ce soit, pour ne jamais être vu sans votre compte ni son hôte masqué. Désactivé : se connecte quand même, sans compte.</string>
@@ -1365,9 +1366,9 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Connexion</string>
-    <string name="network_section_connection_desc">Adresse du serveur, port, TLS, type de serveur</string>
+    <string name="network_section_connection_desc">Adresse du serveur, port, mot de passe, type de serveur, TLS</string>
     <string name="network_section_identity_desc">Pseudo, pseudo alternatif, nom d\'utilisateur, nom réel</string>
-    <string name="network_section_autoconnect_desc">Connexion au démarrage, reconnexion, mot de passe du serveur</string>
+    <string name="network_section_autoconnect_desc">Connexion au démarrage, reconnexion</string>
     <string name="network_section_sasl_desc">Se connecter aux services à la connexion</string>
     <string name="network_section_tls_cert_desc">Certificat utilisé pour vous identifier</string>
     <string name="network_section_autojoin_desc">Canaux à rejoindre à la connexion</string>
@@ -1377,7 +1378,7 @@
     <string name="network_section_notifications_desc">Alertes d\'erreur et mentions ignorées</string>
     <string name="network_section_ircv3_desc">Capacités à demander au serveur</string>
     <string name="network_section_identity">Identité</string>
-    <string name="network_section_autoconnect">Connexion automatique &amp; Mot de passe</string>
+    <string name="network_section_autoconnect">Connexion automatique</string>
     <string name="network_section_sasl">Authentification SASL</string>
     <string name="network_section_tls_cert">Certificat client TLS</string>
     <string name="network_section_autojoin">Rejoindre automatiquement</string>

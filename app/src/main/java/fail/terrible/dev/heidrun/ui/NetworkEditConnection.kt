@@ -53,7 +53,7 @@ import fail.terrible.dev.heidrun.ui.kit.RadioGroup
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
 import fail.terrible.dev.heidrun.ui.kit.rememberRefocus
 
-// The network editor's Connection section: server, security, and bouncer.
+// The network editor's Connection section: server, password, server type, security, and bouncer.
 
 /** The network editor's section titled by [R.string.network_section_connection]. */
 @Composable
@@ -92,6 +92,7 @@ internal fun ColumnScope.ConnectionSection(
     var sojuShareMutes by f::sojuShareMutes
     var sojuSharePins by f::sojuSharePins
     var username by f::username
+    var serverPassword by f::serverPassword
 
     CardSection(stringResource(R.string.network_section_connection), visible = visible) {
         KitField(
@@ -171,6 +172,112 @@ internal fun ColumnScope.ConnectionSection(
             announceError = true,
             imeAction = ImeAction.Next,
         )
+        KitField(
+            value = serverPassword,
+            onValueChange = { serverPassword = it },
+            label = stringResource(R.string.network_server_password_label),
+            kind = FieldKind.PASSWORD,
+            hint = stringResource(R.string.network_server_password_hint),
+            imeAction = ImeAction.Next,
+        )
+        // Server type: what kind of server this is, which decides how the login is written,
+        // whether channels are auto-joined, and the bouncer's own features.
+        // Focus comes back here after "Set Server type to …", which removes its own button,
+        // and the picker then reads the new type.
+        val serverTypeFocus = rememberRefocus()
+        ChoicePicker(
+            modifier = serverTypeFocus.target,
+            label = stringResource(R.string.network_server_type_label),
+            choices = listOf(
+                fail.terrible.dev.heidrun.ServerType.DETECT to stringResource(R.string.network_server_type_detect),
+                fail.terrible.dev.heidrun.ServerType.PLAIN to stringResource(R.string.network_server_type_plain),
+                fail.terrible.dev.heidrun.ServerType.ZNC to stringResource(R.string.network_server_type_znc),
+                fail.terrible.dev.heidrun.ServerType.SOJU to stringResource(R.string.network_server_type_soju),
+                fail.terrible.dev.heidrun.ServerType.OTHER to stringResource(R.string.network_server_type_other),
+            ),
+            current = serverType,
+        ) { serverType = it }
+        Text(
+            stringResource(R.string.network_server_type_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        val liveConn = state.connections[n0.id]
+        if (serverType == fail.terrible.dev.heidrun.ServerType.DETECT) {
+            liveConn?.detectedBouncer?.let { found ->
+                Text(stringResource(R.string.network_detected, found), style = MaterialTheme.typography.bodyMedium)
+                // Detection already covers playback and push; the bouncer's own type adds the
+                // network and device name fields, which go into the login.
+                val (type, typeName) = if (found == "ZNC") fail.terrible.dev.heidrun.ServerType.ZNC to stringResource(R.string.network_server_type_znc)
+                    else fail.terrible.dev.heidrun.ServerType.SOJU to stringResource(R.string.network_server_type_soju)
+                KitButton(label = stringResource(R.string.network_detected_switch, typeName), onClick = { serverType = type; serverTypeFocus.request() }, modifier = Modifier.padding(top = 4.dp))
+            }
+        }
+        // The bouncer's login fields, for ZNC, soju or another bouncer.
+        AnimatedVisibility(visible = isBouncer) {
+            Column(Modifier.fillMaxWidth()) {
+                AnimatedVisibility(visible = bouncerKind != fail.terrible.dev.heidrun.BouncerKind.NONE) {
+                    Column {
+                        KitField(
+                            value = username,
+                            onValueChange = { username = it },
+                            label = stringResource(R.string.network_bouncer_username_label),
+                            modifier = Modifier.padding(top = 8.dp),
+                            kind = FieldKind.PLAIN,
+                            imeAction = ImeAction.Next,
+                        )
+                        KitField(
+                            value = bouncerNetworkName,
+                            onValueChange = { bouncerNetworkName = it },
+                            label = stringResource(R.string.network_bouncer_network_label),
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                        AnimatedVisibility(
+                            visible = bouncerKind == fail.terrible.dev.heidrun.BouncerKind.SOJU
+                                  || bouncerKind == fail.terrible.dev.heidrun.BouncerKind.ZNC
+                        ) {
+                            KitField(
+                                value = bouncerClientId,
+                                onValueChange = { bouncerClientId = it },
+                                label = stringResource(R.string.network_bouncer_clientid_label),
+                                modifier = Modifier.padding(top = 8.dp),
+                                kind = FieldKind.PLAIN,
+                                hint = stringResource(R.string.network_bouncer_clientid_help),
+                                imeAction = ImeAction.Next,
+                            )
+                        }
+                        // How ZNC's playback module is used.
+                        AnimatedVisibility(visible = bouncerKind == fail.terrible.dev.heidrun.BouncerKind.ZNC) {
+                            Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                                ChoicePicker(
+                                    label = stringResource(R.string.network_znc_playback_label),
+                                    choices = listOf(
+                                        fail.terrible.dev.heidrun.ZncPlayback.MISSED to stringResource(R.string.network_znc_playback_missed),
+                                        fail.terrible.dev.heidrun.ZncPlayback.ALL to stringResource(R.string.network_znc_playback_all),
+                                        fail.terrible.dev.heidrun.ZncPlayback.OFF to stringResource(R.string.network_znc_playback_off),
+                                    ),
+                                    current = zncPlayback,
+                                ) { zncPlayback = it }
+                                Text(
+                                    stringResource(R.string.network_znc_playback_help),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                AnimatedVisibility(visible = zncPlayback != fail.terrible.dev.heidrun.ZncPlayback.OFF) {
+                                    SwitchRow(
+                                        label = stringResource(R.string.network_znc_clear_label),
+                                        checked = zncClearAfterPlayback,
+                                        onCheckedChange = { zncClearAfterPlayback = it },
+                                        modifier = Modifier.padding(top = 8.dp),
+                                        description = stringResource(R.string.network_znc_clear_desc),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         HorizontalDivider(Modifier.padding(vertical = 12.dp))
 
@@ -370,39 +477,6 @@ internal fun ColumnScope.ConnectionSection(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
-        // Server type: what kind of server this is, which decides how the login is written,
-        // whether channels are auto-joined, and the bouncer's own features.
-        // Focus comes back here after "Set Server type to …", which removes its own button,
-        // and the picker then reads the new type.
-        val serverTypeFocus = rememberRefocus()
-        ChoicePicker(
-            modifier = serverTypeFocus.target,
-            label = stringResource(R.string.network_server_type_label),
-            choices = listOf(
-                fail.terrible.dev.heidrun.ServerType.DETECT to stringResource(R.string.network_server_type_detect),
-                fail.terrible.dev.heidrun.ServerType.PLAIN to stringResource(R.string.network_server_type_plain),
-                fail.terrible.dev.heidrun.ServerType.ZNC to stringResource(R.string.network_server_type_znc),
-                fail.terrible.dev.heidrun.ServerType.SOJU to stringResource(R.string.network_server_type_soju),
-                fail.terrible.dev.heidrun.ServerType.OTHER to stringResource(R.string.network_server_type_other),
-            ),
-            current = serverType,
-        ) { serverType = it }
-        Text(
-            stringResource(R.string.network_server_type_desc),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        val liveConn = state.connections[n0.id]
-        if (serverType == fail.terrible.dev.heidrun.ServerType.DETECT) {
-            liveConn?.detectedBouncer?.let { found ->
-                Text(stringResource(R.string.network_detected, found), style = MaterialTheme.typography.bodyMedium)
-                // Detection already covers playback and push; the bouncer's own type adds the
-                // network and device name fields, which go into the login.
-                val (type, typeName) = if (found == "ZNC") fail.terrible.dev.heidrun.ServerType.ZNC to stringResource(R.string.network_server_type_znc)
-                    else fail.terrible.dev.heidrun.ServerType.SOJU to stringResource(R.string.network_server_type_soju)
-                KitButton(label = stringResource(R.string.network_detected_switch, typeName), onClick = { serverType = type; serverTypeFocus.request() }, modifier = Modifier.padding(top = 4.dp))
-            }
-        }
         // Ergo's device name, once the server has shown it's Ergo (or one is already set).
         if (serverType == fail.terrible.dev.heidrun.ServerType.DETECT && liveConn?.detectedBouncer == null &&
             (liveConn?.alwaysOn != null || bouncerClientId.isNotBlank())
@@ -504,71 +578,6 @@ internal fun ColumnScope.ConnectionSection(
                     onConfirm = { certUnpinAsk = false; onSojuCertCommand(n0.id, "delete") },
                     onDismiss = { certUnpinAsk = false },
                 )
-            }
-        }
-        // The bouncer's login fields, for ZNC, soju or another bouncer.
-        AnimatedVisibility(visible = isBouncer) {
-            Column(Modifier.fillMaxWidth()) {
-                AnimatedVisibility(visible = bouncerKind != fail.terrible.dev.heidrun.BouncerKind.NONE) {
-                    Column {
-                        KitField(
-                            value = username,
-                            onValueChange = { username = it },
-                            label = stringResource(R.string.network_bouncer_username_label),
-                            modifier = Modifier.padding(top = 8.dp),
-                            kind = FieldKind.PLAIN,
-                            imeAction = ImeAction.Next,
-                        )
-                        KitField(
-                            value = bouncerNetworkName,
-                            onValueChange = { bouncerNetworkName = it },
-                            label = stringResource(R.string.network_bouncer_network_label),
-                            modifier = Modifier.padding(top = 8.dp),
-                        )
-                        AnimatedVisibility(
-                            visible = bouncerKind == fail.terrible.dev.heidrun.BouncerKind.SOJU
-                                  || bouncerKind == fail.terrible.dev.heidrun.BouncerKind.ZNC
-                        ) {
-                            KitField(
-                                value = bouncerClientId,
-                                onValueChange = { bouncerClientId = it },
-                                label = stringResource(R.string.network_bouncer_clientid_label),
-                                modifier = Modifier.padding(top = 8.dp),
-                                kind = FieldKind.PLAIN,
-                                hint = stringResource(R.string.network_bouncer_clientid_help),
-                                imeAction = ImeAction.Next,
-                            )
-                        }
-                        // How ZNC's playback module is used.
-                        AnimatedVisibility(visible = bouncerKind == fail.terrible.dev.heidrun.BouncerKind.ZNC) {
-                            Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                                ChoicePicker(
-                                    label = stringResource(R.string.network_znc_playback_label),
-                                    choices = listOf(
-                                        fail.terrible.dev.heidrun.ZncPlayback.MISSED to stringResource(R.string.network_znc_playback_missed),
-                                        fail.terrible.dev.heidrun.ZncPlayback.ALL to stringResource(R.string.network_znc_playback_all),
-                                        fail.terrible.dev.heidrun.ZncPlayback.OFF to stringResource(R.string.network_znc_playback_off),
-                                    ),
-                                    current = zncPlayback,
-                                ) { zncPlayback = it }
-                                Text(
-                                    stringResource(R.string.network_znc_playback_help),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                AnimatedVisibility(visible = zncPlayback != fail.terrible.dev.heidrun.ZncPlayback.OFF) {
-                                    SwitchRow(
-                                        label = stringResource(R.string.network_znc_clear_label),
-                                        checked = zncClearAfterPlayback,
-                                        onCheckedChange = { zncClearAfterPlayback = it },
-                                        modifier = Modifier.padding(top = 8.dp),
-                                        description = stringResource(R.string.network_znc_clear_desc),
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
             }
         }
     }

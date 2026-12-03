@@ -1172,6 +1172,7 @@
     <string name="network_znc_clear_label">再生後に ZNC の保存分を消去</string>
     <string name="network_znc_clear_desc">ここでバッファを再生すると、ZNC はすべてのクライアントについてそのメッセージを忘れます。別のデバイスからも ZNC を使うならオフのままにしてください。</string>
     <string name="network_server_password_label">サーバーパスワード (PASS)</string>
+    <string name="network_server_password_hint">サーバーやバウンサーが求める場合のみ。</string>
     <string name="network_enable_sasl">SASLを有効にする</string>
     <string name="network_sasl_disconnect_on_fail">ログインに失敗したら切断</string>
     <string name="network_sasl_disconnect_on_fail_desc">どこにも参加する前に終了するので、ログインや隠しホストなしで見られることはありません。オフの場合はログインせずに接続します。</string>
@@ -1365,9 +1366,9 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">接続</string>
-    <string name="network_section_connection_desc">サーバーアドレス、ポート、TLS、サーバーの種類</string>
+    <string name="network_section_connection_desc">サーバーアドレス、ポート、パスワード、サーバーの種類、TLS</string>
     <string name="network_section_identity_desc">ニック、代替ニック、ユーザー名、本名</string>
-    <string name="network_section_autoconnect_desc">起動時に接続、再接続、サーバーパスワード</string>
+    <string name="network_section_autoconnect_desc">起動時に接続、再接続</string>
     <string name="network_section_sasl_desc">接続時にサービスへログイン</string>
     <string name="network_section_tls_cert_desc">あなたを識別するための証明書</string>
     <string name="network_section_autojoin_desc">接続時に参加するチャンネル</string>
@@ -1377,7 +1378,7 @@
     <string name="network_section_notifications_desc">エラー通知と無視するメンション</string>
     <string name="network_section_ircv3_desc">サーバーに要求する機能</string>
     <string name="network_section_identity">アイデンティティ</string>
-    <string name="network_section_autoconnect">自動接続 &amp; パスワード</string>
+    <string name="network_section_autoconnect">自動接続</string>
     <string name="network_section_sasl">SASL認証</string>
     <string name="network_section_tls_cert">TLSクライアント証明書</string>
     <string name="network_section_autojoin">自動参加チャンネル</string>

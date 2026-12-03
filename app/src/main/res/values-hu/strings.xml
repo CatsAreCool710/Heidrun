@@ -1172,6 +1172,7 @@
     <string name="network_znc_clear_label">A ZNC példányának törlése visszajátszás után</string>
     <string name="network_znc_clear_desc">Ha egy puffert itt visszajátszottál, a ZNC elfelejti ezeket az üzeneteket minden kliensed számára. Hagyd kikapcsolva, ha más eszközről is használod a ZNC-t.</string>
     <string name="network_server_password_label">Szerver jelszó (PASS)</string>
+    <string name="network_server_password_hint">Csak ha a szerver vagy a bouncered kér egyet.</string>
     <string name="network_enable_sasl">SASL bekapcsolása</string>
     <string name="network_sasl_disconnect_on_fail">Bontás, ha a bejelentkezés sikertelen</string>
     <string name="network_sasl_disconnect_on_fail_desc">Kilépés, mielőtt bárhová belépnél, így sosem látszol a bejelentkezésed vagy annak rejtett hosztja nélkül. Kikapcsolva bejelentkezés nélkül is csatlakozik.</string>
@@ -1365,9 +1366,9 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Kapcsolat</string>
-    <string name="network_section_connection_desc">Szervercím, port, TLS, szerver típusa</string>
+    <string name="network_section_connection_desc">Szervercím, port, jelszó, szerver típusa, TLS</string>
     <string name="network_section_identity_desc">Becenév, tartalék becenév, felhasználónév, valódi név</string>
-    <string name="network_section_autoconnect_desc">Kapcsolódás indításkor, újrakapcsolódás, szerverjelszó</string>
+    <string name="network_section_autoconnect_desc">Kapcsolódás indításkor, újrakapcsolódás</string>
     <string name="network_section_sasl_desc">Bejelentkezés a szolgáltatásokba kapcsolódáskor</string>
     <string name="network_section_tls_cert_desc">A téged azonosító tanúsítvány</string>
     <string name="network_section_autojoin_desc">Kapcsolódáskor belépendő csatornák</string>
@@ -1377,7 +1378,7 @@
     <string name="network_section_notifications_desc">Hibaértesítések és figyelmen kívül hagyott kiemelések</string>
     <string name="network_section_ircv3_desc">A szervertől kért képességek</string>
     <string name="network_section_identity">Identitás</string>
-    <string name="network_section_autoconnect">Auto-kapcsolódás &amp; Jelszó</string>
+    <string name="network_section_autoconnect">Auto-kapcsolódás</string>
     <string name="network_section_sasl">SASL Hitelesítés</string>
     <string name="network_section_tls_cert">TLS Kliens Tanúsítvány</string>
     <string name="network_section_autojoin">Auto-belépés Csatornákra</string>

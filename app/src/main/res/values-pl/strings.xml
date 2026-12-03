@@ -1172,6 +1172,7 @@
     <string name="network_znc_clear_label">Wyczyść kopię ZNC po odtworzeniu</string>
     <string name="network_znc_clear_desc">Po odtworzeniu bufora tutaj ZNC zapomina te wiadomości dla wszystkich twoich klientów. Zostaw wyłączone, jeśli używasz ZNC także z innego urządzenia.</string>
     <string name="network_server_password_label">Hasło serwera (PASS)</string>
+    <string name="network_server_password_hint">Tylko jeśli serwer lub twój bouncer o nie prosi.</string>
     <string name="network_enable_sasl">Włącz SASL</string>
     <string name="network_sasl_disconnect_on_fail">Rozłącz, jeśli logowanie się nie powiedzie</string>
     <string name="network_sasl_disconnect_on_fail_desc">Wyjdź przed dołączeniem gdziekolwiek, aby nigdy nie być widocznym bez logowania lub ukrytego hosta. Wyłączone: łączy mimo to, bez logowania.</string>
@@ -1365,9 +1366,9 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Połączenie</string>
-    <string name="network_section_connection_desc">Adres serwera, port, TLS, typ serwera</string>
+    <string name="network_section_connection_desc">Adres serwera, port, hasło, typ serwera, TLS</string>
     <string name="network_section_identity_desc">Nick, nick zapasowy, nazwa użytkownika, prawdziwe imię</string>
-    <string name="network_section_autoconnect_desc">Łączenie przy starcie, ponowne łączenie, hasło serwera</string>
+    <string name="network_section_autoconnect_desc">Łączenie przy starcie, ponowne łączenie</string>
     <string name="network_section_sasl_desc">Logowanie do usług przy połączeniu</string>
     <string name="network_section_tls_cert_desc">Certyfikat służący do identyfikacji</string>
     <string name="network_section_autojoin_desc">Kanały, do których dołączyć po połączeniu</string>
@@ -1377,7 +1378,7 @@
     <string name="network_section_notifications_desc">Alerty o błędach i ignorowane wzmianki</string>
     <string name="network_section_ircv3_desc">Możliwości, o które prosić serwer</string>
     <string name="network_section_identity">Tożsamość</string>
-    <string name="network_section_autoconnect">Automatyczne połączenie &amp; Hasło</string>
+    <string name="network_section_autoconnect">Automatyczne połączenie</string>
     <string name="network_section_sasl">Uwierzytelnianie SASL</string>
     <string name="network_section_tls_cert">Certyfikat klienta TLS</string>
     <string name="network_section_autojoin">Automatyczne dołączanie</string>

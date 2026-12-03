@@ -1172,6 +1172,7 @@
     <string name="network_znc_clear_label">Cancella la copia di ZNC dopo la riproduzione</string>
     <string name="network_znc_clear_desc">Una volta riprodotto qui un buffer, ZNC dimentica quei messaggi, per tutti i tuoi client. Lascia disattivato se usi ZNC anche da un altro dispositivo.</string>
     <string name="network_server_password_label">Password server (PASS)</string>
+    <string name="network_server_password_hint">Solo se il server o il tuo bouncer la chiede.</string>
     <string name="network_enable_sasl">Abilita SASL</string>
     <string name="network_sasl_disconnect_on_fail">Disconnetti se l\'accesso fallisce</string>
     <string name="network_sasl_disconnect_on_fail_desc">Esci prima di entrare ovunque, così non sei mai visto senza il tuo accesso o il suo host nascosto. Disattivato: si connette comunque, senza accesso.</string>
@@ -1365,9 +1366,9 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Connessione</string>
-    <string name="network_section_connection_desc">Indirizzo del server, porta, TLS, tipo di server</string>
+    <string name="network_section_connection_desc">Indirizzo del server, porta, password, tipo di server, TLS</string>
     <string name="network_section_identity_desc">Nick, nick alternativo, nome utente, nome reale</string>
-    <string name="network_section_autoconnect_desc">Connessione all\'avvio, riconnessione, password del server</string>
+    <string name="network_section_autoconnect_desc">Connessione all\'avvio, riconnessione</string>
     <string name="network_section_sasl_desc">Accedi ai servizi alla connessione</string>
     <string name="network_section_tls_cert_desc">Certificato usato per identificarti</string>
     <string name="network_section_autojoin_desc">Canali in cui entrare alla connessione</string>
@@ -1377,7 +1378,7 @@
     <string name="network_section_notifications_desc">Avvisi di errore e menzioni ignorate</string>
     <string name="network_section_ircv3_desc">Capacità da richiedere al server</string>
     <string name="network_section_identity">Identità</string>
-    <string name="network_section_autoconnect">Connessione automatica &amp; Password</string>
+    <string name="network_section_autoconnect">Connessione automatica</string>
     <string name="network_section_sasl">Autenticazione SASL</string>
     <string name="network_section_tls_cert">Certificato client TLS</string>
     <string name="network_section_autojoin">Canali di join automatico</string>

@@ -1172,6 +1172,7 @@
     <string name="network_znc_clear_label">مسح نسخة ZNC بعد إعادة التشغيل</string>
     <string name="network_znc_clear_desc">بعد إعادة تشغيل مخزن هنا، ينسى ZNC تلك الرسائل لجميع عملائك. اتركه معطّلًا إن كنت تستخدم ZNC من جهاز آخر أيضًا.</string>
     <string name="network_server_password_label">كلمة مرور الخادم (PASS)</string>
+    <string name="network_server_password_hint">فقط إذا طلبها الخادم أو الوسيط.</string>
     <string name="network_enable_sasl">تمكين SASL</string>
     <string name="network_sasl_disconnect_on_fail">قطع الاتصال إذا فشل تسجيل الدخول</string>
     <string name="network_sasl_disconnect_on_fail_desc">الخروج قبل الانضمام إلى أي شيء، حتى لا تظهر أبدًا دون تسجيل دخولك أو مضيفك المخفي. عند الإيقاف يتم الاتصال على أي حال دون تسجيل الدخول.</string>
@@ -1365,9 +1366,9 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">الاتصال</string>
-    <string name="network_section_connection_desc">عنوان الخادم، المنفذ، TLS، نوع الخادم</string>
+    <string name="network_section_connection_desc">عنوان الخادم، المنفذ، كلمة المرور، نوع الخادم، TLS</string>
     <string name="network_section_identity_desc">النيك، النيك البديل، اسم المستخدم، الاسم الحقيقي</string>
-    <string name="network_section_autoconnect_desc">الاتصال عند البدء، إعادة الاتصال، كلمة مرور الخادم</string>
+    <string name="network_section_autoconnect_desc">الاتصال عند البدء، إعادة الاتصال</string>
     <string name="network_section_sasl_desc">تسجيل الدخول إلى الخدمات عند الاتصال</string>
     <string name="network_section_tls_cert_desc">الشهادة المستخدمة للتعريف بك</string>
     <string name="network_section_autojoin_desc">القنوات التي يتم الانضمام إليها عند الاتصال</string>
@@ -1377,7 +1378,7 @@
     <string name="network_section_notifications_desc">تنبيهات الأخطاء والإشارات المتجاهلة</string>
     <string name="network_section_ircv3_desc">الإمكانيات المطلوبة من الخادم</string>
     <string name="network_section_identity">الهوية</string>
-    <string name="network_section_autoconnect">الاتصال التلقائي &amp; كلمة المرور</string>
+    <string name="network_section_autoconnect">الاتصال التلقائي</string>
     <string name="network_section_sasl">مصادقة SASL</string>
     <string name="network_section_tls_cert">شهادة عميل TLS</string>
     <string name="network_section_autojoin">القنوات المنضمة تلقائياً</string>

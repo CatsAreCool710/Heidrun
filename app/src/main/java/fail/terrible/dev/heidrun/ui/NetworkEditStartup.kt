@@ -40,7 +40,6 @@ internal fun ColumnScope.AutoconnectSection(
     f: NetworkEditForm,
     visible: Boolean,
 ) {
-    var serverPassword by f::serverPassword
     var autoConnect by f::autoConnect
     var showInSidebar by f::showInSidebar
     var autoReconnect by f::autoReconnect
@@ -60,13 +59,6 @@ internal fun ColumnScope.AutoconnectSection(
             label = stringResource(R.string.network_auto_reconnect_label),
             checked = autoReconnect,
             onCheckedChange = { autoReconnect = it },
-        )
-        KitField(
-            value = serverPassword,
-            onValueChange = { serverPassword = it },
-            label = stringResource(R.string.network_server_password_label),
-            kind = FieldKind.PASSWORD,
-            imeAction = ImeAction.Done,
         )
     }
 }

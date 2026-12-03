@@ -1172,6 +1172,7 @@
     <string name="network_znc_clear_label">Oynatmadan sonra ZNC\'nin kopyasını temizle</string>
     <string name="network_znc_clear_desc">Bir arabellek burada oynatıldıktan sonra ZNC bu mesajları tüm istemcileriniz için unutur. ZNC\'yi başka bir cihazdan da kullanıyorsanız kapalı bırakın.</string>
     <string name="network_server_password_label">Sunucu şifresi (PASS)</string>
+    <string name="network_server_password_hint">Yalnızca sunucu veya bouncer\'ınız isterse.</string>
     <string name="network_enable_sasl">SASL etkinleştir</string>
     <string name="network_sasl_disconnect_on_fail">Giriş başarısız olursa bağlantıyı kes</string>
     <string name="network_sasl_disconnect_on_fail_desc">Hiçbir yere katılmadan çık; böylece girişin ya da gizli ana makinen olmadan asla görünmezsin. Kapalıyken giriş yapmadan yine de bağlanır.</string>
@@ -1365,9 +1366,9 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Bağlantı</string>
-    <string name="network_section_connection_desc">Sunucu adresi, bağlantı noktası, TLS, sunucu türü</string>
+    <string name="network_section_connection_desc">Sunucu adresi, bağlantı noktası, şifre, sunucu türü, TLS</string>
     <string name="network_section_identity_desc">Takma ad, yedek takma ad, kullanıcı adı, gerçek ad</string>
-    <string name="network_section_autoconnect_desc">Başlangıçta bağlan, yeniden bağlan, sunucu şifresi</string>
+    <string name="network_section_autoconnect_desc">Başlangıçta bağlan, yeniden bağlan</string>
     <string name="network_section_sasl_desc">Bağlanırken servislere giriş yap</string>
     <string name="network_section_tls_cert_desc">Sizi tanımlamak için kullanılan sertifika</string>
     <string name="network_section_autojoin_desc">Bağlanınca katılınacak kanallar</string>
@@ -1377,7 +1378,7 @@
     <string name="network_section_notifications_desc">Hata uyarıları ve yok sayılan bahisler</string>
     <string name="network_section_ircv3_desc">Sunucudan istenecek yetenekler</string>
     <string name="network_section_identity">Kimlik</string>
-    <string name="network_section_autoconnect">Otomatik bağlantı &amp; Şifre</string>
+    <string name="network_section_autoconnect">Otomatik bağlantı</string>
     <string name="network_section_sasl">SASL Kimlik Doğrulama</string>
     <string name="network_section_tls_cert">TLS İstemci Sertifikası</string>
     <string name="network_section_autojoin">Otomatik katılma</string>

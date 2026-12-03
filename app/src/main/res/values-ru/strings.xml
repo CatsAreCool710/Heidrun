@@ -1172,6 +1172,7 @@
     <string name="network_znc_clear_label">Очищать копию ZNC после воспроизведения</string>
     <string name="network_znc_clear_desc">Когда буфер воспроизведён здесь, ZNC забывает эти сообщения для всех ваших клиентов. Оставьте выключенным, если используете ZNC и с другого устройства.</string>
     <string name="network_server_password_label">Пароль сервера (PASS)</string>
+    <string name="network_server_password_hint">Только если его просит сервер или ваш баунсер.</string>
     <string name="network_enable_sasl">Включить SASL</string>
     <string name="network_sasl_disconnect_on_fail">Отключаться, если вход не удался</string>
     <string name="network_sasl_disconnect_on_fail_desc">Выйти до входа куда-либо, чтобы вас никогда не видели без входа или скрытого хоста. Если выключено, подключение продолжится без входа.</string>
@@ -1365,9 +1366,9 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Подключение</string>
-    <string name="network_section_connection_desc">Адрес сервера, порт, TLS, тип сервера</string>
+    <string name="network_section_connection_desc">Адрес сервера, порт, пароль, тип сервера, TLS</string>
     <string name="network_section_identity_desc">Ник, запасной ник, имя пользователя, настоящее имя</string>
-    <string name="network_section_autoconnect_desc">Подключение при запуске, переподключение, пароль сервера</string>
+    <string name="network_section_autoconnect_desc">Подключение при запуске, переподключение</string>
     <string name="network_section_sasl_desc">Вход в службы при подключении</string>
     <string name="network_section_tls_cert_desc">Сертификат для вашей идентификации</string>
     <string name="network_section_autojoin_desc">Каналы для входа при подключении</string>
@@ -1377,7 +1378,7 @@
     <string name="network_section_notifications_desc">Оповещения об ошибках и игнорируемые упоминания</string>
     <string name="network_section_ircv3_desc">Возможности, запрашиваемые у сервера</string>
     <string name="network_section_identity">Идентичность</string>
-    <string name="network_section_autoconnect">Авто-подключение &amp; Пароль</string>
+    <string name="network_section_autoconnect">Авто-подключение</string>
     <string name="network_section_sasl">Аутентификация SASL</string>
     <string name="network_section_tls_cert">TLS-сертификат клиента</string>
     <string name="network_section_autojoin">Автовход</string>

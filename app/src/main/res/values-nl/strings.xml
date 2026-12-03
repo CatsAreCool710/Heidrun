@@ -1172,6 +1172,7 @@
     <string name="network_znc_clear_label">ZNC\'s kopie wissen na afspelen</string>
     <string name="network_znc_clear_desc">Zodra een buffer hier is afgespeeld, vergeet ZNC die berichten, voor al je clients. Laat uit als je ZNC ook vanaf een ander apparaat gebruikt.</string>
     <string name="network_server_password_label">Serverwachtwoord (PASS)</string>
+    <string name="network_server_password_hint">Alleen als de server of je bouncer erom vraagt.</string>
     <string name="network_enable_sasl">SASL inschakelen</string>
     <string name="network_sasl_disconnect_on_fail">Verbreken als inloggen mislukt</string>
     <string name="network_sasl_disconnect_on_fail_desc">Stoppen voordat je ergens binnenkomt, zodat je nooit zonder je login of de verborgen host te zien bent. Uit: toch verbinden, niet ingelogd.</string>
@@ -1365,9 +1366,9 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Verbinding</string>
-    <string name="network_section_connection_desc">Serveradres, poort, TLS, servertype</string>
+    <string name="network_section_connection_desc">Serveradres, poort, wachtwoord, servertype, TLS</string>
     <string name="network_section_identity_desc">Nick, alternatieve nick, gebruikersnaam, echte naam</string>
-    <string name="network_section_autoconnect_desc">Verbinden bij start, opnieuw verbinden, serverwachtwoord</string>
+    <string name="network_section_autoconnect_desc">Verbinden bij start, opnieuw verbinden</string>
     <string name="network_section_sasl_desc">Bij verbinden inloggen bij services</string>
     <string name="network_section_tls_cert_desc">Certificaat waarmee je je identificeert</string>
     <string name="network_section_autojoin_desc">Kanalen om bij verbinden te betreden</string>
@@ -1377,7 +1378,7 @@
     <string name="network_section_notifications_desc">Foutmeldingen en genegeerde vermeldingen</string>
     <string name="network_section_ircv3_desc">Capabilities die bij de server worden aangevraagd</string>
     <string name="network_section_identity">Identiteit</string>
-    <string name="network_section_autoconnect">Automatisch verbinden &amp; Wachtwoord</string>
+    <string name="network_section_autoconnect">Automatisch verbinden</string>
     <string name="network_section_sasl">SASL-authenticatie</string>
     <string name="network_section_tls_cert">TLS-clientcertificaat</string>
     <string name="network_section_autojoin">Automatisch kanalen joinen</string>

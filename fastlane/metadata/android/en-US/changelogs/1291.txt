@@ -1,0 +1,6 @@
+New:
+- History export options: pick networks or conversations, a time range, daily or monthly files, kinds of line, time formats from irssi, mIRC, ZNC and HexChat, hide hosts or names, and a password-protected zip
+
+Fixed:
+- A new message no longer plays the screen reader's scroll sound
+- Voice speed and pitch show only with Text-to-speech

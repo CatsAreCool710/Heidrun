@@ -16,14 +16,14 @@ Binaries: https://github.com/CatsAreCool710/Heydrun/releases/download/v%v/heydru
 AllowedAPKSigningKeys: FILL_IN
 
 Builds:
-  - versionName: 1.8.5
-    versionCode: 1280
-    commit: v1.8.5
+  - versionName: 1.8.6
+    versionCode: 1291
+    commit: v1.8.6
     subdir: app
     gradle:
       - yes
 
 AutoUpdateMode: Version v%v
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 1.8.5
-CurrentVersionCode: 1280
+CurrentVersion: 1.8.6
+CurrentVersionCode: 1291

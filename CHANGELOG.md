@@ -1,7 +1,7 @@
 # Changelog
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
-## [1.8.6] Unreleased
+## [1.8.6] 2026-12-02
 ### Added
 - History exports have options: whole networks or any conversations, a time range, a file for each day or month, which kinds of line, colours and bold kept or not, hosts or names hidden, header and Day changed lines, UTC, how times are written, and a zip protected with an AES-256 password. A conversation's own export is just that conversation.
 ### Fixed

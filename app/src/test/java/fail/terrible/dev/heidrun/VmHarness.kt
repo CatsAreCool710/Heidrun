@@ -166,7 +166,7 @@ internal class VmHarness(
             // Android's clock moves with ours, so what the app schedules for later comes due.
             shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(10))
             if (cond()) return
-            check(System.currentTimeMillis() < deadline) { "timed out waiting; " + describe() }
+            check(System.currentTimeMillis() < deadline) { "timed out waiting; " + describe() + threadDump() }
             Thread.sleep(5)
         }
     }
@@ -181,6 +181,20 @@ internal class VmHarness(
         kotlin.concurrent.thread(isDaemon = true) { result.set(runCatching { runBlocking { block() } }) }
         waitFor(timeoutMs) { result.get() != null }
         return result.get()!!.getOrThrow()
+    }
+
+    /**
+     * Every thread, grouped by where it is, for a test that timed out. A stall seen only on CI,
+     * where one test's wait for the settings store hung and so did every test after it in that
+     * process, couldn't be made to happen elsewhere; this says where each thread was stuck.
+     */
+    private fun threadDump(): String {
+        val all = Thread.getAllStackTraces()
+        val groups = all.entries.groupBy { (t, st) ->
+            t.name.replace(Regex("\\d+"), "N") + " @ " + st.take(8).joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" }
+        }
+        return " THREADS(${all.size}): " + groups.entries.sortedByDescending { it.value.size }
+            .joinToString(" || ") { "${it.value.size}x ${it.key}" }
     }
 
     /** What the app looks like now, for a test that timed out. */

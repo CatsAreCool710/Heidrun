@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">Je kickt iemand</string>
     <string name="setting_sound_quits">Afsluitingen</string>
     <string name="setting_sound_sent">Berichten die je verstuurt</string>
-    <string name="setting_sound_volume">Geluidsniveau</string>
+    <string name="setting_sound_volume">App-volume</string>
+    <string name="setting_sound_volume_desc">Zet alleen de geluiden van Heidrun zachter. Het hierboven gekozen volume is hun maximum: helemaal open klinken ze zo luid als dat volume, halverwege half zo luid. Verder verandert er niets aan dat volume. Wil je ze luider, zet dat volume dan hoger op je telefoon.</string>
     <string name="setting_sound_stream">Geluidsvolume</string>
     <string name="sound_stream_notification">Meldingsvolume</string>
     <string name="sound_stream_media">Mediavolume</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">Speelt ook als de telefoon op stil of trillen staat.</string>
     <string name="sound_stream_accessibility_desc">Het volume van je schermlezer, dus één knop regelt beide. Speelt ook op stil of trillen en bij Niet storen.</string>
     <string name="sound_stream_alarm_desc">Speelt ook op stil en meestal bij Niet storen. Het kan luid zijn.</string>
+    <string name="sound_stream_base">Dit is het basisvolume voor de geluiden van Heidrun; App-volume hieronder zet ze vanaf daar zachter.</string>
     <string name="setting_notif_categories">Meldingscategorieën</string>
     <string name="setting_notif_categories_desc">Opent de Android-instellingen voor Heidrun. Elk netwerk heeft daar eigen Vermeldingen, Markeerwoorden en Privéberichten, elk met een eigen geluid, trilling en belang, en elk kan uit.</string>
     <string name="notif_sounds_explain">Heidrun heeft twee soorten geluiden. Meldingsgeluiden klinken bij de meldingen van Heidrun als het niet op het scherm staat, en Android beheert ze: wijzig ze hieronder in Meldingscategorieën, waar je elk geluid op je telefoon kunt kiezen, of geef ze de geluiden van Heidrun met App-geluiden voor meldingen gebruiken. Geluiden in de app zijn die van Heidrun zelf, ingesteld in Instellingen, Geluiden in de app, met hun volume; staat daar Geluiden op de achtergrond afspelen aan, dan klinken ze in plaats van meldingsgeluiden.</string>

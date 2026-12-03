@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">Вы выгнали кого-то</string>
     <string name="setting_sound_quits">Выходы из сети</string>
     <string name="setting_sound_sent">Отправленные сообщения</string>
-    <string name="setting_sound_volume">Уровень звуков</string>
+    <string name="setting_sound_volume">Громкость приложения</string>
+    <string name="setting_sound_volume_desc">Делает тише только звуки Heidrun. Громкость, выбранная выше, — их предел: на максимуме они звучат так же громко, как она, на середине — вдвое тише. Больше ничего на этой громкости не меняется. Чтобы звуки стали громче, прибавьте эту громкость на телефоне.</string>
     <string name="setting_sound_stream">Громкость звуков</string>
     <string name="sound_stream_notification">Громкость уведомлений</string>
     <string name="sound_stream_media">Громкость медиа</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">Звучит, даже когда телефон в беззвучном режиме или на вибрации.</string>
     <string name="sound_stream_accessibility_desc">Громкость программы чтения с экрана, так что один регулятор меняет обе. Звучит даже в беззвучном режиме, на вибрации и в «Не беспокоить».</string>
     <string name="sound_stream_alarm_desc">Звучит даже в беззвучном режиме и обычно в «Не беспокоить». Может быть громко.</string>
+    <string name="sound_stream_base">Это базовая громкость звуков Heidrun; «Громкость приложения» ниже делает их тише от неё.</string>
     <string name="setting_notif_categories">Категории уведомлений</string>
     <string name="setting_notif_categories_desc">Открывает настройки Android для Heidrun. Там у каждой сети свои Упоминания, Слова подсветки и Личные сообщения, у каждой свой звук, вибрация и важность, и любую можно отключить.</string>
     <string name="notif_sounds_explain">У Heidrun два набора звуков. Звуки уведомлений звучат с уведомлениями Heidrun, когда он не на экране, и их хранит Android: измените их ниже в разделе «Категории уведомлений», где можно выбрать любой звук телефона, или дайте им звуки приложения кнопкой «Использовать звуки приложения для уведомлений». Звуки в приложении — собственные звуки Heidrun, они настраиваются в «Настройки», «Звуки в приложении», вместе с громкостью; если там включено «Воспроизводить звуки в фоне», они звучат вместо звуков уведомлений.</string>

@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">Ви вигнали когось</string>
     <string name="setting_sound_quits">Виходи з мережі</string>
     <string name="setting_sound_sent">Надіслані повідомлення</string>
-    <string name="setting_sound_volume">Рівень звуків</string>
+    <string name="setting_sound_volume">Гучність застосунку</string>
+    <string name="setting_sound_volume_desc">Робить тихішими лише звуки Heidrun. Гучність, вибрана вище, — їхня межа: на максимумі вони звучать так само гучно, як вона, посередині — удвічі тихіше. Більше нічого на цій гучності не змінюється. Щоб звуки стали гучнішими, збільште цю гучність на телефоні.</string>
     <string name="setting_sound_stream">Гучність звуків</string>
     <string name="sound_stream_notification">Гучність сповіщень</string>
     <string name="sound_stream_media">Гучність медіа</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">Звучить, навіть коли телефон у беззвучному режимі або на вібрації.</string>
     <string name="sound_stream_accessibility_desc">Гучність програми зчитування екрана, тож один регулятор змінює обидві. Звучить навіть у беззвучному режимі, на вібрації та в «Не турбувати».</string>
     <string name="sound_stream_alarm_desc">Звучить навіть у беззвучному режимі й зазвичай у «Не турбувати». Може бути гучно.</string>
+    <string name="sound_stream_base">Це базова гучність звуків Heidrun; «Гучність застосунку» нижче робить їх тихішими від неї.</string>
     <string name="setting_notif_categories">Категорії сповіщень</string>
     <string name="setting_notif_categories_desc">Відкриває налаштування Android для Heidrun. Там кожна мережа має власні Згадки, Слова підсвічування та Особисті повідомлення, кожне зі своїм звуком, вібрацією й важливістю, і будь-яке можна вимкнути.</string>
     <string name="notif_sounds_explain">У Heidrun два набори звуків. Звуки сповіщень звучать зі сповіщеннями Heidrun, коли він не на екрані, і їх зберігає Android: змініть їх нижче в розділі «Категорії сповіщень», де можна вибрати будь-який звук телефона, або дайте їм звуки застосунку кнопкою «Використати звуки застосунку для сповіщень». Звуки в застосунку — власні звуки Heidrun, вони налаштовуються в «Налаштування», «Звуки в застосунку», разом із гучністю; якщо там увімкнено «Відтворювати звуки у фоні», вони звучать замість звуків сповіщень.</string>

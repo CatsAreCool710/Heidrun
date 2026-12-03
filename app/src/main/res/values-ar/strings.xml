@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">تطرد أحدًا</string>
     <string name="setting_sound_quits">الخروج من الشبكة</string>
     <string name="setting_sound_sent">الرسائل التي ترسلها</string>
-    <string name="setting_sound_volume">شدة الأصوات</string>
+    <string name="setting_sound_volume">مستوى صوت التطبيق</string>
+    <string name="setting_sound_volume_desc">يخفض أصوات Heidrun وحدها. مستوى الصوت المختار أعلاه هو أقصى ما تبلغه: في أعلى الشريط تعمل بارتفاعه، وفي منتصفه بنصفه. لا يتغيّر شيء آخر على ذلك المستوى. لرفعها أكثر، ارفع ذلك المستوى في هاتفك.</string>
     <string name="setting_sound_stream">مستوى الصوت المستخدم</string>
     <string name="sound_stream_notification">مستوى صوت الإشعارات</string>
     <string name="sound_stream_media">مستوى صوت الوسائط</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">يعمل حتى عندما يكون الهاتف صامتًا أو على الاهتزاز.</string>
     <string name="sound_stream_accessibility_desc">مستوى صوت قارئ الشاشة، فيضبطهما زر واحد. يعمل حتى في الوضع الصامت أو الاهتزاز وفي «عدم الإزعاج».</string>
     <string name="sound_stream_alarm_desc">يعمل حتى في الوضع الصامت، وعادةً في «عدم الإزعاج». قد يكون مرتفعًا.</string>
+    <string name="sound_stream_base">هذا هو المستوى الأساسي لأصوات Heidrun، ويخفضها «مستوى صوت التطبيق» أدناه منه.</string>
     <string name="setting_notif_categories">فئات الإشعارات</string>
     <string name="setting_notif_categories_desc">يفتح إعدادات Android لـ Heidrun. لكل شبكة هناك فئات الإشارات وكلمات التمييز والرسائل الخاصة، ولكل منها صوتها واهتزازها وأهميتها، ويمكن إيقاف أيٍّ منها.</string>
     <string name="notif_sounds_explain">لدى Heidrun مجموعتان من الأصوات. أصوات الإشعارات تُشغَّل مع إشعارات Heidrun حين لا يكون على الشاشة، ويحفظها Android: غيّرها في فئات الإشعارات أدناه، حيث يمكنك اختيار أي صوت على هاتفك، أو امنحها أصوات Heidrun داخل التطبيق باستخدام أصوات التطبيق للإشعارات. الأصوات داخل التطبيق هي أصوات Heidrun الخاصة، وتُضبط في الإعدادات، الأصوات داخل التطبيق، مع مستوى صوتها؛ وإذا فعّلت هناك تشغيل الأصوات في الخلفية فإنها تُشغَّل بدلًا من أصوات الإشعارات.</string>

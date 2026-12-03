@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">내가 추방함</string>
     <string name="setting_sound_quits">종료</string>
     <string name="setting_sound_sent">보낸 메시지</string>
-    <string name="setting_sound_volume">소리 크기</string>
+    <string name="setting_sound_volume">앱 볼륨</string>
+    <string name="setting_sound_volume_desc">Heidrun의 소리만 줄입니다. 위에서 고른 볼륨이 최대입니다. 끝까지 올리면 그 볼륨만큼, 가운데면 절반 크기로 울립니다. 그 볼륨의 다른 소리는 바뀌지 않습니다. 더 크게 하려면 휴대전화에서 그 볼륨을 올리세요.</string>
     <string name="setting_sound_stream">소리 볼륨</string>
     <string name="sound_stream_notification">알림 볼륨</string>
     <string name="sound_stream_media">미디어 볼륨</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">휴대전화가 무음이나 진동이어도 울립니다.</string>
     <string name="sound_stream_accessibility_desc">화면 낭독기 볼륨이라 하나로 둘 다 조절됩니다. 무음, 진동, 방해 금지에서도 울립니다.</string>
     <string name="sound_stream_alarm_desc">무음에서도, 대개 방해 금지에서도 울립니다. 소리가 클 수 있습니다.</string>
+    <string name="sound_stream_base">이것이 Heidrun 소리의 기본 볼륨이며, 아래 앱 볼륨으로 여기서부터 줄입니다.</string>
     <string name="setting_notif_categories">알림 카테고리</string>
     <string name="setting_notif_categories_desc">Heidrun의 Android 설정을 엽니다. 네트워크마다 멘션, 강조 단어, 개인 메시지가 따로 있으며, 각각 소리, 진동, 중요도를 정하거나 끌 수 있습니다.</string>
     <string name="notif_sounds_explain">Heidrun에는 두 가지 소리가 있습니다. 알림 소리는 Heidrun이 화면에 없을 때 알림과 함께 울리며 Android가 관리합니다. 아래 알림 카테고리에서 휴대폰의 아무 소리로나 바꾸거나, 앱 소리를 알림에 사용으로 Heidrun의 앱 소리를 지정할 수 있습니다. 앱 소리는 Heidrun 고유의 소리로, 설정의 앱 소리에서 볼륨과 함께 설정합니다. 그곳에서 백그라운드에서 소리 재생을 켜면 알림 소리 대신 울립니다.</string>

@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">Birini attığınızda</string>
     <string name="setting_sound_quits">Ağdan çıkışlar</string>
     <string name="setting_sound_sent">Gönderdiğiniz mesajlar</string>
-    <string name="setting_sound_volume">Sesin yüksekliği</string>
+    <string name="setting_sound_volume">Uygulama ses düzeyi</string>
+    <string name="setting_sound_volume_desc">Yalnızca Heidrun\'un seslerini kısar. Yukarıda seçilen ses düzeyi en yüksek sınırdır: sonuna kadar açıkken o ses düzeyi kadar, yarıdayken yarısı kadar yüksek çalar. O ses düzeyinde başka hiçbir şey değişmez. Daha yüksek olması için telefonda o ses düzeyini artırın.</string>
     <string name="setting_sound_stream">Ses düzeyi</string>
     <string name="sound_stream_notification">Bildirim ses düzeyi</string>
     <string name="sound_stream_media">Medya ses düzeyi</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">Telefon sessizde veya titreşimdeyken bile çalar.</string>
     <string name="sound_stream_accessibility_desc">Ekran okuyucunuzun ses düzeyi, yani tek kontrol ikisini de ayarlar. Sessizde, titreşimde ve Rahatsız Etmeyin\'de bile çalar.</string>
     <string name="sound_stream_alarm_desc">Sessizde ve genellikle Rahatsız Etmeyin\'de bile çalar. Yüksek olabilir.</string>
+    <string name="sound_stream_base">Bu, Heidrun\'un seslerinin temel ses düzeyidir; aşağıdaki Uygulama ses düzeyi onları buradan kısar.</string>
     <string name="setting_notif_categories">Bildirim kategorileri</string>
     <string name="setting_notif_categories_desc">Heidrun için Android ayarlarını açar. Orada her ağın kendi Bahsedilmeler, Vurgu sözcükleri ve Özel mesajlar kategorisi vardır; her birinin kendi sesi, titreşimi ve önemi olur ve hepsi kapatılabilir.</string>
     <string name="notif_sounds_explain">Heidrun\'ın iki ses takımı vardır. Bildirim sesleri, Heidrun ekranda değilken bildirimleriyle birlikte çalar ve Android tarafından tutulur: aşağıdaki Bildirim kategorilerinde telefonundaki herhangi bir sesi seçerek değiştirebilir ya da Uygulama içi sesleri bildirimlerde kullan ile onlara Heidrun\'ın seslerini verebilirsin. Uygulama içi sesler Heidrun\'ın kendi sesleridir ve ses düzeyleriyle birlikte Ayarlar, Uygulama içi sesler altında ayarlanır; orada Sesleri arka planda çal açıksa bildirim seslerinin yerine bunlar çalar.</string>

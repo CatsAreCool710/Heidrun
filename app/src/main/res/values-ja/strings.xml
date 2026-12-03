@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">自分がキックしたとき</string>
     <string name="setting_sound_quits">終了</string>
     <string name="setting_sound_sent">送信したメッセージ</string>
-    <string name="setting_sound_volume">サウンドのレベル</string>
+    <string name="setting_sound_volume">アプリの音量</string>
+    <string name="setting_sound_volume_desc">Heidrun のサウンドだけを小さくします。上で選んだ音量が上限です。いちばん上ならその音量と同じ大きさ、真ん中なら半分です。その音量のほかの音は変わりません。もっと大きくするには、スマホでその音量を上げます。</string>
     <string name="setting_sound_stream">サウンドの音量</string>
     <string name="sound_stream_notification">通知の音量</string>
     <string name="sound_stream_media">メディアの音量</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">スマホがサイレントやバイブでも鳴ります。</string>
     <string name="sound_stream_accessibility_desc">スクリーンリーダーの音量なので、1つの操作で両方を調整できます。サイレントやバイブ、おやすみモードでも鳴ります。</string>
     <string name="sound_stream_alarm_desc">サイレントでも、たいていはおやすみモードでも鳴ります。大きな音になることがあります。</string>
+    <string name="sound_stream_base">これが Heidrun のサウンドの基準の音量です。下の「アプリの音量」でここから小さくできます。</string>
     <string name="setting_notif_categories">通知カテゴリ</string>
     <string name="setting_notif_categories_desc">Heidrun の Android 設定を開きます。ネットワークごとにメンション、ハイライト語、プライベートメッセージがあり、それぞれ音、バイブ、重要度を設定でき、オフにもできます。</string>
     <string name="notif_sounds_explain">Heidrun には 2 種類のサウンドがあります。通知音は Heidrun が画面に表示されていないときに通知と一緒に鳴り、Android が管理します。下の「通知カテゴリ」でスマートフォンの任意の音に変えるか、「アプリ内サウンドを通知に使う」で Heidrun のアプリ内サウンドを割り当てられます。アプリ内サウンドは Heidrun 独自の音で、設定の「アプリ内サウンド」で音量とともに設定します。そこで「バックグラウンドでサウンドを再生」をオンにすると、通知音の代わりに鳴ります。</string>

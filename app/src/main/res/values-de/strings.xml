@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">Du kickst jemanden</string>
     <string name="setting_sound_quits">Beenden</string>
     <string name="setting_sound_sent">Gesendete Nachrichten</string>
-    <string name="setting_sound_volume">Tonpegel</string>
+    <string name="setting_sound_volume">App-Lautstärke</string>
+    <string name="setting_sound_volume_desc">Macht nur die Töne von Heidrun leiser. Die oben gewählte Lautstärke ist ihr Höchstwert: ganz aufgedreht spielen sie so laut wie diese Lautstärke, auf halber Stellung halb so laut. Sonst ändert sich an dieser Lautstärke nichts. Damit sie lauter werden, diese Lautstärke am Telefon erhöhen.</string>
     <string name="setting_sound_stream">Lautstärke der Töne</string>
     <string name="sound_stream_notification">Benachrichtigungslautstärke</string>
     <string name="sound_stream_media">Medienlautstärke</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">Spielt auch, wenn das Telefon lautlos oder auf Vibration steht.</string>
     <string name="sound_stream_accessibility_desc">Die Lautstärke deines Screenreaders, sodass ein Regler beides steuert. Spielt auch lautlos, bei Vibration und bei Bitte nicht stören.</string>
     <string name="sound_stream_alarm_desc">Spielt auch lautlos und meist auch bei Bitte nicht stören. Er kann laut sein.</string>
+    <string name="sound_stream_base">Das ist die Grundlautstärke der Töne von Heidrun; App-Lautstärke darunter macht sie von dort aus leiser.</string>
     <string name="setting_notif_categories">Benachrichtigungskategorien</string>
     <string name="setting_notif_categories_desc">Öffnet die Android-Einstellungen für Heidrun. Dort hat jedes Netzwerk eigene Erwähnungen, Hervorhebungswörter und private Nachrichten, jeweils mit eigenem Ton, eigener Vibration und Wichtigkeit, und jede lässt sich ausschalten.</string>
     <string name="notif_sounds_explain">Heidrun hat zwei Gruppen von Tönen. Benachrichtigungstöne spielen mit Heidruns Benachrichtigungen, solange es nicht auf dem Bildschirm ist, und Android verwaltet sie: Ändere sie unten in den Benachrichtigungskategorien, wo du jeden Ton deines Telefons wählen kannst, oder gib ihnen mit „Töne der App für Benachrichtigungen verwenden“ Heidruns eigene Töne. Töne in der App sind Heidruns eigene, eingestellt unter Einstellungen, Töne in der App, samt ihrer Lautstärke; ist dort „Töne im Hintergrund abspielen“ an, spielen sie statt der Benachrichtigungstöne.</string>

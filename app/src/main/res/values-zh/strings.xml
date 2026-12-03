@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">你踢出别人</string>
     <string name="setting_sound_quits">退出</string>
     <string name="setting_sound_sent">你发送的消息</string>
-    <string name="setting_sound_volume">声音大小</string>
+    <string name="setting_sound_volume">应用音量</string>
+    <string name="setting_sound_volume_desc">只调低 Heidrun 自己的声音。上面所选的音量是它们的上限：调到最大时与该音量一样响，调到一半时为一半。该音量上的其他声音不变。要更响，请在手机上调高该音量。</string>
     <string name="setting_sound_stream">声音音量</string>
     <string name="sound_stream_notification">通知音量</string>
     <string name="sound_stream_media">媒体音量</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">手机静音或振动时也会响。</string>
     <string name="sound_stream_accessibility_desc">即读屏软件的音量，一个控制同时调节两者。静音、振动和勿扰模式下也会响。</string>
     <string name="sound_stream_alarm_desc">静音时也会响，勿扰模式下通常也会响。可能较响。</string>
+    <string name="sound_stream_base">这是 Heidrun 声音的基础音量；下面的“应用音量”在此基础上调低。</string>
     <string name="setting_notif_categories">通知类别</string>
     <string name="setting_notif_categories_desc">打开 Heidrun 的 Android 设置。每个网络都有自己的提及、高亮词和私信类别，各自有声音、振动和重要程度，也都可以关闭。</string>
     <string name="notif_sounds_explain">Heidrun 有两组声音。通知声音在 Heidrun 不在屏幕上时随通知播放，由 Android 保存：可在下方的“通知类别”中改为手机上的任意声音，或用“将应用内声音用于通知”给它们设置 Heidrun 的应用内声音。应用内声音是 Heidrun 自己的声音，在设置的“应用内声音”中设置，包括音量；若在那里打开“在后台播放声音”，它们会代替通知声音播放。</string>

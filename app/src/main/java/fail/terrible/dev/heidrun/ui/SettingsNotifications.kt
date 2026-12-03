@@ -281,7 +281,8 @@ item(key = "app_sound_stream") {
             ),
             current = s.appSoundStream,
         ) { v -> onUpdate { copy(appSoundStream = v) } }
-        // What the chosen channel means: its volume, and when it stays quiet.
+        // What the chosen channel means: its volume, when it stays quiet, and that App volume
+        // turns Heidrun down from it.
         Text(
             stringResource(
                 when (s.appSoundStream) {
@@ -290,7 +291,7 @@ item(key = "app_sound_stream") {
                     AppSoundStream.ACCESSIBILITY -> R.string.sound_stream_accessibility_desc
                     AppSoundStream.ALARM -> R.string.sound_stream_alarm_desc
                 }
-            ),
+            ) + " " + stringResource(R.string.sound_stream_base),
             style = MaterialTheme.typography.bodySmall,
         )
     }
@@ -302,6 +303,7 @@ item(key = "app_sound_volume") {
         Text(volumeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
         RemoteSafeSlider(s.appSoundVolume, { v -> onUpdate { copy(appSoundVolume = v) } }, 0f..1f, 0.1f,
             volumeLabel, volumeValue, steps = 9)
+        Text(stringResource(R.string.setting_sound_volume_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 // Which buffers sound: the one on screen, the one you're in, or all.

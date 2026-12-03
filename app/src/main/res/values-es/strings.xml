@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">Expulsas a alguien</string>
     <string name="setting_sound_quits">Desconexiones</string>
     <string name="setting_sound_sent">Mensajes que envías</string>
-    <string name="setting_sound_volume">Nivel de los sonidos</string>
+    <string name="setting_sound_volume">Volumen de la app</string>
+    <string name="setting_sound_volume_desc">Baja solo los sonidos de Heidrun. El volumen elegido arriba es su máximo: al tope suenan tan fuerte como ese volumen; a la mitad, la mitad de fuerte. Nada más cambia en ese volumen. Para que suenen más fuerte, sube ese volumen en el teléfono.</string>
     <string name="setting_sound_stream">Volumen de los sonidos</string>
     <string name="sound_stream_notification">Volumen de notificaciones</string>
     <string name="sound_stream_media">Volumen multimedia</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">Suena aunque el teléfono esté en silencio o vibración.</string>
     <string name="sound_stream_accessibility_desc">El volumen de tu lector de pantalla, así un solo control ajusta ambos. Suena incluso en silencio o vibración y en No molestar.</string>
     <string name="sound_stream_alarm_desc">Suena incluso en silencio y, normalmente, en No molestar. Puede ser fuerte.</string>
+    <string name="sound_stream_base">Es el volumen base de los sonidos de Heidrun; Volumen de la app, abajo, los baja a partir de ahí.</string>
     <string name="setting_notif_categories">Categorías de notificaciones</string>
     <string name="setting_notif_categories_desc">Abre los ajustes de Android para Heidrun. Allí cada red tiene sus propias Menciones, Palabras destacadas y Mensajes privados, cada una con su sonido, vibración e importancia, y cualquiera se puede desactivar.</string>
     <string name="notif_sounds_explain">Heidrun tiene dos conjuntos de sonidos. Los sonidos de notificación suenan con las notificaciones de Heidrun cuando no está en pantalla, y Android los guarda: cámbialos abajo, en Categorías de notificaciones, donde puedes elegir cualquier sonido del teléfono, o dales los sonidos de la app con Usar los sonidos de la app en las notificaciones. Los sonidos de la app son los propios de Heidrun, configurados en Ajustes, Sonidos de la app, con su volumen; con Reproducir sonidos en segundo plano activado allí, suenan en lugar de los de notificación.</string>

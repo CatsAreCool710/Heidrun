@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">Kirúgsz valakit</string>
     <string name="setting_sound_quits">Kilépések a hálózatról</string>
     <string name="setting_sound_sent">Elküldött üzeneteid</string>
-    <string name="setting_sound_volume">Hangszint</string>
+    <string name="setting_sound_volume">Alkalmazás hangereje</string>
+    <string name="setting_sound_volume_desc">Csak a Heidrun hangjait halkítja. A fent választott hangerő a legtöbb, amennyi lehetnek: teljesen feltekerve olyan hangosan szólnak, mint az a hangerő, félúton feleannyira. Más nem változik azon a hangerőn. Hangosabbhoz a telefonon azt a hangerőt kell feljebb venni.</string>
     <string name="setting_sound_stream">Hangerő</string>
     <string name="sound_stream_notification">Értesítési hangerő</string>
     <string name="sound_stream_media">Médiahangerő</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">Akkor is szól, ha a telefon néma vagy rezgő módban van.</string>
     <string name="sound_stream_accessibility_desc">A képernyőolvasód hangereje, így egy szabályzó állítja mindkettőt. Néma és rezgő módban, valamint Ne zavarjanak alatt is szól.</string>
     <string name="sound_stream_alarm_desc">Néma módban és többnyire Ne zavarjanak alatt is szól. Hangos lehet.</string>
+    <string name="sound_stream_base">Ez a Heidrun hangjainak alap hangereje; az alatta lévő Alkalmazás hangereje innen halkítja őket.</string>
     <string name="setting_notif_categories">Értesítési kategóriák</string>
     <string name="setting_notif_categories_desc">Megnyitja a Heidrun Android-beállításait. Ott minden hálózatnak saját Említések, Kiemelő szavak és Privát üzenetek kategóriája van, mindegyiknek saját hangja, rezgése és fontossága, és bármelyik kikapcsolható.</string>
     <string name="notif_sounds_explain">A Heidrunnak kétféle hangja van. Az értesítési hangok a Heidrun értesítéseivel szólnak, amikor nincs a képernyőn, és az Android tárolja őket: alább, az Értesítési kategóriákban módosíthatod őket, ahol a telefon bármely hangját választhatod, vagy megadhatod nekik az alkalmazás hangjait Az alkalmazás hangjai az értesítésekhez gombbal. Az alkalmazáshangok a Heidrun sajátjai, a Beállítások, Alkalmazáshangok alatt állíthatók, a hangerejükkel együtt; ha ott be van kapcsolva a Hangok lejátszása a háttérben, az értesítési hangok helyett ezek szólnak.</string>

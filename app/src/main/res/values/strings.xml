@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">You kick someone</string>
     <string name="setting_sound_quits">Quits</string>
     <string name="setting_sound_sent">Messages you send</string>
-    <string name="setting_sound_volume">Sound level</string>
+    <string name="setting_sound_volume">App volume</string>
+    <string name="setting_sound_volume_desc">Turns down only Heidrun\'s sounds. The volume chosen above is the most they can be: all the way up, they play as loud as that volume; halfway, half as loud. Nothing else on that volume changes. To make them louder, turn that volume up on your phone.</string>
     <string name="setting_sound_stream">Sound volume</string>
     <string name="sound_stream_notification">Notification volume</string>
     <string name="sound_stream_media">Media volume</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">Plays even when the phone is on silent or vibrate.</string>
     <string name="sound_stream_accessibility_desc">Your screen reader\'s volume, so one control sets both. Plays even on silent or vibrate, and in Do Not Disturb.</string>
     <string name="sound_stream_alarm_desc">Plays even on silent and, usually, in Do Not Disturb. It can be loud.</string>
+    <string name="sound_stream_base">This is the base volume for Heidrun\'s sounds; App volume below turns them down from there.</string>
     <string name="setting_notif_categories">Notification categories</string>
     <string name="setting_notif_categories_desc">Opens Android\'s settings for Heidrun. Each network has its own Mentions, Highlight words and Private messages there, each with its own sound, vibration and importance, and any of them can be turned off.</string>
     <string name="notif_sounds_explain">Heidrun has two sets of sounds. Notification sounds play with Heidrun\'s notifications while it isn\'t on screen, and Android keeps them: change them in Notification categories, below, where you can pick any sound on your phone, or give them Heidrun\'s in-app sounds with Use in-app sounds for notifications. In-app sounds are Heidrun\'s own, set in Settings, In-app sounds, with their volume; with Play sounds in the background on there, they play instead of notification sounds.</string>

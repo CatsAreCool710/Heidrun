@@ -2,6 +2,8 @@
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.9.2] Unreleased
+### Changed
+- Sound level is now App volume, and says what it does: it turns down only Heidrun's sounds, from the Sound volume chosen above it, which says it's their base volume.
 
 ## [1.9.1] 2026-12-03
 ### Added

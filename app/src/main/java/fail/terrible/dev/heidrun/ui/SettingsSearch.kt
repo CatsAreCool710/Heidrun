@@ -300,7 +300,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.setting_sound_stream, SettingsCategory.SOUNDS,
         keywords = "volume channel stream accessibility media alarm notification silent vibrate loud"),
     SettingsSearchEntry(R.string.setting_sound_volume, SettingsCategory.SOUNDS,
-        keywords = "volume loudness level quiet loud"),
+        descRes = R.string.setting_sound_volume_desc, keywords = "volume loudness sound level quiet loud app slider"),
     SettingsSearchEntry(R.string.vibration_intensity, SettingsCategory.NOTIFICATIONS,
         keywords = "vibrate haptic strength"),
 

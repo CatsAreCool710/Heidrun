@@ -715,7 +715,8 @@
     <string name="setting_sound_own_kick">Wyrzucasz kogoś</string>
     <string name="setting_sound_quits">Odejścia z sieci</string>
     <string name="setting_sound_sent">Wysyłane wiadomości</string>
-    <string name="setting_sound_volume">Poziom dźwięków</string>
+    <string name="setting_sound_volume">Głośność aplikacji</string>
+    <string name="setting_sound_volume_desc">Ścisza tylko dźwięki Heidrun. Głośność wybrana wyżej to ich maksimum: na samej górze grają tak głośno jak ta głośność, w połowie o połowę ciszej. Nic innego na tej głośności się nie zmienia. Aby były głośniejsze, zwiększ tę głośność w telefonie.</string>
     <string name="setting_sound_stream">Głośność dźwięków</string>
     <string name="sound_stream_notification">Głośność powiadomień</string>
     <string name="sound_stream_media">Głośność multimediów</string>
@@ -725,6 +726,7 @@
     <string name="sound_stream_media_desc">Gra nawet, gdy telefon jest wyciszony lub na wibracjach.</string>
     <string name="sound_stream_accessibility_desc">Głośność czytnika ekranu, więc jedna regulacja ustawia obie. Gra nawet w trybie cichym, na wibracjach i w Nie przeszkadzać.</string>
     <string name="sound_stream_alarm_desc">Gra nawet w trybie cichym i zwykle w Nie przeszkadzać. Może być głośno.</string>
+    <string name="sound_stream_base">To podstawowa głośność dźwięków Heidrun; Głośność aplikacji poniżej ścisza je od tego poziomu.</string>
     <string name="setting_notif_categories">Kategorie powiadomień</string>
     <string name="setting_notif_categories_desc">Otwiera ustawienia Androida dla Heidrun. Każda sieć ma tam własne Wzmianki, Słowa wyróżniające i Prywatne wiadomości, każde z własnym dźwiękiem, wibracją i ważnością, a każde można wyłączyć.</string>
     <string name="notif_sounds_explain">Heidrun ma dwa zestawy dźwięków. Dźwięki powiadomień grają z powiadomieniami Heidrun, gdy nie jest na ekranie, i przechowuje je Android: zmień je poniżej w Kategoriach powiadomień, gdzie możesz wybrać dowolny dźwięk z telefonu, albo nadaj im dźwięki aplikacji przyciskiem Użyj dźwięków aplikacji do powiadomień. Dźwięki w aplikacji to własne dźwięki Heidrun, ustawiane w Ustawienia, Dźwięki w aplikacji, razem z głośnością; gdy jest tam włączone Odtwarzaj dźwięki w tle, grają zamiast dźwięków powiadomień.</string>

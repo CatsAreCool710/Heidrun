@@ -117,4 +117,19 @@ class VmClosedQueryTest : VmTest() {
         h.hear("@time=${now.plusSeconds(2)} :bob!b@h PRIVMSG me :now")
         assertTrue(h.isOpen("bob"))
     }
+
+    @Test
+    fun aServerWhoseClockIsSlowStillHasItsReplyReopenIt() {
+        // The server's clock is 90 s behind the phone's. With no echo of it, your own line has
+        // only the phone's time, which is ahead of anything the server stamps for a while yet.
+        val now = java.time.Instant.now()
+        val h = app(caps = "batch server-time draft/chathistory")
+        h.hear("@time=${now.minusSeconds(90)} :bob!b@h PRIVMSG me :hi")
+        h.vm.sendInput("hello", h.key("bob"))
+        h.waitFor { h.vm.state.value.buffers[h.key("bob")]?.messages?.any { it.text == "hello" } == true }
+        h.vm.finishClose(h.key("bob"), deleteHistory = false, parted = false)
+        // bob answers 30 s after the close, by the server's clock.
+        h.listed("bob", now.minusSeconds(60).toString())
+        assertTrue(h.isOpen("bob"))
+    }
 }

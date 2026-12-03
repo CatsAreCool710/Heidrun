@@ -16,14 +16,14 @@ Binaries: https://github.com/CatsAreCool710/Heidrun/releases/download/v%v/heidru
 AllowedAPKSigningKeys: FILL_IN
 
 Builds:
-  - versionName: 1.8.6
-    versionCode: 1291
-    commit: v1.8.6
+  - versionName: 1.9.0
+    versionCode: 1294
+    commit: v1.9.0
     subdir: app
     gradle:
       - yes
 
 AutoUpdateMode: Version v%v
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 1.8.6
-CurrentVersionCode: 1291
+CurrentVersion: 1.9.0
+CurrentVersionCode: 1294

@@ -1,0 +1,3 @@
+The app is now Heidrun, spelled as the goat of Norse myth, with a new app ID, fail.terrible.dev.heidrun. It installs as a new app: export a backup from the old one, Heydrun, and restore it here.
+
+See the full changelog on GitHub.

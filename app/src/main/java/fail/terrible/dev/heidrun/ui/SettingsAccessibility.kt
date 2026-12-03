@@ -240,8 +240,8 @@ item(key = "speech_extras") {
 item(key = "speech_extras_desc") {
     Text(stringResource(R.string.setting_speech_extras_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth())
 }
-for ((extra, label) in SPEECH_EXTRA_ROWS) item(key = "speech_extra_${extra.name}") {
-    SettingToggle(stringResource(label), extra in s.speechExtras) {
+for ((extra, label, hint) in SPEECH_EXTRA_ROWS) item(key = "speech_extra_${extra.name}") {
+    SettingToggle(stringResource(label), extra in s.speechExtras, description = stringResource(hint)) {
         onUpdate { copy(speechExtras = if (extra in speechExtras) speechExtras - extra else speechExtras + extra) }
     }
 }
@@ -463,14 +463,15 @@ internal data class SpeechLevelRow(val level: SpeechLevel, val label: Int, val d
 
 /** The reading levels' switches by heading, as Settings shows them and search finds them. */
 /** Also read with each message: each thing said with a message besides its line, in the order it's said. */
-internal val SPEECH_EXTRA_ROWS: List<Pair<SpeechExtra, Int>> = listOf(
-    SpeechExtra.OPER to R.string.speech_extra_oper,
-    SpeechExtra.BOT to R.string.speech_extra_bot,
-    SpeechExtra.ENCRYPTION to R.string.speech_extra_encryption,
-    SpeechExtra.DISPLAY_NAME to R.string.speech_extra_display_name,
-    SpeechExtra.READ to R.string.speech_extra_read,
-    SpeechExtra.REACTIONS to R.string.speech_extra_reactions,
-    SpeechExtra.POSITION to R.string.speech_extra_position,
+/** Each of Also read with each message: what it is, its label, and a hint at what's said and where. */
+internal val SPEECH_EXTRA_ROWS: List<Triple<SpeechExtra, Int, Int>> = listOf(
+    Triple(SpeechExtra.OPER, R.string.speech_extra_oper, R.string.speech_extra_oper_desc),
+    Triple(SpeechExtra.BOT, R.string.speech_extra_bot, R.string.speech_extra_bot_desc),
+    Triple(SpeechExtra.ENCRYPTION, R.string.speech_extra_encryption, R.string.speech_extra_encryption_desc),
+    Triple(SpeechExtra.DISPLAY_NAME, R.string.speech_extra_display_name, R.string.speech_extra_display_name_desc),
+    Triple(SpeechExtra.READ, R.string.speech_extra_read, R.string.speech_extra_read_desc),
+    Triple(SpeechExtra.REACTIONS, R.string.speech_extra_reactions, R.string.speech_extra_reactions_desc),
+    Triple(SpeechExtra.POSITION, R.string.speech_extra_position, R.string.speech_extra_position_desc),
 )
 
 internal val SPEECH_LEVEL_GROUPS: List<Pair<Int, List<SpeechLevelRow>>> = listOf(

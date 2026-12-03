@@ -150,11 +150,11 @@ These change what you hear when you swipe to a message, what a braille display s
 - **Strip brackets**: leaves out the brackets around the time and nick, and around a notice's sender, read as "NickServ: hi", in case your screen reader speaks punctuation. Event lines are read as shown, "* bob has joined" with its star, so your screen reader's punctuation setting decides what you hear.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
 - **Brief wording**: off by default. Shorter joins, parts and quits for a braille display and for speech: no user@host. The screen still shows it.
-- **Also read with each message**: what a message says besides its time, nick and text, when you swipe to it, on a braille display and with the review keys. Each is a switch, and all start on:
+- **Also read with each message**: what a message says besides its time, nick and text, when you swipe to it, on a braille display and with the review keys. Each is a switch with a hint below it, and all start on:
   - **Operator**: "[oper]" before a message from an IRC operator.
   - **Bot**: "[bot]" before a message from a bot, as the server marks it.
   - **Encrypted or Off-the-Record**: how a message was encrypted, such as "[encrypted]" or "[Off-the-Record]".
-  - **Display name**: the sender's display name after the nick, such as "(Robert)", when it isn't just the nick again.
+  - **Display name**: the name someone chose besides their nick, after their message, such as "(Robert)", when the server shares one and it isn't just the nick again. The nick is always said.
   - **Read receipts**: "Read" after your message in a query once they've read it.
   - **Reactions**: who reacted with what, after the message.
   - **Place in the list, such as 37 of 400**: where the message is in the conversation.

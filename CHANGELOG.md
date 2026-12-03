@@ -2,7 +2,10 @@
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.9.1] Unreleased
+### Added
+- Also read with each message, under How messages read: a switch each for Operator, Bot, Encrypted or Off-the-Record, Display name, Read receipts, Reactions and Place in the list, for the list, braille and the review keys. Read aloud says these too, off by default, adds them to messages read aloud.
 ### Changed
+- Brief wording now only leaves out user@host in joins, parts and quits; with it on before, Place in the list starts off.
 - A network's Server password is in its Connection settings, after the port, with Server type and the bouncer's login fields next. Auto-connect has just the connecting switches.
 - A network's NickServ password has its own field, under Identity, kept encrypted like its other passwords: Heidrun identifies with it as you connect, and saves there the one you give when NickServ asks. The Service auth command is now the Custom login command, for other services, sent only while NickServ password is empty.
 

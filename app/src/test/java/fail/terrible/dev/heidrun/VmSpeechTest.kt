@@ -58,6 +58,39 @@ class VmSpeechTest : VmTest() {
     }
 
     @Test
+    fun readAloudSaysABotOnlyWhenAskedTo() {
+        val off = app()
+        val bot = off.ctx.getString(R.string.chat_bot_prefix).trim()
+        off.join("#c", "helper")
+        off.look("#c")
+        off.newSpeech()
+        off.hear("@bot :helper!h@h PRIVMSG #c :beep")
+        val plain = off.newSpeech()
+        assertTrue(plain.toString(), plain.any { "beep" in it } && plain.none { bot in it })
+        off.close()
+
+        val on = app { copy(readAloudExtras = true) }
+        on.join("#c", "helper")
+        on.look("#c")
+        on.newSpeech()
+        on.hear("@bot :helper!h@h PRIVMSG #c :beep")
+        val said = on.newSpeech()
+        assertTrue(said.toString(), said.any { it.startsWith(bot) && "beep" in it })
+    }
+
+    @Test
+    fun readAloudLeavesOutWhatsUnticked() {
+        val h = app { copy(readAloudExtras = true, speechExtras = SpeechExtra.entries.toSet() - SpeechExtra.BOT) }
+        h.join("#c", "helper")
+        h.look("#c")
+        h.newSpeech()
+        h.hear("@bot :helper!h@h PRIVMSG #c :beep")
+        val said = h.newSpeech()
+        val bot = h.ctx.getString(R.string.chat_bot_prefix).trim()
+        assertTrue(said.toString(), said.any { "beep" in it } && said.none { bot in it })
+    }
+
+    @Test
     fun readingKeepsTheScreenOnOnlyWhenAskedTo() {
         val off = app()
         off.join("#c", "alice")

@@ -1541,7 +1541,7 @@ internal fun IrcViewModel.append(
         // are always read.
         val always = isConnAlert || isCommandResult || effectiveHighlight
         if (always || !speechBusy(bufferKey)) {
-            val spokenHere = speechFor(from, spokenText ?: text, isAction, msg.shownTimeMs(_state.value.settings.showServerTime), encryption, unencrypted)
+            val spokenHere = readAloudWords(bufferKey, msg, from, spokenText ?: text, isAction, encryption, unencrypted)
             val spoken = if (isActivelyVisible) spokenHere else speechWhere(bufferKey, spokenHere)
             // A script's SPEAK handler may reword it or keep it quiet; an encrypted line only
             // reaches it when scripts may read encrypted messages.
@@ -1577,7 +1577,7 @@ internal fun IrcViewModel.append(
     if (readsFromOther && (effectiveHighlight || !speechBusy(bufferKey))) {
         // A notice is shown as "* <NickServ> text"; it's read as the text, from its sender.
         val line = if (noticeFrom != null) text.removePrefix("* <$noticeFrom> ").removePrefix("<$noticeFrom> ") else text
-        val spoken = speechWhere(bufferKey, speechFor(announceFrom, line, isAction, msg.shownTimeMs(_state.value.settings.showServerTime), encryption, unencrypted))
+        val spoken = speechWhere(bufferKey, readAloudWords(bufferKey, msg, announceFrom, line, isAction, encryption, unencrypted))
         val said = if (mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
             scriptEngine.onSpeak(splitKey(bufferKey).first, splitKey(bufferKey).second, announceFrom, spoken, isPrivate, isMine = false)
         else fail.terrible.dev.heidrun.script.TextResult(spoken, false)
@@ -1757,6 +1757,26 @@ private fun IrcViewModel.speechWhere(bufferKey: String, spoken: String): String 
     }
 }
 
+/**
+ * The words read aloud for [msg] as it arrives: its line, as [speechFor] has it, and with Read
+ * aloud says these too on, what Also read with each message adds to it, but for reactions, which
+ * come later. Off, it's the line alone, encryption label and all, as always.
+ */
+private fun IrcViewModel.readAloudWords(
+    bufferKey: String,
+    msg: UiMessage,
+    from: String?,
+    text: String,
+    isAction: Boolean,
+    encryption: fail.terrible.dev.heidrun.crypto.E2eScheme?,
+    unencrypted: Boolean,
+): String {
+    val s = _state.value.settings
+    val line = speechFor(from, text, isAction, msg.shownTimeMs(s.showServerTime), encryption, unencrypted,
+        encryptionLabel = !s.readAloudExtras || SpeechExtra.ENCRYPTION in s.speechExtras)
+    return if (s.readAloudExtras) withSpeechExtras(splitKey(bufferKey).first, msg, line, reactions = false) else line
+}
+
 /** How long after a typed command its local result lines are read out: see lastUserCommandAtMs. */
 private const val COMMAND_RESULT_WINDOW_MS = 3_000L
 
@@ -1775,6 +1795,8 @@ internal fun IrcViewModel.speechFor(
     ts: Long,
     encryption: fail.terrible.dev.heidrun.crypto.E2eScheme?,
     unencrypted: Boolean = false,
+    /** Whether an encrypted line's label is said; a line sent unencrypted is always said so. */
+    encryptionLabel: Boolean = true,
 ): String {
     val s = _state.value.settings
     // The time is read only while the chat shows it, where Read the time says.
@@ -1784,7 +1806,7 @@ internal fun IrcViewModel.speechFor(
     } else {
         ""
     }
-    val encPrefix = encryption?.let { appContext.getString(encryptionPrefixRes(it)) + " " }
+    val encPrefix = encryption?.takeIf { encryptionLabel }?.let { appContext.getString(encryptionPrefixRes(it)) + " " }
         ?: if (unencrypted) appContext.getString(R.string.chat_not_encrypted_prefix) + " " else ""
     // Brief wording leaves the user@host out of joins, parts and quits: "alice has joined #rust".
     val plain = stripIrcFormatting(text).let { t ->
@@ -1806,9 +1828,40 @@ internal fun IrcViewModel.speechFor(
 /** "(user@host)" in an event line, with the space before it. */
 private val BRIEF_USERHOST = Regex("\\s*\\([^()\\s]*@[^()\\s]*\\)")
 
-/** The words read for [m], as [speechFor]. */
+/** The words read for [m], as [speechFor], with its encryption label as Also read with each message says. */
 fun IrcViewModel.spokenMessage(m: UiMessage): String =
-    speechFor(m.from, m.text, m.isAction, m.shownTimeMs(_state.value.settings.showServerTime), m.encryption, m.unencrypted)
+    speechFor(m.from, m.text, m.isAction, m.shownTimeMs(_state.value.settings.showServerTime), m.encryption, m.unencrypted,
+        encryptionLabel = SpeechExtra.ENCRYPTION in _state.value.settings.speechExtras)
+
+/**
+ * [line], the words read for [m], with what's said around it as Also read with each message
+ * chooses: operator and bot first, then the display name, who relayed it, which is always said,
+ * and, with [reactions], its reactions. Read receipts and the place in the list are the list's own.
+ */
+internal fun IrcViewModel.withSpeechExtras(netId: String, m: UiMessage, line: String, reactions: Boolean = true): String {
+    val st = _state.value
+    val extras = st.settings.speechExtras
+    val before = listOfNotNull(
+        appContext.getString(R.string.chat_oper_prefix).takeIf { m.fromOper && SpeechExtra.OPER in extras },
+        appContext.getString(R.string.chat_bot_prefix).takeIf { m.fromBot && SpeechExtra.BOT in extras },
+    )
+    // As the list shows it: after the nick, and not when it only repeats the nick.
+    val displayName = m.from?.withoutNickPrefix()?.takeIf { SpeechExtra.DISPLAY_NAME in extras }?.let { nick ->
+        st.connections[netId]?.displayNames?.get(nick.lowercase())?.takeIf { !it.equals(nick, ignoreCase = true) }
+    }
+    val after = listOfNotNull(
+        displayName?.let { "($it)" },
+        m.relayedBy?.let { appContext.getString(R.string.chat_relayed_via, it) },
+    )
+    val reacted = if (reactions && SpeechExtra.REACTIONS in extras) {
+        reactionsInWords(appContext.resources, m.reactions, st.connections[netId]?.myNick)
+    } else null
+    return saidAround(before, line, after) + (reacted?.let { ". $it" } ?: "")
+}
+
+/** What the review keys read for [m]: its words with what's said around it, as the list says it. */
+fun IrcViewModel.reviewSpeech(m: UiMessage, netId: String = splitKey(_state.value.selectedBuffer).first): String =
+    withSpeechExtras(netId, m, spokenMessage(m))
 
 /** Says [text] now through the chosen speech engine, as for reviewing messages. */
 fun IrcViewModel.speakNow(text: String) = announceForScreenReader(text)

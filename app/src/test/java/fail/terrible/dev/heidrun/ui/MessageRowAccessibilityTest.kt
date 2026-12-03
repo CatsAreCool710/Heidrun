@@ -38,6 +38,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.NickStyle
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.SpeechExtra
 import fail.terrible.dev.heidrun.UiMessage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -74,12 +75,14 @@ class MessageRowAccessibilityTest {
         onDelete: (() -> Unit)? = null,
         onAddReaction: ((String) -> Unit)? = null,
         myNick: String? = "me",
+        extras: Set<SpeechExtra> = SpeechExtra.entries.toSet(),
     ) {
         rule.setContent {
             MaterialTheme {
                 CompositionLocalProvider(
                     LocalMessageSpeech provides { msg -> "${msg.from} ${msg.text}" },
                     LocalListPosition provides ListPosition(37, 400),
+                    LocalSpeechExtras provides extras,
                 ) {
                     SingleMessageItem(
                         m = m, readByPeer = readByPeer, ts = "12:00", nickStyle = NickStyle.ANGLE, timestampColor = null,
@@ -162,6 +165,18 @@ class MessageRowAccessibilityTest {
         show(msg("hi", "bob", "m1", "oper"), displayName = "Robert")
         val said = str(R.string.chat_oper_prefix).trim() + " bob hi, (Robert)"
         rule.onNodeWithContentDescription(said).assertExists()
+    }
+
+    @Test
+    fun aBotIsSaidFirst() {
+        show(msg("hi", "bob", "m1", "bot"))
+        rule.onNodeWithContentDescription(str(R.string.chat_bot_prefix).trim() + " bob hi").assertExists()
+    }
+
+    @Test
+    fun whatsUntickedIsntSaid() {
+        show(msg("hi", "bob", "m1", "oper", "bot"), displayName = "Robert", extras = emptySet())
+        rule.onNodeWithContentDescription("bob hi").assertExists()
     }
 
     @Test

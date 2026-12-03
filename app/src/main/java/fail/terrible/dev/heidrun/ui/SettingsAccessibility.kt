@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.SpeechEngine
+import fail.terrible.dev.heidrun.SpeechExtra
 import fail.terrible.dev.heidrun.SpeechLevel
 import fail.terrible.dev.heidrun.actionFor
 import fail.terrible.dev.heidrun.keyFor
@@ -230,6 +231,23 @@ item(key = "speech_brief") {
         SettingToggle(stringResource(R.string.setting_speech_brief), s.speechBrief, description = stringResource(R.string.setting_speech_brief_desc)) {
             onUpdate { copy(speechBrief = !speechBrief) }
         }
+    }
+}
+// What's said with a message besides its line, one switch each, then whether read-aloud says them too.
+item(key = "speech_extras") {
+    Heading(stringResource(R.string.setting_speech_extras), style = MaterialTheme.typography.titleSmall, fontWeight = null)
+}
+item(key = "speech_extras_desc") {
+    Text(stringResource(R.string.setting_speech_extras_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth())
+}
+for ((extra, label) in SPEECH_EXTRA_ROWS) item(key = "speech_extra_${extra.name}") {
+    SettingToggle(stringResource(label), extra in s.speechExtras) {
+        onUpdate { copy(speechExtras = if (extra in speechExtras) speechExtras - extra else speechExtras + extra) }
+    }
+}
+item(key = "read_aloud_extras") {
+    SettingToggle(stringResource(R.string.setting_read_aloud_extras), s.readAloudExtras, description = stringResource(R.string.setting_read_aloud_extras_desc)) {
+        onUpdate { copy(readAloudExtras = !readAloudExtras) }
     }
 }
 item(key = "speech_units") {
@@ -444,6 +462,17 @@ item(key = "keys_reset_all") {
 internal data class SpeechLevelRow(val level: SpeechLevel, val label: Int, val desc: Int? = null)
 
 /** The reading levels' switches by heading, as Settings shows them and search finds them. */
+/** Also read with each message: each thing said with a message besides its line, in the order it's said. */
+internal val SPEECH_EXTRA_ROWS: List<Pair<SpeechExtra, Int>> = listOf(
+    SpeechExtra.OPER to R.string.speech_extra_oper,
+    SpeechExtra.BOT to R.string.speech_extra_bot,
+    SpeechExtra.ENCRYPTION to R.string.speech_extra_encryption,
+    SpeechExtra.DISPLAY_NAME to R.string.speech_extra_display_name,
+    SpeechExtra.READ to R.string.speech_extra_read,
+    SpeechExtra.REACTIONS to R.string.speech_extra_reactions,
+    SpeechExtra.POSITION to R.string.speech_extra_position,
+)
+
 internal val SPEECH_LEVEL_GROUPS: List<Pair<Int, List<SpeechLevelRow>>> = listOf(
     R.string.speech_levels_messages to listOf(
         SpeechLevelRow(SpeechLevel.PUBLIC, R.string.speech_level_public),

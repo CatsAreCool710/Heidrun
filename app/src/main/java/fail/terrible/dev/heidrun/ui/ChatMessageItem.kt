@@ -126,8 +126,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import fail.terrible.dev.heidrun.NickStyle
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.SpeechExtra
 import fail.terrible.dev.heidrun.UiMessage
 import fail.terrible.dev.heidrun.encryptionPrefixRes
+import fail.terrible.dev.heidrun.reactionsInWords
+import fail.terrible.dev.heidrun.saidAround
 import fail.terrible.dev.heidrun.withoutNickPrefix
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -251,8 +254,10 @@ internal fun SingleMessageItem(
     val reduceMotion = LocalReduceMotion.current
     // The same words read-aloud uses, so swiping and listening agree (order, time, brackets).
     val spokenText = LocalMessageSpeech.current?.invoke(m)
+    // What Also read with each message has said with it besides its line.
+    val extras = LocalSpeechExtras.current
     // Its reactions, said with it, as Google Messages does: "Reactions: ❤, reacted by you, Cait".
-    val reactionsSaid = reactionsSummary(m.reactions, myNick)
+    val reactionsSaid = if (SpeechExtra.REACTIONS in extras) reactionsInWords(androidx.compose.ui.platform.LocalResources.current, m.reactions, myNick) else null
     // After a jump lands here, focus comes here too: a FocusRequester for keyboards and remotes,
     // with the focused property below for screen readers on a touch screen, where a row can't
     // take input focus.
@@ -429,15 +434,16 @@ internal fun SingleMessageItem(
         // What the drawn line marks, said with the spoken version that replaces it: an operator's
         // star and a bot's icon first, then the display name, who relayed it (so a bridged nick
         // can't pass as a person), and whether it was read.
+        // Each as Also read with each message chooses; who relayed it is always said.
         val saidBefore = listOfNotNull(
-            stringResource(R.string.chat_oper_prefix).takeIf { m.fromOper },
-            stringResource(R.string.chat_bot_prefix).takeIf { m.fromBot },
-        ).joinToString("") { it.trim() + " " }
+            stringResource(R.string.chat_oper_prefix).takeIf { m.fromOper && SpeechExtra.OPER in extras },
+            stringResource(R.string.chat_bot_prefix).takeIf { m.fromBot && SpeechExtra.BOT in extras },
+        )
         val saidAfter = listOfNotNull(
-            displayName?.let { "($it)" },
+            displayName?.takeIf { SpeechExtra.DISPLAY_NAME in extras }?.let { "($it)" },
             m.relayedBy?.let { stringResource(R.string.chat_relayed_via, it) },
-            readLabel.takeIf { readByPeer },
-        ).joinToString("") { ", $it" }
+            readLabel.takeIf { readByPeer && SpeechExtra.READ in extras },
+        )
         // Whether the message itself, not a link inside it, has keyboard focus.
         var messageFocused by remember { mutableStateOf(false) }
         Box(
@@ -553,7 +559,7 @@ internal fun SingleMessageItem(
                     // A held message is only dimmed on screen; say it is still sending.
                     // "37 of 400": where this message is in the backlog.
                     listPosition?.let { collectionItemInfo = CollectionItemInfo(it.row, 1, 0, 1) }
-                    if (spokenText != null && !copyRangeMode) contentDescription = saidBefore + spokenText + saidAfter + (reactionsSaid?.let { ". $it" } ?: "")
+                    if (spokenText != null && !copyRangeMode) contentDescription = saidAround(saidBefore, spokenText, saidAfter) + (reactionsSaid?.let { ". $it" } ?: "")
                     if (m.pending) stateDescription = sendingLabel
                     else if (m.failed) stateDescription = notDeliveredLabel
                     else if (isFindCurrent) stateDescription = findCurrentLabel
@@ -898,25 +904,6 @@ internal fun ReactionDetailsSheet(
 }
 
 /**
- * A message's reactions in words, for what a screen reader says of it: the most used first,
- * and you first among those who reacted, as "you". Null with none.
- */
-@Composable
-private fun reactionsSummary(reactions: Map<String, Set<String>>, myNick: String?): String? {
-    if (reactions.isEmpty()) return null
-    val res = androidx.compose.ui.platform.LocalResources.current
-    val you = stringResource(R.string.chat_reaction_you)
-    fun isMe(nick: String) = myNick != null && nick.equals(myNick, ignoreCase = true)
-    val each = reactions.entries
-        .sortedWith(compareByDescending<Map.Entry<String, Set<String>>> { it.value.size }.thenBy { it.key })
-        .joinToString("; ") { (text, nicks) ->
-            val names = nicks.sortedBy { !isMe(it) }.map { if (isMe(it)) you else it }
-            res.getString(R.string.chat_reaction_cd, text, names.joinToString(", "))
-        }
-    return stringResource(R.string.chat_reactions_summary, each)
-}
-
-/**
  * The reactions on a message, as chips beneath it. Sized to their content, since draft/react
  * takes a short word as readily as an emoji, and truncated so one cannot take the row. A chip
  * the user is part of is filled. Tapping toggles their own reaction; a long press shows who
@@ -1043,6 +1030,9 @@ internal fun nickMarker(nick: String): Char =
 
 /** Don't dim text is on: unsent messages aren't faded (their state is said in words too). */
 internal val LocalFullStrengthText = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+/** What Also read with each message has said with a message, set by the chat list. */
+internal val LocalSpeechExtras = androidx.compose.runtime.compositionLocalOf { SpeechExtra.entries.toSet() }
 
 /** How a message is read when focused: the speech settings' wording, as read-aloud uses. */
 internal val LocalMessageSpeech = androidx.compose.runtime.compositionLocalOf<((UiMessage) -> String)?> { null }

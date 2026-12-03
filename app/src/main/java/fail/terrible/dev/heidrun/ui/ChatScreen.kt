@@ -297,6 +297,7 @@ import fail.terrible.dev.heidrun.openMentions
 import fail.terrible.dev.heidrun.otrStateWords
 import fail.terrible.dev.heidrun.otrUiInfo
 import fail.terrible.dev.heidrun.removeFromNotifyList
+import fail.terrible.dev.heidrun.reviewSpeech
 import fail.terrible.dev.heidrun.FontChoice
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiMessage
@@ -1225,7 +1226,7 @@ fun ChatScreen(
             // A line's key holds its id: "S:<id>", and a block's its first line's, "A:<id>:<n>".
             val id = (item.key as? String)?.split(':')?.getOrNull(1)?.toLongOrNull() ?: continue
             val m = messages.firstOrNull { it.id == id } ?: continue
-            viewModel?.let { it.speakNow(it.spokenMessage(m)) }
+            viewModel?.let { it.speakNow(it.reviewSpeech(m)) }
             return
         }
     }
@@ -1348,7 +1349,7 @@ fun ChatScreen(
     fun reviewSay(i: Int) {
         val m = messages.getOrNull(i) ?: return
         reviewPos = i
-        viewModel?.let { it.speakNow(it.spokenMessage(m)) }
+        viewModel?.let { it.speakNow(it.reviewSpeech(m)) }
     }
     /** Reads the [n]th newest message. */
     fun reviewLast(n: Int = 1) {

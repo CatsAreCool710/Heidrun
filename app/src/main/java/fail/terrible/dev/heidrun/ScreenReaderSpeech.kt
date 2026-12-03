@@ -166,6 +166,30 @@ internal fun spokenLine(
 }
 
 /**
+ * A message's [reactions] in words, for what's said of it: the most used first, and you first
+ * among those who reacted, as "you". Null with none.
+ */
+internal fun reactionsInWords(res: android.content.res.Resources, reactions: Map<String, Set<String>>, myNick: String?): String? {
+    if (reactions.isEmpty()) return null
+    val you = res.getString(R.string.chat_reaction_you)
+    fun isMe(nick: String) = myNick != null && nick.equals(myNick, ignoreCase = true)
+    val each = reactions.entries
+        .sortedWith(compareByDescending<Map.Entry<String, Set<String>>> { it.value.size }.thenBy { it.key })
+        .joinToString("; ") { (text, nicks) ->
+            val names = nicks.sortedBy { !isMe(it) }.map { if (isMe(it)) you else it }
+            res.getString(R.string.chat_reaction_cd, text, names.joinToString(", "))
+        }
+    return res.getString(R.string.chat_reactions_summary, each)
+}
+
+/**
+ * [line] with what's said around it, as a message in the list says it: [before], such as
+ * "[bot]", first, then the line, then each of [after], such as the display name, after a comma.
+ */
+internal fun saidAround(before: List<String>, line: String, after: List<String>): String =
+    before.joinToString("") { it.trim() + " " } + line + after.joinToString("") { ", $it" }
+
+/**
  * Whether a live line in the buffer in view is read aloud. [levelRead] is whether its kind is
  * read, by [UiSettings.speechLevels], or it mentions you. A connection alert, a drop or return
  * copied into every buffer, is read whatever the settings, as nothing else tells a blind user

@@ -44,11 +44,12 @@ class SettingsRoundTripTest {
     /**
      * Values a setting only takes from the app, not the user: speech's time OFF follows whether
      * timestamps are shown, so the saved choice is only ever before or after. Reading levels
-     * are levels, not any text.
+     * and what's read with each message are their own kinds, not any text.
      */
     private val choices = mapOf<String, Any>(
         "speechTime" to SpeechTime.AFTER,
         "speechLevels" to DEFAULT_SPEECH_LEVELS + SpeechLevel.JOINS,
+        "speechExtras" to SpeechExtra.entries.toSet() - SpeechExtra.POSITION,
     )
 
     /** A value of the same type as [v] that differs from it, or null for a type this test doesn't vary. */
@@ -162,6 +163,13 @@ class SettingsRoundTripTest {
         assertEquals(ShownWhere.HERE, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":true}""").invitesShown)
         assertEquals(ShownWhere.SERVER, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":false}""").invitesShown)
         assertEquals(ShownWhere.EVERYWHERE, SettingsJson.parseSettings("""{"invitesShown":"EVERYWHERE","showInvitesWhereYouAre":false}""").invitesShown)
+    }
+
+    @Test
+    fun briefWordingCarriesOverWithoutThePlaceInTheList() {
+        assertEquals(SpeechExtra.entries.toSet(), SettingsJson.parseSettings("{}").speechExtras)
+        assertEquals(SpeechExtra.entries.toSet() - SpeechExtra.POSITION, SettingsJson.parseSettings("""{"speechBrief":true}""").speechExtras)
+        assertEquals(setOf(SpeechExtra.BOT), SettingsJson.parseSettings("""{"speechBrief":true,"speechExtras":["BOT"]}""").speechExtras)
     }
 
     @Test

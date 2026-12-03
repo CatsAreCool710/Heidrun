@@ -264,6 +264,9 @@ enum class HapticType { EFFECTS, PULSES, ON_OFF }
 /** Where the time goes in a line read aloud. OFF is used while the chat hides timestamps. */
 enum class SpeechTime { OFF, BEFORE, AFTER }
 
+/** What's said with a message besides its line, each chosen under Also read with each message. */
+enum class SpeechExtra { BOT, OPER, DISPLAY_NAME, READ, REACTIONS, POSITION, ENCRYPTION }
+
 /**
  * What reads lines aloud: the screen reader, through accessibility announcements, or Android's
  * text-to-speech engine. Announcements are deprecated from Android 16 and a screen reader may
@@ -491,8 +494,12 @@ data class UiSettings(
     val flashOnMention: Boolean = false,
     /** How emoji in messages are read and brailled. */
     val speechSymbols: SpeechSymbols = SpeechSymbols.SCREEN_READER,
-    /** Shorter lines for braille and speech: no time, no list position, no user@host on joins. */
+    /** Shorter joins, parts and quits for braille and speech: no user@host. */
     val speechBrief: Boolean = false,
+    /** What's said with a message besides its line: in the list, in braille and by the review keys. */
+    val speechExtras: Set<SpeechExtra> = SpeechExtra.entries.toSet(),
+    /** Read-aloud says [speechExtras] too; off, a new message is read as its line alone. */
+    val readAloudExtras: Boolean = false,
     /**
      * Transfer sizes, speeds and times read as words ("823 kilobytes per second"), not as shown
      * ("823 KB/s"). Off by default: many speech engines already say "KB/s" in full, and only some

@@ -149,7 +149,18 @@ These change what you hear when you swipe to a message, what a braille display s
 - **Read the time**: before the message, after it, or **Don't read it**, in the format the chat shows it. The time is read only while **Show timestamps** is on, under Chat & Messages, so what you hear matches what's on screen. While it's off, this setting is greyed out and says so.
 - **Strip brackets**: leaves out the brackets around the time and nick, and around a notice's sender, read as "NickServ: hi", in case your screen reader speaks punctuation. Event lines are read as shown, "* bob has joined" with its star, so your screen reader's punctuation setting decides what you hear.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
-- **Brief wording**: off by default. Shorter messages for a braille display and for speech: no "37 of 400", and no user@host in joins, parts and quits. The screen still shows them.
+- **Brief wording**: off by default. Shorter joins, parts and quits for a braille display and for speech: no user@host. The screen still shows it.
+- **Also read with each message**: what a message says besides its time, nick and text, when you swipe to it, on a braille display and with the review keys. Each is a switch, and all start on:
+  - **Operator**: "[oper]" before a message from an IRC operator.
+  - **Bot**: "[bot]" before a message from a bot, as the server marks it.
+  - **Encrypted or Off-the-Record**: how a message was encrypted, such as "[encrypted]" or "[Off-the-Record]".
+  - **Display name**: the sender's display name after the nick, such as "(Robert)", when it isn't just the nick again.
+  - **Read receipts**: "Read" after your message in a query once they've read it.
+  - **Reactions**: who reacted with what, after the message.
+  - **Place in the list, such as 37 of 400**: where the message is in the conversation.
+
+  The screen still shows them all. Who relayed a message ("via" a bridge), "[not encrypted]" where a conversation is otherwise encrypted, Mentions you, Sending and Not delivered are always said. Anyone who had Brief wording on before keeps it, with Place in the list off.
+- **Read aloud says these too**: off by default, so a new message is read aloud as its line, with how it was encrypted. On, it also says what's chosen under Also read with each message, such as "[bot]" first, except reactions and the place in the list.
 - **Read units in full**: off by default. File transfer sizes, speeds and times are read as the screen shows them, such as "823 KB/s" and "4m 30s"; many speech engines say these in full already. If yours spells them out letter by letter, turn this on to hear "823 kilobytes per second" and "4 minutes, 30 seconds", and "avg" as "average".
 - **Emoji in messages**: as the screen reader reads them, by default, which is every one. **Count repeats** reads a run of the same emoji once, with how many, such as "3 face with tears of joy", still named by your screen reader in your language; **Leave them out** skips them.
 

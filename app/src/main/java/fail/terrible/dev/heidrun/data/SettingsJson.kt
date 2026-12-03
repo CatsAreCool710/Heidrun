@@ -143,6 +143,15 @@ internal object SettingsJson {
                 announceOtherConversations = o.optBoolean("announceOtherConversations", false),
                 readOtherPrivate = o.optBoolean("readOtherPrivate", false),
                 speechBrief = o.optBoolean("speechBrief", false),
+                speechExtras = o.optJSONArray("speechExtras")?.let { a ->
+                    (0 until a.length()).mapNotNull { i ->
+                        runCatching { fail.terrible.dev.heidrun.SpeechExtra.valueOf(a.optString(i)) }.getOrNull()
+                    }.toSet()
+                } ?: fail.terrible.dev.heidrun.SpeechExtra.entries.toSet().let { all ->
+                    // Brief wording used to leave out the place in the list too.
+                    if (o.optBoolean("speechBrief", false)) all - fail.terrible.dev.heidrun.SpeechExtra.POSITION else all
+                },
+                readAloudExtras = o.optBoolean("readAloudExtras", false),
                 readUnitsInFull = o.optBoolean("readUnitsInFull", false),
                 flashOnMention = o.optBoolean("flashOnMention", false),
                 largerTargets = o.optBoolean("largerTargets", false),
@@ -469,6 +478,8 @@ internal object SettingsJson {
         o.put("announceOtherConversations", s.announceOtherConversations)
         o.put("readOtherPrivate", s.readOtherPrivate)
         o.put("speechBrief", s.speechBrief)
+        o.put("speechExtras", org.json.JSONArray(s.speechExtras.map { it.name }))
+        o.put("readAloudExtras", s.readAloudExtras)
         o.put("readUnitsInFull", s.readUnitsInFull)
         o.put("flashOnMention", s.flashOnMention)
         o.put("largerTargets", s.largerTargets)

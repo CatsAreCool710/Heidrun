@@ -65,8 +65,6 @@ internal class ChatScreenState {
     var overflowExpanded by mutableStateOf(false)
     var launcherExpanded by mutableStateOf(false)
     var showEmojiPicker by mutableStateOf(false)
-    /** The tallest the keyboard has been, in pixels, for the emoji panel shown in its place. */
-    var keyboardHeightPx by mutableIntStateOf(0)
     /** The channel tools button, which gets focus back when its sheet closes. */
     val channelToolsButton = FocusRequester()
     /** Where the nick actions were opened from, to give focus back: a message's id, or a user list nick. */

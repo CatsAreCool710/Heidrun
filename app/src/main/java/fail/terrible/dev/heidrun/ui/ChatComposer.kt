@@ -20,7 +20,6 @@
 package fail.terrible.dev.heidrun.ui
 
 import android.widget.Toast
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -37,17 +36,12 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.isImeVisible
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -65,7 +59,6 @@ import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EmojiEmotions
-import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Badge
@@ -115,7 +108,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -140,7 +132,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.ChatAction
 import fail.terrible.dev.heidrun.KeyCombo
@@ -161,6 +152,8 @@ import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 import fail.terrible.dev.heidrun.data.Draft
 import androidx.compose.runtime.MutableState
+import fail.terrible.dev.heidrun.ui.kit.KeyboardPanel
+import fail.terrible.dev.heidrun.ui.kit.KeyboardPanelButton
 import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
 import fail.terrible.dev.heidrun.ui.kit.announced
 import fail.terrible.dev.heidrun.ui.kit.announcedWhenSettled
@@ -170,7 +163,7 @@ import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 private const val EMOJI_WARMUP_DELAY_MS = 1_500L
 
 /** The message composer at the bottom of the chat: the message field, its buttons, hints and formatting. Moved from ChatScreen. */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ChatComposer(
     boldActive: Boolean,
@@ -208,7 +201,7 @@ internal fun ChatComposer(
     onShowChanOpsChange: (Boolean) -> Unit,
     onShowEmojiPickerChange: (Boolean) -> Unit,
     /** The emoji panel, drawn under the message field in the keyboard's place, at the height given. */
-    emojiPanel: @Composable (height: Dp) -> Unit = {},
+    emojiPanel: @Composable ColumnScope.() -> Unit = {},
     onShowEncryptionDialogChange: (Boolean) -> Unit,
     splitKey: (String) -> Pair<String, String>,
     state: UiState,
@@ -226,21 +219,6 @@ internal fun ChatComposer(
     ui: ChatScreenState,
 ) {
     var input by inputState
-    // The keyboard: how tall it gets, for the emoji panel that takes its place, and the panel
-    // closing when it comes up for the message field, as by touching the field. Not for the
-    // panel's own search.
-    val imeVisible = WindowInsets.isImeVisible
-    val imeHeight = WindowInsets.ime.exclude(WindowInsets.navigationBars).getBottom(LocalDensity.current)
-    LaunchedEffect(imeHeight) { if (imeHeight > ui.keyboardHeightPx) ui.keyboardHeightPx = imeHeight }
-    var imeWasVisible by remember { mutableStateOf(imeVisible) }
-    var fieldHadFocus by remember { mutableStateOf(ui.inputHasFocus) }
-    LaunchedEffect(imeVisible, ui.inputHasFocus) {
-        val cameUp = imeVisible && !imeWasVisible
-        val movedToField = ui.inputHasFocus && !fieldHadFocus
-        if (ui.showEmojiPicker && imeVisible && ui.inputHasFocus && (cameUp || movedToField)) onShowEmojiPickerChange(false)
-        imeWasVisible = imeVisible
-        fieldHadFocus = ui.inputHasFocus
-    }
     var historyIndex by conversationUi::historyIndex
     var inputSnapshot by conversationUi::inputSnapshot
     var pendingReply by conversationUi::pendingReply
@@ -983,26 +961,16 @@ internal fun ChatComposer(
             ) {
                 // Opens the emoji panel in the keyboard's place, and while it's open, brings the
                 // keyboard back in place of it.
-                val emojiOpen = ui.showEmojiPicker
-                IconButton(
-                    onClick = {
-                        if (emojiOpen) {
-                            onShowEmojiPickerChange(false)
-                            fieldControl.showKeyboard()
-                        } else {
-                            fieldControl.hideKeyboard()
-                            onShowEmojiPickerChange(true)
-                        }
-                    },
+                KeyboardPanelButton(
+                    open = ui.showEmojiPicker,
+                    onOpenChange = onShowEmojiPickerChange,
+                    icon = Icons.Default.EmojiEmotions,
+                    label = stringResource(R.string.chat_cd_emoji),
+                    hideKeyboard = fieldControl::hideKeyboard,
+                    showKeyboard = fieldControl::showKeyboard,
                     modifier = Modifier.minimumInteractiveComponentSize().size(40.dp).focusHighlight(CircleShape),
-                ) {
-                    Icon(
-                        imageVector = if (emojiOpen) Icons.Default.Keyboard else Icons.Default.EmojiEmotions,
-                        contentDescription = stringResource(if (emojiOpen) R.string.chat_cd_keyboard else R.string.chat_cd_emoji),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 Box(
                     Modifier
                         .weight(1f)
@@ -1141,15 +1109,14 @@ internal fun ChatComposer(
                 }
             }
         } // closes Row
-        if (ui.showEmojiPicker) {
-            // Back closes the panel, as it does the keyboard.
-            BackHandler { onShowEmojiPickerChange(false) }
-            // As tall as the keyboard it stands in for, and never under 40% of the screen; less
-            // while the keyboard is up for its search.
-            val tallest = with(LocalDensity.current) { ui.keyboardHeightPx.toDp() }
-            val panelHeight = maxOf(tallest, (LocalConfiguration.current.screenHeightDp * 0.4f).dp)
-            emojiPanel(if (imeVisible) minOf(panelHeight, 200.dp) else panelHeight)
-        }
+        // The emoji, in the keyboard's place.
+        KeyboardPanel(
+            open = ui.showEmojiPicker,
+            onClose = { onShowEmojiPickerChange(false) },
+            fieldFocused = ui.inputHasFocus,
+            title = stringResource(R.string.chat_cd_emoji),
+            content = emojiPanel,
+        )
     } // closes Column(Modifier.fillMaxWidth) wrapping typing indicator + Row
     } // closes Surface
     } // closes Column with the system bar and keyboard padding

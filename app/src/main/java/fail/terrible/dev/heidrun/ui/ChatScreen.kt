@@ -1816,10 +1816,9 @@ fun ChatScreen(
             selectedFgColor = selectedFgColor,
             onShowChanOpsChange = { showChanOps = it },
             onShowEmojiPickerChange = { showEmojiPicker = it },
-            emojiPanel = { height ->
+            emojiPanel = {
                 EmojiPanel(
                     onPick = { emoji -> insertAtCursor(emoji) },
-                    height = height,
                     tone = state.settings.emojiSkinTone,
                     onTone = { t -> onUpdateSettings { copy(emojiSkinTone = t) } },
                 )

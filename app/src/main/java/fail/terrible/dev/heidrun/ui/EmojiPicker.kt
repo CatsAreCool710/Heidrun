@@ -20,7 +20,6 @@
 package fail.terrible.dev.heidrun.ui
 
 import android.content.Context
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -69,7 +68,6 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fail.terrible.dev.heidrun.R
@@ -150,22 +148,12 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit, tone: Int 
 }
 
 /**
- * Emoji picker in the keyboard's place, under the message field, [height] tall: the conversation
- * and the field stay on screen and within reach, as the field takes each emoji picked. Named as a
- * pane, so a screen reader says it appeared.
+ * The emoji picker in a KeyboardPanel, in the keyboard's place under the message field: the
+ * conversation and the field stay on screen and within reach, as the field takes each emoji picked.
  */
 @Composable
-fun EmojiPanel(onPick: (String) -> Unit, height: Dp, modifier: Modifier = Modifier, tone: Int = 0, onTone: (Int) -> Unit = {}) {
-    val title = stringResource(R.string.chat_cd_emoji)
-    Column(
-        modifier
-            .fillMaxWidth()
-            .height(height)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .semantics { paneTitle = title }
-    ) {
-        EmojiPickerBody(onPick, tone, onTone, fill = true)
-    }
+fun ColumnScope.EmojiPanel(onPick: (String) -> Unit, tone: Int = 0, onTone: (Int) -> Unit = {}) {
+    EmojiPickerBody(onPick, tone, onTone, fill = true)
 }
 
 /**

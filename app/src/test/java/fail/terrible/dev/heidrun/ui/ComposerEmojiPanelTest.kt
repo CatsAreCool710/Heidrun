@@ -76,13 +76,12 @@ class ComposerEmojiPanelTest {
                 onDraftChanged = { _, _, _ -> }, onSelectBuffer = {}, onSend = {}, onTypingChanged = {},
                 selBufName = "#chan", selNetId = "net", selected = "net::#chan", selectedBgColor = null, selectedFgColor = null,
                 onShowChanOpsChange = {}, onShowEmojiPickerChange = { ui.showEmojiPicker = it }, onShowEncryptionDialogChange = {},
-                emojiPanel = { height ->
+                emojiPanel = {
                     EmojiPanel(
                         onPick = { e ->
                             val t = input.value.text + e
                             input.value = TextFieldValue(t, TextRange(t.length))
                         },
-                        height = height,
                     )
                 },
                 splitKey = { "net" to "#chan" }, state = UiState(), typingNicks = emptySet(), underlineActive = false,

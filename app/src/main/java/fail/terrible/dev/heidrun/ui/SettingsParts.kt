@@ -631,18 +631,20 @@ internal fun OnePageToggle(onePage: Boolean, onToggle: () -> Unit) {
 
 
 @Composable
-internal fun LanguagePicker(currentCode: String?, onPick: (String) -> Unit) {
+internal fun LanguagePicker(currentCode: String?, onPick: (String?) -> Unit) {
     val languages = fail.terrible.dev.heidrun.ui.SUPPORTED_LANGUAGES
     val systemLabel = stringResource(R.string.setting_lang_system)
     val current = languages.firstOrNull { it.code == currentCode }
-    // Each name is read in its own language; the field shows it as written there.
+    // Each name is read in its own language; the field shows it as written there. System, null,
+    // follows the phone's language.
     AnnotatedChoicePicker(
         label = stringResource(R.string.welcome_language_label),
-        choices = languages.map { it.code to it.spokenName },
-        current = currentCode,
+        choices = listOf<Pair<String?, androidx.compose.ui.text.AnnotatedString>>(null to androidx.compose.ui.text.AnnotatedString(systemLabel)) +
+            languages.map { it.code to it.spokenName },
+        current = current?.code,
         shown = current?.nativeName ?: systemLabel,
         spoken = current?.spokenName ?: androidx.compose.ui.text.AnnotatedString(systemLabel),
-    ) { code -> if (code != null) onPick(code) }
+    ) { code -> onPick(code) }
 }
 
 

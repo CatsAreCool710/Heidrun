@@ -86,6 +86,7 @@ class SettingsRepository(
         val SECRETS_MIGRATED_V1 = booleanPreferencesKey("secrets_migrated_v1")
     
         val SECRETS_MIGRATED_V2 = booleanPreferencesKey("secrets_migrated_v2")
+        val LANGUAGE_FOLLOWS_PHONE_V1 = booleanPreferencesKey("language_follows_phone_v1")
         val CHANNEL_PREFS_JSON = stringPreferencesKey("channel_prefs_json")
     }
 
@@ -149,7 +150,21 @@ class SettingsRepository(
         parseDesiredNetworkIds(prefs[Keys.DESIRED_NETWORK_IDS_JSON])
     }
 
-    
+    /**
+     * True the first time only, for the one-time move of a language set to the phone's own, as
+     * setup used to set it, back to following the phone.
+     */
+    suspend fun claimLanguageMigration(): Boolean {
+        var first = false
+        store.editStore { prefs ->
+            if (prefs[Keys.LANGUAGE_FOLLOWS_PHONE_V1] != true) {
+                first = true
+                prefs[Keys.LANGUAGE_FOLLOWS_PHONE_V1] = true
+            }
+        }
+        return first
+    }
+
     /**
      * One-time migration:
      * - Move any legacy plaintext SASL passwords from networks_json into [secretStore]

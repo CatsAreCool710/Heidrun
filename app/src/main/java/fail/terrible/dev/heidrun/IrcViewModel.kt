@@ -1026,6 +1026,7 @@ class IrcViewModel(
         }
         viewModelScope.launch {
             repo.migrateLegacySecretsIfNeeded()
+            moveLanguageToPhoneOnce()
             var prevLogFolderUri: String? = null
             var lastPurgeKey: Triple<Boolean, Int, String?>? = null
             var lastHistoryPolicy: HistoryPolicy? = null
@@ -1689,7 +1690,20 @@ class IrcViewModel(
         updateSettings { copy(helpStepDone = true) }
     }
 
-    fun completeWelcome(languageCode: String, nick: String, keepHistory: Boolean = false, keepLogs: Boolean = false, keepEncrypted: Boolean = false, termsAccepted: Boolean = false) {
+    /**
+     * Once: a language set to the phone's own, as setup used to set it, is cleared, so Heidrun
+     * follows the phone, region and all. One chosen apart from the phone's stays.
+     */
+    internal suspend fun moveLanguageToPhoneOnce() {
+        if (!repo.claimLanguageMigration()) return
+        val set = fail.terrible.dev.heidrun.ui.appLocaleTags(appContext)
+            .ifEmpty { repo.settingsFlow.first().appLanguage.orEmpty() }
+        if (set.isEmpty() || ',' in set || !fail.terrible.dev.heidrun.ui.isPhoneLanguage(set)) return
+        fail.terrible.dev.heidrun.ui.applyLocale(appContext, "")
+        updateSettings { copy(appLanguage = null) }
+    }
+
+    fun completeWelcome(languageCode: String?, nick: String, keepHistory: Boolean = false, keepLogs: Boolean = false, keepEncrypted: Boolean = false, termsAccepted: Boolean = false) {
         updateAllDefaultNetworkNicks(nick)
         updateSettings {
             copy(

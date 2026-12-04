@@ -76,7 +76,7 @@ item(key = "set_2") {
         currentCode = s.appLanguage,
         onPick = { code ->
             onUpdate { copy(appLanguage = code) }
-            fail.terrible.dev.heidrun.ui.applyLocale(ctx, code)
+            fail.terrible.dev.heidrun.ui.applyLocale(ctx, code.orEmpty())
         }
     )
 }

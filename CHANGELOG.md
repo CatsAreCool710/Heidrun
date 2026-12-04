@@ -12,6 +12,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ### Changed
 - Suggestions show in a pop-up attached to the message field, which screen readers say is there, with the gesture to reach it.
 - The message field is a standard Android text box, so keyboards' Send key sends, and nick suggestions read the nick before its role, as "Caitybug, op".
+- Heidrun follows your phone's language unless you choose another, at setup or in Language, where System is now a choice. Updating moves a language set to the phone's own, as setup set it, to following the phone.
 ### Fixed
 - Skin tone, in Insert emoji, is kept in backups and comes with you from Heydrun.
 

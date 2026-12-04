@@ -114,7 +114,7 @@ private val NICK_REGEX = Regex("^[A-Za-z_\\\\\\[\\]{}^`|][A-Za-z0-9_\\\\\\[\\]{}
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WelcomeScreen(
-    onContinue: (languageCode: String, nick: String, keepHistory: Boolean, keepLogs: Boolean, keepEncrypted: Boolean) -> Unit,
+    onContinue: (languageCode: String?, nick: String, keepHistory: Boolean, keepLogs: Boolean, keepEncrypted: Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val res = LocalResources.current
@@ -153,8 +153,10 @@ fun WelcomeScreen(
             trimmed.length > 16 -> nickError = res.getString(R.string.welcome_nick_error_long)
             !NICK_REGEX.matches(trimmed) -> nickError = res.getString(R.string.welcome_nick_error_invalid)
             else -> {
-                applyLocale(context, selectedLang)
-                onContinue(selectedLang, trimmed, keepHistory, keepLogs, keepEncrypted)
+                // The phone's own language isn't set, so Heidrun follows the phone, region and all.
+                val chosen = selectedLang.takeUnless { isPhoneLanguage(it) }
+                applyLocale(context, chosen.orEmpty())
+                onContinue(chosen, trimmed, keepHistory, keepLogs, keepEncrypted)
             }
         }
     }
@@ -296,9 +298,25 @@ fun WelcomeScreen(
     }
 }
 
+/** The phone's own first language, whatever Heidrun's is set to. */
+fun phoneLocale(): Locale = android.content.res.Resources.getSystem().configuration.locales[0]
+
+/**
+ * Whether Heidrun's language [code] is what it shows anyway when following the phone, set to
+ * [phone]: the same language, region if [code] has one, and script, so "zh", simplified, isn't
+ * a phone set to traditional Chinese.
+ */
+fun isPhoneLanguage(code: String, phone: Locale = phoneLocale()): Boolean {
+    val ours = Locale.forLanguageTag(code)
+    if (ours.language.isEmpty() || ours.language != phone.language) return false
+    if (ours.country.isNotEmpty() && ours.country != phone.country) return false
+    fun script(l: Locale) = android.icu.util.ULocale.addLikelySubtags(android.icu.util.ULocale.forLocale(l)).script
+    return script(ours) == script(phone)
+}
+
 /**
  * Apply the selected locale using the per-app language API (Android 13+) or the
- * AppCompat fallback for older versions.
+ * AppCompat fallback for older versions. An empty [langCode] follows the phone again.
  */
 fun applyLocale(context: Context, langCode: String) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -309,3 +327,11 @@ fun applyLocale(context: Context, langCode: String) {
         AppCompatDelegate.setApplicationLocales(appLocale)
     }
 }
+
+/** Heidrun's own language setting, as [applyLocale] takes it: empty while it follows the phone. */
+fun appLocaleTags(context: Context): String =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        context.getSystemService(LocaleManager::class.java)?.applicationLocales?.toLanguageTags().orEmpty()
+    } else {
+        AppCompatDelegate.getApplicationLocales().toLanguageTags()
+    }

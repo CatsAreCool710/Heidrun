@@ -55,7 +55,9 @@ import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.collectionInfo
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collectionItemInfo
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -568,6 +570,11 @@ internal fun nickCompletion(nick: String, prefix: String, inputText: String): St
 }
 
 /** The emoji [EmojiHints] suggests for ":[query]", in skin tone [tone], each once. */
+/** A nick suggestion as it's read: the nick, then its role in the channel, as "Caitybug, op". */
+@Composable
+internal fun nickSpoken(nick: String): String =
+    listOfNotNull(nick.withoutNickPrefix(), nickModeName(nick.firstOrNull())).joinToString(", ")
+
 internal fun emojiMatches(query: String, data: EmojiData, tone: Int): List<String> =
     data.suggest(query).take(EMOJI_HINTS_MAX).map { data.toned(it, tone) }.distinct()
 
@@ -855,6 +862,8 @@ internal fun NickHints(
                                 onPick(nickCompletion(nick, prefix, inputText))
                             }
                         ) {
+                            // Shown with its mode symbol, read with the nick first, as typed.
+                            val spoken = nickSpoken(nick)
                             Text(
                                 text = nick,
                                 style = MaterialTheme.typography.bodySmall,
@@ -864,6 +873,7 @@ internal fun NickHints(
                                 else
                                     MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                    .clearAndSetSemantics { contentDescription = spoken }
                             )
                         }
                     }

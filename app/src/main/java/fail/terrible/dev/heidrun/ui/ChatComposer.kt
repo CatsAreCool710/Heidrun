@@ -349,7 +349,7 @@ internal fun ChatComposer(
     val suggestions: List<Pair<String, () -> Unit>> = when {
         suggestionsHidden -> emptyList()
         nickQuery != null && cmdQuery == null && subCmdQuery == null ->
-            nickMatches(nickQuery, completionNicks).map { n -> n to { pickNick(nickCompletion(n, nickQuery, input.text)) } }
+            nickMatches(nickQuery, completionNicks).map { n -> nickSpoken(n) to { pickNick(nickCompletion(n, nickQuery, input.text)) } }
         subCmdQuery != null ->
             subCommandMatches(subCmdQuery.first, subCmdQuery.second).map { c -> c.name to { pickWhole("/${subCmdQuery.first} ${c.name} ") } }
         cmdQuery != null ->

@@ -150,6 +150,13 @@ class ComposerSuggestionsTest {
     }
 
     @Test
+    fun aNickIsReadBeforeItsRole() {
+        show(nicks = listOf("@alice", "bob"))
+        type("@al")
+        assertTrue(said(), said().startsWith("alice, op, 1 of 1"))
+    }
+
+    @Test
     fun withNothingToSayTheAnnouncerHasNoName() {
         // Named "", a screen reader would stop on it between the messages and the field.
         show()

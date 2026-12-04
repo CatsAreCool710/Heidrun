@@ -19,6 +19,10 @@
 
 package fail.terrible.dev.heidrun.ui.kit
 
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+
 // Telling the user something, and copying for them: each done one way.
 
 /**
@@ -28,6 +32,31 @@ package fail.terrible.dev.heidrun.ui.kit
  * deprecates and readers may ignore.
  */
 val LocalFeedback = androidx.compose.runtime.staticCompositionLocalOf<(String) -> Unit> { {} }
+
+/**
+ * Where controls at the foot of the screen start, in the window, so the feedback snackbar sits
+ * above them rather than over them. Screens mark them with [feedbackAbove].
+ */
+class FeedbackClearance {
+    internal val tops = androidx.compose.runtime.mutableStateMapOf<Any, Float>()
+
+    /** The highest top marked, or null with none on screen. */
+    val top: Float? get() = tops.values.minOrNull()
+}
+
+val LocalFeedbackClearance = androidx.compose.runtime.staticCompositionLocalOf { FeedbackClearance() }
+
+/**
+ * Keeps the feedback snackbar above this, such as a message field and what's under it, or a
+ * floating button, while it's on screen.
+ */
+@androidx.compose.runtime.Composable
+fun Modifier.feedbackAbove(): Modifier {
+    val clearance = LocalFeedbackClearance.current
+    val key = androidx.compose.runtime.remember { Any() }
+    androidx.compose.runtime.DisposableEffect(clearance, key) { onDispose { clearance.tops.remove(key) } }
+    return onGloballyPositioned { clearance.tops[key] = it.boundsInWindow().top }
+}
 
 /**
  * Copies [text], named [label] for the clipboard. [sensitive] text, such as a key or a password,

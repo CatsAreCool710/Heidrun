@@ -187,6 +187,11 @@ import fail.terrible.dev.heidrun.ui.kit.ConfirmDialog
 import fail.terrible.dev.heidrun.ui.kit.DialogAction
 import fail.terrible.dev.heidrun.ui.kit.KitDialog
 import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
+import fail.terrible.dev.heidrun.ui.kit.FeedbackClearance
+import fail.terrible.dev.heidrun.ui.kit.LocalFeedbackClearance
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import fail.terrible.dev.heidrun.ui.kit.LocalThickFocus
 import kotlinx.coroutines.flow.collectLatest
 
@@ -346,6 +351,7 @@ fun AppRoot(
         // The app's feedback, one snackbar at a time above every screen: seen, and read as a
         // polite live region (see IrcViewModel.feedback).
         val feedbackHost = remember { androidx.compose.material3.SnackbarHostState() }
+        val feedbackClearance = remember { FeedbackClearance() }
         LaunchedEffect(Unit) {
             vm.feedbackMessages.collectLatest { feedbackHost.currentSnackbarData?.dismiss(); feedbackHost.showSnackbar(it) }
         }
@@ -368,9 +374,17 @@ fun AppRoot(
                 onCancel = { vm.cancelClose() },
             )
         }
+        // Above the controls a screen marks at its foot, such as the message field, else above
+        // the keyboard and the system bar.
+        var rootBottom by remember { mutableFloatStateOf(0f) }
+        Box(Modifier.matchParentSize().onGloballyPositioned { rootBottom = it.boundsInWindow().bottom })
+        val clearanceTop = feedbackClearance.top
         androidx.compose.material3.SnackbarHost(
             feedbackHost,
-            Modifier.align(Alignment.BottomCenter).zIndex(10f).navigationBarsPadding().imePadding(),
+            Modifier.align(Alignment.BottomCenter).zIndex(10f).then(
+                if (clearanceTop != null) Modifier.padding(bottom = with(LocalDensity.current) { (rootBottom - clearanceTop).coerceAtLeast(0f).toDp() })
+                else Modifier.navigationBarsPadding().imePadding()
+            ),
         )
 
         // Welcome screen gate: shown before everything else on first launch.
@@ -396,6 +410,7 @@ fun AppRoot(
 
         CompositionLocalProvider(
             LocalFeedback provides { text -> vm.feedback(text, Feedback.RESULT) },
+            LocalFeedbackClearance provides feedbackClearance,
             LocalDensity provides scaledDensity,
             LocalReduceMotion provides reduceMotion,
             LocalThickFocus provides state.settings.thickFocus,

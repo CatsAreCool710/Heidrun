@@ -106,6 +106,7 @@ import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.data.NetworkProfile
 import fail.terrible.dev.heidrun.withDetectedBouncer
 import kotlinx.coroutines.delay
+import fail.terrible.dev.heidrun.ui.kit.feedbackAbove
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.ConfirmDialog
 import fail.terrible.dev.heidrun.ui.kit.DialogAction
@@ -633,6 +634,8 @@ fun NetworksScreen(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
+                    // The app's snackbar sits above Add network, not over it.
+                    .feedbackAbove()
                     .focusHighlight(RoundedCornerShape(16.dp))
                     .then(if (sortedNetworks.isEmpty()) Modifier.tvInitialFocus() else Modifier)
             ) {

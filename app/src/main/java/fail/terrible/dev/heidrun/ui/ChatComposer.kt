@@ -155,6 +155,7 @@ import androidx.compose.runtime.MutableState
 import fail.terrible.dev.heidrun.ui.kit.KeyboardPanel
 import fail.terrible.dev.heidrun.ui.kit.KeyboardPanelButton
 import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
+import fail.terrible.dev.heidrun.ui.kit.feedbackAbove
 import fail.terrible.dev.heidrun.ui.kit.announced
 import fail.terrible.dev.heidrun.ui.kit.announcedWhenSettled
 import fail.terrible.dev.heidrun.ui.kit.deleteBeforeCursor
@@ -578,6 +579,8 @@ internal fun ChatComposer(
         modifier = Modifier
             .fillMaxWidth()
             .onGloballyPositioned { barTop = it.positionInWindow().y.roundToInt() }
+            // The app's snackbar sits above the message field and any panel under it.
+            .feedbackAbove()
             .background(bottomBarBrush)
     ) {
         Column(Modifier.fillMaxWidth()) {

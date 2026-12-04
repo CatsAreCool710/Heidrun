@@ -1,0 +1,3 @@
+Emoji suggestions as you type a colon and a name, such as :thumbs, in your skin tone; a second colon puts in the first, so :heart: becomes ❤️, and a name's letters in order find it, as :jacol finds 🎃.
+
+See the full changelog on GitHub.

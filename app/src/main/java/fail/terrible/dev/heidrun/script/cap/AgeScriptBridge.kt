@@ -900,13 +900,14 @@ class AgeScriptBridge(
         val n = nStr?.toIntOrNull() ?: return
         if (i < 1 || n < 1 || i > n || n > AgeWire.FRAG_MAX) return
         val key = "$from\u0000$id"
+        // At most 32 lines reassembling at once, so a flood of never-completing frags can't grow
+        // memory: past that, the ones held are dropped.
+        if (key !in fragBufs && fragBufs.size >= 32) fragBufs.clear()
         val buf = fragBufs.getOrPut(key) { arrayOfNulls(n) }
         if (buf.size != n) { fragBufs.remove(key); return }        // n changed under a reused id: reset
         buf[i - 1] = t[4]
         if (buf.any { it == null }) return                         // still reassembling
         fragBufs.remove(key)
-        // Bound in-flight reassembly so a flood of never-completing frags can't grow unboundedly.
-        if (fragBufs.size > 32) fragBufs.clear()
         val whole = runCatching { AgeCodec.unb64(buf.joinToString("")).toString(Charsets.UTF_8) }.getOrNull() ?: return
         if (!whole.startsWith("AGE ") || whole.startsWith("AGE FRAG")) return   // never nest / re-fragment
         onAgeLine(channel, from, whole)
@@ -920,7 +921,9 @@ class AgeScriptBridge(
         val (iStr, nStr) = t[3].split('/').let { it.getOrNull(0) to it.getOrNull(1) }
         val i = iStr?.toIntOrNull() ?: return
         val n = nStr?.toIntOrNull() ?: return
-        if (i < 1 || n < 1 || i > n) return
+        // As for fragments: at most FRAG_MAX chunks, and 32 invites reassembling at once.
+        if (i < 1 || n < 1 || i > n || n > AgeWire.FRAG_MAX) return
+        if (id !in inviteBufs && inviteBufs.size >= 32) inviteBufs.clear()
         val buf = inviteBufs.getOrPut(id) { arrayOfNulls(n) }
         if (buf.size != n) return
         buf[i - 1] = t[4]

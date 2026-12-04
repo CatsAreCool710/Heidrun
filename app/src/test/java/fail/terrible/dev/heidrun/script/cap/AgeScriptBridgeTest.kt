@@ -148,6 +148,19 @@ class AgeScriptBridgeTest {
     }
 
     @Test
+    fun piecesThatCouldFloodMemoryAreRefused() {
+        val net = Net(); val alice = net.person("alice"); val bob = net.person("bob")
+        alice.bridge.enablePm("bob"); bob.bridge.enablePm("alice"); net.pump()
+        // A chunk count no invite needs is refused before anything is set aside for it.
+        bob.bridge.onAgeLine("mallory", "mallory", "AGE INVITE x 1/2000000000 AAAA")
+        // Lines that never complete don't stop one that does.
+        repeat(100) { bob.bridge.onAgeLine("mallory", "mallory", "AGE FRAG f$it 1/2 AAAA") }
+        val long = "word ".repeat(300).trim()
+        alice.bridge.sendOrHoldPm("bob", long); net.pump()
+        assertEquals(listOf("alice alice: $long"), bob.heard)
+    }
+
+    @Test
     fun aDifferentKeyForAKnownNickIsHeldForTheUser() {
         val net = Net(); val alice = net.person("alice"); val bob = net.person("bob")
         alice.bridge.enablePm("bob"); bob.bridge.enablePm("alice"); net.pump()

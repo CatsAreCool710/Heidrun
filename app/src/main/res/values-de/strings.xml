@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">Schaltflächen, Schalter und andere Bedienelemente nehmen Berührungen auf mindestens 56 dp statt 48 an, und Antwortzitate und zusammengefasste Beitritte werden höher, für ungenauere Tipps.</string>
     <string name="setting_read_suggestions">Vorschläge beim Tippen vorlesen</string>
     <string name="setting_read_suggestions_desc">Wenn du beim Tippen eines /Befehls, @Nicks oder :Emojis innehältst, werden der erste Vorschlag und ihre Anzahl vorgelesen, etwa „/join, 1 von 3“.</string>
+    <string name="setting_nicklist_name_first">Nicks vor ihrer Rolle vorlesen</string>
+    <string name="setting_nicklist_name_first_desc">In der Nickliste wird jeder Nick zuerst gelesen, etwa „Jeremiah, Besitzer“, statt zuerst seiner Rolle. Nick-Vorschläge lesen den Nick immer zuerst.</string>
     <string name="setting_swipe_to_reply">Wischen zum Antworten</string>
     <string name="setting_swipe_to_reply_desc">Eine Nachricht seitlich wischen startet eine Antwort. Standardmäßig aus, damit Scrollen keine versehentlich startet; Antworten ist immer in den Aktionen der Nachricht.</string>
     <string name="setting_reply_names_nick">Nennen, wem du antwortest</string>

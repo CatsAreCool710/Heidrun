@@ -149,6 +149,7 @@ internal fun NicklistPane(
                 val isAway = awayNicks.contains(cleaned.lowercase())
                 val isBot = botNicks.contains(cleaned.lowercase())
                 val nickAvatar = metadataAvatars[cleaned.lowercase()]
+                val nameFirst = state.settings.nicklistNameFirst
                 val rowState = listOfNotNull(
                     nickModeName(nickPrefix(n)),
                     if (isAway) stringResource(R.string.nick_away) else null,
@@ -182,11 +183,13 @@ internal fun NicklistPane(
                             onClick = { openNickActions(n) },
                             onLongClick = { openNickActions(n) },
                         )
-                        // Read as "alice, op, away": the mode symbol in words, and the away
-                        // state that is otherwise only a tint and a red or green dot.
+                        // Read with the mode symbol in words, and the away state that is
+                        // otherwise only a tint and a red or green dot: as the row's state, which
+                        // screen readers place as they're set, or after the nick, "alice, op, away",
+                        // with Read nicks before their role on.
                         .semantics {
                             if (wantsFocus) focused = true
-                            if (rowState.isNotEmpty()) stateDescription = rowState
+                            if (rowState.isNotEmpty() && !nameFirst) stateDescription = rowState
                             // As messaging apps' member lists do: the usual actions in the actions
                             // menu, and the full list a double-tap away.
                             customActions = listOf(
@@ -258,7 +261,9 @@ internal fun NicklistPane(
                         // An away nick is in italics, on top of the row tint. Fading it instead
                         // took the nick colour below the contrast text needs.
                         fontStyle = if (isAway) FontStyle.Italic else null,
-                        modifier = Modifier.clearAndSetSemantics { contentDescription = cleaned },
+                        modifier = Modifier.clearAndSetSemantics {
+                            contentDescription = if (nameFirst && rowState.isNotEmpty()) "$cleaned, $rowState" else cleaned
+                        },
                     )
 // Bot mode: a robot icon marks bot users.
                     if (isBot) {

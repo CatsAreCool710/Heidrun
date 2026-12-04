@@ -53,7 +53,7 @@ class NicklistAccessibilityTest {
 
     private val did = mutableListOf<String>()
 
-    private fun show(nicks: List<String>, away: Set<String> = emptySet()) {
+    private fun show(nicks: List<String>, away: Set<String> = emptySet(), state: UiState = UiState()) {
         rule.setContent {
             MaterialTheme {
                 NicklistPane(
@@ -61,7 +61,7 @@ class NicklistAccessibilityTest {
                     botNicks = emptySet(), metadataAvatars = emptyMap(), metadataDisplayNames = emptyMap(),
                     metadataNickColor = { null }, nickPrefix = { n -> n.firstOrNull()?.takeIf { it in "~&@%+" } },
                     nicklist = nicks, sortedBaseNicks = nicks.map { it.trimStart('~', '&', '@', '%', '+') },
-                    state = UiState(), openNickActions = { did += "actions $it" },
+                    state = state, openNickActions = { did += "actions $it" },
                     onOpenQuery = { did += "query $it" }, onWhois = { did += "whois $it" }, onMention = { did += "mention $it" },
                 )
             }
@@ -85,6 +85,14 @@ class NicklistAccessibilityTest {
         // Plain, with nothing to say.
         val bob = rule.onNodeWithContentDescription("bob").fetchSemanticsNode().config
         assertEquals(false, bob.contains(SemanticsProperties.StateDescription))
+    }
+
+    @Test
+    fun withNicksBeforeTheirRoleTheModeAndAwayFollowTheNick() {
+        show(listOf("@alice", "bob"), away = setOf("alice"), state = UiState().let { it.copy(settings = it.settings.copy(nicklistNameFirst = true)) })
+        val alice = rule.onNodeWithContentDescription("alice, " + str(R.string.nick_mode_op) + ", " + str(R.string.nick_away)).fetchSemanticsNode().config
+        assertEquals(false, alice.contains(SemanticsProperties.StateDescription))
+        rule.onNodeWithContentDescription("bob").fetchSemanticsNode()
     }
 
     @Test

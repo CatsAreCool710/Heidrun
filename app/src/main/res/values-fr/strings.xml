@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">Boutons, interrupteurs et autres commandes acceptent les touchers sur au moins 56 dp au lieu de 48, et les citations de réponse et arrivées regroupées sont plus hautes, pour des appuis moins précis.</string>
     <string name="setting_read_suggestions">Lire les suggestions pendant la saisie</string>
     <string name="setting_read_suggestions_desc">Quand vous faites une pause en tapant une /commande, un @pseudo ou un :emoji, la première suggestion et leur nombre sont lus, comme « /join, 1 sur 3 ».</string>
+    <string name="setting_nicklist_name_first">Lire les pseudos avant leur rôle</string>
+    <string name="setting_nicklist_name_first_desc">Dans la liste des pseudos, chaque pseudo est lu en premier, comme « Jeremiah, propriétaire », plutôt que son rôle. Les suggestions de pseudos lisent toujours le pseudo en premier.</string>
     <string name="setting_swipe_to_reply">Balayer pour répondre</string>
     <string name="setting_swipe_to_reply_desc">Balayer un message sur le côté commence une réponse. Désactivé par défaut pour qu\'un défilement n\'en lance pas par erreur ; Répondre est toujours dans les actions du message.</string>
     <string name="setting_reply_names_nick">Nommer la personne à qui vous répondez</string>

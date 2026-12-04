@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">تستقبل الأزرار والمفاتيح وعناصر التحكم الأخرى اللمس على 56 dp على الأقل بدل 48، وتصبح اقتباسات الرد والانضمامات المجمعة أطول، للنقر الأقل دقة.</string>
     <string name="setting_read_suggestions">قراءة الاقتراحات أثناء الكتابة</string>
     <string name="setting_read_suggestions_desc">عند التوقف أثناء كتابة /أمر أو @لقب أو :رمز تعبيري، يُقرأ الاقتراح الأول وعدد الاقتراحات، مثل «/join، 1 من 3».</string>
+    <string name="setting_nicklist_name_first">قراءة الألقاب قبل أدوارها</string>
+    <string name="setting_nicklist_name_first_desc">في قائمة الألقاب، يُقرأ كل لقب أولًا، مثل «Jeremiah، مالك»، بدلًا من دوره أولًا. تُقرأ اقتراحات الألقاب دائمًا باللقب أولًا.</string>
     <string name="setting_swipe_to_reply">السحب للرد</string>
     <string name="setting_swipe_to_reply_desc">سحب رسالة جانبيًا يبدأ ردًا. معطّل افتراضيًا حتى لا يبدأ التمرير ردًا عن غير قصد؛ «رد» موجود دائمًا في إجراءات الرسالة.</string>
     <string name="setting_reply_names_nick">ذكر من ترد عليه</string>

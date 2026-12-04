@@ -334,6 +334,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_swipe_to_reply_desc, keywords = "swipe reply gesture accidental tremor"),
     SettingsSearchEntry(R.string.setting_larger_targets, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_larger_targets_desc, keywords = "larger touch targets buttons motor tremor size"),
+    SettingsSearchEntry(R.string.setting_nicklist_name_first, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_nicklist_name_first_desc, keywords = "nicklist users members order role op owner voice mode name first"),
     SettingsSearchEntry(R.string.setting_read_suggestions, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_read_suggestions_desc, keywords = "suggestions completion autocomplete commands nicks emoji read announce"),
     SettingsSearchEntry(R.string.setting_sound_captions, SettingsCategory.ACCESSIBILITY,

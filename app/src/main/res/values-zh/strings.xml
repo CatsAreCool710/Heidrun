@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">按钮、开关等控件的触控范围至少为 56 dp（而非 48），回复引用和合并的加入行也会更高，适合不太精确的点按。</string>
     <string name="setting_read_suggestions">输入时朗读建议</string>
     <string name="setting_read_suggestions_desc">输入 /命令、@昵称或 :表情时停顿,会朗读第一个建议和建议数量,例如“/join,第 1 个,共 3 个”。</string>
+    <string name="setting_nicklist_name_first">先读昵称再读角色</string>
+    <string name="setting_nicklist_name_first_desc">在昵称列表中先读昵称,例如“Jeremiah,所有者”,而不是先读角色。昵称建议总是先读昵称。</string>
     <string name="setting_swipe_to_reply">滑动回复</string>
     <string name="setting_swipe_to_reply_desc">将消息向侧边滑动会开始回复。默认关闭，以免滚动时误触；“回复”始终在消息操作中。</string>
     <string name="setting_reply_names_nick">注明你在回复谁</string>

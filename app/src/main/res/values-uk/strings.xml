@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">Кнопки, перемикачі та інші елементи приймають дотики на площі щонайменше 56 dp замість 48, а цитати відповідей і згруповані входи вищі — для менш точних дотиків.</string>
     <string name="setting_read_suggestions">Читати підказки під час введення</string>
     <string name="setting_read_suggestions_desc">Коли ви робите паузу під час введення /команди, @ніка чи :емодзі, читаються перша підказка та їх кількість, наприклад «/join, 1 з 3».</string>
+    <string name="setting_nicklist_name_first">Читати нік перед роллю</string>
+    <string name="setting_nicklist_name_first_desc">У списку ніків спершу читається нік, наприклад «Jeremiah, власник», а не роль. Підказки ніків завжди читають нік першим.</string>
     <string name="setting_swipe_to_reply">Відповідь свайпом</string>
     <string name="setting_swipe_to_reply_desc">Свайп повідомлення вбік починає відповідь. Типово вимкнено, щоб прокручування не починало її випадково; «Відповісти» завжди є в діях повідомлення.</string>
     <string name="setting_reply_names_nick">Вказувати, кому ви відповідаєте</string>

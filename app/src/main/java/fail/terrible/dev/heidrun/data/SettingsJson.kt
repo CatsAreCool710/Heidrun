@@ -156,6 +156,7 @@ internal object SettingsJson {
                 flashOnMention = o.optBoolean("flashOnMention", false),
                 largerTargets = o.optBoolean("largerTargets", false),
                 readSuggestions = o.optBoolean("readSuggestions", true),
+                nicklistNameFirst = o.optBoolean("nicklistNameFirst", false),
                 sendOnEnter = o.optBoolean("sendOnEnter", true),
                 soundCaptions = o.optBoolean("soundCaptions", false),
                 confirmIrcLinks = o.optBoolean("confirmIrcLinks", true),
@@ -491,6 +492,7 @@ internal object SettingsJson {
         o.put("flashOnMention", s.flashOnMention)
         o.put("largerTargets", s.largerTargets)
         o.put("readSuggestions", s.readSuggestions)
+        o.put("nicklistNameFirst", s.nicklistNameFirst)
         o.put("sendOnEnter", s.sendOnEnter)
         o.put("soundCaptions", s.soundCaptions)
         o.put("confirmIrcLinks", s.confirmIrcLinks)

@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">Knoppen, schakelaars en andere bediening reageren op aanrakingen over minstens 56 dp in plaats van 48, en antwoordcitaten en gegroepeerde joins worden hoger, voor minder precieze tikken.</string>
     <string name="setting_read_suggestions">Suggesties voorlezen tijdens het typen</string>
     <string name="setting_read_suggestions_desc">Als je pauzeert tijdens het typen van een /opdracht, @nick of :emoji, worden de eerste suggestie en het aantal voorgelezen, zoals “/join, 1 van 3”.</string>
+    <string name="setting_nicklist_name_first">Nicks voor hun rol voorlezen</string>
+    <string name="setting_nicklist_name_first_desc">In de nicklijst wordt elke nick eerst gelezen, zoals “Jeremiah, eigenaar”, in plaats van eerst de rol. Nicksuggesties lezen altijd eerst de nick.</string>
     <string name="setting_swipe_to_reply">Vegen om te antwoorden</string>
     <string name="setting_swipe_to_reply_desc">Een bericht opzij vegen begint een antwoord. Standaard uit, zodat scrollen er niet per ongeluk een begint; Antwoorden staat altijd in de acties van het bericht.</string>
     <string name="setting_reply_names_nick">Noemen op wie je reageert</string>

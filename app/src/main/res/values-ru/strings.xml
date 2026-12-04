@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">Кнопки, переключатели и другие элементы принимают касания на площади не менее 56 dp вместо 48, а цитаты ответов и сгруппированные входы выше — для менее точных касаний.</string>
     <string name="setting_read_suggestions">Читать подсказки при вводе</string>
     <string name="setting_read_suggestions_desc">Когда вы делаете паузу при вводе /команды, @ника или :эмодзи, читаются первая подсказка и их количество, например «/join, 1 из 3».</string>
+    <string name="setting_nicklist_name_first">Читать ник перед ролью</string>
+    <string name="setting_nicklist_name_first_desc">В списке ников сначала читается ник, например «Jeremiah, владелец», а не роль. Подсказки ников всегда читают ник первым.</string>
     <string name="setting_swipe_to_reply">Ответ свайпом</string>
     <string name="setting_swipe_to_reply_desc">Свайп сообщения в сторону начинает ответ. По умолчанию выключено, чтобы прокрутка не начинала ответ случайно; «Ответить» всегда есть в действиях сообщения.</string>
     <string name="setting_reply_names_nick">Указывать, кому вы отвечаете</string>

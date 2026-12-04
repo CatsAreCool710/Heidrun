@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">Botones, interruptores y otros controles aceptan toques en al menos 56 dp en vez de 48, y las citas de respuesta y entradas agrupadas son más altas, para toques menos precisos.</string>
     <string name="setting_read_suggestions">Leer sugerencias al escribir</string>
     <string name="setting_read_suggestions_desc">Al hacer una pausa mientras escribes un /comando, @apodo o :emoji, se leen la primera sugerencia y cuántas hay, como «/join, 1 de 3».</string>
+    <string name="setting_nicklist_name_first">Leer los apodos antes de su rol</string>
+    <string name="setting_nicklist_name_first_desc">En la lista de apodos, se lee primero cada apodo, como «Jeremiah, propietario», en lugar de su rol. Las sugerencias de apodos siempre leen primero el apodo.</string>
     <string name="setting_swipe_to_reply">Deslizar para responder</string>
     <string name="setting_swipe_to_reply_desc">Deslizar un mensaje hacia el lado inicia una respuesta. Desactivado por defecto para que al desplazarte no empieces una sin querer; Responder siempre está en las acciones del mensaje.</string>
     <string name="setting_reply_names_nick">Nombrar a quién respondes</string>

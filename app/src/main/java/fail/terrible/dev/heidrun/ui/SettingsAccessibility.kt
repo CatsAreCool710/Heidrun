@@ -390,6 +390,13 @@ item(key = "larger_targets") {
         }
     }
 }
+item(key = "nicklist_name_first") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_nicklist_name_first), s.nicklistNameFirst, description = stringResource(R.string.setting_nicklist_name_first_desc)) {
+            onUpdate { copy(nicklistNameFirst = !nicklistNameFirst) }
+        }
+    }
+}
 item(key = "read_suggestions") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_read_suggestions), s.readSuggestions, description = stringResource(R.string.setting_read_suggestions_desc)) {

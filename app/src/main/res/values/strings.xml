@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">Buttons, switches and other controls take touches over at least 56 dp instead of 48, and reply quotes and grouped joins are taller, for less precise taps.</string>
     <string name="setting_read_suggestions">Read suggestions as you type</string>
     <string name="setting_read_suggestions_desc">When you pause typing a /command, @nick or :emoji, the first suggestion and how many there are are read out, such as “/join, 1 of 3”.</string>
+    <string name="setting_nicklist_name_first">Read nicks before their role</string>
+    <string name="setting_nicklist_name_first_desc">In the nicklist, read each nick first, as “Jeremiah, owner”, rather than its role first. Nick suggestions always read the nick first.</string>
     <string name="setting_swipe_to_reply">Swipe to reply</string>
     <string name="setting_swipe_to_reply_desc">Swiping a message sideways starts a reply. Off by default, so scrolling can\'t start one by accident; Reply is always in the message\'s actions.</string>
     <string name="setting_reply_names_nick">Name who you\'re replying to</string>

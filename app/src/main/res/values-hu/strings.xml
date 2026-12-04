@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">A gombok, kapcsolók és más vezérlők legalább 56 dp-n fogadják az érintést 48 helyett, a válaszidézetek és csoportosított belépések magasabbak, a pontatlanabb érintéshez.</string>
     <string name="setting_read_suggestions">Javaslatok felolvasása gépelés közben</string>
     <string name="setting_read_suggestions_desc">Ha megáll egy /parancs, @becenév vagy :emoji gépelése közben, felolvassa az első javaslatot és a javaslatok számát, például „/join, 1/3”.</string>
+    <string name="setting_nicklist_name_first">Becenevek felolvasása a szerepük előtt</string>
+    <string name="setting_nicklist_name_first_desc">A becenévlistában minden becenév kerül előre, például „Jeremiah, tulajdonos”, nem a szerepe. A becenév-javaslatok mindig a becenévvel kezdenek.</string>
     <string name="setting_swipe_to_reply">Húzás a válaszhoz</string>
     <string name="setting_swipe_to_reply_desc">Egy üzenet oldalra húzása választ indít. Alapból ki van kapcsolva, hogy görgetéskor ne induljon véletlenül; a Válasz mindig ott van az üzenet műveleteiben.</string>
     <string name="setting_reply_names_nick">Annak megnevezése, akinek válaszolsz</string>

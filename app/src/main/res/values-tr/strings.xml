@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">Düğmeler, anahtarlar ve diğer denetimler dokunuşları 48 yerine en az 56 dp alanda alır; yanıt alıntıları ve gruplanmış katılmalar daha uzun olur, daha az hassas dokunuşlar için.</string>
     <string name="setting_read_suggestions">Yazarken önerileri oku</string>
     <string name="setting_read_suggestions_desc">Bir /komut, @takma ad veya :emoji yazarken durduğunuzda ilk öneri ve kaç öneri olduğu okunur, örneğin “/join, 1/3”.</string>
+    <string name="setting_nicklist_name_first">Takma adları rolden önce oku</string>
+    <string name="setting_nicklist_name_first_desc">Takma ad listesinde her takma ad önce okunur, örneğin “Jeremiah, sahip”, rolü önce değil. Takma ad önerileri her zaman önce takma adı okur.</string>
     <string name="setting_swipe_to_reply">Yanıtlamak için kaydır</string>
     <string name="setting_swipe_to_reply_desc">Bir mesajı yana kaydırmak yanıt başlatır. Kaydırırken yanlışlıkla başlamasın diye varsayılan olarak kapalıdır; Yanıtla her zaman mesajın işlemlerindedir.</string>
     <string name="setting_reply_names_nick">Kime yanıt verdiğini belirt</string>

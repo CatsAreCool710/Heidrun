@@ -241,6 +241,8 @@
     <string name="setting_larger_targets_desc">ボタンやスイッチなどの操作部が 48 ではなく 56 dp 以上の範囲でタップを受け付け、返信の引用やまとめた参加行も高くなります。正確にタップしにくいときに。</string>
     <string name="setting_read_suggestions">入力中に候補を読み上げる</string>
     <string name="setting_read_suggestions_desc">/コマンド、@ニック、:絵文字の入力中に手を止めると、最初の候補と候補の数を読み上げます(例:「/join、3件中1件目」)。</string>
+    <string name="setting_nicklist_name_first">ニックを役割より先に読む</string>
+    <string name="setting_nicklist_name_first_desc">ニックリストで、役割ではなくニックを先に読み上げます(例:「Jeremiah、オーナー」)。ニックの候補は常にニックを先に読みます。</string>
     <string name="setting_swipe_to_reply">スワイプで返信</string>
     <string name="setting_swipe_to_reply_desc">メッセージを横にスワイプすると返信を始めます。スクロールで誤って返信が始まらないよう既定ではオフです。返信はいつでもメッセージの操作にあります。</string>
     <string name="setting_reply_names_nick">返信相手の名前を付ける</string>

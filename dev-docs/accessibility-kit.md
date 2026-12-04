@@ -17,7 +17,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 | `copyText()` | Copying, with keys and passwords marked sensitive | `ui/kit/KitFeedback.kt` |
 | `bufferKey`, `splitBufferKey`, `NetConnState.fold`, `sameName` | Buffer keys, and comparing names by the server's CASEMAPPING | `UiState.kt`, `IrcViewModelUsers.kt` |
 | `launchLogged` | Background sends and saves, failures logged rather than lost | `IrcViewModelLaunch.kt` |
-| `focusHighlight`, `tvInitialFocus`, `Refocus`, `Modifier.announced` | Focus, where it starts and where it goes back to, and text read as it appears | `ui/kit/KitFocus.kt`, `ui/kit/KitAnnounce.kt` |
+| `focusHighlight`, `tvInitialFocus`, `Refocus`, `Modifier.announced`, `tellScreenReader` | Focus, where it starts and where it goes back to, text read as it appears, and saying what a tap did where nothing focused changes | `ui/kit/KitFocus.kt`, `ui/kit/KitAnnounce.kt` |
 | `SymbolIcon` | A symbol drawn as an icon, with its spoken label | `ui/kit/KitSymbolIcon.kt` |
 | `secretTransformation`, `SecretToggle`, `dropdownSemantics`, `ChoiceMenuItem` | Used by the parts above, and by the few drop-downs a `ChoicePicker` can't be | `ui/kit/KitSecretField.kt`, `ui/kit/KitDropdown.kt` |
 

@@ -19,6 +19,9 @@
 
 package fail.terrible.dev.heidrun.ui.kit
 
+import android.content.Context
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -27,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -70,4 +74,29 @@ fun Modifier.announcedWhenSettled(
         if (settled.isNotEmpty()) contentDescription = settled
         liveRegion = LiveRegionMode.Polite
     }
+}
+
+/**
+ * Has the screen reader say [text] now, every time, even the same words twice: for what a tap did
+ * where nothing focused changes to say it, such as an emoji put in a field while focus stays on the
+ * emoji. Always the screen reader's own voice, whatever Speak with is, since it answers a control
+ * the screen reader is working. Does nothing while no accessibility service is on.
+ */
+@Suppress("DEPRECATION") // TYPE_ANNOUNCEMENT and obtain(): deprecated, still read by TalkBack.
+fun Context.tellScreenReader(text: String) {
+    if (text.isBlank()) return
+    val manager = getSystemService(AccessibilityManager::class.java) ?: return
+    if (!manager.isEnabled) return
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_ANNOUNCEMENT)
+    event.text.add(text)
+    event.className = "fail.terrible.dev.heidrun.ui.kit.Announcement"
+    event.packageName = packageName
+    runCatching { manager.sendAccessibilityEvent(event) }
+}
+
+/** [tellScreenReader] from a screen. */
+@Composable
+fun rememberTellScreenReader(): (String) -> Unit {
+    val ctx = LocalContext.current
+    return remember(ctx) { { text: String -> ctx.tellScreenReader(text) } }
 }

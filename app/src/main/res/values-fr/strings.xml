@@ -915,6 +915,8 @@
     <string name="settings_cat_media_files">Médias et fichiers</string>
     <string name="settings_cat_history_logs">Historique et journaux</string>
     <string name="extras_group_np">Lecture en cours</string>
+    <string name="np_enabled">Utiliser Lecture en cours</string>
+    <string name="np_enabled_desc">/np, les variables comme $track et les conversations qui l\'annoncent disent ce qui est en lecture. Désactivé, rien n\'est dit.</string>
     <string name="extras_group_trouble">Dépannage</string>
     <string name="irc_group_push">Push et bouncers</string>
     <string name="settings_cat_notifications_desc">Alertes, mentions, avis du serveur, son et vibration</string>
@@ -3008,6 +3010,7 @@
     <string name="cmd_np">Envoyer la musique ou le podcast en cours ; -show le montre à vous seul</string>
     <string name="np_no_access">/np a besoin de l\'accès aux notifications d\'Android pour voir ce qui est en cours. Autorisez-le dans Paramètres, Confidentialité, Vérifier les autorisations, En cours de lecture.</string>
     <string name="np_nothing">Rien n\'est en cours de lecture.</string>
+    <string name="np_off">Lecture en cours est désactivé. /np settings l\'active.</string>
     <string name="setting_np_format">Format de En cours de lecture (/np)</string>
     <string name="setting_np_format_desc">Ce que /np envoie. {track} est artiste - titre ; les autres sont {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, l\'appli qui joue, {output}, où on l\'entend, {volume} et {link}. Une partie que le lecteur ne donne pas est omise, avec ses parenthèses. Commencez par /me pour l\'envoyer comme action. Vide utilise /me is listening to {track}.</string>
     <string name="setting_np_announce_after">Annoncer après lecture de</string>

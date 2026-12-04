@@ -365,6 +365,7 @@ internal object SettingsJson {
                 sysinfoFahrenheit = o.optBoolean("sysinfoFahrenheit", false),
                 sysinfoSeparator = runCatching { fail.terrible.dev.heidrun.SysinfoSeparator.valueOf(o.optString("sysinfoSeparator", "COMMAS")) }
                     .getOrDefault(fail.terrible.dev.heidrun.SysinfoSeparator.COMMAS),
+                nowPlayingEnabled = o.optBoolean("nowPlayingEnabled", false),
                 nowPlayingFormat = o.optString("nowPlayingFormat", ""),
                 scriptsReadEncrypted = o.optBoolean("scriptsReadEncrypted", true),
                 acceptFishEcb = o.optBoolean("acceptFishEcb", false),
@@ -632,6 +633,7 @@ internal object SettingsJson {
         o.put("snoteHere", org.json.JSONArray(s.snoteHere.toList()))
         o.put("wallopsShown", s.wallopsShown.name)
         o.put("snoteEverywhere", org.json.JSONArray(s.snoteEverywhere.toList()))
+        o.put("nowPlayingEnabled", s.nowPlayingEnabled)
         o.put("nowPlayingFormat", s.nowPlayingFormat)
         o.put("scriptsReadEncrypted", s.scriptsReadEncrypted)
         o.put("acceptFishEcb", s.acceptFishEcb)

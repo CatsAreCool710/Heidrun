@@ -191,11 +191,13 @@ internal fun IrcViewModel.nowPlayingVar(name: String): String? {
 }
 
 /**
- * One of the phone's variables as your messages, replies and aliases get it: empty while System
- * info is off in Extras, so nothing about the phone goes out. What's playing isn't System info.
+ * One of the phone's variables as your messages, replies and aliases get it: empty while its
+ * extra, System info or Now playing, is off in Extras, so nothing of it goes out.
  */
-internal fun IrcViewModel.sharedVar(name: String): String? =
-    if (!isNowPlayingVar(name) && !_state.value.settings.sysinfoEnabled) "" else deviceVar(name)
+internal fun IrcViewModel.sharedVar(name: String): String? {
+    val s = _state.value.settings
+    return if (if (isNowPlayingVar(name)) s.nowPlayingEnabled else s.sysinfoEnabled) deviceVar(name) else ""
+}
 
 /** Whether [name] is one of what's playing, $playstate for its {state}; $state is System info's. */
 internal fun isNowPlayingVar(name: String): Boolean =

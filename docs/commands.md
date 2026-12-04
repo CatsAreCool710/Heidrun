@@ -16,7 +16,7 @@ To send a message that starts with `/`, use `/say`, or put a space before the `/
 | `/notice <target> <text>` | Send a NOTICE to a user or channel |
 | `/react <emoji> [n]` | Add an emoji reaction to a recent message (n = how many back; default 1) |
 | `/unreact <emoji> [n]` | Remove your emoji reaction from a recent message |
-| `/np [settings \| auto [on\|off]] [-show]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent; `/np settings` opens it. Needs notification access, which Heidrun asks for the first time. |
+| `/np [settings \| auto [on\|off]] [-show]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent; `/np settings` opens it. Needs notification access, which Heidrun asks for the first time, and **Use now playing**, in Settings, Extras, off to start with; off, `/np` says so and sends nothing, and `settings` still opens it. |
 | `/nowplaying [-show]` | Another name for /np |
 | `/amsg <message>` | Send a message to all open channels |
 | `/ame <action>` | Send an action to all open channels |

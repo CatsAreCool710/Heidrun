@@ -915,6 +915,8 @@
     <string name="settings_cat_media_files">الوسائط والملفات</string>
     <string name="settings_cat_history_logs">السجل والسجلات</string>
     <string name="extras_group_np">يُشغَّل الآن</string>
+    <string name="np_enabled">استخدام «يُشغَّل الآن»</string>
+    <string name="np_enabled_desc">يقول /np والمتغيرات مثل $track والمحادثات المضبوطة على الإعلان ما يُشغَّل. عند الإيقاف لا تقول شيئًا.</string>
     <string name="extras_group_trouble">استكشاف الأخطاء</string>
     <string name="irc_group_push">الإشعارات الفورية والوسطاء</string>
     <string name="settings_cat_notifications_desc">التنبيهات والإشارات وإشعارات الخادم والصوت والاهتزاز</string>
@@ -3008,6 +3010,7 @@
     <string name="cmd_np">أرسل ما يُشغَّل من موسيقى أو بودكاست؛ ‎-show يعرضه لك فقط</string>
     <string name="np_no_access">يحتاج ‎/np إلى إذن الوصول إلى الإشعارات في Android ليعرف ما يُشغَّل. اسمح به من الإعدادات، الخصوصية، مراجعة الأذونات، قيد التشغيل الآن.</string>
     <string name="np_nothing">لا شيء قيد التشغيل.</string>
+    <string name="np_off">«يُشغَّل الآن» متوقف. يشغّله /np settings.</string>
     <string name="setting_np_format">تنسيق قيد التشغيل الآن (/np)</string>
     <string name="setting_np_format_desc">ما يرسله /np. ‏{track} هو الفنان - العنوان؛ والبقية {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}، و{player} التطبيق الذي يشغّله، و{output} مكان سماعه، و{volume} و{link}. يُحذف الجزء الذي لا يقدّمه المشغّل مع أقواسه. ابدأ بـ /me لإرساله كإجراء. الفراغ يستخدم /me is listening to {track}.</string>
     <string name="setting_np_announce_after">الإعلان بعد تشغيله لمدة</string>

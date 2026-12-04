@@ -915,6 +915,8 @@
     <string name="settings_cat_media_files">Медіа та файли</string>
     <string name="settings_cat_history_logs">Історія та журнали</string>
     <string name="extras_group_np">Зараз грає</string>
+    <string name="np_enabled">Використовувати «Зараз грає»</string>
+    <string name="np_enabled_desc">/np, змінні на кшталт $track і розмови, де ввімкнено оголошення, повідомляють, що грає. Коли вимкнено, нічого не повідомляється.</string>
     <string name="extras_group_trouble">Усунення несправностей</string>
     <string name="irc_group_push">Push і баунсери</string>
     <string name="settings_cat_notifications_desc">Сповіщення, згадки, серверні повідомлення, звук і вібрація</string>
@@ -3008,6 +3010,7 @@
     <string name="cmd_np">Надіслати, яка музика чи подкаст грає; -show показує лише вам</string>
     <string name="np_no_access">Щоб бачити, що грає, /np потрібен доступ до сповіщень Android. Дозвольте його в Налаштування, Конфіденційність, Переглянути дозволи, Зараз грає.</string>
     <string name="np_nothing">Нічого не грає.</string>
+    <string name="np_off">«Зараз грає» вимкнено. Увімкнути можна через /np settings.</string>
     <string name="setting_np_format">Формат «Зараз грає» (/np)</string>
     <string name="setting_np_format_desc">Що надсилає /np. {track} — виконавець - назва; інші: {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player} — застосунок, що грає, {output} — де чути, {volume} і {link}. Частину, якої плеєр не дає, пропущено разом із дужками. Почніть з /me, щоб надіслати як дію. Порожньо — /me is listening to {track}.</string>
     <string name="setting_np_announce_after">Оголошувати після відтворення</string>

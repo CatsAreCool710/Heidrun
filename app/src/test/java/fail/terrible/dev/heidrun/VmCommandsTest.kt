@@ -116,7 +116,7 @@ class VmCommandsTest : VmTest() {
         assertTrue(h.vm.state.value.screen == AppScreen.SETTINGS)
         h.vm.settingsRequestDone()
         h.type("/np settings")
-        h.waitFor { h.vm.state.value.settingsRequest == SettingsRequest("EXTRAS", "np_format") }
+        h.waitFor { h.vm.state.value.settingsRequest == SettingsRequest("EXTRAS", "np_enabled") }
     }
 
     @Test

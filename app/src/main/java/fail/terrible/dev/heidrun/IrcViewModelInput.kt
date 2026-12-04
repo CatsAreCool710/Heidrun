@@ -860,7 +860,12 @@ private suspend fun IrcViewModel.runSingleInput(
                 val info = { t: String -> append(currentKey, from = null, text = "*** $t", isLocal = true, doNotify = false) }
                 // /np settings: its settings, in Extras.
                 if (arg.equals("settings", ignoreCase = true)) {
-                    withContext(Dispatchers.Main) { openSettingsAt("EXTRAS", "np_format") }
+                    withContext(Dispatchers.Main) { openSettingsAt("EXTRAS", "np_enabled") }
+                    return
+                }
+                // Switched off in Extras: nothing playing is read, sent or announced.
+                if (!st.settings.nowPlayingEnabled) {
+                    info(appContext.getString(R.string.np_off))
                     return
                 }
                 // /np auto [on|off]: whether this buffer says what's playing as it changes.

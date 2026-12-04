@@ -915,6 +915,8 @@
     <string name="settings_cat_media_files">Multimedia i pliki</string>
     <string name="settings_cat_history_logs">Historia i logi</string>
     <string name="extras_group_np">Teraz odtwarzane</string>
+    <string name="np_enabled">Używaj Teraz odtwarzane</string>
+    <string name="np_enabled_desc">/np, zmienne takie jak $track i rozmowy ustawione na ogłaszanie mówią, co gra. Wyłączone nic nie mówią.</string>
     <string name="extras_group_trouble">Rozwiązywanie problemów</string>
     <string name="irc_group_push">Push i bouncery</string>
     <string name="settings_cat_notifications_desc">Alerty, wyróżnienia, powiadomienia serwera, dźwięk i wibracje</string>
@@ -3008,6 +3010,7 @@
     <string name="cmd_np">Wyślij, jaka muzyka lub podcast gra; -show pokazuje to tylko tobie</string>
     <string name="np_no_access">/np potrzebuje dostępu do powiadomień Androida, by widzieć, co gra. Zezwól w Ustawienia, Prywatność, Przejrzyj uprawnienia, Teraz odtwarzane.</string>
     <string name="np_nothing">Nic nie gra.</string>
+    <string name="np_off">Teraz odtwarzane jest wyłączone. /np settings je włącza.</string>
     <string name="setting_np_format">Format Teraz odtwarzane (/np)</string>
     <string name="setting_np_format_desc">Co wysyła /np. {track} to wykonawca - tytuł; pozostałe to {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, aplikacja odtwarzająca, {output}, gdzie słychać, {volume} i {link}. Część, której odtwarzacz nie podaje, zostaje pominięta wraz z nawiasami. Zacznij od /me, by wysłać to jako akcję. Puste używa /me is listening to {track}.</string>
     <string name="setting_np_announce_after">Ogłaszaj po odtworzeniu przez</string>

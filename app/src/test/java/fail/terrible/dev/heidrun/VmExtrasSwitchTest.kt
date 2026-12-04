@@ -86,8 +86,9 @@ class VmExtrasSwitchTest : VmTest() {
 
     @Test
     fun anExtraOffIsntSuggested() {
-        assertTrue("sysinfo" in offExtraCommands(UiSettings()))
-        assertFalse("sysinfo" in offExtraCommands(UiSettings(sysinfoEnabled = true)))
+        assertEquals(setOf("sysinfo", "np", "nowplaying"), offExtraCommands(UiSettings()))
+        assertEquals(setOf("np", "nowplaying"), offExtraCommands(UiSettings(sysinfoEnabled = true)))
+        assertEquals(emptySet<String>(), offExtraCommands(UiSettings(sysinfoEnabled = true, nowPlayingEnabled = true)))
     }
 
     @Test
@@ -95,5 +96,53 @@ class VmExtrasSwitchTest : VmTest() {
         val h = app()
         h.type("/sysinfo settings")
         h.waitFor { h.vm.state.value.settingsRequest == SettingsRequest("SYSINFO") }
+        h.vm.settingsRequestDone()
+        h.type("/np settings")
+        h.waitFor { h.vm.state.value.settingsRequest == SettingsRequest("EXTRAS", "np_enabled") }
+    }
+
+    @Test
+    fun nowPlayingIsOffToStartWithAndSaysSo() {
+        val h = app()
+        assertFalse(h.vm.state.value.settings.nowPlayingEnabled)
+        h.type("/np -show")
+        h.type("/nowplaying")
+        h.waitFor { h.lines("*server*").count { "Now playing is off. /np settings turns it on." in it } == 2 }
+        assertTrue(h.lines("*server*").none { "notification access" in it })
+    }
+
+    @Test
+    fun offAutoIsntTurnedOnAndTheBufferKeepsItsOwn() {
+        val h = app()
+        h.join("#c", "me")
+        h.type("/np auto on", "#c")
+        h.waitFor { h.said("Now playing is off", "#c") }
+        assertFalse(h.vm.channelPrefsFor(h.vm.bufKey(h.netId, "#c")).announceNowPlaying)
+        h.vm.updateSettings { copy(nowPlayingEnabled = true) }
+        h.type("/np auto on", "#c")
+        h.waitFor { h.vm.channelPrefsFor(h.vm.bufKey(h.netId, "#c")).announceNowPlaying }
+        // Off again, the buffer keeps its choice for when it's back on.
+        h.vm.updateSettings { copy(nowPlayingEnabled = false) }
+        assertTrue(h.vm.channelPrefsFor(h.vm.bufKey(h.netId, "#c")).announceNowPlaying)
+    }
+
+    @Test
+    fun onNpGoesOnToReadWhatsPlaying() {
+        val h = app { copy(nowPlayingEnabled = true) }
+        h.type("/np -show")
+        // No notification access in a test, so it says what it needs rather than that it's off.
+        h.waitFor { h.said("notification access") }
+        assertTrue(h.lines("*server*").none { "Now playing is off" in it })
+    }
+
+    @Test
+    fun eachExtrasVariablesFollowItsOwnSwitch() {
+        val sys = app { copy(sysinfoEnabled = true) }
+        assertEquals("", sys.vm.sharedVar("track"))
+        assertEquals("", sys.vm.sharedVar("playstate"))
+        assertEquals(sys.vm.deviceVar("model"), sys.vm.sharedVar("model"))
+        val np = app { copy(nowPlayingEnabled = true) }
+        assertEquals("", np.vm.sharedVar("model"))
+        assertEquals(np.vm.deviceVar("track"), np.vm.sharedVar("track"))
     }
 }

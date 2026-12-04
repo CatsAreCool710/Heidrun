@@ -1636,6 +1636,8 @@ class IrcViewModel(
         val next = st.settings.update()
         _state.update { st -> st.copy(settings = next) }
         if (next.dndUntilMs != st.settings.dndUntilMs || next.dndAwayNow != st.settings.dndAwayNow) onDndChanged(st.settings, next)
+        // Now playing back on: buffers set to announce say what's playing again.
+        if (next.nowPlayingEnabled && !st.settings.nowPlayingEnabled) NowPlayingChanges.poke()
 
         settingsWritesPending.incrementAndGet()
         viewModelScope.launch {

@@ -915,6 +915,8 @@
     <string name="settings_cat_media_files">Multimedia y archivos</string>
     <string name="settings_cat_history_logs">Historial y registros</string>
     <string name="extras_group_np">Reproduciendo</string>
+    <string name="np_enabled">Usar Reproduciendo</string>
+    <string name="np_enabled_desc">/np, variables como $track y las conversaciones que lo anuncian dicen qué se está reproduciendo. Desactivado, no dicen nada.</string>
     <string name="extras_group_trouble">Solución de problemas</string>
     <string name="irc_group_push">Push y bouncers</string>
     <string name="settings_cat_notifications_desc">Alertas, menciones, avisos del servidor, sonido y vibración</string>
@@ -3008,6 +3010,7 @@
     <string name="cmd_np">Envía la música o el pódcast que suena; -show solo te lo muestra a ti</string>
     <string name="np_no_access">/np necesita el acceso a notificaciones de Android para ver qué suena. Permítelo en Ajustes, Privacidad, Revisar permisos, Reproduciendo ahora.</string>
     <string name="np_nothing">No suena nada.</string>
+    <string name="np_off">Reproduciendo está desactivado. /np settings lo activa.</string>
     <string name="setting_np_format">Formato de Reproduciendo ahora (/np)</string>
     <string name="setting_np_format_desc">Lo que envía /np. {track} es artista - título; los demás son {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, la app que lo reproduce, {output}, dónde se oye, {volume} y {link}. Una parte que el reproductor no da se omite, con sus paréntesis. Empieza con /me para enviarlo como acción. En blanco usa /me is listening to {track}.</string>
     <string name="setting_np_announce_after">Anunciar cuando haya sonado</string>

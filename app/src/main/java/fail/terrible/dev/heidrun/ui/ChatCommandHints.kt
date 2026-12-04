@@ -535,6 +535,7 @@ internal fun subCommandMaxSpaces(parentCmd: String): Int {
 /** The commands of the extras switched off in Settings, Extras, left out of the hints. */
 internal fun offExtraCommands(s: fail.terrible.dev.heidrun.UiSettings): Set<String> = buildSet {
     if (!s.sysinfoEnabled) add("sysinfo")
+    if (!s.nowPlayingEnabled) { add("np"); add("nowplaying") }
 }
 
 /**

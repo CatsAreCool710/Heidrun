@@ -753,6 +753,8 @@ data class UiSettings(
     val snoteEverywhere: Set<String> = emptySet(),
     /** Where wallops, globops, locops and operwall show besides the server buffer. */
     val wallopsShown: ShownWhere = ShownWhere.SERVER,
+    /** Now playing, in Extras: /np, its variables and announcing say nothing while it's off, as it starts. */
+    val nowPlayingEnabled: Boolean = false,
     /** What /np sends, with {track} and the other placeholders; blank for the default. */
     val nowPlayingFormat: String = "",
     /** Scripts see messages in encrypted conversations: incoming lines, notices and what's typed. */

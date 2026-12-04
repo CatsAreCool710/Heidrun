@@ -151,7 +151,7 @@ internal fun IrcViewModel.startNowPlayingAnnouncer() = viewModelScope.launch(Dis
         val targets = st.buffers.keys.filter { key ->
             channelPrefsFor(key).announceNowPlaying && runtimes[splitKey(key).first]?.client?.registered == true
         }
-        if (targets.isEmpty() || !NowPlayingReader.hasAccess(appContext)) {
+        if (targets.isEmpty() || !st.settings.nowPlayingEnabled || !NowPlayingReader.hasAccess(appContext)) {
             gate.reset()
             continue
         }

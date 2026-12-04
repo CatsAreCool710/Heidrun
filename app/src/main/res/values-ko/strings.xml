@@ -915,6 +915,8 @@
     <string name="settings_cat_media_files">미디어 및 파일</string>
     <string name="settings_cat_history_logs">기록 및 로그</string>
     <string name="extras_group_np">지금 재생 중</string>
+    <string name="np_enabled">지금 재생 중 사용</string>
+    <string name="np_enabled_desc">/np, $track 같은 변수, 알리도록 설정한 대화가 재생 중인 것을 알립니다. 끄면 아무것도 알리지 않습니다.</string>
     <string name="extras_group_trouble">문제 해결</string>
     <string name="irc_group_push">푸시 및 바운서</string>
     <string name="settings_cat_notifications_desc">알림, 하이라이트, 서버 공지, 소리, 진동</string>
@@ -3008,6 +3010,7 @@
     <string name="cmd_np">재생 중인 음악이나 팟캐스트를 보냅니다. -show는 나에게만 표시</string>
     <string name="np_no_access">/np가 재생 중인 항목을 보려면 Android 알림 접근 권한이 필요합니다. 설정, 개인정보, 권한 검토, 지금 재생 중에서 허용하세요.</string>
     <string name="np_nothing">재생 중인 항목이 없습니다.</string>
+    <string name="np_off">지금 재생 중이 꺼져 있습니다. /np settings로 켤 수 있습니다.</string>
     <string name="setting_np_format">지금 재생 중 형식 (/np)</string>
     <string name="setting_np_format_desc">/np가 보내는 내용입니다. {track}은 아티스트 - 제목이고, 나머지는 {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, 재생 중인 앱 {player}, 듣는 곳 {output}, {volume}, {link}입니다. 플레이어가 주지 않는 항목은 괄호와 함께 빠집니다. /me로 시작하면 동작으로 보냅니다. 비워 두면 /me is listening to {track}을 씁니다.</string>
     <string name="setting_np_announce_after">재생 후 알리기까지</string>

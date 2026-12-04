@@ -62,7 +62,13 @@ if (!onePage) item(key = "sysinfo_open") {
     }
 }
 item(key = "extras_hdr_np") { SettingsSubheading(stringResource(R.string.extras_group_np)) }
-item(key = "np_format") {
+// The whole extra, off to start with; off, there's nothing else to choose.
+item(key = "np_enabled") {
+    SettingToggle(stringResource(R.string.np_enabled), s.nowPlayingEnabled, description = stringResource(R.string.np_enabled_desc), modifier = Modifier.settingTarget("np_enabled")) {
+        onUpdate { copy(nowPlayingEnabled = !nowPlayingEnabled) }
+    }
+}
+if (s.nowPlayingEnabled) item(key = "np_format") {
     KitField(
         value = s.nowPlayingFormat,
         onValueChange = { v -> onUpdate { copy(nowPlayingFormat = v) } },
@@ -73,7 +79,7 @@ item(key = "np_format") {
     )
 }
 // When buffers set to announce what's playing say it, and how often at most.
-item(key = "np_announce") {
+if (s.nowPlayingEnabled) item(key = "np_announce") {
     Column(Modifier.fillMaxWidth()) {
         ChoicePicker(
             label = stringResource(R.string.setting_np_announce_after),

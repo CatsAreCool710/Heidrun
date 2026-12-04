@@ -1302,7 +1302,7 @@ fun ChatScreen(
                 ChatAction.OLDEST -> viewModel?.goToOldest(selected)
                 ChatAction.STOP_SPEAKING -> viewModel?.stopSpeaking()
                 ChatAction.REVIEW_PREVIOUS, ChatAction.REVIEW_NEXT, ChatAction.REVIEW_NEWEST,
-                ChatAction.REVIEW_REPEAT, ChatAction.REVIEW_COPY -> Unit
+                ChatAction.REVIEW_REPEAT, ChatAction.REVIEW_COPY, ChatAction.SEND -> Unit
             }
             return true
         }

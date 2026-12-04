@@ -111,11 +111,11 @@ class ComposerSuggestionsTest {
     }
 
     /** Presses [code] on a physical keyboard, with the message field focused. */
-    private fun key(code: Int) {
+    private fun key(code: Int, meta: Int = 0) {
         rule.runOnIdle { field.requestFocus() }
         rule.runOnIdle {
-            rule.activity.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
-            rule.activity.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
+            rule.activity.dispatchKeyEvent(KeyEvent(0, 0, KeyEvent.ACTION_DOWN, code, 0, meta))
+            rule.activity.dispatchKeyEvent(KeyEvent(0, 0, KeyEvent.ACTION_UP, code, 0, meta))
         }
         rule.waitForIdle()
     }
@@ -221,5 +221,16 @@ class ComposerSuggestionsTest {
             (0 until box.childCount).map { box.getChildAt(it) }.filterIsInstance<android.widget.TextView>().first { it.labelFor == field.id }
         }
         assertEquals("Message", label.text.toString())
+    }
+
+    @Test
+    fun withSendOnEnterOffEnterStartsANewLineAndCtrlEnterSends() {
+        show(UiState().let { it.copy(settings = it.settings.copy(sendOnEnter = false)) })
+        type("hello")
+        key(KeyEvent.KEYCODE_ENTER)
+        assertEquals(emptyList<String>(), sent)
+        assertEquals("hello\n", input.value.text)
+        key(KeyEvent.KEYCODE_ENTER, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
+        assertEquals(listOf("hello\n"), sent)
     }
 }

@@ -408,6 +408,13 @@ internal fun LazyListScope.keyboardSettings(
     onePage: Boolean,
 ) {
 if (onePage) item(key = "hdr_KEYBOARD") { OnePageHeader(SettingsCategory.KEYBOARD) }
+item(key = "send_on_enter") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_send_on_enter), s.sendOnEnter, description = stringResource(R.string.setting_send_on_enter_desc)) {
+            onUpdate { copy(sendOnEnter = !sendOnEnter) }
+        }
+    }
+}
 item(key = "keys_buffer_numbers") {
     ChoicePicker(
         label = stringResource(R.string.key_buffer_numbers),

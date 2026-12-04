@@ -275,6 +275,8 @@
     <string name="key_reset">Herstellen</string>
     <string name="key_turn_off">Uitzetten</string>
     <string name="key_reset_all">Alle sneltoetsen herstellen</string>
+    <string name="setting_send_on_enter">Verzenden met Enter</string>
+    <string name="setting_send_on_enter_desc">Enter verstuurt het bericht. Uitgeschakeld begint Enter een nieuwe regel en verstuurt Bericht verzenden (eerst Ctrl+Enter).</string>
     <string name="setting_speech_symbols">Emoji in berichten</string>
     <string name="setting_speech_symbols_desc">Hoe emoji worden voorgelezen en op een brailleleesregel getoond. Herhalingen tellen zegt een reeks van dezelfde één keer met het aantal, zoals 3 en dan de naam, in plaats van elk.</string>
     <string name="speech_symbols_screen_reader">Zoals de schermlezer ze leest</string>

@@ -275,6 +275,8 @@
     <string name="key_reset">Réinitialiser</string>
     <string name="key_turn_off">Désactiver</string>
     <string name="key_reset_all">Réinitialiser tous les raccourcis</string>
+    <string name="setting_send_on_enter">Envoyer avec Entrée</string>
+    <string name="setting_send_on_enter_desc">Entrée envoie le message. Désactivé, Entrée commence une nouvelle ligne, et Envoyer le message (Ctrl+Entrée, au départ) envoie.</string>
     <string name="setting_speech_symbols">Emoji dans les messages</string>
     <string name="setting_speech_symbols_desc">Comment les emoji sont lus et affichés sur la plage braille. Compter les répétitions dit une suite du même une seule fois avec leur nombre, comme 3 puis son nom, au lieu de chacun.</string>
     <string name="speech_symbols_screen_reader">Comme le lecteur d\'écran les lit</string>

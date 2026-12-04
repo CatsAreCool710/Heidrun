@@ -275,6 +275,8 @@
     <string name="key_reset">Скинути</string>
     <string name="key_turn_off">Вимкнути</string>
     <string name="key_reset_all">Скинути всі скорочення</string>
+    <string name="setting_send_on_enter">Надсилати за Enter</string>
+    <string name="setting_send_on_enter_desc">Enter надсилає повідомлення. Якщо вимкнено, Enter починає новий рядок, а надсилає «Надіслати повідомлення» (спочатку Ctrl+Enter).</string>
     <string name="setting_speech_symbols">Емодзі в повідомленнях</string>
     <string name="setting_speech_symbols_desc">Як емодзі читаються й показуються на брайлівському дисплеї. «Рахувати повтори» читає серію однакових один раз із кількістю, як 3 і назва, а не кожен.</string>
     <string name="speech_symbols_screen_reader">Як читає програма зчитування з екрана</string>

@@ -275,6 +275,8 @@
     <string name="key_reset">重置</string>
     <string name="key_turn_off">关闭</string>
     <string name="key_reset_all">重置所有快捷键</string>
+    <string name="setting_send_on_enter">按 Enter 发送</string>
+    <string name="setting_send_on_enter_desc">按 Enter 发送消息。关闭后,Enter 换行,用“发送消息”(初始为 Ctrl+Enter)发送。</string>
     <string name="setting_speech_symbols">消息中的表情符号</string>
     <string name="setting_speech_symbols_desc">表情符号如何朗读并在盲文显示器上显示。“计数重复”会把一串相同的表情只读一次并带上数量，例如“3”加名称，而不是逐个朗读。</string>
     <string name="speech_symbols_screen_reader">按屏幕阅读器的方式</string>

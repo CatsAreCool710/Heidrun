@@ -103,11 +103,13 @@ enum class ChatAction(val id: String, val labelRes: Int, val default: KeyCombo) 
     // Read the reviewed message again, and copy it.
     REVIEW_REPEAT("review_repeat", R.string.key_review_repeat, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_SPACE)),
     REVIEW_COPY("review_copy", R.string.key_review_copy, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_C)),
+    // Sends whether or not Enter does. Ctrl+Enter is free in SandFly's and TalkBack's keymaps.
+    SEND("send", R.string.chat_send_message, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_ENTER)),
     ;
 
     /** Actions for the message field, handled there rather than chat-wide. */
     val inMessageField: Boolean get() = this == REVIEW_PREVIOUS || this == REVIEW_NEXT || this == REVIEW_NEWEST ||
-        this == REVIEW_REPEAT || this == REVIEW_COPY
+        this == REVIEW_REPEAT || this == REVIEW_COPY || this == SEND
 }
 
 /** The modifier held with the number keys: for buffers 1 to 20, or for reading recent messages. */

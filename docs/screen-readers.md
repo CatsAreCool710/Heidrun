@@ -285,7 +285,8 @@ With a Bluetooth or USB keyboard, Heidrun's keys are irssi-style, held with Ctrl
 
 | Key | What it does |
 | --- | --- |
-| Enter | Send the message. With a suggestion chosen with the arrows, use it instead |
+| Enter | Send the message. With a suggestion chosen with the arrows, use it instead. With **Send on Enter** off, in Settings > Keyboard, start a new line |
+| Ctrl+Enter | Send the message, whether or not Enter does. Change it in Settings > Keyboard, as **Send message** |
 | Shift+Enter | Start a new line in the message |
 | Tab | While suggestions show, use the one chosen, or the first. Otherwise complete the nick you're typing; press again for the next match. With no match, Tab moves to the next control |
 | Shift+Tab | Go back to the previous nick match |

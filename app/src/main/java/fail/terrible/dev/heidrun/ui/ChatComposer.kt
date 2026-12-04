@@ -851,6 +851,7 @@ internal fun ChatComposer(
                             ?.let { state.settings.actionFor(it) }
                             ?.let { action ->
                                 when (action) {
+                                    ChatAction.SEND -> { sendNow(); return@fieldKey true }
                                     ChatAction.REVIEW_PREVIOUS -> { reviewPrevious(); return@fieldKey true }
                                     ChatAction.REVIEW_NEXT -> { reviewNext(); return@fieldKey true }
                                     ChatAction.REVIEW_NEWEST -> { reviewLast(1); return@fieldKey true }
@@ -876,9 +877,9 @@ internal fun ChatComposer(
                         }
                         return@fieldKey when (ev.key) {
                             Key.Enter, Key.NumPadEnter -> {
-                                // Shift+Enter inserts a newline (multiline editing); plain
-                                // Enter sends. Matches Discord, Slack, modern chat conventions.
-                                if (ev.isShiftPressed) return@fieldKey false
+                                // Enter sends, with Send on Enter on; Shift+Enter, or Enter with
+                                // it off, starts a new line.
+                                if (ev.isShiftPressed || !state.settings.sendOnEnter) return@fieldKey false
                                 sendNow()
                                 true
                             }

@@ -491,6 +491,8 @@ data class UiSettings(
     /** Touch targets of at least 56 dp instead of Material's 48, and taller small rows. */
     val largerTargets: Boolean = false,
     val readSuggestions: Boolean = true,
+    /** Enter in the message field sends; off, it starts a new line, and Send message's key sends. */
+    val sendOnEnter: Boolean = true,
     /** Flash a frame round the screen for mentions and private messages while the app is open. */
     val flashOnMention: Boolean = false,
     /** How emoji in messages are read and brailled. */

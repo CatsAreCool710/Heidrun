@@ -275,6 +275,8 @@
     <string name="key_reset">Sıfırla</string>
     <string name="key_turn_off">Kapat</string>
     <string name="key_reset_all">Tüm kısayolları sıfırla</string>
+    <string name="setting_send_on_enter">Enter ile gönder</string>
+    <string name="setting_send_on_enter_desc">Enter mesajı gönderir. Kapalıyken Enter yeni satır başlatır ve Mesaj gönder (başlangıçta Ctrl+Enter) gönderir.</string>
     <string name="setting_speech_symbols">Mesajlardaki emojiler</string>
     <string name="setting_speech_symbols_desc">Emojilerin nasıl okunacağı ve Braille ekranda gösterileceği. Tekrarları say, aynı emoji dizisini her birini değil, 3 ve adı gibi sayısıyla bir kez söyler.</string>
     <string name="speech_symbols_screen_reader">Ekran okuyucunun okuduğu gibi</string>

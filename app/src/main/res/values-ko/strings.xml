@@ -275,6 +275,8 @@
     <string name="key_reset">초기화</string>
     <string name="key_turn_off">끄기</string>
     <string name="key_reset_all">모든 단축키 초기화</string>
+    <string name="setting_send_on_enter">Enter로 보내기</string>
+    <string name="setting_send_on_enter_desc">Enter로 메시지를 보냅니다. 끄면 Enter는 새 줄을 시작하고, 메시지 보내기(처음에는 Ctrl+Enter)로 보냅니다.</string>
     <string name="setting_speech_symbols">메시지의 이모지</string>
     <string name="setting_speech_symbols_desc">이모지를 읽고 점자 디스플레이에 보여 주는 방식입니다. 반복 세기는 같은 이모지가 이어지면 하나씩 읽지 않고 3과 이름처럼 개수와 함께 한 번 읽습니다.</string>
     <string name="speech_symbols_screen_reader">스크린 리더가 읽는 대로</string>

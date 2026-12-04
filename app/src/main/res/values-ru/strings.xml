@@ -275,6 +275,8 @@
     <string name="key_reset">Сбросить</string>
     <string name="key_turn_off">Отключить</string>
     <string name="key_reset_all">Сбросить все сочетания</string>
+    <string name="setting_send_on_enter">Отправлять по Enter</string>
+    <string name="setting_send_on_enter_desc">Enter отправляет сообщение. Если выключено, Enter начинает новую строку, а отправляет «Отправить сообщение» (сначала Ctrl+Enter).</string>
     <string name="setting_speech_symbols">Эмодзи в сообщениях</string>
     <string name="setting_speech_symbols_desc">Как эмодзи читаются и показываются на брайлевском дисплее. «Считать повторы» читает серию одинаковых один раз с числом, например 3 и название, а не каждый.</string>
     <string name="speech_symbols_screen_reader">Как читает программа чтения с экрана</string>

@@ -275,6 +275,8 @@
     <string name="key_reset">Resetuj</string>
     <string name="key_turn_off">Wyłącz</string>
     <string name="key_reset_all">Resetuj wszystkie skróty</string>
+    <string name="setting_send_on_enter">Wysyłaj Enterem</string>
+    <string name="setting_send_on_enter_desc">Enter wysyła wiadomość. Po wyłączeniu Enter zaczyna nowy wiersz, a wysyła Wyślij wiadomość (na początek Ctrl+Enter).</string>
     <string name="setting_speech_symbols">Emoji w wiadomościach</string>
     <string name="setting_speech_symbols_desc">Jak emoji są czytane i pokazywane na monitorze brajlowskim. Licz powtórzenia czyta serię tego samego raz z liczbą, np. 3 i nazwę, zamiast każdego.</string>
     <string name="speech_symbols_screen_reader">Tak, jak czyta je czytnik ekranu</string>

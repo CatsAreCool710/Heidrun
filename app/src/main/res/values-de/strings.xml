@@ -275,6 +275,8 @@
     <string name="key_reset">Zurücksetzen</string>
     <string name="key_turn_off">Ausschalten</string>
     <string name="key_reset_all">Alle Tastenkürzel zurücksetzen</string>
+    <string name="setting_send_on_enter">Mit Eingabetaste senden</string>
+    <string name="setting_send_on_enter_desc">Die Eingabetaste sendet die Nachricht. Ausgeschaltet beginnt sie eine neue Zeile, und „Nachricht senden“ (anfangs Strg+Eingabe) sendet.</string>
     <string name="setting_speech_symbols">Emoji in Nachrichten</string>
     <string name="setting_speech_symbols_desc">Wie Emoji gelesen und auf der Braillezeile gezeigt werden. Wiederholungen zählen sagt eine Reihe gleicher einmal mit Anzahl, etwa 3 und dann den Namen, statt jedes einzeln.</string>
     <string name="speech_symbols_screen_reader">Wie der Screenreader sie liest</string>

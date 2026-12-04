@@ -275,6 +275,8 @@
     <string name="key_reset">Visszaállítás</string>
     <string name="key_turn_off">Kikapcsolás</string>
     <string name="key_reset_all">Minden billentyűparancs visszaállítása</string>
+    <string name="setting_send_on_enter">Küldés Enterrel</string>
+    <string name="setting_send_on_enter_desc">Az Enter elküldi az üzenetet. Kikapcsolva az Enter új sort kezd, és az Üzenet küldése (alapból Ctrl+Enter) küld.</string>
     <string name="setting_speech_symbols">Emojik az üzenetekben</string>
     <string name="setting_speech_symbols_desc">Hogyan olvassa és jeleníti meg az emojikat a Braille-kijelző. Az ismétlések számolása egy sorozatot egyszer mond ki a darabszámmal, pl. 3 és a neve, nem mindet.</string>
     <string name="speech_symbols_screen_reader">Ahogy a képernyőolvasó olvassa</string>

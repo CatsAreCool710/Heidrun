@@ -230,6 +230,10 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     // IRC
     SettingsSearchEntry(R.string.setting_ignore_list, SettingsCategory.PRIVACY,
         descRes = R.string.setting_ignore_list_desc, keywords = "ignore block mute"),
+    SettingsSearchEntry(R.string.sysinfo_enabled, SettingsCategory.SYSINFO,
+        descRes = R.string.sysinfo_enabled_desc, keywords = "sysinfo system info phone details device extras"),
+    SettingsSearchEntry(R.string.np_enabled, SettingsCategory.EXTRAS,
+        descRes = R.string.np_enabled_desc, keywords = "np now playing music podcast track extras"),
     SettingsSearchEntry(R.string.settings_scripts, SettingsCategory.EXTRAS,
         descRes = R.string.settings_scripts_desc, keywords = "script hex automation"),
     SettingsSearchEntry(R.string.setting_script_images, SettingsCategory.EXTRAS,

@@ -55,6 +55,14 @@ jobs:
             echo "released=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # tools/release.py's own commit, "Release <version>" for the version it sets, is the
+          # release even before main's build tags it, as when dev is pushed first.
+          version=$(sed -n 's/^val baseVersionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ -n "$version" ] && [ "$(git log -1 --format=%s HEAD)" = "Release $version" ]; then
+            echo "This commit is the release of $version, so there's no dev build to publish."
+            echo "released=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           # The newest stable release this commit comes after, and whether anything in the app
           # has changed since: the same paths the push filter above leaves out are left out here.
           stable=$(git tag --merged HEAD --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+[.][0-9]+[.][0-9]+$' | head -n 1 || true)

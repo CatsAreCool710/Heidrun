@@ -191,6 +191,13 @@ item(key = "set_71") {
         disabledReason = stringResource(R.string.kit_not_used_while_filled, stringResource(R.string.setting_speech_template)),
     ) { v -> onUpdate { copy(speechOrder = v) } }
 }
+item(key = "nicklist_name_first") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_nicklist_name_first), s.nicklistNameFirst, description = stringResource(R.string.setting_nicklist_name_first_desc)) {
+            onUpdate { copy(nicklistNameFirst = !nicklistNameFirst) }
+        }
+    }
+}
 // The time is read only while the chat shows it.
 item(key = "speech_time") {
     val timeOff = if (s.showTimestamps) null
@@ -387,13 +394,6 @@ item(key = "larger_targets") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets, description = stringResource(R.string.setting_larger_targets_desc)) {
             onUpdate { copy(largerTargets = !largerTargets) }
-        }
-    }
-}
-item(key = "nicklist_name_first") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_nicklist_name_first), s.nicklistNameFirst, description = stringResource(R.string.setting_nicklist_name_first_desc)) {
-            onUpdate { copy(nicklistNameFirst = !nicklistNameFirst) }
         }
     }
 }

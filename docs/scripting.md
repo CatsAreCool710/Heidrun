@@ -212,7 +212,7 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | `TYPING` | someone starts typing in a channel or query | `$nick`, `$chan` (for a query, their nick), `$isprivate`; `$text` is empty. Only while Show others' typing indicators is on, and only on servers that send typing notices |
 | `BUFFER` | you move to another buffer | `$chan` and `$network` are the buffer you moved to; `$text` is empty. Not when Heidrun opens or comes to the front (see APPACTIVE) |
 | `DND` | Heidrun's Do not disturb turns on or off, however it was done | `$text` is `on` or `off`, so `on DND:off` runs only as it ends; `$chan` is the buffer you're in |
-| `URL` | a link is added to the Links list | `$url` is the link, `$text` the whole message, `$nick` who posted it, `$chan` where. Once for each link in a line. Only while **Collect links** is on, so only for live lines, and your own only with **Include your own links**; links in encrypted buffers only while Keep encrypted messages is on. An `on URL:<pattern>` filter matches `$text`, so `on URL:*youtube*` works |
+| `URL` | a link is added to the Links list | `$url` is the link, `$text` the whole message, `$nick` who posted it, `$chan` where. Once for each link in a line. Only while **Collect links** is on, so only for live lines, and your own only with **Include your own links**; links in encrypted buffers only while Keep encrypted messages and Scripts can read encrypted messages are both on. An `on URL:<pattern>` filter matches `$text`, so `on URL:*youtube*` works |
 | `AWAY` | you go away or come back, or someone does, on servers with away-notify | `$nick`, `$away` is `true` or `false`, `$text` the away message, `$isme` when it's you. Not for a changed message |
 | `ACCOUNT` | someone logs in to or out of their services account, you included, on servers with account-notify | `$nick`, `$account` (empty when logged out), `$isme` |
 | `WALLOPS` | a wallops, globops, locops or operwall arrives | `$text` the line as shown, `$code` which of them |
@@ -613,7 +613,7 @@ contents. Quote a name of more than one word: `column merge alt "Seat 1, 500 chi
 `game` on the root container marks the view as a game, which keeps its animations when
 the phone's Remove animations is on, as Android games do. It has to be on the one
 outermost container (several top-level elements are wrapped in a plain column). A script
-also shows as a game, with a Game badge on the Scripts screen, when a `; @game` comment is
+also shows as a game, with a Game badge on the Scripts screen, when a `; @category games` comment is
 among the comment lines at the top of the file, before any code.
 
 A `ring` reads its children in the order they're written, child 0 first, whatever their
@@ -629,7 +629,7 @@ APK size. Compose a scene by layering: an outer `surface` with a `bgimage`, an
 view {
   column gap 8 pad 12 {
     text "Table" bold heading
-    text "$turn to play" live
+    text "%turn to play" live
     row gap 6 wrap {
       foreach %fp %seats { card $get(%hole,%fp) width 30 }
     }
@@ -857,7 +857,7 @@ callbacks.
 - `flash`, `vibrate`, `sound` and `notify` follow the user's own settings for each (§4),
   and each works at most 5 times in 5 seconds, so a script can't flood the user with alerts.
 - With **Scripts can read encrypted messages** off (Settings, Extras), `on TEXT`,
-  `on NOTICE`, `on INPUT`, `on SPEAK` and `on HIGHLIGHT` don't fire for messages in an encrypted channel or query.
+  `on NOTICE`, `on INPUT`, `on SPEAK`, `on HIGHLIGHT`, `on OPEN` and `on URL` don't fire for messages in an encrypted channel or query.
   Commands typed there still reach `on INPUT`.
 - A script installed from a catalogue or a link starts **off**; the user turns it on from
   the Scripts screen. Updating it from the catalogue replaces it with the new version and
@@ -929,7 +929,7 @@ quiet places, so a script should work for all of them. In short:
 - In a view: a `heading` names the screen, buttons have `alt` names and `selected` and
   `disabled` states (`selected` is outlined, `disabled` faded), `merge` reads a group as one
   item, and one `live` text says what just happened. Don't let colour alone carry meaning.
-  Rings read in seat order and cards by name. `game` on the root and `; @game` at the top
+  Rings read in seat order and cards by name. `game` on the root and `; @category games` at the top
   mark a game.
 
 [Accessible scripts](scripting-for-screen-readers.md) explains each of these, how to

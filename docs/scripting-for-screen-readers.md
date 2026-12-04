@@ -48,7 +48,7 @@ Different people notice different things. A flash is no use to someone who can't
 | `sound <name>` | One of Heidrun's own sounds, such as `sound mention` or `sound join`, with its caption when **Captions for sounds** is on. | People who can hear it, and, through the caption, people who can't. |
 | `speak <text>` | Said through the screen reader or Heidrun's voice. | People listening. See [Speaking](#speaking-for-what-isnt-on-screen). |
 
-The names `sound` knows are: message, action, notice, private, mention, highlight, join, part, quit, nick, topic, typing, invite, kick, dcc, online, offline, connected and disconnected. A name it doesn't know is ignored.
+The names `sound` knows are: message, action, notice, private, mention, highlight, join, part, quit, nick, topic, typing, invite, kick, dcc, online, offline, connected, disconnected, op, deop, voice, devoice, banned, locked, netsplit, knock, identify, identified, identifyfailed and memo. A name it doesn't know is ignored.
 
 Each one follows the person's own settings:
 
@@ -166,7 +166,7 @@ In a SPEAK handler:
 - `$isme` is `true` for your own line, when your own messages are read aloud.
 - `$chan`, `$network`, `$isprivate` and `$me` work as in other events.
 
-SPEAK doesn't run for mentions and private messages read from other buffers, for "New query with", for `/speak`, `/last` or `/catchup`, or for a script's own `speak`. Lines from an encrypted channel or query only reach it while **Scripts can read encrypted messages** is on, in Settings, Privacy.
+SPEAK doesn't run for mentions and private messages read from other buffers, for "New query with", for `/speak`, `/last` or `/catchup`, or for a script's own `speak`. Lines from an encrypted channel or query only reach it while **Scripts can read encrypted messages** is on, in Settings, Extras.
 
 A SPEAK handler runs for every line read aloud, so keep it quick.
 

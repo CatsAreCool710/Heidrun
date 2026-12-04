@@ -1,6 +1,6 @@
 # Privacy
 
-Heidrun has no ads, no analytics, no crash reporting and no account. Its developers don't run any server that Heidrun talks to, and don't receive any of your data.
+Heidrun has no ads, no analytics, no crash reporting and no account. The only server of its developers' that Heidrun talks to is its website, and only for its script catalogue, when you use it; they don't receive any of your data.
 
 This page lists everything Heidrun stores and everything it sends, and where.
 
@@ -23,7 +23,7 @@ Heidrun connects only to the IRC servers you set up, or through the proxy you ch
 - Your IP address, unless you connect through a proxy, Tor or a bouncer.
 - Your account name and password, if you log in. They're sent only to the server, over TLS when TLS is on.
 - Your quit message when you leave. By default, it links to Heidrun's website. You can change it in Settings, Connection.
-- Heidrun's name and version, or your own VERSION reply if you set one, to anyone who sends a CTCP VERSION request, and your real name, or your own USERINFO reply, to a USERINFO or FINGER request. Turn off Answer CTCP requests, in Settings under Privacy, to stop this.
+- Heidrun's name and version, or your own VERSION reply if you set one, to anyone who sends a CTCP VERSION request, and your real name, or your own USERINFO reply, to a USERINFO or FINGER request, and your phone's time, which shows your time zone, to a TIME request (in UTC on a network that uses a proxy). Turn off Answer CTCP requests, in Settings under Privacy, to stop this.
 - That you're typing, if you turn on Send typing indicators. Off by default.
 - That you've read a private message, if you turn on Read receipts. Off by default. Only other Heidrun and HexDroid users see it, but it passes through the server, so whoever runs it can see when you read.
 - Your phone's details, when you type `/sysinfo`, and what's playing, when you type `/np`. Nothing is sent on its own, and `/sysinfo` and the phone's variables, such as `$model`, send nothing until you turn on **Use system info**, in Settings, Extras, System info; `/np` and its variables, such as `$track`, nothing until you turn on **Use now playing**, in Settings, Extras.
@@ -43,7 +43,8 @@ Each of these happens only when you turn it on or ask for it.
 - **File uploads**: when you choose Upload file in the message field, the file goes to the file host the IRC server names, such as soju's or Ergo's, and anyone with the link can fetch it.
 - **Push notifications**, off by default: the IRC server sends your messages through the push app you installed, such as ntfy, and that app's server. soju and Ergo encrypt them so that server can't read them. ZNC's push module can't, so when Heidrun sets it up it asks only for who mentioned you and where, not the message, unless you turn on **Show message text in ZNC push** in Settings, Connection.
 - **Avatars**, off by default: with Show avatars on, Heidrun fetches the pictures people set for themselves from the addresses they chose, so those sites see your IP address. Never on a network that uses a proxy.
-- **Scripts** you load can make web requests. Of the scripts that come with Heidrun, imgpaste uploads the images you choose to pastebin.cloud, and translate sends lines to a LibreTranslate server only once you set one; it has none by default.
+- **The script catalogue**: Browse scripts, in Scripts, and `/script install` read the list of scripts from Heidrun's website, and fetch the script you choose from it, so the site sees your IP address. The Scripts screen also reads it as it opens, if you have a script from it, to say if one was taken out. Nothing is fetched otherwise. Catalogues you add yourself are read from their own sites.
+- **Scripts** you add can make web requests. Of the scripts in Heidrun's catalogue, imgpaste uploads the images you choose to pastebin.cloud, and translate sends lines to a LibreTranslate server only once you set one; it has none by default.
 - **Backups, logs and exported history** go only where you save or share them. Passwords in a backup are included only if you choose to, encrypted with a passphrase you set.
 - **Debug info**, from About, is copied, saved or shared only when you ask. Names are hidden unless you choose otherwise, and raw lines, what was read aloud, changed settings, phone details and the last crash are each left out unless you tick them. The last crash is kept only on your phone, and can be forgotten from there. Read it before you share it.
 
@@ -54,7 +55,7 @@ Each of these happens only when you turn it on or ask for it.
 - **Local network**, on Android 17 and later: only to connect to a server or bouncer on your home network, and to send files and chats directly to people on the same network.
 - **Notification access**, optional: only so `/np` can see which music or podcast is playing when you type it. Android lists this as notification access because that's the only way it lets an app see what's playing; Heidrun keeps nothing from other apps' notifications.
 - **Display over other apps**: only if you use the floating chat window.
-- **Run in the background**: to stay connected when Heidrun isn't on screen, if you turn on Keep the connection alive. Android shows a notification while it runs.
+- **Run in the background**: to stay connected when Heidrun isn't on screen, with Keep the connection alive, on as it starts. Android shows a notification while it runs.
 - **Run at startup**: only if you turn on Reconnect after device restart.
 - **Ignore battery optimisations**: lets Heidrun ask Android, when you choose Allow, to leave it running in the background. Android asks you first.
 - **Tips for your phone** opens dontkillmyapp.com in your browser; Heidrun sends that site nothing else.

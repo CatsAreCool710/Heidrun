@@ -60,8 +60,8 @@ These start switched off too.
 
 ## What's fetched, and when
 
-Heidrun reads the catalogues only when you open Browse scripts or type `/script install`, never in the
-background. It uses `https://` only, reads the catalogue and its scripts from Heidrun's site rather
+Heidrun reads the catalogues only when you open Browse scripts or type `/script install`, and as the
+Scripts screen opens if you have a script from one, never in the background. It uses `https://` only, reads the catalogue and its scripts from Heidrun's site rather
 than GitHub, and checks each script against the checksum in its catalogue before installing it.
 While any network goes through a proxy, such as Tor, it fetches nothing, as scripts' own requests
 don't; it never reaches your phone or your local network.

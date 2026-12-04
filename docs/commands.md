@@ -50,8 +50,8 @@ To send a message that starts with `/`, use `/say`, or put a space before the `/
 | `/gfind <text>` | Alias for /gsearch |
 | `/lastlog [-before N] [-after N] [-count] [-case] <text> [count]` | List the lines in this buffer that have the text, from those loaded and the kept history, oldest first, as irssi's /lastlog: `-before` and `-after` add lines either side, `-count` says only how many, `-case` matches capitals, and a number shows that many of the newest |
 | `/scrollback goto <time or date> \| home \| end \| older \| clear` | Go to a moment in this buffer: `14:05` today, `2026-11-30`, `11-30` this year, or a date and a time, loading the kept history from there; `home`, the oldest line kept; `end`, the newest; `older`, load older messages, as the button at the top of the buffer does, and say when they're in; `clear`, as /clear. `/sb` does the same |
-| `/window <number>` | Go to buffer number 1 to 20, in the order of the buffer list. `/w` or `/win` for short. `/buffer` does the same as `/window` in each of these |
-| `/window goto <name>` | Go to the buffer whose name matches best |
+| `/window <number>` | Go to that buffer, counting in the order of the buffer list. `/w` or `/win` for short. `/buffer` does the same as `/window` in each of these |
+| `/window goto <name>`, `/window <name>` | Go to the buffer whose name matches best |
 | `/window next`, `/window prev` | Go to the next or previous buffer |
 | `/window list` | List the buffers with their numbers |
 | `/window close` | Close the current buffer. `/wc` for short |
@@ -236,7 +236,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/slap <nick>` | Slap a user with a fish |
 | `/raw <command>` | Send a raw IRC line to the server |
 | `/quote <command>` | Alias for /raw — send a raw IRC line to the server |
-| `/sysinfo [part \| safe \| settings] [-show]` | Post your phone's details to the buffer: the parts switched on in Settings, Extras, System info, by default the app version, device and Android version, processor, memory, storage, graphics and uptime. A part's name, such as `battery`, `fold`, `screenreader` or `services`, sends just that one, on or off; `safe` sends the parts you have on but leaves out every one that reveals more, such as your screen reader or IP addresses; `-show` shows it to you without sending it; `settings` opens System info in Settings, to choose the parts. The device is named by maker and model, never by the name you gave the phone. Needs **Use system info**, at the top of System info, off to start with; off, `/sysinfo` says so and sends nothing, and `settings` still opens it. |
+| `/sysinfo [part \| safe \| settings] [-show]` | Post your phone's details to the buffer: the parts switched on in Settings, Extras, System info, by default the app version, device and Android version, processor, memory, storage, graphics and uptime. A part's name, such as `battery`, `fold`, `screenreader` or `services`, sends just that one, on or off; `safe` sends the parts you have on but leaves out every one that reveals more, such as your screen reader or IP addresses; `-show` shows it to you without sending it; `settings` opens System info in Settings, to choose the parts. The device is named by maker and model; the name you gave the phone is sent only with the `devicename` part, which is off until you choose it. Needs **Use system info**, at the top of System info, off to start with; off, `/sysinfo` says so and sends nothing, and `settings` still opens it. |
 | `/flip` | Flip a table |
 | `/set [name] [value]` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one. See [Settings by command](reference.md#settings-by-command) |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |
@@ -439,7 +439,7 @@ After `/ns`, `/cs` and the other services commands, Heidrun suggests the common 
 
 ## Default aliases
 
-Heidrun starts with these aliases, short names for other commands. Change or remove any of them with `/alias` or in Settings, Extras, Custom aliases, and `/alias defaults` brings back those you removed.
+Heidrun starts with these aliases, short names for other commands. Change or remove any of them with `/alias` or in Settings, Aliases, and `/alias defaults` brings back those you removed.
 
 - `/j` for `/join`, `/q` for `/query`, `/m` for `/msg`, `/t` for `/topic`, `/k` for `/kick`, `/ub` for `/unban` and `/c` for `/clear`.
 - `/w` and `/win` for `/window`, `/wc` for `/close`, and `/sb` for `/scrollback`.

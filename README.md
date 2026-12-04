@@ -29,13 +29,13 @@ Heidrun changes quickly. Some things may not work as expected, and some wording 
 
 - Every message reads the same whether you swipe to it, hear it read aloud, or feel it on a braille display, in an order and wording you choose: nick first or message first, the time before, after or not at all, or your own template
 - **Read messages aloud** through TalkBack or a text-to-speech voice of its own, from the buffer on screen, the buffer you're in, or every buffer, with a choice per buffer and per network (all, only mentions, or nothing), and a short summary instead of every line when a channel gets busy
-- **Brief wording** leaves out the "37 of 400" position and the user@host on joins, so a line fits a braille display sooner; repeated emoji can be counted ("3 face with tears of joy") or left out
+- **Brief wording** leaves out the user@host on joins, parts and quits, so a line fits a braille display sooner, and **Place in the list** says or leaves out the "37 of 400" position; repeated emoji can be counted ("3 face with tears of joy") or left out
 - What's read aloud is chosen kind by kind: channel and private messages, notices, server replies, each event, and the rest, with `/set speech_levels +JOINS -CRAP` taking irssi's names
-- Mentions and private messages from other buffers can be read as they arrive, each with its own switch, such as "alice in #rust: hi"; a new query opening is said, such as "New query with NickServ"; and someone starting to type can be said or sounded
+- Mentions and private messages from other buffers can be read as they arrive, each with its own switch, such as "In #rust, alice: hi"; a new query opening is said, such as "New query with NickServ"; and someone starting to type can be said or sounded
 - Speech commands: `/ftts` to turn reading aloud on and off, `/speak`, `/stfu`, `/last` and `/catchup` to read back, `/speechignore` for a noisy nick, `/spell`, `/count`, `/lag`, and the speed and pitch of Heidrun's own voice
-- **Do not disturb** of Heidrun's own: `/dnd 30`, `/dnd until 14:30` or More actions quietens its sounds, speech, vibration and flashes, while connection alerts, private messages and chosen nicks still get through
+- **Do not disturb** of Heidrun's own: `/dnd 30`, `/dnd until 14:30` or More actions quietens its sounds, speech, vibration and flashes, while connection alerts, errors and chosen nicks still get through, and private messages if you choose
 - Days and the first unread message are headings, so heading navigation moves through the backlog a day at a time; buffers can open at the first unread
-- Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do buffers (close) and people in the nicklist (query, whois, mention); failed sends say so and offer Send again; deleting asks first
+- Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do buffers (close, and expand or collapse a network) and people in the nicklist (query, whois, mention); failed sends say so and offer Send again; deleting asks first
 - Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words; screens, sheets and dialogs announce themselves, and focus follows you after a jump
 - The setup steps and the script editor work with a screen reader
 

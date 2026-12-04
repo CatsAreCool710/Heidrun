@@ -2,21 +2,21 @@
 
 IRC servers can read everything you send. Heidrun can encrypt a channel or query end to end, so only the people taking part can read it. The server still sees who is talking, when, and in which channel.
 
-Encryption is set up for each channel or query separately. Open it, then choose Secure Chat from the More actions menu. Once it's encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [encrypted], [encrypted, forward secret], [Off-the-Record] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
+Encryption is set up for each channel or query separately. Open it, then choose Secure Chat from the More actions menu, which opens the Encryption screen. Once it's encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [encrypted], [encrypted, forward secret], [Off-the-Record] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
 
 Heidrun supports four kinds of encryption. +AGE and +AGM are Heidrun's own; FiSH works with the many older clients that support it, and Off-the-Record with irssi-otr, Pidgin and other OTR clients.
 
 Only one encrypts a channel or query at a time. +AGE comes first when it's on, then Off-the-Record while one is running, then a saved +AGM or FiSH key. A saved key is kept while +AGE or Off-the-Record is in use, and used again once they're off.
 
-## +AGE: automatic, for queries
+## +AGE: automatic, for queries and channels
 
-+AGE needs no shared key. Each person has an identity, and keys are exchanged automatically once both sides have +AGE turned on. Keys keep changing as you talk, so a key stolen later can't decrypt earlier messages (forward secrecy).
++AGE needs no shared key. Each person has an identity, and keys are exchanged automatically once both sides have +AGE turned on. Keys keep changing as you talk, so a key stolen later can't decrypt earlier messages (forward secrecy). In a channel, +AGE shares a group key with each member by invite, signs each member's messages with their own identity, and changes the key when someone leaves.
 
 To use it:
 
-1. Open Secure Chat in the query and choose Turn on +AGE. The other person does the same.
+1. Open Secure Chat in the query or channel and choose Turn on +AGE. The other person does the same.
 2. The first time Heidrun sees the other person's identity, it remembers it (trust on first use).
-3. To be sure you're talking to the right person, compare safety numbers. Secure Chat shows yours under Your +AGE safety number, with Copy safety number, and theirs under This contact. Compare them by another route, such as a phone call, then choose Mark verified.
+3. To be sure you're talking to the right person, compare safety numbers. The Encryption screen shows yours under Your +AGE safety number, with Copy safety number, and theirs under This contact. Compare them by another route, such as a phone call, then choose Mark verified.
 
 If someone's identity changes later, Heidrun doesn't accept it silently. It tells you, and waits for you to decide:
 
@@ -24,7 +24,7 @@ If someone's identity changes later, Heidrun doesn't accept it silently. It tell
 - `/age trust nick` accepts the new identity. Do this only if you know why it changed, for example they reinstalled their app.
 - `/age reject nick` refuses it and keeps the old one.
 
-+AGE works only with Heidrun.
++AGE works between Heidrun and HexDroid.
 
 ## +AGM: a shared key, for channels
 
@@ -34,7 +34,7 @@ Each message is tied to its channel or query and to who sent it, so it can't be 
 
 1. Open Secure Chat and choose Generate key.
 2. Choose Reveal key to share, and give the key to the others privately, not in the channel.
-3. Each of them adds the key in their own client. In Heidrun, that's Paste a key from another user, in Secure Chat.
+3. Each of them adds the key in their own client. In Heidrun, that's Paste a key from another user, on the Encryption screen.
 
 New key makes a new key. The old key stops working at once, so everyone has to add the new one.
 
@@ -44,9 +44,9 @@ The same can be done with commands: `/agm-key gen`, `/agm-key set`, `/agm-key cl
 
 ## Off-the-Record (OTR), for queries with other clients
 
-Off-the-Record (OTR versions 2 and 3) is the encryption irssi-otr, Pidgin, WeeChat's OTR script and many other clients use for queries. There's nothing to set up beforehand. In Secure Chat choose OTR, then Start Off-the-Record, or type `/otr init`; the other person's client answers by itself. If they start one, Heidrun answers too. Each conversation gets fresh keys, so it stays private even if your key is taken later.
+Off-the-Record (OTR versions 2 and 3) is the encryption irssi-otr, Pidgin, WeeChat's OTR script and many other clients use for queries. There's nothing to set up beforehand. On the Encryption screen choose OTR, then Start Off-the-Record, or type `/otr init`; the other person's client answers by itself. If they start one, Heidrun answers too. Each conversation gets fresh keys, so it stays private even if your key is taken later.
 
-To be sure you're talking to the right person, either compare fingerprints, shown in Secure Chat or with `/otr info`, over some other channel and then switch on "I've checked their fingerprint" (`/otr trust`); or ask a question only they can answer (`/otr authq Where did we meet? at the station`). They're asked to answer in their client, and if the answers match, each of you is marked as verified. When someone asks you, the question appears in the query and in Secure Chat, where you can answer, or answer with `/otr auth` and the answer.
+To be sure you're talking to the right person, either compare fingerprints, shown on the Encryption screen or with `/otr info`, over some other channel and then switch on "I've checked their fingerprint" (`/otr trust`); or ask a question only they can answer (`/otr authq Where did we meet? at the station`). They're asked to answer in their client, and if the answers match, each of you is marked as verified. When someone asks you, the question appears in the query and in Secure Chat, where you can answer, or answer with `/otr auth` and the answer.
 
 End it with End Off-the-Record or `/otr finish`. If the other person ends it, nothing you type is sent until you end it too, or start again, so a message meant to be private never goes out unencrypted. Off-the-Record lasts while Heidrun is running; reconnecting keeps it, and an Off-the-Record conversation restarts by itself if one side lost it. Messages a bouncer plays back from an earlier OTR conversation can't be read, and are skipped.
 
@@ -66,7 +66,7 @@ In a channel or query with encryption on, a message someone sent without it is m
 
 ## Turning encryption off
 
-In Secure Chat, choose Clear to remove the key, Turn off +AGE, or End Off-the-Record. Messages there are then sent unencrypted, unless another kind is still set up.
+On the Encryption screen, choose Clear to remove the key, Turn off +AGE, or End Off-the-Record. Messages there are then sent unencrypted, unless another kind is still set up.
 
 ## Scripts and encrypted buffers
 

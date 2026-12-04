@@ -21,7 +21,7 @@ Heidrun is an accessible, overengineered open-source IRC client for Android. It'
 - A flash for mentions, larger touch targets, and Remove animations followed
 
 <b>Connect anywhere</b>
-- Always Connected for persistent sessions and automatic reconnection
+- Keep the connection alive, for persistent sessions and automatic reconnection
 - Multiple network profiles with independent settings
 - Auto-connect, auto-join and optional post-connect commands
 - ZNC and soju bouncer support, with ZNC playback of only the messages you missed
@@ -55,7 +55,7 @@ No ads, no analytics and no tracking. Your messages and credentials are sent onl
 IRCv3 features depend on server support. Background connectivity may vary depending on your device's battery settings.
 
 <b>Works with HexDroid</b>
-Heidrun is based on HexDroid by boxlabs. Encrypted chats and read receipts work between Heidrun and HexDroid, and with HexDroid's encryption plugins for HexChat, irssi and WeeChat.
+Heidrun is based on HexDroid by boxlabs. Encrypted chats with +AGE and +OK, and read receipts, work between Heidrun and HexDroid, and Heidrun's own plugins bring its encryption to HexChat, irssi and WeeChat.
 
 Free and open source software, licensed under GPLv3.
 Source: https://github.com/CatsAreCool710/Heidrun

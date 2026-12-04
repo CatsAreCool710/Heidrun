@@ -194,6 +194,7 @@ Text size, themes and fonts are also in Settings, Appearance; text goes up to 20
 ### Interaction
 
 - **Larger touch targets**: off by default. Buttons, switches and other controls take touches over at least 56 dp instead of 48, and reply quotes and grouped joins are taller.
+- **Read suggestions as you type**: on by default. When you pause typing a /command, @nick or :emoji, the first suggestion and how many there are are read out, such as "/join, 1 of 3".
 
 **Swipe to reply**, in Settings, Chat & Messages, is off by default, so scrolling can't start a reply by accident. Turn it on to reply by swiping a message sideways; Reply is always in each message's actions.
 
@@ -258,7 +259,7 @@ With **Set away while on**, in the same section, Heidrun marks you away on every
 - **Insert emoji** opens the emoji under the message field, where the keyboard was, with **Show keyboard** and **Delete** first, then Search emoji and the Skin tone drop-down beside it: None, as it starts, or one of five tones, named as your screen reader names them. The conversation and the message field are still there to explore while they show. The button becomes **Show keyboard**, which brings the keyboard back; Back, or touching the message field, closes the emoji too. Each emoji you choose is said as it goes in the field, such as "😀 added", and Delete says what it removed, such as "😀 deleted"; double tap and hold Delete to keep deleting. As you type, the matching emoji take the pages' place, and how many matched is read once you pause, or that none match.
 - **Text formatting**, in the top bar, opens under the message field in the same way, with **Show keyboard**, its heading, **Clear all** and **Done** first, then the preview, the styles and the colour tabs, which stay put; only the colours below them scroll. The button is said as expanded while it shows, and pressing it again, Back or Done closes it; the conversation and the message field are still there to explore while it shows. Choosing a colour for selected text, from **Colour** in the field's text menu, closes it.
 - Suggestions for a /command, an @nick or a :emoji show in a pop-up attached to the message field, just above it. TalkBack and SandFly say suggestions are available, with the gesture to reach them: swipe right from the field, or from the keyboard the gesture for the previous window. The keyboard stays up. With a contracted braille keyboard, a word reaches the field only once it's finished, so suggestions show for uncontracted braille and other keyboards.
-- While suggestions show, the field has **Next suggestion**, **Previous suggestion** and **Use suggestion** in its actions, so you can choose one without leaving it. The one chosen is read out, such as "/join, 1 of 3". With **Read suggestions as you type** on, in Settings > Accessibility, as it starts, the first and how many there are are read once you pause typing. In the row itself, each says its place, as 1 of 3. TalkBack doesn't switch to its Actions reading control by itself in a text field, so choose Actions, or use the TalkBack menu.
+- While suggestions show, the field has **Next suggestion**, **Previous suggestion** and **Use suggestion** in its actions, so you can choose one without leaving it. The one chosen is read out, such as "/join, 1 of 3". With **Read suggestions as you type** on, in Settings > Accessibility, Interaction, as it starts, the first and how many there are are read once you pause typing. In the row itself, each says its place, as 1 of 3. TalkBack doesn't switch to its Actions reading control by itself in a text field, so choose Actions, or use the TalkBack menu.
 - Typing a second colon puts in the first emoji suggested, so `:heart:` becomes ❤️, without leaving the message field or a braille keyboard. With nothing suggested, the text stays as typed.
 
 ## Reordering
@@ -275,7 +276,7 @@ With a Bluetooth or USB keyboard, Heidrun's keys are irssi-style, held with Ctrl
 
 | Key | What it does |
 | --- | --- |
-| Enter | Send the message. With a suggestion chosen with the arrows, use it instead. With **Send on Enter** off, in Settings > Keyboard, start a new line |
+| Enter | Send the message. With a suggestion chosen with the arrows, use it instead. With **Send on Enter** off, in Settings > Keyboard, start a new line. On the on-screen keyboard, Enter starts a new line unless **On-screen keyboard's Enter sends** is on, in Settings > Keyboard, which makes it Send |
 | Ctrl+Enter | Send the message, whether or not Enter does. Change it in Settings > Keyboard, as **Send message** |
 | Shift+Enter | Start a new line in the message |
 | Tab | While suggestions show, use the one chosen, or the first. Otherwise complete the nick you're typing; press again for the next match. With no match, Tab moves to the next control |
@@ -298,6 +299,7 @@ With a Bluetooth or USB keyboard, Heidrun's keys are irssi-style, held with Ctrl
 | Ctrl+Space | Stop speaking |
 | Ctrl+Shift+S | Say how many buffers are unread, and how many have mentions |
 | Ctrl+J | Jump to the first unread message |
+| Ctrl+Shift+K | Go to the oldest message kept |
 | Ctrl+Shift+J | Jump to the newest message |
 | Page Up, Page Down | Scroll long screens, and the messages a screen at a time |
 | Ctrl+A, Ctrl+E | Move to the start or end of the message. Ctrl+A twice quickly selects all of it |

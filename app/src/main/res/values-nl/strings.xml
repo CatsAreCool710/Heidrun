@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">Nu aan het spelen (optioneel)</string>
     <string name="perm_np_desc">Hiermee kan /np de muziek of podcast versturen die speelt. Android noemt dit meldingstoegang; Heidrun gebruikt het alleen om te zien wat er speelt als je /np typt, en bewaart niets uit meldingen van andere apps. Zegt Android dat de instelling beperkt is, open dan de app-info van Heidrun, kies Meer opties en daarna Beperkte instellingen toestaan.</string>
     <string name="perm_allow_np">Nu aan het spelen toestaan</string>
+    <string name="perm_float_title">Zwevend venster (optioneel)</string>
+    <string name="perm_float_desc">Alleen Zwevend venster, onder Meer acties, heeft dit nodig: Heidrun in een venster boven andere apps, dat je kunt verplaatsen en van grootte veranderen. Android noemt dit ‘Weergeven over andere apps’.</string>
+    <string name="perm_allow_float">Zwevend venster toestaan</string>
     <string name="cmd_query">Opent een privéberichtenbuffer met een gebruiker</string>
     <string name="cmd_ns">Alias voor /msg NickServ</string>
     <string name="cmd_cs">Alias voor /msg ChanServ</string>

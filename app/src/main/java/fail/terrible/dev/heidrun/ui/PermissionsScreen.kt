@@ -96,6 +96,7 @@ fun PermissionsScreen(onContinue: () -> Unit) {
     var lanAllowed by remember { mutableStateOf(localNetworkAllowed(ctx)) }
     var lanDenied by remember { mutableStateOf(false) }
     var npAllowed by remember { mutableStateOf(nowPlayingAllowed(ctx)) }
+    var floatAllowed by remember { mutableStateOf(FloatingWindow.hasPermission(ctx)) }
 
     // The user may change any of them in Android's settings and come back.
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -106,6 +107,7 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 batteryAllowed = batteryUnrestricted(ctx)
                 lanAllowed = localNetworkAllowed(ctx)
                 npAllowed = nowPlayingAllowed(ctx)
+                floatAllowed = FloatingWindow.hasPermission(ctx)
             }
         }
         lifecycleOwner.lifecycle.addObserver(obs)
@@ -240,6 +242,20 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 val list = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 if (detail == null || detail.resolveActivity(ctx.packageManager) == null) ctx.startActivityOrToast(list)
                 else ctx.startActivityOrToast(detail)
+            }
+            // Optional: only Open in a floating window needs it. Android's page for Heidrun's.
+            Spacer(Modifier.height(16.dp))
+            PermissionCard(
+                title = stringResource(R.string.perm_float_title),
+                description = stringResource(R.string.perm_float_desc),
+                allowed = floatAllowed,
+                buttonLabel = stringResource(R.string.perm_allow),
+                buttonDescription = stringResource(R.string.perm_allow_float),
+            ) {
+                ctx.startActivityOrToast(
+                    Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", ctx.packageName, null))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
             }
             Spacer(Modifier.height(16.dp))
             Text(

@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">Most szól (nem kötelező)</string>
     <string name="perm_np_desc">Lehetővé teszi, hogy a /np elküldje a szóló zenét vagy podcastot. Az Android ezt értesítés-hozzáférésnek hívja; a Heidrun csak arra használja, hogy a /np beírásakor lássa, mi szól, és semmit sem tart meg más alkalmazások értesítéseiből. Ha az Android szerint a beállítás korlátozott, nyisd meg a Heidrun alkalmazásadatait, válaszd a További lehetőségeket, majd a Korlátozott beállítások engedélyezését.</string>
     <string name="perm_allow_np">Most szól engedélyezése</string>
+    <string name="perm_float_title">Lebegő ablak (nem kötelező)</string>
+    <string name="perm_float_desc">Csak a További műveletek Lebegő ablak pontjához kell: a Heidrun egy más alkalmazások fölötti ablakban, amelyet áthelyezhetsz és átméretezhetsz. Az Android ezt „Megjelenítés más alkalmazások fölött” néven hívja.</string>
+    <string name="perm_allow_float">Lebegő ablak engedélyezése</string>
     <string name="cmd_query">Privát üzenetpuffer megnyitása egy felhasználóval</string>
     <string name="cmd_ns">A /msg NickServ másik neve</string>
     <string name="cmd_cs">A /msg ChanServ másik neve</string>

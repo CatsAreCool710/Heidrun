@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">En cours de lecture (facultatif)</string>
     <string name="perm_np_desc">Permet à /np d\'envoyer la musique ou le podcast en cours. Android appelle cela l\'accès aux notifications ; Heidrun ne s\'en sert que pour voir ce qui est lu quand vous tapez /np, et ne garde rien des notifications des autres applis. Si Android indique que le paramètre est restreint, ouvrez les infos de l\'appli Heidrun, choisissez Plus d\'options, puis Autoriser les paramètres restreints.</string>
     <string name="perm_allow_np">Autoriser En cours de lecture</string>
+    <string name="perm_float_title">Fenêtre flottante (facultatif)</string>
+    <string name="perm_float_desc">Seule Fenêtre flottante, dans Plus d\'actions, en a besoin : Heidrun dans une fenêtre au-dessus des autres applis, que vous pouvez déplacer et redimensionner. Android appelle cela « Superposition sur d\'autres applis ».</string>
+    <string name="perm_allow_float">Autoriser Fenêtre flottante</string>
     <string name="cmd_query">Ouvre un tampon de message privé avec un utilisateur</string>
     <string name="cmd_ns">Alias de /msg NickServ</string>
     <string name="cmd_cs">Alias de /msg ChanServ</string>

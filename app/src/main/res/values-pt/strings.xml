@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">Tocando agora (opcional)</string>
     <string name="perm_np_desc">Permite que o /np envie a música ou o podcast que está tocando. O Android chama isso de acesso a notificações; o Heidrun só o usa para ver o que está tocando quando você digita /np e não guarda nada das notificações de outros apps. Se o Android disser que a configuração é restrita, abra as informações do app Heidrun, escolha Mais opções e depois Permitir configurações restritas.</string>
     <string name="perm_allow_np">Permitir Tocando agora</string>
+    <string name="perm_float_title">Janela flutuante (opcional)</string>
+    <string name="perm_float_desc">Só Janela flutuante, em Mais ações, precisa disso: o Heidrun numa janela sobre outros apps, que você pode mover e redimensionar. O Android chama isso de sobrepor a outros apps.</string>
+    <string name="perm_allow_float">Permitir Janela flutuante</string>
     <string name="cmd_query">Abre um buffer de mensagens privadas com um utilizador</string>
     <string name="cmd_ns">Alias de /msg NickServ</string>
     <string name="cmd_cs">Alias de /msg ChanServ</string>

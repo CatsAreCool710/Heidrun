@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">Şimdi çalıyor (isteğe bağlı)</string>
     <string name="perm_np_desc">/np\'nin çalan müziği veya podcast\'i göndermesini sağlar. Android buna bildirim erişimi der; Heidrun bunu yalnızca /np yazdığınızda neyin çaldığını görmek için kullanır ve diğer uygulamaların bildirimlerinden hiçbir şey saklamaz. Android ayarın kısıtlı olduğunu söylerse Heidrun\'un uygulama bilgisini açın, Diğer seçenekler\'i, ardından Kısıtlanmış ayarlara izin ver\'i seçin.</string>
     <string name="perm_allow_np">Şimdi çalıyor\'a izin ver</string>
+    <string name="perm_float_title">Yüzen pencere (isteğe bağlı)</string>
+    <string name="perm_float_desc">Yalnızca Daha fazla eylem içindeki Yüzen pencere için gerekir: Heidrun, diğer uygulamaların üzerinde taşıyıp boyutunu değiştirebileceğin bir pencerede. Android buna “diğer uygulamaların üzerinde gösterme” der.</string>
+    <string name="perm_allow_float">Yüzen pencereye izin ver</string>
     <string name="cmd_query">Bir kullanıcıyla ÖM arabelleği açar</string>
     <string name="cmd_ns">/msg NickServ için takma ad</string>
     <string name="cmd_cs">/msg ChanServ için takma ad</string>

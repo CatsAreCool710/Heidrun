@@ -9,6 +9,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Send on Enter, in Keyboard, on as it starts: off, Enter starts a new line. Ctrl+Enter sends either way.
 - Read nicks before their role, under How messages read: the nicklist reads "Jeremiah, owner" rather than the role first.
 - Insert emoji, in a custom reaction's field, chooses the reaction from the emoji picker.
+- Floating window (optional), in the permissions screen: Allow opens Android's page for displaying over other apps, which Open in a floating window needs.
 ### Changed
 - Suggestions show in a pop-up attached to the message field, which screen readers say is there, with the gesture to reach it.
 - The message field is a standard Android text box, so keyboards' Send key sends, and nick suggestions read the nick before its role, as "Caitybug, op".

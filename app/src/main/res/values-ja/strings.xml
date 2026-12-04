@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">再生中（任意）</string>
     <string name="perm_np_desc">/np で再生中の音楽やポッドキャストを送れるようにします。Android ではこれを通知へのアクセスと呼びます。Heidrun は /np と入力したときに再生中の内容を見るためだけに使い、他のアプリの通知は何も保存しません。設定が制限されていると表示されたら、Heidrun のアプリ情報を開き、その他のオプション、制限付き設定を許可 の順に選んでください。</string>
     <string name="perm_allow_np">再生中を許可</string>
+    <string name="perm_float_title">フローティングウィンドウ（任意）</string>
+    <string name="perm_float_desc">「その他の操作」の「フローティングウィンドウ」にだけ必要です。Heidrun を他のアプリの上のウィンドウに表示し、移動やサイズ変更ができます。Android では「他のアプリの上に重ねて表示」と呼ばれます。</string>
+    <string name="perm_allow_float">フローティングウィンドウを許可</string>
     <string name="cmd_query">ユーザーとの個人メッセージのバッファを開きます</string>
     <string name="cmd_ns">/msg NickServ の別名</string>
     <string name="cmd_cs">/msg ChanServ の別名</string>

@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">In riproduzione (facoltativo)</string>
     <string name="perm_np_desc">Permette a /np di inviare la musica o il podcast in riproduzione. Android lo chiama accesso alle notifiche; Heidrun lo usa solo per vedere cosa è in riproduzione quando scrivi /np e non conserva nulla delle notifiche di altre app. Se Android dice che l\'impostazione è limitata, apri le informazioni dell\'app Heidrun, scegli Altre opzioni, poi Consenti impostazioni limitate.</string>
     <string name="perm_allow_np">Consenti In riproduzione</string>
+    <string name="perm_float_title">Finestra mobile (facoltativo)</string>
+    <string name="perm_float_desc">Serve solo a Finestra mobile, in Altre azioni: Heidrun in una finestra sopra le altre app, che puoi spostare e ridimensionare. Android lo chiama «Mostra sopra altre app».</string>
+    <string name="perm_allow_float">Consenti Finestra mobile</string>
     <string name="cmd_query">Apre un buffer di messaggi privati con un utente</string>
     <string name="cmd_ns">Alias di /msg NickServ</string>
     <string name="cmd_cs">Alias di /msg ChanServ</string>

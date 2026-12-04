@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">Reproduciendo ahora (opcional)</string>
     <string name="perm_np_desc">Permite que /np envíe la música o el pódcast que suena. Android lo llama acceso a notificaciones; Heidrun solo lo usa para ver qué suena cuando escribes /np y no guarda nada de las notificaciones de otras apps. Si Android dice que el ajuste está restringido, abre la información de la app Heidrun, elige Más opciones y luego Permitir ajustes restringidos.</string>
     <string name="perm_allow_np">Permitir Reproduciendo ahora</string>
+    <string name="perm_float_title">Ventana flotante (opcional)</string>
+    <string name="perm_float_desc">Solo lo necesita Ventana flotante, en Más acciones: Heidrun en una ventana sobre otras apps, que puedes mover y cambiar de tamaño. Android lo llama mostrar sobre otras apps.</string>
+    <string name="perm_allow_float">Permitir Ventana flotante</string>
     <string name="cmd_query">Abre un búfer de MP con un usuario</string>
     <string name="cmd_ns">Alias de /msg NickServ</string>
     <string name="cmd_cs">Alias de /msg ChanServ</string>

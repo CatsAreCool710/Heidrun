@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">قيد التشغيل الآن (اختياري)</string>
     <string name="perm_np_desc">يتيح لـ ‎/np إرسال الموسيقى أو البودكاست قيد التشغيل. يسمي Android هذا الوصول إلى الإشعارات؛ يستخدمه Heidrun فقط لمعرفة ما يُشغَّل حين تكتب ‎/np، ولا يحتفظ بشيء من إشعارات التطبيقات الأخرى. إن قال Android إن الإعداد مقيّد، افتح معلومات تطبيق Heidrun، واختر المزيد من الخيارات، ثم السماح بالإعدادات المقيدة.</string>
     <string name="perm_allow_np">السماح بقيد التشغيل الآن</string>
+    <string name="perm_float_title">نافذة عائمة (اختياري)</string>
+    <string name="perm_float_desc">لا يحتاجه إلا «نافذة عائمة» في «إجراءات إضافية»: Heidrun في نافذة فوق التطبيقات الأخرى، يمكنك نقلها وتغيير حجمها. يسمّي Android هذا «الظهور فوق التطبيقات الأخرى».</string>
+    <string name="perm_allow_float">السماح بالنافذة العائمة</string>
     <string name="cmd_query">يفتح مخزناً مؤقتاً للرسائل الخاصة مع مستخدم</string>
     <string name="cmd_ns">اختصار لـ ‎/msg NickServ</string>
     <string name="cmd_cs">اختصار لـ ‎/msg ChanServ</string>

@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">正在播放（可选）</string>
     <string name="perm_np_desc">让 /np 能发送正在播放的音乐或播客。Android 称之为通知访问权限；Heidrun 只在你输入 /np 时用它查看正在播放的内容，不保留其他应用通知中的任何信息。如果 Android 提示该设置受限，请打开 Heidrun 的应用信息，选择更多选项，再选择允许受限设置。</string>
     <string name="perm_allow_np">允许正在播放</string>
+    <string name="perm_float_title">悬浮窗（可选）</string>
+    <string name="perm_float_desc">只有“更多操作”中的“悬浮窗”需要：Heidrun 显示在其他应用上方的窗口中，可以移动和调整大小。Android 称之为“显示在其他应用的上层”。</string>
+    <string name="perm_allow_float">允许悬浮窗</string>
     <string name="cmd_query">打开与某位用户的私聊缓冲区</string>
     <string name="cmd_ns">/msg NickServ 的别名</string>
     <string name="cmd_cs">/msg ChanServ 的别名</string>

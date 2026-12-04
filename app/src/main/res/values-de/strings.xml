@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">Läuft gerade (optional)</string>
     <string name="perm_np_desc">Damit kann /np die laufende Musik oder den Podcast senden. Android nennt das Benachrichtigungszugriff; Heidrun nutzt ihn nur, um beim Tippen von /np zu sehen, was läuft, und behält nichts aus den Benachrichtigungen anderer Apps. Sagt Android, die Einstellung sei eingeschränkt, öffne die App-Info von Heidrun, wähle Weitere Optionen und dann Eingeschränkte Einstellungen zulassen.</string>
     <string name="perm_allow_np">Läuft gerade erlauben</string>
+    <string name="perm_float_title">Schwebendes Fenster (optional)</string>
+    <string name="perm_float_desc">Nur Schwebendes Fenster unter Weitere Aktionen braucht das: Heidrun in einem Fenster über anderen Apps, das du verschieben und in der Größe ändern kannst. Android nennt das „Über anderen Apps einblenden“.</string>
+    <string name="perm_allow_float">Schwebendes Fenster erlauben</string>
     <string name="cmd_query">Öffnet einen PN-Puffer mit einem Benutzer</string>
     <string name="cmd_ns">Alias für /msg NickServ</string>
     <string name="cmd_cs">Alias für /msg ChanServ</string>

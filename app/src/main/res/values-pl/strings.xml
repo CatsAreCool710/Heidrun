@@ -3044,6 +3044,9 @@
     <string name="perm_np_title">Teraz odtwarzane (opcjonalnie)</string>
     <string name="perm_np_desc">Pozwala /np wysłać grającą muzykę lub podcast. Android nazywa to dostępem do powiadomień; Heidrun używa go tylko, by po wpisaniu /np zobaczyć, co gra, i nie zachowuje niczego z powiadomień innych aplikacji. Jeśli Android mówi, że ustawienie jest ograniczone, otwórz informacje o aplikacji Heidrun, wybierz Więcej opcji, a potem Zezwól na ustawienia z ograniczeniami.</string>
     <string name="perm_allow_np">Zezwól na Teraz odtwarzane</string>
+    <string name="perm_float_title">Pływające okno (opcjonalnie)</string>
+    <string name="perm_float_desc">Potrzebne tylko do Pływające okno w Więcej akcji: Heidrun w oknie nad innymi aplikacjami, które możesz przesuwać i zmieniać jego rozmiar. Android nazywa to „Wyświetlanie nad innymi aplikacjami”.</string>
+    <string name="perm_allow_float">Zezwól na Pływające okno</string>
     <string name="cmd_query">Otwiera bufor wiadomości prywatnych z użytkownikiem</string>
     <string name="cmd_ns">To samo co /msg NickServ</string>
     <string name="cmd_cs">To samo co /msg ChanServ</string>

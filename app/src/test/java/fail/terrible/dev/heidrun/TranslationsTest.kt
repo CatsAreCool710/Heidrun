@@ -70,6 +70,12 @@ class TranslationsTest {
     private val locales = res.listFiles { f -> f.isDirectory && f.name.matches(Regex("values-[a-z]{2}(-r[A-Z]{2})?")) }
         .orEmpty().sortedBy { it.name }
 
+    /**
+     * A library's own strings Heidrun words its own way, read by the library rather than Heidrun's
+     * code, and given in each region the library has its own for, besides Heidrun's languages.
+     */
+    private val libraryStrings = setOf("default_popup_window_title")
+
     /** Every English string and plural is used by the code, a layout or the manifest, so none is left to translate for nothing. */
     @Test
     fun everyStringIsUsed() {
@@ -80,7 +86,7 @@ class TranslationsTest {
                     !(f.parentFile.name.startsWith("values") && (f.name == "strings.xml" || f.name == "plurals.xml"))
             }
             .joinToString("\n") { it.readText() }
-        val unused = base.keys.map { it.substringBefore('#') }.distinct().filterNot { name ->
+        val unused = base.keys.map { it.substringBefore('#') }.distinct().filterNot { it in libraryStrings }.filterNot { name ->
             Regex("(R\\.(string|plurals|array)\\.|@(string|plurals|array)/)" + Regex.escape(name) + "\\b").containsMatchIn(code)
         }
         assertEquals(emptyList<String>(), unused)
@@ -94,6 +100,8 @@ class TranslationsTest {
         val plurals = base.keys.filter { '#' in it }.mapTo(HashSet()) { it.substringBefore('#') }
         for (dir in locales) {
             val loc = strings(dir)
+            // A region's folder with only library strings in it isn't one of Heidrun's languages.
+            if (loc.isNotEmpty() && loc.keys.all { it in libraryStrings }) continue
             names.filterNot { it in loc }.forEach { wrong += "${dir.name}: $it missing" }
             plurals.filterNot { p -> loc.keys.any { it.startsWith("$p#") } }.forEach { wrong += "${dir.name}: $it missing" }
             loc.keys.filterNot { it in base || ('#' in it && it.substringBefore('#') in plurals) }

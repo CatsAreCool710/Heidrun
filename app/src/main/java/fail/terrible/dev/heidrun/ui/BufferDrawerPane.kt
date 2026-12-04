@@ -155,6 +155,8 @@ fun BufferRow(
     lagProgress: Float? = null,
     networkIconUrl: String? = null,
     lagSpoken: String? = null,
+    expanded: Boolean? = null,
+    onToggleExpanded: (() -> Unit)? = null,
 ) {
     BufferRowItem(
         key = key,
@@ -174,6 +176,8 @@ fun BufferRow(
         lagProgress = lagProgress,
         networkIconUrl = networkIconUrl,
         lagSpoken = lagSpoken,
+        expanded = expanded,
+        onToggleExpanded = onToggleExpanded,
         drawerState = drawerState,
         isWide = isWide,
         onSelectBuffer = onSelectBuffer,
@@ -722,10 +726,13 @@ fun BufferRow(
                                     Icon(
                                         imageVector = if (item.expanded) Icons.Default.KeyboardArrowDown
                                                       else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                        contentDescription = if (item.expanded) stringResource(R.string.collapse) else stringResource(R.string.expand),
+                                        contentDescription = null,
                                         modifier = Modifier
                                             .minimumInteractiveComponentSize()
                                             .focusHighlight()
+                                            // For touch and keyboards; a screen reader has Expand and
+                                            // Collapse on the network's row beside it instead.
+                                            .clearAndSetSemantics {}
                                             .clickable(role = Role.Button) { onToggleNetworkExpanded(item.netId) }
                                             .padding(16.dp),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -760,6 +767,8 @@ fun BufferRow(
                                         lagSpoken = if (lag != null) lagSpokenByNet[netId] else null,
                                         networkIconUrl = if (item.isNetworkHeader && item.netId != null)
                                             networkIconOf(item.netId) else null,
+                                        expanded = if (item.isNetworkHeader && item.netId != null) item.expanded else null,
+                                        onToggleExpanded = if (item.isNetworkHeader) item.netId?.let { id -> { onToggleNetworkExpanded(id) } } else null,
                                     )
                                 }
                                 if (isRoot) {

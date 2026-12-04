@@ -57,8 +57,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -100,6 +102,8 @@ internal fun BufferRowItem(
     indent: Dp,
     closable: Boolean,
     onClose: () -> Unit, onDetach: (() -> Unit)? = null, onTogglePin: (() -> Unit)? = null, onMovePin: ((up: Boolean) -> Unit)? = null, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null, lagSpoken: String? = null,
+    /** A network's row in the buffer list, said as expanded or collapsed, with Expand or Collapse. */
+    expanded: Boolean? = null, onToggleExpanded: (() -> Unit)? = null,
     drawerState: androidx.compose.material3.DrawerState,
     isWide: Boolean,
     onSelectBuffer: (String) -> Unit,
@@ -161,6 +165,13 @@ internal fun BufferRowItem(
                         onDetach?.let { d -> CustomAccessibilityAction(detachLabel) { d(); true } },
                         CustomAccessibilityAction(closeLabel) { onClose(); true },
                     )
+                } else Modifier
+            )
+            // A network's row expands and collapses its conversations: the standard actions,
+            // which the screen reader says as its state, rather than the arrow as a stop of its own.
+            .then(
+                if (expanded != null && onToggleExpanded != null) Modifier.semantics {
+                    if (expanded) collapse { onToggleExpanded(); true } else expand { onToggleExpanded(); true }
                 } else Modifier
             )
             // The open buffer is announced as selected, not only shown bold. Only it is

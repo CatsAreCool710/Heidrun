@@ -1,0 +1,6 @@
+- Insert emoji and Text formatting open under the message field, where the keyboard was, so the conversation stays in view.
+- Closing a conversation from the buffer list says so, and a screen reader moves to the next one.
+- Screen readers read rows by character and word, and networks in the buffer list expand and collapse from their row.
+- A notice played back later goes to its sender's conversation or the server buffer.
+
+See the full changelog on GitHub.

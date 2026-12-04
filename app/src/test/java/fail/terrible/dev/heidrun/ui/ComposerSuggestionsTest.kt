@@ -159,6 +159,25 @@ class ComposerSuggestionsTest {
         assertTrue(said(), said().startsWith("alice, op, 1 of 1"))
     }
 
+    /** The pane titles of every window's views, as screen readers name the windows. */
+    private fun paneTitles(): List<String> {
+        val global = Class.forName("android.view.WindowManagerGlobal").getMethod("getInstance").invoke(null)!!
+        @Suppress("UNCHECKED_CAST")
+        val roots = global.javaClass.getDeclaredField("mViews").apply { isAccessible = true }.get(global) as List<View>
+        fun titles(v: View): List<String> = listOfNotNull(androidx.core.view.ViewCompat.getAccessibilityPaneTitle(v)?.toString()) +
+            ((v as? ViewGroup)?.let { g -> (0 until g.childCount).flatMap { titles(g.getChildAt(it)) } } ?: emptyList())
+        return rule.runOnIdle { roots.flatMap { titles(it) } }
+    }
+
+    @Test
+    fun thePopUpIsNamedSuggestionsOnceItIsUpAndUntitledOnceGone() {
+        show()
+        type("/jo")
+        assertEquals(listOf("Suggestions"), paneTitles())
+        type("")
+        assertEquals(emptyList<String>(), paneTitles())
+    }
+
     @Test
     fun withoutSuggestionsNothingWaitsToBeSaid() {
         // The pop-up says the suggestions; with none, there's no stop left between the messages

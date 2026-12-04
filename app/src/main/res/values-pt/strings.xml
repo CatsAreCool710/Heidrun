@@ -1345,6 +1345,7 @@
     <string name="chat_suggestion_previous">Sugestão anterior</string>
     <string name="chat_suggestion_use">Usar sugestão</string>
     <string name="chat_suggestion_position">%1$s, %2$d de %3$d</string>
+    <string name="chat_suggestions">Sugestões</string>
     <string name="chat_open_link">Abrir %1$s</string>
     <string name="chat_join_channel">Entrar em %1$s</string>
     <string name="chat_user_options">Opções para %1$s</string>

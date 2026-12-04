@@ -75,6 +75,7 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.findViewTreeSavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import fail.terrible.dev.heidrun.R
 
 /**
  * The message field's text box, which says when its cursor moves, as a TextWatcher doesn't. A
@@ -176,6 +177,8 @@ private class SuggestionPopup(
         inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
         setBackgroundDrawable(ColorDrawable(android.graphics.Color.TRANSPARENT))
         isClippingEnabled = false
+        // Untitled again, so it never appears with a title: see show().
+        setOnDismissListener { ViewCompat.setAccessibilityPaneTitle(view, null) }
     }
     private var bottom = 0
 
@@ -205,6 +208,11 @@ private class SuggestionPopup(
             window.width = width
             val (x, y) = offsets()
             window.showAsDropDown(anchor, x, y)
+            // Named once it's up, so screen readers call its window Suggestions rather than
+            // "Popup Window" without also saying the name as it appears: the screen reader
+            // already says suggestions are available, and how to reach them.
+            val title = anchor.context.getString(R.string.chat_suggestions)
+            view.post { if (window.isShowing) ViewCompat.setAccessibilityPaneTitle(view, title) }
         }
     }
 

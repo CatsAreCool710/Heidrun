@@ -1345,6 +1345,7 @@
     <string name="chat_suggestion_previous">Előző javaslat</string>
     <string name="chat_suggestion_use">Javaslat használata</string>
     <string name="chat_suggestion_position">%1$s, %2$d/%3$d</string>
+    <string name="chat_suggestions">Javaslatok</string>
     <string name="chat_open_link">%1$s megnyitása</string>
     <string name="chat_join_channel">Belépés: %1$s</string>
     <string name="chat_user_options">%1$s beállításai</string>

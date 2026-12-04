@@ -1336,6 +1336,7 @@
     <string name="chat_copy_messages_desc">حدّد عدة رسائل لنسخها</string>
     <string name="chat_message_actions">إجراءات الرسالة</string>
     <string name="chat_command_suggestions">اقتراحات الأوامر</string>
+    <string name="chat_emoji_suggestions">اقتراحات الرموز التعبيرية</string>
     <string name="chat_open_link">فتح %1$s</string>
     <string name="chat_join_channel">الانضمام إلى %1$s</string>
     <string name="chat_user_options">خيارات %1$s</string>

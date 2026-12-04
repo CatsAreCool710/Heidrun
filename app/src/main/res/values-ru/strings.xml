@@ -1336,6 +1336,7 @@
     <string name="chat_copy_messages_desc">Выберите несколько сообщений для копирования</string>
     <string name="chat_message_actions">Действия с сообщением</string>
     <string name="chat_command_suggestions">Подсказки команд</string>
+    <string name="chat_emoji_suggestions">Варианты эмодзи</string>
     <string name="chat_open_link">Открыть %1$s</string>
     <string name="chat_join_channel">Войти в %1$s</string>
     <string name="chat_user_options">Действия с %1$s</string>

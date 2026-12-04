@@ -58,6 +58,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 import fail.terrible.dev.heidrun.withoutNickPrefix
@@ -873,6 +874,53 @@ internal fun NickHints(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The most emoji suggested at once. */
+private const val EMOJI_HINTS_MAX = 12
+
+/**
+ * Emoji suggested above the input while typing a : and a word, such as ":thumbs": those whose name
+ * or keywords match, as the emoji picker's search finds them, in the skin tone [tone]. Tapping one
+ * calls [onPick] with it, to go in place of the ":word".
+ */
+@Composable
+internal fun EmojiHints(query: String, data: EmojiData, tone: Int, onPick: (String) -> Unit) {
+    val matches = remember(query, data, tone) { data.search(query).take(EMOJI_HINTS_MAX).map { data.toned(it, tone) } }
+    val suggestionsTitle = stringResource(R.string.chat_emoji_suggestions)
+    AnimatedVisibility(
+        visible = matches.isNotEmpty(),
+        enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+        exit  = slideOutVertically(targetOffsetY = { it }) + fadeOut(),
+    ) {
+        Surface(
+            tonalElevation = 6.dp,
+            shadowElevation = 4.dp,
+            shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+            // A pane, so the screen reader says suggestions appeared, once, not on every key.
+            modifier = Modifier.fillMaxWidth().semantics { paneTitle = suggestionsTitle }
+        ) {
+            LazyRow(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                // Each is read by the screen reader's own name for it.
+                items(matches, key = { it }) { e ->
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .focusHighlight(RoundedCornerShape(6.dp))
+                            .clickable(role = Role.Button) { onPick(e) }
+                    ) {
+                        Text(e, fontSize = 22.sp, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
                     }
                 }
             }

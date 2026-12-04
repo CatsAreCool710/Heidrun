@@ -1336,6 +1336,7 @@
     <string name="chat_copy_messages_desc">コピーするメッセージを複数選択してください</string>
     <string name="chat_message_actions">メッセージの操作</string>
     <string name="chat_command_suggestions">コマンドの候補</string>
+    <string name="chat_emoji_suggestions">絵文字の候補</string>
     <string name="chat_open_link">%1$s を開く</string>
     <string name="chat_join_channel">%1$s に参加</string>
     <string name="chat_user_options">%1$s のオプション</string>

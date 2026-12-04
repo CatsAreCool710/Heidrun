@@ -111,6 +111,7 @@ import androidx.compose.ui.input.key.nativeKeyCode
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -151,8 +152,10 @@ import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.speakNow
 import fail.terrible.dev.heidrun.stripIrcFormatting
 import fail.terrible.dev.heidrun.ui.theme.LocalAccentColors
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 import fail.terrible.dev.heidrun.data.Draft
 import androidx.compose.runtime.MutableState
 import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
@@ -271,6 +274,17 @@ internal fun ChatComposer(
         input = TextFieldValue(next.text, TextRange(next.cursor))
         nickCycle = next
         return true
+    }
+
+    // Emoji-hint query: the word after a ":" at the end, as in ":thumbs", and the emoji data to
+    // search, loaded off the main thread the first time one's typed.
+    val emojiQ = remember(input.text) { emojiQuery(input.text) }
+    val composerCtx = LocalContext.current
+    val emojiLang = LocalConfiguration.current.locales[0].language
+    val emojiData by produceState(EmojiAssets.cached(emojiLang), emojiLang, emojiQ != null) {
+        if (value == null && emojiQ != null) {
+            value = withContext(Dispatchers.Default) { EmojiAssets.load(composerCtx, emojiLang) }
+        }
     }
 
     // Nick-hint query: non-null when the word at cursor starts with "@" and has ≥1 char after it.
@@ -462,6 +476,22 @@ internal fun ChatComposer(
                     input = TextFieldValue(completion, TextRange(completion.length))
                 }
             )
+        }
+        // Emoji hints, for a ":" and a word at the end, as in ":thumbs".
+        else if (emojiQ != null) {
+            emojiData?.let { data ->
+                EmojiHints(
+                    query = emojiQ,
+                    data = data,
+                    tone = state.settings.emojiSkinTone,
+                    onPick = { e ->
+                        val t = input.text
+                        val newText = t.substring(0, t.lastIndexOf(':')) + e
+                        input = TextFieldValue(newText, TextRange(newText.length))
+                        EmojiRecents.add(composerCtx, e)
+                    }
+                )
+            }
         }
 
     Surface(

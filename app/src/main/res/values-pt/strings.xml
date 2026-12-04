@@ -1336,6 +1336,7 @@
     <string name="chat_copy_messages_desc">Selecione várias mensagens para copiar</string>
     <string name="chat_message_actions">Ações da mensagem</string>
     <string name="chat_command_suggestions">Sugestões de comandos</string>
+    <string name="chat_emoji_suggestions">Sugestões de emoji</string>
     <string name="chat_open_link">Abrir %1$s</string>
     <string name="chat_join_channel">Entrar em %1$s</string>
     <string name="chat_user_options">Opções para %1$s</string>

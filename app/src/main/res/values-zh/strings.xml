@@ -1336,6 +1336,7 @@
     <string name="chat_copy_messages_desc">选择多条消息以复制</string>
     <string name="chat_message_actions">消息操作</string>
     <string name="chat_command_suggestions">命令建议</string>
+    <string name="chat_emoji_suggestions">表情符号建议</string>
     <string name="chat_open_link">打开 %1$s</string>
     <string name="chat_join_channel">加入 %1$s</string>
     <string name="chat_user_options">%1$s 的选项</string>

@@ -128,6 +128,18 @@ internal fun mentionQuery(text: String): String? {
 }
 
 /**
+ * The word being typed after a : at the end of [text], for the emoji hints, as in ":thumbs": null
+ * unless the : starts the text or follows a space, so a time (12:30), a link (https://) or a
+ * nick: isn't taken for one, and unless two letters or more follow it, so :D and :P stay smileys.
+ */
+internal fun emojiQuery(text: String): String? {
+    val colon = text.lastIndexOf(':')
+    if (colon < 0 || (colon > 0 && !text[colon - 1].isWhitespace())) return null
+    val token = text.substring(colon + 1)
+    return token.takeIf { t -> t.length >= 2 && t.all { it.isLetterOrDigit() || it == '_' || it == '-' } }
+}
+
+/**
  * Tab completion of the word before [cursor] in [text] against [nicks], for anyone with a
  * physical keyboard: the first match, alphabetically, or while [previous] is still what the field
  * holds, the next one ([backwards], the one before). A nick at the start of the line gets ": "

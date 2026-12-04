@@ -1336,6 +1336,7 @@
     <string name="chat_copy_messages_desc">Válassz ki több üzenetet a másoláshoz</string>
     <string name="chat_message_actions">Üzenetműveletek</string>
     <string name="chat_command_suggestions">Parancsjavaslatok</string>
+    <string name="chat_emoji_suggestions">Emoji-javaslatok</string>
     <string name="chat_open_link">%1$s megnyitása</string>
     <string name="chat_join_channel">Belépés: %1$s</string>
     <string name="chat_user_options">%1$s beállításai</string>

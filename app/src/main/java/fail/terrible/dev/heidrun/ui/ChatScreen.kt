@@ -2411,39 +2411,13 @@ fun ChatScreen(
 
     // Typed reaction: draft/react carries arbitrary text, not just emoji.
     customReactionFor?.let { reactMsgId ->
-        var reactionText by remember(reactMsgId) { mutableStateOf("") }
-        val focusRequester = remember { FocusRequester() }
-        LaunchedEffect(reactMsgId) { runCatching { focusRequester.requestFocus() } }
-
-        val reactionLabel = stringResource(R.string.chat_react_custom_hint)
-        KitDialog(
-            title = stringResource(R.string.chat_react_custom),
+        CustomReactionDialog(
+            key = reactMsgId,
+            onSend = { text -> onSendReaction(reactMsgId, text, false) },
             onDismiss = { customReactionFor = null },
-            confirm = DialogAction(
-                stringResource(R.string.chat_react_send),
-                blockedBy = if (reactionText.isBlank()) stringResource(R.string.kit_needed, reactionLabel) else null,
-            ) {
-                onSendReaction(reactMsgId, reactionText.trim(), false)
-                customReactionFor = null
-            },
-        ) {
-            KitField(
-                value = reactionText,
-                // A reaction is a label, not a reply.
-                onValueChange = { reactionText = it.replace("\n", "") },
-                label = reactionLabel,
-                modifier = Modifier.focusRequester(focusRequester),
-                required = true,
-                error = if (tried && reactionText.isBlank()) stringResource(R.string.kit_needed, reactionLabel) else null,
-                maxLength = 32,
-                imeAction = ImeAction.Send,
-                onImeAction = {
-                    val t = reactionText.trim()
-                    if (t.isNotEmpty()) onSendReaction(reactMsgId, t, false)
-                    customReactionFor = null
-                },
-            )
-        }
+            tone = state.settings.emojiSkinTone,
+            onTone = { t -> onUpdateSettings { copy(emojiSkinTone = t) } },
+        )
     }
 
     // Topic quick-edit dialog appears when an op long-presses the topic bar.

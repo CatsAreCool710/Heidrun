@@ -260,6 +260,7 @@ With **Set away while on**, in the same section, Heidrun marks you away on every
 - Each buffer in the buffer list, and each tab in the buffer bar, has **Close** in its actions menu, rather than a separate button after it.
 - Each person in the nicklist has **Open query**, **Whois** and **Mention** in its actions menu; double-tap for everything else.
 - When a sheet or menu closes, focus goes back to what opened it: the message, the person in the nicklist, the channel tools button, or the message field after choosing a colour or emoji.
+- **Insert emoji** opens with Search emoji first. As you type, the matching emoji take the pages' place, and how many matched is read once you pause, or that none match. Each emoji is read by your screen reader's own name for it.
 - Fields with a length limit say how much is used, such as "37 of 200 characters". Password fields have a **Show** button, and follow Android's Show passwords setting.
 - Each file transfer, and each file or chat offer, is one item, saying whether it's incoming or outgoing.
 

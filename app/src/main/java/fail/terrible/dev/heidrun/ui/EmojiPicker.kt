@@ -34,6 +34,8 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -45,88 +47,31 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.ui.kit.FieldKind
+import fail.terrible.dev.heidrun.ui.kit.KitField
+import fail.terrible.dev.heidrun.ui.kit.announcedWhenSettled
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
-
-/** One page of the emoji picker: the glyph on its tab, its name and its emoji. */
-internal class EmojiCategory(val tab: String, val labelRes: Int, list: String) {
-    val emoji: List<String> = list.trim().split(Regex("\\s+"))
-}
-
-/** The emoji offered, by category. Kept to emoji Android 8 and later draw. */
-internal val EMOJI_CATEGORIES: List<EmojiCategory> = listOf(
-    EmojiCategory("😀", R.string.emoji_smileys, """
-        😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 😍 🤩 😘 😗 😚 😙 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐
-        🤨 😐 😑 😶 😏 😒 🙄 😬 🤥 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 😵 🤯 🤠 😎 🤓 🧐 😕 😟 🙁 ☹️
-        😮 😯 😲 😳 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 😤 😡 😠 🤬 😈 👿 💀 ☠️ 💩 🤡 👹 👺
-        👻 👽 👾 🤖 😺 😸 😹 😻 😼 😽 🙀 😿 😾 🙈 🙉 🙊 💋 💌 💘 💝 💖 💗 💓 💞 💕 💟 ❣️ 💔 ❤️ 🧡
-        💛 💚 💙 💜 🖤 💯 💢 💥 💫 💦 💨 💬 💭 💤
-    """),
-    EmojiCategory("👋", R.string.emoji_people, """
-        👋 🤚 🖐️ ✋ 🖖 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 ✍️
-        💅 🤳 💪 👀 👁️ 👅 👄 🧠 👶 🧒 👦 👧 🧑 👱 👨 🧔 👩 🧓 👴 👵 🙍 🙎 🙅 🙆 💁 🙋 🙇 🤦 🤷 👮
-        🕵️ 💂 👷 🤴 👸 👳 👲 🧕 🤵 👰 🤰 🤱 👼 🎅 🤶 🧙 🧚 🧛 🧜 🧝 🧞 🧟 💆 💇 🚶 🏃 💃 🕺 👯 🧖
-        🧗 🤺 🏂 🏄 🚣 🏊 🚴 🚵 🤸 🤼 🤽 🤾 🤹 🧘 🛀 🛌 👭 👫 👬 💏 💑 👪
-    """),
-    EmojiCategory("🐶", R.string.emoji_nature, """
-        🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🐛 🦋
-        🐌 🐞 🐜 🕷️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🐘 🦏 🐪 🐫
-        🦒 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🐐 🦌 🐕 🐩 🐈 🐓 🦃 🕊️ 🐇 🐁 🐀 🐿️ 🦔 🐾 🐉 🐲 🌵 🎄 🌲 🌳 🌴 🌱
-        🌿 ☘️ 🍀 🍃 🍂 🍁 🍄 🌾 💐 🌷 🌹 🥀 🌺 🌸 🌼 🌻 🌞 🌝 🌛 🌜 🌚 🌕 🌙 🌎 ⭐ 🌟 ✨ ⚡ ☄️ 🔥
-        🌪️ 🌈 ☀️ 🌤️ ⛅ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️ ☃️ ⛄ 🌬️ 💧 ☔ 🌊 🌫️
-    """),
-    EmojiCategory("🍔", R.string.emoji_food, """
-        🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍈 🍒 🍑 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥒 🌶️ 🌽 🥕 🥔 🍠 🥐 🍞 🥖 🥨 🧀
-        🥚 🍳 🥞 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🥙 🌮 🌯 🥗 🥘 🥫 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🍤 🍙 🍚 🍘 🍥
-        🥠 🍢 🍡 🍧 🍨 🍦 🥧 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍼 ☕ 🍵 🥤 🍶 🍺 🍻 🥂 🍷 🥃
-        🍸 🍹 🍾 🥄 🍴 🍽️ 🥣 🥡 🥢
-    """),
-    EmojiCategory("⚽", R.string.emoji_activities, """
-        ⚽ 🏀 🏈 ⚾ 🎾 🏐 🏉 🎱 🏓 🏸 🏒 🏑 🏏 🥅 ⛳ 🏹 🎣 🥊 🥋 🎽 🛷 ⛸️ 🥌 🎿 🏆 🥇 🥈 🥉 🏅 🎖️
-        🏵️ 🎗️ 🎫 🎟️ 🎪 🎭 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🎷 🎺 🎸 🎻 🎲 🎯 🎳 🎮 🕹️ 🎰 🎉 🎊 🎈 🎁 🎀 🎃 🎆
-        🎇
-    """),
-    EmojiCategory("🚗", R.string.emoji_travel, """
-        🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🚚 🚛 🚜 🛴 🚲 🛵 🏍️ 🚨 🚔 🚍 🚘 🚖 🚡 🚠 🚟 🚃 🚋 🚞 🚝 🚄
-        🚅 🚈 🚂 🚆 🚇 🚊 🚉 ✈️ 🛫 🛬 🛩️ 💺 🛰️ 🚀 🛸 🚁 🛶 ⛵ 🚤 🛥️ 🛳️ ⛴️ 🚢 ⚓ ⛽ 🚧 🚦 🚥 🗺️ 🗿
-        🗽 🗼 🏰 🏯 🏟️ 🎡 🎢 🎠 ⛲ ⛱️ 🏖️ 🏝️ 🏜️ 🌋 ⛰️ 🏔️ 🗻 🏕️ ⛺ 🏠 🏡 🏘️ 🏚️ 🏗️ 🏭 🏢 🏬 🏣 🏤 🏥
-        🏦 🏨 🏪 🏫 🏩 💒 🏛️ ⛪ 🕌 🕍 🕋 ⛩️ 🌅 🌄 🌠 🌇 🌆 🏙️ 🌃 🌌 🌉 🌁
-    """),
-    EmojiCategory("💡", R.string.emoji_objects, """
-        ⌚ 📱 💻 ⌨️ 🖥️ 🖨️ 🖱️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📽️ 🎞️ 📞 ☎️ 📟 📠 📺 📻 🎙️ ⏱️ ⏰ 🕰️ ⌛ ⏳
-        📡 🔋 🔌 💡 🔦 🕯️ 💸 💵 💰 💳 💎 ⚖️ 🔧 🔨 ⚒️ 🛠️ ⛏️ 🔩 ⚙️ ⛓️ 🔫 💣 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ ⚱️ 🏺
-        🔮 📿 💈 ⚗️ 🔭 🔬 🕳️ 💊 💉 🌡️ 🚽 🚿 🛁 🔑 🗝️ 🚪 🛋️ 🛏️ 🖼️ 🛍️ 🛒 ✉️ 📩 📨 📧 📥 📤 📦 🏷️ 📪
-        📫 📬 📭 📮 📯 📜 📃 📄 📑 📊 📈 📉 🗒️ 🗓️ 📆 📅 🗑️ 📇 🗃️ 🗳️ 🗄️ 📋 📁 📂 🗂️ 🗞️ 📰 📓 📔 📒
-        📕 📗 📘 📙 📚 📖 🔖 🔗 📎 🖇️ 📐 📏 📌 📍 ✂️ 🖊️ 🖋️ ✒️ 🖌️ 🖍️ 📝 ✏️ 🔍 🔎 🔏 🔐 🔒 🔓
-    """),
-    EmojiCategory("❤️", R.string.emoji_symbols, """
-        ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ ☢️ ☣️ 📴 📳
-        🆚 💮 🅰️ 🅱️ 🆎 🆑 🅾️ 🆘 ❌ ⭕ 🛑 ⛔ 📛 🚫 ♨️ 🚷 🚯 🚳 🚱 🔞 📵 🚭 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔅 🔆
-        〽️ ⚠️ 🚸 🔱 ⚜️ 🔰 ♻️ ✅ 💹 ❇️ ✳️ ❎ 🌐 💠 Ⓜ️ 🌀 🏧 🚾 ♿ 🅿️ 🛂 🛃 🛄 🛅 🚹 🚺 🚼 🚻 🚮 🎦
-        📶 🔣 ℹ️ 🔤 🔡 🔠 🆖 🆗 🆙 🆒 🆕 🆓 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🔢 #️⃣ *️⃣ ▶️ ⏸️ ⏹️ ⏺️
-        ⏭️ ⏮️ ⏩ ⏪ ⏫ ⏬ ◀️ 🔼 🔽 ➡️ ⬅️ ⬆️ ⬇️ ↗️ ↘️ ↙️ ↖️ ↕️ ↔️ ↪️ ↩️ ⤴️ ⤵️ 🔀 🔁 🔂 🔄 🔃 🎵 🎶
-        ➕ ➖ ➗ ✖️ 💲 💱 ™️ ©️ ®️ 〰️ ➰ ➿ 🔚 🔙 🔛 🔝 🔜 ✔️ ☑️ 🔘 🔴 ⚪ ⚫ 🔵 🔺 🔻 🔸 🔹 🔶 🔷
-        🔳 🔲 ▪️ ▫️ ◾ ◽ ◼️ ◻️ ⬛ ⬜ 🔈 🔇 🔉 🔊 🔔 🔕 📣 📢 🗯️ ♠️ ♣️ ♥️ ♦️ 🃏 🎴 🀄
-    """),
-    EmojiCategory("🏁", R.string.emoji_flags, """
-        🏁 🚩 🎌 🏴 🏳️ 🏳️‍🌈 🏴‍☠️ 🇬🇧 🇺🇸 🇨🇦 🇦🇺 🇮🇪 🇳🇿 🇫🇷 🇩🇪 🇪🇸 🇮🇹 🇳🇱 🇧🇪 🇵🇹 🇸🇪 🇳🇴 🇩🇰 🇫🇮 🇮🇸 🇵🇱 🇨🇿 🇭🇺 🇦🇹 🇨🇭
-        🇬🇷 🇹🇷 🇺🇦 🇷🇺 🇮🇳 🇨🇳 🇯🇵 🇰🇷 🇧🇷 🇦🇷 🇲🇽 🇿🇦 🇳🇬 🇪🇬 🇸🇦 🇦🇪 🇮🇱 🇪🇺 🇺🇳
-    """),
-)
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Recently picked emoji, newest first, kept on this device only. */
 internal object EmojiRecents {
@@ -147,8 +92,9 @@ internal object EmojiRecents {
 }
 
 /**
- * Emoji picker in a bottom sheet: recently used first, then a page per category. Each pick goes
- * to [onPick] and the sheet stays open for more.
+ * Emoji picker in a bottom sheet: a search field, then recently used, then a page per category.
+ * Typing in the field puts the emoji that match in place of the pages; clearing it brings them
+ * back. Each pick goes to [onPick] and the sheet stays open for more.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -156,6 +102,13 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
     val ctx = LocalContext.current
     var recents by remember { mutableStateOf(EmojiRecents.load(ctx)) }
     var tab by remember { mutableIntStateOf(if (recents.isEmpty()) 1 else 0) }
+    var query by remember { mutableStateOf("") }
+    // Names follow the app's language, with English as well.
+    val lang = LocalConfiguration.current.locales[0].language
+    val data by produceState(EmojiAssets.cached(lang), lang) {
+        if (value == null) value = withContext(Dispatchers.Default) { EmojiAssets.load(ctx, lang) }
+    }
+    val keyboard = LocalSoftwareKeyboardController.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val recentLabel = stringResource(R.string.emoji_recent)
     // Named as a pane, so the screen reader says which sheet opened.
@@ -172,36 +125,70 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
                 .navigationBarsPadding()
                 .imePadding()
         ) {
-            SecondaryScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp) {
-                Tab(
-                    selected = tab == 0,
-                    onClick = { tab = 0 },
-                    modifier = Modifier
-                        .focusHighlight()
-                        .semantics { contentDescription = recentLabel },
-                    text = { Text("🕘", fontSize = 20.sp, modifier = Modifier.clearAndSetSemantics {}) },
-                )
-                EMOJI_CATEGORIES.forEachIndexed { i, cat ->
-                    val label = stringResource(cat.labelRes)
+            KitField(
+                value = query,
+                onValueChange = { query = it },
+                label = stringResource(R.string.emoji_search),
+                modifier = Modifier.padding(horizontal = 8.dp),
+                kind = FieldKind.PLAIN,
+                imeAction = ImeAction.Done,
+                onImeAction = { keyboard?.hide() },
+                leadingIcon = Icons.Filled.Search,
+            )
+            val searching = query.isNotBlank()
+            val shown = if (searching) {
+                remember(data, query) { data?.search(query).orEmpty() }
+            } else {
+                SecondaryScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp) {
                     Tab(
-                        selected = tab == i + 1,
-                        onClick = { tab = i + 1 },
+                        selected = tab == 0,
+                        onClick = { tab = 0 },
                         modifier = Modifier
                             .focusHighlight()
-                            .semantics { contentDescription = label },
-                        // The glyph is decoration: the tab's label already names it, and both were read.
-                        text = { Text(cat.tab, fontSize = 20.sp, modifier = Modifier.clearAndSetSemantics {}) },
+                            .semantics { contentDescription = recentLabel },
+                        text = { Text("🕘", fontSize = 20.sp, modifier = Modifier.clearAndSetSemantics {}) },
                     )
+                    EMOJI_PAGES.forEachIndexed { i, page ->
+                        val label = stringResource(page.labelRes)
+                        Tab(
+                            selected = tab == i + 1,
+                            onClick = { tab = i + 1 },
+                            modifier = Modifier
+                                .focusHighlight()
+                                .semantics { contentDescription = label },
+                            // The glyph is decoration: the tab's label already names it, and both were read.
+                            text = { Text(page.tab, fontSize = 20.sp, modifier = Modifier.clearAndSetSemantics {}) },
+                        )
+                    }
                 }
+                if (tab == 0) recents else data?.pages?.get(EMOJI_PAGES[tab - 1].key).orEmpty()
             }
-            val shown = if (tab == 0) recents else EMOJI_CATEGORIES[tab - 1].emoji
+            if (searching && shown.isNotEmpty()) {
+                // How many matched, read out once typing pauses.
+                val count = stringResource(R.string.settings_search_count, shown.size)
+                Text(
+                    count,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).announcedWhenSettled(count),
+                )
+            }
             if (shown.isEmpty()) {
                 Box(Modifier.fillMaxWidth().height(280.dp), contentAlignment = Alignment.Center) {
-                    Text(
-                        stringResource(R.string.emoji_recent_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    // Nothing while a page is still loading.
+                    val empty = when {
+                        searching && data != null -> stringResource(R.string.emoji_search_none)
+                        !searching && tab == 0 -> stringResource(R.string.emoji_recent_empty)
+                        else -> null
+                    }
+                    if (empty != null) {
+                        Text(
+                            empty,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = if (searching) Modifier.announcedWhenSettled(empty) else Modifier,
+                        )
+                    }
                 }
             } else {
                 // Cells grow with the font size, so large text doesn't clip the emoji, and are

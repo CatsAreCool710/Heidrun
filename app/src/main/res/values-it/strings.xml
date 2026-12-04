@@ -3468,6 +3468,8 @@
     <string name="emoji_objects">Oggetti</string>
     <string name="emoji_symbols">Simboli</string>
     <string name="emoji_flags">Bandiere</string>
+    <string name="emoji_search">Cerca emoji</string>
+    <string name="emoji_search_none">Nessuna emoji corrisponde</string>
     <string name="menu_mentions">Menzioni</string>
     <string name="menu_mentions_count">Menzioni (%1$d)</string>
     <string name="chat_new_mentions">Nuove menzioni</string>

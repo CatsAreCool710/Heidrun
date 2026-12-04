@@ -3468,6 +3468,8 @@
     <string name="emoji_objects">الأشياء</string>
     <string name="emoji_symbols">الرموز</string>
     <string name="emoji_flags">الأعلام</string>
+    <string name="emoji_search">البحث في الرموز التعبيرية</string>
+    <string name="emoji_search_none">لا توجد رموز تعبيرية مطابقة</string>
     <string name="menu_mentions">الإشارات</string>
     <string name="menu_mentions_count">الإشارات (%1$d)</string>
     <string name="chat_new_mentions">إشارات جديدة</string>

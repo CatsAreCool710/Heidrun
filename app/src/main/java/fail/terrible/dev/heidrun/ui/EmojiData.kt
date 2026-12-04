@@ -1,0 +1,121 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun.ui
+
+import android.content.Context
+import android.graphics.Paint
+import fail.terrible.dev.heidrun.R
+
+/** One page of the emoji picker: its key in assets/emoji/emoji.tsv, the glyph on its tab and its name. */
+internal class EmojiPage(val key: String, val tab: String, val labelRes: Int)
+
+/** The picker's pages, in order. */
+internal val EMOJI_PAGES: List<EmojiPage> = listOf(
+    EmojiPage("smileys", "😀", R.string.emoji_smileys),
+    EmojiPage("people", "👋", R.string.emoji_people),
+    EmojiPage("nature", "🐶", R.string.emoji_nature),
+    EmojiPage("food", "🍔", R.string.emoji_food),
+    EmojiPage("activities", "⚽", R.string.emoji_activities),
+    EmojiPage("travel", "🚗", R.string.emoji_travel),
+    EmojiPage("objects", "💡", R.string.emoji_objects),
+    EmojiPage("symbols", "❤️", R.string.emoji_symbols),
+    EmojiPage("flags", "🏁", R.string.emoji_flags),
+)
+
+/** What one emoji is called in one language, folded for matching, each word after a space. */
+internal class EmojiWords(val name: String, val keywords: String)
+
+private val NOT_WORD = Regex("[^\\p{L}\\p{N}]+")
+
+/** [text] folded as settings search folds it, with a space before each word and one at the end. */
+private fun wordsOf(text: String): String = " " + foldForSearch(text).replace(NOT_WORD, " ").trim() + " "
+
+/** Scripts written without spaces between words, where a match can start anywhere. */
+private val SPACELESS = setOf(
+    Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA,
+    Character.UnicodeScript.KATAKANA, Character.UnicodeScript.HANGUL,
+)
+
+/**
+ * The emoji the picker offers, by page, and what each is called in the languages searched: the
+ * app's, then English.
+ */
+internal class EmojiData(val pages: Map<String, List<String>>, private val words: List<Map<String, EmojiWords>>) {
+    private val all: List<String> = EMOJI_PAGES.flatMap { pages[it.key].orEmpty() }
+
+    /**
+     * Emoji whose name or keywords hold every word of [query], each matched from the start of a
+     * word ("thu" finds thumbs up), or anywhere in Chinese, Japanese and Korean. Those matched by
+     * name come first, then by keywords, each in the picker's order.
+     */
+    fun search(query: String): List<String> {
+        val typed = foldForSearch(query).split(NOT_WORD).filter { it.isNotEmpty() }
+        if (typed.isEmpty()) return emptyList()
+        fun hit(hay: String) = typed.all { w ->
+            val anywhere = w.codePoints().anyMatch { Character.UnicodeScript.of(it) in SPACELESS }
+            if (anywhere) hay.contains(w) else hay.contains(" $w")
+        }
+        val byName = ArrayList<String>()
+        val byKeyword = ArrayList<String>()
+        for (e in all) {
+            val known = words.mapNotNull { it[e] }
+            when {
+                known.any { hit(it.name) } -> byName += e
+                known.any { hit(it.name + it.keywords) } -> byKeyword += e
+            }
+        }
+        return byName + byKeyword
+    }
+
+    companion object {
+        /** Parses emoji.tsv, keeping only what [draws] says this phone can draw. */
+        fun pagesFrom(lines: Sequence<String>, draws: (String) -> Boolean): Map<String, List<String>> =
+            lines.mapNotNull { line -> line.split('\t').takeIf { it.size == 2 } }
+                .filter { draws(it[1]) }
+                .groupBy({ it[0] }, { it[1] })
+
+        /** Parses one language's names: emoji, name, keywords split by |. */
+        fun wordsFrom(lines: Sequence<String>): Map<String, EmojiWords> =
+            lines.mapNotNull { line -> line.split('\t').takeIf { it.size == 3 } }
+                .associate { (e, name, keywords) -> e to EmojiWords(wordsOf(name), wordsOf(keywords.replace('|', ' '))) }
+    }
+}
+
+/** Whether the phone's fonts draw an emoji as one glyph, so newer emoji aren't shown as boxes. */
+internal fun phoneDraws(): (String) -> Boolean {
+    val paint = Paint()
+    return { paint.hasGlyph(it) }
+}
+
+/** The emoji data from assets/emoji, loaded once per language. Load it off the main thread. */
+internal object EmojiAssets {
+    @Volatile private var loaded: Pair<String, EmojiData>? = null
+
+    /** What's already loaded for [lang], if anything, so reopening the picker doesn't wait. */
+    fun cached(lang: String): EmojiData? = loaded?.takeIf { it.first == lang }?.second
+
+    fun load(ctx: Context, lang: String, draws: (String) -> Boolean = phoneDraws()): EmojiData {
+        cached(lang)?.let { return it }
+        fun lines(name: String): List<String>? =
+            runCatching { ctx.assets.open("emoji/$name").bufferedReader().use { it.readLines() } }.getOrNull()
+        val pages = EmojiData.pagesFrom(lines("emoji.tsv").orEmpty().asSequence(), draws)
+        val words = listOf(lang, "en").distinct().mapNotNull { l -> lines("$l.tsv")?.let { EmojiData.wordsFrom(it.asSequence()) } }
+        return EmojiData(pages, words).also { loaded = lang to it }
+    }
+}

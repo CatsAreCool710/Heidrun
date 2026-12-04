@@ -6,6 +6,8 @@ Licences of Heidrun and of the work it includes. The Licences screen in About li
 - MIT-bouncycastle.txt: Bouncy Castle
 - MIT-android-youtube-player.txt: android-youtube-player, by Pierfrancesco Soffritti
 - WTFPL-irssi-sound.txt: irssi-sound, by Jeremiah Ticket and Storm Dragon
+- Unicode-3.0.txt: the emoji picker's emoji, names and keywords, from Unicode's emoji list and
+  CLDR, by Unicode, Inc. tools/emoji/make_emoji_data.py makes assets/emoji from them
 
 Fonts, each under the SIL Open Font License 1.1, unmodified, as published at
 https://github.com/google/fonts (ofl/):

@@ -3468,6 +3468,8 @@
     <string name="emoji_objects">物</string>
     <string name="emoji_symbols">記号</string>
     <string name="emoji_flags">旗</string>
+    <string name="emoji_search">絵文字を検索</string>
+    <string name="emoji_search_none">一致する絵文字はありません</string>
     <string name="menu_mentions">メンション</string>
     <string name="menu_mentions_count">メンション (%1$d)</string>
     <string name="chat_new_mentions">新しいメンション</string>

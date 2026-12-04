@@ -3468,6 +3468,8 @@
     <string name="emoji_objects">Voorwerpen</string>
     <string name="emoji_symbols">Symbolen</string>
     <string name="emoji_flags">Vlaggen</string>
+    <string name="emoji_search">Emoji zoeken</string>
+    <string name="emoji_search_none">Geen emoji gevonden</string>
     <string name="menu_mentions">Vermeldingen</string>
     <string name="menu_mentions_count">Vermeldingen (%1$d)</string>
     <string name="chat_new_mentions">Nieuwe vermeldingen</string>

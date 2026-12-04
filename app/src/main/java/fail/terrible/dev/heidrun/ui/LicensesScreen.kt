@@ -82,6 +82,8 @@ private val LIBRARIES = listOf(
     LicensedWork("Material Symbols", "Google", APACHE, "Apache-2.0.txt"),
     LicensedWork("Bouncy Castle", "The Legion of the Bouncy Castle", "MIT License", "MIT-bouncycastle.txt"),
     LicensedWork("android-youtube-player", "Pierfrancesco Soffritti", "MIT License", "MIT-android-youtube-player.txt"),
+    // The emoji picker's emoji, and their names and keywords for search.
+    LicensedWork("Unicode emoji and CLDR emoji names", "Unicode, Inc.", "Unicode License v3", "Unicode-3.0.txt"),
 )
 private val FONTS = listOf(
     LicensedWork("Atkinson Hyperlegible", "Braille Institute of America", OFL, "OFL-atkinson-hyperlegible.txt"),

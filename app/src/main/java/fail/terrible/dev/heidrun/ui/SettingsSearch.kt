@@ -555,7 +555,7 @@ private typealias SearchRow = Pair<SettingsSearchEntry, String>
 private val COMBINING_MARKS = Regex("\\p{Mn}+")
 
 /** Lower-cased with accents removed, so a match ignores case and diacritics. */
-private fun foldForSearch(text: String): String =
+internal fun foldForSearch(text: String): String =
     Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD)
         .replace(COMBINING_MARKS, "")
 

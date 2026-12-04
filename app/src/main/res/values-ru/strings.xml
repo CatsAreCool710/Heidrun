@@ -3468,6 +3468,8 @@
     <string name="emoji_objects">Предметы</string>
     <string name="emoji_symbols">Символы</string>
     <string name="emoji_flags">Флаги</string>
+    <string name="emoji_search">Поиск эмодзи</string>
+    <string name="emoji_search_none">Нет подходящих эмодзи</string>
     <string name="menu_mentions">Упоминания</string>
     <string name="menu_mentions_count">Упоминания (%1$d)</string>
     <string name="chat_new_mentions">Новые упоминания</string>

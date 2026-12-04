@@ -3455,6 +3455,8 @@
     <string name="emoji_objects">Objects</string>
     <string name="emoji_symbols">Symbols</string>
     <string name="emoji_flags">Flags</string>
+    <string name="emoji_search">Search emoji</string>
+    <string name="emoji_search_none">No emoji match</string>
     <string name="menu_mentions">Mentions</string>
     <string name="menu_mentions_count">Mentions (%1$d)</string>
     <string name="chat_new_mentions">New mentions</string>

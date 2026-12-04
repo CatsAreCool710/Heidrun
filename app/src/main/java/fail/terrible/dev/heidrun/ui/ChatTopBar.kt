@@ -156,6 +156,8 @@ internal fun ChatTopBar(
     selectedFgColor: Int?,
     onShowChannelSettingsChange: (Boolean) -> Unit,
     onShowColorPickerChange: (Boolean) -> Unit,
+    /** Whether Text formatting is open, which its button closes. */
+    formattingOpen: Boolean = false,
     onShowEncryptionDialogChange: (Boolean) -> Unit,
     onShowIrcOpToolsChange: (Boolean) -> Unit,
     onShowLogSearchChange: (Boolean) -> Unit,
@@ -327,14 +329,17 @@ internal fun ChatTopBar(
                                 role = Role.Button,
                                 interactionSource = colorInteraction,
                                 indication = ripple(bounded = false),
-                                onClick = { onShowColorPickerChange(true) }
+                                onClick = { onShowColorPickerChange(!formattingOpen) }
                             )
                             // One name whatever it shows: the B/I/U indicator would read as letters.
                             .clearAndSetSemantics {
                                 contentDescription = formattingLabel
                                 role = Role.Button
                                 if (activeStyles.isNotEmpty()) stateDescription = activeStyles
-                                onClick { onShowColorPickerChange(true); true }
+                                onClick { onShowColorPickerChange(!formattingOpen); true }
+                                // Open or closed, said as the state, as a drop-down's is.
+                                if (formattingOpen) collapse { onShowColorPickerChange(false); true }
+                                else expand { onShowColorPickerChange(true); true }
                             }
                             .padding(4.dp),
                         contentAlignment = Alignment.Center

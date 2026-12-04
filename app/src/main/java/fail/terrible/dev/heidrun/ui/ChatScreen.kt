@@ -1684,6 +1684,7 @@ fun ChatScreen(
             selectedFgColor = selectedFgColor,
             onShowChannelSettingsChange = { showChannelSettings = it },
             onShowColorPickerChange = { showColorPicker = it },
+            formattingOpen = showColorPicker,
             onShowEncryptionDialogChange = { showEncryptionDialog = it },
             onShowIrcOpToolsChange = { showIrcOpTools = it },
             onShowLogSearchChange = { showLogSearch = it },

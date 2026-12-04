@@ -20,7 +20,10 @@ package fail.terrible.dev.heidrun.ui
 
 import android.content.Context
 import android.graphics.Paint
+import android.os.Build
+import fail.terrible.dev.heidrun.BuildConfig
 import fail.terrible.dev.heidrun.R
+import java.io.File
 
 /** One page of the emoji picker: its key in assets/emoji/emoji.tsv, the glyph on its tab and its name. */
 internal class EmojiPage(val key: String, val tab: String, val labelRes: Int)
@@ -124,14 +127,42 @@ internal object EmojiAssets {
     /** What's already loaded for [lang], if anything, so reopening the picker doesn't wait. */
     fun cached(lang: String): EmojiData? = loaded?.takeIf { it.first == lang }?.second
 
-    fun load(ctx: Context, lang: String, draws: (String) -> Boolean = phoneDraws()): EmojiData {
+    /** [draws] says what the phone can draw; left out, it's the phone's own answer, kept by [EmojiDrawCache]. */
+    fun load(ctx: Context, lang: String, draws: ((String) -> Boolean)? = null): EmojiData {
         cached(lang)?.let { return it }
         fun lines(name: String): List<String>? =
             runCatching { ctx.assets.open("emoji/$name").bufferedReader().use { it.readLines() } }.getOrNull()
         val emoji = lines("emoji.tsv").orEmpty()
-        val pages = EmojiData.pagesFrom(emoji.asSequence(), draws)
-        val tones = EmojiData.tonesFrom(emoji.asSequence(), draws)
         val words = listOf(lang, "en").distinct().mapNotNull { l -> lines("$l.tsv")?.let { EmojiData.wordsFrom(it.asSequence()) } }
-        return EmojiData(pages, words, tones).also { loaded = lang to it }
+        fun build(d: (String) -> Boolean) =
+            EmojiData(EmojiData.pagesFrom(emoji.asSequence(), d), words, EmojiData.tonesFrom(emoji.asSequence(), d))
+        val data = if (draws != null) build(draws) else EmojiDrawCache.using(ctx, phoneDraws(), ::build)
+        return data.also { loaded = lang to it }
+    }
+}
+
+/**
+ * The emoji this phone can't draw, kept in the app's cache, so a launch asks the phone about
+ * those few instead of all of them. It's asked about all of them again after an Android or app
+ * update, or once one it couldn't draw draws, as when the emoji font is updated.
+ */
+internal object EmojiDrawCache {
+    private const val FILE = "emoji-cant-draw.txt"
+
+    private fun key() = "${Build.VERSION.SDK_INT} ${Build.TIME} ${BuildConfig.VERSION_CODE}"
+
+    /** Runs [use] with what the phone draws, as [phone] says or as kept, and keeps what it couldn't. */
+    fun <T> using(ctx: Context, phone: (String) -> Boolean, use: ((String) -> Boolean) -> T): T {
+        val file = File(ctx.cacheDir, FILE)
+        val key = key()
+        val kept = runCatching { file.readLines() }.getOrNull()
+        if (kept != null && kept.firstOrNull() == key) {
+            val cant = kept.drop(1).toHashSet()
+            if (cant.none(phone)) return use { it !in cant }
+        }
+        val cant = LinkedHashSet<String>()
+        val result = use { e -> phone(e).also { if (!it) cant += e } }
+        runCatching { file.writeText((listOf(key) + cant).joinToString("\n", postfix = "\n")) }
+        return result
     }
 }

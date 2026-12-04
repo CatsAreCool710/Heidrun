@@ -27,6 +27,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.automirrored.filled.Backspace
@@ -87,7 +88,8 @@ import kotlinx.coroutines.delay
  *
  * With [onShowKeyboard] or [onDelete], it starts with a row of keys, as a keyboard's emoji page
  * has: Show keyboard, and Delete, which removes what's before the cursor, repeats while held, and
- * says what went. [onDelete] removes it and returns it, or null for nothing.
+ * says what went. [onDelete] removes it and returns it, or null for nothing. [keys] go between
+ * them, such as a heading and the panel's own Done.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -99,6 +101,7 @@ fun KeyboardPanel(
     modifier: Modifier = Modifier,
     onShowKeyboard: (() -> Unit)? = null,
     onDelete: (() -> String?)? = null,
+    keys: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val imeVisible = WindowInsets.isImeVisible
@@ -145,6 +148,7 @@ fun KeyboardPanel(
                         Icon(Icons.Filled.Keyboard, stringResource(R.string.chat_cd_keyboard), Modifier.size(24.dp))
                     }
                 } else Box(Modifier)
+                keys()
                 if (onDelete != null) {
                     DeleteKey(onDelete = {
                         onDelete()?.let { tell(deleted.format(spokenText(it, space, newLine))) }

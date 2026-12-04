@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -208,6 +209,8 @@ internal fun ChatComposer(
     showFormatting: Boolean = false,
     onShowFormattingChange: (Boolean) -> Unit = {},
     formattingPanel: @Composable ColumnScope.() -> Unit = {},
+    /** Beside Show keyboard, at the top of Text formatting: its heading, Clear all and Done. */
+    formattingKeys: @Composable RowScope.() -> Unit = {},
     onShowEncryptionDialogChange: (Boolean) -> Unit,
     splitKey: (String) -> Pair<String, String>,
     state: UiState,
@@ -1150,6 +1153,7 @@ internal fun ChatComposer(
                 onShowFormattingChange(false)
                 fieldControl.showKeyboard()
             },
+            keys = formattingKeys,
             content = formattingPanel,
         )
     } // closes Column(Modifier.fillMaxWidth) wrapping typing indicator + Row

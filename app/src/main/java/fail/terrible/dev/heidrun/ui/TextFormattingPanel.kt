@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -115,7 +116,6 @@ internal fun ColumnScope.TextFormattingPanel(
         Modifier
             .fillMaxWidth()
             .weight(1f)
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -132,8 +132,7 @@ internal fun ColumnScope.TextFormattingPanel(
             else -> greyLevel.format(((MIRC_PALETTE.getOrNull(code) ?: 0) and 0xFF) * 100 / 255)
         }
 
-        // ── Header ────────────────────────────────────────────────────
-        Heading(stringResource(R.string.chat_text_formatting), style = MaterialTheme.typography.titleMedium, fontWeight = null)
+        // The heading, Clear all and Done are at the top, by Show keyboard: TextFormattingKeys.
 
         // ── Live preview ──────────────────────────────────────────────
         val previewText = buildAnnotatedString {
@@ -315,66 +314,107 @@ internal fun ColumnScope.TextFormattingPanel(
             }
         }
 
-        // ── Colour grid ──
-        // The standard mIRC layout: codes 0-15 in the first row, 16-87 as a 6x12 spectrum
-        // (dark to light, red through pink), 88-98 as the greyscale ramp.
+        // ── The colours, which scroll ──
+        Column(
+            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            // ── Colour grid ──
+            // The standard mIRC layout: codes 0-15 in the first row, 16-87 as a 6x12 spectrum
+            // (dark to light, red through pink), 88-98 as the greyscale ramp.
 
-        val activeSel = if (colorMode == 0) selectedFgColor else selectedBgColor
+            val activeSel = if (colorMode == 0) selectedFgColor else selectedBgColor
 
-        @Composable
-        fun ColorSwatch(code: Int, modifier: Modifier = Modifier) {
-            val col = mircColor(code) ?: return
-            val isSelected = activeSel == code
-            // Named by its mIRC number, as IRC users know the colours, and its colour name.
-            val colourLabel = stringResource(R.string.chat_fmt_colour_code, code) + ", " + colourName(code)
-            Box(
-                modifier = modifier
-                    .semantics {
-                        contentDescription = colourLabel
-                        this.selected = isSelected
+            @Composable
+            fun ColorSwatch(code: Int, modifier: Modifier = Modifier) {
+                val col = mircColor(code) ?: return
+                val isSelected = activeSel == code
+                // Named by its mIRC number, as IRC users know the colours, and its colour name.
+                val colourLabel = stringResource(R.string.chat_fmt_colour_code, code) + ", " + colourName(code)
+                Box(
+                    modifier = modifier
+                        .semantics {
+                            contentDescription = colourLabel
+                            this.selected = isSelected
+                        }
+                        .background(col)
+                        .then(
+                            if (isSelected) Modifier.border(2.dp, Color.White)
+                            else Modifier
+                        )
+                        .focusHighlight(RoundedCornerShape(4.dp))
+                        .clickable(role = Role.Button) {
+                            val range = colourForSelection
+                            if (range != null) {
+                                onInputChange(colourFormat(
+                                    input.copy(selection = range),
+                                    fg = if (colorMode == 0) code else null,
+                                    bg = if (colorMode == 1) code else null,
+                                ))
+                                onClose()
+                            } else if (colorMode == 0)
+                                onSelectedFgColorChange(if (selectedFgColor == code) null else code)
+                            else
+                                onSelectedBgColorChange(if (selectedBgColor == code) null else code)
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (isSelected) {
+                        // Filled circle marker - visible on both light and dark swatches
+                        Box(
+                            Modifier
+                                .size(7.dp)
+                                .background(
+                                    if (col.luminance() > 0.45f) Color(0xB3000000)
+                                    else Color(0xCCFFFFFF),
+                                    CircleShape
+                                )
+                        )
                     }
-                    .background(col)
-                    .then(
-                        if (isSelected) Modifier.border(2.dp, Color.White)
-                        else Modifier
-                    )
-                    .focusHighlight(RoundedCornerShape(4.dp))
-                    .clickable(role = Role.Button) {
-                        val range = colourForSelection
-                        if (range != null) {
-                            onInputChange(colourFormat(
-                                input.copy(selection = range),
-                                fg = if (colorMode == 0) code else null,
-                                bg = if (colorMode == 1) code else null,
-                            ))
-                            onClose()
-                        } else if (colorMode == 0)
-                            onSelectedFgColorChange(if (selectedFgColor == code) null else code)
-                        else
-                            onSelectedBgColorChange(if (selectedBgColor == code) null else code)
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                if (isSelected) {
-                    // Filled circle marker - visible on both light and dark swatches
-                    Box(
-                        Modifier
-                            .size(7.dp)
-                            .background(
-                                if (col.luminance() > 0.45f) Color(0xB3000000)
-                                else Color(0xCCFFFFFF),
-                                CircleShape
-                            )
-                    )
                 }
             }
-        }
 
-        // Rows 0 and 1: the 16 standard colours, eight to a row so each is a fair
-        // target (one row of 16 made them about 21dp on a phone).
-        for (half in 0 until 2) {
+            // Rows 0 and 1: the 16 standard colours, eight to a row so each is a fair
+            // target (one row of 16 made them about 21dp on a phone).
+            for (half in 0 until 2) {
+                Row(Modifier.fillMaxWidth()) {
+                    for (code in half * 8 until half * 8 + 8) {
+                        ColorSwatch(
+                            code = code,
+                            modifier = Modifier
+                                .weight(1f)
+                                .aspectRatio(1f)
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(2.dp))
+
+            // Rows 1–6: extended colour spectrum, 12 columns × 6 rows (codes 16–87).
+            // The column axis maps to hue; the row axis maps to lightness (dark->light).
+            // This creates the gradient grid that looks like a mini HTML colour picker.
+            val spectrumCols = 12
+            for (row in 0 until 6) {
+                Row(Modifier.fillMaxWidth()) {
+                    for (col in 0 until spectrumCols) {
+                        val code = 16 + row * spectrumCols + col
+                        ColorSwatch(
+                            code = code,
+                            modifier = Modifier
+                                .weight(1f)
+                                .aspectRatio(0.85f) // slightly taller than wide - better touch target
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(2.dp))
+
+            // Greyscale ramp: codes 88–98 (11 swatches - black to silver), sharing the row so
+            // each is about as big as a spectrum swatch.
             Row(Modifier.fillMaxWidth()) {
-                for (code in half * 8 until half * 8 + 8) {
+                for (code in 88 until MIRC_COLOR_COUNT) {
                     ColorSwatch(
                         code = code,
                         modifier = Modifier
@@ -383,78 +423,43 @@ internal fun ColumnScope.TextFormattingPanel(
                     )
                 }
             }
-        }
 
-        Spacer(Modifier.height(2.dp))
-
-        // Rows 1–6: extended colour spectrum, 12 columns × 6 rows (codes 16–87).
-        // The column axis maps to hue; the row axis maps to lightness (dark->light).
-        // This creates the gradient grid that looks like a mini HTML colour picker.
-        val spectrumCols = 12
-        for (row in 0 until 6) {
-            Row(Modifier.fillMaxWidth()) {
-                for (col in 0 until spectrumCols) {
-                    val code = 16 + row * spectrumCols + col
-                    ColorSwatch(
-                        code = code,
-                        modifier = Modifier
-                            .weight(1f)
-                            .aspectRatio(0.85f) // slightly taller than wide - better touch target
+            // ── Hex label for hovered/selected colour ─────────────────────
+            val labelCode = activeSel
+            if (labelCode != null) {
+                val labelColor = mircColor(labelCode) ?: Color.Gray
+                val hexStr = "#%06X".format(MIRC_PALETTE.getOrNull(labelCode)?.and(0xFFFFFF) ?: 0)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Box(Modifier.size(18.dp).background(labelColor, RoundedCornerShape(4.dp))
+                        .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(4.dp)))
+                    Text(
+                        stringResource(R.string.chat_fmt_colour_code, labelCode) + ", " + colourName(labelCode) + "  " + hexStr,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontFamily = FontFamily.Monospace,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
         }
-
-        Spacer(Modifier.height(2.dp))
-
-        // Greyscale ramp: codes 88–98 (11 swatches - black to silver), sharing the row so
-        // each is about as big as a spectrum swatch.
-        Row(Modifier.fillMaxWidth()) {
-            for (code in 88 until MIRC_COLOR_COUNT) {
-                ColorSwatch(
-                    code = code,
-                    modifier = Modifier
-                        .weight(1f)
-                        .aspectRatio(1f)
-                )
-            }
-        }
-
-        // ── Hex label for hovered/selected colour ─────────────────────
-        val labelCode = activeSel
-        if (labelCode != null) {
-            val labelColor = mircColor(labelCode) ?: Color.Gray
-            val hexStr = "#%06X".format(MIRC_PALETTE.getOrNull(labelCode)?.and(0xFFFFFF) ?: 0)
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Box(Modifier.size(18.dp).background(labelColor, RoundedCornerShape(4.dp))
-                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(4.dp)))
-                Text(
-                    stringResource(R.string.chat_fmt_colour_code, labelCode) + ", " + colourName(labelCode) + "  " + hexStr,
-                    style = MaterialTheme.typography.bodySmall,
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-
-        // ── Bottom buttons ─────────────────────────────────────────────
-        Row(
-            Modifier.fillMaxWidth().padding(top = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            KitButton(label = stringResource(R.string.chat_clear_all), onClick = {
-                    onSelectedFgColorChange(null)
-                    onSelectedBgColorChange(null)
-                    onBoldActiveChange(false)
-                    onItalicActiveChange(false)
-                    onUnderlineActiveChange(false)
-                    onReverseActiveChange(false)
-                }, modifier = Modifier.weight(1f))
-
-            KitButton(label = stringResource(R.string.done), onClick = onClose, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
-        }
     }
+}
+
+/**
+ * Text formatting's heading, with Clear all and Done beside it, at the top of its panel by Show
+ * keyboard. They stay put, as a keyboard's emoji page keeps its search and tabs, within reach by
+ * touch, while only the colours scroll.
+ */
+@Composable
+internal fun RowScope.TextFormattingKeys(onClearAll: () -> Unit, onClose: () -> Unit) {
+    Heading(
+        stringResource(R.string.chat_text_formatting),
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = null,
+        modifier = Modifier.weight(1f).padding(start = 8.dp),
+    )
+    KitButton(label = stringResource(R.string.chat_clear_all), onClick = onClearAll, style = ButtonStyle.TEXT)
+    KitButton(label = stringResource(R.string.done), onClick = onClose, style = ButtonStyle.FILLED)
 }

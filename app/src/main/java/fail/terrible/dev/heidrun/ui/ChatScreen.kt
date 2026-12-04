@@ -1822,6 +1822,19 @@ fun ChatScreen(
             onShowEmojiPickerChange = { showEmojiPicker = it; if (it) showColorPicker = false },
             showFormatting = showColorPicker,
             onShowFormattingChange = { showColorPicker = it },
+            formattingKeys = {
+                TextFormattingKeys(
+                    onClearAll = {
+                        selectedFgColor = null
+                        selectedBgColor = null
+                        boldActive = false
+                        italicActive = false
+                        underlineActive = false
+                        reverseActive = false
+                    },
+                    onClose = { showColorPicker = false },
+                )
+            },
             formattingPanel = {
                 TextFormattingPanel(
                     boldActive = boldActive,

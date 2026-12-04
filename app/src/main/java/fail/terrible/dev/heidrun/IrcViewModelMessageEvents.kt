@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 
 import androidx.lifecycle.viewModelScope
 import fail.terrible.dev.heidrun.IrcViewModel.Companion.ENTRY_NOTICE_WINDOW_MS
+import fail.terrible.dev.heidrun.IrcViewModel.Companion.STORED_NOTICE_MS
 import fail.terrible.dev.heidrun.data.IgnoreType
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -401,7 +402,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             //   4. Otherwise, a live one arriving within ~5 s of joining a single channel goes
             //     to that channel.
             //   5. Everything else goes to the selected buffer on this network, or *server*.
-            // Rules 3 and 4 never create a buffer.
+            // Rules 3 and 4 never create a buffer. A stored notice to you skips 3 to 5: see below.
             fun firstMentionedKnownChannelKey(): String? {
                 val chantypes = chanTypesFor(netId)
                 val text = ev.text
@@ -485,15 +486,27 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 }
             }
 
+            // A stored notice to you was written to you, maybe days ago: a channel its text names
+            // or the buffer on screen now says nothing of where it belongs. One from before its
+            // sender's conversation was closed here stays closed, as a replayed message does.
+            // ZNC sends the notices it held for you with no batch, so an old one by the server's
+            // clock is taken as stored too, for where it goes only.
+            val storedNotice = replayedNotice || (ev.isPrivate &&
+                ev.timeMs?.let { it < serverNowMs(netId) - STORED_NOTICE_MS } == true)
+            if (storedNotice && !ev.isServer && !targetIsServerBuffer && !isChanTarget &&
+                ev.from.isNotBlank() && closedSince(resolveBufferKey(netId, ev.from), ev.timeMs)
+            ) return
+
             val destKey = when {
                 ev.isServer -> serverKey(netId)
                 targetIsServerBuffer -> serverKey(netId)
                 isChanTarget -> resolveBufferKey(netId, normTarget)
+                storedNotice -> replyParentBufferKey() ?: senderPrivateBufferKey() ?: serverKey(netId)
                 else -> {
                     replyParentBufferKey()
                         ?: firstMentionedKnownChannelKey()
                         ?: senderPrivateBufferKey()
-                        ?: (if (replayedNotice) null else recentlyJoinedChannelKey())
+                        ?: recentlyJoinedChannelKey()
                         ?: run {
                             val sel = st.selectedBuffer
                             val (selNet, _) = splitKey(sel)

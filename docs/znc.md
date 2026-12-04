@@ -54,6 +54,16 @@ Played-back lines are shown with the times ZNC kept for them.
 
 Closing a private message clears ZNC's copy of it too, so playback doesn't bring it back the next time you connect. That's for all your clients.
 
+### Notices sent to you
+
+ZNC keeps notices sent to you, such as a service's answers, only while none of your clients is connected, and in one list for the network rather than with each private message. It sends that list to the first client that connects and then forgets it.
+
+- With **Missed messages** or **Everything ZNC kept**, the playback module holds that list back, and ZNC forgets it all the same, so those notices don't reach Heidrun. Choose **Off** if you want them.
+- With **Off**, or without the module, ZNC sends them as Heidrun connects, with the times it kept. Heidrun takes a notice to you stamped more than two minutes earlier, by the server's clock, as one of these, and puts it in your conversation with its sender, or the server buffer if you have none open, rather than in a channel it names. One from before you closed that conversation isn't shown. One kept for less than two minutes is placed as if it had just arrived.
+- A notice that came while another of your clients was connected went to that client only, and one already sent to a client that connected first isn't sent again.
+
+With more than one client on the same ZNC, see [Multiple clients](https://wiki.znc.in/Multiple_clients) on the ZNC wiki for the modules that keep each client's buffers and replies apart: [route_replies](https://wiki.znc.in/Route_replies), [clientbuffer](https://wiki.znc.in/Clientbuffer) and [playback](https://wiki.znc.in/Playback).
+
 ### buffextras
 
 ZNC's buffextras module keeps joins, parts, quits, kicks, nick changes, topics and modes in a channel's buffer, as lines from `*buffextras`. Heidrun shows them as those events, grouped, sounded and hidden like any other, rather than as messages. A ZNC set to another language words them differently, and those are shown as they come.

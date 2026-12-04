@@ -233,6 +233,11 @@ class IrcViewModel(
          * to be handled as a replay for logging, unread and notifications.
          */
         const val STALE_LIVE_LINE_MS = 10 * 60_000L
+        /**
+         * How old by the server's clock a notice to you delivered without a batch must be to be
+         * placed as a stored one: ZNC sends what it held for you that way.
+         */
+        const val STORED_NOTICE_MS = 2 * 60_000L
         /** Sent lines awaiting their echo per network; the outbound queue holds 300. */
         const val MAX_PENDING_OWN_ECHOES = 300
         /** Errors kept for the debug report. */

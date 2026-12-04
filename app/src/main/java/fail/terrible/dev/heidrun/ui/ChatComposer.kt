@@ -162,6 +162,9 @@ import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
 import fail.terrible.dev.heidrun.ui.kit.announced
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
+/** How long after a chat opens the emoji data starts loading, so it doesn't slow the chat's own opening. */
+private const val EMOJI_WARMUP_DELAY_MS = 1_500L
+
 /** The message composer at the bottom of the chat: the message field, its buttons, hints and formatting. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -277,12 +280,14 @@ internal fun ChatComposer(
     }
 
     // Emoji-hint query: the word after a ":" at the end, as in ":thumbs", and the emoji data to
-    // search, loaded off the main thread the first time one's typed.
+    // search, loaded off the main thread. It's loaded once the chat has settled, so the first ":"
+    // and the first Insert emoji don't wait for it, or at once if a ":" comes first.
     val emojiQ = remember(input.text) { emojiQuery(input.text) }
     val composerCtx = LocalContext.current
     val emojiLang = LocalConfiguration.current.locales[0].language
     val emojiData by produceState(EmojiAssets.cached(emojiLang), emojiLang, emojiQ != null) {
-        if (value == null && emojiQ != null) {
+        if (value == null) {
+            if (emojiQ == null) delay(EMOJI_WARMUP_DELAY_MS)
             value = withContext(Dispatchers.Default) { EmojiAssets.load(composerCtx, emojiLang) }
         }
     }

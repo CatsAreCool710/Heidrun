@@ -155,6 +155,7 @@ internal object SettingsJson {
                 readUnitsInFull = o.optBoolean("readUnitsInFull", false),
                 flashOnMention = o.optBoolean("flashOnMention", false),
                 largerTargets = o.optBoolean("largerTargets", false),
+                readSuggestions = o.optBoolean("readSuggestions", true),
                 soundCaptions = o.optBoolean("soundCaptions", false),
                 confirmIrcLinks = o.optBoolean("confirmIrcLinks", true),
                 cameraFlashOnMention = o.optBoolean("cameraFlashOnMention", false),
@@ -488,6 +489,7 @@ internal object SettingsJson {
         o.put("readUnitsInFull", s.readUnitsInFull)
         o.put("flashOnMention", s.flashOnMention)
         o.put("largerTargets", s.largerTargets)
+        o.put("readSuggestions", s.readSuggestions)
         o.put("soundCaptions", s.soundCaptions)
         o.put("confirmIrcLinks", s.confirmIrcLinks)
         o.put("cameraFlashOnMention", s.cameraFlashOnMention)

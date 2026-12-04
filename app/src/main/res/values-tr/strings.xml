@@ -239,6 +239,8 @@
     <string name="setting_sound_captions_desc">Ekranın üstünde kısa bir altyazı her sesin ne için olduğunu söyler, örn. \"Katılmalar: alice\": bahsetmeler, özel mesajlar, katılma, ayrılma, davetler, bildirim listesi, atılma, teklifler, takma ad ve konu değişiklikleri, yazma ve bağlantı. Sesler açık olsun ya da olmasın görünür.</string>
     <string name="setting_larger_targets">Daha büyük dokunma alanları</string>
     <string name="setting_larger_targets_desc">Düğmeler, anahtarlar ve diğer denetimler dokunuşları 48 yerine en az 56 dp alanda alır; yanıt alıntıları ve gruplanmış katılmalar daha uzun olur, daha az hassas dokunuşlar için.</string>
+    <string name="setting_read_suggestions">Yazarken önerileri oku</string>
+    <string name="setting_read_suggestions_desc">Bir /komut, @takma ad veya :emoji yazarken durduğunuzda ilk öneri ve kaç öneri olduğu okunur, örneğin “/join, 1/3”.</string>
     <string name="setting_swipe_to_reply">Yanıtlamak için kaydır</string>
     <string name="setting_swipe_to_reply_desc">Bir mesajı yana kaydırmak yanıt başlatır. Kaydırırken yanlışlıkla başlamasın diye varsayılan olarak kapalıdır; Yanıtla her zaman mesajın işlemlerindedir.</string>
     <string name="setting_reply_names_nick">Kime yanıt verdiğini belirt</string>
@@ -1337,6 +1339,10 @@
     <string name="chat_message_actions">Mesaj işlemleri</string>
     <string name="chat_command_suggestions">Komut önerileri</string>
     <string name="chat_emoji_suggestions">Emoji önerileri</string>
+    <string name="chat_suggestion_next">Sonraki öneri</string>
+    <string name="chat_suggestion_previous">Önceki öneri</string>
+    <string name="chat_suggestion_use">Öneriyi kullan</string>
+    <string name="chat_suggestion_position">%1$s, %2$d/%3$d</string>
     <string name="chat_open_link">%1$s aç</string>
     <string name="chat_join_channel">%1$s kanalına katıl</string>
     <string name="chat_user_options">%1$s seçenekleri</string>

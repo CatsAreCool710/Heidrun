@@ -239,6 +239,8 @@
     <string name="setting_sound_captions_desc">Eine kurze Beschriftung oben sagt, wofür jeder Ton steht, etwa „Beitritte: alice“: Erwähnungen, private Nachrichten, Beitritte, Austritte, Einladungen, Benachrichtigungsliste, Kicks, Angebote, Nick- und Themenänderungen, Tippen und Verbindungen. Sie erscheint mit und ohne Töne.</string>
     <string name="setting_larger_targets">Größere Tippflächen</string>
     <string name="setting_larger_targets_desc">Schaltflächen, Schalter und andere Bedienelemente nehmen Berührungen auf mindestens 56 dp statt 48 an, und Antwortzitate und zusammengefasste Beitritte werden höher, für ungenauere Tipps.</string>
+    <string name="setting_read_suggestions">Vorschläge beim Tippen vorlesen</string>
+    <string name="setting_read_suggestions_desc">Wenn du beim Tippen eines /Befehls, @Nicks oder :Emojis innehältst, werden der erste Vorschlag und ihre Anzahl vorgelesen, etwa „/join, 1 von 3“.</string>
     <string name="setting_swipe_to_reply">Wischen zum Antworten</string>
     <string name="setting_swipe_to_reply_desc">Eine Nachricht seitlich wischen startet eine Antwort. Standardmäßig aus, damit Scrollen keine versehentlich startet; Antworten ist immer in den Aktionen der Nachricht.</string>
     <string name="setting_reply_names_nick">Nennen, wem du antwortest</string>
@@ -1337,6 +1339,10 @@
     <string name="chat_message_actions">Nachrichtenaktionen</string>
     <string name="chat_command_suggestions">Befehlsvorschläge</string>
     <string name="chat_emoji_suggestions">Emoji-Vorschläge</string>
+    <string name="chat_suggestion_next">Nächster Vorschlag</string>
+    <string name="chat_suggestion_previous">Vorheriger Vorschlag</string>
+    <string name="chat_suggestion_use">Vorschlag verwenden</string>
+    <string name="chat_suggestion_position">%1$s, %2$d von %3$d</string>
     <string name="chat_open_link">%1$s öffnen</string>
     <string name="chat_join_channel">%1$s betreten</string>
     <string name="chat_user_options">Optionen für %1$s</string>

@@ -239,6 +239,8 @@
     <string name="setting_sound_captions_desc">Una breve didascalia in alto dice a cosa serve ogni suono, come «Ingressi: alice»: menzioni, privati, ingressi, uscite, inviti, lista notifiche, espulsioni, offerte, cambi di nick e argomento, chi scrive e connessione. Appare con o senza suoni.</string>
     <string name="setting_larger_targets">Aree di tocco più grandi</string>
     <string name="setting_larger_targets_desc">Pulsanti, interruttori e altri controlli accettano tocchi su almeno 56 dp invece di 48, e citazioni di risposta e ingressi raggruppati sono più alti, per tocchi meno precisi.</string>
+    <string name="setting_read_suggestions">Leggi i suggerimenti durante la digitazione</string>
+    <string name="setting_read_suggestions_desc">Quando fai una pausa mentre scrivi un /comando, un @nick o un :emoji, vengono letti il primo suggerimento e quanti sono, come «/join, 1 di 3».</string>
     <string name="setting_swipe_to_reply">Scorri per rispondere</string>
     <string name="setting_swipe_to_reply_desc">Scorrere un messaggio di lato avvia una risposta. Disattivato per impostazione predefinita, così lo scorrimento non ne avvia una per sbaglio; Rispondi è sempre tra le azioni del messaggio.</string>
     <string name="setting_reply_names_nick">Nomina a chi stai rispondendo</string>
@@ -1337,6 +1339,10 @@
     <string name="chat_message_actions">Azioni del messaggio</string>
     <string name="chat_command_suggestions">Suggerimenti comandi</string>
     <string name="chat_emoji_suggestions">Suggerimenti emoji</string>
+    <string name="chat_suggestion_next">Suggerimento successivo</string>
+    <string name="chat_suggestion_previous">Suggerimento precedente</string>
+    <string name="chat_suggestion_use">Usa suggerimento</string>
+    <string name="chat_suggestion_position">%1$s, %2$d di %3$d</string>
     <string name="chat_open_link">Apri %1$s</string>
     <string name="chat_join_channel">Entra in %1$s</string>
     <string name="chat_user_options">Opzioni per %1$s</string>

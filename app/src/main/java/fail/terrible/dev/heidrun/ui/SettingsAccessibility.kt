@@ -390,6 +390,13 @@ item(key = "larger_targets") {
         }
     }
 }
+item(key = "read_suggestions") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_read_suggestions), s.readSuggestions, description = stringResource(R.string.setting_read_suggestions_desc)) {
+            onUpdate { copy(readSuggestions = !readSuggestions) }
+        }
+    }
+}
 }
 
 /** The keyboard category: shortcuts for going to buffers and reading messages, and each key's own. */

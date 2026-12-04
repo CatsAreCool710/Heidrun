@@ -239,6 +239,8 @@
     <string name="setting_sound_captions_desc">Rövid felirat a képernyő tetején mondja meg, mit jelez a hang, pl. „Belépések: alice”: említések, privát üzenetek, belépések, kilépések, meghívások, figyelőlista, kirúgás, ajánlatok, név- és témaváltás, gépelés és kapcsolódás. Hangokkal és nélkülük is megjelenik.</string>
     <string name="setting_larger_targets">Nagyobb érintési területek</string>
     <string name="setting_larger_targets_desc">A gombok, kapcsolók és más vezérlők legalább 56 dp-n fogadják az érintést 48 helyett, a válaszidézetek és csoportosított belépések magasabbak, a pontatlanabb érintéshez.</string>
+    <string name="setting_read_suggestions">Javaslatok felolvasása gépelés közben</string>
+    <string name="setting_read_suggestions_desc">Ha megáll egy /parancs, @becenév vagy :emoji gépelése közben, felolvassa az első javaslatot és a javaslatok számát, például „/join, 1/3”.</string>
     <string name="setting_swipe_to_reply">Húzás a válaszhoz</string>
     <string name="setting_swipe_to_reply_desc">Egy üzenet oldalra húzása választ indít. Alapból ki van kapcsolva, hogy görgetéskor ne induljon véletlenül; a Válasz mindig ott van az üzenet műveleteiben.</string>
     <string name="setting_reply_names_nick">Annak megnevezése, akinek válaszolsz</string>
@@ -1337,6 +1339,10 @@
     <string name="chat_message_actions">Üzenetműveletek</string>
     <string name="chat_command_suggestions">Parancsjavaslatok</string>
     <string name="chat_emoji_suggestions">Emoji-javaslatok</string>
+    <string name="chat_suggestion_next">Következő javaslat</string>
+    <string name="chat_suggestion_previous">Előző javaslat</string>
+    <string name="chat_suggestion_use">Javaslat használata</string>
+    <string name="chat_suggestion_position">%1$s, %2$d/%3$d</string>
     <string name="chat_open_link">%1$s megnyitása</string>
     <string name="chat_join_channel">Belépés: %1$s</string>
     <string name="chat_user_options">%1$s beállításai</string>

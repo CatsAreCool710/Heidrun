@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
@@ -84,6 +85,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -160,6 +162,7 @@ import fail.terrible.dev.heidrun.data.Draft
 import androidx.compose.runtime.MutableState
 import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
 import fail.terrible.dev.heidrun.ui.kit.announced
+import fail.terrible.dev.heidrun.ui.kit.announcedWhenSettled
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /** How long after a chat opens the emoji data starts loading, so it doesn't slow the chat's own opening. */
@@ -298,6 +301,71 @@ internal fun ChatComposer(
         if (completionNicks.isEmpty()) null else mentionQuery(input.text)
     }
 
+    // User-facing commands from loaded .hex scripts (e.g. /tr). Every script alias becomes
+    // a command, so drop internal helpers (which contain '_') and anything that duplicates
+    // a built-in. This surfaces script commands in the chips without the helper noise.
+    val scriptCmdLabel = stringResource(R.string.cmd_script_command)
+    val scriptCmdHints = remember(viewModel, scriptCmdLabel) {
+        (viewModel?.scriptEngine?.commandNames() ?: emptyList())
+            .filter { '_' !in it && IRC_COMMANDS.none { c -> c.name.equals(it, ignoreCase = true) } }
+            .sorted()
+            .map { IrcCommand(it, "/$it", description = scriptCmdLabel) }
+    }
+    // Your aliases, each with what it runs, exactly as written.
+    val aliases = viewModel?.state?.value?.settings?.commandAliases ?: emptyMap()
+    val aliasLabel = stringResource(R.string.cmd_alias_hint, "%s")
+    val aliasHints = remember(aliases, aliasLabel) {
+        aliases.filterKeys { a -> IRC_COMMANDS.none { c -> c.name.equals(a, ignoreCase = true) } }
+            .toSortedMap()
+            .map { (name, runs) -> IrcCommand(name, "/$name", description = aliasLabel.replace("%s", runs.trim())) }
+    }
+    val extraCmdHints = aliasHints + scriptCmdHints
+
+    // What picking a suggestion puts in the message field.
+    fun pickWhole(completion: String) {
+        input = TextFieldValue(completion, TextRange(completion.length))
+    }
+    fun pickNick(completion: String) {
+        // Replace the @prefix token at the end of input with the chosen completion
+        val t = input.text
+        val atIdx = t.lastIndexOf('@')
+        pickWhole(if (atIdx >= 0) t.substring(0, atIdx) + completion else completion)
+    }
+    fun pickEmoji(e: String) {
+        val t = input.text
+        pickWhole(t.substring(0, t.lastIndexOf(':')) + e)
+        EmojiRecents.add(composerCtx, e)
+    }
+
+    // The suggestions showing, each as it's read and what picking it does, for the message
+    // field's actions and keys as well as the row above it. suggestionAt is the one chosen from
+    // the field, or -1; Escape hides them until the text changes.
+    var hiddenFor by remember { mutableStateOf<String?>(null) }
+    val suggestionsHidden = hiddenFor == input.text
+    val suggestions: List<Pair<String, () -> Unit>> = when {
+        suggestionsHidden -> emptyList()
+        nickQuery != null && cmdQuery == null && subCmdQuery == null ->
+            nickMatches(nickQuery, completionNicks).map { n -> n to { pickNick(nickCompletion(n, nickQuery, input.text)) } }
+        subCmdQuery != null ->
+            subCommandMatches(subCmdQuery.first, subCmdQuery.second).map { c -> c.name to { pickWhole("/${subCmdQuery.first} ${c.name} ") } }
+        cmdQuery != null ->
+            commandMatches(cmdQuery, extraCmdHints, offExtraCommands(state.settings)).map { c -> "/${c.name}" to { pickWhole("/${c.name} ") } }
+        emojiQ != null ->
+            emojiData?.let { d -> emojiMatches(emojiQ, d, state.settings.emojiSkinTone).map { e -> e to { pickEmoji(e) } } }.orEmpty()
+        else -> emptyList()
+    }
+    var chosenSuggestion by remember(input.text) { mutableIntStateOf(-1) }
+    val suggestionAt = chosenSuggestion.takeIf { it in suggestions.indices } ?: -1
+    /** Moves the chosen suggestion [by] one either way, round from the end to the start. */
+    fun moveSuggestion(by: Int) {
+        val n = suggestions.size
+        if (n > 0) chosenSuggestion = if (suggestionAt < 0) (if (by > 0) 0 else n - 1) else (suggestionAt + by + n) % n
+    }
+    fun useSuggestion() {
+        suggestions.getOrNull(suggestionAt.coerceAtLeast(0))?.second?.invoke()
+    }
+
+
     Column(modifier = Modifier
         .fillMaxWidth()
         .navigationBarsPadding()
@@ -427,18 +495,25 @@ internal fun ChatComposer(
         // Priority: nick hints > subcommand hints > command hints. Nick hints
         // win on channels (user is mid-@mention). Subcommand hints win when
         // we're past the parent-command space. Command hints are the baseline.
-        if (nickQuery != null && cmdQuery == null && subCmdQuery == null) {
+        // What the suggestions are, read out: the one chosen from the message field at once, or,
+        // with Read suggestions as you type on, the first and how many once typing pauses.
+        val suggestionSaid = when {
+            suggestions.isEmpty() -> ""
+            suggestionAt >= 0 -> stringResource(R.string.chat_suggestion_position, suggestions[suggestionAt].first, suggestionAt + 1, suggestions.size)
+            state.settings.readSuggestions -> stringResource(R.string.chat_suggestion_position, suggestions[0].first, 1, suggestions.size)
+            else -> ""
+        }
+        Box(Modifier.fillMaxWidth().height(0.dp)) {
+            Box(Modifier.requiredSize(1.dp).announcedWhenSettled(suggestionSaid, if (suggestionAt >= 0) 0L else 700L))
+        }
+        if (suggestionsHidden) Unit
+        else if (nickQuery != null && cmdQuery == null && subCmdQuery == null) {
             NickHints(
                 prefix = nickQuery,
                 nicks = completionNicks,
                 inputText = input.text,
-                onPick = { completion ->
-                    // Replace the @prefix token at the end of input with the chosen completion
-                    val t = input.text
-                    val atIdx = t.lastIndexOf('@')
-                    val newText = if (atIdx >= 0) t.substring(0, atIdx) + completion else completion
-                    input = TextFieldValue(newText, TextRange(newText.length))
-                }
+                selected = suggestionAt,
+                onPick = ::pickNick,
             )
         }
         // Subcommand hints — shown after the user has typed a parent with a
@@ -448,38 +523,18 @@ internal fun ChatComposer(
             SubCommandHints(
                 parentCmd = parent,
                 query = verbPrefix,
-                onPick = { completion ->
-                    input = TextFieldValue(completion, TextRange(completion.length))
-                }
+                selected = suggestionAt,
+                onPick = ::pickWhole,
             )
         }
         // Command hints popup - rendered above the input row inside a Column
         else if (cmdQuery != null) {
-            // User-facing commands from loaded .hex scripts (e.g. /tr). Every script alias becomes
-            // a command, so drop internal helpers (which contain '_') and anything that duplicates
-            // a built-in. This surfaces script commands in the chips without the helper noise.
-            val scriptCmdLabel = stringResource(R.string.cmd_script_command)
-            val scriptCmdHints = remember(viewModel, scriptCmdLabel) {
-                (viewModel?.scriptEngine?.commandNames() ?: emptyList())
-                    .filter { '_' !in it && IRC_COMMANDS.none { c -> c.name.equals(it, ignoreCase = true) } }
-                    .sorted()
-                    .map { IrcCommand(it, "/$it", description = scriptCmdLabel) }
-            }
-            // Your aliases, each with what it runs, exactly as written.
-            val aliases = viewModel?.state?.value?.settings?.commandAliases ?: emptyMap()
-            val aliasLabel = stringResource(R.string.cmd_alias_hint, "%s")
-            val aliasHints = remember(aliases, aliasLabel) {
-                aliases.filterKeys { a -> IRC_COMMANDS.none { c -> c.name.equals(a, ignoreCase = true) } }
-                    .toSortedMap()
-                    .map { (name, runs) -> IrcCommand(name, "/$name", description = aliasLabel.replace("%s", runs.trim())) }
-            }
             CommandHints(
                 query = cmdQuery,
-                scriptCommands = aliasHints + scriptCmdHints,
+                scriptCommands = extraCmdHints,
                 hidden = offExtraCommands(state.settings),
-                onPick = { completion ->
-                    input = TextFieldValue(completion, TextRange(completion.length))
-                }
+                selected = suggestionAt,
+                onPick = ::pickWhole,
             )
         }
         // Emoji hints, for a ":" and a word at the end, as in ":thumbs".
@@ -489,12 +544,8 @@ internal fun ChatComposer(
                     query = emojiQ,
                     data = data,
                     tone = state.settings.emojiSkinTone,
-                    onPick = { e ->
-                        val t = input.text
-                        val newText = t.substring(0, t.lastIndexOf(':')) + e
-                        input = TextFieldValue(newText, TextRange(newText.length))
-                        EmojiRecents.add(composerCtx, e)
-                    }
+                    selected = suggestionAt,
+                    onPick = ::pickEmoji,
                 )
             }
         }
@@ -723,6 +774,18 @@ internal fun ChatComposer(
             // The input shows formatting as it will look; selecting text adds formatting items to
             // the text menu (see formatMenu).
             val stopSpeakingLabel = stringResource(R.string.review_stop)
+            val nextSuggestionLabel = stringResource(R.string.chat_suggestion_next)
+            val previousSuggestionLabel = stringResource(R.string.chat_suggestion_previous)
+            val useSuggestionLabel = stringResource(R.string.chat_suggestion_use)
+            val fieldActions = buildList {
+                if (suggestions.isNotEmpty()) {
+                    add(CustomAccessibilityAction(nextSuggestionLabel) { moveSuggestion(1); true })
+                    add(CustomAccessibilityAction(previousSuggestionLabel) { moveSuggestion(-1); true })
+                    add(CustomAccessibilityAction(useSuggestionLabel) { useSuggestion(); true })
+                }
+                if (state.settings.speechEngine == fail.terrible.dev.heidrun.SpeechEngine.TEXT_TO_SPEECH)
+                    add(CustomAccessibilityAction(stopSpeakingLabel) { viewModel?.stopSpeaking(); true })
+            }
             BasicTextField(
                 value = input,
                 onValueChange = { new ->
@@ -740,13 +803,10 @@ internal fun ChatComposer(
 						// Kept short: the messages are on screen to explore by touch, and Jump to
 						// unread is a button. Only stopping the text-to-speech engine has nowhere
 						// else to be, as TalkBack's own gestures stop only TalkBack.
+						// With suggestions showing, moving through them and using one, without leaving
+						// the field; each is read out as it's chosen.
 						.then(
-							if (state.settings.speechEngine == fail.terrible.dev.heidrun.SpeechEngine.TEXT_TO_SPEECH)
-								Modifier.semantics {
-									customActions = listOf(
-										CustomAccessibilityAction(stopSpeakingLabel) { viewModel?.stopSpeaking(); true },
-									)
-								}
+							if (fieldActions.isNotEmpty()) Modifier.semantics { customActions = fieldActions }
 							else Modifier
 						)
 						.onPreviewKeyEvent { ev ->
@@ -823,6 +883,20 @@ internal fun ChatComposer(
                                     else -> Unit
                                 }
                             }
+                        // With suggestions showing: Down and Up choose one, Tab or Enter uses it (Tab the
+                        // first if none is chosen), and Escape hides them. Enter sends as usual until
+                        // one is chosen, and Up and Down recall sent messages once they're hidden.
+                        if (suggestions.isNotEmpty() && !ev.isCtrlPressed && !ev.isAltPressed && !ev.isMetaPressed) {
+                            when (ev.key) {
+                                Key.DirectionDown -> { moveSuggestion(1); return@onPreviewKeyEvent true }
+                                Key.DirectionUp -> { moveSuggestion(-1); return@onPreviewKeyEvent true }
+                                Key.Tab -> if (!ev.isShiftPressed) { useSuggestion(); return@onPreviewKeyEvent true }
+                                Key.Enter, Key.NumPadEnter ->
+                                    if (!ev.isShiftPressed && suggestionAt >= 0) { useSuggestion(); return@onPreviewKeyEvent true }
+                                Key.Escape -> { hiddenFor = input.text; return@onPreviewKeyEvent true }
+                                else -> {}
+                            }
+                        }
                         when (ev.key) {
                             Key.Enter, Key.NumPadEnter -> {
                                 // Shift+Enter inserts a newline (multiline editing); plain

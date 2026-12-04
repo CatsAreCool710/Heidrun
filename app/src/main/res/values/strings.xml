@@ -239,6 +239,8 @@
     <string name="setting_sound_captions_desc">A short caption at the top of the screen says what each sound is for, such as \"Joins: alice\": mentions, private messages, joins, parts, invites, the notify list, being kicked, offers, nick and topic changes, someone typing, and connecting. It shows whether or not sounds are on.</string>
     <string name="setting_larger_targets">Larger touch targets</string>
     <string name="setting_larger_targets_desc">Buttons, switches and other controls take touches over at least 56 dp instead of 48, and reply quotes and grouped joins are taller, for less precise taps.</string>
+    <string name="setting_read_suggestions">Read suggestions as you type</string>
+    <string name="setting_read_suggestions_desc">When you pause typing a /command, @nick or :emoji, the first suggestion and how many there are are read out, such as “/join, 1 of 3”.</string>
     <string name="setting_swipe_to_reply">Swipe to reply</string>
     <string name="setting_swipe_to_reply_desc">Swiping a message sideways starts a reply. Off by default, so scrolling can\'t start one by accident; Reply is always in the message\'s actions.</string>
     <string name="setting_reply_names_nick">Name who you\'re replying to</string>
@@ -1324,6 +1326,10 @@
     <string name="chat_message_actions">Message actions</string>
     <string name="chat_command_suggestions">Command suggestions</string>
     <string name="chat_emoji_suggestions">Emoji suggestions</string>
+    <string name="chat_suggestion_next">Next suggestion</string>
+    <string name="chat_suggestion_previous">Previous suggestion</string>
+    <string name="chat_suggestion_use">Use suggestion</string>
+    <string name="chat_suggestion_position">%1$s, %2$d of %3$d</string>
     <string name="chat_open_link">Open %1$s</string>
     <string name="chat_join_channel">Join %1$s</string>
     <string name="chat_user_options">Options for %1$s</string>

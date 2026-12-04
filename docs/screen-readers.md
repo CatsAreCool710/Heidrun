@@ -261,6 +261,7 @@ With **Set away while on**, in the same section, Heidrun marks you away on every
 - Each person in the nicklist has **Open query**, **Whois** and **Mention** in its actions menu; double-tap for everything else.
 - When a sheet or menu closes, focus goes back to what opened it: the message, the person in the nicklist, the channel tools button, or the message field after choosing a colour or emoji.
 - **Insert emoji** opens with Search emoji first, then the Skin tone drop-down: None, as it starts, or one of five tones, named as your screen reader names them. As you type, the matching emoji take the pages' place, and how many matched is read once you pause, or that none match. Each emoji is read by your screen reader's own name for it.
+- While suggestions show above the message field, for a /command, an @nick or a :emoji, the field has **Next suggestion**, **Previous suggestion** and **Use suggestion** in its actions, so you can choose one without leaving it. The one chosen is read out, such as "/join, 1 of 3". With **Read suggestions as you type** on, in Settings > Accessibility, as it starts, the first and how many there are are read once you pause typing. In the row itself, each says its place, as 1 of 3. TalkBack doesn't switch to its Actions reading control by itself in a text field, so choose Actions, or use the TalkBack menu.
 - Fields with a length limit say how much is used, such as "37 of 200 characters". Password fields have a **Show** button, and follow Android's Show passwords setting.
 - Each file transfer, and each file or chat offer, is one item, saying whether it's incoming or outgoing.
 
@@ -282,13 +283,13 @@ With a Bluetooth or USB keyboard, Heidrun's keys are irssi-style, held with Ctrl
 
 | Key | What it does |
 | --- | --- |
-| Enter | Send the message |
+| Enter | Send the message. With a suggestion chosen with the arrows, use it instead |
 | Shift+Enter | Start a new line in the message |
-| Tab | Complete the nick you're typing. Press again for the next match. With no match, Tab moves to the next control |
+| Tab | While suggestions show, use the one chosen, or the first. Otherwise complete the nick you're typing; press again for the next match. With no match, Tab moves to the next control |
 | Shift+Tab | Go back to the previous nick match |
-| Escape | Cancel a reply, or leave the message field |
-| Up arrow | Bring back the message you sent before |
-| Down arrow | Go forward again through the messages you sent |
+| Escape | Hide the suggestions, cancel a reply, or leave the message field |
+| Up arrow | While suggestions show, choose the previous one. Otherwise bring back the message you sent before |
+| Down arrow | While suggestions show, choose the next one. Otherwise go forward again through the messages you sent |
 | Ctrl+1 to Ctrl+0 | Go to buffer 1 to 10, in the order of the buffer list |
 | Ctrl+Alt+1 to Ctrl+Alt+0 | Go to buffer 11 to 20 |
 | Ctrl+N, Ctrl+Page Down, Ctrl+Tab | Next buffer |

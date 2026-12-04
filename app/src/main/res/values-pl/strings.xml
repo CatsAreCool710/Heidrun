@@ -239,6 +239,8 @@
     <string name="setting_sound_captions_desc">Krótki napis u góry ekranu mówi, czego dotyczy dźwięk, np. „Wejścia: alice”: wzmianki, prywatne, wejścia, wyjścia, zaproszenia, lista powiadomień, wyrzucenia, oferty, zmiany nicku i tematu, pisanie i połączenia. Widoczny z dźwiękami i bez.</string>
     <string name="setting_larger_targets">Większe obszary dotyku</string>
     <string name="setting_larger_targets_desc">Przyciski, przełączniki i inne kontrolki przyjmują dotyk na co najmniej 56 dp zamiast 48, a cytaty odpowiedzi i zgrupowane wejścia są wyższe, dla mniej precyzyjnych dotknięć.</string>
+    <string name="setting_read_suggestions">Czytaj sugestie podczas pisania</string>
+    <string name="setting_read_suggestions_desc">Gdy zatrzymasz się w trakcie pisania /polecenia, @nicka lub :emoji, odczytywana jest pierwsza sugestia i ich liczba, np. „/join, 1 z 3”.</string>
     <string name="setting_swipe_to_reply">Przesuń, by odpowiedzieć</string>
     <string name="setting_swipe_to_reply_desc">Przesunięcie wiadomości w bok zaczyna odpowiedź. Domyślnie wyłączone, by przewijanie nie zaczynało jej przypadkiem; Odpowiedz jest zawsze w działaniach wiadomości.</string>
     <string name="setting_reply_names_nick">Podawaj, komu odpowiadasz</string>
@@ -1337,6 +1339,10 @@
     <string name="chat_message_actions">Działania wiadomości</string>
     <string name="chat_command_suggestions">Podpowiedzi poleceń</string>
     <string name="chat_emoji_suggestions">Sugestie emoji</string>
+    <string name="chat_suggestion_next">Następna sugestia</string>
+    <string name="chat_suggestion_previous">Poprzednia sugestia</string>
+    <string name="chat_suggestion_use">Użyj sugestii</string>
+    <string name="chat_suggestion_position">%1$s, %2$d z %3$d</string>
     <string name="chat_open_link">Otwórz %1$s</string>
     <string name="chat_join_channel">Dołącz do %1$s</string>
     <string name="chat_user_options">Opcje dla %1$s</string>

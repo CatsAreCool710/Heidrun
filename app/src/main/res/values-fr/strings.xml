@@ -239,6 +239,8 @@
     <string name="setting_sound_captions_desc">Un court sous-titre en haut indique à quoi correspond chaque son, comme « Arrivées : alice » : mentions, messages privés, arrivées, départs, invitations, liste de suivi, expulsions, offres, changements de pseudo et de sujet, saisie et connexion. Affiché avec ou sans sons.</string>
     <string name="setting_larger_targets">Zones tactiles plus grandes</string>
     <string name="setting_larger_targets_desc">Boutons, interrupteurs et autres commandes acceptent les touchers sur au moins 56 dp au lieu de 48, et les citations de réponse et arrivées regroupées sont plus hautes, pour des appuis moins précis.</string>
+    <string name="setting_read_suggestions">Lire les suggestions pendant la saisie</string>
+    <string name="setting_read_suggestions_desc">Quand vous faites une pause en tapant une /commande, un @pseudo ou un :emoji, la première suggestion et leur nombre sont lus, comme « /join, 1 sur 3 ».</string>
     <string name="setting_swipe_to_reply">Balayer pour répondre</string>
     <string name="setting_swipe_to_reply_desc">Balayer un message sur le côté commence une réponse. Désactivé par défaut pour qu\'un défilement n\'en lance pas par erreur ; Répondre est toujours dans les actions du message.</string>
     <string name="setting_reply_names_nick">Nommer la personne à qui vous répondez</string>
@@ -1337,6 +1339,10 @@
     <string name="chat_message_actions">Actions du message</string>
     <string name="chat_command_suggestions">Suggestions de commandes</string>
     <string name="chat_emoji_suggestions">Suggestions d\'emoji</string>
+    <string name="chat_suggestion_next">Suggestion suivante</string>
+    <string name="chat_suggestion_previous">Suggestion précédente</string>
+    <string name="chat_suggestion_use">Utiliser la suggestion</string>
+    <string name="chat_suggestion_position">%1$s, %2$d sur %3$d</string>
     <string name="chat_open_link">Ouvrir %1$s</string>
     <string name="chat_join_channel">Rejoindre %1$s</string>
     <string name="chat_user_options">Options pour %1$s</string>

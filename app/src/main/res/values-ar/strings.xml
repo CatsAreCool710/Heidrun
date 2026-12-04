@@ -239,6 +239,8 @@
     <string name="setting_sound_captions_desc">تسمية قصيرة أعلى الشاشة تقول لأي شيء كل صوت، مثل «الانضمام: alice»: الإشارات والرسائل الخاصة والانضمام والمغادرة والدعوات وقائمة التنبيه والطرد والعروض وتغييرات الاسم والموضوع ومن يكتب والاتصال. تظهر سواء كانت الأصوات مفعّلة أم لا.</string>
     <string name="setting_larger_targets">أهداف لمس أكبر</string>
     <string name="setting_larger_targets_desc">تستقبل الأزرار والمفاتيح وعناصر التحكم الأخرى اللمس على 56 dp على الأقل بدل 48، وتصبح اقتباسات الرد والانضمامات المجمعة أطول، للنقر الأقل دقة.</string>
+    <string name="setting_read_suggestions">قراءة الاقتراحات أثناء الكتابة</string>
+    <string name="setting_read_suggestions_desc">عند التوقف أثناء كتابة /أمر أو @لقب أو :رمز تعبيري، يُقرأ الاقتراح الأول وعدد الاقتراحات، مثل «/join، 1 من 3».</string>
     <string name="setting_swipe_to_reply">السحب للرد</string>
     <string name="setting_swipe_to_reply_desc">سحب رسالة جانبيًا يبدأ ردًا. معطّل افتراضيًا حتى لا يبدأ التمرير ردًا عن غير قصد؛ «رد» موجود دائمًا في إجراءات الرسالة.</string>
     <string name="setting_reply_names_nick">ذكر من ترد عليه</string>
@@ -1337,6 +1339,10 @@
     <string name="chat_message_actions">إجراءات الرسالة</string>
     <string name="chat_command_suggestions">اقتراحات الأوامر</string>
     <string name="chat_emoji_suggestions">اقتراحات الرموز التعبيرية</string>
+    <string name="chat_suggestion_next">الاقتراح التالي</string>
+    <string name="chat_suggestion_previous">الاقتراح السابق</string>
+    <string name="chat_suggestion_use">استخدام الاقتراح</string>
+    <string name="chat_suggestion_position">%1$s، %2$d من %3$d</string>
     <string name="chat_open_link">فتح %1$s</string>
     <string name="chat_join_channel">الانضمام إلى %1$s</string>
     <string name="chat_user_options">خيارات %1$s</string>

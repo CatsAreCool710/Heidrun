@@ -239,6 +239,8 @@
     <string name="setting_sound_captions_desc">화면 위에 짧은 자막으로 각 소리가 무엇인지 보여 줍니다(예: \"입장: alice\"). 멘션, 개인 메시지, 입장, 퇴장, 초대, 알림 목록, 추방, 제안, 닉네임/주제 변경, 입력 중, 연결이 해당됩니다. 소리가 켜져 있든 아니든 표시됩니다.</string>
     <string name="setting_larger_targets">더 큰 터치 영역</string>
     <string name="setting_larger_targets_desc">버튼, 스위치 등 컨트롤이 48 대신 최소 56 dp 범위에서 터치를 받고, 답장 인용과 묶인 입장 줄도 더 높아집니다. 정확히 누르기 어려울 때 좋습니다.</string>
+    <string name="setting_read_suggestions">입력 중 제안 읽기</string>
+    <string name="setting_read_suggestions_desc">/명령어, @닉네임, :이모지를 입력하다 멈추면 첫 번째 제안과 제안 수를 읽어 줍니다(예: “/join, 3개 중 1번째”).</string>
     <string name="setting_swipe_to_reply">밀어서 답장</string>
     <string name="setting_swipe_to_reply_desc">메시지를 옆으로 밀면 답장을 시작합니다. 스크롤하다 실수로 시작되지 않도록 기본적으로 꺼져 있습니다. 답장은 항상 메시지 작업에 있습니다.</string>
     <string name="setting_reply_names_nick">답장하는 상대 이름 붙이기</string>
@@ -1337,6 +1339,10 @@
     <string name="chat_message_actions">메시지 작업</string>
     <string name="chat_command_suggestions">명령 제안</string>
     <string name="chat_emoji_suggestions">이모지 제안</string>
+    <string name="chat_suggestion_next">다음 제안</string>
+    <string name="chat_suggestion_previous">이전 제안</string>
+    <string name="chat_suggestion_use">제안 사용</string>
+    <string name="chat_suggestion_position">%1$s, %3$d개 중 %2$d번째</string>
     <string name="chat_open_link">%1$s 열기</string>
     <string name="chat_join_channel">%1$s 참여</string>
     <string name="chat_user_options">%1$s 옵션</string>

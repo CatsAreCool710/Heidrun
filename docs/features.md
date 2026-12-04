@@ -36,7 +36,7 @@ Heidrun is built and tested with TalkBack, for screen reader and braille users f
 - A list of the messages that mention you, with `/mentions`, kept across restarts with Keep history on.
 - Keep history on your phone, off to start with, so a buffer opens with what was said before and scrolls back through it: for as many days as you choose, with events going sooner and a size limit if you like, and each conversation kept or left out. A conversation you close keeps its history, loses it, or asks; closed ones are listed to open again, export or delete. Export it all, or one conversation, as text.
 - A Links list of what people post, across every network, when you turn it on: open, copy or share a link, or go to its message. `/url` opens the newest.
-- Nick completion with Tab, command suggestions as you type `/`, and emoji suggestions as you type `:` and two or more letters of a name, such as `:thumbs`.
+- Nick completion with Tab, command suggestions as you type `/`, and emoji suggestions as you type `:` and two or more letters of a name, such as `:thumbs`. Choose and use one from the message field, with the arrow keys and Tab or Enter, or with its screen reader actions.
 - Your own commands, with custom aliases.
 - Ask before sending long pastes, with the option to upload them to a paste site.
 - Typing indicators and read receipts, both optional, with BitlBee's contacts too, and your own CTCP VERSION and USERINFO replies.

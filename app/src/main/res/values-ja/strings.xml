@@ -239,6 +239,8 @@
     <string name="setting_sound_captions_desc">画面上部に短い字幕で、各音が何の音かを表示します（例:「参加: alice」）。メンション、プライベートメッセージ、参加、退出、招待、通知リスト、キック、申し出、ニックやトピックの変更、入力中、接続が対象です。音のオン・オフに関係なく表示します。</string>
     <string name="setting_larger_targets">タップ領域を大きくする</string>
     <string name="setting_larger_targets_desc">ボタンやスイッチなどの操作部が 48 ではなく 56 dp 以上の範囲でタップを受け付け、返信の引用やまとめた参加行も高くなります。正確にタップしにくいときに。</string>
+    <string name="setting_read_suggestions">入力中に候補を読み上げる</string>
+    <string name="setting_read_suggestions_desc">/コマンド、@ニック、:絵文字の入力中に手を止めると、最初の候補と候補の数を読み上げます(例:「/join、3件中1件目」)。</string>
     <string name="setting_swipe_to_reply">スワイプで返信</string>
     <string name="setting_swipe_to_reply_desc">メッセージを横にスワイプすると返信を始めます。スクロールで誤って返信が始まらないよう既定ではオフです。返信はいつでもメッセージの操作にあります。</string>
     <string name="setting_reply_names_nick">返信相手の名前を付ける</string>
@@ -1337,6 +1339,10 @@
     <string name="chat_message_actions">メッセージの操作</string>
     <string name="chat_command_suggestions">コマンドの候補</string>
     <string name="chat_emoji_suggestions">絵文字の候補</string>
+    <string name="chat_suggestion_next">次の候補</string>
+    <string name="chat_suggestion_previous">前の候補</string>
+    <string name="chat_suggestion_use">候補を使う</string>
+    <string name="chat_suggestion_position">%1$s、%3$d件中%2$d件目</string>
     <string name="chat_open_link">%1$s を開く</string>
     <string name="chat_join_channel">%1$s に参加</string>
     <string name="chat_user_options">%1$s のオプション</string>

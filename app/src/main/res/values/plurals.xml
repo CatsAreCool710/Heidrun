@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
 
     <!-- Counted quantities. These live in their own file so strings.xml keeps its
          line-for-line parity with the translated locales, and so the locale rebuild

@@ -194,7 +194,14 @@ class KitAccessibilityTest {
     }
 
     @Test
-    fun aMenusWindowIsNamedMenu() {
+    fun aMenusWindowIsNamedMenu() = assertMenuWindowNamedMenu()
+
+    // Plain English, as Heidrun's own language setting gives, picks a regional English over the default.
+    @Test
+    @Config(qualifiers = "en")
+    fun aMenusWindowIsNamedMenuInPlainEnglish() = assertMenuWindowNamedMenu()
+
+    private fun assertMenuWindowNamedMenu() {
         rule.setContent { MenuButton("Sort") { close -> Text("By name") } }
         rule.onNodeWithText("Sort").performClick()
         rule.onNodeWithText("By name").assertExists()

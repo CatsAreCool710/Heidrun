@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose has its own name for pop-up windows in this region, which would win over
+         the language's: every one in Heidrun is a menu. -->
+    <string name="default_popup_window_title">Menú</string>
+</resources>

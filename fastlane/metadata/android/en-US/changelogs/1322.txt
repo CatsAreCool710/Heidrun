@@ -1,0 +1,1 @@
+Search emoji by name in your language, with Unicode's latest emoji and a skin tone choice. System info and Now playing can be turned off entirely in Extras, and start off. Coming back to the app no longer opens the keyboard.

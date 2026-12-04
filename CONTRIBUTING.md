@@ -80,6 +80,8 @@ In string resources, escape apostrophes as `\'`, and keep placeholders such as `
 
 A change people will notice gets a line in the section marked Unreleased at the top of [CHANGELOG.md](CHANGELOG.md), on `dev`, under Added, Changed, Removed, Fixed or Security, and an update to the guides in [docs](docs) when it changes how something works.
 
+Describe features, every setting, under its section as the app groups them, and where things are and how to do them. Don't describe accessibility that is simply how an app should work, such as controls having names, focus coming back, or something not being read twice: fixing that needs no line in the guides.
+
 ## Using AI tools
 
 Heidrun itself is written with a lot of help from AI coding tools; see the [README](README.md#how-heidrun-is-made). Contributions made with them are welcome too, on the same terms as any other:

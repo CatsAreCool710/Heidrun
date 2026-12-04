@@ -79,6 +79,8 @@ Plain language, sentence case, as Android's own settings write it. A label start
 
 Update the guides in `docs` and the Unreleased section at the top of `CHANGELOG.md` when something people notice changes, including renamed settings. Changelog lines go under Added, Changed, Removed, Fixed or Security, one line each; Fixed is only for what was wrong in a release (see `dev-docs/releasing.md`). Commit subjects are listed in each dev build's notes, so say what changed for someone using Heidrun.
 
+Describe features, every setting, under its section as the app groups them, and where things are and how to do them. Don't describe accessibility that is simply how an app should work, such as controls having names, focus coming back, or something not being read twice: fixing that needs no line in the guides.
+
 ## Before you finish
 
 1. It compiles, and the unit tests pass.

@@ -33,7 +33,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -51,7 +51,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CollectionInfo
+import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.collectionInfo
+import androidx.compose.ui.semantics.collectionItemInfo
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -539,6 +543,43 @@ internal fun offExtraCommands(s: fail.terrible.dev.heidrun.UiSettings): Set<Stri
     if (!s.nowPlayingEnabled) { add("np"); add("nowplaying") }
 }
 
+/** The commands [CommandHints] suggests for [query], the text after "/", each once. */
+internal fun commandMatches(query: String, scriptCommands: List<IrcCommand>, hidden: Set<String>): List<IrcCommand> =
+    (IRC_COMMANDS + scriptCommands).filter { it.name.startsWith(query, ignoreCase = true) && it.name !in hidden }
+        .distinctBy { it.name }
+
+/** The sub-commands [SubCommandHints] suggests after "/[parentCmd] ", for the [query] typed since, each once. */
+internal fun subCommandMatches(parentCmd: String, query: String): List<IrcCommand> {
+    val subCmds = subCommandsFor(parentCmd) ?: return emptyList()
+    return (if (query.isEmpty()) subCmds else subCmds.filter { it.name.startsWith(query, ignoreCase = true) })
+        .distinctBy { it.name }
+}
+
+/** The nicks [NickHints] suggests for "@[prefix]", each once, by name, mode prefixes and all. */
+internal fun nickMatches(prefix: String, nicks: List<String>): List<String> =
+    nicks.filter { it.withoutNickPrefix().startsWith(prefix, ignoreCase = true) }
+        .sortedWith(compareBy { it.withoutNickPrefix().lowercase() })
+        .distinct()
+
+/** What picking [nick] puts in place of "@[prefix]": "nick: " when it starts the line, "nick " otherwise. */
+internal fun nickCompletion(nick: String, prefix: String, inputText: String): String {
+    val base = nick.withoutNickPrefix()
+    return if (inputText.trimStart().startsWith("@$prefix", ignoreCase = true) &&
+               inputText.trimStart().length <= prefix.length + 1) "$base: " else "$base "
+}
+
+/** The emoji [EmojiHints] suggests for ":[query]", in skin tone [tone], each once. */
+internal fun emojiMatches(query: String, data: EmojiData, tone: Int): List<String> =
+    data.search(query).take(EMOJI_HINTS_MAX).map { data.toned(it, tone) }.distinct()
+
+/** Says a row of suggestions is a list of [count], so each is read as "1 of [count]" and so on. */
+private fun Modifier.suggestionList(count: Int): Modifier =
+    semantics { collectionInfo = CollectionInfo(rowCount = 1, columnCount = count) }
+
+/** The [index]th of a [suggestionList]. */
+private fun Modifier.suggestionItem(index: Int): Modifier =
+    semantics { collectionItemInfo = CollectionItemInfo(rowIndex = 0, rowSpan = 1, columnIndex = index, columnSpan = 1) }
+
 /**
  * Command-completion bar shown above the input while typing a /command. Tapping an entry completes
  * the command name and a trailing space.
@@ -548,15 +589,15 @@ internal fun CommandHints(
     query: String,           // text after the leading '/' - must be non-empty
     scriptCommands: List<IrcCommand> = emptyList(), // user-facing commands from loaded .hex scripts
     hidden: Set<String> = emptySet(), // commands of an extra switched off, left out
+    selected: Int = -1,      // the one chosen from the message field, if any
     onPick: (String) -> Unit // called with "/command " ready to type args
 ) {
-    val matches = remember(query, scriptCommands, hidden) {
-        (IRC_COMMANDS + scriptCommands).filter { it.name.startsWith(query, ignoreCase = true) && it.name !in hidden }
-    }
+    val matches = remember(query, scriptCommands, hidden) { commandMatches(query, scriptCommands, hidden) }
 
     // Track which chip the user has highlighted (defaults to first match)
     val suggestionsTitle = stringResource(R.string.chat_command_suggestions)
     var highlighted by remember(matches) { mutableStateOf(matches.firstOrNull()) }
+    val shown = matches.getOrNull(selected) ?: highlighted
 
     AnimatedVisibility(
         visible = matches.isNotEmpty(),
@@ -573,19 +614,19 @@ internal fun CommandHints(
             Column {
                 // Tabs
                 LazyRow(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().suggestionList(matches.size),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    items(matches.distinctBy { it.name }, key = { it.name }) { cmd ->
-                        val isHighlighted = highlighted?.name == cmd.name
+                    itemsIndexed(matches, key = { _, it -> it.name }) { i, cmd ->
+                        val isHighlighted = shown?.name == cmd.name
                         Surface(
                             shape = RoundedCornerShape(6.dp),
                             color = if (isHighlighted)
                                 MaterialTheme.colorScheme.primaryContainer
                             else
                                 MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
+                            modifier = Modifier.suggestionItem(i).minimumInteractiveComponentSize().focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
                                 highlighted = cmd
                                 onPick("/${cmd.name} ")
                             }
@@ -605,7 +646,7 @@ internal fun CommandHints(
                 }
 
                 // Detail row for the highlighted command
-                highlighted?.let { cmd ->
+                shown?.let { cmd ->
                     HorizontalDivider(thickness = 0.5.dp)
                     Row(
                         modifier = Modifier
@@ -660,17 +701,15 @@ internal fun CommandHints(
 internal fun SubCommandHints(
     parentCmd: String,          // e.g. "ns", "znc", "bouncerserv" — must have a SUB_COMMANDS entry
     query: String,              // text typed after the first space (may be empty)
+    selected: Int = -1,         // the one chosen from the message field, if any
     onPick: (String) -> Unit    // called with "/parent subverb " ready for args
 ) {
-    val subCmds = remember(parentCmd) { subCommandsFor(parentCmd) ?: emptyList() }
-    val matches = remember(subCmds, query) {
-        if (query.isEmpty()) subCmds
-        else subCmds.filter { it.name.startsWith(query, ignoreCase = true) }
-    }
+    val matches = remember(parentCmd, query) { subCommandMatches(parentCmd, query) }
 
     // Track which chip the user has highlighted (defaults to first match)
     val suggestionsTitle = stringResource(R.string.chat_command_suggestions)
     var highlighted by remember(matches) { mutableStateOf(matches.firstOrNull()) }
+    val shown = matches.getOrNull(selected) ?: highlighted
 
     AnimatedVisibility(
         visible = matches.isNotEmpty(),
@@ -687,19 +726,19 @@ internal fun SubCommandHints(
             Column {
                 // Chip row
                 LazyRow(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().suggestionList(matches.size),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    items(matches.distinctBy { it.name }, key = { it.name }) { cmd ->
-                        val isHighlighted = highlighted?.name == cmd.name
+                    itemsIndexed(matches, key = { _, it -> it.name }) { i, cmd ->
+                        val isHighlighted = shown?.name == cmd.name
                         Surface(
                             shape = RoundedCornerShape(6.dp),
                             color = if (isHighlighted)
                                 MaterialTheme.colorScheme.primaryContainer
                             else
                                 MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
+                            modifier = Modifier.suggestionItem(i).minimumInteractiveComponentSize().focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
                                 highlighted = cmd
                                 onPick("/$parentCmd ${cmd.name} ")
                             }
@@ -721,7 +760,7 @@ internal fun SubCommandHints(
                 }
 
                 // Detail row for the highlighted sub-verb
-                highlighted?.let { cmd ->
+                shown?.let { cmd ->
                     HorizontalDivider(thickness = 0.5.dp)
                     Row(
                         modifier = Modifier
@@ -779,18 +818,17 @@ internal fun NickHints(
     prefix: String,          // characters typed after "@" - must be non-empty
     nicks: List<String>,     // full nicklist for this buffer (may include mode prefixes like @/+)
     inputText: String,       // current raw input text (to decide "nick: " vs "@nick ")
+    selected: Int = -1,      // the one chosen from the message field, if any
     onPick: (String) -> Unit // called with the replacement text (already stripped of @-prefix)
 ) {
     // Strip mode-prefix characters for matching; preserve original for display.
     fun base(n: String) = n.withoutNickPrefix()
 
-    val matches = remember(prefix, nicks) {
-        nicks.filter { base(it).startsWith(prefix, ignoreCase = true) }
-             .sortedWith(compareBy { base(it).lowercase() })
-    }
+    val matches = remember(prefix, nicks) { nickMatches(prefix, nicks) }
 
     val suggestionsTitle = stringResource(R.string.chat_command_suggestions)
     var highlighted by remember(matches) { mutableStateOf(matches.firstOrNull()) }
+    val shown = matches.getOrNull(selected) ?: highlighted
 
     AnimatedVisibility(
         visible = matches.isNotEmpty(),
@@ -806,12 +844,12 @@ internal fun NickHints(
         ) {
             Column {
                 LazyRow(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().suggestionList(matches.size),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    items(matches.distinct(), key = { it }) { nick ->
-                        val isHighlighted = highlighted == nick
+                    itemsIndexed(matches, key = { _, it -> it }) { i, nick ->
+                        val isHighlighted = shown == nick
                         val baseNickText = base(nick)
                         Surface(
                             shape = RoundedCornerShape(6.dp),
@@ -819,15 +857,9 @@ internal fun NickHints(
                                 MaterialTheme.colorScheme.primaryContainer
                             else
                                 MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
+                            modifier = Modifier.suggestionItem(i).focusHighlight().clickable(role = Role.Button) {
                                 highlighted = nick
-                                // "nick: " if cursor is at start of blank input, "nick " otherwise
-                                val completion = if (inputText.trimStart().startsWith("@$prefix", ignoreCase = true) &&
-                                                     inputText.trimStart().length <= prefix.length + 1)
-                                    "$baseNickText: "
-                                else
-                                    "$baseNickText "
-                                onPick(completion)
+                                onPick(nickCompletion(nick, prefix, inputText))
                             }
                         ) {
                             Text(
@@ -843,21 +875,13 @@ internal fun NickHints(
                         }
                     }
                 }
-                highlighted?.let { nick ->
+                shown?.let { nick ->
                     HorizontalDivider(thickness = 0.5.dp)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .focusHighlight()
-                            .clickable(role = Role.Button) {
-                                val baseNickText = base(nick)
-                                val completion = if (inputText.trimStart().startsWith("@$prefix", ignoreCase = true) &&
-                                                     inputText.trimStart().length <= prefix.length + 1)
-                                    "$baseNickText: "
-                                else
-                                    "$baseNickText "
-                                onPick(completion)
-                            }
+                            .clickable(role = Role.Button) { onPick(nickCompletion(nick, prefix, inputText)) }
                             .padding(horizontal = 12.dp, vertical = 7.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -890,8 +914,8 @@ private const val EMOJI_HINTS_MAX = 12
  * calls [onPick] with it, to go in place of the ":word".
  */
 @Composable
-internal fun EmojiHints(query: String, data: EmojiData, tone: Int, onPick: (String) -> Unit) {
-    val matches = remember(query, data, tone) { data.search(query).take(EMOJI_HINTS_MAX).map { data.toned(it, tone) } }
+internal fun EmojiHints(query: String, data: EmojiData, tone: Int, selected: Int = -1, onPick: (String) -> Unit) {
+    val matches = remember(query, data, tone) { emojiMatches(query, data, tone) }
     val suggestionsTitle = stringResource(R.string.chat_emoji_suggestions)
     AnimatedVisibility(
         visible = matches.isNotEmpty(),
@@ -906,16 +930,18 @@ internal fun EmojiHints(query: String, data: EmojiData, tone: Int, onPick: (Stri
             modifier = Modifier.fillMaxWidth().semantics { paneTitle = suggestionsTitle }
         ) {
             LazyRow(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().suggestionList(matches.size),
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 // Each is read by the screen reader's own name for it.
-                items(matches, key = { it }) { e ->
+                itemsIndexed(matches, key = { _, it -> it }) { i, e ->
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        color = if (i == selected) MaterialTheme.colorScheme.primaryContainer
+                                else MaterialTheme.colorScheme.surfaceVariant,
                         modifier = Modifier
+                            .suggestionItem(i)
                             .minimumInteractiveComponentSize()
                             .focusHighlight(RoundedCornerShape(6.dp))
                             .clickable(role = Role.Button) { onPick(e) }

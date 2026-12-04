@@ -20,6 +20,9 @@ package fail.terrible.dev.heidrun.ui
 
 import android.content.Context
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -77,5 +80,18 @@ class EmojiHintsTest {
         val d = data()
         rule.setContent { EmojiHints("zzzqqq", d, tone = 0) {} }
         assertTrue(rule.onAllNodesWithText("👍").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun eachIsReadAsOneOfHowMany() {
+        val d = data()
+        val count = emojiMatches("heart", d, 0).size
+        rule.setContent { EmojiHints("heart", d, tone = 0, selected = 1) {} }
+        val list = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.CollectionInfo)).fetchSemanticsNodes()
+            .map { it.config[SemanticsProperties.CollectionInfo] }
+        assertTrue(list.toString(), list.any { it.rowCount == 1 && it.columnCount == count })
+        val second = rule.onNodeWithText(emojiMatches("heart", d, 0)[1]).fetchSemanticsNode()
+        val item = generateSequence(second) { it.parent }.firstNotNullOf { it.config.getOrNull(SemanticsProperties.CollectionItemInfo) }
+        assertEquals(1, item.columnIndex)
     }
 }

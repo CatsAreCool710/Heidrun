@@ -1310,6 +1310,9 @@
     <string name="resize_user_list">Zmień rozmiar listy użytkowników</string>
     <string name="resize_wider">Szerzej</string>
     <string name="resize_narrower">Węziej</string>
+    <string name="resize_share">%1$d%% ekranu</string>
+    <string name="resize_share_narrowest">%1$d%% ekranu, najwęższy</string>
+    <string name="resize_share_widest">%1$d%% ekranu, najszerszy</string>
     <string name="float_move_up">Przesuń w górę</string>
     <string name="float_move_down">Przesuń w dół</string>
     <string name="float_move_left">Przesuń w lewo</string>

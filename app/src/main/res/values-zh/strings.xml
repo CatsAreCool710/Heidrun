@@ -1310,6 +1310,9 @@
     <string name="resize_user_list">调整用户列表大小</string>
     <string name="resize_wider">加宽</string>
     <string name="resize_narrower">变窄</string>
+    <string name="resize_share">屏幕的%1$d%%</string>
+    <string name="resize_share_narrowest">屏幕的%1$d%%，最窄</string>
+    <string name="resize_share_widest">屏幕的%1$d%%，最宽</string>
     <string name="float_move_up">上移</string>
     <string name="float_move_down">下移</string>
     <string name="float_move_left">左移</string>

@@ -1310,6 +1310,9 @@
     <string name="resize_user_list">ユーザーリストのサイズを変更</string>
     <string name="resize_wider">広くする</string>
     <string name="resize_narrower">狭くする</string>
+    <string name="resize_share">画面の%1$d%%</string>
+    <string name="resize_share_narrowest">画面の%1$d%%、最も狭い</string>
+    <string name="resize_share_widest">画面の%1$d%%、最も広い</string>
     <string name="float_move_up">上へ移動</string>
     <string name="float_move_down">下へ移動</string>
     <string name="float_move_left">左へ移動</string>

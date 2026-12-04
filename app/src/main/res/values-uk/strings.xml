@@ -1310,6 +1310,9 @@
     <string name="resize_user_list">Змінити розмір списку користувачів</string>
     <string name="resize_wider">Ширше</string>
     <string name="resize_narrower">Вужче</string>
+    <string name="resize_share">%1$d%% екрана</string>
+    <string name="resize_share_narrowest">%1$d%% екрана, найвужча</string>
+    <string name="resize_share_widest">%1$d%% екрана, найширша</string>
     <string name="float_move_up">Перемістити вгору</string>
     <string name="float_move_down">Перемістити вниз</string>
     <string name="float_move_left">Перемістити вліво</string>

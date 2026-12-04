@@ -1310,6 +1310,9 @@
     <string name="resize_user_list">Kullanıcı listesini yeniden boyutlandır</string>
     <string name="resize_wider">Daha geniş</string>
     <string name="resize_narrower">Daha dar</string>
+    <string name="resize_share">Ekranın %%%1$d kadarı</string>
+    <string name="resize_share_narrowest">Ekranın %%%1$d kadarı, en dar</string>
+    <string name="resize_share_widest">Ekranın %%%1$d kadarı, en geniş</string>
     <string name="float_move_up">Yukarı taşı</string>
     <string name="float_move_down">Aşağı taşı</string>
     <string name="float_move_left">Sola taşı</string>

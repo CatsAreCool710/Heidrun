@@ -1297,6 +1297,9 @@
     <string name="resize_user_list">Resize nicklist</string>
     <string name="resize_wider">Wider</string>
     <string name="resize_narrower">Narrower</string>
+    <string name="resize_share">%1$d%% of the screen</string>
+    <string name="resize_share_narrowest">%1$d%% of the screen, narrowest</string>
+    <string name="resize_share_widest">%1$d%% of the screen, widest</string>
     <string name="float_move_up">Move up</string>
     <string name="float_move_down">Move down</string>
     <string name="float_move_left">Move left</string>

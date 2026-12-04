@@ -65,6 +65,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.R
 import kotlinx.coroutines.launch
@@ -275,7 +276,9 @@ fun ReturnFocusOnClose(open: Boolean, target: FocusRequester) {
  * Names a pane resize handle and lets a screen reader adjust it as it would a slider (swipe up or
  * down, or the volume keys, in TalkBack), with Wider and Narrower actions too, so the drag isn't
  * the only way. [fraction] is the pane's share of the screen width within [range]; [onSet] gets
- * the new share, clamped, and should keep it.
+ * the new share, clamped, and should keep it. It's said as that share, such as "34% of the
+ * screen", and as narrowest or widest at the ends, rather than as a share of [range], which reads
+ * "0 percent" for a pane at its narrowest.
  */
 @Composable
 fun Modifier.resizeHandleSemantics(
@@ -287,8 +290,16 @@ fun Modifier.resizeHandleSemantics(
 ): Modifier {
     val wider = stringResource(R.string.resize_wider)
     val narrower = stringResource(R.string.resize_narrower)
+    val shown = fraction.coerceIn(range)
+    val percent = Math.round(shown * 100)
+    val state = when {
+        shown <= range.start -> stringResource(R.string.resize_share_narrowest, percent)
+        shown >= range.endInclusive -> stringResource(R.string.resize_share_widest, percent)
+        else -> stringResource(R.string.resize_share, percent)
+    }
     return semantics {
         contentDescription = name
+        stateDescription = state
         progressBarRangeInfo = ProgressBarRangeInfo(fraction.coerceIn(range), range)
         setProgress { v -> onSet(v.coerceIn(range)); true }
         customActions = listOf(

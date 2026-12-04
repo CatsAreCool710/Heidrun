@@ -1310,6 +1310,9 @@
     <string name="resize_user_list">Grootte van gebruikerslijst wijzigen</string>
     <string name="resize_wider">Breder</string>
     <string name="resize_narrower">Smaller</string>
+    <string name="resize_share">%1$d%% van het scherm</string>
+    <string name="resize_share_narrowest">%1$d%% van het scherm, smalst</string>
+    <string name="resize_share_widest">%1$d%% van het scherm, breedst</string>
     <string name="float_move_up">Omhoog verplaatsen</string>
     <string name="float_move_down">Omlaag verplaatsen</string>
     <string name="float_move_left">Naar links verplaatsen</string>

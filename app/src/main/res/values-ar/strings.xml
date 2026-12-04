@@ -1310,6 +1310,9 @@
     <string name="resize_user_list">تغيير حجم قائمة المستخدمين</string>
     <string name="resize_wider">أعرض</string>
     <string name="resize_narrower">أضيق</string>
+    <string name="resize_share">%1$d%% من الشاشة</string>
+    <string name="resize_share_narrowest">%1$d%% من الشاشة، الأضيق</string>
+    <string name="resize_share_widest">%1$d%% من الشاشة، الأعرض</string>
     <string name="float_move_up">تحريك لأعلى</string>
     <string name="float_move_down">تحريك لأسفل</string>
     <string name="float_move_left">تحريك لليسار</string>

@@ -1310,6 +1310,9 @@
     <string name="resize_user_list">사용자 목록 크기 조정</string>
     <string name="resize_wider">넓게</string>
     <string name="resize_narrower">좁게</string>
+    <string name="resize_share">화면의 %1$d%%</string>
+    <string name="resize_share_narrowest">화면의 %1$d%%, 가장 좁음</string>
+    <string name="resize_share_widest">화면의 %1$d%%, 가장 넓음</string>
     <string name="float_move_up">위로 이동</string>
     <string name="float_move_down">아래로 이동</string>
     <string name="float_move_left">왼쪽으로 이동</string>

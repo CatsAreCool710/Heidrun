@@ -1310,6 +1310,9 @@
     <string name="resize_user_list">Felhasználólista átméretezése</string>
     <string name="resize_wider">Szélesebb</string>
     <string name="resize_narrower">Keskenyebb</string>
+    <string name="resize_share">A képernyő %1$d%%-a</string>
+    <string name="resize_share_narrowest">A képernyő %1$d%%-a, legkeskenyebb</string>
+    <string name="resize_share_widest">A képernyő %1$d%%-a, legszélesebb</string>
     <string name="float_move_up">Mozgatás fel</string>
     <string name="float_move_down">Mozgatás le</string>
     <string name="float_move_left">Mozgatás balra</string>

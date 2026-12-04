@@ -1339,8 +1339,6 @@
     <string name="chat_copy_messages">메시지 복사…</string>
     <string name="chat_copy_messages_desc">복사할 메시지를 여러 개 선택하세요</string>
     <string name="chat_message_actions">메시지 작업</string>
-    <string name="chat_command_suggestions">명령 제안</string>
-    <string name="chat_emoji_suggestions">이모지 제안</string>
     <string name="chat_suggestion_next">다음 제안</string>
     <string name="chat_suggestion_previous">이전 제안</string>
     <string name="chat_suggestion_use">제안 사용</string>

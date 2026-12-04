@@ -1339,8 +1339,6 @@
     <string name="chat_copy_messages">Kopiuj wiadomości…</string>
     <string name="chat_copy_messages_desc">Zaznacz kilka wiadomości do skopiowania</string>
     <string name="chat_message_actions">Działania wiadomości</string>
-    <string name="chat_command_suggestions">Podpowiedzi poleceń</string>
-    <string name="chat_emoji_suggestions">Sugestie emoji</string>
     <string name="chat_suggestion_next">Następna sugestia</string>
     <string name="chat_suggestion_previous">Poprzednia sugestia</string>
     <string name="chat_suggestion_use">Użyj sugestii</string>

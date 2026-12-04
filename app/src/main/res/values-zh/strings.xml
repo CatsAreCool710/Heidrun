@@ -1339,8 +1339,6 @@
     <string name="chat_copy_messages">复制消息…</string>
     <string name="chat_copy_messages_desc">选择多条消息以复制</string>
     <string name="chat_message_actions">消息操作</string>
-    <string name="chat_command_suggestions">命令建议</string>
-    <string name="chat_emoji_suggestions">表情符号建议</string>
     <string name="chat_suggestion_next">下一个建议</string>
     <string name="chat_suggestion_previous">上一个建议</string>
     <string name="chat_suggestion_use">使用建议</string>

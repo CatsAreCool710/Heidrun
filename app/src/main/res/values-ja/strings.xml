@@ -1339,8 +1339,6 @@
     <string name="chat_copy_messages">メッセージをコピー…</string>
     <string name="chat_copy_messages_desc">コピーするメッセージを複数選択してください</string>
     <string name="chat_message_actions">メッセージの操作</string>
-    <string name="chat_command_suggestions">コマンドの候補</string>
-    <string name="chat_emoji_suggestions">絵文字の候補</string>
     <string name="chat_suggestion_next">次の候補</string>
     <string name="chat_suggestion_previous">前の候補</string>
     <string name="chat_suggestion_use">候補を使う</string>

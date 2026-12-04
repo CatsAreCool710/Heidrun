@@ -56,7 +56,6 @@ import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.collectionItemInfo
-import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -595,7 +594,6 @@ internal fun CommandHints(
     val matches = remember(query, scriptCommands, hidden) { commandMatches(query, scriptCommands, hidden) }
 
     // Track which chip the user has highlighted (defaults to first match)
-    val suggestionsTitle = stringResource(R.string.chat_command_suggestions)
     var highlighted by remember(matches) { mutableStateOf(matches.firstOrNull()) }
     val shown = matches.getOrNull(selected) ?: highlighted
 
@@ -608,8 +606,7 @@ internal fun CommandHints(
             tonalElevation = 6.dp,
             shadowElevation = 4.dp,
             shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-            // A pane, so the screen reader says suggestions appeared, once, not on every key.
-            modifier = Modifier.fillMaxWidth().semantics { paneTitle = suggestionsTitle }
+            modifier = Modifier.fillMaxWidth()
         ) {
             Column {
                 // Tabs
@@ -707,7 +704,6 @@ internal fun SubCommandHints(
     val matches = remember(parentCmd, query) { subCommandMatches(parentCmd, query) }
 
     // Track which chip the user has highlighted (defaults to first match)
-    val suggestionsTitle = stringResource(R.string.chat_command_suggestions)
     var highlighted by remember(matches) { mutableStateOf(matches.firstOrNull()) }
     val shown = matches.getOrNull(selected) ?: highlighted
 
@@ -720,8 +716,7 @@ internal fun SubCommandHints(
             tonalElevation = 6.dp,
             shadowElevation = 4.dp,
             shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-            // A pane, so the screen reader says suggestions appeared, once, not on every key.
-            modifier = Modifier.fillMaxWidth().semantics { paneTitle = suggestionsTitle }
+            modifier = Modifier.fillMaxWidth()
         ) {
             Column {
                 // Chip row
@@ -826,7 +821,6 @@ internal fun NickHints(
 
     val matches = remember(prefix, nicks) { nickMatches(prefix, nicks) }
 
-    val suggestionsTitle = stringResource(R.string.chat_command_suggestions)
     var highlighted by remember(matches) { mutableStateOf(matches.firstOrNull()) }
     val shown = matches.getOrNull(selected) ?: highlighted
 
@@ -839,8 +833,7 @@ internal fun NickHints(
             tonalElevation = 6.dp,
             shadowElevation = 4.dp,
             shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-            // A pane, so the screen reader says suggestions appeared, once, not on every key.
-            modifier = Modifier.fillMaxWidth().semantics { paneTitle = suggestionsTitle }
+            modifier = Modifier.fillMaxWidth()
         ) {
             Column {
                 LazyRow(
@@ -916,7 +909,6 @@ private const val EMOJI_HINTS_MAX = 12
 @Composable
 internal fun EmojiHints(query: String, data: EmojiData, tone: Int, selected: Int = -1, onPick: (String) -> Unit) {
     val matches = remember(query, data, tone) { emojiMatches(query, data, tone) }
-    val suggestionsTitle = stringResource(R.string.chat_emoji_suggestions)
     AnimatedVisibility(
         visible = matches.isNotEmpty(),
         enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
@@ -926,8 +918,7 @@ internal fun EmojiHints(query: String, data: EmojiData, tone: Int, selected: Int
             tonalElevation = 6.dp,
             shadowElevation = 4.dp,
             shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-            // A pane, so the screen reader says suggestions appeared, once, not on every key.
-            modifier = Modifier.fillMaxWidth().semantics { paneTitle = suggestionsTitle }
+            modifier = Modifier.fillMaxWidth()
         ) {
             LazyRow(
                 modifier = Modifier.fillMaxWidth().suggestionList(matches.size),

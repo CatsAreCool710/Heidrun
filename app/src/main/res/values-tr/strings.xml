@@ -1339,8 +1339,6 @@
     <string name="chat_copy_messages">Mesajları kopyala…</string>
     <string name="chat_copy_messages_desc">Kopyalamak için birden fazla mesaj seçin</string>
     <string name="chat_message_actions">Mesaj işlemleri</string>
-    <string name="chat_command_suggestions">Komut önerileri</string>
-    <string name="chat_emoji_suggestions">Emoji önerileri</string>
     <string name="chat_suggestion_next">Sonraki öneri</string>
     <string name="chat_suggestion_previous">Önceki öneri</string>
     <string name="chat_suggestion_use">Öneriyi kullan</string>

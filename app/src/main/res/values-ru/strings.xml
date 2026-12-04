@@ -1339,8 +1339,6 @@
     <string name="chat_copy_messages">Копировать сообщения…</string>
     <string name="chat_copy_messages_desc">Выберите несколько сообщений для копирования</string>
     <string name="chat_message_actions">Действия с сообщением</string>
-    <string name="chat_command_suggestions">Подсказки команд</string>
-    <string name="chat_emoji_suggestions">Варианты эмодзи</string>
     <string name="chat_suggestion_next">Следующая подсказка</string>
     <string name="chat_suggestion_previous">Предыдущая подсказка</string>
     <string name="chat_suggestion_use">Использовать подсказку</string>

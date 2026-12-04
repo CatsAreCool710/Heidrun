@@ -190,6 +190,17 @@ internal fun IrcViewModel.nowPlayingVar(name: String): String? {
     return NowPlayingReader.values(np)[key]?.takeIf { it.isNotBlank() }
 }
 
+/**
+ * One of the phone's variables as your messages, replies and aliases get it: empty while System
+ * info is off in Extras, so nothing about the phone goes out. What's playing isn't System info.
+ */
+internal fun IrcViewModel.sharedVar(name: String): String? =
+    if (!isNowPlayingVar(name) && !_state.value.settings.sysinfoEnabled) "" else deviceVar(name)
+
+/** Whether [name] is one of what's playing, $playstate for its {state}; $state is System info's. */
+internal fun isNowPlayingVar(name: String): Boolean =
+    name == "playstate" || (name in NowPlayingReader.PLACEHOLDERS && name !in SYSINFO_PARTS)
+
 /** The chip by maker and model, from Android 12; before it, the hardware name the build gives. */
 private fun chipName(): String =
     if (Build.VERSION.SDK_INT >= 31) {

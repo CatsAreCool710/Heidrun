@@ -58,7 +58,7 @@ class VmScriptValuesTest : VmTest() {
 
     @Test
     fun sysinfoGivesRevealingPartsOnlyWhenSwitchedOn() {
-        val h = app()
+        val h = app { copy(sysinfoEnabled = true) }
         assertTrue(h.value("sysinfo", "app").startsWith("Heidrun v"))
         assertEquals("", h.value("sysinfo", "timezone"))
         h.vm.updateSettings { copy(sysinfoParts = sysinfoParts + "timezone") }

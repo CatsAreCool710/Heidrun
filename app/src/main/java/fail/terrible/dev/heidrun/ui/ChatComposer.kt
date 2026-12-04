@@ -457,6 +457,7 @@ internal fun ChatComposer(
             CommandHints(
                 query = cmdQuery,
                 scriptCommands = aliasHints + scriptCmdHints,
+                hidden = offExtraCommands(state.settings),
                 onPick = { completion ->
                     input = TextFieldValue(completion, TextRange(completion.length))
                 }

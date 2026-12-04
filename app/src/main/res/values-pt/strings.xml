@@ -351,6 +351,8 @@
     <string name="setting_message_vars_hint">Aqui funcionam variáveis, como nas respostas CTCP, como $J para a versão do Heidrun ou $model e $battery para o telemóvel. Estão listadas nas respostas CTCP, em Privacidade.</string>
     <string name="sysinfo_title">Informações do sistema (/sysinfo)</string>
     <string name="sysinfo_title_desc">Que dados do telemóvel o /sysinfo envia</string>
+    <string name="sysinfo_enabled">Usar informações do sistema</string>
+    <string name="sysinfo_enabled_desc">O /sysinfo e variáveis como $battery enviam os dados do telemóvel. Desligado, não enviam nada.</string>
     <string name="snote_title">Avisos do servidor para operadores de IRC</string>
     <string name="snote_title_desc">Para operadores de IRC: o que cada tipo de aviso do servidor faz</string>
     <string name="snote_short">Ler avisos do servidor resumidos</string>
@@ -3002,6 +3004,7 @@
     <string name="script_cmd_reloaded">Scripts recarregados.</string>
     <string name="script_cmd_not_found">Nenhum catálogo tem um script chamado %1$s.</string>
     <string name="sysinfo_unknown_part">/sysinfo não tem uma parte chamada %1$s. Partes: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_off">As informações do sistema estão desligadas. /sysinfo settings liga-as.</string>
     <string name="cmd_np">Envia a música ou o podcast que está tocando; -show mostra só para você</string>
     <string name="np_no_access">/np precisa do acesso a notificações do Android para ver o que está tocando. Permita em Configurações, Privacidade, Revisar permissões, Tocando agora.</string>
     <string name="np_nothing">Nada está tocando.</string>

@@ -727,6 +727,8 @@ data class UiSettings(
     val npAnnounceAfterSec: Int = 30,
     /** And at most once every this many minutes in each buffer. */
     val npAnnounceEveryMin: Int = 3,
+    /** System info, in Extras: /sysinfo and the phone's variables send nothing while it's off, as it starts. */
+    val sysinfoEnabled: Boolean = false,
     /** The parts /sysinfo sends, each switched on in its own screen; the usual ones to start with. */
     val sysinfoParts: Set<String> = SYSINFO_USUAL,
     /** How /sysinfo writes its values; each as it always was to start with. */

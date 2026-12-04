@@ -32,8 +32,8 @@ import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 
 /**
- * System info, opened from IRC: a switch for each part /sysinfo sends, in the order it sends
- * them. The usual ones are on to start with; those that tell others much are under a heading of
+ * System info, opened from IRC: a switch for the whole of it, then one for each part /sysinfo
+ * sends, in the order it sends them. The usual ones are on to start with; those that tell others much are under a heading of
  * their own, and stay off until chosen.
  */
 internal fun LazyListScope.sysinfoSettings(
@@ -44,6 +44,13 @@ internal fun LazyListScope.sysinfoSettings(
     preview: Map<String, String?>? = null,
 ) {
     if (onePage) item(key = "hdr_SYSINFO") { OnePageHeader(SettingsCategory.SYSINFO) }
+    // The whole extra, off to start with; off, there's nothing else to choose.
+    item(key = "sysinfo_enabled") {
+        SettingToggle(stringResource(R.string.sysinfo_enabled), s.sysinfoEnabled, description = stringResource(R.string.sysinfo_enabled_desc)) {
+            onUpdate { copy(sysinfoEnabled = !sysinfoEnabled) }
+        }
+    }
+    if (!s.sysinfoEnabled) return
     item(key = "sysinfo_intro") {
         Column(Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.sysinfo_intro), style = MaterialTheme.typography.bodyMedium)

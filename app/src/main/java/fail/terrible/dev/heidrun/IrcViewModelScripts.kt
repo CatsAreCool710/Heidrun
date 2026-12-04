@@ -805,8 +805,10 @@ fun IrcViewModel.scriptIrcValue(network: String?, name: String, args: List<Strin
         "lag" -> scriptNetOf(args.getOrNull(0), network)?.let { st.connections[it]?.lagMs?.toString() }.orEmpty()
         "server" -> scriptNetOf(args.getOrNull(0), network)?.let { n -> st.networks.firstOrNull { it.id == n }?.host }.orEmpty()
         // $sysinfo: the line /sysinfo sends; $sysinfo(part): one part. A part that says more about
-        // you only when it's switched on in Sysinfo, as /sysinfo itself sends it.
+        // you only when it's switched on in Sysinfo, as /sysinfo itself sends it. Nothing while
+        // System info is off.
         "sysinfo" -> {
+            if (!st.settings.sysinfoEnabled) return ""
             val key = args.getOrNull(0)?.trim()?.lowercase().orEmpty()
             if (key.isEmpty()) return buildSysInfoLine(st.settings.sysinfoParts)
             val part = SYSINFO_PART_LIST.firstOrNull { it.key == key } ?: return ""

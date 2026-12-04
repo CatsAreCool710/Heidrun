@@ -351,6 +351,8 @@
     <string name="setting_message_vars_hint">Тут працюють змінні, як у відповідях CTCP, наприклад $J для версії Heidrun або $model і $battery для телефона. Їх перелік — біля відповідей CTCP, у «Конфіденційності».</string>
     <string name="sysinfo_title">Відомості про систему (/sysinfo)</string>
     <string name="sysinfo_title_desc">Які відомості про телефон надсилає /sysinfo</string>
+    <string name="sysinfo_enabled">Використовувати відомості про систему</string>
+    <string name="sysinfo_enabled_desc">/sysinfo і змінні на кшталт $battery надсилають відомості про телефон. Коли вимкнено, нічого не надсилається.</string>
     <string name="snote_title">Серверні сповіщення для IRC-операторів</string>
     <string name="snote_title_desc">Для операторів IRC: що робити з кожним видом сповіщень сервера</string>
     <string name="snote_short">Читати серверні сповіщення скорочено</string>
@@ -3002,6 +3004,7 @@
     <string name="script_cmd_reloaded">Скрипти перезавантажено.</string>
     <string name="script_cmd_not_found">У жодному каталозі немає скрипту %1$s.</string>
     <string name="sysinfo_unknown_part">У /sysinfo немає частини %1$s. Частини: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_off">Відомості про систему вимкнено. Увімкнути їх можна через /sysinfo settings.</string>
     <string name="cmd_np">Надіслати, яка музика чи подкаст грає; -show показує лише вам</string>
     <string name="np_no_access">Щоб бачити, що грає, /np потрібен доступ до сповіщень Android. Дозвольте його в Налаштування, Конфіденційність, Переглянути дозволи, Зараз грає.</string>
     <string name="np_nothing">Нічого не грає.</string>

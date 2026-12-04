@@ -351,6 +351,8 @@
     <string name="setting_message_vars_hint">ここでは CTCP 返信と同じく変数が使えます。例: Heidrun のバージョンは $J、スマートフォンは $model や $battery。一覧はプライバシーの CTCP 返信の下にあります。</string>
     <string name="sysinfo_title">システム情報 (/sysinfo)</string>
     <string name="sysinfo_title_desc">/sysinfo が送るスマートフォンの情報</string>
+    <string name="sysinfo_enabled">システム情報を使う</string>
+    <string name="sysinfo_enabled_desc">/sysinfo と $battery などの変数がスマートフォンの情報を送ります。オフにすると何も送りません。</string>
     <string name="snote_title">IRCオペレーター向けサーバー通知</string>
     <string name="snote_title_desc">IRC オペレーター向け: サーバー通知の種類ごとの扱い</string>
     <string name="snote_short">サーバー通知を短く読み上げる</string>
@@ -3002,6 +3004,7 @@
     <string name="script_cmd_reloaded">スクリプトを再読み込みしました。</string>
     <string name="script_cmd_not_found">%1$s という名前のスクリプトはどのカタログにもありません。</string>
     <string name="sysinfo_unknown_part">/sysinfo に %1$s という項目はありません。項目: app, device, cpu, memory, storage, graphics, uptime, battery。</string>
+    <string name="sysinfo_off">システム情報はオフです。/sysinfo settings でオンにできます。</string>
     <string name="cmd_np">再生中の音楽やポッドキャストを送信。-show は自分にだけ表示</string>
     <string name="np_no_access">/np が再生中の内容を知るには Android の通知へのアクセスが必要です。設定 › プライバシー › 権限を確認 › 再生中 で許可してください。</string>
     <string name="np_nothing">何も再生されていません。</string>

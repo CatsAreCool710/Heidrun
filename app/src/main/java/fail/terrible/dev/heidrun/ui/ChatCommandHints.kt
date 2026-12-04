@@ -532,6 +532,11 @@ internal fun subCommandMaxSpaces(parentCmd: String): Int {
     return SUB_COMMAND_MAX_SPACES[resolved] ?: 0
 }
 
+/** The commands of the extras switched off in Settings, Extras, left out of the hints. */
+internal fun offExtraCommands(s: fail.terrible.dev.heidrun.UiSettings): Set<String> = buildSet {
+    if (!s.sysinfoEnabled) add("sysinfo")
+}
+
 /**
  * Command-completion bar shown above the input while typing a /command. Tapping an entry completes
  * the command name and a trailing space.
@@ -540,10 +545,11 @@ internal fun subCommandMaxSpaces(parentCmd: String): Int {
 internal fun CommandHints(
     query: String,           // text after the leading '/' - must be non-empty
     scriptCommands: List<IrcCommand> = emptyList(), // user-facing commands from loaded .hex scripts
+    hidden: Set<String> = emptySet(), // commands of an extra switched off, left out
     onPick: (String) -> Unit // called with "/command " ready to type args
 ) {
-    val matches = remember(query, scriptCommands) {
-        (IRC_COMMANDS + scriptCommands).filter { it.name.startsWith(query, ignoreCase = true) }
+    val matches = remember(query, scriptCommands, hidden) {
+        (IRC_COMMANDS + scriptCommands).filter { it.name.startsWith(query, ignoreCase = true) && it.name !in hidden }
     }
 
     // Track which chip the user has highlighted (defaults to first match)

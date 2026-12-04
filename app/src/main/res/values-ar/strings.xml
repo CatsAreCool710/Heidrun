@@ -351,6 +351,8 @@
     <string name="setting_message_vars_hint">تعمل المتغيرات هنا كما في ردود CTCP، مثل $J لإصدار Heidrun أو $model و$battery لهاتفك. تجدها مدرجة تحت ردود CTCP في الخصوصية.</string>
     <string name="sysinfo_title">معلومات النظام (/sysinfo)</string>
     <string name="sysinfo_title_desc">أجزاء تفاصيل هاتفك التي يرسلها /sysinfo</string>
+    <string name="sysinfo_enabled">استخدام معلومات النظام</string>
+    <string name="sysinfo_enabled_desc">يرسل /sysinfo والمتغيرات مثل $battery تفاصيل هاتفك. عند الإيقاف لا يُرسل شيء.</string>
     <string name="snote_title">إشعارات الخادم لمشغلي IRC</string>
     <string name="snote_title_desc">لمشغّلي IRC: ما يفعله كل نوع من إشعارات الخادم</string>
     <string name="snote_short">قراءة إشعارات الخادم مختصرة</string>
@@ -3002,6 +3004,7 @@
     <string name="script_cmd_reloaded">أُعيد تحميل النصوص البرمجية.</string>
     <string name="script_cmd_not_found">لا يوجد في أي فهرس نص برمجي باسم %1$s.</string>
     <string name="sysinfo_unknown_part">لا يوجد في /sysinfo جزء باسم %1$s. الأجزاء: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_off">معلومات النظام متوقفة. يشغّلها /sysinfo settings.</string>
     <string name="cmd_np">أرسل ما يُشغَّل من موسيقى أو بودكاست؛ ‎-show يعرضه لك فقط</string>
     <string name="np_no_access">يحتاج ‎/np إلى إذن الوصول إلى الإشعارات في Android ليعرف ما يُشغَّل. اسمح به من الإعدادات، الخصوصية، مراجعة الأذونات، قيد التشغيل الآن.</string>
     <string name="np_nothing">لا شيء قيد التشغيل.</string>

@@ -40,7 +40,7 @@ class VmCommandsTest : VmTest() {
 
     @Test
     fun sysinfoSafeLeavesOutThePartsThatRevealMore() {
-        val h = app { copy(sysinfoParts = setOf("app", "timezone")) }
+        val h = app { copy(sysinfoEnabled = true, sysinfoParts = setOf("app", "timezone")) }
         val zone = h.vm.sysInfoPart("timezone")!!
         val app = h.vm.sysInfoPart("app")!!
         h.type("/sysinfo safe -show")
@@ -63,7 +63,7 @@ class VmCommandsTest : VmTest() {
 
     @Test
     fun theDeviceNameIsSentOnlyWhenChosenAndNeverAsSafe() {
-        val h = app { copy(sysinfoParts = setOf("app")) }
+        val h = app { copy(sysinfoEnabled = true, sysinfoParts = setOf("app")) }
         android.provider.Settings.Global.putString(h.ctx.contentResolver, android.provider.Settings.Global.DEVICE_NAME, "Alex's phone")
         assertEquals("Device name: Alex's phone", h.vm.sysInfoPart("devicename"))
         // Among those that say who or where you are, apart from the merely revealing.

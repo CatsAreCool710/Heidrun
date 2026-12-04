@@ -348,6 +348,7 @@ internal object SettingsJson {
                     .getOrDefault(fail.terrible.dev.heidrun.ShownWhere.SERVER),
                 snoteEverywhere = o.strings("snoteEverywhere")?.toSet()
                     ?: emptySet(),
+                sysinfoEnabled = o.optBoolean("sysinfoEnabled", false),
                 sysinfoParts = o.strings("sysinfoParts")?.toSet()
                     // The format text it replaces: the parts it named, in their usual order.
                     ?: o.optString("sysinfoFormat", "").takeIf { it.isNotBlank() }?.let { f ->
@@ -615,6 +616,7 @@ internal object SettingsJson {
         // ctcpVersionReply intentionally not saved - always derived from BuildConfig at runtime.
         o.put("quitMessage", s.quitMessage)
         o.put("partMessage", s.partMessage)
+        o.put("sysinfoEnabled", s.sysinfoEnabled)
         o.put("sysinfoParts", org.json.JSONArray(s.sysinfoParts.toList()))
         o.put("sysinfoSizes", s.sysinfoSizes.name)
         o.put("sysinfoDecimals", s.sysinfoDecimals)

@@ -351,6 +351,8 @@
     <string name="setting_message_vars_hint">Itt is működnek a változók, mint a CTCP-válaszokban, például $J a Heidrun verziójához vagy $model és $battery a telefonhoz. Listájuk a CTCP-válaszoknál van, az Adatvédelem alatt.</string>
     <string name="sysinfo_title">Rendszerinformáció (/sysinfo)</string>
     <string name="sysinfo_title_desc">A telefon mely adatait küldi a /sysinfo</string>
+    <string name="sysinfo_enabled">Rendszerinformáció használata</string>
+    <string name="sysinfo_enabled_desc">A /sysinfo és az olyan változók, mint a $battery, elküldik a telefon adatait. Kikapcsolva semmit sem küldenek.</string>
     <string name="snote_title">Szerverértesítések IRC-operátoroknak</string>
     <string name="snote_title_desc">IRC-operátoroknak: mit tegyen az egyes szerverüzenet-fajták</string>
     <string name="snote_short">Szerverüzenetek rövidített felolvasása</string>
@@ -3002,6 +3004,7 @@
     <string name="script_cmd_reloaded">Szkriptek újratöltve.</string>
     <string name="script_cmd_not_found">Egyik katalógusban sincs %1$s nevű szkript.</string>
     <string name="sysinfo_unknown_part">A /sysinfo-nak nincs %1$s nevű része. Részek: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_off">A rendszerinformáció ki van kapcsolva. A /sysinfo settings bekapcsolja.</string>
     <string name="cmd_np">Elküldi, milyen zene vagy podcast szól; a -show csak neked mutatja</string>
     <string name="np_no_access">A /np-nek szüksége van az Android értesítés-hozzáférésére, hogy lássa, mi szól. Engedélyezd: Beállítások, Adatvédelem, Engedélyek áttekintése, Most szól.</string>
     <string name="np_nothing">Semmi sem szól.</string>

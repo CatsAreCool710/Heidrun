@@ -351,6 +351,8 @@
     <string name="setting_message_vars_hint">Les variables fonctionnent ici comme dans les réponses CTCP, comme $J pour la version de Heidrun ou $model et $battery pour le téléphone. Elles sont listées sous les réponses CTCP, dans Confidentialité.</string>
     <string name="sysinfo_title">Infos système (/sysinfo)</string>
     <string name="sysinfo_title_desc">Les détails du téléphone que /sysinfo envoie</string>
+    <string name="sysinfo_enabled">Utiliser les infos système</string>
+    <string name="sysinfo_enabled_desc">/sysinfo et les variables comme $battery envoient les détails du téléphone. Désactivé, rien n\'est envoyé.</string>
     <string name="snote_title">Notices du serveur pour les opérateurs IRC</string>
     <string name="snote_title_desc">Pour les opérateurs IRC : ce que fait chaque type de notice du serveur</string>
     <string name="snote_short">Lire les notices du serveur en abrégé</string>
@@ -3002,6 +3004,7 @@
     <string name="script_cmd_reloaded">Scripts rechargés.</string>
     <string name="script_cmd_not_found">Aucun catalogue n\'a de script nommé %1$s.</string>
     <string name="sysinfo_unknown_part">/sysinfo n\'a pas de partie nommée %1$s. Parties : app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_off">Les infos système sont désactivées. /sysinfo settings les active.</string>
     <string name="cmd_np">Envoyer la musique ou le podcast en cours ; -show le montre à vous seul</string>
     <string name="np_no_access">/np a besoin de l\'accès aux notifications d\'Android pour voir ce qui est en cours. Autorisez-le dans Paramètres, Confidentialité, Vérifier les autorisations, En cours de lecture.</string>
     <string name="np_nothing">Rien n\'est en cours de lecture.</string>

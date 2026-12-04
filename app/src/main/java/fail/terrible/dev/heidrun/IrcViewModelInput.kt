@@ -726,6 +726,11 @@ private suspend fun IrcViewModel.runSingleInput(
                     withContext(Dispatchers.Main) { openSettingsAt("SYSINFO") }
                     return
                 }
+                // Switched off in Extras: nothing about the phone is sent or shown.
+                if (!st.settings.sysinfoEnabled) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.sysinfo_off), isLocal = true, doNotify = false)
+                    return
+                }
                 val safeOnly = part == "safe"
                 if (part != null && !safeOnly && part !in SYSINFO_PARTS) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.sysinfo_unknown_part, part), isLocal = true, doNotify = false)
@@ -1412,7 +1417,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         st.connections[netId]?.myNick ?: st.myNick,
                         profile?.name ?: "",
                         profile?.host ?: "",
-                        vars = { name -> runtimes[netId]?.client?.clientVar(name) ?: deviceVar(name) },
+                        vars = { name -> runtimes[netId]?.client?.clientVar(name) ?: sharedVar(name) },
                     )
                     // The expansion runs as a command whether or not it was written with a leading slash.
                     val asCommand = "/" + expanded.trimStart().removePrefix("/")

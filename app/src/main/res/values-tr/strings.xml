@@ -1332,6 +1332,7 @@
     <string name="chat_unread_since">%2$s itibarıyla %1$s</string>
     <string name="chat_cd_scroll_bottom">En alta kaydır</string>
     <string name="chat_cd_close_label">Kapat: %1$s</string>
+    <string name="chat_closed_label">Kapatıldı: %1$s</string>
     <string name="chat_cd_cancel_reply">Yanıtı iptal et</string>
     <string name="chat_replying_to">%1$s yanıtlanıyor</string>
     <string name="chat_cd_encryption_configured">Şifreleme yapılandırıldı (%1$s, %2$s)</string>

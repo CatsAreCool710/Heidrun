@@ -1332,6 +1332,7 @@
     <string name="chat_unread_since">%1$s desde as %2$s</string>
     <string name="chat_cd_scroll_bottom">Deslocar para o fim</string>
     <string name="chat_cd_close_label">Fechar %1$s</string>
+    <string name="chat_closed_label">Fechado: %1$s</string>
     <string name="chat_cd_cancel_reply">Cancelar a resposta</string>
     <string name="chat_replying_to">Respondendo a %1$s</string>
     <string name="chat_cd_encryption_configured">Cifragem configurada (%1$s, %2$s)</string>

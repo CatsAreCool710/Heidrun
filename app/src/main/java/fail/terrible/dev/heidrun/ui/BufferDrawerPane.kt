@@ -116,6 +116,7 @@ import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 import fail.terrible.dev.heidrun.ui.kit.isTvDevice
+import fail.terrible.dev.heidrun.ui.kit.rememberTellScreenReader
 
 /** The list of networks and conversations, as a drawer or side pane. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -141,6 +142,40 @@ internal fun BufferDrawerPane(
     state: UiState,
     viewModel: fail.terrible.dev.heidrun.IrcViewModel?,
 ) {
+// Closing a conversation from its row takes the row away, and the screen reader's focus with it,
+// which would fall to the top of the list with nothing said. Once it's gone (after the question
+// about its history, if that's asked), say so and move the focus to the row after it, or the one
+// before. Cleared a moment later, as accessibility events are batched.
+var closing by remember { mutableStateOf<Pair<String, String?>?>(null) }
+var focusKey by remember { mutableStateOf<String?>(null) }
+val tell = rememberTellScreenReader()
+val closedLabel = closing?.let { stringResource(R.string.chat_closed_label, splitKey(it.first).second) }
+LaunchedEffect(closing, closing?.let { it.first in state.buffers }, state.closeAsk?.key) {
+    val (closed, next) = closing ?: return@LaunchedEffect
+    when {
+        closed !in state.buffers -> {
+            closedLabel?.let(tell)
+            focusKey = next
+            closing = null
+        }
+        // Asked first whether to keep its history: wait for the answer.
+        state.closeAsk?.key == closed -> Unit
+        // Not closed after all, or still waiting its turn to be asked.
+        else -> { delay(3000); closing = null }
+    }
+}
+LaunchedEffect(focusKey) {
+    if (focusKey != null) {
+        delay(1000)
+        focusKey = null
+    }
+}
+/** Closes [key], whose neighbours in the list are [keys]. */
+fun closeFrom(key: String, keys: List<String>) {
+    val i = keys.indexOf(key)
+    closing = key to (keys.getOrNull(i + 1) ?: keys.getOrNull(i - 1)).takeIf { i >= 0 }
+    onSend("/closekey $key")
+}
 @Composable
 fun BufferRow(
     key: String,
@@ -178,6 +213,7 @@ fun BufferRow(
         lagSpoken = lagSpoken,
         expanded = expanded,
         onToggleExpanded = onToggleExpanded,
+        wantsFocus = focusKey == key,
         drawerState = drawerState,
         isWide = isWide,
         onSelectBuffer = onSelectBuffer,
@@ -605,7 +641,7 @@ fun BufferRow(
                         BufferRow(
                             key = k, label = nm, selected = selected,
                             meta = state.buffers[k], indent = 14.dp,
-                            closable = true, onClose = { onSend("/closekey $k") },
+                            closable = true, onClose = { closeFrom(k, listOf(serverKey) + otherKeys) },
                             onDetach = if (canDetach(state, k, splitKey)) ({ onSend("/detach $k") }) else null,
                         )
                     }
@@ -760,7 +796,7 @@ fun BufferRow(
                                         meta = rowMeta,
                                         indent = item.indent,
                                         closable = closable,
-                                        onClose = { onSend("/closekey ${item.key}") },
+                                        onClose = { closeFrom(item.key, sidebarItems.filterIsInstance<SidebarItem.Buffer>().map { it.key }) },
                                         onDetach = if (closable && canDetach(state, item.key, splitKey)) ({ onSend("/detach ${item.key}") }) else null,
                                         lagLabel = lag?.first,
                                         lagProgress = lag?.second,

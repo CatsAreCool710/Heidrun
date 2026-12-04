@@ -1332,6 +1332,7 @@
     <string name="chat_unread_since">%1$s منذ %2$s</string>
     <string name="chat_cd_scroll_bottom">التمرير إلى الأسفل</string>
     <string name="chat_cd_close_label">إغلاق %1$s</string>
+    <string name="chat_closed_label">تم إغلاق %1$s</string>
     <string name="chat_cd_cancel_reply">إلغاء الرد</string>
     <string name="chat_replying_to">الرد على %1$s</string>
     <string name="chat_cd_encryption_configured">تم إعداد التشفير (%1$s، %2$s)</string>

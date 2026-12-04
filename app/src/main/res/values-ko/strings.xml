@@ -1332,6 +1332,7 @@
     <string name="chat_unread_since">%2$s 이후 %1$s</string>
     <string name="chat_cd_scroll_bottom">맨 아래로 스크롤</string>
     <string name="chat_cd_close_label">%1$s 닫기</string>
+    <string name="chat_closed_label">%1$s 닫음</string>
     <string name="chat_cd_cancel_reply">답장 취소</string>
     <string name="chat_replying_to">%1$s에 답장</string>
     <string name="chat_cd_encryption_configured">암호화 설정됨 (%1$s, %2$s)</string>

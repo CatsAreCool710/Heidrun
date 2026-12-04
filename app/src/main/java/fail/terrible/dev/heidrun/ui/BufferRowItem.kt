@@ -50,6 +50,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.ContentScale
@@ -61,6 +63,7 @@ import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -104,6 +107,8 @@ internal fun BufferRowItem(
     onClose: () -> Unit, onDetach: (() -> Unit)? = null, onTogglePin: (() -> Unit)? = null, onMovePin: ((up: Boolean) -> Unit)? = null, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null, lagSpoken: String? = null,
     /** A network's row in the buffer list, said as expanded or collapsed, with Expand or Collapse. */
     expanded: Boolean? = null, onToggleExpanded: (() -> Unit)? = null,
+    /** Takes the focus, the screen reader's too, as when the row it followed was closed. */
+    wantsFocus: Boolean = false,
     drawerState: androidx.compose.material3.DrawerState,
     isWide: Boolean,
     onSelectBuffer: (String) -> Unit,
@@ -147,10 +152,15 @@ internal fun BufferRowItem(
         lagSaid,
         unreadDescription(unread, hi).ifEmpty { null },
     ).joinToString(", ")
+    // A FocusRequester for keyboards, with the focused property for screen readers.
+    val rowFocus = remember { FocusRequester() }
+    LaunchedEffect(wantsFocus) { if (wantsFocus) runCatching { rowFocus.requestFocus() } }
     Column(
         Modifier
             .fillMaxWidth()
             .focusHighlight()
+            .focusRequester(rowFocus)
+            .semantics { if (wantsFocus) focused = true }
             .clickable {
                 scope.launch { if (!isWide) drawerState.close() }
                 onSelectBuffer(key)

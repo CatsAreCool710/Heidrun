@@ -1332,6 +1332,7 @@
     <string name="chat_unread_since">%1$s с %2$s</string>
     <string name="chat_cd_scroll_bottom">Прокрутить вниз</string>
     <string name="chat_cd_close_label">Закрыть %1$s</string>
+    <string name="chat_closed_label">Закрыто: %1$s</string>
     <string name="chat_cd_cancel_reply">Отменить ответ</string>
     <string name="chat_replying_to">Ответ на %1$s</string>
     <string name="chat_cd_encryption_configured">Шифрование настроено (%1$s, %2$s)</string>

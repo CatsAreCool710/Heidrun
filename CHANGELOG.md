@@ -9,6 +9,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ### Fixed
 - A notice sent to you that a server or bouncer plays back later, such as ChanServ's answer, goes to your conversation with its sender, or the server buffer, instead of a channel it names or the buffer on screen, where its old date put it among today's lines. One from before you closed that conversation stays closed.
 - A screen reader reads a message, and the rows of settings, conversations, nicks, the channel list, Quick switcher, Licences, Transfers, Networks, Mentions, the notify list, log search, the buffer list's networks and the floating chat's title, by character and by word, where it said nothing.
+- Closing a conversation from the buffer list says it's closed, and a screen reader moves to the conversation after it, or the one before, instead of the top of the screen.
 
 ## [1.9.4] 2026-12-04
 ### Added

@@ -41,6 +41,7 @@ import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.SpeechExtra
 import fail.terrible.dev.heidrun.UiMessage
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -122,6 +123,18 @@ class MessageRowAccessibilityTest {
             .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.CollectionItemInfo))
         val click = rule.onNodeWithContentDescription("bob hello there").fetchSemanticsNode().config[SemanticsActions.OnClick]
         assertEquals(str(R.string.chat_message_actions), click.label)
+    }
+
+    @Test
+    fun theLineHasItsWordsItselfToReadByCharacterOrWord() {
+        show(msg("hello there"))
+        // A screen reader moving by character or word reads the focused line's own words. Were it
+        // to merge its parts, Compose would move them onto a part made up to hold them.
+        val row = rule.onNodeWithContentDescription("bob hello there", useUnmergedTree = true)
+            .assert(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick))
+            .assert(SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick))
+            .fetchSemanticsNode()
+        assertFalse(row.config.isMergingSemanticsOfDescendants)
     }
 
     @Test

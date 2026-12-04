@@ -107,6 +107,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -568,6 +569,16 @@ internal fun SingleMessageItem(
                     // (FocusRequester only moves keyboard focus). Set only while wanted.
                     if (a11yFocus) focused = true
                 }
+                // With a spoken version, nothing inside is read, and the row has no parts: Compose
+                // moves a merged row's description to a part of its own when it has any, and a
+                // screen reader reading by character or word then finds no text on the row.
+                // Set here, between, it keeps what's above and replaces what the click below sets.
+                .then(
+                    if (spokenText != null && !copyRangeMode) Modifier.clearAndSetSemantics {
+                        onLongClick(label = actionsLabel) { onLongPress(); true }
+                        focused = messageFocused
+                    } else Modifier
+                )
                 .combinedClickable(
                     onLongClickLabel = if (copyRangeMode) null else actionsLabel,
                     onClick = {

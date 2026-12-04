@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun.ui.kit
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,14 +47,22 @@ fun Modifier.announced(text: String): Modifier = semantics {
  * Like [announced], for text that changes as the user types, such as a count of search
  * results: read out only once it has stayed the same for [settleMs], so it doesn't talk over
  * every keystroke. Android asks live regions not to be used for content that updates often.
- * [fromEmpty] reads [text] when it's there from the start too, for a region that appears with it.
+ * [fromEmpty] reads [text] when it's there from the start too, for a region that appears with it,
+ * unless it's [lastSaid]: what the region last read, kept by the caller while the region comes and
+ * goes, so it isn't read again only for coming back.
  */
 @Composable
-fun Modifier.announcedWhenSettled(text: String, settleMs: Long = 700, fromEmpty: Boolean = false): Modifier {
-    var settled by remember { mutableStateOf(if (fromEmpty) "" else text) }
+fun Modifier.announcedWhenSettled(
+    text: String,
+    settleMs: Long = 700,
+    fromEmpty: Boolean = false,
+    lastSaid: MutableState<String>? = null,
+): Modifier {
+    var settled by remember { mutableStateOf(if (fromEmpty && lastSaid?.value != text) "" else text) }
     LaunchedEffect(text) {
         delay(settleMs)
         settled = text
+        lastSaid?.value = text
     }
     return semantics {
         // Empty, it has no name at all: a screen reader stops on a node named "", and may

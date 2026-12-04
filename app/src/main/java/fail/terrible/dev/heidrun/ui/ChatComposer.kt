@@ -509,8 +509,13 @@ internal fun ChatComposer(
         }
         // The suggestions, shown in a pop-up attached to the message field. The pop-up says them
         // itself: as it holds the suggestions, it isn't a stop of its own for a screen reader.
+        // What it said last is kept while it's away, as when Heidrun is left and come back to, so
+        // the same suggestion isn't read again; they're read afresh once there are none.
+        val lastSuggestionSaid = remember { mutableStateOf("") }
+        val noSuggestions = suggestions.isEmpty()
+        LaunchedEffect(noSuggestions) { if (noSuggestions) lastSuggestionSaid.value = "" }
         val suggestionsContent: (@Composable () -> Unit)? = if (suggestions.isEmpty()) null else { {
-        Box(Modifier.announcedWhenSettled(suggestionSaid, if (suggestionAt >= 0) 0L else 700L, fromEmpty = true)) {
+        Box(Modifier.announcedWhenSettled(suggestionSaid, if (suggestionAt >= 0) 0L else 700L, fromEmpty = true, lastSaid = lastSuggestionSaid)) {
         if (suggestionsHidden) Unit
         else if (nickQuery != null && cmdQuery == null && subCmdQuery == null) {
             NickHints(

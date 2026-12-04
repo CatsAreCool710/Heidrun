@@ -80,6 +80,8 @@ import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.SymbolIcon
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
+import fail.terrible.dev.heidrun.ui.kit.readsAsBesideButtons
+import fail.terrible.dev.heidrun.ui.kit.saidByItsRow
 import fail.terrible.dev.heidrun.ui.kit.tvInitialFocus
 
 /**
@@ -180,10 +182,11 @@ fun MentionsScreen(
                         .focusRequester(rowFocus)
                         .semantics { if (wantsFocus) focused = true }
                         .clickable(role = Role.Button) { onOpen(m) }
+                        .readsAsBesideButtons(listOf("$buffer, $net", time, m.from, stripIrcFormatting(m.text)).joinToString(", "))
                         .padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Column(Modifier.weight(1f).saidByItsRow(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 "$buffer, $net",

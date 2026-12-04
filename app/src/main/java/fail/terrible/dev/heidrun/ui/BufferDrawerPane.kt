@@ -108,6 +108,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.util.Locale
 import fail.terrible.dev.heidrun.ui.kit.CheckRow
+import fail.terrible.dev.heidrun.ui.kit.readsAsBesideButtons
+import fail.terrible.dev.heidrun.ui.kit.saidByItsRow
 import fail.terrible.dev.heidrun.ui.kit.DialogAction
 import fail.terrible.dev.heidrun.ui.kit.KitDialog
 import fail.terrible.dev.heidrun.ui.kit.KitField
@@ -643,6 +645,10 @@ fun BufferRow(
                     when (item) {
                         is SidebarItem.Header -> {
                             val (lagLabel, lagProgress) = lagInfoByNet[item.netId] ?: ("—" to 0f)
+                            val headerCon = state.connections[item.netId]
+                            val headerConText = connectionDescription(headerCon?.connected == true, headerCon?.connecting == true)
+                            // Lag means nothing until connected; say the connection state instead.
+                            val lagSaid = if (headerCon?.connected == true) lagSpokenByNet[item.netId] ?: lagLabel else headerConText
                             Column(
                                 Modifier.padding(start = 6.dp, top = 12.dp, bottom = 8.dp)
                             ) {
@@ -659,7 +665,8 @@ fun BufferRow(
                                             heading()
                                             if (item.expanded) collapse { onToggleNetworkExpanded(item.netId); true }
                                             else expand { onToggleNetworkExpanded(item.netId); true }
-                                        },
+                                        }
+                                        .readsAsBesideButtons("${item.title}, $lagSaid"),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -672,18 +679,13 @@ fun BufferRow(
                                     Text(
                                         item.title,
                                         fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.weight(1f)
+                                        modifier = Modifier.weight(1f).saidByItsRow()
                                     )
-                                    val headerCon = state.connections[item.netId]
-                                    val headerConText = connectionDescription(headerCon?.connected == true, headerCon?.connecting == true)
                                     Text(
                                         lagLabel,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        // Lag means nothing until connected; say the connection state instead.
-                                        modifier = if (headerCon?.connected == true) {
-                                            lagSpokenByNet[item.netId]?.let { Modifier.semantics { contentDescription = it } } ?: Modifier
-                                        } else Modifier.semantics { contentDescription = headerConText },
+                                        modifier = Modifier.saidByItsRow(),
                                     )
                                     if (rootNetId != null) {
                                         SidebarDragHandle(

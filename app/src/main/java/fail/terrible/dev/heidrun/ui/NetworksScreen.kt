@@ -86,13 +86,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -117,6 +115,8 @@ import fail.terrible.dev.heidrun.ui.kit.SwitchRow
 import fail.terrible.dev.heidrun.ui.kit.SymbolIcon
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 import fail.terrible.dev.heidrun.ui.kit.pageKeyScroll
+import fail.terrible.dev.heidrun.ui.kit.readsAs
+import fail.terrible.dev.heidrun.ui.kit.rememberTellScreenReader
 import fail.terrible.dev.heidrun.ui.kit.tvInitialFocus
 
 /** Green status dot */
@@ -141,13 +141,19 @@ private fun DetailSwitch(
 @Composable
 private fun StatusDot(connected: Boolean, connecting: Boolean, announce: Boolean = true) {
     // Screen readers hear the state in words, and hear it change while [announce] is on.
-    // The dot, not the status text, is the live region: that text ticks through a
-    // reconnect countdown, which would be read out every second.
+    // The dot, not the status text, says the change: that text ticks through a reconnect
+    // countdown, which would be read out every second. It's told rather than a live region, so
+    // a network's row can be read as its own words, the dot's among them.
     val description = connectionDescription(connected, connecting)
-    val a11y = Modifier.clearAndSetSemantics {
-        contentDescription = description
-        if (announce) liveRegion = LiveRegionMode.Polite
+    val tell = rememberTellScreenReader()
+    var lastSaid by remember { mutableStateOf(description) }
+    LaunchedEffect(description) {
+        if (description != lastSaid) {
+            lastSaid = description
+            if (announce) tell(description)
+        }
     }
+    val a11y = Modifier.clearAndSetSemantics { contentDescription = description }
     if (connecting) {
         CircularProgressIndicator(modifier = a11y.size(10.dp), strokeWidth = 1.5.dp)
     } else {
@@ -205,6 +211,13 @@ private fun NetworkRow(
     // The dot already says Connected or Disconnected; the address line repeats it only when it says more.
     val dotWord = connectionDescription(connected, connecting)
     val addressSpoken = if (status == dotWord) "${profile.host}:${profile.port}" else "${profile.host}:${profile.port}, $status"
+    val said = listOfNotNull(
+        dotWord,
+        stringResource(R.string.networks_favourite).takeIf { profile.isFavourite },
+        profile.name,
+        addressSpoken,
+        stringResource(R.string.networks_tag_no_tls).takeIf { !profile.useTls },
+    ).joinToString(", ")
     val bg = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface
     val fg = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
 
@@ -222,6 +235,7 @@ private fun NetworkRow(
                         .clickable(role = Role.Button, onClickLabel = openLabel, onClick = onClick)
                         // In the two-pane layout the open network is shown by colour; say it too.
                         .semantics { if (isSelected) selected = true }
+                        .readsAs(said)
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -270,7 +284,6 @@ private fun NetworkRow(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.semantics { contentDescription = addressSpoken },
                         )
                         if (!profile.useTls) {
                             Spacer(Modifier.height(4.dp))

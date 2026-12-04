@@ -15,6 +15,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 | `Heading`, `MenuButton`, `ActionsMenuButton` | Titles and menus | `ui/kit/KitStructure.kt` |
 | `feedback()`, `LocalFeedback` | Telling the user what happened, from the view model or a screen | `IrcViewModelFeedback.kt`, `ui/kit/KitFeedback.kt` |
 | `readsAs()` | A tappable row's words on the row itself, so a screen reader reads them by character and word | `ui/kit/ScreenReader.kt` |
+| `readsAsBesideButtons()`, `saidByItsRow()` | The same for a row with buttons of its own inside, which stay stops of their own | `ui/kit/ScreenReader.kt` |
 | `feedbackAbove()` | Keeping the feedback snackbar above controls at a screen's foot, such as the message field or a floating button | `ui/kit/KitFeedback.kt` |
 | `copyText()` | Copying, with keys and passwords marked sensitive | `ui/kit/KitFeedback.kt` |
 | `bufferKey`, `splitBufferKey`, `NetConnState.fold`, `sameName` | Buffer keys, and comparing names by the server's CASEMAPPING | `UiState.kt`, `IrcViewModelUsers.kt` |
@@ -50,7 +51,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 
 **Every action can be reached without custom actions.** A row's custom actions (Pin, Close, Move up) are handy, but Jieshuo hides them unless the user turns them on, and not everyone hears "actions available". Each one must also be in a visible menu or screen.
 
-**A row holds its own words.** A screen reader moving by character or word reads the focused row's own text, and Compose keeps a row's words on the texts inside it. Put `readsAs(text)` after a row's clickable, toggleable or selectable, saying everything it shows in order. Leave it off a row with a button, a live region or anything else of its own inside, as it hides them. The kit's rows do this already.
+**A row holds its own words.** A screen reader moving by character or word reads the focused row's own text, and Compose keeps a row's words on the texts inside it. Put `readsAs(text)` after a row's clickable, toggleable or selectable, saying everything it shows in order. Leave it off a row with a button or anything else of its own inside, as it hides them: put `readsAsBesideButtons(text)` there instead, and `saidByItsRow()` on each text it says, so they aren't read twice. A live region inside is hidden either way, so have it tell the screen reader with `tellScreenReader` instead. The kit's rows do this already.
 
 **Feedback is a snackbar, not an announcement.** `feedback(text, kind)` shows a snackbar while Heidrun is in front: text everyone sees, and a polite live region every reader reads. Android 16 deprecates `announceForAccessibility` and `TYPE_ANNOUNCEMENT`, which readers may ignore. In the background it's a toast. Only report what isn't already plain: a switch that flipped says so itself. The one exception is `tellScreenReader`, for what a tap did that a sighted user sees happen but nothing focused will say, such as an emoji put in the field while focus stays on the emoji: it says the same words each time, where a live region doesn't repeat itself, and shows nothing more on screen. When a bouncer answers a command started from a screen, `speakRepliesFrom` shows its answer the same way. Mark controls at the foot of a screen with `feedbackAbove()`, so the snackbar sits above them rather than over them.
 

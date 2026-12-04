@@ -86,6 +86,8 @@ import fail.terrible.dev.heidrun.UiMessage
 import fail.terrible.dev.heidrun.stripIrcFormatting
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
+import fail.terrible.dev.heidrun.ui.kit.readsAsBesideButtons
+import fail.terrible.dev.heidrun.ui.kit.saidByItsRow
 
 /**
  * The conversation in a floating window: readable, tappable and typable.
@@ -189,6 +191,7 @@ private fun FloatingHeader(
                     CustomAccessibilityAction(moveRight) { onDrag(stepPx, 0f); true },
                 )
             }
+            .readsAsBesideButtons(title)
             .pointerInput(Unit) {
                 detectDragGestures { change, drag ->
                     change.consume()
@@ -203,7 +206,7 @@ private fun FloatingHeader(
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).saidByItsRow(),
         )
         // Each button fills the bar's height, a larger target than the icon, and is named.
         Box(

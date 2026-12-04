@@ -127,10 +127,6 @@ import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 private val DONE_GREEN = Color(0xFF4CAF50)
 private val DONE_GREEN_ON_LIGHT = Color(0xFF2E7D32)
 
-/** Reads as [spoken] in place of the text shown, when there is one. */
-private fun Modifier.spokenAs(spoken: String?): Modifier =
-    if (spoken == null) this else semantics { contentDescription = spoken }
-
 /** True while a transfer is neither finished nor failed. */
 private fun DccTransferState.isRunning(): Boolean = when (this) {
     is DccTransferState.Incoming -> !done && error == null
@@ -227,127 +223,137 @@ private fun TransferCard(
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = if (running) 2.dp else 0.dp),
     ) {
+        val directionSaid = stringResource(
+            if (incoming) R.string.transfers_direction_in else R.string.transfers_direction_out
+        )
+        val sizeShown = if (total > 0) formatBytes(total) else stringResource(R.string.transfers_unknown_size)
+        val progressShown = if (total > 0) {
+            "${formatBytes(transferred)} / ${formatBytes(total)}  (${"%.1f".format(pct)}%)"
+        } else if (incoming) {
+            formatBytes(transferred)
+        } else {
+            stringResource(R.string.transfers_sent, formatBytes(transferred))
+        }
+        // "1.2 MB of 3.4 MB, 35%", never "slash"; the units are words only with the setting on.
+        val sizeSpoken: (Long) -> String = { if (unitsInFull) spokenBytes(it) else formatBytes(it) }
+        val progressSaid = when {
+            total > 0 -> stringResource(R.string.transfers_progress_spoken,
+                sizeSpoken(transferred), sizeSpoken(total), "${"%.1f".format(pct)}%")
+            !unitsInFull -> progressShown
+            incoming -> spokenBytes(transferred)
+            else -> stringResource(R.string.transfers_sent, spokenBytes(transferred))
+        }
+        val speedShown = buildString {
+            append(formatSpeed(speedBps))
+            if (etaSec >= 0) append(stringResource(R.string.transfers_eta, formatEta(etaSec)))
+        }
+        val speedSaid = if (!unitsInFull) speedShown else spokenSpeed(speedBps) +
+            if (etaSec >= 0) ", " + stringResource(R.string.transfers_left_spoken, spokenDuration(etaSec)) else ""
+        val resumingShown = stringResource(R.string.transfers_resuming_from, formatBytes(resumeOffset))
+        val resumingSaid = if (unitsInFull) stringResource(R.string.transfers_resuming_from, spokenBytes(resumeOffset)) else resumingShown
         // One item for a screen reader, as a list item reads: what, who, size and progress
-        // together. Its buttons stay stops of their own.
+        // together, as its own words, so it reads by character and word too. Its buttons stay
+        // stops of their own.
+        val said = listOfNotNull(
+            directionSaid,
+            filename,
+            peerLine,
+            if (unitsInFull && total > 0) spokenBytes(total) else sizeShown,
+            progressSaid.takeIf { running },
+            speedSaid.takeIf { running && speedBps > 0 },
+            resumingSaid.takeIf { running && resumeOffset > 0L },
+        ).joinToString(", ")
         Column(
-            Modifier.padding(12.dp).semantics(mergeDescendants = true) {},
+            Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(
-                    imageVector = when {
-                        error != null -> Icons.Default.Error
-                        done -> Icons.Default.CheckCircle
-                        incoming -> Icons.Default.Download
-                        else -> Icons.Default.Upload
-                    },
-                    contentDescription = stringResource(
-                        if (incoming) R.string.transfers_direction_in else R.string.transfers_direction_out
-                    ),
-                    tint = when {
-                        error != null -> MaterialTheme.colorScheme.error
-                        done -> DONE_GREEN
-                        else -> MaterialTheme.colorScheme.primary
-                    },
-                    modifier = Modifier.size(20.dp),
-                )
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        filename,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        peerLine,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                InfoChip(
-                    if (total > 0) formatBytes(total) else stringResource(R.string.transfers_unknown_size),
-                    spoken = if (unitsInFull && total > 0) spokenBytes(total) else null,
-                )
-            }
-
-            if (running) {
-                // The text under the bar says how far it's got, so the bar itself is left out of
-                // the card's reading (merged in, it would make the card read as a progress bar).
-                if (total > 0) {
-                    LinearProgressIndicator(
-                        progress = { (pct / 100.0).toFloat() },
-                        modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
-                        strokeCap = StrokeCap.Round,
-                    )
-                } else {
-                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth().clearAndSetSemantics {})
-                }
-
-                // "1.2 MB of 3.4 MB, 35%", never "slash"; the units are words only with the setting on.
-                val sizeSpoken: (Long) -> String = { if (unitsInFull) spokenBytes(it) else formatBytes(it) }
-                val progressSpoken = when {
-                    total > 0 -> stringResource(R.string.transfers_progress_spoken,
-                        sizeSpoken(transferred), sizeSpoken(total), "${"%.1f".format(pct)}%")
-                    !unitsInFull -> null
-                    incoming -> spokenBytes(transferred)
-                    else -> stringResource(R.string.transfers_sent, spokenBytes(transferred))
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(
-                        if (total > 0) {
-                            "${formatBytes(transferred)} / ${formatBytes(total)}  (${"%.1f".format(pct)}%)"
-                        } else if (incoming) {
-                            formatBytes(transferred)
-                        } else {
-                            stringResource(R.string.transfers_sent, formatBytes(transferred))
+            Column(Modifier.readsAs(said), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(
+                        imageVector = when {
+                            error != null -> Icons.Default.Error
+                            done -> Icons.Default.CheckCircle
+                            incoming -> Icons.Default.Download
+                            else -> Icons.Default.Upload
                         },
-                        style = MaterialTheme.typography.bodySmall,
-                        fontFamily = FontFamily.Monospace,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.spokenAs(progressSpoken),
+                        contentDescription = directionSaid,
+                        tint = when {
+                            error != null -> MaterialTheme.colorScheme.error
+                            done -> DONE_GREEN
+                            else -> MaterialTheme.colorScheme.primary
+                        },
+                        modifier = Modifier.size(20.dp),
                     )
-                    if (speedBps > 0) {
-                        val speedSpoken = if (!unitsInFull) null else spokenSpeed(speedBps) +
-                            if (etaSec >= 0) ", " + stringResource(R.string.transfers_left_spoken, spokenDuration(etaSec)) else ""
+                    Column(Modifier.weight(1f)) {
                         Text(
-                            buildString {
-                                append(formatSpeed(speedBps))
-                                if (etaSec >= 0) append(stringResource(R.string.transfers_eta, formatEta(etaSec)))
-                            },
+                            filename,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            peerLine,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    InfoChip(sizeShown)
+                }
+
+                if (running) {
+                    // The text under the bar says how far it's got, and the card's words say it.
+                    if (total > 0) {
+                        LinearProgressIndicator(
+                            progress = { (pct / 100.0).toFloat() },
+                            modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
+                            strokeCap = StrokeCap.Round,
+                        )
+                    } else {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth().clearAndSetSemantics {})
+                    }
+
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(
+                            progressShown,
                             style = MaterialTheme.typography.bodySmall,
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.spokenAs(speedSpoken),
+                        )
+                        if (speedBps > 0) {
+                            Text(
+                                speedShown,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontFamily = FontFamily.Monospace,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+
+                    if (resumeOffset > 0L) {
+                        Text(
+                            resumingShown,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
                         )
                     }
                 }
+            }
 
-                if (resumeOffset > 0L) {
-                    val resumingSpoken = if (unitsInFull) stringResource(R.string.transfers_resuming_from, spokenBytes(resumeOffset)) else null
-                    Text(
-                        stringResource(R.string.transfers_resuming_from, formatBytes(resumeOffset)),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.spokenAs(resumingSpoken),
-                    )
-                }
-
-                if (onCancel != null) {
-                    KitButton(
-                        label = stringResource(R.string.cancel),
-                        onClick = onCancel,
-                        modifier = Modifier.align(Alignment.End),
-                        description = cancelLabel,
-                        style = ButtonStyle.TEXT,
-                        destructive = true,
-                        icon = Icons.Default.Close,
-                    )
-                }
+            if (running && onCancel != null) {
+                KitButton(
+                    label = stringResource(R.string.cancel),
+                    onClick = onCancel,
+                    modifier = Modifier.align(Alignment.End),
+                    description = cancelLabel,
+                    style = ButtonStyle.TEXT,
+                    destructive = true,
+                    icon = Icons.Default.Close,
+                )
             }
 
             if (done && error == null) {
@@ -490,92 +496,107 @@ private fun FileOfferCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
+        val sizeShown = if (offer.size > 0) formatBytes(offer.size) else stringResource(R.string.transfers_unknown_size)
+        val addressShown = if (offer.port > 0) "${offer.ip}:${offer.port}" else stringResource(R.string.transfers_passive_port)
+        val partialSaid = partialBytes?.let {
+            stringResource(R.string.transfers_partial_available, if (unitsInFull) spokenBytes(it) else formatBytes(it))
+        }
+        val said = listOfNotNull(
+            offer.filename,
+            stringResource(R.string.transfers_from, offer.from),
+            if (unitsInFull && offer.size > 0) spokenBytes(offer.size) else sizeShown,
+            addressShown,
+            "passive".takeIf { offer.isPassive },
+            "turbo".takeIf { offer.turbo },
+            "tls".takeIf { offer.secure },
+            partialSaid,
+        ).joinToString(", ")
         // One item for a screen reader, as a list item reads: what, who, size and progress
-        // together. Its buttons stay stops of their own.
+        // together, as its own words, so it reads by character and word too. Its buttons stay
+        // stops of their own.
         Column(
-            Modifier.padding(12.dp).semantics(mergeDescendants = true) {},
+            Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(
-                    Icons.Default.Download,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.size(20.dp),
-                )
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        offer.filename,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+            Column(Modifier.readsAs(said), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(
+                        Icons.Default.Download,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.size(20.dp),
                     )
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            offer.filename,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                        Text(
+                            stringResource(R.string.transfers_from, offer.from),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
+                        )
+                    }
+                    InfoChip(
+                        text = if (offer.size > 0) formatBytes(offer.size)
+                               else stringResource(R.string.transfers_unknown_size),
+                        container = MaterialTheme.colorScheme.secondary,
+                        content = MaterialTheme.colorScheme.onSecondary,
+                    )
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Text(
-                        stringResource(R.string.transfers_from, offer.from),
+                        if (offer.port > 0) "${offer.ip}:${offer.port}"
+                        else stringResource(R.string.transfers_passive_port),
                         style = MaterialTheme.typography.bodySmall,
+                        fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
+                        modifier = Modifier.weight(1f),
                     )
+                    if (offer.isPassive) {
+                        InfoChip(
+                            text = "passive",
+                            container = MaterialTheme.colorScheme.tertiaryContainer,
+                            content = MaterialTheme.colorScheme.onTertiaryContainer,
+                        )
+                    }
+                    if (offer.turbo) {
+                        InfoChip(
+                            text = "turbo",
+                            container = MaterialTheme.colorScheme.tertiaryContainer,
+                            content = MaterialTheme.colorScheme.onTertiaryContainer,
+                        )
+                    }
+                    if (offer.secure) {
+                        InfoChip(
+                            text = "tls",
+                            container = MaterialTheme.colorScheme.tertiaryContainer,
+                            content = MaterialTheme.colorScheme.onTertiaryContainer,
+                        )
+                    }
                 }
-                InfoChip(
-                    text = if (offer.size > 0) formatBytes(offer.size)
-                           else stringResource(R.string.transfers_unknown_size),
-                    spoken = if (unitsInFull && offer.size > 0) spokenBytes(offer.size) else null,
-                    container = MaterialTheme.colorScheme.secondary,
-                    content = MaterialTheme.colorScheme.onSecondary,
-                )
-            }
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    if (offer.port > 0) "${offer.ip}:${offer.port}"
-                    else stringResource(R.string.transfers_passive_port),
-                    style = MaterialTheme.typography.bodySmall,
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
-                    modifier = Modifier.weight(1f),
-                )
-                if (offer.isPassive) {
-                    InfoChip(
-                        text = "passive",
-                        container = MaterialTheme.colorScheme.tertiaryContainer,
-                        content = MaterialTheme.colorScheme.onTertiaryContainer,
+                if (partialBytes != null) {
+                    Text(
+                        stringResource(R.string.transfers_partial_available, formatBytes(partialBytes)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
                     )
                 }
-                if (offer.turbo) {
-                    InfoChip(
-                        text = "turbo",
-                        container = MaterialTheme.colorScheme.tertiaryContainer,
-                        content = MaterialTheme.colorScheme.onTertiaryContainer,
-                    )
-                }
-                if (offer.secure) {
-                    InfoChip(
-                        text = "tls",
-                        container = MaterialTheme.colorScheme.tertiaryContainer,
-                        content = MaterialTheme.colorScheme.onTertiaryContainer,
-                    )
-                }
-            }
 
-            if (partialBytes != null) {
-                val partialSpoken = if (unitsInFull) stringResource(R.string.transfers_partial_available, spokenBytes(partialBytes)) else null
-                Text(
-                    stringResource(R.string.transfers_partial_available, formatBytes(partialBytes)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
-                    modifier = Modifier.spokenAs(partialSpoken),
-                )
             }
-
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitButton(label = stringResource(R.string.transfers_accept), onClick = onAccept, enabled = dccEnabled, style = ButtonStyle.FILLED)
                 if (partialBytes != null) {
@@ -599,43 +620,53 @@ private fun ChatOfferCard(
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
     ) {
+        val addressShown = if (offer.port > 0) "${offer.ip}:${offer.port}" else stringResource(R.string.transfers_passive_port)
+        val said = listOfNotNull(
+            stringResource(R.string.transfers_dcc_chat_from, offer.from),
+            offer.protocol.takeIf { it != "chat" },
+            addressShown,
+            "tls".takeIf { offer.secure },
+        ).joinToString(", ")
         // One item for a screen reader, as a list item reads: what, who, size and progress
-        // together. Its buttons stay stops of their own.
+        // together, as its own words, so it reads by character and word too. Its buttons stay
+        // stops of their own.
         Column(
-            Modifier.padding(12.dp).semantics(mergeDescendants = true) {},
+            Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(R.string.transfers_dcc_chat_from, offer.from),
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f),
-                )
-                if (offer.protocol != "chat") InfoChip(offer.protocol)
-            }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    if (offer.port > 0) "${offer.ip}:${offer.port}"
-                    else stringResource(R.string.transfers_passive_port),
-                    style = MaterialTheme.typography.bodySmall,
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
-                    modifier = Modifier.weight(1f),
-                )
-                if (offer.secure) {
-                    InfoChip(
-                        text = "tls",
-                        container = MaterialTheme.colorScheme.tertiaryContainer,
-                        content = MaterialTheme.colorScheme.onTertiaryContainer,
+            Column(Modifier.readsAs(said), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.transfers_dcc_chat_from, offer.from),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f),
                     )
+                    if (offer.protocol != "chat") InfoChip(offer.protocol)
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        if (offer.port > 0) "${offer.ip}:${offer.port}"
+                        else stringResource(R.string.transfers_passive_port),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontFamily = FontFamily.Monospace,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (offer.secure) {
+                        InfoChip(
+                            text = "tls",
+                            container = MaterialTheme.colorScheme.tertiaryContainer,
+                            content = MaterialTheme.colorScheme.onTertiaryContainer,
+                        )
+                    }
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

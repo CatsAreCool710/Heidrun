@@ -103,6 +103,8 @@ import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.announcedWhenSettled
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
+import fail.terrible.dev.heidrun.ui.kit.readsAsBesideButtons
+import fail.terrible.dev.heidrun.ui.kit.saidByItsRow
 
 /**
  * Full-screen search over the saved logs, and the history of any soju bouncer that keeps it.
@@ -260,6 +262,11 @@ private fun LogHitCard(
     val mark = MaterialTheme.colorScheme.tertiaryContainer
     val dim = MaterialTheme.colorScheme.onSurfaceVariant
     val goLabel = stringResource(R.string.log_search_go)
+    val where = if (showWhere) "${hit.buffer}, ${hit.networkDir}" else hit.buffer
+    val badge = if (hit.fromServer) stringResource(R.string.log_search_server_badge) else null
+    val context: (List<String>) -> List<String> = { if (expanded) it.map(::contextShown) else emptyList() }
+    val said = (listOfNotNull(where, badge, hit.stamp) + context(hit.before) + hit.body + context(hit.after))
+        .joinToString(", ")
     Card(Modifier.fillMaxWidth()) {
         Column(
             Modifier
@@ -271,21 +278,22 @@ private fun LogHitCard(
                     // Straight to the line, without opening the card first.
                     if (canOpen) customActions = listOf(CustomAccessibilityAction(goLabel) { onOpen(); true })
                 }
+                .readsAsBesideButtons(said)
                 .focusHighlight(RoundedCornerShape(12.dp))
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.saidByItsRow(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (showWhere) "${hit.buffer}, ${hit.networkDir}" else hit.buffer,
+                    where,
                     style = MaterialTheme.typography.labelLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                if (hit.fromServer) {
+                if (badge != null) {
                     Text(
-                        stringResource(R.string.log_search_server_badge),
+                        badge,
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier
@@ -299,7 +307,7 @@ private fun LogHitCard(
             if (expanded) {
                 for (l in hit.before) ContextLine(l, dim)
             }
-            Text(highlighted(hit.body, terms, mark), style = MaterialTheme.typography.bodyMedium)
+            Text(highlighted(hit.body, terms, mark), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.saidByItsRow())
             if (expanded) {
                 for (l in hit.after) ContextLine(l, dim)
                 Spacer(Modifier.height(4.dp))
@@ -313,12 +321,18 @@ private fun LogHitCard(
 
 @Composable
 private fun ContextLine(line: String, color: Color) {
-    val stamp = line.substringBefore('\t', "").takeLast(8)
     Text(
-        (if (stamp.isNotEmpty()) "$stamp  " else "") + LogSearch.bodyOf(line),
+        contextShown(line),
         style = MaterialTheme.typography.bodySmall,
         color = color,
+        modifier = Modifier.saidByItsRow(),
     )
+}
+
+/** A line around a hit as it's shown: its time, then what was said. */
+private fun contextShown(line: String): String {
+    val stamp = line.substringBefore('\t', "").takeLast(8)
+    return (if (stamp.isNotEmpty()) "$stamp  " else "") + LogSearch.bodyOf(line)
 }
 
 /** [text] with each occurrence of [terms] marked, ignoring case. */

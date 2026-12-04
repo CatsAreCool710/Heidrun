@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 
@@ -62,3 +63,15 @@ fun Modifier.readsAs(text: String): Modifier = clearAndSetSemantics { contentDes
 
 /** As above, for [text] that carries its own language, which a description would lose. */
 fun Modifier.readsAs(text: AnnotatedString): Modifier = clearAndSetSemantics { this.text = text }
+
+/**
+ * For a row with buttons of its own inside, which [readsAs] would hide: the row is read as
+ * [text], held by the row itself as [readsAs] does, and its buttons stay stops of their own. It's
+ * the row's text, not its description, which Compose would move to a part of its own beside the
+ * buttons. Place it after the row's clickable, and mark the texts [text] says [saidByItsRow], so
+ * they aren't read twice.
+ */
+fun Modifier.readsAsBesideButtons(text: String): Modifier = semantics { this.text = AnnotatedString(text) }
+
+/** Text that a [readsAsBesideButtons] row says for it. */
+fun Modifier.saidByItsRow(): Modifier = clearAndSetSemantics {}

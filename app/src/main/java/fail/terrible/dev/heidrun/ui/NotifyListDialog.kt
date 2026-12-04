@@ -70,6 +70,8 @@ import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.InfoDialog
 import fail.terrible.dev.heidrun.ui.kit.KitButton
+import fail.terrible.dev.heidrun.ui.kit.readsAsBesideButtons
+import fail.terrible.dev.heidrun.ui.kit.saidByItsRow
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
@@ -188,12 +190,13 @@ fun NotifyListDialog(
                             .fillMaxWidth()
                             .focusHighlight(RoundedCornerShape(8.dp))
                             .clickable(role = Role.Button) { onOpenQuery(nick) }
+                            .readsAsBesideButtons("$nick, ${presenceDescription(state)}")
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         PresenceDot(state)
-                        Column(Modifier.weight(1f)) {
+                        Column(Modifier.weight(1f).saidByItsRow()) {
                             Text(nick, style = MaterialTheme.typography.bodyLarge)
                             Text(
                                 when (state) {

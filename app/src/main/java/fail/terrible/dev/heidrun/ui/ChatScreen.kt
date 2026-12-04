@@ -94,7 +94,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.contextmenu.builder.TextContextMenuBuilderScope
 import androidx.compose.foundation.text.contextmenu.builder.item
 import androidx.compose.foundation.text.contextmenu.modifier.appendTextContextMenuComponents
 import androidx.compose.foundation.verticalScroll
@@ -589,7 +588,6 @@ fun ChatScreen(
     // this range of the input instead of the whole message.
     var colourForSelection by ui::colourForSelection
     LaunchedEffect(showColorPicker) { if (!showColorPicker) colourForSelection = null }
-    val inputFormatting = remember { MircInputTransformation() }
     val formatLabels = listOf(
         stringResource(R.string.format_bold),
         stringResource(R.string.format_italic),
@@ -605,24 +603,13 @@ fun ChatScreen(
     var reverseActive by rememberSaveable { mutableStateOf(false) }
     // Formatting items appended to the input's text menu, after Cut/Copy/Paste. They act on the
     // selection, or on what's typed next when nothing is selected.
-    val formatMenu: TextContextMenuBuilderScope.() -> Unit = {
-        separator()
-        item(key = "heidrun.format.bold", label = formatLabels[0]) {
-            input = toggleFormat(input, '\u0002'); close()
-        }
-        item(key = "heidrun.format.italic", label = formatLabels[1]) {
-            input = toggleFormat(input, '\u001D'); close()
-        }
-        item(key = "heidrun.format.underline", label = formatLabels[2]) {
-            input = toggleFormat(input, '\u001F'); close()
-        }
-        item(key = "heidrun.format.colour", label = formatLabels[3]) {
-            colourForSelection = input.selection; showColorPicker = true; close()
-        }
-        item(key = "heidrun.format.clear", label = formatLabels[4]) {
-            input = clearFormat(input); close()
-        }
-    }
+    val formatMenu: List<Pair<String, () -> Unit>> = listOf(
+        formatLabels[0] to { input = toggleFormat(input, '\u0002') },
+        formatLabels[1] to { input = toggleFormat(input, '\u001D') },
+        formatLabels[2] to { input = toggleFormat(input, '\u001F') },
+        formatLabels[3] to { colourForSelection = input.selection; showColorPicker = true },
+        formatLabels[4] to { input = clearFormat(input) },
+    )
 
     // As the phone does follows its 12- or 24-hour setting, read again as the screen is drawn.
     val phone24 = android.text.format.DateFormat.is24HourFormat(LocalContext.current)
@@ -1808,7 +1795,6 @@ fun ChatScreen(
             focusManager = focusManager,
             formatMenu = formatMenu,
             inputFocus = inputFocus,
-            inputFormatting = inputFormatting,
             onInputHasFocusChange = { inputHasFocus = it },
             inputHistory = inputHistory,
             isChannel = isChannel,

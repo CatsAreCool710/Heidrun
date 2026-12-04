@@ -29,13 +29,13 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -50,11 +50,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.contextmenu.builder.TextContextMenuBuilderScope
-import androidx.compose.foundation.text.contextmenu.modifier.appendTextContextMenuComponents
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.automirrored.filled.Reply
@@ -72,7 +67,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
@@ -97,11 +91,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
@@ -110,12 +102,12 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.nativeKeyCode
-import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -135,9 +127,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -158,6 +148,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 import fail.terrible.dev.heidrun.data.Draft
 import androidx.compose.runtime.MutableState
 import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
@@ -181,9 +172,9 @@ internal fun ChatComposer(
     completionNicks: List<String>,
     draftFor: (String) -> Draft,
     focusManager: androidx.compose.ui.focus.FocusManager,
-    formatMenu: (TextContextMenuBuilderScope) -> Unit,
+    /** The formatting items for the message field's text menu, each with what it does. */
+    formatMenu: List<Pair<String, () -> Unit>>,
     inputFocus: androidx.compose.ui.focus.FocusRequester,
-    inputFormatting: MircInputTransformation,
     onInputHasFocusChange: (Boolean) -> Unit,
     inputHistory: MutableList<String>,
     isChannel: Boolean,
@@ -519,6 +510,8 @@ internal fun ChatComposer(
         Box(Modifier.fillMaxWidth().height(0.dp)) {
             Box(Modifier.requiredSize(1.dp).announcedWhenSettled(suggestionSaid, if (suggestionAt >= 0) 0L else 700L))
         }
+        // The suggestions, shown in a pop-up attached to the message field.
+        val suggestionsContent: (@Composable () -> Unit)? = if (suggestions.isEmpty()) null else { {
         if (suggestionsHidden) Unit
         else if (nickQuery != null && cmdQuery == null && subCmdQuery == null) {
             NickHints(
@@ -562,12 +555,16 @@ internal fun ChatComposer(
                 )
             }
         }
+        } }
 
+    // Where the bar starts, in the window: the suggestions pop-up sits just above it.
+    var barTop by remember { mutableIntStateOf(0) }
     Surface(
         tonalElevation = 2.dp,
         color = Color.Transparent,
         modifier = Modifier
             .fillMaxWidth()
+            .onGloballyPositioned { barTop = it.positionInWindow().y.roundToInt() }
             .background(bottomBarBrush)
     ) {
         Column(Modifier.fillMaxWidth()) {
@@ -758,7 +755,6 @@ internal fun ChatComposer(
                     }
                 }
             }
-            val keyboard = LocalSoftwareKeyboardController.current
             // Build the text style for the input based on active formatting
             val defaultTextColor = MaterialTheme.colorScheme.onSurface
             val inputTextStyle = chatTextStyle.copy(
@@ -776,59 +772,27 @@ internal fun ChatComposer(
                 ),
             )
 
-            val interactionSource = remember { MutableInteractionSource() }
-            val tfColors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.primary,
-                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                cursorColor = MaterialTheme.colorScheme.primary
-            )
-            // The input shows formatting as it will look; selecting text adds formatting items to
-            // the text menu (see formatMenu).
+            val fieldControl = remember { MessageFieldControl() }
+            // The field shows formatting as it will look; its text menu has formatting items (see
+            // formatMenu).
             val stopSpeakingLabel = stringResource(R.string.review_stop)
             val nextSuggestionLabel = stringResource(R.string.chat_suggestion_next)
             val previousSuggestionLabel = stringResource(R.string.chat_suggestion_previous)
             val useSuggestionLabel = stringResource(R.string.chat_suggestion_use)
-            val fieldActions = buildList {
+            val fieldActions = buildList<Pair<String, () -> Unit>> {
                 if (suggestions.isNotEmpty()) {
-                    add(CustomAccessibilityAction(nextSuggestionLabel) { moveSuggestion(1); true })
-                    add(CustomAccessibilityAction(previousSuggestionLabel) { moveSuggestion(-1); true })
-                    add(CustomAccessibilityAction(useSuggestionLabel) { useSuggestion(); true })
+                    add(nextSuggestionLabel to { moveSuggestion(1) })
+                    add(previousSuggestionLabel to { moveSuggestion(-1) })
+                    add(useSuggestionLabel to { useSuggestion() })
                 }
                 if (state.settings.speechEngine == fail.terrible.dev.heidrun.SpeechEngine.TEXT_TO_SPEECH)
-                    add(CustomAccessibilityAction(stopSpeakingLabel) { viewModel?.stopSpeaking(); true })
+                    add(stopSpeakingLabel to { viewModel?.stopSpeaking() })
             }
-            BasicTextField(
-                value = input,
-                onValueChange = { new ->
-                    input = closeEmoji(input, new) ?: new
-                    onTypingChanged(input.text)
-                },
-					cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-					visualTransformation = inputFormatting,
-					modifier = Modifier
-						.weight(1f)
-						.heightIn(min = 40.dp)
-						.appendTextContextMenuComponents(formatMenu)
-						.focusRequester(inputFocus)
-						.onFocusChanged { onInputHasFocusChange(it.isFocused) }
-						// Kept short: the messages are on screen to explore by touch, and Jump to
-						// unread is a button. Only stopping the text-to-speech engine has nowhere
-						// else to be, as TalkBack's own gestures stop only TalkBack.
-						// With suggestions showing, moving through them and using one, without leaving
-						// the field; each is read out as it's chosen.
-						.then(
-							if (fieldActions.isNotEmpty()) Modifier.semantics { customActions = fieldActions }
-							else Modifier
-						)
-						.onPreviewKeyEvent { ev ->
-                        // onPreviewKeyEvent rather than onKeyEvent because the text field's
-                        // own key handling consumes Enter for newline insertion before
-                        // onKeyEvent fires — particularly on ChromeOS and physical keyboards
-                        // attached to Android tablets, where pressing Enter would otherwise
-                        // insert a newline rather than send. Preview catches the key first.
-                        if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+            /** Keys from a physical keyboard in the message field, before the field's own. */
+            val fieldKey: (androidx.compose.ui.input.key.KeyEvent) -> Boolean = fieldKey@{ ev ->
+                        // Before the text box's own handling, which would put in a new line for
+                        // Enter, as on ChromeOS and keyboards attached to tablets.
+                        if (ev.type != KeyEventType.KeyDown) return@fieldKey false
                         // Reviewing messages without leaving the field: Ctrl+Shift+1 to Ctrl+Shift+0 (as set) the
                         // newest ten; stepping back and forth and stopping speech are on the keys set in Keyboard
                         // shortcuts (Ctrl+Shift+Up, Down and End, and Ctrl+Space, by default).
@@ -838,7 +802,7 @@ internal fun ChatComposer(
                                 Key.Six -> 6; Key.Seven -> 7; Key.Eight -> 8; Key.Nine -> 9; Key.Zero -> 10
                                 else -> 0
                             }
-                            if (n > 0) { reviewLast(n); return@onPreviewKeyEvent true }
+                            if (n > 0) { reviewLast(n); return@fieldKey true }
                         }
                         // Line editing keys: Ctrl+A and Ctrl+E to the start and end, Ctrl+U
                         // deletes to the start, Ctrl+W the word before the cursor. Ctrl+B,
@@ -864,21 +828,21 @@ internal fun ChatComposer(
                                         put(t, 0)
                                         lastCtrlAMs = now
                                     }
-                                    return@onPreviewKeyEvent true
+                                    return@fieldKey true
                                 }
-                                Key.E -> { put(t, t.length); return@onPreviewKeyEvent true }
-                                Key.U -> { put(t.substring(cur), 0); return@onPreviewKeyEvent true }
+                                Key.E -> { put(t, t.length); return@fieldKey true }
+                                Key.U -> { put(t.substring(cur), 0); return@fieldKey true }
                                 Key.W -> {
                                     var start = cur
                                     while (start > 0 && t[start - 1].isWhitespace()) start--
                                     while (start > 0 && !t[start - 1].isWhitespace()) start--
                                     put(t.substring(0, start) + t.substring(cur), start)
-                                    return@onPreviewKeyEvent true
+                                    return@fieldKey true
                                 }
-                                Key.B -> { insert('\u0002'); return@onPreviewKeyEvent true }
-                                Key.K -> { insert('\u0003'); return@onPreviewKeyEvent true }
-                                Key.Minus -> { insert('\u001F'); return@onPreviewKeyEvent true }
-                                Key.O -> { insert('\u000F'); return@onPreviewKeyEvent true }
+                                Key.B -> { insert('\u0002'); return@fieldKey true }
+                                Key.K -> { insert('\u0003'); return@fieldKey true }
+                                Key.Minus -> { insert('\u001F'); return@fieldKey true }
+                                Key.O -> { insert('\u000F'); return@fieldKey true }
                                 else -> {}
                             }
                         }
@@ -887,12 +851,12 @@ internal fun ChatComposer(
                             ?.let { state.settings.actionFor(it) }
                             ?.let { action ->
                                 when (action) {
-                                    ChatAction.REVIEW_PREVIOUS -> { reviewPrevious(); return@onPreviewKeyEvent true }
-                                    ChatAction.REVIEW_NEXT -> { reviewNext(); return@onPreviewKeyEvent true }
-                                    ChatAction.REVIEW_NEWEST -> { reviewLast(1); return@onPreviewKeyEvent true }
-                                    ChatAction.REVIEW_REPEAT -> { reviewRepeat(); return@onPreviewKeyEvent true }
+                                    ChatAction.REVIEW_PREVIOUS -> { reviewPrevious(); return@fieldKey true }
+                                    ChatAction.REVIEW_NEXT -> { reviewNext(); return@fieldKey true }
+                                    ChatAction.REVIEW_NEWEST -> { reviewLast(1); return@fieldKey true }
+                                    ChatAction.REVIEW_REPEAT -> { reviewRepeat(); return@fieldKey true }
                                     // Copying text selected in the field still copies it.
-                                    ChatAction.REVIEW_COPY -> if (input.selection.collapsed) { reviewCopy(); return@onPreviewKeyEvent true }
+                                    ChatAction.REVIEW_COPY -> if (input.selection.collapsed) { reviewCopy(); return@fieldKey true }
                                     else -> Unit
                                 }
                             }
@@ -901,20 +865,20 @@ internal fun ChatComposer(
                         // one is chosen, and Up and Down recall sent messages once they're hidden.
                         if (suggestions.isNotEmpty() && !ev.isCtrlPressed && !ev.isAltPressed && !ev.isMetaPressed) {
                             when (ev.key) {
-                                Key.DirectionDown -> { moveSuggestion(1); return@onPreviewKeyEvent true }
-                                Key.DirectionUp -> { moveSuggestion(-1); return@onPreviewKeyEvent true }
-                                Key.Tab -> if (!ev.isShiftPressed) { useSuggestion(); return@onPreviewKeyEvent true }
+                                Key.DirectionDown -> { moveSuggestion(1); return@fieldKey true }
+                                Key.DirectionUp -> { moveSuggestion(-1); return@fieldKey true }
+                                Key.Tab -> if (!ev.isShiftPressed) { useSuggestion(); return@fieldKey true }
                                 Key.Enter, Key.NumPadEnter ->
-                                    if (!ev.isShiftPressed && suggestionAt >= 0) { useSuggestion(); return@onPreviewKeyEvent true }
-                                Key.Escape -> { hiddenFor = input.text; return@onPreviewKeyEvent true }
+                                    if (!ev.isShiftPressed && suggestionAt >= 0) { useSuggestion(); return@fieldKey true }
+                                Key.Escape -> { hiddenFor = input.text; return@fieldKey true }
                                 else -> {}
                             }
                         }
-                        when (ev.key) {
+                        return@fieldKey when (ev.key) {
                             Key.Enter, Key.NumPadEnter -> {
                                 // Shift+Enter inserts a newline (multiline editing); plain
                                 // Enter sends. Matches Discord, Slack, modern chat conventions.
-                                if (ev.isShiftPressed) return@onPreviewKeyEvent false
+                                if (ev.isShiftPressed) return@fieldKey false
                                 sendNow()
                                 true
                             }
@@ -926,17 +890,17 @@ internal fun ChatComposer(
                             Key.Escape -> {
                                 // Cancels a reply first, then leaves the field.
                                 if (pendingReply != null) pendingReply = null
-                                else focusManager.clearFocus()
+                                else { focusManager.clearFocus(); fieldControl.clearFocus() }
                                 true
                             }
                             Key.DirectionUp -> {
                                 // Up-arrow recalls input history. Only intercepted when the
                                 // input is empty or the cursor is on the first line — otherwise
                                 // it would steal cursor movement during multi-line editing.
-                                if (inputHistory.isEmpty()) return@onPreviewKeyEvent false
+                                if (inputHistory.isEmpty()) return@fieldKey false
                                 if (input.text.contains('\n') &&
                                     input.selection.start > input.text.indexOf('\n')) {
-                                    return@onPreviewKeyEvent false
+                                    return@fieldKey false
                                 }
                                 if (historyIndex == -1) inputSnapshot = input.text
                                 val next = (if (historyIndex == -1) inputHistory.lastIndex
@@ -949,10 +913,10 @@ internal fun ChatComposer(
                             Key.DirectionDown -> {
                                 // Down-arrow walks forward through history; same first-line
                                 // guard as Up so cursor movement still works while editing.
-                                if (historyIndex == -1) return@onPreviewKeyEvent false
+                                if (historyIndex == -1) return@fieldKey false
                                 if (input.text.contains('\n') &&
                                     input.selection.start <= input.text.lastIndexOf('\n')) {
-                                    return@onPreviewKeyEvent false
+                                    return@fieldKey false
                                 }
                                 val next = historyIndex + 1
                                 if (next > inputHistory.lastIndex) {
@@ -968,112 +932,105 @@ internal fun ChatComposer(
                             }
                             else -> false
                         }
+            }
+            val fieldFocused = ui.inputHasFocus
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 40.dp)
+                    .border(
+                        if (fieldFocused) 2.dp else 1.dp,
+                        if (fieldFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                        RoundedCornerShape(4.dp),
+                    )
+                    .padding(end = if (canAttach) 0.dp else 8.dp),
+                // Emoji button at the start of the box and the attach button at its end, both kept
+                // on the bottom line as the box grows.
+                verticalAlignment = Alignment.Bottom,
+            ) {
+                IconButton(
+                    onClick = {
+                        fieldControl.hideKeyboard()
+                        onShowEmojiPickerChange(true)
                     },
-					textStyle = inputTextStyle,
-					keyboardOptions = KeyboardOptions(imeAction = ImeAction.Default),
-					keyboardActions = KeyboardActions(onSend = { sendNow() }),
-					singleLine = false,
-					// Grow with content up to 6 visible lines before scrolling internally.
-					maxLines = 6,
-					minLines = 1,
-					interactionSource = interactionSource,
-					decorationBox = { innerTextField ->
-						OutlinedTextFieldDefaults.DecorationBox(
-							value = input.text,
-							// Emoji button at the start of the box and the attach button at its end, both kept
-							// on the bottom line as the box grows.
-							innerTextField = {
-								Row(verticalAlignment = Alignment.Bottom) {
-									IconButton(
-										onClick = {
-											keyboard?.hide()
-											onShowEmojiPickerChange(true)
-										},
-										modifier = Modifier.minimumInteractiveComponentSize().size(40.dp).focusHighlight(CircleShape),
-									) {
-										Icon(
-											imageVector = Icons.Default.EmojiEmotions,
-											contentDescription = stringResource(R.string.chat_cd_emoji),
-											tint = MaterialTheme.colorScheme.onSurfaceVariant,
-											modifier = Modifier.size(20.dp),
-										)
-									}
-									Box(
-										Modifier
-											.weight(1f)
-											.heightIn(min = 40.dp)
-											.padding(vertical = 9.dp),
-										contentAlignment = Alignment.CenterStart,
-									) {
-										// The field's name, kept once there's a draft (drawn in a transparent
-										// colour then), so a screen reader still says "Message" with what's
-										// typed, as text fields' labels do. Transparent text, unlike a zero
-										// alpha, stays in the accessibility tree.
-										Text(
-											text = stringResource(R.string.chat_message_label),
-											color = if (input.text.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color.Transparent,
-											style = inputTextStyle,
-											maxLines = 1,
-											overflow = TextOverflow.Ellipsis,
-										)
-										innerTextField()
-									}
-									if (canAttach) {
-										// One button throughout, busy while uploading, so focus stays on it rather than being
-										// lost when it's swapped for a spinner. Live only while uploading, so the screen
-										// reader hears it start, and "Uploaded" (spoken when it ends) isn't talked over.
-										val uploadName = stringResource(R.string.chat_cd_upload_file)
-										val uploadingText = stringResource(R.string.paste_uploading)
-										IconButton(
-											onClick = { if (!uploading) filePicker.launchPicker(ctxUpload, arrayOf("*/*")) },
-											modifier = Modifier
-												.minimumInteractiveComponentSize()
-												.size(40.dp)
-												.focusHighlight(CircleShape)
-												.semantics {
-													contentDescription = uploadName
-													if (uploading) {
-														liveRegion = LiveRegionMode.Polite
-														stateDescription = uploadingText
-													}
-												},
-										) {
-											if (uploading) {
-												CircularProgressIndicator(
-													modifier = Modifier.size(18.dp).clearAndSetSemantics {},
-													strokeWidth = 2.dp
-												)
-											} else {
-												Icon(
-													imageVector = Icons.Default.AttachFile,
-													contentDescription = null,
-													tint = MaterialTheme.colorScheme.onSurfaceVariant,
-													modifier = Modifier.size(20.dp),
-												)
-											}
-										}
-									}
-								}
-							},
-							enabled = true,
-							singleLine = false,
-							visualTransformation = VisualTransformation.None,
-							interactionSource = interactionSource,
-							placeholder = null,
-							contentPadding = PaddingValues(start = 0.dp, end = if (canAttach) 0.dp else 8.dp, top = 0.dp, bottom = 0.dp),
-							colors = tfColors,
-							container = {
-								OutlinedTextFieldDefaults.Container(
-									enabled = true,
-									isError = false,
-									interactionSource = interactionSource,
-									colors = tfColors,
-									shape = RoundedCornerShape(4.dp)
-								)
-							}
-						)
-					}
-				)
+                    modifier = Modifier.minimumInteractiveComponentSize().size(40.dp).focusHighlight(CircleShape),
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.EmojiEmotions,
+                        contentDescription = stringResource(R.string.chat_cd_emoji),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 40.dp)
+                        .padding(vertical = 9.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    // Kept short: the messages are on screen to explore by touch, and Jump to
+                    // unread is a button. Only stopping the text-to-speech engine has nowhere
+                    // else to be, as TalkBack's own gestures stop only TalkBack.
+                    // With suggestions showing, moving through them and using one, without leaving
+                    // the field; each is read out as it's chosen.
+                    MessageField(
+                        value = input,
+                        onValueChange = { new ->
+                            input = closeEmoji(input, new) ?: new
+                            onTypingChanged(input.text)
+                        },
+                        label = stringResource(R.string.chat_message_label),
+                        textStyle = inputTextStyle,
+                        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        cursorColor = MaterialTheme.colorScheme.primary,
+                        background = selectedBgColor?.let { mircColor(it) } ?: Color.Unspecified,
+                        onFocusChange = onInputHasFocusChange,
+                        onKey = fieldKey,
+                        actions = fieldActions,
+                        menu = formatMenu,
+                        suggestionsBottom = barTop,
+                        suggestions = suggestionsContent,
+                        control = fieldControl,
+                        modifier = Modifier.fillMaxWidth().focusRequester(inputFocus),
+                    )
+                }
+                if (canAttach) {
+                    // One button throughout, busy while uploading, so focus stays on it rather than being
+                    // lost when it's swapped for a spinner. Live only while uploading, so the screen
+                    // reader hears it start, and "Uploaded" (spoken when it ends) isn't talked over.
+                    val uploadName = stringResource(R.string.chat_cd_upload_file)
+                    val uploadingText = stringResource(R.string.paste_uploading)
+                    IconButton(
+                        onClick = { if (!uploading) filePicker.launchPicker(ctxUpload, arrayOf("*/*")) },
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .size(40.dp)
+                            .focusHighlight(CircleShape)
+                            .semantics {
+                                contentDescription = uploadName
+                                if (uploading) {
+                                    liveRegion = LiveRegionMode.Polite
+                                    stateDescription = uploadingText
+                                }
+                            },
+                    ) {
+                        if (uploading) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp).clearAndSetSemantics {},
+                                strokeWidth = 2.dp
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Default.AttachFile,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    }
+                }
+            }
 
             if (isChannel && (canKick || canBan || canTopic)) {
                 val opsInteraction = remember { MutableInteractionSource() }

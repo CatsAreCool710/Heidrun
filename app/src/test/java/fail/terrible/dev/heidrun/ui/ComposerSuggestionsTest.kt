@@ -18,22 +18,19 @@
 
 package fail.terrible.dev.heidrun.ui
 
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import androidx.activity.ComponentActivity
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
@@ -48,24 +45,27 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The message field moves through the suggestions above it and uses one, by action or key. */
+/**
+ * The message field moves through the suggestions in the pop-up attached to it and uses one, by
+ * action or key. It's an Android text box, driven here as a keyboard and the screen reader do.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class ComposerSuggestionsTest {
     @get:Rule
-    val rule = createComposeRule()
+    val rule = createAndroidComposeRule<ComponentActivity>()
 
     private val input = mutableStateOf(TextFieldValue(""))
     private val sent = mutableListOf<String>()
+    private val focus = FocusRequester()
 
     private fun show(state: UiState = UiState(), nicks: List<String> = emptyList()) {
         rule.setContent {
-            val focus = remember { FocusRequester() }
             ChatComposer(
                 boldActive = false, buffersByNet = emptyMap(), canBan = false, canKick = false, canTopic = false,
                 chatTextStyle = TextStyle(), completionNicks = nicks, draftFor = { Draft("", 0) },
-                focusManager = LocalFocusManager.current, formatMenu = {}, inputFocus = focus,
-                inputFormatting = MircInputTransformation(), onInputHasFocusChange = {}, inputHistory = mutableListOf("an old line"),
+                focusManager = LocalFocusManager.current, formatMenu = emptyList(), inputFocus = focus,
+                onInputHasFocusChange = {}, inputHistory = mutableListOf("an old line"),
                 isChannel = true, italicActive = false, liveInputState = { input }, liveSelected = { "net::#chan" },
                 messages = emptyList(), netName = { it }, networkIconOf = { null }, nicklist = nicks,
                 onDraftChanged = { _, _, _ -> }, onSelectBuffer = {}, onSend = { sent += it }, onTypingChanged = {},
@@ -84,14 +84,21 @@ class ComposerSuggestionsTest {
         rule.waitForIdle()
     }
 
-    private val field get() = rule.onNode(hasSetTextAction())
+    private fun find(v: View): MessageEditText? =
+        v as? MessageEditText ?: (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { find(g.getChildAt(it)) } }
 
-    private fun actionLabels(): List<String> =
-        field.fetchSemanticsNode().config.getOrNull(SemanticsActions.CustomActions).orEmpty().map { it.label }
+    private val field: MessageEditText get() = find(rule.activity.window.decorView)!!
+
+    /** The field's own actions, apart from the text box's Enter. */
+    private fun actionLabels(): List<String> = rule.runOnIdle {
+        field.createAccessibilityNodeInfo().actionList.filter { it.id != android.R.id.accessibilityActionImeEnter }.mapNotNull { it.label?.toString() }
+    }
 
     private fun act(label: String) {
-        val action = field.fetchSemanticsNode().config[SemanticsActions.CustomActions].first { it.label == label }
-        rule.runOnIdle { action.action() }
+        rule.runOnIdle {
+            val node = field.createAccessibilityNodeInfo()
+            field.performAccessibilityAction(node.actionList.first { it.label == label }.id, null)
+        }
         rule.waitForIdle()
     }
 
@@ -103,10 +110,13 @@ class ComposerSuggestionsTest {
             .firstOrNull { it.isNotEmpty() }.orEmpty()
     }
 
-    @OptIn(ExperimentalTestApi::class)
-    private fun key(k: Key) {
-        field.performSemanticsAction(SemanticsActions.RequestFocus)
-        field.performKeyInput { pressKey(k) }
+    /** Presses [code] on a physical keyboard, with the message field focused. */
+    private fun key(code: Int) {
+        rule.runOnIdle { field.requestFocus() }
+        rule.runOnIdle {
+            rule.activity.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
+            rule.activity.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
+        }
         rule.waitForIdle()
     }
 
@@ -143,12 +153,12 @@ class ComposerSuggestionsTest {
     fun downAndEnterUseASuggestionAndEnterAloneStillSends() {
         show()
         type("/jo")
-        key(Key.DirectionDown)
-        key(Key.Enter)
+        key(KeyEvent.KEYCODE_DPAD_DOWN)
+        key(KeyEvent.KEYCODE_ENTER)
         assertEquals("/join ", input.value.text)
         assertEquals(emptyList<String>(), sent)
         type(":nosuchemojiword")
-        key(Key.Enter)
+        key(KeyEvent.KEYCODE_ENTER)
         assertEquals(listOf(":nosuchemojiword"), sent)
     }
 
@@ -156,7 +166,7 @@ class ComposerSuggestionsTest {
     fun tabUsesTheFirstNick() {
         show(nicks = listOf("@alice", "bob"))
         type("@al")
-        key(Key.Tab)
+        key(KeyEvent.KEYCODE_TAB)
         assertEquals("alice: ", input.value.text)
     }
 
@@ -164,7 +174,7 @@ class ComposerSuggestionsTest {
     fun escapeHidesThemUntilTheTextChanges() {
         show()
         type("/jo")
-        key(Key.Escape)
+        key(KeyEvent.KEYCODE_ESCAPE)
         assertEquals(emptyList<String>(), actionLabels())
         type("/joi")
         assertEquals(listOf("Next suggestion", "Previous suggestion", "Use suggestion"), actionLabels())
@@ -173,7 +183,7 @@ class ComposerSuggestionsTest {
     @Test
     fun withoutSuggestionsUpStillRecallsTheLastMessage() {
         show()
-        key(Key.DirectionUp)
+        key(KeyEvent.KEYCODE_DPAD_UP)
         assertEquals("an old line", input.value.text)
     }
 
@@ -183,9 +193,33 @@ class ComposerSuggestionsTest {
         EmojiAssets.load(ApplicationProvider.getApplicationContext(), "en") { true }
         show()
         type("love you :jacol")
-        field.performSemanticsAction(SemanticsActions.RequestFocus)
-        field.performTextInput(":")
+        rule.runOnIdle { field.requestFocus(); field.text.append(":") }
         rule.waitForIdle()
         assertEquals("love you 🎃", input.value.text)
+    }
+
+    @Test
+    fun theSuggestionsShowInAPopUpAttachedToTheField() {
+        show()
+        rule.runOnIdle { focus.requestFocus() }
+        rule.waitForIdle()
+        assertTrue(rule.runOnIdle { field.hasFocus() })
+        type("/jo")
+        assertTrue(rule.onAllNodesWithText("/join").fetchSemanticsNodes().isNotEmpty())
+        type("")
+        assertTrue(rule.onAllNodesWithText("/join").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun typingInTheBoxReachesTheComposerAndItsNameIsMessage() {
+        show()
+        rule.runOnIdle { field.setText("hello") }
+        rule.waitForIdle()
+        assertEquals("hello", input.value.text)
+        val label = rule.runOnIdle {
+            val box = field.parent as ViewGroup
+            (0 until box.childCount).map { box.getChildAt(it) }.filterIsInstance<android.widget.TextView>().first { it.labelFor == field.id }
+        }
+        assertEquals("Message", label.text.toString())
     }
 }

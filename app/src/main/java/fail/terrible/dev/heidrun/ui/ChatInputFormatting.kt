@@ -19,6 +19,16 @@
 
 package fail.terrible.dev.heidrun.ui
 
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Typeface
+import android.text.Spannable
+import android.text.Spanned
+import android.text.style.BackgroundColorSpan
+import android.text.style.ForegroundColorSpan
+import android.text.style.ReplacementSpan
+import android.text.style.StyleSpan
+import android.text.style.UnderlineSpan
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -30,18 +40,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.TransformedText
-import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import fail.terrible.dev.heidrun.isAsciiDigit
@@ -137,25 +138,49 @@ internal fun clearFormat(v: TextFieldValue): TextFieldValue {
     return TextFieldValue(t.substring(0, s) + inner + t.substring(e), TextRange(s, s + inner.length))
 }
 
-/** Shows mIRC formatting in the input as it will look, with the control codes hidden. */
-internal class MircInputTransformation : VisualTransformation {
-    override fun filter(text: AnnotatedString): TransformedText {
-        val raw = text.text
-        if (raw.none { it < ' ' && it != '\n' && it != '\t' }) return TransformedText(text, OffsetMapping.Identity)
-        val out = AnnotatedString.Builder(raw.length)
-        val toOut = IntArray(raw.length + 1)
-        val toRaw = ArrayList<Int>(raw.length + 1)
-        var bold = false
-        var italic = false
-        var underline = false
-        var fg: Int? = null
-        var bg: Int? = null
-        var i = 0
-        while (i < raw.length) {
-            toOut[i] = out.length
-            val c = raw[i]
-            if (c == '\u0003') {
-                var j = i + 1
+/** The formatting [showMircFormatting] puts on the message field, so it can take it off again. */
+private interface ShownFormat
+private class ShownBold : StyleSpan(Typeface.BOLD), ShownFormat
+private class ShownItalic : StyleSpan(Typeface.ITALIC), ShownFormat
+private class ShownUnderline : UnderlineSpan(), ShownFormat
+private class ShownColour(colour: Int) : ForegroundColorSpan(colour), ShownFormat
+private class ShownBackground(colour: Int) : BackgroundColorSpan(colour), ShownFormat
+
+/** A formatting code, drawn as nothing. */
+private class HiddenCode : ReplacementSpan(), ShownFormat {
+    override fun getSize(paint: Paint, text: CharSequence?, start: Int, end: Int, fm: Paint.FontMetricsInt?) = 0
+    override fun draw(canvas: Canvas, text: CharSequence?, start: Int, end: Int, x: Float, top: Int, y: Int, bottom: Int, paint: Paint) = Unit
+}
+
+/** Shows mIRC formatting in the message field's [text] as it will look, with the control codes hidden. */
+internal fun showMircFormatting(text: Spannable) {
+    text.getSpans(0, text.length, ShownFormat::class.java).forEach { text.removeSpan(it) }
+    val raw = text.toString()
+    if (raw.none { it < ' ' && it != '\n' && it != '\t' }) return
+    var bold = false
+    var italic = false
+    var underline = false
+    var fg: Int? = null
+    var bg: Int? = null
+    var runStart = 0
+    fun put(span: Any, end: Int) = text.setSpan(span, runStart, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    // Puts the formatting in force on the text since the last code.
+    fun close(end: Int) {
+        if (end <= runStart) return
+        if (bold) put(ShownBold(), end)
+        if (italic) put(ShownItalic(), end)
+        if (underline) put(ShownUnderline(), end)
+        fg?.let { f -> mircColor(f)?.let { put(ShownColour(it.toArgb()), end) } }
+        bg?.let { b -> mircColor(b)?.let { put(ShownBackground(it.toArgb()), end) } }
+    }
+    var i = 0
+    while (i < raw.length) {
+        val c = raw[i]
+        if (c >= ' ' || c == '\n' || c == '\t') { i++; continue }
+        close(i)
+        var j = i + 1
+        when (c) {
+            '\u0003' -> {
                 val fgDigits = StringBuilder()
                 while (j < raw.length && fgDigits.length < 2 && raw[j].isAsciiDigit()) fgDigits.append(raw[j++])
                 val bgDigits = StringBuilder()
@@ -168,36 +193,15 @@ internal class MircInputTransformation : VisualTransformation {
                     fg = fgDigits.toString().toInt()
                     if (bgDigits.isNotEmpty()) bg = bgDigits.toString().toInt()
                 }
-                for (x in i until j) toOut[x] = out.length
-                i = j
-                continue
             }
-            when (c) {
-                '\u0002' -> bold = !bold
-                '\u001D' -> italic = !italic
-                '\u001F' -> underline = !underline
-                '\u000F' -> { bold = false; italic = false; underline = false; fg = null; bg = null }
-                else -> if (c < ' ' && c != '\n' && c != '\t') Unit else {
-                    toRaw.add(i)
-                    out.withStyle(
-                        SpanStyle(
-                            fontWeight = if (bold) FontWeight.Bold else null,
-                            fontStyle = if (italic) FontStyle.Italic else null,
-                            textDecoration = if (underline) TextDecoration.Underline else null,
-                            color = fg?.let { mircColor(it) } ?: Color.Unspecified,
-                            background = bg?.let { mircColor(it) } ?: Color.Unspecified,
-                        )
-                    ) { append(c) }
-                }
-            }
-            i++
+            '\u0002' -> bold = !bold
+            '\u001D' -> italic = !italic
+            '\u001F' -> underline = !underline
+            '\u000F' -> { bold = false; italic = false; underline = false; fg = null; bg = null }
         }
-        toOut[raw.length] = out.length
-        toRaw.add(raw.length)
-        val mapping = object : OffsetMapping {
-            override fun originalToTransformed(offset: Int) = toOut[offset.coerceIn(0, raw.length)]
-            override fun transformedToOriginal(offset: Int) = toRaw[offset.coerceIn(0, toRaw.size - 1)]
-        }
-        return TransformedText(out.toAnnotatedString(), mapping)
+        text.setSpan(HiddenCode(), i, j, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        i = j
+        runStart = j
     }
+    close(raw.length)
 }

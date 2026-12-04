@@ -49,4 +49,4 @@ You can also email [jticket@terrible.fail](mailto:jticket@terrible.fail) or find
 
 ## License
 
-Heidrun and these docs are free software under the GNU General Public License, version 3 or later. The scripting guide and the protocol documents come from HexDroid, by boxlabs. The libraries, fonts and sounds Heidrun includes, and their licences, are listed in the app under About, Licences.
+Heidrun and these docs are free software under the GNU General Public License, version 3 or later. The scripting guide and the protocol documents come from HexDroid, by boxlabs. The libraries, fonts, sounds and emoji data Heidrun includes, and their licences, are listed in the app under About, Licences.

@@ -86,7 +86,8 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Light, dark, Matrix, Terminal and high-contrast themes; adjustable fonts; 16 languages
 - History kept on the phone, off until you turn it on: scrollback across restarts, Find in conversation, `/lastlog` and `/scrollback`, a search of everything kept, closed conversations to reopen, and export as text
 - Chat logs as text, a file for each conversation or for each day or month, kept as long as you choose
-- `/sysinfo`, with a switch for each part and what it sends, those that reveal more off until chosen; and `/np` for what's playing, announced in a buffer if you like
+- `/sysinfo`, with a switch for each part and what it sends, those that reveal more off until chosen; and `/np` for what's playing, announced in a buffer if you like. Each is off entirely until you turn it on in Extras
+- An emoji picker with search by name in your language, Unicode's latest emoji and a skin tone choice
 - Server notices for IRC operators, sorted by kind, each shown and read aloud, shown only or hidden, with its own sound
 - Backup/restore: network profiles and settings exported as JSON
 
@@ -203,7 +204,7 @@ Most of Heidrun's sounds come from [irssi-sound](https://git.stormux.org/storm/i
 
 Off-the-Record uses [otr4j](https://github.com/jitsi/otr4j), under the Apache License 2.0.
 
-Every library, font and sound Heidrun includes, with its licence, is listed in About, Licences; the texts are in [app/src/main/assets/licenses](app/src/main/assets/licenses).
+Every library, font, sound and emoji list Heidrun includes, with its licence, is listed in About, Licences; the texts are in [app/src/main/assets/licenses](app/src/main/assets/licenses).
 
 ```
 This program is free software: you can redistribute it and/or modify

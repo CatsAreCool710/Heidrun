@@ -11,7 +11,7 @@ Next, the Permissions screen offers these. Nothing is asked until you choose it:
 - **Notifications**: choose Allow, and Android asks whether Heidrun may show notifications. Allow it if you want to hear about mentions and private messages while Heidrun is in the background.
 - **Stay connected**: choose Allow, and Android asks whether Heidrun may always run in the background. Allow it, so Android doesn't close Heidrun with the screen off. **Tips for your phone** opens [dontkillmyapp.com](https://dontkillmyapp.com/)'s page for your phone's maker, which covers the extra settings some makers add.
 - **Devices on your network**, on Android 17 and later: choose Allow if you connect to a server or bouncer on your home network, or send files and chats directly to people on the same network. Servers on the internet don't need it.
-- **Now playing (optional)**: only `/np`, which sends the music or podcast that's playing, needs it. Allow opens Android's notification access for Heidrun, which it uses only to see what's playing when you type `/np`. If Android says the setting is restricted, open Heidrun's app info, choose More options, then Allow restricted settings.
+- **Now playing (optional)**: only `/np`, which sends the music or podcast that's playing, needs it. Allow opens Android's notification access for Heidrun, which it uses only to see what's playing when you type `/np`. `/np` also needs **Use now playing**, in Settings, Extras, which is off to start with. If Android says the setting is restricted, open Heidrun's app info, choose More options, then Allow restricted settings.
 
 Choose Continue when you're done. You can change them later in Android's settings.
 

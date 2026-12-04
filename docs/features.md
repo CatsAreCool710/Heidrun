@@ -52,7 +52,7 @@ Heidrun supports a wide range of IRCv3 features, including chat history, read ma
 
 - TLS by default, with a warning before any unencrypted connection.
 - End-to-end encryption for channels and private messages: +AGE, +AGM and FiSH, and Off-the-Record (OTR) for queries with irssi-otr, Pidgin and other OTR clients. See [Encryption](encryption.md).
-- About, Licences lists Heidrun's licence and those of every library, font and sound it includes.
+- About, Licences lists Heidrun's licence and those of every library, font, sound and emoji list it includes.
 - Trust on first use for self-signed certificates.
 - No ads, no trackers, no account. See [Privacy](privacy.md).
 

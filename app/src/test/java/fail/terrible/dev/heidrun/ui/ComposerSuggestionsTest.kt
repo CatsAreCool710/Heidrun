@@ -32,10 +32,12 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.data.Draft
 import org.junit.Assert.assertEquals
@@ -173,5 +175,17 @@ class ComposerSuggestionsTest {
         show()
         key(Key.DirectionUp)
         assertEquals("an old line", input.value.text)
+    }
+
+    @Test
+    fun typingTheSecondColonTurnsTheNameIntoItsEmoji() {
+        EmojiAssets.forget()
+        EmojiAssets.load(ApplicationProvider.getApplicationContext(), "en") { true }
+        show()
+        type("love you :jacol")
+        field.performSemanticsAction(SemanticsActions.RequestFocus)
+        field.performTextInput(":")
+        rule.waitForIdle()
+        assertEquals("love you 🎃", input.value.text)
     }
 }

@@ -49,6 +49,7 @@ class CustomReactionDialogTest {
 
     @Before
     fun loadEmoji() {
+        EmojiAssets.forget()
         EmojiAssets.load(ctx, "en") { true }
     }
 

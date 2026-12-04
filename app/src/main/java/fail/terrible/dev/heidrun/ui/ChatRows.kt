@@ -139,6 +139,10 @@ internal fun emojiQuery(text: String): String? {
     return token.takeIf { t -> t.length >= 2 && t.all { it.isLetterOrDigit() || it == '_' || it == '-' } }
 }
 
+/** The name in a ":name:" just closed at the end of [text], as "thumbs_up" in "nice :thumbs_up:", else null. */
+internal fun closedEmojiName(text: String): String? =
+    text.takeIf { it.endsWith(':') }?.let { emojiQuery(it.dropLast(1)) }
+
 /**
  * Tab completion of the word before [cursor] in [text] against [nicks], for anyone with a
  * physical keyboard: the first match, alphabetically, or while [previous] is still what the field

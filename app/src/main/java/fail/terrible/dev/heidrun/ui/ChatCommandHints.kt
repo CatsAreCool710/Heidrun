@@ -570,7 +570,7 @@ internal fun nickCompletion(nick: String, prefix: String, inputText: String): St
 
 /** The emoji [EmojiHints] suggests for ":[query]", in skin tone [tone], each once. */
 internal fun emojiMatches(query: String, data: EmojiData, tone: Int): List<String> =
-    data.search(query).take(EMOJI_HINTS_MAX).map { data.toned(it, tone) }.distinct()
+    data.suggest(query).take(EMOJI_HINTS_MAX).map { data.toned(it, tone) }.distinct()
 
 /** Says a row of suggestions is a list of [count], so each is read as "1 of [count]" and so on. */
 private fun Modifier.suggestionList(count: Int): Modifier =

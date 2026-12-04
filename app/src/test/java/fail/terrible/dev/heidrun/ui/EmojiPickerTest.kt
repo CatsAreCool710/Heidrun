@@ -50,7 +50,8 @@ class EmojiPickerTest {
     val rule = createComposeRule()
 
     private val ctx = ApplicationProvider.getApplicationContext<Context>()
-    private fun data(lang: String = "en", draws: (String) -> Boolean = { true }) = EmojiAssets.load(ctx, lang, draws)
+    private fun data(lang: String = "en", draws: (String) -> Boolean = { true }) =
+        EmojiAssets.forget().let { EmojiAssets.load(ctx, lang, draws) }
 
     @Test
     fun everyPageHasItsEmojiInUnicodesOrder() {

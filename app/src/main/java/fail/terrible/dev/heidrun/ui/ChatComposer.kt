@@ -336,6 +336,19 @@ internal fun ChatComposer(
         pickWhole(t.substring(0, t.lastIndexOf(':')) + e)
         EmojiRecents.add(composerCtx, e)
     }
+    /**
+     * A ":name:" just closed with its second colon becomes its emoji, as ":heart:" does ❤️: the
+     * first suggestion for the name, in the skin tone chosen. Null when [after] isn't that.
+     */
+    fun closeEmoji(before: TextFieldValue, after: TextFieldValue): TextFieldValue? {
+        if (after.text.length <= before.text.length || !after.selection.collapsed || after.selection.start != after.text.length) return null
+        val name = closedEmojiName(after.text) ?: return null
+        val data = emojiData ?: return null
+        val e = data.suggest(name).firstOrNull()?.let { data.toned(it, state.settings.emojiSkinTone) } ?: return null
+        val t = after.text.dropLast(name.length + 2) + e
+        EmojiRecents.add(composerCtx, e)
+        return TextFieldValue(t, TextRange(t.length))
+    }
 
     // The suggestions showing, each as it's read and what picking it does, for the message
     // field's actions and keys as well as the row above it. suggestionAt is the one chosen from
@@ -789,8 +802,8 @@ internal fun ChatComposer(
             BasicTextField(
                 value = input,
                 onValueChange = { new ->
-                    input = new
-                    onTypingChanged(new.text)
+                    input = closeEmoji(input, new) ?: new
+                    onTypingChanged(input.text)
                 },
 					cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
 					visualTransformation = inputFormatting,

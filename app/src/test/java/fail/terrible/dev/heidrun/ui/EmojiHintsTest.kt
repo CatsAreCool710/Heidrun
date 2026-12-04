@@ -45,7 +45,7 @@ class EmojiHintsTest {
     val rule = createComposeRule()
 
     private val ctx = ApplicationProvider.getApplicationContext<Context>()
-    private fun data() = EmojiAssets.load(ctx, "en") { true }
+    private fun data() = EmojiAssets.forget().let { EmojiAssets.load(ctx, "en") { true } }
 
     @Test
     fun aColonAndAWordAtTheEndAskForEmoji() {
@@ -93,5 +93,30 @@ class EmojiHintsTest {
         val second = rule.onNodeWithText(emojiMatches("heart", d, 0)[1]).fetchSemanticsNode()
         val item = generateSequence(second) { it.parent }.firstNotNullOf { it.config.getOrNull(SemanticsProperties.CollectionItemInfo) }
         assertEquals(1, item.columnIndex)
+    }
+
+    @Test
+    fun aNameIsFoundWholeBeforeAsPartOfAWord() {
+        val d = data()
+        assertEquals("❤️", d.suggest("heart").first())
+        assertEquals("❤️", d.suggest("redheart").first())
+        assertEquals("❤️", d.suggest("red_heart").first())
+        assertEquals("💔", d.suggest("broken").first())
+    }
+
+    @Test
+    fun withNoMatchTheLettersInOrderFindIt() {
+        val d = data()
+        assertEquals("🎃", d.suggest("jacol").first())
+        assertEquals(emptyList<String>(), d.suggest("zzqq"))
+    }
+
+    @Test
+    fun aSecondColonClosesTheName() {
+        assertEquals("heart", closedEmojiName("love you :heart:"))
+        assertEquals("thumbs_up", closedEmojiName(":thumbs_up:"))
+        assertNull(closedEmojiName("at 12:30:"))
+        assertNull(closedEmojiName("ok :D:"))
+        assertNull(closedEmojiName(":heart"))
     }
 }

@@ -93,6 +93,43 @@ internal class EmojiData(
         return byName + byKeyword
     }
 
+    /** Each emoji's names in the languages searched, letters and digits alone: "redheart". */
+    private val squashedNames: Map<String, List<String>> by lazy {
+        all.associateWith { e -> words.mapNotNull { it[e]?.name?.replace(" ", "") } }
+    }
+
+    /**
+     * What ":[query]" suggests, best first: the emoji named [query], spaces and punctuation aside
+     * ("redheart" is ❤️); then those [search] finds with a name holding each word whole, shortest
+     * name first, so "heart" puts ❤️ red heart before 💔 broken heart; then the rest it finds.
+     * When it finds none, those whose name starts with [query]'s first letter and holds the rest
+     * in order, as "jacol" does jack-o-lantern, shortest first.
+     */
+    fun suggest(query: String): List<String> {
+        val q = foldForSearch(query).replace(NOT_WORD, "")
+        if (q.isEmpty()) return emptyList()
+        val typed = foldForSearch(query).split(NOT_WORD).filter { it.isNotEmpty() }
+        fun shortest(e: String) = squashedNames[e].orEmpty().minOfOrNull { it.length } ?: Int.MAX_VALUE
+        val exact = all.filter { e -> squashedNames[e].orEmpty().any { it == q } }
+        val found = search(query)
+        val whole = found.filter { e -> words.any { w -> w[e]?.name?.let { n -> typed.all { " $it " in n } } == true } }
+            .sortedBy(::shortest)
+        return (exact + whole + found).distinct().ifEmpty { loosely(q) }
+    }
+
+    /** Emoji whose name starts with [q]'s first letter and holds the rest of it in order. */
+    private fun loosely(q: String): List<String> {
+        if (q.length < 2) return emptyList()
+        fun inOrder(name: String): Boolean {
+            var i = 0
+            for (c in name) if (i < q.length && c == q[i]) i++
+            return i == q.length
+        }
+        return all.mapNotNull { e ->
+            squashedNames[e].orEmpty().filter { it.startsWith(q[0]) && inOrder(it) }.minOfOrNull { it.length }?.let { e to it }
+        }.sortedBy { it.second }.map { it.first }
+    }
+
     companion object {
         /** Parses emoji.tsv, keeping only what [draws] says this phone can draw. */
         fun pagesFrom(lines: Sequence<String>, draws: (String) -> Boolean): Map<String, List<String>> =
@@ -126,6 +163,12 @@ internal object EmojiAssets {
 
     /** What's already loaded for [lang], if anything, so reopening the picker doesn't wait. */
     fun cached(lang: String): EmojiData? = loaded?.takeIf { it.first == lang }?.second
+
+    /** Drops what's loaded, so a test's own load isn't an earlier test's. */
+    @androidx.annotation.VisibleForTesting
+    internal fun forget() {
+        loaded = null
+    }
 
     /** [draws] says what the phone can draw; left out, it's the phone's own answer, kept by [EmojiDrawCache]. */
     fun load(ctx: Context, lang: String, draws: ((String) -> Boolean)? = null): EmojiData {

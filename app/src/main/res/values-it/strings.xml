@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Attiva prima «%1$s».</string>
     <string name="kit_turn_on_first_in">Attiva prima «%1$s», in %2$s.</string>
+    <string name="kit_added">Aggiunto: %1$s</string>
+    <string name="kit_deleted">Eliminato: %1$s</string>
+    <string name="kit_space">Spazio</string>
+    <string name="kit_new_line">Nuova riga</string>
     <string name="kit_turn_on_either">Attiva prima «%1$s» o «%2$s».</string>
     <string name="kit_not_used_while_filled">Non usato finché «%1$s» è compilato.</string>
     <string name="save">Salva</string>

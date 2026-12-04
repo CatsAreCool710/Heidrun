@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s：%2$s</string>
     <string name="kit_turn_on_first">先に「%1$s」をオンにしてください。</string>
     <string name="kit_turn_on_first_in">先に%2$sの「%1$s」をオンにしてください。</string>
+    <string name="kit_added">%1$sを追加しました</string>
+    <string name="kit_deleted">%1$sを削除しました</string>
+    <string name="kit_space">スペース</string>
+    <string name="kit_new_line">改行</string>
     <string name="kit_turn_on_either">先に「%1$s」か「%2$s」をオンにしてください。</string>
     <string name="kit_not_used_while_filled">「%1$s」に入力がある間は使われません。</string>
     <string name="save">保存</string>

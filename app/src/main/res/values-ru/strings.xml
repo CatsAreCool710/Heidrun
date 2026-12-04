@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Сначала включите «%1$s».</string>
     <string name="kit_turn_on_first_in">Сначала включите «%1$s» в разделе %2$s.</string>
+    <string name="kit_added">Добавлено: %1$s</string>
+    <string name="kit_deleted">Удалено: %1$s</string>
+    <string name="kit_space">Пробел</string>
+    <string name="kit_new_line">Новая строка</string>
     <string name="kit_turn_on_either">Сначала включите «%1$s» или «%2$s».</string>
     <string name="kit_not_used_while_filled">Не используется, пока заполнено «%1$s».</string>
     <string name="save">Сохранить</string>

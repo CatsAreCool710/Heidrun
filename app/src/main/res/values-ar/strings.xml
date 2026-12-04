@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">شغّل «%1$s» أولًا.</string>
     <string name="kit_turn_on_first_in">شغّل „%1$s“ أولًا، ضمن %2$s.</string>
+    <string name="kit_added">تمت إضافة %1$s</string>
+    <string name="kit_deleted">تم حذف %1$s</string>
+    <string name="kit_space">مسافة</string>
+    <string name="kit_new_line">سطر جديد</string>
     <string name="kit_turn_on_either">شغّل „%1$s“ أو „%2$s“ أولًا.</string>
     <string name="kit_not_used_while_filled">لا يُستخدم ما دام „%1$s“ غير فارغ.</string>
     <string name="save">حفظ</string>

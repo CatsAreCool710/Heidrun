@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Önce “%1$s” seçeneğini aç.</string>
     <string name="kit_turn_on_first_in">Önce %2$s altında “%1$s” seçeneğini açın.</string>
+    <string name="kit_added">%1$s eklendi</string>
+    <string name="kit_deleted">%1$s silindi</string>
+    <string name="kit_space">Boşluk</string>
+    <string name="kit_new_line">Yeni satır</string>
     <string name="kit_turn_on_either">Önce “%1$s” veya “%2$s” seçeneğini açın.</string>
     <string name="kit_not_used_while_filled">“%1$s” doluyken kullanılmaz.</string>
     <string name="save">Kaydet</string>

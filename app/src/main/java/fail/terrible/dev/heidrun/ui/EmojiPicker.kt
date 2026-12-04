@@ -76,6 +76,7 @@ import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.announcedWhenSettled
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
+import fail.terrible.dev.heidrun.ui.kit.rememberTellAdded
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -153,7 +154,9 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit, tone: Int 
  */
 @Composable
 fun ColumnScope.EmojiPanel(onPick: (String) -> Unit, tone: Int = 0, onTone: (Int) -> Unit = {}) {
-    EmojiPickerBody(onPick, tone, onTone, fill = true)
+    // Said, as focus stays on the emoji: nothing else would say the field took it.
+    val tellAdded = rememberTellAdded()
+    EmojiPickerBody({ emoji -> onPick(emoji); tellAdded(emoji) }, tone, onTone, fill = true)
 }
 
 /**

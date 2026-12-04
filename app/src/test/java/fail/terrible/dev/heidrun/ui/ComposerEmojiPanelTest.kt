@@ -19,6 +19,8 @@
 package fail.terrible.dev.heidrun.ui
 
 import android.content.Context
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +30,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
@@ -45,12 +48,14 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /**
  * Insert emoji opens the emoji panel in the keyboard's place under the message field, not over the
  * screen, so the conversation and the field stay within reach; the button then brings the keyboard
- * back, as Back closes the panel.
+ * back, as Back closes the panel. The panel's own keys show the keyboard and delete, and what goes
+ * in or out is said, as focus stays in the panel.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -93,10 +98,17 @@ class ComposerEmojiPanelTest {
         rule.waitForIdle()
     }
 
-    private fun press(description: Int) {
-        rule.onNodeWithContentDescription(ctx.getString(description)).performSemanticsAction(SemanticsActions.OnClick)
+    // The first, in the message row, where the panel has its own Show keyboard too.
+    private fun press(description: Int, which: Int = 0) {
+        rule.onAllNodesWithContentDescription(ctx.getString(description))[which].performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
     }
+
+    private val reader = shadowOf(ctx.getSystemService(AccessibilityManager::class.java))
+
+    private fun said(): List<String> = reader.sentAccessibilityEvents
+        .filter { it.eventType == AccessibilityEvent.TYPE_ANNOUNCEMENT }
+        .map { it.text.joinToString("") }
 
     private fun panelShown(): Boolean =
         rule.onAllNodes(androidx.compose.ui.test.hasText(ctx.getString(R.string.emoji_search))).fetchSemanticsNodes().isNotEmpty()
@@ -110,7 +122,7 @@ class ComposerEmojiPanelTest {
         assertTrue(rule.onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty())
         assertTrue(rule.onAllNodes(isPopup()).fetchSemanticsNodes().isEmpty())
         // Under the message row, not drawn over it.
-        val button = rule.onNodeWithContentDescription(ctx.getString(R.string.chat_cd_keyboard)).fetchSemanticsNode().boundsInRoot
+        val button = rule.onAllNodesWithContentDescription(ctx.getString(R.string.chat_cd_keyboard))[0].fetchSemanticsNode().boundsInRoot
         val search = rule.onNodeWithText(ctx.getString(R.string.emoji_search)).fetchSemanticsNode().boundsInRoot
         assertTrue("panel at ${search.top}, row ends at ${button.bottom}", search.top >= button.bottom)
         press(R.string.chat_cd_keyboard)
@@ -135,6 +147,41 @@ class ComposerEmojiPanelTest {
         press(R.string.chat_cd_emoji)
         rule.runOnIdle { rule.activity.onBackPressedDispatcher.onBackPressed() }
         rule.waitForIdle()
+        assertFalse(ui.showEmojiPicker)
+        assertFalse(panelShown())
+    }
+
+    @Test
+    fun anEmojiPickedIsSaidEachTime() {
+        reader.setEnabled(true)
+        show()
+        press(R.string.chat_cd_emoji)
+        rule.onNodeWithText("😀").performSemanticsAction(SemanticsActions.OnClick)
+        rule.onNodeWithText("😀").performSemanticsAction(SemanticsActions.OnClick)
+        rule.waitForIdle()
+        assertEquals("hi 😀😀", input.value.text)
+        assertEquals(listOf("😀 added", "😀 added"), said())
+    }
+
+    @Test
+    fun deleteTakesTheWholeEmojiAndSaysWhatWent() {
+        reader.setEnabled(true)
+        input.value = TextFieldValue("hi 👍🏽", TextRange("hi 👍🏽".length))
+        show()
+        press(R.string.chat_cd_emoji)
+        press(R.string.delete)
+        assertEquals("hi ", input.value.text)
+        press(R.string.delete)
+        assertEquals("hi", input.value.text)
+        assertEquals(listOf("👍🏽 deleted", "Space deleted"), said())
+        assertTrue(panelShown())
+    }
+
+    @Test
+    fun thePanelsShowKeyboardKeyClosesIt() {
+        show()
+        press(R.string.chat_cd_emoji)
+        press(R.string.chat_cd_keyboard, which = 1)
         assertFalse(ui.showEmojiPicker)
         assertFalse(panelShown())
     }

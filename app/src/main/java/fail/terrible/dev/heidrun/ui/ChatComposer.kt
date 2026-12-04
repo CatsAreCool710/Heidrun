@@ -157,6 +157,7 @@ import fail.terrible.dev.heidrun.ui.kit.KeyboardPanelButton
 import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
 import fail.terrible.dev.heidrun.ui.kit.announced
 import fail.terrible.dev.heidrun.ui.kit.announcedWhenSettled
+import fail.terrible.dev.heidrun.ui.kit.deleteBeforeCursor
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /** How long after a chat opens the emoji data starts loading, so it doesn't slow the chat's own opening. */
@@ -219,6 +220,8 @@ internal fun ChatComposer(
     ui: ChatScreenState,
 ) {
     var input by inputState
+    // Reaches the message field's text box, from the input row and the emoji panel under it.
+    val fieldControl = remember { MessageFieldControl() }
     var historyIndex by conversationUi::historyIndex
     var inputSnapshot by conversationUi::inputSnapshot
     var pendingReply by conversationUi::pendingReply
@@ -782,7 +785,6 @@ internal fun ChatComposer(
                 ),
             )
 
-            val fieldControl = remember { MessageFieldControl() }
             // The field shows formatting as it will look; its text menu has formatting items (see
             // formatMenu).
             val stopSpeakingLabel = stringResource(R.string.review_stop)
@@ -1115,6 +1117,17 @@ internal fun ChatComposer(
             onClose = { onShowEmojiPickerChange(false) },
             fieldFocused = ui.inputHasFocus,
             title = stringResource(R.string.chat_cd_emoji),
+            onShowKeyboard = {
+                onShowEmojiPickerChange(false)
+                fieldControl.showKeyboard()
+            },
+            onDelete = {
+                deleteBeforeCursor(input)?.let { (left, gone) ->
+                    input = left
+                    onTypingChanged(left.text)
+                    gone
+                }
+            },
             content = emojiPanel,
         )
     } // closes Column(Modifier.fillMaxWidth) wrapping typing indicator + Row

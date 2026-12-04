@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Zet eerst ‘%1$s’ aan.</string>
     <string name="kit_turn_on_first_in">Zet eerst ‘%1$s’ aan, onder %2$s.</string>
+    <string name="kit_added">%1$s toegevoegd</string>
+    <string name="kit_deleted">%1$s verwijderd</string>
+    <string name="kit_space">Spatie</string>
+    <string name="kit_new_line">Nieuwe regel</string>
     <string name="kit_turn_on_either">Zet eerst ‘%1$s’ of ‘%2$s’ aan.</string>
     <string name="kit_not_used_while_filled">Niet gebruikt zolang ‘%1$s’ is ingevuld.</string>
     <string name="save">Opslaan</string>

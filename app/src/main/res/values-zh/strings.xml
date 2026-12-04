@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s：%2$s</string>
     <string name="kit_turn_on_first">请先开启“%1$s”。</string>
     <string name="kit_turn_on_first_in">请先在%2$s中打开“%1$s”。</string>
+    <string name="kit_added">已添加%1$s</string>
+    <string name="kit_deleted">已删除%1$s</string>
+    <string name="kit_space">空格</string>
+    <string name="kit_new_line">换行</string>
     <string name="kit_turn_on_either">请先打开“%1$s”或“%2$s”。</string>
     <string name="kit_not_used_while_filled">填写了“%1$s”时不使用。</string>
     <string name="save">保存</string>

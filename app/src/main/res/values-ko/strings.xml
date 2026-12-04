@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">먼저 \'%1$s\'을(를) 켜세요.</string>
     <string name="kit_turn_on_first_in">먼저 %2$s에서 “%1$s”을(를) 켜세요.</string>
+    <string name="kit_added">%1$s 추가됨</string>
+    <string name="kit_deleted">%1$s 삭제됨</string>
+    <string name="kit_space">공백</string>
+    <string name="kit_new_line">줄바꿈</string>
     <string name="kit_turn_on_either">먼저 “%1$s” 또는 “%2$s”을(를) 켜세요.</string>
     <string name="kit_not_used_while_filled">“%1$s”에 내용이 있는 동안에는 쓰이지 않습니다.</string>
     <string name="save">저장</string>

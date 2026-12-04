@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Спершу увімкніть «%1$s».</string>
     <string name="kit_turn_on_first_in">Спершу увімкніть «%1$s» у розділі %2$s.</string>
+    <string name="kit_added">Додано: %1$s</string>
+    <string name="kit_deleted">Видалено: %1$s</string>
+    <string name="kit_space">Пробіл</string>
+    <string name="kit_new_line">Новий рядок</string>
     <string name="kit_turn_on_either">Спершу увімкніть «%1$s» або «%2$s».</string>
     <string name="kit_not_used_while_filled">Не використовується, поки заповнено «%1$s».</string>
     <string name="save">Зберегти</string>

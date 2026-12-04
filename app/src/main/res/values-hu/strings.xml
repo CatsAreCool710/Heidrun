@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Előbb kapcsold be ezt: „%1$s”.</string>
     <string name="kit_turn_on_first_in">Előbb kapcsold be ezt: „%1$s” (%2$s).</string>
+    <string name="kit_added">%1$s hozzáadva</string>
+    <string name="kit_deleted">%1$s törölve</string>
+    <string name="kit_space">Szóköz</string>
+    <string name="kit_new_line">Új sor</string>
     <string name="kit_turn_on_either">Előbb kapcsold be ezt: „%1$s” vagy „%2$s”.</string>
     <string name="kit_not_used_while_filled">Nincs használatban, amíg ez ki van töltve: „%1$s”.</string>
     <string name="save">Mentés</string>

@@ -41,6 +41,10 @@
     <string name="kit_field_problem">%1$s : %2$s</string>
     <string name="kit_turn_on_first">Activez d’abord « %1$s ».</string>
     <string name="kit_turn_on_first_in">Activez d’abord « %1$s », dans %2$s.</string>
+    <string name="kit_added">Ajouté : %1$s</string>
+    <string name="kit_deleted">Supprimé : %1$s</string>
+    <string name="kit_space">Espace</string>
+    <string name="kit_new_line">Nouvelle ligne</string>
     <string name="kit_turn_on_either">Activez d’abord « %1$s » ou « %2$s ».</string>
     <string name="kit_not_used_while_filled">Inutilisé tant que « %1$s » est rempli.</string>
     <string name="save">Enregistrer</string>

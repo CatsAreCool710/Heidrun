@@ -18,7 +18,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 | `bufferKey`, `splitBufferKey`, `NetConnState.fold`, `sameName` | Buffer keys, and comparing names by the server's CASEMAPPING | `UiState.kt`, `IrcViewModelUsers.kt` |
 | `launchLogged` | Background sends and saves, failures logged rather than lost | `IrcViewModelLaunch.kt` |
 | `focusHighlight`, `tvInitialFocus`, `Refocus`, `Modifier.announced`, `tellScreenReader` | Focus, where it starts and where it goes back to, text read as it appears, and saying what a tap did where nothing focused changes | `ui/kit/KitFocus.kt`, `ui/kit/KitAnnounce.kt` |
-| `KeyboardPanel`, `KeyboardPanelButton` | Anything shown in the keyboard's place under a field, such as the emoji, and the button by the field that switches between it and the keyboard | `ui/kit/KitKeyboardPanel.kt` |
+| `KeyboardPanel`, `KeyboardPanelButton`, `deleteBeforeCursor`, `rememberTellAdded` | Anything shown in the keyboard's place under a field, such as the emoji, and the button by the field that switches between it and the keyboard | `ui/kit/KitKeyboardPanel.kt` |
 | `SymbolIcon` | A symbol drawn as an icon, with its spoken label | `ui/kit/KitSymbolIcon.kt` |
 | `secretTransformation`, `SecretToggle`, `dropdownSemantics`, `ChoiceMenuItem` | Used by the parts above, and by the few drop-downs a `ChoicePicker` can't be | `ui/kit/KitSecretField.kt`, `ui/kit/KitDropdown.kt` |
 
@@ -50,7 +50,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 
 **Feedback is a snackbar, not an announcement.** `feedback(text, kind)` shows a snackbar while Heidrun is in front: text everyone sees, and a polite live region every reader reads. Android 16 deprecates `announceForAccessibility` and `TYPE_ANNOUNCEMENT`, which readers may ignore. In the background it's a toast. Only report what isn't already plain: a switch that flipped says so itself. The one exception is `tellScreenReader`, for what a tap did that a sighted user sees happen but nothing focused will say, such as an emoji put in the field while focus stays on the emoji: it says the same words each time, where a live region doesn't repeat itself, and shows nothing more on screen. When a bouncer answers a command started from a screen, `speakRepliesFrom` shows its answer the same way.
 
-**Panels take the keyboard's place, not the screen.** Something picked into a field, such as emoji, is a `KeyboardPanel` under the field rather than a sheet: a sheet hides the rest of the screen from a screen reader, field included. `KeyboardPanelButton` opens it and brings the keyboard back, and Back or reaching the field closes it.
+**Panels take the keyboard's place, not the screen.** Something picked into a field, such as emoji, is a `KeyboardPanel` under the field rather than a sheet: a sheet hides the rest of the screen from a screen reader, field included. `KeyboardPanelButton` opens it and brings the keyboard back, and Back or reaching the field closes it. Give it `onShowKeyboard` and `onDelete` for the keys a keyboard's emoji page has: Delete takes the character before the cursor whole, with `deleteBeforeCursor`, and says what went. Say what went in with `rememberTellAdded`, as focus stays in the panel.
 
 **Keep the reader's place.** When the control just used disappears, such as Import turning into "Imported", Compose clears accessibility focus rather than moving it. Put `Refocus.target` on the neighbour that should take focus and call `request()`.
 

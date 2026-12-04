@@ -44,6 +44,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -91,12 +92,16 @@ internal object EmojiRecents {
         return next
     }
 
-    /** The skin tone chosen in the picker: 0 for none, as it starts, then 1 light to 5 dark. */
-    fun tone(ctx: Context): Int =
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(TONE, 0).coerceIn(0, 5)
-
-    fun setTone(ctx: Context, tone: Int) {
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(TONE, tone).apply()
+    /**
+     * The skin tone 1.9.3 kept here, before it went into settings and backups, taken out so it's
+     * moved once; null when there's none.
+     */
+    fun takeOldTone(ctx: Context): Int? {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (!prefs.contains(TONE)) return null
+        val tone = prefs.getInt(TONE, 0).coerceIn(0, 5)
+        prefs.edit().remove(TONE).apply()
+        return tone
     }
 
     private const val TONE = "tone"
@@ -111,16 +116,18 @@ private val TONE_LABELS = listOf(
 /**
  * Emoji picker in a bottom sheet: a search field, then recently used, then a page per category.
  * Typing in the field puts the emoji that match in place of the pages; clearing it brings them
- * back. Each pick goes to [onPick] and the sheet stays open for more.
+ * back. Each pick goes to [onPick] and the sheet stays open for more. [tone] is the skin tone
+ * setting, which [onTone] changes.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
+fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit, tone: Int = 0, onTone: (Int) -> Unit = {}) {
     val ctx = LocalContext.current
     var recents by remember { mutableStateOf(EmojiRecents.load(ctx)) }
     var tab by remember { mutableIntStateOf(if (recents.isEmpty()) 1 else 0) }
     var query by remember { mutableStateOf("") }
-    var tone by remember { mutableIntStateOf(EmojiRecents.tone(ctx)) }
+    // A tone chosen in 1.9.3, kept on the phone only then, goes into settings.
+    LaunchedEffect(Unit) { EmojiRecents.takeOldTone(ctx)?.let { if (tone == 0) onTone(it) } }
     // Names follow the app's language, with English as well.
     val lang = LocalConfiguration.current.locales[0].language
     val data by produceState(EmojiAssets.cached(lang), lang) {
@@ -159,10 +166,7 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
                 choices = TONE_LABELS.mapIndexed { i, res -> i to stringResource(res) },
                 current = tone,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-                onPick = {
-                    tone = it
-                    EmojiRecents.setTone(ctx, it)
-                },
+                onPick = onTone,
             )
             val searching = query.isNotBlank()
             val found = if (searching) {

@@ -153,7 +153,7 @@ class EmojiPickerTest {
     @Test
     fun noSkinToneToStartWith() {
         data()
-        assertEquals(0, EmojiRecents.tone(ctx))
+        assertEquals(0, fail.terrible.dev.heidrun.UiSettings().emojiSkinTone)
         rule.setContent { EmojiPickerSheet(onPick = {}, onDismiss = {}) }
         toneShown(R.string.emoji_tone_none)
         rule.onNodeWithText(ctx.getString(R.string.emoji_search)).performTextInput("thumbs up")
@@ -163,14 +163,24 @@ class EmojiPickerTest {
     @Test
     fun theSkinToneChosenIsShownTypedAndKept() {
         data()
-        EmojiRecents.setTone(ctx, 3)
         val picked = mutableListOf<String>()
-        rule.setContent { EmojiPickerSheet(onPick = { picked += it }, onDismiss = {}) }
+        rule.setContent { EmojiPickerSheet(onPick = { picked += it }, onDismiss = {}, tone = 3) }
         toneShown(R.string.emoji_tone_medium)
         rule.onNodeWithText(ctx.getString(R.string.emoji_search)).performTextInput("thumbs up")
         rule.onNodeWithText("👍🏽").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("👍🏽"), picked)
         // Recently used keeps it as it was picked.
         assertEquals("👍🏽", EmojiRecents.load(ctx).first())
+    }
+
+    @Test
+    fun aToneKeptOnThePhoneBeforeGoesIntoSettingsOnce() {
+        data()
+        ctx.getSharedPreferences("heidrun_emoji", Context.MODE_PRIVATE).edit().putInt("tone", 4).commit()
+        val told = mutableListOf<Int>()
+        rule.setContent { EmojiPickerSheet(onPick = {}, onDismiss = {}, onTone = { told += it }) }
+        rule.waitForIdle()
+        assertEquals(listOf(4), told)
+        assertEquals(null, EmojiRecents.takeOldTone(ctx))
     }
 }

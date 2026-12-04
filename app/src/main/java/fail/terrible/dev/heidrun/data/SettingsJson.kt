@@ -175,6 +175,7 @@ internal object SettingsJson {
                 fullStrengthText = o.optBoolean("fullStrengthText", false),
                 speechSymbols = runCatching { fail.terrible.dev.heidrun.SpeechSymbols.valueOf(o.optString("speechSymbols", "SCREEN_READER")) }
                     .getOrDefault(fail.terrible.dev.heidrun.SpeechSymbols.SCREEN_READER),
+                emojiSkinTone = o.optInt("emojiSkinTone", 0).coerceIn(0, 5),
                 typingAlert = runCatching { fail.terrible.dev.heidrun.TypingAlert.valueOf(o.optString("typingAlert", "OFF")) }
                     .getOrDefault(fail.terrible.dev.heidrun.TypingAlert.OFF),
                 speechEngine = runCatching {
@@ -500,6 +501,7 @@ internal object SettingsJson {
         o.put("reviewNumberKeys", s.reviewNumberModifier.name)
         o.put("fullStrengthText", s.fullStrengthText)
         o.put("speechSymbols", s.speechSymbols.name)
+        o.put("emojiSkinTone", s.emojiSkinTone)
         o.put("typingAlert", s.typingAlert.name)
         o.put("speechTemplate", s.speechTemplate)
         o.put("speechStripBrackets", s.speechStripBrackets)

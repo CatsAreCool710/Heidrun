@@ -494,6 +494,8 @@ data class UiSettings(
     val flashOnMention: Boolean = false,
     /** How emoji in messages are read and brailled. */
     val speechSymbols: SpeechSymbols = SpeechSymbols.SCREEN_READER,
+    /** The skin tone chosen in Insert emoji: 0 for none, as it starts, then 1 light to 5 dark. */
+    val emojiSkinTone: Int = 0,
     /** Shorter joins, parts and quits for braille and speech: no user@host. */
     val speechBrief: Boolean = false,
     /** What's said with a message besides its line: in the list, in braille and by the review keys. */

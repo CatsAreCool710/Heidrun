@@ -2554,6 +2554,8 @@ fun ChatScreen(
         EmojiPickerSheet(
             onPick = { emoji -> insertAtCursor(emoji) },
             onDismiss = { showEmojiPicker = false },
+            tone = state.settings.emojiSkinTone,
+            onTone = { t -> onUpdateSettings { copy(emojiSkinTone = t) } },
         )
     }
 

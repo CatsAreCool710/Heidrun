@@ -29,7 +29,7 @@ Work goes to `dev`, which publishes a dev pre-release on every push. `main` hold
 
 ### Building
 
-You need JDK 17 and the Android SDK; Android Studio includes both.
+You need JDK 17 or later (CI uses 21) and the Android SDK; Android Studio includes both.
 
 ```bash
 ./gradlew assembleDebug          # build a debug APK
@@ -45,11 +45,11 @@ The debug build is a separate app, `fail.terrible.dev.heidrun.debug`, so it inst
 ### Code
 
 - Follow the style of the file you're changing. The code is Kotlin with Jetpack Compose.
-- The package is `fail.terrible.dev.heidrun`, the same as the application id. Heidrun began as HexDroid by boxlabs, and has gone its own way since; the +AGE, +AGM and read-receipt protocols stay compatible with it.
+- The package is `fail.terrible.dev.heidrun`, the same as the application id. Heidrun began as HexDroid by boxlabs, and has gone its own way since; the +AGE and read-receipt protocols stay compatible with it. +AGM is version 2 in Heidrun, which HexDroid's version 1 can't read.
 - Prefer small changes. One fix or feature per commit, with a message saying what changed and why.
 - Keep shared state safe across threads. UI state changes through `_state.update`; maps used from several threads are concurrent ones.
 - Text from outside, such as servers, links, other apps, files and scripts, must never become a command or a second line sent to the server. Use the checks in `InputSafety.kt`.
-- Don't change the protocol labels, such as `hexdroid/+AGE/...`, or the wire formats in [docs](docs). HexDroid users rely on them to read Heidrun's messages.
+- Don't change the protocol labels, such as `hexdroid/+AGE/...`, or the wire formats in [dev-docs](dev-docs). HexDroid users rely on the +AGE ones to read Heidrun's messages.
 - Add unit tests under `app/src/test` for logic you add. Tests run against a fake IRC server on the phone or computer itself and never connect to a real one.
 
 ### Accessibility

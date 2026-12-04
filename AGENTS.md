@@ -8,7 +8,7 @@ An accessible, overengineered IRC client for Android, built first for screen rea
 
 ## Layout
 
-- `app/src/main/java/fail/terrible/dev/heidrun/`: the app. The package and the application id are both `fail.terrible.dev.heidrun`. Protocol labels named for HexDroid (`hexdroid/+AGE/...`, `hexdroid.org/read`) stay as they are, so Heidrun stays compatible with HexDroid and the plugins.
+- `app/src/main/java/fail/terrible/dev/heidrun/`: the app. The package and the application id are both `fail.terrible.dev.heidrun`. Protocol labels named for HexDroid (`hexdroid/+AGE/...`, `hexdroid.org/read`) stay as they are, so Heidrun stays compatible with HexDroid (+AGE, +OK and read receipts) and the plugins.
   - `IrcCore.kt`, `IrcSession.kt`, `IrcMessages.kt`, `IrcMessageHandler.kt`: the IRC protocol
   - `IrcViewModel*.kt`: app state and behaviour, split by area as extension functions
   - `ui/`: Jetpack Compose screens; `ui/Settings*.kt` are the settings categories, and `ui/NetworkEdit*.kt` the network editor, one function per section
@@ -25,7 +25,7 @@ An accessible, overengineered IRC client for Android, built first for screen rea
 
 ## Build and test
 
-JDK 17 and the Android SDK. From the repository root:
+JDK 17 or later (CI uses 21) and the Android SDK. From the repository root:
 
 ```bash
 ./gradlew :app:compileDebugKotlin   # quick check that it compiles
@@ -53,7 +53,7 @@ Never handle signing keys, keystore passwords or other secrets.
 - Make it work for sighted users too.
 - Keep it safe across threads and within limits: UI state changes through `_state.update`; shared maps are concurrent; lines sent to a server stay within its limits.
 - Text from outside, such as servers, other people, links, other apps, files and scripts, must never become a command or an extra line to the server. Use or extend `InputSafety.kt`, and add a test.
-- Don't change protocol labels like `hexdroid/+AGE/...` or the wire formats in `docs`. HexDroid users need them unchanged.
+- Don't change protocol labels like `hexdroid/+AGE/...` or the wire formats in `dev-docs`. HexDroid users need the +AGE ones unchanged.
 - Don't copy code from other clients. Learn from how they behave, then write it here.
 
 ### Accessibility checklist
@@ -83,7 +83,7 @@ Describe features, every setting, under its section as the app groups them, and 
 
 ## Before you finish
 
-1. It compiles, and the unit tests pass.
+1. It compiles, and the unit tests and lint pass.
 2. Strings are in all 16 languages, and docs and changelog match.
 3. Each change is its own commit.
 4. You've said plainly what's done, what isn't, and what you couldn't test.

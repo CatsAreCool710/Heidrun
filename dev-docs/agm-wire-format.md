@@ -50,8 +50,8 @@ The base64 alphabet is the standard RFC 4648 alphabet. Padding (`=`) is
 optional, both padded and unpadded encodings must be accepted on receive.
 Senders MAY emit either; the reference implementations emit unpadded.
 
-A space separates the `+AGM` literal from the base64 blob. Receivers MUST
-require exactly one space and MUST reject any other separator.
+A space separates the `+AGM` literal from the base64 blob. Senders MUST
+send exactly one space; receivers ignore whitespace around the blob.
 
 ## Cipher parameters
 
@@ -201,12 +201,12 @@ since there is no content to protect.
 | Wrong key (tag mismatch)           | Display the raw `+AGM ...` line with a tamper hint  |
 | Wrong scheme version               | Same as above                                       |
 | Version 1 arriving live            | Same as above; read only from history               |
-| Send time over 10 minutes away     | Drop as a replay, unless it's history               |
+| Send time over 10 minutes away     | Same as above, unless it's history                  |
 | Malformed base64                   | Same as above                                       |
 | Truncated payload                  | Same as above                                       |
 | Cross-conversation replay (AAD)    | Same as above (tag fails)                           |
-| Duplicate nonce in a conversation  | Drop as a replay (see nonce cache below)            |
-| No key configured for target       | Pass through, render the `+AGM ...` line verbatim   |
+| Duplicate nonce in a conversation  | Same as above (see nonce cache below)               |
+| No key configured for target       | Same as above                                       |
 
 Receivers MUST NOT decrypt under a key from a different target as a fallback
 (e.g. trying the `#foo` key on a message that arrived in `#bar`). That would

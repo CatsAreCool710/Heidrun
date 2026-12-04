@@ -1140,8 +1140,7 @@ internal fun ChatComposer(
                     )
                 }
             }
-        }
-    } // closes Row
+        } // closes Row
         if (ui.showEmojiPicker) {
             // Back closes the panel, as it does the keyboard.
             BackHandler { onShowEmojiPickerChange(false) }
@@ -1153,4 +1152,5 @@ internal fun ChatComposer(
         }
     } // closes Column(Modifier.fillMaxWidth) wrapping typing indicator + Row
     } // closes Surface
+    } // closes Column with the system bar and keyboard padding
 }

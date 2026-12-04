@@ -110,6 +110,10 @@ class ComposerEmojiPanelTest {
         // In the chat's own window: nothing over the screen to hide the conversation.
         assertTrue(rule.onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty())
         assertTrue(rule.onAllNodes(isPopup()).fetchSemanticsNodes().isEmpty())
+        // Under the message row, not drawn over it.
+        val button = rule.onNodeWithContentDescription(ctx.getString(R.string.chat_cd_keyboard)).fetchSemanticsNode().boundsInRoot
+        val search = rule.onNodeWithText(ctx.getString(R.string.emoji_search)).fetchSemanticsNode().boundsInRoot
+        assertTrue("panel at ${search.top}, row ends at ${button.bottom}", search.top >= button.bottom)
         press(R.string.chat_cd_keyboard)
         assertFalse(ui.showEmojiPicker)
         assertFalse(panelShown())

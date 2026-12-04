@@ -1840,7 +1840,7 @@ fun ChatScreen(
             conversationUi = conversationUi,
             ui = ui,
         )
-        } // closes Column wrapper for CommandHints + Surface
+        } // closes bottomBar
 
     val scaffoldContent: @Composable (PaddingValues) -> Unit = { padding ->
         if (!isWide) {

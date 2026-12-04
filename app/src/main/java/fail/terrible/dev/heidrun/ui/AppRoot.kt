@@ -881,12 +881,12 @@ fun AppRoot(
     }
 }
 
-        } // end else (welcome completed)
-        // Captions for sounds, over everything, at the top.
+        // Captions for sounds, over everything, at the top, at Heidrun's font size.
         if (state.settings.soundCaptions) {
             SoundCaptions(vm.soundCaption, Modifier.align(Alignment.TopCenter))
         }
-        } // end Box (TV safe-area inset)
+        } // end CompositionLocalProvider (the app's settings)
+        } // end else (welcome completed)
         }
         }
     }

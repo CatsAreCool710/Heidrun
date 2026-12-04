@@ -4,7 +4,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ## [1.9.5] Unreleased
 ### Changed
 - Insert emoji opens the emoji where the keyboard was, under the message field, instead of over the screen, so the conversation and your message stay on screen and within reach, each emoji showing in the field as you pick it. The button becomes Show keyboard to switch back, and the skin tone sits beside the search. Show keyboard and Delete sit at the top of the emoji, Delete taking a whole emoji at a time, and with a screen reader each emoji is said as it goes in, and each deleted as it goes.
-- Text formatting opens where the keyboard was, under the message field, as Insert emoji does, instead of over the screen, with Show keyboard, Clear all and Done at the top and only the colours scrolling, and its button closes it again. One or the other shows at a time.
+- Text formatting opens where the keyboard was, under the message field, as Insert emoji does, instead of over the screen, with Show keyboard, Clear all and Done at the top and only the colours scrolling, and its button, Done or Back closes it again without bringing up the keyboard. One or the other shows at a time.
 ### Fixed
 - A notice sent to you that a server or bouncer plays back later, such as ChanServ's answer, goes to your conversation with its sender, or the server buffer, instead of a channel it names or the buffer on screen, where its old date put it among today's lines. One from before you closed that conversation stays closed.
 - A screen reader reads a message, and the rows of settings, conversations, nicks, the channel list, Quick switcher, Licences and Transfers, by character and by word, where it said nothing.

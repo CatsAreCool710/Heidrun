@@ -92,6 +92,9 @@ internal class MessageEditText(ctx: Context) : EditText(ctx) {
     /** True while the field is set from the composer, so that isn't sent back to it. */
     var applying = false
 
+    /** True while the field takes focus without its keyboard, such as as a panel closes. */
+    var quietFocus = false
+
     /** The labels of the field's actions, and the ids they were given. */
     var actionLabels: List<String> = emptyList()
     var actionIds: List<Int> = emptyList()
@@ -113,6 +116,14 @@ internal class MessageFieldControl {
 
     fun clearFocus() {
         edit?.clearFocus()
+    }
+
+    /** Puts the cursor back in the field without the keyboard, as a panel in its place closes. */
+    fun focusWithoutKeyboard() {
+        val e = edit ?: return
+        (e as? MessageEditText)?.quietFocus = true
+        e.requestFocus()
+        (e as? MessageEditText)?.quietFocus = false
     }
 
     /** Puts the cursor in the field and brings the keyboard up, as touching it does. */
@@ -334,7 +345,7 @@ internal fun MessageField(
                     focused = has
                     focusChange.value(has)
                     // As the Compose field did, the keyboard comes up as the field takes focus.
-                    if (has) ctx.getSystemService(InputMethodManager::class.java)?.showSoftInput(e, 0)
+                    if (has && !e.quietFocus) ctx.getSystemService(InputMethodManager::class.java)?.showSoftInput(e, 0)
                 }
                 // The formatting items go in the text menu, after Cut, Copy and Paste, both with
                 // text selected and with only the cursor.

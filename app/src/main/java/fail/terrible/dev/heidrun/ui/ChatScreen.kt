@@ -1121,8 +1121,7 @@ fun ChatScreen(
     }
     // Other sheets give focus back to where it's wanted next: the message field after choosing a
     // colour or emoji, and the channel tools button after its sheet (or the lists opened from it).
-    ReturnFocusOnClose(showColorPicker, inputFocus)
-    ReturnFocusOnClose(showEmojiPicker, inputFocus)
+    // The panels in the keyboard's place return focus to the field themselves (ChatComposer).
     ReturnFocusOnClose(showChanOps || showChanListSheet, ui.channelToolsButton)
 
     // Watch for user-driven scrolls away from the bottom.

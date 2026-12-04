@@ -233,6 +233,18 @@ internal fun ChatComposer(
     // Text formatting opens from the formatting button and the field's text menu: the keyboard
     // goes, as the panel takes its place.
     LaunchedEffect(showFormatting) { if (showFormatting) fieldControl.hideKeyboard() }
+    // A panel in the keyboard's place closed: the cursor goes back to the field, and the keyboard
+    // only for Show keyboard or a touch on the field, not Back or Done.
+    val panelOpen = ui.showEmojiPicker || showFormatting
+    var panelWasOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(panelOpen) {
+        if (panelOpen) panelWasOpen = true
+        else if (panelWasOpen) {
+            panelWasOpen = false
+            kotlinx.coroutines.delay(100)
+            fieldControl.focusWithoutKeyboard()
+        }
+    }
     var historyIndex by conversationUi::historyIndex
     var inputSnapshot by conversationUi::inputSnapshot
     var pendingReply by conversationUi::pendingReply

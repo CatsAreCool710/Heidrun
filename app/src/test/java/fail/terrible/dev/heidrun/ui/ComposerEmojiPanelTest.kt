@@ -146,13 +146,19 @@ class ComposerEmojiPanelTest {
     }
 
     @Test
-    fun backClosesThePanel() {
+    fun backClosesThePanelAndLeavesTheKeyboardAway() {
         show()
         press(R.string.chat_cd_emoji)
+        val imm = shadowOf(ctx.getSystemService(android.view.inputmethod.InputMethodManager::class.java))
         rule.runOnIdle { rule.activity.onBackPressedDispatcher.onBackPressed() }
         rule.waitForIdle()
         assertFalse(ui.showEmojiPicker)
         assertFalse(panelShown())
+        // The cursor goes back to the field, without the keyboard.
+        rule.mainClock.advanceTimeBy(500)
+        org.robolectric.shadows.ShadowLooper.idleMainLooper()
+        rule.waitForIdle()
+        assertFalse(imm.isSoftInputVisible)
     }
 
     @Test

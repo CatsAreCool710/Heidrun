@@ -35,7 +35,11 @@ import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
-internal const val TEST_TIMEOUT_MS = 8_000L
+/**
+ * How long a test waits for something to happen before failing. Longer on CI, whose shared runners
+ * can be slow enough that a passing test times out, as VmBackupTest did; GitHub sets CI=true there.
+ */
+internal val TEST_TIMEOUT_MS = if (System.getenv("CI") == "true") 30_000L else 8_000L
 
 /** What a test server sends once the client ends capability negotiation. */
 internal val DEFAULT_WELCOME = listOf(

@@ -158,6 +158,7 @@ internal object SettingsJson {
                 readSuggestions = o.optBoolean("readSuggestions", true),
                 nicklistNameFirst = o.optBoolean("nicklistNameFirst", false),
                 sendOnEnter = o.optBoolean("sendOnEnter", true),
+                onScreenEnterSends = o.optBoolean("onScreenEnterSends", false),
                 soundCaptions = o.optBoolean("soundCaptions", false),
                 confirmIrcLinks = o.optBoolean("confirmIrcLinks", true),
                 cameraFlashOnMention = o.optBoolean("cameraFlashOnMention", false),
@@ -494,6 +495,7 @@ internal object SettingsJson {
         o.put("readSuggestions", s.readSuggestions)
         o.put("nicklistNameFirst", s.nicklistNameFirst)
         o.put("sendOnEnter", s.sendOnEnter)
+        o.put("onScreenEnterSends", s.onScreenEnterSends)
         o.put("soundCaptions", s.soundCaptions)
         o.put("confirmIrcLinks", s.confirmIrcLinks)
         o.put("cameraFlashOnMention", s.cameraFlashOnMention)

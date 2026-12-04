@@ -282,7 +282,9 @@
     <string name="key_turn_off">Desligar</string>
     <string name="key_reset_all">Redefinir todos os atalhos</string>
     <string name="setting_send_on_enter">Enviar com Enter</string>
-    <string name="setting_send_on_enter_desc">Enter envia a mensagem. Desativado, Enter começa uma nova linha e Enviar mensagem (Ctrl+Enter, de início) envia.</string>
+    <string name="setting_send_on_enter_desc">Enter num teclado físico envia a mensagem. Desativado, começa uma nova linha e Enviar mensagem (Ctrl+Enter, de início) envia.</string>
+    <string name="setting_onscreen_enter_sends">Enter do teclado no ecrã envia</string>
+    <string name="setting_onscreen_enter_sends_desc">A tecla Enter do teclado no ecrã passa a Enviar e envia a mensagem. Desativado, começa uma nova linha e o botão Enviar envia.</string>
     <string name="setting_speech_symbols">Emoji nas mensagens</string>
     <string name="setting_speech_symbols_desc">Como os emoji são lidos e mostrados na linha braille. Contar repetições diz uma sequência do mesmo uma vez com quantos são, como 3 e o nome, em vez de cada um.</string>
     <string name="speech_symbols_screen_reader">Como o leitor de tela lê</string>

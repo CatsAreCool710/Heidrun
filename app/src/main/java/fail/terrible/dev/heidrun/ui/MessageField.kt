@@ -42,6 +42,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityEvent
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -99,6 +100,25 @@ internal class MessageEditText(ctx: Context) : EditText(ctx) {
     /** The labels of the field's actions, and the ids they were given. */
     var actionLabels: List<String> = emptyList()
     var actionIds: List<Int> = emptyList()
+
+    /**
+     * The on-screen keyboard's Enter key is Send, and sends; otherwise it starts a new line. The
+     * keyboard is told again as it changes.
+     */
+    var enterSends = false
+        set(value) {
+            if (field == value) return
+            field = value
+            context.getSystemService(InputMethodManager::class.java)?.restartInput(this)
+        }
+
+    override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? {
+        val connection = super.onCreateInputConnection(outAttrs)
+        // A field of several lines tells the keyboard its Enter key starts a new line; without
+        // that, the keyboard shows the field's action, Send.
+        if (enterSends) outAttrs.imeOptions = outAttrs.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION.inv()
+        return connection
+    }
 
     override fun onSelectionChanged(selStart: Int, selEnd: Int) {
         super.onSelectionChanged(selStart, selEnd)
@@ -159,7 +179,7 @@ private class MessageFieldViews(ctx: Context) : FrameLayout(ctx) {
         edit.gravity = Gravity.CENTER_VERTICAL or Gravity.START
         edit.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_AUTO_CORRECT
         // Says it sends, so a keyboard with a send action can use it, while Enter on the
-        // keyboard still starts a new line.
+        // keyboard starts a new line unless enterSends.
         edit.imeOptions = EditorInfo.IME_ACTION_SEND or EditorInfo.IME_FLAG_NO_ENTER_ACTION or EditorInfo.IME_FLAG_NO_FULLSCREEN
         edit.minLines = 1
         // Grows with what's typed up to six lines, then scrolls.
@@ -312,6 +332,8 @@ internal fun MessageField(
     suggestions: (@Composable () -> Unit)?,
     control: MessageFieldControl,
     modifier: Modifier = Modifier,
+    /** The on-screen keyboard's Enter key sends; see [MessageEditText.enterSends]. */
+    enterSends: Boolean = false,
 ) {
     val change = rememberUpdatedState(onValueChange)
     val focusChange = rememberUpdatedState(onFocusChange)
@@ -402,6 +424,7 @@ internal fun MessageField(
                 v.restyle(e.text)
             }
             if (e.hint?.toString() != label) e.hint = label
+            e.enterSends = enterSends
             e.setHintTextColor(labelColor.toArgb())
             e.highlightColor = cursorColor.copy(alpha = 0.4f).toArgb()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && e.tag != cursorColor) {

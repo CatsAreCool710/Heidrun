@@ -2,6 +2,8 @@
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.9.6] Unreleased
+### Added
+- On-screen keyboard's Enter sends, in Keyboard, off as it starts: the on-screen keyboard's Enter key becomes Send. Send on Enter is for a physical keyboard's Enter.
 
 ## [1.9.5] 2026-12-04
 ### Changed

@@ -1030,6 +1030,7 @@ internal fun ChatComposer(
                         suggestions = suggestionsContent,
                         control = fieldControl,
                         modifier = Modifier.fillMaxWidth().focusRequester(inputFocus),
+                        enterSends = state.settings.onScreenEnterSends,
                     )
                 }
                 if (canAttach) {

@@ -282,7 +282,9 @@
     <string name="key_turn_off">Turn off</string>
     <string name="key_reset_all">Reset all keyboard shortcuts</string>
     <string name="setting_send_on_enter">Send on Enter</string>
-    <string name="setting_send_on_enter_desc">Enter sends the message. Turned off, Enter starts a new line, and Send message (Ctrl+Enter, as it starts) sends.</string>
+    <string name="setting_send_on_enter_desc">Enter on a physical keyboard sends the message. Turned off, it starts a new line, and Send message (Ctrl+Enter, as it starts) sends.</string>
+    <string name="setting_onscreen_enter_sends">On-screen keyboard\'s Enter sends</string>
+    <string name="setting_onscreen_enter_sends_desc">The on-screen keyboard\'s Enter key becomes Send, and sends the message. Turned off, it starts a new line, and the Send button sends.</string>
     <string name="setting_speech_symbols">Emoji in messages</string>
     <string name="setting_speech_symbols_desc">How emoji are read and shown on a braille display. Count repeats says a run of the same one once, with how many, such as 3 and then its name, instead of every one.</string>
     <string name="speech_symbols_screen_reader">As the screen reader reads them</string>

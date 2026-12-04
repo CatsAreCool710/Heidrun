@@ -22,6 +22,8 @@ Eight groups: Voice, Read aloud, Messages from other buffers, How messages read,
 
 The keyboard shortcuts: which keys with the number keys go to buffers 1 to 20, and which read the last 1 to 10 messages, each action's own key, and **Reset all keyboard shortcuts**.
 
+- **Send on Enter**, on to start with: Enter on a physical keyboard sends the message. Off, Enter starts a new line, and **Send message** (Ctrl+Enter, as it starts) sends. Shift+Enter starts a new line either way.
+- **On-screen keyboard's Enter sends**, off to start with: the on-screen keyboard's Enter key becomes Send, and sends the message. Off, it starts a new line, and the Send button sends.
 - **Page Up and Page Down move**: a whole screen (the default), a screen keeping a line in view, or half a screen. With a screen reader on, the line at the top is read once it's moved.
 - **Go to the oldest message kept**, Ctrl+Shift+K to start with, loads the kept history back to its first line, as `/sb home` does; **Jump to the newest message**, Ctrl+Shift+J, is the other end.
 

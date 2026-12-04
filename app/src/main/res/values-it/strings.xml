@@ -282,7 +282,9 @@
     <string name="key_turn_off">Disattiva</string>
     <string name="key_reset_all">Ripristina tutte le scorciatoie</string>
     <string name="setting_send_on_enter">Invia con Invio</string>
-    <string name="setting_send_on_enter_desc">Invio manda il messaggio. Se disattivato, Invio inizia una nuova riga e Invia messaggio (Ctrl+Invio, in partenza) manda.</string>
+    <string name="setting_send_on_enter_desc">Invio su una tastiera fisica manda il messaggio. Se disattivato, inizia una nuova riga e Invia messaggio (Ctrl+Invio, in partenza) manda.</string>
+    <string name="setting_onscreen_enter_sends">Invio della tastiera su schermo manda</string>
+    <string name="setting_onscreen_enter_sends_desc">Il tasto Invio della tastiera su schermo diventa Invia e manda il messaggio. Se disattivato, inizia una nuova riga e il pulsante Invia manda.</string>
     <string name="setting_speech_symbols">Emoji nei messaggi</string>
     <string name="setting_speech_symbols_desc">Come gli emoji vengono letti e mostrati sulla barra braille. Conta le ripetizioni dice una serie dello stesso una volta sola con quanti sono, come 3 e il nome, invece di ciascuno.</string>
     <string name="speech_symbols_screen_reader">Come li legge lo screen reader</string>

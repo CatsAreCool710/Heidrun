@@ -282,7 +282,9 @@
     <string name="key_turn_off">オフにする</string>
     <string name="key_reset_all">すべてのショートカットをリセット</string>
     <string name="setting_send_on_enter">Enter で送信</string>
-    <string name="setting_send_on_enter_desc">Enter でメッセージを送信します。オフにすると Enter で改行し、「メッセージを送信」(最初は Ctrl+Enter)で送信します。</string>
+    <string name="setting_send_on_enter_desc">物理キーボードの Enter でメッセージを送信します。オフにすると改行し、「メッセージを送信」(最初は Ctrl+Enter)で送信します。</string>
+    <string name="setting_onscreen_enter_sends">画面キーボードの Enter で送信</string>
+    <string name="setting_onscreen_enter_sends_desc">画面キーボードの Enter キーが「送信」になり、メッセージを送信します。オフにすると改行し、送信ボタンで送信します。</string>
     <string name="setting_speech_symbols">メッセージ内の絵文字</string>
     <string name="setting_speech_symbols_desc">絵文字の読み上げと点字ディスプレイでの表示方法。「繰り返しを数える」では、同じ絵文字の連続を一つずつではなく、3 と名前のように数を付けて一度だけ読みます。</string>
     <string name="speech_symbols_screen_reader">スクリーンリーダーの読み方のまま</string>

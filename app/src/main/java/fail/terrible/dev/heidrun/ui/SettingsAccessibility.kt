@@ -422,6 +422,13 @@ item(key = "send_on_enter") {
         }
     }
 }
+item(key = "onscreen_enter_sends") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_onscreen_enter_sends), s.onScreenEnterSends, description = stringResource(R.string.setting_onscreen_enter_sends_desc)) {
+            onUpdate { copy(onScreenEnterSends = !onScreenEnterSends) }
+        }
+    }
+}
 item(key = "keys_buffer_numbers") {
     ChoicePicker(
         label = stringResource(R.string.key_buffer_numbers),

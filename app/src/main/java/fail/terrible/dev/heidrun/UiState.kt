@@ -493,8 +493,10 @@ data class UiSettings(
     val readSuggestions: Boolean = true,
     /** The nicklist reads each nick before its role, "Jeremiah, owner", rather than after. */
     val nicklistNameFirst: Boolean = false,
-    /** Enter in the message field sends; off, it starts a new line, and Send message's key sends. */
+    /** Enter on a physical keyboard sends; off, it starts a new line, and Send message's key sends. */
     val sendOnEnter: Boolean = true,
+    /** The on-screen keyboard's Enter key is Send, and sends; off, it starts a new line. */
+    val onScreenEnterSends: Boolean = false,
     /** Flash a frame round the screen for mentions and private messages while the app is open. */
     val flashOnMention: Boolean = false,
     /** How emoji in messages are read and brailled. */

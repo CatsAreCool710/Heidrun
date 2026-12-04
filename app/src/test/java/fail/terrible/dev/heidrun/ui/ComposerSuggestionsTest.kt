@@ -77,6 +77,9 @@ class ComposerSuggestionsTest {
                 inputState = input, conversationUi = remember { ConversationUiState() }, ui = remember { ChatScreenState() },
             )
         }
+        // The suggestions show, and are said, while the field has focus.
+        rule.runOnIdle { focus.requestFocus() }
+        rule.waitForIdle()
     }
 
     private fun type(text: String) {
@@ -157,13 +160,12 @@ class ComposerSuggestionsTest {
     }
 
     @Test
-    fun withNothingToSayTheAnnouncerHasNoName() {
-        // Named "", a screen reader would stop on it between the messages and the field.
+    fun withoutSuggestionsNothingWaitsToBeSaid() {
+        // The pop-up says the suggestions; with none, there's no stop left between the messages
+        // and the field for a screen reader to land on.
         show()
         rule.mainClock.advanceTimeBy(1_000)
-        val live = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion), useUnmergedTree = true).fetchSemanticsNodes()
-        assertTrue(live.isNotEmpty())
-        assertTrue(live.none { it.config.contains(SemanticsProperties.ContentDescription) })
+        assertTrue(rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
     }
 
     @Test

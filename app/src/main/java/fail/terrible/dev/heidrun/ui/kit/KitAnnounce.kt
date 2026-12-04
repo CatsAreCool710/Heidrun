@@ -46,10 +46,11 @@ fun Modifier.announced(text: String): Modifier = semantics {
  * Like [announced], for text that changes as the user types, such as a count of search
  * results: read out only once it has stayed the same for [settleMs], so it doesn't talk over
  * every keystroke. Android asks live regions not to be used for content that updates often.
+ * [fromEmpty] reads [text] when it's there from the start too, for a region that appears with it.
  */
 @Composable
-fun Modifier.announcedWhenSettled(text: String, settleMs: Long = 700): Modifier {
-    var settled by remember { mutableStateOf(text) }
+fun Modifier.announcedWhenSettled(text: String, settleMs: Long = 700, fromEmpty: Boolean = false): Modifier {
+    var settled by remember { mutableStateOf(if (fromEmpty) "" else text) }
     LaunchedEffect(text) {
         delay(settleMs)
         settled = text

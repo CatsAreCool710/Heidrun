@@ -507,11 +507,10 @@ internal fun ChatComposer(
             state.settings.readSuggestions -> stringResource(R.string.chat_suggestion_position, suggestions[0].first, 1, suggestions.size)
             else -> ""
         }
-        Box(Modifier.fillMaxWidth().height(0.dp)) {
-            Box(Modifier.requiredSize(1.dp).announcedWhenSettled(suggestionSaid, if (suggestionAt >= 0) 0L else 700L))
-        }
-        // The suggestions, shown in a pop-up attached to the message field.
+        // The suggestions, shown in a pop-up attached to the message field. The pop-up says them
+        // itself: as it holds the suggestions, it isn't a stop of its own for a screen reader.
         val suggestionsContent: (@Composable () -> Unit)? = if (suggestions.isEmpty()) null else { {
+        Box(Modifier.announcedWhenSettled(suggestionSaid, if (suggestionAt >= 0) 0L else 700L, fromEmpty = true)) {
         if (suggestionsHidden) Unit
         else if (nickQuery != null && cmdQuery == null && subCmdQuery == null) {
             NickHints(
@@ -554,6 +553,7 @@ internal fun ChatComposer(
                     onPick = ::pickEmoji,
                 )
             }
+        }
         }
         } }
 

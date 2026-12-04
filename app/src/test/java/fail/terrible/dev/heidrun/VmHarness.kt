@@ -24,13 +24,19 @@ import android.net.NetworkCapabilities
 import android.os.Looper
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityManager
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.data.NetworkProfile
 import fail.terrible.dev.heidrun.data.SettingsRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowNetworkCapabilities
+import java.io.File
 
 /**
  * The real view model, on Robolectric, connected to a [FakeIrcServer]: what the server says goes
@@ -50,7 +56,13 @@ internal class VmHarness(
 ) {
     val server = FakeIrcServer(caps, welcome).also { it.state.network() }
     val ctx: Application = ApplicationProvider.getApplicationContext()
-    val repo = SettingsRepository(ctx)
+    // A settings store of this test's own, in its own folder, so what one test saves never
+    // reaches the next, and one left mid-write can't hold the next up. Closed with the test.
+    private val prefsScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+    private val prefsStore = PreferenceDataStoreFactory.create(scope = prefsScope) {
+        File(ctx.filesDir, "heidrun_prefs_${System.nanoTime()}.preferences_pb")
+    }
+    val repo = SettingsRepository(ctx, prefsStore)
     val vm = IrcViewModel(repo, ctx)
     // Held as an activity would hold it, so closing clears it: its coroutines, connection and
     // script threads stop, rather than piling up over a run until the shared threads run out.
@@ -77,13 +89,8 @@ internal class VmHarness(
         net.nickServPassword?.let { repo.secretStore.setNickServPassword(netId, it) } ?: repo.secretStore.clearNickServPassword(netId)
         suspending { repo.upsertNetwork(net.copy(saslPassword = null, serverPassword = null)) }
         waitFor { vm.state.value.settingsLoaded && vm.state.value.networks.any { it.id == netId } }
-        // From the defaults: the store lasts the whole run, so an earlier test's settings are in it.
         // Terms of use agreed to, as by anyone who has sent before; tests of asking turn it off.
         vm.updateSettings { UiSettings(termsAccepted = true).settings() }
-        // Channel settings, such as mutes and pins, are kept by network: an earlier test's go.
-        suspending { repo.removeChannelPrefsForNetwork(netId) }
-        val prefix = fail.terrible.dev.heidrun.data.ChannelPrefsCodec.keyFor("$netId::")
-        waitFor { vm.state.value.channelPrefs.keys.none { it.startsWith(prefix) } }
         vm.connectNetwork(netId)
         // Connected is said as the socket opens; registered comes after the capabilities are
         // settled. Waiting only for the first let a slow machine join before history was offered.
@@ -239,6 +246,7 @@ internal class VmHarness(
         }
         runCatching { vm.disconnectNetwork(netId) }
         runCatching { store.clear() }
+        prefsScope.cancel()
         server.close()
         AppVisibility.isForeground = false
         AppVisibility.isActivityStarted = false

@@ -72,7 +72,7 @@ class VmBackupTest : VmTest() {
 
     private fun VmHarness.network() = vm.state.value.networks.single { it.id == netId }
 
-    /** This test's network in a backup's JSON; others are there from earlier tests. */
+    /** This test's network in a backup's JSON. */
     private fun VmHarness.ours(json: JSONObject): JSONObject {
         val arr = json.getJSONArray("networks")
         return (0 until arr.length()).map { arr.getJSONObject(it) }.single { it.getString("id") == netId }

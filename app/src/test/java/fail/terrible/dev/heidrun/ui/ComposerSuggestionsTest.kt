@@ -159,23 +159,24 @@ class ComposerSuggestionsTest {
         assertTrue(said(), said().startsWith("alice, op, 1 of 1"))
     }
 
-    /** The pane titles of every window's views, as screen readers name the windows. */
-    private fun paneTitles(): List<String> {
+    /** The names screen readers are given for the windows showing, other than the activity's. */
+    private fun windowNames(): List<String> {
         val global = Class.forName("android.view.WindowManagerGlobal").getMethod("getInstance").invoke(null)!!
         @Suppress("UNCHECKED_CAST")
-        val roots = global.javaClass.getDeclaredField("mViews").apply { isAccessible = true }.get(global) as List<View>
-        fun titles(v: View): List<String> = listOfNotNull(androidx.core.view.ViewCompat.getAccessibilityPaneTitle(v)?.toString()) +
-            ((v as? ViewGroup)?.let { g -> (0 until g.childCount).flatMap { titles(g.getChildAt(it)) } } ?: emptyList())
-        return rule.runOnIdle { roots.flatMap { titles(it) } }
+        val params = global.javaClass.getDeclaredField("mParams").apply { isAccessible = true }.get(global) as List<android.view.WindowManager.LayoutParams>
+        val name = android.view.WindowManager.LayoutParams::class.java.getDeclaredField("accessibilityTitle")
+        return rule.runOnIdle {
+            params.filter { it.type != android.view.WindowManager.LayoutParams.TYPE_BASE_APPLICATION }.map { name.get(it)?.toString().orEmpty() }
+        }
     }
 
     @Test
-    fun thePopUpIsNamedSuggestionsOnceItIsUpAndUntitledOnceGone() {
+    fun thePopUpsWindowIsNamedSuggestions() {
         show()
         type("/jo")
-        assertEquals(listOf("Suggestions"), paneTitles())
+        assertEquals(listOf("Suggestions"), windowNames())
         type("")
-        assertEquals(emptyList<String>(), paneTitles())
+        assertEquals(emptyList<String>(), windowNames())
     }
 
     @Test

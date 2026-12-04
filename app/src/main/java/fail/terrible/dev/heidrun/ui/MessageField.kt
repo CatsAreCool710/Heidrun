@@ -19,6 +19,8 @@
 package fail.terrible.dev.heidrun.ui
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.res.Resources
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
@@ -156,6 +158,23 @@ private class MessageFieldViews(ctx: Context) : FrameLayout(ctx) {
 }
 
 /**
+ * [base], with Android's own name for a pop-up window, "Popup Window", reading [title]. A pop-up
+ * takes that name from its context when it's shown, and screen readers call its window by it; an
+ * app has no other way to name one, and a pane title is also said aloud as the pop-up appears.
+ */
+private class TitledPopupContext(base: Context, title: String) : ContextWrapper(base) {
+    @Suppress("DEPRECATION") // The only way to make Resources answering for one string.
+    private val titled = object : Resources(base.resources.assets, base.resources.displayMetrics, base.resources.configuration) {
+        @android.annotation.SuppressLint("DiscouragedApi") // Android's own string, not public to look up otherwise.
+        private val untitled = getSystem().getIdentifier("popup_window_default_title", "string", "android")
+        override fun getText(id: Int): CharSequence = if (id != 0 && id == untitled) title else super.getText(id)
+        override fun getString(id: Int): String = if (id != 0 && id == untitled) title else super.getString(id)
+    }
+
+    override fun getResources(): Resources = titled
+}
+
+/**
  * The suggestions, in a pop-up attached to the message field and drawn just above where they
  * were: [bottom] is where its bottom edge goes, in the window. It never takes the keyboard's focus,
  * so the keyboard stays up, and as it's attached to the field, the screen reader says suggestions
@@ -171,14 +190,23 @@ private class SuggestionPopup(
         setParentCompositionContext(parent)
         setContent { content.value?.invoke() }
     }
-    private val window = PopupWindow(view, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+    // Made from a context naming it Suggestions, so screen readers call its window that rather
+    // than "Popup Window", and plain, as a pop-up made from its view alone is: no elevation,
+    // transitions or overlapping the field.
+    private val window = PopupWindow(TitledPopupContext(anchor.context, anchor.context.getString(R.string.chat_suggestions))).apply {
+        contentView = view
+        width = ViewGroup.LayoutParams.WRAP_CONTENT
+        height = ViewGroup.LayoutParams.WRAP_CONTENT
+        elevation = 0f
+        enterTransition = null
+        exitTransition = null
+        overlapAnchor = false
+        animationStyle = -1
         isFocusable = false
         isOutsideTouchable = false
         inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
         setBackgroundDrawable(ColorDrawable(android.graphics.Color.TRANSPARENT))
         isClippingEnabled = false
-        // Untitled again, so it never appears with a title: see show().
-        setOnDismissListener { ViewCompat.setAccessibilityPaneTitle(view, null) }
     }
     private var bottom = 0
 
@@ -208,11 +236,6 @@ private class SuggestionPopup(
             window.width = width
             val (x, y) = offsets()
             window.showAsDropDown(anchor, x, y)
-            // Named once it's up, so screen readers call its window Suggestions rather than
-            // "Popup Window" without also saying the name as it appears: the screen reader
-            // already says suggestions are available, and how to reach them.
-            val title = anchor.context.getString(R.string.chat_suggestions)
-            view.post { if (window.isShowing) ViewCompat.setAccessibilityPaneTitle(view, title) }
         }
     }
 

@@ -298,10 +298,9 @@ internal fun IrcViewModel.ageBridgeFor(netId: String?): fail.terrible.dev.heidru
 }
 
 /**
- * Resolve +AGE PMs held for [peer] while the ratchet handshake runs: once it comes up the
- * bridge has flushed them; with no AGE IDENT within the grace the peer has no +AGE client, so
- * self-key and flush; with IDENT but a slow handshake, allow one more grace. [bridge] is
- * captured so a network switch flushes the right one.
+ * Re-drive the handshake for +AGE PMs held for [peer]: once the ratchet comes up the bridge
+ * has flushed them; until then they stay pending. [bridge] is captured so a network switch
+ * retries the right one.
  */
 internal fun IrcViewModel.scheduleAgePmGrace(netId: String, peer: String, bridge: fail.terrible.dev.heidrun.script.cap.AgeScriptBridge?) {
     bridge ?: return

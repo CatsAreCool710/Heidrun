@@ -180,21 +180,6 @@ class AgeScriptBridge(
     /** True once [channel] is keyed for manual chat (same condition as [ready]). */
     fun chatReady(channel: String): Boolean = groupKeys.containsKey(channel)
 
-    /**
-     * Self-key [target] with a fresh K_G if it isn't keyed, so `AGE CHAT` can go out now: for a PM
-     * peer without +AGE, or whose handshake is pending. It travels as ciphertext and decrypts only
-     * for our own echo; plaintext is never sent. A later ratchet session ([pmReady]/[sendPm]) takes
-     * over.
-     */
-    fun ensureSelfKeyed(target: String) {
-        if (target.isEmpty() || groupKeys.containsKey(target)) return
-        chatChannels.add(target)
-        if (activeChannel.isEmpty()) activeChannel = target
-        caps.resetChannel(target)          // drop any stale channel object before keying afresh
-        groupKeys[target] = p.randomBytes(32)
-        keyMinter[target] = me.sigPub
-    }
-
     /** Turn on manual +AGE for [channel]: announce our identity and start hostless key agreement. */
     fun enableChat(channel: String) {
         if (channel.isEmpty()) return
@@ -321,9 +306,6 @@ class AgeScriptBridge(
         }
         runCatching { saveOutbox(blob) }
     }
-    /** Peers we've decided run no +AGE client, so their PMs self-key immediately (no more holding). */
-    private val pmSelfKeyed = HashSet<String>()
-
     /** Per-conversation associated data, identical on both sides (sorted fingerprints). */
     private fun pmAd(peerFp: String): ByteArray =
         listOf(myFp.lowercase(), peerFp.lowercase()).sorted().joinToString("|").encodeToByteArray()
@@ -390,17 +372,12 @@ class AgeScriptBridge(
     enum class PmSend { SENT, HELD, FAILED }
 
     /**
-     * Send [text] to [peerNick] now if possible, otherwise hold it: over the ratchet when established,
-     * as self-keyed `AGE CHAT` when the peer is known not to run +AGE, else queued for the caller's
-     * grace timeout.
+     * Send [text] to [peerNick] over the ratchet when established, otherwise hold it until the
+     * handshake completes.
      */
     fun sendOrHoldPm(peerNick: String, text: String): PmSend {
         if (pmByNick[peerNick]?.ratchet != null)
             return if (sendPm(peerNick, text)) PmSend.SENT else PmSend.FAILED
-        if (peerNick in pmSelfKeyed) {
-            ensureSelfKeyed(peerNick)
-            return if (sendChat(peerNick, text)) PmSend.SENT else PmSend.FAILED
-        }
         synchronized(outboxLock) {
             pmOutbox.getOrPut(peerNick) { mutableListOf() }.add(Held(System.currentTimeMillis(), text))
         }
@@ -410,7 +387,6 @@ class AgeScriptBridge(
 
     /** Flush any held messages for [peerNick] through the now-ready ratchet, in order. */
     private fun flushPmOutboxRatchet(peerNick: String) {
-        pmSelfKeyed.remove(peerNick)
         val q = synchronized(outboxLock) { pmOutbox.remove(peerNick) } ?: return
         // Track any send that fails so a failure can never masquerade as a delivery. With the ratchet
         // now able to open from either side this should not happen, but if a send does fail we re-hold
@@ -423,22 +399,6 @@ class AgeScriptBridge(
         }
         persistOutbox()
         if (failed.isEmpty()) onPmFlushed(peerNick)   // everything really went out: clear pending echoes
-    }
-
-    /**
-     * The grace period lapsed without a usable ratchet: treat [peerNick] as a non-+AGE peer, self-key,
-     * and flush the held messages as `AGE CHAT` (ciphertext, garbled to them, readable in our echo).
-     * No-op if the ratchet came up first (its own flush already drained the outbox). Future PMs to this
-     * peer self-key immediately until a real ratchet later supersedes them.
-     */
-    fun flushPmOutboxSelfKey(peerNick: String) {
-        if (pmByNick[peerNick]?.ratchet != null) return
-        pmSelfKeyed.add(peerNick)
-        val q = synchronized(outboxLock) { pmOutbox.remove(peerNick) } ?: return
-        ensureSelfKeyed(peerNick)
-        for (h in q) sendChat(peerNick, h.text)
-        persistOutbox()
-        onPmFlushed(peerNick)   // held echoes are now on the wire (as self-keyed AGE CHAT): clear pending
     }
 
     /** True if +AGE is already running for [target] (channel or PM). Used to resume after a restart. */

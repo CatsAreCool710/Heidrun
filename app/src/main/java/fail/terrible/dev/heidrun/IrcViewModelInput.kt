@@ -1627,11 +1627,10 @@ internal fun IrcViewModel.sendAgeText(netId: String, currentKey: String, bufferN
                        text = "*** " + appContext.getString(R.string.vm_age_send_failed))
         }
     } else if (!isChannelTarget(bufferName)) {
-        // PM. sendOrHoldPm chooses: send now over the ratchet if it's up; self-key + AGE CHAT
-        // if we've already decided the peer has no +AGE; otherwise HOLD the message. Held
-        // messages are flushed through the ratchet the moment the handshake completes (so a
-        // +AGE peer decrypts them properly), or self-keyed as garbled AGE CHAT if the grace
-        // period below lapses with no AGE IDENT from the peer. We echo locally either way,
+        // PM. sendOrHoldPm sends now over the ratchet if it's up, otherwise HOLDs the message.
+        // Held messages are flushed through the ratchet the moment the handshake completes (so
+        // a +AGE peer decrypts them properly); the grace timer below re-drives the handshake
+        // until then. We echo locally either way,
         // since it's our own text. Fail-closed throughout: nothing plaintext hits the wire.
         var anyHeldOrSent = false
         for (chunk in splitMessageByLength(text, 120)) {

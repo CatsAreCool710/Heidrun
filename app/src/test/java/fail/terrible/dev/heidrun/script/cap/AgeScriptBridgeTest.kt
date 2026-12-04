@@ -126,18 +126,6 @@ class AgeScriptBridgeTest {
     }
 
     @Test
-    fun withoutAPeerSessionHeldMessagesGoUnreadableToThem() {
-        val net = Net(); val alice = net.person("alice"); val bob = net.person("bob")
-        alice.bridge.enablePm("bob"); net.pump()
-        alice.bridge.sendOrHoldPm("bob", "only I can read this")
-        alice.bridge.flushPmOutboxSelfKey("bob"); net.pump()
-        assertTrue(net.wire.any { it.startsWith("AGE CHAT") })
-        assertTrue(net.wire.none { "only I can read this" in it })
-        assertTrue(bob.heard.isEmpty())
-        assertEquals(listOf("bob"), alice.flushed)
-    }
-
-    @Test
     fun aLongMessageIsSplitAndJoinedAgain() {
         val net = Net(); val alice = net.person("alice"); val bob = net.person("bob")
         alice.bridge.enablePm("bob"); bob.bridge.enablePm("alice"); net.pump()

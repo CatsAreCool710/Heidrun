@@ -988,6 +988,7 @@ internal fun ChatComposer(
                         background = selectedBgColor?.let { mircColor(it) } ?: Color.Unspecified,
                         onFocusChange = onInputHasFocusChange,
                         onKey = fieldKey,
+                        onSend = sendNow,
                         actions = fieldActions,
                         menu = formatMenu,
                         suggestionsBottom = barTop,

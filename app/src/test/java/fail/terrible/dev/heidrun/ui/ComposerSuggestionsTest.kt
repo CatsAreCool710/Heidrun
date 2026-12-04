@@ -216,11 +216,11 @@ class ComposerSuggestionsTest {
         rule.runOnIdle { field.setText("hello") }
         rule.waitForIdle()
         assertEquals("hello", input.value.text)
-        val label = rule.runOnIdle {
-            val box = field.parent as ViewGroup
-            (0 until box.childCount).map { box.getChildAt(it) }.filterIsInstance<android.widget.TextView>().first { it.labelFor == field.id }
-        }
-        assertEquals("Message", label.text.toString())
+        // With text, "Message" follows the role, as a labelled field's name does; empty, it's the placeholder.
+        assertEquals("Message", rule.runOnIdle { field.createAccessibilityNodeInfo().stateDescription?.toString() })
+        rule.runOnIdle { field.setText("") }
+        assertEquals("Message", rule.runOnIdle { field.hint?.toString() })
+        assertEquals(null, rule.runOnIdle { field.createAccessibilityNodeInfo().stateDescription })
     }
 
     @Test
@@ -232,5 +232,13 @@ class ComposerSuggestionsTest {
         assertEquals("hello\n", input.value.text)
         key(KeyEvent.KEYCODE_ENTER, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
         assertEquals(listOf("hello\n"), sent)
+    }
+
+    @Test
+    fun aKeyboardsSendActionSends() {
+        show()
+        type("hi")
+        rule.runOnIdle { field.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEND) }
+        assertEquals(listOf("hi"), sent)
     }
 }

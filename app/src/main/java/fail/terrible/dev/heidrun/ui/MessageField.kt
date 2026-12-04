@@ -43,7 +43,6 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.PopupWindow
-import android.widget.TextView
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionContext
 import androidx.compose.runtime.State
@@ -67,7 +66,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.findViewTreeViewModelStoreOwner
 import androidx.lifecycle.setViewTreeLifecycleOwner
@@ -115,11 +116,9 @@ internal class MessageFieldControl {
 /** The background colour chosen for what's typed next, shown on the whole message. */
 private class WholeBackground(colour: Int) : BackgroundColorSpan(colour)
 
-/** The text box and the "Message" label drawn where the text goes, read with it as its name. */
+/** The text box, with "Message" as its placeholder and its name. */
 private class MessageFieldViews(ctx: Context) : FrameLayout(ctx) {
-    val label = TextView(ctx)
     val edit = MessageEditText(ctx)
-    var labelColour = 0
     var background: Int? = null
     var popup: SuggestionPopup? = null
 
@@ -129,26 +128,22 @@ private class MessageFieldViews(ctx: Context) : FrameLayout(ctx) {
         edit.setPadding(0, 0, 0, 0)
         edit.gravity = Gravity.CENTER_VERTICAL or Gravity.START
         edit.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_AUTO_CORRECT
-        edit.imeOptions = EditorInfo.IME_FLAG_NO_FULLSCREEN
+        // Says it sends, so a keyboard with a send action can use it, while Enter on the
+        // keyboard still starts a new line.
+        edit.imeOptions = EditorInfo.IME_ACTION_SEND or EditorInfo.IME_FLAG_NO_ENTER_ACTION or EditorInfo.IME_FLAG_NO_FULLSCREEN
         edit.minLines = 1
         // Grows with what's typed up to six lines, then scrolls.
         edit.maxLines = 6
         edit.isVerticalScrollBarEnabled = true
-        label.setPadding(0, 0, 0, 0)
-        label.maxLines = 1
-        label.ellipsize = android.text.TextUtils.TruncateAt.END
-        // Not a stop of its own: the text box is read with it as its name, empty or not, as
-        // the screen reader reads a field's label.
-        label.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        label.labelFor = edit.id
-        val lp = { LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL) }
-        addView(label, lp())
-        addView(edit, lp())
-    }
-
-    /** Shows the label while the field is empty; it's drawn in a clear colour, but kept, once text is typed. */
-    fun showLabel() {
-        label.setTextColor(if (edit.length() == 0) labelColour else android.graphics.Color.TRANSPARENT)
+        // Empty, the placeholder is the field's name, as "Message, Edit box". With text, the name
+        // follows the role, "hello, Edit box, Message", as a labelled field's does.
+        ViewCompat.setAccessibilityDelegate(edit, object : AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                if (edit.length() > 0) info.stateDescription = edit.hint
+            }
+        })
+        addView(edit, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL))
     }
 
     /** Puts the formatting in what's typed, and the background colour chosen, on the text. */
@@ -237,7 +232,7 @@ private class SuggestionPopup(
  * keyboard. It does that only for a real text box with a window attached to it.
  *
  * [value] is the composer's text, kept in step both ways. [onKey] has keys from a physical
- * keyboard first; [actions] are the screen reader's actions on the field, and [menu] is added to
+ * keyboard first, and [onSend] is a keyboard's send action; [actions] are the screen reader's actions on the field, and [menu] is added to
  * its text menu. [suggestions] is shown in the pop-up while the field has focus, its bottom edge
  * at [suggestionsBottom] in the window.
  */
@@ -252,6 +247,7 @@ internal fun MessageField(
     background: Color,
     onFocusChange: (Boolean) -> Unit,
     onKey: (KeyEvent) -> Boolean,
+    onSend: () -> Unit,
     actions: List<Pair<String, () -> Unit>>,
     menu: List<Pair<String, () -> Unit>>,
     suggestionsBottom: Int,
@@ -262,6 +258,7 @@ internal fun MessageField(
     val change = rememberUpdatedState(onValueChange)
     val focusChange = rememberUpdatedState(onFocusChange)
     val key = rememberUpdatedState(onKey)
+    val send = rememberUpdatedState(onSend)
     val actionsNow = rememberUpdatedState(actions)
     val menuNow = rememberUpdatedState(menu)
     val shownSuggestions = rememberUpdatedState(suggestions)
@@ -283,7 +280,6 @@ internal fun MessageField(
                     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
                     override fun afterTextChanged(s: Editable) {
                         v.restyle(s)
-                        v.showLabel()
                         if (!e.applying) change.value(
                             TextFieldValue(s.toString(), TextRange(Selection.getSelectionStart(s).coerceAtLeast(0), Selection.getSelectionEnd(s).coerceAtLeast(0)))
                         )
@@ -293,6 +289,9 @@ internal fun MessageField(
                     if (!e.applying) change.value(TextFieldValue(e.text.toString(), TextRange(start.coerceAtLeast(0), end.coerceAtLeast(0))))
                 }
                 e.setOnKeyListener { _, _, ev -> key.value(KeyEvent(ev)) }
+                e.setOnEditorActionListener { _, action, _ ->
+                    (action == EditorInfo.IME_ACTION_SEND).also { if (it) send.value() }
+                }
                 e.setOnFocusChangeListener { _, has ->
                     focused = has
                     focusChange.value(has)
@@ -334,10 +333,8 @@ internal fun MessageField(
             if (e.selectionStart != s || e.selectionEnd != end) e.setSelection(s, end)
             e.applying = false
 
-            for (t in listOf(e, v.label)) {
-                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSize)
-                t.typeface = typeface
-            }
+            e.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSize)
+            e.typeface = typeface
             if (textStyle.color.isSpecified) e.setTextColor(textStyle.color.toArgb())
             e.paintFlags = if (textStyle.textDecoration == TextDecoration.Underline) e.paintFlags or Paint.UNDERLINE_TEXT_FLAG
                 else e.paintFlags and Paint.UNDERLINE_TEXT_FLAG.inv()
@@ -346,9 +343,8 @@ internal fun MessageField(
                 v.background = bg
                 v.restyle(e.text)
             }
-            v.label.text = label
-            v.labelColour = labelColor.toArgb()
-            v.showLabel()
+            if (e.hint?.toString() != label) e.hint = label
+            e.setHintTextColor(labelColor.toArgb())
             e.highlightColor = cursorColor.copy(alpha = 0.4f).toArgb()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && e.tag != cursorColor) {
                 e.tag = cursorColor

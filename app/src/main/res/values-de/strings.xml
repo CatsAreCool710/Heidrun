@@ -3470,6 +3470,13 @@
     <string name="emoji_flags">Flaggen</string>
     <string name="emoji_search">Emoji suchen</string>
     <string name="emoji_search_none">Keine passenden Emoji</string>
+    <string name="emoji_tone">Hautfarbe</string>
+    <string name="emoji_tone_none">Keine</string>
+    <string name="emoji_tone_light">Helle Hautfarbe</string>
+    <string name="emoji_tone_medium_light">Mittelhelle Hautfarbe</string>
+    <string name="emoji_tone_medium">Mittlere Hautfarbe</string>
+    <string name="emoji_tone_medium_dark">Mitteldunkle Hautfarbe</string>
+    <string name="emoji_tone_dark">Dunkle Hautfarbe</string>
     <string name="menu_mentions">Erwähnungen</string>
     <string name="menu_mentions_count">Erwähnungen (%1$d)</string>
     <string name="chat_new_mentions">Neue Erwähnungen</string>

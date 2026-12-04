@@ -7,7 +7,8 @@ Arg 2: a CLDR checkout or release's common folder, from https://github.com/unico
 Arg 3 (optional): the assets folder to write, app/src/main/assets/emoji by default.
 
 Writes emoji.tsv, each emoji the picker offers with its page, in Unicode's order: every fully
-qualified emoji but skin tones, which are left to the keyboard. And for each language Heidrun is
+qualified emoji without a skin tone, then, for those that have them, its five skin tones, light to
+dark, split by spaces. And for each language Heidrun is
 translated into, <lang>.tsv: each emoji, its name, and its keywords split by |. A name or keywords
 the language lacks are left out, and the app falls back to English.
 """
@@ -39,8 +40,15 @@ SKIN_TONES = {chr(c) for c in range(0x1F3FB, 0x1F400)}
 INHERIT = "↑↑↑"
 
 
+def bare(emoji):
+    """An emoji with no skin tones or presentation selectors, to pair a toned emoji with its own."""
+    return "".join(c for c in emoji if c not in SKIN_TONES and c != "️")
+
+
 def read_emoji(path):
+    """Each emoji offered, with its page, and each one's five skin tones, where it has them."""
     out = []
+    toned = {}
     page = None
     with open(path, encoding="utf-8") as f:
         for line in f:
@@ -53,9 +61,18 @@ def read_emoji(path):
             if rest.split("#", 1)[0].strip() != "fully-qualified":
                 continue
             emoji = "".join(chr(int(c, 16)) for c in codes.split())
-            if not SKIN_TONES & set(emoji):
+            tones = [c for c in emoji if c in SKIN_TONES]
+            if not tones:
                 out.append((page, emoji))
-    return out
+            elif len(set(tones)) == 1:
+                # One tone throughout: a couple's mixed tones are left to the keyboard.
+                toned.setdefault(bare(emoji), {}).setdefault(tones[0], emoji)
+    tones = {}
+    for _, e in out:
+        by_tone = toned.get(bare(e), {})
+        if len(by_tone) == len(SKIN_TONES):
+            tones[e] = [by_tone[t] for t in sorted(SKIN_TONES)]
+    return out, tones
 
 
 def key(emoji):
@@ -90,10 +107,11 @@ def main():
     test, common = sys.argv[1], sys.argv[2]
     out = sys.argv[3] if len(sys.argv) > 3 else os.path.join("app", "src", "main", "assets", "emoji")
     os.makedirs(out, exist_ok=True)
-    emoji = read_emoji(test)
+    emoji, tones = read_emoji(test)
     with open(os.path.join(out, "emoji.tsv"), "w", encoding="utf-8", newline="\n") as f:
         for page, e in emoji:
-            f.write(f"{page}\t{e}\n")
+            f.write(f"{page}\t{e}" + (f"\t{' '.join(tones[e])}" if e in tones else "") + "\n")
+    print(f"{len(tones)} with skin tones")
     for lang, locales in LANGS.items():
         names, keywords = read_names(common, locales)
         count = 0

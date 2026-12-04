@@ -3470,6 +3470,13 @@
     <string name="emoji_flags">Flagi</string>
     <string name="emoji_search">Szukaj emoji</string>
     <string name="emoji_search_none">Brak pasujących emoji</string>
+    <string name="emoji_tone">Karnacja</string>
+    <string name="emoji_tone_none">Brak</string>
+    <string name="emoji_tone_light">Karnacja jasna</string>
+    <string name="emoji_tone_medium_light">Karnacja średnio jasna</string>
+    <string name="emoji_tone_medium">Karnacja średnia</string>
+    <string name="emoji_tone_medium_dark">Karnacja średnio ciemna</string>
+    <string name="emoji_tone_dark">Karnacja ciemna</string>
     <string name="menu_mentions">Wzmianki</string>
     <string name="menu_mentions_count">Wzmianki (%1$d)</string>
     <string name="chat_new_mentions">Nowe wzmianki</string>

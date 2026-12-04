@@ -24,6 +24,10 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextClearance
@@ -120,5 +124,53 @@ class EmojiPickerTest {
         rule.onNodeWithText(ctx.getString(R.string.emoji_search)).performTextClearance()
         rule.onNodeWithText(ctx.getString(R.string.emoji_search)).performTextInput("zzzqqq")
         rule.onNodeWithText(ctx.getString(R.string.emoji_search_none)).assertExists()
+    }
+
+    /** The Skin tone drop-down, read with [res] as its value. */
+    private fun toneShown(res: Int) {
+        rule.onNodeWithContentDescription(ctx.getString(R.string.emoji_tone))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, ctx.getString(res)))
+    }
+
+    @Test
+    fun anEmojiTakesTheSkinToneChosenAndOthersStayAsTheyAre() {
+        val d = data()
+        assertEquals("👍", d.toned("👍", 0))
+        assertEquals("👍🏻", d.toned("👍", 1))
+        assertEquals("👍🏿", d.toned("👍", 5))
+        // Both people take the one tone.
+        assertEquals("🧑🏽‍🤝‍🧑🏽", d.toned("🧑‍🤝‍🧑", 3))
+        assertEquals("😀", d.toned("😀", 3))
+    }
+
+    @Test
+    fun anEmojiKeepsNoToneWhereThePhoneCantDrawThemAll() {
+        val line = sequenceOf("people\t👍\t👍🏻 👍🏼 👍🏽 👍🏾 👍🏿")
+        val d = EmojiData(EmojiData.pagesFrom(line) { true }, emptyList(), EmojiData.tonesFrom(line) { it != "👍🏿" })
+        assertEquals("👍", d.toned("👍", 2))
+    }
+
+    @Test
+    fun noSkinToneToStartWith() {
+        data()
+        assertEquals(0, EmojiRecents.tone(ctx))
+        rule.setContent { EmojiPickerSheet(onPick = {}, onDismiss = {}) }
+        toneShown(R.string.emoji_tone_none)
+        rule.onNodeWithText(ctx.getString(R.string.emoji_search)).performTextInput("thumbs up")
+        rule.onNodeWithText("👍").assertExists()
+    }
+
+    @Test
+    fun theSkinToneChosenIsShownTypedAndKept() {
+        data()
+        EmojiRecents.setTone(ctx, 3)
+        val picked = mutableListOf<String>()
+        rule.setContent { EmojiPickerSheet(onPick = { picked += it }, onDismiss = {}) }
+        toneShown(R.string.emoji_tone_medium)
+        rule.onNodeWithText(ctx.getString(R.string.emoji_search)).performTextInput("thumbs up")
+        rule.onNodeWithText("👍🏽").performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf("👍🏽"), picked)
+        // Recently used keeps it as it was picked.
+        assertEquals("👍🏽", EmojiRecents.load(ctx).first())
     }
 }

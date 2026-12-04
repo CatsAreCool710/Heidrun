@@ -3470,6 +3470,13 @@
     <string name="emoji_flags">旗</string>
     <string name="emoji_search">絵文字を検索</string>
     <string name="emoji_search_none">一致する絵文字はありません</string>
+    <string name="emoji_tone">肌の色</string>
+    <string name="emoji_tone_none">なし</string>
+    <string name="emoji_tone_light">薄い肌色</string>
+    <string name="emoji_tone_medium_light">やや薄い肌色</string>
+    <string name="emoji_tone_medium">中間の肌色</string>
+    <string name="emoji_tone_medium_dark">やや濃い肌色</string>
+    <string name="emoji_tone_dark">濃い肌色</string>
     <string name="menu_mentions">メンション</string>
     <string name="menu_mentions_count">メンション (%1$d)</string>
     <string name="chat_new_mentions">新しいメンション</string>

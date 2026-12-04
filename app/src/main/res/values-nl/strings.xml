@@ -3470,6 +3470,13 @@
     <string name="emoji_flags">Vlaggen</string>
     <string name="emoji_search">Emoji zoeken</string>
     <string name="emoji_search_none">Geen emoji gevonden</string>
+    <string name="emoji_tone">Huidskleur</string>
+    <string name="emoji_tone_none">Geen</string>
+    <string name="emoji_tone_light">Lichte huidskleur</string>
+    <string name="emoji_tone_medium_light">Lichtgetinte huidskleur</string>
+    <string name="emoji_tone_medium">Getinte huidskleur</string>
+    <string name="emoji_tone_medium_dark">Donkergetinte huidskleur</string>
+    <string name="emoji_tone_dark">Donkere huidskleur</string>
     <string name="menu_mentions">Vermeldingen</string>
     <string name="menu_mentions_count">Vermeldingen (%1$d)</string>
     <string name="chat_new_mentions">Nieuwe vermeldingen</string>

@@ -66,6 +66,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.announcedWhenSettled
@@ -89,7 +90,23 @@ internal object EmojiRecents {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, next.joinToString(SEP)).apply()
         return next
     }
+
+    /** The skin tone chosen in the picker: 0 for none, as it starts, then 1 light to 5 dark. */
+    fun tone(ctx: Context): Int =
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(TONE, 0).coerceIn(0, 5)
+
+    fun setTone(ctx: Context, tone: Int) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(TONE, tone).apply()
+    }
+
+    private const val TONE = "tone"
 }
+
+/** The skin tones to choose from, none first, as CLDR names them. */
+private val TONE_LABELS = listOf(
+    R.string.emoji_tone_none, R.string.emoji_tone_light, R.string.emoji_tone_medium_light,
+    R.string.emoji_tone_medium, R.string.emoji_tone_medium_dark, R.string.emoji_tone_dark,
+)
 
 /**
  * Emoji picker in a bottom sheet: a search field, then recently used, then a page per category.
@@ -103,6 +120,7 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
     var recents by remember { mutableStateOf(EmojiRecents.load(ctx)) }
     var tab by remember { mutableIntStateOf(if (recents.isEmpty()) 1 else 0) }
     var query by remember { mutableStateOf("") }
+    var tone by remember { mutableIntStateOf(EmojiRecents.tone(ctx)) }
     // Names follow the app's language, with English as well.
     val lang = LocalConfiguration.current.locales[0].language
     val data by produceState(EmojiAssets.cached(lang), lang) {
@@ -135,8 +153,19 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
                 onImeAction = { keyboard?.hide() },
                 leadingIcon = Icons.Filled.Search,
             )
+            // Emoji that come in skin tones are shown and typed in this one.
+            ChoicePicker(
+                label = stringResource(R.string.emoji_tone),
+                choices = TONE_LABELS.mapIndexed { i, res -> i to stringResource(res) },
+                current = tone,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                onPick = {
+                    tone = it
+                    EmojiRecents.setTone(ctx, it)
+                },
+            )
             val searching = query.isNotBlank()
-            val shown = if (searching) {
+            val found = if (searching) {
                 remember(data, query) { data?.search(query).orEmpty() }
             } else {
                 SecondaryScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp) {
@@ -163,6 +192,10 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
                 }
                 if (tab == 0) recents else data?.pages?.get(EMOJI_PAGES[tab - 1].key).orEmpty()
             }
+            // Recently used are as they were picked.
+            val shown = if (searching || tab != 0) {
+                remember(found, tone, data) { data?.let { d -> found.map { d.toned(it, tone) } } ?: found }
+            } else found
             if (searching && shown.isNotEmpty()) {
                 // How many matched, read out once typing pauses.
                 val count = stringResource(R.string.settings_search_count, shown.size)

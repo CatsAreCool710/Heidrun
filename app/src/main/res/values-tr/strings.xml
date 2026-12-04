@@ -3470,6 +3470,13 @@
     <string name="emoji_flags">Bayraklar</string>
     <string name="emoji_search">Emoji ara</string>
     <string name="emoji_search_none">Eşleşen emoji yok</string>
+    <string name="emoji_tone">Cilt tonu</string>
+    <string name="emoji_tone_none">Yok</string>
+    <string name="emoji_tone_light">Açık cilt tonu</string>
+    <string name="emoji_tone_medium_light">Orta açık cilt tonu</string>
+    <string name="emoji_tone_medium">Orta cilt tonu</string>
+    <string name="emoji_tone_medium_dark">Orta koyu cilt tonu</string>
+    <string name="emoji_tone_dark">Koyu cilt tonu</string>
     <string name="menu_mentions">Bahsetmeler</string>
     <string name="menu_mentions_count">Bahsetmeler (%1$d)</string>
     <string name="chat_new_mentions">Yeni bahsetmeler</string>

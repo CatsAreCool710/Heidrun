@@ -56,8 +56,15 @@ private val SPACELESS = setOf(
  * The emoji the picker offers, by page, and what each is called in the languages searched: the
  * app's, then English.
  */
-internal class EmojiData(val pages: Map<String, List<String>>, private val words: List<Map<String, EmojiWords>>) {
+internal class EmojiData(
+    val pages: Map<String, List<String>>,
+    private val words: List<Map<String, EmojiWords>>,
+    private val tones: Map<String, List<String>> = emptyMap(),
+) {
     private val all: List<String> = EMOJI_PAGES.flatMap { pages[it.key].orEmpty() }
+
+    /** [emoji] in skin tone [tone], 1 light to 5 dark, where it has one; as it is for 0, none. */
+    fun toned(emoji: String, tone: Int): String = tones[emoji]?.getOrNull(tone - 1) ?: emoji
 
     /**
      * Emoji whose name or keywords hold every word of [query], each matched from the start of a
@@ -86,9 +93,16 @@ internal class EmojiData(val pages: Map<String, List<String>>, private val words
     companion object {
         /** Parses emoji.tsv, keeping only what [draws] says this phone can draw. */
         fun pagesFrom(lines: Sequence<String>, draws: (String) -> Boolean): Map<String, List<String>> =
-            lines.mapNotNull { line -> line.split('\t').takeIf { it.size == 2 } }
+            lines.mapNotNull { line -> line.split('\t').takeIf { it.size >= 2 } }
                 .filter { draws(it[1]) }
                 .groupBy({ it[0] }, { it[1] })
+
+        /** Each emoji's five skin tones from emoji.tsv, where the phone draws all five. */
+        fun tonesFrom(lines: Sequence<String>, draws: (String) -> Boolean): Map<String, List<String>> =
+            lines.mapNotNull { line -> line.split('\t').takeIf { it.size == 3 } }
+                .map { it[1] to it[2].split(' ') }
+                .filter { (_, toned) -> toned.size == 5 && toned.all(draws) }
+                .toMap()
 
         /** Parses one language's names: emoji, name, keywords split by |. */
         fun wordsFrom(lines: Sequence<String>): Map<String, EmojiWords> =
@@ -114,8 +128,10 @@ internal object EmojiAssets {
         cached(lang)?.let { return it }
         fun lines(name: String): List<String>? =
             runCatching { ctx.assets.open("emoji/$name").bufferedReader().use { it.readLines() } }.getOrNull()
-        val pages = EmojiData.pagesFrom(lines("emoji.tsv").orEmpty().asSequence(), draws)
+        val emoji = lines("emoji.tsv").orEmpty()
+        val pages = EmojiData.pagesFrom(emoji.asSequence(), draws)
+        val tones = EmojiData.tonesFrom(emoji.asSequence(), draws)
         val words = listOf(lang, "en").distinct().mapNotNull { l -> lines("$l.tsv")?.let { EmojiData.wordsFrom(it.asSequence()) } }
-        return EmojiData(pages, words).also { loaded = lang to it }
+        return EmojiData(pages, words, tones).also { loaded = lang to it }
     }
 }

@@ -3470,6 +3470,13 @@
     <string name="emoji_flags">Прапори</string>
     <string name="emoji_search">Пошук емодзі</string>
     <string name="emoji_search_none">Немає відповідних емодзі</string>
+    <string name="emoji_tone">Тон шкіри</string>
+    <string name="emoji_tone_none">Немає</string>
+    <string name="emoji_tone_light">Світлий тон шкіри</string>
+    <string name="emoji_tone_medium_light">Помірно світлий тон шкіри</string>
+    <string name="emoji_tone_medium">Помірний тон шкіри</string>
+    <string name="emoji_tone_medium_dark">Помірно темний тон шкіри</string>
+    <string name="emoji_tone_dark">Темний тон шкіри</string>
     <string name="menu_mentions">Згадки</string>
     <string name="menu_mentions_count">Згадки (%1$d)</string>
     <string name="chat_new_mentions">Нові згадки</string>

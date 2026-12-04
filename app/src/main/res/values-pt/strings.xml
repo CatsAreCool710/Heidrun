@@ -3470,6 +3470,13 @@
     <string name="emoji_flags">Bandeiras</string>
     <string name="emoji_search">Pesquisar emoji</string>
     <string name="emoji_search_none">Nenhum emoji encontrado</string>
+    <string name="emoji_tone">Tipo de pele</string>
+    <string name="emoji_tone_none">Nenhum</string>
+    <string name="emoji_tone_light">Tipo de pele 1–2</string>
+    <string name="emoji_tone_medium_light">Tipo de pele 3</string>
+    <string name="emoji_tone_medium">Tipo de pele 4</string>
+    <string name="emoji_tone_medium_dark">Tipo de pele 5</string>
+    <string name="emoji_tone_dark">Tipo de pele 6</string>
     <string name="menu_mentions">Menções</string>
     <string name="menu_mentions_count">Menções (%1$d)</string>
     <string name="chat_new_mentions">Novas menções</string>

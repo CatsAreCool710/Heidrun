@@ -282,7 +282,7 @@
     <string name="key_turn_off">إيقاف</string>
     <string name="key_reset_all">إعادة ضبط كل الاختصارات</string>
     <string name="setting_send_on_enter">الإرسال بمفتاح Enter</string>
-    <string name="setting_send_on_enter_desc">يرسل Enter في لوحة مفاتيح فعلية الرسالة. عند إيقافه، يبدأ سطرًا جديدًا، ويرسل «إرسال الرسالة» (Ctrl+Enter افتراضيًا).</string>
+    <string name="setting_send_on_enter_desc">يرسل Enter في لوحة مفاتيح فعلية أو شاشة برايل الرسالة. عند إيقافه، يبدأ سطرًا جديدًا، ويرسل «إرسال الرسالة» (Ctrl+Enter افتراضيًا).</string>
     <string name="setting_onscreen_enter_sends">الإرسال بمفتاح Enter في لوحة المفاتيح على الشاشة</string>
     <string name="setting_onscreen_enter_sends_desc">يصبح مفتاح Enter في لوحة المفاتيح على الشاشة «إرسال» ويرسل الرسالة. عند إيقافه، يبدأ سطرًا جديدًا، ويرسل زر الإرسال.</string>
     <string name="setting_speech_symbols">الرموز التعبيرية في الرسائل</string>

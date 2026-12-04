@@ -3,7 +3,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 
 ## [1.9.6] Unreleased
 ### Added
-- On-screen keyboard's Enter sends, in Keyboard, off as it starts: the on-screen keyboard's Enter key becomes Send. Send on Enter is for a physical keyboard's Enter.
+- On-screen keyboard's Enter sends, in Keyboard, off as it starts: the on-screen keyboard's Enter key becomes Send, which uses a suggestion you've chosen first, as Enter does. Send on Enter is for Enter on a physical keyboard or braille display.
 
 ## [1.9.5] 2026-12-04
 ### Changed

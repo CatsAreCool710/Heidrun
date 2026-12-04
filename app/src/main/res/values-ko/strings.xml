@@ -282,7 +282,7 @@
     <string name="key_turn_off">끄기</string>
     <string name="key_reset_all">모든 단축키 초기화</string>
     <string name="setting_send_on_enter">Enter로 보내기</string>
-    <string name="setting_send_on_enter_desc">물리 키보드의 Enter로 메시지를 보냅니다. 끄면 새 줄을 시작하고, 메시지 보내기(처음에는 Ctrl+Enter)로 보냅니다.</string>
+    <string name="setting_send_on_enter_desc">물리 키보드나 점자 디스플레이의 Enter로 메시지를 보냅니다. 끄면 새 줄을 시작하고, 메시지 보내기(처음에는 Ctrl+Enter)로 보냅니다.</string>
     <string name="setting_onscreen_enter_sends">화면 키보드의 Enter로 보내기</string>
     <string name="setting_onscreen_enter_sends_desc">화면 키보드의 Enter 키가 보내기가 되어 메시지를 보냅니다. 끄면 새 줄을 시작하고, 보내기 버튼으로 보냅니다.</string>
     <string name="setting_speech_symbols">메시지의 이모지</string>

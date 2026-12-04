@@ -282,7 +282,7 @@
     <string name="key_turn_off">Ausschalten</string>
     <string name="key_reset_all">Alle Tastenkürzel zurücksetzen</string>
     <string name="setting_send_on_enter">Mit Eingabetaste senden</string>
-    <string name="setting_send_on_enter_desc">Die Eingabetaste einer physischen Tastatur sendet die Nachricht. Ausgeschaltet beginnt sie eine neue Zeile, und „Nachricht senden“ (anfangs Strg+Eingabe) sendet.</string>
+    <string name="setting_send_on_enter_desc">Die Eingabetaste einer physischen Tastatur oder Braillezeile sendet die Nachricht. Ausgeschaltet beginnt sie eine neue Zeile, und „Nachricht senden“ (anfangs Strg+Eingabe) sendet.</string>
     <string name="setting_onscreen_enter_sends">Eingabetaste der Bildschirmtastatur sendet</string>
     <string name="setting_onscreen_enter_sends_desc">Die Eingabetaste der Bildschirmtastatur wird zu „Senden“ und sendet die Nachricht. Ausgeschaltet beginnt sie eine neue Zeile, und die Senden-Schaltfläche sendet.</string>
     <string name="setting_speech_symbols">Emoji in Nachrichten</string>

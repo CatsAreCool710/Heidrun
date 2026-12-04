@@ -282,7 +282,7 @@
     <string name="key_turn_off">关闭</string>
     <string name="key_reset_all">重置所有快捷键</string>
     <string name="setting_send_on_enter">按 Enter 发送</string>
-    <string name="setting_send_on_enter_desc">在实体键盘上按 Enter 发送消息。关闭后,Enter 换行,用“发送消息”(初始为 Ctrl+Enter)发送。</string>
+    <string name="setting_send_on_enter_desc">在实体键盘或盲文显示器上按 Enter 发送消息。关闭后,Enter 换行,用“发送消息”(初始为 Ctrl+Enter)发送。</string>
     <string name="setting_onscreen_enter_sends">屏幕键盘的 Enter 发送</string>
     <string name="setting_onscreen_enter_sends_desc">屏幕键盘的 Enter 键变为“发送”,并发送消息。关闭后,它会换行,用发送按钮发送。</string>
     <string name="setting_speech_symbols">消息中的表情符号</string>

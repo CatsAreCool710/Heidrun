@@ -1023,7 +1023,8 @@ internal fun ChatComposer(
                         background = selectedBgColor?.let { mircColor(it) } ?: Color.Unspecified,
                         onFocusChange = onInputHasFocusChange,
                         onKey = fieldKey,
-                        onSend = sendNow,
+                        // The keyboard's Send key, as Enter: a suggestion chosen is used first.
+                        onSend = { if (suggestionAt >= 0) useSuggestion() else sendNow() },
                         actions = fieldActions,
                         menu = formatMenu,
                         suggestionsBottom = barTop,

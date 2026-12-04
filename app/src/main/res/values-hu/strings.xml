@@ -282,7 +282,7 @@
     <string name="key_turn_off">Kikapcsolás</string>
     <string name="key_reset_all">Minden billentyűparancs visszaállítása</string>
     <string name="setting_send_on_enter">Küldés Enterrel</string>
-    <string name="setting_send_on_enter_desc">A fizikai billentyűzet Enter billentyűje elküldi az üzenetet. Kikapcsolva új sort kezd, és az Üzenet küldése (alapból Ctrl+Enter) küld.</string>
+    <string name="setting_send_on_enter_desc">A fizikai billentyűzet vagy braille-kijelző Enter billentyűje elküldi az üzenetet. Kikapcsolva új sort kezd, és az Üzenet küldése (alapból Ctrl+Enter) küld.</string>
     <string name="setting_onscreen_enter_sends">A képernyő-billentyűzet Entere küld</string>
     <string name="setting_onscreen_enter_sends_desc">A képernyő-billentyűzet Enter billentyűje Küldés lesz, és elküldi az üzenetet. Kikapcsolva új sort kezd, és a Küldés gomb küld.</string>
     <string name="setting_speech_symbols">Emojik az üzenetekben</string>

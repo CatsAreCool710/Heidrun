@@ -282,7 +282,7 @@
     <string name="key_turn_off">Вимкнути</string>
     <string name="key_reset_all">Скинути всі скорочення</string>
     <string name="setting_send_on_enter">Надсилати за Enter</string>
-    <string name="setting_send_on_enter_desc">Enter на фізичній клавіатурі надсилає повідомлення. Якщо вимкнено, він починає новий рядок, а надсилає «Надіслати повідомлення» (спочатку Ctrl+Enter).</string>
+    <string name="setting_send_on_enter_desc">Enter на фізичній клавіатурі або брайлівському дисплеї надсилає повідомлення. Якщо вимкнено, він починає новий рядок, а надсилає «Надіслати повідомлення» (спочатку Ctrl+Enter).</string>
     <string name="setting_onscreen_enter_sends">Enter екранної клавіатури надсилає</string>
     <string name="setting_onscreen_enter_sends_desc">Клавіша Enter екранної клавіатури стає «Надіслати» й надсилає повідомлення. Якщо вимкнено, вона починає новий рядок, а надсилає кнопка «Надіслати».</string>
     <string name="setting_speech_symbols">Емодзі в повідомленнях</string>

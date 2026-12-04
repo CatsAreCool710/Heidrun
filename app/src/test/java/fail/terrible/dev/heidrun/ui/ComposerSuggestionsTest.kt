@@ -280,4 +280,14 @@ class ComposerSuggestionsTest {
         rule.runOnIdle { field.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEND) }
         assertEquals(listOf("hi"), sent)
     }
+
+    @Test
+    fun theSendActionUsesASuggestionChosenAsEnterDoes() {
+        show()
+        type("/jo")
+        key(KeyEvent.KEYCODE_DPAD_DOWN)
+        rule.runOnIdle { field.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEND) }
+        assertEquals("/join ", input.value.text)
+        assertEquals(emptyList<String>(), sent)
+    }
 }

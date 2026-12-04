@@ -282,7 +282,7 @@
     <string name="key_turn_off">Désactiver</string>
     <string name="key_reset_all">Réinitialiser tous les raccourcis</string>
     <string name="setting_send_on_enter">Envoyer avec Entrée</string>
-    <string name="setting_send_on_enter_desc">Entrée sur un clavier physique envoie le message. Désactivé, elle commence une nouvelle ligne, et Envoyer le message (Ctrl+Entrée, au départ) envoie.</string>
+    <string name="setting_send_on_enter_desc">Entrée sur un clavier physique ou un afficheur braille envoie le message. Désactivé, elle commence une nouvelle ligne, et Envoyer le message (Ctrl+Entrée, au départ) envoie.</string>
     <string name="setting_onscreen_enter_sends">Entrée du clavier à l\'écran envoie</string>
     <string name="setting_onscreen_enter_sends_desc">La touche Entrée du clavier à l\'écran devient Envoyer et envoie le message. Désactivé, elle commence une nouvelle ligne, et le bouton Envoyer envoie.</string>
     <string name="setting_speech_symbols">Emoji dans les messages</string>

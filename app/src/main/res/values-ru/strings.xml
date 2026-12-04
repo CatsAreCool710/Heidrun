@@ -282,7 +282,7 @@
     <string name="key_turn_off">Отключить</string>
     <string name="key_reset_all">Сбросить все сочетания</string>
     <string name="setting_send_on_enter">Отправлять по Enter</string>
-    <string name="setting_send_on_enter_desc">Enter на физической клавиатуре отправляет сообщение. Если выключено, он начинает новую строку, а отправляет «Отправить сообщение» (сначала Ctrl+Enter).</string>
+    <string name="setting_send_on_enter_desc">Enter на физической клавиатуре или брайлевском дисплее отправляет сообщение. Если выключено, он начинает новую строку, а отправляет «Отправить сообщение» (сначала Ctrl+Enter).</string>
     <string name="setting_onscreen_enter_sends">Enter экранной клавиатуры отправляет</string>
     <string name="setting_onscreen_enter_sends_desc">Клавиша Enter экранной клавиатуры становится «Отправить» и отправляет сообщение. Если выключено, она начинает новую строку, а отправляет кнопка «Отправить».</string>
     <string name="setting_speech_symbols">Эмодзи в сообщениях</string>

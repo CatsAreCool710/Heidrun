@@ -282,7 +282,7 @@
     <string name="key_turn_off">Kapat</string>
     <string name="key_reset_all">Tüm kısayolları sıfırla</string>
     <string name="setting_send_on_enter">Enter ile gönder</string>
-    <string name="setting_send_on_enter_desc">Fiziksel klavyede Enter mesajı gönderir. Kapalıyken yeni satır başlatır ve Mesaj gönder (başlangıçta Ctrl+Enter) gönderir.</string>
+    <string name="setting_send_on_enter_desc">Fiziksel klavyede veya braille ekranda Enter mesajı gönderir. Kapalıyken yeni satır başlatır ve Mesaj gönder (başlangıçta Ctrl+Enter) gönderir.</string>
     <string name="setting_onscreen_enter_sends">Ekran klavyesinin Enter\'ı gönderir</string>
     <string name="setting_onscreen_enter_sends_desc">Ekran klavyesinin Enter tuşu Gönder olur ve mesajı gönderir. Kapalıyken yeni satır başlatır ve Gönder düğmesi gönderir.</string>
     <string name="setting_speech_symbols">Mesajlardaki emojiler</string>

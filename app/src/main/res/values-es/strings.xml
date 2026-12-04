@@ -282,7 +282,7 @@
     <string name="key_turn_off">Desactivar</string>
     <string name="key_reset_all">Restablecer todos los atajos</string>
     <string name="setting_send_on_enter">Enviar con Intro</string>
-    <string name="setting_send_on_enter_desc">Intro en un teclado físico envía el mensaje. Desactivado, empieza una línea nueva y Enviar mensaje (Ctrl+Intro, de inicio) envía.</string>
+    <string name="setting_send_on_enter_desc">Intro en un teclado físico o una línea braille envía el mensaje. Desactivado, empieza una línea nueva y Enviar mensaje (Ctrl+Intro, de inicio) envía.</string>
     <string name="setting_onscreen_enter_sends">Intro del teclado en pantalla envía</string>
     <string name="setting_onscreen_enter_sends_desc">La tecla Intro del teclado en pantalla pasa a ser Enviar y envía el mensaje. Desactivado, empieza una línea nueva y el botón Enviar envía.</string>
     <string name="setting_speech_symbols">Emoji en los mensajes</string>

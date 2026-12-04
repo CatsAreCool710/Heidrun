@@ -282,7 +282,7 @@
     <string name="key_turn_off">Desligar</string>
     <string name="key_reset_all">Redefinir todos os atalhos</string>
     <string name="setting_send_on_enter">Enviar com Enter</string>
-    <string name="setting_send_on_enter_desc">Enter num teclado físico envia a mensagem. Desativado, começa uma nova linha e Enviar mensagem (Ctrl+Enter, de início) envia.</string>
+    <string name="setting_send_on_enter_desc">Enter num teclado físico ou linha braille envia a mensagem. Desativado, começa uma nova linha e Enviar mensagem (Ctrl+Enter, de início) envia.</string>
     <string name="setting_onscreen_enter_sends">Enter do teclado no ecrã envia</string>
     <string name="setting_onscreen_enter_sends_desc">A tecla Enter do teclado no ecrã passa a Enviar e envia a mensagem. Desativado, começa uma nova linha e o botão Enviar envia.</string>
     <string name="setting_speech_symbols">Emoji nas mensagens</string>

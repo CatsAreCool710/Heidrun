@@ -282,7 +282,7 @@
     <string name="key_turn_off">Wyłącz</string>
     <string name="key_reset_all">Resetuj wszystkie skróty</string>
     <string name="setting_send_on_enter">Wysyłaj Enterem</string>
-    <string name="setting_send_on_enter_desc">Enter na klawiaturze fizycznej wysyła wiadomość. Po wyłączeniu zaczyna nowy wiersz, a wysyła Wyślij wiadomość (na początek Ctrl+Enter).</string>
+    <string name="setting_send_on_enter_desc">Enter na klawiaturze fizycznej lub monitorze brajlowskim wysyła wiadomość. Po wyłączeniu zaczyna nowy wiersz, a wysyła Wyślij wiadomość (na początek Ctrl+Enter).</string>
     <string name="setting_onscreen_enter_sends">Enter klawiatury ekranowej wysyła</string>
     <string name="setting_onscreen_enter_sends_desc">Klawisz Enter klawiatury ekranowej staje się Wyślij i wysyła wiadomość. Po wyłączeniu zaczyna nowy wiersz, a wysyła przycisk Wyślij.</string>
     <string name="setting_speech_symbols">Emoji w wiadomościach</string>

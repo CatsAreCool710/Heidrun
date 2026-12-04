@@ -4,6 +4,10 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ## [1.9.6] Unreleased
 ### Added
 - On-screen keyboard's Enter sends, in Keyboard, off as it starts: the on-screen keyboard's Enter key becomes Send, which uses a suggestion you've chosen first, as Enter does. Send on Enter is for Enter on a physical keyboard or braille display.
+### Fixed
+- The Encryption screen explains +AGE in your language, where it was always in English, and the examples under Announce mentions from other buffers and Read private messages from other buffers match what's said. Settings that send you elsewhere name Connection and Extras, where those settings now are.
+### Security
+- +AGE pieces that never finish, or an invite in more pieces than allowed, are dropped instead of being held without limit, so another client can't use them to run Heidrun out of memory.
 
 ## [1.9.5] 2026-12-04
 ### Changed

@@ -208,9 +208,9 @@
     <string name="setting_busy_summary">Forgalmas beszélgetések összegzése</string>
     <string name="setting_busy_summary_desc">Ha a sorok gyorsabban jönnek, mint ahogy felolvashatók, a csend után egy szám hangzik el, például „még 12 üzenet itt: #linux”, minden sor helyett. Az említések mindig elhangzanak.</string>
     <string name="setting_announce_other">Más beszélgetések említéseinek bemondása</string>
-    <string name="setting_announce_other_desc">Amíg a Heidrun nyitva van, felolvassa a nem nézett beszélgetések említéseit, például „alice itt: #rust: szia”, a hangjukkal. A Ctrl+Shift+S megmondja, hány beszélgetés olvasatlan.</string>
+    <string name="setting_announce_other_desc">Amíg a Heidrun nyitva van, felolvassa a nem nézett beszélgetések említéseit, például „#rust, alice: szia”, a hangjukkal. A Ctrl+Shift+S megmondja, hány beszélgetés olvasatlan.</string>
     <string name="setting_read_other_private">Más beszélgetések privát üzeneteinek felolvasása</string>
-    <string name="setting_read_other_private_desc">Amíg a Heidrun nyitva van, felolvassa a privát üzeneteket és a neked szóló értesítéseket azokból a beszélgetésekből, amelyeket nem nézel, például „NickServ privátban: …”. Egy szolgáltatás válaszából sorozatonként egy sort olvas fel.</string>
+    <string name="setting_read_other_private_desc">Amíg a Heidrun nyitva van, felolvassa a privát üzeneteket és a neked szóló értesítéseket azokból a beszélgetésekből, amelyeket nem nézel, például „Privátban, NickServ: …”. Egy szolgáltatás válaszából sorozatonként egy sort olvas fel.</string>
     <string name="setting_typing_alert">Valaki gépel</string>
     <string name="setting_typing_alert_desc">Amikor valaki privát beszélgetésben írni kezd neked, amíg a Heidrun nyitva van. Csak néhány szerver és alkalmazás küldi ezt. Minden beszélgetés, a csatornák is, a saját beállításaiban választhat. Ehhez be kell kapcsolni a Többiek gépelési jelének megjelenítése beállítást az Adatvédelem alatt.</string>
     <string name="setting_speech_brief">Tömör megfogalmazás</string>
@@ -1897,6 +1897,10 @@
     <string name="enc_copy_safety_number">Biztonsági szám másolása</string>
     <string name="enc_share_safety_desc">Oszd meg, hogy az ismerőseid meggyőződhessenek róla, tényleg veled beszélnek.</string>
     <string name="enc_this_channel">Ez a csatorna</string>
+    <string name="enc_age_channel_how">A +AGE ennek a csatornának a csoportkulcsával titkosít, amelyet minden tag meghívással kap meg. Minden tag üzenetét a saját identitása írja alá, és a kulcs megváltozik, amikor egy tag kilép.</string>
+    <string name="enc_age_query_how">A +AGE rövid kézfogást végez, majd minden üzenetet saját kulccsal zár le (dupla racsni), így a korábbi üzenetek akkor is védve maradnak, ha egy későbbi kulcs kiderül.</string>
+    <string name="enc_age_on_channel">A +AGE be van kapcsolva ezen a csatornán.</string>
+    <string name="enc_age_on_query">A +AGE be van kapcsolva ebben a privát beszélgetésben.</string>
     <string name="enc_this_contact">Ez az ismerős</string>
     <string name="enc_no_identity">Még nem láttunk +AGE identitást ehhez: %1$s. Az első meghirdetéskor automatikusan rögzül (bizalom az első használatkor); utána itt ellenőrizheted.</string>
     <string name="enc_verified">Ellenőrizve.</string>
@@ -3042,7 +3046,7 @@
     <string name="np_every_minutes">%1$d perc</string>
     <string name="np_every_track">Minden szám</string>
     <string name="channel_settings_announce_np">Annak bejelentése, ami szól</string>
-    <string name="channel_settings_announce_np_desc">Itt elmondja, ami szól, amikor a szám vált, a /np formátumoddal. Hogy mikor és milyen gyakran, a Beállítások, IRC alatt állítható.</string>
+    <string name="channel_settings_announce_np_desc">Itt elmondja, ami szól, amikor a szám vált, a /np formátumoddal. Hogy mikor és milyen gyakran, a Beállítások, Extrák alatt állítható.</string>
     <string name="channel_settings_history">Megőrzött előzmények</string>
     <string name="channel_settings_log">Szöveges napló</string>
     <string name="channel_log_always">Ezt a beszélgetést mindig naplózza</string>
@@ -3345,7 +3349,7 @@
     <string name="network_znc_push_check">ZNC push ellenőrzése</string>
     <string name="network_znc_push_test">Próbaértesítés küldése</string>
     <string name="network_znc_push_off">ZNC push kikapcsolása</string>
-    <string name="push_znc_need_setting">Előbb kapcsold be a Push-értesítéseket: Beállítások, IRC.</string>
+    <string name="push_znc_need_setting">Előbb kapcsold be a Push-értesítéseket: Beállítások, Kapcsolat.</string>
     <string name="push_znc_asking">Cím kérése a push alkalmazástól; a ZNC beállítása a válasz után történik.</string>
     <string name="push_znc_sent">A ZNC push modulja be van állítva ehhez a hálózathoz. A ZNC válaszai a szerver pufferében vannak.</string>
     <string name="push_znc_checking">A ZNC megkérdezése a betöltött modulokról…</string>

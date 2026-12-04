@@ -208,9 +208,9 @@
     <string name="setting_busy_summary">Сводка для оживлённых разговоров</string>
     <string name="setting_busy_summary_desc">Если строки приходят быстрее, чем их можно прочитать, после затишья читается число, например «ещё 12 сообщений в #linux», а не каждая строка. Упоминания читаются всегда.</string>
     <string name="setting_announce_other">Объявлять упоминания из других разговоров</string>
-    <string name="setting_announce_other_desc">Пока Heidrun открыт, читает упоминания из разговоров, которые вы не смотрите, например «alice в #rust: привет», со звуком. Ctrl+Shift+S говорит, сколько разговоров непрочитано.</string>
+    <string name="setting_announce_other_desc">Пока Heidrun открыт, читает упоминания из разговоров, которые вы не смотрите, например «В #rust, alice: привет», со звуком. Ctrl+Shift+S говорит, сколько разговоров непрочитано.</string>
     <string name="setting_read_other_private">Читать личные сообщения из других разговоров</string>
-    <string name="setting_read_other_private_desc">Пока Heidrun открыт, читает личные сообщения и адресованные вам уведомления из разговоров, которые вы не смотрите, например «NickServ лично: …». Из ответа службы читается одна строка на серию.</string>
+    <string name="setting_read_other_private_desc">Пока Heidrun открыт, читает личные сообщения и адресованные вам уведомления из разговоров, которые вы не смотрите, например «Лично, NickServ: …». Из ответа службы читается одна строка на серию.</string>
     <string name="setting_typing_alert">Кто-то печатает</string>
     <string name="setting_typing_alert_desc">Когда кто-то начинает писать вам в личном разговоре, пока Heidrun открыт. Это отправляют лишь некоторые серверы и приложения. Каждый разговор, и каналы тоже, может выбрать своё в настройках. Нужно включить «Показывать индикаторы набора других» в разделе «Конфиденциальность».</string>
     <string name="setting_speech_brief">Краткие формулировки</string>
@@ -1897,6 +1897,10 @@
     <string name="enc_copy_safety_number">Копировать код безопасности</string>
     <string name="enc_share_safety_desc">Поделитесь им, чтобы контакты могли убедиться, что говорят именно с вами.</string>
     <string name="enc_this_channel">Этот канал</string>
+    <string name="enc_age_channel_how">+AGE шифрует групповым ключом этого канала, который каждый участник получает по приглашению. Сообщения каждого участника подписаны его собственной личностью, а ключ меняется, когда кто-то уходит.</string>
+    <string name="enc_age_query_how">+AGE проводит короткое рукопожатие, а затем запечатывает каждое сообщение своим ключом (двойной храповик), поэтому прежние сообщения остаются защищены, даже если более поздний ключ раскрыт.</string>
+    <string name="enc_age_on_channel">+AGE включено для этого канала.</string>
+    <string name="enc_age_on_query">+AGE включено для этой личной беседы.</string>
     <string name="enc_this_contact">Этот контакт</string>
     <string name="enc_no_identity">Для %1$s ещё не видели личность +AGE. Она закрепляется автоматически при первом объявлении (доверие при первом использовании); после этого её можно проверить здесь.</string>
     <string name="enc_verified">Проверено.</string>
@@ -3042,7 +3046,7 @@
     <string name="np_every_minutes">%1$d мин</string>
     <string name="np_every_track">Каждый трек</string>
     <string name="channel_settings_announce_np">Объявлять, что играет</string>
-    <string name="channel_settings_announce_np_desc">Говорить здесь, что играет, при смене трека, в вашем формате /np. Когда и как часто, задаётся в «Настройки», IRC.</string>
+    <string name="channel_settings_announce_np_desc">Говорить здесь, что играет, при смене трека, в вашем формате /np. Когда и как часто, задаётся в «Настройки», Дополнительно.</string>
     <string name="channel_settings_history">Сохранённая история</string>
     <string name="channel_settings_log">Текстовый журнал</string>
     <string name="channel_log_always">Всегда записывать эту беседу</string>
@@ -3345,7 +3349,7 @@
     <string name="network_znc_push_check">Проверить push от ZNC</string>
     <string name="network_znc_push_test">Отправить тестовый push</string>
     <string name="network_znc_push_off">Выключить push от ZNC</string>
-    <string name="push_znc_need_setting">Сначала включите push-уведомления в Настройки, IRC.</string>
+    <string name="push_znc_need_setting">Сначала включите push-уведомления в Настройки, Подключение.</string>
     <string name="push_znc_asking">Запрашиваю адрес у push-приложения; ZNC настроится, как только оно ответит.</string>
     <string name="push_znc_sent">Модуль push в ZNC настроен для этой сети. Ответы ZNC — в буфере сервера.</string>
     <string name="push_znc_checking">Спрашиваю у ZNC, какие модули загружены…</string>

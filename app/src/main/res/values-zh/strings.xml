@@ -208,9 +208,9 @@
     <string name="setting_busy_summary">汇总繁忙的对话</string>
     <string name="setting_busy_summary_desc">当消息来得太快来不及朗读时，等安静下来后朗读数量，例如“#linux 中又有 12 条消息”，而不是逐行朗读。提及总会朗读。</string>
     <string name="setting_announce_other">播报其他对话中的提及</string>
-    <string name="setting_announce_other_desc">Heidrun 打开时，朗读你未在查看的对话中的提及，例如“alice 在 #rust：你好”，并播放其声音。Ctrl+Shift+S 朗读有多少对话未读。</string>
+    <string name="setting_announce_other_desc">Heidrun 打开时，朗读你未在查看的对话中的提及，例如“在 #rust，alice：你好”，并播放其声音。Ctrl+Shift+S 朗读有多少对话未读。</string>
     <string name="setting_read_other_private">朗读其他对话中的私信</string>
-    <string name="setting_read_other_private_desc">Heidrun 打开时，朗读你没有在看的对话中的私信和发给你的通知，例如“NickServ 私下：…”。服务的回复每一连串只读一行。</string>
+    <string name="setting_read_other_private_desc">Heidrun 打开时，朗读你没有在看的对话中的私信和发给你的通知，例如“私聊，NickServ：…”。服务的回复每一连串只读一行。</string>
     <string name="setting_typing_alert">有人正在输入</string>
     <string name="setting_typing_alert_desc">Heidrun 打开时，有人在私聊中开始给你输入。只有部分服务器和应用会发送此信息。每个对话（包括频道）都可在其设置中自行选择。需要在“隐私”中开启“显示他人的输入状态”。</string>
     <string name="setting_speech_brief">简洁措辞</string>
@@ -1897,6 +1897,10 @@
     <string name="enc_copy_safety_number">复制安全码</string>
     <string name="enc_share_safety_desc">分享它，让联系人确认自己确实是在与你对话。</string>
     <string name="enc_this_channel">此频道</string>
+    <string name="enc_age_channel_how">+AGE 使用此频道的群组密钥加密，该密钥通过邀请分享给每位成员。每位成员的消息都用其自己的身份签名，有成员离开时密钥会更换。</string>
+    <string name="enc_age_query_how">+AGE 先进行简短的握手，然后用各自的密钥封装每条消息(双棘轮)，因此即使之后的密钥泄露，之前的消息仍受保护。</string>
+    <string name="enc_age_on_channel">此频道已开启 +AGE。</string>
+    <string name="enc_age_on_query">此私聊已开启 +AGE。</string>
     <string name="enc_this_contact">此联系人</string>
     <string name="enc_no_identity">尚未见到 %1$s 的 +AGE 身份。对方首次公布时会自动固定（首次使用即信任），之后你可以在这里核对。</string>
     <string name="enc_verified">已核对。</string>
@@ -3042,7 +3046,7 @@
     <string name="np_every_minutes">%1$d 分钟</string>
     <string name="np_every_track">每首</string>
     <string name="channel_settings_announce_np">公布正在播放</string>
-    <string name="channel_settings_announce_np_desc">曲目切换时，在这里以你的 /np 格式说出正在播放的内容。时机和频率在设置的 IRC 中设置。</string>
+    <string name="channel_settings_announce_np_desc">曲目切换时，在这里以你的 /np 格式说出正在播放的内容。时机和频率在设置的 附加功能 中设置。</string>
     <string name="channel_settings_history">保存的历史</string>
     <string name="channel_settings_log">文本日志</string>
     <string name="channel_log_always">始终记录此对话</string>
@@ -3345,7 +3349,7 @@
     <string name="network_znc_push_check">检查 ZNC 推送</string>
     <string name="network_znc_push_test">发送测试推送</string>
     <string name="network_znc_push_off">关闭 ZNC 推送</string>
-    <string name="push_znc_need_setting">请先在 设置 › IRC 中打开推送通知。</string>
+    <string name="push_znc_need_setting">请先在 设置 › 连接 中打开推送通知。</string>
     <string name="push_znc_asking">正在向推送应用请求地址；一收到回应就会设置 ZNC。</string>
     <string name="push_znc_sent">已为此网络设置 ZNC 的 push 模块。ZNC 的回复在服务器缓冲区中。</string>
     <string name="push_znc_checking">正在询问 ZNC 已加载哪些模块…</string>

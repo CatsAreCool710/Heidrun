@@ -479,14 +479,14 @@ private fun AgeControls(
     if (info.isChannel) {
         Text(stringResource(R.string.enc_this_channel), style = MaterialTheme.typography.labelMedium)
         Text(
-            "+AGE encrypts to a per-channel group key shared by invite; every member's messages are signed with their own identity, and the key is rotated when a member leaves.",
+            stringResource(R.string.enc_age_channel_how),
              style = MaterialTheme.typography.bodySmall,
              color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     } else {
         Text(stringResource(R.string.enc_this_contact), style = MaterialTheme.typography.labelMedium)
         Text(
-            "+AGE runs a short handshake, then seals each message with its own key (a double ratchet), so earlier messages stay protected even if a later key is exposed.",
+            stringResource(R.string.enc_age_query_how),
              style = MaterialTheme.typography.bodySmall,
              color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -531,7 +531,7 @@ private fun AgeControls(
 
     if (info.enabled) {
         Text(
-            "+AGE is on for this ${targetTypeLabel(target)}.",
+            stringResource(if (targetTypeLabel(target) == "query") R.string.enc_age_on_query else R.string.enc_age_on_channel),
              style = MaterialTheme.typography.bodyMedium,
              color = MaterialTheme.colorScheme.primary,
         )

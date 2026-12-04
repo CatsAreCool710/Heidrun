@@ -208,9 +208,9 @@
     <string name="setting_busy_summary">Résumer les conversations chargées</string>
     <string name="setting_busy_summary_desc">Quand les lignes arrivent plus vite qu\'elles ne peuvent être lues, un décompte est lu au calme, comme « 12 messages de plus dans #linux », au lieu de chaque ligne. Les mentions sont toujours lues.</string>
     <string name="setting_announce_other">Annoncer les mentions des autres conversations</string>
-    <string name="setting_announce_other_desc">Quand Heidrun est ouvert, lit les mentions des conversations que vous ne regardez pas, comme « alice dans #rust : salut », avec leur son. Ctrl+Shift+S dit combien de conversations ont des non-lus.</string>
+    <string name="setting_announce_other_desc">Quand Heidrun est ouvert, lit les mentions des conversations que vous ne regardez pas, comme « Dans #rust, alice : salut », avec leur son. Ctrl+Shift+S dit combien de conversations ont des non-lus.</string>
     <string name="setting_read_other_private">Lire les messages privés des autres conversations</string>
-    <string name="setting_read_other_private_desc">Quand Heidrun est ouvert, lit les messages privés et les notices qui vous sont adressées depuis les conversations que vous ne regardez pas, comme « NickServ en privé : … ». De la réponse d\'un service, une ligne par salve est lue.</string>
+    <string name="setting_read_other_private_desc">Quand Heidrun est ouvert, lit les messages privés et les notices qui vous sont adressées depuis les conversations que vous ne regardez pas, comme « En privé, NickServ : … ». De la réponse d\'un service, une ligne par salve est lue.</string>
     <string name="setting_typing_alert">Quelqu\'un écrit</string>
     <string name="setting_typing_alert_desc">Quand quelqu\'un commence à vous écrire en privé, Heidrun ouvert. Seuls certains serveurs et applis l\'envoient. Chaque conversation, salons compris, peut choisir le sien dans ses réglages. Nécessite Afficher les indicateurs de frappe des autres, dans Confidentialité.</string>
     <string name="setting_speech_brief">Formulation brève</string>
@@ -1897,6 +1897,10 @@
     <string name="enc_copy_safety_number">Copier le numéro de sécurité</string>
     <string name="enc_share_safety_desc">Partagez-le pour que vos contacts puissent confirmer qu\'ils parlent bien avec vous.</string>
     <string name="enc_this_channel">Ce canal</string>
+    <string name="enc_age_channel_how">+AGE chiffre avec une clé de groupe pour ce canal, partagée avec chaque membre par invitation. Les messages de chaque membre sont signés avec sa propre identité, et la clé change quand un membre part.</string>
+    <string name="enc_age_query_how">+AGE effectue un bref échange initial, puis scelle chaque message avec sa propre clé (double cliquet), si bien que les messages précédents restent protégés même si une clé ultérieure est exposée.</string>
+    <string name="enc_age_on_channel">+AGE est activé pour ce canal.</string>
+    <string name="enc_age_on_query">+AGE est activé pour cette conversation privée.</string>
     <string name="enc_this_contact">Ce contact</string>
     <string name="enc_no_identity">Aucune identité +AGE vue pour %1$s pour l\'instant. Elle sera épinglée automatiquement la première fois qu\'elle sera annoncée (confiance à la première utilisation) ; vous pourrez ensuite la vérifier ici.</string>
     <string name="enc_verified">Vérifié.</string>
@@ -3042,7 +3046,7 @@
     <string name="np_every_minutes">%1$d minutes</string>
     <string name="np_every_track">Chaque morceau</string>
     <string name="channel_settings_announce_np">Annoncer ce qui joue</string>
-    <string name="channel_settings_announce_np_desc">Dire ici ce qui joue quand le morceau change, au format /np. Quand et à quelle fréquence se règle dans Réglages, IRC.</string>
+    <string name="channel_settings_announce_np_desc">Dire ici ce qui joue quand le morceau change, au format /np. Quand et à quelle fréquence se règle dans Réglages, Extras.</string>
     <string name="channel_settings_history">Historique conservé</string>
     <string name="channel_settings_log">Journal texte</string>
     <string name="channel_log_always">Toujours journaliser cette conversation</string>
@@ -3345,7 +3349,7 @@
     <string name="network_znc_push_check">Vérifier le push ZNC</string>
     <string name="network_znc_push_test">Envoyer un push de test</string>
     <string name="network_znc_push_off">Désactiver le push ZNC</string>
-    <string name="push_znc_need_setting">Activez d\'abord les notifications push dans Paramètres, IRC.</string>
+    <string name="push_znc_need_setting">Activez d\'abord les notifications push dans Paramètres, Connexion.</string>
     <string name="push_znc_asking">Demande d\'une adresse à votre appli push ; ZNC sera configuré dès sa réponse.</string>
     <string name="push_znc_sent">Le module push de ZNC est configuré pour ce réseau. Les réponses de ZNC sont dans le tampon du serveur.</string>
     <string name="push_znc_checking">Demande à ZNC quels modules sont chargés…</string>

@@ -208,9 +208,9 @@
     <string name="setting_busy_summary">Summarise busy buffers</string>
     <string name="setting_busy_summary_desc">When lines come faster than they can be read, read a count once it quiets down, such as \"12 more messages in #linux\", instead of every line. Mentions are always read.</string>
     <string name="setting_announce_other">Announce mentions from other buffers</string>
-    <string name="setting_announce_other_desc">While Heidrun is open, read mentions from buffers you aren\'t looking at, such as \"alice in #rust: hi\", with their sound. Ctrl+Shift+S reads how many buffers are unread.</string>
+    <string name="setting_announce_other_desc">While Heidrun is open, read mentions from buffers you aren\'t looking at, such as \"In #rust, alice: hi\", with their sound. Ctrl+Shift+S reads how many buffers are unread.</string>
     <string name="setting_read_other_private">Read private messages from other buffers</string>
-    <string name="setting_read_other_private_desc">While Heidrun is open, read private messages and notices written to you from buffers you aren\'t looking at, such as \"NickServ privately: …\". A service\'s answer is read one line per burst.</string>
+    <string name="setting_read_other_private_desc">While Heidrun is open, read private messages and notices written to you from buffers you aren\'t looking at, such as \"Privately, NickServ: …\". A service\'s answer is read one line per burst.</string>
     <string name="setting_typing_alert">Someone typing</string>
     <string name="setting_typing_alert_desc">When someone starts typing to you in a query, while Heidrun is open. Only some servers and apps send this. Each buffer, channels too, can choose its own in its settings. Needs Show others\' typing indicators on, under Privacy.</string>
     <string name="setting_speech_brief">Brief wording</string>
@@ -1882,6 +1882,10 @@
     <string name="enc_copy_safety_number">Copy safety number</string>
     <string name="enc_share_safety_desc">Share this so contacts can confirm they\'re really talking to you.</string>
     <string name="enc_this_channel">This channel</string>
+    <string name="enc_age_channel_how">+AGE encrypts to a group key for this channel, shared with each member by invite. Every member\'s messages are signed with their own identity, and the key changes when a member leaves.</string>
+    <string name="enc_age_query_how">+AGE runs a short handshake, then seals each message with its own key (a double ratchet), so earlier messages stay protected even if a later key is exposed.</string>
+    <string name="enc_age_on_channel">+AGE is on for this channel.</string>
+    <string name="enc_age_on_query">+AGE is on for this query.</string>
     <string name="enc_this_contact">This contact</string>
     <string name="enc_no_identity">No +AGE identity seen for %1$s yet. It pins automatically the first time they advertise one (trust-on-first-use); then you can verify it here.</string>
     <string name="enc_verified">Verified.</string>
@@ -3034,7 +3038,7 @@
     <string name="np_every_minutes">%1$d minutes</string>
     <string name="np_every_track">Every track</string>
     <string name="channel_settings_announce_np">Announce what\'s playing</string>
-    <string name="channel_settings_announce_np_desc">Say here what\'s playing when the track changes, through your /np format. When, and how often, is set in Settings, IRC.</string>
+    <string name="channel_settings_announce_np_desc">Say here what\'s playing when the track changes, through your /np format. When, and how often, is set in Settings, Extras.</string>
     <string name="channel_settings_history">Kept history</string>
     <string name="channel_settings_log">Text log</string>
     <string name="channel_log_always">Always log this conversation</string>
@@ -3328,7 +3332,7 @@
     <string name="network_znc_push_check">Check ZNC push</string>
     <string name="network_znc_push_test">Send a test push</string>
     <string name="network_znc_push_off">Turn off ZNC push</string>
-    <string name="push_znc_need_setting">Turn on Push notifications in Settings, IRC first.</string>
+    <string name="push_znc_need_setting">Turn on Push notifications in Settings, Connection first.</string>
     <string name="push_znc_asking">Asking your push app for an address; ZNC is set up as soon as it answers.</string>
     <string name="push_znc_sent">Set up ZNC\'s push module for this network. ZNC\'s answers are in the server buffer.</string>
     <string name="push_znc_checking">Asking ZNC which modules are loaded…</string>

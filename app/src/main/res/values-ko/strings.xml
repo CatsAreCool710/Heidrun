@@ -208,9 +208,9 @@
     <string name="setting_busy_summary">바쁜 대화 요약</string>
     <string name="setting_busy_summary_desc">읽을 수 있는 것보다 빨리 줄이 오면, 조용해진 뒤 \"#linux에 메시지 12개 더\"처럼 개수를 읽습니다. 멘션은 항상 읽습니다.</string>
     <string name="setting_announce_other">다른 대화의 멘션 알리기</string>
-    <string name="setting_announce_other_desc">Heidrun이 열려 있는 동안 보고 있지 않은 대화의 멘션을 \"#rust의 alice: 안녕\"처럼 소리와 함께 읽습니다. Ctrl+Shift+S는 읽지 않은 대화 수를 읽습니다.</string>
+    <string name="setting_announce_other_desc">Heidrun이 열려 있는 동안 보고 있지 않은 대화의 멘션을 \"#rust에서, alice: 안녕\"처럼 소리와 함께 읽습니다. Ctrl+Shift+S는 읽지 않은 대화 수를 읽습니다.</string>
     <string name="setting_read_other_private">다른 대화의 개인 메시지 읽기</string>
-    <string name="setting_read_other_private_desc">Heidrun이 열려 있는 동안 보고 있지 않은 대화의 개인 메시지와 나에게 온 알림을 \"NickServ 개인: …\"처럼 읽습니다. 서비스의 답변은 연속된 알림마다 한 줄만 읽습니다.</string>
+    <string name="setting_read_other_private_desc">Heidrun이 열려 있는 동안 보고 있지 않은 대화의 개인 메시지와 나에게 온 알림을 \"개인, NickServ: …\"처럼 읽습니다. 서비스의 답변은 연속된 알림마다 한 줄만 읽습니다.</string>
     <string name="setting_typing_alert">누군가 입력 중</string>
     <string name="setting_typing_alert_desc">Heidrun이 열려 있을 때 개인 대화에서 누군가 입력을 시작하면 알립니다. 일부 서버와 앱만 이를 보냅니다. 각 대화(채널 포함)는 설정에서 따로 고를 수 있습니다. 개인정보에서 \'다른 사람의 입력 중 표시 보기\'를 켜야 합니다.</string>
     <string name="setting_speech_brief">간결한 표현</string>
@@ -1897,6 +1897,10 @@
     <string name="enc_copy_safety_number">보안 번호 복사</string>
     <string name="enc_share_safety_desc">연락처가 실제로 나와 대화 중인지 확인할 수 있도록 이 값을 공유하세요.</string>
     <string name="enc_this_channel">이 채널</string>
+    <string name="enc_age_channel_how">+AGE는 이 채널의 그룹 키로 암호화하며, 그 키는 초대를 통해 각 멤버와 공유됩니다. 각 멤버의 메시지는 자신의 신원으로 서명되며, 멤버가 나가면 키가 바뀝니다.</string>
+    <string name="enc_age_query_how">+AGE는 짧은 핸드셰이크 후 메시지마다 고유한 키로 봉인합니다(더블 래칫). 그래서 나중 키가 노출되어도 이전 메시지는 보호됩니다.</string>
+    <string name="enc_age_on_channel">이 채널에서 +AGE가 켜져 있습니다.</string>
+    <string name="enc_age_on_query">이 개인 대화에서 +AGE가 켜져 있습니다.</string>
     <string name="enc_this_contact">이 연락처</string>
     <string name="enc_no_identity">%1$s의 +AGE 신원이 아직 확인되지 않았습니다. 상대가 처음 알릴 때 자동으로 고정되며(첫 사용 시 신뢰), 그 뒤에 여기서 확인할 수 있습니다.</string>
     <string name="enc_verified">확인됨.</string>
@@ -3042,7 +3046,7 @@
     <string name="np_every_minutes">%1$d분</string>
     <string name="np_every_track">매 곡</string>
     <string name="channel_settings_announce_np">재생 중인 곡 알리기</string>
-    <string name="channel_settings_announce_np_desc">곡이 바뀌면 여기서 /np 형식으로 재생 중인 곡을 알립니다. 언제, 얼마나 자주는 설정, IRC에서 정합니다.</string>
+    <string name="channel_settings_announce_np_desc">곡이 바뀌면 여기서 /np 형식으로 재생 중인 곡을 알립니다. 언제, 얼마나 자주는 설정, 추가 기능에서 정합니다.</string>
     <string name="channel_settings_history">보관된 기록</string>
     <string name="channel_settings_log">텍스트 로그</string>
     <string name="channel_log_always">이 대화 항상 기록</string>
@@ -3345,7 +3349,7 @@
     <string name="network_znc_push_check">ZNC 푸시 확인</string>
     <string name="network_znc_push_test">테스트 푸시 보내기</string>
     <string name="network_znc_push_off">ZNC 푸시 끄기</string>
-    <string name="push_znc_need_setting">먼저 설정, IRC에서 푸시 알림을 켜세요.</string>
+    <string name="push_znc_need_setting">먼저 설정, 연결에서 푸시 알림을 켜세요.</string>
     <string name="push_znc_asking">푸시 앱에 주소를 요청하는 중입니다. 응답하면 바로 ZNC를 설정합니다.</string>
     <string name="push_znc_sent">이 네트워크의 ZNC push 모듈을 설정했습니다. ZNC의 응답은 서버 버퍼에 있습니다.</string>
     <string name="push_znc_checking">ZNC에 로드된 모듈을 묻는 중…</string>

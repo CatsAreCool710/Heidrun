@@ -208,9 +208,9 @@
     <string name="setting_busy_summary">Yoğun sohbetleri özetle</string>
     <string name="setting_busy_summary_desc">Satırlar okunabileceğinden hızlı gelirse, sakinleşince her satır yerine \"#linux içinde 12 mesaj daha\" gibi bir sayı okunur. Bahsedilmeler her zaman okunur.</string>
     <string name="setting_announce_other">Diğer sohbetlerdeki bahsedilmeleri duyur</string>
-    <string name="setting_announce_other_desc">Heidrun açıkken bakmadığınız sohbetlerdeki bahsedilmeleri \"#rust içinde alice: selam\" gibi sesiyle okur. Ctrl+Shift+S kaç sohbetin okunmadığını söyler.</string>
+    <string name="setting_announce_other_desc">Heidrun açıkken bakmadığınız sohbetlerdeki bahsedilmeleri \"#rust içinde, alice: selam\" gibi sesiyle okur. Ctrl+Shift+S kaç sohbetin okunmadığını söyler.</string>
     <string name="setting_read_other_private">Diğer sohbetlerdeki özel mesajları oku</string>
-    <string name="setting_read_other_private_desc">Heidrun açıkken bakmadığın sohbetlerdeki özel mesajları ve sana gelen bildirimleri \"NickServ özelden: …\" gibi okur. Bir servisin yanıtından her dizide bir satır okunur.</string>
+    <string name="setting_read_other_private_desc">Heidrun açıkken bakmadığın sohbetlerdeki özel mesajları ve sana gelen bildirimleri \"Özelden, NickServ: …\" gibi okur. Bir servisin yanıtından her dizide bir satır okunur.</string>
     <string name="setting_typing_alert">Biri yazıyor</string>
     <string name="setting_typing_alert_desc">Heidrun açıkken biri özel sohbette size yazmaya başladığında. Bunu yalnızca bazı sunucular ve uygulamalar gönderir. Her sohbet, kanallar da, ayarlarında kendininkini seçebilir. Gizlilik altındaki Diğerlerinin yazma göstergelerini göster açık olmalıdır.</string>
     <string name="setting_speech_brief">Kısa ifade</string>
@@ -1897,6 +1897,10 @@
     <string name="enc_copy_safety_number">Güvenlik numarasını kopyala</string>
     <string name="enc_share_safety_desc">Bunu paylaşın ki kişileriniz gerçekten sizinle konuştuklarını doğrulayabilsin.</string>
     <string name="enc_this_channel">Bu kanal</string>
+    <string name="enc_age_channel_how">+AGE, bu kanal için davetle her üyeyle paylaşılan bir grup anahtarıyla şifreler. Her üyenin mesajları kendi kimliğiyle imzalanır ve bir üye ayrıldığında anahtar değişir.</string>
+    <string name="enc_age_query_how">+AGE kısa bir el sıkışma yapar, ardından her mesajı kendi anahtarıyla mühürler (çift mandal), böylece sonraki bir anahtar açığa çıksa bile önceki mesajlar korunur.</string>
+    <string name="enc_age_on_channel">+AGE bu kanal için açık.</string>
+    <string name="enc_age_on_query">+AGE bu özel konuşma için açık.</string>
     <string name="enc_this_contact">Bu kişi</string>
     <string name="enc_no_identity">%1$s için henüz bir +AGE kimliği görülmedi. Karşı taraf ilk kez bir kimlik duyurduğunda otomatik olarak sabitlenir (ilk kullanımda güven); sonrasında burada doğrulayabilirsiniz.</string>
     <string name="enc_verified">Doğrulandı.</string>
@@ -3042,7 +3046,7 @@
     <string name="np_every_minutes">%1$d dakika</string>
     <string name="np_every_track">Her parça</string>
     <string name="channel_settings_announce_np">Çalanı duyur</string>
-    <string name="channel_settings_announce_np_desc">Parça değiştiğinde çalanı burada /np biçiminle söyle. Ne zaman ve ne sıklıkla, Ayarlar, IRC\'de ayarlanır.</string>
+    <string name="channel_settings_announce_np_desc">Parça değiştiğinde çalanı burada /np biçiminle söyle. Ne zaman ve ne sıklıkla, Ayarlar, Ekstralar\'da ayarlanır.</string>
     <string name="channel_settings_history">Saklanan geçmiş</string>
     <string name="channel_settings_log">Metin günlüğü</string>
     <string name="channel_log_always">Bu konuşmayı her zaman günlüğe yaz</string>
@@ -3345,7 +3349,7 @@
     <string name="network_znc_push_check">ZNC push\'u denetle</string>
     <string name="network_znc_push_test">Deneme bildirimi gönder</string>
     <string name="network_znc_push_off">ZNC push\'u kapat</string>
-    <string name="push_znc_need_setting">Önce Ayarlar, IRC\'de Anlık bildirimleri açın.</string>
+    <string name="push_znc_need_setting">Önce Ayarlar, Bağlantı\'da Anlık bildirimleri açın.</string>
     <string name="push_znc_asking">Push uygulamanızdan adres isteniyor; yanıt gelir gelmez ZNC ayarlanacak.</string>
     <string name="push_znc_sent">ZNC\'nin push modülü bu ağ için ayarlandı. ZNC\'nin yanıtları sunucu arabelleğinde.</string>
     <string name="push_znc_checking">ZNC\'ye hangi modüllerin yüklü olduğu soruluyor…</string>

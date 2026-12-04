@@ -208,9 +208,9 @@
     <string name="setting_busy_summary">Drukke gesprekken samenvatten</string>
     <string name="setting_busy_summary_desc">Komen regels sneller binnen dan ze voorgelezen kunnen worden, dan wordt na een stilte een aantal voorgelezen, zoals \"12 berichten meer in #linux\". Vermeldingen worden altijd voorgelezen.</string>
     <string name="setting_announce_other">Vermeldingen uit andere gesprekken aankondigen</string>
-    <string name="setting_announce_other_desc">Zolang Heidrun open is, worden vermeldingen uit gesprekken die je niet bekijkt voorgelezen, zoals \"alice in #rust: hoi\", met hun geluid. Ctrl+Shift+S zegt hoeveel gesprekken ongelezen zijn.</string>
+    <string name="setting_announce_other_desc">Zolang Heidrun open is, worden vermeldingen uit gesprekken die je niet bekijkt voorgelezen, zoals \"In #rust, alice: hoi\", met hun geluid. Ctrl+Shift+S zegt hoeveel gesprekken ongelezen zijn.</string>
     <string name="setting_read_other_private">Privéberichten uit andere gesprekken voorlezen</string>
-    <string name="setting_read_other_private_desc">Terwijl Heidrun open is, worden privéberichten en mededelingen aan jou voorgelezen uit gesprekken die je niet bekijkt, zoals \"NickServ privé: …\". Van het antwoord van een dienst wordt per reeks één regel gelezen.</string>
+    <string name="setting_read_other_private_desc">Terwijl Heidrun open is, worden privéberichten en mededelingen aan jou voorgelezen uit gesprekken die je niet bekijkt, zoals \"Privé, NickServ: …\". Van het antwoord van een dienst wordt per reeks één regel gelezen.</string>
     <string name="setting_typing_alert">Iemand typt</string>
     <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heidrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen. Hiervoor moet Typtindicatoren van anderen weergeven aan staan, onder Privacy.</string>
     <string name="setting_speech_brief">Beknopte bewoording</string>
@@ -1897,6 +1897,10 @@
     <string name="enc_copy_safety_number">Veiligheidsnummer kopiëren</string>
     <string name="enc_share_safety_desc">Deel dit zodat contacten kunnen bevestigen dat ze echt met jou praten.</string>
     <string name="enc_this_channel">Dit kanaal</string>
+    <string name="enc_age_channel_how">+AGE versleutelt met een groepssleutel voor dit kanaal, die elk lid via een uitnodiging krijgt. De berichten van elk lid zijn ondertekend met zijn eigen identiteit, en de sleutel verandert als een lid vertrekt.</string>
+    <string name="enc_age_query_how">+AGE voert een korte handshake uit en verzegelt daarna elk bericht met een eigen sleutel (double ratchet), zodat eerdere berichten beschermd blijven, ook als een latere sleutel uitlekt.</string>
+    <string name="enc_age_on_channel">+AGE staat aan voor dit kanaal.</string>
+    <string name="enc_age_on_query">+AGE staat aan voor dit privégesprek.</string>
     <string name="enc_this_contact">Dit contact</string>
     <string name="enc_no_identity">Nog geen +AGE-identiteit gezien voor %1$s. Die wordt automatisch vastgezet zodra er voor het eerst een wordt aangekondigd (vertrouwen bij eerste gebruik); daarna kun je die hier verifiëren.</string>
     <string name="enc_verified">Geverifieerd.</string>
@@ -3042,7 +3046,7 @@
     <string name="np_every_minutes">%1$d minuten</string>
     <string name="np_every_track">Elk nummer</string>
     <string name="channel_settings_announce_np">Melden wat er speelt</string>
-    <string name="channel_settings_announce_np_desc">Hier zeggen wat er speelt als het nummer wisselt, in je /np-formaat. Wanneer en hoe vaak stel je in bij Instellingen, IRC.</string>
+    <string name="channel_settings_announce_np_desc">Hier zeggen wat er speelt als het nummer wisselt, in je /np-formaat. Wanneer en hoe vaak stel je in bij Instellingen, Extra\'s.</string>
     <string name="channel_settings_history">Bewaarde geschiedenis</string>
     <string name="channel_settings_log">Tekstlog</string>
     <string name="channel_log_always">Dit gesprek altijd loggen</string>
@@ -3345,7 +3349,7 @@
     <string name="network_znc_push_check">ZNC-push controleren</string>
     <string name="network_znc_push_test">Testpush versturen</string>
     <string name="network_znc_push_off">ZNC-push uitschakelen</string>
-    <string name="push_znc_need_setting">Zet eerst Pushmeldingen aan onder Instellingen, IRC.</string>
+    <string name="push_znc_need_setting">Zet eerst Pushmeldingen aan onder Instellingen, Verbinding.</string>
     <string name="push_znc_asking">Je push-app om een adres vragen; ZNC wordt ingesteld zodra die antwoordt.</string>
     <string name="push_znc_sent">De push-module van ZNC is ingesteld voor dit netwerk. De antwoorden van ZNC staan in de serverbuffer.</string>
     <string name="push_znc_checking">ZNC vragen welke modules geladen zijn…</string>

@@ -208,9 +208,9 @@
     <string name="setting_busy_summary">تلخيص المحادثات المزدحمة</string>
     <string name="setting_busy_summary_desc">عندما تصل الأسطر أسرع من قراءتها، تُقرأ أعدادها عند الهدوء، مثل «12 رسالة أخرى في ‎#linux»، بدلاً من كل سطر. تُقرأ الإشارات دائمًا.</string>
     <string name="setting_announce_other">الإعلان عن الإشارات من المحادثات الأخرى</string>
-    <string name="setting_announce_other_desc">أثناء فتح Heidrun، تُقرأ الإشارات من المحادثات التي لا تنظر إليها، مثل «alice في ‎#rust: مرحبًا»، مع صوتها. يقرأ Ctrl+Shift+S عدد المحادثات غير المقروءة.</string>
+    <string name="setting_announce_other_desc">أثناء فتح Heidrun، تُقرأ الإشارات من المحادثات التي لا تنظر إليها، مثل «في ‎#rust، alice: مرحبًا»، مع صوتها. يقرأ Ctrl+Shift+S عدد المحادثات غير المقروءة.</string>
     <string name="setting_read_other_private">قراءة الرسائل الخاصة من المحادثات الأخرى</string>
-    <string name="setting_read_other_private_desc">أثناء فتح Heidrun، تُقرأ الرسائل الخاصة والإشعارات الموجّهة إليك من المحادثات التي لا تنظر إليها، مثل «NickServ بشكل خاص: …». يُقرأ من رد الخدمة سطر واحد لكل دفعة.</string>
+    <string name="setting_read_other_private_desc">أثناء فتح Heidrun، تُقرأ الرسائل الخاصة والإشعارات الموجّهة إليك من المحادثات التي لا تنظر إليها، مثل «بشكل خاص، NickServ: …». يُقرأ من رد الخدمة سطر واحد لكل دفعة.</string>
     <string name="setting_typing_alert">شخص يكتب</string>
     <string name="setting_typing_alert_desc">عندما يبدأ أحدهم الكتابة إليك في محادثة خاصة، أثناء فتح Heidrun. ترسل ذلك بعض الخوادم والتطبيقات فقط. يمكن لكل محادثة، والقنوات أيضًا، اختيار ما يخصها في إعداداتها. يحتاج إلى تشغيل «عرض مؤشرات كتابة الآخرين» في الخصوصية.</string>
     <string name="setting_speech_brief">صياغة موجزة</string>
@@ -1897,6 +1897,10 @@
     <string name="enc_copy_safety_number">نسخ رقم الأمان</string>
     <string name="enc_share_safety_desc">شاركه حتى تتأكد جهات الاتصال من أنها تتحدث إليك فعلاً.</string>
     <string name="enc_this_channel">هذه القناة</string>
+    <string name="enc_age_channel_how">يشفّر +AGE بمفتاح مجموعة لهذه القناة، يُشارَك مع كل عضو بدعوة. تُوقَّع رسائل كل عضو بهويته، ويتغيّر المفتاح عندما يغادر أحد الأعضاء.</string>
+    <string name="enc_age_query_how">يجري +AGE مصافحة قصيرة، ثم يختم كل رسالة بمفتاحها الخاص (سقاطة مزدوجة)، فتبقى الرسائل السابقة محمية حتى لو كُشف مفتاح لاحق.</string>
+    <string name="enc_age_on_channel">‏+AGE مفعّل لهذه القناة.</string>
+    <string name="enc_age_on_query">‏+AGE مفعّل لهذه المحادثة الخاصة.</string>
     <string name="enc_this_contact">جهة الاتصال هذه</string>
     <string name="enc_no_identity">لم تُرصد بعد أي هوية +AGE لـ %1$s. تُثبَّت تلقائياً في أول مرة يُعلن عنها (الثقة عند أول استخدام)؛ بعد ذلك يمكنك التحقق منها هنا.</string>
     <string name="enc_verified">تم التحقق.</string>
@@ -3042,7 +3046,7 @@
     <string name="np_every_minutes">%1$d دقائق</string>
     <string name="np_every_track">كل مقطع</string>
     <string name="channel_settings_announce_np">الإعلان عمّا يُشغَّل</string>
-    <string name="channel_settings_announce_np_desc">قل هنا ما يُشغَّل عند تغيّر المقطع، بتنسيق /np الخاص بك. يُضبط متى وكم مرة في الإعدادات، IRC.</string>
+    <string name="channel_settings_announce_np_desc">قل هنا ما يُشغَّل عند تغيّر المقطع، بتنسيق /np الخاص بك. يُضبط متى وكم مرة في الإعدادات، إضافات.</string>
     <string name="channel_settings_history">السجل المحفوظ</string>
     <string name="channel_settings_log">السجل النصي</string>
     <string name="channel_log_always">تسجيل هذه المحادثة دائمًا</string>
@@ -3345,7 +3349,7 @@
     <string name="network_znc_push_check">التحقق من إشعارات ZNC</string>
     <string name="network_znc_push_test">إرسال إشعار تجريبي</string>
     <string name="network_znc_push_off">إيقاف إشعارات ZNC</string>
-    <string name="push_znc_need_setting">فعّل الإشعارات الفورية من الإعدادات، IRC أولًا.</string>
+    <string name="push_znc_need_setting">فعّل الإشعارات الفورية من الإعدادات، الاتصال أولًا.</string>
     <string name="push_znc_asking">جارٍ طلب عنوان من تطبيق الإشعارات الفورية؛ يُعدّ ZNC فور الرد.</string>
     <string name="push_znc_sent">تم إعداد وحدة push في ZNC لهذه الشبكة. ردود ZNC في مخزن الخادم.</string>
     <string name="push_znc_checking">جارٍ سؤال ZNC عن الوحدات المحمّلة…</string>

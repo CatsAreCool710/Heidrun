@@ -208,9 +208,9 @@
     <string name="setting_busy_summary">活発な会話を要約</string>
     <string name="setting_busy_summary_desc">読み上げが追いつかないほど行が届く場合、落ち着いてから「#linux に新着 12 件」のように件数を読み上げます。メンションは常に読み上げます。</string>
     <string name="setting_announce_other">他の会話のメンションを読み上げる</string>
-    <string name="setting_announce_other_desc">Heidrun を開いている間、表示していない会話のメンションを「#rust の alice: こんにちは」のように、サウンド付きで読み上げます。Ctrl+Shift+S で未読の会話数を読み上げます。</string>
+    <string name="setting_announce_other_desc">Heidrun を開いている間、表示していない会話のメンションを「#rust で、alice: こんにちは」のように、サウンド付きで読み上げます。Ctrl+Shift+S で未読の会話数を読み上げます。</string>
     <string name="setting_read_other_private">他の会話のプライベートメッセージを読み上げる</string>
-    <string name="setting_read_other_private_desc">Heidrun を開いている間、見ていない会話から、プライベートメッセージとあなた宛ての通知を「NickServ からの個人宛: …」のように読み上げます。サービスの返答は、ひと続きにつき 1 行だけ読み上げます。</string>
+    <string name="setting_read_other_private_desc">Heidrun を開いている間、見ていない会話から、プライベートメッセージとあなた宛ての通知を「個人宛て、NickServ: …」のように読み上げます。サービスの返答は、ひと続きにつき 1 行だけ読み上げます。</string>
     <string name="setting_typing_alert">誰かが入力中</string>
     <string name="setting_typing_alert_desc">Heidrun を開いている間、プライベート会話で誰かが入力を始めたとき。一部のサーバーとアプリだけが送信します。各会話（チャンネルも）は設定で個別に選べます。プライバシーの「他のユーザーの入力中インジケーターを表示する」をオンにする必要があります。</string>
     <string name="setting_speech_brief">簡潔な表現</string>
@@ -1897,6 +1897,10 @@
     <string name="enc_copy_safety_number">安全番号をコピー</string>
     <string name="enc_share_safety_desc">これを共有すると、相手が本当にあなたと話しているか確認できます。</string>
     <string name="enc_this_channel">このチャンネル</string>
+    <string name="enc_age_channel_how">+AGE はこのチャンネル用のグループ鍵で暗号化し、その鍵は招待によって各メンバーと共有されます。各メンバーのメッセージは本人の ID で署名され、メンバーが抜けると鍵が変わります。</string>
+    <string name="enc_age_query_how">+AGE は短いハンドシェイクのあと、メッセージごとに別の鍵で封をします(ダブルラチェット)。そのため、後の鍵が漏れても以前のメッセージは守られます。</string>
+    <string name="enc_age_on_channel">このチャンネルでは +AGE がオンです。</string>
+    <string name="enc_age_on_query">このプライベートな会話では +AGE がオンです。</string>
     <string name="enc_this_contact">この相手</string>
     <string name="enc_no_identity">%1$s の +AGE 識別情報はまだ確認されていません。相手が最初に通知した時点で自動的に固定され (初回使用時の信頼)、その後ここで検証できます。</string>
     <string name="enc_verified">検証済み。</string>
@@ -3042,7 +3046,7 @@
     <string name="np_every_minutes">%1$d 分</string>
     <string name="np_every_track">毎曲</string>
     <string name="channel_settings_announce_np">再生中の曲を知らせる</string>
-    <string name="channel_settings_announce_np_desc">曲が変わると、ここで /np の形式で再生中の曲を知らせます。タイミングと頻度は設定の IRC で設定します。</string>
+    <string name="channel_settings_announce_np_desc">曲が変わると、ここで /np の形式で再生中の曲を知らせます。タイミングと頻度は設定の その他の機能 で設定します。</string>
     <string name="channel_settings_history">保存した履歴</string>
     <string name="channel_settings_log">テキストログ</string>
     <string name="channel_log_always">この会話を常に記録</string>
@@ -3345,7 +3349,7 @@
     <string name="network_znc_push_check">ZNC プッシュを確認</string>
     <string name="network_znc_push_test">テスト通知を送る</string>
     <string name="network_znc_push_off">ZNC プッシュをオフにする</string>
-    <string name="push_znc_need_setting">先に 設定 › IRC で プッシュ通知 をオンにしてください。</string>
+    <string name="push_znc_need_setting">先に 設定 › 接続 で プッシュ通知 をオンにしてください。</string>
     <string name="push_znc_asking">プッシュアプリにアドレスを要求しています。応答があり次第 ZNC を設定します。</string>
     <string name="push_znc_sent">このネットワークの ZNC push モジュールを設定しました。ZNC の応答はサーバーバッファーにあります。</string>
     <string name="push_znc_checking">読み込み済みのモジュールを ZNC に問い合わせています…</string>

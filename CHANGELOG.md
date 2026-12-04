@@ -2,6 +2,18 @@
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.9.4] Unreleased
+### Added
+- Emoji suggestions as you type a colon and a name, such as :thumbs, in your skin tone; a second colon puts in the first, so :heart: becomes ❤️, and a name's letters in order find it, as :jacol finds 🎃.
+- Next suggestion, Previous suggestion and Use suggestion, in the message field's actions while suggestions show, with the one chosen read out, as "/join, 1 of 3"; with a keyboard, Down and Up choose one and Tab or Enter uses it.
+- Read suggestions as you type, under Interaction, on as it starts: the first suggestion and how many once you pause typing.
+- Send on Enter, in Keyboard, on as it starts: off, Enter starts a new line. Ctrl+Enter sends either way.
+- Read nicks before their role, under How messages read: the nicklist reads "Jeremiah, owner" rather than the role first.
+- Insert emoji, in a custom reaction's field, chooses the reaction from the emoji picker.
+### Changed
+- Suggestions show in a pop-up attached to the message field, which screen readers say is there, with the gesture to reach it.
+- The message field is a standard Android text box, so keyboards' Send key sends, and nick suggestions read the nick before its role, as "Caitybug, op".
+### Fixed
+- Skin tone, in Insert emoji, is kept in backups and comes with you from Heydrun.
 
 ## [1.9.3] 2026-12-03
 ### Added

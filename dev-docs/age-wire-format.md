@@ -1,10 +1,12 @@
-# HexDroid `+AGE` wire format
+# `+AGE` wire format
 
 Version 1. Ed25519 + X25519 identity, sealed boxes, an encrypted group channel, and a 1:1
 double ratchet for IRC.
 
-This document is the authoritative reference for the `+AGE` scheme. Any client that
-wants to interoperate with HexDroid `+AGE` traffic needs to implement this exactly. It
+This document is the authoritative reference for the `+AGE` scheme as Heidrun speaks it.
+Any client that wants to interoperate with Heidrun's `+AGE` traffic needs to implement this
+exactly. `+AGE` began in HexDroid; its domain-separation labels still start
+`hexdroid/+AGE/`, and those strings are wire constants, so they stay as they are. It
 is the asymmetric successor to [`+AGM`](agm-wire-format.md): where AGM is a pre-shared
 symmetric key, AGE adds per-identity keys, key exchange, per-game forward secrecy, and
 (for 1:1) a forward-secret/post-compromise-secure ratchet.
@@ -58,12 +60,26 @@ padding optional on receive). Line shapes:
 
 ```
 AGE IDENT 1 <b64(edPub)> <b64(dhPub)> <createdAt> <b64(sig)>
+AGE HELLO <b64(sealed)>
+AGE ACK <b64(sealed)>
+AGE PM <b64(headerDhPub)> <pn> <n> <b64(ciphertext)>
 AGE INVITE <id> <i>/<n> <b64(blobChunk)>
 AGE MSG <gameId> <senderFp> <epoch> <seq> <b64(ciphertext)>
 AGE CHAT <target> <senderFp> <epoch> <seq> <b64(ciphertext)>
+AGE DEAL <recipientFp> <b64(sealed)>
 AGE REKEY <gameId> <epoch>
 AGE FRAG <id> <i>/<n> <b64(lineChunk)>
 ```
+
+`AGE HELLO`, `AGE ACK` and `AGE PM` carry the 1:1 handshake and ratchet; see "1:1 handshake
+and double ratchet" below. `AGE DEAL` is a script's private message to one game member:
+
+```
+sealed := seal(recipientDhPub, utf8(args joined by " "), aad = "hexdroid/script/deal/v1")
+```
+
+`<recipientFp>` is the recipient's full fingerprint in hex. It goes to the game channel, and
+only the client whose fingerprint matches opens it. A DEAL is sealed but not signed.
 
 `AGE FRAG` is a transport wrapper, not a scheme message: it carries a fragment of any of the
 other lines above when that line is too long for a single PRIVMSG. It is reassembled and
@@ -112,8 +128,8 @@ Reassembly is keyed by `(senderNick, id)`:
 - A receiver buffers chunks into an `n`-slot array. If a later chunk for a reused `id` arrives
   with a different `n`, the buffer is reset (a reused id must not merge two different lines).
 - `i`, `n` MUST satisfy `1 <= i <= n <= FRAG_MAX`; anything else is dropped.
-- In-flight partial reassemblies are capped (32); past the cap the buffers are cleared, so a
-  flood of never-completing fragments cannot grow memory without bound.
+- At most 32 incomplete lines are held; beyond that they're dropped, so a flood of
+  never-completing fragments cannot grow memory without bound.
 - On the final chunk the base64 is decoded back to the original UTF-8 line, which is then
   re-dispatched through the normal verb handling exactly as if it had arrived unfragmented.
 - A reassembled line that does not begin `AGE `, or that is itself an `AGE FRAG`, is rejected:
@@ -214,13 +230,16 @@ blob    := seal(inviteeDhPub, signed, aad)
 
 `gameId` is **not** in the AAD (the opener doesn't know it until after decryption) but it
 is inside the signed body, so the host signature already protects it from substitution.
-The blob is base64'd and chunked (<350 base64 chars per chunk) into `AGE INVITE <id>
-…` lines, correlated by `<id>` and reassembled (cap 64 chunks).
+The blob is base64'd and chunked (at most 350 base64 chars per chunk) into `AGE INVITE <id>
+…` lines, correlated by `<id>` and reassembled: at most 64 chunks, as for `AGE FRAG`, and at most 32 invites reassembling at once, beyond which they're dropped.
 
-Invitee side: reassemble -> `open` -> verify the host signature against the **pinned**
-host sig key (warn if not already pinned) -> check `expiresAt`, an unseen `gameId`, and
-that the invitee appears in `members` -> accept and store `groupKey`. `groupKey` is a
-fresh random 256-bit key per game, that alone gives forward secrecy *between* games.
+Invitee side: reassemble -> `open` -> verify the signature against the `hostSigPub` the
+payload names -> check `expiresAt`, that the invitee's fingerprint appears in `members`, and
+that `groupKey` is 32 bytes. That only proves the invite is self-consistent. Whether the key
+is then adopted is an authorisation step: the first key for a channel is trust-on-first-use,
+and a change of key must come from a sender the handshake spec (section 10.1) allows.
+`groupKey` is a fresh random 256-bit key per game, that alone gives forward secrecy
+*between* games.
 
 ## Channel messages (sign-then-encrypt)
 
@@ -231,7 +250,7 @@ under a **per-sender message key `k_s`** derived from the group key `K_G`:
 inner  := str(gameId) || u32(epoch) || u32(seq) || str(senderFp) || field(move)
 sig    := Ed25519_sign(senderSigSeed, "hexdroid/+AGE/msg-sign/v1" || inner)
 signed := field(inner) || field(sig)
-k_s    := HKDF-SHA256(ikm=K_G, salt=0^32, info="hexdroid/+AGE/msg-key/v1" || lower(senderFp) || u32_be(epoch), L=32)
+k_s    := HKDF-SHA256(ikm=K_G, salt="", info="hexdroid/+AGE/msg-key/v1" || lower(senderFp) || u32_be(epoch), L=32)
 nonce  := senderFp[0:8] || u32_be(seq)                 # 12 bytes; unique per (sender, seq)
 aad    := "hexdroid/+AGE/msg/v1" || gameId || senderFp || u32_be(seq)    # raw concat
 ct     := AES-256-GCM(k_s, nonce, signed, aad)
@@ -239,7 +258,9 @@ ct     := AES-256-GCM(k_s, nonce, signed, aad)
 
 Wire: `AGE MSG <gameId> <senderFp> <epoch> <seq> <b64(ct)>`. The nonce is **not**
 transmitted, the receiver reconstructs it from `senderFp` and `seq`, both on the wire.
-`senderFp[0:8]` is the first 8 bytes (16 hex chars) of the sender's fingerprint.
+`senderFp[0:8]` is the first 8 bytes (16 hex chars) of the sender's fingerprint. In `k_s`
+and the AAD, `senderFp` is its hex text in UTF-8. The `k_s` salt is empty, which HKDF
+treats the same as 32 zero bytes.
 
 **Choosing `seq`.** A sender must never repeat a `seq` under the same `k_s`. A client that
 loses its state (an app restart, or leaving and rejoining a table) can be sealed the same
@@ -273,12 +294,17 @@ Receiver, in order, failing closed (drop, never render) at any step:
 
 ## Membership and rekey
 
-`groupKey` lifetime is bounded by an `epoch` counter. Adding a member mid-game re-seals
-`K_G` to the newcomer (a new invite) and announces them. **Removing** a member rotates to
-a fresh `K_G'`, re-seals it to each *remaining* member, and announces `AGE REKEY <gameId>
-<epoch+1>`; the removed member keeps the old key, so anything they must not read uses
-`K_G'`. Rekeying resets the per-sender `seq` space for the new epoch. At poker-table
-sizes (≤ ~8) this O(N) re-seal is trivial; MLS-style TreeKEM is unnecessary here.
+Adding a member mid-game re-seals the current `K_G` to the newcomer (a new invite).
+**Removing** a member from a keyed chat channel makes the owner mint a fresh `K_G'` and
+re-seal it to each *remaining* member as a new invite; the removed member keeps the old
+key, so anything they must not read uses `K_G'`. Each side rebuilds the channel on the new
+key, so receivers start a fresh per-sender `seq` guard, and senders keep counting above
+the `seq` they last used. At poker-table sizes (≤ ~8) this O(N) re-seal is trivial;
+MLS-style TreeKEM is unnecessary here.
+
+Heidrun keeps `epoch` at 0: a new key is carried by the invite itself, not by an epoch
+bump. `AGE REKEY <gameId> <epoch>` is defined, but Heidrun does not send it and ignores it
+on receipt.
 
 ## 1:1 handshake and double ratchet (forward secrecy)
 
@@ -286,11 +312,21 @@ Private messages use a two-message X3DH-style handshake to seed a Double Ratchet
 handshake messages are sealed and signed:
 
 ```
-A → B  HELLO = seal_B( field(body) || field(sig) ),  body = field(A.sigPub)||field(A.dhPub)||field(EK_A_pub)
-               sig = sign(A.sigSeed, "hexdroid/+AGE/hello-sign/v1" || body),  aad = "hexdroid/+AGE/hello/v1"
-B → A  ACK   = seal_A( field(EK_B_pub) || field(sig) )
-               sig = sign(B.sigSeed, "hexdroid/+AGE/ack-sign/v1" || EK_B_pub),  aad = "hexdroid/+AGE/ack/v1"
+A → B  HELLO = seal(B.dhPub, field(body) || field(sig), aad = "hexdroid/+AGE/hello/v1")
+               body = field(A.sigPub) || field(A.dhPub) || field(EK_A_pub) || field(B.dhPub)
+               sig  = sign(A.sigSeed, "hexdroid/+AGE/hello-sign/v2" || body)
+B → A  ACK   = seal(A.dhPub, field(body) || field(sig), aad = "hexdroid/+AGE/ack/v1")
+               body = field(EK_B_pub) || field(A.sigPub) || field(A.dhPub) || field(EK_A_pub) || field(B.sigPub)
+               sig  = sign(B.sigSeed, "hexdroid/+AGE/ack-sign/v2" || body)
 ```
+
+Wire: `AGE HELLO <b64(HELLO)>` and `AGE ACK <b64(ACK)>`. Both signatures cover the whole
+transcript. B checks that the HELLO's `B.dhPub` is its own key and, if it already pinned A,
+that `A.sigPub` matches the pin. A checks the ACK signature against B's pinned signing key
+and that the echoed `A.sigPub`, `A.dhPub`, `EK_A_pub` and `B.sigPub` match. The signing
+labels are `v2`; a peer that still signs with the older `hello-sign/v1` and `ack-sign/v1`
+(which signed a shorter body) cannot complete a handshake. The initiator is the side with
+the lower fingerprint (lowercase hex).
 
 Shared secret from three DHs (the same three on both sides, in this order):
 
@@ -313,10 +349,18 @@ Out-of-order messages are handled by storing skipped message keys, capped at
 `MAX_SKIP = 1000` to bound a memory-exhaustion DoS. **Decryption is transactional:** a
 forged or corrupt message MUST NOT advance the ratchet, derive/verify on a snapshot and
 commit the chain advance only after the AEAD tag verifies, otherwise restore prior state
-and reject. (Skipping this is a real session-break/remote-DoS bug.) The 1:1 ratchet's
-PRIVMSG verb framing is not yet finalized in this version; the ratchet *state machine and
-on-the-wire message structure* above are stable, the `AGE`-verb envelope for it is
-forthcoming.
+and reject. (Skipping this is a real session-break/remote-DoS bug.)
+
+Each ratchet message goes out as:
+
+```
+AGE PM <b64(dhPub)> <pn> <n> <b64(ct)>
+ad := utf8( join("|", sort(lower(A.fpHex), lower(B.fpHex))) )
+```
+
+`dhPub`, `pn` and `n` are the header fields above. `ad` is the same on both sides and binds
+every message to the pair. Either side may send first: the responder runs the opening DH
+ratchet against `EK_A` when it has no sending chain yet.
 
 ## Failure handling
 
@@ -331,7 +375,8 @@ forthcoming.
 | `seq` ≤ last seen for that sender in epoch     | Drop as replay/reorder                          |
 | Stale or foreign `epoch`                        | Drop                                            |
 | Unknown sender fingerprint (not a member)      | Drop                                            |
-| Invite expired / replayed / invitee not listed | Reject                                          |
+| Invite expired / invitee not listed            | Reject                                          |
+| Invite changes the key, sender not authorised  | Reject; keep the current key                    |
 | Ratchet AEAD open fails                         | Reject **and roll back** ratchet state          |
 | Skipped-key store would exceed `MAX_SKIP`      | Reject (bounded to stop memory DoS)             |
 | Malformed base64 / truncated TLV               | Reject                                          |
@@ -364,15 +409,18 @@ still warrants an independent cryptographic review before it is relied on.
 
 ## Reference implementation
 
-**HexDroid** (`app/src/main/java/fail/terrible/dev/heidrun/crypto/`)
+**Heidrun** (`app/src/main/java/fail/terrible/dev/heidrun/crypto/`)
 
 - **`AgeCore.kt`** primitives (`AgePrimitives`, `JcaAgePrimitives`,
   `BouncyCastleAgePrimitives`), the canonical TLV writer/reader and base64 (`AgeCodec`),
   and the identity fingerprint (`AgeFingerprint`).
-- **`AgeIdentity.kt`** identity types (`AgeIdentity`, `AgePublicIdentity`), the TOFU pin
-  store (`AgeStore`), and the signed IDENT announce/verify (`AgeIdent`).
+- **`AgeIdentity.kt`** identity types (`AgeIdentity`, `AgePublicIdentity`), at-rest storage
+  through `SecretStore` (`AgeIdentityStore`), the TOFU pin store (`AgeStore`), and the
+  signed IDENT announce/verify (`AgeIdent`).
 - **`AgeProtocol.kt`** sealed box (`AgeSeal`), game invites (`AgeInvite`), the channel
   sign-then-encrypt group layer (`AgeChannel`), the 1:1 X3DH-style handshake (`AgeHandshake`)
   and double ratchet (`AgeRatchet`), and the verb framing + chunking (`AgeWire`).
+- **`script/cap/AgeScriptBridge.kt`** the `HELLO`/`ACK`/`PM` exchange, invite and `FRAG`
+  reassembly, and owner election. **`script/cap/AgeScriptCapabilities.kt`** `AGE DEAL`.
 
 Shared with `+AGM`: `crypto/AesGcm.kt`, `crypto/Crockford32.kt`.

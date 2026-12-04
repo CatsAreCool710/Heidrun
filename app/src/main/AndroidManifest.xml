@@ -158,13 +158,16 @@
                     </intent-filter>
                 </receiver>
 
+                <!-- stateUnchanged: coming back to the app leaves the keyboard as it was. Without it,
+                Android opens the keyboard for a focused message box whenever the app comes back,
+                even one that closed itself, as the braille keyboard does on sending. -->
                 <activity
                     android:name=".MainActivity"
                     android:exported="true"
                     android:launchMode="singleTask"
                     android:resizeableActivity="true"
                     android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|navigation|density|uiMode"
-                    android:windowSoftInputMode="adjustResize">
+                    android:windowSoftInputMode="adjustResize|stateUnchanged">
                     <intent-filter>
                         <action android:name="android.intent.action.MAIN" />
                         <category android:name="android.intent.category.LAUNCHER" />
@@ -213,7 +216,7 @@
                     android:allowEmbedded="true"
                     android:resizeableActivity="true"
                     android:documentLaunchMode="always"
-                    android:windowSoftInputMode="adjustResize"
+                    android:windowSoftInputMode="adjustResize|stateUnchanged"
                     android:label="@string/bubble_label" />
 
             </application>

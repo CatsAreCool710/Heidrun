@@ -150,6 +150,16 @@ class ComposerSuggestionsTest {
     }
 
     @Test
+    fun withNothingToSayTheAnnouncerHasNoName() {
+        // Named "", a screen reader would stop on it between the messages and the field.
+        show()
+        rule.mainClock.advanceTimeBy(1_000)
+        val live = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion), useUnmergedTree = true).fetchSemanticsNodes()
+        assertTrue(live.isNotEmpty())
+        assertTrue(live.none { it.config.contains(SemanticsProperties.ContentDescription) })
+    }
+
+    @Test
     fun downAndEnterUseASuggestionAndEnterAloneStillSends() {
         show()
         type("/jo")

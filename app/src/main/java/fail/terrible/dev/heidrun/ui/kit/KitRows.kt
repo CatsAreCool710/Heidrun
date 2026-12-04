@@ -202,7 +202,8 @@ internal fun <T> ChoicePicker(
 
 /**
  * [ChoicePicker] whose labels carry spans, such as each language's name read in that language.
- * [spoken] is what a screen reader says for the field's value, when it differs from [shown].
+ * [spoken] is what a screen reader says for the field's value, when it differs from [shown]; [said]
+ * is the same as plain text, read as the value of a field named [label], as without [shown].
  * Not [enabled], it's greyed out and says why, [disabledReason], under it and with its value.
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
@@ -217,6 +218,7 @@ internal fun <T> AnnotatedChoicePicker(
     tvFirstFocus: Boolean = false,
     enabled: Boolean = true,
     disabledReason: String? = null,
+    said: String? = null,
     onPick: (T) -> Unit,
 ) {
     var expanded by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
@@ -226,7 +228,7 @@ internal fun <T> AnnotatedChoicePicker(
     val why = disabledReason.takeIf { !enabled }
     androidx.compose.material3.ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { if (enabled) expanded = !expanded }) {
         val semantics = if (spoken != null) Modifier.dropdownSemantics(label, spoken, expanded, why) { expanded = !expanded }
-        else Modifier.dropdownSemantics(label, currentText, expanded, why) { expanded = !expanded }
+        else Modifier.dropdownSemantics(label, said ?: currentText, expanded, why) { expanded = !expanded }
         androidx.compose.foundation.layout.Box(modifier.then(semantics)) {
             androidx.compose.material3.OutlinedTextField(
                 value = currentText,

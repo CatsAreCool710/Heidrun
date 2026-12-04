@@ -3471,6 +3471,7 @@
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Emoji ekle</string>
+    <string name="chat_cd_keyboard">Klavyeyi göster</string>
     <string name="emoji_recent">Son kullanılanlar</string>
     <string name="emoji_recent_empty">Kullandığın emojiler burada görünür</string>
     <string name="emoji_smileys">Suratlar</string>

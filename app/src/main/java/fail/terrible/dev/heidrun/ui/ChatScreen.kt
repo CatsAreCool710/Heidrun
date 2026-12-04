@@ -1816,6 +1816,14 @@ fun ChatScreen(
             selectedFgColor = selectedFgColor,
             onShowChanOpsChange = { showChanOps = it },
             onShowEmojiPickerChange = { showEmojiPicker = it },
+            emojiPanel = { height ->
+                EmojiPanel(
+                    onPick = { emoji -> insertAtCursor(emoji) },
+                    height = height,
+                    tone = state.settings.emojiSkinTone,
+                    onTone = { t -> onUpdateSettings { copy(emojiSkinTone = t) } },
+                )
+            },
             onShowEncryptionDialogChange = { showEncryptionDialog = it },
             splitKey = ::splitBufferKey,
             state = state,
@@ -2507,15 +2515,6 @@ fun ChatScreen(
                 onSelectBuffer(viewModel.bufferKeyFor(selNetId, nick))
             },
             onDismiss = { showNotifyList = false },
-        )
-    }
-
-    if (showEmojiPicker) {
-        EmojiPickerSheet(
-            onPick = { emoji -> insertAtCursor(emoji) },
-            onDismiss = { showEmojiPicker = false },
-            tone = state.settings.emojiSkinTone,
-            onTone = { t -> onUpdateSettings { copy(emojiSkinTone = t) } },
         )
     }
 

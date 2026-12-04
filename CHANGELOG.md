@@ -2,6 +2,8 @@
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.9.5] Unreleased
+### Changed
+- Insert emoji opens the emoji where the keyboard was, under the message field, instead of over the screen, so the conversation and your message stay on screen and within reach, each emoji showing in the field as you pick it. The button becomes Show keyboard to switch back, and the skin tone sits beside the search.
 ### Fixed
 - A notice sent to you that a server or bouncer plays back later, such as ChanServ's answer, goes to your conversation with its sender, or the server buffer, instead of a channel it names or the buffer on screen, where its old date put it among today's lines. One from before you closed that conversation stays closed.
 

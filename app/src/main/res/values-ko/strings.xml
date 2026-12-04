@@ -3471,6 +3471,7 @@
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">이모지 삽입</string>
+    <string name="chat_cd_keyboard">키보드 표시</string>
     <string name="emoji_recent">최근 사용</string>
     <string name="emoji_recent_empty">사용한 이모지가 여기에 표시됩니다</string>
     <string name="emoji_smileys">스마일리</string>

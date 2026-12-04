@@ -3471,6 +3471,7 @@
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Emoji beszúrása</string>
+    <string name="chat_cd_keyboard">Billentyűzet megjelenítése</string>
     <string name="emoji_recent">Legutóbb használt</string>
     <string name="emoji_recent_empty">Az általad használt emojik itt jelennek meg</string>
     <string name="emoji_smileys">Hangulatjelek</string>

@@ -114,6 +114,13 @@ internal class MessageFieldControl {
     fun clearFocus() {
         edit?.clearFocus()
     }
+
+    /** Puts the cursor in the field and brings the keyboard up, as touching it does. */
+    fun showKeyboard() {
+        val e = edit ?: return
+        e.requestFocus()
+        e.context.getSystemService(InputMethodManager::class.java)?.showSoftInput(e, 0)
+    }
 }
 
 /** The background colour chosen for what's typed next, shown on the whole message. */

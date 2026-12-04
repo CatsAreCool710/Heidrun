@@ -3471,6 +3471,7 @@
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">إدراج رمز تعبيري</string>
+    <string name="chat_cd_keyboard">إظهار لوحة المفاتيح</string>
     <string name="emoji_recent">المستخدمة مؤخرًا</string>
     <string name="emoji_recent_empty">ستظهر هنا الرموز التعبيرية التي تستخدمها</string>
     <string name="emoji_smileys">الوجوه</string>

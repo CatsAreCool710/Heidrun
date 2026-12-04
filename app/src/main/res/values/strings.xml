@@ -3459,6 +3459,7 @@
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Insert emoji</string>
+    <string name="chat_cd_keyboard">Show keyboard</string>
     <string name="emoji_recent">Recently used</string>
     <string name="emoji_recent_empty">Emoji you use will appear here</string>
     <string name="emoji_smileys">Smileys</string>

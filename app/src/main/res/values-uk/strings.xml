@@ -3471,6 +3471,7 @@
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Вставити емодзі</string>
+    <string name="chat_cd_keyboard">Показати клавіатуру</string>
     <string name="emoji_recent">Нещодавні</string>
     <string name="emoji_recent_empty">Тут з’являться емодзі, які ви використовуєте</string>
     <string name="emoji_smileys">Смайли</string>

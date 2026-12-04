@@ -3471,6 +3471,7 @@
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Emoji invoegen</string>
+    <string name="chat_cd_keyboard">Toetsenbord tonen</string>
     <string name="emoji_recent">Recent gebruikt</string>
     <string name="emoji_recent_empty">Emoji die je gebruikt verschijnen hier</string>
     <string name="emoji_smileys">Smileys</string>

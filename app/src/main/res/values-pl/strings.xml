@@ -3471,6 +3471,7 @@
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Wstaw emoji</string>
+    <string name="chat_cd_keyboard">Pokaż klawiaturę</string>
     <string name="emoji_recent">Ostatnio używane</string>
     <string name="emoji_recent_empty">Tutaj pojawią się używane przez ciebie emoji</string>
     <string name="emoji_smileys">Buźki</string>

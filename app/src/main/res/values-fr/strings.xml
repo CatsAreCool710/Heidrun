@@ -3471,6 +3471,7 @@
 
     <!-- Notify list, mentions, paste guard, sharing, auto-away, link previews, theme colour -->
     <string name="chat_cd_emoji">Insérer un emoji</string>
+    <string name="chat_cd_keyboard">Afficher le clavier</string>
     <string name="emoji_recent">Utilisés récemment</string>
     <string name="emoji_recent_empty">Les emoji que vous utilisez apparaîtront ici</string>
     <string name="emoji_smileys">Smileys</string>

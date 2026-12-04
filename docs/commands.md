@@ -86,7 +86,7 @@ These say their answer aloud. See [Speech commands](screen-readers.md#speech-com
 
 ## Do not disturb
 
-Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and flashes until a time or until you turn it off. See [Do not disturb](screen-readers.md#do-not-disturb).
+Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and flashes until a time or until you turn it off. See [Do not disturb](alerts.md#do-not-disturb).
 
 | Command | What it does |
 | --- | --- |

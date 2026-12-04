@@ -9,6 +9,7 @@ Heidrun is still in development. Some things may not work as expected, and some 
 - [Installing Heidrun](install.md): download it, and keep it up to date.
 - [Getting started](getting-started.md): connect to a network, join channels and log in to your account.
 - [Using Heidrun with a screen reader](screen-readers.md): message actions, reading messages aloud, and keyboard use.
+- [Sounds, vibration and alerts](alerts.md): in-app sounds and vibration, captions and flashes, and Heidrun's own Do not disturb.
 - [Features](features.md): what Heidrun does.
 - [IRC basics](irc-basics.md): channels, nicknames and the commands most people use, for anyone new to IRC.
 - [Commands](commands.md): every slash command.

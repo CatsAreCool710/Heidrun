@@ -51,7 +51,7 @@ An app can't change a notification category's sound once Android has it, so **Us
 
 ### Do not disturb
 
-Heidrun's own Do not disturb, at the top of Notifications. It's separate from Android's Do not disturb, which still applies. See [Do not disturb](screen-readers.md#do-not-disturb) for everything it does.
+Heidrun's own Do not disturb, at the top of Notifications. It's separate from Android's Do not disturb, which still applies. See [Do not disturb](alerts.md#do-not-disturb) for everything it does.
 
 - **Do not disturb**: holds back Heidrun's own sounds, reading aloud, vibration, flashes and repeat alerts, and posts notifications without sound; push notifications follow it too. Connection alerts, errors and the results of commands you type still come through. The switch turns it on until you turn it off, and its description says when it ends. `/dnd 30`, `/dnd 2h` or `/dnd until 14:30` turn it on for a while. It stays on if Heidrun restarts.
 - **Set away while on**: marks you away on every network with "Do not disturb" while it's on, and back when it ends. A network you were already away on keeps your own message. `/dnd -a` does it for one time.

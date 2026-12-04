@@ -187,9 +187,7 @@ Text size, themes and fonts are also in Settings, Appearance; text goes up to 20
 
 ### Hearing
 
-- **Captions for sounds**: off by default. A short caption at the top of the screen says what each sound is for, such as "Joins: alice"; it shows whether or not sounds are on. Screen readers don't read the captions, as speech and sounds already say these.
-- **Camera light for mentions**: off by default. The camera light blinks twice when you're mentioned or sent a private message while Heidrun is open.
-- **Flash for mentions**: off by default. A coloured frame shows round the screen for a moment when you're mentioned or sent a private message while Heidrun is open.
+Captions for sounds, Camera light for mentions and Flash for mentions are described in [Sounds, vibration and alerts](alerts.md#captions-flashes-and-the-camera-light).
 
 ### Interaction
 
@@ -203,53 +201,6 @@ With the phone's **Remove animations** on (Settings, Accessibility), Heidrun's s
 ### Keyboard shortcuts
 
 Settings, Keyboard, a page of its own, has the keyboard shortcuts. Each chat action's key can be changed: activate one, press the new keys, and Save; Reset goes back to the default and Turn off leaves it without a key. A key another action had moves to the new one. The modifier held with the number keys, for buffers 1 to 20 and for reading recent messages, can be Alt, Ctrl, Ctrl+Alt, Alt+Shift, Ctrl+Shift or off. **Reset all keyboard shortcuts** puts every default back. See [Keyboards](#keyboards) for the defaults.
-
-## Sounds and vibration
-
-Heidrun can play a short sound and a vibration for what happens in the buffer on screen: new messages, your own messages, actions, notices, private messages, mentions, highlight words, joins, parts, kicks, kicking someone yourself, quits, someone typing, and connecting and disconnecting. Being kicked, invites, file and chat offers, notices written to you, such as NickServ's, and people on your notify list coming online or going offline sound wherever you are in Heidrun; nick and topic changes only in the buffer on screen. Turn them on in Settings, In-app sounds, with **In-app sounds** and **In-app vibration**; each event's sound is listed there under a heading for its kind, with Play and Change, and a [sound theme](sound-themes.md) can change them all at once. Heidrun's own sounds, in irssi-sound's style, cover what it has none for, including being opped, deopped, voiced or devoiced, being banned or finding a channel locked, a netsplit, a knock, NickServ asking you to identify, logging in or failing to, and a new memo; these sound wherever you are. **Sounds for messages and events** chooses whose messages and events sound: the buffer on screen, the buffer you're in even in the background, or every buffer. With **Play sounds in the background** and Keep the connection alive on, the ones that play wherever you are, and mentions and private messages, play while Heidrun isn't on screen too, instead of notification sounds. Each event has its own sound switch with **Play** and **Change**, and its own vibrate switch with **Preview**, so something can vibrate without a sound or sound without vibrating. **Sound volume** set to Accessibility volume makes the sounds follow your screen reader's volume, and play even when your phone is on vibrate or silent.
-
-A mention of your nick has irssi-sound's hilight sound; a highlight word has its own, two quick rising chirps, so you can tell which it was. While Heidrun is open, mentions and private messages in other buffers play the app's own sounds at the same volume too. While it isn't, their notifications follow Android's ringer and Do Not Disturb by default, as other apps' do; set **Notification sounds in the background**, under Notifications, to **At Heidrun's sound volume** to hear them at your screen reader's volume through silent mode and Do Not Disturb. Losing a connection, a failed login, being kicked or invited, your notify list and failed transfers notify while Heidrun isn't open. The sounds Android plays for notifications are separate from the in-app ones, and are changed in Notification categories, network by network; [Changing sounds](reference.md#changing-sounds) walks through it. The [settings reference](reference.md#how-sounds-and-notifications-work) explains it all.
-
-The vibrations use textures TalkBack doesn't, so they stand out from its taps: a message is a knock, a mention two strong knocks and a thud, a highlight word two knocks and a rise, a private message a swirl and two knocks, a join a thud that settles, a part or kick a swell into a thud, and a quit a fall between two thuds. Every vibration follows its sound's notes: a tone or knock is a thud, a pluck a click, a run of plucks a swirl, a sweep a rise or a fall, and a note higher or lower than the last one rises or falls, so being opped rises and being deopped falls. With a screen reader on, Preview waits for its own tap to finish first.
-
-## Do not disturb
-
-Heidrun has a Do not disturb of its own, for when you want IRC quiet but your phone and screen reader as usual: in a meeting, at night, or while you read something else. It's separate from Android's Do not disturb, which still applies as well.
-
-While it's on, Heidrun holds back:
-
-- reading new messages aloud, reading mentions and private messages from other buffers, and saying a new query has opened,
-- its sounds and vibrations, and someone typing,
-- the flash and the camera light,
-- repeat alerts.
-
-Mention and private message notifications still appear, without sound or vibration, so you can catch up later; push notifications follow it too.
-
-These still get through:
-
-- connection alerts, such as a lost connection, and their sounds,
-- errors,
-- the results of commands you type, such as `/dnd` itself,
-- private messages, if **Let private messages through** is on,
-- anyone on your list of nicks let through.
-
-Notifications from the nicks you let through are marked important, so if you add Heidrun's conversations with them to Android's priority conversations, they can come through Android's Do not disturb as well.
-
-Turn it on and off:
-
-- **By command:** `/dnd` turns it on until you turn it off, or off if it's on. `/dnd 30` is for 30 minutes, `/dnd 2h` two hours, `/dnd 1d` a day, and `/dnd until 14:30` until the clock next reads 14:30. `/dnd off` ends it. Add `-a`, as in `/dnd 30 -a`, to be marked away while it lasts.
-- **From More actions:** **Turn on Do not disturb**, or **Turn off Do not disturb**, which works as `/dnd` alone.
-- **In Settings, Notifications, Do not disturb:** the switch, read with when it ends.
-
-Choose who gets through:
-
-- `/dnd allow alice` lets alice through, and `/dnd deny alice` stops letting her. `/dnd list` says who's let through.
-- In the nicklist, or by double-tapping a nick in the chat, **Let through Do not disturb**, or **Stop letting through Do not disturb**.
-- In Settings, Notifications, Do not disturb, **Let these nicks through**, separated by commas.
-
-Saying it's on or off is read aloud, and so is its ending at the time you chose: "Do not disturb is off." While it's on, the top bar says Do not disturb under the buffer's name. It stays on if Heidrun restarts, until it ends.
-
-With **Set away while on**, in the same section, Heidrun marks you away on every network with the message "Do not disturb", and back when it ends. A network that connects meanwhile is marked away too. If you were already away, your own away message is left alone.
 
 ## Lists and buttons
 

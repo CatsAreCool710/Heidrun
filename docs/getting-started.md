@@ -87,4 +87,5 @@ Android may stop Heidrun in the background to save battery. If you lose your con
 
 - [IRC basics](irc-basics.md), if you're new to IRC
 - [Using Heidrun with a screen reader](screen-readers.md)
+- [Sounds, vibration and alerts](alerts.md)
 - [Commands](commands.md)

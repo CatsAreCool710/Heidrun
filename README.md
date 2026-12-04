@@ -111,6 +111,7 @@ The guides are in [`docs`](docs/index.md), published at [dev.terrible.fail/heidr
 
 - [Getting started](docs/getting-started.md)
 - [Using Heidrun with a screen reader](docs/screen-readers.md)
+- [Sounds, vibration and alerts](docs/alerts.md)
 - [Features](docs/features.md)
 - [Commands](docs/commands.md)
 - [Settings reference](docs/reference.md)

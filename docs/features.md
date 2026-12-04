@@ -9,7 +9,7 @@ Heidrun is built and tested with TalkBack, for screen reader and braille users f
 - Every message has screen reader actions, as do buffers and the people in the nicklist.
 - irssi-style keys and commands, on Ctrl so they don't clash with screen readers, Ctrl+Shift+1 to Ctrl+Shift+0 to read recent messages, and every shortcut adjustable and listed in Android's shortcuts list (Meta+/).
 - Speech commands: `/ftts`, `/speak`, `/stfu`, `/last`, `/catchup`, `/unread`, `/speechignore`, `/spell`, `/count`, `/lag` and more, and Heidrun's own voice's speed and pitch.
-- Heidrun's own Do not disturb, for a while or until turned off, with private messages and chosen nicks let through, and away set if you like. See [Do not disturb](screen-readers.md#do-not-disturb).
+- Heidrun's own Do not disturb, for a while or until turned off, with private messages and chosen nicks let through, and away set if you like. See [Do not disturb](alerts.md#do-not-disturb).
 - Sounds and a distinct vibration for each event, each with its own switch and preview.
 - High contrast themes, text up to 200%, Atkinson Hyperlegible, bold text, shapes before nicks, captions for sounds, a flash and the camera light for mentions, and larger touch targets.
 

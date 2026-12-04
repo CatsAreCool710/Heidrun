@@ -1,6 +1,17 @@
 # Changelog
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
+## [1.9.3] Unreleased
+### Added
+- Search emoji, in Insert emoji: finds emoji by name or keyword in the app's language and English, such as "thumbs" or "heart", and says how many match once you pause.
+- Skin tone, in Insert emoji: None, as it starts, or one of five tones, for the emoji that come in them.
+- Use system info and Use now playing, at the top of each in Extras, turn the extra off entirely: its command says it's off, its variables come out empty, and it isn't suggested as you type.
+### Changed
+- Insert emoji offers every emoji in Unicode Emoji 18.0, from Unicode's CLDR with their names in each of Heidrun's languages, leaving out any your phone can't draw.
+- System info and Now playing start off: /sysinfo, /np and their variables, such as $model and $track, say nothing until you turn them on in Extras. Conversations set to announce what's playing keep that setting.
+### Fixed
+- Coming back to Heidrun leaves the keyboard as it was, open or closed, instead of opening it, which brought the braille keyboard back on every return.
+
 ## [1.9.2] 2026-12-03
 ### Added
 - Sound themes: a zip of sounds, each named as the user guide lists, with a theme.txt giving its name, its author and, if you like, a short description, added and chosen under Sound theme, in In-app sounds. Heidrun's own sounds are the Heidrun theme. The user guide's new Making a sound theme page shows how to make one.

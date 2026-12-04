@@ -1,19 +1,44 @@
 #!/bin/sh
 # Runs the checks CI runs before anything is pushed to dev or main, which publish builds: the unit
 # tests, lint, and a debug build with the instrumented tests compiled. A push that fails them is
-# stopped. Other branches are pushed unchecked. To use it, once per clone:
+# stopped. Other branches are pushed unchecked, and so is a commit that passed here already or a
+# push that changes nothing in the app, such as the changelog's next heading. To use it, once per
+# clone:
 #
 #     git config core.hooksPath tools/hooks
 #
 # In an emergency, git push --no-verify skips it; CI still won't publish a build that fails.
 
+zero="0000000000000000000000000000000000000000"
+# Commits that passed here before, newest last, so pushing one again, such as a release to dev and
+# then to main, isn't checked twice.
+passed="$(git rev-parse --path-format=absolute --git-common-dir)/pre-push-passed"
+
+# Whether going from $1 to $2 changes only what isn't in the app: the paths the dev build in
+# .github/workflows/dev.yml leaves out, such as the changelog, the guides and the release tools.
+outside_app() {
+    [ "$1" != "$zero" ] && git cat-file -e "$1^{commit}" 2>/dev/null &&
+        git merge-base --is-ancestor "$1" "$2" &&
+        [ -z "$(git diff --name-only "$1" "$2" |
+            grep -v -E '\.md$|^docs/|^dev-docs/|^tools/|^fastlane/|^\.github/ISSUE_TEMPLATE/')" ]
+}
+
 checked=""
-while read -r _ local_sha remote_ref _; do
+shas=""
+while read -r _ local_sha remote_ref remote_sha; do
     case "$remote_ref" in
         refs/heads/dev|refs/heads/main)
+            branch=${remote_ref#refs/heads/}
             # Deleting a branch has nothing to check.
-            if [ "$local_sha" != "0000000000000000000000000000000000000000" ]; then
-                checked="$checked ${remote_ref#refs/heads/}"
+            if [ "$local_sha" = "$zero" ]; then
+                :
+            elif grep -qsx "$local_sha" "$passed"; then
+                echo "pre-push: $branch: $(git rev-parse --short "$local_sha") passed the checks already."
+            elif outside_app "$remote_sha" "$local_sha"; then
+                echo "pre-push: $branch: nothing in the app changed, so there's nothing to check."
+            else
+                checked="$checked $branch"
+                shas="$shas $local_sha"
             fi
             ;;
     esac
@@ -48,3 +73,4 @@ if ! ./gradlew -q :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:
     exit 1
 fi
 echo "pre-push: the checks passed."
+{ cat "$passed" 2>/dev/null; printf '%s\n' $shas; } | tail -n 50 > "$passed.new" && mv "$passed.new" "$passed"

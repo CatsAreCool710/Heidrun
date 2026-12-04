@@ -40,6 +40,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityEvent
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
@@ -118,9 +119,17 @@ internal class MessageFieldControl {
         edit?.clearFocus()
     }
 
-    /** Puts the cursor back in the field without the keyboard, as a panel in its place closes. */
+    /**
+     * Puts the cursor back in the field without the keyboard, as a panel in its place closes. The
+     * field often kept its focus under the panel, so a screen reader is told it has it again, and
+     * goes back to it rather than to whatever was touched before the panel.
+     */
     fun focusWithoutKeyboard() {
         val e = edit ?: return
+        if (e.hasFocus()) {
+            e.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
+            return
+        }
         (e as? MessageEditText)?.quietFocus = true
         e.requestFocus()
         (e as? MessageEditText)?.quietFocus = false

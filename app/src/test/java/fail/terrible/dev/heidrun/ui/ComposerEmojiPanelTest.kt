@@ -66,6 +66,7 @@ class ComposerEmojiPanelTest {
     private val ctx = ApplicationProvider.getApplicationContext<Context>()
     private val input = mutableStateOf(TextFieldValue("hi "))
     private val ui = ChatScreenState()
+    private val formatting = mutableStateOf(false)
 
     private fun show() {
         EmojiAssets.forget()
@@ -81,6 +82,9 @@ class ComposerEmojiPanelTest {
                 onDraftChanged = { _, _, _ -> }, onSelectBuffer = {}, onSend = {}, onTypingChanged = {},
                 selBufName = "#chan", selNetId = "net", selected = "net::#chan", selectedBgColor = null, selectedFgColor = null,
                 onShowChanOpsChange = {}, onShowEmojiPickerChange = { ui.showEmojiPicker = it }, onShowEncryptionDialogChange = {},
+                showFormatting = formatting.value,
+                onShowFormattingChange = { formatting.value = it },
+                formattingPanel = { androidx.compose.material3.Text("Bold and colours") },
                 emojiPanel = {
                     EmojiPanel(
                         onPick = { e ->
@@ -184,5 +188,18 @@ class ComposerEmojiPanelTest {
         press(R.string.chat_cd_keyboard, which = 1)
         assertFalse(ui.showEmojiPicker)
         assertFalse(panelShown())
+    }
+
+    @Test
+    fun textFormattingOpensUnderTheFieldAndShowKeyboardClosesIt() {
+        show()
+        formatting.value = true
+        rule.waitForIdle()
+        val field = rule.onNodeWithContentDescription(ctx.getString(R.string.chat_cd_emoji)).fetchSemanticsNode().boundsInRoot
+        val panel = rule.onNodeWithText("Bold and colours").fetchSemanticsNode().boundsInRoot
+        assertTrue(panel.top >= field.bottom)
+        press(R.string.chat_cd_keyboard)
+        assertFalse(formatting.value)
+        assertTrue(rule.onAllNodes(androidx.compose.ui.test.hasText("Bold and colours")).fetchSemanticsNodes().isEmpty())
     }
 }

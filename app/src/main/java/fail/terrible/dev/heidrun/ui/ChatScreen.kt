@@ -835,6 +835,8 @@ fun ChatScreen(
     var launcherExpanded by ui::launcherExpanded
     var showNotifyList by networkUi::showNotifyList
     var showEmojiPicker by ui::showEmojiPicker
+    // Text formatting takes the emoji's place, from wherever it opens.
+    LaunchedEffect(showColorPicker) { if (showColorPicker) showEmojiPicker = false }
 
 
     // Nick list default settings should only apply in landscape (split pane).
@@ -1815,7 +1817,31 @@ fun ChatScreen(
             selectedBgColor = selectedBgColor,
             selectedFgColor = selectedFgColor,
             onShowChanOpsChange = { showChanOps = it },
-            onShowEmojiPickerChange = { showEmojiPicker = it },
+            // One panel in the keyboard's place at a time.
+            onShowEmojiPickerChange = { showEmojiPicker = it; if (it) showColorPicker = false },
+            showFormatting = showColorPicker,
+            onShowFormattingChange = { showColorPicker = it },
+            formattingPanel = {
+                TextFormattingPanel(
+                    boldActive = boldActive,
+                    onBoldActiveChange = { boldActive = it },
+                    chatTextStyle = chatTextStyle,
+                    colourForSelection = colourForSelection,
+                    input = input,
+                    onInputChange = { input = it },
+                    italicActive = italicActive,
+                    onItalicActiveChange = { italicActive = it },
+                    reverseActive = reverseActive,
+                    onReverseActiveChange = { reverseActive = it },
+                    selectedBgColor = selectedBgColor,
+                    onSelectedBgColorChange = { selectedBgColor = it },
+                    selectedFgColor = selectedFgColor,
+                    onSelectedFgColorChange = { selectedFgColor = it },
+                    onClose = { showColorPicker = false },
+                    underlineActive = underlineActive,
+                    onUnderlineActiveChange = { underlineActive = it },
+                )
+            },
             emojiPanel = {
                 EmojiPanel(
                     onPick = { emoji -> insertAtCursor(emoji) },
@@ -2254,27 +2280,6 @@ fun ChatScreen(
         IrcOpToolsSheet(netName = selNetName, onSend = onSend, onDismiss = { showIrcOpTools = false })
     }
 
-    // mIRC colour/style picker sheet
-    ColourPickerSheet(
-        boldActive = boldActive,
-        onBoldActiveChange = { boldActive = it },
-        chatTextStyle = chatTextStyle,
-        colourForSelection = colourForSelection,
-        input = input,
-        onInputChange = { input = it },
-        italicActive = italicActive,
-        onItalicActiveChange = { italicActive = it },
-        reverseActive = reverseActive,
-        onReverseActiveChange = { reverseActive = it },
-        selectedBgColor = selectedBgColor,
-        onSelectedBgColorChange = { selectedBgColor = it },
-        selectedFgColor = selectedFgColor,
-        onSelectedFgColorChange = { selectedFgColor = it },
-        showColorPicker = showColorPicker,
-        onShowColorPickerChange = { showColorPicker = it },
-        underlineActive = underlineActive,
-        onUnderlineActiveChange = { underlineActive = it },
-    )
 
     ChannelListsSheet(
         canBan = canBan,

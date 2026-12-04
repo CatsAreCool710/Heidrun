@@ -204,6 +204,10 @@ internal fun ChatComposer(
     onShowEmojiPickerChange: (Boolean) -> Unit,
     /** The emoji panel, drawn under the message field in the keyboard's place, at the height given. */
     emojiPanel: @Composable ColumnScope.() -> Unit = {},
+    /** Whether Text formatting is open, in the keyboard's place as the emoji are. */
+    showFormatting: Boolean = false,
+    onShowFormattingChange: (Boolean) -> Unit = {},
+    formattingPanel: @Composable ColumnScope.() -> Unit = {},
     onShowEncryptionDialogChange: (Boolean) -> Unit,
     splitKey: (String) -> Pair<String, String>,
     state: UiState,
@@ -223,6 +227,9 @@ internal fun ChatComposer(
     var input by inputState
     // Reaches the message field's text box, from the input row and the emoji panel under it.
     val fieldControl = remember { MessageFieldControl() }
+    // Text formatting opens from the formatting button and the field's text menu: the keyboard
+    // goes, as the panel takes its place.
+    LaunchedEffect(showFormatting) { if (showFormatting) fieldControl.hideKeyboard() }
     var historyIndex by conversationUi::historyIndex
     var inputSnapshot by conversationUi::inputSnapshot
     var pendingReply by conversationUi::pendingReply
@@ -1132,6 +1139,18 @@ internal fun ChatComposer(
                 }
             },
             content = emojiPanel,
+        )
+        // Text formatting, in the keyboard's place.
+        KeyboardPanel(
+            open = showFormatting,
+            onClose = { onShowFormattingChange(false) },
+            fieldFocused = ui.inputHasFocus,
+            title = stringResource(R.string.chat_text_formatting),
+            onShowKeyboard = {
+                onShowFormattingChange(false)
+                fieldControl.showKeyboard()
+            },
+            content = formattingPanel,
         )
     } // closes Column(Modifier.fillMaxWidth) wrapping typing indicator + Row
     } // closes Surface

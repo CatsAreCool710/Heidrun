@@ -77,6 +77,7 @@ import fail.terrible.dev.heidrun.ui.components.LagBar
 import fail.terrible.dev.heidrun.watchStatus
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import fail.terrible.dev.heidrun.ui.kit.readsAs
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /** Whether [key] is a channel on a connected ZNC or soju network, which can detach from it. */
@@ -130,6 +131,18 @@ internal fun BufferRowItem(
     val pinAt = pins.indexOf(fail.terrible.dev.heidrun.data.ChannelPrefsCodec.keyFor(key))
     val upLabel = stringResource(R.string.buffer_pin_up, label)
     val downLabel = stringResource(R.string.buffer_pin_down, label)
+    val presenceSaid = presenceDescription(presence)
+    val pinnedSaid = stringResource(R.string.buffer_pinned)
+    val lagSaid = if (lagLabel.isNullOrBlank()) null
+        else if (rowConn?.connected == true) lagSpoken ?: lagLabel
+        else connectionDescription(rowConn?.connected == true, rowConn?.connecting == true)
+    val rowSaid = listOfNotNull(
+        label,
+        presenceSaid.takeIf { watched },
+        pinnedSaid.takeIf { pinned },
+        lagSaid,
+        unreadDescription(unread, hi).ifEmpty { null },
+    ).joinToString(", ")
     Column(
         Modifier
             .fillMaxWidth()
@@ -153,6 +166,9 @@ internal fun BufferRowItem(
             // The open buffer is announced as selected, not only shown bold. Only it is
             // marked: marking every row has TalkBack say "not selected" before each one.
             .then(if (key == selected) Modifier.semantics { this.selected = true } else Modifier)
+            // Its words on the row itself, as its parts say them, so a screen reader can read
+            // them by character and word: "#heidrun, Pinned, 3 unread".
+            .readsAs(rowSaid)
             .padding(start = indent, end = 12.dp, top = 8.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {

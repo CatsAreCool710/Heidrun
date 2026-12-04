@@ -88,7 +88,7 @@ class ConversationRowAccessibilityTest {
         }
     }
 
-    private fun row(name: String) = rule.onNodeWithText(name)
+    private fun row(name: String) = rule.onRow(name)
 
     @Test
     fun onlyTheOpenConversationIsSaidAsSelected() {
@@ -101,8 +101,8 @@ class ConversationRowAccessibilityTest {
     @Test
     fun whatsUnreadIsSaidInWordsNotAsTheBadge() {
         show(listOf("#a" to UiBuffer("#a", unread = 3), "#b" to UiBuffer("#b", unread = 5, highlights = 2)))
-        val a = row("#a").fetchSemanticsNode().config
-        assertTrue(a[SemanticsProperties.ContentDescription].toString(), plural(R.plurals.chat_unread_count, 3) in a[SemanticsProperties.ContentDescription])
+        val a = row("#a").fetchSemanticsNode().config[SemanticsProperties.ContentDescription].joinToString()
+        assertTrue(a, plural(R.plurals.chat_unread_count, 3) in a)
         val b = row("#b").fetchSemanticsNode().config[SemanticsProperties.ContentDescription].joinToString()
         assertTrue(b, plural(R.plurals.chat_mention_count, 2) in b)
         // The badge's own "@2" isn't read.
@@ -117,7 +117,7 @@ class ConversationRowAccessibilityTest {
         actions.single().action()
         assertEquals(listOf("close #a"), did)
         // The ✕ is for touch and keys; a screen reader skips it.
-        assertTrue(rule.onNodeWithText("✕").fetchSemanticsNode().config.contains(SemanticsProperties.HideFromAccessibility))
+        assertTrue(rule.onNodeWithText("✕", useUnmergedTree = true).fetchSemanticsNode().config.contains(SemanticsProperties.HideFromAccessibility))
     }
 
     @Test
@@ -137,7 +137,7 @@ class ConversationRowAccessibilityTest {
         val state = UiState(channelPrefs = prefs, buffers = mapOf("n::#a" to UiBuffer("#a"), "n::#b" to UiBuffer("#b")))
         show(listOf("#a" to null, "#b" to null), state = state, pins = true)
         val a = row("#a").fetchSemanticsNode().config
-        assertTrue(str(R.string.buffer_pinned) in a[SemanticsProperties.ContentDescription])
+        assertTrue(str(R.string.buffer_pinned) in a[SemanticsProperties.ContentDescription].joinToString())
         assertEquals(
             listOf(str(R.string.buffer_unpin, "#a"), str(R.string.buffer_pin_down, "#a"), str(R.string.chat_cd_close_label, "#a")),
             a[SemanticsActions.CustomActions].map { it.label },

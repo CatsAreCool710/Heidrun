@@ -75,7 +75,7 @@ class NetworkEditLayoutTest {
         open(R.string.network_section_identity)
         rule.onNodeWithText(ctx.getString(R.string.network_nickserv_password_label)).performScrollTo().performTextInput("hunter2")
         // With a password to answer with, NickServ asking again can be answered.
-        rule.onNodeWithText(ctx.getString(R.string.setting_identify_again)).assertExists()
+        rule.onRow(ctx.getString(R.string.setting_identify_again)).assertExists()
         rule.onNodeWithText(ctx.getString(R.string.save)).performClick()
         assertEquals("hunter2", saved?.nickServPassword)
     }
@@ -84,7 +84,7 @@ class NetworkEditLayoutTest {
     fun autoConnectHasNoPassword() {
         show()
         open(R.string.network_section_autoconnect)
-        rule.onNodeWithText(ctx.getString(R.string.network_auto_reconnect_label)).assertExists()
+        rule.onRow(ctx.getString(R.string.network_auto_reconnect_label)).assertExists()
         assertTrue(rule.onAllNodesWithText(ctx.getString(R.string.network_server_password_label)).fetchSemanticsNodes().isEmpty())
     }
 }

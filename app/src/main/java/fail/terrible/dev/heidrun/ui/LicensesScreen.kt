@@ -54,6 +54,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.ui.kit.readsAs
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.SymbolIcon
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
@@ -151,6 +152,7 @@ fun LicensesScreen(onBack: () -> Unit) {
                                 .fillMaxWidth()
                                 .focusHighlight(RoundedCornerShape(10.dp))
                                 .clickable(role = Role.Button) { open = w.name }
+                                .readsAs("${w.name}, ${w.by}. ${w.licence}")
                                 .padding(vertical = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {

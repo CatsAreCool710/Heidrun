@@ -205,6 +205,7 @@ fun ActionRow(
     Row(
         modifier.fillMaxWidth().heightIn(min = 48.dp).focusHighlight(RoundedCornerShape(8.dp))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .readsAs(listOfNotNull(label, description).joinToString(", "))
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .alpha(if (enabled) 1f else 0.38f),
         verticalAlignment = Alignment.CenterVertically,

@@ -53,6 +53,7 @@ import fail.terrible.dev.heidrun.UiState
 import androidx.compose.ui.res.stringResource
 import fail.terrible.dev.heidrun.R
 import kotlinx.coroutines.launch
+import fail.terrible.dev.heidrun.ui.kit.readsAs
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.Heading
@@ -298,12 +299,18 @@ fun ListScreen(
                 // and crash on fling).
                 items(items, key = { it.channel }) { ch ->
                     val usersText = pluralStringResource(R.plurals.chat_nicklist_users, ch.users, ch.users)
+                    // As sent, or with the modes the server put before it apart, after it.
+                    val (modes, topic) = if (state.settings.listModesApart) ch.modesApart() else null to ch.topic
+                    val modesSaid = modes?.let { stringResource(R.string.list_modes, it) }
                     Column(
                         Modifier
                             .fillMaxWidth()
                             .focusHighlight()
                             // "Join" is the action, said once, rather than a word in the row.
                             .clickable(role = Role.Button, onClickLabel = stringResource(R.string.list_join_button)) { onJoin(ch.channel) }
+                            // Its words on the row itself, so a screen reader can read the topic by
+                            // character and word.
+                            .readsAs(listOfNotNull(ch.channel, usersText, topic.ifBlank { null }, modesSaid).joinToString(", "))
                             .padding(vertical = 10.dp),
                     ) {
                         Row(
@@ -329,8 +336,6 @@ fun ListScreen(
                                 modifier = Modifier.clearAndSetSemantics {},
                             )
                         }
-                        // As sent, or with the modes the server put before it apart, after it.
-                        val (modes, topic) = if (state.settings.listModesApart) ch.modesApart() else null to ch.topic
                         if (topic.isNotBlank()) {
                             Text(
                                 topic,
@@ -341,7 +346,7 @@ fun ListScreen(
                         }
                         if (modes != null) {
                             Text(
-                                stringResource(R.string.list_modes, modes),
+                                modesSaid.orEmpty(),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

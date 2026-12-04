@@ -25,7 +25,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 
 /**
  * Whether a screen reader that explores by touch, such as TalkBack, is on now, following it as
@@ -45,3 +50,15 @@ fun screenReaderOn(): Boolean {
     }
     return on
 }
+
+/**
+ * A row read as [text], the words it shows, held by the row itself, so a screen reader moving by
+ * character or word reads them. Compose otherwise keeps them on the texts inside, and a merged
+ * row's description on a part of its own, where those moves find nothing. Place it after the
+ * row's clickable, toggleable or selectable, whose role, state and actions it keeps; what's
+ * inside is no longer read, so [text] has to say all it shows.
+ */
+fun Modifier.readsAs(text: String): Modifier = clearAndSetSemantics { contentDescription = text }
+
+/** As above, for [text] that carries its own language, which a description would lose. */
+fun Modifier.readsAs(text: AnnotatedString): Modifier = clearAndSetSemantics { this.text = text }

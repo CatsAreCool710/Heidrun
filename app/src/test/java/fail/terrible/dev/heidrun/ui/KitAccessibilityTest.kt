@@ -147,9 +147,9 @@ class KitAccessibilityTest {
                 ActionRow("Delete", {}, enabled = false)
             }
         }
-        rule.onNodeWithText("Copy link").assert(role(Role.Button)).assertIsEnabled()
-        rule.onNodeWithText("The address of this message").assertExists()
-        rule.onNodeWithText("Delete").assertIsNotEnabled()
+        rule.onRow("Copy link").assert(role(Role.Button)).assertIsEnabled()
+        rule.onRow("Copy link, The address of this message").assertExists()
+        rule.onRow("Delete").assertIsNotEnabled()
     }
 
     @Test
@@ -231,10 +231,10 @@ class KitAccessibilityTest {
                 CheckRow("Save the password", false, {}, enabled = false, disabledReason = "Turn on SASL first.")
             }
         }
-        rule.onNodeWithText("Don't ask again").assert(role(Role.Checkbox)).assertIsOff().performClick()
-        rule.onNodeWithText("Don't ask again").assertIsOn()
-        rule.onNodeWithText("Save the password").assertIsNotEnabled()
-        rule.onNodeWithText("Turn on SASL first.", substring = true).assertExists()
+        rule.onRow("Don't ask again").assert(role(Role.Checkbox)).assertIsOff().performClick()
+        rule.onRow("Don't ask again").assertIsOn()
+        rule.onRow("Save the password").assertIsNotEnabled()
+        rule.onNode(hasWords("Turn on SASL first.")).assertExists()
     }
 
     @Test
@@ -243,10 +243,10 @@ class KitAccessibilityTest {
             var picked by remember { mutableStateOf("b") }
             RadioGroup(listOf(Choice("a", "Off"), Choice("b", "Short"), Choice("c", "Long")), picked, { picked = it })
         }
-        rule.onNodeWithText("Short").assert(role(Role.RadioButton)).assertIsSelected()
-        rule.onNodeWithText("Long").assertIsNotSelected().performClick()
-        rule.onNodeWithText("Long").assertIsSelected()
-        rule.onNodeWithText("Short").assertIsNotSelected()
+        rule.onRow("Short").assert(role(Role.RadioButton)).assertIsSelected()
+        rule.onRow("Long").assertIsNotSelected().performClick()
+        rule.onRow("Long").assertIsSelected()
+        rule.onRow("Short").assertIsNotSelected()
         // Grouped, so a screen reader counts them ("2 of 3").
         rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup)).assertExists()
     }

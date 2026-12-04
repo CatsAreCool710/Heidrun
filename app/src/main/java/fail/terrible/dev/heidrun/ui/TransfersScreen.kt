@@ -27,6 +27,7 @@ import fail.terrible.dev.heidrun.formatSpeed
 import fail.terrible.dev.heidrun.spokenBytes
 import fail.terrible.dev.heidrun.spokenDuration
 import fail.terrible.dev.heidrun.spokenSpeed
+import fail.terrible.dev.heidrun.ui.kit.readsAs
 import fail.terrible.dev.heidrun.ui.kit.announced
 
 import androidx.compose.foundation.clickable
@@ -955,27 +956,26 @@ fun TransfersScreen(
                             item { HorizontalDivider(Modifier.padding(vertical = 4.dp)) }
                             item {
                                 val trustedCount = state.networks.sumOf { it.dccAutoAcceptNicks.size }
+                                val trustedTitle = stringResource(R.string.dcc_trusted_title)
+                                val trustedEntry = if (trustedCount == 0) {
+                                    stringResource(R.string.dcc_trusted_entry_none)
+                                } else {
+                                    pluralStringResource(R.plurals.dcc_trusted_entry_count, trustedCount, trustedCount)
+                                }
                                 Row(
                                     Modifier
                                         .fillMaxWidth()
                                         .focusHighlight(RoundedCornerShape(12.dp))
                                         .clickable(role = Role.Button) { onOpenTrusted() }
+                                        .readsAs("$trustedTitle, $trustedEntry")
                                         .padding(vertical = 8.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Column(Modifier.weight(1f)) {
-                                        Text(stringResource(R.string.dcc_trusted_title))
+                                        Text(trustedTitle)
                                         Text(
-                                            if (trustedCount == 0) {
-                                                stringResource(R.string.dcc_trusted_entry_none)
-                                            } else {
-                                                pluralStringResource(
-                                                    R.plurals.dcc_trusted_entry_count,
-                                                    trustedCount,
-                                                    trustedCount,
-                                                )
-                                            },
+                                            trustedEntry,
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )

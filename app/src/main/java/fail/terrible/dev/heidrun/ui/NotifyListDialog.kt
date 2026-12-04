@@ -77,6 +77,16 @@ import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 /** Colour of the presence dot for someone MONITOR reports online. */
 internal val PresenceOnline = Color(0xFF3FB950)
 
+/** Online, Offline or Unknown, as a [PresenceDot] says. */
+@Composable
+internal fun presenceDescription(online: Boolean?): String = stringResource(
+    when (online) {
+        true -> R.string.notify_online
+        false -> R.string.notify_offline
+        null -> R.string.notify_unknown
+    }
+)
+
 /**
  * A presence dot: filled green when online, filled grey when offline, hollow when unknown.
  * [describe] gives it a spoken status where no text beside it says the same.
@@ -84,13 +94,7 @@ internal val PresenceOnline = Color(0xFF3FB950)
 @Composable
 internal fun PresenceDot(online: Boolean?, modifier: Modifier = Modifier, describe: Boolean = false) {
     val outline = MaterialTheme.colorScheme.onSurfaceVariant
-    val status = stringResource(
-        when (online) {
-            true -> R.string.notify_online
-            false -> R.string.notify_offline
-            null -> R.string.notify_unknown
-        }
-    )
+    val status = presenceDescription(online)
     Box(
         modifier
             .then(if (describe) Modifier.semantics { contentDescription = status } else Modifier)

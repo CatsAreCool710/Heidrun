@@ -57,6 +57,10 @@ import kotlinx.coroutines.delay
 // switch, box or button in it only shows the state. A row that can't be changed now says why,
 // with [disabledReason], rather than only being greyed.
 
+/** What [RowText] shows, as a screen reader reads it on the row. */
+private fun rowSaid(label: String, description: String?, disabledReason: String?, enabled: Boolean): String =
+    listOfNotNull(label, description, disabledReason.takeIf { !enabled }).joinToString(", ")
+
 /** A label, maybe a description, and why it can't be changed now. */
 @Composable
 private fun RowText(label: String, description: String?, disabledReason: String?, enabled: Boolean, modifier: Modifier) {
@@ -109,6 +113,12 @@ fun SwitchRow(
         modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier).fillMaxWidth()
             .then(if (compact) Modifier.clip(shape) else Modifier).focusHighlight(shape)
             .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
+            // Its words on the row itself, unless [extra] shows more than the row knows of.
+            .then(
+                if (compact) Modifier.readsAs(label)
+                else if (extra == null) Modifier.readsAs(rowSaid(label, description, disabledReason, enabled))
+                else Modifier
+            )
             .then(if (compact) Modifier.padding(start = 4.dp).heightIn(min = 36.dp) else Modifier),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -150,7 +160,8 @@ fun CheckRow(
 ) {
     Row(
         modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier).fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
-            .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange),
+            .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange)
+            .readsAs(rowSaid(label, description, disabledReason, enabled)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(checked = checked, onCheckedChange = null, enabled = enabled, modifier = Modifier.minimumInteractiveComponentSize())
@@ -169,6 +180,7 @@ fun <T> RadioGroup(choices: List<Choice<T>>, selected: T, onSelect: (T) -> Unit,
             Row(
                 Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
                     .selectable(selected = c.value == selected, role = Role.RadioButton) { onSelect(c.value) }
+                    .readsAs(rowSaid(c.label, c.description, null, true))
                     .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

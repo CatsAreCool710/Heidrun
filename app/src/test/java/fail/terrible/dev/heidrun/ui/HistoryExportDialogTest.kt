@@ -57,18 +57,18 @@ class HistoryExportDialogTest {
     @Test
     fun aWholeNetworkIsChosenAtOnce() {
         show()
-        rule.onNodeWithText(ctx.getString(R.string.export_all_conversations)).assertIsOn().performClick()
-        rule.onNodeWithText("#a").assertIsOff()
-        rule.onNodeWithText(ctx.getString(R.string.export_all_of_network, "Libera")).performClick()
-        rule.onNodeWithText("#a").assertIsOn()
-        rule.onNodeWithText("#b").assertIsOn()
-        rule.onNodeWithText("#c").assertIsOff()
+        rule.onRow(ctx.getString(R.string.export_all_conversations)).assertIsOn().performClick()
+        rule.onRow("#a").assertIsOff()
+        rule.onRow(ctx.getString(R.string.export_all_of_network, "Libera")).performClick()
+        rule.onRow("#a").assertIsOn()
+        rule.onRow("#b").assertIsOn()
+        rule.onRow("#c").assertIsOff()
     }
 
     @Test
     fun exportingNothingSaysWhatsMissing() {
         show()
-        rule.onNodeWithText(ctx.getString(R.string.export_all_conversations)).performClick()
+        rule.onRow(ctx.getString(R.string.export_all_conversations)).performClick()
         rule.onNodeWithText(ctx.getString(R.string.export_do)).performClick()
         assertTrue(rule.onAllNodesWithText(ctx.getString(R.string.export_choose_one)).fetchSemanticsNodes().isNotEmpty())
     }
@@ -90,6 +90,6 @@ class HistoryExportDialogTest {
     @Test
     fun moreThanOneFileIsAlwaysZipped() {
         show()
-        rule.onNodeWithText(ctx.getString(R.string.export_zip)).assertIsOn().assertIsNotEnabled()
+        rule.onRow(ctx.getString(R.string.export_zip)).assertIsOn().assertIsNotEnabled()
     }
 }

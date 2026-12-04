@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiState
+import fail.terrible.dev.heidrun.ui.kit.readsAs
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /** The member list's content, as a pane or in the sheet. Moved from ChatScreen. */
@@ -157,6 +158,7 @@ internal fun NicklistPane(
                 // Focus back here after this nick's actions close: a FocusRequester for keyboards,
                 // with the focused property for screen readers on a touch screen.
                 val wantsFocus = focusNick == cleaned.lowercase()
+                val botSaid = stringResource(R.string.chat_bot_prefix)
                 val rowFocus = remember { FocusRequester() }
                 LaunchedEffect(wantsFocus) {
                     if (wantsFocus) {
@@ -198,6 +200,12 @@ internal fun NicklistPane(
                                 CustomAccessibilityAction(mentionLabel) { onMention(cleaned); true },
                             )
                         }
+                        // Its words on the row itself, as the nick and the robot say them, so a screen
+                        // reader can read them by character and word.
+                        .readsAs(listOfNotNull(
+                            if (nameFirst && rowState.isNotEmpty()) "$cleaned, $rowState" else cleaned,
+                            botSaid.takeIf { isBot },
+                        ).joinToString(", "))
                         // Scales with the nick font so the gap stays proportional down to the
                         // 10sp minimum.
                         .padding(vertical = (nickFontSp * 0.08f).dp)

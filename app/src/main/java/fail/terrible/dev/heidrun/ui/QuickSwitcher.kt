@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.ui.kit.readsAs
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.InfoDialog
 import fail.terrible.dev.heidrun.ui.kit.KitField
@@ -100,6 +101,7 @@ internal fun QuickSwitcher(entries: List<SwitcherEntry>, onPick: (String) -> Uni
                         .fillMaxWidth()
                         .focusHighlight(RoundedCornerShape(8.dp))
                         .clickable(role = Role.Button) { onPick(e.key) }
+                        .readsAs(listOfNotNull(e.name, e.network, e.unread).joinToString(", "))
                         .padding(vertical = 8.dp, horizontal = 4.dp)
                 ) {
                     Text(e.name, style = MaterialTheme.typography.bodyLarge)

@@ -66,16 +66,16 @@ class SettingsPartsScreenTest {
             var on by remember { mutableStateOf(false) }
             SwitchRow("Read aloud", on, { on = it }, reveals = true)
         }
-        rule.onNodeWithText("Read aloud").assertIsOff()
+        rule.onRow("Read aloud").assertIsOff()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch))
-        rule.onNodeWithText(str(R.string.settings_more_below), substring = true).assertExists()
+        rule.onNode(hasWords(str(R.string.settings_more_below))).assertExists()
 
-        rule.onNodeWithText("Read aloud").performClick()
-        rule.onNodeWithText("Read aloud").assertIsOn()
+        rule.onRow("Read aloud").performClick()
+        rule.onRow("Read aloud").assertIsOn()
         rule.onNodeWithText(str(R.string.settings_shown_below)).assertExists()
-        rule.onNodeWithText(str(R.string.settings_more_below), substring = true).assertDoesNotExist()
+        rule.onNode(hasWords(str(R.string.settings_more_below))).assertDoesNotExist()
 
-        rule.onNodeWithText("Read aloud").performClick()
+        rule.onRow("Read aloud").performClick()
         rule.onNodeWithText(str(R.string.settings_hidden_now)).assertExists()
     }
 
@@ -84,16 +84,16 @@ class SettingsPartsScreenTest {
         var changed = false
         val reason = "Turn on Show timestamps first."
         rule.setContent { SwitchRow("Read the time", false, { changed = true }, enabled = false, disabledReason = reason) }
-        rule.onNodeWithText("Read the time").assertIsNotEnabled()
-        rule.onNodeWithText(reason, substring = true).assertExists()
-        rule.onNodeWithText("Read the time").performClick()
+        rule.onRow("Read the time").assertIsNotEnabled()
+        rule.onNode(hasWords(reason)).assertExists()
+        rule.onRow("Read the time").performClick()
         assertFalse(changed)
     }
 
     @Test
     fun anEnabledSwitchDoesntShowAReason() {
         rule.setContent { SwitchRow("Read the time", false, {}, disabledReason = "Turn on Show timestamps first.") }
-        rule.onNodeWithText("Turn on Show timestamps first.", substring = true).assertDoesNotExist()
+        rule.onNode(hasWords("Turn on Show timestamps first.")).assertDoesNotExist()
     }
 
     @Test
@@ -102,10 +102,10 @@ class SettingsPartsScreenTest {
             var on by remember { mutableStateOf(false) }
             CheckRow("Hide names", on, { on = it })
         }
-        rule.onNodeWithText("Hide names")
+        rule.onRow("Hide names")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox))
             .assertIsOff().performClick()
-        rule.onNodeWithText("Hide names").assertIsOn()
+        rule.onRow("Hide names").assertIsOn()
     }
 
     @Test

@@ -1,0 +1,7 @@
+On-screen keyboard's Enter sends, in Keyboard, off as it starts: the on-screen keyboard's Enter key becomes Send, which uses a suggestion you've chosen first, as Enter does.
+
+The Encryption screen explains +AGE in your language, and some settings' examples and the places they name are corrected.
+
++AGE pieces that never finish are dropped instead of being held without limit.
+
+See the full changelog on GitHub.

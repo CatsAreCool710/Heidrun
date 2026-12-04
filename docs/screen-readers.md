@@ -146,6 +146,7 @@ Connecting, connected and disconnected, such as "Connecting to Libera.Chat", are
 These change what you hear when you swipe to a message, what a braille display shows, and what's read aloud.
 
 - **Read order**: "Nick, then message" or "Message, then nick".
+- **Read nicks before their role**: off by default. In the nicklist, each person is read with their nick first, then their role and whether they're away, as "Jeremiah, owner, away". Off, the role and away are read where your screen reader reads a control's state, which can be first.
 - **Read the time**: before the message, after it, or **Don't read it**, in the format the chat shows it. The time is read only while **Show timestamps** is on, under Chat & Messages, so what you hear matches what's on screen. While it's off, this setting is greyed out and says so.
 - **Strip brackets**: leaves out the brackets around the time and nick, and around a notice's sender, read as "NickServ: hi", in case your screen reader speaks punctuation. Event lines are read as shown, "* bob has joined" with its star, so your screen reader's punctuation setting decides what you hear.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
@@ -251,21 +252,12 @@ With **Set away while on**, in the same section, Heidrun marks you away on every
 
 ## Lists and buttons
 
-- Every button and icon has a spoken name. Unread counts, mentions, nick modes such as op and voice, and away status are read in words.
-- Screens and sheets announce their names when they open, and screen titles are headings, so you can move by heading.
-- Lists say which item is selected. Sections say whether they're expanded or collapsed. Buttons that can't be used right now say they're disabled.
-- Connection status is announced as it changes.
-- Drop-down fields say whether they're expanded or collapsed, and the current choice in their list is read as selected.
-- Settings switches are read with their description, as one item.
 - Each buffer in the buffer list, and each tab in the buffer bar, has **Close** in its actions menu, rather than a separate button after it.
 - Each person in the nicklist has **Open query**, **Whois** and **Mention** in its actions menu; double-tap for everything else.
-- When a sheet or menu closes, focus goes back to what opened it: the message, the person in the nicklist, the channel tools button, or the message field after choosing a colour or emoji.
-- **Insert emoji** opens with Search emoji first, then the Skin tone drop-down: None, as it starts, or one of five tones, named as your screen reader names them. As you type, the matching emoji take the pages' place, and how many matched is read once you pause, or that none match. Each emoji is read by your screen reader's own name for it.
+- **Insert emoji** opens with Search emoji first, then the Skin tone drop-down: None, as it starts, or one of five tones, named as your screen reader names them. As you type, the matching emoji take the pages' place, and how many matched is read once you pause, or that none match.
 - Suggestions for a /command, an @nick or a :emoji show in a pop-up attached to the message field, just above it. TalkBack and SandFly say suggestions are available, with the gesture to reach them: swipe right from the field, or from the keyboard the gesture for the previous window. The keyboard stays up. With a contracted braille keyboard, a word reaches the field only once it's finished, so suggestions show for uncontracted braille and other keyboards.
 - While suggestions show, the field has **Next suggestion**, **Previous suggestion** and **Use suggestion** in its actions, so you can choose one without leaving it. The one chosen is read out, such as "/join, 1 of 3". With **Read suggestions as you type** on, in Settings > Accessibility, as it starts, the first and how many there are are read once you pause typing. In the row itself, each says its place, as 1 of 3. TalkBack doesn't switch to its Actions reading control by itself in a text field, so choose Actions, or use the TalkBack menu.
 - Typing a second colon puts in the first emoji suggested, so `:heart:` becomes ❤️, without leaving the message field or a braille keyboard. With nothing suggested, the text stays as typed.
-- Fields with a length limit say how much is used, such as "37 of 200 characters". Password fields have a **Show** button, and follow Android's Show passwords setting.
-- Each file transfer, and each file or chat offer, is one item, saying whether it's incoming or outgoing.
 
 ## Reordering
 
@@ -274,10 +266,6 @@ Networks can be dragged into a different order. With a screen reader, use the **
 The floating chat window has **Smaller** and **Larger** actions to resize it.
 
 The dividers beside the side panes, in landscape and with the side nicklist in portrait, are named **Resize buffer list** and **Resize nicklist**. They adjust like a slider (in TalkBack, swipe up or down, or use the volume keys), and have **Wider** and **Narrower** actions.
-
-## Typing
-
-Text fields have labels, and open the right keyboard: a number pad for ports, and a web address keyboard for hosts. The keyboard's Next key moves to the next field, and Done finishes.
 
 ## Keyboards
 

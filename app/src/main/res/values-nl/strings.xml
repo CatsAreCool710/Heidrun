@@ -1346,6 +1346,7 @@
     <string name="chat_suggestion_use">Suggestie gebruiken</string>
     <string name="chat_suggestion_position">%1$s, %2$d van %3$d</string>
     <string name="chat_suggestions">Suggesties</string>
+    <string name="default_popup_window_title">Menu</string>
     <string name="chat_open_link">%1$s openen</string>
     <string name="chat_join_channel">%1$s binnengaan</string>
     <string name="chat_user_options">Opties voor %1$s</string>

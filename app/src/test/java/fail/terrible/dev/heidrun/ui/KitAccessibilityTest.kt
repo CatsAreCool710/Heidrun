@@ -194,6 +194,21 @@ class KitAccessibilityTest {
     }
 
     @Test
+    fun aMenusWindowIsNamedMenu() {
+        rule.setContent { MenuButton("Sort") { close -> Text("By name") } }
+        rule.onNodeWithText("Sort").performClick()
+        rule.onNodeWithText("By name").assertExists()
+        // The name a screen reader says as the window opens, not Compose's "Pop-Up Window".
+        val global = Class.forName("android.view.WindowManagerGlobal").getMethod("getInstance").invoke(null)!!
+        @Suppress("UNCHECKED_CAST")
+        val params = global.javaClass.getDeclaredField("mParams").apply { isAccessible = true }.get(global) as List<android.view.WindowManager.LayoutParams>
+        val names = rule.runOnIdle {
+            params.filter { it.type != android.view.WindowManager.LayoutParams.TYPE_BASE_APPLICATION }.map { it.title.toString() }
+        }
+        assertEquals(listOf("Menu"), names)
+    }
+
+    @Test
     fun theActionsButtonIsNamedForItsThing() {
         rule.setContent { ActionsMenuButton("Actions for Libera.Chat") { Text("Edit") } }
         rule.onNodeWithContentDescription("Actions for Libera.Chat", useUnmergedTree = true).assertExists()

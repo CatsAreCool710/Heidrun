@@ -1346,6 +1346,7 @@
     <string name="chat_suggestion_use">제안 사용</string>
     <string name="chat_suggestion_position">%1$s, %3$d개 중 %2$d번째</string>
     <string name="chat_suggestions">제안</string>
+    <string name="default_popup_window_title">메뉴</string>
     <string name="chat_open_link">%1$s 열기</string>
     <string name="chat_join_channel">%1$s 참여</string>
     <string name="chat_user_options">%1$s 옵션</string>

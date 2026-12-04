@@ -1346,6 +1346,7 @@
     <string name="chat_suggestion_use">候補を使う</string>
     <string name="chat_suggestion_position">%1$s、%3$d件中%2$d件目</string>
     <string name="chat_suggestions">候補</string>
+    <string name="default_popup_window_title">メニュー</string>
     <string name="chat_open_link">%1$s を開く</string>
     <string name="chat_join_channel">%1$s に参加</string>
     <string name="chat_user_options">%1$s のオプション</string>

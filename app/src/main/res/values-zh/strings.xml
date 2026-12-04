@@ -1346,6 +1346,7 @@
     <string name="chat_suggestion_use">使用建议</string>
     <string name="chat_suggestion_position">%1$s,第 %2$d 个,共 %3$d 个</string>
     <string name="chat_suggestions">建议</string>
+    <string name="default_popup_window_title">菜单</string>
     <string name="chat_open_link">打开 %1$s</string>
     <string name="chat_join_channel">加入 %1$s</string>
     <string name="chat_user_options">%1$s 的选项</string>

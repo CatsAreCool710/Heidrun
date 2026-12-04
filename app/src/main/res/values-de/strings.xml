@@ -1346,6 +1346,7 @@
     <string name="chat_suggestion_use">Vorschlag verwenden</string>
     <string name="chat_suggestion_position">%1$s, %2$d von %3$d</string>
     <string name="chat_suggestions">Vorschläge</string>
+    <string name="default_popup_window_title">Menü</string>
     <string name="chat_open_link">%1$s öffnen</string>
     <string name="chat_join_channel">%1$s betreten</string>
     <string name="chat_user_options">Optionen für %1$s</string>

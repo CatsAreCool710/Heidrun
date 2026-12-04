@@ -1346,6 +1346,7 @@
     <string name="chat_suggestion_use">Использовать подсказку</string>
     <string name="chat_suggestion_position">%1$s, %2$d из %3$d</string>
     <string name="chat_suggestions">Подсказки</string>
+    <string name="default_popup_window_title">Меню</string>
     <string name="chat_open_link">Открыть %1$s</string>
     <string name="chat_join_channel">Войти в %1$s</string>
     <string name="chat_user_options">Действия с %1$s</string>

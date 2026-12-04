@@ -1333,6 +1333,8 @@
     <string name="chat_suggestion_use">Use suggestion</string>
     <string name="chat_suggestion_position">%1$s, %2$d of %3$d</string>
     <string name="chat_suggestions">Suggestions</string>
+    <!-- Compose's name for its pop-up windows, read by screen readers as a window opens: in Heidrun every one is a menu. -->
+    <string name="default_popup_window_title">Menu</string>
     <string name="chat_open_link">Open %1$s</string>
     <string name="chat_join_channel">Join %1$s</string>
     <string name="chat_user_options">Options for %1$s</string>

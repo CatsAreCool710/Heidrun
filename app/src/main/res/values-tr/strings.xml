@@ -1346,6 +1346,7 @@
     <string name="chat_suggestion_use">Öneriyi kullan</string>
     <string name="chat_suggestion_position">%1$s, %2$d/%3$d</string>
     <string name="chat_suggestions">Öneriler</string>
+    <string name="default_popup_window_title">Menü</string>
     <string name="chat_open_link">%1$s aç</string>
     <string name="chat_join_channel">%1$s kanalına katıl</string>
     <string name="chat_user_options">%1$s seçenekleri</string>

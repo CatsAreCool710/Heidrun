@@ -56,6 +56,9 @@ class AgeScriptBridgeTest {
             for (m in members[channel].orEmpty()) people.getValue(m).bridge.onMemberLeft(channel, nick)
         }
 
+        /** Lines sent but not yet delivered are lost, as on a dropped connection. */
+        fun lose() = queue.clear()
+
         /** Delivers lines until none are left. */
         fun pump() {
             var n = 0
@@ -143,9 +146,48 @@ class AgeScriptBridgeTest {
         bob.bridge.onAgeLine("mallory", "mallory", "AGE INVITE x 1/2000000000 AAAA")
         // Lines that never complete don't stop one that does.
         repeat(100) { bob.bridge.onAgeLine("mallory", "mallory", "AGE FRAG f$it 1/2 AAAA") }
+        assertTrue(held(bob, "fragBufs") <= 32)
         val long = "word ".repeat(300).trim()
         alice.bridge.sendOrHoldPm("bob", long); net.pump()
         assertEquals(listOf("alice alice: $long"), bob.heard)
+    }
+
+    /** How many lines [who]'s bridge is holding pieces of in [field], waiting for the rest. */
+    private fun held(who: Person, field: String): Int =
+        AgeScriptBridge::class.java.getDeclaredField(field).apply { isAccessible = true }.get(who.bridge).let { (it as Map<*, *>).size }
+
+    @Test
+    fun aHandshakeThatLostItsLinesComesUpWhenRetried() {
+        val net = Net(); val alice = net.person("alice"); val bob = net.person("bob")
+        alice.bridge.enablePm("bob"); net.pump()
+        bob.bridge.enablePm("alice"); net.lose()
+        assertFalse(alice.bridge.pmReady("bob"))
+        assertEquals(AgeScriptBridge.PmSend.HELD, alice.bridge.sendOrHoldPm("bob", "after the gap")); net.pump()
+        assertTrue(bob.heard.isEmpty())
+        // As the host's timer does, a few times at most.
+        repeat(3) {
+            if (!alice.bridge.pmReady("bob")) { alice.bridge.retryPmHandshake("bob"); net.pump() }
+            if (!bob.bridge.pmReady("alice")) { bob.bridge.retryPmHandshake("alice"); net.pump() }
+        }
+        assertTrue(alice.bridge.pmReady("bob") && bob.bridge.pmReady("alice"))
+        assertEquals(listOf("alice alice: after the gap"), bob.heard)
+        assertEquals(listOf("bob"), alice.flushed)
+        assertTrue(net.wire.none { "after the gap" in it })
+    }
+
+    @Test
+    fun retryingStopsOnceTheSessionIsUpOrTurnedOff() {
+        val net = Net(); val alice = net.person("alice"); val bob = net.person("bob")
+        alice.bridge.enablePm("bob"); net.pump()
+        // Waiting on bob: worth trying again, and it goes on until he answers.
+        assertTrue(alice.bridge.retryPmHandshake("bob")); net.pump()
+        assertTrue(alice.bridge.retryPmHandshake("bob")); net.pump()
+        bob.bridge.enablePm("alice"); net.pump()
+        assertFalse(alice.bridge.retryPmHandshake("bob"))
+        alice.bridge.disablePm("bob")
+        assertFalse(alice.bridge.retryPmHandshake("bob"))
+        // Never turned on for carol.
+        assertFalse(alice.bridge.retryPmHandshake("carol"))
     }
 
     @Test
@@ -190,6 +232,22 @@ class AgeScriptBridgeTest {
         assertEquals(listOf("#c alice: hello all", "#c carol: hi alice"), bob.heard)
         assertEquals(listOf("#c alice: hello all"), carol.heard)
         assertTrue(net.wire.none { "hello all" in it || "hi alice" in it })
+    }
+
+    @Test
+    fun invitesThatNeverFinishDontStopOneThatDoes() {
+        val net = Net()
+        val people = listOf("alice", "bob", "carol").map { net.person(it) }
+        val (alice, bob, carol) = people
+        for (who in listOf(alice, bob)) { net.join(who.nick, "#c"); who.bridge.enableChat("#c"); net.pump() }
+        // Before carol joins, a stranger sends her the first piece of a hundred invites.
+        repeat(100) { carol.bridge.onAgeLine("mallory", "mallory", "AGE INVITE i$it 1/2 AAAA") }
+        assertTrue(held(carol, "inviteBufs") <= 32)
+        net.join("carol", "#c"); carol.bridge.enableChat("#c"); net.pump()
+        assertTrue(carol.bridge.chatReady("#c"))
+        assertTrue(alice.bridge.sendChat("#c", "welcome carol")); net.pump()
+        assertTrue(carol.heard.contains("#c alice: welcome carol"))
+        assertTrue(bob.heard.contains("#c alice: welcome carol"))
     }
 
     @Test

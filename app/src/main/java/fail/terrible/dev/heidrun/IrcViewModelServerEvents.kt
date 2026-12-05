@@ -70,7 +70,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             nid == netId && !isPseudoBuffer(bn) && (bn.firstOrNull() !in chantypes.toSet())
                         }
                         for (k in pmKeys) chatHistory.armDivider(k, ChatHistoryController.DIVIDER_WINDOW_MS)
-                        if (_state.value.activeNetworkId == netId) updateConnectionNotification("Connected")
+                        if (_state.value.activeNetworkId == netId) updateConnectionNotification(appContext.getString(R.string.vm_status_connected))
                         // Burn the hostname upgrade grace on the first connect that gets this far, so it
                         // can only apply to the first attempt after updating and never sits armed.
                         if (_state.value.networks.firstOrNull { it.id == netId }?.tlsHostnameGrace == true) {

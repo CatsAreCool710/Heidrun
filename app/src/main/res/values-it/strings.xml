@@ -2392,6 +2392,7 @@
     <string name="core_ban_no_account">%1$s non ha effettuato l\'accesso ai services</string>
     <string name="core_ban_no_host">Impossibile risolvere l\'host di %1$s</string>
     <string name="core_ban_fallback">Ban tramite %1$s non riuscito: %2$s. Si ripiega sulla maschera del nick.</string>
+    <string name="core_ban_timed_out">%1$s non è stato bannato in %2$s: il server non ha detto chi è entro %3$d secondi.</string>
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">Ora sei un operatore IRC</string>

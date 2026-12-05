@@ -2392,6 +2392,7 @@
     <string name="core_ban_no_account">%1$s nincs bejelentkezve a services szolgáltatásba</string>
     <string name="core_ban_no_host">Nem sikerült feloldani a gépnevet ehhez: %1$s</string>
     <string name="core_ban_fallback">A kitiltás %1$s alapján nem sikerült: %2$s. Visszaállás a becenévmaszkra.</string>
+    <string name="core_ban_timed_out">%1$s nincs kitiltva innen: %2$s. A szerver %3$d másodpercen belül nem mondta meg, ki az.</string>
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">Mostantól IRC operátor vagy</string>

@@ -138,7 +138,7 @@ Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | `/dehalfop <nick> [nick...] [#channel]` | Take someone's half-op away. `/dehop` for short |
 | `/mode [target] <modes>` | Set channel or user modes |
 
-For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the host (the default), `n` the nick, `u` the username, `d` the domain, or `a` the account.
+For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the host (the default), `n` the nick, `u` the username, `d` the domain, or `a` the account. For someone Heidrun hasn't seen yet, it asks the server who they are first. If the server doesn't say within 10 seconds, Heidrun says so and doesn't ban or kick them.
 
 ## Channel mode lists
 

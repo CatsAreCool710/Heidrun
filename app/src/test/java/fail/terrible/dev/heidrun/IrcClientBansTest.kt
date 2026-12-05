@@ -162,6 +162,21 @@ class IrcClientBansTest {
     }
 
     @Test
+    fun noAnswerInTimeSaysTheBanWasntMade() {
+        val h = harness()
+        h.client.pendingBanTimeoutMs = 2_000
+        h.ban("bob", kick = true)
+        h.server.expect { it == "WHOIS bob bob" }
+        h.await<IrcEvent.Error> { it.message == "s${R.string.core_ban_timed_out}" }
+
+        // An answer after that bans and kicks nobody.
+        h.server.send(":srv 311 me bob bobby a.b.isp.example * :Bob")
+        h.server.send(":srv 318 me bob :End of /WHOIS list.")
+        h.sync("late answer")
+        assertTrue(h.server.pending().none { it.startsWith("MODE") || it.startsWith("KICK") })
+    }
+
+    @Test
     fun someoneAlreadySeenIsBannedWithoutAsking() {
         val h = harness()
         h.server.send(":bob!bobby@seen.example JOIN #c")

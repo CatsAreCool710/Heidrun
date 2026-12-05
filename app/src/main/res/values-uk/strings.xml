@@ -2392,6 +2392,7 @@
     <string name="core_ban_no_account">%1$s не увійшов у сервіси</string>
     <string name="core_ban_no_host">Не вдалося розпізнати хост для %1$s</string>
     <string name="core_ban_fallback">Бан за %1$s не вдався: %2$s. Використовується маска ніка.</string>
+    <string name="core_ban_timed_out">%1$s не забанено в %2$s: сервер не повідомив за %3$d с, хто це.</string>
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">Тепер ви оператор IRC</string>

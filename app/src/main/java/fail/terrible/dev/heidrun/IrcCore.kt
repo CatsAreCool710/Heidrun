@@ -1034,6 +1034,7 @@ class IrcClient(val config: IrcConfig) {
      * [kickReason] after the mode; [queuedAtMs] ages out stale entries.
      */
     private data class PendingBan(
+        val nick: String,
         val channel: String,
         val type: BanMaskType,
         val quiet: Boolean,
@@ -1044,9 +1045,12 @@ class IrcClient(val config: IrcConfig) {
 
     /**
      * Bans waiting on WHOIS, by casefolded nick; several can queue for one nick and all are applied
-     * when the reply arrives. Entries older than [PENDING_BAN_TIMEOUT_MS] are dropped.
+     * when the reply arrives. Entries older than [pendingBanTimeoutMs] are dropped, and said so.
      */
     private val pendingBansByNick = mutableMapOf<String, MutableList<PendingBan>>()
+
+    /** Wakes the watchdog in [events] that says which waiting bans got no answer in time. */
+    private val pendingBanQueued = Channel<Unit>(Channel.CONFLATED)
 
     /**
      * Bridge between 311 (RPL_WHOISUSER) and 330 (RPL_WHOISACCOUNT) for ACCOUNT-type
@@ -1434,20 +1438,35 @@ class IrcClient(val config: IrcConfig) {
      * round-trip on flaky mobile networks without applying stale bans long after the
      * user has moved on.
      */
-    private val PENDING_BAN_TIMEOUT_MS = 10_000L
+    @androidx.annotation.VisibleForTesting
+    internal var pendingBanTimeoutMs = 10_000L
 
     /**
-     * Drop [pendingBansByNick] entries older than [PENDING_BAN_TIMEOUT_MS]. Called
-     * whenever a new entry is queued or a WHOIS reply arrives so the map doesn't grow.
+     * Drop [pendingBansByNick] entries older than [pendingBanTimeoutMs] and return them, for
+     * [reportTimedOutBan]. Called by the watchdog in [events], and whenever a new entry is
+     * queued or a WHOIS reply arrives.
      */
-    private fun pruneExpiredPendingBans() = synchronized(pendingBansByNick) {
-        val cutoff = System.currentTimeMillis() - PENDING_BAN_TIMEOUT_MS
+    private fun pruneExpiredPendingBans(): List<PendingBan> = synchronized(pendingBansByNick) {
+        val cutoff = System.currentTimeMillis() - pendingBanTimeoutMs
+        val expired = mutableListOf<PendingBan>()
         val toRemove = mutableListOf<String>()
         for ((fold, list) in pendingBansByNick) {
-            list.removeAll { it.queuedAtMs < cutoff }
+            list.removeAll { (it.queuedAtMs < cutoff).also { old -> if (old) expired += it } }
             if (list.isEmpty()) toRemove.add(fold)
         }
         for (k in toRemove) pendingBansByNick.remove(k)
+        expired
+    }
+
+    /** Says a ban that waited on WHOIS too long was not made, rather than dropping it unsaid. */
+    private suspend fun reportTimedOutBan(pb: PendingBan) {
+        commandEvents.send(IrcEvent.Error(tr(R.string.core_ban_timed_out, pb.nick, pb.channel, pendingBanTimeoutMs / 1000)))
+    }
+
+    /** Time until the oldest waiting ban is due, or null when none is waiting. */
+    private fun nextPendingBanDueMs(): Long? = synchronized(pendingBansByNick) {
+        pendingBansByNick.values.flatten().minOfOrNull { it.queuedAtMs }
+            ?.let { (it + pendingBanTimeoutMs - System.currentTimeMillis()).coerceAtLeast(0) }
     }
 
     /**
@@ -1559,11 +1578,12 @@ class IrcClient(val config: IrcConfig) {
         }
 
         // Queue and WHOIS.
-        pruneExpiredPendingBans()
+        pruneExpiredPendingBans().forEach { reportTimedOutBan(it) }
         val fold = casefold(nick)
         synchronized(pendingBansByNick) {
             pendingBansByNick.getOrPut(fold) { mutableListOf() }.add(
                 PendingBan(
+                    nick = nick,
                     channel = channel,
                     type = type,
                     quiet = quiet,
@@ -1572,6 +1592,7 @@ class IrcClient(val config: IrcConfig) {
                 )
             )
         }
+        pendingBanQueued.trySend(Unit)
         // Also stash the current buffer so WHOIS reply surfaces there.
         rememberWhoisBuffer(fold, channel)
         sendRaw("WHOIS $nick $nick")  // double-nick form gets idle + full info on most ircds
@@ -1600,10 +1621,10 @@ class IrcClient(val config: IrcConfig) {
     private suspend fun completePendingBans(nick: String, user: String?, host: String?, account: String?) {
         val fold = casefold(nick)
         val queued = synchronized(pendingBansByNick) { pendingBansByNick.remove(fold) } ?: return
-        pruneExpiredPendingBans()
+        pruneExpiredPendingBans().forEach { reportTimedOutBan(it) }
         val now = System.currentTimeMillis()
         for (pb in queued) {
-            if (now - pb.queuedAtMs > PENDING_BAN_TIMEOUT_MS) continue
+            if (now - pb.queuedAtMs > pendingBanTimeoutMs) { reportTimedOutBan(pb); continue }
             val mask = when (pb.type) {
                 BanMaskType.USER    -> if (!user.isNullOrBlank()) "*!${user}@*" else null
                 BanMaskType.HOST    -> if (!host.isNullOrBlank()) "*!*@${host}" else null
@@ -2569,6 +2590,17 @@ class IrcClient(val config: IrcConfig) {
                 val writeResult = runCatching { writeLine("PING :$token") }
                 pendingLagPingSentAtMs = System.currentTimeMillis()
                 if (writeResult.isFailure && !userClosing) runCatching { s.close() }
+            }
+        }
+
+        // Waiting bans that hear nothing in time are said to have failed. It sleeps until the
+        // oldest is due and wakes only while one waits.
+        launch {
+            for (ignored in pendingBanQueued) {
+                while (true) {
+                    delay((nextPendingBanDueMs() ?: break) + 1)
+                    pruneExpiredPendingBans().forEach { reportTimedOutBan(it) }
+                }
             }
         }
 

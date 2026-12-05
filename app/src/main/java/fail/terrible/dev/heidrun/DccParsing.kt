@@ -209,10 +209,11 @@ if (f.contains(':')) {
     return if (isIpv6Literal(literal)) literal else null
 }
 if (f.contains('.')) {
-    // Dotted quad: exactly four octets of one to three ASCII digits, each 0..255.
+    // Dotted quad: exactly four octets of one to three ASCII digits, each 0..255. A leading
+    // zero is refused: some systems read 010 as eight and others as ten.
     val octets = f.split('.')
     if (octets.size != 4) return null
-    if (octets.any { it.length !in 1..3 || !it.all { c -> c.isAsciiDigit() } || it.toInt() > 255 }) return null
+    if (octets.any { it.length !in 1..3 || !it.all { c -> c.isAsciiDigit() } || it.toInt() > 255 || (it.length > 1 && it[0] == '0') }) return null
     return f
 }
 // Classic 32-bit integer form (IPv4 only).
@@ -238,7 +239,7 @@ if (lastColon >= 0 && s.substring(lastColon + 1).contains('.')) {
     val octets = v4.split('.')
     if (octets.size != 4) return false
     for (p in octets) {
-        if (p.isEmpty() || p.length > 3 || p.any { !it.isAsciiDigit() }) return false
+        if (p.isEmpty() || p.length > 3 || p.any { !it.isAsciiDigit() } || (p.length > 1 && p[0] == '0')) return false
         if ((p.toIntOrNull() ?: -1) !in 0..255) return false
     }
     work = s.substring(0, lastColon) + ":0:0"

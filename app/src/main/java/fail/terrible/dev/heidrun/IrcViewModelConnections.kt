@@ -241,41 +241,44 @@ internal fun IrcViewModel.hasInternetConnection(): Boolean {
 }
 
 /**
- * True when [host] is a loopback, private, link-local or unique-local address or a .local name,
- * judged from the string alone (no DNS lookup); other hostnames count as public. Such a DCC
- * target is refused through a proxy. [isLanHost] is the part the local-network permission covers.
+ * True when [host] is a loopback, this-host, private, link-local or unique-local address or a
+ * .local name, judged from the string alone (no DNS lookup); other hostnames count as public.
+ * Such a DCC target is refused through a proxy. [isLanHost] is the part the local-network
+ * permission covers.
  */
 internal fun IrcViewModel.isLocalHost(host: String): Boolean {
     val h = host.trim().lowercase()
-    // Loopback
-    if (h == "localhost" || h == "::1" || h.startsWith("127.")) return true
-    // Private IPv4 ranges: 10.x, 172.16–31.x, 192.168.x
-    if (h.startsWith("10.")) return true
-    if (h.startsWith("192.168.")) return true
-    if (h.startsWith("172.")) {
-        val second = h.split(".").getOrNull(1)?.toIntOrNull() ?: return false
-        if (second in 16..31) return true
-    }
-    // IPv4 link-local (self-assigned, always LAN)
-    if (h.startsWith("169.254.")) return true
-    // IPv6 link-local (fe80::) and unique-local (fc00::/7 = fc..-fd..).
-    // Require a colon so hostnames like "fcafe.chat" or "fdn.example" aren't
-    // misclassified as IPv6 literals.
-    if (h.contains(':')) {
-        if (h.startsWith("fe80:")) return true
-        if (h.startsWith("fc") || h.startsWith("fd")) return true
-    }
     // mDNS names are local by definition
-    if (h.endsWith(".local")) return true
-    // Let DNS sort out anything else
-    return false
+    if (h == "localhost" || h.endsWith(".local")) return true
+    // An address is judged by what it is, so every way of writing it counts the same:
+    // 0:0:0:0:0:0:0:1 as ::1, and ::ffff:192.168.1.1 as 192.168.1.1.
+    val a = numericAddress(h) ?: return false   // let DNS sort out anything else
+    return onThisDevice(a) || a.isLinkLocalAddress || a.isSiteLocalAddress ||
+        (a is java.net.Inet6Address && (a.address[0].toInt() and 0xfe) == 0xfc)   // fc00::/7
 }
 
-/** [isLocalHost] without loopback, which stays on the device and needs no local-network permission. */
+/** [isLocalHost] without this device, which needs no local-network permission. */
 internal fun IrcViewModel.isLanHost(host: String): Boolean {
     val h = host.trim().lowercase()
-    if (h == "localhost" || h == "::1" || h.startsWith("127.")) return false
+    if (h == "localhost" || numericAddress(h)?.let(::onThisDevice) == true) return false
     return isLocalHost(h)
+}
+
+/** Loopback, or this host: 0.0.0.0/8 or ::. */
+private fun onThisDevice(a: java.net.InetAddress): Boolean =
+    a.isLoopbackAddress || a.isAnyLocalAddress || (a is java.net.Inet4Address && a.address[0].toInt() == 0)
+
+/**
+ * [host] as an address when it's written as one, IPv4 or IPv6, bracketed or not; null for a
+ * name. Only a literal is parsed, so there's never a DNS lookup.
+ */
+private fun numericAddress(host: String): java.net.InetAddress? {
+    val s = host.removePrefix("[").removeSuffix("]")
+    // A leading zero, as in 010, is read differently by different systems; DCC offers can't have one.
+    val quad = s.split('.')
+    val literal = s.contains(':') ||
+        (quad.size == 4 && quad.all { it.isNotEmpty() && it.all { c -> c.isAsciiDigit() } && (it.length == 1 || it[0] != '0') })
+    return if (literal) runCatching { java.net.InetAddress.getByName(s) }.getOrNull() else null
 }
 
 /**

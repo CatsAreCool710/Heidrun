@@ -4,6 +4,8 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ## [1.9.7] Unreleased
 ### Fixed
 - The Encryption screen says +AGE is on for this channel, not this query, for a channel whose name starts with a character other than #, &, + or !, as its heading already did.
+### Security
+- Through a proxy, a DCC offer from an address on the proxy's own network is refused however the address is written, such as ::ffff:192.168.1.1, and an address with a leading zero, such as 010.0.0.1, is refused outright, so an offer can't make the proxy connect into its own network.
 
 ## [1.9.6] 2026-12-04
 ### Added

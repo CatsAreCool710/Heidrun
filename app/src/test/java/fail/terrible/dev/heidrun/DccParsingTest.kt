@@ -76,6 +76,11 @@ class DccParsingTest {
         assertNull(send("a.txt 4294967296 5000 1"))
         assertNull(send("a.txt 10.0.0.256 5000 1"))
         assertNull(send("a.txt fe80::1%wlan0 5000 1"))
+        // A leading zero is read as octal by some systems and decimal by others: 010 is 8 or 10.
+        assertNull(send("a.txt 010.0.0.1 5000 1"))
+        assertNull(send("a.txt 192.168.001.1 5000 1"))
+        assertNull(send("a.txt ::ffff:010.0.0.1 5000 1"))
+        assertEquals("10.0.0.0", send("a.txt 10.0.0.0 5000 1")!!.ip)
     }
 
     @Test

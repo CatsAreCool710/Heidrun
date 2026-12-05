@@ -1431,6 +1431,18 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
                 append(serverKey, from = null, text = "*** " + appContext.getString(R.string.status_network_available_retry), doNotify = false)
             }
 
+            // Waiting for Wi-Fi on boot isn't a failed attempt: wait for it the same way, so the
+            // wait doesn't count up a backoff and say it's reconnecting.
+            if (waitingForWifi()) {
+                if (waitingForWifiNotice.add(netId)) {
+                    append(serverKey, from = null, text = "*** " + appContext.getString(R.string.vm_waiting_for_wifi), doNotify = false)
+                    setNetConn(netId) { it.copy(connected = false, connecting = false, status = appContext.getString(R.string.vm_status_waiting_wifi)) }
+                    if (_state.value.activeNetworkId == netId) updateConnectionNotification(appContext.getString(R.string.vm_status_waiting_wifi))
+                }
+                delay(5000L)
+                continue
+            }
+
             // Pause reconnect when battery saver is active to avoid draining battery.
             // We still attempt to reconnect when the user has the app in the foreground,
             // but when backgrounded + battery saver on, we wait until saver turns off.

@@ -1,0 +1,216 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun.push
+
+import android.app.NotificationManager
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import fail.terrible.dev.heidrun.UiSettings
+import fail.terrible.dev.heidrun.data.SettingsJson
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.unifiedpush.android.connector.data.PublicKeySet
+import org.unifiedpush.android.connector.data.PushEndpoint
+import org.unifiedpush.android.connector.data.PushMessage
+
+/**
+ * A pushed message while Heidrun isn't running: the notification it makes, what it shows, and
+ * what never makes one.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class HexPushServiceTest {
+    private val ctx = ApplicationProvider.getApplicationContext<Context>()
+    private val service = Robolectric.buildService(HexPushService::class.java).create().get()
+
+    private fun push(line: String, decrypted: Boolean = true, instance: String = "default") =
+        service.onMessage(PushMessage(line.toByteArray(), decrypted), instance)
+
+    private fun settings(change: UiSettings.() -> UiSettings = { this }, masks: List<String> = emptyList()) =
+        PushNotifyPolicy.store(ctx, UiSettings().change(), listOf(SettingsJson.defaultNetworks().first().copy(id = "", highlightIgnoreMasks = masks)))
+
+    /** Each notification posted, as its title and text. */
+    private fun shown(): List<String> =
+        shadowOf(ctx.getSystemService(NotificationManager::class.java)).allNotifications.map { n ->
+            val e = n.extras
+            listOfNotNull(e.getCharSequence("android.title"), e.getCharSequence("android.text"), e.getCharSequence("android.bigText"))
+                .joinToString(" ") + " " + (e.getParcelableArray("android.messages")?.joinToString(" ") { (it as android.os.Bundle).getCharSequence("text").toString() } ?: "")
+        }
+
+    private fun assertShows(vararg text: String) {
+        val all = shown().joinToString("\n")
+        for (t in text) assertTrue("\"$t\" in:\n$all", t in all)
+    }
+
+    private fun assertNothing() = assertEquals(emptyList<String>(), shown())
+
+    @Test
+    fun aPrivateMessageIsShownFromItsSender() {
+        push("@msgid=a1 :bob!b@host PRIVMSG me :hello there\r\n")
+        assertShows("bob", "hello there")
+    }
+
+    @Test
+    fun aHighlightIsShownInItsChannel() {
+        push(":bob!b@host PRIVMSG #chan :me: look")
+        assertShows("#chan", "look")
+    }
+
+    @Test
+    fun aOneWordMessageWithoutTheColonStillCounts() {
+        push(":bob!b@host PRIVMSG me hi")
+        assertShows("hi")
+    }
+
+    @Test
+    fun anActionReadsAsOne() {
+        push(":bob!b@host PRIVMSG me :\u0001ACTION waves\u0001")
+        assertShows("* bob waves")
+    }
+
+    @Test
+    fun formattingIsTakenOut() {
+        push(":bob!b@host PRIVMSG me :\u0002bold\u0002 \u000304red")
+        assertShows("bold red")
+    }
+
+    @Test
+    fun otherCtcpAndProtocolLinesMakeNothing() {
+        push(":bob!b@host PRIVMSG me :\u0001VERSION\u0001")
+        push(":bob!b@host PRIVMSG me :AGE INVITE x")
+        push(":bob!b@host NOTICE me :from a service")
+        push(":bob!b@host PRIVMSG me :")
+        assertNothing()
+    }
+
+    @Test
+    fun anEncryptedMessageSaysItIsOneAndShowsNoCiphertext() {
+        push(":bob!b@host PRIVMSG me :AGE PM c2VjcmV0")
+        val all = shown().joinToString()
+        assertTrue(all, shown().isNotEmpty() && "c2VjcmV0" !in all)
+    }
+
+    @Test
+    fun whatFailedToDecryptMakesNothing() {
+        push(":bob!b@host PRIVMSG me :hello", decrypted = false)
+        assertNothing()
+    }
+
+    @Test
+    fun theSameMessageIsNotShownTwice() {
+        push("@msgid=same :bob!b@host PRIVMSG me :once")
+        val first = shown()
+        push("@msgid=same :bob!b@host PRIVMSG me :once")
+        assertEquals(first, shown())
+    }
+
+    @Test
+    fun anInviteNamesWhoAndWhere() {
+        push(":bob!b@host INVITE me #secret")
+        assertShows("#secret", "bob")
+    }
+
+    @Test
+    fun theSettingsAreFollowed() {
+        settings({ copy(notificationsEnabled = false) })
+        push(":bob!b@host PRIVMSG me :off")
+        push(":bob!b@host INVITE me #x")
+        assertNothing()
+
+        settings({ copy(notifyOnPrivateMessages = false) })
+        push(":bob!b@host PRIVMSG me :private")
+        assertNothing()
+        push(":bob!b@host PRIVMSG #c :me: still highlights")
+        assertShows("still highlights")
+    }
+
+    @Test
+    fun highlightsCanBeTurnedOff() {
+        settings({ copy(notifyOnHighlights = false) })
+        push(":bob!b@host PRIVMSG #c :me: hi")
+        assertNothing()
+    }
+
+    @Test
+    fun aMutedSenderMakesNothing() {
+        settings(masks = listOf("b?b"))
+        push(":bob!b@host PRIVMSG me :hi")
+        assertNothing()
+        push(":carol!c@host PRIVMSG me :hi from carol")
+        assertShows("hi from carol")
+    }
+
+    private fun znc(form: String) = push(form, decrypted = false, instance = WebPushManager.ZNC_INSTANCE)
+
+    @Test
+    fun aZncPushWithTheKeyNamesWhoButNotWhatUnlessAsked() {
+        val key = WebPushManager.zncSecret(ctx)
+        znc("hxk=$key&n=bob&c=bob&m=secret+words")
+        assertShows("bob")
+        assertTrue(shown().joinToString(), shown().none { "secret words" in it })
+    }
+
+    @Test
+    fun aZncPushShowsTheTextWhenAskedTo() {
+        settings({ copy(zncPushText = true) })
+        val key = WebPushManager.zncSecret(ctx)
+        znc("hxk=$key&n=bob&c=%23chan&m=look+%02here")
+        assertShows("#chan", "look here")
+    }
+
+    @Test
+    fun aZncPushWithoutTheRightKeyMakesNothing() {
+        WebPushManager.zncSecret(ctx)
+        znc("hxk=wrong&n=bob&c=bob&m=hi")
+        znc("n=bob&c=bob&m=hi")
+        assertNothing()
+    }
+
+    @Test
+    fun onlyZncsInstanceTakesItsFormAndOnlyUnencrypted() {
+        val key = WebPushManager.zncSecret(ctx)
+        // Form data on another instance is just an undecrypted push.
+        push("hxk=$key&n=bob&c=bob", decrypted = false)
+        // And something decrypted on ZNC's is not ZNC's.
+        push("hxk=$key&n=bob&c=bob", decrypted = true, instance = WebPushManager.ZNC_INSTANCE)
+        assertNothing()
+    }
+
+    @Test
+    fun aNewEndpointIsKeptOnlyWithKeys() {
+        service.onNewEndpoint(PushEndpoint("https://push.example/a", null), "default")
+        assertNull(WebPushManager.subscription(ctx))
+        service.onNewEndpoint(PushEndpoint("https://push.example/b", PublicKeySet("pub", "auth")), "default")
+        assertEquals(WebPushManager.Subscription("https://push.example/b", "auth", "pub"), WebPushManager.subscription(ctx))
+        service.onUnregistered("default")
+        assertNull(WebPushManager.subscription(ctx))
+    }
+
+    @Test
+    fun theZncFormIsDecoded() {
+        assertEquals(mapOf("a" to "b c", "n" to "#x", "e" to ""), parseZncPushForm("a=b+c&n=%23x&e=&=nameless&bad=%zz\n"))
+    }
+}

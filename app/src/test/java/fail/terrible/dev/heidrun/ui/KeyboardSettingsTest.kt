@@ -66,6 +66,9 @@ class KeyboardSettingsTest {
     private fun search(query: String): List<SettingsSearchEntry> {
         var found = emptyList<SettingsSearchEntry>()
         rule.setContent { found = rememberSettingsSearchResults(query) }
+        // The other languages load on a background thread the rule doesn't wait for; one still
+        // loading when the test ends runs into the next test's setup.
+        rule.waitUntil(10_000) { allLanguagesHaystack != null }
         rule.waitForIdle()
         return found
     }

@@ -604,7 +604,8 @@ private fun buildHaystack(resources: List<Resources>): List<SearchRow> =
     }
 
 @Volatile
-private var allLanguagesHaystack: List<SearchRow>? = null
+@androidx.annotation.VisibleForTesting
+internal var allLanguagesHaystack: List<SearchRow>? = null
 
 /**
  * Matches [query] against every indexed setting and returns the entries whose

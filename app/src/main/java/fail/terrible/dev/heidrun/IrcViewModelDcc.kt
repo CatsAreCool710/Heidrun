@@ -656,6 +656,11 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
 
                     val reply = withTimeout(timeoutMs) { def.await() }
                     if (reply.port <= 0) throw IOException(appContext.getString(R.string.vm_dcc_invalid_reply))
+                    // As for an offer: through a proxy, an address on its own network isn't the
+                    // peer's, and dialling it would make the proxy probe that network.
+                    if (sendProxy.enabled && isLocalHost(reply.ip)) {
+                        throw IOException(appContext.getString(R.string.vm_dcc_refuse_private, target, reply.ip))
+                    }
                     // Resume race: per the DCC RESUME protocol the receiver sends RESUME
                     // *before* its DCC SEND reply opens the port, so by the time we get
                     // `reply` here the resume offset (if any) is already settled and the

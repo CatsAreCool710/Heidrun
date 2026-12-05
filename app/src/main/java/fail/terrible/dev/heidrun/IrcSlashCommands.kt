@@ -611,7 +611,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val t = if (hasTarget) a[0] else currentBuffer
             val rest = if (hasTarget) a.drop(1) else a
             val msgId = rest.firstOrNull() ?: run { note(tr(R.string.core_usage_redact)); return }
-            val reason = rest.drop(1).joinToString(" ").takeIf { it.isNotBlank() }
+            val reason = typedFrom(if (hasTarget) 3 else 2).trim().takeIf { it.isNotBlank() }
             if (t.isBlank() || t == "*server*") { note(tr(R.string.core_redact_wrong_buffer)); return }
             sendRedact(t, msgId, reason)
         }

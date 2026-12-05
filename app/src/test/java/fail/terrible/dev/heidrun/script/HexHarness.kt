@@ -59,7 +59,9 @@ class FakeHost : ScriptHost {
     override fun mountView(view: ScriptView) { views += view }
     override fun capability(name: String, args: List<String>): String = ""
     override fun mediaPick(network: String?, buffer: String?, mimeFilter: String, owner: String, userInitiated: Boolean, onResult: (ScriptMediaRef?) -> Unit) = onResult(null)
-    override fun mediaUpload(req: ScriptUploadRequest, onResult: (ScriptHttpResponse) -> Unit) = onResult(ScriptHttpResponse(false, 0, "", "no file"))
+    val uploads = mutableListOf<ScriptUploadRequest>()
+    var upload: (ScriptUploadRequest) -> ScriptHttpResponse = { ScriptHttpResponse(false, 0, "", "no file") }
+    override fun mediaUpload(req: ScriptUploadRequest, onResult: (ScriptHttpResponse) -> Unit) { uploads += req; onResult(upload(req)) }
 
     /** Saved variables, by script, then name: what a restart would find. */
     val saved = mutableMapOf<String, MutableMap<String, String>>()

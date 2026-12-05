@@ -435,7 +435,7 @@ fun EncryptionDialog(
 }
 
 @Composable
-private fun AgeControls(
+internal fun AgeControls(
     ctx: Context,
     target: String,
     info: IrcViewModel.AgeUiInfo,
@@ -531,7 +531,7 @@ private fun AgeControls(
 
     if (info.enabled) {
         Text(
-            stringResource(if (targetTypeLabel(target) == "query") R.string.enc_age_on_query else R.string.enc_age_on_channel),
+            stringResource(if (info.isChannel) R.string.enc_age_on_channel else R.string.enc_age_on_query),
              style = MaterialTheme.typography.bodyMedium,
              color = MaterialTheme.colorScheme.primary,
         )

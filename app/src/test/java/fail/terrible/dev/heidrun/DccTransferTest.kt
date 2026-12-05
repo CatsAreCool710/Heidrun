@@ -322,7 +322,8 @@ class DccTransferTest {
 
     @Test
     fun withEveryPortTakenItSaysSo() {
-        ServerSocket(ports.first).use { taken ->
+        // Any free port, taken here: a fixed one may be in use by a test running at the same time.
+        ServerSocket(0).use { taken ->
             try {
                 runBlocking {
                     dcc.sendFile(file = tempFile(bytes(1)), portMin = taken.localPort, portMax = taken.localPort, onClient = { _, _, _ -> }) { _, _ -> }

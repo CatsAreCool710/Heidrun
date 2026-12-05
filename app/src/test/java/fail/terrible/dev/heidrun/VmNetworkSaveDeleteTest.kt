@@ -154,4 +154,61 @@ class VmNetworkSaveDeleteTest : VmTest() {
         assertEquals(certId, h.profile().tlsClientCertId)
         assertTrue(secrets(h).loadTlsClientCert(h.netId, certId) != null)
     }
+
+    @Test
+    fun saslOnWithItsPasswordClearedForgetsIt() {
+        val h = app()
+        h.save { copy(saslEnabled = true, saslPassword = "sasl-pw") }
+        h.save { copy(saslEnabled = true, saslPassword = "  ") }
+        h.waitFor { secrets(h).getSaslPassword(h.netId) == null }
+    }
+
+    @Test
+    fun proxyAndNickServPasswordsAreKeptAndCleared() {
+        val h = app()
+        val socks = fail.terrible.dev.heidrun.connection.ProxyType.entries.first { it != fail.terrible.dev.heidrun.connection.ProxyType.NONE }
+        h.vm.saveEditingNetwork(h.profile().copy(proxyType = socks, proxyPassword = "proxy-pw", nickServPassword = "ns-pw"), null, false)
+        h.waitFor { secrets(h).getProxyPassword(h.netId) == "proxy-pw" && secrets(h).getNickServPassword(h.netId) == "ns-pw" }
+        assertNull(h.profile().nickServPassword)
+        h.vm.saveEditingNetwork(h.profile().copy(proxyType = socks, proxyPassword = "", nickServPassword = ""), null, false)
+        h.waitFor { secrets(h).getProxyPassword(h.netId) == null && secrets(h).getNickServPassword(h.netId) == null }
+    }
+
+    @Test
+    fun removingTheCertificateForgetsIt() {
+        val h = app()
+        val good = ClientCertDraft(ClientCertFormat.PEM_BUNDLE, h.certFile("rsa.crt", "rsa.key"))
+        h.vm.saveEditingNetwork(h.profile(), good, false)
+        h.waitFor { h.vm.state.value.screen == AppScreen.NETWORKS && h.profile().tlsClientCertId != null }
+        val certId = h.profile().tlsClientCertId
+        h.vm.saveEditingNetwork(h.profile(), null, true)
+        h.waitFor { h.profile().tlsClientCertId == null && h.profile().tlsClientCertLabel == null }
+        assertNull(secrets(h).loadTlsClientCert(h.netId, certId))
+    }
+
+    @Test
+    fun deletingTheNetworkYouAreOnLeavesIt() {
+        val h = app()
+        h.look("*server*")
+        h.waitFor { h.vm.state.value.activeNetworkId == h.netId }
+        h.vm.deleteNetwork(h.netId)
+        h.waitFor { h.vm.state.value.networks.none { it.id == h.netId } }
+        assertTrue(h.vm.state.value.activeNetworkId != h.netId)
+        assertFalse(h.vm.state.value.selectedBuffer.startsWith("${h.netId}::"))
+        h.waitFor { h.vm.runtimes[h.netId] == null }
+    }
+
+    @Test
+    fun theNickChosenAtWelcomeReplacesOnlyTheDefault() {
+        val h = app(profile = { copy(nick = "HeidrunUser", altNick = "HeidrunUser", username = "heidrun") })
+        h.vm.updateAllDefaultNetworkNicks("Alex")
+        h.waitFor { h.profile().nick == "Alex" }
+        assertEquals("Alex_", h.profile().altNick)
+        assertEquals("alex", h.profile().username)
+
+        val mine = app(profile = { copy(nick = "chosen") })
+        mine.vm.updateAllDefaultNetworkNicks("Alex")
+        mine.hear(":srv NOTICE me :settled")
+        assertEquals("chosen", mine.profile().nick)
+    }
 }

@@ -1,0 +1,282 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import fail.terrible.dev.heidrun.connection.ConnectionConstants
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowNetworkCapabilities
+
+/** Connecting and staying connected: what holds a connect back, backing off, and quitting. */
+class VmConnectionMoreTest : VmTest() {
+    private fun VmHarness.registered() =
+        vm.state.value.connections[netId]?.connected == true && vm.runtimes[netId]?.client?.registered == true
+
+    private fun VmHarness.down() = waitFor { vm.state.value.connections[netId]?.connected != true }
+    private fun VmHarness.backFor(n: Int) = waitFor { server.connections >= n && registered() }
+    private fun VmHarness.status() = vm.state.value.connections[netId]?.status
+    private fun VmHarness.say(id: Int, vararg args: Any) = ctx.getString(id, *args)
+
+    private fun VmHarness.idle(ms: Long) {
+        val until = System.currentTimeMillis() + ms
+        waitFor(ms + TEST_TIMEOUT_MS) { System.currentTimeMillis() >= until }
+    }
+
+    /** The phone's network as Android reports it: a VPN, with internet or not, metered or not. */
+    private fun VmHarness.network(internet: Boolean, unmetered: Boolean = true) {
+        val cm = ctx.getSystemService(ConnectivityManager::class.java)
+        val caps = ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addTransportType(NetworkCapabilities.TRANSPORT_VPN)
+        if (internet) shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        if (unmetered) shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
+    }
+
+    @Test
+    fun aPlaintextServerIsntDialledUntilAllowed() {
+        val h = app(profile = { copy(allowInsecurePlaintext = false) }, registers = false)
+        h.waitFor { h.vm.state.value.plaintextWarningNetworkId == h.netId }
+        assertEquals(h.say(R.string.vm_status_plaintext_disabled), h.status())
+        assertFalse(h.netId in h.vm.desiredConnected)
+        h.idle(300)
+        assertEquals(0, h.server.connections)
+    }
+
+    @Test
+    fun aNetworkThatIsntThereIsSaidToBeNotConfigured() {
+        val h = app()
+        h.vm.connectNetwork("nowhere")
+        h.waitFor { h.vm.state.value.connections["nowhere"]?.status == h.say(R.string.vm_status_not_configured) }
+        assertFalse("nowhere" in h.vm.desiredConnected)
+    }
+
+    @Test
+    fun withNoNetworkItWaitsAndComesBackWhenOneReturns() {
+        val h = app()
+        h.network(internet = false)
+        h.server.drop()
+        h.waitFor { h.lines("*server*").any { it == "*** " + h.say(R.string.vm_turn_on_data) } }
+        h.waitFor { h.status() == h.say(R.string.vm_status_waiting_network) }
+        h.idle(300)
+        assertEquals(1, h.server.connections)
+
+        h.network(internet = true)
+        val cm = h.ctx.getSystemService(ConnectivityManager::class.java)
+        for (cb in shadowOf(cm).networkCallbacks) cb.onAvailable(cm.activeNetwork!!)
+        h.backFor(2)
+        assertTrue(h.lines("*server*").any { it == "*** " + h.say(R.string.status_network_available_reconnect) })
+        // Said once, however often it looked.
+        assertEquals(1, h.lines("*server*").count { it == "*** " + h.say(R.string.vm_turn_on_data) })
+    }
+
+    @Test
+    fun startedAtBootItWaitsForWifiQuietly() {
+        val h = app { copy(connectOnBootWifiOnly = true) }
+        h.join("#c", "me")
+        h.vm.bootWifiWait = true
+        h.background()
+        h.network(internet = true, unmetered = false)
+        h.server.drop()
+        h.waitFor { h.lines("*server*").any { it == "*** " + h.say(R.string.vm_waiting_for_wifi) } }
+        h.waitFor { h.status() == h.say(R.string.vm_status_waiting_wifi) }
+        // Waiting isn't failing: no backoff counting up, and nothing said in the channels.
+        h.idle(1500)
+        assertEquals(h.say(R.string.vm_status_waiting_wifi), h.status())
+        assertFalse(h.lines("*server*").any { it.startsWith("*** Reconnecting in") })
+        assertFalse(h.lines("#c").any { it.startsWith("*** Reconnecting in") })
+        assertEquals(1, h.lines("*server*").count { it == "*** " + h.say(R.string.vm_waiting_for_wifi) })
+        assertEquals(1, h.server.connections)
+        // Wi-Fi comes, and it connects.
+        h.network(internet = true, unmetered = true)
+        h.backFor(2)
+    }
+
+    @Test
+    fun openingHeidrunEndsTheWaitForWifi() {
+        val h = app { copy(connectOnBootWifiOnly = true) }
+        h.vm.bootWifiWait = true
+        h.background()
+        h.network(internet = true, unmetered = false)
+        assertTrue(h.vm.waitingForWifi())
+        // Opening Heidrun ends the wait for good: you can choose mobile data yourself.
+        AppVisibility.isActivityStarted = true
+        assertFalse(h.vm.waitingForWifi())
+        AppVisibility.isActivityStarted = false
+        assertFalse(h.vm.waitingForWifi())
+    }
+
+    @Test
+    fun wifiEndsTheWaitToo() {
+        val h = app { copy(connectOnBootWifiOnly = true) }
+        h.vm.bootWifiWait = true
+        h.background()
+        h.network(internet = true, unmetered = false)
+        assertTrue(h.vm.waitingForWifi())
+        h.network(internet = true, unmetered = true)
+        assertFalse(h.vm.waitingForWifi())
+        h.network(internet = true, unmetered = false)
+        assertFalse(h.vm.waitingForWifi())
+    }
+
+    @Test
+    fun threeTimeoutsPauseReconnectingUntilYouReconnect() {
+        val h = app { copy(autoReconnectEnabled = false) }
+        repeat(3) { h.vm.handleEvent(h.netId, IrcEvent.Disconnected("Read timed out", DisconnectCode.READ_TIMEOUT)) }
+        assertTrue(h.netId in h.vm.flapPaused)
+        assertTrue(h.lines("*server*").any { it.startsWith("*** ⚠ Connection is unstable: 3 ping timeouts in the last 15 minutes") })
+        assertEquals(h.say(R.string.vm_status_unstable_reconnect), h.status())
+        h.waitFor { h.suspending { h.repo.readFlapPaused() }.containsKey(h.netId) }
+
+        h.vm.reconnectNetwork(h.netId)
+        h.backFor(2)
+        assertFalse(h.netId in h.vm.flapPaused)
+        h.waitFor { !h.suspending { h.repo.readFlapPaused() }.containsKey(h.netId) }
+    }
+
+    @Test
+    fun aConnectionFailureIsntCountedAsUnstable() {
+        val h = app { copy(autoReconnectEnabled = false) }
+        repeat(3) { h.vm.handleEvent(h.netId, IrcEvent.Disconnected("Connection refused", DisconnectCode.HOST_UNREACHABLE)) }
+        assertFalse(h.netId in h.vm.flapPaused)
+    }
+
+    @Test
+    fun whenThePauseEndsItReconnects() {
+        val h = app()
+        h.vm.markFlapPaused(h.netId)
+        h.server.drop()
+        h.down()
+        h.waitFor { h.status() == h.say(R.string.vm_status_unstable_reconnect) }
+        h.idle(500)
+        assertEquals(1, h.server.connections)
+        h.vm.scheduleFlapResume(h.netId, 0)
+        h.backFor(2)
+        assertTrue(h.lines("*server*").any { it == "*** " + h.say(R.string.status_cooldown_over) })
+        assertFalse(h.netId in h.vm.flapPaused)
+    }
+
+    @Test
+    fun aStoredPauseOutlivesARestartButNotItsTime() {
+        val h = app()
+        val now = System.currentTimeMillis()
+        val window = ConnectionConstants.FLAP_WINDOW_MS
+        h.suspending { h.repo.writeFlapPaused(mapOf("long ago" to now - 2 * window - 60_000, "lately" to now - 60_000)) }
+        h.vm.flapPaused.clear()
+        h.vm.flapPausedLoaded = false
+        h.suspending { h.vm.ensureFlapPausedLoaded() }
+        assertEquals(setOf("lately"), h.vm.flapPaused.toSet())
+        // Its end is timed in this run too, and the old one is dropped from the store.
+        assertTrue("lately" in h.vm.flapResumeJobs)
+        assertEquals(setOf("lately"), h.suspending { h.repo.readFlapPaused() }.keys)
+    }
+
+    @Test
+    fun aRepeatedStatusLineIsCountedNotRepeated() {
+        val h = app()
+        h.join("#c", "me")
+        assertTrue(h.vm.appendConnStatus(h.netId, "*** Trouble", broadcast = true))
+        assertFalse(h.vm.appendConnStatus(h.netId, "*** Trouble", broadcast = true))
+        assertFalse(h.vm.appendConnStatus(h.netId, "*** Trouble", broadcast = true))
+        val server = h.lines("*server*").filter { it.startsWith("*** Trouble") }
+        assertEquals(listOf("*** Trouble (×3)"), server)
+        // The channel has it once, as it was first said.
+        assertEquals(listOf("*** Trouble"), h.lines("#c").filter { it.startsWith("*** Trouble") })
+        // Another line in between still lets the count go on.
+        h.vm.appendConnStatus(h.netId, "*** Other")
+        h.vm.appendConnStatus(h.netId, "*** Other")
+        assertEquals(listOf("*** Trouble (×3)", "*** Other (×2)"), h.lines("*server*").filter { it.startsWith("*** Trouble") || it.startsWith("*** Other") })
+        // Once registered again, the same trouble is a new line.
+        h.vm.resetConnStatusDedup(h.netId)
+        assertTrue(h.vm.appendConnStatus(h.netId, "*** Other"))
+        assertEquals(2, h.lines("*server*").count { it.startsWith("*** Other") })
+    }
+
+    @Test
+    fun aFailedRetryWaitsLongerEachTime() {
+        val h = app { copy(autoReconnectDelaySec = 5) }
+        // The server is gone: the first try fails at once, so the second waits.
+        h.server.close()
+        h.server.drop()
+        val wait = Regex("""\*\*\* Reconnecting in (\d+)s \(attempt 2\)…""")
+        h.waitFor { h.lines("*server*").any { wait.matches(it) } }
+        val secs = h.lines("*server*").firstNotNullOf { wait.matchEntire(it) }.groupValues[1].toInt()
+        // Twice the delay you set, give or take a tenth.
+        assertTrue("$secs", secs in 9..11)
+        assertTrue(h.status()!!, h.status()!!.startsWith("Reconnecting in"))
+        // A server you were on is only down for now, so it's tried again rather than given up on.
+        assertFalse(h.netId in h.vm.authBlockedReconnect)
+    }
+
+    @Test
+    fun batterySaverHoldsReconnectingInTheBackground() {
+        val h = app()
+        h.background()
+        shadowOf(h.ctx.getSystemService(android.os.PowerManager::class.java)).setIsPowerSaveMode(true)
+        h.server.drop()
+        h.waitFor { h.lines("*server*").any { it == "*** " + h.say(R.string.status_battery_saver_paused) } }
+        h.waitFor { h.status() == h.say(R.string.vm_status_paused_battery) }
+        h.idle(300)
+        assertEquals(1, h.server.connections)
+    }
+
+    @Test
+    fun swipedAwayWithoutStayingConnectedItQuitsProperly() {
+        val h = app { copy(keepAliveInBackground = false, quitMessage = "off now") }
+        var done = false
+        assertTrue(h.vm.onTaskRemovedGracefulQuit { done = true })
+        h.server.expect { it == "QUIT :off now" }
+        h.waitFor { done }
+        assertTrue(h.vm.appExitRequested)
+    }
+
+    @Test
+    fun swipedAwayWhileStayingConnectedChangesNothing() {
+        val h = app { copy(keepAliveInBackground = true) }
+        assertFalse(h.vm.onTaskRemovedGracefulQuit { error("not to be called") })
+        assertTrue(h.registered())
+    }
+
+    @Test
+    fun exitQuitsThenRunsWhatComesAfter() {
+        val h = app { copy(quitMessage = "bye") }
+        var after = false
+        h.vm.exitApp { after = true }
+        h.server.expect { it == "QUIT :bye" }
+        h.waitFor { after }
+        assertTrue(h.vm.desiredConnected.isEmpty())
+        h.idle(500)
+        assertEquals(1, h.server.connections)
+    }
+
+    @Test
+    fun whatCountsAsTheLocalNetwork() {
+        val h = app()
+        for (lan in listOf("192.168.1.5", "10.0.0.1", "172.16.4.4", "[fe80::1%wlan0]", "fd00::1", "printer.local", "printer.local."))
+            assertTrue(lan, h.vm.reachesLocalNetwork(lan))
+        for (not in listOf("127.0.0.1", "::1", "localhost", "", "8.8.8.8", "2001:db8::1"))
+            assertFalse(not, h.vm.reachesLocalNetwork(not))
+        assertNull(h.vm.state.value.localNetworkWarningNetworkId)
+    }
+}

@@ -191,6 +191,9 @@ class VmNetworkSaveDeleteTest : VmTest() {
         val h = app()
         h.look("*server*")
         h.waitFor { h.vm.state.value.activeNetworkId == h.netId }
+        // Opening it saves it as the network used last, read back once and taken over: read
+        // after the delete, it would bring this one back, as no one could delete it so soon.
+        h.waitFor { h.vm.lastNetworkRead }
         h.vm.deleteNetwork(h.netId)
         h.waitFor { h.vm.state.value.networks.none { it.id == h.netId } }
         assertTrue(h.vm.state.value.activeNetworkId != h.netId)

@@ -55,6 +55,8 @@ class IrcClientBansTest {
         server.send(":srv 311 me $nick $user $host * :Bob")
         account?.let { server.send(":srv 330 me $nick $it :is logged in as") }
         server.send(":srv 318 me $nick :End of /WHOIS list.")
+        // Handled before the next ban, which would otherwise be waiting when this end arrives.
+        sync("whois $nick")
     }
 
     private fun IrcTestHarness.mode() = server.expect { it.startsWith("MODE ") }

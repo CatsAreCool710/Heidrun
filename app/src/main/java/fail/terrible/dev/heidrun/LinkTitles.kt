@@ -89,6 +89,6 @@ internal object LinkTitleParser {
             if (code == null || code !in 1..0x10FFFF || code in 0xD800..0xDFFF) "" else String(Character.toChars(code))
         }
         val named = NAMED_ENTITY.replace(numeric) { m -> NAMED_ENTITIES[m.groupValues[1].lowercase(Locale.ROOT)] ?: m.value }
-        return named.filter { it >= ' ' || it == '\t' }.replace(WHITESPACE, " ").trim()
+        return named.filter { !it.isISOControl() || it == '\t' }.replace(WHITESPACE, " ").trim()
     }
 }

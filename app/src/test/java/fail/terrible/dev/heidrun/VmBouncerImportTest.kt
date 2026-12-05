@@ -153,4 +153,50 @@ class VmBouncerImportTest : VmTest() {
         h.waitFor { h.message() != null }
         assertEquals("Every bouncer network is already imported.", h.message())
     }
+
+    /** A profile imported from this soju for [name], bound to soju's [netid] when given. */
+    private fun VmHarness.imported(id: String, display: String, name: String, netid: String?) {
+        val parent = vm.state.value.networks.first { it.id == netId }
+        suspending { repo.upsertNetwork(parent.copy(id = id, name = display, bouncerNetworkName = name, bouncerNetworkId = netid, autoConnect = false)) }
+        waitFor { vm.state.value.networks.any { it.id == id } }
+    }
+    private fun VmHarness.profile(id: String) = vm.state.value.networks.first { it.id == id }
+
+    @Test
+    fun aProfileBoundByNameLearnsSojusId() {
+        val h = soju()
+        h.imported("p", "Test – Libera", "Libera", netid = null)
+        h.network("1", "name=libera;host=irc.libera.chat")
+        h.waitFor { h.profile("p").bouncerNetworkId == "1" }
+        assertEquals("Libera", h.profile("p").bouncerNetworkName)
+    }
+
+    @Test
+    fun aRenameOnTheBouncerIsFollowed() {
+        val h = soju()
+        h.imported("p", "Test – Libera", "Libera", netid = "1")
+        h.network("1", "name=LiberaChat;host=irc.libera.chat")
+        h.waitFor { h.profile("p").bouncerNetworkName == "LiberaChat" }
+        assertEquals("Test – LiberaChat", h.profile("p").name)
+        h.waitFor { h.lines("*server*").any { "Libera was renamed to LiberaChat" in it && "Test – LiberaChat" in it } }
+    }
+
+    @Test
+    fun aNameYouGaveItIsKeptThroughARename() {
+        val h = soju()
+        h.imported("p", "Work chat", "Libera", netid = "1")
+        h.network("1", "name=LiberaChat;host=irc.libera.chat")
+        h.waitFor { h.profile("p").bouncerNetworkName == "LiberaChat" }
+        assertEquals("Work chat", h.profile("p").name)
+    }
+
+    @Test
+    fun anotherNetworksProfileIsLeftAlone() {
+        val h = soju()
+        h.imported("p", "Test – OFTC", "OFTC", netid = "2")
+        h.network("1", "name=LiberaChat;host=irc.libera.chat")
+        h.hear(":srv NOTICE me :settled")
+        assertEquals("OFTC", h.profile("p").bouncerNetworkName)
+        assertEquals("2", h.profile("p").bouncerNetworkId)
+    }
 }

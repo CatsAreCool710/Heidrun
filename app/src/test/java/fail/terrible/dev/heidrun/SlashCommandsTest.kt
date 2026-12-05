@@ -20,6 +20,7 @@ package fail.terrible.dev.heidrun
 
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** What each slash command the client runs sends to the server. */
@@ -135,5 +136,176 @@ class SlashCommandsTest {
         assertEquals("TOPIC #c :rules:  be  kind", h.sends("topic rules:  be  kind"))
         assertEquals("AWAY :back  in  5", h.sends("away back  in  5"))
         assertEquals("KICK #c bob :too   loud", h.sends("kick bob too   loud"))
+    }
+
+    /** What `/[line]` from [buffer] says back as a notice, and that nothing went to the server. */
+    private fun IrcTestHarness.notes(line: String, buffer: String = "#c"): String {
+        sync("before $line")
+        val before = events.size
+        run { client.handleSlashCommand(line, buffer) }
+        sync("after $line")
+        assertTrue(line, server.pending().none { got -> REGISTERING.none { got.startsWith(it) } })
+        return events.drop(before).filterIsInstance<IrcEvent.Notice>().first { it.from == "*" }.text
+    }
+
+    /** What `/[line]` says back as a server line, and that nothing went to the server. */
+    private fun IrcTestHarness.says(line: String, buffer: String = "#c"): String {
+        sync("before $line")
+        val before = events.size
+        run { client.handleSlashCommand(line, buffer) }
+        sync("after $line")
+        assertTrue(line, server.pending().none { got -> REGISTERING.none { got.startsWith(it) } })
+        return events.drop(before).filterIsInstance<IrcEvent.ServerText>().first().text
+    }
+
+    /** Has the server say it supports [tokens], as its 005 does. */
+    private fun IrcTestHarness.supports(tokens: String) {
+        server.send(":srv 005 me $tokens :are supported")
+        sync("005 $tokens")
+    }
+
+    @Test
+    fun eachServiceShorthandReachesItsService() {
+        val h = client()
+        for ((cmd, nick) in listOf(
+            "as" to "AuthServ", "x3" to "X3", "hs" to "HostServ", "ms" to "MemoServ", "bs" to "BotServ",
+            "bitlbee" to "root", "playback" to "*playback", "cp" to "*controlpanel", "controlpanel" to "*controlpanel",
+        )) {
+            assertEquals("PRIVMSG $nick :help  me", h.sends("$cmd help  me"))
+        }
+    }
+
+    @Test
+    fun serverQueriesTakeTheirArgument() {
+        val h = client()
+        assertEquals("LIST", h.sends("list"))
+        assertEquals("LIST >50", h.sends("list >50"))
+        assertEquals("MOTD", h.sends("motd"))
+        assertEquals("MOTD other.srv", h.sends("motd other.srv"))
+        assertEquals("TIME", h.sends("time"))
+        assertEquals("TIME other.srv", h.sends("time other.srv"))
+        assertEquals("ADMIN", h.sends("admin"))
+        assertEquals("INFO", h.sends("info"))
+        assertEquals("VERSION", h.sends("version"))
+        assertEquals("PRIVMSG bob :\u0001VERSION\u0001", h.sends("version bob"))
+    }
+
+    @Test
+    fun ctcpQueriesAndReplies() {
+        val h = client()
+        assertEquals("PRIVMSG bob :\u0001FINGER\u0001", h.sends("finger bob"))
+        assertEquals("PRIVMSG bob :\u0001USERINFO\u0001", h.sends("userinfo bob"))
+        assertEquals("PRIVMSG bob :\u0001CLIENTINFO\u0001", h.sends("clientinfo bob"))
+        assertTrue(Regex("PRIVMSG bob :\u0001PING \\d+\u0001").matches(h.sends("ping bob")))
+        assertTrue(Regex("PRIVMSG bob :\u0001PING \\d+\u0001").matches(h.sends("ctcp bob ping")))
+        assertEquals("NOTICE bob :\u0001VERSION Mine  1.0\u0001", h.sends("nctcp bob version Mine  1.0"))
+    }
+
+    @Test
+    fun forcedJoinsAndPartsTakeEitherOrder() {
+        val h = client()
+        assertEquals("SAJOIN bob #x", h.sends("sajoin bob #x"))
+        assertEquals("SAJOIN bob #x", h.sends("sajoin #x bob"))
+        assertEquals("SAPART bob #x", h.sends("sapart bob #x"))
+        assertEquals("SAPART bob #x :go  now", h.sends("sapart #x bob go  now"))
+    }
+
+    @Test
+    fun cycleLeavesAndJoinsAgain() {
+        val h = client()
+        assertEquals("PART #c :Rejoining", h.sends("cycle"))
+        assertEquals("JOIN #c", h.server.expect { true })
+        assertEquals("PART #d :Rejoining", h.sends("cycle #d key"))
+        assertEquals("JOIN #d key", h.server.expect { true })
+    }
+
+    @Test
+    fun aServerLineWithoutAReason() {
+        val h = client()
+        assertEquals("GLINE *!*@bad.host", h.sends("gline *!*@bad.host"))
+        assertEquals("ZLINE 203.0.113.0/24 2h", h.sends("zline 203.0.113.0/24 2h"))
+        assertEquals("KILL bob", h.sends("kill bob"))
+    }
+
+    @Test
+    fun unmuteTakesOffTheQuietWhereTheServerHasOne() {
+        val h = client()
+        assertEquals("MODE #c -b bob!*@*", h.sends("unmute bob"))
+        h.supports("CHANMODES=bIeq,k,l,imnpst")
+        assertEquals("MODE #c -q bob!*@*", h.sends("unquiet bob"))
+        assertEquals("MODE #d -q *!*@x.example", h.sends("unmute #d *!*@x.example"))
+    }
+
+    @Test
+    fun aMessageToEveryChannel() {
+        val h = client()
+        h.server.send(":me!u@h JOIN #a")
+        h.server.send(":me!u@h JOIN #b")
+        h.sync("joined")
+        fun twoSent() = setOf(h.server.expect { it.startsWith("PRIVMSG") }, h.server.expect { it.startsWith("PRIVMSG") })
+        h.run { h.client.handleSlashCommand("amsg hi  all", "#a") }
+        assertEquals(setOf("PRIVMSG #a :hi  all", "PRIVMSG #b :hi  all"), twoSent())
+        h.run { h.client.handleSlashCommand("ame waves  twice", "#a") }
+        assertEquals(setOf("PRIVMSG #a :\u0001ACTION waves  twice\u0001", "PRIVMSG #b :\u0001ACTION waves  twice\u0001"), twoSent())
+    }
+
+    @Test
+    fun withoutWhatItNeedsACommandSaysHowToUseIt() {
+        val h = client()
+        assertEquals("s${R.string.core_usage_msg}", h.notes("msg bob"))
+        assertEquals("s${R.string.core_usage_query}", h.notes("query"))
+        assertEquals("s${R.string.core_usage_notice}", h.notes("notice"))
+        assertEquals("s${R.string.core_usage_invite}", h.notes("invite"))
+        assertEquals("s${R.string.core_invite_needs_channel}", h.notes("invite bob", buffer = "*server*"))
+        assertEquals("s${R.string.core_usage_kill}", h.notes("kill"))
+        assertEquals("s${R.string.core_no_text_to_send}", h.notes("amsg"))
+        assertEquals("s${R.string.core_no_text_to_send}", h.notes("ame"))
+        assertEquals("s${R.string.core_usage_knock}", h.says("knock"))
+        assertEquals("s${R.string.core_usage_setname}", h.says("setname"))
+    }
+
+    @Test
+    fun knockOnlyWhereTheServerHasIt() {
+        val h = client()
+        assertEquals("s${R.string.core_no_knock}", h.says("knock #x"))
+        h.supports("KNOCK")
+        assertEquals("KNOCK #x", h.sends("knock #x"))
+        assertEquals("KNOCK #x :let  me in", h.sends("knock #x let  me in"))
+    }
+
+    @Test
+    fun botModeUsesTheServersLetter() {
+        val h = client()
+        assertEquals("s${R.string.core_no_bot_mode}", h.says("bot on"))
+        h.supports("BOT=B")
+        assertEquals("MODE me +B", h.sends("bot on"))
+        assertEquals("MODE me -B", h.sends("bot off"))
+        assertEquals("s${R.string.core_usage_bot}", h.says("bot maybe"))
+    }
+
+    @Test
+    fun monitorOnlyWhereTheServerHasIt() {
+        val h = client()
+        assertEquals("s${R.string.core_no_monitor}", h.notesAnywhere("monitor + bob"))
+        h.supports("MONITOR=100")
+        assertEquals("MONITOR + bob,carol", h.sends("monitor + bob,carol"))
+        assertEquals("MONITOR C", h.sends("monitor C"))
+        assertEquals("s${R.string.core_usage_monitor}", h.notesAnywhere("monitor"))
+    }
+
+    /** As [notes], for a notice that isn't marked private. */
+    private fun IrcTestHarness.notesAnywhere(line: String): String {
+        sync("before $line")
+        val before = events.size
+        run { client.handleSlashCommand(line, "#c") }
+        sync("after $line")
+        return events.drop(before).filterIsInstance<IrcEvent.Notice>().first { it.from == "*" }.text
+    }
+
+    @Test
+    fun anUnknownCommandGoesToTheServerAsTyped() {
+        val h = client()
+        assertEquals("FROB a  b", h.sends("frob a  b"))
+        assertEquals("FROB", h.sends("frob"))
     }
 }

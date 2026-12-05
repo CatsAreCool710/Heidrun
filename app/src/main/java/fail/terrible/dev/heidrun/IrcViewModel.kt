@@ -1524,11 +1524,13 @@ class IrcViewModel(
     fun sendToBuffer(
         networkId: String,
         buffer: String,
-        text: String,
+        typed: String,
         from: String = "",
         originalText: String = "",
         msgId: String? = null,
     ) {
+        // One line, as it goes on the wire, so what's shown is what was sent and matches its echo.
+        val text = typed.replace("\r", "").replace("\n", " ")
         viewModelScope.launch {
             if (isDccChatBufferName(buffer)) {
                 sendDccChatLine(findDccChatKey(networkId, buffer.removePrefix("DCCCHAT:")), text, isAction = false)

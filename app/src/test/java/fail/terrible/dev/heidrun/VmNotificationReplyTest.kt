@@ -1,0 +1,98 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * A reply typed into a notification: sent to its conversation without opening it, as a reply
+ * where the server has them and otherwise naming or quoting what it answers.
+ */
+class VmNotificationReplyTest : VmTest() {
+    private fun VmHarness.reply(buffer: String, text: String, from: String = "bob", original: String = "what's up?", msgId: String? = null) =
+        vm.sendToBuffer(netId, buffer, text, from = from, originalText = original, msgId = msgId)
+
+    /** What the app sent to [target], once [n] lines have gone. */
+    private fun VmHarness.sentTo(target: String, n: Int = 1): List<String> {
+        waitFor { server.pending().count { " PRIVMSG $target :" in " $it" } >= n }
+        return server.pending().filter { " PRIVMSG $target :" in " $it" }
+    }
+
+    @Test
+    fun inAChannelItNamesWhoItAnswers() {
+        val h = app()
+        h.join("#c", "bob")
+        h.reply("#c", "fine, you?")
+        assertEquals(listOf("PRIVMSG #c :bob: fine, you?"), h.sentTo("#c"))
+        h.waitFor { h.lines("#c").contains("bob: fine, you?") }
+    }
+
+    @Test
+    fun withRepliesItsTaggedAsOne() {
+        val h = app(caps = "echo-message message-tags")
+        h.join("#c", "bob")
+        h.reply("#c", "fine, you?", msgId = "m1")
+        val line = h.sentTo("#c").single()
+        assertTrue(line, line.startsWith("@") && "+draft/reply=m1" in line && line.endsWith("PRIVMSG #c :bob: fine, you?"))
+        h.waitFor { h.buffer("#c")!!.messages.any { it.text == "bob: fine, you?" && it.replyToMsgId == "m1" } }
+    }
+
+    @Test
+    fun quotedWhereTheSettingSaysAndThereAreNoReplies() {
+        val h = app(settings = { copy(replyQuoteUntagged = true) })
+        h.join("#c", "bob")
+        h.reply("#c", "yes", original = "x".repeat(70))
+        assertEquals(listOf("PRIVMSG #c :bob: (${"x".repeat(60)}…) - yes"), h.sentTo("#c"))
+        h.reply("bob", "sure", original = "coming?")
+        assertEquals(listOf("PRIVMSG bob :(coming?) - sure"), h.sentTo("bob"))
+    }
+
+    @Test
+    fun aPrivateReplyIsJustTheText() {
+        val h = app()
+        h.hear(":bob!b@host PRIVMSG me :hi")
+        h.reply("bob", "hello")
+        assertEquals(listOf("PRIVMSG bob :hello"), h.sentTo("bob"))
+    }
+
+    @Test
+    fun aReplyOnTwoLinesIsSentAndShownOnceAsOne() {
+        val h = app()
+        h.hear(":bob!b@host PRIVMSG me :hi")
+        h.reply("bob", "one\ntwo")
+        assertEquals(listOf("PRIVMSG bob :one two"), h.sentTo("bob"))
+        // The server's echo is taken as this line, not shown again.
+        h.hear(":srv NOTICE me :after the echo")
+        val mine = h.buffer("bob")!!.messages.filter { it.from == "me" }.map { it.text }
+        assertEquals(listOf("one two"), mine)
+    }
+
+    @Test
+    fun itDoesntChangeTheConversationOnScreen() {
+        val h = app()
+        h.join("#c", "bob")
+        h.join("#other")
+        h.look("#other")
+        h.reply("#c", "fine")
+        h.sentTo("#c")
+        assertEquals(h.vm.bufKey(h.netId, "#other"), h.vm.state.value.selectedBuffer)
+    }
+}

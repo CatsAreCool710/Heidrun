@@ -5,6 +5,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ### Fixed
 - The Encryption screen says +AGE is on for this channel, not this query, for a channel whose name starts with a character other than #, &, + or !, as its heading already did.
 - A domain ban, `/ban nick d`, on someone at `user.isp.co.uk` bans `*!*@*.isp.co.uk`, where it banned all of `.co.uk`; the same goes for other countries' second levels, such as `.com.au` and `.net.br`.
+- A reply typed over more than one line in a notification shows in the conversation as the one line it was sent as.
 ### Security
 - Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.
 - A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.

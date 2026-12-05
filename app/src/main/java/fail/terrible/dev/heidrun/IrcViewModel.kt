@@ -573,6 +573,13 @@ class IrcViewModel(
     internal val stsUpgradePorts: MutableMap<String, Int> = java.util.concurrent.ConcurrentHashMap()
 
     /**
+     * The channels joined by hand on a connection ended to be made again (the network lost,
+     * /reconnect, a move to the secure port), kept for the next connection to rejoin, as its
+     * runtime is gone by then.
+     */
+    internal val carriedManualJoins: MutableMap<String, Map<String, String?>> = java.util.concurrent.ConcurrentHashMap()
+
+    /**
      * Tracks a repeated connection-status line per network, so a repeat within
      * [CONN_STATUS_DEDUP_WINDOW_MS] updates the existing line with a "(×N)" count instead of adding
      * another.

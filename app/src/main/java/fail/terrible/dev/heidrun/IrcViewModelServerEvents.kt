@@ -876,6 +876,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             stsUpgradePorts[netId] = upgradePort
                             withNetLock(netId) {
                                 val oldRt = runtimes.remove(netId)
+                                oldRt?.let { carriedManualJoins[netId] = it.manuallyJoinedChannels.toMap() }
                                 runCatching { oldRt?.client?.forceClose() }
                                 runCatching { oldRt?.job?.cancel() }
                             }

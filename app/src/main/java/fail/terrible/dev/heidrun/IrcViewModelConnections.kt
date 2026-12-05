@@ -589,6 +589,8 @@ internal fun IrcViewModel.cleanupNetworkMaps(netId: String, resetReconnectState:
     if (resetReconnectState) {
         pingTimeoutTimestamps.remove(netId)
         reconnectAttempts.remove(netId)
+        // Disconnected on purpose, or gone: what was joined by hand isn't rejoined.
+        carriedManualJoins.remove(netId)
     }
     autoReconnectJobs.remove(netId)?.cancel()
     stableConnectionJobs.remove(netId)?.cancel()
@@ -828,7 +830,9 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
 
     val existing = runtimes.remove(netId)
     // Carry the manually joined channels over to the new runtime so they are rejoined.
-    val carriedManualJoins = existing?.manuallyJoinedChannels?.toMap().orEmpty()
+    // Or those kept when the last connection's runtime was dropped before this one started.
+    val kept = this.carriedManualJoins.remove(netId)
+    val carriedManualJoins = existing?.manuallyJoinedChannels?.toMap() ?: kept.orEmpty()
     if (existing != null) {
         runCatching { existing.client.forceClose("Reconnecting") }
         runCatching { existing.job?.cancel() }
@@ -1154,6 +1158,7 @@ fun IrcViewModel.reconnectNetwork(netId: String) {
         lastServerErrorByNet.remove(netId)
 
         val oldRt = runtimes.remove(netId)
+        oldRt?.let { carriedManualJoins[netId] = it.manuallyJoinedChannels.toMap() }
         runCatching { oldRt?.client?.disconnect(quitMsg) }
         runCatching { oldRt?.client?.forceClose() }
         runCatching { oldRt?.job?.cancel() }
@@ -1252,6 +1257,7 @@ internal fun IrcViewModel.dropConnectionForNetworkLoss(
             val wasUp = _state.value.connections[netId]?.connected == true
             rescheduleStsOnClose(netId)
             val oldRt = runtimes.remove(netId)
+            oldRt?.let { carriedManualJoins[netId] = it.manuallyJoinedChannels.toMap() }
             runCatching { oldRt?.client?.forceClose("Network lost") }
             runCatching { oldRt?.job?.cancel() }
             tidyAfterConnection(netId, statusText)

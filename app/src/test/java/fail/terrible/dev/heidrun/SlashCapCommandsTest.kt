@@ -51,13 +51,20 @@ class SlashCapCommandsTest {
         run { client.handleSlashCommand(line, buffer) }
         sync("after $line")
         assertTrue(line, server.pending().none { got -> registering.none { got.startsWith(it) } })
-        return events.drop(before).firstNotNullOf { ev ->
-            when (ev) {
-                is IrcEvent.Notice -> ev.text.takeIf { ev.from == "*" }
-                is IrcEvent.ServerText -> ev.text
-                else -> null
+        // A command's own reply comes by a way of its own, merged with the server's lines, so it
+        // may come after the marker.
+        var said: String? = null
+        waitFor {
+            said = events.drop(before).firstNotNullOfOrNull { ev ->
+                when (ev) {
+                    is IrcEvent.Notice -> ev.text.takeIf { ev.from == "*" }
+                    is IrcEvent.ServerText -> ev.text
+                    else -> null
+                }
             }
+            said != null
         }
+        return said!!
     }
 
     @Test

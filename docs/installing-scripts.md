@@ -38,7 +38,8 @@ Anyone can run a repository: see [running your own](https://github.com/CatsAreCo
 ## Other ways to add one
 
 - **Install from a link**, at the bottom of Browse scripts, downloads a `.hex` script from an
-  `https://` address.
+  `https://` address. It's named as its `@name` header says, or else after the file, and isn't
+  installed if you already have a script of that name.
 - **Import file** on the Scripts screen adds one from your phone.
 - **Paste** adds one you've copied.
 - **New script** on the Scripts screen asks for a name, then opens the editor to write one. It's

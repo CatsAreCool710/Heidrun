@@ -275,6 +275,9 @@ fun IrcViewModel.installScriptFromLink(link: String) {
                     ?: link.substringAfterLast('/').substringBefore('?').removeSuffix(".hex").lowercase().filter { it.isLetterOrDigit() || it == '_' }.take(32)
                 if (named.isBlank()) {
                     appContext.getString(R.string.catalogue_err_no_name)
+                } else if (scriptManager.read("$named.hex") != null) {
+                    // A script already there by that name is never replaced from a link.
+                    appContext.getString(R.string.catalogue_own_same_name, named)
                 } else {
                     beforeScriptReload()
                     scriptManager.installOff(named, source)

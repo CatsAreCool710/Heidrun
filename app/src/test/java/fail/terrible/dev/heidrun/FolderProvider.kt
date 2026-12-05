@@ -110,7 +110,10 @@ class FolderProvider : DocumentsProvider() {
 
     override fun queryDocument(documentId: String, projection: Array<out String>?): Cursor {
         guard()
-        return MatrixCursor(projection ?: docColumns).apply { row(this, fileOf(documentId)) }
+        // As Android's own provider: a document that's gone is FileNotFoundException, which
+        // DocumentsProvider.query answers with no cursor.
+        val file = fileOf(documentId).takeIf { it.exists() } ?: throw java.io.FileNotFoundException(documentId)
+        return MatrixCursor(projection ?: docColumns).apply { row(this, file) }
     }
 
     override fun queryChildDocuments(parentDocumentId: String, projection: Array<out String>?, sortOrder: String?): Cursor {

@@ -25,6 +25,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeFalse
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -127,6 +128,17 @@ class LogFolderTest {
         // A line written after the trim still lands.
         log("#q", "later")
         assertEquals(listOf("recent", "later"), logs.readTail("Libera", "#q", 10, tree).map { it.substringAfterLast(' ') })
+    }
+
+    @Test
+    fun aFileDeletedMeanwhileIsMadeAgain() {
+        // Windows won't delete a file that's open, as Android and Linux do; CI runs this.
+        assumeFalse(System.getProperty("os.name").orEmpty().startsWith("Windows"))
+        log("#c", "first")
+        assertTrue(File(folder, "Libera/#c.txt").delete())
+        log("#c", "second")
+        logs.flushAll()
+        assertEquals(listOf("second"), logs.readTail("Libera", "#c", 10, tree).map { it.substringAfterLast(' ') })
     }
 
     @Test

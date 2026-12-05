@@ -662,6 +662,14 @@ class LogWriter(private val ctx: Context) {
         // Per-file lock, shared with the internal path. The two key namespaces are distinct
         // (absolute paths against "$treeUri|…" composites) so they cannot collide.
         synchronized(writeLockFor(cacheKey)) {
+            // A document deleted while open is only unlinked, so writes to the old stream still
+            // succeed into a file no one can see. Drop it once the provider no longer finds it.
+            val openUri = safFileCache[cacheKey]
+            if (openUri != null && safWriters.peek(cacheKey) != null && !safDocumentExists(resolver, openUri)) {
+                safWriters.take(cacheKey)?.runCatching { close() }
+                safFileCache.remove(cacheKey)
+            }
+
             // Fast path: write through the open stream.
             val cached = safWriters.acquireExisting(cacheKey)
             if (cached != null) {
@@ -705,6 +713,11 @@ class LogWriter(private val ctx: Context) {
             }
         }
     }
+
+    /** False only when the provider finds no [uri]; a query it refuses counts as still there. */
+    private fun safDocumentExists(resolver: ContentResolver, uri: Uri): Boolean = runCatching {
+        resolver.query(uri, arrayOf(Document.COLUMN_DOCUMENT_ID), null, null, null)?.use { it.moveToFirst() } ?: false
+    }.getOrDefault(true)
 
     /**
      * Resolve the SAF document URI for [fileName] inside the [netDirName] subdirectory of

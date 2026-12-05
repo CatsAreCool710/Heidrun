@@ -9,6 +9,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Install from a link no longer replaces a script you already have of the same name, as Browse scripts and `/script install` don't.
 - Renaming a network to the same name in other capitals renames its folder of logs in a folder you chose, where it was renamed with " (1)" added and the network's logs went on in a new folder beside it.
 - Channels you joined yourself are rejoined after the phone's internet comes back, after `/reconnect`, and after moving to a server's secure port, not only after the server drops the connection.
+- A log file deleted from a folder you chose while Heidrun is writing it is made again with the next line, where the lines went on into the deleted file and were lost.
 ### Security
 - Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.
 - A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.

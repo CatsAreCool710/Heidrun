@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun.ui
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,8 +59,11 @@ class ComposerSuggestionsTest {
     private val input = mutableStateOf(TextFieldValue(""))
     private val sent = mutableListOf<String>()
     private val focus = FocusRequester()
+    /** What the composer is shown with; a test can change it while it's on screen. */
+    private val shown = mutableStateOf(UiState())
 
     private fun show(state: UiState = UiState(), nicks: List<String> = emptyList()) {
+        shown.value = state
         rule.setContent {
             ChatComposer(
                 boldActive = false, buffersByNet = emptyMap(), canBan = false, canKick = false, canTopic = false,
@@ -71,7 +75,7 @@ class ComposerSuggestionsTest {
                 onDraftChanged = { _, _, _ -> }, onSelectBuffer = {}, onSend = { sent += it }, onTypingChanged = {},
                 selBufName = "#chan", selNetId = "net", selected = "net::#chan", selectedBgColor = null, selectedFgColor = null,
                 onShowChanOpsChange = {}, onShowEmojiPickerChange = {}, onShowEncryptionDialogChange = {},
-                splitKey = { "net" to "#chan" }, state = state, typingNicks = emptySet(), underlineActive = false,
+                splitKey = { "net" to "#chan" }, state = shown.value, typingNicks = emptySet(), underlineActive = false,
                 viewModel = null, reviewLast = {}, reviewNext = {}, reviewPrevious = {},
                 sendNow = { sent += input.value.text },
                 inputState = input, conversationUi = remember { ConversationUiState() }, ui = remember { ChatScreenState() },
@@ -289,5 +293,24 @@ class ComposerSuggestionsTest {
         rule.runOnIdle { field.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEND) }
         assertEquals("/join ", input.value.text)
         assertEquals(emptyList<String>(), sent)
+    }
+
+    /** The keyboard's Enter key, as the field tells it when the keyboard connects. */
+    private fun enterStartsANewLine(): Boolean = rule.runOnIdle {
+        val info = EditorInfo()
+        field.onCreateInputConnection(info)
+        info.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION != 0
+    }
+
+    @Test
+    fun theOnScreenEnterSettingReachesTheFieldAndFollowsAChange() {
+        show()
+        assertTrue(enterStartsANewLine())
+        rule.runOnIdle { shown.value = shown.value.let { it.copy(settings = it.settings.copy(onScreenEnterSends = true)) } }
+        rule.waitForIdle()
+        assertEquals(false, enterStartsANewLine())
+        rule.runOnIdle { shown.value = shown.value.let { it.copy(settings = it.settings.copy(onScreenEnterSends = false)) } }
+        rule.waitForIdle()
+        assertTrue(enterStartsANewLine())
     }
 }

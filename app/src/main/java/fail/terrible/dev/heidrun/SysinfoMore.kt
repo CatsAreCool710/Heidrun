@@ -114,6 +114,17 @@ internal fun Context.brightness(): String? = quietly {
     listOfNotNull(pct, if (auto) "adaptive brightness" else null).joinToString(", ").ifBlank { null }
 }
 
+/**
+ * A media performance class, named for the Android version whose requirements it meets: API 30
+ * is 11, 31 is 12, 33 is 13, on from there. Null for none.
+ */
+internal fun performanceClassName(cls: Int): String? = when {
+    cls >= 33 -> "${cls - 20}"
+    cls >= 31 -> "12"
+    cls == 30 -> "11"
+    else -> null
+}
+
 /** Audio the phone has: spatial audio, low-latency and pro audio. */
 internal fun Context.audioFeatures(): List<String> = buildList {
     val pm = appContext.packageManager
@@ -129,9 +140,8 @@ internal fun Context.audioFeatures(): List<String> = buildList {
 internal fun Context.moreSoftware(): List<String> = buildList {
     quietly { android.webkit.WebView.getCurrentWebViewPackage()?.versionName?.substringBefore(' ') }
         ?.let { add("WebView $it") }
-    // Named for the Android version whose requirements it meets: API 31 is 12, 33 is 13, on from there.
-    if (Build.VERSION.SDK_INT >= 31) Build.VERSION.MEDIA_PERFORMANCE_CLASS.takeIf { it > 0 }
-        ?.let { add("performance class ${if (it >= 33) it - 20 else 12}") }
+    if (Build.VERSION.SDK_INT >= 31) performanceClassName(Build.VERSION.MEDIA_PERFORMANCE_CLASS)
+        ?.let { add("performance class $it") }
     if (Build.VERSION.SDK_INT >= 30) quietly { android.os.ext.SdkExtensions.getExtensionVersion(Build.VERSION_CODES.R) }
         ?.takeIf { it > 0 }?.let { add("extension level $it") }
 }

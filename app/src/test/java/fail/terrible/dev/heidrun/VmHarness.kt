@@ -53,8 +53,10 @@ internal class VmHarness(
     network: FakeIrcState.() -> Unit = {},
     /** Whether the app gets as far as the welcome; false when it's meant to quit before. */
     registers: Boolean = true,
+    /** The server echoes as echo-message has it; off for a test that answers each send itself. */
+    echoes: Boolean = true,
 ) {
-    val server = FakeIrcServer(caps, welcome).also { it.state.network() }
+    val server = FakeIrcServer(caps, welcome, echoes).also { it.state.network() }
     val ctx: Application = ApplicationProvider.getApplicationContext()
     // A settings store of this test's own, in its own folder, so what one test saves never
     // reaches the next, and one left mid-write can't hold the next up. Closed with the test.

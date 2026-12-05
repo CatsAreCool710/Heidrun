@@ -1,0 +1,69 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** A message of yours the server refuses is marked as not delivered, and the one it was. */
+class VmUndeliveredTest : VmTest() {
+    private fun VmHarness.say(text: String, where: String = "#c") = vm.sendInput(text, vm.bufKey(netId, where))
+
+    private fun label(line: String) = line.substringAfter("label=").substringBefore(';').substringBefore(' ')
+
+    private fun VmHarness.failed(where: String = "#c") = buffer(where)!!.messages.filter { it.failed }.map { it.text }
+
+    @Test
+    fun aRefusedMessageIsMarkedNotDelivered() {
+        val h = app(caps = "echo-message labeled-response batch", echoes = false)
+        h.join("#c", "bob")
+        h.say("hello there")
+        val sent = h.sent { it.endsWith("PRIVMSG #c :hello there") }
+        h.hear("@label=${label(sent)} :srv 404 me #c :Cannot send to channel")
+        h.waitFor { h.failed().isNotEmpty() }
+        assertEquals(listOf("hello there"), h.failed())
+    }
+
+    @Test
+    fun onlyTheNewestCopyOfARepeatedLineIsMarked() {
+        val h = app(caps = "echo-message labeled-response batch", echoes = false)
+        h.join("#c", "bob")
+        h.say("again")
+        h.hear("@label=${label(h.sent { it.endsWith(":again") })} :srv ACK")
+        h.say("again")
+        h.waitFor { h.server.pending().count { it.endsWith(":again") } == 2 }
+        val second = h.server.pending().last { it.endsWith(":again") }
+        h.hear("@label=${label(second)} :srv FAIL PRIVMSG CANNOT_SEND #c :No")
+        h.waitFor { h.failed().isNotEmpty() }
+        val mine = h.buffer("#c")!!.messages.filter { it.text == "again" }
+        assertEquals(listOf(false, true), mine.map { it.failed })
+    }
+
+    @Test
+    fun anAcceptedMessageIsntMarked() {
+        val h = app(caps = "echo-message labeled-response batch", echoes = false)
+        h.join("#c", "bob")
+        h.say("fine")
+        h.hear("@label=${label(h.sent { it.endsWith(":fine") })} :srv ACK")
+        assertTrue(h.failed().isEmpty())
+        assertFalse(h.buffer("#c")!!.messages.none { it.text == "fine" })
+    }
+}

@@ -673,6 +673,7 @@ fun IrcViewModel.scriptSendMessage(network: String?, buffer: String, text: Strin
             // An +AGE target refuses plain sends, so nothing is shown for one.
             val showLocally = !rt.client.hasCap("echo-message") && !ageOn(net, buffer)
             val key = resolveBufferKey(net, buffer)
+            if (otrHoldsBack(net, key, buffer)) return@runCatching
             val myNick = _state.value.connections[net]?.myNick ?: _state.value.myNick
             val enc = localEncryption(net, buffer)
             for (chunk in outgoingChunks(net, buffer, text)) {

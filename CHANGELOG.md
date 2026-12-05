@@ -11,7 +11,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Channels you joined yourself are rejoined after the phone's internet comes back, after `/reconnect`, and after moving to a server's secure port, not only after the server drops the connection.
 - A log file deleted from a folder you chose while Heidrun is writing it is made again with the next line, where the lines went on into the deleted file and were lost.
 - `/ban`, `/kb` and `/mute` on someone Heidrun hasn't seen say so when the server doesn't say who they are within 10 seconds, where the ban was dropped without a word.
-- After someone ends an Off-the-Record conversation, `/me`, `/slap`, `/flip` and `/sysinfo` to them show only that it wasn't sent, as a message does, where the line was also shown as if it had gone.
+- After someone ends an Off-the-Record conversation, `/me`, `/slap`, `/flip`, `/sysinfo` and a script's messages to them show only that it wasn't sent, as a message does, where the line was also shown as if it had gone.
 - `/redact` keeps the spacing in its reason as typed, where several spaces became one.
 ### Security
 - Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.

@@ -40,8 +40,9 @@ class VmOtrEndedTest : VmTest() {
     }
 
     /** In a private conversation with bob, who has started OTR with us and then ended it. */
-    private fun endedByBob(): VmHarness {
+    private fun endedByBob(caps: String = "echo-message"): VmHarness {
         val h = app(
+            caps = caps,
             network = { channel("#c", "bob") },
             // Unpaced, as the key exchange's long lines would otherwise wait their turn for seconds.
             profile = { copy(autoJoin = listOf(AutoJoinChannel("#c")), sendPace = SendPace.OFF) },
@@ -121,5 +122,19 @@ class VmOtrEndedTest : VmTest() {
     fun aTableFlipIsntShownAsSent() {
         val h = endedByBob()
         assertEquals(1, h.typed("/flip").size)
+    }
+
+    @Test
+    fun aScriptsMessageIsntShownAsSent() {
+        // Without echo-message, where a script's line is shown as it's sent.
+        val h = endedByBob(caps = "")
+        val before = h.lines("bob").size
+        val toBob = { h.server.pending().count { it.startsWith("PRIVMSG bob ") } }
+        val sentBefore = toBob()
+        h.vm.scriptSendMessage(h.netId, "bob", "from a script")
+        h.waitFor { h.lines("bob").drop(before).any { it.startsWith("*** Not sent:") } }
+        h.hear(":srv NOTICE me :settled")
+        assertEquals(sentBefore, toBob())
+        assertTrue(h.lines("bob").drop(before).toString(), h.lines("bob").none { "from a script" in it })
     }
 }

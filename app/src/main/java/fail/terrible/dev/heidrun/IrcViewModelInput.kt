@@ -756,6 +756,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     if (c != null) sendAgeText(netId, currentKey, bufferName, line)
                     else append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                 } else if (!isPseudoBuffer(bufferName) && c != null) {
+                    if (otrHoldsBack(netId, currentKey, bufferName)) return
                     val enc = localEncryption(netId, bufferName)
                     for (chunk in outgoingChunks(netId, bufferName, line)) {
                         val siId = c.privmsg(bufferName, chunk)
@@ -919,6 +920,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     }
                     return
                 }
+                if (otrHoldsBack(netId, currentKey, bufferName)) return
                 val myNick = _state.value.connections[netId]?.myNick ?: _state.value.myNick
                 val enc = localEncryption(netId, bufferName)
                 frames.forEachIndexed { i, f ->
@@ -1068,6 +1070,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         text = "*** " + appContext.getString(R.string.vm_age_no_action, target))
                     return
                 }
+                if (otrHoldsBack(netId, currentKey, target)) return
                 // Route through ctcp() so privmsg()'s E2E hook gets to encrypt
                 // the ACTION body when a per-target key is configured. Direct
                 // c.sendRaw("PRIVMSG …") would bypass that hook and ship the
@@ -1111,6 +1114,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         text = "*** " + appContext.getString(R.string.vm_age_no_action, target))
                     return
                 }
+                if (otrHoldsBack(netId, currentKey, target)) return
                 // Route through ctcp() so privmsg()'s E2E hook can encrypt the ACTION
                 // body when a per-target key is set, exactly like /me above.
                 val id = c.ctcp(target, "ACTION $msg")
@@ -1495,11 +1499,7 @@ private suspend fun IrcViewModel.runSingleInput(
         sendAgeText(netId, currentKey, bufferName, fullMessage)
         return
     }
-    // They ended the Off-the-Record conversation: nothing goes out until it's ended or restarted here.
-    if (otrState(netId, bufferName) == fail.terrible.dev.heidrun.crypto.OtrBridge.State.FINISHED) {
-        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_otr_not_sent, bufferName), doNotify = false)
-        return
-    }
+    if (otrHoldsBack(netId, currentKey, bufferName)) return
 
     val myNick = st.connections[netId]?.myNick ?: st.myNick
     val sendEncryption = localEncryption(netId, bufferName)
@@ -1605,6 +1605,16 @@ internal fun IrcViewModel.outgoingChunks(netId: String, bufferName: String, text
 /** True when +AGE is switched on for [target] on [netId]. */
 internal fun IrcViewModel.ageOn(netId: String, target: String): Boolean =
     ageEnabledPrefs.getBoolean(ageKey(netId, target), false)
+
+/**
+ * True, having said so in [currentKey], when [target] ended the Off-the-Record conversation:
+ * nothing goes out until it's ended or restarted here, so nothing is shown as sent either.
+ */
+internal fun IrcViewModel.otrHoldsBack(netId: String, currentKey: String, target: String): Boolean {
+    if (otrState(netId, target) != fail.terrible.dev.heidrun.crypto.OtrBridge.State.FINISHED) return false
+    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_otr_not_sent, target), doNotify = false)
+    return true
+}
 
 /**
  * Send [text] to [bufferName] over +AGE and echo it into [currentKey]: the channel group key

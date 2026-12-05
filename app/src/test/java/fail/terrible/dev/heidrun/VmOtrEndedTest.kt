@@ -66,6 +66,8 @@ class VmOtrEndedTest : VmTest() {
         pump { h.vm.otrState(h.netId, "bob") == State.ENCRYPTED && bob.state("me") == State.ENCRYPTED }
         bob.end("me")
         pump { h.vm.otrState(h.netId, "bob") == State.FINISHED }
+        // Its note is written just after, and mustn't be counted as what a test's typing added.
+        h.waitFor { h.lines("bob").any { "bob ended the Off-the-Record" in it } }
         return h
     }
 

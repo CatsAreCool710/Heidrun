@@ -121,11 +121,20 @@ object DccTls {
         return ssl
     }
 
-    /** Pins [peer]'s certificate the first time; refuses a different one after. */
+    /**
+     * Pins [peer]'s certificate the first time; refuses a different one after, or none where one
+     * was pinned, as leaving it out would otherwise get round the pin.
+     */
     private fun checkPin(ssl: SSLSocket, peer: String) {
         val store = pins ?: return
-        val fp = runCatching { (ssl.session.peerCertificates.firstOrNull() as? X509Certificate)?.let(::fingerprint) }.getOrNull() ?: return
+        val fp = runCatching { (ssl.session.peerCertificates.firstOrNull() as? X509Certificate)?.let(::fingerprint) }.getOrNull()
         val known = store.get(peer)
+        if (fp == null) {
+            // Without a certificate there's nothing to pin; that's only fine if none was before.
+            if (known == null) return
+            runCatching { ssl.close() }
+            throw PeerChanged(peer)
+        }
         if (known == null) store.set(peer, fp)
         else if (!known.equals(fp, ignoreCase = true)) {
             runCatching { ssl.close() }

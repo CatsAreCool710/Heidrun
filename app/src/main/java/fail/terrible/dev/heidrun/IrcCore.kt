@@ -1006,7 +1006,8 @@ class IrcClient(val config: IrcConfig) {
     /**
      * Build a domain-wildcard mask from a hostname.
      * `foo.bar.isp.example` → `*!*@*.isp.example`; keeps the final two labels, wildcards
-     * the rest. IPv4-ish strings (all-numeric labels) are passed through as `*!*@<host>`
+     * the rest, or three under a country's second level, as in `*.isp.co.uk`, so the mask isn't
+     * all of .co.uk. IPv4-ish strings (all-numeric labels) are passed through as `*!*@<host>`
      * so we don't produce meaningless `*.1.2` masks.
      */
     private fun buildDomainMask(host: String): String {
@@ -1016,9 +1017,17 @@ class IrcClient(val config: IrcConfig) {
         // IPv6 literal (contains ':') — can't meaningfully domain-wildcard; fall back to host.
         if (host.contains(':')) return "*!*@$host"
         val labels = host.split('.')
-        return if (labels.size <= 2) "*!*@$host"
-        else "*!*@*." + labels.takeLast(2).joinToString(".")
+        val underCountry = labels.size >= 3 && labels.last().length == 2 &&
+            labels[labels.size - 2].lowercase() in COUNTRY_SECOND_LEVELS
+        val keep = if (underCountry) 3 else 2
+        return if (labels.size <= keep) "*!*@$host"
+        else "*!*@*." + labels.takeLast(keep).joinToString(".")
     }
+
+    /** Second-level names countries register under, as in co.uk, com.au and net.br. */
+    private val COUNTRY_SECOND_LEVELS = setOf(
+        "co", "com", "net", "org", "gov", "edu", "ac", "ne", "or", "go", "gob", "gv", "mil", "ltd", "plc", "sch", "nom",
+    )
 
     /**
      * A ban waiting for WHOIS to supply the host or account. [quiet] uses +q; [alsoKick] kicks with

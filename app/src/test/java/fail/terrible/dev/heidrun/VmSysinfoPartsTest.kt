@@ -1,0 +1,165 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import android.content.Context
+import android.content.Intent
+import android.os.BatteryManager
+import android.provider.Settings
+import androidx.test.core.app.ApplicationProvider
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.robolectric.Shadows.shadowOf
+
+/** What /sysinfo's parts say, from the phone as Android tells it. */
+class VmSysinfoPartsTest : VmTest() {
+    private val ctx: Context = ApplicationProvider.getApplicationContext()
+    private val zone = java.util.TimeZone.getDefault()
+    @After fun zoneBack() = java.util.TimeZone.setDefault(zone)
+
+    private fun battery(vararg extras: Pair<String, Any>) {
+        val i = Intent(Intent.ACTION_BATTERY_CHANGED)
+        for ((k, v) in extras) when (v) {
+            is Int -> i.putExtra(k, v)
+            is String -> i.putExtra(k, v)
+        }
+        @Suppress("DEPRECATION") ctx.sendStickyBroadcast(i)
+    }
+
+    @Test
+    fun performanceClassesAreNamedForTheirAndroid() {
+        assertEquals("11", performanceClassName(30))
+        assertEquals("12", performanceClassName(31))
+        assertEquals("12", performanceClassName(32))
+        assertEquals("13", performanceClassName(33))
+        assertEquals("15", performanceClassName(35))
+        assertNull(performanceClassName(0))
+    }
+
+    @Test
+    fun brightnessAsSetAndWhetherItAdjusts() {
+        val cr = ctx.contentResolver
+        Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL)
+        Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS, 128)
+        assertEquals("brightness 50%", ctx.brightness())
+        // The lowest setting isn't read as off.
+        Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS, 1)
+        Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC)
+        assertEquals("brightness 1%, adaptive brightness", ctx.brightness())
+        Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS, 255)
+        assertEquals("brightness 100%, adaptive brightness", ctx.brightness())
+    }
+
+    @Test
+    fun chargingFromWhatAndHowFast() {
+        battery(BatteryManager.EXTRA_PLUGGED to 0, BatteryManager.EXTRA_VOLTAGE to 3850)
+        assertEquals("not charging, 3.85 V", ctx.chargingInfo())
+        battery(BatteryManager.EXTRA_PLUGGED to BatteryManager.BATTERY_PLUGGED_USB, BatteryManager.EXTRA_VOLTAGE to 5000)
+        // Microamps, negative on some phones: its size is what counts.
+        shadowOf(ctx.getSystemService(BatteryManager::class.java)).setIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW, -1_500_000)
+        assertTrue(ctx.chargingInfo()!!, ctx.chargingInfo()!!.startsWith("from USB, 5.00 V, 7.5 W"))
+        battery(BatteryManager.EXTRA_PLUGGED to BatteryManager.BATTERY_PLUGGED_WIRELESS)
+        assertTrue(ctx.chargingInfo()!!, ctx.chargingInfo()!!.startsWith("from wireless"))
+    }
+
+    @Test
+    fun batteryHealthInEitherUnit() {
+        val h = app { copy(sysinfoEnabled = true) }
+        battery(BatteryManager.EXTRA_HEALTH to BatteryManager.BATTERY_HEALTH_GOOD, BatteryManager.EXTRA_TEMPERATURE to 315,
+            BatteryManager.EXTRA_TECHNOLOGY to "Li-ion")
+        assertTrue(h.vm.sysinfoValue("batteryhealth")!!, h.vm.sysinfoValue("batteryhealth")!!.startsWith("good, 31.5°C, Li-ion"))
+        h.vm.updateSettings { copy(sysinfoFahrenheit = true) }
+        h.waitFor { h.vm.state.value.settings.sysinfoFahrenheit }
+        assertTrue(h.vm.sysinfoValue("batteryhealth")!!.startsWith("good, 88.7°F"))
+    }
+
+    @Test
+    fun theSettingsThePhoneIsIn() {
+        val cr = ctx.contentResolver
+        Settings.Global.putInt(cr, Settings.Global.AIRPLANE_MODE_ON, 1)
+        Settings.Global.putInt(cr, Settings.Global.AUTO_TIME, 0)
+        ctx.getSystemService(android.media.AudioManager::class.java).ringerMode = android.media.AudioManager.RINGER_MODE_VIBRATE
+        val state = ctx.phoneState()!!
+        for (said in listOf("airplane mode on", "vibrate", "automatic time off")) assertTrue(state, said in state)
+        Settings.Global.putInt(cr, Settings.Global.AIRPLANE_MODE_ON, 0)
+        assertTrue(ctx.phoneState()!!.contains("airplane mode off"))
+    }
+
+    @Test
+    fun howThePhoneIsSecured() {
+        shadowOf(ctx.getSystemService(android.app.KeyguardManager::class.java)).setIsDeviceSecure(false)
+        assertTrue(ctx.securityInfo()!!.startsWith("no screen lock"))
+        shadowOf(ctx.getSystemService(android.app.KeyguardManager::class.java)).setIsDeviceSecure(true)
+        shadowOf(ctx.getSystemService(android.app.admin.DevicePolicyManager::class.java))
+            .setStorageEncryptionStatus(android.app.admin.DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE_PER_USER)
+        shadowOf(ctx.packageManager).setSystemFeature(android.content.pm.PackageManager.FEATURE_STRONGBOX_KEYSTORE, true)
+        assertEquals("screen lock set, encrypted, StrongBox", ctx.securityInfo())
+    }
+
+    @Test
+    fun theClockAndNothingElseAttached() {
+        Settings.System.putString(ctx.contentResolver, Settings.System.TIME_12_24, "24")
+        assertTrue(ctx.regionInfo()!!, "; 24-hour clock" in ctx.regionInfo()!!)
+        Settings.System.putString(ctx.contentResolver, Settings.System.TIME_12_24, "12")
+        assertTrue("; 12-hour clock" in ctx.regionInfo()!!)
+        assertEquals("none", ctx.otherInputs())
+    }
+
+    @Test
+    fun theCarrierWhereItsFromAndRoaming() {
+        val h = app { copy(sysinfoEnabled = true) }
+        val tm = shadowOf(ctx.getSystemService(android.telephony.TelephonyManager::class.java))
+        tm.setNetworkOperatorName("Example Mobile")
+        tm.setSimCountryIso("gb")
+        tm.setNetworkCountryIso("fr")
+        tm.setIsNetworkRoaming(true)
+        assertTrue(h.vm.sysinfoValue("carrier")!!, h.vm.sysinfoValue("carrier")!!.startsWith("Example Mobile, SIM GB, network FR, roaming"))
+    }
+
+    @Test
+    fun theTimeZoneTheNameAndTheRestarts() {
+        val h = app { copy(sysinfoEnabled = true) }
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("Asia/Kolkata"))
+        assertEquals("Time zone: Asia/Kolkata (UTC+05:30)", h.vm.sysInfoPart("timezone"))
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))
+        assertEquals("UTC (UTC+00:00)", h.vm.sysinfoValue("timezone"))
+
+        Settings.Global.putString(ctx.contentResolver, Settings.Global.DEVICE_NAME, "Alice's phone")
+        assertEquals("Device name: Alice's phone", h.vm.sysInfoPart("devicename"))
+        Settings.Global.putInt(ctx.contentResolver, Settings.Global.BOOT_COUNT, 0)
+        assertNull(h.vm.sysInfoPart("restarts"))
+        Settings.Global.putInt(ctx.contentResolver, Settings.Global.BOOT_COUNT, 42)
+        assertEquals("Times started: 42", h.vm.sysInfoPart("restarts"))
+    }
+
+    @Test
+    fun batterySaverAndHeidrunsOwnCounts() {
+        val h = app { copy(sysinfoEnabled = true) }
+        shadowOf(ctx.getSystemService(android.os.PowerManager::class.java)).setIsPowerSaveMode(true)
+        assertTrue(h.vm.sysinfoValue("power")!!.startsWith("battery saver on"))
+        h.join("#c")
+        val heidrun = h.vm.sysinfoValue("heidrun")!!
+        assertTrue(heidrun, heidrun.endsWith("on 1 network, 1 channel"))
+        assertTrue(h.vm.sysinfoValue("sleep")!!.startsWith("awake "))
+        assertNull(h.vm.sysInfoPart("no such part"))
+    }
+}

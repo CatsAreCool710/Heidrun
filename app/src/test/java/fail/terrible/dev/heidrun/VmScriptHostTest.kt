@@ -126,11 +126,12 @@ class VmScriptHostTest : VmTest() {
         val h = app()
         h.newSpeech()
         h.vm.scriptSpeak("\u0002bold\u0002 " + "x".repeat(600), interrupt = true)
-        var said = emptyList<String>()
-        h.waitFor { h.newSpeech().also { said = it }.isNotEmpty() }
-        assertTrue(said.single().startsWith("bold xxx"))
-        assertTrue(said.single().endsWith("…"))
-        assertTrue(said.single().length <= 501)
+        // Only the script's: something else may be said as it settles after connecting.
+        var said: String? = null
+        h.waitFor { said = h.newSpeech().firstOrNull { it.startsWith("bold") } ?: said; said != null }
+        assertTrue(said!!.startsWith("bold xxx"))
+        assertTrue(said!!.endsWith("…"))
+        assertTrue(said!!.length <= 501)
     }
 
     @Test

@@ -1,0 +1,147 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+
+/**
+ * Logs saved to a folder someone picked: written into a folder for each network, read back,
+ * searched, renamed with the network, kept for their days, and a folder that can't be reached
+ * noticed rather than written to blindly.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class LogFolderTest {
+    private val ctx = ApplicationProvider.getApplicationContext<Context>()
+    private val folder = File(ctx.cacheDir, "picked-${System.nanoTime()}")
+    private val tree = FolderProvider.install(folder).toString()
+    private val logs = LogWriter(ctx)
+    private val day = 24L * 60 * 60 * 1000
+
+    @After fun close() = logs.closeAll()
+
+    private fun stamp(ms: Long) =
+        java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().replace('T', ' ').take(19)
+
+    private fun log(buffer: String, text: String, ms: Long = System.currentTimeMillis(), net: String = "Libera") =
+        assertNull(logs.append(net, buffer, "${stamp(ms)} $text", tree, ms))
+
+    private fun text(path: String) = File(folder, path).readText()
+    private fun names(net: String = "Libera") = File(folder, net).list()?.sorted().orEmpty()
+
+    @Test
+    fun linesGoInTheNetworksFolderAndReadBack() {
+        log("#heidrun", "one")
+        log("#heidrun", "two")
+        log("*server*", "motd")
+        logs.flushAll()
+        assertEquals(listOf("#heidrun.txt", "server.txt"), names())
+        assertEquals(2, text("Libera/#heidrun.txt").lines().count { it.isNotEmpty() })
+        assertEquals(listOf("one", "two"), logs.readTail("Libera", "#heidrun", 10, tree).map { it.substringAfterLast(' ') })
+        assertEquals(listOf("two"), logs.readTail("Libera", "#heidrun", 1, tree).map { it.substringAfterLast(' ') })
+    }
+
+    @Test
+    fun aNameAFolderWouldRefuseIsMadeSafe() {
+        log("a/b:c", "x", net = "Net:Work")
+        assertEquals(listOf("a_b_c.txt"), names("Net_Work"))
+    }
+
+    @Test
+    fun eachDayHasItsFileAndTheTailReadsAcrossThem() {
+        logs.split = LogSplit.DAY
+        val now = System.currentTimeMillis()
+        log("#c", "old", now - 2 * day)
+        log("#c", "new", now)
+        assertEquals(2, names().size)
+        assertEquals(listOf("old", "new"), logs.readTail("Libera", "#c", 10, tree).map { it.substringAfterLast(' ') })
+    }
+
+    @Test
+    fun searchFindsLinesInTheFolder() {
+        log("#c", "needle here")
+        log("#c", "hay")
+        log("#d", "another needle", net = "OFTC")
+        val (hits, more) = logs.search(LogSearch.parse("needle"), null, null, tree)
+        assertFalse(more)
+        assertEquals(setOf("Libera", "OFTC"), hits.map { it.networkDir }.toSet())
+        assertEquals(1, logs.search(LogSearch.parse("needle"), "OFTC", null, tree).first.size)
+    }
+
+    @Test
+    fun theFolderFollowsARenamedNetwork() {
+        log("#c", "before")
+        logs.renameNetwork("Libera", "LiberaChat", tree)
+        assertTrue(File(folder, "LiberaChat/#c.txt").exists())
+        log("#c", "after", net = "LiberaChat")
+        assertEquals(listOf("before", "after"), logs.readTail("LiberaChat", "#c", 10, tree).map { it.substringAfterLast(' ') })
+
+        // Only the capitals: the folder follows, rather than ending up as another folder
+        // beside a new one, as shared storage doesn't tell capitals apart.
+        logs.renameNetwork("LiberaChat", "liberachat", tree)
+        assertEquals(listOf("liberachat"), folder.list()!!.toList())
+        log("#c", "lower", net = "liberachat")
+        assertEquals(listOf("before", "after", "lower"), logs.readTail("liberachat", "#c", 10, tree).map { it.substringAfterLast(' ') })
+    }
+
+    @Test
+    fun oldLogsGoAndAConversationsFileLosesOnlyItsOldLines() {
+        logs.split = LogSplit.DAY
+        val now = System.currentTimeMillis()
+        log("#c", "ancient", now - 40 * day)
+        log("#c", "recent", now)
+        logs.split = LogSplit.NONE
+        log("#q", "ancient", now - 40 * day)
+        log("#q", "recent", now)
+        logs.flushAll()
+        logs.purgeOlderThan(30, tree)
+        assertEquals(listOf("recent"), logs.readTail("Libera", "#c", 10, tree).map { it.substringAfterLast(' ') })
+        assertEquals(listOf("recent"), logs.readTail("Libera", "#q", 10, tree).map { it.substringAfterLast(' ') })
+        // A line written after the trim still lands.
+        log("#q", "later")
+        assertEquals(listOf("recent", "later"), logs.readTail("Libera", "#q", 10, tree).map { it.substringAfterLast(' ') })
+    }
+
+    @Test
+    fun aFolderThatCantBeReachedIsNoticedAndTriedAgainOnceRepicked() {
+        FolderProvider.refuse = true
+        logs.append("Libera", "#c", "lost", tree)
+        assertEquals(setOf(tree), logs.unreadableTreeUrisFlow.value)
+        assertEquals(emptyList<String>(), logs.readTail("Libera", "#c", 10, tree))
+
+        FolderProvider.refuse = false
+        log("#c", "still skipped")
+        assertFalse(File(folder, "Libera").exists())
+        logs.clearUnreadable(tree)
+        assertEquals(emptySet<String>(), logs.unreadableTreeUrisFlow.value)
+        log("#c", "written")
+        assertEquals(listOf("written"), logs.readTail("Libera", "#c", 10, tree).map { it.substringAfterLast(' ') })
+    }
+}

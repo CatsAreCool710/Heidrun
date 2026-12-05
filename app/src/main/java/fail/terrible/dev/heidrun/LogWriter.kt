@@ -344,8 +344,14 @@ class LogWriter(private val ctx: Context) {
             val resolver = ctx.contentResolver
             val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
             val old = findChild(resolver, treeUri, rootDocId, from) ?: return@runCatching
-            if (caseOnly || findChild(resolver, treeUri, rootDocId, to) == null) {
-                DocumentsContract.renameDocument(resolver, DocumentsContract.buildDocumentUriUsingTree(treeUri, old.first), to)
+            val oldUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, old.first)
+            if (caseOnly) {
+                // Shared storage doesn't tell capitals apart, so a provider takes the new name
+                // as taken by the folder itself and adds " (1)": by way of another name instead.
+                val step = DocumentsContract.renameDocument(resolver, oldUri, "$to.renaming") ?: oldUri
+                DocumentsContract.renameDocument(resolver, step, to)
+            } else if (findChild(resolver, treeUri, rootDocId, to) == null) {
+                DocumentsContract.renameDocument(resolver, oldUri, to)
             }
         }
     }

@@ -1,0 +1,235 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import android.app.Notification
+import android.app.NotificationManager
+import android.os.Looper
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.robolectric.Shadows.shadowOf
+
+/**
+ * Repeat alerts, caller ID, error notifications, the connection notification, and which
+ * network and conversation a pushed message is about.
+ */
+class VmNotificationsMoreTest : VmTest() {
+    private val VmHarness.nm get() = ctx.getSystemService(NotificationManager::class.java)
+
+    /** [buffer]'s conversation notification as posted now, or null when it isn't in the shade. */
+    private fun VmHarness.conversation(buffer: String): Notification? =
+        shadowOf(nm).getNotification(NotificationHelper.notifTagFor(netId, buffer), NotificationHelper.NOTIF_ID_CONVERSATION)
+
+    /** The time until the next repeat alert, gone by. */
+    private fun twoMinutesPass() =
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(REPEAT_ALERT_INTERVAL_MS))
+
+    private val anHourFromNow get() = System.currentTimeMillis() + 3_600_000L
+
+    // Repeat alerts.
+
+    /** A private message from alice in the background, with Repeat alerts at [times]. */
+    private fun aPrivateMessageWithRepeats(times: Int, more: UiSettings.() -> UiSettings = { this }): VmHarness {
+        val h = app(settings = { copy(repeatAlerts = times).more() })
+        h.background()
+        h.hear(":alice!a@h PRIVMSG me :are you there")
+        return h
+    }
+
+    private fun VmHarness.repeating(buffer: String) = vm.bufKey(netId, buffer) in vm.repeatAlertJobs
+
+    @Test
+    fun repeatAlertsComeAsOftenAsSetThenStop() {
+        val h = aPrivateMessageWithRepeats(2)
+        h.waitFor { h.repeating("alice") }
+        val first = h.conversation("alice")!!
+        twoMinutesPass()
+        h.waitFor { h.conversation("alice") !== first }
+        val second = h.conversation("alice")
+        twoMinutesPass()
+        h.waitFor { h.conversation("alice") !== second }
+        h.waitFor { !h.repeating("alice") }
+    }
+
+    @Test
+    fun dismissingTheConversationEndsTheRepeats() {
+        val h = aPrivateMessageWithRepeats(3)
+        h.waitFor { h.repeating("alice") }
+        h.nm.cancel(NotificationHelper.notifTagFor(h.netId, "alice"), NotificationHelper.NOTIF_ID_CONVERSATION)
+        twoMinutesPass()
+        h.waitFor { !h.repeating("alice") }
+        // Not brought back.
+        assertNull(h.conversation("alice"))
+    }
+
+    @Test
+    fun comingBackToHeidrunEndsTheRepeats() {
+        val h = aPrivateMessageWithRepeats(3)
+        h.waitFor { h.repeating("alice") }
+        val first = h.conversation("alice")
+        AppVisibility.isForeground = true
+        twoMinutesPass()
+        h.waitFor { !h.repeating("alice") }
+        assertTrue(h.conversation("alice") === first)
+    }
+
+    @Test
+    fun turningRepeatsDownMeanwhileEndsThem() {
+        val h = aPrivateMessageWithRepeats(3)
+        h.waitFor { h.repeating("alice") }
+        h.vm.updateSettings { copy(repeatAlerts = 0) }
+        h.waitFor { h.vm.state.value.settings.repeatAlerts == 0 }
+        twoMinutesPass()
+        h.waitFor { !h.repeating("alice") }
+    }
+
+    @Test
+    fun doNotDisturbHasNoRepeats() {
+        val h = aPrivateMessageWithRepeats(3) { copy(dndUntilMs = anHourFromNow) }
+        h.waitFor { h.conversation("alice") != null }
+        assertFalse(h.repeating("alice"))
+    }
+
+    // Caller ID.
+
+    private val blocked = ":srv 718 me spammer s@host.example :is messaging you, and you have umode +g."
+
+    @Test
+    fun someoneCallerIdBlockedNotifiesOnceAMinuteWithAccept() {
+        val h = app()
+        h.background()
+        h.hear(blocked)
+        val title = h.ctx.getString(R.string.notif_callerid_title, "spammer")
+        h.waitFor { h.notifications().any { title in it && h.ctx.getString(R.string.notif_callerid_text, "Test") in it } }
+        val posted = shadowOf(h.nm).allNotifications.single { it.extras.getCharSequence("android.title") == title }
+        assertEquals(listOf(h.ctx.getString(R.string.notif_callerid_accept)), posted.actions.map { it.title.toString() })
+
+        // Within the minute, not again.
+        h.nm.cancelAll()
+        h.hear(blocked)
+        assertFalse(h.notifications().any { title in it })
+
+        h.vm.acceptCallerFromNotification(h.netId, "spammer")
+        h.sent { it == "ACCEPT spammer" }
+    }
+
+    @Test
+    fun callerIdFollowsPrivateMessageNotifications() {
+        val h = app(settings = { copy(notifyOnPrivateMessages = false) })
+        h.background()
+        h.hear(blocked)
+        assertFalse(h.notifications().any { "spammer" in it })
+    }
+
+    // Errors from the server.
+
+    /**
+     * The error notifications posted now. An ERROR that ends the connection isn't one: Connection
+     * lost gives its reason.
+     */
+    private fun VmHarness.errorNotifications() = shadowOf(nm).allNotifications
+        .filter { it.channelId == NotificationHelper.CH_ERROR }
+        .map { it.extras.getCharSequence("android.title").toString() + ": " + it.extras.getCharSequence("android.text") }
+
+    private val failed = ":srv FAIL NICK NICKNAME_RESERVED :Nickname is reserved by a different account"
+
+    @Test
+    fun aServerErrorNotifiesOnlyWhereAskedFor() {
+        val h = app(profile = { copy(notifyOnErrors = true) })
+        h.background()
+        h.hear(failed)
+        // Titled with the network's name, not *server*.
+        h.waitFor { h.errorNotifications() == listOf("Test: FAIL NICK NICKNAME_RESERVED: Nickname is reserved by a different account") }
+    }
+
+    @Test
+    fun aServerErrorDoesntNotifyWithoutTheSetting() {
+        val h = app()
+        h.background()
+        h.hear(failed)
+        assertTrue(h.lines("*server*").any { "NICKNAME_RESERVED" in it })
+        assertEquals(emptyList<String>(), h.errorNotifications())
+    }
+
+    @Test
+    fun aTimeoutIsntNotifiedAsAnError() {
+        val h = app(profile = { copy(notifyOnErrors = true) })
+        h.background()
+        h.vm.handleEvent(h.netId, IrcEvent.Error("Read timed out"))
+        h.vm.handleEvent(h.netId, IrcEvent.Error("Nickname is reserved", transient = true))
+        h.waitFor { h.lines("*server*").any { "Nickname is reserved" in it } }
+        assertEquals(emptyList<String>(), h.errorNotifications())
+    }
+
+    // The connection notification.
+
+    @Test
+    fun theConnectionNotificationNamesTheServerAndItsState() {
+        val h = app(settings = { copy(showConnectionStatusNotification = true, keepAliveInBackground = false) })
+        val label = "Test, 127.0.0.1:${h.server.port}"
+        h.waitFor { h.notifications().any { it.trim() == label + " " + h.ctx.getString(R.string.vm_status_connected) } }
+
+        h.vm.updateSettings { copy(showConnectionStatusNotification = false) }
+        h.waitFor { !h.vm.state.value.settings.showConnectionStatusNotification }
+        h.vm.refreshConnectionNotification()
+        h.waitFor { h.notifications().none { label in it } }
+    }
+
+    // Which network and conversation a pushed message is about.
+
+    @Test
+    fun onlyTheConversationOnScreenIsActivelyVisible() {
+        val h = app()
+        h.join("#Chan", "alice")
+        h.look("#Chan")
+        // A push names its target as the server spells it.
+        assertTrue(h.vm.isBufferActivelyVisible("#chan"))
+        assertFalse(h.vm.isBufferActivelyVisible("#other"))
+        assertFalse(h.vm.isBufferActivelyVisible(""))
+        h.background()
+        assertFalse(h.vm.isBufferActivelyVisible("#chan"))
+    }
+
+    @Test
+    fun aPushedMessageBelongsToTheNetworkWithThatConversation() {
+        val h = app()
+        h.join("#c", "alice")
+        assertEquals(h.netId to "Test", h.vm.networkForPushTarget("#C"))
+        assertNull(h.vm.networkForPushTarget("#nowhere"))
+        assertNull(h.vm.networkForPushTarget(""))
+    }
+
+    @Test
+    fun aZncPushIsAboutTheNetworkZncNames() {
+        val h = app()
+        val base = h.vm.state.value.networks.single { it.id == h.netId }
+        h.suspending { h.repo.upsertNetwork(base.copy(id = "libera", name = "Libera", bouncerNetworkName = "libera")) }
+        h.waitFor { h.vm.state.value.networks.any { it.id == "libera" } }
+
+        assertEquals("libera" to "Libera", h.vm.zncPushNetwork(h.netId, "Libera"))
+        // ZNC's name for no network, or none given: the one it was set up from.
+        assertEquals(h.netId to "Test", h.vm.zncPushNetwork(h.netId, "(No network)"))
+        assertEquals(h.netId to "Test", h.vm.zncPushNetwork(h.netId, null))
+        // One not imported: still told apart.
+        assertEquals(h.netId to "Test – oftc", h.vm.zncPushNetwork(h.netId, "oftc"))
+    }
+}

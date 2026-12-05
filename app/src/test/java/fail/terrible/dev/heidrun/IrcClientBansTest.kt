@@ -49,6 +49,9 @@ class IrcClientBansTest {
         reason: String = "",
     ) = run { client.applyBanOrQueue("#c", nick, type, quiet, kick, reason) }
 
+    /** WHOISes answered, so each one's sync waits for its own marker. */
+    private var whoises = 0
+
     /** Answers the WHOIS for [nick] as the server would: who they are, their account, the end. */
     private fun IrcTestHarness.whois(nick: String, user: String = "bobby", host: String = "a.b.isp.example", account: String? = null) {
         server.expect { it == "WHOIS $nick $nick" }
@@ -56,7 +59,7 @@ class IrcClientBansTest {
         account?.let { server.send(":srv 330 me $nick $it :is logged in as") }
         server.send(":srv 318 me $nick :End of /WHOIS list.")
         // Handled before the next ban, which would otherwise be waiting when this end arrives.
-        sync("whois $nick")
+        sync("whois $nick ${++whoises}")
     }
 
     private fun IrcTestHarness.mode() = server.expect { it.startsWith("MODE ") }

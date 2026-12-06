@@ -202,6 +202,7 @@ fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
     for (net in st.networks) {
         names.network(net.name)
         names.server(net.host)
+        names.server(net.proxyHost)
         names.nick(net.nick)
         net.altNick?.let { names.nick(it) }
         runtimes[net.id]?.myNick?.let { names.nick(it) }

@@ -3310,7 +3310,7 @@ class IrcClient(val config: IrcConfig) {
 						// SASL numerics: emitted as Status/Error by IrcSession's CAP state
 						// machine. Suppress the raw-form fallback so the user sees each
 						// event once, not twice.
-						"903","904","905","906","907","908"
+						"902","903","904","905","906","907","908"
 					)
 				) {
 					// surface unknown numerics in a readable form, even if raw server lines are hidden.

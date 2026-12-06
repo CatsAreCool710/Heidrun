@@ -96,6 +96,23 @@ class VmAuthTest : VmTest() {
         assertEquals(null, h.account())
     }
 
+    @Test
+    fun aSaslUsernameOtherThanTheNickOnBitlBeeIsAFailedLogin() {
+        // BitlBee answers it with 902 alone, so nothing else ends the exchange.
+        val h = app(
+            caps = "echo-message sasl=SCRAM-SHA-256",
+            profile = {
+                copy(saslEnabled = true, saslMechanism = SaslMechanism.SCRAM_SHA_256, saslAuthcid = "other", saslPassword = "hunter2",
+                    saslDisconnectOnFail = false)
+            },
+            network = { account("other", "hunter2"); saslNickOnly = true },
+        )
+        // Said, and the connection carries on without the login, as the profile asks.
+        h.waitFor { h.lines("*server*").any { "Your SASL username does not match your nickname" in it } }
+        assertTrue(h.vm.runtimes[h.netId]?.client?.registered == true)
+        assertEquals(null, h.account())
+    }
+
     /** QuakeNet, with Q's AUTH as the Service auth command. */
     private fun quakeNet(password: String) = app(
         profile = { copy(serviceAuthCommand = "/msg Q@CServe.quakenet.org AUTH me $password", autoJoin = listOf(AutoJoinChannel("#c"))) },

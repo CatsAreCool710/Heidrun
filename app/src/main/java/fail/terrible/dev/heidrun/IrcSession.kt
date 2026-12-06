@@ -447,11 +447,12 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                 maybeCapEnd(out)
                 return out
             }
-            "904", "905", "906", "907" -> {
+            "902", "904", "905", "906", "907" -> {
                 saslDone = true; saslInProgress = false
                 val reason = m.trailing ?: ""
                 // 904/905/906 mean the credentials were rejected, so emit AuthFailed once (bouncers
-                // can repeat the numeric). 907 is benign and excluded.
+                // can repeat the numeric). 907 is benign and excluded. 902 is a locked account, or
+                // on BitlBee a SASL username other than the nick, which it sends with no 904 after.
                 if (m.command != "907" && !saslAuthFailedEmitted) {
                     saslAuthFailedEmitted = true
                     out += IrcAction.EmitAuthFailed(

@@ -183,6 +183,11 @@ internal class FakeIrcState(
     }
     private fun failed(): List<String> { saslMech = null; return listOf(":srv 904 $nick :SASL authentication failed") }
 
+    /** SASL logs in only as the nick, as BitlBee has it: another username gets 902 and nothing more. */
+    @Volatile var saslNickOnly = false
+    private fun notTheNick(user: String): List<String>? =
+        if (saslNickOnly && user != nick) { saslMech = null; listOf(":srv 902 $nick :Your SASL username does not match your nickname") } else null
+
     /**
      * SASL, as the server's side of it: PLAIN, "authzid\0authcid\0password" as base64, and
      * SCRAM-SHA-256 as RFC 5802 and 7677 have it, where the password itself is never sent.
@@ -200,6 +205,7 @@ internal class FakeIrcState(
         val text = if (param == "+") "" else runCatching { String(b64.decode(param), Charsets.UTF_8) }.getOrNull() ?: return failed()
         return if (saslMech == "PLAIN") {
             val parts = text.split('\u0000')
+            if (parts.size == 3) notTheNick(parts[1])?.let { return it }
             if (parts.size == 3 && accounts[fold(parts[1])] == parts[2]) ok(parts[1]) else failed()
         } else scram(text)
     }
@@ -215,6 +221,7 @@ internal class FakeIrcState(
                 scramClientFirstBare = text.substringAfter(",,")
                 val attrs = scramClientFirstBare.split(',').associate { it.substringBefore('=') to it.substringAfter('=') }
                 scramUser = attrs["n"].orEmpty()
+                notTheNick(scramUser)?.let { scramClientFirstBare = ""; return it }
                 val password = accounts[fold(scramUser)]
                 val salt = "heidrun-test-salt".toByteArray()
                 // An unknown user is answered all the same, and fails at the proof.

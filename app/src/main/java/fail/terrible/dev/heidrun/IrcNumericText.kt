@@ -39,7 +39,7 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
             // nick display silently; 770/771/772 emit a friendly status line; 774 retries).
             // Must return null here too, or the generic formatter's fallback echoes them.
             "761","766","770","771","772","774",
-            "903","904","905","906","907","908"
+            "902","903","904","905","906","907","908"
         )) return null
 
     fun p(i: Int) = msg.params.getOrNull(i)

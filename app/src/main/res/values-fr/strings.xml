@@ -2866,8 +2866,8 @@
     <string name="cmd_notice">Envoie un NOTICE à un utilisateur ou un canal</string>
     <string name="cmd_react">Ajoute une réaction emoji à un message récent (n = combien en arrière ; 1 par défaut)</string>
     <string name="cmd_unreact">Retire votre réaction emoji d\'un message récent</string>
-    <string name="cmd_amsg">Envoie un message à tous les canaux ouverts</string>
-    <string name="cmd_ame">Envoie une action à tous les canaux ouverts</string>
+    <string name="cmd_amsg">Envoie un message à chaque canal où vous êtes sur ce réseau</string>
+    <string name="cmd_ame">Envoie une action à chaque canal où vous êtes sur ce réseau</string>
     <string name="cmd_join">Rejoint un canal</string>
     <string name="cmd_part">Quitte un canal</string>
     <string name="cmd_detach">Quitter un salon ici seulement : ZNC ou soju y reste et garde l\'historique ; /join le ramène</string>

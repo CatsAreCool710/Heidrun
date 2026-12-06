@@ -2866,8 +2866,8 @@
     <string name="cmd_notice">사용자나 채널에 NOTICE를 보냅니다</string>
     <string name="cmd_react">최근 메시지에 이모지 반응을 답니다 (n은 몇 개 이전인지, 기본값 1)</string>
     <string name="cmd_unreact">최근 메시지에서 내 이모지 반응을 지웁니다</string>
-    <string name="cmd_amsg">열려 있는 모든 채널에 메시지를 보냅니다</string>
-    <string name="cmd_ame">열려 있는 모든 채널에 액션을 보냅니다</string>
+    <string name="cmd_amsg">이 네트워크에서 참여 중인 모든 채널에 메시지를 보냅니다</string>
+    <string name="cmd_ame">이 네트워크에서 참여 중인 모든 채널에 액션을 보냅니다</string>
     <string name="cmd_join">채널에 참여합니다</string>
     <string name="cmd_part">채널에서 나갑니다</string>
     <string name="cmd_detach">여기서만 채널을 나갑니다. ZNC나 soju는 남아서 기록을 보관하며 /join으로 다시 돌아옵니다</string>

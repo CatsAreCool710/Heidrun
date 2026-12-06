@@ -2866,8 +2866,8 @@
     <string name="cmd_notice">Отправляет NOTICE пользователю или в канал</string>
     <string name="cmd_react">Добавляет эмодзи-реакцию к недавнему сообщению (n — на сколько сообщений назад; по умолчанию 1)</string>
     <string name="cmd_unreact">Убирает вашу эмодзи-реакцию с недавнего сообщения</string>
-    <string name="cmd_amsg">Отправляет сообщение во все открытые каналы</string>
-    <string name="cmd_ame">Отправляет действие во все открытые каналы</string>
+    <string name="cmd_amsg">Отправляет сообщение во все каналы, где вы есть в этой сети</string>
+    <string name="cmd_ame">Отправляет действие во все каналы, где вы есть в этой сети</string>
     <string name="cmd_join">Входит в канал</string>
     <string name="cmd_part">Покидает канал</string>
     <string name="cmd_detach">Покинуть канал только здесь: ZNC или soju остаётся в нём и хранит историю; /join возвращает его</string>

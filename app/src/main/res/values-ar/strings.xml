@@ -2866,8 +2866,8 @@
     <string name="cmd_notice">يرسل NOTICE إلى مستخدم أو قناة</string>
     <string name="cmd_react">يضيف تفاعل إيموجي إلى رسالة حديثة (n = كم رسالة للخلف؛ الافتراضي 1)</string>
     <string name="cmd_unreact">يزيل تفاعلك بالإيموجي من رسالة حديثة</string>
-    <string name="cmd_amsg">يرسل رسالة إلى جميع القنوات المفتوحة</string>
-    <string name="cmd_ame">يرسل إجراءً إلى جميع القنوات المفتوحة</string>
+    <string name="cmd_amsg">يرسل رسالة إلى كل قناة أنت فيها على هذه الشبكة</string>
+    <string name="cmd_ame">يرسل إجراءً إلى كل قناة أنت فيها على هذه الشبكة</string>
     <string name="cmd_join">ينضم إلى قناة</string>
     <string name="cmd_part">يغادر قناة</string>
     <string name="cmd_detach">غادر قناة هنا فقط: يبقى ZNC أو soju فيها ويحتفظ بسجلها؛ ‎/join يعيدها</string>

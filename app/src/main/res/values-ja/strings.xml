@@ -2866,8 +2866,8 @@
     <string name="cmd_notice">ユーザーかチャンネルに NOTICE を送ります</string>
     <string name="cmd_react">最近のメッセージに絵文字リアクションを付けます (n は何件前か。既定値は 1)</string>
     <string name="cmd_unreact">最近のメッセージから自分の絵文字リアクションを外します</string>
-    <string name="cmd_amsg">開いているすべてのチャンネルにメッセージを送ります</string>
-    <string name="cmd_ame">開いているすべてのチャンネルにアクションを送ります</string>
+    <string name="cmd_amsg">このネットワークで参加しているすべてのチャンネルにメッセージを送ります</string>
+    <string name="cmd_ame">このネットワークで参加しているすべてのチャンネルにアクションを送ります</string>
     <string name="cmd_join">チャンネルに参加します</string>
     <string name="cmd_part">チャンネルから退出します</string>
     <string name="cmd_detach">ここでだけチャンネルを離れます。ZNC や soju は残って履歴を保ちます。/join で戻ります</string>

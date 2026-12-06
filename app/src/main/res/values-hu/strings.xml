@@ -2866,8 +2866,8 @@
     <string name="cmd_notice">NOTICE küldése felhasználónak vagy csatornára</string>
     <string name="cmd_react">Emodzsi reakció hozzáadása egy közelmúltbeli üzenethez (n = hány üzenettel korábbi; alapértelmezés 1)</string>
     <string name="cmd_unreact">Az emodzsi reakciód eltávolítása egy közelmúltbeli üzenetről</string>
-    <string name="cmd_amsg">Üzenet küldése minden nyitott csatornára</string>
-    <string name="cmd_ame">Akció küldése minden nyitott csatornára</string>
+    <string name="cmd_amsg">Üzenet küldése minden csatornára, amelyen ezen a hálózaton vagy</string>
+    <string name="cmd_ame">Akció küldése minden csatornára, amelyen ezen a hálózaton vagy</string>
     <string name="cmd_join">Belépés egy csatornára</string>
     <string name="cmd_part">Kilépés egy csatornáról</string>
     <string name="cmd_detach">Csatorna elhagyása csak itt: a ZNC vagy a soju bent marad és megőrzi az előzményeket; a /join visszahozza</string>

@@ -2866,8 +2866,8 @@
     <string name="cmd_notice">Wysyła NOTICE do użytkownika lub na kanał</string>
     <string name="cmd_react">Dodaje reakcję emoji do niedawnej wiadomości (n = ile wiadomości wstecz; domyślnie 1)</string>
     <string name="cmd_unreact">Usuwa twoją reakcję emoji z niedawnej wiadomości</string>
-    <string name="cmd_amsg">Wysyła wiadomość na wszystkie otwarte kanały</string>
-    <string name="cmd_ame">Wysyła akcję na wszystkie otwarte kanały</string>
+    <string name="cmd_amsg">Wysyła wiadomość na każdy kanał, na którym jesteś w tej sieci</string>
+    <string name="cmd_ame">Wysyła akcję na każdy kanał, na którym jesteś w tej sieci</string>
     <string name="cmd_join">Wchodzi na kanał</string>
     <string name="cmd_part">Opuszcza kanał</string>
     <string name="cmd_detach">Opuść kanał tylko tutaj: ZNC lub soju zostaje na nim i zachowuje historię; /join go przywraca</string>

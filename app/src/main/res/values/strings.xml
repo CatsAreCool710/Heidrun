@@ -2858,8 +2858,8 @@
     <string name="cmd_notice">Send a NOTICE to a user or channel</string>
     <string name="cmd_react">Add an emoji reaction to a recent message (n = how many back; default 1)</string>
     <string name="cmd_unreact">Remove your emoji reaction from a recent message</string>
-    <string name="cmd_amsg">Send a message to all open channels</string>
-    <string name="cmd_ame">Send an action to all open channels</string>
+    <string name="cmd_amsg">Send a message to every channel you\'re in on this network</string>
+    <string name="cmd_ame">Send an action to every channel you\'re in on this network</string>
     <string name="cmd_join">Join a channel</string>
     <string name="cmd_part">Leave a channel</string>
     <string name="cmd_detach">Leave a channel here only: ZNC or soju stays in it and keeps its history; /join brings it back</string>

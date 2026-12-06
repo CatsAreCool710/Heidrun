@@ -2866,8 +2866,8 @@
     <string name="cmd_notice">向用户或频道发送 NOTICE</string>
     <string name="cmd_react">为最近的消息添加表情回应（n 表示往前第几条，默认为 1）</string>
     <string name="cmd_unreact">移除你在最近某条消息上的表情回应</string>
-    <string name="cmd_amsg">向所有打开的频道发送消息</string>
-    <string name="cmd_ame">向所有打开的频道发送动作</string>
+    <string name="cmd_amsg">向你在此网络上加入的每个频道发送消息</string>
+    <string name="cmd_ame">向你在此网络上加入的每个频道发送动作</string>
     <string name="cmd_join">加入频道</string>
     <string name="cmd_part">离开频道</string>
     <string name="cmd_detach">仅在此处离开频道：ZNC 或 soju 会留在频道中并保留历史；/join 可恢复</string>

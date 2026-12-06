@@ -2286,6 +2286,7 @@ fun ChatScreen(
         showChanOps = showChanOps,
         onShowChanOpsChange = { showChanOps = it },
         topic = topic,
+        registeredOnlyMode = selConn?.registeredOnlyMode ?: 'r',
     )
 
     // IRCop tools

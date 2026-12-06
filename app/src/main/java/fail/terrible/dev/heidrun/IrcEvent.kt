@@ -142,6 +142,8 @@ sealed class IrcEvent {
         val bouncerNetId: String? = null,
         /** soju.im/SAFERATE: the server delays rather than disconnects a fast client. */
         val safeRate: Boolean = false,
+        /** The channel mode for registered users only, as [registeredOnlyMode] gives it. */
+        val registeredOnlyMode: Char? = 'r',
     ) : IrcEvent()
 
     // Join failure numerics (e.g. 471-477) with the channel extracted

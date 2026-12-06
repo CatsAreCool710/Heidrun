@@ -236,6 +236,7 @@ internal fun IrcClient.buildNumericHandlers(
                         "SOJU.IM/FILEHOST", "DRAFT/FILEHOST", "FILEHOST" -> filehostUrl = null
                         "DRAFT/ICON", "ICON" -> networkIconUrl = null
                         "BOT" -> botModeChar = null
+                        "WALLCHOPS" -> wallchops = false
                         "EXTBAN", "EXTBANS" -> { extbanPrefix = null; extbanTypes = null }
                         "ACCOUNTEXTBAN" -> accountExtban = null
                         "CHATHISTORY" -> chatHistoryLimit = 0
@@ -268,6 +269,7 @@ internal fun IrcClient.buildNumericHandlers(
                     "LINELEN" -> v?.toIntOrNull()?.takeIf { it in 512..65535 }?.let { ll = it }
                     // WHOX is a flag token (no value): server supports extended WHO %fields,querytype
                     "WHOX" -> whoxSupported = true
+                    "WALLCHOPS" -> wallchops = true
                     "NETWORK" -> if (v.equals("BitlBee", ignoreCase = true)) isBitlBee = true
                     // BOT=<char>: the user-mode letter that marks a bot; also the flag shown
                     // in WHO/WHOX replies for bots (Bot Mode spec).
@@ -389,6 +391,7 @@ internal fun IrcClient.buildNumericHandlers(
                 filehostUrl, networkIconUrl, extbanPrefix, extbanTypes, accountExtban,
                 bouncerNetId = bouncerNetId,
                 safeRate = safeRate,
+                registeredOnlyMode = registeredOnlyMode(chanModes, wallchops),
             ))
             // soju lists per-target metadata only once the connection is bound, which
             // BOUNCER_NETID announces after RPL_WELCOME.

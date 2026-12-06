@@ -452,6 +452,8 @@ class IrcClient(val config: IrcConfig) {
     )
     /** True when the server advertises WHOX in ISUPPORT (005). */
     @Volatile internal var whoxSupported: Boolean = false
+    /** WALLCHOPS in 005: ircu and the servers that came from it (Nefarious, snircd). */
+    @Volatile internal var wallchops: Boolean = false
 
     /**
      * ELIST=<chars> from ISUPPORT (005): which server-side LIST search extensions the server
@@ -2412,6 +2414,7 @@ class IrcClient(val config: IrcConfig) {
         chanModes = null
         serverLinelen = null
         whoxSupported = false
+        wallchops = false
         elistTokens = null
         monitorLimit = -1
         privmsgTargetMax = Int.MAX_VALUE
@@ -3458,4 +3461,22 @@ internal fun isQuietExtbanMask(mask: String, quietExtban: String): Boolean {
         else -> null
     }
     return mask.startsWith(quietExtban, ignoreCase = true) || (long != null && mask.startsWith(long, ignoreCase = true))
+}
+
+/**
+ * The channel mode for "only registered users may join" on a server whose CHANMODES is
+ * [chanModes]: R where it's a plain mode, as on UnrealIRCd, InspIRCd, Hybrid, Bahamut and Ergo,
+ * but not on ircu and the servers that came from it ([wallchops]), where R marks a channel
+ * registered with services; else r, as on Solanum and ircu. Null with neither, or where R is a
+ * list, as IRCnet's reop list is (its r is reop). r until CHANMODES is known.
+ */
+internal fun registeredOnlyMode(chanModes: String?, wallchops: Boolean): Char? {
+    val groups = chanModes?.split(',') ?: return 'r'
+    val plain = groups.getOrNull(3).orEmpty()
+    return when {
+        'R' in plain && !wallchops -> 'R'
+        'R' in groups.getOrNull(0).orEmpty() -> null
+        'r' in plain -> 'r'
+        else -> null
+    }
 }

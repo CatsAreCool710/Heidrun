@@ -940,6 +940,8 @@ data class NetConnState(
      * Common: b,e,I,q. Defaults to a permissive set until ISUPPORT arrives.
      */
     val listModes: String = "bqeI",
+    /** The channel mode for registered users only: R or r by the server, null where it has none. */
+    val registeredOnlyMode: Char? = 'r',
     /** Channel prefixes from ISUPPORT CHANTYPES. Until it arrives, every common prefix counts. */
     val chanTypes: String = LIKELY_CHANNEL_PREFIXES,
     /** PREFIX modes and their symbols from ISUPPORT, highest rank first. */

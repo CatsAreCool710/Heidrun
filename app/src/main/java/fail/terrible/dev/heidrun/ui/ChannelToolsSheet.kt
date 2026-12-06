@@ -112,6 +112,8 @@ internal fun ChannelToolsSheet(
     showChanOps: Boolean,
     onShowChanOpsChange: (Boolean) -> Unit,
     topic: String?,
+    /** The server's mode for registered users only; null hides its switch. */
+    registeredOnlyMode: Char? = 'r',
 ) {
     if (showChanOps && isChannel) {
         // Refresh the channel's modes on open so the toggles reflect the live server state.
@@ -251,7 +253,7 @@ internal fun ChannelToolsSheet(
                     ModeToggle('i', stringResource(R.string.chat_mode_invite_only), stringResource(R.string.chat_mode_invite_only_desc))
                     ModeToggle('s', stringResource(R.string.chat_mode_secret), stringResource(R.string.chat_mode_secret_desc))
                     ModeToggle('p', stringResource(R.string.chat_mode_private), stringResource(R.string.chat_mode_private_desc))
-                    ModeToggle('r', stringResource(R.string.chat_mode_registered), stringResource(R.string.chat_mode_registered_desc))
+                    registeredOnlyMode?.let { ModeToggle(it, stringResource(R.string.chat_mode_registered), stringResource(R.string.chat_mode_registered_desc)) }
                     ModeToggle('c', stringResource(R.string.chat_mode_no_colour), stringResource(R.string.chat_mode_no_colour_desc))
                     ModeToggle('C', stringResource(R.string.chat_mode_no_ctcp), stringResource(R.string.chat_mode_no_ctcp_desc))
 

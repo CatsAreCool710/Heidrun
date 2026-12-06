@@ -147,7 +147,10 @@ class SlashCommandsTest {
         run { client.handleSlashCommand(line, buffer) }
         sync("after $line")
         assertTrue(line, server.pending().none { got -> REGISTERING.none { got.startsWith(it) } })
-        return events.drop(before).filterIsInstance<IrcEvent.Notice>().first { it.from == "*" }.text
+        // Commands' notes come on their own channel, not in order with the server's lines: waited for.
+        var text: String? = null
+        waitFor { text = events.drop(before).filterIsInstance<IrcEvent.Notice>().firstOrNull { it.from == "*" }?.text; text != null }
+        return text!!
     }
 
     /** What `/[line]` says back as a server line, and that nothing went to the server. */
@@ -314,7 +317,10 @@ class SlashCommandsTest {
         val before = events.size
         run { client.handleSlashCommand(line, "#c") }
         sync("after $line")
-        return events.drop(before).filterIsInstance<IrcEvent.Notice>().first { it.from == "*" }.text
+        // Commands' notes come on their own channel, not in order with the server's lines: waited for.
+        var text: String? = null
+        waitFor { text = events.drop(before).filterIsInstance<IrcEvent.Notice>().firstOrNull { it.from == "*" }?.text; text != null }
+        return text!!
     }
 
     @Test

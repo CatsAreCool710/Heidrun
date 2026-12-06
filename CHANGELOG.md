@@ -54,6 +54,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A file that can't be saved because your phone is out of space says so in your language, and to free some up, where it showed Android's own error in English.
 - A network that uses a proxy that isn't running, such as Orbot not started yet, says it couldn't reach the proxy and keeps trying, where it said the server refused the connection and, for a network that had never connected, stopped trying.
 - A proxy that refuses a connection says why in your language: that it needs a username and password, didn't accept them, isn't the type of proxy set, couldn't reach the server, and so on, where it gave the proxy's reply in English.
+- A connection that times out, finds no route to the server, or is dropped as the phone switches between Wi-Fi and mobile data says so in your language, where it showed Android's own error in English.
 ### Security
 - Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.
 - A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.

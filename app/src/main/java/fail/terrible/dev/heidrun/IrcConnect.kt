@@ -506,13 +506,16 @@ internal fun IrcClient.friendlyErrorMessage(t: Throwable): String {
     return when {
         raw.contains("Connection refused", ignoreCase = true) ->
             tr(R.string.core_err_connection_refused)
-        raw.contains("Network is unreachable", ignoreCase = true) ->
+        raw.contains("Network is unreachable", ignoreCase = true) ||
+        raw.contains("No route to host", ignoreCase = true) ->
             tr(R.string.core_err_network_unreachable)
+        raw.contains("resolution timed out", ignoreCase = true) ->
+            tr(R.string.core_err_dns_timeout)
+        // Android's connect timeout says "failed to connect to … after 30000ms", not "timed out".
+        anyIs(java.net.SocketTimeoutException::class.java) ||
         raw.contains("Connection timed out", ignoreCase = true) ||
         raw.contains("connect timed out", ignoreCase = true) ->
             tr(R.string.core_err_connection_timed_out)
-        raw.contains("resolution timed out", ignoreCase = true) ->
-            tr(R.string.core_err_dns_timeout)
         raw.contains("UnknownHost", ignoreCase = true) ||
         raw.contains("No address associated", ignoreCase = true) ->
             tr(R.string.core_err_dns_failed)
@@ -520,7 +523,11 @@ internal fun IrcClient.friendlyErrorMessage(t: Throwable): String {
             tr(R.string.core_err_broken_pipe)
         raw.contains("Connection reset", ignoreCase = true) ->
             tr(R.string.core_err_connection_reset)
-        raw.contains("Socket closed", ignoreCase = true) ->
+        // Also as Android says a connection the phone dropped when switching networks.
+        raw.contains("Socket closed", ignoreCase = true) ||
+        raw.contains("Socket is closed", ignoreCase = true) ||
+        raw.contains("Software caused connection abort", ignoreCase = true) ||
+        anyIs(java.io.EOFException::class.java) ->
             tr(R.string.core_err_connection_closed)
         else ->
             raw.take(160)

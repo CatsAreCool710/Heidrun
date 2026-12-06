@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">عدد المستشعرات</string>
     <string name="sysinfo_part_cameras">الكاميرات ودقتها بالميغابكسل</string>
     <string name="sysinfo_part_haptics">محرك الاهتزاز وتأثيراته</string>
-    <string name="sysinfo_part_software">One UI وتصحيح الأمان وتحديث نظام Google Play والنواة واللغة وWebView وفئة الأداء</string>
+    <string name="sysinfo_part_software">One UI وتصحيح الأمان وتحديث نظام Google Play والنواة وWebView وفئة الأداء</string>
     <string name="sysinfo_part_sleep">وقت النشاط منذ إعادة التشغيل</string>
     <string name="sysinfo_part_traffic">البيانات المستخدمة منذ إعادة التشغيل، للهاتف ولـ Heidrun</string>
     <string name="sysinfo_part_restarts">عدد مرات تشغيل الهاتف</string>

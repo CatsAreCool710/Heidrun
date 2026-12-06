@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">Aantal sensoren</string>
     <string name="sysinfo_part_cameras">Camera\'s en hun megapixels</string>
     <string name="sysinfo_part_haptics">Trilmotor en zijn effecten</string>
-    <string name="sysinfo_part_software">One UI, beveiligingspatch, Google Play-systeemupdate, kernel, taal, WebView en prestatieklasse</string>
+    <string name="sysinfo_part_software">One UI, beveiligingspatch, Google Play-systeemupdate, kernel, WebView en prestatieklasse</string>
     <string name="sysinfo_part_sleep">Wakkere tijd sinds herstart</string>
     <string name="sysinfo_part_traffic">Data sinds herstart, van de telefoon en van Heidrun</string>
     <string name="sysinfo_part_restarts">Hoe vaak de telefoon is gestart</string>

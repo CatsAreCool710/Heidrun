@@ -525,7 +525,8 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             ?.getSensorList(android.hardware.Sensor.TYPE_ALL)?.size?.toString()
         "software" -> listOfNotNull(
             oneUiVersion() ?: makerAndroidVersion(), deviceVar("patch")?.let { "security patch $it" }, playSystemUpdate(),
-            deviceVar("kernel")?.let { "kernel $it" }, deviceVar("locale"),
+            deviceVar("kernel")?.let { "kernel $it" },
+            // Not the language: region says it, a part that tells more about you.
         ).plus(appContext.moreSoftware()).joinToString(", ")
         "sleep" -> {
             val since = SystemClock.elapsedRealtime()

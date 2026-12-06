@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">センサーの数</string>
     <string name="sysinfo_part_cameras">カメラと画素数</string>
     <string name="sysinfo_part_haptics">バイブレーションモーターと効果</string>
-    <string name="sysinfo_part_software">One UI、セキュリティパッチ、Google Play システム アップデート、カーネル、言語、WebView、パフォーマンス クラス</string>
+    <string name="sysinfo_part_software">One UI、セキュリティパッチ、Google Play システム アップデート、カーネル、WebView、パフォーマンス クラス</string>
     <string name="sysinfo_part_sleep">再起動以降の稼働時間</string>
     <string name="sysinfo_part_traffic">再起動後のデータ使用量（端末と Heidrun）</string>
     <string name="sysinfo_part_restarts">電話を起動した回数</string>

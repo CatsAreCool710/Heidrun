@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">Anzahl der Sensoren</string>
     <string name="sysinfo_part_cameras">Kameras und ihre Megapixel</string>
     <string name="sysinfo_part_haptics">Vibrationsmotor und seine Effekte</string>
-    <string name="sysinfo_part_software">One UI, Sicherheitspatch, Play-Systemupdate, Kernel, Sprache, WebView und Leistungsklasse</string>
+    <string name="sysinfo_part_software">One UI, Sicherheitspatch, Play-Systemupdate, Kernel, WebView und Leistungsklasse</string>
     <string name="sysinfo_part_sleep">Wachzeit seit dem Neustart</string>
     <string name="sysinfo_part_traffic">Daten seit dem Neustart, des Telefons und von Heidrun</string>
     <string name="sysinfo_part_restarts">Wie oft das Telefon gestartet wurde</string>

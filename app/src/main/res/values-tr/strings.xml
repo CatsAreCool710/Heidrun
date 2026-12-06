@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">Sensör sayısı</string>
     <string name="sysinfo_part_cameras">Kameralar ve megapikselleri</string>
     <string name="sysinfo_part_haptics">Titreşim motoru ve efektleri</string>
-    <string name="sysinfo_part_software">One UI, güvenlik yaması, Google Play sistem güncellemesi, çekirdek, dil, WebView ve performans sınıfı</string>
+    <string name="sysinfo_part_software">One UI, güvenlik yaması, Google Play sistem güncellemesi, çekirdek, WebView ve performans sınıfı</string>
     <string name="sysinfo_part_sleep">Yeniden başlatmadan beri uyanık süre</string>
     <string name="sysinfo_part_traffic">Yeniden başlatmadan beri kullanılan veri, telefonun ve Heidrun\'ın</string>
     <string name="sysinfo_part_restarts">Telefonun kaç kez başlatıldığı</string>

@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">Érzékelők száma</string>
     <string name="sysinfo_part_cameras">Kamerák és megapixeleik</string>
     <string name="sysinfo_part_haptics">Rezgőmotor és effektusai</string>
-    <string name="sysinfo_part_software">One UI, biztonsági javítás, Google Play-rendszerfrissítés, kernel, nyelv, WebView és teljesítményosztály</string>
+    <string name="sysinfo_part_software">One UI, biztonsági javítás, Google Play-rendszerfrissítés, kernel, WebView és teljesítményosztály</string>
     <string name="sysinfo_part_sleep">Ébren töltött idő újraindítás óta</string>
     <string name="sysinfo_part_traffic">Újraindítás óta használt adat, a telefoné és a Heidruné</string>
     <string name="sysinfo_part_restarts">Hányszor indult a telefon</string>

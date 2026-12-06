@@ -4,6 +4,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ## [1.9.7] Unreleased
 ### Changed
 - Notify on errors also covers a server ending the connection with an error, such as a ban from the server, which notifies under Errors with the server's words in place of Connection lost.
+- `/sysinfo`'s software part no longer sends your language; the region part, one of the parts that reveal more, still does.
 ### Fixed
 - The Encryption screen says +AGE is on for this channel, not this query, for a channel whose name starts with a character other than #, &, + or !, as its heading already did.
 - A domain ban, `/ban nick d`, on someone at `user.isp.co.uk` bans `*!*@*.isp.co.uk`, where it banned all of `.co.uk`; the same goes for other countries' second levels, such as `.com.au` and `.net.br`.

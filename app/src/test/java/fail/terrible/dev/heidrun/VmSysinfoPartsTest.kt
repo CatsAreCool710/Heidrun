@@ -25,6 +25,7 @@ import android.provider.Settings
 import androidx.test.core.app.ApplicationProvider
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -122,6 +123,17 @@ class VmSysinfoPartsTest : VmTest() {
         Settings.System.putString(ctx.contentResolver, Settings.System.TIME_12_24, "12")
         assertTrue("; 12-hour clock" in ctx.regionInfo()!!)
         assertEquals("none", ctx.otherInputs())
+    }
+
+    /** The language tells where you may be from: only region, a part that reveals more, says it. */
+    @Test
+    fun theLanguageIsInRegionNotSoftware() {
+        val h = app()
+        val software = h.vm.sysinfoValue("software")!!
+        assertFalse(software, java.util.Locale.getDefault().toLanguageTag() in software)
+        val language = java.util.Locale.getDefault().getDisplayName(java.util.Locale.ENGLISH)
+        assertTrue(ctx.regionInfo()!!, ctx.regionInfo()!!.startsWith(language))
+        assertTrue(SYSINFO_PART_LIST.single { it.key == "region" }.revealing)
     }
 
     @Test

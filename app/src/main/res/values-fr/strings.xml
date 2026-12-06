@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">Nombre de capteurs</string>
     <string name="sysinfo_part_cameras">Appareils photo et leurs mégapixels</string>
     <string name="sysinfo_part_haptics">Moteur de vibration et ses effets</string>
-    <string name="sysinfo_part_software">One UI, correctif de sécurité, mise à jour système Google Play, noyau, langue, WebView et classe de performances</string>
+    <string name="sysinfo_part_software">One UI, correctif de sécurité, mise à jour système Google Play, noyau, WebView et classe de performances</string>
     <string name="sysinfo_part_sleep">Temps actif depuis le redémarrage</string>
     <string name="sysinfo_part_traffic">Données utilisées depuis le redémarrage, par le téléphone et Heidrun</string>
     <string name="sysinfo_part_restarts">Nombre de démarrages du téléphone</string>

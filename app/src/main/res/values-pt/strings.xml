@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">Número de sensores</string>
     <string name="sysinfo_part_cameras">Câmaras e os seus megapíxeis</string>
     <string name="sysinfo_part_haptics">Motor de vibração e os seus efeitos</string>
-    <string name="sysinfo_part_software">One UI, patch de segurança, atualização do sistema Google Play, kernel, idioma, WebView e classe de desempenho</string>
+    <string name="sysinfo_part_software">One UI, patch de segurança, atualização do sistema Google Play, kernel, WebView e classe de desempenho</string>
     <string name="sysinfo_part_sleep">Tempo ativo desde o reinício</string>
     <string name="sysinfo_part_traffic">Dados usados desde o reinício, do telefone e do Heidrun</string>
     <string name="sysinfo_part_restarts">Vezes que o telefone foi iniciado</string>

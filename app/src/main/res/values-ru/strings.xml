@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">Число датчиков</string>
     <string name="sysinfo_part_cameras">Камеры и их мегапиксели</string>
     <string name="sysinfo_part_haptics">Вибромотор и его эффекты</string>
-    <string name="sysinfo_part_software">One UI, патч безопасности, системное обновление Google Play, ядро, язык, WebView и класс производительности</string>
+    <string name="sysinfo_part_software">One UI, патч безопасности, системное обновление Google Play, ядро, WebView и класс производительности</string>
     <string name="sysinfo_part_sleep">Время бодрствования с перезагрузки</string>
     <string name="sysinfo_part_traffic">Данные с перезапуска, телефона и Heidrun</string>
     <string name="sysinfo_part_restarts">Сколько раз телефон запускался</string>

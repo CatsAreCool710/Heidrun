@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">센서 수</string>
     <string name="sysinfo_part_cameras">카메라와 화소 수</string>
     <string name="sysinfo_part_haptics">진동 모터와 효과</string>
-    <string name="sysinfo_part_software">One UI, 보안 패치, Google Play 시스템 업데이트, 커널, 언어, WebView, 성능 등급</string>
+    <string name="sysinfo_part_software">One UI, 보안 패치, Google Play 시스템 업데이트, 커널, WebView, 성능 등급</string>
     <string name="sysinfo_part_sleep">재시작 이후 활성 시간</string>
     <string name="sysinfo_part_traffic">재시작 이후 데이터 사용량(휴대폰과 Heidrun)</string>
     <string name="sysinfo_part_restarts">휴대폰을 시작한 횟수</string>

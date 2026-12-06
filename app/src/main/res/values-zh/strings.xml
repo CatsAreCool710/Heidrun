@@ -463,7 +463,7 @@
     <string name="sysinfo_part_sensors">传感器数量</string>
     <string name="sysinfo_part_cameras">摄像头及其像素</string>
     <string name="sysinfo_part_haptics">振动马达及其效果</string>
-    <string name="sysinfo_part_software">One UI、安全补丁、Google Play 系统更新、内核、语言、WebView 和性能等级</string>
+    <string name="sysinfo_part_software">One UI、安全补丁、Google Play 系统更新、内核、WebView 和性能等级</string>
     <string name="sysinfo_part_sleep">自重启以来的唤醒时间</string>
     <string name="sysinfo_part_traffic">重启后使用的数据（手机和 Heidrun）</string>
     <string name="sysinfo_part_restarts">手机启动的次数</string>

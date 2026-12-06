@@ -590,15 +590,12 @@ fun InlinePreview(
 
     if (youtubeId == null && twitterData == null && !isImage) return
 
-    // Auto-load thumbnails for YouTube only; Twitter/X requires an explicit tap.
-    // Twitter images can be sensitive or high-bandwidth, and the fxtwitter API
-    // call leaks the URL to a third party — opt-in is the right default.
-    val autoLoad = youtubeId != null
-
+    // Nothing loads until asked, YouTube's thumbnail included: fetching it tells the site your
+    // IP address and the link, as the fxtwitter lookup does for Twitter/X.
     var state        by rememberSaveable(url, stateSaver = previewStateSaver) {
-        mutableStateOf(if (autoLoad) PreviewState.Loading else PreviewState.Idle)
+        mutableStateOf<PreviewState>(PreviewState.Idle)
     }
-    var loadRequested by rememberSaveable(url) { mutableStateOf(autoLoad) }
+    var loadRequested by rememberSaveable(url) { mutableStateOf(false) }
     // Not rememberSaveable: playing state must reset when scrolled away.
     var isPlaying     by remember(url) { mutableStateOf(false) }
 

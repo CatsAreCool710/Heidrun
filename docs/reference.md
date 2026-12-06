@@ -270,7 +270,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 
 ## Media and files
 
-- **Enable image & video previews**: off by default. Allows previews for images and YouTube links. Previews load only when you ask for them, except a YouTube link's thumbnail, which loads as the message is shown. Twitter and X links are looked up through fxtwitter.com. Never on a network that uses a proxy.
+- **Enable image & video previews**: off by default. Allows previews for images and YouTube links. Previews load only when you ask for them, YouTube thumbnails included. Twitter and X links are looked up through fxtwitter.com. Never on a network that uses a proxy.
 - **Show avatars**: off by default. Shows the pictures people set for themselves, in the nicklist and in notifications. Heidrun fetches them from the address each person chose, so those sites see your IP address. Never on a network that uses a proxy.
 - **Link previews**: off by default. Shows the title of a linked web page under the message. Heidrun fetches the page itself, so the site sees your IP address. Only https links on the public internet, and never on a network that uses a proxy.
 - **Wi-Fi only**: on by default. Loads previews only on Wi-Fi. Greyed out until image and video previews or link previews are on.

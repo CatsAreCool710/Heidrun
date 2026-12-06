@@ -112,15 +112,16 @@ internal fun ColumnScope.ConnectionSection(
 
                 // Determine scheme and whether TLS is implied by it.
                 val (afterScheme, schemeTls) = when {
-                    lower.startsWith("ircs://")    -> trimmed.removePrefix("ircs://").removePrefix("IRCS://") to true
-                    lower.startsWith("irc+ssl://") -> trimmed.removePrefix("irc+ssl://").removePrefix("IRC+SSL://") to true
-                    lower.startsWith("irc://")     -> trimmed.removePrefix("irc://").removePrefix("IRC://") to false
+                    lower.startsWith("ircs://")    -> trimmed.substring("ircs://".length) to true
+                    lower.startsWith("irc+ssl://") -> trimmed.substring("irc+ssl://".length) to true
+                    lower.startsWith("irc://")     -> trimmed.substring("irc://".length) to false
                     else                           -> null to false
                 }
 
                 if (afterScheme != null) {
-                    // Strip path, query, fragment — we only care about host[:port]
-                    val authority = afterScheme.substringBefore("/").substringBefore("?")
+                    // Strip path, query, fragment — we only care about host[:port] — and a nick
+                    // or login before an @.
+                    val authority = afterScheme.substringBefore("/").substringBefore("?").substringAfterLast('@')
 
                     // IPv6 literal: [::1] or [::1]:port
                     val (rawHost, rawPort, plusTls) = if (authority.startsWith("[")) {

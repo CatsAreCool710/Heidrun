@@ -50,7 +50,7 @@ object ConnectionConstants {
      * Maximum delay after exponential backoff (seconds). Was 600 (10 minutes), which
      * users experienced as "the app stopped reconnecting". 180 s keeps retries polite
      * to the server while ensuring a recovered server is rejoined within 3 minutes
-     * worst case.
+     * worst case. A reconnect interval set longer than this is the ceiling instead.
      */
     const val RECONNECT_MAX_DELAY_SEC = 180L
 

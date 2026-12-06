@@ -1340,7 +1340,9 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
             if (attempt > 0 && attempt != countdownDoneForAttempt) {
                 countdownDoneForAttempt = attempt
                 val exp = attempt.coerceAtMost(ConnectionConstants.RECONNECT_MAX_EXPONENT)
-                val planned = (baseDelaySec.toLong() * (1L shl exp)).coerceAtMost(ConnectionConstants.RECONNECT_MAX_DELAY_SEC)
+                // Up to 3 minutes, or the interval you set if it's longer: it's yours to lengthen.
+                val ceiling = maxOf(ConnectionConstants.RECONNECT_MAX_DELAY_SEC, baseDelaySec.toLong())
+                val planned = (baseDelaySec.toLong() * (1L shl exp)).coerceAtMost(ceiling)
                 val jitter = (planned * ConnectionConstants.RECONNECT_JITTER_FACTOR).toLong()
                 val actual = if (jitter > 0) planned - jitter + Random.nextLong(jitter * 2 + 1) else planned
                 setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_reconnecting_in, actual.toString())) }

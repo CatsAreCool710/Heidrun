@@ -44,6 +44,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A reply from a notification held back until the terms of use are agreed to is titled Reply not sent; it said not connected, though Heidrun was.
 - Tapping a notification left from a network since deleted, or an intent from another app naming a network that isn't there, changes nothing; it made that network the active one, with an empty server buffer, and remembered it for next time.
 - A TLS handshake cut short, by the server closing or the connection dropping as the phone changes networks, is retried; it was taken for a certificate refused, and auto-reconnect stopped until you reconnected yourself.
+- A reconnect interval set above 3 minutes is kept as the longest wait between tries; every wait was held to 3 minutes whatever you set. The guide now says how the waits grow.
 ### Security
 - Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.
 - A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.

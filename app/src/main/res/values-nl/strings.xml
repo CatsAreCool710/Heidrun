@@ -1770,7 +1770,9 @@
     <string name="znc_add_server_title">Server toevoegen aan %1$s</string>
     <string name="znc_net_delete_body">ZNC verbreekt de verbinding met dit netwerk en vergeet het, met de kanalen en bewaarde buffers.</string>
     <string name="znc_controlpanel_failed">ZNC kon controlpanel niet laden, dus server en nick zijn niet ingesteld. ZNC zei: %1$s</string>
+    <string name="znc_controlpanel_server_failed">ZNC kon controlpanel niet laden, dus de server is niet toegevoegd. ZNC zei: %1$s</string>
     <string name="znc_controlpanel_no_answer">ZNC antwoordde niet op het laden van controlpanel, dus server en nick zijn niet ingesteld.</string>
+    <string name="znc_controlpanel_server_no_answer">ZNC antwoordde niet op het laden van controlpanel, dus de server is niet toegevoegd.</string>
     <string name="soju_chan_title">soju-opties voor %1$s</string>
     <string name="soju_chan_body">soju houdt je in dit kanaal terwijl het losgekoppeld is. Hiermee verander je wat het dan doet. Elke optie blijft zoals ze is tenzij je iets kiest, want soju zegt niet wat er nu is ingesteld.</string>
     <string name="soju_chan_relay">Tijdens losgekoppeld tonen</string>
@@ -3386,6 +3388,7 @@
     <string name="znc_load_dont_ask">Niet meer vragen</string>
     <string name="push_znc_not_loaded">Push is niet ingesteld, want de push-module van ZNC is niet geladen. Op ZNC is niets veranderd.</string>
     <string name="znc_cp_not_loaded">Het netwerk is toegevoegd, maar server en nick zijn niet ingesteld, want controlpanel is niet geladen. Voeg ze toe met Server toevoegen of in de webinterface van ZNC.</string>
+    <string name="znc_cp_server_not_loaded">De server is niet toegevoegd, want controlpanel is niet geladen. Voeg hem toe in de webinterface van ZNC.</string>
     <string name="push_znc_check_user">De push-module van ZNC is geladen voor je hele ZNC-account.</string>
     <string name="push_znc_check_network">De push-module van ZNC is geladen voor dit netwerk.</string>
     <string name="push_znc_check_none">De push-module van ZNC is niet geladen voor dit netwerk of je account.</string>

@@ -1770,7 +1770,9 @@
     <string name="znc_add_server_title">%1$s にサーバーを追加</string>
     <string name="znc_net_delete_body">ZNC はこのネットワークから切断し、チャンネルと保存したバッファーごと削除します。</string>
     <string name="znc_controlpanel_failed">ZNC が controlpanel を読み込めなかったため、サーバーとニックネームは設定されていません。ZNC の応答: %1$s</string>
+    <string name="znc_controlpanel_server_failed">ZNC が controlpanel を読み込めなかったため、サーバーは追加されていません。ZNC の応答: %1$s</string>
     <string name="znc_controlpanel_no_answer">controlpanel の読み込みに ZNC が応答しなかったため、サーバーとニックネームは設定されていません。</string>
+    <string name="znc_controlpanel_server_no_answer">controlpanel の読み込みに ZNC が応答しなかったため、サーバーは追加されていません。</string>
     <string name="soju_chan_title">%1$s の soju 設定</string>
     <string name="soju_chan_body">切り離し中も soju はこのチャンネルにとどまります。ここではその間の動作を変えます。soju は現在の設定を示さないため、選ばない項目はそのままです。</string>
     <string name="soju_chan_relay">切り離し中に表示</string>
@@ -3386,6 +3388,7 @@
     <string name="znc_load_dont_ask">次回から確認しない</string>
     <string name="push_znc_not_loaded">ZNC の push モジュールが読み込まれていないため、プッシュは設定していません。ZNC では何も変更していません。</string>
     <string name="znc_cp_not_loaded">ネットワークは追加しましたが、controlpanel が読み込まれていないためサーバーとニックネームは未設定です。「サーバーを追加」か ZNC の Web 画面で追加してください。</string>
+    <string name="znc_cp_server_not_loaded">controlpanel が読み込まれていないため、サーバーは追加されていません。ZNC の Web 画面で追加してください。</string>
     <string name="push_znc_check_user">ZNC の push モジュールはアカウント全体に読み込まれています。</string>
     <string name="push_znc_check_network">ZNC の push モジュールはこのネットワークに読み込まれています。</string>
     <string name="push_znc_check_none">ZNC の push モジュールは、このネットワークにもアカウントにも読み込まれていません。</string>

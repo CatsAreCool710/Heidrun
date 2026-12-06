@@ -1770,7 +1770,9 @@
     <string name="znc_add_server_title">إضافة خادم إلى %1$s</string>
     <string name="znc_net_delete_body">يقطع ZNC الاتصال بهذه الشبكة وينساها مع قنواتها والمخازن التي احتفظ بها.</string>
     <string name="znc_controlpanel_failed">تعذّر على ZNC تحميل وحدة controlpanel، فلم يُضبط الخادم والاسم المستعار. قال ZNC: %1$s</string>
+    <string name="znc_controlpanel_server_failed">تعذّر على ZNC تحميل وحدة controlpanel، فلم يُضف الخادم. قال ZNC: %1$s</string>
     <string name="znc_controlpanel_no_answer">لم يردّ ZNC عند طلب تحميل وحدة controlpanel، فلم يُضبط الخادم والاسم المستعار.</string>
+    <string name="znc_controlpanel_server_no_answer">لم يردّ ZNC عند طلب تحميل وحدة controlpanel، فلم يُضف الخادم.</string>
     <string name="soju_chan_title">خيارات soju لـ %1$s</string>
     <string name="soju_chan_body">يبقيك soju في هذه القناة وهي مفصولة. هذه تغيّر ما يفعله حينها. يبقى كل منها كما هو ما لم تختر شيئًا، لأن soju لا يذكر الإعداد الحالي.</string>
     <string name="soju_chan_relay">أثناء الفصل، اعرض</string>
@@ -3386,6 +3388,7 @@
     <string name="znc_load_dont_ask">لا تسأل مجددًا</string>
     <string name="push_znc_not_loaded">لم يُعدّ push لأن وحدته غير محمّلة على ZNC. لم يتغير شيء على ZNC.</string>
     <string name="znc_cp_not_loaded">أُضيفت الشبكة، لكن لم يُضبط خادمها واسمك المستعار لأن controlpanel غير محمّلة. أضفهما عبر «إضافة خادم» أو من واجهة ZNC على الويب.</string>
+    <string name="znc_cp_server_not_loaded">لم يُضف الخادم لأن controlpanel غير محمّلة. أضفه من واجهة ZNC على الويب.</string>
     <string name="push_znc_check_user">وحدة push في ZNC محمّلة لحسابك كله.</string>
     <string name="push_znc_check_network">وحدة push في ZNC محمّلة لهذه الشبكة.</string>
     <string name="push_znc_check_none">وحدة push في ZNC غير محمّلة لهذه الشبكة ولا لحسابك.</string>

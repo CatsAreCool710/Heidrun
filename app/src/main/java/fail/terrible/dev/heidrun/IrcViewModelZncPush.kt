@@ -433,8 +433,8 @@ fun IrcViewModel.answerZncLoad(promptId: Long, allow: Boolean, dontAsk: Boolean)
         "controlpanel" -> {
             val q = zncControlpanelQueues[p.netId]?.takeIf { it.promptId == p.id } ?: return
             zncControlpanelQueues.remove(p.netId)
-            if (allow) { loadZncControlpanel(p.netId, q.commands); return }
-            zncPushSay(p.netId, appContext.getString(R.string.znc_cp_not_loaded))
+            if (allow) { loadZncControlpanel(p.netId, q); return }
+            zncPushSay(p.netId, appContext.getString(q.say(R.string.znc_cp_not_loaded, R.string.znc_cp_server_not_loaded)))
         }
     }
 }

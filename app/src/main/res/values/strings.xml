@@ -1755,7 +1755,9 @@
     <string name="znc_add_server_title">Add a server to %1$s</string>
     <string name="znc_net_delete_body">ZNC disconnects from this network and forgets it, with its channels and the buffers it kept.</string>
     <string name="znc_controlpanel_failed">ZNC couldn\'t load its controlpanel module, so the server and nick weren\'t set. ZNC said: %1$s</string>
+    <string name="znc_controlpanel_server_failed">ZNC couldn\'t load its controlpanel module, so the server wasn\'t added. ZNC said: %1$s</string>
     <string name="znc_controlpanel_no_answer">ZNC didn\'t answer when asked to load its controlpanel module, so the server and nick weren\'t set.</string>
+    <string name="znc_controlpanel_server_no_answer">ZNC didn\'t answer when asked to load its controlpanel module, so the server wasn\'t added.</string>
     <string name="soju_chan_title">soju options for %1$s</string>
     <string name="soju_chan_body">soju keeps you in this channel while it\'s detached. These change what it does then. Each is left as it is unless you pick something, as soju doesn\'t say what\'s set now.</string>
     <string name="soju_chan_relay">While detached, show</string>
@@ -3369,6 +3371,7 @@
     <string name="znc_load_dont_ask">Don\'t ask again</string>
     <string name="push_znc_not_loaded">Push wasn\'t set up, as ZNC\'s push module isn\'t loaded. Nothing was changed on ZNC.</string>
     <string name="znc_cp_not_loaded">The network was added, but its server and nick weren\'t set, as ZNC\'s controlpanel module isn\'t loaded. Add them with Add a server, or in ZNC\'s web interface.</string>
+    <string name="znc_cp_server_not_loaded">The server wasn\'t added, as ZNC\'s controlpanel module isn\'t loaded. Add it in ZNC\'s web interface.</string>
     <string name="push_znc_check_user">ZNC\'s push module is loaded for your whole ZNC account.</string>
     <string name="push_znc_check_network">ZNC\'s push module is loaded for this network.</string>
     <string name="push_znc_check_none">ZNC\'s push module isn\'t loaded for this network or your ZNC account.</string>

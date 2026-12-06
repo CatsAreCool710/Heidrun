@@ -1770,7 +1770,9 @@
     <string name="znc_add_server_title">Szerver hozzáadása ehhez: %1$s</string>
     <string name="znc_net_delete_body">A ZNC bontja a kapcsolatot ezzel a hálózattal, és elfelejti a csatornáival és a tárolt puffereivel együtt.</string>
     <string name="znc_controlpanel_failed">A ZNC nem tudta betölteni a controlpanelt, így a szerver és a nicknév nincs beállítva. A ZNC válasza: %1$s</string>
+    <string name="znc_controlpanel_server_failed">A ZNC nem tudta betölteni a controlpanelt, így a szerver nem került fel. A ZNC válasza: %1$s</string>
     <string name="znc_controlpanel_no_answer">A ZNC nem válaszolt a controlpanel betöltésére, így a szerver és a nicknév nincs beállítva.</string>
+    <string name="znc_controlpanel_server_no_answer">A ZNC nem válaszolt a controlpanel betöltésére, így a szerver nem került fel.</string>
     <string name="soju_chan_title">soju-beállítások: %1$s</string>
     <string name="soju_chan_body">A soju bent tart ezen a csatornán, amíg le van választva. Ezekkel módosítod, mit tegyen ilyenkor. Mindegyik marad, ahogy van, hacsak nem választasz, mert a soju nem mondja meg, mi van most beállítva.</string>
     <string name="soju_chan_relay">Leválasztva megjelenítendő</string>
@@ -3386,6 +3388,7 @@
     <string name="znc_load_dont_ask">Ne kérdezze újra</string>
     <string name="push_znc_not_loaded">A push nincs beállítva, mert a ZNC push modulja nincs betöltve. A ZNC-n semmi sem változott.</string>
     <string name="znc_cp_not_loaded">A hálózat felkerült, de a szervere és a nickneve nincs beállítva, mert a controlpanel nincs betöltve. Add meg őket a Szerver hozzáadása menüvel vagy a ZNC webes felületén.</string>
+    <string name="znc_cp_server_not_loaded">A szerver nem került fel, mert a controlpanel nincs betöltve. Add meg a ZNC webes felületén.</string>
     <string name="push_znc_check_user">A ZNC push modulja a teljes ZNC-fiókodra van betöltve.</string>
     <string name="push_znc_check_network">A ZNC push modulja ehhez a hálózathoz van betöltve.</string>
     <string name="push_znc_check_none">A ZNC push modulja sem ehhez a hálózathoz, sem a fiókodhoz nincs betöltve.</string>

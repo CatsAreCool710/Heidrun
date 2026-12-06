@@ -1770,7 +1770,9 @@
     <string name="znc_add_server_title">Dodaj serwer do %1$s</string>
     <string name="znc_net_delete_body">ZNC rozłącza się z tą siecią i zapomina ją wraz z kanałami i zapisanymi buforami.</string>
     <string name="znc_controlpanel_failed">ZNC nie mógł załadować controlpanel, więc serwer i nick nie zostały ustawione. ZNC odpowiedział: %1$s</string>
+    <string name="znc_controlpanel_server_failed">ZNC nie mógł załadować controlpanel, więc serwer nie został dodany. ZNC odpowiedział: %1$s</string>
     <string name="znc_controlpanel_no_answer">ZNC nie odpowiedział na prośbę o załadowanie controlpanel, więc serwer i nick nie zostały ustawione.</string>
+    <string name="znc_controlpanel_server_no_answer">ZNC nie odpowiedział na prośbę o załadowanie controlpanel, więc serwer nie został dodany.</string>
     <string name="soju_chan_title">Opcje soju dla %1$s</string>
     <string name="soju_chan_body">soju utrzymuje cię na tym kanale, gdy jest odłączony. Tu zmieniasz, co wtedy robi. Każda opcja zostaje bez zmian, dopóki czegoś nie wybierzesz, bo soju nie mówi, co jest ustawione.</string>
     <string name="soju_chan_relay">Gdy odłączony, pokazuj</string>
@@ -3386,6 +3388,7 @@
     <string name="znc_load_dont_ask">Nie pytaj ponownie</string>
     <string name="push_znc_not_loaded">Push nie został skonfigurowany, bo moduł push ZNC nie jest załadowany. W ZNC nic nie zmieniono.</string>
     <string name="znc_cp_not_loaded">Sieć została dodana, ale bez serwera i nicka, bo controlpanel nie jest załadowany. Dodaj je przez Dodaj serwer lub w interfejsie WWW ZNC.</string>
+    <string name="znc_cp_server_not_loaded">Serwer nie został dodany, bo controlpanel nie jest załadowany. Dodaj go w interfejsie WWW ZNC.</string>
     <string name="push_znc_check_user">Moduł push ZNC jest załadowany dla całego konta ZNC.</string>
     <string name="push_znc_check_network">Moduł push ZNC jest załadowany dla tej sieci.</string>
     <string name="push_znc_check_none">Moduł push ZNC nie jest załadowany ani dla tej sieci, ani dla konta.</string>

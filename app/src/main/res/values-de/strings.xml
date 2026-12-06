@@ -1770,7 +1770,9 @@
     <string name="znc_add_server_title">Server zu %1$s hinzufügen</string>
     <string name="znc_net_delete_body">ZNC trennt sich von diesem Netzwerk und vergisst es samt Kanälen und gespeicherten Puffern.</string>
     <string name="znc_controlpanel_failed">ZNC konnte controlpanel nicht laden, daher wurden Server und Nick nicht gesetzt. ZNC meldete: %1$s</string>
+    <string name="znc_controlpanel_server_failed">ZNC konnte controlpanel nicht laden, daher wurde der Server nicht hinzugefügt. ZNC meldete: %1$s</string>
     <string name="znc_controlpanel_no_answer">ZNC hat auf das Laden von controlpanel nicht geantwortet, daher wurden Server und Nick nicht gesetzt.</string>
+    <string name="znc_controlpanel_server_no_answer">ZNC hat auf das Laden von controlpanel nicht geantwortet, daher wurde der Server nicht hinzugefügt.</string>
     <string name="soju_chan_title">soju-Optionen für %1$s</string>
     <string name="soju_chan_body">soju hält dich in diesem Kanal, während er abgekoppelt ist. Hiermit änderst du, was soju dann tut. Jede Einstellung bleibt, wie sie ist, solange du nichts wählst, denn soju zeigt nicht, was gesetzt ist.</string>
     <string name="soju_chan_relay">Während abgekoppelt zeigen</string>
@@ -3386,6 +3388,7 @@
     <string name="znc_load_dont_ask">Nicht mehr fragen</string>
     <string name="push_znc_not_loaded">Push wurde nicht eingerichtet, da das Push-Modul von ZNC nicht geladen ist. Auf ZNC wurde nichts geändert.</string>
     <string name="znc_cp_not_loaded">Das Netzwerk wurde hinzugefügt, aber Server und Nick nicht gesetzt, da controlpanel nicht geladen ist. Füge sie mit Server hinzufügen oder in der Weboberfläche von ZNC hinzu.</string>
+    <string name="znc_cp_server_not_loaded">Der Server wurde nicht hinzugefügt, da controlpanel nicht geladen ist. Füge ihn in der Weboberfläche von ZNC hinzu.</string>
     <string name="push_znc_check_user">Das Push-Modul von ZNC ist für dein ganzes ZNC-Konto geladen.</string>
     <string name="push_znc_check_network">Das Push-Modul von ZNC ist für dieses Netzwerk geladen.</string>
     <string name="push_znc_check_none">Das Push-Modul von ZNC ist weder für dieses Netzwerk noch für dein Konto geladen.</string>

@@ -1770,7 +1770,9 @@
     <string name="znc_add_server_title">Adicionar um servidor a %1$s</string>
     <string name="znc_net_delete_body">O ZNC desliga-se desta rede e esquece-a, com os canais e os buffers guardados.</string>
     <string name="znc_controlpanel_failed">O ZNC não conseguiu carregar o controlpanel, então o servidor e o nick não foram definidos. O ZNC disse: %1$s</string>
+    <string name="znc_controlpanel_server_failed">O ZNC não conseguiu carregar o controlpanel, então o servidor não foi adicionado. O ZNC disse: %1$s</string>
     <string name="znc_controlpanel_no_answer">O ZNC não respondeu ao pedido para carregar o controlpanel, então o servidor e o nick não foram definidos.</string>
+    <string name="znc_controlpanel_server_no_answer">O ZNC não respondeu ao pedido para carregar o controlpanel, então o servidor não foi adicionado.</string>
     <string name="soju_chan_title">Opções do soju para %1$s</string>
     <string name="soju_chan_body">O soju mantém você neste canal enquanto ele está desanexado. Isto muda o que ele faz nessa altura. Cada opção fica como está salvo se escolher algo, já que o soju não diz o que está definido.</string>
     <string name="soju_chan_relay">Enquanto desanexado, mostrar</string>
@@ -3386,6 +3388,7 @@
     <string name="znc_load_dont_ask">Não perguntar de novo</string>
     <string name="push_znc_not_loaded">O push não foi configurado, pois o módulo push do ZNC não está carregado. Nada foi mudado no ZNC.</string>
     <string name="znc_cp_not_loaded">A rede foi adicionada, mas o servidor e o nick não foram definidos, pois o controlpanel não está carregado. Adicione-os com Adicionar um servidor ou na interface web do ZNC.</string>
+    <string name="znc_cp_server_not_loaded">O servidor não foi adicionado, pois o controlpanel não está carregado. Adicione-o na interface web do ZNC.</string>
     <string name="push_znc_check_user">O módulo push do ZNC está carregado para toda a sua conta.</string>
     <string name="push_znc_check_network">O módulo push do ZNC está carregado para esta rede.</string>
     <string name="push_znc_check_none">O módulo push do ZNC não está carregado nem para esta rede nem para a sua conta.</string>

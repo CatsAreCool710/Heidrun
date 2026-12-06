@@ -1770,7 +1770,9 @@
     <string name="znc_add_server_title">Додати сервер до %1$s</string>
     <string name="znc_net_delete_body">ZNC відключиться від цієї мережі й забуде її разом із каналами та збереженими буферами.</string>
     <string name="znc_controlpanel_failed">ZNC не зміг завантажити controlpanel, тож сервер і нік не задано. Відповідь ZNC: %1$s</string>
+    <string name="znc_controlpanel_server_failed">ZNC не зміг завантажити controlpanel, тож сервер не додано. Відповідь ZNC: %1$s</string>
     <string name="znc_controlpanel_no_answer">ZNC не відповів на запит завантажити controlpanel, тож сервер і нік не задано.</string>
+    <string name="znc_controlpanel_server_no_answer">ZNC не відповів на запит завантажити controlpanel, тож сервер не додано.</string>
     <string name="soju_chan_title">Налаштування soju для %1$s</string>
     <string name="soju_chan_body">soju тримає вас у цьому каналі, поки його від\'єднано. Тут змінюється те, що він робить у цей час. Кожен параметр лишається як є, якщо ви нічого не вибрали: soju не повідомляє поточні значення.</string>
     <string name="soju_chan_relay">Поки від\'єднано, показувати</string>
@@ -3386,6 +3388,7 @@
     <string name="znc_load_dont_ask">Більше не питати</string>
     <string name="push_znc_not_loaded">Push не налаштовано, бо модуль push у ZNC не завантажено. У ZNC нічого не змінено.</string>
     <string name="znc_cp_not_loaded">Мережу додано, але її сервер і нік не задано, бо controlpanel не завантажено. Додайте їх через «Додати сервер» або у вебінтерфейсі ZNC.</string>
+    <string name="znc_cp_server_not_loaded">Сервер не додано, бо controlpanel не завантажено. Додайте його у вебінтерфейсі ZNC.</string>
     <string name="push_znc_check_user">Модуль push у ZNC завантажено для всього облікового запису.</string>
     <string name="push_znc_check_network">Модуль push у ZNC завантажено для цієї мережі.</string>
     <string name="push_znc_check_none">Модуль push у ZNC не завантажено ні для цієї мережі, ні для облікового запису.</string>

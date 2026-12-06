@@ -1770,7 +1770,9 @@
     <string name="znc_add_server_title">Ajouter un serveur à %1$s</string>
     <string name="znc_net_delete_body">ZNC se déconnecte de ce réseau et l\'oublie, avec ses canaux et les tampons conservés.</string>
     <string name="znc_controlpanel_failed">ZNC n\'a pas pu charger controlpanel, le serveur et le pseudo n\'ont donc pas été définis. ZNC a répondu : %1$s</string>
+    <string name="znc_controlpanel_server_failed">ZNC n\'a pas pu charger controlpanel, le serveur n\'a donc pas été ajouté. ZNC a répondu : %1$s</string>
     <string name="znc_controlpanel_no_answer">ZNC n\'a pas répondu à la demande de chargement de controlpanel, le serveur et le pseudo n\'ont donc pas été définis.</string>
+    <string name="znc_controlpanel_server_no_answer">ZNC n\'a pas répondu à la demande de chargement de controlpanel, le serveur n\'a donc pas été ajouté.</string>
     <string name="soju_chan_title">Options soju pour %1$s</string>
     <string name="soju_chan_body">soju vous garde dans ce canal tant qu\'il est détaché. Ceci change ce qu\'il fait alors. Chaque option reste telle quelle sauf si vous choisissez, car soju n\'indique pas ce qui est réglé.</string>
     <string name="soju_chan_relay">Pendant le détachement, afficher</string>
@@ -3386,6 +3388,7 @@
     <string name="znc_load_dont_ask">Ne plus demander</string>
     <string name="push_znc_not_loaded">Le push n\'a pas été configuré, car le module push de ZNC n\'est pas chargé. Rien n\'a été changé sur ZNC.</string>
     <string name="znc_cp_not_loaded">Le réseau a été ajouté, mais pas son serveur ni son pseudo, car controlpanel n\'est pas chargé. Ajoutez-les avec Ajouter un serveur ou dans l\'interface web de ZNC.</string>
+    <string name="znc_cp_server_not_loaded">Le serveur n\'a pas été ajouté, car controlpanel n\'est pas chargé. Ajoutez-le dans l\'interface web de ZNC.</string>
     <string name="push_znc_check_user">Le module push de ZNC est chargé pour tout votre compte ZNC.</string>
     <string name="push_znc_check_network">Le module push de ZNC est chargé pour ce réseau.</string>
     <string name="push_znc_check_none">Le module push de ZNC n\'est chargé ni pour ce réseau ni pour votre compte.</string>

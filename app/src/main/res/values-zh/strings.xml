@@ -1770,7 +1770,9 @@
     <string name="znc_add_server_title">向 %1$s 添加服务器</string>
     <string name="znc_net_delete_body">ZNC 会断开此网络并将其连同频道和保存的缓冲区一起删除。</string>
     <string name="znc_controlpanel_failed">ZNC 无法加载 controlpanel，因此未设置服务器和昵称。ZNC 的回复：%1$s</string>
+    <string name="znc_controlpanel_server_failed">ZNC 无法加载 controlpanel，因此未添加服务器。ZNC 的回复：%1$s</string>
     <string name="znc_controlpanel_no_answer">ZNC 未响应加载 controlpanel 的请求，因此未设置服务器和昵称。</string>
+    <string name="znc_controlpanel_server_no_answer">ZNC 未响应加载 controlpanel 的请求，因此未添加服务器。</string>
     <string name="soju_chan_title">%1$s 的 soju 选项</string>
     <string name="soju_chan_body">频道分离时 soju 仍让你留在其中。这些选项决定它那时的行为。soju 不会显示当前设置，因此你未选择的项目保持不变。</string>
     <string name="soju_chan_relay">分离时显示</string>
@@ -3386,6 +3388,7 @@
     <string name="znc_load_dont_ask">不再询问</string>
     <string name="push_znc_not_loaded">由于 ZNC 的 push 模块未加载，未设置推送。ZNC 上没有任何更改。</string>
     <string name="znc_cp_not_loaded">网络已添加，但由于 controlpanel 未加载，未设置其服务器和昵称。请用“添加服务器”或在 ZNC 的网页界面中添加。</string>
+    <string name="znc_cp_server_not_loaded">由于 controlpanel 未加载，未添加服务器。请在 ZNC 的网页界面中添加。</string>
     <string name="push_znc_check_user">ZNC 的 push 模块已为整个 ZNC 帐户加载。</string>
     <string name="push_znc_check_network">ZNC 的 push 模块已为此网络加载。</string>
     <string name="push_znc_check_none">ZNC 的 push 模块既未为此网络加载，也未为你的帐户加载。</string>

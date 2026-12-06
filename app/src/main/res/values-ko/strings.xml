@@ -2342,7 +2342,17 @@
     <string name="core_error_registration_timeout">등록 시간 초과: 서버가 %1$d초 안에 001을 보내지 않았습니다</string>
 
     <!-- friendlyErrorMessage(): human-readable renderings of socket and TLS failures. -->
-    <string name="core_err_proxy">프록시 오류: %1$s</string>
+    <string name="core_err_proxy_unreachable">%1$s의 프록시에 연결할 수 없습니다. 실행 중인지, 호스트와 포트를 확인하세요.</string>
+    <string name="core_err_proxy_wrong_type">프록시가 이 네트워크에 설정된 유형으로 응답하지 않았습니다. 프록시 유형과 포트를 확인하세요.</string>
+    <string name="core_err_proxy_needs_login">프록시에 사용자 이름과 비밀번호가 필요합니다.</string>
+    <string name="core_err_proxy_login_refused">프록시가 사용자 이름과 비밀번호를 받아들이지 않았습니다.</string>
+    <string name="core_err_proxy_not_allowed">프록시 규칙상 이 서버에 연결할 수 없습니다.</string>
+    <string name="core_err_proxy_cant_reach">프록시가 서버에 연결하지 못했습니다.</string>
+    <string name="core_err_proxy_server_refused">서버가 프록시의 연결을 거부했습니다. 호스트 이름과 포트를 확인하세요.</string>
+    <string name="core_err_proxy_identd">프록시가 휴대전화의 identd로 사용자를 확인하려 하지만, 휴대전화에서는 할 수 없습니다. SOCKS5 프록시를 사용하세요.</string>
+    <string name="core_err_proxy_ipv6_socks4">SOCKS4a 프록시는 IPv6 주소에 연결할 수 없습니다. SOCKS5 프록시를 사용하세요.</string>
+    <string name="core_err_proxy_too_long">프록시의 사용자 이름이나 비밀번호, 또는 서버의 호스트 이름이 프록시에 비해 너무 깁니다.</string>
+    <string name="core_err_proxy_failed">프록시가 서버에 연결하지 못했습니다.</string>
     <string name="core_err_tls_cert_verify">TLS 인증서 검증에 실패했습니다. 서버 인증서가 만료되었거나 자체 서명되었거나 신뢰할 수 없을 수 있습니다.</string>
     <string name="core_err_tls_protocol">TLS 핸드셰이크에 실패했습니다. 서버가 TLS 1.2/1.3을 지원하지 않을 수 있습니다.</string>
     <string name="core_err_tls_rejected">서버가 TLS 핸드셰이크를 거부했습니다. 포트와 TLS 설정을 확인하세요.</string>

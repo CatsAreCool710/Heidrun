@@ -2342,7 +2342,17 @@
     <string name="core_error_registration_timeout">Kayıt zaman aşımı: sunucu %1$d saniye içinde 001 göndermedi</string>
 
     <!-- friendlyErrorMessage(): human-readable renderings of socket and TLS failures. -->
-    <string name="core_err_proxy">Vekil sunucu hatası: %1$s</string>
+    <string name="core_err_proxy_unreachable">%1$s adresindeki proxy\'ye ulaşılamadı. Çalıştığını, ana makinesini ve bağlantı noktasını kontrol edin.</string>
+    <string name="core_err_proxy_wrong_type">Proxy, bu ağ için ayarlanan türde yanıt vermedi. Proxy türünü ve bağlantı noktasını kontrol edin.</string>
+    <string name="core_err_proxy_needs_login">Proxy bir kullanıcı adı ve parola istiyor.</string>
+    <string name="core_err_proxy_login_refused">Proxy kullanıcı adını ve parolayı kabul etmedi.</string>
+    <string name="core_err_proxy_not_allowed">Proxy kuralları bu sunucuya bağlanmaya izin vermiyor.</string>
+    <string name="core_err_proxy_cant_reach">Proxy sunucuya ulaşamadı.</string>
+    <string name="core_err_proxy_server_refused">Sunucu proxy\'nin bağlantısını reddetti. Ana makine adını ve bağlantı noktasını kontrol edin.</string>
+    <string name="core_err_proxy_identd">Proxy, kim olduğunuzu telefonunuzdaki bir identd ile doğrulamak istiyor; bunu bir telefon yapamaz. SOCKS5 proxy kullanın.</string>
+    <string name="core_err_proxy_ipv6_socks4">SOCKS4a proxy bir IPv6 adresine bağlanamaz. SOCKS5 proxy kullanın.</string>
+    <string name="core_err_proxy_too_long">Proxy kullanıcı adı veya parolası ya da sunucunun ana makine adı bir proxy için çok uzun.</string>
+    <string name="core_err_proxy_failed">Proxy sunucuya bağlanamadı.</string>
     <string name="core_err_tls_cert_verify">TLS sertifika doğrulaması başarısız. Sunucunun sertifikası süresi dolmuş, kendinden imzalı veya güvenilmez olabilir.</string>
     <string name="core_err_tls_protocol">TLS el sıkışması başarısız. Sunucu TLS 1.2/1.3 desteklemiyor olabilir.</string>
     <string name="core_err_tls_rejected">TLS el sıkışması sunucu tarafından reddedildi. Bağlantı noktasını ve TLS ayarlarını denetleyin.</string>

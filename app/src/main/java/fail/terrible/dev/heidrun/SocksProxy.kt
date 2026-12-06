@@ -73,8 +73,34 @@ data class ProxyConfig(
     }
 }
 
+/** What went wrong at the proxy, to say it in the user's language; the message says it for logs. */
+enum class ProxyFailure {
+    /** The proxy couldn't be reached at all: not running, or its address or port is wrong. */
+    PROXY_UNREACHABLE,
+    /** It answered, but not as the type of proxy set. */
+    WRONG_TYPE,
+    NEEDS_LOGIN,
+    LOGIN_REFUSED,
+    /** Its rules don't allow this destination. */
+    NOT_ALLOWED,
+    /** It couldn't reach the destination: no route, or it took too long. */
+    CANT_REACH,
+    /** The destination refused the proxy's connection. */
+    SERVER_REFUSED,
+    /** SOCKS4a's identd check, which a phone can't answer. */
+    IDENTD,
+    IPV6_SOCKS4,
+    /** A username, password or host name longer than SOCKS allows. */
+    TOO_LONG,
+    FAILED,
+}
+
 /** Thrown when the proxy refuses or fails to establish the tunnel to the destination. */
-class ProxyException(message: String) : IOException(message)
+class ProxyException(
+    message: String,
+    val failure: ProxyFailure = ProxyFailure.FAILED,
+    cause: Throwable? = null,
+) : IOException(message, cause)
 
 /**
  * Opens TCP connections through a SOCKS proxy with a hand-written handshake, so the destination is
@@ -119,8 +145,12 @@ object SocksProxy {
             // (127.0.0.1 for Tor); a hostname is resolved with the same time bound as the direct
             // path, on the pinned network, since InetSocketAddress(String, port) resolves unbounded
             // before the connect timeout applies.
-            val proxyAddr = fail.terrible.dev.heidrun.resolveAllWithTimeout(cfg.host, pinnedNetwork, connectTimeoutMs).first()
-            socket.connect(InetSocketAddress(proxyAddr, cfg.port), connectTimeoutMs)
+            try {
+                val proxyAddr = fail.terrible.dev.heidrun.resolveAllWithTimeout(cfg.host, pinnedNetwork, connectTimeoutMs).first()
+                socket.connect(InetSocketAddress(proxyAddr, cfg.port), connectTimeoutMs)
+            } catch (e: IOException) {
+                throw ProxyException("can't reach the proxy at ${cfg.host}:${cfg.port}: ${e.message}", ProxyFailure.PROXY_UNREACHABLE, e)
+            }
             // Bound the handshake so a silent/wrong-protocol proxy can't stall us. Restored
             // to soTimeoutMs once the tunnel is established.
             socket.soTimeout = connectTimeoutMs
@@ -178,18 +208,18 @@ object SocksProxy {
         // Method selection reply: [VER, METHOD].
         val ver = input.readUnsignedByte()
         if (ver != SOCKS5_VERSION) {
-            throw ProxyException("SOCKS5: proxy returned version $ver (expected 5); is the proxy really SOCKS5?")
+            throw ProxyException("SOCKS5: proxy returned version $ver (expected 5); is the proxy really SOCKS5?", ProxyFailure.WRONG_TYPE)
         }
         when (val chosen = input.readUnsignedByte()) {
             SOCKS5_AUTH_NONE -> { /* proceed straight to CONNECT */ }
             SOCKS5_AUTH_USERPASS -> {
                 if (!cfg.hasAuth) {
-                    throw ProxyException("SOCKS5: proxy requires username/password but none was configured")
+                    throw ProxyException("SOCKS5: proxy requires username/password but none was configured", ProxyFailure.NEEDS_LOGIN)
                 }
                 socks5UserPassAuth(cfg, input, output)
             }
             SOCKS5_AUTH_NO_ACCEPTABLE ->
-                throw ProxyException("SOCKS5: proxy rejected all offered auth methods (needs credentials?)")
+                throw ProxyException("SOCKS5: proxy rejected all offered auth methods (needs credentials?)", ProxyFailure.NEEDS_LOGIN)
             else ->
                 throw ProxyException("SOCKS5: proxy selected unsupported auth method 0x${chosen.toString(16)}")
         }
@@ -218,7 +248,7 @@ object SocksProxy {
         }
         val rep = input.readUnsignedByte()
         if (rep != 0x00) {
-            throw ProxyException("SOCKS5: ${socks5ReplyMessage(rep)}")
+            throw ProxyException("SOCKS5: ${socks5ReplyMessage(rep)}", socks5ReplyFailure(rep))
         }
         input.readUnsignedByte() // reserved
         // Consume the bound address so the stream is positioned exactly at the start of the
@@ -246,7 +276,7 @@ object SocksProxy {
         val user = (cfg.username ?: "").toByteArray(Charsets.UTF_8)
         val pass = (cfg.password ?: "").toByteArray(Charsets.UTF_8)
         if (user.size > 255 || pass.size > 255) {
-            throw ProxyException("SOCKS5: username/password too long (max 255 bytes each)")
+            throw ProxyException("SOCKS5: username/password too long (max 255 bytes each)", ProxyFailure.TOO_LONG)
         }
         val msg = ByteArray(3 + user.size + pass.size)
         var i = 0
@@ -262,7 +292,7 @@ object SocksProxy {
         input.readUnsignedByte() // sub-negotiation version echo
         val status = input.readUnsignedByte()
         if (status != 0x00) {
-            throw ProxyException("SOCKS5: proxy rejected the username/password (status 0x${status.toString(16)})")
+            throw ProxyException("SOCKS5: proxy rejected the username/password (status 0x${status.toString(16)})", ProxyFailure.LOGIN_REFUSED)
         }
     }
 
@@ -277,7 +307,7 @@ object SocksProxy {
         parseIpv6Literal(destHost.removePrefix("[").removeSuffix("]"))?.let { return SOCKS5_ATYP_IPV6 to it }
         val hostBytes = destHost.toByteArray(Charsets.US_ASCII)
         if (hostBytes.size > 255) {
-            throw ProxyException("SOCKS5: destination host name too long (${hostBytes.size} > 255 bytes)")
+            throw ProxyException("SOCKS5: destination host name too long (${hostBytes.size} > 255 bytes)", ProxyFailure.TOO_LONG)
         }
         val payload = ByteArray(1 + hostBytes.size)
         payload[0] = hostBytes.size.toByte()
@@ -355,6 +385,13 @@ object SocksProxy {
         return out
     }
 
+    private fun socks5ReplyFailure(rep: Int): ProxyFailure = when (rep) {
+        0x02 -> ProxyFailure.NOT_ALLOWED
+        0x03, 0x04, 0x06 -> ProxyFailure.CANT_REACH
+        0x05 -> ProxyFailure.SERVER_REFUSED
+        else -> ProxyFailure.FAILED
+    }
+
     private fun socks5ReplyMessage(rep: Int): String = when (rep) {
         0x01 -> "general proxy failure"
         0x02 -> "connection not allowed by ruleset"
@@ -379,7 +416,7 @@ object SocksProxy {
         // SOCKS4/4a has no IPv6 address form. Rather than emit a request the proxy rejects
         // opaquely, fail early with a clear, actionable message.
         if (parseIpv6Literal(destHost.removePrefix("[").removeSuffix("]")) != null) {
-            throw ProxyException("SOCKS4a can't carry IPv6 destinations ($destHost); use a SOCKS5 proxy for IPv6.")
+            throw ProxyException("SOCKS4a can't carry IPv6 destinations ($destHost); use a SOCKS5 proxy for IPv6.", ProxyFailure.IPV6_SOCKS4)
         }
         // SOCKS4a request:
         //   VN=0x04, CD=0x01(CONNECT), DSTPORT(2), DSTIP(4)=0.0.0.x (x != 0), USERID, 0x00,
@@ -404,7 +441,7 @@ object SocksProxy {
         val cd = input.readUnsignedByte()
         input.skipFully(6) // DSTPORT(2) + DSTIP(4)
         if (cd != 0x5A) {
-            throw ProxyException("SOCKS4a: ${socks4ReplyMessage(cd)}")
+            throw ProxyException("SOCKS4a: ${socks4ReplyMessage(cd)}", if (cd == 0x5C || cd == 0x5D) ProxyFailure.IDENTD else ProxyFailure.FAILED)
         }
     }
 

@@ -2342,7 +2342,17 @@
     <string name="core_error_registration_timeout">Тайм-аут регистрации: сервер не отправил 001 в течение %1$dс</string>
 
     <!-- friendlyErrorMessage(): human-readable renderings of socket and TLS failures. -->
-    <string name="core_err_proxy">Ошибка прокси: %1$s</string>
+    <string name="core_err_proxy_unreachable">Не удаётся связаться с прокси %1$s. Проверьте, запущен ли он, и его хост и порт.</string>
+    <string name="core_err_proxy_wrong_type">Прокси ответил не как тип, заданный для этой сети. Проверьте тип и порт прокси.</string>
+    <string name="core_err_proxy_needs_login">Прокси требует имя пользователя и пароль.</string>
+    <string name="core_err_proxy_login_refused">Прокси не принял имя пользователя и пароль.</string>
+    <string name="core_err_proxy_not_allowed">Правила прокси не разрешают подключаться к этому серверу.</string>
+    <string name="core_err_proxy_cant_reach">Прокси не смог связаться с сервером.</string>
+    <string name="core_err_proxy_server_refused">Сервер отклонил подключение прокси. Проверьте имя хоста и порт.</string>
+    <string name="core_err_proxy_identd">Прокси хочет подтвердить вашу личность через identd на телефоне, а телефон этого не умеет. Используйте прокси SOCKS5.</string>
+    <string name="core_err_proxy_ipv6_socks4">Прокси SOCKS4a не может подключиться к адресу IPv6. Используйте прокси SOCKS5.</string>
+    <string name="core_err_proxy_too_long">Имя пользователя или пароль прокси либо имя хоста сервера слишком длинные для прокси.</string>
+    <string name="core_err_proxy_failed">Прокси не смог подключиться к серверу.</string>
     <string name="core_err_tls_cert_verify">Не удалось проверить TLS-сертификат. Возможно, сертификат сервера истёк, самоподписан или не является доверенным.</string>
     <string name="core_err_tls_protocol">Сбой TLS-рукопожатия. Возможно, сервер не поддерживает TLS 1.2/1.3.</string>
     <string name="core_err_tls_rejected">Сервер отклонил TLS-рукопожатие. Проверьте порт и настройки TLS.</string>

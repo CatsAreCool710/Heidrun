@@ -2342,7 +2342,17 @@
     <string name="core_error_registration_timeout">Tempo de registo esgotado: o servidor não enviou 001 em %1$ds</string>
 
     <!-- friendlyErrorMessage(): human-readable renderings of socket and TLS failures. -->
-    <string name="core_err_proxy">Erro do proxy: %1$s</string>
+    <string name="core_err_proxy_unreachable">Não foi possível contactar o proxy em %1$s. Verifique se está a correr, e o seu anfitrião e porta.</string>
+    <string name="core_err_proxy_wrong_type">O proxy não respondeu como o tipo definido para esta rede. Verifique o tipo e a porta do proxy.</string>
+    <string name="core_err_proxy_needs_login">O proxy precisa de um nome de utilizador e palavra-passe.</string>
+    <string name="core_err_proxy_login_refused">O proxy não aceitou o nome de utilizador e a palavra-passe.</string>
+    <string name="core_err_proxy_not_allowed">As regras do proxy não permitem ligar a este servidor.</string>
+    <string name="core_err_proxy_cant_reach">O proxy não conseguiu chegar ao servidor.</string>
+    <string name="core_err_proxy_server_refused">O servidor recusou a ligação do proxy. Verifique o nome do anfitrião e a porta.</string>
+    <string name="core_err_proxy_identd">O proxy quer que um identd no telemóvel confirme quem é, o que um telemóvel não consegue fazer. Use um proxy SOCKS5.</string>
+    <string name="core_err_proxy_ipv6_socks4">Um proxy SOCKS4a não consegue ligar a um endereço IPv6. Use um proxy SOCKS5.</string>
+    <string name="core_err_proxy_too_long">O nome de utilizador ou a palavra-passe do proxy, ou o nome do anfitrião do servidor, é demasiado longo para um proxy.</string>
+    <string name="core_err_proxy_failed">O proxy não conseguiu ligar ao servidor.</string>
     <string name="core_err_tls_cert_verify">A verificação do certificado TLS falhou. O certificado do servidor pode estar expirado, ser autoassinado ou não ser fidedigno.</string>
     <string name="core_err_tls_protocol">O handshake TLS falhou. O servidor pode não suportar TLS 1.2/1.3.</string>
     <string name="core_err_tls_rejected">Handshake TLS rejeitado pelo servidor. Verifique a porta e as definições de TLS.</string>

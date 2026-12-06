@@ -263,6 +263,20 @@ class VmConnectionMoreTest : VmTest() {
     }
 
     @Test
+    fun aProxyNotRunningIsSaidAndTriedAgain() {
+        // As Orbot not started yet: nothing on its port.
+        val port = closedPort()
+        val h = app(profile = { copy(proxyType = fail.terrible.dev.heidrun.connection.ProxyType.SOCKS5, proxyHost = "127.0.0.1", proxyPort = port) },
+            registers = false)
+        val said = h.say(R.string.core_err_proxy_unreachable, "127.0.0.1:$port")
+        h.waitFor { h.lines("*server*").any { said in it } }
+        val wait = Regex("""\*\*\* Reconnecting in (\d+)s \(attempt \d+\)…""")
+        h.waitFor { h.lines("*server*").any { wait.matches(it) } }
+        // Not taken for a wrong address, though it was never connected.
+        assertFalse(h.netId in h.vm.authBlockedReconnect)
+    }
+
+    @Test
     fun connectingIsRememberedUntilTheHostOrPortChanges() {
         val h = app()
         h.waitFor { h.profile().hasConnected }

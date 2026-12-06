@@ -8,7 +8,7 @@ If none of this helps, ask in #heidrun on irc.stormux.org, email [jticket@terrib
 - **"Insecure connection blocked"**: the network is set up without TLS. Heidrun asks before sending your messages and password unencrypted. If the network has TLS, turn on Use TLS and use its TLS port instead. Otherwise choose Allow & Connect.
 - **Certificate errors**: the server's certificate couldn't be checked. This is normal for servers with self-signed certificates. If you trust the server, turn on Allow invalid certificates in the network's settings. Heidrun then remembers the certificate and warns you if it changes. If the server has a Strict Transport Security policy, certificate errors can't be bypassed.
 - **A server on your home network**: on Android 17 and later, connecting to a local address, such as a bouncer at home, needs the Local Network permission. Heidrun asks for it when you connect.
-- **Through Tor**: make sure Orbot or Tor Browser is running, and that the network allows Tor connections. Many networks require SASL over Tor.
+- **Through Tor**: make sure Orbot or Tor Browser is running, and that the network allows Tor connections. Many networks require SASL over Tor. If the proxy isn't running yet, Heidrun says it couldn't reach the proxy and keeps trying, so it connects once you start it.
 
 To see exactly what's going on, turn on Raw protocol log in Settings, Extras, under Troubleshooting. Each network then gets a Raw buffer showing every line sent and received, with passwords hidden.
 

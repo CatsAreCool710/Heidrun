@@ -2342,7 +2342,17 @@
     <string name="core_error_registration_timeout">Time-out bij registratie: de server stuurde geen 001 binnen %1$ds</string>
 
     <!-- friendlyErrorMessage(): human-readable renderings of socket and TLS failures. -->
-    <string name="core_err_proxy">Proxyfout: %1$s</string>
+    <string name="core_err_proxy_unreachable">Kan de proxy op %1$s niet bereiken. Controleer of hij draait, en zijn host en poort.</string>
+    <string name="core_err_proxy_wrong_type">De proxy antwoordde niet als het type dat voor dit netwerk is ingesteld. Controleer het type en de poort van de proxy.</string>
+    <string name="core_err_proxy_needs_login">De proxy heeft een gebruikersnaam en wachtwoord nodig.</string>
+    <string name="core_err_proxy_login_refused">De proxy accepteerde de gebruikersnaam en het wachtwoord niet.</string>
+    <string name="core_err_proxy_not_allowed">De regels van de proxy staan verbinden met deze server niet toe.</string>
+    <string name="core_err_proxy_cant_reach">De proxy kon de server niet bereiken.</string>
+    <string name="core_err_proxy_server_refused">De server weigerde de verbinding van de proxy. Controleer de hostnaam en poort.</string>
+    <string name="core_err_proxy_identd">De proxy wil dat een identd op je telefoon bevestigt wie je bent, wat een telefoon niet kan. Gebruik een SOCKS5-proxy.</string>
+    <string name="core_err_proxy_ipv6_socks4">Een SOCKS4a-proxy kan niet met een IPv6-adres verbinden. Gebruik een SOCKS5-proxy.</string>
+    <string name="core_err_proxy_too_long">De gebruikersnaam of het wachtwoord van de proxy, of de hostnaam van de server, is te lang voor een proxy.</string>
+    <string name="core_err_proxy_failed">De proxy kon geen verbinding maken met de server.</string>
     <string name="core_err_tls_cert_verify">Verificatie van het TLS-certificaat mislukt. Het certificaat van de server is mogelijk verlopen, zelfondertekend of niet vertrouwd.</string>
     <string name="core_err_tls_protocol">TLS-handshake mislukt. Mogelijk ondersteunt de server TLS 1.2/1.3 niet.</string>
     <string name="core_err_tls_rejected">TLS-handshake geweigerd door de server. Controleer de poort en de TLS-instellingen.</string>

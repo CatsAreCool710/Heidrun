@@ -2342,7 +2342,17 @@
     <string name="core_error_registration_timeout">Przekroczono czas rejestracji: serwer nie wysłał 001 w ciągu %1$d s</string>
 
     <!-- friendlyErrorMessage(): human-readable renderings of socket and TLS failures. -->
-    <string name="core_err_proxy">Błąd proxy: %1$s</string>
+    <string name="core_err_proxy_unreachable">Nie można połączyć się z proxy pod %1$s. Sprawdź, czy działa, oraz jego host i port.</string>
+    <string name="core_err_proxy_wrong_type">Proxy nie odpowiedział jako typ ustawiony dla tej sieci. Sprawdź typ i port proxy.</string>
+    <string name="core_err_proxy_needs_login">Proxy wymaga nazwy użytkownika i hasła.</string>
+    <string name="core_err_proxy_login_refused">Proxy nie przyjął nazwy użytkownika i hasła.</string>
+    <string name="core_err_proxy_not_allowed">Reguły proxy nie pozwalają na połączenie z tym serwerem.</string>
+    <string name="core_err_proxy_cant_reach">Proxy nie mógł połączyć się z serwerem.</string>
+    <string name="core_err_proxy_server_refused">Serwer odrzucił połączenie od proxy. Sprawdź nazwę hosta i port.</string>
+    <string name="core_err_proxy_identd">Proxy chce, by identd na telefonie potwierdził, kim jesteś, czego telefon nie potrafi. Użyj proxy SOCKS5.</string>
+    <string name="core_err_proxy_ipv6_socks4">Proxy SOCKS4a nie może połączyć się z adresem IPv6. Użyj proxy SOCKS5.</string>
+    <string name="core_err_proxy_too_long">Nazwa użytkownika lub hasło proxy albo nazwa hosta serwera są za długie dla proxy.</string>
+    <string name="core_err_proxy_failed">Proxy nie mógł połączyć się z serwerem.</string>
     <string name="core_err_tls_cert_verify">Weryfikacja certyfikatu TLS nie powiodła się. Certyfikat serwera może być wygasły, samopodpisany lub niezaufany.</string>
     <string name="core_err_tls_protocol">Uzgadnianie TLS nie powiodło się. Serwer może nie obsługiwać TLS 1.2/1.3.</string>
     <string name="core_err_tls_rejected">Serwer odrzucił uzgadnianie TLS. Sprawdź port i ustawienia TLS.</string>

@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 
 import android.annotation.SuppressLint
 import fail.terrible.dev.heidrun.connection.ConnectionConstants
+import fail.terrible.dev.heidrun.connection.ProxyFailure
 import fail.terrible.dev.heidrun.connection.SocksProxy
 import java.io.ByteArrayInputStream
 import java.net.InetAddress
@@ -377,6 +378,10 @@ internal fun errorCode(t: Throwable): DisconnectCode {
     fun has(vararg needles: String) = needles.any { raw.contains(it, ignoreCase = true) }
 
     return when {
+        // A proxy that isn't running yet, or not reachable for now: tried again, not halted as a
+        // wrong address would be, though the error under it says the connection was refused.
+        chain.any { (it as? fail.terrible.dev.heidrun.connection.ProxyException)?.failure == ProxyFailure.PROXY_UNREACHABLE } ->
+            DisconnectCode.CONNECTION_ERROR
         anyIs(java.net.UnknownHostException::class.java) ||
             has("UnknownHost", "No address associated", "nodename nor servname",
                 "Name or service not known", "resolution timed out") ->
@@ -428,14 +433,22 @@ internal fun IrcClient.friendlyErrorMessage(t: Throwable): String {
         .ifBlank { t::class.java.simpleName }
     val anyIs: (Class<out Throwable>) -> Boolean = { cls -> chain.any { cls.isInstance(it) } }
 
-    // Proxy (SOCKS) failures: surface the proxy's own diagnostic, which SocksProxy already
-    // phrases for humans ("connection refused by destination", "proxy requires username…").
-    // Prefix so the user knows the failure was at the proxy hop, not the IRC server.
-    if (anyIs(fail.terrible.dev.heidrun.connection.ProxyException::class.java)) {
-        val msg = chain.firstNotNullOfOrNull {
-            (it as? fail.terrible.dev.heidrun.connection.ProxyException)?.message
-        } ?: raw
-        return tr(R.string.core_err_proxy, msg)
+    // Proxy (SOCKS) failures: said as what happened at the proxy, so it isn't taken for the
+    // IRC server, in the user's language. The proxy's own words stay in the exception, for logs.
+    chain.firstNotNullOfOrNull { it as? fail.terrible.dev.heidrun.connection.ProxyException }?.let { pe ->
+        return when (pe.failure) {
+            ProxyFailure.PROXY_UNREACHABLE -> tr(R.string.core_err_proxy_unreachable, config.proxy.let { "${it.host}:${it.port}" })
+            ProxyFailure.WRONG_TYPE -> tr(R.string.core_err_proxy_wrong_type)
+            ProxyFailure.NEEDS_LOGIN -> tr(R.string.core_err_proxy_needs_login)
+            ProxyFailure.LOGIN_REFUSED -> tr(R.string.core_err_proxy_login_refused)
+            ProxyFailure.NOT_ALLOWED -> tr(R.string.core_err_proxy_not_allowed)
+            ProxyFailure.CANT_REACH -> tr(R.string.core_err_proxy_cant_reach)
+            ProxyFailure.SERVER_REFUSED -> tr(R.string.core_err_proxy_server_refused)
+            ProxyFailure.IDENTD -> tr(R.string.core_err_proxy_identd)
+            ProxyFailure.IPV6_SOCKS4 -> tr(R.string.core_err_proxy_ipv6_socks4)
+            ProxyFailure.TOO_LONG -> tr(R.string.core_err_proxy_too_long)
+            ProxyFailure.FAILED -> tr(R.string.core_err_proxy_failed)
+        }
     }
 
     // SSL handshake failures (certificate problems, protocol mismatch).

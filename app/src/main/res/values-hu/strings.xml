@@ -2342,7 +2342,17 @@
     <string name="core_error_registration_timeout">Regisztrációs időtúllépés: a kiszolgáló nem küldött 001 választ %1$d mp alatt</string>
 
     <!-- friendlyErrorMessage(): human-readable renderings of socket and TLS failures. -->
-    <string name="core_err_proxy">Proxy hiba: %1$s</string>
+    <string name="core_err_proxy_unreachable">Nem érhető el a proxy itt: %1$s. Ellenőrizd, hogy fut-e, és a gazdagépét és portját.</string>
+    <string name="core_err_proxy_wrong_type">A proxy nem a hálózathoz beállított típusként válaszolt. Ellenőrizd a proxy típusát és portját.</string>
+    <string name="core_err_proxy_needs_login">A proxyhoz felhasználónév és jelszó kell.</string>
+    <string name="core_err_proxy_login_refused">A proxy nem fogadta el a felhasználónevet és a jelszót.</string>
+    <string name="core_err_proxy_not_allowed">A proxy szabályai nem engedik a kapcsolódást ehhez a szerverhez.</string>
+    <string name="core_err_proxy_cant_reach">A proxy nem érte el a szervert.</string>
+    <string name="core_err_proxy_server_refused">A szerver elutasította a proxy kapcsolatát. Ellenőrizd a gazdagépnevet és a portot.</string>
+    <string name="core_err_proxy_identd">A proxy a telefonodon futó identd-vel akarja igazolni, ki vagy, de ezt egy telefon nem tudja. Használj SOCKS5 proxyt.</string>
+    <string name="core_err_proxy_ipv6_socks4">Egy SOCKS4a proxy nem tud IPv6-címhez kapcsolódni. Használj SOCKS5 proxyt.</string>
+    <string name="core_err_proxy_too_long">A proxy felhasználóneve vagy jelszava, vagy a szerver gazdagépneve túl hosszú egy proxyhoz.</string>
+    <string name="core_err_proxy_failed">A proxy nem tudott kapcsolódni a szerverhez.</string>
     <string name="core_err_tls_cert_verify">A TLS tanúsítvány ellenőrzése nem sikerült. A kiszolgáló tanúsítványa lehet lejárt, önaláírt vagy nem megbízható.</string>
     <string name="core_err_tls_protocol">A TLS kézfogás nem sikerült. Lehet, hogy a kiszolgáló nem támogatja a TLS 1.2/1.3 verziót.</string>
     <string name="core_err_tls_rejected">A kiszolgáló elutasította a TLS kézfogást. Ellenőrizd a portot és a TLS beállításokat.</string>

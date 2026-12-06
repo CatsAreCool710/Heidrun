@@ -2342,7 +2342,17 @@
     <string name="core_error_registration_timeout">Час реєстрації вичерпано: сервер не надіслав 001 протягом %1$dс</string>
 
     <!-- friendlyErrorMessage(): human-readable renderings of socket and TLS failures. -->
-    <string name="core_err_proxy">Помилка проксі: %1$s</string>
+    <string name="core_err_proxy_unreachable">Не вдається зв\'язатися з проксі %1$s. Перевірте, чи він запущений, і його хост та порт.</string>
+    <string name="core_err_proxy_wrong_type">Проксі відповів не як тип, заданий для цієї мережі. Перевірте тип і порт проксі.</string>
+    <string name="core_err_proxy_needs_login">Проксі потребує ім\'я користувача й пароль.</string>
+    <string name="core_err_proxy_login_refused">Проксі не прийняв ім\'я користувача й пароль.</string>
+    <string name="core_err_proxy_not_allowed">Правила проксі не дозволяють підключатися до цього сервера.</string>
+    <string name="core_err_proxy_cant_reach">Проксі не зміг зв\'язатися із сервером.</string>
+    <string name="core_err_proxy_server_refused">Сервер відхилив підключення проксі. Перевірте ім\'я хоста й порт.</string>
+    <string name="core_err_proxy_identd">Проксі хоче підтвердити вашу особу через identd на телефоні, а телефон цього не вміє. Використовуйте проксі SOCKS5.</string>
+    <string name="core_err_proxy_ipv6_socks4">Проксі SOCKS4a не може підключитися до адреси IPv6. Використовуйте проксі SOCKS5.</string>
+    <string name="core_err_proxy_too_long">Ім\'я користувача чи пароль проксі або ім\'я хоста сервера задовгі для проксі.</string>
+    <string name="core_err_proxy_failed">Проксі не зміг підключитися до сервера.</string>
     <string name="core_err_tls_cert_verify">Не вдалося перевірити сертифікат TLS. Можливо, сертифікат сервера прострочений, самопідписаний або недовірений.</string>
     <string name="core_err_tls_protocol">Збій рукостискання TLS. Можливо, сервер не підтримує TLS 1.2/1.3.</string>
     <string name="core_err_tls_rejected">Сервер відхилив рукостискання TLS. Перевірте порт і налаштування TLS.</string>

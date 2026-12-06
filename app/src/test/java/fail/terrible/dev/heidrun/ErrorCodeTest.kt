@@ -34,6 +34,19 @@ class ErrorCodeTest {
     private fun handshake(msg: String, cause: Throwable? = null) = SSLHandshakeException(msg).apply { cause?.let { initCause(it) } }
 
     @Test
+    fun aProxyNotRunningIsRetriedButARefusalPastItIsnt() {
+        // Under it, the proxy hop was refused: not the server, so not a wrong address.
+        val down = fail.terrible.dev.heidrun.connection.ProxyException("can't reach the proxy at 127.0.0.1:9050: Connection refused",
+            fail.terrible.dev.heidrun.connection.ProxyFailure.PROXY_UNREACHABLE, java.net.ConnectException("Connection refused"))
+        assertEquals(DisconnectCode.CONNECTION_ERROR, errorCode(down))
+        assertEquals(DisconnectCode.CONNECT_FAILED, connectFailureCode(down))
+        // The server refusing the proxy's connection is as a server refusing ours.
+        val refused = fail.terrible.dev.heidrun.connection.ProxyException("SOCKS5: connection refused by destination",
+            fail.terrible.dev.heidrun.connection.ProxyFailure.SERVER_REFUSED)
+        assertEquals(DisconnectCode.HOST_UNREACHABLE, errorCode(refused))
+    }
+
+    @Test
     fun aHandshakeCutShortIsRetried() {
         val reset = handshake("SSL handshake aborted: ssl=0x7b1c2e: I/O error during system call, Connection reset by peer")
         assertEquals(DisconnectCode.CONNECTION_RESET, errorCode(reset))

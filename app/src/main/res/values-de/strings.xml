@@ -2342,7 +2342,17 @@
     <string name="core_error_registration_timeout">Zeitüberschreitung bei der Registrierung: Der Server hat innerhalb von %1$ds keine 001 gesendet</string>
 
     <!-- friendlyErrorMessage(): human-readable renderings of socket and TLS failures. -->
-    <string name="core_err_proxy">Proxy-Fehler: %1$s</string>
+    <string name="core_err_proxy_unreachable">Der Proxy unter %1$s ist nicht erreichbar. Prüfe, ob er läuft, und seinen Host und Port.</string>
+    <string name="core_err_proxy_wrong_type">Der Proxy hat nicht als der für dieses Netzwerk eingestellte Typ geantwortet. Prüfe Typ und Port des Proxys.</string>
+    <string name="core_err_proxy_needs_login">Der Proxy braucht einen Benutzernamen und ein Passwort.</string>
+    <string name="core_err_proxy_login_refused">Der Proxy hat Benutzernamen und Passwort nicht angenommen.</string>
+    <string name="core_err_proxy_not_allowed">Die Regeln des Proxys erlauben keine Verbindung zu diesem Server.</string>
+    <string name="core_err_proxy_cant_reach">Der Proxy konnte den Server nicht erreichen.</string>
+    <string name="core_err_proxy_server_refused">Der Server hat die Verbindung des Proxys abgelehnt. Prüfe Hostname und Port.</string>
+    <string name="core_err_proxy_identd">Der Proxy will über einen identd auf deinem Telefon bestätigen, wer du bist, was ein Telefon nicht kann. Nutze einen SOCKS5-Proxy.</string>
+    <string name="core_err_proxy_ipv6_socks4">Ein SOCKS4a-Proxy kann keine Verbindung zu einer IPv6-Adresse herstellen. Nutze einen SOCKS5-Proxy.</string>
+    <string name="core_err_proxy_too_long">Benutzername oder Passwort des Proxys oder der Hostname des Servers ist für einen Proxy zu lang.</string>
+    <string name="core_err_proxy_failed">Der Proxy konnte keine Verbindung zum Server herstellen.</string>
     <string name="core_err_tls_cert_verify">TLS-Zertifikatsprüfung fehlgeschlagen. Das Zertifikat des Servers ist möglicherweise abgelaufen, selbstsigniert oder nicht vertrauenswürdig.</string>
     <string name="core_err_tls_protocol">TLS-Handshake fehlgeschlagen. Der Server unterstützt möglicherweise kein TLS 1.2/1.3.</string>
     <string name="core_err_tls_rejected">TLS-Handshake vom Server abgelehnt. Prüfe Port und TLS-Einstellungen.</string>

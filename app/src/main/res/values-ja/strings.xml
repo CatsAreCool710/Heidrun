@@ -2342,7 +2342,17 @@
     <string name="core_error_registration_timeout">登録のタイムアウト: サーバーが %1$d 秒以内に 001 を送信しませんでした</string>
 
     <!-- friendlyErrorMessage(): human-readable renderings of socket and TLS failures. -->
-    <string name="core_err_proxy">プロキシのエラー: %1$s</string>
+    <string name="core_err_proxy_unreachable">%1$s のプロキシに接続できません。起動しているか、ホストとポートを確認してください。</string>
+    <string name="core_err_proxy_wrong_type">プロキシがこのネットワークに設定された種類として応答しませんでした。プロキシの種類とポートを確認してください。</string>
+    <string name="core_err_proxy_needs_login">プロキシにはユーザー名とパスワードが必要です。</string>
+    <string name="core_err_proxy_login_refused">プロキシがユーザー名とパスワードを受け付けませんでした。</string>
+    <string name="core_err_proxy_not_allowed">プロキシのルールでこのサーバーへの接続が許可されていません。</string>
+    <string name="core_err_proxy_cant_reach">プロキシがサーバーに到達できませんでした。</string>
+    <string name="core_err_proxy_server_refused">サーバーがプロキシからの接続を拒否しました。ホスト名とポートを確認してください。</string>
+    <string name="core_err_proxy_identd">プロキシは電話の identd で本人確認をしようとしていますが、電話ではできません。SOCKS5 プロキシを使ってください。</string>
+    <string name="core_err_proxy_ipv6_socks4">SOCKS4a プロキシは IPv6 アドレスに接続できません。SOCKS5 プロキシを使ってください。</string>
+    <string name="core_err_proxy_too_long">プロキシのユーザー名かパスワード、またはサーバーのホスト名が、プロキシには長すぎます。</string>
+    <string name="core_err_proxy_failed">プロキシがサーバーに接続できませんでした。</string>
     <string name="core_err_tls_cert_verify">TLS 証明書の検証に失敗しました。サーバーの証明書が期限切れか、自己署名か、信頼されていない可能性があります。</string>
     <string name="core_err_tls_protocol">TLS ハンドシェイクに失敗しました。サーバーが TLS 1.2/1.3 に対応していない可能性があります。</string>
     <string name="core_err_tls_rejected">サーバーが TLS ハンドシェイクを拒否しました。ポートと TLS の設定を確認してください。</string>

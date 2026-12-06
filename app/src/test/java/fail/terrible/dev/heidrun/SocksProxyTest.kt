@@ -20,6 +20,7 @@ package fail.terrible.dev.heidrun
 
 import fail.terrible.dev.heidrun.connection.ProxyConfig
 import fail.terrible.dev.heidrun.connection.ProxyException
+import fail.terrible.dev.heidrun.connection.ProxyFailure
 import fail.terrible.dev.heidrun.connection.ProxyType
 import fail.terrible.dev.heidrun.connection.SocksProxy
 import org.junit.Assert.assertEquals
@@ -107,17 +108,83 @@ class SocksProxyTest {
         proxy.close()
     }
 
-    private fun refused(type: ProxyType, user: String? = null, script: (DataInputStream, OutputStream, MutableList<Int>) -> Unit): String {
+    private fun refused(type: ProxyType, user: String? = null, script: (DataInputStream, OutputStream, MutableList<Int>) -> Unit): String =
+        refusal(type, user, script).message.orEmpty()
+
+    private fun refusal(type: ProxyType, user: String? = null, script: (DataInputStream, OutputStream, MutableList<Int>) -> Unit): ProxyException {
         val proxy = FakeProxy(script)
         try {
             connect(proxy, type, "irc.net", user, "pw").close()
             fail("connected through a proxy that refused")
         } catch (e: ProxyException) {
-            return e.message.orEmpty()
+            return e
         } finally {
             proxy.close()
         }
         error("unreachable")
+    }
+
+    /** A SOCKS5 proxy that takes no login and answers CONNECT with [rep]. */
+    private fun socks5Reply(rep: Int) = refusal(ProxyType.SOCKS5) { input, out, read ->
+        input.take(3, read); out.write(byteArrayOf(5, 0)); input.take(5 + 7 + 2, read); out.write(byteArrayOf(5, rep.toByte(), 0, 1, 0, 0, 0, 0, 0, 0))
+    }.failure
+
+    /** A SOCKS4a proxy answering with [cd]. */
+    private fun socks4Reply(cd: Int) = refusal(ProxyType.SOCKS4A) { input, out, read ->
+        input.take(8 + 1 + 7 + 1, read); out.write(byteArrayOf(0, cd.toByte(), 0, 0, 0, 0, 0, 0))
+    }.failure
+
+    @Test
+    fun eachRefusalIsKnownForWhatItIs() {
+        assertEquals(ProxyFailure.NEEDS_LOGIN, refusal(ProxyType.SOCKS5) { input, out, read -> input.take(3, read); out.write(byteArrayOf(5, 2)) }.failure)
+        assertEquals(ProxyFailure.NEEDS_LOGIN, refusal(ProxyType.SOCKS5) { input, out, read -> input.take(3, read); out.write(byteArrayOf(5, 0xFF.toByte())) }.failure)
+        assertEquals(ProxyFailure.LOGIN_REFUSED, refusal(ProxyType.SOCKS5, user = "bob") { input, out, read ->
+            input.take(4, read); out.write(byteArrayOf(5, 2)); input.take(3 + 3 + 2, read); out.write(byteArrayOf(1, 1))
+        }.failure)
+        // An HTTP proxy, or SOCKS4, on the port set for SOCKS5.
+        assertEquals(ProxyFailure.WRONG_TYPE, refusal(ProxyType.SOCKS5) { input, out, read -> input.take(3, read); out.write(byteArrayOf(4, 0)) }.failure)
+        assertEquals(ProxyFailure.FAILED, socks5Reply(1))
+        assertEquals(ProxyFailure.NOT_ALLOWED, socks5Reply(2))
+        assertEquals(ProxyFailure.CANT_REACH, socks5Reply(3))
+        assertEquals(ProxyFailure.CANT_REACH, socks5Reply(4))
+        assertEquals(ProxyFailure.SERVER_REFUSED, socks5Reply(5))
+        assertEquals(ProxyFailure.CANT_REACH, socks5Reply(6))
+        assertEquals(ProxyFailure.FAILED, socks5Reply(8))
+        assertEquals(ProxyFailure.FAILED, socks4Reply(0x5B))
+        assertEquals(ProxyFailure.IDENTD, socks4Reply(0x5C))
+        assertEquals(ProxyFailure.IDENTD, socks4Reply(0x5D))
+    }
+
+    @Test
+    fun aProxyThatIsntRunningIsSaidToBeUnreachable() {
+        val port = ServerSocket(0).use { it.localPort }
+        try {
+            SocksProxy.connect(ProxyConfig(ProxyType.SOCKS5, "127.0.0.1", port), "irc.net", 6697, 2_000, 2_000, true, false)
+            fail("connected through no proxy")
+        } catch (e: ProxyException) {
+            assertEquals(ProxyFailure.PROXY_UNREACHABLE, e.failure)
+            assertTrue(e.message!!, e.message!!.contains("127.0.0.1:$port"))
+        }
+    }
+
+    @Test
+    fun tooLongAndIpv6OverSocks4aAreKnown() {
+        val proxy = FakeProxy { input, out, read -> input.take(4, read); out.write(byteArrayOf(5, 2)) }
+        try {
+            SocksProxy.connect(ProxyConfig(ProxyType.SOCKS5, "127.0.0.1", proxy.port, "u".repeat(256), "pw"), "irc.net", 6697, 2_000, 2_000, true, false)
+            fail("sent a username SOCKS5 can't carry")
+        } catch (e: ProxyException) {
+            assertEquals(ProxyFailure.TOO_LONG, e.failure)
+        }
+        proxy.close()
+        val four = FakeProxy { _, _, _ -> }
+        try {
+            SocksProxy.connect(ProxyConfig(ProxyType.SOCKS4A, "127.0.0.1", four.port), "2001:db8::1", 6697, 2_000, 2_000, true, false)
+            fail("sent IPv6 over SOCKS4a")
+        } catch (e: ProxyException) {
+            assertEquals(ProxyFailure.IPV6_SOCKS4, e.failure)
+        }
+        four.close()
     }
 
     @Test

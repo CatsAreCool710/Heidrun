@@ -114,6 +114,8 @@ internal fun ChannelToolsSheet(
     topic: String?,
     /** The server's mode for registered users only; null hides its switch. */
     registeredOnlyMode: Char? = 'r',
+    /** Whether your rank may set a channel mode; a halfop may set fewer than an op. */
+    maySet: (Char) -> Boolean = { true },
 ) {
     if (showChanOps && isChannel) {
         // Refresh the channel's modes on open so the toggles reflect the live server state.
@@ -223,6 +225,7 @@ internal fun ChannelToolsSheet(
 
                     @Composable
                     fun ModeToggle(flag: Char, label: String, description: String) {
+                        if (!maySet(flag)) return
                         val active = flag in activeModes
                         fun toggle() {
                             val enable = !active
@@ -257,54 +260,58 @@ internal fun ChannelToolsSheet(
                     ModeToggle('c', stringResource(R.string.chat_mode_no_colour), stringResource(R.string.chat_mode_no_colour_desc))
                     ModeToggle('C', stringResource(R.string.chat_mode_no_ctcp), stringResource(R.string.chat_mode_no_ctcp_desc))
 
-                    // Key (password)
                     val setWord = stringResource(R.string.set)
                     val removeWord = stringResource(R.string.ignore_remove)
-                    Spacer(Modifier.height(4.dp))
-                    val keyLabel = stringResource(R.string.chat_mode_key_label)
-                    Heading(keyLabel, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    var keyInput by remember { mutableStateOf("") }
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        KitField(
-                            value = keyInput,
-                            onValueChange = { keyInput = it },
-                            label = stringResource(R.string.chat_key_password_label),
-                            modifier = Modifier.weight(1f),
-                            kind = FieldKind.PLAIN,
-                        )
-                        KitButton(label = setWord, onClick = {
-                            val k = keyInput.trim()
-                            if (k.isNotBlank()) onSend("/mode $selBufName +k $k")
-                        }, enabled = keyInput.isNotBlank(), description = "$setWord, $keyLabel", style = ButtonStyle.FILLED)
-                        KitButton(label = removeWord, onClick = { onSend("/mode $selBufName -k *") }, description = "$removeWord, $keyLabel")
+                    // Key (password)
+                    if (maySet('k')) {
+                        Spacer(Modifier.height(4.dp))
+                        val keyLabel = stringResource(R.string.chat_mode_key_label)
+                        Heading(keyLabel, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                        var keyInput by remember { mutableStateOf("") }
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            KitField(
+                                value = keyInput,
+                                onValueChange = { keyInput = it },
+                                label = stringResource(R.string.chat_key_password_label),
+                                modifier = Modifier.weight(1f),
+                                kind = FieldKind.PLAIN,
+                            )
+                            KitButton(label = setWord, onClick = {
+                                val k = keyInput.trim()
+                                if (k.isNotBlank()) onSend("/mode $selBufName +k $k")
+                            }, enabled = keyInput.isNotBlank(), description = "$setWord, $keyLabel", style = ButtonStyle.FILLED)
+                            KitButton(label = removeWord, onClick = { onSend("/mode $selBufName -k *") }, description = "$removeWord, $keyLabel")
+                        }
                     }
 
                     // Limit
-                    Spacer(Modifier.height(4.dp))
-                    val limitLabel = stringResource(R.string.chat_mode_limit_label)
-                    Heading(limitLabel, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    var limitInput by remember { mutableStateOf("") }
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        KitField(
-                            value = limitInput,
-                            onValueChange = { if (it.all { c -> c.isDigit() }) limitInput = it },
-                            label = stringResource(R.string.chat_max_users_label),
-                            modifier = Modifier.weight(1f),
-                            kind = FieldKind.NUMBER,
-                        )
-                        KitButton(label = setWord, onClick = {
-                            val l = limitInput.trim()
-                            if (l.isNotBlank()) onSend("/mode $selBufName +l $l")
-                        }, enabled = limitInput.isNotBlank(), description = "$setWord, $limitLabel", style = ButtonStyle.FILLED)
-                        KitButton(label = removeWord, onClick = { onSend("/mode $selBufName -l"); limitInput = "" }, description = "$removeWord, $limitLabel")
+                    if (maySet('l')) {
+                        Spacer(Modifier.height(4.dp))
+                        val limitLabel = stringResource(R.string.chat_mode_limit_label)
+                        Heading(limitLabel, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                        var limitInput by remember { mutableStateOf("") }
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            KitField(
+                                value = limitInput,
+                                onValueChange = { if (it.all { c -> c.isDigit() }) limitInput = it },
+                                label = stringResource(R.string.chat_max_users_label),
+                                modifier = Modifier.weight(1f),
+                                kind = FieldKind.NUMBER,
+                            )
+                            KitButton(label = setWord, onClick = {
+                                val l = limitInput.trim()
+                                if (l.isNotBlank()) onSend("/mode $selBufName +l $l")
+                            }, enabled = limitInput.isNotBlank(), description = "$setWord, $limitLabel", style = ButtonStyle.FILLED)
+                            KitButton(label = removeWord, onClick = { onSend("/mode $selBufName -l"); limitInput = "" }, description = "$removeWord, $limitLabel")
+                        }
                     }
 
                     HorizontalDivider()

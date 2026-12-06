@@ -102,4 +102,12 @@ class ChannelRanksTest : VmTest() {
         assertEquals(setOf('h'), h.vm.nickModes(h.netId, "#c", "dave"))
         assertEquals(emptySet<Char>(), h.vm.nickModes(h.netId, "#c", "nobody"))
     }
+
+    @Test
+    fun aHalfopMaySetWhatUnrealIRCdAndHybridLetIt() {
+        for (m in "beIiklmntCRv") assertTrue("$m", maySetMode(m, isOp = false, isHalfOp = true))
+        for (m in "spcohqa") assertFalse("$m", maySetMode(m, isOp = false, isHalfOp = true))
+        assertTrue(maySetMode('s', isOp = true, isHalfOp = true))
+        assertFalse(maySetMode('m', isOp = false, isHalfOp = false))
+    }
 }

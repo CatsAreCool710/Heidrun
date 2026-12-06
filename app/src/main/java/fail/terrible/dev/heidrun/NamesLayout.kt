@@ -69,6 +69,17 @@ internal fun rankActions(prefixModes: String, held: Set<Char>, canGiveOp: Boolea
         RankAction('v', 'v' in held).takeIf { canVoice && 'v' in prefixModes },
     )
 
+/**
+ * The channel modes a halfop may set: bans and their exceptions, invite-only, the key and limit,
+ * moderated, no outside messages, the topic lock, no CTCP, registered users only, and voice, as on
+ * UnrealIRCd, Hybrid and InspIRCd. Private, secret and no colour are left to ops.
+ */
+internal const val HALFOP_MODES = "beIiklmntCMRv"
+
+/** Whether channel mode [mode] may be set by you: any by an op, [HALFOP_MODES] by a halfop. */
+internal fun maySetMode(mode: Char, isOp: Boolean, isHalfOp: Boolean): Boolean =
+    isOp || (isHalfOp && mode in HALFOP_MODES)
+
 /** How many of [modes] are ops (the op symbol or above in [prefixes]), halfops, voices and the rest, as irssi counts them. */
 internal fun namesCounts(modes: List<Char>, prefixes: String): IntArray {
     val opAt = prefixes.indexOf('@').let { if (it < 0) 0 else it }

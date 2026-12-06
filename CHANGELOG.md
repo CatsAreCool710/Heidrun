@@ -37,6 +37,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - X3 and O3, the services on networks running X3 such as AfterNET, are recognised as services, and a password sent to them, as with `/x3`, is hidden where it's shown.
 - The Channel tools switch for registered users only sets +R on UnrealIRCd, InspIRCd, Hybrid, Bahamut and Ergo, where +r is only for services, and is not shown on IRCnet, where +r means something else.
 - The nick menu offers Devoice for an op who is also voiced, and Give op for an owner or admin without op; it went by the one rank the nick list shows.
+- Halfops can ban and set the channel modes their server lets them from the nick menu and Channel tools, which offered them only to ops.
 
 ## [1.9.6] 2026-12-04
 ### Added

@@ -292,6 +292,7 @@ import fail.terrible.dev.heidrun.canLoadOlder
 import fail.terrible.dev.heidrun.channelPrefsFor
 import fail.terrible.dev.heidrun.goToOldest
 import fail.terrible.dev.heidrun.loadMessageContext
+import fail.terrible.dev.heidrun.maySetMode
 import fail.terrible.dev.heidrun.openMentions
 import fail.terrible.dev.heidrun.otrStateWords
 import fail.terrible.dev.heidrun.otrUiInfo
@@ -677,9 +678,9 @@ fun ChatScreen(
     val isOp = hasRankOf('o')
     val isHalfOpOrAbove = isOp || hasRankOf('h')
     val canKick  = isChannel && isHalfOpOrAbove
-    val canBan   = isChannel && isOp
+    val canBan   = isChannel && maySetMode('b', isOp, isHalfOpOrAbove)
     val canTopic = isChannel && isHalfOpOrAbove
-    val canMode  = isChannel && isOp
+    val canMode  = isChannel && isHalfOpOrAbove
     val isIrcOper = state.connections[selNetId]?.isIrcOper == true
     val selNetUnproxied = state.networks.firstOrNull { it.id == selNetId }?.proxyType ==
         fail.terrible.dev.heidrun.connection.ProxyType.NONE
@@ -2287,6 +2288,7 @@ fun ChatScreen(
         onShowChanOpsChange = { showChanOps = it },
         topic = topic,
         registeredOnlyMode = selConn?.registeredOnlyMode ?: 'r',
+        maySet = { maySetMode(it, isOp, isHalfOpOrAbove) },
     )
 
     // IRCop tools

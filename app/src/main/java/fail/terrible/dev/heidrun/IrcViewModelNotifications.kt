@@ -99,6 +99,22 @@ internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage
     job.invokeOnCompletion { repeatAlertJobs.remove(bufferKey, job) }
 }
 
+/**
+ * Notify [text], the server's ERROR that ended [netId]'s connection, as an error, if the network
+ * is set to notify on errors. As other errors notify: not while its server buffer is on screen or
+ * muted, and while Heidrun is open only with While you're using Heidrun on. Returns whether it did.
+ */
+internal fun IrcViewModel.notifyServerErrorDisconnect(netId: String, text: String): Boolean {
+    val st = _state.value
+    val net = st.networks.firstOrNull { it.id == netId } ?: return false
+    if (!net.notifyOnErrors || !st.settings.notificationsEnabled) return false
+    if (AppVisibility.isForeground && !st.settings.notifyWhileOpen) return false
+    val key = serverKey(netId)
+    if (isBufferMuted(key)) return false
+    if (AppVisibility.isForeground && st.screen == AppScreen.CHAT && st.selectedBuffer == key) return false
+    return runCatching { notifier.notifyError(netId, "*server*", text, net.name) }.isSuccess
+}
+
 /** Vibrate once at [intensity] */
 internal fun IrcViewModel.vibrateForHighlight(intensity: VibrateIntensity, private: Boolean = false) =
     fail.terrible.dev.heidrun.vibrateForHighlight(appContext, intensity, private)

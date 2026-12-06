@@ -188,9 +188,14 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val wasManual = manualDisconnecting.remove(netId)
                         if (wasManual && !desiredConnected.contains(netId)) return
 
+                        // The server's ERROR ended it, on a network set to notify on errors: said as an
+                        // error, in place of Connection lost, which would say the same.
+                        val notifiedAsError = code == DisconnectCode.SERVER_ERROR && !r.isNullOrBlank() &&
+                            notifyServerErrorDisconnect(netId, pretty)
+
                         // A connection you wanted dropped: said once, while Heidrun isn't open, until
                         // it's back (Reconnected) or can't be (Login failed).
-                        if (wasUp && !wasManual && desiredConnected.contains(netId) && connectionLostAlerted.add(netId)) {
+                        if (!notifiedAsError && wasUp && !wasManual && desiredConnected.contains(netId) && connectionLostAlerted.add(netId)) {
                             alert(
                                 AlertEvent.CONNECTION_LOST, netId,
                                 title = appContext.getString(R.string.alert_connection_lost_title, networkDisplayName(netId)),

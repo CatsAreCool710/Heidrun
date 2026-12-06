@@ -142,10 +142,7 @@ class VmNotificationsMoreTest : VmTest() {
 
     // Errors from the server.
 
-    /**
-     * The error notifications posted now. An ERROR that ends the connection isn't one: Connection
-     * lost gives its reason.
-     */
+    /** The error notifications posted now, each as its title and text. */
     private fun VmHarness.errorNotifications() = shadowOf(nm).allNotifications
         .filter { it.channelId == NotificationHelper.CH_ERROR }
         .map { it.extras.getCharSequence("android.title").toString() + ": " + it.extras.getCharSequence("android.text") }
@@ -177,6 +174,32 @@ class VmNotificationsMoreTest : VmTest() {
         h.vm.handleEvent(h.netId, IrcEvent.Error("Read timed out"))
         h.vm.handleEvent(h.netId, IrcEvent.Error("Nickname is reserved", transient = true))
         h.waitFor { h.lines("*server*").any { "Nickname is reserved" in it } }
+        assertEquals(emptyList<String>(), h.errorNotifications())
+    }
+
+    @Test
+    fun theServersErrorEndingTheConnectionNotifiesInPlaceOfConnectionLost() {
+        val h = app(profile = { copy(notifyOnErrors = true) })
+        h.background()
+        h.server.send("ERROR :You are banned from this server")
+        h.waitFor { h.errorNotifications() == listOf("Test: Disconnected: Server error: You are banned from this server") }
+        assertFalse(h.notifications().toString(), h.notifications().any { h.ctx.getString(R.string.alert_connection_lost_title, "Test") in it })
+    }
+
+    @Test
+    fun withoutTheSettingTheServersErrorIsConnectionLost() {
+        val h = app()
+        h.background()
+        h.server.send("ERROR :You are banned from this server")
+        h.waitFor { h.notifications().any { h.ctx.getString(R.string.alert_connection_lost_title, "Test") in it && "You are banned" in it } }
+        assertEquals(emptyList<String>(), h.errorNotifications())
+    }
+
+    @Test
+    fun theServersErrorWhileOpenNotifiesOnlyWhenAskedTo() {
+        val h = app(profile = { copy(notifyOnErrors = true) }, settings = { copy(notifyWhileOpen = false) })
+        h.server.send("ERROR :You are banned from this server")
+        h.waitFor { h.lines("*server*").any { "You are banned" in it } }
         assertEquals(emptyList<String>(), h.errorNotifications())
     }
 

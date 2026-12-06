@@ -702,8 +702,13 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
                     is IrcEvent.BanListEnd -> {
                         val chanKey = resolveBufferKey(netId, ev.channel)
+                        // Quiets that are an extban came in this list, so theirs ends with it.
+                        val quietsToo = runtimes[netId]?.client?.let { quietsInBanList(it) } == true
                         _state.update { st0 ->
-                            syncActiveNetworkSummary(st0.copy(banlistLoading = st0.banlistLoading + (chanKey to false)))
+                            syncActiveNetworkSummary(st0.copy(
+                                banlistLoading = st0.banlistLoading + (chanKey to false),
+                                quietlistLoading = if (quietsToo) st0.quietlistLoading + (chanKey to false) else st0.quietlistLoading,
+                            ))
                         }
                     }
 

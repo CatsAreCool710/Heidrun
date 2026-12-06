@@ -68,6 +68,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiState
+import fail.terrible.dev.heidrun.quietExtbanFor
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -102,11 +103,14 @@ internal fun ChannelListsSheet(
             remember { SimpleDateFormat("EEE MMM dd HH:mm:ss yyyy", Locale.getDefault()) }
 
         val listModes = state.connections[selNetId]?.listModes ?: "bqeI"
-        val supportsQuiet = listModes.contains('q')
         val supportsExcept = listModes.contains('e')
         val supportsInvex = listModes.contains('I')
         val extbanPrefix = state.connections[selNetId]?.extbanPrefix
         val extbanTypes = state.connections[selNetId]?.extbanTypes
+        // Quiets are a +q list, or on servers where +q is the owner, an extban in the ban list:
+        // ~q: on UnrealIRCd, m: on InspIRCd and Ergo. Those are set and taken off as bans.
+        val quietExtban = if (listModes.contains('q')) null else quietExtbanFor(extbanPrefix, extbanTypes)
+        val supportsQuiet = listModes.contains('q') || quietExtban != null
         val accountExtban = state.connections[selNetId]?.accountExtban
         var banInput by remember(selected, chanListTab) { mutableStateOf("") }
 
@@ -155,7 +159,7 @@ internal fun ChannelListsSheet(
                 state.quietlists[selected].orEmpty(),
                 state.quietlistLoading[selected] == true,
                 stringResource(R.string.chat_unquiet),
-                "q",
+                if (quietExtban != null) "b" else "q",
                 "/quietlist"
             )
 
@@ -342,7 +346,10 @@ internal fun ChannelListsSheet(
                                 modifier = Modifier.weight(1f),
                             )
                             KitButton(label = stringResource(R.string.chat_add), onClick = {
-                                    val mask = banInput.trim()
+                                    val typed = banInput.trim()
+                                    // A quiet as an extban is the mask behind its prefix, unless typed with it.
+                                    val mask = if (chanListTab == 1 && quietExtban != null &&
+                                        !typed.startsWith(quietExtban, ignoreCase = true)) quietExtban + typed else typed
                                     scope.launch {
                                         onSend("/mode $selBufName +${ui.removeMode} $mask")
                                         delay(250)
@@ -354,7 +361,8 @@ internal fun ChannelListsSheet(
                         // Extended-ban helpers (EXTBAN / draft/account-extban). Only shown on
                         // the ban and quiet tabs, where extbans apply.
                         if (extbanTypes != null && chanListTab <= 1) {
-                            if (accountExtban != null) {
+                            // Not for quiets that are an extban: servers differ in taking one inside another.
+                            if (accountExtban != null && !(chanListTab == 1 && quietExtban != null)) {
                                 KitButton(label = stringResource(R.string.chat_ban_account), onClick = {
                                         // Treat the field as an account name and wrap it as the
                                         // account extban, e.g. ~a:someone.

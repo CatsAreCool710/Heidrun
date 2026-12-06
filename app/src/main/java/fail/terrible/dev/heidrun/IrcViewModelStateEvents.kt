@@ -780,6 +780,8 @@ private fun IrcViewModel.followModeLists(netId: String, ev: IrcEvent.ChannelMode
     val listModes = _state.value.connections[netId]?.listModes ?: return
     val key = resolveBufferKey(netId, ev.channel)
     val now = System.currentTimeMillis()
+    // Where quiets are an extban in the ban list, +b ~q:mask is a quiet.
+    val quietExtban = runtimes[netId]?.client?.takeIf { quietsInBanList(it) }?.quietExtban()
     for (c in ev.changes) {
         val mask = c.arg ?: continue
         if (c.mode !in listModes) continue
@@ -793,11 +795,12 @@ private fun IrcViewModel.followModeLists(netId: String, ev: IrcEvent.ChannelMode
                 }
                 return this + (key to next)
             }
-            syncActiveNetworkSummary(when (c.mode) {
-                'b' -> st.copy(banlists = st.banlists.follow())
-                'q' -> st.copy(quietlists = st.quietlists.follow())
-                'e' -> st.copy(exceptlists = st.exceptlists.follow())
-                'I' -> st.copy(invexlists = st.invexlists.follow())
+            val quiet = c.mode == 'b' && quietExtban != null && isQuietExtbanMask(mask, quietExtban)
+            syncActiveNetworkSummary(when {
+                quiet || c.mode == 'q' -> st.copy(quietlists = st.quietlists.follow())
+                c.mode == 'b' -> st.copy(banlists = st.banlists.follow())
+                c.mode == 'e' -> st.copy(exceptlists = st.exceptlists.follow())
+                c.mode == 'I' -> st.copy(invexlists = st.invexlists.follow())
                 else -> st
             })
         }

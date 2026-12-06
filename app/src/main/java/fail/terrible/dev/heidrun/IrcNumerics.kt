@@ -599,8 +599,15 @@ internal fun IrcClient.buildNumericHandlers(
 
         // Ban / invex / except / quiet list modes - all use identical param layouts:
         // <me> <#chan> <mask> [setBy] [setAt(epoch)]. Delegated to listModeHandlers().
+        // Where quiets are an extban, as on UnrealIRCd and InspIRCd, they come in the ban list.
         *listModeHandlers("367", "368",
-            makeItem = { c, m, by, at, ts, hist -> IrcEvent.BanListItem(c, m, by, at, timeMs = ts, isHistory = hist) },
+            makeItem = { c, m, by, at, ts, hist ->
+                if (quietExtban()?.let { isQuietExtbanMask(m, it) } == true) {
+                    IrcEvent.QuietListItem(c, m, by, at, timeMs = ts, isHistory = hist)
+                } else {
+                    IrcEvent.BanListItem(c, m, by, at, timeMs = ts, isHistory = hist)
+                }
+            },
             makeEnd  = { c, code, ts, hist -> IrcEvent.BanListEnd(c, code = code, timeMs = ts, isHistory = hist) }
         ).toTypedArray(),
         *listModeHandlers("346", "347",

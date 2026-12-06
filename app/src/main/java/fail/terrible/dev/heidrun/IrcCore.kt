@@ -1623,15 +1623,7 @@ class IrcClient(val config: IrcConfig) {
      * Nefarious, `m:` on InspIRCd, Ergo and Plexus, which have no prefix, and `$m:` on Hybrid.
      * Null on a server without one.
      */
-    internal fun quietExtban(): String? {
-        val prefix = extbanPrefix ?: return null
-        val letter = when (prefix) {
-            "~" -> 'q'
-            "", "$" -> 'm'
-            else -> return null
-        }
-        return if (extbanTypes?.contains(letter) == true) "$prefix$letter:" else null
-    }
+    internal fun quietExtban(): String? = quietExtbanFor(extbanPrefix, extbanTypes)
 
     /**
      * The mode change that mutes ([sign] '+') or unmutes ('-') [mask] here, as in `+q mask` or
@@ -3388,3 +3380,30 @@ class IrcClient(val config: IrcConfig) {
 
 /** The fallback nick, plus four digits, after a 432: letters only, and nine characters in all. */
 private const val SAFE_NICK_BASE = "Guest"
+
+/**
+ * The quiet extban for a server whose EXTBAN gives [prefix] and [letters], with its prefix and
+ * colon: `~q:` on UnrealIRCd and Nefarious, `m:` on InspIRCd, Ergo and Plexus, which have no
+ * prefix, and `$m:` on Hybrid. Null where the server lists none.
+ */
+internal fun quietExtbanFor(prefix: String?, letters: String?): String? {
+    val letter = when (prefix ?: return null) {
+        "~" -> 'q'
+        "", "$" -> 'm'
+        else -> return null
+    }
+    return if (letters?.contains(letter) == true) "$prefix$letter:" else null
+}
+
+/**
+ * Whether [mask], from a channel's ban list, is a quiet: it starts with [quietExtban] or that
+ * extban's long name, `~quiet:` on UnrealIRCd or `mute:` on InspIRCd, as a server may list it.
+ */
+internal fun isQuietExtbanMask(mask: String, quietExtban: String): Boolean {
+    val long = when (quietExtban) {
+        "~q:" -> "~quiet:"
+        "m:" -> "mute:"
+        else -> null
+    }
+    return mask.startsWith(quietExtban, ignoreCase = true) || (long != null && mask.startsWith(long, ignoreCase = true))
+}

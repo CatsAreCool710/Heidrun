@@ -26,6 +26,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.
 - With Fold netsplits on, the one line for a netsplit or netjoin names the two servers, where it left them out; a network that hides its links names none.
 - `/mute` mutes on servers where `+q` is the channel owner, such as UnrealIRCd, InspIRCd and Ergo, with the server's own quiet ban, where it set a full ban that kept the person out. A server with no way to mute says so, and `/unmute` takes a mute off the same way.
+- `/quietlist` and the Quiets tab show a channel's mutes on servers that keep them in the ban list, such as UnrealIRCd and InspIRCd, where `/quietlist` asked for the owners; on a server with no mutes it says so.
 
 ## [1.9.6] 2026-12-04
 ### Added

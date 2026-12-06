@@ -145,7 +145,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | Command | What it does |
 | --- | --- |
 | `/banlist` | Show the channel ban list (+b) |
-| `/quietlist` | Show the quiet/mute list (+q) |
+| `/quietlist` | Show the channel's mutes: its `+q` list, or on servers where they're a ban such as `~q:` or `m:`, those from its ban list |
 | `/exceptlist` | Show the ban exception list (+e) |
 | `/invexlist` | Show the invite exception list (+I) |
 

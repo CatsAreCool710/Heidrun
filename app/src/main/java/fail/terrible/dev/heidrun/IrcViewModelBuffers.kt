@@ -396,6 +396,29 @@ internal fun IrcViewModel.startInvexList(netId: String, channel: String) = start
     { copy(invexlists = it) }, { copy(invexlistLoading = it) }
 )
 
+/** Whether [client]'s server keeps quiets in the ban list, as an extban, having no +q list. */
+internal fun quietsInBanList(client: IrcClient): Boolean =
+    !client.supportsQuietMode() && client.quietExtban() != null
+
+/**
+ * Asks for [channel]'s quiets as the server keeps them: its +q list, or the ban list where quiets
+ * are an extban. A server with neither is said to have none, in [replyKey].
+ */
+internal suspend fun IrcViewModel.askForQuietList(client: IrcClient, netId: String, channel: String, replyKey: String) {
+    when {
+        client.supportsQuietMode() -> {
+            startQuietList(netId, channel)
+            client.sendRaw("MODE $channel +q")
+        }
+        quietsInBanList(client) -> {
+            startBanList(netId, channel)
+            startQuietList(netId, channel)
+            client.sendRaw("MODE $channel +b")
+        }
+        else -> append(replyKey, from = null, text = "*** " + appContext.getString(R.string.chat_no_quiet_support), isLocal = true, doNotify = false)
+    }
+}
+
 /** Now by [netId]'s server's clock, as far as its connection knows it. */
 internal fun IrcViewModel.serverNowMs(netId: String, nowMs: Long = System.currentTimeMillis()): Long =
     runtimes[netId]?.client?.serverNowMs(nowMs) ?: nowMs

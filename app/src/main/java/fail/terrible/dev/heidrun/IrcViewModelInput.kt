@@ -1140,6 +1140,8 @@ private suspend fun IrcViewModel.runSingleInput(
                     return
                 }
                 startBanList(netId, chan)
+                // Quiets that are an extban come in the ban list too.
+                if (quietsInBanList(c)) startQuietList(netId, chan)
                 c.sendRaw("MODE $chan +b")
                 return
             }
@@ -1159,8 +1161,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
-                startQuietList(netId, chan)
-                c.sendRaw("MODE $chan +q")
+                askForQuietList(c, netId, chan, currentKey)
                 return
             }
 
@@ -1389,8 +1390,7 @@ private suspend fun IrcViewModel.runSingleInput(
                                 return
                             }
                             "+q", "q" -> {
-                                startQuietList(netId, chan)
-                                c.sendRaw("MODE $chan +q")
+                                askForQuietList(c, netId, chan, currentKey)
                                 return
                             }
                             "+e", "e" -> {

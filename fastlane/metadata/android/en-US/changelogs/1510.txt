@@ -1,0 +1,7 @@
+Notify on errors also covers a server ending the connection with an error, such as a ban.
+
+Security: DCC through a proxy never reaches the proxy's own network, secure DCC needs a kept certificate, and a server reached by its IP address must list it in its certificate.
+
+Many fixes, among them connection, proxy and DCC errors said in your language, and Copy debug info hiding more names.
+
+See the full changelog on GitHub.

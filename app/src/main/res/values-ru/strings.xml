@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">Ответить…</string>
     <string name="notif_quit">Отключиться</string>
     <string name="notif_reply_not_sent_title">Ответ не отправлен: нет подключения</string>
+    <string name="notif_reply_not_sent_only_title">Ответ не отправлен</string>
     <string name="notif_reply_not_sent_text">Откройте Heidrun и переподключитесь, чтобы отправить ответ %1$s</string>
     <string name="notif_channel_connection_desc">Показывается, пока Heidrun подключён, чтобы он продолжал работать в фоне.</string>
     <string name="notif_channel_errors">Ошибки</string>

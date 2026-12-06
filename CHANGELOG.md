@@ -41,6 +41,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - /speechignore with something that isn't a nick or channel, and /speechunignore with nothing, show what isn't read aloud; they said everything was, or that a blank name was read again.
 - When ZNC doesn't answer the request to load its controlpanel module, while adding a network or server, Heidrun says what wasn't set; it talked about push notifications and pointed to the push guide.
 - Adding a server to a ZNC network says the server wasn't added when controlpanel isn't loaded, fails to load or gets no answer; it said the network was added but its server and nick weren't set.
+- A reply from a notification held back until the terms of use are agreed to is titled Reply not sent; it said not connected, though Heidrun was.
 ### Security
 - Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.
 - A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.

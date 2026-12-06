@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">Antworten…</string>
     <string name="notif_quit">Trennen</string>
     <string name="notif_reply_not_sent_title">Antwort nicht gesendet: keine Verbindung</string>
+    <string name="notif_reply_not_sent_only_title">Antwort nicht gesendet</string>
     <string name="notif_reply_not_sent_text">Öffne Heidrun und verbinde dich neu, um deine Antwort an %1$s zu senden</string>
     <string name="notif_channel_connection_desc">Wird angezeigt, solange Heidrun verbunden ist, damit es im Hintergrund weiterläuft.</string>
     <string name="notif_channel_errors">Fehler</string>

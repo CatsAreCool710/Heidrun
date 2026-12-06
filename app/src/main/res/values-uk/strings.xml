@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">Відповісти…</string>
     <string name="notif_quit">Від\'єднатися</string>
     <string name="notif_reply_not_sent_title">Відповідь не надіслано: немає з\'єднання</string>
+    <string name="notif_reply_not_sent_only_title">Відповідь не надіслано</string>
     <string name="notif_reply_not_sent_text">Відкрийте Heidrun і під\'єднайтеся знову, щоб надіслати відповідь %1$s</string>
     <string name="notif_channel_connection_desc">Показується, доки Heidrun під\'єднано, щоб він працював у фоні.</string>
     <string name="notif_channel_errors">Помилки</string>

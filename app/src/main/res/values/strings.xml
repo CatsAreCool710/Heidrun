@@ -3308,6 +3308,7 @@
     <string name="notif_reply_hint">Reply…</string>
     <string name="notif_quit">Quit</string>
     <string name="notif_reply_not_sent_title">Reply not sent: not connected</string>
+    <string name="notif_reply_not_sent_only_title">Reply not sent</string>
     <string name="notif_reply_not_sent_text">Open Heidrun and reconnect to send your reply to %1$s</string>
     <string name="notif_channel_connection_desc">Shown while Heidrun is connected, which keeps it running in the background.</string>
     <string name="notif_channel_errors">Errors</string>

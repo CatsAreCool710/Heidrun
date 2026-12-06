@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">Beantwoorden…</string>
     <string name="notif_quit">Verbreken</string>
     <string name="notif_reply_not_sent_title">Antwoord niet verstuurd: geen verbinding</string>
+    <string name="notif_reply_not_sent_only_title">Antwoord niet verstuurd</string>
     <string name="notif_reply_not_sent_text">Open Heidrun en maak opnieuw verbinding om je antwoord aan %1$s te versturen</string>
     <string name="notif_channel_connection_desc">Zichtbaar terwijl Heidrun verbonden is, zodat het op de achtergrond blijft draaien.</string>
     <string name="notif_channel_errors">Fouten</string>

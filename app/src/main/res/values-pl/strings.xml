@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">Odpowiedz…</string>
     <string name="notif_quit">Rozłącz</string>
     <string name="notif_reply_not_sent_title">Nie wysłano odpowiedzi: brak połączenia</string>
+    <string name="notif_reply_not_sent_only_title">Nie wysłano odpowiedzi</string>
     <string name="notif_reply_not_sent_text">Otwórz Heidrun i połącz się ponownie, aby wysłać odpowiedź do %1$s</string>
     <string name="notif_channel_connection_desc">Widoczne, gdy Heidrun jest połączony, dzięki czemu działa w tle.</string>
     <string name="notif_channel_errors">Błędy</string>

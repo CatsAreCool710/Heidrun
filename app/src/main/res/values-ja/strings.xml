@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">返信…</string>
     <string name="notif_quit">切断</string>
     <string name="notif_reply_not_sent_title">返信を送信できません: 未接続</string>
+    <string name="notif_reply_not_sent_only_title">返信を送信できません</string>
     <string name="notif_reply_not_sent_text">Heidrun を開いて再接続すると、%1$s への返信を送信できます</string>
     <string name="notif_channel_connection_desc">Heidrun の接続中に表示され、バックグラウンドで動作し続けるようにします。</string>
     <string name="notif_channel_errors">エラー</string>

@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">Répondre…</string>
     <string name="notif_quit">Déconnecter</string>
     <string name="notif_reply_not_sent_title">Réponse non envoyée : non connecté</string>
+    <string name="notif_reply_not_sent_only_title">Réponse non envoyée</string>
     <string name="notif_reply_not_sent_text">Ouvrez Heidrun et reconnectez-vous pour envoyer votre réponse à %1$s</string>
     <string name="notif_channel_connection_desc">Affichée tant que Heidrun est connecté, ce qui le garde actif en arrière-plan.</string>
     <string name="notif_channel_errors">Erreurs</string>

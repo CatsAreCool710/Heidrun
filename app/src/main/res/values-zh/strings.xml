@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">回复…</string>
     <string name="notif_quit">断开连接</string>
     <string name="notif_reply_not_sent_title">回复未发送：未连接</string>
+    <string name="notif_reply_not_sent_only_title">回复未发送</string>
     <string name="notif_reply_not_sent_text">打开 Heidrun 并重新连接，即可将回复发送给 %1$s</string>
     <string name="notif_channel_connection_desc">Heidrun 连接时显示，使其在后台保持运行。</string>
     <string name="notif_channel_errors">错误</string>

@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">رد…</string>
     <string name="notif_quit">قطع الاتصال</string>
     <string name="notif_reply_not_sent_title">لم يُرسل الرد: غير متصل</string>
+    <string name="notif_reply_not_sent_only_title">لم يُرسل الرد</string>
     <string name="notif_reply_not_sent_text">افتح Heidrun وأعد الاتصال لإرسال ردك إلى %1$s</string>
     <string name="notif_channel_connection_desc">تظهر أثناء اتصال Heidrun، ما يبقيه يعمل في الخلفية.</string>
     <string name="notif_channel_errors">الأخطاء</string>

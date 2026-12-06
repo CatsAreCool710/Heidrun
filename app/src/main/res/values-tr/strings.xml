@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">Yanıtla…</string>
     <string name="notif_quit">Bağlantıyı kes</string>
     <string name="notif_reply_not_sent_title">Yanıt gönderilmedi: bağlı değil</string>
+    <string name="notif_reply_not_sent_only_title">Yanıt gönderilmedi</string>
     <string name="notif_reply_not_sent_text">Yanıtınızı %1$s hedefine göndermek için Heidrun\'i açıp yeniden bağlanın</string>
     <string name="notif_channel_connection_desc">Heidrun bağlıyken gösterilir; arka planda çalışmaya devam etmesini sağlar.</string>
     <string name="notif_channel_errors">Hatalar</string>

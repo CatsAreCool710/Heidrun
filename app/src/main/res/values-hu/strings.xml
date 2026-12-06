@@ -3325,6 +3325,7 @@
     <string name="notif_reply_hint">Válasz…</string>
     <string name="notif_quit">Kapcsolat bontása</string>
     <string name="notif_reply_not_sent_title">A válasz nem lett elküldve: nincs kapcsolat</string>
+    <string name="notif_reply_not_sent_only_title">A válasz nem lett elküldve</string>
     <string name="notif_reply_not_sent_text">Nyisd meg a Heidrunot, és csatlakozz újra a válasz elküldéséhez ide: %1$s</string>
     <string name="notif_channel_connection_desc">Akkor látható, amíg a Heidrun csatlakozva van; ez tartja futva a háttérben.</string>
     <string name="notif_channel_errors">Hibák</string>

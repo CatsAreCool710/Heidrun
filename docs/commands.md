@@ -80,7 +80,7 @@ These say their answer aloud. See [Speech commands](screen-readers.md#speech-com
 | `/speechignore [nick\|#channel]` | Stop reading a nick or channel aloud, while still showing it; alone, lists them |
 | `/speechunignore <nick\|#channel>` | Read a nick or channel aloud again |
 | `/count` | Say how many people are here, how many ops, counting halfops, admins and owners, and how many voiced |
-| `/lag` | Say each connected network's lag, as last measured |
+| `/lag [all]` | Say this network's lag, as last measured, such as "Lag 0.3 seconds"; `all` says each connected network's |
 | `/typing` | Say who's typing here |
 | `/spell [word]` | Spell a word, or the last speaker's nick, one character at a time |
 

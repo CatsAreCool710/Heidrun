@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">Nick vagy csatorna felolvasásának tiltása, megjelenítve; magában listáz</string>
     <string name="cmd_speechunignore">Nick vagy csatorna ismételt felolvasása</string>
     <string name="cmd_count">Hány ember, op és voice-os van itt</string>
-    <string name="cmd_lag">A hálózat késésének kimondása</string>
+    <string name="cmd_lag">A hálózat késésének kimondása, all megadásával minden csatlakozott hálózaté</string>
     <string name="cmd_typing">Ki ír itt</string>
     <string name="cmd_spell">Szó vagy az utolsó hozzászóló nickjének betűzése</string>
     <string name="cmd_notify">A figyelőlista megjelenítése vagy becenév hozzáadása</string>

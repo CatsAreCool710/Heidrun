@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">닉이나 채널을 읽지 않기(표시는 유지), 단독이면 목록</string>
     <string name="cmd_speechunignore">닉이나 채널을 다시 읽기</string>
     <string name="cmd_count">인원, 운영자, 보이스 수 말하기</string>
-    <string name="cmd_lag">이 네트워크의 지연 말하기</string>
+    <string name="cmd_lag">이 네트워크의 지연 말하기, all을 붙이면 연결된 각 네트워크</string>
     <string name="cmd_typing">여기서 입력 중인 사람 말하기</string>
     <string name="cmd_spell">단어 또는 마지막 화자의 닉을 한 글자씩 읽기</string>
     <string name="cmd_notify">알림 목록 보기 또는 닉네임 추가</string>

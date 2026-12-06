@@ -3580,7 +3580,7 @@
     <string name="cmd_speechignore">Stop reading a nick or channel aloud, while still showing it; alone, lists them</string>
     <string name="cmd_speechunignore">Read a nick or channel aloud again</string>
     <string name="cmd_count">Say how many people are here, and how many ops and voiced</string>
-    <string name="cmd_lag">Say this network\'s lag</string>
+    <string name="cmd_lag">Say this network\'s lag, or with all, every connected network\'s</string>
     <string name="cmd_typing">Say who\'s typing here</string>
     <string name="cmd_spell">Spell a word, or the last speaker\'s nick, one character at a time</string>
     <string name="cmd_notify">Show the notify list, or add a nick to it</string>

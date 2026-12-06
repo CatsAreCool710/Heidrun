@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">Een nick of kanaal niet voorlezen, wel tonen; alleen toont de lijst</string>
     <string name="cmd_speechunignore">Een nick of kanaal weer voorlezen</string>
     <string name="cmd_count">Zeggen hoeveel mensen, ops en voiced hier zijn</string>
-    <string name="cmd_lag">De vertraging van dit netwerk zeggen</string>
+    <string name="cmd_lag">De vertraging van dit netwerk zeggen, of met all die van elk verbonden netwerk</string>
     <string name="cmd_typing">Zeggen wie hier typt</string>
     <string name="cmd_spell">Een woord of de nick van de laatste spreker spellen</string>
     <string name="cmd_notify">De meldlijst tonen of er een nick aan toevoegen</string>

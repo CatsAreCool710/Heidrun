@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">Deixar de ler um nick ou canal, mantendo-o visível; sozinho, lista-os</string>
     <string name="cmd_speechunignore">Voltar a ler um nick ou canal</string>
     <string name="cmd_count">Dizer quantas pessoas, operadores e com voz há</string>
-    <string name="cmd_lag">Dizer o atraso desta rede</string>
+    <string name="cmd_lag">Dizer o atraso desta rede, ou com all, o de cada rede ligada</string>
     <string name="cmd_typing">Dizer quem está digitando aqui</string>
     <string name="cmd_spell">Soletrar uma palavra ou o nick de quem falou por último</string>
     <string name="cmd_notify">Mostrar a lista de aviso ou adicionar um nick</string>

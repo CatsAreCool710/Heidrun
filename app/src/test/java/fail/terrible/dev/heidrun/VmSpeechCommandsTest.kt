@@ -207,6 +207,18 @@ class VmSpeechCommandsTest : VmTest() {
     }
 
     @Test
+    fun lagAllSaysEachConnectedNetwork() {
+        val h = inChannel()
+        val name = h.vm.state.value.networks.first { it.id == h.netId }.name
+        h.type("/lag all")
+        h.shows(h.ctx.getString(R.string.vm_lag_unknown, name))
+        h.vm.handleEvent(h.netId, IrcEvent.LagUpdated(1500))
+        h.waitFor { h.vm.state.value.connections[h.netId]?.lagMs == 1500L }
+        h.type("/lag ALL")
+        h.shows(h.ctx.getString(R.string.vm_lag_line, name, 1500L))
+    }
+
+    @Test
     fun typingSaysWhoIsTyping() {
         val h = inChannel("echo-message message-tags", "bob")
         h.type("/typing")

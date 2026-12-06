@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">Non leggere più un nick o canale, restando visibile; da solo li elenca</string>
     <string name="cmd_speechunignore">Leggere di nuovo un nick o canale</string>
     <string name="cmd_count">Dire quante persone, operatori e con voce ci sono</string>
-    <string name="cmd_lag">Dire il ritardo di questa rete</string>
+    <string name="cmd_lag">Dire il ritardo di questa rete, o con all, quello di ogni rete connessa</string>
     <string name="cmd_typing">Dire chi sta scrivendo qui</string>
     <string name="cmd_spell">Fare lo spelling di una parola o del nick dell\'ultimo a parlare</string>
     <string name="cmd_notify">Mostra la lista di notifica o aggiungi un nick</string>

@@ -219,7 +219,7 @@ internal fun IrcViewModel.uptimeCommand(key: String) {
     say(key, appContext.getString(R.string.vm_uptime, spokenDuration(app / 1000), spokenDuration(phone / 1000)))
 }
 
-/** /lagcheck: each connected network's lag, as last measured. */
+/** /lag all: each connected network's lag, as last measured. */
 internal fun IrcViewModel.lagCheckCommand(key: String) {
     val st = _state.value
     val connected = st.networks.filter { st.connections[it.id]?.connected == true }

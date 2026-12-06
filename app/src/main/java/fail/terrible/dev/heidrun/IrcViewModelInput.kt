@@ -543,6 +543,11 @@ private suspend fun IrcViewModel.runSingleInput(
             }
 
             in SPEECH_COMMANDS -> {
+                // /lag all is every connected network's, rather than this one's.
+                if (cmd == "lag" && cmdLine.substringAfter(' ', "").trim().equals("all", ignoreCase = true)) {
+                    lagCheckCommand(currentKey)
+                    return
+                }
                 // Speech commands; see IrcViewModelSpeech.kt.
                 speechCommand(cmd, cmdLine.substringAfter(' ', ""), currentKey)?.let {
                     append(currentKey, from = null, text = "*** " + it, isLocal = true, doNotify = false)
@@ -646,7 +651,6 @@ private suspend fun IrcViewModel.runSingleInput(
             }
             "timer" -> { timerCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
             "uptime" -> { uptimeCommand(currentKey); return }
-            "lag" -> { lagCheckCommand(currentKey); return }
             "lagcheck" -> { lagNowCommand(currentKey, toChannel = false); return }
             "mylag" -> { lagNowCommand(currentKey, toChannel = true); return }
             "knockout" -> { knockoutCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }

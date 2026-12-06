@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">不再朗读某个昵称或频道但仍显示；单独使用时列出</string>
     <string name="cmd_speechunignore">重新朗读某个昵称或频道</string>
     <string name="cmd_count">说出这里的人数、管理员和有发言权者数量</string>
-    <string name="cmd_lag">说出此网络的延迟</string>
+    <string name="cmd_lag">说出此网络的延迟，加 all 则说出每个已连接网络的延迟</string>
     <string name="cmd_typing">说出谁在这里输入</string>
     <string name="cmd_spell">逐字拼读一个词或最后发言者的昵称</string>
     <string name="cmd_notify">显示关注列表或添加昵称</string>

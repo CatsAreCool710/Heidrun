@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">Не читати нік чи канал уголос, але показувати; без аргументу — список</string>
     <string name="cmd_speechunignore">Знову читати нік чи канал уголос</string>
     <string name="cmd_count">Сказати, скільки тут людей, операторів і з голосом</string>
-    <string name="cmd_lag">Сказати затримку цієї мережі</string>
+    <string name="cmd_lag">Сказати затримку цієї мережі, а з all — кожної підключеної</string>
     <string name="cmd_typing">Сказати, хто тут друкує</string>
     <string name="cmd_spell">Промовити по літерах слово або нік останнього, хто писав</string>
     <string name="cmd_notify">Показати список стеження або додати до нього нік</string>

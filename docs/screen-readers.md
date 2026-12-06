@@ -59,7 +59,7 @@ These work from the message field, like any command, and say their answer aloud.
 | `/speechignore <nick or #channel>` | Stop reading that nick, or that channel's messages, aloud. They still show, and connection alerts and command results there are still read. Alone, it lists who's left out. |
 | `/speechunignore <nick or #channel>` | Read them aloud again. |
 | `/count` | Say how many people are in this channel, and how many are ops and voiced. |
-| `/lag` | Say each connected network's lag, as last measured, such as "Lag to Libera.Chat: 300 ms". `/lagcheck` measures this network's now. |
+| `/lag [all]` | Say this network's lag, as last measured, such as "Lag 0.3 seconds"; `/lag all` says each connected network's, such as "Lag to Libera.Chat: 300 ms". `/lagcheck` measures this network's now. |
 | `/typing` | Say who's typing here. |
 | `/spell [word]` | Spell a word one character at a time. Alone, it spells the nick of the last person who spoke here, for when a name is hard to make out. |
 

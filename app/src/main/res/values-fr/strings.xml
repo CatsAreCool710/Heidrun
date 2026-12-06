@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">Ne plus lire un pseudo ou un canal, sans le cacher ; seul, les liste</string>
     <string name="cmd_speechunignore">Lire de nouveau un pseudo ou un canal</string>
     <string name="cmd_count">Dire combien de personnes, d\'opérateurs et de voix sont là</string>
-    <string name="cmd_lag">Dire la latence de ce réseau</string>
+    <string name="cmd_lag">Dire la latence de ce réseau, ou avec all, celle de chaque réseau connecté</string>
     <string name="cmd_typing">Dire qui écrit ici</string>
     <string name="cmd_spell">Épeler un mot, ou le pseudo du dernier à parler</string>
     <string name="cmd_notify">Afficher la liste de suivi ou y ajouter un pseudo</string>

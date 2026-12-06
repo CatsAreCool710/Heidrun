@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">ニックやチャンネルを読み上げない (表示は続く)。単独で一覧</string>
     <string name="cmd_speechunignore">ニックやチャンネルを再び読み上げる</string>
     <string name="cmd_count">人数、オペレーター数、ボイス数を読み上げる</string>
-    <string name="cmd_lag">このネットワークの遅延を読み上げる</string>
+    <string name="cmd_lag">このネットワークの遅延を読み上げる。all を付けると接続中の各ネットワーク</string>
     <string name="cmd_typing">ここで入力中の人を読み上げる</string>
     <string name="cmd_spell">単語か直前に話した人のニックを1文字ずつ読む</string>
     <string name="cmd_notify">通知リストを表示、またはニックネームを追加</string>

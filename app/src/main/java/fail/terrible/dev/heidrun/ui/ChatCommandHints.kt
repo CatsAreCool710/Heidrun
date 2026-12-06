@@ -95,7 +95,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("speechignore", "/speechignore [nick | #channel]", R.string.cmd_speechignore),
     IrcCommand("speechunignore", "/speechunignore <nick | #channel>", R.string.cmd_speechunignore),
     IrcCommand("count", "/count", R.string.cmd_count),
-    IrcCommand("lag", "/lag", R.string.cmd_lag),
+    IrcCommand("lag", "/lag [all]", R.string.cmd_lag),
     IrcCommand("typing", "/typing", R.string.cmd_typing),
     IrcCommand("spell", "/spell [word]", R.string.cmd_spell),
     IrcCommand("urls", "/urls [filter]", R.string.cmd_urls),

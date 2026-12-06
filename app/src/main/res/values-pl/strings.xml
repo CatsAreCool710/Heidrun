@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">Nie czytaj nicka ani kanału, ale pokazuj; samo — lista</string>
     <string name="cmd_speechunignore">Znów czytaj nick lub kanał</string>
     <string name="cmd_count">Powiedz, ile jest osób, opów i z głosem</string>
-    <string name="cmd_lag">Powiedz opóźnienie tej sieci</string>
+    <string name="cmd_lag">Powiedz opóźnienie tej sieci, a z all każdej połączonej sieci</string>
     <string name="cmd_typing">Powiedz, kto tu pisze</string>
     <string name="cmd_spell">Przeliteruj słowo lub nick ostatniego mówiącego</string>
     <string name="cmd_notify">Pokaż listę obserwowanych lub dodaj do niej nick</string>

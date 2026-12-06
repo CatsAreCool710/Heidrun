@@ -3592,7 +3592,7 @@
     <string name="cmd_speechignore">Nick oder Kanal nicht mehr vorlesen, aber anzeigen; allein listet es sie</string>
     <string name="cmd_speechunignore">Nick oder Kanal wieder vorlesen</string>
     <string name="cmd_count">Sagen, wie viele Leute, Ops und Voiced hier sind</string>
-    <string name="cmd_lag">Verzögerung dieses Netzwerks sagen</string>
+    <string name="cmd_lag">Verzögerung dieses Netzwerks sagen, mit all die jedes verbundenen Netzwerks</string>
     <string name="cmd_typing">Sagen, wer hier schreibt</string>
     <string name="cmd_spell">Ein Wort oder den Nick des letzten Sprechers buchstabieren</string>
     <string name="cmd_notify">Benachrichtigungsliste anzeigen oder einen Nick hinzufügen</string>

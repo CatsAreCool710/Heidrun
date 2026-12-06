@@ -1,0 +1,271 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The connection's own handling: nicks the server won't take, a refused password, batches,
+ * and the requests for history, push and metadata as they go on the wire.
+ */
+class IrcCoreMoreTest {
+
+    private val harnesses = mutableListOf<IrcTestHarness>()
+
+    /** A client whose strings show their arguments, so a test can see what went into one. */
+    private fun harness(
+        caps: String = "echo-message",
+        welcome: List<String> = DEFAULT_WELCOME,
+        configure: (IrcConfig) -> IrcConfig = { it },
+    ) = IrcTestHarness(caps, welcome, configure, echoes = false, simulate = false).also {
+        harnesses += it
+        it.client.strings = { id, args -> "$id(" + args.joinToString("|") + ")" }
+    }
+
+    @After
+    fun tearDown() = harnesses.forEach { it.close() }
+
+    // Nicks.
+
+    /** Registering, the server refuses [times] nicks as erroneous before welcoming. */
+    private fun refusedNicks(times: Int, altNick: String? = "alt") = harness(
+        // Each names the nick it refused, as servers do: the one asked for, the alt, then the plain one.
+        welcome = listOf("me", altNick ?: "Guest", "Guest").take(times).map { ":srv 432 * $it :Erroneous Nickname" } + DEFAULT_WELCOME,
+        configure = { it.copy(altNick = altNick) },
+    )
+
+    @Test
+    fun anErroneousNickTriesTheAltNick() {
+        val h = refusedNicks(1)
+        h.server.expect { it == "NICK alt" }
+        // Said while registering, before the test's own strings are in place.
+        h.await<IrcEvent.Status> { it.text == "s${R.string.core_nick_erroneous_next}" }
+    }
+
+    @Test
+    fun thenAPlainNickAnyServerTakes() {
+        val h = refusedNicks(2)
+        h.server.expect { it == "NICK alt" }
+        val guest = h.server.expect { it.startsWith("NICK Guest") }.removePrefix("NICK ")
+        assertTrue(guest, guest.matches(Regex("Guest\\d{4}")))
+        h.waitFor { h.events.count { it is IrcEvent.Status && it.text == "s${R.string.core_nick_erroneous_next}" } == 2 }
+    }
+
+    @Test
+    fun withNoNickLeftItStopsAndSaysSo() {
+        val h = refusedNicks(3)
+        h.server.expect { it.startsWith("NICK Guest") }
+        h.await<IrcEvent.AuthFailed> { it.source == "NICK" && it.reason == "Erroneous Nickname" }
+        h.server.expect { it == "QUIT" }
+    }
+
+    @Test
+    fun withNoAltNickItGoesStraightToAPlainOne() {
+        val h = refusedNicks(1, altNick = null)
+        h.server.expect { it.startsWith("NICK Guest") }
+        assertFalse(h.server.pending().any { it == "NICK alt" })
+    }
+
+    @Test
+    fun sojusLoginMismatchIsALoginProblem() {
+        val h = harness(welcome = listOf(":srv 432 * me :Network name mismatch in usernames") + DEFAULT_WELCOME)
+        h.await<IrcEvent.AuthFailed> { it.source == "SOJU_MISMATCH" }
+        assertFalse(h.server.pending().any { it.startsWith("NICK ") && it != "NICK me" })
+    }
+
+    @Test
+    fun aRefusedNickChangeIsSaidOnce() {
+        val h = harness()
+        h.server.send(":srv 447 me :Cannot change nickname while banned on channel")
+        h.server.send(":srv 400 me NICK :You must use your account name as your nickname")
+        h.sync("after")
+        val said = h.events.filterIsInstance<IrcEvent.Error>().filter { it.message.startsWith("${R.string.core_nick_change_refused}(") }
+        assertEquals(listOf("${R.string.core_nick_change_refused}(Cannot change nickname while banned on channel)"), said.map { it.message })
+    }
+
+    @Test
+    fun aRefusedPasswordStopsReconnecting() {
+        val h = harness()
+        h.server.send(":srv 464 me :Password incorrect, try again")
+        h.await<IrcEvent.AuthFailed> { it.source == "PASS" && it.reason == "Password incorrect, try again" }
+    }
+
+    // Batches.
+
+    @Test
+    fun aNetsplitIsOneLineNamingTheServersAndEveryone() {
+        val h = harness("echo-message batch")
+        h.server.send(":srv BATCH +split netsplit irc.hub other.host")
+        h.server.send("@batch=split :alice!a@h QUIT :irc.hub other.host")
+        h.server.send("@batch=split :bob!b@h QUIT :irc.hub other.host")
+        h.server.send(":srv BATCH -split")
+        val line = h.await<IrcEvent.ServerText> { it.code == "NETSPLIT" }
+        assertEquals("*** ${R.string.core_netsplit}(${R.string.core_netsplit_word}()| (irc.hub, other.host)|alice, bob)", line.text)
+        assertTrue(h.events.filterIsInstance<IrcEvent.Quit>().all { it.netsplit })
+    }
+
+    @Test
+    fun aNetworkHidingItsLinksNamesNoServers() {
+        val h = harness("echo-message batch")
+        h.server.send(":srv BATCH +split netsplit *.net *.split")
+        h.server.send("@batch=split :alice!a@h QUIT :*.net *.split")
+        h.server.send(":srv BATCH -split")
+        val line = h.await<IrcEvent.ServerText> { it.code == "NETSPLIT" }
+        assertEquals("*** ${R.string.core_netsplit}(${R.string.core_netsplit_word}()||alice)", line.text)
+    }
+
+    @Test
+    fun aNetjoinIsOneLineToo() {
+        val h = harness("echo-message batch")
+        h.server.send(":srv BATCH +join netjoin irc.hub other.host")
+        h.server.send("@batch=join :alice!a@h JOIN #c")
+        h.server.send(":srv BATCH -join")
+        val line = h.await<IrcEvent.ServerText> { it.code == "NETJOIN" }
+        assertEquals("*** ${R.string.core_netsplit}(${R.string.core_netjoin_word}()| (irc.hub, other.host)|alice)", line.text)
+    }
+
+    @Test
+    fun aMultilineNoticeArrivesWhole() {
+        val h = harness("echo-message batch draft/multiline message-tags")
+        h.server.send(":alice!a@h BATCH +ml draft/multiline #c")
+        h.server.send("@batch=ml :alice!a@h NOTICE #c :first")
+        h.server.send("@batch=ml;draft/multiline-concat :alice!a@h NOTICE #c : and on")
+        h.server.send("@batch=ml :alice!a@h NOTICE #c :second")
+        h.server.send(":srv BATCH -ml")
+        val n = h.await<IrcEvent.Notice> { it.from == "alice" }
+        assertEquals("#c", n.target)
+        assertEquals("first and on\nsecond", n.text)
+        assertFalse(n.isPrivate)
+    }
+
+    @Test
+    fun aBatchInsideReplayedHistoryIsReplayToo() {
+        val h = harness("echo-message batch draft/multiline message-tags draft/chathistory server-time")
+        h.server.send(":srv BATCH +hist chathistory #c")
+        h.server.send("@batch=hist :alice!a@h BATCH +ml draft/multiline #c")
+        h.server.send("@batch=ml;time=2026-12-01T10:00:00.000Z :alice!a@h PRIVMSG #c :old")
+        h.server.send("@batch=ml :alice!a@h PRIVMSG #c :news")
+        h.server.send("@batch=hist :alice!a@h BATCH -ml")
+        h.server.send(":srv BATCH -hist")
+        val m = h.await<IrcEvent.ChatMessage> { it.from == "alice" }
+        assertEquals("old\nnews", m.text)
+        assertTrue(m.isHistory)
+    }
+
+    // Requests as they go on the wire.
+
+    @Test
+    fun historyAroundAndBetweenUseTheServersPreferredReference() {
+        val h = harness("echo-message draft/chathistory")
+        val c = h.client
+        assertEquals(50, h.run { c.requestChatHistoryAround("#c", msgId = "m1") }!!.limit)
+        h.server.expect { it == "CHATHISTORY AROUND #c msgid=m1 50" }
+        h.run { c.requestChatHistoryBetween("#c", fromMsgId = "m1", toMsgId = "m9", limit = 20) }
+        h.server.expect { it == "CHATHISTORY BETWEEN #c msgid=m1 msgid=m9 20" }
+        // A server preferring timestamps gets them.
+        h.server.send(":srv 005 me MSGREFTYPES=timestamp,msgid :are supported")
+        h.sync("isupport")
+        h.run { c.requestChatHistoryBefore("#c", "2026-12-01T10:00:00.000Z", beforeMsgId = "m1") }
+        h.server.expect { it == "CHATHISTORY BEFORE #c timestamp=2026-12-01T10:00:00.000Z 50" }
+        h.run { c.requestChatHistoryAfter("#c", "2026-12-01T10:00:00.000Z", limit = 10) }
+        h.server.expect { it == "CHATHISTORY AFTER #c timestamp=2026-12-01T10:00:00.000Z 10" }
+        // Either end without a reference the server takes: nothing goes.
+        assertNull(h.run { c.requestChatHistoryBetween("#c", fromTimestamp = "2026-12-01T10:00:00.000Z") })
+        assertNull(h.run { c.requestChatHistoryAround("#c") })
+    }
+
+    @Test
+    fun withoutChathistoryNoHistoryIsAskedFor() {
+        val h = harness()
+        val c = h.client
+        assertNull(h.run { c.requestChatHistoryAround("#c", msgId = "m1") })
+        assertNull(h.run { c.requestChatHistoryBetween("#c", fromMsgId = "m1", toMsgId = "m2") })
+        assertNull(h.run { c.requestChatHistoryBefore("#c", null, "m1") })
+        assertNull(h.run { c.requestChatHistoryAfter("#c", null, "m1") })
+        assertNull(h.run { c.requestChatHistoryLatest("#c") })
+    }
+
+    @Test
+    fun webPushRegistersAndUnregistersOnlyWithEverythingItNeeds() {
+        val h = harness("echo-message draft/webpush")
+        val c = h.client
+        h.run { c.webPushRegister("https://push.example/1", "", "key") }
+        h.run { c.webPushUnregister(" ") }
+        h.run { c.webPushRegister("https://push.example/1", "auth", "key") }
+        h.server.expect { it == "WEBPUSH REGISTER https://push.example/1 auth=auth;p256dh=key" }
+        h.run { c.webPushUnregister("https://push.example/1") }
+        h.server.expect { it == "WEBPUSH UNREGISTER https://push.example/1" }
+        assertFalse(h.server.pending().any { it.startsWith("WEBPUSH") })
+        // Not offered: nothing goes.
+        val plain = harness()
+        h.run { plain.client.webPushRegister("https://push.example/1", "auth", "key") }
+        plain.sync("after")
+        assertFalse(plain.server.pending().any { it.startsWith("WEBPUSH") })
+    }
+
+    @Test
+    fun yourOwnMetadataIsSetOrCleared() {
+        val h = harness("echo-message draft/metadata-2")
+        h.run { h.client.setOwnMetadata("display-name", "  Me Myself ") }
+        h.server.expect { it == "METADATA * SET display-name :Me Myself" }
+        h.run { h.client.setOwnMetadata("display-name", " ") }
+        h.server.expect { it == "METADATA * SET display-name" }
+        val plain = harness()
+        h.run { plain.client.setOwnMetadata("display-name", "Me") }
+        plain.sync("after")
+        assertFalse(plain.server.pending().any { it.startsWith("METADATA") })
+    }
+
+    @Test
+    fun aReadReceiptNeedsMessageTags() {
+        val h = harness()
+        h.run { h.client.sendReadReceipt("bob", "m1") }
+        h.sync("after")
+        assertFalse(h.server.pending().any { "TAGMSG" in it })
+    }
+
+    @Test
+    fun aChannelCommandWithoutWhatItNeedsSaysHowToUseIt() {
+        val h = harness()
+        val c = h.client
+        assertNull(h.run { c.parseChanTargetCommand(listOf("/kick"), "kick", "[#channel] <nick>", true, "#c") })
+        assertNull(h.run { c.parseChanTargetCommand(listOf("/kick", "#c"), "kick", "[#channel] <nick>", true, "#c") })
+        val usage = "${R.string.core_usage_generic}(kick|[#channel] <nick>)"
+        h.waitFor { h.events.filterIsInstance<IrcEvent.Notice>().count { it.text == usage } == 2 }
+        // Typed outside a channel, with none named.
+        assertNull(h.run { c.parseChanTargetCommand(listOf("/kick", "bob"), "kick", "[#channel] <nick>", true, "bob") })
+        h.await<IrcEvent.Notice> { it.text == "${R.string.core_needs_channel_first_arg}(kick)" }
+    }
+
+    @Test
+    fun banMaskTypesByTheirNames() {
+        val c = harness().client
+        assertEquals(IrcClient.BanMaskType.USER, c.parseMaskType("ident"))
+        assertEquals(IrcClient.BanMaskType.HOST, c.parseMaskType("Host"))
+        assertEquals(IrcClient.BanMaskType.DOMAIN, c.parseMaskType("d"))
+        assertEquals(IrcClient.BanMaskType.ACCOUNT, c.parseMaskType("acct"))
+        assertNull(c.parseMaskType("everything"))
+        assertNull(c.parseMaskType(null))
+    }
+}

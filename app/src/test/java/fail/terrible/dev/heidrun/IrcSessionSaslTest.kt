@@ -1,0 +1,186 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import java.security.SecureRandom
+import java.util.Base64
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * SASL as the session plays it, line by line: which mechanism it uses of those the server offers,
+ * when it won't, what it sends for PLAIN and EXTERNAL, and how each way of stopping still ends
+ * capability negotiation so registration goes on.
+ */
+class IrcSessionSaslTest {
+    private val parser = IrcParser()
+
+    private fun session(
+        mechanism: SaslMechanism,
+        password: String? = "hunter2",
+        authcid: String? = null,
+        tls: Boolean = true,
+        invalidCerts: Boolean = false,
+        username: String = "heidrun",
+    ) = IrcSession(
+        IrcConfig(
+            host = "irc.example.net", port = if (tls) 6697 else 6667, useTls = tls, allowInvalidCerts = invalidCerts,
+            nick = "me", altNick = null, username = username, realname = "Me",
+            sasl = SaslConfig.Enabled(mechanism, authcid, password),
+        ),
+        SecureRandom(),
+    ).apply { strings = { id, _ -> "#$id" } }
+
+    private fun IrcSession.hear(line: String) = onMessage(parser.parse(line)!!)
+
+    /** The server offers [sasl] (its cap value, or none) and acknowledges it: what the session does. */
+    private fun IrcSession.offered(sasl: String?): List<IrcAction> {
+        hear(":srv CAP * LS :" + (if (sasl == null) "sasl" else "sasl=$sasl"))
+        return hear(":srv CAP * ACK :sasl")
+    }
+
+    private fun List<IrcAction>.sent() = filterIsInstance<IrcAction.Send>().map { it.line }
+    private fun List<IrcAction>.said(id: Int) = any { (it is IrcAction.EmitError && it.text == "#$id") || (it is IrcAction.EmitStatus && it.text == "#$id") }
+    private fun b64(s: String) = Base64.getEncoder().encodeToString(s.toByteArray())
+
+    @Test
+    fun theOneSetIsUsedWhereItsOffered() {
+        assertEquals(listOf("AUTHENTICATE PLAIN"), session(SaslMechanism.PLAIN).offered("PLAIN,SCRAM-SHA-256").sent())
+        assertEquals(listOf("AUTHENTICATE EXTERNAL"), session(SaslMechanism.EXTERNAL).offered(null).sent())
+    }
+
+    @Test
+    fun plainBecomesScramWhereScramIsOffered() {
+        val a = session(SaslMechanism.PLAIN).offered("SCRAM-SHA-256,SCRAM-SHA-512")
+        assertEquals(listOf("AUTHENTICATE SCRAM-SHA-512"), a.sent())
+        assertTrue(a.said(R.string.session_sasl_mech_upgraded))
+        assertEquals(listOf("AUTHENTICATE SCRAM-SHA-256"), session(SaslMechanism.SCRAM_SHA_512).offered("SCRAM-SHA-256").sent())
+    }
+
+    @Test
+    fun scramFallsBackToPlainOnlyOverCheckedTls() {
+        val ok = session(SaslMechanism.SCRAM_SHA_256).offered("PLAIN")
+        assertEquals(listOf("AUTHENTICATE PLAIN"), ok.sent())
+        assertTrue(ok.said(R.string.session_sasl_mech_downgraded))
+
+        val clear = session(SaslMechanism.SCRAM_SHA_256, tls = false).offered("PLAIN")
+        assertEquals(listOf("CAP END"), clear.sent())
+        assertTrue(clear.said(R.string.session_sasl_mech_no_downgrade_cleartext))
+
+        val unchecked = session(SaslMechanism.SCRAM_SHA_256, invalidCerts = true).offered("PLAIN")
+        assertEquals(listOf("CAP END"), unchecked.sent())
+        assertTrue(unchecked.said(R.string.session_sasl_mech_no_downgrade_unverified))
+    }
+
+    @Test
+    fun externalIsNeverSwappedForAnother() {
+        val a = session(SaslMechanism.EXTERNAL).offered("PLAIN,SCRAM-SHA-256")
+        assertEquals(listOf("CAP END"), a.sent())
+        assertTrue(a.said(R.string.session_sasl_mech_unavailable))
+        assertEquals(listOf("CAP END"), session(SaslMechanism.PLAIN).offered("EXTERNAL").sent())
+    }
+
+    @Test
+    fun plainSendsTheLoginOverTls() {
+        val s = session(SaslMechanism.PLAIN, authcid = "acct")
+        s.offered("PLAIN")
+        assertEquals(listOf("AUTHENTICATE " + b64("\u0000acct\u0000hunter2")), s.hear("AUTHENTICATE +").sent())
+    }
+
+    @Test
+    fun withoutAnAccountNamePlainUsesTheUsernameOrElseTheNick() {
+        val nick = session(SaslMechanism.PLAIN)
+        nick.offered("PLAIN")
+        assertEquals(listOf("AUTHENTICATE " + b64("\u0000me\u0000hunter2")), nick.hear("AUTHENTICATE +").sent())
+        val user = session(SaslMechanism.PLAIN, username = "alice")
+        user.offered("PLAIN")
+        assertEquals(listOf("AUTHENTICATE " + b64("\u0000alice\u0000hunter2")), user.hear("AUTHENTICATE +").sent())
+    }
+
+    @Test
+    fun aLongLoginIsSentIn400ByteLinesEndingWithAPlusWhenItFillsTheLast() {
+        // "\0me\0" and the password, 300 bytes in all: 400 characters of base64 exactly.
+        val s = session(SaslMechanism.PLAIN, password = "p".repeat(296))
+        s.offered("PLAIN")
+        val sent = s.hear("AUTHENTICATE +").sent()
+        assertEquals(2, sent.size)
+        assertEquals(400, sent[0].removePrefix("AUTHENTICATE ").length)
+        assertEquals("AUTHENTICATE +", sent[1])
+        val longer = session(SaslMechanism.PLAIN, password = "p".repeat(400))
+        longer.offered("PLAIN")
+        val lines = longer.hear("AUTHENTICATE +").sent().map { it.removePrefix("AUTHENTICATE ") }
+        assertEquals(b64("\u0000me\u0000" + "p".repeat(400)), lines.joinToString(""))
+        assertTrue(lines.dropLast(1).all { it.length == 400 } && lines.last().length < 400)
+    }
+
+    @Test
+    fun plainWithoutTlsOrAPasswordStopsAndRegistrationGoesOn() {
+        for (s in listOf(session(SaslMechanism.PLAIN, tls = false), session(SaslMechanism.PLAIN, password = ""))) {
+            s.offered("PLAIN")
+            val a = s.hear("AUTHENTICATE +")
+            assertEquals(listOf("AUTHENTICATE *", "CAP END"), a.sent())
+            assertTrue(a.none { it is IrcAction.Send && "hunter2" in it.line })
+        }
+    }
+
+    @Test
+    fun scramWithoutAPasswordStops() {
+        val s = session(SaslMechanism.SCRAM_SHA_256, password = null)
+        s.offered("SCRAM-SHA-256")
+        val a = s.hear("AUTHENTICATE +")
+        assertEquals(listOf("AUTHENTICATE *", "CAP END"), a.sent())
+        assertTrue(a.said(R.string.session_sasl_scram_no_pw))
+    }
+
+    @Test
+    fun externalAnswersWithAnEmptyResponse() {
+        val s = session(SaslMechanism.EXTERNAL, password = null)
+        s.offered("EXTERNAL")
+        assertEquals(listOf("AUTHENTICATE +"), s.hear("AUTHENTICATE +").sent())
+    }
+
+    @Test
+    fun theServerStoppingItOrSayingSomethingElseEndsIt() {
+        val aborted = session(SaslMechanism.PLAIN)
+        aborted.offered("PLAIN")
+        val a = aborted.hear("AUTHENTICATE *")
+        assertEquals(listOf("CAP END"), a.sent())
+        assertTrue(a.said(R.string.session_sasl_plain_aborted))
+
+        val odd = session(SaslMechanism.PLAIN)
+        odd.offered("PLAIN")
+        val b = odd.hear("AUTHENTICATE Zm9v")
+        assertEquals(listOf("AUTHENTICATE *", "CAP END"), b.sent())
+
+        val ext = session(SaslMechanism.EXTERNAL)
+        ext.offered("EXTERNAL")
+        assertEquals(listOf("AUTHENTICATE *", "CAP END"), ext.hear("AUTHENTICATE Zm9v").sent())
+    }
+
+    @Test
+    fun anAccountNameThatSaslprepRefusesStopsCleanly() {
+        // U+0007 is a control character, which SASLprep prohibits.
+        val s = session(SaslMechanism.PLAIN, authcid = "bad\u0007name")
+        s.offered("PLAIN")
+        val a = s.hear("AUTHENTICATE +")
+        assertEquals(listOf("AUTHENTICATE *", "CAP END"), a.sent())
+        assertTrue(a.said(R.string.session_sasl_prep_failed))
+    }
+}

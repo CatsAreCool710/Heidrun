@@ -1405,6 +1405,11 @@ private suspend fun IrcViewModel.runSingleInput(
                             }
                         }
                     }
+                    // Modes on their own, typed in a channel, are that channel's.
+                    if (chan == bufferName && chan.isNotBlank() && (t0.startsWith("+") || t0.startsWith("-"))) {
+                        c.handleSlashCommand("mode $chan $args", bufferName)
+                        return
+                    }
                 }
 
                 // Default MODE handling

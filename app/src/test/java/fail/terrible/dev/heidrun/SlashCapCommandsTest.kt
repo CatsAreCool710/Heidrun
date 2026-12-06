@@ -139,6 +139,8 @@ class SlashCapCommandsTest {
     fun registerWithAnAccountNameAndAnEmailTheServerNeeds() {
         val h = client("draft/account-registration=custom-account-name,email-required")
         assertEquals("REGISTER acct me@example.org :pass  word", h.sends("register acct me@example.org pass  word"))
+        // The server's answer comes in its own time; it isn't what the next command says.
+        h.waitFor { h.events.any { it is IrcEvent.ServerText && "successfully registered" in it.text } }
         assertEquals("s${R.string.core_usage_syntax}s${R.string.core_register_email_required}", h.says("register pw"))
     }
 

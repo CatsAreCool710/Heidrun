@@ -42,6 +42,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ### Security
 - Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.
 - A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.
+- Connecting to a server by its IP address, its certificate must list that address: a name in it, such as *.2.3.4 for 1.2.3.4, no longer counts.
 
 ## [1.9.6] 2026-12-04
 ### Added

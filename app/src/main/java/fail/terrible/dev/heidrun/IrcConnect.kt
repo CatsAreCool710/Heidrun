@@ -553,16 +553,18 @@ private fun computeFingerprintSha256(cert: java.security.cert.X509Certificate): 
 /**
  * RFC 6125 check of [host] against the certificate's SAN DNS and IP entries. A wildcard matches
  * only as the whole left-most label (`*.example.com` matches `irc.example.com`, not
- * `a.b.example.com`). IPs are compared as strings. The subject CN is not used.
+ * `a.b.example.com`). An IP address matches only an IP entry, never a name (RFC 6125 §6.2.1),
+ * so `*.2.3.4` isn't `1.2.3.4`. The subject CN is not used.
  */
-private fun hostnameMatchesCert(host: String, cert: java.security.cert.X509Certificate): Boolean {
+internal fun hostnameMatchesCert(host: String, cert: java.security.cert.X509Certificate): Boolean {
     val hostLower = host.lowercase(Locale.ROOT).trimEnd('.')
+    val hostIsIp = isIpLiteral(hostLower)
     val sans = runCatching { cert.subjectAlternativeNames }.getOrNull() ?: return false
     for (entry in sans) {
         val type = entry.getOrNull(0) as? Int ?: continue
         val value = (entry.getOrNull(1) as? String)?.lowercase(Locale.ROOT) ?: continue
         when (type) {
-            2 /* dNSName */ -> if (dnsNameMatches(hostLower, value)) return true
+            2 /* dNSName */ -> if (!hostIsIp && dnsNameMatches(hostLower, value)) return true
             7 /* iPAddress */ -> if (ipAddressMatches(hostLower, value)) return true
         }
     }
@@ -586,7 +588,7 @@ private fun isIpLiteral(s: String): Boolean =
  * Every identity an X.509 certificate claims: SAN dNSNames, SAN iPAddresses, and the subject
  * CN. The CN is reported but never matched on ([hostnameMatchesCert] follows RFC 6125 §6.4.4).
  */
-private fun certIdentities(cert: java.security.cert.X509Certificate): List<String> {
+internal fun certIdentities(cert: java.security.cert.X509Certificate): List<String> {
     val out = LinkedHashSet<String>()
     runCatching { cert.subjectAlternativeNames }.getOrNull()?.forEach { entry ->
         val type = entry.getOrNull(0) as? Int

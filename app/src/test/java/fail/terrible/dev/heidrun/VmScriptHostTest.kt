@@ -118,7 +118,8 @@ class VmScriptHostTest : VmTest() {
         val h = app()
         h.newSpeech()
         repeat(7) { h.vm.scriptSpeak("line $it", interrupt = false) }
-        h.waitFor { h.newSpeech().also { said -> if (said.isNotEmpty()) assertEquals((0..4).map { "line $it" }, said) }.isNotEmpty() }
+        // Only the script's: something else may be said as it settles after connecting.
+        h.waitFor { h.newSpeech().filter { it.startsWith("line ") }.also { said -> if (said.isNotEmpty()) assertEquals((0..4).map { "line $it" }, said) }.isNotEmpty() }
     }
 
     @Test

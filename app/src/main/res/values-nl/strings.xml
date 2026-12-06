@@ -1141,6 +1141,7 @@
     <string name="notif_dcc_file_done_text">%1$s opgeslagen in %2$s</string>
     <string name="dcc_saved_downloads">Downloads</string>
     <string name="dcc_cancelled">Geannuleerd</string>
+    <string name="vm_dcc_folder_unusable">Kan niet opslaan in de gekozen map. Kies bij Media en bestanden opnieuw een Downloadmap, of Resetten om in Downloads op te slaan.</string>
     <string name="notif_open_transfers">Overdrachten openen</string>
 
     <!-- draft/typing indicator strings -->

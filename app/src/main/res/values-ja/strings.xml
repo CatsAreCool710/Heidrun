@@ -1141,6 +1141,7 @@
     <string name="notif_dcc_file_done_text">%1$sを%2$sに保存しました</string>
     <string name="dcc_saved_downloads">ダウンロード</string>
     <string name="dcc_cancelled">キャンセルしました</string>
+    <string name="vm_dcc_folder_unusable">選んだフォルダに保存できません。メディアとファイルでダウンロードフォルダを選び直すか、リセットしてダウンロードに保存してください。</string>
     <string name="notif_open_transfers">転送を開く</string>
 
     <!-- draft/typing indicator strings -->

@@ -50,6 +50,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Pasting a link into a network's Host fills in the server when the link starts with capitals, such as `Ircs://`, where Host became `Ircs:`, and leaves out a nick before an @, as in `ircs://nick@server`, where it was kept as part of the host.
 - A received file's notification says where it went: the folder you chose for files by its name, where it said Downloads, and Downloads on Android 8 and 9, where it named the file again. Downloads, and Cancelled on a transfer you stopped, are in your language.
 - A file or chat you offer by DCC gives the address your phone uses for its connection to the IRC server, where it gave the first address the phone listed, which with Wi-Fi and mobile data both on, or a VPN, could be one the other person can't reach.
+- A file you accept when the folder you chose for files is gone, or Heidrun may no longer use it, fails saying so in your language and how to choose it again or go back to Downloads, where it said "Failed to create file".
 ### Security
 - Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.
 - A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.

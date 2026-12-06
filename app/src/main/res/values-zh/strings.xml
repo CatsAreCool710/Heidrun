@@ -1141,6 +1141,7 @@
     <string name="notif_dcc_file_done_text">%1$s 已保存到 %2$s</string>
     <string name="dcc_saved_downloads">下载</string>
     <string name="dcc_cancelled">已取消</string>
+    <string name="vm_dcc_folder_unusable">无法保存到你选择的文件夹。请在媒体和文件中重新选择下载文件夹，或点重置以保存到下载。</string>
     <string name="notif_open_transfers">打开传输</string>
 
     <!-- draft/typing indicator strings -->

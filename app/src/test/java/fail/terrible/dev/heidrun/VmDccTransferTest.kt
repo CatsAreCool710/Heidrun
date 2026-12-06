@@ -81,6 +81,18 @@ class VmDccTransferTest : VmTest() {
     }
 
     @Test
+    fun aFolderThatsGoneFailsTheTransferAndSaysSo() {
+        // The folder you chose, since deleted or its permission taken back.
+        val h = app(settings = { copy(dccEnabled = true, dccIncomingPortMin = 41_700, dccIncomingPortMax = 41_800,
+            dccDownloadFolderUri = "content://com.android.externalstorage.documents/tree/primary%3AGone") })
+        val offer = h.acceptPassive("notes.bin", 300)
+        h.waitFor { h.incoming(offer).error != null }
+        val t = h.incoming(offer)
+        assertFalse(t.done)
+        assertEquals(h.ctx.getString(R.string.vm_dcc_folder_unusable), t.error)
+    }
+
+    @Test
     fun aReceivedFileIsSaidToBeWhereItWent() {
         val h = dcc()
         val downloads = h.ctx.getString(R.string.dcc_saved_downloads)

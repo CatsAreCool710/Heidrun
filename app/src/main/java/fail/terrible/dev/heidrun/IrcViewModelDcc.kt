@@ -1187,8 +1187,9 @@ internal fun IrcViewModel.forgetDccPin(netId: String, nick: String): Boolean {
 }
 
 /**
- * What went wrong with a DCC, in words: a secure DCC whose certificate changed says so and how to
- * go on, in the user's language; anything else as it was reported.
+ * What went wrong with a DCC, in words: a secure DCC whose certificate changed, or a download folder
+ * that can't be written to, says so and how to go on, in the user's language; anything else as it
+ * was reported.
  */
 internal fun IrcViewModel.dccErrorText(t: Throwable): String {
     var c: Throwable? = t
@@ -1197,6 +1198,7 @@ internal fun IrcViewModel.dccErrorText(t: Throwable): String {
             val nick = c.peer.substringAfter('/')
             return appContext.getString(R.string.vm_dcc_cert_changed, nick)
         }
+        if (c is DccManager.DccFolderUnusable) return appContext.getString(R.string.vm_dcc_folder_unusable)
         c = c.cause
     }
     return t.message ?: t::class.java.simpleName

@@ -1141,6 +1141,7 @@
     <string name="notif_dcc_file_done_text">تم حفظ %1$s في %2$s</string>
     <string name="dcc_saved_downloads">التنزيلات</string>
     <string name="dcc_cancelled">أُلغي</string>
+    <string name="vm_dcc_folder_unusable">لا يمكن الحفظ في المجلد الذي اخترته. في الوسائط والملفات، اختر مجلد التنزيل مرة أخرى، أو اضغط إعادة تعيين للحفظ في التنزيلات.</string>
     <string name="notif_open_transfers">فتح النقلات</string>
 
     <!-- draft/typing indicator strings -->

@@ -330,7 +330,14 @@ class DccManager(ctx: Context) {
         return Pair(stream, savedPath)
     }
 
-    private fun createSafOutputStream(filename: String, folderUri: String): Pair<OutputStream, String> {
+    private fun createSafOutputStream(filename: String, folderUri: String): Pair<OutputStream, String> =
+        try {
+            createSafOutputStreamIn(filename, folderUri)
+        } catch (e: Exception) {
+            throw DccFolderUnusable(e)
+        }
+
+    private fun createSafOutputStreamIn(filename: String, folderUri: String): Pair<OutputStream, String> {
         val treeUri = Uri.parse(folderUri)
         val tree = DocumentFile.fromTreeUri(ctx, treeUri)
             ?: throw IOException("Cannot access folder: $folderUri")
@@ -358,6 +365,9 @@ class DccManager(ctx: Context) {
         
         return Pair(outputStream, newFile.uri.toString())
     }
+
+    /** The folder chosen for received files can't be written to: gone, or its permission taken back. */
+    class DccFolderUnusable(cause: Throwable) : IOException(cause.message, cause)
 
     @androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
     private fun createMediaStoreOutputStream(filename: String): Pair<OutputStream, String> {

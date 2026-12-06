@@ -1128,6 +1128,7 @@
     <string name="notif_dcc_file_done_text">%1$s saved to %2$s</string>
     <string name="dcc_saved_downloads">Downloads</string>
     <string name="dcc_cancelled">Cancelled</string>
+    <string name="vm_dcc_folder_unusable">Can\'t save to the folder you chose. In Media and files, choose a Download folder again, or Reset to save to Downloads.</string>
     <string name="notif_open_transfers">Open Transfers</string>
 
     <!-- draft/typing indicator strings -->

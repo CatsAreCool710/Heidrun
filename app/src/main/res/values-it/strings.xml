@@ -1141,6 +1141,7 @@
     <string name="notif_dcc_file_done_text">%1$s salvato in %2$s</string>
     <string name="dcc_saved_downloads">Download</string>
     <string name="dcc_cancelled">Annullato</string>
+    <string name="vm_dcc_folder_unusable">Impossibile salvare nella cartella scelta. In Media e file, scegli di nuovo una Cartella download, o Ripristina per salvare in Download.</string>
     <string name="notif_open_transfers">Apri Trasferimenti</string>
 
     <!-- draft/typing indicator strings -->

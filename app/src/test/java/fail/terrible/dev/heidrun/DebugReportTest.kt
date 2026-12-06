@@ -55,6 +55,34 @@ class DebugReportTest {
     }
 
     @Test
+    fun namesInsideRawLinesAreHiddenToo() {
+        val names = DebugNames()
+        names.nick("seashell")
+        val report = """
+              12:00:01 << :tungsten.libera.chat 353 seashell = #heidrun :@alice +bob carol
+              12:00:02 << :alice!a@host.example NICK :alicia
+              12:00:03 << :alice!a@host.example KICK #heidrun dave :bye
+              12:00:04 << :alice!a@host.example MODE #heidrun +ov erin frank
+              12:00:05 << @account=gina;time=2026-12-06T12:00:00.000Z :gina2!g@host.example PRIVMSG #heidrun :hi
+              12:00:06 << :tungsten.libera.chat 900 seashell seashell!u@host.example hank :You are now logged in as hank
+              12:00:07 << :tungsten.libera.chat 311 seashell ivy i host.example * :Ivy Realname
+              12:00:08 << :alice!a@host.example INVITE seashell #secret
+              12:00:09 << :kim!k@host.example JOIN #heidrun jack :Kim Surname
+              12:00:10 << :kim!k@host.example CHGHOST k new.host.example
+              12:00:11 << :tungsten.libera.chat 330 seashell kim lena :is logged in as
+              12:00:12 >> WHOIS mona
+        """.trimIndent()
+        val hidden = names.hide(report)
+        for (name in listOf("alice", "bob", "carol", "alicia", "dave", "erin", "frank", "gina", "hank", "ivy", "Realname",
+                "#secret", "jack", "Surname", "host.example", "lena", "mona")) {
+            assertFalse("$name still in:\n$hidden", Regex("(?i)(?<![\\w#])" + Regex.escape(name) + "(?![\\w])").containsMatchIn(hidden))
+        }
+        // What the lines are still reads.
+        assertTrue(hidden, " NICK :" in hidden && " KICK #chan" in hidden && "MODE #chan" in hidden && "+ov " in hidden)
+        assertTrue(hidden, ":Real Name" in hidden && "12:00:07" in hidden && " :hi" in hidden)
+    }
+
+    @Test
     fun changedSettingsLeaveOutSecretsAndLists() {
         val s = UiSettings().copy(
             hideHostnames = !UiSettings().hideHostnames,

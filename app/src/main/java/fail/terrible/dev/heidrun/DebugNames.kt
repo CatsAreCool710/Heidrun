@@ -42,7 +42,8 @@ internal class DebugNames {
         // Names found in the lines themselves: senders' nicks, and channels.
         PREFIX_NICK.findAll(report).forEach { nick(it.groupValues[1]) }
         CHANNEL.findAll(report).map { it.groupValues[1] }.filterNot { STAND_IN.matches(it) }.forEach { channel(it) }
-        var out = report
+        // And what each raw line names by its command; real names are replaced on their own line.
+        var out = RAW_LINE.replace(report) { m -> m.groupValues[1] + learn(m.groupValues[2]) }
         // Longest first, so "alice_" isn't left as "nick1_".
         for ((name, stand) in given.entries.sortedByDescending { it.key.length }) {
             out = Regex("(?<![\\w\\[\\]\\\\`^{}|.#&-])" + Regex.escape(name) + "(?![\\w\\[\\]\\\\`^{}|-])", RegexOption.IGNORE_CASE)
@@ -55,7 +56,56 @@ internal class DebugNames {
         return out
     }
 
+    /** A name from a raw line, if it can be one: not "*", a mask, a number or a channel. */
+    private fun named(name: String?, kind: (String) -> Unit) {
+        val n = name?.substringBefore('!') ?: return
+        if (n.length > 1 && NAME.matches(n)) kind(n)
+    }
+
+    /** Learns the names in one raw [line], and gives it back with any real name replaced. */
+    private fun learn(line: String): String {
+        var rest = line
+        if (rest.startsWith("@")) {
+            val tags = rest.substringBefore(' ')
+            ACCOUNT_TAG.find(tags)?.let { named(it.groupValues[1], ::nick) }
+            rest = rest.substringAfter(' ', "")
+        }
+        if (rest.startsWith(":")) rest = rest.substringAfter(' ', "")
+        val trailingAt = rest.indexOf(" :").takeIf { it >= 0 }
+        val words = (if (trailingAt != null) rest.substring(0, trailingAt) else rest).split(' ').filter { it.isNotEmpty() }
+        val trailing = trailingAt?.let { rest.substring(it + 2) }
+        val params = words.drop(1) + listOfNotNull(trailing)
+        fun p(i: Int) = params.getOrNull(i)
+        var realName = false
+        when (words.firstOrNull()?.uppercase()) {
+            "NICK", "INVITE", "WHOIS", "WHOWAS", "ACCOUNT" -> named(p(0), ::nick)
+            "PRIVMSG", "NOTICE", "TAGMSG" -> p(0)?.split(',')?.forEach { named(it, ::nick) }
+            "KICK" -> p(1)?.split(',')?.forEach { named(it, ::nick) }
+            "MODE" -> params.drop(2).forEach { named(it, ::nick) }
+            "JOIN" -> if (params.size >= 3) { named(p(1), ::nick); realName = true }
+            "CHGHOST" -> p(1)?.let { server(it) }
+            "SETNAME" -> realName = true
+            "353" -> trailing?.split(' ')?.forEach { named(it.trimStart('~', '&', '@', '%', '+'), ::nick) }
+            "303", "730", "731" -> trailing?.split(' ', ',')?.forEach { named(it, ::nick) }
+            "311", "314" -> { named(p(1), ::nick); p(3)?.let { server(it) }; realName = true }
+            "352" -> { named(p(5), ::nick); p(3)?.let { server(it) }; realName = true }
+            "330" -> { named(p(1), ::nick); named(p(2), ::nick) }
+            "900" -> named(p(2), ::nick)
+            "301", "307", "312", "313", "317", "318", "319", "320", "338", "378", "379", "671", "276",
+            "341", "401", "406", "432", "433", "436", "437", "441", "443", "369" -> named(p(1), ::nick)
+        }
+        if (!realName || trailingAt == null) return line
+        // A WHO reply's trailing part starts with the hop count, which stays.
+        val hops = if (words.firstOrNull() == "352") trailing!!.substringBefore(' ', "") + " " else ""
+        return line.substring(0, line.length - trailing!!.length) + hops + "Real Name"
+    }
+
     private companion object {
+        /** A raw line in the report: its time and direction, then the line. */
+        val RAW_LINE = Regex("(?m)^(\\s*\\S+ (?:<<|>>) )(.*)$")
+        val ACCOUNT_TAG = Regex("[@;]account=([^;\\s]+)")
+        /** What a nick or account name can be. */
+        val NAME = Regex("[A-Za-z\\[\\]\\\\`_^{|}][^\\s!@,:*?]*")
         /** ":nick!" at the start of a raw line's source. */
         val PREFIX_NICK = Regex("(?<=[\\s>]):([^\\s!@:]+)!")
         /** A channel name after a space, a colon or a comma. */

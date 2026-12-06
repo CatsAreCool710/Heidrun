@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** BitlBee's typing, its own CTCP TYPING, and /bitlbee, to its root. */
@@ -78,5 +79,45 @@ class BitlBeeTest {
         val h = bitlbee()
         h.run { h.client.handleSlashCommand("bitlbee set typing_notice true", "*server*") }
         assertEquals("PRIVMSG root :set typing_notice true", h.server.expect { it.startsWith("PRIVMSG root") })
+    }
+
+    /** BitlBee's own welcome, as irc_send.c sends it; it has no MOTD. */
+    private val bitlbeeWelcome = listOf(
+        ":localhost 001 me :Welcome to the BitlBee gateway, me",
+        ":localhost 005 me PREFIX=(ohv)@%+ CHANTYPES=&# CHANMODES=,,,ntC NICKLEN=24 CHANNELLEN=16 NETWORK=BitlBee SAFELIST CASEMAPPING=rfc1459 MAXTARGETS=1 WATCH=128 FLOOD=0/9999 :are supported by this server",
+        ":localhost 422 me :We don't need MOTDs.",
+    )
+
+    // The harness needs echo-message, which BitlBee itself doesn't offer; nothing here uses it.
+
+    @Test
+    fun connectedDirectlyItsContactsAreWatchedAndMessagedOneAtATime() {
+        val h = IrcTestHarness("echo-message server-time", bitlbeeWelcome, configure = { it.copy(isBouncer = false) }).also { harnesses += it }
+        h.waitFor { h.client.isBitlBee }
+        assertTrue(h.client.isChannelName("&bitlbee"))
+        assertEquals(1, h.client.privmsgTargetMax)
+        h.run { h.client.notifyStart(listOf("alice")) }
+        assertEquals("WATCH +alice", h.server.expect { it.startsWith("WATCH") })
+        h.run { h.client.sendTypingStatus("alice", "active") }
+        assertEquals("PRIVMSG alice :\u0001TYPING 1\u0001", h.server.expect { it.startsWith("PRIVMSG alice") })
+    }
+
+    @Test
+    fun throughSojuItsStillBitlBeeAndTheNotifyListIsPolled() {
+        // soju passes NETWORK and MAXTARGETS on, drops WATCH, and denies client tags BitlBee can't carry.
+        val welcome = listOf(
+            ":soju 001 me :Welcome to soju, me",
+            ":soju 005 me CASEMAPPING=rfc1459 CHANMODES=,,,ntC CHANTYPES=&# MAXTARGETS=1 NETWORK=BitlBee PREFIX=(ohv)@%+ SAFELIST BOUNCER_NETID=1 CLIENTTAGDENY=* :are supported",
+            ":soju 422 me :No MOTD",
+        )
+        val h = IrcTestHarness("echo-message message-tags server-time soju.im/bouncer-networks", welcome,
+            configure = { it.copy(bouncerKind = BouncerKind.SOJU) }).also { harnesses += it }
+        h.waitFor { h.client.isBitlBee }
+        assertEquals(NotifyMethod.ISON, h.client.notifyMethod())
+        h.run { h.client.notifyStart(listOf("alice")) }
+        assertEquals("ISON alice", h.server.expect { it.startsWith("ISON") })
+        // Typing goes as BitlBee's CTCP, which soju passes on, not as a tag it would refuse.
+        h.run { h.client.sendTypingStatus("alice", "active") }
+        assertEquals("PRIVMSG alice :\u0001TYPING 1\u0001", h.server.expect { it.startsWith("PRIVMSG alice") || it.contains("TAGMSG") })
     }
 }

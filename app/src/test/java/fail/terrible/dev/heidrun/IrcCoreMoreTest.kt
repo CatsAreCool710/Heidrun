@@ -111,6 +111,18 @@ class IrcCoreMoreTest {
         h.await<IrcEvent.AuthFailed> { it.source == "PASS" && it.reason == "Password incorrect, try again" }
     }
 
+    // Bridges.
+
+    @Test
+    fun aLineRelayedOnErgoSaysWhoRelayedIt() {
+        // Ergo's RELAYMSG: from the relayed nick, tagged with the relaying client's nick.
+        val h = harness(caps = "echo-message message-tags draft/relaymsg")
+        h.server.send("@draft/relaymsg=bridge :alice/discord!~u@bridge.example PRIVMSG #c :hello from Discord")
+        h.await<IrcEvent.ChatMessage> { it.from == "alice/discord" && it.text == "hello from Discord" && it.relayedBy == "bridge" }
+        h.server.send(":bob!u@h PRIVMSG #c :hi")
+        h.await<IrcEvent.ChatMessage> { it.from == "bob" && it.relayedBy == null }
+    }
+
     // Batches.
 
     @Test

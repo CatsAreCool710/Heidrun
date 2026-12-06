@@ -316,7 +316,6 @@ class SettingsRepository(
     internal fun toSettingsJson(s: UiSettings): JSONObject = SettingsJson.toSettingsJson(s)
     private fun parseNetworks(json: String?): List<NetworkProfile> = SettingsJson.parseNetworks(json)
     private fun toNetworksJson(list: List<NetworkProfile>): JSONArray = SettingsJson.toNetworksJson(list)
-    internal fun defaultNetworks(): List<NetworkProfile> = SettingsJson.defaultNetworks()
 
     // -----------------------------------------------------------------------------------------
     // Backup / Restore

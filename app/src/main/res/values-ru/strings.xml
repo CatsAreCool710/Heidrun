@@ -1139,6 +1139,8 @@
     <string name="notif_dcc_incoming_file_title">Входящий файл от %1$s</string>
     <string name="notif_dcc_file_done_title">Файл получен</string>
     <string name="notif_dcc_file_done_text">%1$s сохранено в %2$s</string>
+    <string name="dcc_saved_downloads">Загрузки</string>
+    <string name="dcc_cancelled">Отменено</string>
     <string name="notif_open_transfers">Открыть Передачи</string>
 
     <!-- draft/typing indicator strings -->

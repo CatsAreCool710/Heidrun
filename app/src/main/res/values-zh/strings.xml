@@ -1139,6 +1139,8 @@
     <string name="notif_dcc_incoming_file_title">来自 %1$s 的文件</string>
     <string name="notif_dcc_file_done_title">已收到文件</string>
     <string name="notif_dcc_file_done_text">%1$s 已保存到 %2$s</string>
+    <string name="dcc_saved_downloads">下载</string>
+    <string name="dcc_cancelled">已取消</string>
     <string name="notif_open_transfers">打开传输</string>
 
     <!-- draft/typing indicator strings -->

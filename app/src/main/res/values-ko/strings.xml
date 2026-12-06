@@ -1139,6 +1139,8 @@
     <string name="notif_dcc_incoming_file_title">%1$s의 수신 파일</string>
     <string name="notif_dcc_file_done_title">파일 받음</string>
     <string name="notif_dcc_file_done_text">%1$s을(를) %2$s에 저장했습니다</string>
+    <string name="dcc_saved_downloads">다운로드</string>
+    <string name="dcc_cancelled">취소됨</string>
     <string name="notif_open_transfers">전송 열기</string>
 
     <!-- draft/typing indicator strings -->

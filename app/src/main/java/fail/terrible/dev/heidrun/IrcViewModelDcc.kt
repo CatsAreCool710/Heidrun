@@ -208,8 +208,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
             )
             // Clear the partial record on success (don't delete the file — it IS the completed download).
             dccPartials.remove(offer.from, baseName, offer.size)
-            val displayPath = if (savedPath.startsWith("content://")) "Downloads" else savedPath.substringAfterLast('/')
-            notifier.notifyFileDone(netId, offer.filename, displayPath)
+            notifier.notifyFileDone(netId, offer.filename, dccSavedWhere(savedPath))
         } catch (t: Throwable) {
             // A user cancel manifests in two ways depending on timing: as a
             // CancellationException at a suspension point, OR as an IOException
@@ -217,7 +216,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
             // triggered. Either way, !isActive is true once cancel() has been called,
             // which is the reliable signal.
             val cancelled = !isActive || t is kotlinx.coroutines.CancellationException
-            val msg = if (cancelled) "Cancelled" else dccErrorText(t)
+            val msg = if (cancelled) appContext.getString(R.string.dcc_cancelled) else dccErrorText(t)
             val cur = _state.value.dccTransfers.firstOrNull {
                 it is DccTransferState.Incoming && it.offer == offer
             } as? DccTransferState.Incoming
@@ -252,6 +251,19 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
             incomingReceiveJobs.remove(offer)
         }
     }
+}
+
+/**
+ * Where a received file at [savedPath] went, for "saved to": a folder you chose by its name, or
+ * Downloads, where a file goes otherwise.
+ */
+internal fun IrcViewModel.dccSavedWhere(savedPath: String): String {
+    if (savedPath.startsWith("content://") && !savedPath.startsWith("content://media/")) {
+        val tree = runCatching { android.provider.DocumentsContract.getTreeDocumentId(android.net.Uri.parse(savedPath)) }.getOrNull()
+        return tree?.substringAfterLast(':')?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
+            ?: appContext.getString(R.string.setting_dcc_downloads_custom)
+    }
+    return appContext.getString(R.string.dcc_saved_downloads)
 }
 
 /**
@@ -744,7 +756,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
             // "Cancelled" as the error string (not null) so the Transfers screen renders
             // it as a stopped transfer rather than a successful one.
             val cancelled = !isActive || t is kotlinx.coroutines.CancellationException
-            val msg = if (cancelled) "Cancelled" else dccErrorText(t).trim()
+            val msg = if (cancelled) appContext.getString(R.string.dcc_cancelled) else dccErrorText(t).trim()
             offerNameForState?.let { fn ->
                 outgoingSendJobs.remove("$target/$fn")
                 _state.update { stErr -> stErr.copy(dccTransfers = stErr.dccTransfers.map {

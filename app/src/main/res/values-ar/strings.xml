@@ -1139,6 +1139,8 @@
     <string name="notif_dcc_incoming_file_title">ملف وارد من %1$s</string>
     <string name="notif_dcc_file_done_title">تم استلام الملف</string>
     <string name="notif_dcc_file_done_text">تم حفظ %1$s في %2$s</string>
+    <string name="dcc_saved_downloads">التنزيلات</string>
+    <string name="dcc_cancelled">أُلغي</string>
     <string name="notif_open_transfers">فتح النقلات</string>
 
     <!-- draft/typing indicator strings -->

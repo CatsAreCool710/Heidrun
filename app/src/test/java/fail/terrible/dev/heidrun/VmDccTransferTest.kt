@@ -76,6 +76,23 @@ class VmDccTransferTest : VmTest() {
         assertEquals(300L, t.received)
         assertNotNull(t.savedPath)
         assertTrue(h.lines("*server*").toString(), h.lines("*server*").any { "notes.bin" in it && port.toString() in it })
+        val saved = h.ctx.getString(R.string.notif_dcc_file_done_text, "notes.bin", h.ctx.getString(R.string.dcc_saved_downloads))
+        h.waitFor { h.notifications().any { saved in it } }
+    }
+
+    @Test
+    fun aReceivedFileIsSaidToBeWhereItWent() {
+        val h = dcc()
+        val downloads = h.ctx.getString(R.string.dcc_saved_downloads)
+        assertEquals(downloads, h.vm.dccSavedWhere("content://media/external/downloads/12"))
+        // Android 8 and 9 write to Downloads by path.
+        assertEquals(downloads, h.vm.dccSavedWhere("/storage/emulated/0/Download/notes.bin"))
+        // A folder you chose, by its name, not Downloads.
+        val doc = "content://com.android.externalstorage.documents/tree/primary%3AIRC%2FFrom%20chat/document/primary%3AIRC%2FFrom%20chat%2Fnotes.bin"
+        assertEquals("From chat", h.vm.dccSavedWhere(doc))
+        // The top of the storage has no name of its own.
+        val top = "content://com.android.externalstorage.documents/tree/primary%3A/document/primary%3Anotes.bin"
+        assertEquals(h.ctx.getString(R.string.setting_dcc_downloads_custom), h.vm.dccSavedWhere(top))
     }
 
     @Test
@@ -97,7 +114,7 @@ class VmDccTransferTest : VmTest() {
         h.listeningPort("later.bin")
         h.vm.cancelIncomingDcc(offer)
         h.waitFor { h.incoming(offer).error != null }
-        assertEquals("Cancelled", h.incoming(offer).error)
+        assertEquals(h.ctx.getString(R.string.dcc_cancelled), h.incoming(offer).error)
         assertFalse(h.incoming(offer).done)
     }
 }

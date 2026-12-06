@@ -1139,6 +1139,8 @@
     <string name="notif_dcc_incoming_file_title">Fichier entrant de %1$s</string>
     <string name="notif_dcc_file_done_title">Fichier reçu</string>
     <string name="notif_dcc_file_done_text">%1$s enregistré dans %2$s</string>
+    <string name="dcc_saved_downloads">Téléchargements</string>
+    <string name="dcc_cancelled">Annulé</string>
     <string name="notif_open_transfers">Ouvrir Transferts</string>
 
     <!-- draft/typing indicator strings -->

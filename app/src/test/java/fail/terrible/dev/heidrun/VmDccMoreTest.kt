@@ -271,7 +271,7 @@ class VmDccMoreTest : VmTest() {
         h.waitFor { out().filename == name }
         h.vm.cancelOutgoingDcc("bob", name)
         h.waitFor { out().error != null }
-        assertEquals("Cancelled", out().error)
+        assertEquals(h.ctx.getString(R.string.dcc_cancelled), out().error)
         h.waitFor { h.lines("*server*").any { "DCC send cancelled" in it } }
         h.vm.clearDccTransfer(out())
         assertTrue(h.vm.state.value.dccTransfers.isEmpty())

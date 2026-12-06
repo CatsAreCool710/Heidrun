@@ -2382,6 +2382,11 @@
          surrounding double quotes, which is what preserves them. -->
     <string name="core_register_email_required">"  - dieser Server benötigt eine E-Mail-Adresse"</string>
     <string name="core_no_monitor">MONITOR wird von diesem Server nicht unterstützt.</string>
+    <string name="core_no_monitor_watch">Dieser Server hat kein MONITOR. Die Benachrichtigungsliste, /notify, funktioniert hier über WATCH.</string>
+    <string name="core_no_monitor_ison">Dieser Server hat kein MONITOR. Die Benachrichtigungsliste, /notify, funktioniert hier, indem einmal pro Minute mit ISON gefragt wird.</string>
+    <string name="core_watch_empty">Die WATCH-Liste ist leer</string>
+    <string name="core_watch_list">WATCH-Liste (%1$s): %2$s</string>
+    <string name="core_watch_list_full_rejected">Die WATCH-Liste ist voll (Limit: %1$s). Nicht hinzugefügt: %2$s</string>
     <string name="core_monitor_no_limit">"  (der Server gibt kein Limit an)"</string>
     <string name="core_monitor_limit">"  (Serverlimit: %1$d Einträge)"</string>
     <string name="core_no_read_markers">Der Server unterstützt keine Lesemarkierungen</string>

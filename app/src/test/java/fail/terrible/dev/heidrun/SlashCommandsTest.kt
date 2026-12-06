@@ -298,7 +298,10 @@ class SlashCommandsTest {
     @Test
     fun monitorOnlyWhereTheServerHasIt() {
         val h = client()
-        assertEquals("s${R.string.core_no_monitor}", h.notesAnywhere("monitor + bob"))
+        // The notify list still works without it, and it's said how.
+        assertEquals("s${R.string.core_no_monitor_ison}", h.notesAnywhere("monitor + bob"))
+        h.supports("WATCH=128")
+        assertEquals("s${R.string.core_no_monitor_watch}", h.notesAnywhere("monitor + bob"))
         h.supports("MONITOR=100")
         assertEquals("MONITOR + bob,carol", h.sends("monitor + bob,carol"))
         assertEquals("MONITOR C", h.sends("monitor C"))

@@ -2382,6 +2382,11 @@
          surrounding double quotes, which is what preserves them. -->
     <string name="core_register_email_required">"  - يتطلب هذا الخادم عنوان بريد إلكتروني"</string>
     <string name="core_no_monitor">‏MONITOR غير مدعوم من هذا الخادم.</string>
+    <string name="core_no_monitor_watch">لا يدعم هذا الخادم MONITOR. تعمل قائمة الإشعار، /notify، هنا عبر WATCH.</string>
+    <string name="core_no_monitor_ison">لا يدعم هذا الخادم MONITOR. تعمل قائمة الإشعار، /notify، هنا بالسؤال عبر ISON مرة كل دقيقة.</string>
+    <string name="core_watch_empty">قائمة WATCH فارغة</string>
+    <string name="core_watch_list">قائمة WATCH (%1$s): %2$s</string>
+    <string name="core_watch_list_full_rejected">قائمة WATCH ممتلئة (الحد: %1$s). تعذّرت الإضافة: %2$s</string>
     <string name="core_monitor_no_limit">"  (لا يعلن الخادم عن أي حد)"</string>
     <string name="core_monitor_limit">"  (حد الخادم: %1$d مدخلاً)"</string>
     <string name="core_no_read_markers">الخادم لا يدعم علامات القراءة</string>

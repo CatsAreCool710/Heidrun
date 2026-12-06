@@ -714,6 +714,26 @@ internal fun IrcClient.buildNumericHandlers(
         "605" to handler@{ msg, serverTime, _, _ -> onWatchReply(msg.params, online = false, serverTime) },
         "601" to handler@{ msg, serverTime, _, _ -> onWatchReply(msg.params, online = false, serverTime) },
         "602" to handler@{ _, _, _, _ -> },
+        // 512: the list is full; <client> <nick> :Maximum size for WATCH-list is <n> entries.
+        "512" to handler@{ msg, _, _, _ ->
+            val nick = msg.params.getOrNull(1) ?: return@handler
+            val limit = watchLimit.takeIf { it in 0 until Int.MAX_VALUE }?.toString() ?: "?"
+            send(IrcEvent.ServerText(tr(R.string.core_watch_list_full_rejected, limit, nick)))
+        },
+        // WATCH S, typed by hand: 603 counts (shown as it comes), 606 lists the nicks, 607 ends.
+        "606" to handler@{ msg, _, _, _ ->
+            val nicks = (msg.trailing ?: msg.params.drop(1).joinToString(" ")).split(' ').filter { it.isNotBlank() }
+            watchListBuffer.addAll(nicks)
+        },
+        // 607 ends WATCH S and WATCH L. L's answer is the 604 and 605 lines before it.
+        "607" to handler@{ msg, _, _, _ ->
+            val collected = watchListBuffer.toList()
+            watchListBuffer.clear()
+            when {
+                collected.isNotEmpty() -> send(IrcEvent.ServerText(tr(R.string.core_watch_list, collected.size, collected.joinToString(", "))))
+                msg.params.getOrNull(1).equals("S", ignoreCase = true) -> send(IrcEvent.ServerText(tr(R.string.core_watch_empty)))
+            }
+        },
 
         // MONITOR numerics: 730 online (target[!user@host] [account], comma-separated), 731 offline,
         // 732 list page, 733 end of list, 734 list full (with the targets that could not be added).

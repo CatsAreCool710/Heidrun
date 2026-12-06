@@ -940,6 +940,8 @@ class IrcClient(val config: IrcConfig) {
      * on each 733.
      */
     internal val monitorListBuffer = mutableListOf<String>()
+    /** WATCH S's list (606), gathered until its end (607). */
+    internal val watchListBuffer = mutableListOf<String>()
     internal fun nextLabel(): String = "h${labelCounter.incrementAndGet()}"
 
     /**
@@ -2717,6 +2719,7 @@ class IrcClient(val config: IrcConfig) {
         netsplitBuffer.clear()
         netsplitServers.clear()
         monitorListBuffer.clear()
+        watchListBuffer.clear()
         synchronized(notifyLock) {
             notifyWatched.clear()
             notifyRemovedEarly.clear()
@@ -3245,7 +3248,7 @@ class IrcClient(val config: IrcConfig) {
 					}
 				}
 				val specialNumericCodes = setOf(
-					"303","600","601","602","604","605", // notify list: ISON and WATCH, see IrcNotify.kt
+					"303","512","600","601","602","604","605","606","607", // notify list: ISON and WATCH, see IrcNotify.kt
 					"315",           // RPL_ENDOFWHO (sent after WHOX nicklist query; suppress from buffers)
 					"324",
 					"354",           // WHOX reply (handled silently; WhoxReply event emitted)
@@ -3306,7 +3309,7 @@ class IrcClient(val config: IrcConfig) {
 						// "[NNN] ..." fallback so they don't also spam the server window.
 						"761","766","770","771","772","774",
 						// The notify list's WATCH and ISON answers, handled in IrcNotify.kt.
-						"303","600","601","602","604","605",
+						"303","512","600","601","602","604","605","606","607",
 						// SASL numerics: emitted as Status/Error by IrcSession's CAP state
 						// machine. Suppress the raw-form fallback so the user sees each
 						// event once, not twice.

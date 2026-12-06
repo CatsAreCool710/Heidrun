@@ -2382,6 +2382,11 @@
          surrounding double quotes, which is what preserves them. -->
     <string name="core_register_email_required">"  - 이 서버에는 이메일 주소가 필요합니다"</string>
     <string name="core_no_monitor">이 서버는 MONITOR를 지원하지 않습니다.</string>
+    <string name="core_no_monitor_watch">이 서버에는 MONITOR가 없습니다. 알림 목록(/notify)은 여기서 WATCH로 작동합니다.</string>
+    <string name="core_no_monitor_ison">이 서버에는 MONITOR가 없습니다. 알림 목록(/notify)은 여기서 1분마다 ISON으로 확인해 작동합니다.</string>
+    <string name="core_watch_empty">WATCH 목록이 비어 있습니다</string>
+    <string name="core_watch_list">WATCH 목록 (%1$s): %2$s</string>
+    <string name="core_watch_list_full_rejected">WATCH 목록이 가득 찼습니다 (제한: %1$s). 추가하지 못했습니다: %2$s</string>
     <string name="core_monitor_no_limit">"  (서버가 제한을 알리지 않음)"</string>
     <string name="core_monitor_limit">"  (서버 제한: %1$d개)"</string>
     <string name="core_no_read_markers">서버가 읽음 표시를 지원하지 않습니다</string>

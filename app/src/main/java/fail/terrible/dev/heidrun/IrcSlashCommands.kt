@@ -738,9 +738,15 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             // registration completed (RPL_WELCOME received) we treat it as unsupported.
             // This is the common case on legacy IRCds (e.g. ircu without the
             // watch-monitor patch).
+            // The notify list still works by WATCH or ISON, so say which.
             if (registered && monitorLimit == -1) {
+                val text = when {
+                    watchLimit != -1 -> tr(R.string.core_no_monitor_watch)
+                    notifyMotdDone -> tr(R.string.core_no_monitor_ison)
+                    else -> tr(R.string.core_no_monitor)
+                }
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
-                    text = tr(R.string.core_no_monitor), isPrivate = false))
+                    text = text, isPrivate = false))
                 return
             }
             val arg = parts.drop(1).joinToString(" ").trim()

@@ -151,6 +151,26 @@ class IrcClientNotifyTest {
     }
 
     @Test
+    fun aFullWatchListAndWatchSAreSaidPlainly() {
+        val h = server("WATCH=2")
+        // Unreal and Bahamut: <client> <nick> :Maximum size for WATCH-list is <n> entries.
+        h.server.send(":srv 512 me carol :Maximum size for WATCH-list is 2 entries")
+        h.await<IrcEvent.ServerText> { it.text == "s${R.string.core_watch_list_full_rejected}" }
+        // WATCH S typed by hand: a count, the list over one or more 606 lines, then 607.
+        h.server.send(":srv 603 me :You have 2 and are on 0 WATCH entries")
+        h.server.send(":srv 606 me : alice bob")
+        h.server.send(":srv 607 me S :End of WATCH S")
+        h.waitFor { h.events.count { it is IrcEvent.ServerText && it.text == "s${R.string.core_watch_list}" } == 1 }
+        h.server.send(":srv 607 me S :End of WATCH S")
+        h.await<IrcEvent.ServerText> { it.text == "s${R.string.core_watch_empty}" }
+        // WATCH L's answer is its 604 and 605 lines, so its end adds nothing.
+        h.server.send(":srv 607 me L :End of WATCH L")
+        h.sync("done")
+        assertEquals(1, h.events.count { it is IrcEvent.ServerText && it.text == "s${R.string.core_watch_empty}" })
+        assertFalse(h.events.any { it is IrcEvent.ServerText && it.code in setOf("512", "606", "607") })
+    }
+
+    @Test
     fun isonIsPolledWithNeitherAndReportsChanges() {
         val h = server("NICKLEN=30")
         // Who's on is the server's to say, as it answers each ISON.

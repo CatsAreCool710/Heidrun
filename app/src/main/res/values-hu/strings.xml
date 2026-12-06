@@ -2382,6 +2382,11 @@
          surrounding double quotes, which is what preserves them. -->
     <string name="core_register_email_required">"  - ehhez a kiszolgálóhoz e-mail cím szükséges"</string>
     <string name="core_no_monitor">Ez a kiszolgáló nem támogatja a MONITOR parancsot.</string>
+    <string name="core_no_monitor_watch">Ezen a kiszolgálón nincs MONITOR. Az értesítési lista, /notify, itt a WATCH révén működik.</string>
+    <string name="core_no_monitor_ison">Ezen a kiszolgálón nincs MONITOR. Az értesítési lista, /notify, itt percenként egy ISON kérdéssel működik.</string>
+    <string name="core_watch_empty">A WATCH lista üres</string>
+    <string name="core_watch_list">WATCH lista (%1$s): %2$s</string>
+    <string name="core_watch_list_full_rejected">A WATCH lista megtelt (korlát: %1$s). Nem sikerült hozzáadni: %2$s</string>
     <string name="core_monitor_no_limit">"  (a kiszolgáló nem ad meg korlátot)"</string>
     <string name="core_monitor_limit">"  (kiszolgálói korlát: %1$d bejegyzés)"</string>
     <string name="core_no_read_markers">A kiszolgáló nem támogatja az olvasásjelzőket</string>

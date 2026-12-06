@@ -287,7 +287,7 @@ What Heidrun itself does with each is in [ZNC](znc.md), [soju](soju.md) and [Erg
 | `/bot on\|off` | Mark yourself as a bot, or not, on a server with bot mode, so other clients can show it. Scripts that answer for you can use it. Heidrun uses the mode letter the server names, usually `B` |
 | `/persistence [on\|off\|default]` | On Ergo, show whether the server keeps you connected while no app is (always-on), or set it. `default` follows the server's own setting. See [Ergo](ergo.md) |
 | `/markread [target] [timestamp]` | Mark a buffer as read (IRCv3 read-marker) |
-| `/monitor +nick \| -nick \| C \| L \| S` | Watch for nicks coming online (IRCv3 MONITOR) |
+| `/monitor +nick \| -nick \| C \| L \| S` | Watch for nicks coming online (IRCv3 MONITOR). Where the server has none, it says whether `/notify` works there by WATCH or by ISON |
 | `/notify [nick]` | Show the notify list, or add a nick to it |
 | `/unnotify <nick>` | Remove a nick from the notify list |
 | `/accept <nick>` | With user mode +g, which blocks private messages from people you haven't accepted, let this nick message you. `/accept -nick` removes them, `/accept *` lists everyone accepted |

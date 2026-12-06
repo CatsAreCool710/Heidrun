@@ -55,9 +55,12 @@ fun IrcViewModel.answerTerms(agree: Boolean) {
     }
 }
 
-/** Report [nick] on [netId], from [buffer], about the message [text] said at [timeMs] if it's one. */
-fun IrcViewModel.openReport(netId: String, buffer: String?, nick: String, text: String? = null, timeMs: Long? = null) {
-    _state.update { it.copy(reportTarget = ReportTarget(netId, buffer, nick, text, timeMs)) }
+/**
+ * Report [nick] on [netId], from [buffer], about the message [text] said at [timeMs] if it's one,
+ * [encrypted] if it came so.
+ */
+fun IrcViewModel.openReport(netId: String, buffer: String?, nick: String, text: String? = null, timeMs: Long? = null, encrypted: Boolean = false) {
+    _state.update { it.copy(reportTarget = ReportTarget(netId, buffer, nick, text, timeMs, encrypted)) }
 }
 
 fun IrcViewModel.closeReport() {
@@ -75,15 +78,25 @@ fun IrcViewModel.canReportToOps(t: ReportTarget): Boolean {
 }
 
 /**
- * The report, on one line: who, where, what they said and when, and [why] if given. The time is
- * in UTC, so the network's staff can find it in their logs wherever they are.
+ * Whether the notice to [t]'s operators may quote what was said: not when it came encrypted or
+ * the channel is, as the notice isn't and the server could read it.
  */
-fun IrcViewModel.reportText(t: ReportTarget, why: String): String {
+fun IrcViewModel.reportQuotesToOps(t: ReportTarget): Boolean {
+    if (t.encrypted) return false
+    val channel = t.buffer ?: return true
+    return !ageOn(t.netId, channel) && runCatching { e2eKeyStore.get(t.netId, channel) }.getOrNull() == null
+}
+
+/**
+ * The report, on one line: who, where, what they said and when, unless not [quote], and [why] if
+ * given. The time is in UTC, so the network's staff can find it in their logs wherever they are.
+ */
+fun IrcViewModel.reportText(t: ReportTarget, why: String, quote: Boolean = true): String {
     fun oneLine(s: String) = stripIrcFormatting(s).replace(Regex("[\\r\\n\\u0000]+"), " ").trim()
     val netName = _state.value.networks.firstOrNull { it.id == t.netId }?.name?.takeIf { it.isNotBlank() } ?: t.netId
     val where = t.buffer?.takeIf { isChannelOnNet(t.netId, it) }?.let { "$it, $netName" } ?: netName
     val sb = StringBuilder(appContext.getString(R.string.report_about, t.nick, where))
-    val text = t.text?.let(::oneLine)?.takeIf { it.isNotEmpty() }
+    val text = t.text?.takeIf { quote }?.let(::oneLine)?.takeIf { it.isNotEmpty() }
     if (text != null) {
         val shown = if (text.length > REPORT_TEXT_MAX) text.take(REPORT_TEXT_MAX) + "…" else text
         val at = t.timeMs?.let {
@@ -104,7 +117,7 @@ fun IrcViewModel.sendReportToOps(t: ReportTarget, why: String): Boolean {
     val channel = t.buffer ?: return false
     if (!canReportToOps(t)) return false
     val rt = runtimes[t.netId] ?: return false
-    val line = "NOTICE @$channel :" + reportText(t, why)
+    val line = "NOTICE @$channel :" + reportText(t, why, quote = reportQuotesToOps(t))
     launchLogged { rt.client.sendRaw(line) }
     return true
 }

@@ -3718,6 +3718,7 @@
     <string name="report_send_ops">An die Operatoren von %1$s senden</string>
     <string name="report_copy">Meldung kopieren</string>
     <string name="report_ops_desc">An die Operatoren gesendet, bekommen nur sie einen Hinweis mit dem Gesagten und dem Grund. Oder kopiere die Meldung, um sie selbst an das Team des Netzwerks zu schicken; die Website des Netzwerks sagt, wie man es erreicht.</string>
+    <string name="report_ops_desc_encrypted">Das Senden an die Operatoren gibt ihnen eine Notiz, die nur sie sehen, mit dem Grund, aber ohne das Gesagte: Es war verschlüsselt, die Notiz ist es nicht, der Server könnte sie also lesen. Oder kopiere die Meldung, um sie selbst an das Team des Netzwerks zu schicken; die Website des Netzwerks sagt, wie du es erreichst.</string>
     <string name="report_copy_desc">Kopiere die Meldung, um sie selbst an das Team des Netzwerks zu schicken. Die Website des Netzwerks sagt, wie man es erreicht, oft per E-Mail oder in einem Team-Kanal.</string>
     <string name="report_ignore_too">%1$s auch ignorieren</string>
     <string name="report_sent">Meldung an die Operatoren von %1$s gesendet.</string>

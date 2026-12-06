@@ -3706,6 +3706,7 @@
     <string name="report_send_ops">Send to %1$s\'s operators</string>
     <string name="report_copy">Copy the report</string>
     <string name="report_ops_desc">Sending to the operators gives them a notice only they see, with what was said and why. Or copy the report, to send to the network\'s staff yourself; the network\'s website says how to reach them.</string>
+    <string name="report_ops_desc_encrypted">Sending to the operators gives them a notice only they see, with why, but not what was said: this was encrypted, and the notice isn\'t, so the server could read it. Or copy the report, to send to the network\'s staff yourself; the network\'s website says how to reach them.</string>
     <string name="report_copy_desc">Copy the report to send it to the network\'s staff yourself. The network\'s website says how to reach them, often by email or in a staff channel.</string>
     <string name="report_ignore_too">Ignore %1$s too</string>
     <string name="report_sent">Report sent to %1$s\'s operators.</string>

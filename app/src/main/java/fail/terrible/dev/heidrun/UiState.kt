@@ -328,7 +328,11 @@ data class PendingInput(val raw: String, val targetKey: String?, val pasteGuard:
  * [nick] on [netId], reported from [buffer]: a channel, a private conversation, or null from
  * elsewhere. [text] and [timeMs] are the message reported, if it's a message.
  */
-data class ReportTarget(val netId: String, val buffer: String?, val nick: String, val text: String? = null, val timeMs: Long? = null)
+data class ReportTarget(
+    val netId: String, val buffer: String?, val nick: String, val text: String? = null, val timeMs: Long? = null,
+    /** The message came encrypted, so it isn't quoted where the server can read it. */
+    val encrypted: Boolean = false,
+)
 
 /** NickServ asking you to identify [nick] on a network with no login set: offered a password field. */
 data class IdentifyPrompt(val netId: String, val nick: String)

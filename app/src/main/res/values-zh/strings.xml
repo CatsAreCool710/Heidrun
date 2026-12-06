@@ -3718,6 +3718,7 @@
     <string name="report_send_ops">发送给 %1$s 的操作员</string>
     <string name="report_copy">复制举报</string>
     <string name="report_ops_desc">发送给操作员时，他们会收到只有他们能看到的通知，包含所说的内容和原因。或者复制举报，自行发送给网络管理团队；网络的网站会说明如何联系他们。</string>
+    <string name="report_ops_desc_encrypted">发送给管理员会给他们一条只有他们能看到的通知，包含原因，但不包含所说的内容：这条消息是加密的，而通知不是，服务器可能会读到。或者复制举报，自己发给网络的工作人员；网络的网站上写有联系方式。</string>
     <string name="report_copy_desc">复制举报，自行发送给网络管理团队。网络的网站会说明如何联系他们，通常是通过电子邮件或管理团队频道。</string>
     <string name="report_ignore_too">同时忽略 %1$s</string>
     <string name="report_sent">举报已发送给 %1$s 的操作员。</string>

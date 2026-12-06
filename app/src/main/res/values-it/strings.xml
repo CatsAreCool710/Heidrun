@@ -3718,6 +3718,7 @@
     <string name="report_send_ops">Invia agli operatori di %1$s</string>
     <string name="report_copy">Copia la segnalazione</string>
     <string name="report_ops_desc">Inviandola agli operatori, ricevono un avviso visibile solo a loro, con ciò che è stato detto e il motivo. Oppure copia la segnalazione per inviarla tu allo staff della rete; il sito della rete spiega come contattarlo.</string>
+    <string name="report_ops_desc_encrypted">L’invio agli operatori dà loro un avviso che vedono solo loro, con il motivo ma senza quanto detto: era cifrato e l’avviso no, quindi il server potrebbe leggerlo. Oppure copia la segnalazione per inviarla tu allo staff della rete; il sito della rete spiega come contattarlo.</string>
     <string name="report_copy_desc">Copia la segnalazione per inviarla tu allo staff della rete. Il sito della rete spiega come contattarlo, spesso via email o in un canale dello staff.</string>
     <string name="report_ignore_too">Ignora anche %1$s</string>
     <string name="report_sent">Segnalazione inviata agli operatori di %1$s.</string>

@@ -98,7 +98,8 @@ internal fun TermsDialog(prompt: TermsPrompt, accepted: Boolean, onAnswer: (Bool
  * Reporting [target], on the network [netName], to those who can act on it, as Heidrun runs no
  * network: when [toOps], its channel's operators, by a notice only they see, which [onSendToOps]
  * sends; else, or as well, the report from [reportText] copied for the network's staff. Ignoring
- * them too is a tick away, unless [alreadyIgnored]. Each takes the reason given.
+ * them too is a tick away, unless [alreadyIgnored]. Each takes the reason given. The operators'
+ * notice quotes what was said only with [opsQuote].
  */
 @Composable
 internal fun ReportDialog(
@@ -106,6 +107,7 @@ internal fun ReportDialog(
     netName: String,
     alreadyIgnored: Boolean,
     toOps: Boolean,
+    opsQuote: Boolean = true,
     reportText: (why: String) -> String,
     onSendToOps: (why: String) -> Boolean,
     onIgnore: () -> Unit,
@@ -152,7 +154,11 @@ internal fun ReportDialog(
             maxLines = 4,
         )
         Text(
-            stringResource(if (toOps) R.string.report_ops_desc else R.string.report_copy_desc),
+            stringResource(when {
+                !toOps -> R.string.report_copy_desc
+                opsQuote -> R.string.report_ops_desc
+                else -> R.string.report_ops_desc_encrypted
+            }),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(vertical = 8.dp),

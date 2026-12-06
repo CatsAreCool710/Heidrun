@@ -277,7 +277,7 @@ internal fun MessageActionsSheet(
                             Icon(Icons.Default.Flag, contentDescription = null)
                         },
                         modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
-                            viewModel.openReport(selNetId, selBufName, ctxMsg.from, ctxMsg.text, ctxMsg.timeMs)
+                            viewModel.openReport(selNetId, selBufName, ctxMsg.from, ctxMsg.text, ctxMsg.timeMs, encrypted = ctxMsg.encryption != null)
                             onLongPressedMessageChange(null)
                         }
                     )

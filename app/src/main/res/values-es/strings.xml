@@ -3718,6 +3718,7 @@
     <string name="report_send_ops">Enviar a los operadores de %1$s</string>
     <string name="report_copy">Copiar la denuncia</string>
     <string name="report_ops_desc">Al enviarla a los operadores, reciben un aviso que solo ven ellos, con lo que se dijo y por qué. O copia la denuncia para enviarla tú al equipo de la red; la web de la red explica cómo contactarlo.</string>
+    <string name="report_ops_desc_encrypted">Enviarlo a los operadores les da un aviso que solo ellos ven, con el motivo, pero sin lo que se dijo: estaba cifrado y el aviso no, así que el servidor podría leerlo. O copia el informe para enviarlo tú al equipo de la red; la web de la red explica cómo contactarlo.</string>
     <string name="report_copy_desc">Copia la denuncia para enviarla tú al equipo de la red. La web de la red explica cómo contactarlo, a menudo por correo o en un canal del equipo.</string>
     <string name="report_ignore_too">Ignorar también a %1$s</string>
     <string name="report_sent">Denuncia enviada a los operadores de %1$s.</string>

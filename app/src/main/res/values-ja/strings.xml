@@ -3718,6 +3718,7 @@
     <string name="report_send_ops">%1$s のオペレーターに送信</string>
     <string name="report_copy">報告をコピー</string>
     <string name="report_ops_desc">オペレーターに送ると、発言内容と理由が、オペレーターだけに見えるお知らせとして届きます。または報告をコピーして、自分でネットワークのスタッフに送ってください。連絡方法はネットワークのウェブサイトに載っています。</string>
+    <string name="report_ops_desc_encrypted">オペレーターに送ると、オペレーターだけが見られる通知が届きます。理由は含みますが、発言の内容は含みません。これは暗号化されていましたが、通知は暗号化されないため、サーバーが読める可能性があるからです。または報告をコピーして、ネットワークのスタッフに自分で送ってください。連絡方法はネットワークのウェブサイトにあります。</string>
     <string name="report_copy_desc">報告をコピーして、自分でネットワークのスタッフに送ってください。連絡方法はネットワークのウェブサイトに載っており、多くはメールかスタッフ用チャンネルです。</string>
     <string name="report_ignore_too">%1$s も無視する</string>
     <string name="report_sent">%1$s のオペレーターに報告を送りました。</string>

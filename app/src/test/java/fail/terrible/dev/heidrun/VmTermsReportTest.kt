@@ -115,6 +115,23 @@ class VmTermsReportTest : VmTest() {
     }
 
     @Test
+    fun anEncryptedMessageIsntQuotedToTheOperators() {
+        val h = app(welcome = withStatusMsg)
+        h.join("#c", "bob")
+        h.waitFor { h.vm.state.value.connections[h.netId]?.connected == true }
+        // The notice isn't encrypted, so the server would read what was said.
+        val t = ReportTarget(h.netId, "#c", "bob", "secret words", null, encrypted = true)
+        assertTrue(h.vm.sendReportToOps(t, "spam"))
+        assertEquals("NOTICE @#c :Report about bob in #c, Test. Why: spam", h.server.expect { it.startsWith("NOTICE @#c :") })
+        // Nor from a channel with +AGE on.
+        h.vm.enableAge(h.netId, "#c")
+        assertTrue(h.vm.sendReportToOps(t.copy(encrypted = false), "spam"))
+        assertFalse(h.server.expect { it.startsWith("NOTICE @#c :") }.contains("secret words"))
+        // Copied, you choose where it goes, so it's quoted.
+        assertTrue("secret words" in h.vm.reportText(t, "spam"))
+    }
+
+    @Test
     fun withoutStatusMsgItsCopiedInstead() {
         val h = app()
         h.join("#c", "bob")

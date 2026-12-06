@@ -28,7 +28,7 @@ Heidrun connects only to the IRC servers you set up, or through the proxy you ch
 - That you've read a private message, if you turn on Read receipts. Off by default. Only other Heidrun and HexDroid users see it, but it passes through the server, so whoever runs it can see when you read.
 - Your phone's details, when you type `/sysinfo`, and what's playing, when you type `/np`. Nothing is sent on its own, and `/sysinfo` and the phone's variables, such as `$model`, send nothing until you turn on **Use system info**, in Settings, Extras, System info; `/np` and its variables, such as `$track`, nothing until you turn on **Use now playing**, in Settings, Extras.
 - The parts of `/sysinfo` you switch on, in Settings, Extras, System info. Those that tell others more, such as your screen reader and accessibility services, how you're online, your time zone, carrier and IP addresses, are off until you turn them on.
-- A report, when you choose Report and Send to the channel's operators: who you report, what they said and when, and your reason, as a notice only the channel's operators see.
+- A report, when you choose Report and Send to the channel's operators: who you report, what they said and when, and your reason, as a notice only the channel's operators see. The notice isn't encrypted, so from an encrypted channel, or about an encrypted message, it leaves out what was said.
 - Whatever [variables](reference.md#variables) you put in your CTCP replies, quit, part and away messages or aliases, such as your phone's model, battery or screen reader. None is in them unless you add it.
 
 What happens to your messages after that depends on the network. Many networks keep history, and other people may log channels.

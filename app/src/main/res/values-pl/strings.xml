@@ -3718,6 +3718,7 @@
     <string name="report_send_ops">Wyślij operatorom %1$s</string>
     <string name="report_copy">Skopiuj zgłoszenie</string>
     <string name="report_ops_desc">Wysłane do operatorów trafia do nich jako notka widoczna tylko dla nich, z tym, co napisano, i powodem. Możesz też skopiować zgłoszenie i samodzielnie wysłać je zespołowi sieci; strona sieci mówi, jak się z nim skontaktować.</string>
+    <string name="report_ops_desc_encrypted">Wysłanie do operatorów da im powiadomienie widoczne tylko dla nich, z powodem, ale bez tego, co zostało powiedziane: to było zaszyfrowane, a powiadomienie nie jest, więc serwer mógłby je przeczytać. Albo skopiuj zgłoszenie, by samemu wysłać je do obsługi sieci; strona sieci mówi, jak się z nią skontaktować.</string>
     <string name="report_copy_desc">Skopiuj zgłoszenie, by samodzielnie wysłać je zespołowi sieci. Strona sieci mówi, jak się z nim skontaktować, często przez e-mail lub na kanale zespołu.</string>
     <string name="report_ignore_too">Ignoruj też %1$s</string>
     <string name="report_sent">Zgłoszenie wysłane do operatorów %1$s.</string>

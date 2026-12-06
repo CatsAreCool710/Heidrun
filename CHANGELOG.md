@@ -9,6 +9,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - The lock button at the start of the message field shows for a conversation with +AGE on too, not only with a key or Off-the-Record.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
+- Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.
 
 ## [1.9.7] 2026-12-06
 ### Changed

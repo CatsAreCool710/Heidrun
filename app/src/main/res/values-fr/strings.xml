@@ -3718,6 +3718,7 @@
     <string name="report_send_ops">Envoyer aux opérateurs de %1$s</string>
     <string name="report_copy">Copier le signalement</string>
     <string name="report_ops_desc">Envoyé aux opérateurs, il leur arrive sous forme de notice qu\'eux seuls voient, avec ce qui a été dit et pourquoi. Ou copiez le signalement pour l\'envoyer vous-même à l\'équipe du réseau ; le site du réseau indique comment la joindre.</string>
+    <string name="report_ops_desc_encrypted">L’envoi aux opérateurs leur donne une notice qu’eux seuls voient, avec la raison, mais sans ce qui a été dit : c’était chiffré, et la notice ne l’est pas, donc le serveur pourrait la lire. Ou copiez le signalement pour l’envoyer vous-même à l’équipe du réseau ; le site du réseau indique comment la joindre.</string>
     <string name="report_copy_desc">Copiez le signalement pour l\'envoyer vous-même à l\'équipe du réseau. Le site du réseau indique comment la joindre, souvent par e-mail ou dans un salon de l\'équipe.</string>
     <string name="report_ignore_too">Ignorer aussi %1$s</string>
     <string name="report_sent">Signalement envoyé aux opérateurs de %1$s.</string>

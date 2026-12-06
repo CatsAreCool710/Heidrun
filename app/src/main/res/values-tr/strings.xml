@@ -3718,6 +3718,7 @@
     <string name="report_send_ops">%1$s operatörlerine gönder</string>
     <string name="report_copy">Bildirimi kopyala</string>
     <string name="report_ops_desc">Operatörlere gönderildiğinde, söylenenler ve nedeniyle birlikte yalnızca onların gördüğü bir bildirim alırlar. Ya da bildirimi kopyalayıp ağın ekibine kendiniz gönderin; ağın web sitesi onlara nasıl ulaşılacağını söyler.</string>
+    <string name="report_ops_desc_encrypted">Operatörlere göndermek onlara yalnızca kendilerinin göreceği, nedeni içeren ama söyleneni içermeyen bir bildirim verir: bu şifreliydi, bildirim ise şifreli değil, yani sunucu onu okuyabilir. Ya da raporu kopyalayıp ağın ekibine kendin gönder; ağın web sitesi onlara nasıl ulaşılacağını söyler.</string>
     <string name="report_copy_desc">Bildirimi kopyalayıp ağın ekibine kendiniz gönderin. Ağın web sitesi onlara nasıl ulaşılacağını söyler; çoğu zaman e-postayla veya bir ekip kanalında.</string>
     <string name="report_ignore_too">%1$s kişisini de yok say</string>
     <string name="report_sent">Bildirim %1$s operatörlerine gönderildi.</string>

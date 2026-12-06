@@ -3718,6 +3718,7 @@
     <string name="report_send_ops">Naar de operators van %1$s sturen</string>
     <string name="report_copy">Melding kopiëren</string>
     <string name="report_ops_desc">Verstuurd naar de operators krijgen alleen zij een notice met wat er gezegd is en waarom. Of kopieer de melding om die zelf naar het team van het netwerk te sturen; de website van het netwerk zegt hoe je het bereikt.</string>
+    <string name="report_ops_desc_encrypted">Naar de operators sturen geeft hun een notice die alleen zij zien, met de reden maar zonder wat er gezegd is: dit was versleuteld en de notice niet, dus de server zou het kunnen lezen. Of kopieer de melding om die zelf naar het team van het netwerk te sturen; de website van het netwerk zegt hoe je ze bereikt.</string>
     <string name="report_copy_desc">Kopieer de melding om die zelf naar het team van het netwerk te sturen. De website van het netwerk zegt hoe je het bereikt, vaak per e-mail of in een teamkanaal.</string>
     <string name="report_ignore_too">%1$s ook negeren</string>
     <string name="report_sent">Melding verstuurd naar de operators van %1$s.</string>

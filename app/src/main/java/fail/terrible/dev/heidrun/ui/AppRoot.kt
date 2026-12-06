@@ -97,6 +97,7 @@ import fail.terrible.dev.heidrun.sendReportToOps
 import fail.terrible.dev.heidrun.reportText
 import fail.terrible.dev.heidrun.closeReport
 import fail.terrible.dev.heidrun.canReportToOps
+import fail.terrible.dev.heidrun.reportQuotesToOps
 import fail.terrible.dev.heidrun.answerTerms
 import fail.terrible.dev.heidrun.showTerms
 import fail.terrible.dev.heidrun.ignoreNick
@@ -823,6 +824,7 @@ fun AppRoot(
             netName = net?.name?.takeIf { it.isNotBlank() } ?: t.netId,
             alreadyIgnored = net?.ignoredNicks.orEmpty().any { it.equals(t.nick, ignoreCase = true) },
             toOps = vm.canReportToOps(t),
+            opsQuote = vm.reportQuotesToOps(t),
             reportText = { why -> vm.reportText(t, why) },
             onSendToOps = { why -> vm.sendReportToOps(t, why) },
             onIgnore = { vm.ignoreNick(t.netId, t.nick) },

@@ -3718,6 +3718,7 @@
     <string name="report_send_ops">Küldés a(z) %1$s operátorainak</string>
     <string name="report_copy">Jelentés másolása</string>
     <string name="report_ops_desc">Az operátoroknak küldve csak ők látják az értesítést, azzal, ami elhangzott, és az okkal. Vagy másold ki a jelentést, és küldd el magad a hálózat stábjának; a hálózat weboldala megmondja, hogyan érheted el őket.</string>
+    <string name="report_ops_desc_encrypted">Az operátoroknak küldve csak általuk látható értesítést kapnak, az okkal, de az elhangzottak nélkül: ez titkosítva érkezett, az értesítés viszont nem titkosított, így a szerver elolvashatná. Vagy másold a jelentést, és küldd el magad a hálózat stábjának; a hálózat honlapja leírja, hogyan érheted el őket.</string>
     <string name="report_copy_desc">Másold ki a jelentést, és küldd el magad a hálózat stábjának. A hálózat weboldala megmondja, hogyan érheted el őket, gyakran e-mailben vagy egy stábcsatornán.</string>
     <string name="report_ignore_too">%1$s figyelmen kívül hagyása is</string>
     <string name="report_sent">Jelentés elküldve a(z) %1$s operátorainak.</string>

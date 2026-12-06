@@ -1789,6 +1789,9 @@ class IrcClient(val config: IrcConfig) {
 
     fun tlsInfo(): String? = lastTlsInfo
 
+    /** This end's address on the connection to the server, or null when not connected. */
+    fun localAddress(): java.net.InetAddress? = socket?.takeIf { it.isConnected && !it.isClosed }?.localAddress
+
 	fun isConnectedNow(): Boolean {
 		val s = socket ?: return false
 		if (!s.isConnected || s.isClosed) return false

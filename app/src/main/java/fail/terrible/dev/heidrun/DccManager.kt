@@ -520,10 +520,17 @@ class DccManager(ctx: Context) {
     /**
      * The address to advertise in a DCC offer: the IPv4 integer form whenever an IPv4 address
      * exists, since more clients understand it, otherwise the IPv6 literal. "0" when none is
-     * usable.
+     * usable. [own] is this end of the connection to the IRC server: the phone's address on the
+     * network it actually uses, so it's preferred over the first interface's, which may be mobile
+     * data's or a VPN's with Wi-Fi on.
      */
-    fun dccAddressField(): String {
+    fun dccAddressField(own: java.net.InetAddress? = null): String {
+        val reachable = own?.takeIf {
+            !it.isLoopbackAddress && !it.isAnyLocalAddress && !it.isMulticastAddress && !it.isLinkLocalAddress
+        }
+        if (reachable is Inet4Address) reachable.hostAddress?.let { return ipv4ToLongBestEffort(it).toString() }
         localIpv4OrNull()?.let { return ipv4ToLongBestEffort(it).toString() }
+        if (reachable is Inet6Address) reachable.hostAddress?.let { return it.substringBefore('%') }
         localIpv6OrNull()?.let { return it }
         // Isolated IPv6 link (no IPv4, ULA or global IPv6): advertise the link-local address rather
         // than "0", which a peer would parse as the 0.0.0.0 wildcard and refuse.
@@ -676,6 +683,8 @@ class DccManager(ctx: Context) {
         resumeSavedPath: String? = null,
         onSavedPath: ((String) -> Unit)? = null,
         onListening: suspend (addrField: String, port: Int, size: Long, token: Long) -> Unit,
+        /** This end of the connection to the IRC server, the address to offer; see [dccAddressField]. */
+        own: java.net.InetAddress? = null,
         onProgress: (Long, Long) -> Unit
     ): String = withContext(Dispatchers.IO) {
         // Validate passive offer: must have a token AND port must be 0. Some misbehaving clients
@@ -713,7 +722,7 @@ class DccManager(ctx: Context) {
         val ssCancelHandle = coroutineContext[kotlinx.coroutines.Job]?.invokeOnCompletion(onCancelling = true) { runCatching { ss.close() } }
         try {
             ss.soTimeout = 45_000
-            val addrField = dccAddressField()
+            val addrField = dccAddressField(own)
             onListening(addrField, ss.localPort, offer.size, token)
 
             val rawSock = try {
@@ -835,13 +844,15 @@ class DccManager(ctx: Context) {
         secure: Boolean = false,
         onClient: suspend (addrField: String, port: Int, size: Long) -> Unit,
         awaitStartOffset: suspend () -> Long = { 0L },
+        /** This end of the connection to the IRC server, the address to offer; see [dccAddressField]. */
+        own: java.net.InetAddress? = null,
         onProgress: (Long, Long) -> Unit
     ): Unit = withContext(Dispatchers.IO) {
         val size = file.length()
         val ss = bindFirstAvailable(portMin, portMax)
         val cancelHandle = coroutineContext[kotlinx.coroutines.Job]?.invokeOnCompletion(onCancelling = true) { runCatching { ss.close() } }
         try {
-            val addrField = dccAddressField()
+            val addrField = dccAddressField(own)
             onClient(addrField, ss.localPort, size)
 
             ss.soTimeout = 45_000
@@ -913,6 +924,8 @@ class DccManager(ctx: Context) {
         portMin: Int,
         portMax: Int,
         secure: Boolean = false,
+        /** This end of the connection to the IRC server, the address to offer; see [dccAddressField]. */
+        own: java.net.InetAddress? = null,
         onClient: suspend (addrField: String, port: Int) -> Unit
     ): Socket {
         val caller = currentCoroutineContext()[Job]
@@ -920,7 +933,7 @@ class DccManager(ctx: Context) {
             val ss = bindFirstAvailable(portMin, portMax)
             val cancelHandle = coroutineContext[Job]?.invokeOnCompletion(onCancelling = true) { runCatching { ss.close() } }
             val rawSock = try {
-                onClient(dccAddressField(), ss.localPort)
+                onClient(dccAddressField(own), ss.localPort)
                 ss.soTimeout = 45_000
                 try {
                     ss.accept()

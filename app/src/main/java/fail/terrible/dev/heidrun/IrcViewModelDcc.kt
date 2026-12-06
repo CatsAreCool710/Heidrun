@@ -165,6 +165,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
                 // Passive/reverse DCC: we open a port and tell the sender to connect.
                 dcc.receivePassive(
                     peer = dccPeer(netId, offer.from),
+                    own = runtimes[netId]?.client?.localAddress(),
                     offer = offer,
                     portMin = minP,
                     portMax = maxP,
@@ -488,6 +489,7 @@ fun IrcViewModel.startDccChatFlow(targetNick: String, secure: Boolean? = null, n
             append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_offering, secureLabel, peer), doNotify = false)
             val socket = dcc.startChat(
                 peer = dccPeer(netId, peer),
+                own = runtimes[netId]?.client?.localAddress(),
                 portMin = minP,
                 portMax = maxP,
                 secure = useTls,
@@ -591,6 +593,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                 val absolutePath = file.absolutePath
                 dcc.sendFile(
                     peer = dccPeer(netId, target),
+                    own = runtimes[netId]?.client?.localAddress(),
                     file = file,
                     portMin = minP,
                     portMax = maxP,
@@ -660,7 +663,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                     // the local address in the CTCP would leak network metadata about a
                     // user who turned the proxy on precisely for anonymity. Many clients
                     // already tolerate 0 here since the field is informational for passive.
-                    val ipField = if (sendProxy.enabled) "0" else dcc.dccAddressField()
+                    val ipField = if (sendProxy.enabled) "0" else dcc.dccAddressField(runtimes[netId]?.client?.localAddress())
                     val payload = "DCC $verb $offerNamePayload $ipField 0 $fileSize $token"
                     c.ctcp(target, payload)
                     val secureLabel = if (secure) " (SDCC/TLS)" else ""
@@ -861,7 +864,7 @@ private fun IrcViewModel.startPassiveDccChat(netId: String, peer: String, key: S
             val chatVerb = if (useTls) "SCHAT" else "CHAT"
             val secureLabel = if (useTls) " (SDCC/TLS)" else ""
             // The address is unused in passive; through a proxy, 0 keeps ours private.
-            val ipField = if (proxied) "0" else dcc.dccAddressField()
+            val ipField = if (proxied) "0" else dcc.dccAddressField(runtimes[netId]?.client?.localAddress())
             c.ctcp(peer, "DCC $chatVerb chat $ipField 0 $token")
             append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_offering_passive, secureLabel, peer), doNotify = false)
             val reply = withTimeoutOrNull(120_000L) { def.await() }
@@ -902,6 +905,7 @@ private fun IrcViewModel.acceptPassiveDccChat(netId: String, offer: DccChatOffer
             val chatVerb = if (offer.secure) "SCHAT" else "CHAT"
             val socket = dcc.startChat(
                 peer = dccPeer(netId, offer.from),
+                own = runtimes[netId]?.client?.localAddress(),
                 portMin = st.settings.dccIncomingPortMin,
                 portMax = st.settings.dccIncomingPortMax,
                 secure = offer.secure,

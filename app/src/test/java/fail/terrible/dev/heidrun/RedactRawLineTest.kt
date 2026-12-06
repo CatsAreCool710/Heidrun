@@ -28,6 +28,9 @@ class RedactRawLineTest {
     fun servicesLoginsAreHidden() {
         assertEquals("PRIVMSG NickServ :IDENTIFY <hidden>", redactRawLine("PRIVMSG NickServ :IDENTIFY hunter2"))
         assertEquals("PRIVMSG NickServ :ID <hidden>", redactRawLine("PRIVMSG NickServ :ID hunter2"))
+        // Undernet's X, and X3's own nick for what other services call ChanServ.
+        assertEquals("PRIVMSG x@channels.undernet.org :LOGIN <hidden>", redactRawLine("PRIVMSG x@channels.undernet.org :LOGIN alice hunter2"))
+        assertEquals("PRIVMSG X3 :AUTH <hidden>", redactRawLine("PRIVMSG X3 :AUTH alice hunter2"))
         assertEquals("NS ID <hidden>", redactRawLine("NS ID hunter2"))
         assertEquals("PRIVMSG #chan :ID card", redactRawLine("PRIVMSG #chan :ID card"))
     }

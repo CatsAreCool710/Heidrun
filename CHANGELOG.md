@@ -32,6 +32,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A SASL login that BitlBee turns down because its username isn't your nick, or that a server refuses because the account is locked, now fails with the server's reason, where connecting stopped at "Starting SASL".
 - On servers with WATCH, a full list now says who couldn't be added, and `WATCH S` shows its list as one line, where both came as raw numerics. `/monitor` on a server without MONITOR says how `/notify` works there instead of only that MONITOR is missing.
 - Replies that mean different things on different servers are read by what they say: IRCnet's reop list shows as one rather than as a WHOIS country, an oper's "is uncaptured" on Rizon is no longer taken for a quiet-list entry, and Bahamut's and ngIRCd's secure-connection line shows with the rest of a WHOIS.
+- X3 and O3, the services on networks running X3 such as AfterNET, are recognised as services, and a password sent to them, as with `/x3`, is hidden where it's shown.
 
 ## [1.9.6] 2026-12-04
 ### Added

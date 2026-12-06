@@ -89,18 +89,19 @@ internal fun parseMultilineLimits(raw: String?): MultilineLimits {
 /** Nicknames that reach a network service, lowercased. */
 private val SERVICE_NICKS = setOf(
     "nickserv", "chanserv", "authserv", "hostserv", "operserv", "botserv", "memoserv",
-    "ns", "cs", "hs", "os", "bs", "ms", "x", "q", "l", "w",
+    "ns", "cs", "hs", "os", "bs", "ms", "x", "q", "l", "w", "x3", "o3",
 )
 
 /**
  * Services' nicks as their software names them, lowercased: Atheme and Anope's, srvx's AuthServ
- * and OpServ, Ergo's HistServ, soju's BouncerServ, QuakeNet's Q and Undernet's X. IRC has no
+ * and OpServ, X3's X3 and O3 (its ChanServ and OperServ), Ergo's HistServ, soju's BouncerServ,
+ * QuakeNet's Q and Undernet's X. IRC has no
  * standard way to mark a service, so their documented names are what's left to go by.
  */
 private val SERVICE_SENDERS = setOf(
     "nickserv", "chanserv", "memoserv", "operserv", "hostserv", "botserv", "global",
     "saslserv", "alis", "infoserv", "groupserv", "helpserv", "statserv", "gameserv",
-    "authserv", "opserv", "histserv", "bouncerserv", "q", "x",
+    "authserv", "opserv", "histserv", "bouncerserv", "q", "x", "x3", "o3",
 )
 
 /**

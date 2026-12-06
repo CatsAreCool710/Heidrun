@@ -29,7 +29,7 @@ class ServiceNickTest {
 
     @Test
     fun documentedServicesAreServices() {
-        for (nick in listOf("NickServ", "ChanServ", "MemoServ", "SaslServ", "AuthServ", "HistServ", "BouncerServ", "Q", "X", "Global")) {
+        for (nick in listOf("NickServ", "ChanServ", "MemoServ", "SaslServ", "AuthServ", "HistServ", "BouncerServ", "Q", "X", "X3", "O3", "Global")) {
             assertTrue(nick, isServiceNick(nick))
         }
     }

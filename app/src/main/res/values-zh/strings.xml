@@ -2366,6 +2366,7 @@
     <string name="core_usage_kill">用法：/kill &lt;nick&gt; [reason]</string>
     <string name="core_usage_notice">用法：/notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">用法：/%1$s &lt;nick&gt; [#channel]</string>
+    <string name="core_no_halfops">此服务器没有半操作员。</string>
     <string name="core_usage_redact">用法：/redact [target] &lt;msgid&gt; [reason]</string>
     <string name="core_usage_metadata_sub">用法：/metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">用法：/verify [account] &lt;code&gt;</string>

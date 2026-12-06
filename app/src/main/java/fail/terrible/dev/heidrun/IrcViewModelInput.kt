@@ -1180,6 +1180,11 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
+                // Said here, where the server has none, rather than as its unknown-mode error.
+                if ('e' !in (_state.value.connections[netId]?.listModes ?: "e")) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.chat_no_except_support), isLocal = true, doNotify = false)
+                    return
+                }
                 startExceptList(netId, chan)
                 c.sendRaw("MODE $chan +e")
                 return
@@ -1198,6 +1203,10 @@ private suspend fun IrcViewModel.runSingleInput(
                 }
                 if (c == null) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
+                if ('I' !in (_state.value.connections[netId]?.listModes ?: "I")) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.chat_no_invex_support), isLocal = true, doNotify = false)
                     return
                 }
                 startInvexList(netId, chan)

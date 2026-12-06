@@ -2366,6 +2366,7 @@
     <string name="core_usage_kill">الاستخدام: ‎/kill &lt;nick&gt; [reason]</string>
     <string name="core_usage_notice">الاستخدام: ‎/notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">الاستخدام: ‎/%1$s &lt;nick&gt; [#channel]</string>
+    <string name="core_no_halfops">لا يوجد نصف مشغّلين على هذا الخادم.</string>
     <string name="core_usage_redact">الاستخدام: ‎/redact [target] &lt;msgid&gt; [reason]</string>
     <string name="core_usage_metadata_sub">الاستخدام: ‎/metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">الاستخدام: ‎/verify [account] &lt;code&gt;</string>

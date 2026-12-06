@@ -2366,6 +2366,7 @@
     <string name="core_usage_kill">Kullanım: /kill &lt;nick&gt; [reason]</string>
     <string name="core_usage_notice">Kullanım: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Kullanım: /%1$s &lt;nick&gt; [#channel]</string>
+    <string name="core_no_halfops">Bu sunucuda yarı op yok.</string>
     <string name="core_usage_redact">Kullanım: /redact [target] &lt;msgid&gt; [reason]</string>
     <string name="core_usage_metadata_sub">Kullanım: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Kullanım: /verify [account] &lt;code&gt;</string>

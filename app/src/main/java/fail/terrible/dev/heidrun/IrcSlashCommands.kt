@@ -550,6 +550,12 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 "halfop" -> "+h"; "dehalfop" -> "-h"
                 else -> return  // unreachable; satisfies the when-expression exhaustiveness check
             }
+            // Said here, where the server has no halfops, rather than as its unknown-mode error.
+            if (mode[1] == 'h' && 'h' !in prefixModes) {
+                commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
+                    text = tr(R.string.core_no_halfops), isPrivate = true))
+                return
+            }
             // As many to a line as the server's MODES allows.
             val perLine = modesPerLine.takeIf { it > 0 } ?: nicks.size
             for (group in nicks.chunked(perLine)) {

@@ -2366,6 +2366,7 @@
     <string name="core_usage_kill">Використання: /kill &lt;nick&gt; [reason]</string>
     <string name="core_usage_notice">Використання: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Використання: /%1$s &lt;nick&gt; [#channel]</string>
+    <string name="core_no_halfops">На цьому сервері немає напівоператорів.</string>
     <string name="core_usage_redact">Використання: /redact [target] &lt;msgid&gt; [reason]</string>
     <string name="core_usage_metadata_sub">Використання: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Використання: /verify [account] &lt;code&gt;</string>

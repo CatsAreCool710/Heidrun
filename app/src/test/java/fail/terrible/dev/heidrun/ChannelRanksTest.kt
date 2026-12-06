@@ -44,6 +44,9 @@ class ChannelRanksTest : VmTest() {
         listOf(":srv 001 me :Welcome") + isupport.map { ":srv 005 me $it :are supported" } + ":srv 376 me :End of MOTD",
     ).also { harnesses += it }
 
+    private fun VmHarness.type(line: String, where: String = "#c") = vm.sendInput(line, vm.bufKey(netId, where))
+    private fun VmHarness.saidAnywhere(text: String) = vm.state.value.buffers.values.any { b -> b.messages.any { text in it.text } }
+
     @After
     fun closeClients() = harnesses.forEach { it.close() }
 
@@ -126,6 +129,28 @@ class ChannelRanksTest : VmTest() {
         h.waitFor { h.vm.state.value.connections[h.netId]?.channelModes != null }
         assertEquals("klimnpstaqr", h.vm.state.value.connections[h.netId]?.channelModes)
         assertNull(h.vm.state.value.connections[h.netId]?.registeredOnlyMode)
+    }
+
+    @Test
+    fun halfopAndListsTheServerLacksAreSaidSoAndNotSent() {
+        // Undernet's ircu: no halfops, no exceptions, no invite exceptions.
+        val h = app(welcome = listOf(
+            ":srv 001 me :Welcome",
+            ":srv 005 me CHANTYPES=#& PREFIX=(ov)@+ WALLCHOPS CHANMODES=b,k,l,imnpstrDdRcCuMZ :are supported",
+            ":srv 376 me :End of MOTD",
+        ))
+        h.join("#c", "bob")
+        h.waitFor { h.vm.state.value.connections[h.netId]?.listModes == "b" }
+        h.type("/halfop bob", "#c")
+        h.waitFor { h.saidAnywhere(h.ctx.getString(R.string.core_no_halfops)) }
+        h.type("/exceptlist", "#c")
+        h.waitFor { h.saidAnywhere(h.ctx.getString(R.string.chat_no_except_support)) }
+        h.type("/invexlist", "#c")
+        h.waitFor { h.saidAnywhere(h.ctx.getString(R.string.chat_no_invex_support)) }
+        // Voice is still sent; none of the others was.
+        h.type("/voice bob", "#c")
+        h.sent { it == "MODE #c +v bob" }
+        assertFalse(h.server.pending().toString(), h.server.pending().any { it.startsWith("MODE #c +h") || it == "MODE #c +e" || it == "MODE #c +I" })
     }
 }
 

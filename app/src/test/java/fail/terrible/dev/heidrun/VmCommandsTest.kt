@@ -153,7 +153,8 @@ class VmCommandsTest : VmTest() {
 
     @Test
     fun commandsTheServerHears() {
-        val h = app()
+        // A server with halfops, for /halfop.
+        val h = app(welcome = listOf(":srv 001 me :Welcome", ":srv 005 me CHANTYPES=# PREFIX=(ohv)@%+ :are supported", ":srv 376 me :End of MOTD"))
         h.join("#c", "bob")
         h.join("#d", "bob")
         h.type("/allchan /me waves", "#c")

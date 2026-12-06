@@ -2366,6 +2366,7 @@
     <string name="core_usage_kill">Uso: /kill &lt;nick&gt; [reason]</string>
     <string name="core_usage_notice">Uso: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Uso: /%1$s &lt;nick&gt; [#channel]</string>
+    <string name="core_no_halfops">Questo server non ha halfop.</string>
     <string name="core_usage_redact">Uso: /redact [target] &lt;msgid&gt; [reason]</string>
     <string name="core_usage_metadata_sub">Uso: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Uso: /verify [account] &lt;code&gt;</string>

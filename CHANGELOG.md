@@ -39,6 +39,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - The nick menu offers Devoice for an op who is also voiced, and Give op for an owner or admin without op; it went by the one rank the nick list shows.
 - Halfops can ban and set the channel modes their server lets them from the nick menu and Channel tools, which offered them only to ops.
 - Channel tools shows only the mode switches, key and limit the server has, as its CHANMODES lists them; on IRCnet, for one, there was a No colour switch the server refused.
+- /halfop and /dehalfop on a server without halfops, and /exceptlist and /invexlist on one without those lists, say so instead of sending a mode the server rejects.
 
 ## [1.9.6] 2026-12-04
 ### Added

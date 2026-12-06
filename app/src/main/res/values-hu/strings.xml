@@ -2366,6 +2366,7 @@
     <string name="core_usage_kill">Használat: /kill &lt;nick&gt; [reason]</string>
     <string name="core_usage_notice">Használat: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Használat: /%1$s &lt;nick&gt; [#channel]</string>
+    <string name="core_no_halfops">Ezen a szerveren nincsenek félopok.</string>
     <string name="core_usage_redact">Használat: /redact [target] &lt;msgid&gt; [reason]</string>
     <string name="core_usage_metadata_sub">Használat: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Használat: /verify [account] &lt;code&gt;</string>

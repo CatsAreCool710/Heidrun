@@ -2366,6 +2366,7 @@
     <string name="core_usage_kill">사용법: /kill &lt;nick&gt; [reason]</string>
     <string name="core_usage_notice">사용법: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">사용법: /%1$s &lt;nick&gt; [#channel]</string>
+    <string name="core_no_halfops">이 서버에는 하프옵이 없습니다.</string>
     <string name="core_usage_redact">사용법: /redact [target] &lt;msgid&gt; [reason]</string>
     <string name="core_usage_metadata_sub">사용법: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">사용법: /verify [account] &lt;code&gt;</string>

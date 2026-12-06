@@ -2366,6 +2366,7 @@
     <string name="core_usage_kill">Utilização: /kill &lt;nick&gt; [reason]</string>
     <string name="core_usage_notice">Utilização: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Utilização: /%1$s &lt;nick&gt; [#channel]</string>
+    <string name="core_no_halfops">Este servidor não tem halfops.</string>
     <string name="core_usage_redact">Utilização: /redact [target] &lt;msgid&gt; [reason]</string>
     <string name="core_usage_metadata_sub">Utilização: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Utilização: /verify [account] &lt;code&gt;</string>

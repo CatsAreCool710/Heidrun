@@ -2394,6 +2394,7 @@
     <string name="core_ban_fallback">按%1$s封禁失败：%2$s。改用昵称掩码。</string>
     <string name="core_no_mute">此服务器无法禁言。可改用 /ban 将其拒之门外。</string>
     <string name="core_ban_timed_out">未在 %2$s 封禁 %1$s：服务器未在 %3$d 秒内告知对方是谁。</string>
+    <string name="core_unban_timed_out">未在 %2$s 中为 %1$s 解除任何限制：服务器未在 %3$d 秒内说明对方是谁。</string>
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">你现在是 IRC 管理员</string>

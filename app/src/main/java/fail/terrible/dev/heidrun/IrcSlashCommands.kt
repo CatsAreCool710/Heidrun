@@ -307,13 +307,13 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             applyBanOrQueue(parsed.chan, parsed.target!!, type, quiet = false, alsoKick = false, kickReason = "")
         }
         "unban" -> {
-            // /unban <nick-or-mask>      — remove ban in current channel
-            // /unban <#chan> <nick-or-mask> — remove ban in a different channel
-            // Plain nicks are expanded to nick!*@*; raw masks pass through. To remove a
-            // host/account ban, paste the exact mask shown by /banlist.
-            val parsed = parseChanTargetCommand(parts, cmd, "<nick|mask>", needsTarget = true, currentBuffer = currentBuffer) ?: return
-            val mask = if (looksLikeRawMask(parsed.target!!)) parsed.target else "${parsed.target}!*@*"
-            sendRaw("MODE ${parsed.chan} -b $mask")
+            // /unban <nick-or-mask> [type]      — remove ban in current channel
+            // /unban <#chan> <nick-or-mask> [type] — remove ban in a different channel
+            // A nick is made into the mask /ban would have set, with the same [type] and the
+            // same default, the host; raw masks pass through.
+            val parsed = parseChanTargetCommand(parts, cmd, "<nick|mask> [type]", needsTarget = true, currentBuffer = currentBuffer) ?: return
+            val type = parseMaskType(parsed.tail.firstOrNull()) ?: BanMaskType.HOST
+            applyBanOrQueue(parsed.chan, parsed.target!!, type, quiet = false, alsoKick = false, kickReason = "", remove = true)
         }
         "kb", "kickban" -> {
             // /kb <nick-or-mask> [type] [reason...]
@@ -338,13 +338,10 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             applyBanOrQueue(parsed.chan, parsed.target!!, type, quiet = true, alsoKick = false, kickReason = "")
         }
         "unmute", "unquiet" -> {
-            val parsed = parseChanTargetCommand(parts, cmd, "<nick|mask>", needsTarget = true, currentBuffer = currentBuffer) ?: return
-            val mask = if (looksLikeRawMask(parsed.target!!)) parsed.target else "${parsed.target}!*@*"
-            val change = muteChange('-', mask) ?: run {
-                commandEvents.send(IrcEvent.Error(tr(R.string.core_no_mute)))
-                return
-            }
-            sendRaw("MODE ${parsed.chan} $change")
+            // The mute /mute would have set, as /unban does for /ban.
+            val parsed = parseChanTargetCommand(parts, cmd, "<nick|mask> [type]", needsTarget = true, currentBuffer = currentBuffer) ?: return
+            val type = parseMaskType(parsed.tail.firstOrNull()) ?: BanMaskType.HOST
+            applyBanOrQueue(parsed.chan, parsed.target!!, type, quiet = true, alsoKick = false, kickReason = "", remove = true)
         }
         "sajoin" -> {
             // Services/admin forced join: SAJOIN <nick> <#channel>

@@ -95,6 +95,8 @@ class VmChannelOpsCommandsTest : VmTest() {
         h.type("/ban *!*@spam.example")
         h.sent { it == "MODE #c +b *!*@spam.example" }
         h.type("/unban bob")
+        h.sent { it == "MODE #c -b *!*@bob.example" }
+        h.type("/unban bob nick")
         h.sent { it == "MODE #c -b bob!*@*" }
         h.type("/unban *!*@bob.example")
         h.sent { it == "MODE #c -b *!*@bob.example" }
@@ -105,9 +107,12 @@ class VmChannelOpsCommandsTest : VmTest() {
         val h = inC("CHANMODES=bqeI,k,l,imnpst")
         h.type("/mute bob nick")
         h.sent { it == "MODE #c +q bob!*@*" }
+        // With no way to mute, nothing is sent: a ban would keep them out instead.
         val plain = inC("CHANMODES=beI,k,l,imnpst")
         plain.type("/mute bob nick")
-        plain.sent { it == "MODE #c +b bob!*@*" }
+        val said = plain.ctx.getString(R.string.core_no_mute)
+        plain.waitFor { (plain.lines("#c") + plain.lines("*server*")).any { said in it } }
+        assertTrue(plain.modes().none { it.startsWith("MODE #c +b") })
     }
 
     @Test

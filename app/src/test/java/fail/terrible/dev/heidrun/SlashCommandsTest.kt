@@ -84,7 +84,9 @@ class SlashCommandsTest {
         assertEquals("MODE #c +b *!*@host.example", h.sends("ban bob"))
         assertEquals("MODE #c +b bob!*@*", h.sends("ban bob nick"))
         assertEquals("MODE #c +b *!*@raw.mask", h.sends("ban *!*@raw.mask"))
-        assertEquals("MODE #c -b bob!*@*", h.sends("unban bob"))
+        // Unbanning lifts the mask the ban would have set.
+        assertEquals("MODE #c -b *!*@host.example", h.sends("unban bob"))
+        assertEquals("MODE #c -b bob!*@*", h.sends("unban bob nick"))
     }
 
     @Test
@@ -235,7 +237,10 @@ class SlashCommandsTest {
         h.await<IrcEvent.Error> { it.message == "s${R.string.core_no_mute}" }
         assertTrue(h.server.pending().none { it.startsWith("MODE") })
         h.supports("CHANMODES=bIeq,k,l,imnpst")
-        assertEquals("MODE #c -q bob!*@*", h.sends("unquiet bob"))
+        h.server.send(":bob!user@host.example JOIN #c")
+        h.await<IrcEvent.Joined> { it.nick == "bob" }
+        assertEquals("MODE #c -q *!*@host.example", h.sends("unquiet bob"))
+        assertEquals("MODE #c -q bob!*@*", h.sends("unmute bob n"))
         assertEquals("MODE #d -q *!*@x.example", h.sends("unmute #d *!*@x.example"))
         // Where +q is the owner, the quiet extban is taken off.
         val unreal = client()

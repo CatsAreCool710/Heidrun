@@ -123,13 +123,13 @@ Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | `/kick <nick> [reason]` | Kick a user from the channel |
 | `/knockout <nick> [minutes] [reason]` | Kick and ban from this channel, lifting the ban after the minutes given, 5 if none. The ban is by host when Heidrun has seen theirs, else by nick |
 | `/ban <nick\|mask> [n\|u\|h\|d\|a]` | Ban: host (default), nick, user, domain, account |
-| `/unban <nick\|mask>` | Remove a ban (paste exact mask from /banlist for non-nick bans) |
+| `/unban <nick\|mask> [n\|u\|h\|d\|a]` | Remove the ban `/ban` would have set for that nick and letter, or a mask exactly as typed |
 | `/kb <nick> [n\|u\|h\|d\|a] [reason]` | Kick and ban a user (same mask types as /ban) |
 | `/kickban <nick> [type] [reason]` | Alias for /kb |
 | `/mute <nick\|mask> [n\|u\|h\|d\|a]` | Mute a user so they can't speak: `+q` where the server has a quiet list, otherwise its quiet ban, such as `~q:` or `m:`. Where the server has no way to mute, nothing is sent |
 | `/quiet <nick\|mask> [type]` | Alias for /mute |
-| `/unmute <nick\|mask>` | Lift a mute, the same way it was set |
-| `/unquiet <nick\|mask>` | Alias for /unmute |
+| `/unmute <nick\|mask> [n\|u\|h\|d\|a]` | Lift the mute `/mute` would have set, the same way |
+| `/unquiet <nick\|mask> [type]` | Alias for /unmute |
 | `/op <nick> [nick...] [#channel]` | Grant operator (+o) to one or more people, as many to a line as the server allows. The same goes for the commands below |
 | `/deop <nick> [nick...] [#channel]` | Remove operator (-o) from a user |
 | `/voice <nick> [nick...] [#channel]` | Grant voice (+v) to a user |
@@ -138,7 +138,7 @@ Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | `/dehalfop <nick> [nick...] [#channel]` | Take someone's half-op away. `/dehop` for short |
 | `/mode [target] <modes>` | Set channel or user modes |
 
-For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the host (the default), `n` the nick, `u` the username, `d` the domain, or `a` the account. For someone Heidrun hasn't seen yet, it asks the server who they are first. If the server doesn't say within 10 seconds, Heidrun says so and doesn't ban or kick them.
+For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the ban matches: `h` the host (the default), `n` the nick, `u` the username, `d` the domain, or `a` the account. For someone Heidrun hasn't seen yet, it asks the server who they are first. If the server doesn't say within 10 seconds, Heidrun says so and doesn't ban or kick them.
 
 ## Channel mode lists
 

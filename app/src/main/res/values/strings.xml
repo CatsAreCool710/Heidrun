@@ -2382,6 +2382,7 @@
     <string name="core_ban_fallback">Ban by %1$s failed: %2$s. Falling back to nick mask.</string>
     <string name="core_no_mute">This server has no way to mute. /ban keeps them out instead.</string>
     <string name="core_ban_timed_out">%1$s wasn\'t banned in %2$s: the server didn\'t say who they are within %3$d seconds.</string>
+    <string name="core_unban_timed_out">Nothing was lifted for %1$s in %2$s: the server didn\'t say who they are within %3$d seconds.</string>
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">You are now an IRC operator</string>

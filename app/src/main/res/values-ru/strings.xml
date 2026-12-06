@@ -2394,6 +2394,7 @@
     <string name="core_ban_fallback">Бан по %1$s не удался: %2$s. Используется маска ника.</string>
     <string name="core_no_mute">На этом сервере нельзя лишить голоса. Вместо этого /ban не пустит в канал.</string>
     <string name="core_ban_timed_out">%1$s не забанен в %2$s: сервер не сообщил за %3$d с, кто это.</string>
+    <string name="core_unban_timed_out">Для %1$s в %2$s ничего не снято: сервер не сообщил за %3$d с, кто это.</string>
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">Теперь вы оператор IRC</string>

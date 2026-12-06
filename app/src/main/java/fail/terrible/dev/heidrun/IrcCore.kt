@@ -1040,6 +1040,8 @@ class IrcClient(val config: IrcConfig) {
         val quiet: Boolean,
         val alsoKick: Boolean,
         val kickReason: String,
+        /** Lifting the ban or mute rather than setting it, as /unban and /unmute do. */
+        val remove: Boolean = false,
         val queuedAtMs: Long = System.currentTimeMillis(),
     )
 
@@ -1463,7 +1465,8 @@ class IrcClient(val config: IrcConfig) {
 
     /** Says a ban that waited on WHOIS too long was not made, rather than dropping it unsaid. */
     private suspend fun reportTimedOutBan(pb: PendingBan) {
-        commandEvents.send(IrcEvent.Error(tr(R.string.core_ban_timed_out, pb.nick, pb.channel, pendingBanTimeoutMs / 1000)))
+        val said = if (pb.remove) R.string.core_unban_timed_out else R.string.core_ban_timed_out
+        commandEvents.send(IrcEvent.Error(tr(said, pb.nick, pb.channel, pendingBanTimeoutMs / 1000)))
     }
 
     /** Time until the oldest waiting ban is due, or null when none is waiting. */
@@ -1539,8 +1542,9 @@ class IrcClient(val config: IrcConfig) {
 
     /**
      * Apply a ban or mute now when the mask needs no remote data, otherwise queue a [PendingBan]
-     * and send WHOIS. [nickOrMask] that already looks like a mask is used as-is. [quiet] uses +q,
-     * falling back to +b where unsupported; [alsoKick] kicks after the mode.
+     * and send WHOIS. [nickOrMask] that already looks like a mask is used as-is. [quiet] mutes as
+     * the server does ([muteChange]); [alsoKick] kicks after the mode. With [remove] the same mask
+     * is lifted instead, so /unban and /unmute undo what /ban and /mute set.
      */
     internal suspend fun applyBanOrQueue(
         channel: String,
@@ -1549,16 +1553,18 @@ class IrcClient(val config: IrcConfig) {
         quiet: Boolean,
         alsoKick: Boolean,
         kickReason: String,
+        remove: Boolean = false,
     ) {
+        val sign = if (remove) '-' else '+'
         // A server with no way to mute gets nothing sent: a ban would keep them out instead.
-        if (quiet && muteChange('+', "") == null) {
+        if (quiet && muteChange(sign, "") == null) {
             commandEvents.send(IrcEvent.Error(tr(R.string.core_no_mute)))
             return
         }
 
         // Raw mask — bypass everything.
         if (type == BanMaskType.RAW || looksLikeRawMask(nickOrMask)) {
-            sendRaw("MODE $channel ${banChange(quiet, nickOrMask)}")
+            sendRaw("MODE $channel ${banChange(quiet, nickOrMask, sign)}")
             // Raw masks don't have a single nick to KICK, so alsoKick is a no-op here.
             // If the user really wanted /kickban on a raw mask, they probably also want
             // to kick a specific nick separately.
@@ -1577,8 +1583,8 @@ class IrcClient(val config: IrcConfig) {
         }
 
         if (mask != null) {
-            sendRaw("MODE $channel ${banChange(quiet, mask)}")
-            if (alsoKick) {
+            sendRaw("MODE $channel ${banChange(quiet, mask, sign)}")
+            if (alsoKick && !remove) {
                 sendRaw(if (kickReason.isBlank()) "KICK $channel $nick" else "KICK $channel $nick :${clampLen(kickReason, "KICKLEN")}")
             }
             return
@@ -1596,6 +1602,7 @@ class IrcClient(val config: IrcConfig) {
                     quiet = quiet,
                     alsoKick = alsoKick,
                     kickReason = kickReason,
+                    remove = remove,
                 )
             )
         }
@@ -1635,9 +1642,14 @@ class IrcClient(val config: IrcConfig) {
         else -> quietExtban()?.let { "${sign}b $it$mask" }
     }
 
-    /** The mode change that sets [mask] as a ban, or as a mute when [quiet] (see [muteChange]). */
-    private fun banChange(quiet: Boolean, mask: String): String =
-        (if (quiet) muteChange('+', mask) else null) ?: "+b $mask"
+    /**
+     * The mode change that sets ([sign] '+') or lifts ('-') [mask] as a ban, or as a mute when
+     * [quiet] (see [muteChange]).
+     */
+    private fun banChange(quiet: Boolean, mask: String, sign: Char = '+'): String =
+        (if (quiet) muteChange(sign, mask) else null) ?: "${sign}b $mask"
+
+    private val PendingBan.sign: Char get() = if (remove) '-' else '+'
 
     /**
      * Build the final mask from WHOIS data and apply a queued [PendingBan]. Called from
@@ -1665,11 +1677,11 @@ class IrcClient(val config: IrcConfig) {
                     else -> tr(R.string.core_ban_no_host, nick)
                 }
                 commandEvents.send(IrcEvent.Error(tr(R.string.core_ban_fallback, pb.type.name.lowercase(), reason)))
-                sendRaw("MODE ${pb.channel} ${banChange(pb.quiet, "$nick!*@*")}")
+                sendRaw("MODE ${pb.channel} ${banChange(pb.quiet, "$nick!*@*", pb.sign)}")
             } else {
-                sendRaw("MODE ${pb.channel} ${banChange(pb.quiet, mask)}")
+                sendRaw("MODE ${pb.channel} ${banChange(pb.quiet, mask, pb.sign)}")
             }
-            if (pb.alsoKick) {
+            if (pb.alsoKick && !pb.remove) {
                 sendRaw(if (pb.kickReason.isBlank()) "KICK ${pb.channel} $nick"
                         else "KICK ${pb.channel} $nick :${clampLen(pb.kickReason, "KICKLEN")}")
             }

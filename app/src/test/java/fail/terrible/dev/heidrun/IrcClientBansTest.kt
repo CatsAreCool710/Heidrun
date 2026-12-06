@@ -178,6 +178,25 @@ class IrcClientBansTest {
     }
 
     @Test
+    fun anUnbanOfSomeoneUnseenAsksWhoTheyAreThenLiftsTheirHost() {
+        val h = harness()
+        h.run { h.client.applyBanOrQueue("#c", "bob", BanMaskType.HOST, quiet = false, alsoKick = true, kickReason = "", remove = true) }
+        h.whois("bob")
+        assertEquals("MODE #c -b *!*@a.b.isp.example", h.mode())
+        // Lifting a ban kicks nobody.
+        h.sync("after")
+        assertTrue(h.server.pending().none { it.startsWith("KICK") })
+    }
+
+    @Test
+    fun anUnmuteLiftsTheMuteAsTheServerSetsIt() {
+        val h = harness("CHANMODES=beI,fkL,lFH,cdimnprstz PREFIX=(qaohv)~&@%+ EXTBAN=~,aqT")
+        h.run { h.client.applyBanOrQueue("#c", "bob", BanMaskType.ACCOUNT, quiet = true, alsoKick = false, kickReason = "", remove = true) }
+        h.whois("bob", account = "bobacct")
+        assertEquals("MODE #c -b ~q:~a:bobacct", h.mode())
+    }
+
+    @Test
     fun severalWaitingForOnePersonAreAllApplied() {
         val h = harness("EXTBAN=$,a")
         h.ban("bob", BanMaskType.HOST)

@@ -216,8 +216,10 @@ fun IrcViewModel.handleIntent(intent: Intent?) {
         }
     }
 
-    // Any app can start Heidrun with these, so only an IRC name opens a conversation.
-    val netId = intent.getStringExtra(NotificationHelper.EXTRA_NETWORK_ID)?.takeIf { isIrcName(it) }
+    // Any app can start Heidrun with these, so only an IRC name opens a conversation, and only on
+    // a network that's here: a notification can outlast its network.
+    val netId = intent.getStringExtra(NotificationHelper.EXTRA_NETWORK_ID)
+        ?.takeIf { id -> isIrcName(id) && _state.value.networks.any { it.id == id } }
     val buf = intent.getStringExtra(NotificationHelper.EXTRA_BUFFER)?.takeIf { isIrcName(it) }
     val action = intent.getStringExtra(NotificationHelper.EXTRA_ACTION)
     val highlightMsgId = intent.getLongExtra(NotificationHelper.EXTRA_MSG_ID, -1L)

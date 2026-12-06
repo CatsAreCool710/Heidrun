@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">Downloads</string>
     <string name="dcc_cancelled">Abgebrochen</string>
     <string name="vm_dcc_folder_unusable">In den gewählten Ordner kann nicht gespeichert werden. Wähle unter Medien und Dateien erneut einen Downloadordner, oder tippe auf Zurücksetzen, um in Downloads zu speichern.</string>
+    <string name="vm_dcc_storage_full">Auf deinem Telefon ist kein Platz mehr, deshalb konnte die Datei nicht gespeichert werden. Schaffe Platz und bitte erneut darum.</string>
     <string name="notif_open_transfers">Dateiübertragungen öffnen</string>
 
     <!-- draft/typing indicator strings -->

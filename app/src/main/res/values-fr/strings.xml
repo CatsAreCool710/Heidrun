@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">Téléchargements</string>
     <string name="dcc_cancelled">Annulé</string>
     <string name="vm_dcc_folder_unusable">Impossible d\'enregistrer dans le dossier choisi. Dans Médias et fichiers, choisissez à nouveau un Dossier de téléchargement, ou Réinitialiser pour enregistrer dans Téléchargements.</string>
+    <string name="vm_dcc_storage_full">Votre téléphone n\'a plus d\'espace, le fichier n\'a donc pas pu être enregistré. Libérez de l\'espace et redemandez-le.</string>
     <string name="notif_open_transfers">Ouvrir Transferts</string>
 
     <!-- draft/typing indicator strings -->

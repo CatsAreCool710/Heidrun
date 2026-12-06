@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">ダウンロード</string>
     <string name="dcc_cancelled">キャンセルしました</string>
     <string name="vm_dcc_folder_unusable">選んだフォルダに保存できません。メディアとファイルでダウンロードフォルダを選び直すか、リセットしてダウンロードに保存してください。</string>
+    <string name="vm_dcc_storage_full">スマートフォンの空き容量がないため、ファイルを保存できませんでした。空き容量を増やして、もう一度送ってもらってください。</string>
     <string name="notif_open_transfers">転送を開く</string>
 
     <!-- draft/typing indicator strings -->

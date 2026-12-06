@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">Загрузки</string>
     <string name="dcc_cancelled">Отменено</string>
     <string name="vm_dcc_folder_unusable">Не удаётся сохранить в выбранную папку. В разделе Медиа и файлы снова выберите Папку загрузок или нажмите Сбросить, чтобы сохранять в Загрузки.</string>
+    <string name="vm_dcc_storage_full">На телефоне закончилось место, поэтому файл не удалось сохранить. Освободите место и попросите прислать его снова.</string>
     <string name="notif_open_transfers">Открыть Передачи</string>
 
     <!-- draft/typing indicator strings -->

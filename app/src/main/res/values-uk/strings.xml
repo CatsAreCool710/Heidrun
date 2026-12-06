@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">Завантаження</string>
     <string name="dcc_cancelled">Скасовано</string>
     <string name="vm_dcc_folder_unusable">Не вдається зберегти у вибрану теку. У розділі Медіа та файли знову виберіть Теку завантажень або натисніть Скинути, щоб зберігати в Завантаження.</string>
+    <string name="vm_dcc_storage_full">На телефоні закінчилося місце, тож файл не вдалося зберегти. Звільніть місце й попросіть надіслати його знову.</string>
     <string name="notif_open_transfers">Відкрити передавання файлів</string>
 
     <!-- draft/typing indicator strings -->

@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">İndirilenler</string>
     <string name="dcc_cancelled">İptal edildi</string>
     <string name="vm_dcc_folder_unusable">Seçtiğiniz klasöre kaydedilemiyor. Medya ve dosyalar bölümünde yeniden bir İndirme klasörü seçin ya da İndirilenler\'e kaydetmek için Sıfırla\'ya dokunun.</string>
+    <string name="vm_dcc_storage_full">Telefonunuzda yer kalmadığı için dosya kaydedilemedi. Biraz yer açın ve dosyayı yeniden isteyin.</string>
     <string name="notif_open_transfers">Transferleri aç</string>
 
     <!-- draft/typing indicator strings -->

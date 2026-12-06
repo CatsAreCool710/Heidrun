@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">Descargas</string>
     <string name="dcc_cancelled">Cancelado</string>
     <string name="vm_dcc_folder_unusable">No se puede guardar en la carpeta que elegiste. En Multimedia y archivos, vuelve a elegir una Carpeta de descargas, o pulsa Restablecer para guardar en Descargas.</string>
+    <string name="vm_dcc_storage_full">Tu teléfono no tiene espacio, así que no se pudo guardar el archivo. Libera espacio y pídelo de nuevo.</string>
     <string name="notif_open_transfers">Abrir Transferencias</string>
 
     <!-- draft/typing indicator strings -->

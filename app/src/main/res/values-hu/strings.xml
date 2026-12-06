@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">Letöltések</string>
     <string name="dcc_cancelled">Megszakítva</string>
     <string name="vm_dcc_folder_unusable">Nem lehet menteni a választott mappába. A Média és fájlok alatt válassz újra Letöltési mappát, vagy az Újrakezd gombbal ments a Letöltések mappába.</string>
+    <string name="vm_dcc_storage_full">Elfogyott a hely a telefonodon, ezért a fájlt nem sikerült menteni. Szabadíts fel helyet, és kérd újra.</string>
     <string name="notif_open_transfers">Átvitelek megnyitása</string>
 
     <!-- draft/typing indicator strings -->

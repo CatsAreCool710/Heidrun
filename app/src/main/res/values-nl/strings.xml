@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">Downloads</string>
     <string name="dcc_cancelled">Geannuleerd</string>
     <string name="vm_dcc_folder_unusable">Kan niet opslaan in de gekozen map. Kies bij Media en bestanden opnieuw een Downloadmap, of Resetten om in Downloads op te slaan.</string>
+    <string name="vm_dcc_storage_full">Je telefoon heeft geen ruimte meer, dus het bestand kon niet worden opgeslagen. Maak ruimte vrij en vraag het opnieuw.</string>
     <string name="notif_open_transfers">Overdrachten openen</string>
 
     <!-- draft/typing indicator strings -->

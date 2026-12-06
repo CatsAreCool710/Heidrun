@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">다운로드</string>
     <string name="dcc_cancelled">취소됨</string>
     <string name="vm_dcc_folder_unusable">선택한 폴더에 저장할 수 없습니다. 미디어 및 파일에서 다운로드 폴더를 다시 선택하거나, 초기화하여 다운로드에 저장하세요.</string>
+    <string name="vm_dcc_storage_full">휴대전화에 공간이 부족해 파일을 저장하지 못했습니다. 공간을 확보한 뒤 다시 요청하세요.</string>
     <string name="notif_open_transfers">전송 열기</string>
 
     <!-- draft/typing indicator strings -->

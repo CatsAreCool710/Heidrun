@@ -93,6 +93,18 @@ class VmDccTransferTest : VmTest() {
     }
 
     @Test
+    fun aPhoneOutOfSpaceIsSaidInWords() {
+        val h = dcc()
+        val full = h.ctx.getString(R.string.vm_dcc_storage_full)
+        // As Android reports a write to a full phone, and wrapped by what was writing.
+        val ioe = java.io.IOException("write failed: ENOSPC (No space left on device)")
+        assertEquals(full, h.vm.dccErrorText(ioe))
+        assertEquals(full, h.vm.dccErrorText(java.io.IOException("Couldn't save", ioe)))
+        // Anything else is as it was reported.
+        assertEquals("Connection reset", h.vm.dccErrorText(java.net.SocketException("Connection reset")))
+    }
+
+    @Test
     fun aReceivedFileIsSaidToBeWhereItWent() {
         val h = dcc()
         val downloads = h.ctx.getString(R.string.dcc_saved_downloads)

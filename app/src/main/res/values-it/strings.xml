@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">Download</string>
     <string name="dcc_cancelled">Annullato</string>
     <string name="vm_dcc_folder_unusable">Impossibile salvare nella cartella scelta. In Media e file, scegli di nuovo una Cartella download, o Ripristina per salvare in Download.</string>
+    <string name="vm_dcc_storage_full">Il telefono non ha più spazio, quindi il file non è stato salvato. Libera spazio e richiedilo.</string>
     <string name="notif_open_transfers">Apri Trasferimenti</string>
 
     <!-- draft/typing indicator strings -->

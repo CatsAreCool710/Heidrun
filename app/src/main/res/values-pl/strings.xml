@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">Pobrane</string>
     <string name="dcc_cancelled">Anulowano</string>
     <string name="vm_dcc_folder_unusable">Nie można zapisać w wybranym folderze. W Multimedia i pliki wybierz ponownie Folder pobierania albo Resetuj, aby zapisywać w Pobranych.</string>
+    <string name="vm_dcc_storage_full">W telefonie zabrakło miejsca, więc nie udało się zapisać pliku. Zwolnij trochę miejsca i poproś o niego ponownie.</string>
     <string name="notif_open_transfers">Otwórz Transfery</string>
 
     <!-- draft/typing indicator strings -->

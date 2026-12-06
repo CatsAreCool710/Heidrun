@@ -1142,6 +1142,7 @@
     <string name="dcc_saved_downloads">Transferências</string>
     <string name="dcc_cancelled">Cancelado</string>
     <string name="vm_dcc_folder_unusable">Não é possível guardar na pasta escolhida. Em Multimédia e ficheiros, escolha de novo uma Pasta de download, ou Redefinir para guardar em Transferências.</string>
+    <string name="vm_dcc_storage_full">O telemóvel ficou sem espaço, por isso o ficheiro não foi guardado. Liberte espaço e peça-o de novo.</string>
     <string name="notif_open_transfers">Abrir Transferências</string>
 
     <!-- draft/typing indicator strings -->

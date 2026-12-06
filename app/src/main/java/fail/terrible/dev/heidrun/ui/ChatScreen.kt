@@ -290,6 +290,7 @@ import fail.terrible.dev.heidrun.bufferKey
 import fail.terrible.dev.heidrun.bufferKeyFor
 import fail.terrible.dev.heidrun.canLoadOlder
 import fail.terrible.dev.heidrun.channelPrefsFor
+import fail.terrible.dev.heidrun.firstUnreadAt
 import fail.terrible.dev.heidrun.goToOldest
 import fail.terrible.dev.heidrun.loadMessageContext
 import fail.terrible.dev.heidrun.maySetMode
@@ -516,26 +517,7 @@ fun ChatScreen(
 
     // Separator position. Advances with each message on the active buffer; cleared by the scroll-to-bottom button.
     val firstUnreadIndex = remember(messages, buf?.lastReadTimestamp, buf?.unread) {
-        val unread = buf?.unread ?: 0
-        val lastReadTs = buf?.lastReadTimestamp
-        if (lastReadTs != null) {
-            val lastReadMs = runCatching {
-                java.time.Instant.parse(lastReadTs).toEpochMilli()
-            }.getOrNull() ?: return@remember if (unread > 0 && messages.size >= unread) messages.size - unread else -1
-            val idx = messages.indexOfFirst { it.timeMs > lastReadMs }
-            if (idx >= 0 && idx < messages.size) {
-                idx
-            } else if (unread > 0 && messages.size >= unread) {
-                // Timestamp search found no messages newer than the read marker, but the
-                // bouncer still reports unread messages.
-                messages.size - unread
-            } else {
-                -1
-            }
-        } else {
-            if (unread <= 0 || messages.size < unread) -1
-            else messages.size - unread
-        }
+        firstUnreadAt(messages, buf?.lastReadTimestamp, buf?.unread ?: 0)
     }
 
     val inputState = remember(selected) {

@@ -105,11 +105,12 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
         }
         "catchup" -> {
             val n = a.toIntOrNull()?.coerceIn(1, 200) ?: 20
-            val buf = st.buffers[currentKey]
-            val unread = buf?.unread ?: 0
-            if (buf == null || unread <= 0) return str(R.string.speech_no_unread)
-            // Oldest first, from the first unread, up to n lines.
-            val lines = buf.messages.filter { it.text.isNotBlank() }.takeLast(unread).take(n)
+            val buf = st.buffers[currentKey] ?: return str(R.string.speech_no_unread)
+            // Oldest first, from the first unread, up to n lines. The buffer on screen counts no
+            // unread, so this goes by the unread divider, as the screen shows it.
+            val from = firstUnreadAt(buf.messages, buf.lastReadTimestamp, buf.unread)
+            if (from < 0) return str(R.string.speech_no_unread)
+            val lines = buf.messages.drop(from).filter { it.text.isNotBlank() }.take(n)
             if (lines.isEmpty()) return str(R.string.speech_no_unread)
             for (m in lines) speakNow(reviewSpeech(m, splitKey(currentKey).first))
             null

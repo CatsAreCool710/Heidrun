@@ -185,6 +185,19 @@ data class UiBuffer(
     val messages: PersistentList<UiMessage> get() = log.messages
 }
 
+/**
+ * Where the first unread line of [messages] is, or -1 with none: the first newer than
+ * [lastReadTimestamp], else the last [unread]. The unread divider and /catchup both go by it.
+ */
+internal fun firstUnreadAt(messages: List<UiMessage>, lastReadTimestamp: String?, unread: Int): Int {
+    val byCount = if (unread > 0 && messages.size >= unread) messages.size - unread else -1
+    if (lastReadTimestamp == null) return byCount
+    val lastReadMs = runCatching { java.time.Instant.parse(lastReadTimestamp).toEpochMilli() }.getOrNull()
+        ?: return byCount
+    // No line newer than the read marker, but the bouncer still reports unread ones: by count.
+    return messages.indexOfFirst { it.timeMs > lastReadMs }.takeIf { it >= 0 } ?: byCount
+}
+
 enum class FontChoice { OPEN_SANS, INTER, MONOSPACE, ATKINSON_HYPERLEGIBLE, CUSTOM }
 
 /** Default style applied to chat text (buffer + input). IRC formatting codes can still override this per-span. */

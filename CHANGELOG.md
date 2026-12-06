@@ -7,6 +7,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ### Fixed
 - The suggestion for `/sapart` shows that it needs the channel and can take a reason.
 - The lock button at the start of the message field shows for a conversation with +AGE on too, not only with a key or Off-the-Record.
+- A reply in a channel that you start with their nick yourself isn't named twice, such as "bob: bob: hi", on servers without replies.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

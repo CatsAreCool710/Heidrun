@@ -46,6 +46,19 @@ class VmNotificationReplyTest : VmTest() {
     }
 
     @Test
+    fun aReplyStartedWithTheirNickIsntNamedTwice() {
+        val h = app()
+        h.join("#c", "bob")
+        h.reply("#c", "Bob: fine, you?")
+        assertEquals(listOf("PRIVMSG #c :Bob: fine, you?"), h.sentTo("#c"))
+        // Nor with the quote setting on and no quote to give.
+        val q = app(settings = { copy(replyQuoteUntagged = true) })
+        q.join("#c", "bob")
+        q.reply("#c", "bob: sure", original = "")
+        assertEquals(listOf("PRIVMSG #c :bob: sure"), q.sentTo("#c"))
+    }
+
+    @Test
     fun withRepliesItsTaggedAsOne() {
         val h = app(caps = "echo-message message-tags")
         h.join("#c", "bob")

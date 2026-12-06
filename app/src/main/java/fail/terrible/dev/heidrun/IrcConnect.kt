@@ -352,6 +352,19 @@ internal fun IrcClient.openSocket(): Socket {
 }
 
 /**
+ * True when [chain], an SSLHandshakeException's and its causes, with [raw] their text, says the
+ * handshake was cut short by the network or the server rather than refused: a retry can go
+ * through. Conscrypt says "Connection closed by peer", or "SSL handshake aborted: …: I/O error
+ * during system call, " and the system's reason, or gives the end of the stream as the cause;
+ * the JDK says the remote host terminated or closed it.
+ */
+private fun handshakeCutShort(chain: List<Throwable>, raw: String): Boolean =
+    chain.any { it is java.io.EOFException } ||
+        listOf("Connection closed by peer", "I/O error during system call", "Remote host terminated the handshake",
+            "Remote host closed connection during handshake")
+            .any { raw.contains(it, ignoreCase = true) }
+
+/**
  * Classify [t] as a [DisconnectCode] from the raw exception text, which is always English,
  * rather than from the translated friendly message.
  */
@@ -369,10 +382,10 @@ internal fun errorCode(t: Throwable): DisconnectCode {
                 "Name or service not known", "resolution timed out") ->
             DisconnectCode.HOST_UNREACHABLE
         has("Connection refused") -> DisconnectCode.HOST_UNREACHABLE
-        anyIs(SSLHandshakeException::class.java) ||
-            has("CERTIFICATE_VERIFY_FAILED", "CertPathValidatorException",
+        has("CERTIFICATE_VERIFY_FAILED", "CertPathValidatorException",
                 "PROTOCOL_VERSION", "NO_PROTOCOLS_AVAILABLE", "HANDSHAKE_FAILURE",
-                "TLS pin enforcement") ->
+                "TLS pin enforcement") ||
+            (anyIs(SSLHandshakeException::class.java) && !handshakeCutShort(chain, raw)) ->
             DisconnectCode.TLS_UNRECOVERABLE
         has("Connection reset", "ECONNRESET", "Broken pipe") ->
             DisconnectCode.CONNECTION_RESET
@@ -427,8 +440,9 @@ internal fun IrcClient.friendlyErrorMessage(t: Throwable): String {
 
     // SSL handshake failures (certificate problems, protocol mismatch).
     // Hostname mismatch is not here: it raises TlsHostnameMismatchException post-handshake,
-    // never an SSLHandshakeException.
-    if (anyIs(SSLHandshakeException::class.java)) {
+    // never an SSLHandshakeException. One cut short by the network is said as the general
+    // SSL errors below say it, as reset or closed.
+    if (anyIs(SSLHandshakeException::class.java) && !handshakeCutShort(chain, raw)) {
         return when {
             raw.contains("CERTIFICATE_VERIFY_FAILED", ignoreCase = true) ||
             raw.contains("CertPathValidatorException", ignoreCase = true) ->

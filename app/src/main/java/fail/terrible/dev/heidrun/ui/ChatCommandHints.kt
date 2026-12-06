@@ -192,7 +192,7 @@ internal val IRC_COMMANDS = listOf(
     // IRC operator
     IrcCommand("oper", "/oper <user> <password>", R.string.cmd_oper),
     IrcCommand("sajoin", "/sajoin <nick> <channel>", R.string.cmd_sajoin),
-    IrcCommand("sapart", "/sapart <nick> [channel]", R.string.cmd_sapart),
+    IrcCommand("sapart", "/sapart <nick> <channel> [reason]", R.string.cmd_sapart),
     IrcCommand("kill", "/kill <nick> [reason]", R.string.cmd_kill),
     IrcCommand("kline", "/kline <mask> <duration> [reason]", R.string.cmd_kline),
     IrcCommand("gline", "/gline <mask> <duration> [reason]", R.string.cmd_gline),

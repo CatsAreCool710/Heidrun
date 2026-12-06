@@ -172,6 +172,48 @@ class VmZncNetworksTest : VmTest() {
         assertEquals(1, h.count(addServer))
     }
 
+    /** Adds a server to oftc, which ZNC has already, and ZNC says controlpanel isn't loaded. */
+    private fun VmHarness.addServerWithoutControlpanel() {
+        vm.addZncServer(netId, "oftc", "irc.oftc.net", 7000, true, null)
+        sent { it == "ZNC *controlpanel AddServer \$me oftc irc.oftc.net +7000" }
+        status("No such module controlpanel")
+    }
+
+    /** What was last said about controlpanel: that the server wasn't added, with no network or nick. */
+    private fun VmHarness.saidOfServer(): String {
+        waitFor { lines("*server*").any { "controlpanel" in it && "server wasn't added" in it } }
+        val said = lines("*server*").last { "controlpanel" in it }
+        assertTrue(said, "network" !in said && "nick" !in said)
+        return said
+    }
+
+    @Test
+    fun aServerSaidNoToIsSaidNotAdded() {
+        val h = znc()
+        h.addServerWithoutControlpanel()
+        h.waitFor { h.prompts().isNotEmpty() }
+        h.vm.answerZncLoad(h.prompts().single().id, allow = false, dontAsk = false)
+        assertTrue(h.saidOfServer().startsWith("*** The server wasn't added"))
+    }
+
+    @Test
+    fun aServerWhoseLoadFailedIsSaidNotAdded() {
+        val h = znc(autoLoad = true)
+        h.addServerWithoutControlpanel()
+        h.sent { it == "ZNC *status LoadMod controlpanel" }
+        h.status("Unable to load module [controlpanel]: Unable to find module [controlpanel]")
+        assertTrue(h.saidOfServer().endsWith("Unable to find module [controlpanel]"))
+    }
+
+    @Test
+    fun aServerWhoseLoadGotNoAnswerIsSaidNotAdded() {
+        val h = znc(autoLoad = true)
+        h.addServerWithoutControlpanel()
+        h.sent { it == "ZNC *status LoadMod controlpanel" }
+        h.later(16_000)
+        assertTrue(h.saidOfServer().contains("didn't answer"))
+    }
+
     /** Imports ZNC network oftc as its own profile, and returns the profile's id. */
     private fun VmHarness.importOftc(): String {
         status("| oftc | No |  |  | 0 |")

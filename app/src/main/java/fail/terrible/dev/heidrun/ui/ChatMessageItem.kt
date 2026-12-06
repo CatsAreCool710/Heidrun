@@ -167,6 +167,8 @@ internal fun SingleMessageItem(
     onToggleExpanded: () -> Unit,
     copyRangeMode: Boolean,
     selBufName: String,
+    /** Whether the buffer is a channel, where +AGE isn't forward secret. */
+    inChannel: Boolean = false,
     messages: List<UiMessage>,
     reversedMessages: List<UiMessage>,
     listState: LazyListState,
@@ -271,14 +273,14 @@ internal fun SingleMessageItem(
     // placeholder so the line stays one Text node and selection, copy and link offsets are
     // unaffected.
     //   AGM  -> filled Lock    (AES-256-GCM, PSK)                primary tint
-    //   AGE  -> filled Shield  (double ratchet, forward secret)  primary tint
+    //   AGE  -> filled Shield  (double ratchet in a query, group key in a channel) primary tint
     //   +OK  -> outlined Lock  (Blowfish/FiSH, legacy)           amber tint
     val encScheme = m.encryption
     // The badge's alternate text is what the screen reader says for it, in words, telling
     // the strong schemes from weak FiSH. Copying uses the plain message, not this.
     val encAlt = when (encScheme) {
         null -> ""
-        else -> stringResource(encryptionPrefixRes(encScheme))
+        else -> stringResource(encryptionPrefixRes(encScheme, inChannel))
     }
     // An open padlock marks a line someone sent unencrypted into an encrypted conversation.
     val plainAlt = if (m.unencrypted) stringResource(R.string.chat_not_encrypted_prefix) else ""

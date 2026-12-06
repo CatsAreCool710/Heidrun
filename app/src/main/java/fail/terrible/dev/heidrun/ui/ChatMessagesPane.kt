@@ -683,6 +683,7 @@ internal fun ChatMessagesPane(
                         },
                         copyRangeMode = copyRangeMode,
                         selBufName = selBufName,
+                        inChannel = isChannel,
                         messages = messages,
                         reversedMessages = reversedMessages,
                         listState = listState,

@@ -19,10 +19,13 @@
 
 package fail.terrible.dev.heidrun
 
-/** The words for an encrypted message's badge, also spoken before it when read aloud. */
-internal fun encryptionPrefixRes(scheme: fail.terrible.dev.heidrun.crypto.E2eScheme): Int = when (scheme) {
+/**
+ * The words for an encrypted message's badge, also spoken before it when read aloud. +AGE is
+ * forward secret only in a query: [inChannel], it shares one group key until someone leaves.
+ */
+internal fun encryptionPrefixRes(scheme: fail.terrible.dev.heidrun.crypto.E2eScheme, inChannel: Boolean = false): Int = when (scheme) {
     fail.terrible.dev.heidrun.crypto.E2eScheme.AGM -> R.string.chat_enc_agm_prefix
-    fail.terrible.dev.heidrun.crypto.E2eScheme.AGE -> R.string.chat_enc_age_prefix
+    fail.terrible.dev.heidrun.crypto.E2eScheme.AGE -> if (inChannel) R.string.chat_enc_agm_prefix else R.string.chat_enc_age_prefix
     fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH -> R.string.chat_enc_fish_prefix
     fail.terrible.dev.heidrun.crypto.E2eScheme.OTR -> R.string.chat_enc_otr_prefix
 }

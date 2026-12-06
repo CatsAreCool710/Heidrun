@@ -38,9 +38,17 @@ class VmCommandsMoreTest : VmTest() {
     }
 
     /** A channel with alice and bob in it, its member list complete. */
+    /** A server with a quiet list of its own, as Solanum has. */
+    private val WITH_QUIETS = listOf(
+        ":srv 001 me :Welcome",
+        ":srv 005 me CHANTYPES=# PREFIX=(ov)@+ CHANMODES=eIbq,k,flj,CFLMPQScgimnprstuz :are supported",
+        ":srv 376 me :End of MOTD",
+    )
+
     private fun inAChannel(caps: String = "echo-message", settings: UiSettings.() -> UiSettings = { this },
-                           profile: fail.terrible.dev.heidrun.data.NetworkProfile.() -> fail.terrible.dev.heidrun.data.NetworkProfile = { this }): VmHarness {
-        val h = app(caps = caps, settings = settings, profile = profile)
+                           profile: fail.terrible.dev.heidrun.data.NetworkProfile.() -> fail.terrible.dev.heidrun.data.NetworkProfile = { this },
+                           welcome: List<String> = DEFAULT_WELCOME): VmHarness {
+        val h = app(caps = caps, settings = settings, profile = profile, welcome = welcome)
         h.join("#c", "alice", "bob")
         h.hear(":srv 366 me #c :End of /NAMES list.")
         h.look("#c")
@@ -160,7 +168,7 @@ class VmCommandsMoreTest : VmTest() {
 
     @Test
     fun modeListQueriesFillTheirLists() {
-        val h = inAChannel()
+        val h = inAChannel(welcome = WITH_QUIETS)
         val key = h.vm.bufKey(h.netId, "#c")
         h.type("/mode #c e")
         h.sent { it == "MODE #c +e" }
@@ -183,7 +191,7 @@ class VmCommandsMoreTest : VmTest() {
 
     @Test
     fun quietlistNeedsAChannel() {
-        val h = inAChannel()
+        val h = inAChannel(welcome = WITH_QUIETS)
         h.type("/quietlist", buffer = "*server*")
         h.shows(R.string.vm_quietlist_usage, buffer = "*server*")
         h.type("/quietlist #c", buffer = "*server*")

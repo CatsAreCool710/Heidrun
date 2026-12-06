@@ -677,22 +677,15 @@ class IrcViewModel(
         if (!global) return startFind(currentKey, q)
         if (q.isBlank()) return
         val (netId, _) = splitKey(currentKey)
-        val matches: List<UiMessage> = if (global) {
-            st.buffers
-                .filter { (k, _) -> splitKey(k).first == netId }
-                .flatMap { (_, buf) ->
-                    buf.messages.filter {
-                        it.text.contains(q, ignoreCase = true) ||
-                            it.from?.contains(q, ignoreCase = true) == true
-                    }
+        val matches: List<UiMessage> = st.buffers
+            .filter { (k, _) -> splitKey(k).first == netId }
+            .flatMap { (_, buf) ->
+                buf.messages.filter {
+                    it.text.contains(q, ignoreCase = true) ||
+                        it.from?.contains(q, ignoreCase = true) == true
                 }
-                .sortedBy { it.timeMs }
-        } else {
-            (st.buffers[currentKey]?.messages.orEmpty()).filter {
-                it.text.contains(q, ignoreCase = true) ||
-                    it.from?.contains(q, ignoreCase = true) == true
             }
-        }
+            .sortedBy { it.timeMs }
         if (matches.isEmpty()) {
             append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_no_matches, q), isLocal = true, doNotify = false)
             return
@@ -702,7 +695,7 @@ class IrcViewModel(
                 query = q,
                 matchIds = matches.map { it.id },
                 currentIndex = matches.lastIndex,
-                bufferKey = if (global) "GLOBAL:$netId" else currentKey,
+                bufferKey = "GLOBAL:$netId",
             )
         ) }
     }

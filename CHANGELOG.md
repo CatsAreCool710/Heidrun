@@ -23,9 +23,6 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - The connection notification said "Connected" in English after connecting, whatever language Heidrun is in, until its next update.
 - `/mode +b mask` and other modes typed in a channel without naming one go to that channel, where they were sent with no channel and the server refused them.
 - `/markread` in the conversation you're reading tells the server, as does joining a channel from it, where it sent nothing once a line had come in while you read.
-### Security
-- Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.
-- A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.
 - With Fold netsplits on, the one line for a netsplit or netjoin names the two servers, where it left them out; a network that hides its links names none.
 - `/mute` mutes on servers where `+q` is the channel owner, such as UnrealIRCd, InspIRCd and Ergo, with the server's own quiet ban, where it set a full ban that kept the person out. A server with no way to mute says so, and `/unmute` takes a mute off the same way.
 - `/quietlist` and the Quiets tab show a channel's mutes on servers that keep them in the ban list, such as UnrealIRCd and InspIRCd, where `/quietlist` asked for the owners; on a server with no mutes it says so.
@@ -42,6 +39,9 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - /halfop and /dehalfop on a server without halfops, and /exceptlist and /invexlist on one without those lists, say so instead of sending a mode the server rejects.
 - /catchup reads the lines after the unread divider in the buffer you type it in; it always said there were no unread messages, as the buffer on screen counts none.
 - /speechignore with something that isn't a nick or channel, and /speechunignore with nothing, show what isn't read aloud; they said everything was, or that a blank name was read again.
+### Security
+- Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.
+- A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.
 
 ## [1.9.6] 2026-12-04
 ### Added

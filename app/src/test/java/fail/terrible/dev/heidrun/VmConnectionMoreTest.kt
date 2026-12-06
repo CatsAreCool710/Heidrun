@@ -230,6 +230,18 @@ class VmConnectionMoreTest : VmTest() {
     }
 
     @Test
+    fun anIntervalLongerThanThreeMinutesIsKept() {
+        val h = app { copy(autoReconnectDelaySec = 300) }
+        h.server.close()
+        h.server.drop()
+        val wait = Regex("""\*\*\* Reconnecting in (\d+)s \(attempt 2\)…""")
+        h.waitFor { h.lines("*server*").any { wait.matches(it) } }
+        val secs = h.lines("*server*").firstNotNullOf { wait.matchEntire(it) }.groupValues[1].toInt()
+        // Twice it would be 10 minutes; the interval itself is the most it waits, give or take a tenth.
+        assertTrue("$secs", secs in 270..330)
+    }
+
+    @Test
     fun batterySaverHoldsReconnectingInTheBackground() {
         val h = app()
         h.background()

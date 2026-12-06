@@ -1343,6 +1343,7 @@
     <string name="chat_replying_to">回复 %1$s</string>
     <string name="chat_cd_encryption_configured">已配置加密（%1$s、%2$s）</string>
     <string name="chat_cd_otr">Off-the-Record，%1$s</string>
+    <string name="chat_cd_age_on">已开启加密 (+AGE)</string>
     <string name="chat_cd_upload_file">上传文件到服务器</string>
     <string name="chat_reply_to">回复 %1$s</string>
     <string name="chat_delete_message">删除消息</string>

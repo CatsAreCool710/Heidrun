@@ -1343,6 +1343,7 @@
     <string name="chat_replying_to">%1$s에 답장</string>
     <string name="chat_cd_encryption_configured">암호화 설정됨 (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
+    <string name="chat_cd_age_on">암호화 켜짐 (+AGE)</string>
     <string name="chat_cd_upload_file">서버에 파일 업로드</string>
     <string name="chat_reply_to">%1$s에게 답장</string>
     <string name="chat_delete_message">메시지 삭제</string>

@@ -1343,6 +1343,7 @@
     <string name="chat_replying_to">Ответ на %1$s</string>
     <string name="chat_cd_encryption_configured">Шифрование настроено (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
+    <string name="chat_cd_age_on">Шифрование включено (+AGE)</string>
     <string name="chat_cd_upload_file">Загрузить файл на сервер</string>
     <string name="chat_reply_to">Ответить %1$s</string>
     <string name="chat_delete_message">Удалить сообщение</string>

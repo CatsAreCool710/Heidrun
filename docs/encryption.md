@@ -2,7 +2,7 @@
 
 IRC servers can read everything you send. Heidrun can encrypt a channel or query end to end, so only the people taking part can read it. The server still sees who is talking, when, and in which channel.
 
-Encryption is set up for each channel or query separately. Open it, then choose Secure Chat from the More actions menu, which opens the Encryption screen. With a +AGM or FiSH key, or while Off-the-Record is running, a lock button appears at the start of the message field, which opens the same screen; with +AGE alone there's none, so open Secure Chat to check it's on. Each encrypted message starts with [encrypted], [encrypted, forward secret], [Off-the-Record] or [weak encryption], so you can hear how it was sent; +AGE is [encrypted, forward secret] in a query and [encrypted] in a channel. Messages read aloud start with the same words.
+Encryption is set up for each channel or query separately. Open it, then choose Secure Chat from the More actions menu, which opens the Encryption screen. Once it's encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [encrypted], [encrypted, forward secret], [Off-the-Record] or [weak encryption], so you can hear how it was sent; +AGE is [encrypted, forward secret] in a query and [encrypted] in a channel. Messages read aloud start with the same words.
 
 Heidrun supports four kinds of encryption. +AGE and +AGM are Heidrun's own; FiSH works with the many older clients that support it, and Off-the-Record with irssi-otr, Pidgin and other OTR clients.
 

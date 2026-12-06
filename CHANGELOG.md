@@ -6,6 +6,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - `/lag all` says each connected network's lag; `/lag` still says this one's.
 ### Fixed
 - The suggestion for `/sapart` shows that it needs the channel and can take a reason.
+- The lock button at the start of the message field shows for a conversation with +AGE on too, not only with a key or Off-the-Record.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 

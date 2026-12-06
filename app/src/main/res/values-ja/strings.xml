@@ -1343,6 +1343,7 @@
     <string name="chat_replying_to">%1$s への返信</string>
     <string name="chat_cd_encryption_configured">暗号化を設定済み (%1$s、%2$s)</string>
     <string name="chat_cd_otr">Off-the-Record、%1$s</string>
+    <string name="chat_cd_age_on">暗号化オン (+AGE)</string>
     <string name="chat_cd_upload_file">サーバーにファイルをアップロード</string>
     <string name="chat_reply_to">%1$s に返信</string>
     <string name="chat_delete_message">メッセージを削除</string>

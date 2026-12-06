@@ -1343,6 +1343,7 @@
     <string name="chat_replying_to">Válasz erre: %1$s</string>
     <string name="chat_cd_encryption_configured">Titkosítás beállítva (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
+    <string name="chat_cd_age_on">Titkosítás bekapcsolva (+AGE)</string>
     <string name="chat_cd_upload_file">Fájl feltöltése a kiszolgálóra</string>
     <string name="chat_reply_to">Válasz neki: %1$s</string>
     <string name="chat_delete_message">Üzenet törlése</string>

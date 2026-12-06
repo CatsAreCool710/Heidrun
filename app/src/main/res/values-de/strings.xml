@@ -1343,6 +1343,7 @@
     <string name="chat_replying_to">Antwort auf %1$s</string>
     <string name="chat_cd_encryption_configured">Verschlüsselung eingerichtet (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
+    <string name="chat_cd_age_on">Verschlüsselung an (+AGE)</string>
     <string name="chat_cd_upload_file">Datei auf den Server hochladen</string>
     <string name="chat_reply_to">Auf %1$s antworten</string>
     <string name="chat_delete_message">Nachricht löschen</string>

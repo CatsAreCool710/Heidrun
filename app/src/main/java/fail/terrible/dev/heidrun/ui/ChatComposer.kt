@@ -137,6 +137,7 @@ import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.ChatAction
 import fail.terrible.dev.heidrun.KeyCombo
 import fail.terrible.dev.heidrun.actionFor
+import fail.terrible.dev.heidrun.ageOn
 import fail.terrible.dev.heidrun.getE2eKeyInfo
 import fail.terrible.dev.heidrun.otrStateWords
 import fail.terrible.dev.heidrun.otrUiInfo
@@ -713,8 +714,8 @@ internal fun ChatComposer(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // E2E lock badge at the start of the input row when the buffer has a key; tapping
-            // it opens the EncryptionDialog. Re-derived from state.e2eKeyVersion.
+            // E2E lock badge at the start of the input row when the buffer has +AGE on, a key or
+            // Off-the-Record; tapping it opens the EncryptionDialog. Re-derived from state.e2eKeyVersion.
             if (viewModel != null && selNetId.isNotBlank() &&
                 selBufName.isNotBlank() && selBufName != "*server*" && selBufName != "*status*"
             ) {
@@ -734,14 +735,17 @@ internal fun ChatComposer(
                         .takeIf { it.state != fail.terrible.dev.heidrun.crypto.OtrBridge.State.PLAINTEXT }
                         ?.let { viewModel.otrStateWords(it) }
                 }
-                if (keyInfo != null || otrWords != null) {
+                // +AGE goes first, as it's what a message is sent with when it's on.
+                val ageIsOn = remember(selNetId, selBufName, state.e2eKeyVersion) { viewModel.ageOn(selNetId, selBufName) }
+                if (ageIsOn || keyInfo != null || otrWords != null) {
                     IconButton(
                         onClick = { onShowEncryptionDialogChange(true) },
                         modifier = Modifier.focusHighlight(CircleShape),
                     ) {
                         Icon(
                             imageVector = Icons.Default.Lock,
-                            contentDescription = if (otrWords != null) stringResource(R.string.chat_cd_otr, otrWords)
+                            contentDescription = if (ageIsOn) stringResource(R.string.chat_cd_age_on)
+                                else if (otrWords != null) stringResource(R.string.chat_cd_otr, otrWords)
                                 else stringResource(R.string.chat_cd_encryption_configured, keyInfo!!.scheme.displayName, keyInfo.fingerprint),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(16.dp),

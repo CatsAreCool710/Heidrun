@@ -1330,6 +1330,7 @@
     <string name="chat_replying_to">Replying to %1$s</string>
     <string name="chat_cd_encryption_configured">Encryption configured (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
+    <string name="chat_cd_age_on">Encryption on (+AGE)</string>
     <string name="chat_cd_upload_file">Upload file to server</string>
     <string name="chat_reply_to">Reply to %1$s</string>
     <string name="chat_delete_message">Delete message</string>

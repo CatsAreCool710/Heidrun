@@ -1343,6 +1343,7 @@
     <string name="chat_replying_to">Respondiendo a %1$s</string>
     <string name="chat_cd_encryption_configured">Cifrado configurado (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
+    <string name="chat_cd_age_on">Cifrado activado (+AGE)</string>
     <string name="chat_cd_upload_file">Subir un archivo al servidor</string>
     <string name="chat_reply_to">Responder a %1$s</string>
     <string name="chat_delete_message">Eliminar el mensaje</string>

@@ -71,12 +71,15 @@ fun IrcViewModel.enableAge(networkId: String, target: String) {
         // even if the user enables without sending a message. No-op once the ratchet is up.
         if (bridge != null && !bridge.pmReady(target)) scheduleAgePmGrace(networkId, target, bridge)
     }
+    // The message field's lock shows it.
+    bumpE2eKeyVersion()
 }
 
 fun IrcViewModel.disableAge(networkId: String, target: String) {
     ageEnabledPrefs.edit().remove(ageKey(networkId, target)).apply()
     ageBridgeFor(networkId)?.disableChat(target)
     ageBridgeFor(networkId)?.disablePm(target)
+    bumpE2eKeyVersion()
 }
 
 fun IrcViewModel.markAgeContactVerified(networkId: String, target: String) {

@@ -406,13 +406,16 @@ internal fun IrcViewModel.stampReadMarker(key: String) {
     val lastMsg = buf.messages.lastOrNull { it.from != null } ?: buf.messages.lastOrNull() ?: return
     val ts = markReadStamp(lastMsg.timeMs)
 
+    // The marker here only goes forward. Reading a conversation as lines come moves it already,
+    // while the server hears only on leaving, so what the server holds is checked apart.
+    val known = buf.lastReadTimestamp?.let { parseMarkReadMs(it) }
+    if (known == null || lastMsg.timeMs > known) {
+        _state.update { st -> st.copy(buffers = st.buffers + (key to buf.copy(lastReadTimestamp = ts))) }
+    }
     // "The last read timestamp of a target MUST only ever increase." Sending a value at
     // or below what the server already holds makes it answer with its own stored value,
     // which is a wasted exchange that also drags the local marker backwards.
-    val known = buf.lastReadTimestamp?.let { parseMarkReadMs(it) }
-    if (known != null && lastMsg.timeMs <= known) return
-
-    _state.update { st -> st.copy(buffers = st.buffers + (key to buf.copy(lastReadTimestamp = ts))) }
+    if (lastMsg.timeMs <= (markReadSentMs[key] ?: Long.MIN_VALUE)) return
     val (netId, bufferName) = splitKey(key)
     val rt = runtimes[netId] ?: return
     val verb = rt.client.readMarkerVerb()

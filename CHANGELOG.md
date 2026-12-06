@@ -19,6 +19,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - `/sysinfo` names a phone's media performance class 30 as 11, the Android whose requirements it meets, where it said 12.
 - Waiting for Wi-Fi after connecting on boot no longer counts as failed reconnects: it said "Reconnecting in" in every channel, with longer waits each time, rather than waiting quietly.
 - The connection notification said "Connected" in English after connecting, whatever language Heidrun is in, until its next update.
+- `/markread` in the conversation you're reading tells the server, as does joining a channel from it, where it sent nothing once a line had come in while you read.
 ### Security
 - Through a proxy, DCC never connects to an address on the proxy's own network, so another client can't make the proxy reach into it: not when the address is written another way, such as ::ffff:192.168.1.1, nor when it's the answer to a file you send. An address with a leading zero, such as 010.0.0.1, is refused outright.
 - A secure DCC connection from someone whose certificate Heidrun has kept, but without one, is refused, so a stranger connecting first can't get past the check by leaving it out.

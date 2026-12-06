@@ -2392,6 +2392,7 @@
     <string name="core_ban_no_account">‏%1$s غير مسجّل الدخول إلى الـ services</string>
     <string name="core_ban_no_host">تعذّر تحليل المضيف الخاص بـ %1$s</string>
     <string name="core_ban_fallback">فشل الحظر عبر %1$s: %2$s. سيتم الرجوع إلى قناع النيك.</string>
+    <string name="core_no_mute">لا يوفّر هذا الخادم طريقة للكتم. يمكن لـ /ban إبعادهم بدلاً من ذلك.</string>
     <string name="core_ban_timed_out">لم يُحظر %1$s في %2$s: لم يذكر الخادم من هو خلال %3$d ثانية.</string>
 
     <!-- IrcCore: status lines for server-driven events -->

@@ -130,13 +130,51 @@ class IrcClientBansTest {
     }
 
     @Test
-    fun aMuteIsAQuietWhereTheServerHasOneAndABanWhereNot() {
-        val withQuiet = harness("CHANMODES=bIeq,k,l,imnpst")
-        withQuiet.ban("bob", quiet = true); withQuiet.whois("bob")
-        assertEquals("MODE #c +q *!*@a.b.isp.example", withQuiet.mode())
-        val without = harness("CHANMODES=bIe,k,l,imnpst")
-        without.ban("bob", quiet = true); without.whois("bob")
-        assertEquals("MODE #c +b *!*@a.b.isp.example", without.mode())
+    fun aMuteIsAQuietWhereTheServerHasAQuietList() {
+        // Solanum, as Libera has it.
+        val h = harness("CHANMODES=eIbq,k,flj,CFLMPQRSTcgimnprstuz PREFIX=(ov)@+")
+        h.ban("bob", quiet = true); h.whois("bob")
+        assertEquals("MODE #c +q *!*@a.b.isp.example", h.mode())
+    }
+
+    /** What a mute of bob sends on a server supporting [isupport]. */
+    private fun mutedOn(isupport: String): String {
+        val h = harness(isupport)
+        h.ban("bob", quiet = true); h.whois("bob")
+        return h.mode()
+    }
+
+    @Test
+    fun whereQIsTheOwnerAMuteIsTheServersQuietExtban() {
+        // UnrealIRCd 6.
+        assertEquals("MODE #c +b ~q:*!*@a.b.isp.example",
+            mutedOn("CHANMODES=beI,fkL,lFH,cdimnprstzCDGKMNOPQRSTVZ PREFIX=(qaohv)~&@%+ EXTBAN=~,GOTaceflmnoqrtT"))
+        // InspIRCd 4, whose extbans have no prefix.
+        assertEquals("MODE #c +b m:*!*@a.b.isp.example",
+            mutedOn("CHANMODES=IXbeg,k,FHJLfjl,ACKMNOPQRSTUcimnprstuz PREFIX=(qaohv)~&@%+ EXTBAN=,ABCDGMNOQRSTUabcjmnprswz"))
+        // Ergo.
+        assertEquals("MODE #c +b m:*!*@a.b.isp.example", mutedOn("CHANMODES=Ibe,k,fl,CEMRUimnstu PREFIX=(qaohv)~&@%+ EXTBAN=,m"))
+    }
+
+    @Test
+    fun hybridAndNefariousMuteByTheirOwnExtbans() {
+        assertEquals("MODE #c +b \$m:*!*@a.b.isp.example", mutedOn("CHANMODES=beI,k,l,cimnprstuCLMNORST PREFIX=(ohv)@%+ EXTBAN=$,acjmnoOrsuz"))
+        // Nefarious 2 calls its token EXTBANS.
+        assertEquals("MODE #c +b ~q:*!*@a.b.isp.example", mutedOn("CHANMODES=b,AkU,l,imnpstrDdRcCNMT PREFIX=(ov)@+ EXTBANS=~,acjnqr"))
+    }
+
+    @Test
+    fun whereTheServerCantMuteNothingIsSentAndItSaysSo() {
+        // Bahamut: no quiet list and no extbans. A ban would keep them out, not quiet them.
+        val h = harness("CHANMODES=beI,k,jl,ciLmMnOprRst PREFIX=(ov)@+")
+        h.ban("bob", quiet = true)
+        h.await<IrcEvent.Error> { it.message == "s${R.string.core_no_mute}" }
+        h.sync("after")
+        assertTrue(h.server.pending().none { it.startsWith("MODE") || it.startsWith("WHOIS") })
+        // Nor where q is listed but is the owner, and no quiet extban is offered.
+        val owner = harness("CHANMODES=beIq,k,l,imnpst PREFIX=(qov)~@+ EXTBAN=~,a")
+        owner.ban("bob", quiet = true)
+        owner.await<IrcEvent.Error> { it.message == "s${R.string.core_no_mute}" }
     }
 
     @Test

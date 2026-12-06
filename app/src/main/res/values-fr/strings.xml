@@ -2392,6 +2392,7 @@
     <string name="core_ban_no_account">%1$s n\'est pas authentifié auprès des services</string>
     <string name="core_ban_no_host">Impossible de résoudre l\'hôte de %1$s</string>
     <string name="core_ban_fallback">Le bannissement par %1$s a échoué : %2$s. Repli sur le masque de pseudo.</string>
+    <string name="core_no_mute">Ce serveur ne permet pas de rendre muet. /ban l’empêche plutôt d’entrer.</string>
     <string name="core_ban_timed_out">%1$s n\'a pas été banni de %2$s : le serveur n\'a pas dit qui c\'est en %3$d secondes.</string>
 
     <!-- IrcCore: status lines for server-driven events -->

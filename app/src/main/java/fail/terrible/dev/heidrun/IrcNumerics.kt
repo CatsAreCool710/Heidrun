@@ -218,7 +218,7 @@ internal fun IrcClient.buildNumericHandlers(
                         "SOJU.IM/FILEHOST", "DRAFT/FILEHOST", "FILEHOST" -> filehostUrl = null
                         "DRAFT/ICON", "ICON" -> networkIconUrl = null
                         "BOT" -> botModeChar = null
-                        "EXTBAN" -> { extbanPrefix = null; extbanTypes = null }
+                        "EXTBAN", "EXTBANS" -> { extbanPrefix = null; extbanTypes = null }
                         "ACCOUNTEXTBAN" -> accountExtban = null
                         "CHATHISTORY" -> chatHistoryLimit = 0
                         "UTF8ONLY" -> utf8OnlyServer = false
@@ -255,7 +255,8 @@ internal fun IrcClient.buildNumericHandlers(
                     // in WHO/WHOX replies for bots (Bot Mode spec).
                     "BOT" -> botModeChar = v?.trim()?.firstOrNull()
                     // EXTBAN=<prefix>,<letters>: extended ban syntax. Prefix may be empty.
-                    "EXTBAN" -> {
+                    // Nefarious 2 names it EXTBANS.
+                    "EXTBAN", "EXTBANS" -> {
                         val parts = v?.split(",", limit = 2)
                         extbanPrefix = parts?.getOrNull(0) ?: ""
                         extbanTypes = parts?.getOrNull(1)?.takeIf { it.isNotBlank() }

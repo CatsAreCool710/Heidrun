@@ -2380,6 +2380,7 @@
     <string name="core_ban_no_account">%1$s is not logged in to services</string>
     <string name="core_ban_no_host">Could not resolve the host for %1$s</string>
     <string name="core_ban_fallback">Ban by %1$s failed: %2$s. Falling back to nick mask.</string>
+    <string name="core_no_mute">This server has no way to mute. /ban keeps them out instead.</string>
     <string name="core_ban_timed_out">%1$s wasn\'t banned in %2$s: the server didn\'t say who they are within %3$d seconds.</string>
 
     <!-- IrcCore: status lines for server-driven events -->

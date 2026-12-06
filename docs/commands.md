@@ -126,9 +126,9 @@ Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | `/unban <nick\|mask>` | Remove a ban (paste exact mask from /banlist for non-nick bans) |
 | `/kb <nick> [n\|u\|h\|d\|a] [reason]` | Kick and ban a user (same mask types as /ban) |
 | `/kickban <nick> [type] [reason]` | Alias for /kb |
-| `/mute <nick\|mask> [n\|u\|h\|d\|a]` | Quiet a user (+q, falls back to +b) |
+| `/mute <nick\|mask> [n\|u\|h\|d\|a]` | Mute a user so they can't speak: `+q` where the server has a quiet list, otherwise its quiet ban, such as `~q:` or `m:`. Where the server has no way to mute, nothing is sent |
 | `/quiet <nick\|mask> [type]` | Alias for /mute |
-| `/unmute <nick\|mask>` | Remove a quiet (-q, or -b on ircds without +q) |
+| `/unmute <nick\|mask>` | Lift a mute, the same way it was set |
 | `/unquiet <nick\|mask>` | Alias for /unmute |
 | `/op <nick> [nick...] [#channel]` | Grant operator (+o) to one or more people, as many to a line as the server allows. The same goes for the commands below |
 | `/deop <nick> [nick...] [#channel]` | Remove operator (-o) from a user |

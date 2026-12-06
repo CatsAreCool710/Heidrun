@@ -230,10 +230,17 @@ class SlashCommandsTest {
     @Test
     fun unmuteTakesOffTheQuietWhereTheServerHasOne() {
         val h = client()
-        assertEquals("MODE #c -b bob!*@*", h.sends("unmute bob"))
+        // No way to mute here, so none to take off: no ban is lifted in its place.
+        h.run { h.client.handleSlashCommand("unmute bob", "#c") }
+        h.await<IrcEvent.Error> { it.message == "s${R.string.core_no_mute}" }
+        assertTrue(h.server.pending().none { it.startsWith("MODE") })
         h.supports("CHANMODES=bIeq,k,l,imnpst")
         assertEquals("MODE #c -q bob!*@*", h.sends("unquiet bob"))
         assertEquals("MODE #d -q *!*@x.example", h.sends("unmute #d *!*@x.example"))
+        // Where +q is the owner, the quiet extban is taken off.
+        val unreal = client()
+        unreal.supports("CHANMODES=beI,fkL,lFH,cdimnprstz PREFIX=(qaohv)~&@%+ EXTBAN=~,aqT")
+        assertEquals("MODE #d -b ~q:*!*@x.example", unreal.sends("unmute #d *!*@x.example"))
     }
 
     @Test

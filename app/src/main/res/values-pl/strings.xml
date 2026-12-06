@@ -2392,6 +2392,7 @@
     <string name="core_ban_no_account">%1$s nie jest zalogowany w services</string>
     <string name="core_ban_no_host">Nie udało się rozwiązać hosta dla %1$s</string>
     <string name="core_ban_fallback">Ban przez %1$s nie powiódł się: %2$s. Powrót do maski nicka.</string>
+    <string name="core_no_mute">Ten serwer nie umożliwia wyciszania. Zamiast tego /ban nie wpuści tej osoby.</string>
     <string name="core_ban_timed_out">Nie zbanowano %1$s na %2$s: serwer nie podał w ciągu %3$d s, kto to jest.</string>
 
     <!-- IrcCore: status lines for server-driven events -->

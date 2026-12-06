@@ -2392,6 +2392,7 @@
     <string name="core_ban_no_account">%1$s services oturumu açmamış</string>
     <string name="core_ban_no_host">%1$s için ana makine çözümlenemedi</string>
     <string name="core_ban_fallback">%1$s ile yasaklama başarısız: %2$s. Nick maskesine geri dönülüyor.</string>
+    <string name="core_no_mute">Bu sunucuda susturma yolu yok. Bunun yerine /ban kişiyi dışarıda tutar.</string>
     <string name="core_ban_timed_out">%1$s, %2$s kanalında yasaklanmadı: sunucu %3$d saniye içinde kim olduğunu söylemedi.</string>
 
     <!-- IrcCore: status lines for server-driven events -->

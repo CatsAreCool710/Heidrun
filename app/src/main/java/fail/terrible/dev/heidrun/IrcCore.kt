@@ -1550,11 +1550,15 @@ class IrcClient(val config: IrcConfig) {
         alsoKick: Boolean,
         kickReason: String,
     ) {
-        val modeChar = if (quiet && supportsQuietMode()) 'q' else 'b'
+        // A server with no way to mute gets nothing sent: a ban would keep them out instead.
+        if (quiet && muteChange('+', "") == null) {
+            commandEvents.send(IrcEvent.Error(tr(R.string.core_no_mute)))
+            return
+        }
 
         // Raw mask — bypass everything.
         if (type == BanMaskType.RAW || looksLikeRawMask(nickOrMask)) {
-            sendRaw("MODE $channel +$modeChar $nickOrMask")
+            sendRaw("MODE $channel ${banChange(quiet, nickOrMask)}")
             // Raw masks don't have a single nick to KICK, so alsoKick is a no-op here.
             // If the user really wanted /kickban on a raw mask, they probably also want
             // to kick a specific nick separately.
@@ -1573,7 +1577,7 @@ class IrcClient(val config: IrcConfig) {
         }
 
         if (mask != null) {
-            sendRaw("MODE $channel +$modeChar $mask")
+            sendRaw("MODE $channel ${banChange(quiet, mask)}")
             if (alsoKick) {
                 sendRaw(if (kickReason.isBlank()) "KICK $channel $nick" else "KICK $channel $nick :${clampLen(kickReason, "KICKLEN")}")
             }
@@ -1603,17 +1607,45 @@ class IrcClient(val config: IrcConfig) {
     }
 
     /**
-     * True if the server's CHANMODES advertises `+q` as a list mode (mute/quiet).
-     * Checked via ISUPPORT. Conservative: returns false if unknown, which causes
-     * [applyBanOrQueue] to fall back to +b. Ircds known to support +q include
-     * InspIRCd, UnrealIRCd, Charybdis/Solanum, ircd-seven (freenode/libera).
+     * True if the server's CHANMODES advertises `+q` as a list mode (mute/quiet), as Solanum and
+     * charybdis do, and it isn't also a prefix mode. On UnrealIRCd, InspIRCd, Ergo and ngIRCd +q
+     * is the channel owner, and muting is an extban ([quietExtban]).
      */
     internal fun supportsQuietMode(): Boolean {
         // CHANMODES is parsed into chanModes; its first segment lists type-A (list) modes.
         val cm = chanModes ?: return false
         val typeA = cm.substringBefore(',', cm)
-        return typeA.contains('q')
+        return typeA.contains('q') && 'q' !in prefixModes
     }
+
+    /**
+     * The quiet extban, with its prefix and colon, where EXTBAN lists it: `~q:` on UnrealIRCd and
+     * Nefarious, `m:` on InspIRCd, Ergo and Plexus, which have no prefix, and `$m:` on Hybrid.
+     * Null on a server without one.
+     */
+    internal fun quietExtban(): String? {
+        val prefix = extbanPrefix ?: return null
+        val letter = when (prefix) {
+            "~" -> 'q'
+            "", "$" -> 'm'
+            else -> return null
+        }
+        return if (extbanTypes?.contains(letter) == true) "$prefix$letter:" else null
+    }
+
+    /**
+     * The mode change that mutes ([sign] '+') or unmutes ('-') [mask] here, as in `+q mask` or
+     * `+b ~q:mask`: the +q list where there is one, else the quiet extban. Null where the server
+     * has no way to mute.
+     */
+    internal fun muteChange(sign: Char, mask: String): String? = when {
+        supportsQuietMode() -> "${sign}q $mask"
+        else -> quietExtban()?.let { "${sign}b $it$mask" }
+    }
+
+    /** The mode change that sets [mask] as a ban, or as a mute when [quiet] (see [muteChange]). */
+    private fun banChange(quiet: Boolean, mask: String): String =
+        (if (quiet) muteChange('+', mask) else null) ?: "+b $mask"
 
     /**
      * Build the final mask from WHOIS data and apply a queued [PendingBan]. Called from
@@ -1641,11 +1673,9 @@ class IrcClient(val config: IrcConfig) {
                     else -> tr(R.string.core_ban_no_host, nick)
                 }
                 commandEvents.send(IrcEvent.Error(tr(R.string.core_ban_fallback, pb.type.name.lowercase(), reason)))
-                val modeChar = if (pb.quiet && supportsQuietMode()) 'q' else 'b'
-                sendRaw("MODE ${pb.channel} +$modeChar $nick!*@*")
+                sendRaw("MODE ${pb.channel} ${banChange(pb.quiet, "$nick!*@*")}")
             } else {
-                val modeChar = if (pb.quiet && supportsQuietMode()) 'q' else 'b'
-                sendRaw("MODE ${pb.channel} +$modeChar $mask")
+                sendRaw("MODE ${pb.channel} ${banChange(pb.quiet, mask)}")
             }
             if (pb.alsoKick) {
                 sendRaw(if (pb.kickReason.isBlank()) "KICK ${pb.channel} $nick"

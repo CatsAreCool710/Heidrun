@@ -2392,6 +2392,7 @@
     <string name="core_ban_no_account">%1$s no tiene sesión iniciada en los servicios</string>
     <string name="core_ban_no_host">No se pudo resolver el host de %1$s</string>
     <string name="core_ban_fallback">Falló el baneo por %1$s: %2$s. Se recurre a la máscara de nick.</string>
+    <string name="core_no_mute">Este servidor no tiene forma de silenciar. /ban le impide entrar en su lugar.</string>
     <string name="core_ban_timed_out">%1$s no se ha baneado en %2$s: el servidor no dijo quién es en %3$d segundos.</string>
 
     <!-- IrcCore: status lines for server-driven events -->

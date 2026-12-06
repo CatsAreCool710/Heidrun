@@ -330,9 +330,9 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             applyBanOrQueue(parsed.chan, parsed.target!!, type, quiet = false, alsoKick = true, kickReason = reason)
         }
         "mute", "quiet" -> {
-            // /mute <nick-or-mask> [type]      — set +q (quiet) in current channel
+            // /mute <nick-or-mask> [type]      — mute in current channel, as the server mutes
             // /mute <#chan> <nick-or-mask> [type] — same in a different channel
-            // Same syntax as /ban. Falls back to +b on ircds without quiet support.
+            // Same syntax as /ban. Where the server has no way to mute, nothing is sent.
             val parsed = parseChanTargetCommand(parts, cmd, "<nick|mask> [type]", needsTarget = true, currentBuffer = currentBuffer) ?: return
             val type = parseMaskType(parsed.tail.firstOrNull()) ?: BanMaskType.HOST
             applyBanOrQueue(parsed.chan, parsed.target!!, type, quiet = true, alsoKick = false, kickReason = "")
@@ -340,8 +340,11 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         "unmute", "unquiet" -> {
             val parsed = parseChanTargetCommand(parts, cmd, "<nick|mask>", needsTarget = true, currentBuffer = currentBuffer) ?: return
             val mask = if (looksLikeRawMask(parsed.target!!)) parsed.target else "${parsed.target}!*@*"
-            val modeChar = if (supportsQuietMode()) 'q' else 'b'
-            sendRaw("MODE ${parsed.chan} -$modeChar $mask")
+            val change = muteChange('-', mask) ?: run {
+                commandEvents.send(IrcEvent.Error(tr(R.string.core_no_mute)))
+                return
+            }
+            sendRaw("MODE ${parsed.chan} $change")
         }
         "sajoin" -> {
             // Services/admin forced join: SAJOIN <nick> <#channel>

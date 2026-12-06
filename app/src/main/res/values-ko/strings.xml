@@ -2392,6 +2392,7 @@
     <string name="core_ban_no_account">%1$s은(는) services에 로그인되어 있지 않습니다</string>
     <string name="core_ban_no_host">%1$s의 호스트를 조회하지 못했습니다</string>
     <string name="core_ban_fallback">%1$s 기준 밴에 실패했습니다: %2$s. 닉 마스크로 대체합니다.</string>
+    <string name="core_no_mute">이 서버에는 음소거 방법이 없습니다. 대신 /ban으로 내보낼 수 있습니다.</string>
     <string name="core_ban_timed_out">%2$s에서 %1$s을(를) 밴하지 않았습니다: 서버가 %3$d초 안에 상대가 누구인지 알려 주지 않았습니다.</string>
 
     <!-- IrcCore: status lines for server-driven events -->

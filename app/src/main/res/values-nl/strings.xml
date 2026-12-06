@@ -2392,6 +2392,7 @@
     <string name="core_ban_no_account">%1$s is niet ingelogd bij services</string>
     <string name="core_ban_no_host">Kon de host voor %1$s niet omzetten</string>
     <string name="core_ban_fallback">Ban via %1$s mislukt: %2$s. Er wordt teruggevallen op het nickmasker.</string>
+    <string name="core_no_mute">Deze server kan niemand dempen. /ban houdt diegene in plaats daarvan buiten.</string>
     <string name="core_ban_timed_out">%1$s is niet gebannen in %2$s: de server zei niet binnen %3$d seconden wie het is.</string>
 
     <!-- IrcCore: status lines for server-driven events -->

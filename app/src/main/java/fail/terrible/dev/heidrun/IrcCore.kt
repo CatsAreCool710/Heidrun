@@ -2449,6 +2449,16 @@ class IrcClient(val config: IrcConfig) {
         chanLimits.clear()
     }
 
+    /**
+     * Time between our pings: 60 s direct, 90 s through a bouncer, stretched while backgrounded
+     * ([ConnectionConstants.BACKGROUND_PING_INTERVAL_MS]) but kept under the read timeout.
+     */
+    internal fun pingIntervalMs(): Long = when {
+        !AppVisibility.isForeground -> ConnectionConstants.BACKGROUND_PING_INTERVAL_MS
+        isBouncer -> 90_000L
+        else -> 60_000L
+    }
+
     fun events(): Flow<IrcEvent> = channelFlow {
         send(IrcEvent.Status(tr(R.string.core_connecting)))
 
@@ -2661,15 +2671,8 @@ class IrcClient(val config: IrcConfig) {
             // Wait a moment so the socket is fully established.
             delay(5_000)
             while (true) {
-                // Ping interval: 60 s direct, 90 s through a bouncer, stretched while backgrounded
-                // ([BACKGROUND_PING_INTERVAL_MS]) but kept under the read timeout. Recomputed every
-                // cycle, so foreground changes apply on the next ping.
-                val pingIntervalMs = when {
-                    !AppVisibility.isForeground -> ConnectionConstants.BACKGROUND_PING_INTERVAL_MS
-                    isBouncer            -> 90_000L
-                    else                        -> 60_000L
-                }
-                delay(pingIntervalMs)
+                // Recomputed every cycle, so foreground changes apply on the next ping.
+                delay(pingIntervalMs())
 
                 // Liveness is decided by whether ANY data has arrived recently, not by
                 // whether our lag-ping token came back.A link is dead only when it has gone genuinely silent:

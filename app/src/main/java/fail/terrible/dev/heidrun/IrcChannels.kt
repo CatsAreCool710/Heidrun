@@ -114,8 +114,9 @@ internal suspend fun IrcClient.onJoin(
                 sendBackground("NAMES $chan")
             }
 
-            // IRCv3 chathistory: request recent messages when we (re)join.
-            // Supports both the graduated "chathistory" and legacy "draft/chathistory" cap.
+            // IRCv3 chathistory: request recent messages when we (re)join. Only
+            // "draft/chathistory" is requested, as the unratified spec requires; the bare
+            // name is checked too, for when it's ratified.
             //
             // Skip when chanHist is true: a JOIN arriving as part of buffer playback
             // represents our PRIOR session, not the current one. Firing CHATHISTORY

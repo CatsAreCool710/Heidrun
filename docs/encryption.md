@@ -2,7 +2,7 @@
 
 IRC servers can read everything you send. Heidrun can encrypt a channel or query end to end, so only the people taking part can read it. The server still sees who is talking, when, and in which channel.
 
-Encryption is set up for each channel or query separately. Open it, then choose Secure Chat from the More actions menu, which opens the Encryption screen. Once it's encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [encrypted], [encrypted, forward secret], [Off-the-Record] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
+Encryption is set up for each channel or query separately. Open it, then choose Secure Chat from the More actions menu, which opens the Encryption screen. With a +AGM or FiSH key, or while Off-the-Record is running, a lock button appears at the start of the message field, which opens the same screen; with +AGE alone there's none, so open Secure Chat to check it's on. Each encrypted message starts with [encrypted], [encrypted, forward secret], [Off-the-Record] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
 
 Heidrun supports four kinds of encryption. +AGE and +AGM are Heidrun's own; FiSH works with the many older clients that support it, and Off-the-Record with irssi-otr, Pidgin and other OTR clients.
 
@@ -10,7 +10,7 @@ Only one encrypts a channel or query at a time. +AGE comes first when it's on, t
 
 ## +AGE: automatic, for queries and channels
 
-+AGE needs no shared key. Each person has an identity, and keys are exchanged automatically once both sides have +AGE turned on. Keys keep changing as you talk, so a key stolen later can't decrypt earlier messages (forward secrecy). In a channel, +AGE shares a group key with each member by invite, signs each member's messages with their own identity, and changes the key when someone leaves.
++AGE needs no shared key. Each person has an identity, and keys are exchanged automatically once both sides have +AGE turned on. In a query, keys keep changing as you talk, so a key stolen later can't decrypt earlier messages (forward secrecy). In a channel, +AGE shares one group key with each member by invite, signs each member's messages with their own identity, and changes the key when someone leaves; anyone who gets the group key can read the channel's messages until it next changes.
 
 To use it:
 
@@ -30,7 +30,7 @@ If someone's identity changes later, Heidrun doesn't accept it silently. It tell
 
 +AGM uses one random key that everyone in the channel or query shares. Anyone with the key can read and send messages.
 
-Each message is tied to its channel or query and to who sent it, so it can't be moved elsewhere or passed off as someone else's, and it carries the time it was sent: one arriving more than 10 minutes from now is refused as a replay, unless it comes from history. This is +AGM version 2; messages in version 1, from before, are read only from history. Anyone with the key can still write as anyone, so share it only with people you trust.
+Each message is tied to its channel or query and to who sent it, so it can't be moved elsewhere or passed off as someone else's, and it carries the time it was sent: a live message stamped more than 10 minutes from your phone's time, earlier or later, is refused as a replay, unless it comes from history. This is +AGM version 2; messages in version 1, from before, are read only from history. Anyone with the key can still write as anyone, so share it only with people you trust.
 
 1. Open Secure Chat and choose Generate key.
 2. Choose Reveal key to share, and give the key to the others privately, not in the channel.

@@ -4,7 +4,7 @@ Type a command in the message field, starting with `/`. As you type, Heidrun sug
 
 In the usage column, `<angle brackets>` mark something you must give, and `[square brackets]` mark something you can leave out. A `|` separates choices.
 
-To send a message that starts with `/`, use `/say`, or put a space before the `/`: spaces at the start of a message are sent as typed. You can also make your own commands in Settings, Aliases, or with `/alias`.
+To send a message that starts with `/`, use `/say`, start it with `//`, which is sent with one `/` less, or put a space before the `/`: spaces at the start of a message are sent as typed. You can also make your own commands in Settings, Aliases, or with `/alias`.
 
 ## Messages
 
@@ -16,10 +16,10 @@ To send a message that starts with `/`, use `/say`, or put a space before the `/
 | `/notice <target> <text>` | Send a NOTICE to a user or channel |
 | `/react <emoji> [n]` | Add an emoji reaction to a recent message (n = how many back; default 1) |
 | `/unreact <emoji> [n]` | Remove your emoji reaction from a recent message |
-| `/np [settings \| auto [on\|off]] [-show]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent; `/np settings` opens it. Needs notification access, which Heidrun asks for the first time, and **Use now playing**, in Settings, Extras, off to start with; off, `/np` says so and sends nothing, and `settings` still opens it. |
+| `/np [settings \| auto [on\|off]] [-show]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent; `/np settings` opens it. Needs Android's notification access, which `/np` says where to allow while it's missing, and **Use now playing**, in Settings, Extras, off to start with; off, `/np` says so and sends nothing, and `settings` still opens it. |
 | `/nowplaying [-show]` | Another name for /np |
-| `/amsg <message>` | Send a message to all open channels |
-| `/ame <action>` | Send an action to all open channels |
+| `/amsg <message>` | Send a message to every channel you're in on this network |
+| `/ame <action>` | Send an action to every channel you're in on this network |
 
 ## Channels
 
@@ -79,7 +79,7 @@ These say their answer aloud. See [Speech commands](screen-readers.md#speech-com
 | `/unread` | Say which buffers have unread lines and mentions |
 | `/speechignore [nick\|#channel]` | Stop reading a nick or channel aloud, while still showing it; alone, lists them |
 | `/speechunignore <nick\|#channel>` | Read a nick or channel aloud again |
-| `/count` | Say how many people are here, and how many ops and voiced |
+| `/count` | Say how many people are here, how many ops, counting halfops, admins and owners, and how many voiced |
 | `/lag` | Say each connected network's lag, as last measured |
 | `/typing` | Say who's typing here |
 | `/spell [word]` | Spell a word, or the last speaker's nick, one character at a time |
@@ -109,7 +109,7 @@ Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | `/back` | Return from away |
 | `/whois <nick>` | Query detailed info about a user |
 | `/who <mask>` | Query users matching a mask |
-| `/ignore [nick]` | Ignore a user (no args = list ignored) |
+| `/ignore [nick [types]]` | Ignore a user; add types to drop only those: PUBLIC, MSGS, NOTICES, CTCPS, INVITES, DCC, EVENTS or ALL (no args, or `list`, = list ignored) |
 | `/unignore <nick>` | Remove a user from the ignore list |
 | `/silence [+mask \| -mask]` | Show the server's own block list, or add or remove a mask by hand. Ignored people are added for you on servers that offer it |
 | `/sasl` | Log in again now with this network's SASL settings, such as after changing the password or registering an account, without reconnecting |
@@ -202,7 +202,7 @@ For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the 
 | --- | --- |
 | `/oper <user> <password>` | Authenticate as an IRC operator |
 | `/sajoin <nick> <channel>` | Force-join a user (IRCop only) |
-| `/sapart <nick> [channel]` | Force-part a user (IRCop only) |
+| `/sapart <nick> <channel> [reason]` | Force-part a user (IRCop only) |
 | `/kill <nick> [reason]` | Kill (disconnect) a user (IRCop only) |
 | `/kline <mask> <duration> [reason]` | K-Line: ban by user@host (IRCop) |
 | `/gline <mask> <duration> [reason]` | G-Line: global ban (IRCop) |
@@ -289,7 +289,7 @@ What Heidrun itself does with each is in [ZNC](znc.md), [soju](soju.md) and [Erg
 | `/persistence [on\|off\|default]` | On Ergo, show whether the server keeps you connected while no app is (always-on), or set it. `default` follows the server's own setting. See [Ergo](ergo.md) |
 | `/markread [target] [timestamp]` | Mark a buffer as read (IRCv3 read-marker) |
 | `/monitor +nick \| -nick \| C \| L \| S` | Watch for nicks coming online (IRCv3 MONITOR). Where the server has none, it says whether `/notify` works there by WATCH or by ISON |
-| `/notify [nick]` | Show the notify list, or add a nick to it |
+| `/notify [nick]` | Show the notify list, or add a nick to it; `-nick` takes it off, as `/unnotify` does |
 | `/unnotify <nick>` | Remove a nick from the notify list |
 | `/accept <nick>` | With user mode +g, which blocks private messages from people you haven't accepted, let this nick message you. `/accept -nick` removes them, `/accept *` lists everyone accepted |
 | `/mentions` | Open the list of messages that mention you |

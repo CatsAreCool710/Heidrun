@@ -64,17 +64,17 @@ Heidrun then talks to ZNC for you, and ZNC's answers appear in the server buffer
 
 - It asks `*status` which modules are loaded (`ListMods`).
 - If push isn't loaded, it asks you before loading it the way you chose, showing the command, with **Don't ask again** to skip asking from then on, as does **Load ZNC's push module without asking** in Settings, Connection. Choose Don't load and nothing on ZNC changes. If ZNC can't load it, because the module isn't installed or your ZNC user isn't allowed to load modules, Heidrun shows ZNC's reason.
-- For all networks, once push is loaded for the account, it unloads any copy loaded for a single network, on each of the account's networks that's connected, so a failed load leaves push as it was. Any that aren't connected are listed, with the command to send there.
+- For all networks, once push is loaded for the account, it unloads any copy loaded for a single network, on each of the account's networks that's connected, so a failed load leaves push as it was. Any that aren't connected, where Heidrun set push up for that network alone, are listed, with the command to send there.
 - For this network only, if push is already loaded for the whole account, it changes nothing and says so, since those settings are shared by every network.
 - It sends push its settings: your push app's address with a random key only this phone knows, and pushing only while no client is connected. The service goes last, as until it's set znc-push reports an error for every mention.
 
-The network's settings then say how push is set up, with three buttons: **Check** asks ZNC again and corrects what Heidrun has recorded, for push loaded, changed or removed outside Heidrun; **Send a test push** has znc-push send one, which should arrive at once; and **Turn off** unloads push the way it was loaded. Connect another network from the same ZNC account later, and Heidrun notices: with all networks chosen, the new one is covered already; with this network only, the server buffer says the new one isn't, so you can set it up too, or switch to all networks.
+The network's settings then say how push is set up. **Check ZNC push** asks ZNC again and corrects what Heidrun has recorded, for push loaded, changed or removed outside Heidrun. Once push is set up, two more buttons follow: **Send a test push** has znc-push send one, which should arrive at once, and **Turn off ZNC push** unloads push the way it was loaded. Connect another network from the same ZNC account later, and Heidrun notices: with all networks chosen, the new one is covered already; with this network only, the server buffer says the new one isn't, so you can set it up too, or switch to all networks.
 
 Heidrun understands ZNC's answers in English. If ZNC uses another language, or Heidrun says ZNC didn't answer as expected, choose **Show the commands** in the same dialog. It writes the commands Heidrun would send into the server buffer, each on its own line, for you to send or copy. They include your push app's address with the key, so keep them to yourself.
 
 These pushes pass through your push app's server unencrypted, unlike soju's and Ergo's, so by default Heidrun asks only for who and where: the notification says "alice mentioned you in #rust" without the message.
 
-To see the message too, turn on **Show message text in ZNC push**, under Push notifications in Settings, Connection, then choose Set up push notifications again. The text then passes your push server readable, so whoever runs that server, such as ntfy.sh, can read it. Turn it on only for a push server you trust or run yourself. Heidrun asks ZNC for up to 300 characters of each message, as ZNC otherwise cuts it at 100; **Message length in ZNC push**, just below, changes that, from 50 to 1000. Some ZNC builds put the text in the address they post to as well as in the post, so it can also end up in the push server's logs. Your push app's address alone isn't enough to fake one, because pushes without the key are ignored. The key is part of the address ZNC posts to, which ZNC and the push server can see, so anyone who can read those could send false alerts. With the message text off, they never see what was said.
+To see the message too, turn on **Show message text in ZNC push**, under Push notifications in Settings, Connection, shown once that's on, then choose Set up push notifications again. The text then passes your push server readable, so whoever runs that server, such as ntfy.sh, can read it. Turn it on only for a push server you trust or run yourself. Heidrun asks ZNC for up to 300 characters of each message, as ZNC otherwise cuts it at 100; **Message length in ZNC push**, just below, changes that, from 50 to 1000. Some ZNC builds put the text in the address they post to as well as in the post, so it can also end up in the push server's logs. Your push app's address alone isn't enough to fake one, because pushes without the key are ignored. The key is part of the address ZNC posts to, which ZNC and the push server can see, so anyone who can read those could send false alerts. With the message text off, they never see what was said.
 
 To do it by hand instead, with an ntfy topic of your own and the message included, follow the steps below.
 
@@ -119,8 +119,8 @@ Other conditions you may want:
 /msg *push send test
 ```
 
-A notification saying "test" should arrive from ntfy, or, set up the quick way, one from Heidrun. If it doesn't, `/msg *push set debug on` makes the module report what it tried, in the `*push` query.
+A notification saying "test" should arrive from ntfy, or, set up the quick way, one from Heidrun, from `*push`: it says "Sent you a private message", or "test" with Show message text in ZNC push on, and shows only while private message notifications are on. If it doesn't, `/msg *push set debug on` makes the module report what it tried, in the `*push` query.
 
 ## Turning it off
 
-**Turn off**, in the network's settings, or by hand `/msg *status unloadmod push`, or `unloadmod --type=user push` if you loaded it for your account.
+**Turn off ZNC push**, in the network's settings, or by hand `/msg *status unloadmod push`, or `unloadmod --type=user push` if you loaded it for your account.

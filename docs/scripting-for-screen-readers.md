@@ -52,8 +52,8 @@ The names `sound` knows are: message, action, notice, private, mention, highligh
 
 Each one follows the person's own settings:
 
-- `notify` needs **Show notifications** on. Its sound, vibration and importance are the Scripts category's, which the person can change or turn off in Android's notification settings for Heidrun. It's posted while Heidrun is open too. Its title, and the buffer tapping it opens, is where the script ran, such as the channel a message came from or where its command was typed; a script running with no buffer, such as from a timer, uses the buffer on screen. Colour codes are taken out, and only the first 1000 characters are kept.
-- `flash`, `vibrate` and `sound` only work while Heidrun is open. When it isn't, use `notify`.
+- `notify` needs **Show notifications** on. Its sound, vibration and importance are the Scripts category's, which the person can change or turn off in Android's notification settings for Heidrun. It's posted while Heidrun is open too. Its title, and the buffer tapping it opens, is where the script ran, such as the channel a message came from or where its command was typed; a script running with no buffer, such as from `on LOAD` or a timer started there, uses the buffer on screen. Colour codes are taken out, and only the first 1000 characters are kept.
+- `flash` and `vibrate` only work while Heidrun is open. `sound` plays while it isn't only with **Play sounds in the background** on, and without its vibration. Otherwise, use `notify`.
 - `flash` works whether or not **Flash for mentions** is on, and with Remove animations on it shows and goes without fading.
 - `vibrate` needs **In-app vibration** on, and follows **Vibration type**, **Vibration strength** and **Vibrate even on silent**.
 - `sound` follows **In-app sounds** and that sound's own switch, and vibrates as that sound does when its vibration is on.
@@ -151,7 +151,7 @@ Heidrun follows the phone's **Remove animations**: with it on, cards in a view a
 
 ## Changing what's read aloud: the SPEAK event
 
-`on SPEAK` runs just before Heidrun reads a line from the buffer on screen aloud: a new message when **Read messages aloud**, or the buffer's own Read aloud choice, reads it; an event, when events are read; the result of a command you typed; a connection alert. A handler can:
+`on SPEAK` runs just before Heidrun reads a line aloud, from the buffer on screen or, as **Read aloud from** allows, another, including mentions and private messages from other conversations: a new message when **Read messages aloud**, or the buffer's own Read aloud choice, reads it; an event, when events are read; the result of a command you typed; a connection alert. A handler can:
 
 - `rewrite <text>` to say something else instead,
 - `halt` to say nothing at all,
@@ -166,7 +166,7 @@ In a SPEAK handler:
 - `$isme` is `true` for your own line, when your own messages are read aloud.
 - `$chan`, `$network`, `$isprivate` and `$me` work as in other events.
 
-SPEAK doesn't run for mentions and private messages read from other buffers, for "New query with", for `/speak`, `/last` or `/catchup`, or for a script's own `speak`. Lines from an encrypted channel or query only reach it while **Scripts can read encrypted messages** is on, in Settings, Extras.
+SPEAK doesn't run for "New query with", for `/speak`, `/last` or `/catchup`, or for a script's own `speak`. Lines from an encrypted channel or query only reach it while **Scripts can read encrypted messages** is on, in Settings, Extras.
 
 A SPEAK handler runs for every line read aloud, so keep it quick.
 
@@ -265,7 +265,7 @@ When a tap changes several things, put them in one live sentence: "It's a queen.
 
 Three things mark a script as a game:
 
-- A `; @game` comment among the first comment lines of the file, before any code, puts a **Game** badge beside it on the Scripts screen.
+- A `; @category games` line among the first comment lines of the file, before any code, puts a **Game** badge beside it on the Scripts screen.
 - `game` on the outermost container of its view keeps the view's animations when the phone's **Remove animations** is on, as Android games do. Other views follow that setting: cards appear without dropping in. `game` only works on the outermost container, so the view needs a single one, such as a `column`, holding everything else.
 - `$screen.motion` tells the script whether Remove animations is on, should it want to do less itself.
 
@@ -381,7 +381,7 @@ alias colour {
   toast You're playing %tc_colour
 }
 
-on TEXT:*to play* {
+on TEXT:*to?play* {
   if ($len(%tc_colour) == 0) { return }
   if (!($text iswm %tc_colour to play*)) { return }
   flash
@@ -391,7 +391,7 @@ on TEXT:*to play* {
 ```
 
 - `alias colour` remembers your colour, and confirms it with a toast, which is shown and usually read by TalkBack.
-- `on TEXT:*to play*` runs for incoming lines with "to play" in them. The filter ignores case.
+- `on TEXT:*to?play*` runs for incoming lines with "to play" in them. A filter ends at the first space, so `?`, which stands for any one character, takes the space's place. The filter ignores case.
 - The first `if` does nothing until you've chosen a colour. The second checks the line starts with your colour; `iswm` ignores case too, so "RED to play" counts.
 - `flash` and `vibrate mention` are for everyone looking at the screen or holding the phone.
 - `speak -i` is the one place in these examples where speaking is right. The bot's line is already on screen, so an echo or a toast would only repeat "Red to play". What it doesn't say is that red is you, and someone listening would have to stop, find the line and work that out while the game moves on. "Your turn", said at once, cutting in, is the part that matters, and it isn't anywhere on screen.
@@ -519,7 +519,7 @@ on SPEAK:*http* {
 A small card game with a view that reads well and shows clearly. Open it from the script launchers, under Higher or lower.
 
 ```
-; @game
+; @category games
 ; higher.hex: guess whether the next card is higher or lower. Aces are low.
 
 on LOAD {
@@ -593,7 +593,7 @@ alias hl_draw {
 
 The script:
 
-- `; @game`, as the first line, gives the script a Game badge on the Scripts screen.
+- `; @category games`, as the first line, gives the script a Game badge on the Scripts screen.
 - `on LOAD` keeps three lists: the card faces the renderer draws (T is ten), the same cards as words, and the four suits. `sidebar add` puts Higher or lower among the script launchers.
 - `hl_new` starts a game: score 0, both buttons usable and neither chosen. `set` with no value empties a variable.
 - `hl_deal` picks a card: a number from 0 to 12 for its rank, which is also its place in both lists, and a face such as `Qh` for the queen of hearts.

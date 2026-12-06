@@ -233,8 +233,8 @@ contain spaces and colons); with a `$` in the level it's a regex instead, as in
 `on $*:TEXT:/^!seen (\S+)/i:#:{`. The target is `#` for channels, `?` for private
 messages, `*` for both, or a comma list such as `#help,#dev`. `on *:SIGNAL:name:` and
 `on *:START:` work too, as `on SIGNAL:name` and `on LOAD`. For JOIN, PART, KICK and MODE the target is
-the channel list. A handler for an event Heidrun never raises is reported in the script
-log at load, rather than silently never running.
+the channel list. A handler for an event Heidrun never raises is reported at load in Android's
+system log (logcat, tag `HexScript`), which you can read with adb; Heidrun doesn't show it.
 
 The IRC events (JOIN through DISCONNECT) fire only for live traffic, never for history
 replayed after a reconnect, so a bouncer's backlog doesn't greet everyone again. They
@@ -313,14 +313,14 @@ One command per statement (verb first). Full set:
 | `setat %map <key> <value>` | set a map/list entry |
 | `unsetat %map <key>` | take a map's entry out, or a list's item at that index |
 | `rewrite <text>` | replace the current event's text (TEXT/ACTION/INPUT/NUMERIC), or what's said (SPEAK) |
-| `echo <buffer> <text>` | print a local line into `<buffer>` (not sent to the server). `-a` is the buffer you're in, `-s` the server buffer; a variable that's empty (like `$chan` in QUIT) also means the one you're in. An echo into the buffer on screen just after a command you typed is read aloud as that command's result, as Heidrun's own are |
+| `echo <buffer> <text>` | print a local line into `<buffer>` (not sent to the server). `-a` is the buffer the event came from, or the one you're in when it has none (QUIT, NICK, INVITE, LOAD), `-s` the server buffer; a variable that's empty (like `$chan` in QUIT) also means the one you're in. An echo into the buffer on screen just after a command you typed is read aloud as that command's result, as Heidrun's own are |
 | `msg <buffer> <text>` | send a PRIVMSG to `<buffer>`; if `<buffer>` is a variable that's empty, nothing is sent |
 | `raw <line>` | send a raw IRC line |
 | `signal <name> [args…]` | fire `SIGNAL:<name>` now |
 | `timer <ms> <signal> [args…]` | fire `SIGNAL:<signal>` after `<ms>` (at least 20) |
-| `timer -n <name> [-r <times>] <ms> <signal> [args…]` | a named timer: starting one of the same name replaces it; `-r` runs it that many times, `-r 0` until stopped (at least 250 ms apart); `$timer` in the handler is its name |
+| `timer -n <name> [-r <times>] <ms> <signal> [args…]` | a named timer: starting one of the same name replaces it; `-r` runs it that many times, `-r 0` until stopped, at least 250 ms apart whenever it repeats; `$timer` in the handler is its name |
 | `timer -off <name>` | stop a named timer, or every one with `*`; `$timers` lists those running |
-| `log <text>` / `debug <text>` | write `<text>` to the script debug log (development aid) |
+| `log <text>` / `debug <text>` | write `<text>` to Android's system log (logcat, tag `HexScript`), for development with adb; Heidrun doesn't show it |
 | `sidebar add\|remove...` | manage a sidebar launcher (see §11) |
 | `http.get <url> <signal> [ctx…]` | async GET, result to `SIGNAL:<signal>` (§10) |
 | `http.post <url> <body> <signal> [ctx…]` | async POST (§10) |
@@ -389,7 +389,7 @@ side; only that side is worked out, so `$iif(%n > 0, $calc(10 / %n), none)` neve
 
 **Time:** `$date(pattern)` and `$asctime([ctime][,pattern])` format with a java.time pattern
 (`yyyy-MM-dd HH:mm`); a pattern that isn't one gives empty. `$duration(seconds[,short])` is
-`1 day 2 hours 5 seconds`, or `1d 2h 5s` with `short`.
+`1 day 2 hours 5 seconds`, or `1d 2h 5s` with `short`, counting weeks too (`1 week`, `1w`).
 
 **IRC:** `$mask(nick!user@host, type)` makes a ban mask by mIRC's types: 0 `*!user@host`,
 1 `*!*user@host`, 2 `*!*@host` (the default), 3 `*!*user@*.domain`, 4 `*!*@*.domain`;
@@ -408,7 +408,7 @@ script sigil). An invalid pattern makes `re_match`/`re_find`/`re_group` return e
 **Math:** `$calc(expr)` (arithmetic `+ - * / %` with parens, e.g. `$calc((%pot + %bet) % 2)`)
 `$mod(a,b)` `$idiv(a,b)` (integer/floor division) `$int(x)` (floor) `$round(x[,dp])` `$ceil(x)` `$abs(x)` `$pow(a,b)`
 `$clamp(x,lo,hi)` `$rand(n)`→0..n−1 / `$rand(lo,hi)`>inclusive. `$rand`, `$pick` and
-`$shuffle` are fine for games but not unguessable; use `$age.rand(n)` for secrets.
+`$shuffle` are fine for games but not unguessable; use `$age.rand(n)` for secrets: n random bytes as 2n hex digits, not a number.
 `$min(…)`/`$max(…)` take either several numeric args **or** a single list
 `$max(3,9,2)` and `$max(%scores)` both work.
 
@@ -419,8 +419,8 @@ script sigil). An invalid pattern makes `re_match`/`re_find`/`re_group` return e
 > surprise you later.
 
 **Collections:** `$list(…)` `$map(k,v,k,v,…)` `$get(coll,key)` `$len(coll)`
-`$keys(map)` `$values(map)` `$has(coll,key)`→bool (a map's key, or an item in a list) `$sort(coll)` `$reverse(coll)`
-`$join(list[,sep])` `$split(s[,sep])` `$slice(coll,from,to)` `$concat(…)`
+`$keys(map)` `$values(map)` `$has(coll,key)`→bool (a map's key, or an item in a list) `$sort(list)` `$reverse(list)`
+`$join(list[,sep])` `$split(s[,sep])` `$slice(list,from,to)` (`to` not included) `$concat(…)`
 `$find(list,item)`→index `$count(coll,item)` `$sum(list)` `$range(lo,hi)`
 `$pick(list)` (random element) `$shuffle(list)` `$tojson(value)`
 
@@ -452,12 +452,12 @@ alias brag {
 `/hexeval $mask($address(alice), 2)`, to see what it gives, shown only to you; a list or map
 shows as JSON. It runs as in a script in the buffer you're in, so `$chan` and your aliases work.
 
-**Misc:** `$setting(key)` (host settings; e.g. `applang`/`lang` → device language
-code such as `en`) · `$json(body,path)` (§10) · `$urlencode(s)`
+**Misc:** `$setting(applang)` or `$setting(lang)`, the device language
+code such as `en`; no other setting can be read · `$json(body,path)` (§10) · `$urlencode(s)`
 
 Calling a `$name(...)` that's neither built in nor one of your aliases yields an empty string and
-logs `hex: unknown function $name()` - check the log if a value comes back mysteriously
-blank.
+logs `hex: unknown function $name()` to Android's system log (logcat, tag `HexScript`), so check
+there with adb if a value comes back mysteriously blank.
 
 ---
 
@@ -574,7 +574,7 @@ of overflowing), `circle`, `ellipse` (an oval shape on a `surface` - a poker fel
 a token). Card flags: `red` (red suit), `back` (face-down). Image scale flags:
 `crop` (default, fills and clips), `fit` (letterbox), `stretch` (distort to fill).
 
-Value props: `width <dp>`, `height <dp>`, `size <dp>`, `radius <dp>`,
+Value props: `width <dp>`, `height <dp>`, `size <dp>` (also written `radius`: they're one prop),
 `pad <dp>`, `gap <dp>`, `weight <f>`, `color <c>`, `bg <c>`, `textsize <dp>`,
 `offsetx <dp>`, `offsety <dp>`, `align <center|start|end|top|bottom>`,
 `border <color> [width]`, `gradient...`, `elevation`/`elev`,
@@ -670,7 +670,7 @@ value rather than the tokens the argument splitter would otherwise break it into
 That is what makes `-b` the way to send JSON: the positional body is one
 space-delimited token, so anything with a space in it has to arrive through `-b`.
 Write a header whose value has spaces the same way (`set %auth Authorization:
-Bearer $token`, then `-h %auth`).
+Bearer %token`, then `-h %auth`).
 
 Redirects are followed, up to five, and each address is checked as the first was.
 Your `-h` headers go along only while the redirect stays on the same site, the same
@@ -836,7 +836,10 @@ on LOAD { sidebar add poker poker_open Poker Night }
   processed; return quickly. Do slow work by firing an `http.*`/`timer` and finishing
   in the signal handler.
 - Signals fire the matching `SIGNAL:` handler in every script that registered it,
-  except the signal from `media.pick`, which only reaches the script that asked.
+  except the signals from `media.pick` and `media.upload`, which only reach the script that asked.
+- A handler, with everything it calls, gets about 2,000,000 steps and 250 ms. Past that it
+  stops with a `*** script … step budget exceeded` (or `time budget exceeded`) line.
+  Aliases nest at most 64 deep.
 
 A script is dropped and reloaded (its handlers cleared and re-registered, `LOAD`
 re-fired) on reload; globals do not survive a reload. Anything still pending is
@@ -859,7 +862,7 @@ callbacks.
 - With **Scripts can read encrypted messages** off (Settings, Extras), `on TEXT`,
   `on NOTICE`, `on INPUT`, `on SPEAK`, `on HIGHLIGHT`, `on OPEN` and `on URL` don't fire for messages in an encrypted channel or query.
   Commands typed there still reach `on INPUT`.
-- A script installed from a catalogue or a link starts **off**; the user turns it on from
+- Every new script starts **off**, whether from a catalogue, a link or New script; the user turns it on from
   the Scripts screen. Updating it from the catalogue replaces it with the new version and
   leaves it on or off as it was.
 

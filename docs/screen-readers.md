@@ -262,7 +262,7 @@ Every key that isn't line editing can be changed in Settings, Keyboard, and Prev
 
 The keys that can be changed are also in Android's keyboard shortcuts list: press Meta+/ (Search+/ on a Chromebook) to hear them, under Heidrun.
 
-Up and Down only recall messages when the cursor is on the first line, so they still move the cursor in a message with several lines.
+Up only recalls messages when the cursor is on the first line, and Down when it's on the last, so they still move the cursor in a message with several lines.
 
 Links can be reached with the keyboard.
 

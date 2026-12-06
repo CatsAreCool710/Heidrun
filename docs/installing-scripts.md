@@ -17,7 +17,7 @@ Open **Settings**, then **Extras**, choose **Manage** under Scripts, and choose 
 Choose **Install**. Every script installs **switched off**, so you can read it first: **Edit**, on its
 page or on the Scripts screen, shows its source, and **Turn on**, or its switch on the Scripts screen,
 turns it on. A script that offers options of its
-own shows them as switches under it, once it's on.
+own shows them under it, as switches or fields, once it's on.
 
 When a newer version is in the catalogue, Browse scripts offers **Update**. If you've edited the
 script since you installed it, the button says the update replaces your edits. A script of your own
@@ -29,7 +29,7 @@ it; with none, nothing is fetched until you open Browse scripts.
 ## Repositories
 
 Heidrun's own repository is reviewed: every script in it was checked and read before it was added.
-Under **Repositories**, at the bottom of Browse scripts, you can add others by the address of their
+Choose **Repositories and links**, at the bottom of Browse scripts. There, under **Repositories**, you can add others by the address of their
 `index.json`, such as one your channel or network keeps, and remove any you added. Scripts from a
 repository you added say they weren't reviewed by Heidrun, so read one before turning it on.
 
@@ -37,7 +37,7 @@ Anyone can run a repository: see [running your own](https://github.com/CatsAreCo
 
 ## Other ways to add one
 
-- **Install from a link**, at the bottom of Browse scripts, downloads a `.hex` script from an
+- **Install from a link**, on that same Repositories and links page, downloads a `.hex` script from an
   `https://` address. It's named as its `@name` header says, or else after the file, and isn't
   installed if you already have a script of that name.
 - **Import file** on the Scripts screen adds one from your phone.

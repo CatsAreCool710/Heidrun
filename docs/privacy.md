@@ -38,7 +38,7 @@ What happens to your messages after that depends on the network. Many networks k
 Each of these happens only when you turn it on or ask for it.
 
 - **Link previews**, off by default: Heidrun fetches linked web pages to show their titles, so those sites see your IP address. Only https links on the public internet are fetched, and never on a network that uses a proxy.
-- **Image and video previews**, off by default: when you open a preview, Heidrun fetches the image or video from the site it's on. YouTube thumbnails come from img.youtube.com, and YouTube videos play in YouTube's own player. Twitter and X links are looked up through api.fxtwitter.com.
+- **Image and video previews**, off by default: when you open a preview, Heidrun fetches the image or video from the site it's on. A YouTube link's thumbnail is fetched from img.youtube.com as soon as the message is shown, without waiting for you, and YouTube videos play in YouTube's own player. Twitter and X links are looked up through api.fxtwitter.com. Never on a network that uses a proxy.
 - **Pastes**: when you choose Upload as a paste, the text is sent to your paste service. The default is pastebin.cloud.
 - **File uploads**: when you choose Upload file in the message field, the file goes to the file host the IRC server names, such as soju's or Ergo's, and anyone with the link can fetch it.
 - **Push notifications**, off by default: the IRC server sends your messages through the push app you installed, such as ntfy, and that app's server. soju and Ergo encrypt them so that server can't read them. ZNC's push module can't, so when Heidrun sets it up it asks only for who mentioned you and where, not the message, unless you turn on **Show message text in ZNC push** in Settings, Connection.

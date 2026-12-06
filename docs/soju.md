@@ -89,7 +89,7 @@ Instead of a password, soju can log you in by the TLS client certificate Heidrun
 
 ## Uploading files
 
-soju can offer file uploads. Where it does, the message field has an **Upload file** button: the file goes to soju, and its link goes into your message, so you can add to it before sending.
+soju can offer file uploads. Where it does, the message field has an **Upload file to server** button: the file goes to soju, and its link goes into your message, so you can add to it before sending.
 
 ## Commands
 

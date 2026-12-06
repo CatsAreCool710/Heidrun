@@ -1350,6 +1350,18 @@ class IrcClient(val config: IrcConfig) {
     internal val netsplitServers = mutableMapOf<String, String>()
 
     /**
+     * ircu without CHGHOST shows a login's new host as QUIT ":Registered", then a JOIN to each
+     * channel and the ops or voice back (s_user.c, hide_hostmask). Casefolded nick to when the
+     * quit came, held for its rejoin; then to when the rejoin came, so the rest of it is dropped.
+     */
+    internal val registeredQuits = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    internal val registeredRejoins = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+    /** Whether [nick] rejoined after a "Registered" quit within [REGISTERED_REJOIN_MS]. */
+    internal fun rejoinedAfterRegistered(nick: String): Boolean =
+        registeredRejoins[casefold(nick)]?.let { System.currentTimeMillis() - it < REGISTERED_REJOIN_MS } == true
+
+    /**
      * An open multiline batch: its target, the BATCH command's tags (authoritative for the merged
      * message), and the accumulated lines as (text, concat) pairs, where concat means no newline
      * before that line.
@@ -2718,6 +2730,8 @@ class IrcClient(val config: IrcConfig) {
         openNetsplitBatches.clear()
         netsplitBuffer.clear()
         netsplitServers.clear()
+        registeredQuits.clear()
+        registeredRejoins.clear()
         monitorListBuffer.clear()
         watchListBuffer.clear()
         synchronized(notifyLock) {
@@ -3412,6 +3426,9 @@ class IrcClient(val config: IrcConfig) {
 
 /** The fallback nick, plus four digits, after a 432: letters only, and nine characters in all. */
 private const val SAFE_NICK_BASE = "Guest"
+
+/** How long ircu's "Registered" quit waits for its rejoin, which comes in the same burst. */
+internal const val REGISTERED_REJOIN_MS = 3_000L
 
 /**
  * The quiet extban for a server whose EXTBAN gives [prefix] and [letters], with its prefix and

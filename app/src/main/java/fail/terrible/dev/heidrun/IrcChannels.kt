@@ -55,6 +55,23 @@ internal suspend fun IrcClient.onJoin(
         val userHost = msg.prefix?.substringAfter('!', missingDelimiterValue = "")
             ?.takeIf { it.isNotBlank() }
 
+        // Back after ircu's "Registered" quit: they never left, their address changed. Said
+        // once, as a CHGHOST would be, and the rejoin to each other channel dropped.
+        if (!playbackHistory && !inJoin) {
+            val fold = casefold(nick)
+            if (registeredQuits.remove(fold) != null) {
+                registeredRejoins[fold] = System.currentTimeMillis()
+                val user = userHost?.substringBefore('@')
+                val host = userHost?.substringAfter('@', "")?.takeIf { it.isNotBlank() }
+                if (user != null && host != null) {
+                    noteUser(nick, user, host)
+                    send(IrcEvent.Chghost(nick, user, host, timeMs = serverTimeMs))
+                }
+                return
+            }
+            if (rejoinedAfterRegistered(nick)) return
+        }
+
         // IRCv3 extended-join: params[1] = services account ("*" = not logged in),
         // trailing = realname (gecos). Standard JOIN has no params[1].
         val extAccount = if (irc.hasCap("extended-join")) {
@@ -282,6 +299,11 @@ internal suspend fun IrcClient.onMode(
         val modeParams = msg.params + listOfNotNull(msg.trailing)
         val modeStr = modeParams.getOrNull(1) ?: return
         val args = modeParams.drop(2)
+
+        // The server giving ops or voice back after ircu's "Registered" rejoin: they kept them.
+        if (!playbackHistory && msg.prefix?.contains('!') != true && args.isNotEmpty() &&
+            modeStr.all { it in "+ov" } && args.all { rejoinedAfterRegistered(it) }
+        ) return
 
         val isHistoryMode = playbackHistory || isHeuristicHistory(target, serverTimeMs, nowMs)
 

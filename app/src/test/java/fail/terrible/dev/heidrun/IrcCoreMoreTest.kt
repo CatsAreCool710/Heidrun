@@ -147,6 +147,35 @@ class IrcCoreMoreTest {
         h.await<IrcEvent.QuietListItem> { it.channel == "#c" && it.mask == "*!*@spam.example" }
     }
 
+    // ircu's login: a quit and rejoin standing for a new address.
+
+    @Test
+    fun ircusRegisteredQuitAndRejoinAreOneAddressChange() {
+        val h = harness()
+        // As hide_hostmask sends it without CHGHOST: the quit, a join to each channel, ops back.
+        h.server.send(":alice!a@198.51.100.7 QUIT :Registered")
+        h.server.send(":alice!a@alice.users.undernet.org JOIN #a")
+        h.server.send(":alice!a@alice.users.undernet.org JOIN #b")
+        h.server.send(":*.undernet.org MODE #a +o alice")
+        h.sync("after")
+        h.await<IrcEvent.Chghost> { it.nick == "alice" && it.newUser == "a" && it.newHost == "alice.users.undernet.org" }
+        assertEquals(1, h.events.count { it is IrcEvent.Chghost })
+        assertFalse(h.events.any { it is IrcEvent.Joined || it is IrcEvent.ChannelModeLine || it is IrcEvent.ChannelUserMode })
+        // Nor does the quit turn up once the wait is over.
+        Thread.sleep(REGISTERED_REJOIN_MS + 500)
+        assertFalse(h.events.any { it is IrcEvent.Quit })
+    }
+
+    @Test
+    fun aRegisteredQuitWithNoRejoinIsShownAfterAll() {
+        val h = harness()
+        h.server.send(":alice!a@198.51.100.7 QUIT :Registered")
+        h.await<IrcEvent.Quit> { it.nick == "alice" && it.reason == "Registered" }
+        // A user's own quit says "Quit: " first on ircu, and goes straight through.
+        h.server.send(":bob!b@host QUIT :Quit: Registered")
+        h.await<IrcEvent.Quit> { it.nick == "bob" }
+    }
+
     // Bridges.
 
     @Test

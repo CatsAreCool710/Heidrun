@@ -20,6 +20,8 @@
 package fail.terrible.dev.heidrun
 
 import kotlinx.coroutines.channels.ProducerScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.util.Locale
 
 /**
@@ -68,7 +70,20 @@ internal suspend fun IrcClient.handleMessageCommand(
                 val userHost = msg.prefix?.substringAfter('!', missingDelimiterValue = "")
                     ?.takeIf { it.isNotBlank() }
                 val reason = msg.trailing ?: msg.params.getOrNull(0)
-                send(IrcEvent.Quit(nick = nick, userHost = userHost, reason = reason, timeMs = serverTimeMs, isHistory = playbackHistory, historyChannel = playbackChannelFor(msg.tags), netsplit = inSplit))
+                val quit = IrcEvent.Quit(nick = nick, userHost = userHost, reason = reason, timeMs = serverTimeMs, isHistory = playbackHistory, historyChannel = playbackChannelFor(msg.tags), netsplit = inSplit)
+                // ircu's login quit, which only the server sends (it puts "Quit: " before a
+                // user's own): held for the rejoin that follows, and shown only if none does.
+                if (reason == "Registered" && !playbackHistory && !inSplit && userHost != null) {
+                    val fold = casefold(nick)
+                    val at = System.currentTimeMillis()
+                    registeredQuits[fold] = at
+                    launch {
+                        delay(REGISTERED_REJOIN_MS)
+                        if (registeredQuits.remove(fold, at)) send(quit)
+                    }
+                    return
+                }
+                send(quit)
             }
 
             "WALLOPS", "GLOBOPS", "LOCOPS", "OPERWALL", "SNOTICE" -> {

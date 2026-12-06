@@ -2467,6 +2467,7 @@
     <string name="core_whois_actual_host">%1$s: 실제 호스트 정보</string>
     <string name="core_whois_metadata_set">%1$s %2$s (메타데이터 설정됨)</string>
     <string name="core_whois_secure">%1$s은(는) SSL로 연결되어 있습니다</string>
+    <string name="core_reop_entry">%1$s의 reop 목록: %2$s</string>
 
     <!-- IrcCore formatNumeric(): common errors and RPL_ADMIN -->
     <string name="core_err_no_such_nick_channel">그런 닉이나 채널이 없습니다</string>

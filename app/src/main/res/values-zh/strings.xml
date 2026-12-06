@@ -2467,6 +2467,7 @@
     <string name="core_whois_actual_host">%1$s：实际主机信息</string>
     <string name="core_whois_metadata_set">%1$s %2$s（元数据已设置）</string>
     <string name="core_whois_secure">%1$s 通过 SSL 连接</string>
+    <string name="core_reop_entry">%1$s 的 reop 列表：%2$s</string>
 
     <!-- IrcCore formatNumeric(): common errors and RPL_ADMIN -->
     <string name="core_err_no_such_nick_channel">没有这样的昵称或频道</string>

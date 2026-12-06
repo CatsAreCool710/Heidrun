@@ -2467,6 +2467,7 @@
     <string name="core_whois_actual_host">%1$s: informacje o rzeczywistym hoście</string>
     <string name="core_whois_metadata_set">%1$s %2$s (ustawiono metadane)</string>
     <string name="core_whois_secure">%1$s jest połączony przez SSL</string>
+    <string name="core_reop_entry">Lista reop dla %1$s: %2$s</string>
 
     <!-- IrcCore formatNumeric(): common errors and RPL_ADMIN -->
     <string name="core_err_no_such_nick_channel">Nie ma takiego nicka ani kanału</string>

@@ -2467,6 +2467,7 @@
     <string name="core_whois_actual_host">%1$s: фактичні дані хоста</string>
     <string name="core_whois_metadata_set">%1$s %2$s (метадані задано)</string>
     <string name="core_whois_secure">%1$s підключений через SSL</string>
+    <string name="core_reop_entry">Список reop для %1$s: %2$s</string>
 
     <!-- IrcCore formatNumeric(): common errors and RPL_ADMIN -->
     <string name="core_err_no_such_nick_channel">Немає такого ніка або каналу</string>

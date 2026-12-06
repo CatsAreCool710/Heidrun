@@ -2467,6 +2467,7 @@
     <string name="core_whois_actual_host">%1$s: gerçek ana makine bilgisi</string>
     <string name="core_whois_metadata_set">%1$s %2$s (üst veri ayarlandı)</string>
     <string name="core_whois_secure">%1$s SSL üzerinden bağlı</string>
+    <string name="core_reop_entry">%1$s için reop listesi: %2$s</string>
 
     <!-- IrcCore formatNumeric(): common errors and RPL_ADMIN -->
     <string name="core_err_no_such_nick_channel">Böyle bir nick veya kanal yok</string>

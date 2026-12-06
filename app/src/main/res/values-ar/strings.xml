@@ -2467,6 +2467,7 @@
     <string name="core_whois_actual_host">‏%1$s: معلومات المضيف الفعلي</string>
     <string name="core_whois_metadata_set">‏%1$s %2$s (تم ضبط البيانات الوصفية)</string>
     <string name="core_whois_secure">‏%1$s متصل عبر SSL</string>
+    <string name="core_reop_entry">قائمة reop لـ %1$s: %2$s</string>
 
     <!-- IrcCore formatNumeric(): common errors and RPL_ADMIN -->
     <string name="core_err_no_such_nick_channel">لا يوجد نيك أو قناة بهذا الاسم</string>

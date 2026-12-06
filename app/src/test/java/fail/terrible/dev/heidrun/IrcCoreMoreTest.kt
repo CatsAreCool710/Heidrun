@@ -111,6 +111,42 @@ class IrcCoreMoreTest {
         h.await<IrcEvent.AuthFailed> { it.source == "PASS" && it.reason == "Password incorrect, try again" }
     }
 
+    // Numerics that mean different things on different servers.
+
+    /** The text shown for [line], waited for after it. */
+    private fun IrcTestHarness.shown(line: String, marker: String): List<String> {
+        server.send(line)
+        sync(marker)
+        return events.filterIsInstance<IrcEvent.ServerText>().map { it.text }
+    }
+
+    @Test
+    fun aSecureConnectionOnBahamutAndNgircdIsAWhoisLine() {
+        val h = harness()
+        assertTrue(h.shown(":srv 275 me alice :is using a secure connection (SSL)", "a").contains("alice is using a secure connection (SSL)"))
+    }
+
+    @Test
+    fun ircnetsReopListIsntTakenForACountry() {
+        val h = harness()
+        // IRCnet: <client> <channel> <nick!user@host>, then 345.
+        val shown = h.shown(":srv 344 me #c bob!b@host.example", "a") + h.shown(":srv 345 me #c :End of Channel Reop List", "b")
+        assertTrue(shown.toString(), shown.contains("${R.string.core_reop_entry}(#c|bob!b@host.example)"))
+        assertTrue(shown.toString(), shown.contains("#c End of Channel Reop List"))
+        // UnrealIRCd's country, the other meaning, is still a WHOIS line.
+        assertTrue(h.shown(":srv 344 me alice GB :is connecting from United Kingdom", "c").contains("alice GB is connecting from United Kingdom"))
+    }
+
+    @Test
+    fun plexusUncapturedIsntAQuietEntry() {
+        val h = harness()
+        assertTrue(h.shown(":srv 728 me alice :is uncaptured", "a").contains("alice is uncaptured"))
+        assertFalse(h.events.any { it is IrcEvent.QuietListItem })
+        // Solanum's quiet entry still is one.
+        h.server.send(":srv 728 me #c q *!*@spam.example op 1700000000")
+        h.await<IrcEvent.QuietListItem> { it.channel == "#c" && it.mask == "*!*@spam.example" }
+    }
+
     // Bridges.
 
     @Test

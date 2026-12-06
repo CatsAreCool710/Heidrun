@@ -2467,6 +2467,7 @@
     <string name="core_whois_actual_host">%1$s: tényleges gépnév adatai</string>
     <string name="core_whois_metadata_set">%1$s %2$s (metaadat beállítva)</string>
     <string name="core_whois_secure">%1$s SSL kapcsolaton keresztül csatlakozik</string>
+    <string name="core_reop_entry">%1$s reop listája: %2$s</string>
 
     <!-- IrcCore formatNumeric(): common errors and RPL_ADMIN -->
     <string name="core_err_no_such_nick_channel">Nincs ilyen becenév vagy csatorna</string>

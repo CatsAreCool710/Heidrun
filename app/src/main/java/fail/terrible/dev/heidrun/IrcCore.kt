@@ -3228,7 +3228,7 @@ class IrcClient(val config: IrcConfig) {
 					// Every numeric an ircd may answer WHOIS with. Anything missing here is
 					// printed in the server buffer instead of beside the reply it belongs to.
 					val whoisCodes = setOf(
-						"276","301","307","310","311","312","313","317","318","319","320","330",
+						"275","276","301","307","310","311","312","313","317","318","319","320","330",
 						"335","337","338","339","344","350","378","379","760",
 						"616",
 						"401","406",

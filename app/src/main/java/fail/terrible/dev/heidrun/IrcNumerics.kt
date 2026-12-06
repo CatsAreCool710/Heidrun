@@ -54,6 +54,12 @@ internal fun IrcClient.buildNumericHandlers(
         itemNumeric to handler@{ msg, serverTimeMs, playbackHistory, nowMs ->
             val p = msg.params + listOfNotNull(msg.trailing)
             val chan = p.getOrNull(1) ?: return@handler
+            // Not about a channel, so another server's meaning, as Plexus's 728 "is uncaptured":
+            // shown as it came.
+            if (!isChannelName(chan)) {
+                send(IrcEvent.ServerText(p.drop(1).joinToString(" ") { stripIrcFormatting(it) }, code = msg.command))
+                return@handler
+            }
             val at = if (modeLetter != null && p.getOrNull(2) == modeLetter && p.size > 3) 3 else 2
             val mask = p.getOrNull(at) ?: return@handler
             val setBy = p.getOrNull(at + 1)

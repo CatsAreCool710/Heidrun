@@ -31,6 +31,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - When ZNC's own connection to the network comes back, Heidrun says so, takes up the new server's settings, nick and notify list, and no longer runs its connection setup again: connect commands, a second ISON poll and another playback request.
 - A SASL login that BitlBee turns down because its username isn't your nick, or that a server refuses because the account is locked, now fails with the server's reason, where connecting stopped at "Starting SASL".
 - On servers with WATCH, a full list now says who couldn't be added, and `WATCH S` shows its list as one line, where both came as raw numerics. `/monitor` on a server without MONITOR says how `/notify` works there instead of only that MONITOR is missing.
+- Replies that mean different things on different servers are read by what they say: IRCnet's reop list shows as one rather than as a WHOIS country, an oper's "is uncaptured" on Rizon is no longer taken for a quiet-list entry, and Bahamut's and ngIRCd's secure-connection line shows with the rest of a WHOIS.
 
 ## [1.9.6] 2026-12-04
 ### Added

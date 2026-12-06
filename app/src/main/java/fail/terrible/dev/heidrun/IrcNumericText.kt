@@ -27,11 +27,11 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
     if (code.length != 3 || !code.all { it.isDigit() }) return null
 
     // Don't double-emit for numerics that already have dedicated events.
-    // SASL numerics 903-908 are emitted as IrcEvent.Status/Error by IrcSession's
+    // SASL numerics 902-908 are emitted as IrcEvent.Status/Error by IrcSession's
     // CAP/SASL state machine; they must be suppressed here or the user sees the
     // success/failure message twice (once as a clean Status, once as raw ServerText).
-    // 900 (RPL_LOGGEDIN), 901 (RPL_LOGGEDOUT), and 902 (ERR_NICKLOCKED) are NOT
-    // handled by IrcSession, so they fall through to the generic ServerText path.
+    // 900 (RPL_LOGGEDIN) and 901 (RPL_LOGGEDOUT) are NOT handled by IrcSession, so they
+    // fall through to the generic ServerText path.
     if (code in setOf(
             "001","005","315","321","322","323","324","332","333","352","353","366","367","368","381",
             "433","442","471","472","473","474","475","476","477",
@@ -197,10 +197,20 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
             t ?: return null
             "$nick $t"
         }
-        "276", "310", "337", "339", "344", "350" -> {
-            // Whois lines this client has no special layout for: certificate fingerprint,
-            // helpop, free text, marks, country, gateway. Rendered like the rest of the
-            // whois reply rather than through the numeric-prefixed fallback.
+        // 344 is the WHOIS country on UnrealIRCd, but IRCnet's reop list (channel mode R):
+        // <client> <channel> <nick!user@host>, ended by 345.
+        "344" -> {
+            val chan = p(1) ?: return null
+            if (isChannelName(chan)) tr(R.string.core_reop_entry, chan, p(2) ?: return null)
+            else (msg.params.drop(2).map { stripIrcFormatting(it) } + listOfNotNull(t))
+                .filter { it.isNotBlank() }.joinToString(" ").takeIf { it.isNotBlank() }?.let { "$chan $it" }
+        }
+        "345" -> asSent()
+        "275", "276", "310", "337", "339", "350" -> {
+            // Whois lines this client has no special layout for: secure connection on Bahamut
+            // and ngIRCd (275, a STATS D line on ircu and UnrealIRCd, shown the same way),
+            // certificate fingerprint, helpop, free text, marks, gateway. Rendered like the
+            // rest of the whois reply rather than through the numeric-prefixed fallback.
             val nick = p(1) ?: return null
             val rest = (msg.params.drop(2).map { stripIrcFormatting(it) } + listOfNotNull(t))
                 .filter { it.isNotBlank() }.joinToString(" ")

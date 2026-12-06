@@ -41,6 +41,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Channel tools shows only the mode switches, key and limit the server has, as its CHANMODES lists them; on IRCnet, for one, there was a No colour switch the server refused.
 - /halfop and /dehalfop on a server without halfops, and /exceptlist and /invexlist on one without those lists, say so instead of sending a mode the server rejects.
 - /catchup reads the lines after the unread divider in the buffer you type it in; it always said there were no unread messages, as the buffer on screen counts none.
+- /speechignore with something that isn't a nick or channel, and /speechunignore with nothing, show what isn't read aloud; they said everything was, or that a blank name was read again.
 
 ## [1.9.6] 2026-12-04
 ### Added

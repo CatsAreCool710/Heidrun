@@ -116,17 +116,12 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
             null
         }
         "unread" -> { speakUnreadSummary(); null }
-        "speechignore" -> {
-            if (a.isEmpty()) {
-                if (s.speechIgnore.isEmpty()) str(R.string.speech_ignore_none)
-                else str(R.string.speech_ignore_list, s.speechIgnore.joinToString(", "))
-            } else if (!isIrcName(a)) str(R.string.speech_ignore_none)
-            else {
-                updateSettings { copy(speechIgnore = speechIgnore.filterNot { it.equals(a, ignoreCase = true) } + a) }
-                str(R.string.speech_ignored, a)
-            }
+        // With no name, or one that isn't a nick or channel, what's left out now.
+        "speechignore" -> if (a.isEmpty() || !isIrcName(a)) speechIgnoreList() else {
+            updateSettings { copy(speechIgnore = speechIgnore.filterNot { it.equals(a, ignoreCase = true) } + a) }
+            str(R.string.speech_ignored, a)
         }
-        "speechunignore" -> {
+        "speechunignore" -> if (a.isEmpty()) speechIgnoreList() else {
             updateSettings { copy(speechIgnore = speechIgnore.filterNot { it.equals(a, ignoreCase = true) }) }
             str(R.string.speech_unignored, a)
         }
@@ -151,4 +146,11 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
         }
         else -> null
     }
+}
+
+/** What /speechignore leaves out, or that nothing is, with how to leave something out. */
+private fun IrcViewModel.speechIgnoreList(): String {
+    val list = _state.value.settings.speechIgnore
+    return if (list.isEmpty()) appContext.getString(R.string.speech_ignore_none)
+    else appContext.getString(R.string.speech_ignore_list, list.joinToString(", "))
 }

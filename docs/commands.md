@@ -239,7 +239,7 @@ For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the 
 | `/quote <command>` | Alias for /raw — send a raw IRC line to the server |
 | `/sysinfo [part \| safe \| settings] [-show]` | Post your phone's details to the buffer: the parts switched on in Settings, Extras, System info, by default the app version, device and Android version, processor, memory, storage, graphics and uptime. A part's name, such as `battery`, `fold`, `screenreader` or `services`, sends just that one, on or off; `safe` sends the parts you have on but leaves out every one that reveals more, such as your screen reader or IP addresses; `-show` shows it to you without sending it; `settings` opens System info in Settings, to choose the parts. The device is named by maker and model; the name you gave the phone is sent only with the `devicename` part, which is off until you choose it. Needs **Use system info**, at the top of System info, off to start with; off, `/sysinfo` says so and sends nothing, and `settings` still opens it. |
 | `/flip` | Flip a table |
-| `/set [name] [value]` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one. See [Settings by command](reference.md#settings-by-command) |
+| `/set [name] [value] \| -default <name>` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one. See [Settings by command](reference.md#settings-by-command) |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |
 | `/chanset [speech\|mute\|highlight\|typing\|pin\|history\|log] [value]` | Show or change this buffer's own settings. `mute` takes on, off, or a length such as `30m`, `8h`, `1d` or `1w`; `pin` takes on or off; `history` takes on to always keep this buffer's history, off never to, or default to follow Keep history; `log` does the same for its text log and Enable logging. |
 | `/pin`, `/unpin` | Pin this channel or query to the top of its network in the buffer list, after the server buffer, or unpin it. `/pin up` and `/pin down` move it among the network's pins. |
@@ -291,7 +291,7 @@ What Heidrun itself does with each is in [ZNC](znc.md), [soju](soju.md) and [Erg
 | `/monitor +nick \| -nick \| C \| L \| S` | Watch for nicks coming online (IRCv3 MONITOR). Where the server has none, it says whether `/notify` works there by WATCH or by ISON |
 | `/notify [nick]` | Show the notify list, or add a nick to it; `-nick` takes it off, as `/unnotify` does |
 | `/unnotify <nick>` | Remove a nick from the notify list |
-| `/accept <nick>` | With user mode +g, which blocks private messages from people you haven't accepted, let this nick message you. `/accept -nick` removes them, `/accept *` lists everyone accepted |
+| `/accept <nick> \| -<nick> \| *` | With user mode +g, which blocks private messages from people you haven't accepted, let this nick message you. `/accept -nick` removes them, `/accept *` lists everyone accepted |
 | `/mentions` | Open the list of messages that mention you |
 | `/register [account] [email] <password>` | Create a services account (IRCv3 account-registration) |
 | `/verify [account] <code>` | Complete account verification (email/CAPTCHA code) |

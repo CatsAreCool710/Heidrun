@@ -70,4 +70,29 @@ class CommandHintsTest {
             .filterNot { Regex("`/" + Regex.escape(it) + "[ `]").containsMatchIn(doc) }
         assertEquals(emptyList<String>(), missing.sorted())
     }
+
+    /** A usage as written, with `|` unescaped and the spaces around it gone, to compare. */
+    private fun usage(u: String) = u.replace("\\|", "|").replace(Regex("\\s*\\|\\s*"), "|").trim()
+
+    @Test
+    fun aHintsUsageIsTheCommandsPages() {
+        // Where the page gives a command one row, its usage is the hint's: a hint that says an
+        // argument is needed, or leaves one out, while the page says otherwise, misleads one of them.
+        val doc = File("../docs/commands.md").readText()
+        val rows = Regex("^\\| `(/[^`]+)` \\|", RegexOption.MULTILINE).findAll(doc).map { usage(it.groupValues[1]) }
+            .groupBy { it.removePrefix("/").substringBefore(' ') }
+        // /sysinfo's hint names each part, where the page says "part".
+        val summarised = setOf("sysinfo")
+        val differ = IRC_COMMANDS.filter { it.usage.startsWith("/") && it.name !in summarised }
+            .mapNotNull { c -> rows[c.name]?.singleOrNull()?.takeIf { it != usage(c.usage) }?.let { "${c.usage}  /  $it" } }
+        assertEquals(emptyList<String>(), differ)
+    }
+
+    @Test
+    fun noCommandIsHandledTwice() {
+        // A command in a set handled first, such as the speech commands, never reaches a branch
+        // of its own further down: /lag's report of every network once never ran that way.
+        val handled = branches("IrcViewModelInput.kt", "        when (cmd) {\n            \"age\"", 12)
+        assertEquals(emptyList<String>(), (SPEECH_COMMANDS + LINK_COMMANDS).filter { it in handled }.sorted())
+    }
 }

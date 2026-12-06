@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import fail.terrible.dev.heidrun.connection.ConnectionConstants
+import kotlinx.coroutines.sync.withLock
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -183,7 +184,8 @@ class VmConnectionMoreTest : VmTest() {
         val h = app()
         val now = System.currentTimeMillis()
         val window = ConnectionConstants.FLAP_WINDOW_MS
-        h.suspending { h.repo.writeFlapPaused(mapOf("long ago" to now - 2 * window - 60_000, "lately" to now - 60_000)) }
+        // Under the app's own lock, as connecting also rewrites the store.
+        h.suspending { h.vm.flapPausedLock.withLock { h.repo.writeFlapPaused(mapOf("long ago" to now - 2 * window - 60_000, "lately" to now - 60_000)) } }
         h.vm.flapPaused.clear()
         h.vm.flapPausedLoaded = false
         h.suspending { h.vm.ensureFlapPausedLoaded() }

@@ -2558,6 +2558,7 @@ fun ChatScreen(
         canBan = canBan,
         canKick = canKick,
         canMode = canMode,
+        canGiveOp = isOp,
         confirmAutoAcceptFor = confirmAutoAcceptFor,
         onConfirmAutoAcceptForChange = { confirmAutoAcceptFor = it },
         isChannel = isChannel,

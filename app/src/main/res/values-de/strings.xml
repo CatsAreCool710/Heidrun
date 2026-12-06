@@ -1634,6 +1634,8 @@
     <string name="nick_privileges">Kanalrechte</string>
     <string name="nick_op">Op geben (+o)</string>
     <string name="nick_deop">Op entziehen (-o)</string>
+    <string name="nick_halfop">Halbop geben (+h)</string>
+    <string name="nick_dehalfop">Halbop entziehen (-h)</string>
     <string name="nick_voice">Voice geben (+v)</string>
     <string name="nick_devoice">Voice entziehen (-v)</string>
     <!-- IgnoreListScreen -->

@@ -1634,6 +1634,8 @@
     <string name="nick_privileges">Csatorna jogosultságok</string>
     <string name="nick_op">Op adása (+o)</string>
     <string name="nick_deop">Op elvétele (-o)</string>
+    <string name="nick_halfop">Félop adása (+h)</string>
+    <string name="nick_dehalfop">Félop elvétele (-h)</string>
     <string name="nick_voice">Voice (+v)</string>
     <string name="nick_devoice">Voice elvétele (-v)</string>
     <!-- IgnoreListScreen -->

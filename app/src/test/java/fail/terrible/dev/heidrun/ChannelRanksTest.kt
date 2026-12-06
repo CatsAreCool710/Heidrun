@@ -20,16 +20,24 @@ package fail.terrible.dev.heidrun
 
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
  * Channel ranks and modes as each server has them: which mode lets only registered users join,
  * and what the nick menu and the channel tools offer for halfops, voices and the ranks above.
  */
-class ChannelRanksTest {
+class ChannelRanksTest : VmTest() {
 
     private val harnesses = mutableListOf<IrcTestHarness>()
+
+    private val UNREAL = listOf(
+        ":srv 001 me :Welcome",
+        ":srv 005 me CHANTYPES=# PREFIX=(qaohv)~&@%+ CHANMODES=beI,fkL,lFH,cdimnprstzCDGKMNOPQRSTVZ :are supported",
+        ":srv 376 me :End of MOTD",
+    )
 
     private fun harness(vararg isupport: String) = IrcTestHarness(
         "echo-message",
@@ -37,7 +45,7 @@ class ChannelRanksTest {
     ).also { harnesses += it }
 
     @After
-    fun tearDown() = harnesses.forEach { it.close() }
+    fun closeClients() = harnesses.forEach { it.close() }
 
     @Test
     fun registeredOnlyIsTheModeEachServerUses() {
@@ -61,5 +69,37 @@ class ChannelRanksTest {
         assertEquals('r', ircu.await<IrcEvent.ISupport> { true }.registeredOnlyMode)
         val unreal = harness("CHANMODES=beI,fkL,lFH,cdimnprstzCDGKMNOPQRSTVZ PREFIX=(qaohv)~&@%+")
         assertEquals('R', unreal.await<IrcEvent.ISupport> { true }.registeredOnlyMode)
+    }
+
+    @Test
+    fun theNickMenuOffersEachRankTheServerHas() {
+        // An op on UnrealIRCd may give and take op, halfop and voice.
+        assertEquals(
+            listOf(RankAction('o', false), RankAction('h', false), RankAction('v', false)),
+            rankActions("qaohv", emptySet(), canGiveOp = true, canVoice = true),
+        )
+        // Libera has no halfops; a halfop may only voice.
+        assertEquals(listOf('o', 'v'), rankActions("ov", emptySet(), canGiveOp = true, canVoice = true).map { it.mode })
+        assertEquals(listOf('v'), rankActions("qaohv", emptySet(), canGiveOp = false, canVoice = true).map { it.mode })
+    }
+
+    @Test
+    fun aVoicedOpIsOfferedDevoiceAndAnOwnerWithoutOpIsOfferedOp() {
+        val both = rankActions("qaohv", setOf('o', 'v'), canGiveOp = true, canVoice = true)
+        assertTrue(both.first { it.mode == 'v' }.has)
+        val owner = rankActions("qaohv", setOf('q'), canGiveOp = true, canVoice = true)
+        assertFalse(owner.first { it.mode == 'o' }.has)
+    }
+
+    @Test
+    fun everyRankANickHoldsIsKnownNotOnlyTheOneShown() {
+        val h = app(caps = "echo-message multi-prefix", welcome = UNREAL)
+        h.join("#c", "~bob", "@+carol", "%dave")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.waitFor { h.vm.nickModes(h.netId, "#c", "dave").isNotEmpty() }
+        assertEquals(setOf('q'), h.vm.nickModes(h.netId, "#c", "bob"))
+        assertEquals(setOf('o', 'v'), h.vm.nickModes(h.netId, "#c", "Carol"))
+        assertEquals(setOf('h'), h.vm.nickModes(h.netId, "#c", "dave"))
+        assertEquals(emptySet<Char>(), h.vm.nickModes(h.netId, "#c", "nobody"))
     }
 }

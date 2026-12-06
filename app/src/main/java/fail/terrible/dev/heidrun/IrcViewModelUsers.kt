@@ -308,6 +308,12 @@ internal fun IrcViewModel.parseNickWithPrefixes(netId: String, display: String):
     return base to modes
 }
 
+/** Every rank mode [nick] holds in [channel], not only the highest the nick list shows. */
+fun IrcViewModel.nickModes(netId: String, channel: String, nick: String): Set<Char> =
+    runCatching {
+        chanNickStatus[resolveBufferKey(netId, channel)]?.get(casefoldText(netId, nick))?.toSet()
+    }.getOrNull().orEmpty()
+
 internal fun IrcViewModel.modeForPrefixSymbol(netId: String, sym: Char?): Char? {
     if (sym == null) return null
     val idx = prefixSymbols(netId).indexOf(sym)

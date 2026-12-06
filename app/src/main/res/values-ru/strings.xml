@@ -1634,6 +1634,8 @@
     <string name="nick_privileges">Права в канале</string>
     <string name="nick_op">Выдать оператора (+o)</string>
     <string name="nick_deop">Снять оператора (-o)</string>
+    <string name="nick_halfop">Выдать полуоператора (+h)</string>
+    <string name="nick_dehalfop">Снять полуоператора (-h)</string>
     <string name="nick_voice">Голос (+v)</string>
     <string name="nick_devoice">Снять голос (-v)</string>
     <!-- IgnoreListScreen -->

@@ -1634,6 +1634,8 @@
     <string name="nick_privileges">チャンネル権限</string>
     <string name="nick_op">オペレーター権限を付与 (+o)</string>
     <string name="nick_deop">オペレーター権限を剥奪 (-o)</string>
+    <string name="nick_halfop">ハーフオペレーター権限を付与 (+h)</string>
+    <string name="nick_dehalfop">ハーフオペレーター権限を剥奪 (-h)</string>
     <string name="nick_voice">発言権を付与 (+v)</string>
     <string name="nick_devoice">発言権を剥奪 (-v)</string>
     <!-- IgnoreListScreen -->

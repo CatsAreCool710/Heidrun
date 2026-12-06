@@ -83,6 +83,8 @@ import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.PersonRemove
 import fail.terrible.dev.heidrun.addToNotifyList
 import fail.terrible.dev.heidrun.bufferKey
+import fail.terrible.dev.heidrun.nickModes
+import fail.terrible.dev.heidrun.rankActions
 import fail.terrible.dev.heidrun.removeFromNotifyList
 import androidx.compose.material.icons.filled.Flag
 import fail.terrible.dev.heidrun.openReport
@@ -101,6 +103,8 @@ internal fun NickActionsSheet(
     canBan: Boolean,
     canKick: Boolean,
     canMode: Boolean,
+    /** Whether you may give and take op and halfop: an op or above. */
+    canGiveOp: Boolean = canMode,
     confirmAutoAcceptFor: String?,
     onConfirmAutoAcceptForChange: (String?) -> Unit,
     isChannel: Boolean,
@@ -453,11 +457,16 @@ internal fun NickActionsSheet(
                 )
 
                 // ── Channel privileges (ops only) ────────────────────────────
-                // Surfaces the +o/-o and +v/-v actions.
+                // Op, halfop and voice, given or taken, as the server has them.
                 if (isChannel && (canMode || canKick) && !selectedNick.equals(myNick, ignoreCase = true)) {
-                    val targetPrefix = nickDisplayByBase[selectedNick.lowercase()]?.let { nickPrefix(it) }
-                    val hasOp    = targetPrefix in listOf('~', '&', '@')
-                    val hasVoice = targetPrefix == '+'
+                    // Every rank the nick holds, not only the highest shown: an op may be voiced too.
+                    val conn = state.connections[selNetId]
+                    val pm = conn?.prefixModes ?: "qaohv"
+                    val held = viewModel?.nickModes(selNetId, selBufName, selectedNick).orEmpty().ifEmpty {
+                        val sym = nickDisplayByBase[selectedNick.lowercase()]?.let { nickPrefix(it) }
+                        val at = sym?.let { (conn?.prefixSymbols ?: "~&@%+").indexOf(it) } ?: -1
+                        pm.getOrNull(at)?.let { setOf(it) }.orEmpty()
+                    }
 
                     HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                     Text(
@@ -467,31 +476,22 @@ internal fun NickActionsSheet(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                     )
 
-                    // Op / deop
-                    if (canMode) {
+                    for (a in rankActions(pm, held, canGiveOp = canGiveOp, canVoice = canMode || canKick)) {
+                        val (give, take) = when (a.mode) {
+                            'o' -> R.string.nick_op to R.string.nick_deop
+                            'h' -> R.string.nick_halfop to R.string.nick_dehalfop
+                            else -> R.string.nick_voice to R.string.nick_devoice
+                        }
                         ActionRow(
-                            icon = Icons.Default.Shield,
-                            label = if (hasOp) stringResource(R.string.nick_deop) else stringResource(R.string.nick_op),
-                            tint = if (hasOp) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+                            icon = if (a.mode == 'v') Icons.Default.RecordVoiceOver else Icons.Default.Shield,
+                            label = stringResource(if (a.has) take else give),
+                            tint = if (a.has) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
                             onClick = {
-                                val sign = if (hasOp) "-o" else "+o"
-                                onSend("/mode $selBufName $sign $selectedNick")
+                                onSend("/mode $selBufName ${if (a.has) "-" else "+"}${a.mode} $selectedNick")
                                 onShowNickActionsChange(false)
                             }
                         )
                     }
-
-                    // Voice / devoice
-                    ActionRow(
-                        icon = Icons.Default.RecordVoiceOver,
-                        label = if (hasVoice) stringResource(R.string.nick_devoice) else stringResource(R.string.nick_voice),
-                        tint = if (hasVoice) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
-                        onClick = {
-                            val sign = if (hasVoice) "-v" else "+v"
-                            onSend("/mode $selBufName $sign $selectedNick")
-                            onShowNickActionsChange(false)
-                        }
-                    )
                 }
 
                 // ── Moderation (ops only) ────────────────────────────────────

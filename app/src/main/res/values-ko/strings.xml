@@ -1634,6 +1634,8 @@
     <string name="nick_privileges">채널 권한</string>
     <string name="nick_op">오퍼 부여 (+o)</string>
     <string name="nick_deop">오퍼 회수 (-o)</string>
+    <string name="nick_halfop">하프옵 부여 (+h)</string>
+    <string name="nick_dehalfop">하프옵 회수 (-h)</string>
     <string name="nick_voice">보이스 부여 (+v)</string>
     <string name="nick_devoice">보이스 회수 (-v)</string>
     <!-- IgnoreListScreen -->

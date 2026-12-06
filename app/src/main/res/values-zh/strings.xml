@@ -1634,6 +1634,8 @@
     <string name="nick_privileges">频道权限</string>
     <string name="nick_op">授予管理员（+o）</string>
     <string name="nick_deop">收回管理员（-o）</string>
+    <string name="nick_halfop">授予半操作员（+h）</string>
+    <string name="nick_dehalfop">收回半操作员（-h）</string>
     <string name="nick_voice">授予发言权（+v）</string>
     <string name="nick_devoice">收回发言权（-v）</string>
     <!-- IgnoreListScreen -->

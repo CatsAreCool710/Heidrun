@@ -1634,6 +1634,8 @@
     <string name="nick_privileges">Privilegi nel canale</string>
     <string name="nick_op">Assegna op (+o)</string>
     <string name="nick_deop">Rimuovi op (-o)</string>
+    <string name="nick_halfop">Assegna halfop (+h)</string>
+    <string name="nick_dehalfop">Rimuovi halfop (-h)</string>
     <string name="nick_voice">Voice (+v)</string>
     <string name="nick_devoice">Rimuovi voice (-v)</string>
     <!-- IgnoreListScreen -->

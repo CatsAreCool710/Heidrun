@@ -54,6 +54,21 @@ internal fun namesColumns(nicks: List<Pair<Char, String>>, maxWidth: Int, maxCol
     }
 }
 
+/** A rank the nick menu gives or takes: the channel mode [mode], and whether the nick [has] it. */
+internal data class RankAction(val mode: Char, val has: Boolean)
+
+/**
+ * The ranks the nick menu offers for a nick holding the rank modes [held], on a server whose
+ * PREFIX modes are [prefixModes]: op and halfop when [canGiveOp], voice when [canVoice], each
+ * only where the server has it.
+ */
+internal fun rankActions(prefixModes: String, held: Set<Char>, canGiveOp: Boolean, canVoice: Boolean): List<RankAction> =
+    listOfNotNull(
+        RankAction('o', 'o' in held).takeIf { canGiveOp && 'o' in prefixModes },
+        RankAction('h', 'h' in held).takeIf { canGiveOp && 'h' in prefixModes },
+        RankAction('v', 'v' in held).takeIf { canVoice && 'v' in prefixModes },
+    )
+
 /** How many of [modes] are ops (the op symbol or above in [prefixes]), halfops, voices and the rest, as irssi counts them. */
 internal fun namesCounts(modes: List<Char>, prefixes: String): IntArray {
     val opAt = prefixes.indexOf('@').let { if (it < 0) 0 else it }

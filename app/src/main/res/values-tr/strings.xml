@@ -1634,6 +1634,8 @@
     <string name="nick_privileges">Kanal yetkileri</string>
     <string name="nick_op">Op ver (+o)</string>
     <string name="nick_deop">Op al (-o)</string>
+    <string name="nick_halfop">Yarı op ver (+h)</string>
+    <string name="nick_dehalfop">Yarı op al (-h)</string>
     <string name="nick_voice">Voice ver (+v)</string>
     <string name="nick_devoice">Voice al (-v)</string>
     <!-- IgnoreListScreen -->

@@ -1622,6 +1622,8 @@
     <string name="nick_privileges">Channel privileges</string>
     <string name="nick_op">Give op (+o)</string>
     <string name="nick_deop">Take op (-o)</string>
+    <string name="nick_halfop">Give halfop (+h)</string>
+    <string name="nick_dehalfop">Take halfop (-h)</string>
     <string name="nick_voice">Voice (+v)</string>
     <string name="nick_devoice">Devoice (-v)</string>
     <!-- IgnoreListScreen -->

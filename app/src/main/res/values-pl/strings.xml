@@ -1634,6 +1634,8 @@
     <string name="nick_privileges">Uprawnienia na kanale</string>
     <string name="nick_op">Nadaj opa (+o)</string>
     <string name="nick_deop">Odbierz opa (-o)</string>
+    <string name="nick_halfop">Nadaj halfopa (+h)</string>
+    <string name="nick_dehalfop">Odbierz halfopa (-h)</string>
     <string name="nick_voice">Nadaj głos (+v)</string>
     <string name="nick_devoice">Odbierz głos (-v)</string>
     <!-- IgnoreListScreen -->

@@ -1634,6 +1634,8 @@
     <string name="nick_privileges">صلاحيات القناة</string>
     <string name="nick_op">منح op (‎+o)</string>
     <string name="nick_deop">سحب op (‎-o)</string>
+    <string name="nick_halfop">منح نصف مشغّل (‎+h)</string>
+    <string name="nick_dehalfop">سحب نصف مشغّل (‎-h)</string>
     <string name="nick_voice">منح voice (‎+v)</string>
     <string name="nick_devoice">سحب voice (‎-v)</string>
     <!-- IgnoreListScreen -->

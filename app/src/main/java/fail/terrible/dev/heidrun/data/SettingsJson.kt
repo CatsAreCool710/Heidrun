@@ -861,6 +861,7 @@ internal object SettingsJson {
                             fail.terrible.dev.heidrun.ZncPushMode.valueOf(o.optString("zncPushMode", "NONE"))
                         }.getOrDefault(fail.terrible.dev.heidrun.ZncPushMode.NONE),
                         tlsTofuFingerprint = o.optString("tlsTofuFingerprint", "").takeIf { it.isNotBlank() },
+                        hasConnected = o.optBoolean("hasConnected", false),
                         tlsAcceptedIdentities = run {
                             val arr = o.optJSONArray("tlsAcceptedIdentities") ?: return@run emptySet()
                             buildSet { for (i in 0 until arr.length()) arr.optString(i)?.takeIf { it.isNotBlank() }?.let { add(it) } }
@@ -997,6 +998,7 @@ internal object SettingsJson {
             o.put("sojuSharePins", n.sojuSharePins)
             o.put("zncPushMode", n.zncPushMode.name)
             if (n.tlsTofuFingerprint != null) o.put("tlsTofuFingerprint", n.tlsTofuFingerprint)
+            if (n.hasConnected) o.put("hasConnected", true)
             o.put("tlsHostnameGrace", n.tlsHostnameGrace)
             if (n.tlsAcceptedIdentities.isNotEmpty()) {
                 val arr = org.json.JSONArray()

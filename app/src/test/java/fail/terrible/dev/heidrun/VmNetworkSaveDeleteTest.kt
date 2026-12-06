@@ -30,13 +30,14 @@ class VmNetworkSaveDeleteTest : VmTest() {
     private fun VmHarness.profile() = vm.state.value.networks.first { it.id == netId }
     /**
      * Saves the network as [edit] changes it, and waits until it's saved: its passwords are
-     * left out of what's stored, so that's compared without them.
+     * left out of what's stored, so that's compared without them, and without what the app sets
+     * itself.
      */
     private fun VmHarness.save(edit: fail.terrible.dev.heidrun.data.NetworkProfile.() -> fail.terrible.dev.heidrun.data.NetworkProfile) {
         val wanted = vm.state.value.networks.first { it.id == netId }.edit()
         vm.saveEditingNetwork(wanted, null, false)
         val stored = wanted.copy(saslPassword = null, serverPassword = null, proxyPassword = null)
-        waitFor { vm.state.value.screen == AppScreen.NETWORKS && profile().copy(bouncerNetworkId = stored.bouncerNetworkId) == stored }
+        waitFor { vm.state.value.screen == AppScreen.NETWORKS && profile().copy(bouncerNetworkId = stored.bouncerNetworkId, hasConnected = stored.hasConnected) == stored }
     }
     private val secrets get() = { h: VmHarness -> h.repo.secretStore }
 

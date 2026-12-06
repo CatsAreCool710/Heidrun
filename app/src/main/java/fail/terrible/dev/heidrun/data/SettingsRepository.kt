@@ -907,6 +907,11 @@ data class NetworkProfile(
      * clears this set.
      */
     val tlsTofuFingerprints: Set<String> = emptySet(),
+    /**
+     * Has registered on this host and port at least once. Until then, a host that can't be
+     * reached halts reconnecting instead of retrying. Editing the host or port clears it.
+     */
+    val hasConnected: Boolean = false,
 
     /**
      * Certificate identities (SAN dNSNames, SAN IP addresses, and the subject CN) the user has

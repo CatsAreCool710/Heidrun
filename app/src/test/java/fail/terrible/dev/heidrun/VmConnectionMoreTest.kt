@@ -37,6 +37,7 @@ class VmConnectionMoreTest : VmTest() {
     private fun VmHarness.down() = waitFor { vm.state.value.connections[netId]?.connected != true }
     private fun VmHarness.backFor(n: Int) = waitFor { server.connections >= n && registered() }
     private fun VmHarness.status() = vm.state.value.connections[netId]?.status
+    private fun VmHarness.profile() = vm.state.value.networks.first { it.id == netId }
     private fun VmHarness.say(id: Int, vararg args: Any) = ctx.getString(id, *args)
 
     private fun VmHarness.idle(ms: Long) {
@@ -239,6 +240,40 @@ class VmConnectionMoreTest : VmTest() {
         val secs = h.lines("*server*").firstNotNullOf { wait.matchEntire(it) }.groupValues[1].toInt()
         // Twice it would be 10 minutes; the interval itself is the most it waits, give or take a tenth.
         assertTrue("$secs", secs in 270..330)
+    }
+
+    /** A port nothing listens on, so connecting is refused. */
+    private fun closedPort() = java.net.ServerSocket(0).use { it.localPort }
+
+    @Test
+    fun aHostNeverReachedHaltsReconnecting() {
+        val h = app(profile = { copy(port = closedPort()) }, registers = false)
+        h.waitFor { h.lines("*server*").any { it == "*** " + h.say(R.string.vm_halted_unreachable) } }
+        assertTrue(h.netId in h.vm.authBlockedReconnect)
+    }
+
+    @Test
+    fun aHostConnectedToBeforeIsTriedAgainAfterARestart() {
+        // Saved as having connected before the app was last closed, and down as it starts.
+        val h = app(profile = { copy(port = closedPort(), hasConnected = true) }, registers = false)
+        val wait = Regex("""\*\*\* Reconnecting in (\d+)s \(attempt \d+\)…""")
+        h.waitFor { h.lines("*server*").any { wait.matches(it) } }
+        assertFalse(h.netId in h.vm.authBlockedReconnect)
+        assertFalse(h.lines("*server*").any { it == "*** " + h.say(R.string.vm_halted_unreachable) })
+    }
+
+    @Test
+    fun connectingIsRememberedUntilTheHostOrPortChanges() {
+        val h = app()
+        h.waitFor { h.profile().hasConnected }
+        // Renaming it is still the same server.
+        h.vm.saveEditingNetwork(h.profile().copy(name = "Renamed"), null, false)
+        h.waitFor { h.profile().name == "Renamed" }
+        assertTrue(h.profile().hasConnected)
+        val port = closedPort()
+        h.vm.saveEditingNetwork(h.profile().copy(port = port), null, false)
+        h.waitFor { h.profile().port == port }
+        assertFalse(h.profile().hasConnected)
     }
 
     @Test

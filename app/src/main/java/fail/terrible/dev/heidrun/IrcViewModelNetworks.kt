@@ -898,6 +898,9 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
         val stored = _state.value.networks.firstOrNull { it.id == profile.id }
         // Set up push notifications sets this, maybe while the editor was open.
         if (stored != null) updated = updated.copy(zncPushMode = stored.zncPushMode)
+        // Connecting once vouches only for the host and port it connected to.
+        updated = updated.copy(hasConnected = stored != null && stored.hasConnected &&
+            stored.host.equals(updated.host, ignoreCase = true) && stored.port == updated.port)
         if (stored != null && updated.bouncerNetworkId != null && (
                 stored.bouncerKind != updated.bouncerKind ||
                 !stored.host.equals(updated.host, ignoreCase = true) || stored.port != updated.port ||

@@ -275,10 +275,12 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 return
                             }
                             // Only treat host-unreachable as a permanent halt if we never managed
-                            // to register on this server this session. A network that DID register
-                            // has a known-good host/port, so a sudden "unable to resolve host" /
-                            // "connection refused" is almost always transient.
-                            if (hostUnreachable && !everRegisteredThisSession.contains(netId)) {
+                            // to register on this host and port, this session or before. A network
+                            // that DID register has a known-good host/port, so a sudden "unable to
+                            // resolve host" / "connection refused" is almost always transient.
+                            val knownGood = everRegisteredThisSession.contains(netId) ||
+                                _state.value.networks.firstOrNull { it.id == netId }?.hasConnected == true
+                            if (hostUnreachable && !knownGood) {
                                 authBlockedReconnect.add(netId)
                                 appendConnStatus(
                                     netId = netId,
@@ -976,6 +978,11 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         // manual reconnect clears. A first connect doesn't arm it, so autojoin still opens
                         // a channel.
                         val firstRegistrationThisSession = everRegisteredThisSession.add(netId)
+                        if (profile != null && !profile.hasConnected) {
+                            viewModelScope.launch {
+                                runCatching { repo.updateNetworkProfile(netId) { it.copy(hasConnected = true) } }
+                            }
+                        }
                         if (!firstRegistrationThisSession) {
                             rt.suppressAutoJoinSwitchUntilMs =
                                 System.currentTimeMillis() + AUTO_JOIN_SWITCH_SUPPRESS_MS

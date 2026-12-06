@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">接続しています…</string>
     <string name="vm_status_reconnecting">再接続しています…</string>
     <string name="vm_status_reconnecting_in">%1$s 秒後に再接続…</string>
+    <string name="vm_rmreconns_done">再接続を止めました: %1$s</string>
+    <string name="vm_rmreconns_none">再接続を待っているネットワークはありません。</string>
     <string name="vm_status_paused_battery">一時停止中 (バッテリーセーバー)</string>
     <string name="vm_status_retrying">接続を再試行しています…</string>
     <string name="vm_status_connected_to">%1$s に接続済み</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">パターンに合う他の人のメッセージを隠す。* は何にでも一致</string>
     <string name="cmd_cap">このネットワークで使用中の IRCv3 機能を表示</string>
     <string name="cmd_reconnect">このネットワークから切断して再接続</string>
+    <string name="cmd_rmreconns">再接続を待っているすべてのネットワークの再接続を止め、切断したままにします</string>
     <string name="cmd_halfop">チャンネルで誰かにハーフオペを与える</string>
     <string name="cmd_dehalfop">誰かのハーフオペを外す</string>
     <string name="cmd_whowas">去った人についてサーバーに問い合わせる</string>

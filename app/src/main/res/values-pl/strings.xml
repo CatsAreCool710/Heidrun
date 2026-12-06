@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">Łączenie…</string>
     <string name="vm_status_reconnecting">Ponowne łączenie…</string>
     <string name="vm_status_reconnecting_in">Ponowne łączenie za %1$s s…</string>
+    <string name="vm_rmreconns_done">Zatrzymano ponowne łączenie: %1$s</string>
+    <string name="vm_rmreconns_none">Żadna sieć nie czeka na ponowne połączenie.</string>
     <string name="vm_status_paused_battery">Wstrzymano (oszczędzanie baterii)</string>
     <string name="vm_status_retrying">Ponawianie próby połączenia…</string>
     <string name="vm_status_connected_to">Połączono z %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">Ukryj cudze wiadomości pasujące do wzorca; * oznacza cokolwiek</string>
     <string name="cmd_cap">Pokaż używane w tej sieci możliwości IRCv3</string>
     <string name="cmd_reconnect">Rozłącz się z tą siecią i połącz ponownie</string>
+    <string name="cmd_rmreconns">Zatrzymuje ponowne łączenie każdej sieci, która na nie czeka, i zostawia ją rozłączoną</string>
     <string name="cmd_halfop">Daj komuś halfopa na kanale</string>
     <string name="cmd_dehalfop">Odbierz komuś halfopa</string>
     <string name="cmd_whowas">Zapytaj serwer o kogoś, kto wyszedł</string>

@@ -1175,6 +1175,21 @@ fun IrcViewModel.reconnectNetwork(netId: String) {
 }
 
 /**
+ * /rmreconns: stop every network waiting to reconnect, or trying to, leaving it disconnected,
+ * and say which in [key]. One already connected, or halted until you reconnect, isn't waiting.
+ */
+fun IrcViewModel.rmreconnsCommand(key: String) {
+    val st = _state.value
+    val waiting = st.networks.filter { n ->
+        n.id in desiredConnected && st.connections[n.id]?.connected != true && n.id !in authBlockedReconnect
+    }
+    for (n in waiting) disconnectNetwork(n.id)
+    val text = if (waiting.isEmpty()) appContext.getString(R.string.vm_rmreconns_none)
+        else appContext.getString(R.string.vm_rmreconns_done, waiting.joinToString(", ") { networkDisplayName(it.id) })
+    append(key, from = null, text = "*** $text", isLocal = true, doNotify = false)
+}
+
+/**
  * User-requested full shutdown ("Exit").
  *
  * We aggressively suppress auto-reconnect + foreground-service restarts so the user doesn't

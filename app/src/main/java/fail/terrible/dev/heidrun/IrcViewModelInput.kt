@@ -663,6 +663,7 @@ private suspend fun IrcViewModel.runSingleInput(
             "allchan" -> { allchanCommand(netId, currentKey, cmdLine.substringAfter(' ', "")); return }
             "cap" -> { capCommand(netId, currentKey); return }
             "reconnect" -> { reconnectNetwork(netId); return }
+            "rmreconns" -> { rmreconnsCommand(currentKey); return }
             "hilight", "dehilight" -> { hilightCommand(currentKey, cmd, cmdLine.substringAfter(' ', "")); return }
             "filter" -> { filterCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
 

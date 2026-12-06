@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">Connessione…</string>
     <string name="vm_status_reconnecting">Riconnessione…</string>
     <string name="vm_status_reconnecting_in">Riconnessione tra %1$ss…</string>
+    <string name="vm_rmreconns_done">Riconnessione fermata: %1$s</string>
+    <string name="vm_rmreconns_none">Nessuna rete è in attesa di riconnettersi.</string>
     <string name="vm_status_paused_battery">In pausa (risparmio energetico)</string>
     <string name="vm_status_retrying">Nuovo tentativo di connessione…</string>
     <string name="vm_status_connected_to">Connesso a %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">Nascondi i messaggi altrui che corrispondono a uno schema; * sta per qualsiasi cosa</string>
     <string name="cmd_cap">Mostra le capacità IRCv3 in uso su questa rete</string>
     <string name="cmd_reconnect">Disconnettiti da questa rete e riconnettiti</string>
+    <string name="cmd_rmreconns">Ferma la riconnessione di ogni rete in attesa, lasciandola disconnessa</string>
     <string name="cmd_halfop">Dai il mezzo operatore a qualcuno in un canale</string>
     <string name="cmd_dehalfop">Togli il mezzo operatore a qualcuno</string>
     <string name="cmd_whowas">Chiedi al server di qualcuno che se n\'è andato</string>

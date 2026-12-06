@@ -182,6 +182,7 @@ For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the 
 | `/links` | Ask the server which servers make up the network |
 | `/map` | Ask the server for a map of the network's servers |
 | `/reconnect` | Disconnect from this network and connect again |
+| `/rmreconns` | Stop every network that's waiting to reconnect, or trying to, and leave it disconnected; one already connected isn't touched |
 
 ## Direct chats and file transfers (DCC)
 

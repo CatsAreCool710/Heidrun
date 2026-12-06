@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">Подключение…</string>
     <string name="vm_status_reconnecting">Переподключение…</string>
     <string name="vm_status_reconnecting_in">Переподключение через %1$sс…</string>
+    <string name="vm_rmreconns_done">Переподключение остановлено: %1$s</string>
+    <string name="vm_rmreconns_none">Нет сетей, ожидающих переподключения.</string>
     <string name="vm_status_paused_battery">Приостановлено (энергосбережение)</string>
     <string name="vm_status_retrying">Повторная попытка подключения…</string>
     <string name="vm_status_connected_to">Подключено к %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">Скрывать чужие сообщения по шаблону; * означает что угодно</string>
     <string name="cmd_cap">Показать используемые в этой сети возможности IRCv3</string>
     <string name="cmd_reconnect">Отключиться от этой сети и подключиться снова</string>
+    <string name="cmd_rmreconns">Остановить переподключение всех ожидающих сетей, оставив их отключёнными</string>
     <string name="cmd_halfop">Дать кому-то полуоператора в канале</string>
     <string name="cmd_dehalfop">Снять с кого-то полуоператора</string>
     <string name="cmd_whowas">Спросить сервер о том, кто ушёл</string>

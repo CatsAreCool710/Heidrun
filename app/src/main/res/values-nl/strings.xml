@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">Verbinden…</string>
     <string name="vm_status_reconnecting">Opnieuw verbinden…</string>
     <string name="vm_status_reconnecting_in">Opnieuw verbinden over %1$ss…</string>
+    <string name="vm_rmreconns_done">Opnieuw verbinden gestopt: %1$s</string>
+    <string name="vm_rmreconns_none">Geen netwerk wacht om opnieuw te verbinden.</string>
     <string name="vm_status_paused_battery">Gepauzeerd (batterijbesparing)</string>
     <string name="vm_status_retrying">Opnieuw proberen te verbinden…</string>
     <string name="vm_status_connected_to">Verbonden met %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">Berichten van anderen verbergen die bij een patroon passen; * staat voor alles</string>
     <string name="cmd_cap">De IRCv3-mogelijkheden tonen die op dit netwerk in gebruik zijn</string>
     <string name="cmd_reconnect">De verbinding met dit netwerk verbreken en opnieuw verbinden</string>
+    <string name="cmd_rmreconns">Stop het opnieuw verbinden van elk netwerk dat erop wacht; het blijft verbroken</string>
     <string name="cmd_halfop">Iemand halfop geven in een kanaal</string>
     <string name="cmd_dehalfop">Iemands halfop afnemen</string>
     <string name="cmd_whowas">De server vragen naar iemand die is vertrokken</string>

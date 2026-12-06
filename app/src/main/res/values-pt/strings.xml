@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">A ligar…</string>
     <string name="vm_status_reconnecting">A religar…</string>
     <string name="vm_status_reconnecting_in">A religar dentro de %1$ss…</string>
+    <string name="vm_rmreconns_done">Reconexão parada: %1$s</string>
+    <string name="vm_rmreconns_none">Nenhuma rede está à espera de reconectar.</string>
     <string name="vm_status_paused_battery">Em pausa (poupança de bateria)</string>
     <string name="vm_status_retrying">A tentar ligar novamente…</string>
     <string name="vm_status_connected_to">Ligado a %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">Oculta mensagens de outros que combinam com um padrão; * vale por qualquer coisa</string>
     <string name="cmd_cap">Mostra as capacidades IRCv3 em uso nesta rede</string>
     <string name="cmd_reconnect">Desconecta desta rede e conecta de novo</string>
+    <string name="cmd_rmreconns">Para a reconexão de cada rede que a aguarda, deixando-a desconectada</string>
     <string name="cmd_halfop">Dá meio operador a alguém num canal</string>
     <string name="cmd_dehalfop">Tira o meio operador de alguém</string>
     <string name="cmd_whowas">Pergunta ao servidor sobre alguém que saiu</string>

@@ -2241,6 +2241,8 @@
     <string name="vm_status_connecting">Connecting…</string>
     <string name="vm_status_reconnecting">Reconnecting…</string>
     <string name="vm_status_reconnecting_in">Reconnecting in %1$ss…</string>
+    <string name="vm_rmreconns_done">Stopped reconnecting: %1$s</string>
+    <string name="vm_rmreconns_none">No network is waiting to reconnect.</string>
     <string name="vm_status_paused_battery">Paused (battery saver)</string>
     <string name="vm_status_retrying">Retrying to connect…</string>
     <string name="vm_status_connected_to">Connected to %1$s</string>
@@ -3019,6 +3021,7 @@
     <string name="cmd_filter">Hide others\' messages matching a pattern; * stands for anything</string>
     <string name="cmd_cap">Show the IRCv3 capabilities in use on this network</string>
     <string name="cmd_reconnect">Disconnect from this network and connect again</string>
+    <string name="cmd_rmreconns">Stop every network waiting to reconnect, leaving it disconnected</string>
     <string name="cmd_halfop">Give someone half-op in a channel</string>
     <string name="cmd_dehalfop">Take someone\'s half-op away</string>
     <string name="cmd_whowas">Ask the server about someone who has left</string>

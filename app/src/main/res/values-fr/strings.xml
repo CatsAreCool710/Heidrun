@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">Connexion…</string>
     <string name="vm_status_reconnecting">Reconnexion…</string>
     <string name="vm_status_reconnecting_in">Reconnexion dans %1$ss…</string>
+    <string name="vm_rmreconns_done">Reconnexion arrêtée : %1$s</string>
+    <string name="vm_rmreconns_none">Aucun réseau n\'attend de reconnexion.</string>
     <string name="vm_status_paused_battery">En pause (économiseur de batterie)</string>
     <string name="vm_status_retrying">Nouvelle tentative de connexion…</string>
     <string name="vm_status_connected_to">Connecté à %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">Masquer les messages des autres qui correspondent à un motif ; * remplace n\'importe quoi</string>
     <string name="cmd_cap">Afficher les capacités IRCv3 utilisées sur ce réseau</string>
     <string name="cmd_reconnect">Se déconnecter de ce réseau et se reconnecter</string>
+    <string name="cmd_rmreconns">Arrête la reconnexion de chaque réseau qui l\'attend, et le laisse déconnecté</string>
     <string name="cmd_halfop">Donner le statut de demi-opérateur à quelqu\'un dans un salon</string>
     <string name="cmd_dehalfop">Retirer le statut de demi-opérateur à quelqu\'un</string>
     <string name="cmd_whowas">Demander au serveur des infos sur quelqu\'un qui est parti</string>

@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">Kapcsolódás…</string>
     <string name="vm_status_reconnecting">Újracsatlakozás…</string>
     <string name="vm_status_reconnecting_in">Újracsatlakozás %1$s mp múlva…</string>
+    <string name="vm_rmreconns_done">Újracsatlakozás leállítva: %1$s</string>
+    <string name="vm_rmreconns_none">Egy hálózat sem vár újracsatlakozásra.</string>
     <string name="vm_status_paused_battery">Szüneteltetve (akkumulátorkímélő mód)</string>
     <string name="vm_status_retrying">Újrapróbálkozás a csatlakozással…</string>
     <string name="vm_status_connected_to">Kapcsolódva ehhez: %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">Mások mintának megfelelő üzeneteinek elrejtése; a * bármit jelent</string>
     <string name="cmd_cap">A hálózaton használt IRCv3-képességek megjelenítése</string>
     <string name="cmd_reconnect">Lecsatlakozás a hálózatról, majd újracsatlakozás</string>
+    <string name="cmd_rmreconns">Leállítja minden újracsatlakozásra váró hálózat újracsatlakozását, és bontva hagyja</string>
     <string name="cmd_halfop">Félop jog adása valakinek egy csatornán</string>
     <string name="cmd_dehalfop">Valaki félop jogának elvétele</string>
     <string name="cmd_whowas">A szerver megkérdezése valakiről, aki kilépett</string>

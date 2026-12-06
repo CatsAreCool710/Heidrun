@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">جارٍ الاتصال…</string>
     <string name="vm_status_reconnecting">جارٍ إعادة الاتصال…</string>
     <string name="vm_status_reconnecting_in">إعادة الاتصال بعد %1$s ثانية…</string>
+    <string name="vm_rmreconns_done">أُوقفت إعادة الاتصال: %1$s</string>
+    <string name="vm_rmreconns_none">لا توجد شبكة تنتظر إعادة الاتصال.</string>
     <string name="vm_status_paused_battery">متوقف مؤقتاً (موفّر الطاقة)</string>
     <string name="vm_status_retrying">جارٍ إعادة محاولة الاتصال…</string>
     <string name="vm_status_connected_to">متصل بـ %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">أخفِ رسائل الآخرين المطابقة لنمط؛ * تعني أي شيء</string>
     <string name="cmd_cap">اعرض قدرات IRCv3 المستخدمة على هذه الشبكة</string>
     <string name="cmd_reconnect">اقطع الاتصال بهذه الشبكة واتصل مجددًا</string>
+    <string name="cmd_rmreconns">أوقف إعادة الاتصال لكل شبكة تنتظرها، واتركها غير متصلة</string>
     <string name="cmd_halfop">امنح شخصًا صلاحية نصف مشرف في قناة</string>
     <string name="cmd_dehalfop">اسحب صلاحية نصف المشرف من شخص</string>
     <string name="cmd_whowas">اسأل الخادم عن شخص غادر</string>

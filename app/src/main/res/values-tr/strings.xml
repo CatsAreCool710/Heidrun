@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">Bağlanılıyor…</string>
     <string name="vm_status_reconnecting">Yeniden bağlanılıyor…</string>
     <string name="vm_status_reconnecting_in">%1$s saniye içinde yeniden bağlanılacak…</string>
+    <string name="vm_rmreconns_done">Yeniden bağlanma durduruldu: %1$s</string>
+    <string name="vm_rmreconns_none">Yeniden bağlanmayı bekleyen ağ yok.</string>
     <string name="vm_status_paused_battery">Duraklatıldı (pil tasarrufu)</string>
     <string name="vm_status_retrying">Bağlanmak yeniden deneniyor…</string>
     <string name="vm_status_connected_to">Bağlandı: %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">Bir kalıba uyan başkalarının iletilerini gizler; * her şey demektir</string>
     <string name="cmd_cap">Bu ağda kullanılan IRCv3 yeteneklerini gösterir</string>
     <string name="cmd_reconnect">Bu ağdan ayrılıp yeniden bağlanır</string>
+    <string name="cmd_rmreconns">Yeniden bağlanmayı bekleyen her ağın yeniden bağlanmasını durdurur, bağlantısız bırakır</string>
     <string name="cmd_halfop">Birine kanalda yarı operatörlük verir</string>
     <string name="cmd_dehalfop">Birinin yarı operatörlüğünü alır</string>
     <string name="cmd_whowas">Ayrılmış biri hakkında sunucuya sorar</string>

@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">正在连接…</string>
     <string name="vm_status_reconnecting">正在重连…</string>
     <string name="vm_status_reconnecting_in">将在 %1$s 秒后重连…</string>
+    <string name="vm_rmreconns_done">已停止重连：%1$s</string>
+    <string name="vm_rmreconns_none">没有等待重连的网络。</string>
     <string name="vm_status_paused_battery">已暂停（省电模式）</string>
     <string name="vm_status_retrying">正在重试连接…</string>
     <string name="vm_status_connected_to">已连接到 %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">隐藏他人符合模式的消息；* 代表任意内容</string>
     <string name="cmd_cap">显示此网络在用的 IRCv3 功能</string>
     <string name="cmd_reconnect">断开此网络并重新连接</string>
+    <string name="cmd_rmreconns">停止所有等待重连的网络的重连，并保持断开</string>
     <string name="cmd_halfop">在频道中给某人半管理员</string>
     <string name="cmd_dehalfop">取消某人的半管理员</string>
     <string name="cmd_whowas">向服务器查询已离开的人</string>

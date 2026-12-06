@@ -2253,6 +2253,8 @@
     <string name="vm_status_connecting">Verbinde…</string>
     <string name="vm_status_reconnecting">Verbinde neu…</string>
     <string name="vm_status_reconnecting_in">Neuer Verbindungsversuch in %1$ss…</string>
+    <string name="vm_rmreconns_done">Neuverbindung abgebrochen: %1$s</string>
+    <string name="vm_rmreconns_none">Kein Netzwerk wartet auf eine Neuverbindung.</string>
     <string name="vm_status_paused_battery">Pausiert (Energiesparmodus)</string>
     <string name="vm_status_retrying">Neuer Verbindungsversuch…</string>
     <string name="vm_status_connected_to">Verbunden mit %1$s</string>
@@ -3027,6 +3029,7 @@
     <string name="cmd_filter">Nachrichten anderer ausblenden, die einem Muster entsprechen; * steht für alles</string>
     <string name="cmd_cap">Die auf diesem Netzwerk genutzten IRCv3-Fähigkeiten zeigen</string>
     <string name="cmd_reconnect">Von diesem Netzwerk trennen und neu verbinden</string>
+    <string name="cmd_rmreconns">Wartende Neuverbindungen aller Netzwerke abbrechen; sie bleiben getrennt</string>
     <string name="cmd_halfop">Jemandem Halfop in einem Kanal geben</string>
     <string name="cmd_dehalfop">Jemandem Halfop nehmen</string>
     <string name="cmd_whowas">Den Server nach jemandem fragen, der gegangen ist</string>

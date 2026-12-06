@@ -110,4 +110,22 @@ class ChannelRanksTest : VmTest() {
         assertTrue(maySetMode('s', isOp = true, isHalfOp = true))
         assertFalse(maySetMode('m', isOp = false, isHalfOp = false))
     }
+
+    @Test
+    fun theSwitchesFollowTheModesTheServerHas() {
+        // IRCnet: no colour or CTCP modes to switch.
+        val ircnet = channelModeLetters("beIR,k,l,imnpstaqr")!!
+        assertEquals("klimnpstaqr", ircnet)
+        assertFalse('c' in ircnet || 'C' in ircnet)
+        assertNull(channelModeLetters(null))
+        val h = app(welcome = listOf(
+            ":srv 001 me :Welcome",
+            ":srv 005 me CHANTYPES=#&!+ PREFIX=(ov)@+ CHANMODES=beIR,k,l,imnpstaqr :are supported",
+            ":srv 376 me :End of MOTD",
+        ))
+        h.waitFor { h.vm.state.value.connections[h.netId]?.channelModes != null }
+        assertEquals("klimnpstaqr", h.vm.state.value.connections[h.netId]?.channelModes)
+        assertNull(h.vm.state.value.connections[h.netId]?.registeredOnlyMode)
+    }
 }
+

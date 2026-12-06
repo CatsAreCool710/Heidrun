@@ -38,6 +38,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - The Channel tools switch for registered users only sets +R on UnrealIRCd, InspIRCd, Hybrid, Bahamut and Ergo, where +r is only for services, and is not shown on IRCnet, where +r means something else.
 - The nick menu offers Devoice for an op who is also voiced, and Give op for an owner or admin without op; it went by the one rank the nick list shows.
 - Halfops can ban and set the channel modes their server lets them from the nick menu and Channel tools, which offered them only to ops.
+- Channel tools shows only the mode switches, key and limit the server has, as its CHANMODES lists them; on IRCnet, for one, there was a No colour switch the server refused.
 
 ## [1.9.6] 2026-12-04
 ### Added

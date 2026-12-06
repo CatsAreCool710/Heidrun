@@ -819,6 +819,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 prefixModes = ev.prefixModes,
                                 prefixSymbols = ev.prefixSymbols,
                                 registeredOnlyMode = ev.registeredOnlyMode,
+                                channelModes = channelModeLetters(ev.chanModes),
                             )
                         }
 

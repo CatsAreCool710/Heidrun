@@ -2288,7 +2288,8 @@ fun ChatScreen(
         onShowChanOpsChange = { showChanOps = it },
         topic = topic,
         registeredOnlyMode = selConn?.registeredOnlyMode ?: 'r',
-        maySet = { maySetMode(it, isOp, isHalfOpOrAbove) },
+        // What your rank may set, of what the server has.
+        maySet = { m -> maySetMode(m, isOp, isHalfOpOrAbove) && selConn?.channelModes?.let { m in it } != false },
     )
 
     // IRCop tools

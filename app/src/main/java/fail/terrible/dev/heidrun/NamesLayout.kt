@@ -80,6 +80,10 @@ internal const val HALFOP_MODES = "beIiklmntCMRv"
 internal fun maySetMode(mode: Char, isOp: Boolean, isHalfOp: Boolean): Boolean =
     isOp || (isHalfOp && mode in HALFOP_MODES)
 
+/** The channel modes other than lists in CHANMODES [chanModes]: those with a value and the switches. Null without it. */
+internal fun channelModeLetters(chanModes: String?): String? =
+    chanModes?.split(',')?.drop(1)?.joinToString("")
+
 /** How many of [modes] are ops (the op symbol or above in [prefixes]), halfops, voices and the rest, as irssi counts them. */
 internal fun namesCounts(modes: List<Char>, prefixes: String): IntArray {
     val opAt = prefixes.indexOf('@').let { if (it < 0) 0 else it }

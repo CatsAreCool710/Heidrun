@@ -49,6 +49,7 @@ A channel's modes are letters that say how it works. `/mode #channel` shows them
 | `+t` | Only ops can change the topic. |
 | `+s` | Secret: the channel isn't shown in `/list`. |
 | `+l` | Limit: only so many people can be in it. |
+| `+R` or `+r` | Registered only: you must be logged in to your account to join. Most networks use `+R`; Libera and Undernet use `+r`. Heidrun's Channel tools uses the right one. |
 | `+b` | Ban: a nick or address that can't join. |
 
 ## Getting along

@@ -282,4 +282,23 @@ class VmCoreTest : VmTest() {
         h.sent { it == "MARKREAD #c timestamp=2026-12-05T11:00:00.000Z" }
         assertFalse(h.server.pending().any { "2026-12-05T10:00:00.000Z" in it && it.startsWith("MARKREAD") })
     }
+
+    // A bouncer's own connection to the network coming back.
+
+    @Test
+    fun aBouncerReconnectingDoesntRunTheConnectionSetupAgain() {
+        val h = app(profile = { copy(isBouncer = true, bouncerKind = BouncerKind.ZNC, autoCommandsText = "/msg bot hello") })
+        h.sent { it == "PRIVMSG bot :hello" }
+        h.join("#c", "alice", "bob")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.server.send(":srv 001 me :Welcome")
+        h.server.send(":srv 005 me CHANTYPES=# PREFIX=(ov)@+ :are supported")
+        h.hear(":srv 376 me :End of MOTD")
+        // ZNC joins again and passes the join on: the same conversation, its members as they are now.
+        h.join("#c", "carol")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.waitFor { h.vm.state.value.nicklists[h.vm.bufKey(h.netId, "#c")].orEmpty().map { it.trimStart('@', '+') }.toSet() == setOf("me", "carol") }
+        assertEquals(1, h.vm.state.value.buffers.keys.count { it == h.vm.bufKey(h.netId, "#c") })
+        assertEquals(1, h.server.pending().count { it == "PRIVMSG bot :hello" })
+    }
 }

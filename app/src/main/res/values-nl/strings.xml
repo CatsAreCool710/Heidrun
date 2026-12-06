@@ -2401,6 +2401,7 @@
     <string name="core_sets_mode">%1$s stelt modus %2$s%3$s in</string>
     <string name="core_invited_to">%1$s heeft %2$s uitgenodigd voor %3$s</string>
     <string name="core_bouncer_error">Bouncerfout: %1$s</string>
+    <string name="core_bouncer_reconnected">De bouncer is opnieuw met het netwerk verbonden.</string>
     <string name="core_channel_renamed">Kanaal hernoemd: %1$s → %2$s</string>
     <string name="core_channel_renamed_reason">Kanaal hernoemd: %1$s → %2$s (%3$s)</string>
     <string name="core_account_registered">Account %1$s geregistreerd. Je bent nu ingelogd.</string>

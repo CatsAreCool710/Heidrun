@@ -145,6 +145,18 @@ internal fun IrcClient.buildNumericHandlers(
         "001" to handler@{ msg, _, _, _ ->
             // Welcome: <me> ...
             val me = msg.params.getOrNull(0) ?: config.nick
+            // A second welcome on this connection: the bouncer's own connection to the network
+            // came back, and ZNC passes the new 001-005 on. Take the new server's ISUPPORT fresh
+            // and send the notify list and SILENCE again once it's known, but don't set up the
+            // connection again: no second ISON loop, playback, identify or connect commands.
+            if (registered) {
+                resetServerFeatures()
+                val old = currentNick
+                currentNick = me
+                if (!nickEquals(old, me)) send(IrcEvent.NickChanged(old, me))
+                send(IrcEvent.ServerText("*** " + tr(R.string.core_bouncer_reconnected), code = msg.command))
+                return@handler
+            }
             currentNick = me
             registered = true
             registrationWatchdogJob.cancel()  // 001 received — connection is live

@@ -2401,6 +2401,7 @@
     <string name="core_sets_mode">%1$s 设置了模式 %2$s%3$s</string>
     <string name="core_invited_to">%1$s 邀请 %2$s 加入 %3$s</string>
     <string name="core_bouncer_error">bouncer 错误：%1$s</string>
+    <string name="core_bouncer_reconnected">bouncer 已重新连接到网络。</string>
     <string name="core_channel_renamed">频道已改名：%1$s → %2$s</string>
     <string name="core_channel_renamed_reason">频道已改名：%1$s → %2$s（%3$s）</string>
     <string name="core_account_registered">账号 %1$s 已注册。你现在已登录。</string>

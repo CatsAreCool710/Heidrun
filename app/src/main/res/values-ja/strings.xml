@@ -2401,6 +2401,7 @@
     <string name="core_sets_mode">%1$s がモード %2$s%3$s を設定しました</string>
     <string name="core_invited_to">%1$s が %2$s を %3$s に招待しました</string>
     <string name="core_bouncer_error">バウンサーのエラー: %1$s</string>
+    <string name="core_bouncer_reconnected">バウンサーがネットワークに再接続しました。</string>
     <string name="core_channel_renamed">チャンネル名が変わりました: %1$s → %2$s</string>
     <string name="core_channel_renamed_reason">チャンネル名が変わりました: %1$s → %2$s (%3$s)</string>
     <string name="core_account_registered">アカウント %1$s を登録しました。ログイン済みです。</string>

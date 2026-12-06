@@ -2401,6 +2401,7 @@
     <string name="core_sets_mode">%1$s módot állít: %2$s%3$s</string>
     <string name="core_invited_to">%1$s meghívta őt: %2$s ide: %3$s</string>
     <string name="core_bouncer_error">Bouncer hiba: %1$s</string>
+    <string name="core_bouncer_reconnected">A bouncer újra csatlakozott a hálózathoz.</string>
     <string name="core_channel_renamed">Csatorna átnevezve: %1$s → %2$s</string>
     <string name="core_channel_renamed_reason">Csatorna átnevezve: %1$s → %2$s (%3$s)</string>
     <string name="core_account_registered">A(z) %1$s fiók regisztrálva. Most már be vagy jelentkezve.</string>

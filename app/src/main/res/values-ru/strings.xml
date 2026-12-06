@@ -2401,6 +2401,7 @@
     <string name="core_sets_mode">%1$s устанавливает режим %2$s%3$s</string>
     <string name="core_invited_to">%1$s пригласил %2$s в %3$s</string>
     <string name="core_bouncer_error">Ошибка bouncer\'а: %1$s</string>
+    <string name="core_bouncer_reconnected">Bouncer снова подключился к сети.</string>
     <string name="core_channel_renamed">Канал переименован: %1$s → %2$s</string>
     <string name="core_channel_renamed_reason">Канал переименован: %1$s → %2$s (%3$s)</string>
     <string name="core_account_registered">Аккаунт %1$s зарегистрирован. Вы вошли в систему.</string>

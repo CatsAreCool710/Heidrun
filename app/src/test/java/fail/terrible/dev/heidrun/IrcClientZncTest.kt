@@ -126,6 +126,45 @@ class IrcClientZncTest {
         assertFalse(h.events.any { it is IrcEvent.ChatMessage && it.text.endsWith("joined") })
     }
 
+    @Test
+    fun aSecondWelcomeIsTheBouncerReconnectingNotANewConnection() {
+        val h = znc()
+        assertEquals("ZNC *playback PLAY * 0", h.server.expect { it.startsWith("ZNC *playback") })
+        h.server.send(":srv 005 me WHOX KNOCK EXTBAN=~,q :are supported")
+        h.sync("first")
+        assertTrue(h.client.whoxSupported)
+        // ZNC's own connection to the network came back, under another nick, to a server offering less.
+        h.server.send(":irc.example 001 me_ :Welcome")
+        h.server.send(":irc.example 005 me_ CHANTYPES=# PREFIX=(ov)@+ EXTBAN=,m :are supported")
+        h.server.send(":irc.example 376 me_ :End of MOTD")
+        h.sync("second")
+        assertEquals(1, h.events.count { it is IrcEvent.Registered })
+        h.await<IrcEvent.NickChanged> { it.oldNick == "me" && it.newNick == "me_" }
+        h.await<IrcEvent.ServerText> { it.text == "*** s${R.string.core_bouncer_reconnected}" }
+        assertEquals("me_", h.client.currentNick)
+        assertFalse(h.client.whoxSupported)
+        assertFalse(h.client.knockSupported)
+        assertEquals("m:", h.client.quietExtban())
+        // Playback was asked for once, for the connection.
+        assertFalse(h.server.pending().any { it.startsWith("ZNC *playback") })
+    }
+
+    @Test
+    fun theNotifyListAndSilenceGoToTheNetworkAgainWhenTheBouncerReconnects() {
+        val welcome = listOf(":srv 001 me :Welcome", ":srv 005 me MONITOR=100 SILENCE=10 :are supported", ":srv 376 me :End of MOTD")
+        val h = IrcTestHarness(ZNC_CAPS, welcome, configure = { it.copy(bouncerKind = BouncerKind.ZNC) }).also { harnesses += it }
+        h.run {
+            h.client.notifyStart(listOf("alice"))
+            h.client.silenceSync(listOf("*!*@spam.example"))
+        }
+        assertEquals("MONITOR + alice", h.server.expect { it.startsWith("MONITOR") })
+        assertEquals("SILENCE +*!*@spam.example", h.server.expect { it.startsWith("SILENCE") })
+        // The network forgot both when ZNC's connection to it dropped.
+        welcome.forEach { h.server.send(it) }
+        assertEquals("MONITOR + alice", h.server.expect { it.startsWith("MONITOR") })
+        assertEquals("SILENCE +*!*@spam.example", h.server.expect { it.startsWith("SILENCE") })
+    }
+
     companion object {
         const val ZNC_CAPS = "echo-message batch message-tags server-time znc.in/playback znc.in/self-message"
     }

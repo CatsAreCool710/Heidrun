@@ -2384,6 +2384,57 @@ class IrcClient(val config: IrcConfig) {
     /** Run the slash command [cmdLine], given without its slash, as typed in [currentBuffer]. */
     suspend fun handleSlashCommand(cmdLine: String, currentBuffer: String) = runSlashCommand(cmdLine, currentBuffer)
 
+    /**
+     * Forgets what the server offered in ISUPPORT and what this connection sent it for the
+     * notify list, SILENCE and PROTOCTL. Run for each connection, and again when a bouncer's own
+     * connection to the network comes back, so the new 005 lines fill it fresh. The notify list
+     * and SILENCE masks the app handed over stay, and go out again once the method is known.
+     * CHANTYPES, CASEMAPPING and PREFIX stay too, as for a withdrawn token: changing them would
+     * re-key buffers and member lists, and the new 005 sets them.
+     */
+    internal fun resetServerFeatures() {
+        isBitlBee = false
+        statusMsg = null
+        chanModes = null
+        serverLinelen = null
+        whoxSupported = false
+        elistTokens = null
+        monitorLimit = -1
+        privmsgTargetMax = Int.MAX_VALUE
+        watchLimit = -1
+        synchronized(notifyLock) {
+            isonPending = 0
+            isonAgain = false
+            isonOwners.clear()
+            isonSeen.clear()
+            isonOnline.clear()
+            silenceSent.clear()
+        }
+        notifyStarted = false
+        notifyMotdDone = false
+        silenceLimit = -1
+        protoctlAsked.clear()
+        clientTagDeny = null
+        filehostUrl = null
+        networkIconUrl = null
+        botModeChar = null
+        bouncerNetId = null
+        safeRate = false
+        extbanPrefix = null
+        extbanTypes = null
+        accountExtban = null
+        chatHistoryLimit = 0
+        utf8OnlyServer = false
+        msgRefTypes = emptyList()
+        refusedRefTypes = emptySet()
+        vapidPublicKey = null
+        vapidBecameReady = false
+        lengthLimits.clear()
+        knockSupported = false
+        modesPerLine = 3
+        chanLimits.clear()
+    }
+
     fun events(): Flow<IrcEvent> = channelFlow {
         send(IrcEvent.Status(tr(R.string.core_connecting)))
 
@@ -2657,7 +2708,6 @@ class IrcClient(val config: IrcConfig) {
         namesRequested.clear()
         historyExpectUntil.clear()
         selfJoinServerMs.clear()
-        isBitlBee = false
         serverClockOffsetMs = 0L
         serverClockFromEcho = false
         zncLastSeen.clear()
@@ -2667,53 +2717,20 @@ class IrcClient(val config: IrcConfig) {
         netsplitBuffer.clear()
         netsplitServers.clear()
         monitorListBuffer.clear()
-        monitorLimit = -1
-        privmsgTargetMax = Int.MAX_VALUE
-        watchLimit = -1
         synchronized(notifyLock) {
             notifyWatched.clear()
             notifyRemovedEarly.clear()
-            isonPending = 0
-            isonAgain = false
-            isonOwners.clear()
-            isonSeen.clear()
-            isonOnline.clear()
+            silenceWanted.clear()
         }
         notifyListGiven = false
-        notifyStarted = false
-        notifyMotdDone = false
-        silenceLimit = -1
         silenceGiven = false
-        protoctlAsked.clear()
-        synchronized(notifyLock) {
-            silenceWanted.clear()
-            silenceSent.clear()
-        }
-        clientTagDeny = null
-        filehostUrl = null
-        networkIconUrl = null
-        botModeChar = null
-        bouncerNetId = null
-        safeRate = false
-        extbanPrefix = null
-        extbanTypes = null
-        accountExtban = null
-        chatHistoryLimit = 0
-        utf8OnlyServer = false
+        resetServerFeatures()
         lastHistoryRefType = null
-        msgRefTypes = emptyList()
-        refusedRefTypes = emptySet()
-        vapidPublicKey = null
-        vapidBecameReady = false
         chathistoryBatchTargets.clear()
         batchLabels.clear()
         chathistoryBatchLines.clear()
         synchronized(pendingSearches) { pendingSearches.clear() }
         searchBatches.clear()
-        lengthLimits.clear()
-        knockSupported = false
-        modesPerLine = 3
-        chanLimits.clear()
         pendingVerifyAccount = null
         openMultilineBatches.clear()
 

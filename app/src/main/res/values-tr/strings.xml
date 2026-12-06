@@ -2401,6 +2401,7 @@
     <string name="core_sets_mode">%1$s şu kipi ayarlıyor: %2$s%3$s</string>
     <string name="core_invited_to">%1$s, %2$s kullanıcısını %3$s kanalına davet etti</string>
     <string name="core_bouncer_error">Bouncer hatası: %1$s</string>
+    <string name="core_bouncer_reconnected">Bouncer ağa yeniden bağlandı.</string>
     <string name="core_channel_renamed">Kanal yeniden adlandırıldı: %1$s → %2$s</string>
     <string name="core_channel_renamed_reason">Kanal yeniden adlandırıldı: %1$s → %2$s (%3$s)</string>
     <string name="core_account_registered">%1$s hesabı kaydedildi. Artık oturum açtınız.</string>

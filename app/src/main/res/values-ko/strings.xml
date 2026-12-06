@@ -2401,6 +2401,7 @@
     <string name="core_sets_mode">%1$s이(가) 모드 %2$s%3$s을(를) 설정했습니다</string>
     <string name="core_invited_to">%1$s이(가) %2$s을(를) %3$s에 초대했습니다</string>
     <string name="core_bouncer_error">바운서 오류: %1$s</string>
+    <string name="core_bouncer_reconnected">바운서가 네트워크에 다시 연결했습니다.</string>
     <string name="core_channel_renamed">채널 이름이 변경되었습니다: %1$s → %2$s</string>
     <string name="core_channel_renamed_reason">채널 이름이 변경되었습니다: %1$s → %2$s (%3$s)</string>
     <string name="core_account_registered">계정 %1$s을(를) 등록했습니다. 이제 로그인되었습니다.</string>

@@ -28,6 +28,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - `/mute` mutes on servers where `+q` is the channel owner, such as UnrealIRCd, InspIRCd and Ergo, with the server's own quiet ban, where it set a full ban that kept the person out. A server with no way to mute says so, and `/unmute` takes a mute off the same way.
 - `/quietlist` and the Quiets tab show a channel's mutes on servers that keep them in the ban list, such as UnrealIRCd and InspIRCd, where `/quietlist` asked for the owners; on a server with no mutes it says so.
 - `/unban` and `/unmute` with a nick lift the mask `/ban` and `/mute` set, the host unless you name another type, where they took off `nick!*@*` and left the ban or mute in place.
+- When ZNC's own connection to the network comes back, Heidrun says so, takes up the new server's settings, nick and notify list, and no longer runs its connection setup again: connect commands, a second ISON poll and another playback request.
 
 ## [1.9.6] 2026-12-04
 ### Added

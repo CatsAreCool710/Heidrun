@@ -2401,6 +2401,7 @@
     <string name="core_sets_mode">يضبط %1$s الوضع %2$s%3$s</string>
     <string name="core_invited_to">دعا %1$s المستخدم %2$s إلى %3$s</string>
     <string name="core_bouncer_error">خطأ الـ bouncer: %1$s</string>
+    <string name="core_bouncer_reconnected">أعاد الـ bouncer الاتصال بالشبكة.</string>
     <string name="core_channel_renamed">أُعيدت تسمية القناة: %1$s ← %2$s</string>
     <string name="core_channel_renamed_reason">أُعيدت تسمية القناة: %1$s ← %2$s (%3$s)</string>
     <string name="core_account_registered">تم تسجيل الحساب %1$s. أنت الآن مسجّل الدخول.</string>

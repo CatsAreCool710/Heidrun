@@ -2401,6 +2401,7 @@
     <string name="core_sets_mode">%1$s define o modo %2$s%3$s</string>
     <string name="core_invited_to">%1$s convidou %2$s para %3$s</string>
     <string name="core_bouncer_error">Erro do bouncer: %1$s</string>
+    <string name="core_bouncer_reconnected">O bouncer voltou a conectar-se à rede.</string>
     <string name="core_channel_renamed">Canal renomeado: %1$s → %2$s</string>
     <string name="core_channel_renamed_reason">Canal renomeado: %1$s → %2$s (%3$s)</string>
     <string name="core_account_registered">Conta %1$s registada. Tem agora sessão iniciada.</string>

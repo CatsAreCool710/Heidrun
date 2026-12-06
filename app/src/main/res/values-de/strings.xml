@@ -2401,6 +2401,7 @@
     <string name="core_sets_mode">%1$s setzt Modus %2$s%3$s</string>
     <string name="core_invited_to">%1$s hat %2$s zu %3$s eingeladen</string>
     <string name="core_bouncer_error">Bouncer-Fehler: %1$s</string>
+    <string name="core_bouncer_reconnected">Der Bouncer hat sich wieder mit dem Netzwerk verbunden.</string>
     <string name="core_channel_renamed">Kanal umbenannt: %1$s → %2$s</string>
     <string name="core_channel_renamed_reason">Kanal umbenannt: %1$s → %2$s (%3$s)</string>
     <string name="core_account_registered">Konto %1$s registriert. Du bist jetzt angemeldet.</string>

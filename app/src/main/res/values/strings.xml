@@ -2389,6 +2389,7 @@
     <string name="core_sets_mode">%1$s sets mode %2$s%3$s</string>
     <string name="core_invited_to">%1$s invited %2$s to %3$s</string>
     <string name="core_bouncer_error">Bouncer error: %1$s</string>
+    <string name="core_bouncer_reconnected">The bouncer reconnected to the network.</string>
     <string name="core_channel_renamed">Channel renamed: %1$s → %2$s</string>
     <string name="core_channel_renamed_reason">Channel renamed: %1$s → %2$s (%3$s)</string>
     <string name="core_account_registered">Account %1$s registered. You are now logged in.</string>

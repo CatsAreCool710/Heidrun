@@ -1755,6 +1755,7 @@
     <string name="znc_add_server_title">Add a server to %1$s</string>
     <string name="znc_net_delete_body">ZNC disconnects from this network and forgets it, with its channels and the buffers it kept.</string>
     <string name="znc_controlpanel_failed">ZNC couldn\'t load its controlpanel module, so the server and nick weren\'t set. ZNC said: %1$s</string>
+    <string name="znc_controlpanel_no_answer">ZNC didn\'t answer when asked to load its controlpanel module, so the server and nick weren\'t set.</string>
     <string name="soju_chan_title">soju options for %1$s</string>
     <string name="soju_chan_body">soju keeps you in this channel while it\'s detached. These change what it does then. Each is left as it is unless you pick something, as soju doesn\'t say what\'s set now.</string>
     <string name="soju_chan_relay">While detached, show</string>

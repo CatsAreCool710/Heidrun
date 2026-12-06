@@ -1770,6 +1770,7 @@
     <string name="znc_add_server_title">向 %1$s 添加服务器</string>
     <string name="znc_net_delete_body">ZNC 会断开此网络并将其连同频道和保存的缓冲区一起删除。</string>
     <string name="znc_controlpanel_failed">ZNC 无法加载 controlpanel，因此未设置服务器和昵称。ZNC 的回复：%1$s</string>
+    <string name="znc_controlpanel_no_answer">ZNC 未响应加载 controlpanel 的请求，因此未设置服务器和昵称。</string>
     <string name="soju_chan_title">%1$s 的 soju 选项</string>
     <string name="soju_chan_body">频道分离时 soju 仍让你留在其中。这些选项决定它那时的行为。soju 不会显示当前设置，因此你未选择的项目保持不变。</string>
     <string name="soju_chan_relay">分离时显示</string>

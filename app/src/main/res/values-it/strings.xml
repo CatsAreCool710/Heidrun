@@ -1770,6 +1770,7 @@
     <string name="znc_add_server_title">Aggiungi un server a %1$s</string>
     <string name="znc_net_delete_body">ZNC si disconnette da questa rete e la dimentica, con i suoi canali e i buffer conservati.</string>
     <string name="znc_controlpanel_failed">ZNC non ha potuto caricare controlpanel, quindi server e nick non sono stati impostati. ZNC ha detto: %1$s</string>
+    <string name="znc_controlpanel_no_answer">ZNC non ha risposto alla richiesta di caricare controlpanel, quindi server e nick non sono stati impostati.</string>
     <string name="soju_chan_title">Opzioni soju per %1$s</string>
     <string name="soju_chan_body">soju ti tiene in questo canale mentre è staccato. Queste opzioni cambiano cosa fa allora. Ognuna resta com\'è finché non scegli qualcosa, perché soju non dice cosa è impostato.</string>
     <string name="soju_chan_relay">Mentre è staccato, mostra</string>

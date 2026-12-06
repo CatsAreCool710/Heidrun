@@ -1770,6 +1770,7 @@
     <string name="znc_add_server_title">%1$s에 서버 추가</string>
     <string name="znc_net_delete_body">ZNC가 이 네트워크와 연결을 끊고 채널과 저장한 버퍼와 함께 지웁니다.</string>
     <string name="znc_controlpanel_failed">ZNC가 controlpanel을 로드하지 못해 서버와 닉네임을 설정하지 못했습니다. ZNC 응답: %1$s</string>
+    <string name="znc_controlpanel_no_answer">controlpanel 로드 요청에 ZNC가 응답하지 않아 서버와 닉네임을 설정하지 못했습니다.</string>
     <string name="soju_chan_title">%1$s soju 옵션</string>
     <string name="soju_chan_body">분리된 동안에도 soju가 이 채널에 머물러 줍니다. 여기서 그때의 동작을 바꿉니다. soju가 현재 설정을 알려 주지 않으므로 고르지 않은 항목은 그대로 둡니다.</string>
     <string name="soju_chan_relay">분리된 동안 표시</string>

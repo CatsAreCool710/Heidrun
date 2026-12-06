@@ -86,7 +86,7 @@ internal fun IrcViewModel.loadZncControlpanel(netId: String, commands: List<Stri
             },
         ),
         // No answer ZNC's English is known for.
-        onTimeout = { zncPushSay(netId, appContext.getString(R.string.push_znc_no_answer)) },
+        onTimeout = { zncPushSay(netId, appContext.getString(R.string.znc_controlpanel_no_answer)) },
     )
 }
 

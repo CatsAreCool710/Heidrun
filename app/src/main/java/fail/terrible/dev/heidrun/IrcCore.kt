@@ -1342,6 +1342,9 @@ class IrcClient(val config: IrcConfig) {
     /** Buffered JOIN/QUIT lines per netsplit batch ID, used to collapse the events on close. */
     internal val netsplitBuffer = mutableMapOf<String, MutableList<IrcMessage>>()
 
+    /** The two servers each open netsplit/netjoin batch names, from its opening line. */
+    internal val netsplitServers = mutableMapOf<String, String>()
+
     /**
      * An open multiline batch: its target, the BATCH command's tags (authoritative for the merged
      * message), and the accumulated lines as (text, concat) pairs, where concat means no newline
@@ -2628,6 +2631,7 @@ class IrcClient(val config: IrcConfig) {
         playbackBatchTargets.clear()
         openNetsplitBatches.clear()
         netsplitBuffer.clear()
+        netsplitServers.clear()
         monitorListBuffer.clear()
         monitorLimit = -1
         privmsgTargetMax = Int.MAX_VALUE
@@ -2978,6 +2982,9 @@ class IrcClient(val config: IrcConfig) {
 						// netsplit/netjoin: track so we can collapse the JOIN/QUIT flood.
 						if (type.equals("netsplit", ignoreCase = true) || type.equals("netjoin", ignoreCase = true)) {
 							openNetsplitBatches[id] = type.lowercase()
+							// "BATCH +id netsplit irc.hub other.host": the servers are on the opening line.
+							// A network hiding its links sends "*.net *.split" or "*.net *.join", no names at all.
+							netsplitServers[id] = msg.allParams.drop(2).filter { it.isNotBlank() && !it.startsWith("*") }.joinToString(", ")
 						}
 						// IRCv3 multiline: BATCH +<id> draft/multiline <target>
 						// Captures the target and the BATCH-level tags (server-time, msgid,
@@ -3118,10 +3125,10 @@ class IrcClient(val config: IrcConfig) {
 						val batchType = openNetsplitBatches.remove(id)
 						if (batchType != null) {
 							val buffered = netsplitBuffer.remove(id)
+							val servers = netsplitServers.remove(id).orEmpty()
 							if (!buffered.isNullOrEmpty()) {
 								// Everyone in it by nick, and the two servers, in words rather than an arrow.
 								val verb = tr(if (batchType == "netsplit") R.string.core_netsplit_word else R.string.core_netjoin_word)
-								val servers = msg.params.drop(2).filter { it.isNotBlank() }.joinToString(", ")
 								val serverInfo = if (servers.isNotBlank()) " ($servers)" else ""
 								val nicks = buffered.mapNotNull { it.prefixNick() }.distinct().joinToString(", ")
 								send(IrcEvent.ServerText("*** " + tr(R.string.core_netsplit, verb, serverInfo, nicks), code = batchType.uppercase()))

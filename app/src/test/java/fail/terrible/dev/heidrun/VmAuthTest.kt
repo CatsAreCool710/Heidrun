@@ -235,6 +235,41 @@ class VmAuthTest : VmTest() {
     }
 
     @Test
+    fun asLoggedOutTheTrustedNickServIsAnsweredAgain() {
+        val h = app(
+            profile = { copy(nickServPassword = "hunter2") },
+            network = { services = FakeIrcState.Services.ATHEME; account("me", "hunter2") },
+        )
+        h.waitFor { h.server.state.loggedInAs == "me" }
+        val identify = "PRIVMSG NickServ :IDENTIFY me hunter2"
+        // Services restarted and ask again; the last try was long enough ago. (Logged in by
+        // NickServ alone, with no 900, the connection has no account to say it's logged in.)
+        // Services' own asking on connecting is handled first, inside the gap.
+        h.hear(":srv NOTICE me :settled")
+        h.vm.serviceAuthSentAtMs.clear()
+        assertEquals(1, h.server.pending().count { it == identify })
+        // Someone else using the nick NickServ while services were away isn't sent the password.
+        h.hear(":NickServ!imposter@elsewhere.example NOTICE me :This nickname is registered. Please choose a different nickname, or identify via /msg NickServ IDENTIFY me <password>")
+        assertEquals(1, h.server.pending().count { it == identify })
+        h.hear(":NickServ!NickServ@services.test NOTICE me :This nickname is registered. Please choose a different nickname, or identify via /msg NickServ IDENTIFY me <password>")
+        h.waitFor { h.server.pending().count { it == identify } == 2 }
+        assertTrue(h.lines("*server*").any { h.ctx.getString(R.string.vm_identifying_again) in it })
+    }
+
+    @Test
+    fun authServIsLearnedAndAddsACertificateItsOwnWay() {
+        val h = app()
+        assertEquals("NickServ", h.vm.accountService(h.netId))
+        assertTrue(h.vm.addCertToServices(h.netId, "ab12", "NickServ"))
+        h.sent { it == "PRIVMSG NickServ :CERT ADD ab12" }
+        // srvx and X3's AuthServ, once it has said something here.
+        h.hear(":AuthServ!AuthServ@services.example NOTICE me :You are not authenticated with AuthServ.")
+        assertEquals("AuthServ", h.vm.accountService(h.netId))
+        assertTrue(h.vm.addCertToServices(h.netId, "ab12", h.vm.accountService(h.netId)))
+        h.sent { it == "PRIVMSG AuthServ :ADDCERTFP ab12" }
+    }
+
+    @Test
     fun theNickServPasswordGoesBeforeTheCustomCommand() {
         val h = app(
             profile = { copy(nickServPassword = "hunter2", serviceAuthCommand = "/msg NickServ IDENTIFY me wrong") },

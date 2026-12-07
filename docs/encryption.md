@@ -58,7 +58,7 @@ Heidrun uses [otr4j](https://github.com/jitsi/otr4j) for OTR, under the Apache L
 
 For FiSH, you and the other person type the same Passphrase. Use at least 12 characters, since short passphrases are easy to guess.
 
-Heidrun sends FiSH in its CBC mode. Messages in the older ECB mode are refused, with a line in their place saying so, unless **Read FiSH messages in the older ECB mode** is on, in Settings, Privacy: ECB shows when parts of a message repeat, so turn it on only for someone whose client can't send CBC.
+Heidrun sends FiSH in its CBC mode. Messages in the older ECB mode are refused, with a line in their place saying so, unless **Read FiSH messages in the older ECB mode** is on, in Settings, Privacy: ECB shows when parts of a message repeat, so turn it on only for someone whose client can't send CBC. With HexChat's FiSHLiM, which uses ECB unless told otherwise, set the key with `/setkey cbc:passphrase`, so it sends CBC too.
 
 ## Messages that weren't encrypted
 

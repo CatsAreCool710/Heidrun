@@ -239,7 +239,7 @@ What Heidrun does beyond chatting.
 ### Scripts
 
 - **Scripts**: loads and manages `.hex` scripts. See [Scripting](scripting.md).
-- **Let scripts load images**: lets scripts show pictures from the internet, such as playing cards. On by default.
+- **Let scripts load images**: off by default. Lets scripts show pictures from the internet, such as playing cards, so the sites they come from see your IP address. Not from an address on your phone or home network, and none while a network that uses a proxy is connected.
 - **Scripts can speak**: on by default. A script's `speak` is said through your screen reader or Heidrun's voice, for a spoken cue such as "your turn", a few lines at a time at most, while Heidrun is open and Do not disturb is off. See [Accessible scripts](scripting-for-screen-readers.md).
 - **Scripts can read encrypted messages**: on by default. Scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off, they see none of the messages you send or receive there, so none can copy them elsewhere. Commands still reach scripts. See [Encryption](encryption.md#scripts-and-encrypted-buffers).
 
@@ -271,7 +271,8 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 ## Media and files
 
 - **Enable image & video previews**: off by default. Allows previews for images and YouTube links. Previews load only when you ask for them, YouTube thumbnails included. Twitter and X links are looked up through fxtwitter.com. Never on a network that uses a proxy.
-- **Show avatars**: off by default. Shows the pictures people set for themselves, in the nicklist and in notifications. Heidrun fetches them from the address each person chose, so those sites see your IP address. Never on a network that uses a proxy.
+- **Show avatars**: off by default. Shows the pictures people set for themselves, in the nicklist and in notifications. Heidrun fetches them from the address each person chose, so those sites see your IP address. Only from public addresses, or your own networks' servers, such as a bouncer at home that keeps the avatars uploaded to it. Never on a network that uses a proxy.
+- **Show network icons**: off by default. Shows the picture a network sets for itself beside its name, in the buffer list and Networks. Heidrun fetches it from the address the network gives, so that site sees your IP address, with the same limits as avatars.
 - **Link previews**: off by default. Shows the title of a linked web page under the message. Heidrun fetches the page itself, so the site sees your IP address. Only https links on the public internet, and never on a network that uses a proxy.
 - **Wi-Fi only**: on by default. Loads previews only on Wi-Fi. Greyed out until image and video previews or link previews are on.
 

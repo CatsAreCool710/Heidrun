@@ -38,10 +38,13 @@ object LastCrash {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             runCatching { File(app.filesDir, FILE).writeText(describe(thread, error)) }
+            // Android always has a handler of its own, which ends the app. Without one, as on a
+            // plain Java machine running the tests, it's said as Java says it and only this
+            // thread ends, rather than the whole process.
             if (previous != null) previous.uncaughtException(thread, error)
             else {
-                android.os.Process.killProcess(android.os.Process.myPid())
-                kotlin.system.exitProcess(10)
+                System.err.print("Exception in thread \"${thread.name}\" ")
+                error.printStackTrace()
             }
         }
     }

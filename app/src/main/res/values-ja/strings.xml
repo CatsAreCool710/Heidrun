@@ -1092,7 +1092,7 @@
     <string name="transfers_send_file_section">ファイルを送信</string>
     <string name="transfers_dcc_chat_section">DCC チャット</string>
     <string name="transfers_dcc_disabled">DCCは現在無効になっています。ファイルの送受信を有効にするには、設定でオンにしてください。</string>
-    <string name="transfers_dcc_auto_desc">自動: Passive DCCを試し、応答がなければActiveにフォールバックします。</string>
+    <string name="transfers_dcc_auto_desc">自動：パッシブ DCC を試し、応答がなければ転送は止まります。</string>
     <string name="transfers_dcc_active_desc">アクティブ: クラシックDCC SEND（受信者があなたに接続します）。</string>
     <string name="transfers_dcc_passive_desc">パッシブ: 受信者にポートを開くよう求め、その後接続します。</string>
     <string name="transfers_chat_offers_section">受信チャットオファー</string>

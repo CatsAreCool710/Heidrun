@@ -1092,7 +1092,7 @@
     <string name="transfers_send_file_section">Отправить файл</string>
     <string name="transfers_dcc_chat_section">DCC CHAT</string>
     <string name="transfers_dcc_disabled">DCC в данный момент отключен. Включите его для отправки/приема файлов.</string>
-    <string name="transfers_dcc_auto_desc">Авто: попробовать Passive DCC или вернуться к Active, если нет ответа.</string>
+    <string name="transfers_dcc_auto_desc">Авто: пробует пассивный DCC; если ответа нет, передача останавливается.</string>
     <string name="transfers_dcc_active_desc">Активный: классический DCC SEND (получатель подключается к вам).</string>
     <string name="transfers_dcc_passive_desc">Пассивный: запросить у получателя открытие порта, затем подключиться.</string>
     <string name="transfers_chat_offers_section">Входящие предложения чата</string>

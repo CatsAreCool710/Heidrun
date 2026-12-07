@@ -1092,7 +1092,7 @@
     <string name="transfers_send_file_section">Fájlküldés</string>
     <string name="transfers_dcc_chat_section">DCC CSEVEGÉS</string>
     <string name="transfers_dcc_disabled">A DCC jelenleg ki van kapcsolva. Fájlok küldéséhez/fogadásához kapcsold be.</string>
-    <string name="transfers_dcc_auto_desc">Auto: Passzív DCC módot próbál, vagy visszatér Aktív-hoz, ha nincs válasz.</string>
+    <string name="transfers_dcc_auto_desc">Automatikus: passzív DCC-vel próbálkozik; ha nem jön válasz, az átvitel leáll.</string>
     <string name="transfers_dcc_active_desc">Aktív: klasszikus DCC SEND (a fogadó csatlakozik hozzád).</string>
     <string name="transfers_dcc_passive_desc">Passzív: portnyitási kérés küldése a fogadónak, majd csatlakozás hozzá.</string>
     <string name="transfers_chat_offers_section">Bejövő csevegési kérelmek</string>

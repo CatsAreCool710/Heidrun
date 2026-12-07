@@ -1092,7 +1092,7 @@
     <string name="transfers_send_file_section">إرسال ملف</string>
     <string name="transfers_dcc_chat_section">DCC CHAT</string>
     <string name="transfers_dcc_disabled">DCC معطل حاليًا. قم بتشغيله لإرسال/قبول الملفات.</string>
-    <string name="transfers_dcc_auto_desc">تلقائي: تجربة DCC السلبي أو الرجوع إلى النشط إذا لم يكن هناك رد.</string>
+    <string name="transfers_dcc_auto_desc">تلقائي: جرّب DCC السلبي؛ وإن لم يأتِ رد يتوقف النقل.</string>
     <string name="transfers_dcc_active_desc">نشط: DCC SEND الكلاسيكي (يتصل المستقبل بك).</string>
     <string name="transfers_dcc_passive_desc">سلبي: اطلب من المستقبل فتح منفذ، ثم أنت تتصل به.</string>
     <string name="transfers_chat_offers_section">عروض الدردشة الواردة</string>

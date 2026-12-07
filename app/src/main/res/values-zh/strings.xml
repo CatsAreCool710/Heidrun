@@ -1092,7 +1092,7 @@
     <string name="transfers_send_file_section">发送文件</string>
     <string name="transfers_dcc_chat_section">DCC 聊天</string>
     <string name="transfers_dcc_disabled">DCC 当前已禁用。请开启它以发送/接收文件。</string>
-    <string name="transfers_dcc_auto_desc">自动：尝试被动 DCC，无响应时回退到主动模式。</string>
+    <string name="transfers_dcc_auto_desc">自动：尝试被动 DCC；若没有回应，传输就会停止。</string>
     <string name="transfers_dcc_active_desc">主动：经典 DCC SEND（接收方连接到您）。</string>
     <string name="transfers_dcc_passive_desc">被动：请求接收方开放端口，然后连接到他们。</string>
     <string name="transfers_chat_offers_section">收到的聊天邀请</string>

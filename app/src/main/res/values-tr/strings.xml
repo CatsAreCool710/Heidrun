@@ -1092,7 +1092,7 @@
     <string name="transfers_send_file_section">Dosya gönder</string>
     <string name="transfers_dcc_chat_section">DCC SOHBET</string>
     <string name="transfers_dcc_disabled">DCC şu anda devre dışı. Dosya göndermek/kabul etmek için açın.</string>
-    <string name="transfers_dcc_auto_desc">Otomatik: Pasif DCC dene veya yanıt yoksa Aktif\'e geri dön.</string>
+    <string name="transfers_dcc_auto_desc">Otomatik: Pasif DCC dener; yanıt gelmezse aktarım durur.</string>
     <string name="transfers_dcc_active_desc">Aktif: klasik DCC SEND (alıcı size bağlanır).</string>
     <string name="transfers_dcc_passive_desc">Pasif: alıcıdan bir port açmasını iste, ardından sen bağlan.</string>
     <string name="transfers_chat_offers_section">Gelen sohbet teklifleri</string>

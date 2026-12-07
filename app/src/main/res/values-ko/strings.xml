@@ -1092,7 +1092,7 @@
     <string name="transfers_send_file_section">파일 전송</string>
     <string name="transfers_dcc_chat_section">DCC 채팅</string>
     <string name="transfers_dcc_disabled">DCC가 현재 비활성화되어 있습니다. 파일을 보내거나 받으려면 활성화하세요.</string>
-    <string name="transfers_dcc_auto_desc">자동: 패시브 DCC 시도 후 응답 없으면 액티브로 폴백.</string>
+    <string name="transfers_dcc_auto_desc">자동: 패시브 DCC를 시도하고, 응답이 없으면 전송이 멈춥니다.</string>
     <string name="transfers_dcc_active_desc">액티브: 클래식 DCC SEND (수신자가 당신에게 연결).</string>
     <string name="transfers_dcc_passive_desc">패시브: 수신자에게 포트 열기 요청 후 연결.</string>
     <string name="transfers_chat_offers_section">수신 채팅 제안</string>

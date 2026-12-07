@@ -1092,7 +1092,7 @@
     <string name="transfers_send_file_section">Datei senden</string>
     <string name="transfers_dcc_chat_section">DCC CHAT</string>
     <string name="transfers_dcc_disabled">DCC ist derzeit deaktiviert. Aktiviere es, um Dateien zu senden/anzunehmen.</string>
-    <string name="transfers_dcc_auto_desc">Automatisch: erst Passive DCC versuchen, bei ausbleibender Antwort auf Aktiv zurückfallen.</string>
+    <string name="transfers_dcc_auto_desc">Automatisch: Passives DCC versuchen; kommt keine Antwort, bricht die Übertragung ab.</string>
     <string name="transfers_dcc_active_desc">Aktiv: klassisches DCC SEND (der Empfänger verbindet sich zu dir).</string>
     <string name="transfers_dcc_passive_desc">Passiv: den Empfänger bitten, einen Port zu öffnen, dann verbindest du dich zu ihm.</string>
     <string name="transfers_chat_offers_section">Eingehende Chat-Angebote</string>

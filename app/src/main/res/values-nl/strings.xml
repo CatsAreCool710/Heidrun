@@ -1092,7 +1092,7 @@
     <string name="transfers_send_file_section">Bestand verzenden</string>
     <string name="transfers_dcc_chat_section">DCC CHAT</string>
     <string name="transfers_dcc_disabled">DCC is momenteel uitgeschakeld. Zet het aan om bestanden te verzenden/accepteren.</string>
-    <string name="transfers_dcc_auto_desc">Auto: probeer passieve DCC of val terug op actief als er geen reactie is.</string>
+    <string name="transfers_dcc_auto_desc">Automatisch: probeer passieve DCC; komt er geen antwoord, dan stopt de overdracht.</string>
     <string name="transfers_dcc_active_desc">Actief: klassieke DCC SEND (de ontvanger maakt verbinding met jou).</string>
     <string name="transfers_dcc_passive_desc">Passief: vraag de ontvanger een poort te openen, dan verbindt u.</string>
     <string name="transfers_chat_offers_section">Inkomende chatverzoeken</string>

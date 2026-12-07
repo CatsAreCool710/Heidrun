@@ -1022,24 +1022,22 @@ class IrcClient(val config: IrcConfig) {
         s.contains('!') || s.contains('@') || s.startsWith("$")
 
     /**
-     * Build a domain-wildcard mask from a hostname.
-     * `foo.bar.isp.example` → `*!*@*.isp.example`; keeps the final two labels, wildcards
-     * the rest, or three under a country's second level, as in `*.isp.co.uk`, so the mask isn't
-     * all of .co.uk. IPv4-ish strings (all-numeric labels) are passed through as `*!*@<host>`
-     * so we don't produce meaningless `*.1.2` masks.
+     * A domain mask for [host], as irssi and KVIrc make it: the first label becomes `*`, as in
+     * `dyn1.isp.example` → `*!*@*.isp.example`, and an address's last part, as in `192.0.2.*`.
+     * A mask is never shorter than the domain: two labels, or three under a country's second
+     * level, so `isp.co.uk` stays itself rather than all of .co.uk.
      */
     private fun buildDomainMask(host: String): String {
         if (host.isBlank()) return "*!*@*"
-        // IPv4 literal — don't mangle.
-        if (host.matches(Regex("^\\d+\\.\\d+\\.\\d+\\.\\d+$"))) return "*!*@$host"
-        // IPv6 literal (contains ':') — can't meaningfully domain-wildcard; fall back to host.
-        if (host.contains(':')) return "*!*@$host"
+        if (host.matches(Regex("^\\d+\\.\\d+\\.\\d+\\.\\d+$"))) return "*!*@" + host.substringBeforeLast('.') + ".*"
+        // IPv6: the last group, as irssi does.
+        if (host.contains(':')) return "*!*@" + host.substringBeforeLast(':') + ":*"
         val labels = host.split('.')
         val underCountry = labels.size >= 3 && labels.last().length == 2 &&
             labels[labels.size - 2].lowercase() in COUNTRY_SECOND_LEVELS
         val keep = if (underCountry) 3 else 2
         return if (labels.size <= keep) "*!*@$host"
-        else "*!*@*." + labels.takeLast(keep).joinToString(".")
+        else "*!*@*." + labels.drop(1).joinToString(".")
     }
 
     /** Second-level names countries register under, as in co.uk, com.au and net.br. */

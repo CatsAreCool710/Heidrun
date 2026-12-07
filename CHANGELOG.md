@@ -7,6 +7,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A Show network icons switch in Settings > Media, off by default. The icon a network gives, from an address it chooses, was loaded whenever image previews were on, which told that site your IP address.
 ### Changed
 - Regain primary nick is off by default, and works as ZNC's keepnick does: it asks for your nick at once when whoever has it quits or changes nick, and every 30 seconds until then, without giving up. It stops when you change nick yourself or the server won't let you, as while you're banned on a channel, and no longer asks NickServ to GHOST or RECOVER it.
+- A domain ban, `/ban nick d`, makes only the first part of the address a `*`, as irssi and KVIrc do: `dyn1.pool.isp.example` gives `*!*@*.pool.isp.example`, where it kept only the last two parts. An address in numbers has its last part made a `*`, as in `192.0.2.*`, where it was banned whole. It still never bans all of a country's `.co.uk` or `.com.au`.
 ### Fixed
 - The suggestion for `/sapart` shows that it needs the channel and can take a reason.
 - The lock button at the start of the message field shows for a conversation with +AGE on too, not only with a key or Off-the-Record.

@@ -96,14 +96,14 @@ class IrcClientBansTest {
     fun aDomainBanKeepsTheDomainNotTheWholeCountry() {
         val h = harness()
         for ((host, mask) in listOf(
-            "a.b.isp.example" to "*!*@*.isp.example",
+            "a.b.isp.example" to "*!*@*.b.isp.example",
             "user.isp.co.uk" to "*!*@*.isp.co.uk",
-            "dsl-1.pool.provider.com.au" to "*!*@*.provider.com.au",
+            "dsl-1.pool.provider.com.au" to "*!*@*.pool.provider.com.au",
             "host.example.net.br" to "*!*@*.example.net.br",
             "isp.co.uk" to "*!*@isp.co.uk",
             "isp.example" to "*!*@isp.example",
-            "192.0.2.7" to "*!*@192.0.2.7",
-            "2001:db8::7" to "*!*@2001:db8::7",
+            "192.0.2.7" to "*!*@192.0.2.*",
+            "2001:db8::7" to "*!*@2001:db8::*",
             "user/bob" to "*!*@user/bob",
         )) {
             h.ban("bob", BanMaskType.DOMAIN)

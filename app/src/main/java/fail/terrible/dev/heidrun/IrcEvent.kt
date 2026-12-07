@@ -37,11 +37,6 @@ sealed class IrcEvent {
      * refused. Could be a legitimate rotation or an interception.
      */
     data class TlsFingerprintChanged(val stored: String, val actual: String) : IrcEvent()
-    /**
-     * Emitted on the first TLS connection when no TOFU fingerprint was stored yet.
-     * The caller should persist [fingerprint] in the network profile for future verification.
-     */
-    data class TlsFingerprintLearned(val fingerprint: String) : IrcEvent()
     /** A first connection stopped before logging in: [fingerprint] waits to be trusted. */
     data class TlsFingerprintFirstSeen(val fingerprint: String) : IrcEvent()
     /**

@@ -433,25 +433,6 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         )
                     }
 
-                    is IrcEvent.TlsFingerprintLearned -> {
-                        // First time we see this server's TLS certificate - persist the fingerprint so
-                        // future connections use TOFU pinning instead of trusting all certs blindly.
-                        val fp = ev.fingerprint
-                        viewModelScope.launch {
-                            try {
-                                repo.updateNetworkProfile(netId) { it.copy(tlsTofuFingerprint = fp) }
-                                append(
-                                    serverKey(netId), from = null,
-                                    text = "*** " + appContext.getString(R.string.vm_tls_tofu_pinned, fp),
-                                    doNotify = false
-                                )
-                            } catch (t: Throwable) {
-                                append(serverKey(netId), from = null,
-                                    text = "*** " + appContext.getString(R.string.vm_tls_persist_fail, t.message), doNotify = false)
-                            }
-                        }
-                    }
-
                     is IrcEvent.TlsHostnameMismatch -> {
                         val sansStr0 = if (ev.sans.isEmpty()) "(none)" else ev.sans.joinToString(", ")
                         val profile = _state.value.networks.firstOrNull { it.id == netId }

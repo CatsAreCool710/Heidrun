@@ -269,10 +269,10 @@ internal fun IrcClient.openSocket(): Socket {
         }
 
         // TOFU pinning after the handshake, only with invalid certificates allowed: hash the
-        // leaf certificate; with no pin stored, learn it (emitted as TlsFingerprintLearned);
-        // otherwise compare it with the primary and extra pins and throw
-        // [TlsFingerprintMismatchException] on mismatch. With a pin stored, any failure to
-        // check is fatal; without one, it is logged and skipped.
+        // leaf certificate; with no pin stored, stop before logging in so the user can
+        // trust it (thrown as [TlsFingerprintUnconfirmedException]); otherwise compare it with
+        // the primary and extra pins and throw [TlsFingerprintMismatchException] on mismatch.
+        // With a pin stored, any failure to check is fatal.
         val storedRaw = config.tlsTofuFingerprint?.takeIf { it.isNotBlank() }
         if (!config.allowInvalidCerts) {
             // CA-validated connection. TOFU is dormant: any stored fingerprint stays in

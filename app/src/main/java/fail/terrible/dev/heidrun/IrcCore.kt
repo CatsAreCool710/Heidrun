@@ -1795,14 +1795,6 @@ class IrcClient(val config: IrcConfig) {
     @Volatile internal var lastTlsInfo: String? = null
 
     /**
-     * TOFU: the fingerprint we learned during THIS connection's TLS handshake when no prior
-     * fingerprint was stored. Non-null signals the [events] flow to emit [IrcEvent.TlsFingerprintLearned]
-     * so the caller can persist it. Cleared after emission to avoid re-firing on reconnect
-     * within the same [IrcClient] instance.
-     */
-    @Volatile internal var learnedFingerprint: String? = null
-
-    /**
      * Emit [IrcEvent.Disconnected] only if no Disconnected has been emitted yet
      * for this IrcClient instance. Subsequent calls are no-ops.
      */
@@ -2539,14 +2531,6 @@ class IrcClient(val config: IrcConfig) {
         }
 
         socket = s
-
-        // If TOFU captured a fresh fingerprint during the handshake, emit the learned event
-        // so the view model persists it into the profile. Clear the field so a subsequent
-        // reconnect on the same IrcClient instance doesn't re-learn and re-pin.
-        learnedFingerprint?.let { fp ->
-            learnedFingerprint = null
-            send(IrcEvent.TlsFingerprintLearned(fp))
-        }
 
         // If TLS is enabled put TLS session info in the server buffer.
         tlsInfo()?.takeIf { it.isNotBlank() }?.let { info ->

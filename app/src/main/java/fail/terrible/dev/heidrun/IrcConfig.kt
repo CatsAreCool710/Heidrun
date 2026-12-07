@@ -208,8 +208,9 @@ data class IrcConfig(
     val partMessage: String = "",
     /**
      * TOFU certificate fingerprint (SHA-256, lowercase hex, colon-separated). Only used with
-     * [allowInvalidCerts]: the first connect reports it via [IrcEvent.TlsFingerprintLearned]; later
-     * connects enforce only the pin and refuse on mismatch ([IrcEvent.TlsFingerprintChanged]).
+     * [allowInvalidCerts]: the first connect stops before logging in and reports it via
+     * [IrcEvent.TlsFingerprintFirstSeen] to be trusted; later connects enforce only the pin
+     * and refuse on mismatch ([IrcEvent.TlsFingerprintChanged]).
      * Without invalid certs, normal chain and hostname checks apply and any pin is ignored.
      */
     val tlsTofuFingerprint: String? = null,

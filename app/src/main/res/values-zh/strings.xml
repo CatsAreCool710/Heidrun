@@ -2330,7 +2330,7 @@
     <string name="settings_scripts_desc">加载和管理 .hex 脚本（游戏、工具、自定义命令）。</string>
     <string name="script_screen_title">脚本</string>
     <string name="setting_script_images">允许脚本加载图片</string>
-    <string name="setting_script_images_desc">脚本可以显示来自互联网的图片，例如扑克牌。关闭时将显示空白。</string>
+    <string name="setting_script_images_desc">脚本可以显示来自互联网的图片，比如扑克牌。图片来源网站能看到你的 IP 地址。使用代理的网络连接时从不加载。关闭时会显示空白。</string>
     <string name="net_this_network">此网络</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">已断开</string>

@@ -32,6 +32,7 @@ class PrivacyDefaultsTest {
         "linkPreviewsEnabled" to s.linkPreviewsEnabled,
         "avatarsEnabled" to s.avatarsEnabled,
         "networkIconsEnabled" to s.networkIconsEnabled,
+        "scriptImagesEnabled" to s.scriptImagesEnabled,
         "sendTypingIndicator" to s.sendTypingIndicator,
         "readReceiptsEnabled" to s.readReceiptsEnabled,
         "dccEnabled" to s.dccEnabled,

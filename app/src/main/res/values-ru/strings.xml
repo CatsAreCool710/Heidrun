@@ -2330,7 +2330,7 @@
     <string name="settings_scripts_desc">Загрузка и управление скриптами .hex (игры, инструменты, свои команды).</string>
     <string name="script_screen_title">Скрипт</string>
     <string name="setting_script_images">Разрешить скриптам загружать изображения</string>
-    <string name="setting_script_images_desc">Скрипты могут показывать картинки из интернета, например игральные карты. Если выключено, вместо них пустое место.</string>
+    <string name="setting_script_images_desc">Скрипты могут показывать картинки из интернета, например игральные карты. Сайты, откуда они берутся, видят ваш IP-адрес. Никогда, пока подключена сеть с прокси. Если выключено, вместо них пустое место.</string>
     <string name="net_this_network">эта сеть</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Отключено</string>

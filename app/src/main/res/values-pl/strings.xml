@@ -2330,7 +2330,7 @@
     <string name="settings_scripts_desc">Wczytywanie skryptów .hex i zarządzanie nimi (gry, narzędzia, własne polecenia).</string>
     <string name="script_screen_title">Skrypt</string>
     <string name="setting_script_images">Pozwól skryptom wczytywać obrazy</string>
-    <string name="setting_script_images_desc">Skrypty mogą pokazywać obrazy z internetu, np. karty do gry. Po wyłączeniu w ich miejscu jest puste pole.</string>
+    <string name="setting_script_images_desc">Skrypty mogą pokazywać obrazy z internetu, na przykład karty do gry. Strony, z których pochodzą, widzą Twój adres IP. Nigdy, gdy połączona jest sieć używająca proxy. Gdy wyłączone, w ich miejscu jest puste miejsce.</string>
     <string name="net_this_network">ta sieć</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Rozłączono</string>

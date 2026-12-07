@@ -2330,7 +2330,7 @@
     <string name="settings_scripts_desc">.hex-scripts laden en beheren (spellen, hulpmiddelen, eigen commando\'s).</string>
     <string name="script_screen_title">Script</string>
     <string name="setting_script_images">Scripts mogen afbeeldingen laden</string>
-    <string name="setting_script_images_desc">Scripts kunnen afbeeldingen van internet tonen, zoals speelkaarten. Uit toont een lege ruimte.</string>
+    <string name="setting_script_images_desc">Scripts kunnen afbeeldingen van internet tonen, zoals speelkaarten. De sites waar ze vandaan komen zien je IP-adres. Nooit zolang een netwerk met een proxy verbonden is. Uit: er verschijnt een lege ruimte.</string>
     <string name="net_this_network">dit netwerk</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Verbinding verbroken</string>

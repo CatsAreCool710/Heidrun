@@ -2330,7 +2330,7 @@
     <string name="settings_scripts_desc">Carregar e gerir scripts .hex (jogos, ferramentas, comandos personalizados).</string>
     <string name="script_screen_title">Script</string>
     <string name="setting_script_images">Permitir que scripts carreguem imagens</string>
-    <string name="setting_script_images_desc">Scripts podem mostrar imagens da internet, como cartas de baralho. Desligado, aparece um espaço vazio.</string>
+    <string name="setting_script_images_desc">Os scripts podem mostrar imagens da internet, como cartas de baralho. Os sites de onde vêm veem seu endereço IP. Nunca enquanto uma rede que usa proxy estiver conectada. Desligado, aparece um espaço vazio.</string>
     <string name="net_this_network">esta rede</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Desligado</string>

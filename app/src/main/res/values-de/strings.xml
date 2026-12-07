@@ -2330,7 +2330,7 @@
     <string name="settings_scripts_desc">.hex-Skripte laden und verwalten (Spiele, Werkzeuge, eigene Befehle).</string>
     <string name="script_screen_title">Skript</string>
     <string name="setting_script_images">Skripte dürfen Bilder laden</string>
-    <string name="setting_script_images_desc">Skripte können Bilder aus dem Internet zeigen, etwa Spielkarten. Wenn aus, erscheint stattdessen eine leere Fläche.</string>
+    <string name="setting_script_images_desc">Skripte können Bilder aus dem Internet zeigen, etwa Spielkarten. Die Seiten, von denen sie kommen, sehen deine IP-Adresse. Nie, solange ein Netzwerk mit Proxy verbunden ist. Wenn aus, erscheint stattdessen eine leere Fläche.</string>
     <string name="net_this_network">dieses Netzwerk</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Getrennt</string>

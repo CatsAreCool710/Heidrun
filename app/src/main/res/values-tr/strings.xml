@@ -2330,7 +2330,7 @@
     <string name="settings_scripts_desc">.hex betiklerini yükleyin ve yönetin (oyunlar, araçlar, özel komutlar).</string>
     <string name="script_screen_title">Betik</string>
     <string name="setting_script_images">Betiklerin resim yüklemesine izin ver</string>
-    <string name="setting_script_images_desc">Betikler internetten oyun kartı gibi resimler gösterebilir. Kapalıyken yerine boş bir alan görünür.</string>
+    <string name="setting_script_images_desc">Betikler internetten resimler gösterebilir, örneğin oyun kâğıtları. Geldikleri siteler IP adresinizi görür. Vekil sunucu kullanan bir ağ bağlıyken asla. Kapalıyken yerine boş bir alan görünür.</string>
     <string name="net_this_network">bu ağ</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Bağlantı kesildi</string>

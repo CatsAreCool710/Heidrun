@@ -106,8 +106,12 @@ import kotlin.math.sin
  */
 private val LocalUiScale = compositionLocalOf { 1f }
 
-/** Whether scripts may load images from the internet: the Let scripts load images setting. */
-val LocalScriptImagesAllowed = compositionLocalOf { true }
+/**
+ * Whether a script may load the image at a URL: the Let scripts load images setting, and the URL
+ * one a script may reach (no local address, nothing while a proxied network is on). It may look
+ * the address up, so it's called off the main thread.
+ */
+val LocalScriptImagesAllowed = compositionLocalOf<(String) -> Boolean> { { false } }
 private const val BASELINE_W = 360f
 
 @Composable
@@ -394,15 +398,14 @@ private fun RemoteImage(url: String, modifier: Modifier, scale: String? = null, 
     var bitmap by remember(url) { mutableStateOf<ImageBitmap?>(null) }
     val allowed = LocalScriptImagesAllowed.current
     LaunchedEffect(url, allowed) {
-        if (!allowed) {
-            bitmap = null
-            return@LaunchedEffect
-        }
         bitmap = withContext(Dispatchers.IO) {
+            if (!allowed(url)) return@withContext null
             runCatching {
                 val conn = java.net.URL(url).openConnection() as java.net.HttpURLConnection
                 conn.connectTimeout = 8000
                 conn.readTimeout = 8000
+                // A redirect could lead to an address the check above refused.
+                conn.instanceFollowRedirects = false
                 conn.inputStream.use { android.graphics.BitmapFactory.decodeStream(it) }?.asImageBitmap()
             }.getOrNull()
         }

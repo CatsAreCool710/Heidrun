@@ -850,7 +850,7 @@ data class UiSettings(
     /** Fetch the icon a network advertises (draft/ICON), to show beside its name (unproxied networks only). */
     val networkIconsEnabled: Boolean = false,
     /** Let .hex scripts load images from the internet. */
-    val scriptImagesEnabled: Boolean = true,
+    val scriptImagesEnabled: Boolean = false,
     /** When true, only load previews on Wi-Fi to save mobile data. */
     val imagePreviewsWifiOnly: Boolean = true,
     /** Show the title of a linked web page under the message. Off by default. */

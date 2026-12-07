@@ -400,7 +400,7 @@ internal object SettingsJson {
                 imagePreviewsEnabled = o.optBoolean("imagePreviewsEnabled", false),
                 avatarsEnabled = o.optBoolean("avatarsEnabled", false),
                 networkIconsEnabled = o.optBoolean("networkIconsEnabled", false),
-                scriptImagesEnabled = o.optBoolean("scriptImagesEnabled", true),
+                scriptImagesEnabled = o.optBoolean("scriptImagesEnabled", false),
                 imagePreviewsWifiOnly = o.optBoolean("imagePreviewsWifiOnly", true),
                 linkPreviewsEnabled = o.optBoolean("linkPreviewsEnabled", false),
                 pasteGuardEnabled = o.optBoolean("pasteGuardEnabled", true),

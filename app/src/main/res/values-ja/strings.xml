@@ -2330,7 +2330,7 @@
     <string name="settings_scripts_desc">.hex スクリプトの読み込みと管理 (ゲーム、ツール、カスタムコマンド)。</string>
     <string name="script_screen_title">スクリプト</string>
     <string name="setting_script_images">スクリプトによる画像の読み込みを許可</string>
-    <string name="setting_script_images_desc">スクリプトはトランプなどインターネット上の画像を表示できます。オフにすると代わりに空白が表示されます。</string>
+    <string name="setting_script_images_desc">スクリプトはトランプなど、インターネット上の画像を表示できます。画像の取得元サイトにはあなたの IP アドレスが伝わります。プロキシを使うネットワークの接続中は取得しません。オフのときは空白が表示されます。</string>
     <string name="net_this_network">このネットワーク</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">切断</string>

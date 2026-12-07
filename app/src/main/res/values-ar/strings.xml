@@ -2330,7 +2330,7 @@
     <string name="settings_scripts_desc">تحميل وإدارة سكربتات .hex (ألعاب وأدوات وأوامر مخصصة).</string>
     <string name="script_screen_title">نص برمجي</string>
     <string name="setting_script_images">السماح للنصوص البرمجية بتحميل الصور</string>
-    <string name="setting_script_images_desc">يمكن للنصوص البرمجية عرض صور من الإنترنت، مثل أوراق اللعب. عند الإيقاف، تظهر مساحة فارغة بدلاً منها.</string>
+    <string name="setting_script_images_desc">يمكن للنصوص البرمجية عرض صور من الإنترنت، مثل أوراق اللعب. ترى المواقع التي تأتي منها عنوان IP الخاص بك. لا يحدث أبدًا أثناء اتصال شبكة تستخدم وكيلًا. عند إيقافه تظهر مساحة فارغة بدلًا منها.</string>
     <string name="net_this_network">هذه الشبكة</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">غير متصل</string>

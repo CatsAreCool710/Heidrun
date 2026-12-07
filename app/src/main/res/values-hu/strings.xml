@@ -2330,7 +2330,7 @@
     <string name="settings_scripts_desc">.hex szkriptek betöltése és kezelése (játékok, eszközök, egyéni parancsok).</string>
     <string name="script_screen_title">Szkript</string>
     <string name="setting_script_images">A szkriptek tölthetnek be képeket</string>
-    <string name="setting_script_images_desc">A szkriptek mutathatnak képeket az internetről, például kártyalapokat. Kikapcsolva üres hely jelenik meg helyettük.</string>
+    <string name="setting_script_images_desc">A szkriptek képeket mutathatnak az internetről, például kártyalapokat. A webhelyek, ahonnan jönnek, látják az IP-címedet. Soha, amíg proxyt használó hálózat csatlakozik. Kikapcsolva üres hely jelenik meg helyettük.</string>
     <string name="net_this_network">ez a hálózat</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Kapcsolat bontva</string>

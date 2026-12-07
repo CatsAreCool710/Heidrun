@@ -171,13 +171,16 @@ class IrcClientNumericsTest {
     }
 
     /** Registered on a fallback, as when an old session of ours still has the nick. */
-    private fun onAFallbackNick() = IrcTestHarness(
+    private fun onAFallbackNick(retryMs: Long? = null) = IrcTestHarness(
         "echo-message",
         welcome = listOf(":srv 001 me_ :Welcome", ":srv 005 me_ CHANTYPES=# :are supported", ":srv 376 me_ :End of MOTD"),
         // Not a bouncer, which keeps the nick itself.
         configure = { it.copy(isBouncer = false) },
         echoes = false, simulate = false,
-        setup = { it.nickRegainEnabled = true },
+        setup = { c ->
+            c.nickRegainEnabled = true
+            retryMs?.let { c.nickRetryMs = it }
+        },
     ).also {
         harnesses += it
         it.client.strings = { id, args -> "$id(" + args.joinToString("|") + ")" }
@@ -233,6 +236,47 @@ class IrcClientNumericsTest {
         h.server.send(":me!u@old.host QUIT :Ping timeout: 180 seconds")
         h.sync("quit")
         Thread.sleep(2_500)
+        assertFalse(h.server.pending().any { it == "NICK me" })
+    }
+
+    @Test
+    fun withNoOneLeavingItAsksAgainLater() {
+        // Every 30 seconds, as ZNC's keepnick; sooner here.
+        val h = onAFallbackNick(retryMs = 300)
+        h.server.expect { it == "NICK me" }
+        h.server.expect { it == "NICK me" }
+    }
+
+    @Test
+    fun refusedAnyNickChangeItStops() {
+        // 447, as UnrealIRCd answers on a +N channel, and InspIRCd there, banned, or nick-flood
+        // locked. ZNC's keepnick stops on it too.
+        val h = onAFallbackNick(retryMs = 300)
+        h.server.expect { it == "NICK me" }
+        h.server.send(":srv 447 me_ :Can not change nickname while on #c (+N)")
+        h.sync("refused")
+        Thread.sleep(3_000)
+        assertFalse(h.server.pending().any { it == "NICK me" })
+    }
+
+    @Test
+    fun changingNickYourselfStopsIt() {
+        val h = onAFallbackNick(retryMs = 300)
+        h.server.expect { it == "NICK me" }
+        h.server.send(":me_!u@h NICK :mine")
+        h.sync("renamed")
+        h.server.send(":me!u@old.host QUIT :Ping timeout: 180 seconds")
+        Thread.sleep(3_000)
+        assertFalse(h.server.pending().any { it == "NICK me" })
+    }
+
+    @Test
+    fun turnedOffItStops() {
+        val h = onAFallbackNick(retryMs = 300)
+        h.server.expect { it == "NICK me" }
+        h.client.nickRegainEnabled = false
+        h.server.send(":me!u@old.host QUIT :Ping timeout: 180 seconds")
+        Thread.sleep(3_000)
         assertFalse(h.server.pending().any { it == "NICK me" })
     }
 

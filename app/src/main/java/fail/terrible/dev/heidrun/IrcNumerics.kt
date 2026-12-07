@@ -105,7 +105,7 @@ internal fun IrcClient.buildNumericHandlers(
                 }
                 // Don't fight a deliberate /nick or a server-forced rename.
                 if (userClosing || nickChangeRefused || !nickRegainEnabled || !nickEquals(currentNick, fallback)) return
-                withTimeoutOrNull(ConnectionConstants.NICK_RECLAIM_RETRY_INTERVAL_MS) { nickFreed.receive() }
+                withTimeoutOrNull(nickRetryMs) { nickFreed.receive() }
                 if (userClosing || nickChangeRefused || !nickRegainEnabled || regainingNick == null) return
                 if (!nickEquals(currentNick, fallback)) return
             }

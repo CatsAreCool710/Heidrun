@@ -96,6 +96,9 @@ class IrcClient(val config: IrcConfig) {
     /** Told when whoever has [regainingNick] quits or changes nick, so it's asked for at once. */
     internal val nickFreed = Channel<Unit>(Channel.CONFLATED)
 
+    /** How long regaining waits between tries; shorter in tests. */
+    internal var nickRetryMs = ConnectionConstants.NICK_RECLAIM_RETRY_INTERVAL_MS
+
     /** Latched when the server refuses nick changes outright (Ergo strict nick-reservation). */
     @Volatile internal var nickChangeRefused = false
     /** The account you're logged in to on this connection, from 900; null until then, and after 901. */

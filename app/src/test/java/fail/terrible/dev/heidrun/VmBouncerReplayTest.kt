@@ -88,11 +88,10 @@ class VmBouncerReplayTest : VmTest() {
     fun aReplayAfterADroppedConnectionSaysWhatEndedIt() {
         val h = app(caps = caps)
         h.join("#c", "bob")
-        val before = h.server.pending().count { it.startsWith("NICK ") }
         h.server.drop()
-        h.waitFor(timeoutMs = 3 * TEST_TIMEOUT_MS) {
-            h.server.pending().count { it.startsWith("NICK ") } > before && h.vm.state.value.connections[h.netId]?.connected == true
-        }
+        // Registered again, as ZNC plays back only after that.
+        val back = "*** " + h.ctx.getString(R.string.vm_reconnected)
+        h.waitFor(timeoutMs = 3 * TEST_TIMEOUT_MS) { back in h.lines("#c") }
         playback(h, "#c", listOf("bob" to "while you were out"))
         val previous = "*** " + h.ctx.getString(R.string.vm_replay_previous_disconnect, h.ctx.getString(R.string.vm_status_disconnected))
         h.waitFor(timeoutMs = TEST_TIMEOUT_MS + IrcViewModel.REPLAY_SUMMARY_QUIET_MS) { previous in h.lines("*server*") }

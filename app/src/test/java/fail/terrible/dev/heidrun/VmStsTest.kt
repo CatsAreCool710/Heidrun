@@ -214,12 +214,14 @@ class VmStsTest : VmTest() {
             profile = { copy(useTls = true, port = s.socket.localPort, allowInvalidCerts = true, tlsTofuFingerprint = s.fingerprint) },
             registers = false,
         )
-        h.waitFor { h.vm.state.value.connections[h.netId]?.connected == true }
+        // Registered, so its NICK has been read; connected comes with the socket, before that.
+        h.waitFor { h.vm.runtimes[h.netId]?.client?.registered == true }
         h.vm.stsPolicies["127.0.0.1"] = StsPolicyEntry(s.socket.localPort, System.currentTimeMillis() + 300_000, 300)
         val before = s.lines.count { it.startsWith("NICK ") }
         h.vm.connectNetwork(h.netId, force = true)
-        h.waitFor { s.lines.any { it.startsWith("ERROR ") } }
-        assertEquals(before, s.lines.count { it.startsWith("NICK ") })
+        // The handshake refused, not the old connection closing.
+        h.waitFor { s.lines.any { it.startsWith("ERROR javax.net.ssl.") } }
+        assertEquals(s.lines.toString(), before, s.lines.count { it.startsWith("NICK ") })
     }
 
     @Test

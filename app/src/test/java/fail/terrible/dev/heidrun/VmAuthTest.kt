@@ -235,6 +235,23 @@ class VmAuthTest : VmTest() {
     }
 
     @Test
+    fun loggedInBySaslTheNickServPasswordIsntSentToo() {
+        // As HexChat, which logs in one way: NickServ would only say you're logged in already.
+        val h = app(
+            caps = "echo-message sasl=SCRAM-SHA-256",
+            profile = {
+                copy(
+                    saslEnabled = true, saslMechanism = SaslMechanism.SCRAM_SHA_256, saslAuthcid = "me", saslPassword = "hunter2",
+                    nickServPassword = "hunter2", autoJoin = listOf(AutoJoinChannel("#c")),
+                )
+            },
+            network = { services = FakeIrcState.Services.ATHEME; account("me", "hunter2") },
+        )
+        h.sent { it == "JOIN #c" }
+        assertTrue(h.server.pending().none { "IDENTIFY" in it })
+    }
+
+    @Test
     fun asLoggedOutTheTrustedNickServIsAnsweredAgain() {
         val h = app(
             profile = { copy(nickServPassword = "hunter2") },

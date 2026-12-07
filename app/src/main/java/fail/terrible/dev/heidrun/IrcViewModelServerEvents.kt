@@ -1019,8 +1019,10 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         identifyOffered.remove(netId)
                         viewModelScope.launch {
                             // The services login: the NickServ password, or the Custom login command.
-                            //    Runs first, before autojoin, so channels with +r can be joined.
-                            profile?.let { p -> withContext(Dispatchers.IO) { serviceLogin(p) } }?.let { cmd ->
+                            //    Runs first, before autojoin, so channels with +r can be joined. Not
+                            //    once logged in to an account, as by SASL, as HexChat logs in one way.
+                            profile?.takeIf { _state.value.connections[netId]?.myAccount == null }
+                                ?.let { p -> withContext(Dispatchers.IO) { serviceLogin(p) } }?.let { cmd ->
                                 // Not logged in yet, as by SASL: channels wait for NickServ to say
                                 // you're identified, or that the password is wrong, for a while at
                                 // most, as HexChat holds its auto-join until it hears.

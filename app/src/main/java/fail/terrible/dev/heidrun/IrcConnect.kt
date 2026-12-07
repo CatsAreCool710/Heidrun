@@ -59,7 +59,13 @@ private data class SslContextKey(
     val pkcs12Sha256: String?,
     val passwordSha256: String?,
     val tlsTofuFingerprint: String?,
+    /** [checkedTrustForTest], so each test's trust gets a context of its own. */
+    val testTrust: Array<TrustManager>? = checkedTrustForTest,
 )
+
+/** For tests: what checked connections trust in place of the system's certificate authorities. */
+@androidx.annotation.VisibleForTesting
+internal var checkedTrustForTest: Array<TrustManager>? = null
 
 /** Lowercase hex SHA-256 of [bytes]. */
 private fun sha256Hex(bytes: ByteArray): String =
@@ -167,7 +173,7 @@ internal fun IrcClient.openSocket(): Socket {
         var cacheable = true
         val sslContext = sslContextCache[cacheKey] ?: run {
             val ctx = SSLContext.getInstance("TLS")
-            val tm = if (pinMode) arrayOf<TrustManager>(InsecureTrustManager()) else null
+            val tm = if (pinMode) arrayOf<TrustManager>(InsecureTrustManager()) else checkedTrustForTest
             val km: Array<KeyManager>? = config.clientCert?.let { cert ->
                 try {
                     val alias = cert.keystoreAlias

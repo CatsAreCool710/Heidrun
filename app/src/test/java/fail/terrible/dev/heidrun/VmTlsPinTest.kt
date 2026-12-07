@@ -18,82 +18,17 @@
 
 package fail.terrible.dev.heidrun
 
-import org.bouncycastle.asn1.ASN1Encodable
-import org.bouncycastle.asn1.ASN1Encoding
-import org.bouncycastle.asn1.ASN1Integer
-import org.bouncycastle.asn1.DERBitString
-import org.bouncycastle.asn1.DERSequence
-import org.bouncycastle.asn1.x500.X500Name
-import org.bouncycastle.asn1.x509.AlgorithmIdentifier
-import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo
-import org.bouncycastle.asn1.x509.Time
-import org.bouncycastle.asn1.x509.V3TBSCertificateGenerator
-import org.bouncycastle.asn1.x9.X9ObjectIdentifiers
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.math.BigInteger
-import java.security.KeyPairGenerator
-import java.security.KeyStore
-import java.security.MessageDigest
-import java.security.Signature
-import java.security.cert.CertificateFactory
-import java.security.cert.X509Certificate
-import java.security.spec.ECGenParameterSpec
-import java.util.Date
-import java.util.concurrent.CopyOnWriteArrayList
-import javax.net.ssl.KeyManagerFactory
-import javax.net.ssl.SSLContext
-import javax.net.ssl.SSLServerSocket
 
 /**
  * A server whose certificate isn't checked (Allow invalid certificates): trusted on first use,
  * pinned after, and nothing sent to it, no password, until its fingerprint is trusted.
  */
 class VmTlsPinTest : VmTest() {
-    /** A TLS server with a self-signed certificate of its own, noting each line it's sent. */
-    private class TlsServer {
-        val cert: X509Certificate
-        val socket: SSLServerSocket
-        /** What the client sent, and ERROR lines for a connection that failed on the server's side. */
-        val lines = CopyOnWriteArrayList<String>()
-        /** Only what the client sent. */
-        fun sent() = lines.filterNot { it.startsWith("ERROR ") }
-        val fingerprint: String
-
-        init {
-            val kp = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
-            val name = X500Name("CN=irc.test")
-            val alg = AlgorithmIdentifier(X9ObjectIdentifiers.ecdsa_with_SHA256)
-            val now = System.currentTimeMillis()
-            val tbs = V3TBSCertificateGenerator().apply {
-                setSerialNumber(ASN1Integer(BigInteger.valueOf(now)))
-                setSignature(alg); setIssuer(name); setSubject(name)
-                setStartDate(Time(Date(now - 86_400_000))); setEndDate(Time(Date(now + 86_400_000)))
-                setSubjectPublicKeyInfo(SubjectPublicKeyInfo.getInstance(kp.public.encoded))
-            }.generateTBSCertificate()
-            val sig = Signature.getInstance("SHA256withECDSA").run { initSign(kp.private); update(tbs.getEncoded(ASN1Encoding.DER)); sign() }
-            val der = DERSequence(arrayOf<ASN1Encodable>(tbs, alg, DERBitString(sig))).getEncoded(ASN1Encoding.DER)
-            cert = CertificateFactory.getInstance("X.509").generateCertificate(der.inputStream()) as X509Certificate
-            fingerprint = MessageDigest.getInstance("SHA-256").digest(cert.encoded).joinToString(":") { "%02x".format(it) }
-            val ks = KeyStore.getInstance("PKCS12").apply { load(null, null); setKeyEntry("k", kp.private, CharArray(0), arrayOf(cert)) }
-            val kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm()).apply { init(ks, CharArray(0)) }
-            val ctx = SSLContext.getInstance("TLS").apply { init(kmf.keyManagers, null, null) }
-            socket = ctx.serverSocketFactory.createServerSocket(0) as SSLServerSocket
-            Thread {
-                while (!socket.isClosed) {
-                    val s = runCatching { socket.accept() }.getOrNull() ?: break
-                    Thread {
-                        runCatching { s.getInputStream().bufferedReader().forEachLine { lines += it } }
-                            .onFailure { lines += "ERROR $it" }
-                    }.apply { isDaemon = true; start() }
-                }
-            }.apply { isDaemon = true; start() }
-        }
-    }
-
     private val servers = mutableListOf<TlsServer>()
     @After fun closeServers() = servers.forEach { runCatching { it.socket.close() } }
 

@@ -116,6 +116,7 @@ internal object SettingsJson {
                 openAtFirstUnread = o.optBoolean("openAtFirstUnread", false),
                 hideTopicOnEntry = o.optBoolean("hideTopicOnEntry", false),
                 hideMotdOnConnect = o.optBoolean("hideMotdOnConnect", false),
+                showServerSupports = o.optBoolean("showServerSupports", false),
                 readMessagesAloud = o.optBoolean("readMessagesAloud", true),
                 // Saved before there were levels: the events and notice switches, as levels.
                 speechLevels = if (o.has("speechLevels")) {
@@ -480,6 +481,7 @@ internal object SettingsJson {
         o.put("openAtFirstUnread", s.openAtFirstUnread)
         o.put("hideTopicOnEntry", s.hideTopicOnEntry)
         o.put("hideMotdOnConnect", s.hideMotdOnConnect)
+        o.put("showServerSupports", s.showServerSupports)
         o.put("readMessagesAloud", s.readMessagesAloud)
         o.put("speechLevels", fail.terrible.dev.heidrun.speechLevelsText(s.speechLevels))
         o.put("readOwnMessagesAloud", s.readOwnMessagesAloud)

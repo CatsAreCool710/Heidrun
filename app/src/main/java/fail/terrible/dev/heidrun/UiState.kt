@@ -456,6 +456,8 @@ data class UiSettings(
     /** Switching to a conversation with unread messages lands on the first of them. */
     val openAtFirstUnread: Boolean = false,
     val hideMotdOnConnect: Boolean = false,
+    /** The server's 005 lines, what it supports, are shown in the server buffer, as irssi shows them. */
+    val showServerSupports: Boolean = false,
     /** The screen reader reads new messages in the open buffer aloud, as announcements. */
     val readMessagesAloud: Boolean = true,
     /** With [readMessagesAloud], the kinds of line read aloud; mentions always are. */

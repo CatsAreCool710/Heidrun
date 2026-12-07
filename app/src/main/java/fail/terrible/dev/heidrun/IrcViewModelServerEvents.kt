@@ -523,6 +523,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         // The one line for a netsplit or netjoin, only while it stands for the quits
                         // and joins themselves.
                         if ((code == "NETSPLIT" || code == "NETJOIN") && !_state.value.settings.foldNetsplits) return
+                        // What the server supports, its 005 lines, only with them asked for.
+                        if (code == "005" && !_state.value.settings.showServerSupports) return
                         val now = System.currentTimeMillis()
                         val manualMotdActive = rt?.manualMotdAtMs?.let { it != 0L && now - it < 60_000L } == true
                         // Never suppress bouncer MOTD - it contains useful status (e.g. which upstream networks are connected).

@@ -133,6 +133,7 @@
     <string name="time_format_custom">Personalizzato</string>
     <string name="setting_time_seconds">Mostra i secondi</string>
     <string name="setting_hide_motd">Nascondi MOTD alla connessione</string>
+    <string name="setting_show_server_supports">Mostra ciò che il server supporta (005)</string>
     <string name="setting_read_messages_aloud">Leggi i messaggi ad alta voce</string>
     <string name="setting_caps_lock_check">Controllo Bloc Maiusc</string>
     <string name="setting_caps_lock_check_desc">Quando invii un messaggio tutto in maiuscolo, Heidrun chiede se il Bloc Maiusc è attivo.</string>

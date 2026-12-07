@@ -133,6 +133,7 @@
     <string name="time_format_custom">사용자 지정</string>
     <string name="setting_time_seconds">초 표시</string>
     <string name="setting_hide_motd">연결 시 MOTD 숨기기</string>
+    <string name="setting_show_server_supports">서버가 지원하는 기능 표시 (005)</string>
     <string name="setting_read_messages_aloud">메시지 소리 내어 읽기</string>
     <string name="setting_caps_lock_check">Caps Lock 확인</string>
     <string name="setting_caps_lock_check_desc">모두 대문자로 된 메시지를 보내면 Heidrun이 Caps Lock이 켜져 있는지 묻습니다.</string>

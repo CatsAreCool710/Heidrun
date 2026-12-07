@@ -133,6 +133,7 @@
     <string name="time_format_custom">مخصص</string>
     <string name="setting_time_seconds">إظهار الثواني</string>
     <string name="setting_hide_motd">إخفاء MOTD عند الاتصال</string>
+    <string name="setting_show_server_supports">إظهار ما يدعمه الخادم (005)</string>
     <string name="setting_read_messages_aloud">قراءة الرسائل بصوت عالٍ</string>
     <string name="setting_caps_lock_check">التحقق من Caps Lock</string>
     <string name="setting_caps_lock_check_desc">عندما ترسل رسالة كلها بأحرف كبيرة، يسألك Heidrun هل مفتاح Caps Lock مفعّل.</string>

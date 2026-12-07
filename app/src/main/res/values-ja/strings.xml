@@ -133,6 +133,7 @@
     <string name="time_format_custom">カスタム</string>
     <string name="setting_time_seconds">秒を表示</string>
     <string name="setting_hide_motd">接続時にMOTDを非表示</string>
+    <string name="setting_show_server_supports">サーバーが対応している機能を表示 (005)</string>
     <string name="setting_read_messages_aloud">メッセージを読み上げる</string>
     <string name="setting_caps_lock_check">Caps Lock の確認</string>
     <string name="setting_caps_lock_check_desc">すべて大文字のメッセージを送ると、Heidrun は Caps Lock がオンになっていないか確認します。</string>

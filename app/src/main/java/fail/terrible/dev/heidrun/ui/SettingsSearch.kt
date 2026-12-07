@@ -182,6 +182,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "nick brackets"),
     SettingsSearchEntry(R.string.setting_hide_motd, SettingsCategory.CHAT,
         keywords = "motd hide"),
+    SettingsSearchEntry(R.string.setting_show_server_supports, SettingsCategory.CHAT,
+        keywords = "005 isupport supports features server"),
     SettingsSearchEntry(R.string.setting_channel_events, SettingsCategory.CHAT,
         keywords = "join part quit nick topic kick mode events hide show"),
     SettingsSearchEntry(R.string.setting_smart_filter, SettingsCategory.CHAT,

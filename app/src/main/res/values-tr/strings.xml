@@ -133,6 +133,7 @@
     <string name="time_format_custom">Özel</string>
     <string name="setting_time_seconds">Saniyeleri göster</string>
     <string name="setting_hide_motd">Bağlantıda MOTD\'yi gizle</string>
+    <string name="setting_show_server_supports">Sunucunun desteklediklerini göster (005)</string>
     <string name="setting_read_messages_aloud">Mesajları sesli oku</string>
     <string name="setting_caps_lock_check">Caps Lock denetimi</string>
     <string name="setting_caps_lock_check_desc">Tamamı büyük harfle bir ileti gönderdiğinizde Heidrun, Caps Lock\'un açık olup olmadığını sorar.</string>

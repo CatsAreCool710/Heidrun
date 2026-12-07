@@ -3,6 +3,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 
 ## [1.9.8] Unreleased
 ### Added
+- A Show what the server supports (005) switch in Settings > Chat, off by default: on, the lines a server sends as you connect saying what it supports are shown in the server buffer as it sends them, as irssi shows them.
 - `/trust` trusts the certificate a network with Allow invalid certificates on stopped at, the first one or a changed one, and connects again. `/trust` with a SHA-256 fingerprint, with or without colons, trusts that one too, `/trust list` shows the trusted ones and `/trust reset` forgets them all. The messages for a new or changed certificate mention it.
 - `/lag all` says each connected network's lag; `/lag` still says this one's.
 - A /names layout setting in Settings > Appearance: Columns, as before; Columns, smaller to fit, which draws the list smaller when that fits more columns, as a phone often has room for only one; or One line, every nick on one line that wraps.

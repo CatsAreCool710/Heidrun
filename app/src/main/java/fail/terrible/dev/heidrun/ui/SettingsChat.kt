@@ -256,6 +256,7 @@ item(key = "ask_invites") {
 // apart, as they can show there too) and wallops. Server notices for IRC operators have a page.
 item(key = "chat_hdr_server") { SettingsSubheading(stringResource(R.string.chat_group_server)) }
 item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
+item(key = "server_supports") { SettingToggle(stringResource(R.string.setting_show_server_supports), s.showServerSupports) { onUpdate { copy(showServerSupports = !showServerSupports) } } }
 item(key = "errors_shown") {
     Column(Modifier.fillMaxWidth()) {
         ShownWherePicker(stringResource(R.string.setting_errors_shown), s.errorsShown) { pick ->

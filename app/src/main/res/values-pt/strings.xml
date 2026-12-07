@@ -133,6 +133,7 @@
     <string name="time_format_custom">Próprio</string>
     <string name="setting_time_seconds">Mostrar segundos</string>
     <string name="setting_hide_motd">Ocultar MOTD ao conectar</string>
+    <string name="setting_show_server_supports">Mostrar o que o servidor suporta (005)</string>
     <string name="setting_read_messages_aloud">Ler mensagens em voz alta</string>
     <string name="setting_caps_lock_check">Verificar Caps Lock</string>
     <string name="setting_caps_lock_check_desc">Quando você envia uma mensagem toda em maiúsculas, o Heidrun pergunta se o Caps Lock está ativado.</string>

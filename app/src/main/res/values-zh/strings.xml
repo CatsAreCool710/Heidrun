@@ -133,6 +133,7 @@
     <string name="time_format_custom">自定义</string>
     <string name="setting_time_seconds">显示秒</string>
     <string name="setting_hide_motd">连接时隐藏 MOTD</string>
+    <string name="setting_show_server_supports">显示服务器支持的功能 (005)</string>
     <string name="setting_read_messages_aloud">朗读消息</string>
     <string name="setting_caps_lock_check">大写锁定检查</string>
     <string name="setting_caps_lock_check_desc">当你发送全是大写字母的消息时，Heidrun 会询问是否开了大写锁定。</string>

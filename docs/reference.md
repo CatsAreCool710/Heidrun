@@ -151,6 +151,7 @@ Heidrun's own sounds and vibrations have a Settings category of their own.
 What the server tells everyone, as opposed to the server notices for IRC operators, which have a page of their own under Notifications. Its errors and wallops always show in the server buffer, and each is read aloud where it shows, in the buffer on screen.
 
 - **Hide MOTD on connect**: off by default. Hides the server's message of the day.
+- **Show what the server supports (005)**: off by default. Shows the lines a server sends as you connect saying what it supports, its 005 lines, in the server buffer as it sends them, such as `CHANTYPES=# PREFIX=(ov)@+ NETWORK=Libera.Chat are supported by this server`.
 
 - **Where errors show**: errors such as Unknown command. **Server buffer and the one you're in**, the default, shows one in the buffer you're in too, so you hear it where you typed what it's about; **Server buffer** shows it only there; **Every buffer** shows it in every buffer of its network.
 - **Where channel errors show**: errors about a channel, such as You're not channel operator, No such channel, Cannot send to channel, They aren't on that channel, and They're already on it. **Server buffer, the one you're in, and the channel**, the default, shows one where you are and in that channel too, when it's open; **Server buffer and the channel** shows it in the channel only; and as above, **Server buffer**, **Server buffer and the one you're in**, or **Every buffer**.

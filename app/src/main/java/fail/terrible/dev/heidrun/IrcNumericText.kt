@@ -33,7 +33,7 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
     // 900 (RPL_LOGGEDIN) and 901 (RPL_LOGGEDOUT) are NOT handled by IrcSession, so they
     // fall through to the generic ServerText path.
     if (code in setOf(
-            "001","005","315","321","322","323","324","332","333","352","353","366","367","368","381",
+            "001","315","321","322","323","324","332","333","352","353","366","367","368","381",
             "433","442","471","472","473","474","475","476","477",
             // draft/metadata-2 numerics: handled by dedicated handlers (761/766 update the
             // nick display silently; 770/771/772 emit a friendly status line; 774 retries).
@@ -61,6 +61,10 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
         "372" -> t ?: p(1) ?: ""
         "376" -> t ?: tr(R.string.core_motd_end)
         "422" -> t ?: tr(R.string.core_no_motd)
+
+        // What the server supports, as it sent it: "CHANTYPES=# PREFIX=(ov)@+ are supported by
+        // this server". Shown only with Show what the server supports on.
+        "005" -> asSent() ?: msg.params.drop(1).filter { it.isNotBlank() }.joinToString(" ").ifBlank { null }
 
         // Host hidden
         "396" -> {

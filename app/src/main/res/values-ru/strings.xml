@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Разрешить превью изображений и ссылок YouTube в чате. Ссылки Twitter/X разрешаются через fxtwitter.com - Превью не загружаются автоматически.</string>
     <string name="setting_avatars">Показывать аватары</string>
     <string name="setting_avatars_desc">Картинки, которые люди выбрали для себя, в списке ников и в уведомлениях. Heidrun загружает их с адреса, выбранного каждым, поэтому эти сайты видят ваш IP-адрес. Никогда в сети, использующей прокси.</string>
+    <string name="setting_network_icons">Показывать значки сетей</string>
+    <string name="setting_network_icons_desc">Картинка, которую сеть задаёт для себя, рядом с её названием. Heidrun загружает её с адреса, указанного сетью, поэтому этот сайт видит ваш IP-адрес при подключении. Никогда в сети, использующей прокси.</string>
     <string name="setting_previews_wifi_only">Только Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Загружать превью только при подключении к Wi-Fi, чтобы не тратить мобильные данные.</string>
     <string name="theme_system_default">Системный по умолчанию</string>

@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Csevegésben közzétett kép és YouTube link előnézet engedélyezése. A Twitter/X linkek feloldása fxtwitter.com-on keresztül történik - Az előnézet nem automatikus.</string>
     <string name="setting_avatars">Profilképek megjelenítése</string>
     <string name="setting_avatars_desc">Az emberek által magukhoz beállított képek a nevek listájában és az értesítésekben. A Heidrun az egyes személyek által választott címről tölti le őket, így ezek az oldalak látják az IP-címedet. Proxyt használó hálózaton soha.</string>
+    <string name="setting_network_icons">Hálózati ikonok megjelenítése</string>
+    <string name="setting_network_icons_desc">A kép, amelyet egy hálózat saját magának állít be, a neve mellett. A Heidrun a hálózat által megadott címről tölti le, így az a webhely csatlakozáskor látja az IP-címedet. Proxyt használó hálózaton soha.</string>
     <string name="setting_previews_wifi_only">Csak Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Előnézet betöltése kizárólag Wi-Fi kapcsolat esetén, elkerülve mobil adat felhasználását.</string>
     <string name="theme_system_default">Rendszer alapértelmezés</string>

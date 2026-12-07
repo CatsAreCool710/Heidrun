@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">السماح بمعاينات الصور وروابط YouTube المنشورة في الدردشة. تُحلّ روابط Twitter/X عبر fxtwitter.com - المعاينات ليست تلقائية.</string>
     <string name="setting_avatars">إظهار الصور الرمزية</string>
     <string name="setting_avatars_desc">الصور التي يضعها الأشخاص لأنفسهم، في قائمة الأسماء وفي الإشعارات. يجلبها Heidrun من العنوان الذي اختاره كل شخص، لذا ترى تلك المواقع عنوان IP الخاص بك. لا يحدث ذلك أبدًا على شبكة تستخدم وكيلاً.</string>
+    <string name="setting_network_icons">إظهار أيقونات الشبكات</string>
+    <string name="setting_network_icons_desc">الصورة التي تضعها الشبكة لنفسها، بجانب اسمها. يجلبها Heidrun من العنوان الذي تعطيه الشبكة، فيرى ذلك الموقع عنوان IP الخاص بك عند الاتصال. لا يحدث أبدًا في شبكة تستخدم وكيلًا.</string>
     <string name="setting_previews_wifi_only">Wi-Fi فقط</string>
     <string name="setting_previews_wifi_only_desc">تحميل المعاينات فقط عند الاتصال بشبكة Wi-Fi لتجنب استهلاك بيانات الهاتف.</string>
     <string name="theme_system_default">إعداد النظام الافتراضي</string>

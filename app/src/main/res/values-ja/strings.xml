@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">チャットに投稿された画像や YouTube リンクのプレビューを許可します。Twitter/X のリンクは fxtwitter.com を通じて解決されます - プレビューは自動では表示されません。</string>
     <string name="setting_avatars">アバターを表示</string>
     <string name="setting_avatars_desc">各自が設定した画像を、ニックリストと通知に表示します。Heidrun は各自が指定したアドレスから取得するため、そのサイトにあなたの IP アドレスが知られます。プロキシを使うネットワークでは取得しません。</string>
+    <string name="setting_network_icons">ネットワークのアイコンを表示</string>
+    <string name="setting_network_icons_desc">ネットワークが自ら設定した画像を名前の横に表示します。Heidrun はネットワークが示すアドレスから取得するため、接続時にそのサイトにあなたの IP アドレスが伝わります。プロキシを使うネットワークでは取得しません。</string>
     <string name="setting_previews_wifi_only">Wi-Fiのみ</string>
     <string name="setting_previews_wifi_only_desc">モバイルデータの消費を避けるため、Wi-Fi接続時のみプレビューを読み込みます。</string>
     <string name="theme_system_default">システムデフォルト</string>

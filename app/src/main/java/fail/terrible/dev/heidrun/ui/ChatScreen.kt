@@ -317,6 +317,7 @@ import fail.terrible.dev.heidrun.ui.components.LagBar
 import fail.terrible.dev.heidrun.ui.theme.LocalAccentColors
 import fail.terrible.dev.heidrun.ui.theme.fontFamilyForChoice
 import fail.terrible.dev.heidrun.watchStatus
+import fail.terrible.dev.heidrun.networkIconFor
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -692,21 +693,7 @@ fun ChatScreen(
     // badged in the member list and nick sheet.
     val botNicks = state.connections[selNetId]?.botNicks ?: emptySet()
 
-    // ICON / draft/ICON ISUPPORT token: the per-network icon URL, gated the same way
-    // as avatars - only over https, only with image previews enabled, and only on an
-    // unproxied profile (an icon URL fetch would otherwise bypass a SOCKS/Tor proxy and
-    // leak the user's IP). Returns null when any gate fails, hiding the icon.
-    fun networkIconOf(netId: String): String? {
-        val raw = state.connections[netId]?.networkIconUrl ?: return null
-        // Some servers advertise a {size} template; substitute a concrete pixel size
-        // so the URL is fetchable (a literal {size} would 404).
-        val url = raw.replace("{size}", "64")
-        if (!url.startsWith("https://")) return null
-        if (!state.settings.imagePreviewsEnabled) return null
-        val unproxied = state.networks.firstOrNull { it.id == netId }?.proxyType ==
-            fail.terrible.dev.heidrun.connection.ProxyType.NONE
-        return if (unproxied) url else null
-    }
+    fun networkIconOf(netId: String): String? = state.networkIconFor(netId)
     val currentModeString = if (isChannel) state.buffers[selected]?.modeString else null
 
     val bgLum = MaterialTheme.colorScheme.background.luminance()

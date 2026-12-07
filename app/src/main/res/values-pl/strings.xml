@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Zezwalaj na podglądy obrazów i linków YouTube zamieszczonych na czacie. Linki Twitter/X są rozwiązywane przez fxtwitter.com - Podglądy nie są automatyczne.</string>
     <string name="setting_avatars">Pokazuj awatary</string>
     <string name="setting_avatars_desc">Obrazki ustawione przez ludzi dla siebie, na liście nicków i w powiadomieniach. Heidrun pobiera je z adresu wybranego przez każdą osobę, więc te strony widzą Twój adres IP. Nigdy w sieci korzystającej z proxy.</string>
+    <string name="setting_network_icons">Pokazuj ikony sieci</string>
+    <string name="setting_network_icons_desc">Obraz, który sieć ustawia dla siebie, obok jej nazwy. Heidrun pobiera go z adresu podanego przez sieć, więc ta strona widzi Twój adres IP przy łączeniu. Nigdy w sieci używającej proxy.</string>
     <string name="setting_previews_wifi_only">Tylko Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Ładuj podglądy tylko przy połączeniu Wi-Fi, aby nie zużywać danych mobilnych.</string>
     <string name="theme_system_default">Domyślny systemowy</string>

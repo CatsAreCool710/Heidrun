@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Autoriser les aperçus des images et des liens YouTube publiés dans le chat. Les liens Twitter/X sont résolus via fxtwitter.com - Les aperçus ne sont pas automatiques.</string>
     <string name="setting_avatars">Afficher les avatars</string>
     <string name="setting_avatars_desc">Les images que chacun choisit pour soi, dans la liste des pseudos et les notifications. Heidrun les récupère à l\'adresse choisie par chaque personne, donc ces sites voient votre adresse IP. Jamais sur un réseau qui utilise un proxy.</string>
+    <string name="setting_network_icons">Afficher les icônes des réseaux</string>
+    <string name="setting_network_icons_desc">L\'image qu\'un réseau choisit pour lui-même, à côté de son nom. Heidrun la récupère à l\'adresse donnée par le réseau : ce site voit donc votre adresse IP à la connexion. Jamais sur un réseau qui passe par un proxy.</string>
     <string name="setting_previews_wifi_only">Wi-Fi uniquement</string>
     <string name="setting_previews_wifi_only_desc">Charger les aperçus uniquement en Wi-Fi pour ne pas consommer de données mobiles.</string>
     <string name="theme_system_default">Par défaut du système</string>

@@ -4,6 +4,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ## [1.9.8] Unreleased
 ### Added
 - `/lag all` says each connected network's lag; `/lag` still says this one's.
+- A Show network icons switch in Settings > Media, off by default. The icon a network gives, from an address it chooses, was loaded whenever image previews were on, which told that site your IP address.
 ### Fixed
 - The suggestion for `/sapart` shows that it needs the channel and can take a reason.
 - The lock button at the start of the message field shows for a conversation with +AGE on too, not only with a key or Off-the-Record.

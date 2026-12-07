@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Voorbeelden toestaan voor afbeeldingen en YouTube-links in de chat. Twitter/X-links worden verwerkt via fxtwitter.com - Voorbeelden zijn niet automatisch.</string>
     <string name="setting_avatars">Avatars tonen</string>
     <string name="setting_avatars_desc">Afbeeldingen die mensen voor zichzelf instellen, in de nicklijst en in meldingen. Heidrun haalt ze op van het adres dat ieder koos, dus die sites zien je IP-adres. Nooit op een netwerk met een proxy.</string>
+    <string name="setting_network_icons">Netwerkpictogrammen tonen</string>
+    <string name="setting_network_icons_desc">De afbeelding die een netwerk voor zichzelf instelt, naast zijn naam. Heidrun haalt die op van het adres dat het netwerk opgeeft, dus die site ziet je IP-adres als je verbinding maakt. Nooit op een netwerk dat een proxy gebruikt.</string>
     <string name="setting_previews_wifi_only">Alleen Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Voorbeelden alleen laden bij Wi-Fi-verbinding om mobiele data te besparen.</string>
     <string name="theme_system_default">Systeemstandaard</string>

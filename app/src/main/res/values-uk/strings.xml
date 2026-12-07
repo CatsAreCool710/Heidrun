@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Дозволити попередній перегляд зображень і посилань YouTube, надісланих у чат. Посилання Twitter/X розпізнаються через fxtwitter.com - перегляд не відбувається автоматично.</string>
     <string name="setting_avatars">Показувати аватари</string>
     <string name="setting_avatars_desc">Зображення, які люди встановили для себе, у списку ніків і в сповіщеннях. Heidrun завантажує їх з адреси, яку обрала кожна людина, тож ці сайти бачать вашу IP-адресу. Ніколи в мережі з проксі.</string>
+    <string name="setting_network_icons">Показувати значки мереж</string>
+    <string name="setting_network_icons_desc">Зображення, яке мережа задає для себе, поруч із її назвою. Heidrun завантажує його з адреси, яку дає мережа, тож цей сайт бачить вашу IP-адресу під час підключення. Ніколи в мережі, що використовує проксі.</string>
     <string name="setting_previews_wifi_only">Лише Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Завантажувати перегляди лише за підключення до Wi-Fi, щоб не витрачати мобільні дані.</string>
     <string name="theme_system_default">Системна</string>

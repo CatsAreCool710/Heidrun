@@ -399,6 +399,7 @@ internal object SettingsJson {
                 receiveTypingIndicator = o.optBoolean("receiveTypingIndicator", true),
                 imagePreviewsEnabled = o.optBoolean("imagePreviewsEnabled", false),
                 avatarsEnabled = o.optBoolean("avatarsEnabled", false),
+                networkIconsEnabled = o.optBoolean("networkIconsEnabled", false),
                 scriptImagesEnabled = o.optBoolean("scriptImagesEnabled", true),
                 imagePreviewsWifiOnly = o.optBoolean("imagePreviewsWifiOnly", true),
                 linkPreviewsEnabled = o.optBoolean("linkPreviewsEnabled", false),
@@ -671,6 +672,7 @@ internal object SettingsJson {
         o.put("receiveTypingIndicator", s.receiveTypingIndicator)
         o.put("imagePreviewsEnabled", s.imagePreviewsEnabled)
         o.put("avatarsEnabled", s.avatarsEnabled)
+        o.put("networkIconsEnabled", s.networkIconsEnabled)
         o.put("scriptImagesEnabled", s.scriptImagesEnabled)
         o.put("imagePreviewsWifiOnly", s.imagePreviewsWifiOnly)
         o.put("linkPreviewsEnabled", s.linkPreviewsEnabled)

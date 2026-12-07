@@ -1538,6 +1538,8 @@
     <string name="setting_image_previews_desc">Allow previews for images and YouTube links posted in chat. Twitter and X links are looked up through fxtwitter.com. Previews load only when you ask.</string>
     <string name="setting_avatars">Show avatars</string>
     <string name="setting_avatars_desc">Pictures people set for themselves, in the nicklist and in notifications. Heidrun fetches them from the address each person chose, so those sites see your IP address. Never on a network that uses a proxy.</string>
+    <string name="setting_network_icons">Show network icons</string>
+    <string name="setting_network_icons_desc">The picture a network sets for itself, beside its name. Heidrun fetches it from the address the network gives, so that site sees your IP address when you connect. Never on a network that uses a proxy.</string>
     <string name="setting_previews_wifi_only">Wi-Fi only</string>
     <string name="setting_previews_wifi_only_desc">Only load previews when connected to Wi-Fi to avoid using mobile data.</string>
     <string name="theme_system_default">System default</string>

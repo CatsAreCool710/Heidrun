@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Permitir pré-visualizações de imagens e links do YouTube publicados no chat. Os links do Twitter/X são resolvidos via fxtwitter.com - As pré-visualizações não são automáticas.</string>
     <string name="setting_avatars">Mostrar avatares</string>
     <string name="setting_avatars_desc">Imagens que cada pessoa define para si, na lista de nicks e nas notificações. O Heidrun as busca no endereço escolhido por cada pessoa, então esses sites veem seu endereço IP. Nunca em uma rede que usa proxy.</string>
+    <string name="setting_network_icons">Mostrar ícones das redes</string>
+    <string name="setting_network_icons_desc">A imagem que uma rede define para si, ao lado do nome. O Heidrun a busca no endereço que a rede informa, então esse site vê seu endereço IP ao conectar. Nunca numa rede que usa proxy.</string>
     <string name="setting_previews_wifi_only">Somente Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Carregar pré-visualizações apenas quando conectado ao Wi-Fi para evitar o uso de dados móveis.</string>
     <string name="theme_system_default">Padrão do sistema</string>

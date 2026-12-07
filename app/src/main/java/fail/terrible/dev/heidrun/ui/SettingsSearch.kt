@@ -212,6 +212,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_image_previews_desc, keywords = "image preview thumbnail"),
     SettingsSearchEntry(R.string.setting_avatars, SettingsCategory.MEDIA,
         descRes = R.string.setting_avatars_desc, keywords = "avatar picture photo image metadata nicklist notification"),
+    SettingsSearchEntry(R.string.setting_network_icons, SettingsCategory.MEDIA,
+        descRes = R.string.setting_network_icons_desc, keywords = "network icon logo picture image"),
     SettingsSearchEntry(R.string.setting_link_previews, SettingsCategory.MEDIA,
         descRes = R.string.setting_link_previews_desc, keywords = "link preview title page website url"),
     SettingsSearchEntry(R.string.setting_previews_wifi_only, SettingsCategory.MEDIA,

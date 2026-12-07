@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">채팅에 게시된 이미지와 YouTube 링크의 미리보기를 허용합니다. Twitter/X 링크는 fxtwitter.com을 통해 확인됩니다 - 미리보기는 자동으로 표시되지 않습니다.</string>
     <string name="setting_avatars">아바타 표시</string>
     <string name="setting_avatars_desc">사람들이 직접 설정한 사진을 닉 목록과 알림에 표시합니다. Heidrun은 각자가 고른 주소에서 가져오므로 해당 사이트에 IP 주소가 보입니다. 프록시를 쓰는 네트워크에서는 가져오지 않습니다.</string>
+    <string name="setting_network_icons">네트워크 아이콘 표시</string>
+    <string name="setting_network_icons_desc">네트워크가 스스로 정한 그림을 이름 옆에 보여줍니다. Heidrun은 네트워크가 알려준 주소에서 가져오므로, 접속할 때 그 사이트가 내 IP 주소를 보게 됩니다. 프록시를 쓰는 네트워크에서는 가져오지 않습니다.</string>
     <string name="setting_previews_wifi_only">Wi-Fi만 사용</string>
     <string name="setting_previews_wifi_only_desc">모바일 데이터 사용을 방지하기 위해 Wi-Fi에 연결된 경우에만 미리보기를 불러옵니다.</string>
     <string name="theme_system_default">시스템 기본값</string>

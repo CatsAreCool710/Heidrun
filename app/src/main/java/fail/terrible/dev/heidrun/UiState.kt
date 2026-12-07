@@ -847,6 +847,8 @@ data class UiSettings(
     val imagePreviewsEnabled: Boolean = false,
     /** Fetch draft/metadata-2 avatars for the nicklist and notifications (unproxied networks only). */
     val avatarsEnabled: Boolean = false,
+    /** Fetch the icon a network advertises (draft/ICON), to show beside its name (unproxied networks only). */
+    val networkIconsEnabled: Boolean = false,
     /** Let .hex scripts load images from the internet. */
     val scriptImagesEnabled: Boolean = true,
     /** When true, only load previews on Wi-Fi to save mobile data. */
@@ -1407,4 +1409,17 @@ fun String.withoutNickPrefix(): String = trimStart(*NICK_PREFIXES.toCharArray())
 fun splitBufferKey(key: String): Pair<String, String> {
     val idx = key.indexOf("::")
     return if (idx <= 0) ("unknown" to key) else (key.take(idx) to key.drop(idx + 2))
+}
+
+/**
+ * The icon [netId]'s server advertises (ICON or draft/ICON), to fetch: only with Show network icons on,
+ * over https, and on a network without a proxy, as fetching it goes around one. Null otherwise.
+ */
+fun UiState.networkIconFor(netId: String): String? {
+    if (!settings.networkIconsEnabled) return null
+    // A {size} template is filled in with a size, as a literal {size} may not be served.
+    val url = connections[netId]?.networkIconUrl?.replace("{size}", "64") ?: return null
+    if (!url.startsWith("https://")) return null
+    val unproxied = networks.firstOrNull { it.id == netId }?.proxyType == fail.terrible.dev.heidrun.connection.ProxyType.NONE
+    return if (unproxied) url else null
 }

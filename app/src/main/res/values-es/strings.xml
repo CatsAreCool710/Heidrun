@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Permitir vistas previas de imágenes y enlaces de YouTube publicados en el chat. Los enlaces de Twitter/X se resuelven a través de fxtwitter.com - Las vistas previas no son automáticas.</string>
     <string name="setting_avatars">Mostrar avatares</string>
     <string name="setting_avatars_desc">Imágenes que cada persona elige para sí, en la lista de nicks y en las notificaciones. Heidrun las descarga de la dirección que eligió cada persona, así que esos sitios ven tu dirección IP. Nunca en una red que usa proxy.</string>
+    <string name="setting_network_icons">Mostrar iconos de red</string>
+    <string name="setting_network_icons_desc">La imagen que una red fija para sí misma, junto a su nombre. Heidrun la descarga de la dirección que da la red, así que ese sitio ve tu dirección IP al conectarte. Nunca en una red que usa proxy.</string>
     <string name="setting_previews_wifi_only">Solo Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Cargar vistas previas solo cuando estés conectado a Wi-Fi para evitar usar datos móviles.</string>
     <string name="theme_system_default">Predeterminado del sistema</string>

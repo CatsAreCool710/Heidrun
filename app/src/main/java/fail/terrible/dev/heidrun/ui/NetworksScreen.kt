@@ -103,6 +103,7 @@ import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.data.NetworkProfile
 import fail.terrible.dev.heidrun.withDetectedBouncer
+import fail.terrible.dev.heidrun.networkIconFor
 import kotlinx.coroutines.delay
 import fail.terrible.dev.heidrun.ui.kit.feedbackAbove
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
@@ -721,13 +722,7 @@ fun NetworksScreen(
 
                         val isDragging = reorder.isDragging(n.id)
 
-                        val iconUrl = state.connections[n.id]?.networkIconUrl
-                            ?.replace("{size}", "64")
-                            ?.takeIf {
-                                it.startsWith("https://") &&
-                                    state.settings.imagePreviewsEnabled &&
-                                    n.proxyType == fail.terrible.dev.heidrun.connection.ProxyType.NONE
-                            }
+                        val iconUrl = state.networkIconFor(n.id)
 
                         Box(
                             modifier = Modifier

@@ -1,0 +1,55 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/**
+ * What reveals you, or reaches a site someone else chose, is off until you turn it on: in a new
+ * install, and in settings saved before the setting was there.
+ */
+class PrivacyDefaultsTest {
+    /** Each such setting, by name, as it is in [s]. */
+    private fun revealing(s: UiSettings) = mapOf(
+        "imagePreviewsEnabled" to s.imagePreviewsEnabled,
+        "linkPreviewsEnabled" to s.linkPreviewsEnabled,
+        "avatarsEnabled" to s.avatarsEnabled,
+        "networkIconsEnabled" to s.networkIconsEnabled,
+        "sendTypingIndicator" to s.sendTypingIndicator,
+        "readReceiptsEnabled" to s.readReceiptsEnabled,
+        "dccEnabled" to s.dccEnabled,
+        "sysinfoEnabled" to s.sysinfoEnabled,
+        "nowPlayingEnabled" to s.nowPlayingEnabled,
+        "autoAwayEnabled" to s.autoAwayEnabled,
+        "webPushEnabled" to s.webPushEnabled,
+        "loggingEnabled" to s.loggingEnabled,
+        "keepHistory" to s.keepHistory,
+    )
+
+    @Test
+    fun offInANewInstall() =
+        assertEquals(emptyList<String>(), revealing(UiSettings()).filterValues { it }.keys.toList())
+
+    @Test
+    fun offInSettingsSavedBeforeThem() {
+        val read = fail.terrible.dev.heidrun.data.SettingsJson.parseSettings("{}")
+        assertEquals(emptyList<String>(), revealing(read).filterValues { it }.keys.toList())
+    }
+}

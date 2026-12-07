@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Sohbete gönderilen resimler ve YouTube bağlantıları için önizlemelere izin ver. Twitter/X bağlantıları fxtwitter.com aracılığıyla çözümlenir - Önizlemeler otomatik değildir.</string>
     <string name="setting_avatars">Avatarları göster</string>
     <string name="setting_avatars_desc">İnsanların kendileri için belirlediği resimler, takma ad listesinde ve bildirimlerde. Heidrun bunları her kişinin seçtiği adresten alır, bu yüzden o siteler IP adresinizi görür. Vekil sunucu kullanan ağlarda asla.</string>
+    <string name="setting_network_icons">Ağ simgelerini göster</string>
+    <string name="setting_network_icons_desc">Bir ağın kendisi için belirlediği resim, adının yanında. Heidrun onu ağın verdiği adresten alır, bu yüzden bağlandığınızda o site IP adresinizi görür. Vekil sunucu kullanan bir ağda asla.</string>
     <string name="setting_previews_wifi_only">Yalnızca Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Mobil veri kullanımını önlemek için önizlemeleri yalnızca Wi-Fi bağlantısında yükle.</string>
     <string name="theme_system_default">Sistem varsayılanı</string>

@@ -24,8 +24,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import fail.terrible.dev.heidrun.RemoteBitmaps
 
 /**
- * [RemoteBitmaps] for Compose. Callers must first check HTTPS, the image-previews opt-in and an
- * unproxied profile, since fetching bypasses any proxy.
+ * [RemoteBitmaps] for Compose. Callers must first check HTTPS, the setting that allows the image
+ * (Show network icons, Show avatars) and an unproxied profile, since fetching bypasses any proxy.
  */
 object RemoteImage {
 

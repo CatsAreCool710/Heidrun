@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Consenti le anteprime di immagini e link YouTube pubblicati nella chat. I link Twitter/X vengono risolti tramite fxtwitter.com - Le anteprime non sono automatiche.</string>
     <string name="setting_avatars">Mostra avatar</string>
     <string name="setting_avatars_desc">Le immagini che ognuno imposta per sé, nella lista dei nick e nelle notifiche. Heidrun le scarica dall\'indirizzo scelto da ciascuno, quindi quei siti vedono il tuo indirizzo IP. Mai su una rete che usa un proxy.</string>
+    <string name="setting_network_icons">Mostra le icone delle reti</string>
+    <string name="setting_network_icons_desc">L\'immagine che una rete imposta per sé, accanto al suo nome. Heidrun la scarica dall\'indirizzo indicato dalla rete, quindi quel sito vede il tuo indirizzo IP quando ti connetti. Mai su una rete che usa un proxy.</string>
     <string name="setting_previews_wifi_only">Solo Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Carica le anteprime solo con il Wi-Fi per evitare l’uso dei dati mobili.</string>
     <string name="theme_system_default">Predefinito di sistema</string>

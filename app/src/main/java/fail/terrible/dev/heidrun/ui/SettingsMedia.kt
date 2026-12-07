@@ -62,6 +62,14 @@ item(key = "set_15") {
     }
 }
 
+item(key = "set_network_icons") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_network_icons), s.networkIconsEnabled, description = stringResource(R.string.setting_network_icons_desc), modifier = Modifier.padding(bottom = 8.dp)) {
+            onUpdate { copy(networkIconsEnabled = !networkIconsEnabled) }
+        }
+    }
+}
+
 item(key = "set_16") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_link_previews), s.linkPreviewsEnabled, description = stringResource(R.string.setting_link_previews_desc), modifier = Modifier.padding(bottom = 8.dp)) {

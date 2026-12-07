@@ -1550,6 +1550,8 @@
     <string name="setting_image_previews_desc">Erlaubt Vorschauen für Bilder und YouTube-Links im Chat. Twitter-/X-Links werden über fxtwitter.com aufgelöst - Vorschauen erfolgen nicht automatisch.</string>
     <string name="setting_avatars">Avatare anzeigen</string>
     <string name="setting_avatars_desc">Bilder, die Leute für sich festlegen, in der Nickliste und in Benachrichtigungen. Heidrun lädt sie von der Adresse, die jede Person gewählt hat, daher sehen diese Seiten deine IP-Adresse. Nie in einem Netzwerk mit Proxy.</string>
+    <string name="setting_network_icons">Netzwerk-Symbole anzeigen</string>
+    <string name="setting_network_icons_desc">Das Bild, das ein Netzwerk für sich festlegt, neben seinem Namen. Heidrun lädt es von der Adresse, die das Netzwerk angibt, daher sieht diese Seite deine IP-Adresse, wenn du dich verbindest. Nie in einem Netzwerk mit Proxy.</string>
     <string name="setting_previews_wifi_only">Nur WLAN</string>
     <string name="setting_previews_wifi_only_desc">Vorschauen nur bei WLAN-Verbindung laden, um mobile Daten zu sparen.</string>
     <string name="theme_system_default">Systemstandard</string>

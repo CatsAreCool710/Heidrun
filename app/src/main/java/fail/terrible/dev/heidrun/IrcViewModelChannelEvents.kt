@@ -283,14 +283,14 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     if (leaving.isNotBlank() && leaving != chanKey) stampReadMarker(leaving)
                 }
 
-                // Re-read after stampReadMarker so its write isn't clobbered.
-                val st2 = _state.value
-                val next = st2.copy(
-                    nicklists = st2.nicklists + (chanKey to updated),
-                    selectedBuffer = if (shouldSwitch) chanKey else st2.selectedBuffer,
-                    screen = if (shouldSwitch) AppScreen.CHAT else st2.screen
-                )
-                _state.value = syncActiveNetworkSummary(next)
+                // As an update, so stampReadMarker's write and any other made meanwhile are kept.
+                _state.update { st2 ->
+                    syncActiveNetworkSummary(st2.copy(
+                        nicklists = st2.nicklists + (chanKey to updated),
+                        selectedBuffer = if (shouldSwitch) chanKey else st2.selectedBuffer,
+                        screen = if (shouldSwitch) AppScreen.CHAT else st2.screen
+                    ))
+                }
             }
         }
 
@@ -369,8 +369,6 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             // member list the server sent on join: someone listed now came back since.
             val affectLivePart = shouldAffectLiveState(ev.isHistory, ev.timeMs)
             if (affectLivePart) {
-                // Re-read state after append so we don't overwrite the message we just appended.
-                val st1 = _state.value
                 removeNickFromChannel(netId, chanKey, ev.nick)
                 if (!isMe) forgetAwayIfUnseen(netId, ev.nick)
                 // Leaving yourself empties the list, as being kicked does: no one in it is seen
@@ -382,12 +380,14 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 val updated = if (isMe) emptyList() else rebuildNicklist(netId, chanKey)
                 // Clear any pending typing indicator for the parted nick,
                 // and cancel the expiry coroutine so it doesn't linger for 30 s.
-                val bufAfterPart = st1.buffers[chanKey]
-                val clearedBuf = if (bufAfterPart != null && ev.nick in bufAfterPart.typingNicks)
-                    bufAfterPart.copy(typingNicks = bufAfterPart.typingNicks - ev.nick) else bufAfterPart
-                val newBufs = if (clearedBuf != null) st1.buffers + (chanKey to clearedBuf) else st1.buffers
                 receivedTypingExpiryJobs.remove("$chanKey/${ev.nick}")?.cancel()
-                _state.value = syncActiveNetworkSummary(st1.copy(nicklists = st1.nicklists + (chanKey to updated), buffers = newBufs))
+                // As an update, so the away state forgotten above and any change made meanwhile are kept.
+                _state.update { st1 ->
+                    val bufAfterPart = st1.buffers[chanKey]
+                    val newBufs = if (bufAfterPart != null && ev.nick in bufAfterPart.typingNicks)
+                        st1.buffers + (chanKey to bufAfterPart.copy(typingNicks = bufAfterPart.typingNicks - ev.nick)) else st1.buffers
+                    syncActiveNetworkSummary(st1.copy(nicklists = st1.nicklists + (chanKey to updated), buffers = newBufs))
+                }
             }
             if (closeAfter) requestClose(chanKey, parted = true)
         }
@@ -465,7 +465,8 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 }
 
                 val finalList = if (victimIsMe) emptyList() else rebuildNicklist(netId, chanKey)
-                _state.value = syncActiveNetworkSummary(st1.copy(nicklists = st1.nicklists + (chanKey to finalList)))
+                // As an update, so the away state forgotten above and any change made meanwhile are kept.
+                _state.update { s -> syncActiveNetworkSummary(s.copy(nicklists = s.nicklists + (chanKey to finalList))) }
 
                 // Auto-rejoin on kick. Off by default. Throttled to one rejoin per channel per
                 // AUTO_REJOIN_SUPPRESS_MS so we don't loop against +i/+k/+b modes or against an

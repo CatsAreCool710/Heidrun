@@ -389,9 +389,8 @@ internal fun IrcViewModel.removeNickFromChannel(netId: String, chanKey: String, 
 }
 
 internal fun IrcViewModel.setNicklistState(netId: String, chanKey: String) {
-    val st = _state.value
     val rebuilt = rebuildNicklist(netId, chanKey)
-    _state.value = syncActiveNetworkSummary(st.copy(nicklists = st.nicklists + (chanKey to rebuilt)))
+    _state.update { st -> syncActiveNetworkSummary(st.copy(nicklists = st.nicklists + (chanKey to rebuilt))) }
 }
 
 internal fun IrcViewModel.applyNamesDelta(netId: String, chanKey: String, names: List<String>) {

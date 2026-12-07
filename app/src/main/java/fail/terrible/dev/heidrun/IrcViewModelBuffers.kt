@@ -291,25 +291,23 @@ internal fun IrcViewModel.mergeDuplicateBuffers(keepKey: String, dropKeys: List<
         draftStore.rename(k, keepKey)
     }
 
-    var newBuffers = st0.buffers + (keepKey to keepBuf)
-    for (k in dropKeys) newBuffers = newBuffers - k
-
-    val newSelected = if (dropKeys.contains(st0.selectedBuffer)) keepKey else st0.selectedBuffer
-
-    val next = st0.copy(
-        buffers = newBuffers,
-        selectedBuffer = newSelected,
-        nicklists = adoptIfMissing(st0.nicklists),
-        banlists = adoptIfMissing(st0.banlists),
-        banlistLoading = adoptIfMissing(st0.banlistLoading),
-        quietlists = adoptIfMissing(st0.quietlists),
-        quietlistLoading = adoptIfMissing(st0.quietlistLoading),
-        exceptlists = adoptIfMissing(st0.exceptlists),
-        exceptlistLoading = adoptIfMissing(st0.exceptlistLoading),
-        invexlists = adoptIfMissing(st0.invexlists),
-        invexlistLoading = adoptIfMissing(st0.invexlistLoading)
-    )
-    _state.value = syncActiveNetworkSummary(next)
+    _state.update { st ->
+        var newBuffers = st.buffers + (keepKey to keepBuf)
+        for (k in dropKeys) newBuffers = newBuffers - k
+        syncActiveNetworkSummary(st.copy(
+            buffers = newBuffers,
+            selectedBuffer = if (dropKeys.contains(st.selectedBuffer)) keepKey else st.selectedBuffer,
+            nicklists = adoptIfMissing(st.nicklists),
+            banlists = adoptIfMissing(st.banlists),
+            banlistLoading = adoptIfMissing(st.banlistLoading),
+            quietlists = adoptIfMissing(st.quietlists),
+            quietlistLoading = adoptIfMissing(st.quietlistLoading),
+            exceptlists = adoptIfMissing(st.exceptlists),
+            exceptlistLoading = adoptIfMissing(st.exceptlistLoading),
+            invexlists = adoptIfMissing(st.invexlists),
+            invexlistLoading = adoptIfMissing(st.invexlistLoading)
+        ))
+    }
 }
 
 /**
@@ -365,11 +363,12 @@ internal fun IrcViewModel.startModeList(
 ) {
     val key = resolveBufferKey(netId, channel)
     ensureBuffer(key)
-    val st = _state.value
-    _state.value = syncActiveNetworkSummary(
-        st.setList(getList(st) + (key to emptyList()))
-            .setLoading(getLoading(st) + (key to true))
-    )
+    _state.update { st ->
+        syncActiveNetworkSummary(
+            st.setList(getList(st) + (key to emptyList()))
+                .setLoading(getLoading(st) + (key to true))
+        )
+    }
 }
 
 internal fun IrcViewModel.startBanList(netId: String, channel: String) = startModeList(

@@ -1688,10 +1688,9 @@ class IrcViewModel(
         // A mounted script view is tied to the network/buffer it was opened
         // from, and its game state is global to the single script engine.
         if (id != st.activeNetworkId && _scriptView.value != null) closeScriptView()
-        val next = st.copy(activeNetworkId = id)
         // Picked, so the network used last, if not read in yet, doesn't take over from it.
         lastNetworkRead = true
-        _state.value = syncActiveNetworkSummary(next)
+        _state.update { s -> syncActiveNetworkSummary(s.copy(activeNetworkId = id)) }
         ensureServerBuffer(id)
         viewModelScope.launch(Dispatchers.IO) { runCatching { repo.setLastNetworkId(id) } }
     }
@@ -2434,13 +2433,13 @@ class IrcViewModel(
      */
     fun resyncConnectionsOnResume() {
         val st = _state.value
-        var changed = false
-        val newMap = st.connections.toMutableMap()
+        // Whether each network shown wrongly is up, applied to the state as it is at the end.
+        val corrected = mutableMapOf<String, Boolean>()
         val networksToReconnect = mutableListOf<String>()
 
         for (net in st.networks) {
             val rt = runtimes[net.id]
-            val cur = newMap[net.id] ?: NetConnState()
+            val cur = st.connections[net.id] ?: NetConnState()
 
             // Don't touch anything that is already mid-connect or has a reconnect scheduled -
             // isConnectedNow() is unreliable during the handshake and we'd create a double-reconnect.
@@ -2450,15 +2449,11 @@ class IrcViewModel(
             val actual = rt?.client?.isConnectedNow() == true
 
             // Socket is alive but UI thinks we're disconnected - correct the UI.
-            if (actual && !cur.connected) {
-                newMap[net.id] = cur.copy(connected = true, connecting = false, status = appContext.getString(R.string.vm_status_connected))
-                changed = true
-            }
+            if (actual && !cur.connected) corrected[net.id] = true
 
             // Socket is gone but UI thinks we're connected - correct the UI and maybe reconnect.
             if (!actual && cur.connected) {
-                newMap[net.id] = cur.copy(connected = false, connecting = false, status = appContext.getString(R.string.vm_status_disconnected))
-                changed = true
+                corrected[net.id] = false
                 if (desiredConnected.contains(net.id)) networksToReconnect.add(net.id)
             }
 
@@ -2468,8 +2463,16 @@ class IrcViewModel(
             }
         }
 
-        if (changed) {
-            _state.value = syncActiveNetworkSummary(st.copy(connections = newMap))
+        if (corrected.isNotEmpty()) {
+            val up = appContext.getString(R.string.vm_status_connected)
+            val down = appContext.getString(R.string.vm_status_disconnected)
+            _state.update { s ->
+                val conns = s.connections.toMutableMap()
+                for ((id, connected) in corrected) {
+                    conns[id] = (conns[id] ?: NetConnState()).copy(connected = connected, connecting = false, status = if (connected) up else down)
+                }
+                syncActiveNetworkSummary(s.copy(connections = conns))
+            }
         }
 
         networksToReconnect.retainAll { it in deferredConnects || autoReconnectAllowed(it) }

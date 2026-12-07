@@ -40,6 +40,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A DCC file sent without its size is acknowledged in 32 bits, as irssi, HexChat and KVIrc do, where Heidrun sent 64 bits, which those senders misread.
 - Rejoining a channel you detached from on ZNC plays what was said while you were away, from the last line you saw there, with the playback module, which holds that back on a rejoin.
 - A change made at the moment saved networks were being read could be lost, such as a restore's result, which then never showed.
+- Someone away who leaves, or is kicked from, the last channel you share with them is no longer still marked away.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

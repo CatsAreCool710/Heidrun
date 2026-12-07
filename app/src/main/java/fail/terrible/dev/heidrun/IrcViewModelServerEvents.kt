@@ -28,6 +28,7 @@ import fail.terrible.dev.heidrun.data.IgnoreType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
@@ -1189,10 +1190,6 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 setNetConn(netId) { it.copy(myNick = ev.newNick) }
                             }
 
-                            // Re-read state after appends/setNetConn so we don't overwrite newer state.
-                            val st1 = _state.value
-
-
                             // Update nicklists for this network (multi-status safe).
                             moveNickAcrossChannels(netId, ev.oldNick, ev.newNick)
 
@@ -1209,50 +1206,47 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             val rebuilt = chanNickCase.keys
                                 .filter { it.startsWith("$netId::") }
                                 .associateWith { rebuildNicklist(netId, it) }
-                            val updatedNicklists = st1.nicklists + rebuilt
-
-                            // Drop the old nick's typing indicator from all channel buffers on this network.
-                            // The new nick hasn't sent a TAGMSG typing event yet, so don't carry it over.
-                            val updatedBufs = st1.buffers.mapValues { (k, buf) ->
-                                if (k.startsWith("$netId::") && ev.oldNick in buf.typingNicks)
-                                    buf.copy(typingNicks = buf.typingNicks - ev.oldNick)
-                                else buf
-                            }
-
-                            // Metadata belongs to the person, not the name, so it follows them.
-                            // Folded into the value being assembled rather than written separately:
-                            // this handler ends with a plain assignment, which would drop it.
-                            val movedConns = st1.connections[netId]
-                                ?.let { withMetadataMovedForNick(it, ev.oldNick, ev.newNick) }
-                                ?.let { c ->
-                                    val a = ev.oldNick.lowercase()
-                                    val b = ev.newNick.lowercase()
-                                    if (a != b && a in c.awayNicks) c.copy(awayNicks = c.awayNicks - a + b) else c
-                                }
-                            val updatedConns =
-                                if (movedConns == null) st1.connections
-                                else st1.connections + (netId to movedConns)
-
-                            var next = st1.copy(
-                                nicklists = updatedNicklists,
-                                buffers = updatedBufs,
-                                connections = updatedConns,
-                            )
-
-                            // Rename private-message buffer key if present.
                             val oldKey = bufKey(netId, ev.oldNick)
                             val newKey = bufKey(netId, ev.newNick)
-                            val hadOld = next.buffers.containsKey(oldKey)
-                            val collides = next.buffers.containsKey(newKey)
-                            if (hadOld && !collides) {
+
+                            // As an update of the state as it is, so a change made meanwhile is kept.
+                            val before = _state.getAndUpdate { st1 ->
+                                // Drop the old nick's typing indicator from all channel buffers on this network.
+                                // The new nick hasn't sent a TAGMSG typing event yet, so don't carry it over.
+                                val updatedBufs = st1.buffers.mapValues { (k, buf) ->
+                                    if (k.startsWith("$netId::") && ev.oldNick in buf.typingNicks)
+                                        buf.copy(typingNicks = buf.typingNicks - ev.oldNick)
+                                    else buf
+                                }
+
+                                // Metadata belongs to the person, not the name, so it follows them.
+                                val movedConns = st1.connections[netId]
+                                    ?.let { withMetadataMovedForNick(it, ev.oldNick, ev.newNick) }
+                                    ?.let { c ->
+                                        val a = ev.oldNick.lowercase()
+                                        val b = ev.newNick.lowercase()
+                                        if (a != b && a in c.awayNicks) c.copy(awayNicks = c.awayNicks - a + b) else c
+                                    }
+                                val updatedConns =
+                                    if (movedConns == null) st1.connections
+                                    else st1.connections + (netId to movedConns)
+
+                                var next = st1.copy(
+                                    nicklists = st1.nicklists + rebuilt,
+                                    buffers = updatedBufs,
+                                    connections = updatedConns,
+                                )
+
+                                // Rename private-message buffer key if present.
                                 val b = next.buffers[oldKey]
-                                if (b != null) next = next.copy(
+                                if (b != null && !next.buffers.containsKey(newKey)) next = next.copy(
                                     buffers = (next.buffers - oldKey) + (newKey to b.copy(name = newKey)),
                                     selectedBuffer = if (next.selectedBuffer == oldKey) newKey else next.selectedBuffer
                                 )
+                                syncActiveNetworkSummary(next)
                             }
-
-                            _state.value = syncActiveNetworkSummary(next)
+                            val hadOld = before.buffers.containsKey(oldKey)
+                            val collides = before.buffers.containsKey(newKey)
 
                             if (hadOld) {
                                 renameBufferState(oldKey, newKey)

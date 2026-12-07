@@ -25,6 +25,7 @@ import fail.terrible.dev.heidrun.IrcViewModel.ReactionResult
 import fail.terrible.dev.heidrun.data.IgnoreType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -487,24 +488,23 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.ChannelRenamed -> {
             val oldKey = resolveBufferKey(netId, ev.oldName)
             val newKey = resolveBufferKey(netId, ev.newName)
-            // Mutate in-memory nick maps BEFORE _state.value assignment (not inside update{} to
-            // avoid double-execution on CAS retry).
+            // Mutate in-memory nick maps before the update, not inside it, as it may run again.
             chanNickCase.remove(oldKey)?.let { chanNickCase[newKey] = it }
             chanNickStatus.remove(oldKey)?.let { chanNickStatus[newKey] = it }
-            val st = _state.value
-            val bufs = st.buffers.toMutableMap()
-            val oldBuf = bufs.remove(oldKey)
-            if (oldBuf != null) bufs[newKey] = oldBuf.copy(name = newKey)
-            val nickLists = st.nicklists.toMutableMap()
-            val oldNicks = nickLists.remove(oldKey)
-            if (oldNicks != null) nickLists[newKey] = oldNicks
-            val selectedBuf = if (st.selectedBuffer == oldKey) newKey else st.selectedBuffer
-            _state.value = syncActiveNetworkSummary(st.copy(
-                buffers = bufs,
-                nicklists = nickLists,
-                selectedBuffer = selectedBuf
-            ))
-            if (oldBuf != null) renameBufferState(oldKey, newKey)
+            val before = _state.getAndUpdate { st ->
+                val bufs = st.buffers.toMutableMap()
+                val oldBuf = bufs.remove(oldKey)
+                if (oldBuf != null) bufs[newKey] = oldBuf.copy(name = newKey)
+                val nickLists = st.nicklists.toMutableMap()
+                val oldNicks = nickLists.remove(oldKey)
+                if (oldNicks != null) nickLists[newKey] = oldNicks
+                syncActiveNetworkSummary(st.copy(
+                    buffers = bufs,
+                    nicklists = nickLists,
+                    selectedBuffer = if (st.selectedBuffer == oldKey) newKey else st.selectedBuffer
+                ))
+            }
+            if (before.buffers.containsKey(oldKey)) renameBufferState(oldKey, newKey)
         }
 
         // draft/message-reactions: an emoji reaction was added or removed.

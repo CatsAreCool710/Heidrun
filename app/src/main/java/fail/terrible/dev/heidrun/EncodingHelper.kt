@@ -405,7 +405,9 @@ object EncodingHelper {
  */
 class EncodingLineReader(
     private val input: InputStream,
-    initialEncoding: String = "auto"
+    initialEncoding: String = "auto",
+    /** How long auto-detection lasts: after it, the reader keeps the encoding it has. */
+    private val detectionTimeoutMs: Long = 5L * 60_000L,
 ) {
     /** The committed encoding used to decode lines. Only changes on lock-commit or [setEncoding]. */
     private var currentEncoding: String = if (initialEncoding.equals("auto", ignoreCase = true)) {
@@ -418,14 +420,10 @@ class EncodingLineReader(
     private var encodingLocked: Boolean = !autoDetect
 
     /**
-     * When this reader was created. Detection stops after [DETECTION_TIMEOUT_MS], so a stray
+     * When this reader was created. Detection stops after [detectionTimeoutMs], so a stray
      * non-ASCII line late in a session can't switch the decoding mid-stream.
      */
     private val createdAtMs: Long = System.currentTimeMillis()
-
-    /** Maximum elapsed time (ms) during which auto-detection is active. After this, the
-     *  reader locks to the current encoding (or UTF-8 if no lock has been committed yet). */
-    private val DETECTION_TIMEOUT_MS = 5L * 60_000L  // 5 minutes
 
     /**
      * Minimum number of non-ASCII lines that must be seen before we consider locking.
@@ -497,12 +495,15 @@ class EncodingLineReader(
      */
     fun readLine(): String? {
         if (!autoDetect || encodingLocked) {
-            if (autoDetect && !currentEncoding.equals("UTF-8", ignoreCase = true)) {
-                // Detected legacy encoding: a line that is valid UTF-8 still decodes as UTF-8,
-                // so clients on the same network that send UTF-8 stay readable.
+            if (autoDetect) {
+                // Detected: a line that is valid UTF-8 still decodes as UTF-8, so clients on the
+                // same network that send UTF-8 stay readable. Any other line decodes by the legacy
+                // encoding found, or, where UTF-8 was, as Windows-1252, as irssi's recode_fallback
+                // does, rather than as replacement characters.
                 val bytes = readRawLine() ?: return null
-                return if (EncodingHelper.isValidUtf8(bytes)) String(bytes, Charsets.UTF_8)
-                else String(bytes, EncodingHelper.getCharset(currentEncoding))
+                if (EncodingHelper.isValidUtf8(bytes)) return String(bytes, Charsets.UTF_8)
+                val legacy = if (currentEncoding.equals("UTF-8", ignoreCase = true)) "windows-1252" else currentEncoding
+                return String(bytes, EncodingHelper.getCharset(legacy))
             }
             // Fast path: locked or explicit encoding - read and decode directly.
             val (line, _) = EncodingHelper.readLine(
@@ -512,12 +513,12 @@ class EncodingLineReader(
             return line
         }
 
-        // Detection-window expiry: once DETECTION_TIMEOUT_MS has elapsed since this
+        // Detection-window expiry: once detectionTimeoutMs has elapsed since this
         // reader was created we stop voting and commit to whatever the leader is. This
         // bounds the window in which a single foreign-script line can flip the
         // decoding for the whole session. If no encoding has accumulated a majority,
         // we fall back to UTF-8 (the safest default for any modern IRC network).
-        if (System.currentTimeMillis() - createdAtMs > DETECTION_TIMEOUT_MS) {
+        if (System.currentTimeMillis() - createdAtMs > detectionTimeoutMs) {
             val leader = votes.maxByOrNull { it.value }?.key
             currentEncoding = if (leader != null && evidenceLines >= MIN_EVIDENCE_LINES) leader else "UTF-8"
             encodingLocked = true

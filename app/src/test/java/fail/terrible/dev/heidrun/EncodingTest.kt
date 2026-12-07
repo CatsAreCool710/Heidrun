@@ -83,6 +83,17 @@ class EncodingTest {
     }
 
     @Test
+    fun onceSettledOnUtf8ALineThatIsntReadsAsWindows1252() {
+        // As irssi's recode_fallback: someone on an old client still reads as written, not as "caf?".
+        val lines = listOf("PING :ascii".toByteArray(), "café".toByteArray(java.nio.charset.Charset.forName("windows-1252")), "日本語".toByteArray(Charsets.UTF_8))
+        val reader = EncodingLineReader(stream(lines), detectionTimeoutMs = -1)
+        assertEquals("PING :ascii", reader.readLine())
+        assertEquals("UTF-8", reader.encoding)
+        assertEquals("café", reader.readLine())
+        assertEquals("日本語", reader.readLine())
+    }
+
+    @Test
     fun aUtf8ConnectionStaysUtf8() {
         val reader = EncodingLineReader(stream(listOf("café ☕", "naïve", "日本語", "plain").map { it.toByteArray(Charsets.UTF_8) }))
         assertEquals(listOf("café ☕", "naïve", "日本語", "plain"), List(4) { reader.readLine() })

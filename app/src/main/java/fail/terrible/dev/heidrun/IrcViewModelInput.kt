@@ -343,6 +343,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     )
                     else -> say("*** " + appContext.getString(R.string.vm_age_usage))
                 }
+                return
             }
             "otr" -> {
                 otrCommand(netId, bufferName, currentKey, cmdLine.substringAfter(' ', "").trim())
@@ -523,11 +524,9 @@ private suspend fun IrcViewModel.runSingleInput(
                         }
                         return
                     }
-                    else -> {
-                        usage()
-                        return
-                    }
+                    else -> usage()
                 }
+                return
             }
             "list" -> {
                 goTo(AppScreen.LIST)

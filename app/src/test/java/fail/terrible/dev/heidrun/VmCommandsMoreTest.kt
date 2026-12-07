@@ -78,6 +78,18 @@ class VmCommandsMoreTest : VmTest() {
     }
 
     @Test
+    fun ageIsntSentOnAsAMessage() {
+        // Your decision to trust or refuse someone's key is for you, not to be sent to them.
+        val h = inAChannel()
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        h.type("/age pending", buffer = "bob")
+        h.type("/age trust bob", buffer = "bob")
+        h.vm.sendInput("/raw ISON marker", serverKey(h.netId))
+        h.sent { it == "ISON marker" }
+        assertEquals(emptyList<String>(), h.server.pending().filter { "/age" in it || it.startsWith("PRIVMSG") })
+    }
+
+    @Test
     fun closekeyClosesExactlyTheBufferNamed() {
         val h = inAChannel()
         h.join("#d")

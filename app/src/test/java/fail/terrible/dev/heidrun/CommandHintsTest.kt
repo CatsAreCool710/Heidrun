@@ -89,6 +89,27 @@ class CommandHintsTest {
     }
 
     @Test
+    fun everyCommandsBranchEndsInReturn() {
+        // A branch that doesn't return goes on to the send path, which sends the command line to
+        // the conversation as a message: /age trust once told the person you trusted it.
+        val lines = File(src, "IrcViewModelInput.kt").readText().replace("\r\n", "\n").lines()
+        val from = lines.indexOfFirst { it == "        when (cmd) {" }.also { assertTrue(it >= 0) }
+        val head = Regex("^ {12}\\S.*->\\s*\\{\\s*$")
+        val open = mutableListOf<String>()
+        var name: String? = null
+        var last = ""
+        for (line in lines.drop(from + 1)) {
+            if (line == "        }") break
+            when {
+                name == null && head.matches(line) -> { name = line.trim(); last = "" }
+                name != null && line == "            }" -> { if (!last.startsWith("return")) open += name!!; name = null }
+                line.isNotBlank() -> last = line.trim()
+            }
+        }
+        assertEquals(emptyList<String>(), open)
+    }
+
+    @Test
     fun noCommandIsHandledTwice() {
         // A command in a set handled first, such as the speech commands, never reaches a branch
         // of its own further down: /lag's report of every network once never ran that way.

@@ -14,6 +14,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.
 - With image and video previews on, a YouTube link's thumbnail waits for you to load it, as other previews do, instead of loading as the message is shown and telling YouTube your IP address.
+- `/age trust`, `/age reject` and `/age pending` are no longer also sent on as a message to the conversation they're typed in, which told the other person your decision.
 
 ## [1.9.7] 2026-12-06
 ### Changed

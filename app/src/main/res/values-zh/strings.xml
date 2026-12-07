@@ -2605,6 +2605,7 @@
     <string name="vm_alias_usage_remove">用法：/alias remove &lt;name&gt;</string>
     <string name="vm_alias_usage">用法：/alias [list] | add &lt;name&gt; &lt;expansion&gt; | remove &lt;name&gt;</string>
     <string name="vm_alias_bad_name">别名中不能包含空格或「/」。</string>
+    <string name="vm_alias_own_command">/%1$s 是 Heidrun 自带的命令，这个名字的别名永远不会运行。请换一个名字。</string>
     <string name="vm_alias_saved">别名已保存：  /%1$s  &gt;  %2$s</string>
     <string name="vm_alias_no_such">没有这个别名：/%1$s</string>
     <string name="vm_alias_removed">已移除别名：/%1$s</string>

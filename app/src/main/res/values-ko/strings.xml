@@ -2605,6 +2605,7 @@
     <string name="vm_alias_usage_remove">사용법: /alias remove &lt;name&gt;</string>
     <string name="vm_alias_usage">사용법: /alias [list] | add &lt;name&gt; &lt;expansion&gt; | remove &lt;name&gt;</string>
     <string name="vm_alias_bad_name">별칭 이름에는 공백이나 \'/\'를 넣을 수 없습니다.</string>
+    <string name="vm_alias_own_command">/%1$s 는 Heidrun 자체 명령이라 그 이름의 별칭은 실행되지 않습니다. 다른 이름을 고르세요.</string>
     <string name="vm_alias_saved">별칭을 저장했습니다:  /%1$s  &gt;  %2$s</string>
     <string name="vm_alias_no_such">그런 별칭이 없습니다: /%1$s</string>
     <string name="vm_alias_removed">별칭을 제거했습니다: /%1$s</string>

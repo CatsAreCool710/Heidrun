@@ -2605,6 +2605,7 @@
     <string name="vm_alias_usage_remove">الاستخدام: ‎/alias remove &lt;name&gt;</string>
     <string name="vm_alias_usage">الاستخدام: ‎/alias [list] | add &lt;name&gt; &lt;expansion&gt; | remove &lt;name&gt;</string>
     <string name="vm_alias_bad_name">لا يمكن أن يحتوي اسم الاختصار على مسافات أو \'/\'.</string>
+    <string name="vm_alias_own_command">‏/%1$s من أوامر Heidrun الخاصة، فلن يعمل اختصار بهذا الاسم أبدًا. اختر اسمًا آخر.</string>
     <string name="vm_alias_saved">تم حفظ الاختصار:  ‎/%1$s  &gt;  %2$s</string>
     <string name="vm_alias_no_such">لا يوجد اختصار بهذا الاسم: ‎/%1$s</string>
     <string name="vm_alias_removed">أُزيل الاختصار: ‎/%1$s</string>

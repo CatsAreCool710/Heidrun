@@ -2605,6 +2605,7 @@
     <string name="vm_alias_usage_remove">Kullanım: /alias remove &lt;name&gt;</string>
     <string name="vm_alias_usage">Kullanım: /alias [list] | add &lt;name&gt; &lt;expansion&gt; | remove &lt;name&gt;</string>
     <string name="vm_alias_bad_name">Takma komut adı boşluk veya \'/\' içeremez.</string>
+    <string name="vm_alias_own_command">/%1$s, Heidrun\'un kendi komutlarından biri; bu adla bir takma ad hiç çalışmaz. Başka bir ad seçin.</string>
     <string name="vm_alias_saved">Takma komut kaydedildi:  /%1$s  &gt;  %2$s</string>
     <string name="vm_alias_no_such">Böyle bir takma komut yok: /%1$s</string>
     <string name="vm_alias_removed">Takma komut kaldırıldı: /%1$s</string>

@@ -2605,6 +2605,7 @@
     <string name="vm_alias_usage_remove">Utilização: /alias remove &lt;name&gt;</string>
     <string name="vm_alias_usage">Utilização: /alias [list] | add &lt;name&gt; &lt;expansion&gt; | remove &lt;name&gt;</string>
     <string name="vm_alias_bad_name">O nome de um alias não pode conter espaços nem \'/\'.</string>
+    <string name="vm_alias_own_command">/%1$s é um comando do próprio Heidrun, por isso um alias com esse nome nunca seria executado. Escolha outro nome.</string>
     <string name="vm_alias_saved">Alias guardado:  /%1$s  &gt;  %2$s</string>
     <string name="vm_alias_no_such">Alias inexistente: /%1$s</string>
     <string name="vm_alias_removed">Alias removido: /%1$s</string>

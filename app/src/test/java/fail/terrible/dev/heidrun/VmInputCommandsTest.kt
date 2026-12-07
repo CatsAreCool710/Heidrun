@@ -159,4 +159,15 @@ class VmInputCommandsTest : VmTest() {
         h.waitFor { h.said("Alias removed: /greet", "*server*") }
         h.waitFor { "greet" !in h.vm.state.value.settings.commandAliases }
     }
+
+    @Test
+    fun anAliasNamedLikeHeidrunsOwnCommandIsRefused() {
+        // It would never run, as the command comes first; one for a server's command runs.
+        val h = app()
+        h.type("/alias add list /say hello", "*server*")
+        h.waitFor { h.said(h.ctx.getString(R.string.vm_alias_own_command, "list"), "*server*") }
+        h.type("/alias add whois /say hello", "*server*")
+        h.waitFor { h.vm.state.value.settings.commandAliases["whois"] == "/say hello" }
+        assertTrue("list" !in h.vm.state.value.settings.commandAliases)
+    }
 }

@@ -2605,6 +2605,7 @@
     <string name="vm_alias_usage_remove">Використання: /alias remove &lt;name&gt;</string>
     <string name="vm_alias_usage">Використання: /alias [list] | add &lt;name&gt; &lt;expansion&gt; | remove &lt;name&gt;</string>
     <string name="vm_alias_bad_name">Назва аліаса не може містити пробіли або \'/\'.</string>
+    <string name="vm_alias_own_command">/%1$s — власна команда Heidrun, тож псевдонім із такою назвою ніколи не спрацює. Виберіть іншу назву.</string>
     <string name="vm_alias_saved">Аліас збережено:  /%1$s  &gt;  %2$s</string>
     <string name="vm_alias_no_such">Немає такого аліаса: /%1$s</string>
     <string name="vm_alias_removed">Аліас вилучено: /%1$s</string>

@@ -2605,6 +2605,7 @@
     <string name="vm_alias_usage_remove">Használat: /alias remove &lt;name&gt;</string>
     <string name="vm_alias_usage">Használat: /alias [list] | add &lt;name&gt; &lt;expansion&gt; | remove &lt;name&gt;</string>
     <string name="vm_alias_bad_name">Az alias neve nem tartalmazhat szóközt vagy \'/\' karaktert.</string>
+    <string name="vm_alias_own_command">A /%1$s a Heidrun saját parancsa, így egy ilyen nevű alias sosem futna le. Válassz másik nevet.</string>
     <string name="vm_alias_saved">Alias mentve:  /%1$s  &gt;  %2$s</string>
     <string name="vm_alias_no_such">Nincs ilyen alias: /%1$s</string>
     <string name="vm_alias_removed">Alias eltávolítva: /%1$s</string>

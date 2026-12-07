@@ -14,6 +14,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A `/notice` to a conversation with a key or Off-the-Record is shown and logged as sent plain, as it is: notices go as typed, as in other clients, but were marked encrypted.
 - `/msg` and `/amsg` don't show a message as sent where it wasn't: to a conversation with +AGE on, or one whose Off-the-Record conversation has ended.
 - Someone you ignore no longer shows as typing, sounds or is said as typing, or reacts to messages, as their messages don't come.
+- `/alias add` refuses a name that's one of Heidrun's own commands, such as `list`, which would never run, rather than saying it was saved.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

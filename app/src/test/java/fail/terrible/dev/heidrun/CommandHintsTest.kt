@@ -110,6 +110,12 @@ class CommandHintsTest {
     }
 
     @Test
+    fun theOwnCommandsAreTheOnesHandled() {
+        // The names an alias can't take: those handled before aliases are looked up.
+        assertEquals(branches("IrcViewModelInput.kt", "        when (cmd) {\n            \"age\"", 12), OWN_COMMANDS)
+    }
+
+    @Test
     fun noCommandIsHandledTwice() {
         // A command in a set handled first, such as the speech commands, never reaches a branch
         // of its own further down: /lag's report of every network once never ran that way.

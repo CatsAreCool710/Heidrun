@@ -2605,6 +2605,7 @@
     <string name="vm_alias_usage_remove">Gebruik: /alias remove &lt;name&gt;</string>
     <string name="vm_alias_usage">Gebruik: /alias [list] | add &lt;name&gt; &lt;expansion&gt; | remove &lt;name&gt;</string>
     <string name="vm_alias_bad_name">Een aliasnaam mag geen spaties of \'/\' bevatten.</string>
+    <string name="vm_alias_own_command">/%1$s is een eigen opdracht van Heidrun, dus een alias met die naam zou nooit uitgevoerd worden. Kies een andere naam.</string>
     <string name="vm_alias_saved">Alias opgeslagen:  /%1$s  &gt;  %2$s</string>
     <string name="vm_alias_no_such">Geen zodanige alias: /%1$s</string>
     <string name="vm_alias_removed">Alias verwijderd: /%1$s</string>

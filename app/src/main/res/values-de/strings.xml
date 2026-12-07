@@ -2605,6 +2605,7 @@
     <string name="vm_alias_usage_remove">Verwendung: /alias remove &lt;name&gt;</string>
     <string name="vm_alias_usage">Verwendung: /alias [list] | add &lt;name&gt; &lt;expansion&gt; | remove &lt;name&gt;</string>
     <string name="vm_alias_bad_name">Ein Aliasname darf keine Leerzeichen und kein \'/\' enthalten.</string>
+    <string name="vm_alias_own_command">/%1$s ist ein eigener Befehl von Heidrun, ein Alias mit diesem Namen würde also nie ausgeführt. Wähle einen anderen Namen.</string>
     <string name="vm_alias_saved">Alias gespeichert:  /%1$s  &gt;  %2$s</string>
     <string name="vm_alias_no_such">Kein solcher Alias: /%1$s</string>
     <string name="vm_alias_removed">Alias entfernt: /%1$s</string>

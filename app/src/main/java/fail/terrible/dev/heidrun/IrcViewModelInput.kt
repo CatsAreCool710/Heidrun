@@ -37,6 +37,21 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
+/**
+ * The commands [runInput] handles itself, before aliases: an alias by one of these names would
+ * never run, so it is refused. Kept to the `when (cmd)` there by CommandHintsTest.
+ */
+internal val OWN_COMMANDS = setOf(
+    "age", "agm-key", "alias", "allchan", "allserv", "banlist", "beep", "buffer", "cap", "chanset",
+    "charset", "clear", "close", "closekey", "dcc", "dehilight", "detach", "disconnect", "dnd", "echo",
+    "exceptlist", "filter", "find", "flip", "gfind", "grep", "gsearch", "help", "hexeval", "hilight",
+    "ignore", "invexlist", "knockout", "lagcheck", "lastlog", "list", "log", "markread", "me",
+    "mentions", "mode", "motd", "mylag", "names", "nlist", "notify", "nowplaying", "np", "otr", "pin",
+    "quietlist", "quit", "react", "reconnect", "rmreconns", "sasl", "say", "script", "scrollback",
+    "search", "set", "slap", "sysinfo", "timer", "toggle", "unalias", "unignore", "unnotify", "unpin",
+    "unreact", "uptime", "window",
+)
+
 /** Called when the app goes to background: flush log buffers to disk. */
 fun IrcViewModel.flushLogs() {
     if (_state.value.settings.loggingEnabled) {
@@ -615,6 +630,8 @@ private suspend fun IrcViewModel.runSingleInput(
                                 info("*** " + appContext.getString(R.string.vm_alias_usage_add))
                             name.any { it.isWhitespace() || it == '/' } ->
                                 info("*** " + appContext.getString(R.string.vm_alias_bad_name))
+                            name in OWN_COMMANDS || name in SPEECH_COMMANDS || name in LINK_COMMANDS ->
+                                info("*** " + appContext.getString(R.string.vm_alias_own_command, name))
                             else -> {
                                 updateSettings { copy(commandAliases = commandAliases + (name to expansion)) }
                                 info("*** " + appContext.getString(R.string.vm_alias_saved, name, expansion))

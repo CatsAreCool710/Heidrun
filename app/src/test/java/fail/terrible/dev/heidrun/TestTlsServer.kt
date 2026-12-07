@@ -61,6 +61,16 @@ internal class TlsServer(ipName: String? = null) {
     /** Only what the client sent. */
     fun sent() = lines.filterNot { it.startsWith("ERROR ") }
     val fingerprint: String
+    /** What it answers each line with; nothing, unless a test sets it. */
+    @Volatile var answer: (String) -> List<String> = { emptyList() }
+    /** The newest connection's output. */
+    @Volatile private var out: java.io.Writer? = null
+
+    /** Sends [line] on the newest connection. */
+    fun say(line: String) {
+        val w = out ?: return
+        synchronized(w) { w.write(line + "\r\n"); w.flush() }
+    }
 
     init {
         val kp = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
@@ -89,8 +99,14 @@ internal class TlsServer(ipName: String? = null) {
             while (!socket.isClosed) {
                 val s = runCatching { socket.accept() }.getOrNull() ?: break
                 Thread {
-                    runCatching { s.getInputStream().bufferedReader().forEachLine { lines += it } }
-                        .onFailure { lines += "ERROR $it" }
+                    runCatching {
+                        // Opening either stream runs the handshake, so a refused one is noted.
+                        out = s.getOutputStream().bufferedWriter()
+                        s.getInputStream().bufferedReader().forEachLine { line ->
+                            lines += line
+                            answer(line).forEach(::say)
+                        }
+                    }.onFailure { lines += "ERROR $it" }
                 }.apply { isDaemon = true; start() }
             }
         }.apply { isDaemon = true; start() }

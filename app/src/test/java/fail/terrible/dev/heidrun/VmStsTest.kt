@@ -115,4 +115,119 @@ class VmStsTest : VmTest() {
         h.vm.clearStsPolicy("127.0.0.1")
         assertFalse(h.vm.hasActiveStsPolicy("127.0.0.1"))
     }
+
+    private val tlsServers = mutableListOf<TlsServer>()
+    private val untrust = mutableListOf<() -> Unit>()
+    @After fun closeTlsServers() {
+        tlsServers.forEach { runCatching { it.socket.close() } }
+        untrust.forEach { it() }
+    }
+
+    /**
+     * Connected over TLS, its certificate checked as the spec asks, to a server offering [sts] in
+     * CAP LS, as UnrealIRCd and Ergo offer it: port and duration both, the port to be ignored
+     * over TLS.
+     */
+    private fun secure(sts: String? = null): Pair<VmHarness, TlsServer> {
+        val s = TlsServer(ipName = "127.0.0.1").also { tlsServers += it }
+        untrust += s.trustedAsIfSigned()
+        s.offer(sts)
+        val h = app(
+            profile = { copy(useTls = true, port = s.socket.localPort) },
+            registers = false,
+        )
+        h.waitFor { h.vm.state.value.connections[h.netId]?.connected == true }
+        return h to s
+    }
+
+    private fun TlsServer.offer(sts: String?) {
+        answer = { line ->
+            when {
+                line.startsWith("CAP LS") -> listOf(":srv CAP * LS :cap-notify" + (sts?.let { " sts=$it" } ?: ""))
+                line.startsWith("USER ") -> listOf(":srv 001 me :Welcome")
+                else -> emptyList()
+            }
+        }
+    }
+
+    private fun VmHarness.policy() = vm.stsPolicies["127.0.0.1"]
+    private fun VmHarness.saved() = suspending { repo.readStsPolicies() }["127.0.0.1"]
+    private fun VmHarness.said(id: Int) = lines("*server*").any { ctx.getString(id, "127.0.0.1") in it }
+
+    @Test
+    fun aPolicyLearnedOverTlsIsKeptForItsOwnPortAndSaved() {
+        val (h, s) = secure("port=6697,duration=300")
+        h.waitFor { h.vm.hasActiveStsPolicy("127.0.0.1") }
+        // The port key is for plaintext connections; this one's own port is kept.
+        assertEquals(s.socket.localPort, h.policy()?.port)
+        assertEquals(300L, h.policy()?.durationSec)
+        assertTrue(h.policy()!!.expiresAtMs > System.currentTimeMillis() + 290_000)
+        h.waitFor { h.saved()?.durationSec == 300L }
+        h.waitFor { h.lines("*server*").any { it.contains(h.ctx.getString(R.string.vm_sts_stored, "127.0.0.1", "300")) } }
+    }
+
+    @Test
+    fun aPolicyGivenAgainHasItsExpiryReset() {
+        val (h, s) = secure()
+        h.vm.stsPolicies["127.0.0.1"] = StsPolicyEntry(s.socket.localPort, System.currentTimeMillis() + 5_000, 5)
+        s.say(":srv CAP me NEW :sts=duration=300")
+        h.waitFor { h.policy()?.durationSec == 300L }
+        assertTrue(h.policy()!!.expiresAtMs > System.currentTimeMillis() + 290_000)
+        h.waitFor { h.saved()?.durationSec == 300L }
+    }
+
+    @Test
+    fun aDurationOfNoneRemovesIt() {
+        val (h, s) = secure()
+        h.vm.stsPolicies["127.0.0.1"] = StsPolicyEntry(s.socket.localPort, System.currentTimeMillis() + 300_000, 300)
+        s.offer("port=6697,duration=0")
+        h.vm.connectNetwork(h.netId, force = true)
+        h.waitFor { h.policy() == null }
+        h.waitFor { h.said(R.string.vm_sts_cleared) }
+    }
+
+    @Test
+    fun ergosCapNewWithADurationOfNoneRemovesIt() {
+        val (h, s) = secure("duration=300")
+        h.waitFor { h.saved() != null }
+        s.say(":srv CAP me NEW :sts=duration=0")
+        h.waitFor { h.policy() == null }
+        h.waitFor { h.saved() == null }
+    }
+
+    @Test
+    fun capDelDoesntRemoveIt() {
+        val (h, s) = secure("duration=300")
+        h.waitFor { h.vm.hasActiveStsPolicy("127.0.0.1") }
+        s.say(":srv CAP me DEL :sts")
+        s.say(":srv NOTICE me :settled")
+        h.waitFor { h.lines("*server*").any { "settled" in it } }
+        assertTrue(h.vm.hasActiveStsPolicy("127.0.0.1"))
+    }
+
+    @Test
+    fun withAPolicyACertificateMustBeChecked() {
+        // Its own certificate, not trusted as if signed: only allowed unchecked, and pinned.
+        val s = TlsServer(ipName = "127.0.0.1").also { tlsServers += it }
+        s.offer(null)
+        val h = app(
+            profile = { copy(useTls = true, port = s.socket.localPort, allowInvalidCerts = true, tlsTofuFingerprint = s.fingerprint) },
+            registers = false,
+        )
+        h.waitFor { h.vm.state.value.connections[h.netId]?.connected == true }
+        h.vm.stsPolicies["127.0.0.1"] = StsPolicyEntry(s.socket.localPort, System.currentTimeMillis() + 300_000, 300)
+        val before = s.lines.count { it.startsWith("NICK ") }
+        h.vm.connectNetwork(h.netId, force = true)
+        h.waitFor { s.lines.any { it.startsWith("ERROR ") } }
+        assertEquals(before, s.lines.count { it.startsWith("NICK ") })
+    }
+
+    @Test
+    fun closingTheConnectionReschedulesItsExpiry() {
+        val (h, s) = secure()
+        h.vm.stsPolicies["127.0.0.1"] = StsPolicyEntry(s.socket.localPort, System.currentTimeMillis() + 5_000, 300)
+        h.vm.disconnectNetwork(h.netId)
+        h.waitFor { h.policy()!!.expiresAtMs > System.currentTimeMillis() + 290_000 }
+        h.waitFor { h.saved()?.expiresAtMs?.let { it > System.currentTimeMillis() + 290_000 } == true }
+    }
 }

@@ -1329,9 +1329,10 @@ class IrcViewModel(
         _state.update { it.copy(settingsRequest = null) }
     }
 
-    fun goTo(screen: AppScreen) {
+    /** Opens [screen]; the channel list asks the server with [listArgs] as typed, as "/list >50" does. */
+    fun goTo(screen: AppScreen, listArgs: String? = null) {
         _state.update { st -> st.copy(screen = screen) }
-        if (screen == AppScreen.LIST) requestList()
+        if (screen == AppScreen.LIST) requestList(typed = listArgs)
     }
     fun backToChat() {
         _state.update { st ->
@@ -2603,14 +2604,16 @@ class IrcViewModel(
     /**
      * Request the channel list. With ELIST user-count filtering (ELIST=...U) a range is always
      * sent, from [minUsers] (at least ">0") to [maxUsers] or [DEFAULT_LIST_MAX_USERS]; otherwise a
-     * plain LIST filtered client-side.
+     * plain LIST filtered client-side. [typed] arguments, as in "/list >50", are sent as they are.
      */
-    fun requestList(minUsers: Int? = null, maxUsers: Int? = null) {
+    fun requestList(minUsers: Int? = null, maxUsers: Int? = null, typed: String? = null) {
         val netId = _state.value.activeNetworkId ?: return
         val rt = runtimes[netId] ?: return
         val supportsUserFilter = rt.support.elist?.contains('U') == true
 
-        val listCmd = if (supportsUserFilter) {
+        val listCmd = if (!typed.isNullOrBlank()) {
+            "LIST $typed"
+        } else if (supportsUserFilter) {
             val lo = (minUsers ?: 0).coerceAtLeast(0)
             val hi = maxUsers?.takeIf { it > 0 } ?: DEFAULT_LIST_MAX_USERS
             "LIST >$lo,<$hi"

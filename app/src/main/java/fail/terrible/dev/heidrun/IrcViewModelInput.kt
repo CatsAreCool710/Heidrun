@@ -529,7 +529,8 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
             "list" -> {
-                goTo(AppScreen.LIST)
+                // Arguments go to the server as typed, so ELIST filters such as "/list >50" work.
+                goTo(AppScreen.LIST, listArgs = cmdLine.substringAfter(' ', "").trim())
                 return
             }
 

@@ -78,6 +78,14 @@ class VmCommandsMoreTest : VmTest() {
     }
 
     @Test
+    fun listSendsWhatsTypedAfterIt() {
+        val h = inAChannel()
+        h.type("/list >50")
+        h.waitFor { h.vm.state.value.screen == AppScreen.LIST }
+        h.sent { it == "LIST >50" }
+    }
+
+    @Test
     fun ageIsntSentOnAsAMessage() {
         // Your decision to trust or refuse someone's key is for you, not to be sent to them.
         val h = inAChannel()

@@ -113,6 +113,21 @@ internal object LinkTitleFetcher {
         }
     }
 
+    /** An IPv4 address written as numbers. */
+    private val IPV4 = Regex("^\\d{1,3}(\\.\\d{1,3}){3}$")
+
+    /**
+     * Refuses an address written as numbers that isn't public, before connecting: it isn't looked
+     * up, so [PublicDns] never sees it, and [publicOnly] would only see it once connected.
+     */
+    internal val publicLiteralOnly = Interceptor { chain ->
+        val host = chain.request().url.host
+        if ((':' in host || IPV4.matches(host)) && !isPublic(InetAddress.getByName(host))) {
+            throw IOException("Refusing a non-public address")
+        }
+        chain.proceed(chain.request())
+    }
+
     /** Refuses a connection to a non-public address, which an IP literal reaches without DNS. */
     internal val publicOnly = Interceptor { chain ->
         val addr = chain.connection()?.route()?.socketAddress?.address
@@ -128,6 +143,7 @@ internal object LinkTitleFetcher {
             .followRedirects(true)
             .followSslRedirects(false)
             .dns(PublicDns)
+            .addInterceptor(publicLiteralOnly)
             .addNetworkInterceptor(publicOnly)
             .build()
     }

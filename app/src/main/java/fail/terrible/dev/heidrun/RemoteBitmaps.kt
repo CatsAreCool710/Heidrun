@@ -27,14 +27,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import fail.terrible.dev.heidrun.ui.LinkTitleFetcher
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import java.io.ByteArrayOutputStream
-import java.net.HttpURLConnection
-import java.net.URL
+import java.util.concurrent.TimeUnit
 
 /**
  * Bounded image fetcher for server-supplied images (network icons, metadata avatars). Callers must
  * first check HTTPS, the image-previews opt-in and an unproxied profile, since this bypasses any
- * proxy. Byte and pixel caps, short timeouts, no redirects; failures mean no image.
+ * proxy. Byte and pixel caps, short timeouts, no redirects, public addresses only; failures mean
+ * no image.
  */
 object RemoteBitmaps {
 
@@ -59,6 +63,32 @@ object RemoteBitmaps {
     private const val CONNECT_TIMEOUT_MS = 5_000
     private const val READ_TIMEOUT_MS = 5_000
     private const val RETRY_AFTER_MS = 10 * 60_000L
+
+    /**
+     * The hosts of your own servers, in lower case: each network's server, and where it keeps
+     * uploads (FILEHOST). You chose them, so they're fetched from on your phone or home network
+     * too, as a bouncer there keeps the avatars uploaded to it.
+     */
+    @Volatile var ownHosts: () -> Set<String> = { emptySet() }
+
+    private val ownClient: OkHttpClient by lazy {
+        OkHttpClient.Builder()
+            .connectTimeout(CONNECT_TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
+            .readTimeout(READ_TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
+            .followRedirects(false)
+            .followSslRedirects(false)
+            .build()
+    }
+
+    // As link titles: any other address is someone else's choice, so one on the phone or the
+    // home network is never reached.
+    private val client: OkHttpClient by lazy {
+        ownClient.newBuilder()
+            .dns(LinkTitleFetcher.PublicDns)
+            .addInterceptor(LinkTitleFetcher.publicLiteralOnly)
+            .addNetworkInterceptor(LinkTitleFetcher.publicOnly)
+            .build()
+    }
 
     /** Cached bitmap for [url], or null when it has not been fetched yet. */
     fun cached(url: String): Bitmap? = synchronized(cache) { cache[url] }
@@ -101,15 +131,13 @@ object RemoteBitmaps {
     }
 
     private fun download(url: String): Bitmap? = runCatching {
-        val conn = URL(url).openConnection() as HttpURLConnection
-        conn.connectTimeout = CONNECT_TIMEOUT_MS
-        conn.readTimeout = READ_TIMEOUT_MS
-        conn.instanceFollowRedirects = false
-        try {
-            if (conn.responseCode !in 200..299) return@runCatching null
-            if (conn.contentLengthLong > MAX_BYTES) return@runCatching null
+        val host = url.toHttpUrlOrNull()?.host ?: return@runCatching null
+        val c = if (host in ownHosts()) ownClient else client
+        c.newCall(Request.Builder().url(url).build()).execute().use { resp ->
+            if (!resp.isSuccessful) return@runCatching null
+            if (resp.body.contentLength() > MAX_BYTES) return@runCatching null
             val buf = ByteArrayOutputStream()
-            conn.inputStream.use { input ->
+            resp.body.byteStream().use { input ->
                 // readNBytes needs API 33; minSdk is 26.
                 val chunk = ByteArray(16 * 1024)
                 while (true) {
@@ -122,8 +150,6 @@ object RemoteBitmaps {
             decodeSampled(buf.toByteArray())?.also { bmp ->
                 synchronized(cache) { cache[url] = bmp }
             }
-        } finally {
-            conn.disconnect()
         }
     }.getOrNull()
 

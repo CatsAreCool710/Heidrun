@@ -999,10 +999,14 @@ class IrcViewModel(
      */
     private val gracefulQuitHook: (onDone: () -> Unit) -> Boolean = ::onTaskRemovedGracefulQuit
 
+    /** Your servers' hosts, which avatars and network icons may be fetched from at home. */
+    private val ownHostsHook: () -> Set<String> = { _state.value.ownServerHosts() }
+
     init {
         // Let KeepAliveService request a clean QUIT if the user swipes the app away while
         // background persistence is off (see onTaskRemovedGracefulQuit). Cleared in onCleared.
         KeepAliveService.gracefulQuitOnSwipe = gracefulQuitHook
+        RemoteBitmaps.ownHosts = ownHostsHook
         launchExpandedNetworkIdsSync()
         launchNotificationAvatarSync()
         launchConnectionSounds()
@@ -2979,6 +2983,7 @@ class IrcViewModel(
         if (KeepAliveService.gracefulQuitOnSwipe === gracefulQuitHook) {
             KeepAliveService.gracefulQuitOnSwipe = null
         }
+        if (RemoteBitmaps.ownHosts === ownHostsHook) RemoteBitmaps.ownHosts = { emptySet() }
         // Stops the script engine's worker threads. Skipped when nothing ever touched
         // scripts, since reading the property would build the engine only to tear it down.
         if (scriptEngineDelegate.isInitialized()) {

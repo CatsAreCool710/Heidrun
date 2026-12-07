@@ -23,6 +23,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - With image and video previews on, a YouTube link's thumbnail waits for you to load it, as other previews do, instead of loading as the message is shown and telling YouTube your IP address.
 - `/age trust`, `/age reject` and `/age pending` are no longer also sent on as a message to the conversation they're typed in, which told the other person your decision.
 - A push notification for an Off-the-Record message says it's an encrypted message instead of showing its ciphertext, and OTR's key exchange and later pieces of a long message make none.
+- Avatars and network icons are fetched only from public addresses, or your own networks' servers, so an address someone else chose can't reach your phone or home network; a bouncer at home still shows the avatars uploaded to it. Link and image previews no longer even connect to such an address written as numbers, such as https://192.168.1.1/, before refusing it.
 
 ## [1.9.7] 2026-12-06
 ### Changed

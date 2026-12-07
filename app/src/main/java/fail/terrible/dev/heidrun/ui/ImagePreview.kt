@@ -238,6 +238,7 @@ private fun httpClient(ctx: Context): OkHttpClient =
             // and no redirect from https down to http.
             .followSslRedirects(false)
             .dns(LinkTitleFetcher.PublicDns)
+            .addInterceptor(LinkTitleFetcher.publicLiteralOnly)
             .addNetworkInterceptor(LinkTitleFetcher.publicOnly)
             .cache(
                 okhttp3.Cache(

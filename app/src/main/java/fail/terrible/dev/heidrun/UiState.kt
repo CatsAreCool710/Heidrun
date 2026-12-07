@@ -1415,6 +1415,11 @@ fun splitBufferKey(key: String): Pair<String, String> {
  * The icon [netId]'s server advertises (ICON or draft/ICON), to fetch: only with Show network icons on,
  * over https, and on a network without a proxy, as fetching it goes around one. Null otherwise.
  */
+/** The hosts of your networks' servers and of their uploads (FILEHOST), in lower case, for [RemoteBitmaps.ownHosts]. */
+fun UiState.ownServerHosts(): Set<String> =
+    (networks.map { it.host } + connections.values.mapNotNull { c -> c.filehostUrl?.let { runCatching { java.net.URI(it).host }.getOrNull() } })
+        .map { it.trim().trim('[', ']').lowercase() }.filter { it.isNotEmpty() }.toSet()
+
 fun UiState.networkIconFor(netId: String): String? {
     if (!settings.networkIconsEnabled) return null
     // A {size} template is filled in with a size, as a literal {size} may not be served.

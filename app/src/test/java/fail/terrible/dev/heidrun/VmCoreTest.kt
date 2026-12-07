@@ -255,6 +255,22 @@ class VmCoreTest : VmTest() {
     }
 
     @Test
+    fun addingANetworkOpensTheEditorOnANewOne() {
+        val h = app()
+        h.vm.startAddNetwork()
+        assertEquals(AppScreen.NETWORK_EDIT, h.vm.state.value.screen)
+        val first = h.vm.state.value.editingNetwork!!
+        assertEquals("irc.example.org", first.host)
+        assertEquals(6697, first.port)
+        assertTrue(first.useTls)
+        assertFalse(h.vm.state.value.networks.any { it.id == first.id })
+        // Each new one has an id of its own.
+        h.vm.cancelEditNetwork()
+        h.vm.startAddNetwork()
+        assertTrue(h.vm.state.value.editingNetwork!!.id != first.id)
+    }
+
+    @Test
     fun aNicksAwayIsLookedUpOnceAWhileAndNeverYourOwn() {
         val h = app()
         h.join("#c", "alice")

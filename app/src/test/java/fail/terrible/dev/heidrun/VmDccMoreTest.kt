@@ -286,4 +286,19 @@ class VmDccMoreTest : VmTest() {
         assertNull(h.vm.dccPins().get(dccPeer(h.netId, "bob")))
         assertFalse(h.vm.forgetDccPin(h.netId, "bob"))
     }
+
+    @Test
+    fun theLocalNetworkAnswerGoesOnOrSaysWhy() {
+        val h = dcc()
+        val done = mutableListOf<String>()
+        h.vm.askDccLanPermission(then = { done += "accepted" }, denied = { done += "refused" })
+        assertTrue(h.vm.state.value.dccLanPermissionAsk)
+        h.vm.onDccLanPermissionResult(true)
+        assertFalse(h.vm.state.value.dccLanPermissionAsk)
+        h.vm.askDccLanPermission(then = { done += "accepted" }, denied = { done += "refused" })
+        h.vm.onDccLanPermissionResult(false)
+        // A second answer, with nothing asked, does nothing.
+        h.vm.onDccLanPermissionResult(true)
+        assertEquals(listOf("accepted", "refused"), done)
+    }
 }

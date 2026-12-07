@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun
 
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -44,6 +45,28 @@ class VmFindTest : VmTest() {
         h.vm.startFind(key, "carol")
         h.waitFor { h.vm.state.value.findOverlay?.query == "carol" }
         assertEquals(1, h.vm.state.value.findOverlay!!.matchIds.size)
+    }
+
+    @Test
+    fun steppingMovesAndPastTheNewestSaysSo() {
+        val h = app()
+        h.join("#c", "me", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :one pizza")
+        h.hear(":bob!b@h PRIVMSG #c :two pizza")
+        h.vm.startFind(h.vm.bufKey(h.netId, "#c"), "pizza")
+        h.waitFor { h.vm.state.value.findOverlay?.matchIds?.size == 2 }
+        val said = java.util.concurrent.CopyOnWriteArrayList<String>()
+        val listening = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined).launch {
+            h.vm.feedbackMessages.collect { said += it }
+        }
+        h.vm.findNavigate(-1)
+        assertEquals(0, h.vm.state.value.findOverlay!!.currentIndex)
+        h.vm.findNavigate(1)
+        assertEquals(1, h.vm.state.value.findOverlay!!.currentIndex)
+        h.vm.findNavigate(1)
+        h.waitFor { h.ctx.getString(R.string.find_last_match) in said }
+        assertEquals(1, h.vm.state.value.findOverlay!!.currentIndex)
+        listening.cancel()
     }
 
     @Test

@@ -18,6 +18,8 @@
 
 package fail.terrible.dev.heidrun
 
+import android.content.Intent
+import android.net.Uri
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -109,6 +111,31 @@ class VmIrcLinkTest : VmTest() {
         h.link("%23direct")
         h.sent { it == "JOIN #direct" }
         assertNull(h.vm.state.value.ircLinkPrompt)
+    }
+
+    @Test
+    fun aSavedNetworkNotConnectedConnectsAndThenJoins() {
+        val h = app(settings = { copy(confirmIrcLinks = false) })
+        h.suspending { h.vm.disconnectNetwork(h.netId).join() }
+        h.waitFor { h.vm.state.value.connections[h.netId]?.connected != true }
+        h.link("%23later")
+        h.waitFor { h.vm.state.value.connections[h.netId]?.connected == true }
+        h.sent { it == "JOIN #later" }
+    }
+
+    @Test
+    fun aLinkWithNoChannelGoesBackToTheChat() {
+        val h = app(settings = { copy(confirmIrcLinks = false) })
+        h.vm.startAddNetwork()
+        h.link("")
+        h.waitFor { h.vm.state.value.screen == AppScreen.CHAT }
+    }
+
+    @Test
+    fun aLinkFromAnotherAppIsAskedAbout() {
+        val h = app()
+        h.vm.handleIntent(Intent(Intent.ACTION_VIEW, Uri.parse("irc://127.0.0.1:${h.server.port}/%23shared")))
+        h.waitFor { h.vm.state.value.ircLinkPrompt?.contains("#shared") == true }
     }
 
     @Test

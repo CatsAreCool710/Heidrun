@@ -20,6 +20,7 @@ package fail.terrible.dev.heidrun
 
 import fail.terrible.dev.heidrun.push.WebPushManager
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
 /**
@@ -59,6 +60,17 @@ class VmWebPushTest : VmTest() {
         h.addressGiven()
         h.sent { it.endsWith("WEBPUSH REGISTER $endpoint auth=au;p256dh=pk") }
         h.waitFor { h.server.pending().count { it == "PERSISTENCE GET" } > asked }
+    }
+
+    @Test
+    fun aDistributorChosenIsAskedWithTheServersKey() {
+        val h = pushing(on = false)
+        h.hear(":srv 005 me VAPID=serverkey :are supported")
+        h.waitFor { h.vm.runtimes[h.netId]?.client?.webPushVapidKey() == "serverkey" }
+        h.vm.selectPushDistributor("org.example.distributor")
+        // The server's key is the first one's now; another server's would need one of its own.
+        assertEquals(WebPushManager.instanceFor(h.ctx, null), WebPushManager.instanceFor(h.ctx, "serverkey"))
+        assertNotEquals(WebPushManager.instanceFor(h.ctx, null), WebPushManager.instanceFor(h.ctx, "otherkey"))
     }
 
     @Test

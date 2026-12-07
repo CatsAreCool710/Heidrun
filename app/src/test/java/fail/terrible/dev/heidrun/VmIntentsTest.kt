@@ -64,6 +64,10 @@ class VmIntentsTest : VmTest() {
         val st = h.vm.state.value
         assertEquals(h.vm.bufKey(h.netId, "#c"), st.pendingHighlightBufferKey)
         assertTrue(st.pendingHighlightAnchor.toString(), st.pendingHighlightAnchor != null)
+        // Once the conversation has shown it, it's let go.
+        h.vm.clearHighlightScroll()
+        assertNull(h.vm.state.value.pendingHighlightAnchor)
+        assertNull(h.vm.state.value.pendingHighlightBufferKey)
     }
 
     @Test

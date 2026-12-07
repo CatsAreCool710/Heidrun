@@ -255,6 +255,20 @@ class VmCoreTest : VmTest() {
     }
 
     @Test
+    fun finishingTheWelcomeKeepsWhatWasChosen() {
+        val h = app(profile = { copy(nick = "HeidrunUser") }, registers = false)
+        h.vm.completeWelcome(null, "newnick", keepEncrypted = true)
+        h.waitFor { h.vm.state.value.settings.welcomeCompleted }
+        // Nothing kept, so nothing to encrypt.
+        assertFalse(h.vm.state.value.settings.logEncrypted)
+        h.waitFor { h.vm.state.value.networks.first { it.id == h.netId }.nick == "newnick" }
+        h.vm.completeWelcome(null, "newnick", keepHistory = true, keepEncrypted = true)
+        h.waitFor { h.vm.state.value.settings.keepHistory }
+        assertTrue(h.vm.state.value.settings.logEncrypted)
+        assertFalse(h.vm.state.value.settings.loggingEnabled)
+    }
+
+    @Test
     fun addingANetworkOpensTheEditorOnANewOne() {
         val h = app()
         h.vm.startAddNetwork()

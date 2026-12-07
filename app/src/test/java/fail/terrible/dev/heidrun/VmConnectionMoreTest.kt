@@ -406,4 +406,50 @@ class VmConnectionMoreTest : VmTest() {
         h.backFor(2)
         assertTrue(h.netId in h.vm.desiredConnected)
     }
+
+    /** Disconnected by hand, and the connection gone, ready to be connected again. */
+    private fun VmHarness.disconnected() {
+        vm.setActiveNetwork(netId)
+        vm.disconnectActive()
+        down()
+        waitFor { vm.runtimes[netId] == null }
+    }
+
+    @Test
+    fun connectingWithNoNetworkWaitsForOne() {
+        val h = app()
+        h.disconnected()
+        h.network(internet = false)
+        h.vm.connectNetwork(h.netId)
+        h.waitFor { h.status() == h.say(R.string.vm_status_waiting_network) }
+        assertEquals(1, h.lines("*server*").count { it == "*** " + h.say(R.string.vm_turn_on_data) })
+        assertEquals(1, h.server.connections)
+    }
+
+    @Test
+    fun connectingStartedAtBootOnMobileDataWaitsForWifi() {
+        val h = app { copy(connectOnBootWifiOnly = true) }
+        h.disconnected()
+        h.vm.bootWifiWait = true
+        h.background()
+        h.network(internet = true, unmetered = false)
+        h.vm.connectNetwork(h.netId)
+        h.waitFor { h.status() == h.say(R.string.vm_status_waiting_wifi) }
+        assertEquals(1, h.lines("*server*").count { it == "*** " + h.say(R.string.vm_waiting_for_wifi) })
+        assertEquals(1, h.server.connections)
+    }
+
+    @Test
+    fun aNetworkConnectedWhenHeidrunStoppedConnectsAgainWhenItStarts() {
+        // Not connected on start for itself: only because it was connected before.
+        val h = app(profile = { copy(autoConnect = true) }, settings = { copy(connectOnStart = false) })
+        h.waitFor { h.netId in h.suspending { h.repo.desiredNetworkIdsFlow.first() } }
+        val again = IrcViewModel(h.repo, h.ctx)
+        val store = androidx.lifecycle.ViewModelStore().also { it.put("again", again) }
+        try {
+            h.waitFor { again.state.value.connections[h.netId]?.connected == true }
+        } finally {
+            store.clear()
+        }
+    }
 }

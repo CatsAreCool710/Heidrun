@@ -31,6 +31,22 @@ class VmHistoryTest : VmTest() {
         suspending { withContext(vm.historyLane) { vm.history.lines(netId, buffer, 100, { 0L }).map { it.text } } }
 
     @Test
+    fun linesHeldForASlowReadAreLetGoAfterAWhile() {
+        val h = app()
+        val key = h.vm.bufKey(h.netId, "#slow")
+        // A read of the kept history that never reports back.
+        h.vm.scrollbackLoads[key] = IrcViewModel.ScrollbackLoad(System.currentTimeMillis(), key)
+        val delivered = mutableListOf<String>()
+        assertTrue(h.vm.deferReplay(key) { delivered += it })
+        val main = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+        main.idleFor(java.time.Duration.ofMillis(IrcViewModel.DEFERRED_REPLAY_TIMEOUT_MS - 1_000))
+        assertEquals(emptyList<String>(), delivered)
+        main.idleFor(java.time.Duration.ofMillis(2_000))
+        assertEquals(listOf(key), delivered)
+        assertFalse(key in h.vm.scrollbackLoads)
+    }
+
+    @Test
     fun nothingIsKeptToStartWith() {
         val h = app()
         h.join("#c", "bob")

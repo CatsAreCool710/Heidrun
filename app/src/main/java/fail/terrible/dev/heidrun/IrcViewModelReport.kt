@@ -68,13 +68,27 @@ fun IrcViewModel.closeReport() {
 }
 
 /**
+ * Servers that pass a notice to "@#channel" on from anyone in the channel, by the version they
+ * give: InspIRCd, Ergo, ircu and those built on it (snircd, Nefarious), and Bahamut. Solanum,
+ * charybdis, ratbox, UnrealIRCd and plexus refuse it without voice, and Hybrid drops it unsaid.
+ */
+private val STATUSMSG_FROM_ANYONE = listOf("inspircd", "ergo", "oragono", "u2.", "snircd", "nefarious", "bahamut")
+
+/**
  * Whether a report can go to the operators of [t]'s channel: it's from a channel, on a server
- * that takes a notice to "@#channel" (STATUSMSG), which reaches its operators only.
+ * that takes a notice to "@#channel" (STATUSMSG), which reaches its operators only, and the
+ * server will pass it on: you have voice or more there, which every such server needs at most,
+ * or the server passes it on from anyone.
  */
 fun IrcViewModel.canReportToOps(t: ReportTarget): Boolean {
     val buffer = t.buffer ?: return false
     if (!isChannelOnNet(t.netId, buffer)) return false
-    return runtimes[t.netId]?.client?.statusMsg?.contains('@') == true
+    val c = runtimes[t.netId]?.client ?: return false
+    if (c.statusMsg?.contains('@') != true) return false
+    val me = _state.value.connections[t.netId]?.myNick ?: return false
+    if (nickModes(t.netId, buffer, me).isNotEmpty()) return true
+    val version = c.serverVersion?.lowercase() ?: return false
+    return STATUSMSG_FROM_ANYONE.any { it in version }
 }
 
 /**

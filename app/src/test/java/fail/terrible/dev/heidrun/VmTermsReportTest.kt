@@ -30,11 +30,24 @@ import org.junit.Test
  * can act on it: a channel's operators, by a notice only they see, or a copy for the network.
  */
 class VmTermsReportTest : VmTest() {
-    private val withStatusMsg = listOf(
+    private val withStatusMsg = statusMsgOn("solanum-1.0-dev")
+
+    /** A server that takes a notice to "@#channel", giving [version] as its version. */
+    private fun statusMsgOn(version: String) = listOf(
         ":srv 001 me :Welcome",
+        ":srv 004 me srv $version iow beIklmnstv",
         ":srv 005 me CHANTYPES=# PREFIX=(ov)@+ STATUSMSG=@+ :are supported",
         ":srv 376 me :End of MOTD",
     )
+
+    /** In #c with bob, voiced as [voiced] says. */
+    private fun VmHarness.inC(voiced: Boolean = true) {
+        join("#c", "bob")
+        hear(":srv 366 me #c :End of /NAMES list.")
+        if (voiced) hear(":srv MODE #c +v me")
+        waitFor { vm.state.value.connections[netId]?.connected == true }
+        if (voiced) waitFor { vm.nickModes(netId, "#c", "me").isNotEmpty() }
+    }
 
     private fun VmHarness.typed() = server.pending().filter { it.startsWith("PRIVMSG #c ") }
 
@@ -102,8 +115,7 @@ class VmTermsReportTest : VmTest() {
     @Test
     fun aReportGoesToTheChannelsOperatorsOnlyWhereTheServerAllows() {
         val h = app(welcome = withStatusMsg)
-        h.join("#c", "bob")
-        h.waitFor { h.vm.state.value.connections[h.netId]?.connected == true }
+        h.inC()
         val t = ReportTarget(h.netId, "#c", "bob", "bad words", null)
         assertTrue(h.vm.canReportToOps(t))
         assertTrue(h.vm.sendReportToOps(t, "spam"))
@@ -117,8 +129,7 @@ class VmTermsReportTest : VmTest() {
     @Test
     fun anEncryptedMessageIsntQuotedToTheOperators() {
         val h = app(welcome = withStatusMsg)
-        h.join("#c", "bob")
-        h.waitFor { h.vm.state.value.connections[h.netId]?.connected == true }
+        h.inC()
         // The notice isn't encrypted, so the server would read what was said.
         val t = ReportTarget(h.netId, "#c", "bob", "secret words", null, encrypted = true)
         assertTrue(h.vm.sendReportToOps(t, "spam"))
@@ -129,6 +140,19 @@ class VmTermsReportTest : VmTest() {
         assertFalse(h.server.expect { it.startsWith("NOTICE @#c :") }.contains("secret words"))
         // Copied, you choose where it goes, so it's quoted.
         assertTrue("secret words" in h.vm.reportText(t, "spam"))
+    }
+
+    @Test
+    fun withoutVoiceItGoesOnlyWhereTheServerPassesItOn() {
+        // Solanum, as on Libera, refuses a notice to @#c from someone without voice; InspIRCd
+        // passes it on. Where it wouldn't arrive, the report is copied instead.
+        val t = { h: VmHarness -> ReportTarget(h.netId, "#c", "bob") }
+        val libera = app(welcome = statusMsgOn("solanum-1.0-dev"))
+        libera.inC(voiced = false)
+        assertFalse(libera.vm.canReportToOps(t(libera)))
+        val insp = app(welcome = statusMsgOn("InspIRCd-4"))
+        insp.inC(voiced = false)
+        assertTrue(insp.vm.canReportToOps(t(insp)))
     }
 
     @Test

@@ -19,6 +19,7 @@
 package fail.terrible.dev.heidrun
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -64,5 +65,37 @@ class VmBouncerReplayTest : VmTest() {
         playback(h, "#c", listOf("me" to "from my laptop", "me" to "hello there"))
         h.waitFor { "from my laptop" in h.lines("#c") }
         assertEquals(1, h.lines("#c").count { it == "hello there" })
+    }
+
+    private fun summary(h: VmHarness, lines: Int, conversations: Int): String {
+        val res = h.ctx.resources
+        return "*** " + h.ctx.getString(R.string.vm_replay_summary,
+            res.getQuantityString(R.plurals.vm_replay_messages, lines, lines),
+            res.getQuantityString(R.plurals.vm_replay_conversations, conversations, conversations))
+    }
+
+    @Test
+    fun aReplayIsSummedUpOnceItsDone() {
+        val h = app(caps = caps)
+        h.join("#c", "bob")
+        playback(h, "#c", listOf("bob" to "one", "bob" to "two"))
+        playback(h, "bob", listOf("bob" to "psst"))
+        // Once nothing more has come for a few seconds.
+        h.waitFor(timeoutMs = TEST_TIMEOUT_MS + IrcViewModel.REPLAY_SUMMARY_QUIET_MS) { summary(h, 3, 2) in h.lines("*server*") }
+    }
+
+    @Test
+    fun aReplayAfterADroppedConnectionSaysWhatEndedIt() {
+        val h = app(caps = caps)
+        h.join("#c", "bob")
+        val before = h.server.pending().count { it.startsWith("NICK ") }
+        h.server.drop()
+        h.waitFor(timeoutMs = 3 * TEST_TIMEOUT_MS) {
+            h.server.pending().count { it.startsWith("NICK ") } > before && h.vm.state.value.connections[h.netId]?.connected == true
+        }
+        playback(h, "#c", listOf("bob" to "while you were out"))
+        val previous = "*** " + h.ctx.getString(R.string.vm_replay_previous_disconnect, h.ctx.getString(R.string.vm_status_disconnected))
+        h.waitFor(timeoutMs = TEST_TIMEOUT_MS + IrcViewModel.REPLAY_SUMMARY_QUIET_MS) { previous in h.lines("*server*") }
+        assertTrue(summary(h, 1, 1) in h.lines("*server*"))
     }
 }

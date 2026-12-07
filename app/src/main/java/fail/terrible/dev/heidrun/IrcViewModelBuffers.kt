@@ -1526,7 +1526,9 @@ internal fun IrcViewModel.append(
     // Advance the boundary only for a committed replay: a deduplicated one would
     // describe a message the user cannot see.
     if (isHistory) chatHistory.noteReplay(bufferKey, ts)
-    if ((isHistory || staleLive) && !isLocal && !isPseudoBuffer(splitKey(bufferKey).second)) {
+    // Counted by sender, not isLocal: a replayed line is passed in as local when replays
+    // don't count as unread, which is the default.
+    if ((isHistory || staleLive) && from != null && !isPseudoBuffer(splitKey(bufferKey).second)) {
         noteReplayedLine(selfNetId, bufferKey)
     }
 

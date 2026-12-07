@@ -446,26 +446,8 @@ class ChatHistoryController(
     }
 
     /**
-     * Claim the divider timestamp for a live message at [liveTimeMs], or null. Claiming
-     * closes the window, so one divider per catch-up. The gap requirement stops a boundary
-     * being drawn mid-replay, which would leave the rest of it below the line.
-     */
-    fun claimDivider(bufferKey: String, liveTimeMs: Long): Long? {
-        val pending = pendingDivider[bufferKey] ?: return null
-        val armedUntil = dividerArmedUntil[bufferKey] ?: 0L
-        if (armedUntil < System.currentTimeMillis()) {
-            pendingDivider.remove(bufferKey)
-            return null
-        }
-        if (liveTimeMs <= pending + DIVIDER_MIN_GAP_MS) return null
-        pendingDivider.remove(bufferKey)
-        dividerArmedUntil.remove(bufferKey)
-        return pending
-    }
-
-    /**
-     * Claim the divider timestamp with nothing live to divide from, for when a replay batch
-     * closes and no message follows it.
+     * Claim the divider timestamp, or null, for when a replay batch closes. Claiming closes
+     * the window, so one divider per catch-up.
      */
     fun claimTrailingDivider(bufferKey: String): Long? {
         val pending = pendingDivider.remove(bufferKey) ?: return null
@@ -523,16 +505,6 @@ class ChatHistoryController(
         dividerArmedUntil.keys.filter { it.startsWith(prefix) }.toList().forEach { dividerArmedUntil.remove(it) }
     }
 
-    /** Drop tracking for buffers that no longer exist. */
-    fun retainOnly(liveKeys: Set<String>) {
-        backfills.keys.filterNot { it in liveKeys }.toList()
-            .forEach { backfills.remove(it)?.watchdog?.cancel() }
-        catchupRequested.removeAll { it !in liveKeys }
-        foreignBatches.removeAll { it.bufferKey !in liveKeys }
-        pendingDivider.keys.filterNot { it in liveKeys }.toList().forEach { pendingDivider.remove(it) }
-        dividerArmedUntil.keys.filterNot { it in liveKeys }.toList().forEach { dividerArmedUntil.remove(it) }
-    }
-
     companion object {
         /** How many messages to ask for in one backfill page. */
         const val PAGE_SIZE = 50
@@ -564,9 +536,6 @@ class ChatHistoryController(
 
         /** How long a divider window stays open after a join or a reconnect. */
         const val DIVIDER_WINDOW_MS = 45_000L
-
-        /** Minimum gap between the newest replayed message and a live one to draw a divider. */
-        const val DIVIDER_MIN_GAP_MS = 5_000L
 
         /** Bound on the divider bookkeeping for someone who joins a great many channels. */
         const val MAX_TRACKED_DIVIDERS = 64

@@ -228,10 +228,7 @@ internal fun IrcViewModel.dropPendingReactions(bufKey: String) {
     reactionFetchFor.remove(bufKey)
 }
 
-/**
- * Draw the history divider as the last line of a replay that nothing followed, since the
- * usual trigger is the first live message after a catch-up.
- */
+/** Draw the history divider as the last line of a catch-up replay. */
 internal fun IrcViewModel.flushTrailingDivider(bufferKey: String) {
     val pending = chatHistory.claimTrailingDivider(bufferKey) ?: return
     _state.update { st ->

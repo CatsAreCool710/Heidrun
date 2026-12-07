@@ -20,7 +20,6 @@
 package fail.terrible.dev.heidrun
 
 import android.content.Context
-import android.net.Uri
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
@@ -95,38 +94,15 @@ class DccResumeStore(ctx: Context) {
     }
 
     /**
-     * Remove the entry AND attempt to delete the underlying partial file. Called when the
-     * user explicitly rejects the offer, reclaim the bytes.
+     * Drop entries older than [maxAgeMs]. Their files stay: they're yours, in the folder you
+     * save to, as irssi and HexChat leave a partial file.
      */
-    fun removeAndDeleteFile(from: String, filename: String, size: Long) {
-        val key = PartialTransfer.makeKey(from, filename, size)
-        val p = cache.remove(key)
-        if (p != null) {
-            deleteSavedPath(p.savedPath)
-            persist()
-        }
-    }
-
-    /** Drop entries older than [maxAgeMs]. Underlying files are also unlinked. */
     fun pruneExpired(maxAgeMs: Long = DEFAULT_MAX_AGE_MS) {
         val cutoff = System.currentTimeMillis() - maxAgeMs
         val expired = cache.values.filter { it.lastUpdatedMs < cutoff }
         if (expired.isEmpty()) return
-        for (p in expired) {
-            cache.remove(p.key())
-            deleteSavedPath(p.savedPath)
-        }
+        for (p in expired) cache.remove(p.key())
         persist()
-    }
-
-    private fun deleteSavedPath(savedPath: String) {
-        runCatching {
-            if (savedPath.startsWith("content://")) {
-                ctx.contentResolver.delete(Uri.parse(savedPath), null, null)
-            } else {
-                File(savedPath).delete()
-            }
-        }
     }
 
     private fun loadFromDisk() {

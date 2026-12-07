@@ -10,6 +10,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A domain ban, `/ban nick d`, makes only the first part of the address a `*`, as irssi and KVIrc do: `dyn1.pool.isp.example` gives `*!*@*.pool.isp.example`, where it kept only the last two parts. An address in numbers has its last part made a `*`, as in `192.0.2.*`, where it was banned whole. It still never bans all of a country's `.co.uk` or `.com.au`.
 - Once logged in to your account as you connect, as by SASL, the NickServ password and Custom login command aren't sent as well, as HexChat logs in one way; services only said you were logged in already.
 - Certificate for this network, in a network's settings, is off for a new network, as other clients make no certificate unless you ask. A network that has it on keeps it.
+- A partly received DCC file is kept when you reject a new offer of it, and when it's a month old, as irssi and HexChat keep one; only the option to resume it goes. It was deleted from your downloads folder.
 ### Fixed
 - The suggestion for `/sapart` shows that it needs the channel and can take a reason.
 - The lock button at the start of the message field shows for a conversation with +AGE on too, not only with a key or Off-the-Record.

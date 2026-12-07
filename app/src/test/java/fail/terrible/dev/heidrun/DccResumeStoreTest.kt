@@ -71,20 +71,17 @@ class DccResumeStoreTest {
     }
 
     @Test
-    fun removingKeepsTheFileAndRejectingDeletesIt() {
+    fun removingKeepsTheFile() {
         val store = DccResumeStore(ctx)
-        val kept = partial("kept.bin"); val gone = partial("gone.bin")
+        val kept = partial("kept.bin")
         store.put(PartialTransfer("bob", "kept.bin", 10, kept.path, 4))
-        store.put(PartialTransfer("bob", "gone.bin", 10, gone.path, 4))
         store.remove("bob", "kept.bin", 10)
-        store.removeAndDeleteFile("bob", "gone.bin", 10)
         assertTrue(kept.exists())
-        assertFalse(gone.exists())
         assertTrue(DccResumeStore(ctx).all().isEmpty())
     }
 
     @Test
-    fun aMonthOldPartialIsDroppedWithItsFile() {
+    fun aMonthOldPartialIsDroppedButItsFileKept() {
         val old = partial("old.bin"); val recent = partial("recent.bin")
         val now = System.currentTimeMillis()
         storeFile.writeText("""[
@@ -93,7 +90,7 @@ class DccResumeStoreTest {
         ]""".replace("\\", "\\\\"))
         val store = DccResumeStore(ctx)
         assertEquals(listOf("recent.bin"), store.all().map { it.filename })
-        assertFalse(old.exists())
+        assertTrue(old.exists())
         assertTrue(recent.exists())
         // And it stays dropped.
         assertEquals(listOf("recent.bin"), DccResumeStore(ctx).all().map { it.filename })

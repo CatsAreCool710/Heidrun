@@ -1077,11 +1077,10 @@ fun IrcViewModel.declineDccFromNotification(netId: String, from: String, filenam
 fun IrcViewModel.rejectDcc(offer: DccOffer) {
     _state.update { st -> st.copy(dccOffers = st.dccOffers.filterNot { it == offer }) }
     val netId = offer.netId.takeIf { it.isNotBlank() } ?: _state.value.activeNetworkId ?: return
-    // Discard any partial we had for this offer: the user explicitly rejected, so we
-    // shouldn't keep the bytes (or the resume option) around. The store does both:
-    // unlinks the partial file and drops the registry entry.
+    // No resuming this offer's partial file now. The file stays, as in irssi and HexChat: it's
+    // yours, and may be all you have of it.
     val baseName = offer.filename.substringAfterLast('/').substringAfterLast('\\')
-    dccPartials.removeAndDeleteFile(offer.from, baseName, offer.size)
+    dccPartials.remove(offer.from, baseName, offer.size)
     append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_rejected, offer.filename), doNotify = false)
 }
 

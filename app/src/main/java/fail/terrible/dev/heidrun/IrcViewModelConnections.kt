@@ -122,13 +122,16 @@ internal suspend fun IrcViewModel.loadStsPoliciesLocked() {
     active.forEach { (host, entry) -> stsPolicies.putIfAbsent(host, entry) }
     stsPoliciesLoaded = true
     // Write back the pruned map so expired policies don't accumulate forever.
-    if (active.size != stored.size) {
-        viewModelScope.launch(Dispatchers.IO) { runCatching { repo.writeStsPolicies(stsPolicies.toMap()) } }
-    }
+    if (active.size != stored.size) persistStsPolicies()
 }
 
+/** Writes every policy. Each write takes its copy under the lock, so the last one to run is the current state. */
 internal fun IrcViewModel.persistStsPolicies() {
-    viewModelScope.launch(Dispatchers.IO) { runCatching { repo.writeStsPolicies(stsPolicies.toMap()) } }
+    viewModelScope.launch(Dispatchers.IO) {
+        stsPersistLock.withLock {
+            runCatching { repo.writeStsPolicies(stsPolicies.toMap()) }
+        }
+    }
 }
 
 /**

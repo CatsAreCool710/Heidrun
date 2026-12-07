@@ -660,6 +660,9 @@ class IrcViewModel(
     /** Serialises loading of [stsPolicies], so no caller sees it before the read completes. */
     internal val stsLoadLock = Mutex()
 
+    /** Serialises saving [stsPolicies], so the last save to run is of them as they are now. */
+    internal val stsPersistLock = Mutex()
+
     /**
      * Per-network jobs that end a flap pause after FLAP_WINDOW_MS, so auto-reconnect resumes on its
      * own. The backoff counter is kept, so resuming stays gentle on the server.

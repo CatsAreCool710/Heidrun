@@ -13,6 +13,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Certificate for this network, in a network's settings, is off for a new network, as other clients make no certificate unless you ask. A network that has it on keeps it.
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old, as irssi and HexChat keep one; only the option to resume it goes. It was deleted from your downloads folder.
 ### Fixed
+- Opening Heidrun from a notification could show the network used last instead of the one the notification was about.
 - A setting changed as Heidrun was starting could be read back from before the change, so it didn't take effect until another setting was changed or Heidrun restarted.
 - A conversation's setting changed as Heidrun was starting, such as `/chanset log off`, could go back for a moment when the saved settings were read in, so a line said then was logged.
 - The suggestion for `/sapart` shows that it needs the channel and can take a reason.

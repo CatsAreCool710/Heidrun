@@ -203,6 +203,20 @@ class VmNetworkSaveDeleteTest : VmTest() {
     }
 
     @Test
+    fun aNetworkPickedBeforeTheOneUsedLastIsReadStaysPicked() {
+        val h = app()
+        val base = h.vm.state.value.networks.single { it.id == h.netId }
+        h.suspending { h.repo.upsertNetwork(base.copy(id = "other", name = "Other", autoConnect = false)) }
+        h.waitFor { h.vm.state.value.networks.any { it.id == "other" } }
+        // As when Heidrun is opened from a notification: a network is picked, then the one used
+        // last is read in, from before the pick.
+        h.vm.lastNetworkRead = false
+        h.vm.setActiveNetwork("other")
+        h.vm.lastNetworkReadIn(h.netId)
+        assertEquals("other", h.vm.state.value.activeNetworkId)
+    }
+
+    @Test
     fun theNickChosenAtWelcomeReplacesOnlyTheDefault() {
         val h = app(profile = { copy(nick = "HeidrunUser", altNick = "HeidrunUser", username = "heidrun") })
         h.vm.updateAllDefaultNetworkNicks("Alex")

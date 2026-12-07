@@ -815,7 +815,10 @@ class IrcViewModel(
     internal val deleteOnPartEcho: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Per-conversation settings have been read, for scrollback to wait on. */
     @Volatile internal var channelPrefsLoaded = false
-    /** The network used last has been read, so it takes over only from the list's first choice. */
+    /**
+     * The network used last has been read, or one was picked before it was, so it takes over only
+     * from the list's first choice.
+     */
     @androidx.annotation.VisibleForTesting internal var lastNetworkRead = false
     /** How many times the Mentions list has been cleared, so a load begun before a clear is dropped. */
     @Volatile internal var mentionsCleared = 0
@@ -1145,23 +1148,7 @@ class IrcViewModel(
             }
         }
         viewModelScope.launch {
-            repo.lastNetworkIdFlow.collect { last ->
-                val st = _state.value
-                if (last.isNullOrBlank()) return@collect
-                // Its first value is the network used last: it takes over from the first network on
-                // the list, chosen while it was still being read, and that one's server buffer.
-                val first = !lastNetworkRead
-                lastNetworkRead = true
-                val stand = st.activeNetworkId
-                val replaces = first && stand != null && stand != last && st.networks.any { it.id == last }
-                if (stand == null || replaces) {
-                    _state.update { s -> s.copy(
-                        activeNetworkId = last,
-                        selectedBuffer = if (s.selectedBuffer.isBlank() || (stand != null && s.selectedBuffer == serverKey(stand))) serverKey(last) else s.selectedBuffer,
-                    ) }
-                    ensureServerBuffer(last)
-                }
-            }
+            repo.lastNetworkIdFlow.collect { last -> lastNetworkReadIn(last) }
         }
 
         viewModelScope.launch {
@@ -1664,12 +1651,32 @@ class IrcViewModel(
         if (settingsWritesPending.decrementAndGet() == 0) settingsSaved.update { it + 1 }
     }
 
+    internal fun lastNetworkReadIn(last: String?) {
+        val st = _state.value
+        if (last.isNullOrBlank()) return
+        // Its first value is the network used last: it takes over from the first network on
+        // the list, chosen while it was still being read, and that one's server buffer.
+        val first = !lastNetworkRead
+        lastNetworkRead = true
+        val stand = st.activeNetworkId
+        val replaces = first && stand != null && stand != last && st.networks.any { it.id == last }
+        if (stand == null || replaces) {
+            _state.update { s -> s.copy(
+                activeNetworkId = last,
+                selectedBuffer = if (s.selectedBuffer.isBlank() || (stand != null && s.selectedBuffer == serverKey(stand))) serverKey(last) else s.selectedBuffer,
+            ) }
+            ensureServerBuffer(last)
+        }
+    }
+
     fun setActiveNetwork(id: String) {
         val st = _state.value
         // A mounted script view is tied to the network/buffer it was opened
         // from, and its game state is global to the single script engine.
         if (id != st.activeNetworkId && _scriptView.value != null) closeScriptView()
         val next = st.copy(activeNetworkId = id)
+        // Picked, so the network used last, if not read in yet, doesn't take over from it.
+        lastNetworkRead = true
         _state.value = syncActiveNetworkSummary(next)
         ensureServerBuffer(id)
         viewModelScope.launch(Dispatchers.IO) { runCatching { repo.setLastNetworkId(id) } }

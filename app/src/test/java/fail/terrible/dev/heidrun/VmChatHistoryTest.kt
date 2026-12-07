@@ -52,6 +52,77 @@ class VmChatHistoryTest : VmTest() {
 
     private fun gapText(h: VmHarness) = h.ctx.getString(R.string.vm_history_gap)
 
+    /** Every history request for [target], labelled or not. */
+    private fun requests(h: VmHarness, target: String) =
+        h.server.pending().filter { "CHATHISTORY " in it && " $target " in it }
+
+    /** The label [req] went out under. */
+    private fun labelOf(req: String) = req.substringAfter("@label=").substringBefore(' ')
+
+    /** Joined #c on a server with labeled-response, its latest lines in, scrolling back. */
+    private fun scrollingBack(caps: String = "${this.caps} labeled-response"): Pair<VmHarness, String> {
+        val h = app(caps = caps)
+        h.join("#c", "bob")
+        h.waitFor { requests(h, "#c").isNotEmpty() }
+        val latest = requests(h, "#c")[0]
+        val id = "b${++batches}"
+        val tag = if ("@label=" in latest) "@label=${labelOf(latest)} " else ""
+        h.server.send("$tag:srv BATCH +$id chathistory #c")
+        h.server.send("@batch=$id;time=${iso.format(java.time.Instant.now().minusSeconds(60))};msgid=$id-0 :bob!b@h PRIVMSG #c :one")
+        h.hear(":srv BATCH -$id")
+        h.vm.loadOlderHistory(h.vm.bufKey(h.netId, "#c"))
+        h.waitFor { requests(h, "#c").size > 1 && h.buffer("#c")!!.historyLoading }
+        return h to requests(h, "#c")[1]
+    }
+
+    @Test
+    fun aScrollBackTheServerCouldntAnswerStopsAndCanBeTriedAgain() {
+        // soju names the target; the label says which request it was.
+        val (h, before) = scrollingBack()
+        h.hear("@label=${labelOf(before)} :srv FAIL CHATHISTORY MESSAGE_ERROR BEFORE #c :Messages could not be retrieved")
+        h.waitFor { !h.buffer("#c")!!.historyLoading }
+        assertFalse(h.buffer("#c")!!.historyExhausted)
+        h.vm.loadOlderHistory(h.vm.bufKey(h.netId, "#c"))
+        h.waitFor { requests(h, "#c").size > 2 }
+    }
+
+    @Test
+    fun ergosFailWithNoTargetIsMatchedByItsLabel() {
+        val (h, before) = scrollingBack()
+        h.hear("@label=${labelOf(before)} :srv FAIL CHATHISTORY MESSAGE_ERROR BEFORE :Messages could not be retrieved")
+        h.waitFor { !h.buffer("#c")!!.historyLoading }
+    }
+
+    @Test
+    fun aTargetThatCantBeQueriedEndsScrollingBack() {
+        val (h, before) = scrollingBack()
+        h.hear("@label=${labelOf(before)} :srv FAIL CHATHISTORY INVALID_TARGET BEFORE #c :Messages could not be retrieved")
+        h.waitFor { h.buffer("#c")!!.historyExhausted && !h.buffer("#c")!!.historyLoading }
+    }
+
+    @Test
+    fun withoutLabelsTheTargetOrTheOnlyRequestIsClosed() {
+        val (h, _) = scrollingBack(caps)
+        h.hear(":srv FAIL CHATHISTORY INVALID_TARGET BEFORE #c :Messages could not be retrieved")
+        h.waitFor { h.buffer("#c")!!.historyExhausted && !h.buffer("#c")!!.historyLoading }
+
+        val (h2, _) = scrollingBack(caps)
+        h2.hear(":srv FAIL CHATHISTORY MESSAGE_ERROR BEFORE :Messages could not be retrieved")
+        h2.waitFor { !h2.buffer("#c")!!.historyLoading }
+        assertFalse(h2.buffer("#c")!!.historyExhausted)
+    }
+
+    @Test
+    fun aRefusedKindOfReferenceIsntUsedAgain() {
+        val (h, before) = scrollingBack()
+        val kind = if (" msgid=" in before) "msgid=" else "timestamp="
+        h.hear("@label=${labelOf(before)} :srv FAIL CHATHISTORY INVALID_MSGREFTYPE BEFORE #c :$kind history requests are not supported")
+        h.waitFor { !h.buffer("#c")!!.historyLoading }
+        h.vm.loadOlderHistory(h.vm.bufKey(h.netId, "#c"))
+        h.waitFor { requests(h, "#c").size > 2 }
+        assertFalse(requests(h, "#c")[2], " $kind" in requests(h, "#c")[2])
+    }
+
     @Test
     fun joiningFetchesTheLatestInOrder() {
         val h = app(caps = caps)

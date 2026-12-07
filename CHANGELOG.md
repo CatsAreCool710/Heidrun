@@ -13,6 +13,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Certificate for this network, in a network's settings, is off for a new network, as other clients make no certificate unless you ask. A network that has it on keeps it.
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old, as irssi and HexChat keep one; only the option to resume it goes. It was deleted from your downloads folder.
 ### Fixed
+- WHOIS on UnrealIRCd, Bahamut and ngIRCd said a registered nick was "logged in as" the server's words, such as "alice is logged in as is identified for this nick". It now shows the server's words after the nick.
 - Servers' STS policies saved at almost the same moment could be saved in the wrong order, so one was forgotten the next time Heidrun started.
 - Opening Heidrun from a notification could show the network used last instead of the one the notification was about.
 - A setting changed as Heidrun was starting could be read back from before the change, so it didn't take effect until another setting was changed or Heidrun restarted.

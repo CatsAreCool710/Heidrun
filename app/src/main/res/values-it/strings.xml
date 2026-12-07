@@ -2178,7 +2178,7 @@
     <string name="vm_halted_tls">Riconnessione automatica interrotta: è improbabile che un errore TLS si risolva da sé. Modifica le impostazioni di fiducia dei certificati, poi riconnettiti manualmente.</string>
     <string name="vm_halted_unreachable">Riconnessione automatica interrotta: server non raggiungibile (il nome host non si risolve o la porta è chiusa). Controlla host e porta nelle impostazioni di rete, poi riconnettiti manualmente.</string>
     <string name="vm_tls_tofu_pinned">TLS: impronta del certificato considerata affidabile e fissata. Le connessioni future verificheranno: %1$s</string>
-    <string name="vm_cert_first_seen">Prima connessione a un server il cui certificato non viene verificato: interrotta prima dell’accesso, quindi non è stata inviata alcuna password. L’impronta del certificato è %1$s. Verificala con chi gestisce il server, poi apri le impostazioni di questa rete e scegli Fidati di questo certificato.</string>
+    <string name="vm_cert_first_seen">Prima connessione a un server il cui certificato non viene verificato: interrotta prima dell’accesso, quindi non è stata inviata alcuna password. L’impronta del certificato è %1$s. Verificala con chi gestisce il server, poi apri le impostazioni di questa rete e scegli Fidati di questo certificato. Puoi anche scrivere /trust.</string>
     <string name="vm_cert_hostname_mismatch">Nome host del certificato non corrispondente! Connesso a %1$s ma il certificato è emesso per: %2$s - Connessione rifiutata. Riconnessione automatica interrotta. Se è il server che intendevi e ha solo un certificato configurato male o datato, apri le impostazioni della rete e tocca «Considera attendibili questi nomi del certificato». Se non te lo aspettavi, non accettarlo: qualcuno potrebbe intercettare la connessione.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->
@@ -2266,6 +2266,14 @@
     <string name="vm_status_reconnecting_in">Riconnessione tra %1$ss…</string>
     <string name="vm_rmreconns_done">Riconnessione fermata: %1$s</string>
     <string name="vm_rmreconns_none">Nessuna rete è in attesa di riconnettersi.</string>
+    <string name="vm_trust_usage">Uso: /trust [impronta | list | reset]</string>
+    <string name="vm_trust_nothing">Nessun certificato su %1$s attende la tua fiducia.</string>
+    <string name="vm_trust_added">Ora ti fidi del certificato %1$s su %2$s.</string>
+    <string name="vm_trust_already">Ti fidi già del certificato %1$s su %2$s.</string>
+    <string name="vm_trust_list">Certificati affidabili su %1$s: %2$s</string>
+    <string name="vm_trust_none">Non ti fidi di nessun certificato su %1$s.</string>
+    <string name="vm_trust_reset">Dimenticati tutti i certificati affidabili di %1$s. La prossima connessione si fermerà al certificato del server perché tu possa fidartene.</string>
+    <string name="vm_trust_unused">I certificati affidabili sono usati solo mentre Consenti certificati non validi è attivo per questa rete.</string>
     <string name="vm_status_paused_battery">In pausa (risparmio energetico)</string>
     <string name="vm_status_retrying">Nuovo tentativo di connessione…</string>
     <string name="vm_status_connected_to">Connesso a %1$s</string>
@@ -2298,7 +2306,7 @@
     <string name="vm_auth_halt_suffix">Riconnessione automatica interrotta; tocca «Riconnetti» dopo aver corretto le credenziali.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">L\'impronta del certificato del server è CAMBIATA! Attesa: %1$s. Ricevuta: %2$s  - Connessione rifiutata. Riconnessione automatica interrotta. Se questo server usa un DNS round-robin (irc.example.tld), apri le impostazioni di rete e tocca \'Fidati anche di questo server\' per aggiungere la nuova impronta senza perdere le altre. Se il certificato è stato sostituito o rinnovato, tocca invece \'Reimposta e rifissa\' - questo scarta ogni impronta considerata affidabile in precedenza, e la prossima connessione ti mostrerà quella nuova perché tu possa fidartene.</string>
+    <string name="vm_cert_changed">L\'impronta del certificato del server è CAMBIATA! Attesa: %1$s. Ricevuta: %2$s  - Connessione rifiutata. Riconnessione automatica interrotta. Se questo server usa un DNS round-robin (irc.example.tld), apri le impostazioni di rete e tocca \'Fidati anche di questo server\' per aggiungere la nuova impronta senza perdere le altre. Se il certificato è stato sostituito o rinnovato, tocca invece \'Reimposta e rifissa\' - questo scarta ogni impronta considerata affidabile in precedenza, e la prossima connessione ti mostrerà quella nuova perché tu possa fidartene. Scrivendo /trust ti fidi anche di questo.</string>
     <string name="vm_no_local_profile">nessun profilo locale per \"%1$s\" - creane uno per connetterti a questo upstream.</string>
     <string name="vm_scrollback_divider">Cronologia dai log, Ultimo messaggio: %1$s</string>
 
@@ -3050,6 +3058,7 @@
     <string name="cmd_cap">Mostra le capacità IRCv3 in uso su questa rete</string>
     <string name="cmd_reconnect">Disconnettiti da questa rete e riconnettiti</string>
     <string name="cmd_rmreconns">Ferma la riconnessione di ogni rete in attesa, lasciandola disconnessa</string>
+    <string name="cmd_trust">Fidati del certificato a cui si è fermata questa rete, o di uno tramite la sua impronta SHA-256; elenca quelli affidabili, o dimenticali tutti</string>
     <string name="cmd_halfop">Dai il mezzo operatore a qualcuno in un canale</string>
     <string name="cmd_dehalfop">Togli il mezzo operatore a qualcuno</string>
     <string name="cmd_whowas">Chiedi al server di qualcuno che se n\'è andato</string>

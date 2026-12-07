@@ -183,6 +183,7 @@ For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the 
 | `/map` | Ask the server for a map of the network's servers |
 | `/reconnect` | Disconnect from this network and connect again |
 | `/rmreconns` | Stop every network that's waiting to reconnect, or trying to, and leave it disconnected; one already connected isn't touched |
+| `/trust [fingerprint \| list \| reset]` | For a network with Allow invalid certificates on: alone, trust the certificate its connection stopped at, the first one or a changed one, and connect again; with a SHA-256 fingerprint, with or without colons, trust that one too; `list` shows the trusted ones and `reset` forgets them all, so the next connection stops at the server's certificate for you to trust |
 
 ## Direct chats and file transfers (DCC)
 

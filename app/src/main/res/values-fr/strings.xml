@@ -2178,7 +2178,7 @@
     <string name="vm_halted_tls">Reconnexion automatique interrompue : l\'erreur TLS a peu de chances de se résoudre seule. Ajustez les paramètres de confiance des certificats, puis reconnectez-vous manuellement.</string>
     <string name="vm_halted_unreachable">Reconnexion automatique interrompue : serveur injoignable (le nom d\'hôte ne se résout pas ou le port est fermé). Vérifiez l\'hôte et le port dans les paramètres du réseau, puis reconnectez-vous manuellement.</string>
     <string name="vm_tls_tofu_pinned">TLS : empreinte du certificat approuvée et épinglée. Les prochaines connexions vérifieront : %1$s</string>
-    <string name="vm_cert_first_seen">Première connexion à un serveur dont le certificat n’est pas vérifié : arrêtée avant l’identification, aucun mot de passe n’a donc été envoyé. L’empreinte de son certificat est %1$s. Vérifiez-la auprès de qui gère le serveur, puis ouvrez les réglages de ce réseau et choisissez Faire confiance à ce certificat.</string>
+    <string name="vm_cert_first_seen">Première connexion à un serveur dont le certificat n’est pas vérifié : arrêtée avant l’identification, aucun mot de passe n’a donc été envoyé. L’empreinte de son certificat est %1$s. Vérifiez-la auprès de qui gère le serveur, puis ouvrez les réglages de ce réseau et choisissez Faire confiance à ce certificat. Vous pouvez aussi taper /trust.</string>
     <string name="vm_cert_hostname_mismatch">Nom d\'hôte du certificat non concordant ! Connecté à %1$s mais le certificat est émis pour : %2$s - Connexion refusée. Reconnexion automatique arrêtée. S\'il s\'agit bien du serveur voulu et qu\'il a simplement un certificat mal configuré ou ancien, ouvrez les paramètres du réseau et appuyez sur « Faire confiance à ces noms de certificat ». Si vous ne vous y attendiez pas, ne l\'acceptez pas : quelqu\'un intercepte peut-être la connexion.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->
@@ -2266,6 +2266,14 @@
     <string name="vm_status_reconnecting_in">Reconnexion dans %1$ss…</string>
     <string name="vm_rmreconns_done">Reconnexion arrêtée : %1$s</string>
     <string name="vm_rmreconns_none">Aucun réseau n\'attend de reconnexion.</string>
+    <string name="vm_trust_usage">Utilisation : /trust [empreinte | list | reset]</string>
+    <string name="vm_trust_nothing">Aucun certificat sur %1$s n\'attend votre confiance.</string>
+    <string name="vm_trust_added">Le certificat %1$s est approuvé sur %2$s.</string>
+    <string name="vm_trust_already">Le certificat %1$s est déjà approuvé sur %2$s.</string>
+    <string name="vm_trust_list">Certificats approuvés sur %1$s : %2$s</string>
+    <string name="vm_trust_none">Aucun certificat n\'est approuvé sur %1$s.</string>
+    <string name="vm_trust_reset">Tous les certificats approuvés sur %1$s sont oubliés. La prochaine connexion s\'arrêtera au certificat du serveur pour que vous lui fassiez confiance.</string>
+    <string name="vm_trust_unused">Les certificats approuvés ne servent que tant que Autoriser les certificats invalides est activé pour ce réseau.</string>
     <string name="vm_status_paused_battery">En pause (économiseur de batterie)</string>
     <string name="vm_status_retrying">Nouvelle tentative de connexion…</string>
     <string name="vm_status_connected_to">Connecté à %1$s</string>
@@ -2298,7 +2306,7 @@
     <string name="vm_auth_halt_suffix">Reconnexion automatique interrompue ; appuyez sur reconnecter après avoir corrigé les identifiants.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">L\'empreinte du certificat du serveur a CHANGÉ ! Attendue : %1$s. Obtenue : %2$s  - Connexion refusée. Reconnexion automatique interrompue. Si ce serveur utilise un DNS à répartition tournante (irc.exemple.tld), ouvrez les paramètres du réseau et appuyez sur « Faire confiance aussi à ce serveur » pour ajouter la nouvelle empreinte sans perdre les autres. Si le certificat a été renouvelé, appuyez plutôt sur « Réinitialiser et ré-épingler » : cela supprime toutes les empreintes déjà approuvées, et la prochaine connexion vous montrera la nouvelle pour que vous lui fassiez confiance.</string>
+    <string name="vm_cert_changed">L\'empreinte du certificat du serveur a CHANGÉ ! Attendue : %1$s. Obtenue : %2$s  - Connexion refusée. Reconnexion automatique interrompue. Si ce serveur utilise un DNS à répartition tournante (irc.exemple.tld), ouvrez les paramètres du réseau et appuyez sur « Faire confiance aussi à ce serveur » pour ajouter la nouvelle empreinte sans perdre les autres. Si le certificat a été renouvelé, appuyez plutôt sur « Réinitialiser et ré-épingler » : cela supprime toutes les empreintes déjà approuvées, et la prochaine connexion vous montrera la nouvelle pour que vous lui fassiez confiance. Taper /trust approuve aussi celui-ci.</string>
     <string name="vm_no_local_profile">aucun profil local pour « %1$s » - ajoutez-en un pour vous connecter à cet upstream.</string>
     <string name="vm_scrollback_divider">Historique issu des journaux, Dernier message : %1$s</string>
 
@@ -3050,6 +3058,7 @@
     <string name="cmd_cap">Afficher les capacités IRCv3 utilisées sur ce réseau</string>
     <string name="cmd_reconnect">Se déconnecter de ce réseau et se reconnecter</string>
     <string name="cmd_rmreconns">Arrête la reconnexion de chaque réseau qui l\'attend, et le laisse déconnecté</string>
+    <string name="cmd_trust">Faire confiance au certificat où ce réseau s\'est arrêté, ou à un certificat par son empreinte SHA-256 ; lister ceux approuvés, ou les oublier tous</string>
     <string name="cmd_halfop">Donner le statut de demi-opérateur à quelqu\'un dans un salon</string>
     <string name="cmd_dehalfop">Retirer le statut de demi-opérateur à quelqu\'un</string>
     <string name="cmd_whowas">Demander au serveur des infos sur quelqu\'un qui est parti</string>

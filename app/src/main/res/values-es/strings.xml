@@ -2178,7 +2178,7 @@
     <string name="vm_halted_tls">Reconexión automática detenida: es poco probable que el error TLS se resuelva solo. Ajusta la confianza en certificados y reconecta manualmente.</string>
     <string name="vm_halted_unreachable">Reconexión automática detenida: servidor inaccesible (el nombre no resuelve o el puerto está cerrado). Revisa el host y el puerto en los ajustes de red y reconecta manualmente.</string>
     <string name="vm_tls_tofu_pinned">TLS: huella del certificado marcada como de confianza y fijada. Las próximas conexiones verificarán: %1$s</string>
-    <string name="vm_cert_first_seen">Primera conexión a un servidor cuyo certificado no se comprueba: se detuvo antes de iniciar sesión, así que no se envió ninguna contraseña. La huella de su certificado es %1$s. Compruébala con quien administra el servidor y luego abre los ajustes de esta red y elige Confiar en este certificado.</string>
+    <string name="vm_cert_first_seen">Primera conexión a un servidor cuyo certificado no se comprueba: se detuvo antes de iniciar sesión, así que no se envió ninguna contraseña. La huella de su certificado es %1$s. Compruébala con quien administra el servidor y luego abre los ajustes de esta red y elige Confiar en este certificado. También puedes escribir /trust.</string>
     <string name="vm_cert_hostname_mismatch">¡El nombre de host del certificado no coincide! Conectado a %1$s pero el certificado está emitido para: %2$s - Conexión rechazada. Reconexión automática detenida. Si es el servidor que querías y simplemente tiene un certificado mal configurado o antiguo, abre los ajustes de la red y toca «Confiar en estos nombres del certificado». Si no lo esperabas, no lo aceptes: alguien podría estar interceptando la conexión.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->
@@ -2266,6 +2266,14 @@
     <string name="vm_status_reconnecting_in">Reconectando en %1$ss…</string>
     <string name="vm_rmreconns_done">Reconexión detenida: %1$s</string>
     <string name="vm_rmreconns_none">Ninguna red está esperando para reconectar.</string>
+    <string name="vm_trust_usage">Uso: /trust [huella | list | reset]</string>
+    <string name="vm_trust_nothing">Ningún certificado de %1$s espera tu confianza.</string>
+    <string name="vm_trust_added">Ahora confías en el certificado %1$s en %2$s.</string>
+    <string name="vm_trust_already">Ya confías en el certificado %1$s en %2$s.</string>
+    <string name="vm_trust_list">Certificados de confianza en %1$s: %2$s</string>
+    <string name="vm_trust_none">No confías en ningún certificado en %1$s.</string>
+    <string name="vm_trust_reset">Se olvidaron todos los certificados de confianza de %1$s. La próxima conexión se detendrá en el certificado del servidor para que confíes en él.</string>
+    <string name="vm_trust_unused">Los certificados de confianza solo se usan mientras Permitir certificados inválidos esté activado para esta red.</string>
     <string name="vm_status_paused_battery">En pausa (ahorro de batería)</string>
     <string name="vm_status_retrying">Reintentando conectar…</string>
     <string name="vm_status_connected_to">Conectado a %1$s</string>
@@ -2298,7 +2306,7 @@
     <string name="vm_auth_halt_suffix">Reconexión automática detenida; toca reconectar cuando hayas corregido las credenciales.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">¡La huella del certificado del servidor ha CAMBIADO! Esperada: %1$s. Recibida: %2$s  - Conexión rechazada. Reconexión automática detenida. Si este servidor usa DNS round-robin (irc.ejemplo.tld), abre los ajustes de red y toca «Confiar también en este servidor» para añadir la nueva huella sin perder las demás. Si el certificado se ha renovado, toca «Restablecer y volver a fijar»: eso descarta todas las huellas de confianza anteriores, y la próxima conexión te mostrará la nueva para que confíes en ella.</string>
+    <string name="vm_cert_changed">¡La huella del certificado del servidor ha CAMBIADO! Esperada: %1$s. Recibida: %2$s  - Conexión rechazada. Reconexión automática detenida. Si este servidor usa DNS round-robin (irc.ejemplo.tld), abre los ajustes de red y toca «Confiar también en este servidor» para añadir la nueva huella sin perder las demás. Si el certificado se ha renovado, toca «Restablecer y volver a fijar»: eso descarta todas las huellas de confianza anteriores, y la próxima conexión te mostrará la nueva para que confíes en ella. Escribir /trust hace que confíes también en este.</string>
     <string name="vm_no_local_profile">no hay perfil local para «%1$s» - añade uno para conectarte a este upstream.</string>
     <string name="vm_scrollback_divider">Historial desde los registros, Último mensaje: %1$s</string>
 
@@ -3050,6 +3058,7 @@
     <string name="cmd_cap">Muestra las capacidades IRCv3 en uso en esta red</string>
     <string name="cmd_reconnect">Desconecta de esta red y vuelve a conectar</string>
     <string name="cmd_rmreconns">Detiene la reconexión de cada red que la espera y la deja desconectada</string>
+    <string name="cmd_trust">Confiar en el certificado en el que se detuvo esta red, o en uno por su huella SHA-256; listar los de confianza, u olvidarlos todos</string>
     <string name="cmd_halfop">Da medio operador a alguien en un canal</string>
     <string name="cmd_dehalfop">Quita el medio operador a alguien</string>
     <string name="cmd_whowas">Pregunta al servidor por alguien que se fue</string>

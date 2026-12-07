@@ -19,9 +19,11 @@
 package fail.terrible.dev.heidrun
 
 import androidx.lifecycle.viewModelScope
+import fail.terrible.dev.heidrun.data.NetworkProfile
 import fail.terrible.dev.heidrun.ui.IRC_COMMANDS
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
@@ -268,6 +270,82 @@ internal fun IrcViewModel.charsetCommand(key: String, arg: String) {
         runCatching { repo.updateNetworkProfile(netId) { it.copy(encoding = name) } }
         say(key, appContext.getString(R.string.vm_charset_set, net.name, name))
     }
+}
+
+/**
+ * /trust [fingerprint | list | reset]: this network's trusted certificates, for a server whose
+ * certificate isn't checked. Alone, it trusts the one a connection just stopped at, first seen
+ * or changed, and connects again; with a SHA-256 fingerprint it adds that one.
+ */
+internal fun IrcViewModel.trustCommand(key: String, arg: String) {
+    val netId = splitKey(key).first
+    val net = _state.value.networks.firstOrNull { it.id == netId } ?: return
+    val trusted = listOfNotNull(net.tlsTofuFingerprint?.takeIf { it.isNotBlank() }) + net.tlsTofuFingerprints
+    when (arg.lowercase()) {
+        "list" -> {
+            say(key, if (trusted.isEmpty()) appContext.getString(R.string.vm_trust_none, net.name)
+                else appContext.getString(R.string.vm_trust_list, net.name, trusted.joinToString(", ")))
+            if (trusted.isNotEmpty() && !net.allowInvalidCerts) say(key, appContext.getString(R.string.vm_trust_unused))
+        }
+        "reset" -> viewModelScope.launch {
+            val forget: (NetworkProfile) -> NetworkProfile = { it.copy(tlsTofuFingerprint = null, tlsTofuFingerprints = emptySet()) }
+            runCatching { repo.updateNetworkProfile(netId, forget) }
+                .onFailure { t -> return@launch say(key, appContext.getString(R.string.vm_tls_persist_fail, t.message)) }
+            editedToo(netId, forget)
+            say(key, appContext.getString(R.string.vm_trust_reset, net.name))
+        }
+        "" -> {
+            val conn = _state.value.connections[netId]
+            val waiting = conn?.tlsPinFirstSeenFp ?: conn?.tlsPinMismatchActualFp?.takeIf { conn.tlsPinMismatch }
+                ?: return say(key, appContext.getString(R.string.vm_trust_nothing, net.name))
+            trustFingerprint(key, netId, waiting)
+        }
+        else -> {
+            val fp = sha256Fingerprint(arg) ?: return say(key, appContext.getString(R.string.vm_trust_usage))
+            if (trusted.any { sha256Fingerprint(it) == fp }) {
+                return say(key, appContext.getString(R.string.vm_trust_already, fp, net.name))
+            }
+            trustFingerprint(key, netId, fp)
+        }
+    }
+}
+
+/**
+ * Trust [fp] on [netId]: the first pin, or one beside the others. The certificate a connection
+ * just stopped at connects again, as the network settings' buttons for it do.
+ */
+private fun IrcViewModel.trustFingerprint(key: String, netId: String, fp: String) {
+    val conn = _state.value.connections[netId]
+    if (conn?.tlsPinFirstSeenFp.equals(fp, ignoreCase = true)) return trustFirstCertificate(netId)
+    val changed = conn?.tlsPinMismatch == true && conn.tlsPinMismatchActualFp.equals(fp, ignoreCase = true)
+    val add: (NetworkProfile) -> NetworkProfile = {
+        if (it.tlsTofuFingerprint.isNullOrBlank()) it.copy(tlsTofuFingerprint = fp)
+        else it.copy(tlsTofuFingerprints = it.tlsTofuFingerprints + fp)
+    }
+    viewModelScope.launch {
+        runCatching { repo.updateNetworkProfile(netId, add) }
+            .onFailure { t -> return@launch say(key, appContext.getString(R.string.vm_tls_persist_fail, t.message)) }
+        editedToo(netId, add)
+        val net = _state.value.networks.firstOrNull { it.id == netId }
+        say(key, appContext.getString(R.string.vm_trust_added, fp, net?.name.orEmpty()))
+        if (net?.allowInvalidCerts == false) say(key, appContext.getString(R.string.vm_trust_unused))
+        if (changed) {
+            setNetConn(netId) { it.copy(tlsPinMismatch = false, tlsPinMismatchActualFp = null) }
+            connectNetwork(netId, force = true, clearAuthBlock = true)
+        }
+    }
+}
+
+/** [edit] the network settings' open copy of [netId] too, so saving that can't undo it. */
+private fun IrcViewModel.editedToo(netId: String, edit: (NetworkProfile) -> NetworkProfile) {
+    _state.update { st -> st.copy(editingNetwork = st.editingNetwork?.let { if (it.id == netId) edit(it) else it }) }
+}
+
+/** [raw] as a SHA-256 fingerprint, lower case with colons, whatever separates its pairs; null if it isn't one. */
+internal fun sha256Fingerprint(raw: String): String? {
+    val hex = raw.filter { it != ':' && it != ' ' && it != '-' }.lowercase()
+    if (hex.length != 64 || hex.any { it !in '0'..'9' && it !in 'a'..'f' }) return null
+    return hex.chunked(2).joinToString(":")
 }
 
 /** /log [on|off]: whether chat logs are kept, shown or switched. */

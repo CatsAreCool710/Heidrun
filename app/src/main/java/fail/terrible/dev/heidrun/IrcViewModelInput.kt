@@ -48,8 +48,8 @@ internal val OWN_COMMANDS = setOf(
     "ignore", "invexlist", "knockout", "lagcheck", "lastlog", "list", "log", "markread", "me",
     "mentions", "mode", "motd", "mylag", "names", "nlist", "notify", "nowplaying", "np", "otr", "pin",
     "quietlist", "quit", "react", "reconnect", "rmreconns", "sasl", "say", "script", "scrollback",
-    "search", "set", "slap", "sysinfo", "timer", "toggle", "unalias", "unignore", "unnotify", "unpin",
-    "unreact", "uptime", "window",
+    "search", "set", "slap", "sysinfo", "timer", "toggle", "trust", "unalias", "unignore", "unnotify",
+    "unpin", "unreact", "uptime", "window",
 )
 
 /** Called when the app goes to background: flush log buffers to disk. */
@@ -673,6 +673,7 @@ private suspend fun IrcViewModel.runSingleInput(
             "knockout" -> { knockoutCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
             "beep" -> { beepCommand(); return }
             "charset" -> { charsetCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
+            "trust" -> { trustCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
             "log" -> { logCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
             "unalias" -> {
                 val name = cmdLine.substringAfter(' ', "").trim()

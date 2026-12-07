@@ -2166,7 +2166,7 @@
     <string name="vm_halted_tls">Auto-reconnect halted: TLS error is unlikely to fix itself. Adjust certificate trust settings, then reconnect manually.</string>
     <string name="vm_halted_unreachable">Auto-reconnect halted: server unreachable (hostname doesn\'t resolve or port is closed). Check the host and port in the network\'s settings, then reconnect.</string>
     <string name="vm_tls_tofu_pinned">TLS: certificate fingerprint trusted and pinned. Future connections will check it: %1$s</string>
-    <string name="vm_cert_first_seen">First connection to a server whose certificate isn\'t checked: stopped before logging in, so no password was sent. Its certificate fingerprint is %1$s. Check it with whoever runs the server, then open this network\'s settings and choose Trust this certificate.</string>
+    <string name="vm_cert_first_seen">First connection to a server whose certificate isn\'t checked: stopped before logging in, so no password was sent. Its certificate fingerprint is %1$s. Check it with whoever runs the server, then open this network\'s settings and choose Trust this certificate. You can also type /trust.</string>
     <string name="vm_cert_hostname_mismatch">Certificate hostname mismatch! Connected to %1$s but the certificate is issued for: %2$s  - Connection refused. Auto-reconnect halted. If this is the server you meant and it simply has a misconfigured or legacy certificate, open the network\'s settings and tap \'Trust these certificate names\'. If you did not expect this, do not accept it: someone may be intercepting the connection.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->
@@ -2254,6 +2254,14 @@
     <string name="vm_status_reconnecting_in">Reconnecting in %1$ss…</string>
     <string name="vm_rmreconns_done">Stopped reconnecting: %1$s</string>
     <string name="vm_rmreconns_none">No network is waiting to reconnect.</string>
+    <string name="vm_trust_usage">Usage: /trust [fingerprint | list | reset]</string>
+    <string name="vm_trust_nothing">No certificate on %1$s is waiting to be trusted.</string>
+    <string name="vm_trust_added">Trusted the certificate %1$s on %2$s.</string>
+    <string name="vm_trust_already">The certificate %1$s is already trusted on %2$s.</string>
+    <string name="vm_trust_list">Trusted certificates on %1$s: %2$s</string>
+    <string name="vm_trust_none">No certificate is trusted on %1$s.</string>
+    <string name="vm_trust_reset">Forgot every trusted certificate on %1$s. The next connection stops at the server\'s certificate for you to trust.</string>
+    <string name="vm_trust_unused">Trusted certificates are used only while Allow invalid certificates is on for this network.</string>
     <string name="vm_status_paused_battery">Paused (battery saver)</string>
     <string name="vm_status_retrying">Retrying to connect…</string>
     <string name="vm_status_connected_to">Connected to %1$s</string>
@@ -2286,7 +2294,7 @@
     <string name="vm_auth_halt_suffix">Auto-reconnect halted; tap reconnect after fixing credentials.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">Server certificate fingerprint has CHANGED! Expected: %1$s. Got: %2$s  - Connection refused. Auto-reconnect halted. If this server uses round-robin DNS (irc.example.tld), open the network\'s settings and tap \'Trust this server too\' to add the new fingerprint without losing the others. If the cert was rotated/renewed, tap \'Reset &amp; re-pin\' instead - that discards every previously-trusted fingerprint, and the next connection shows the new one for you to trust.</string>
+    <string name="vm_cert_changed">Server certificate fingerprint has CHANGED! Expected: %1$s. Got: %2$s  - Connection refused. Auto-reconnect halted. If this server uses round-robin DNS (irc.example.tld), open the network\'s settings and tap \'Trust this server too\' to add the new fingerprint without losing the others. If the cert was rotated/renewed, tap \'Reset &amp; re-pin\' instead - that discards every previously-trusted fingerprint, and the next connection shows the new one for you to trust. Typing /trust trusts this one too.</string>
     <string name="vm_no_local_profile">no local profile for \"%1$s\" - add one to connect to this upstream.</string>
     <string name="vm_scrollback_divider">Scrollback from logs, Last message: %1$s</string>
 
@@ -3042,6 +3050,7 @@
     <string name="cmd_cap">Show the IRCv3 capabilities in use on this network</string>
     <string name="cmd_reconnect">Disconnect from this network and connect again</string>
     <string name="cmd_rmreconns">Stop every network waiting to reconnect, leaving it disconnected</string>
+    <string name="cmd_trust">Trust the certificate this network stopped at, or one by its SHA-256 fingerprint; list the trusted ones, or forget them all</string>
     <string name="cmd_halfop">Give someone half-op in a channel</string>
     <string name="cmd_dehalfop">Take someone\'s half-op away</string>
     <string name="cmd_whowas">Ask the server about someone who has left</string>

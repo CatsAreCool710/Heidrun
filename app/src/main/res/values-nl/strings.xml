@@ -2178,7 +2178,7 @@
     <string name="vm_halted_tls">Automatisch opnieuw verbinden gestopt: een TLS-fout lost zichzelf zelden op. Pas de vertrouwensinstellingen voor certificaten aan en verbind daarna handmatig opnieuw.</string>
     <string name="vm_halted_unreachable">Automatisch opnieuw verbinden gestopt: server onbereikbaar (de hostnaam wordt niet omgezet of de poort is dicht). Controleer host en poort in de netwerkinstellingen en verbind daarna handmatig opnieuw.</string>
     <string name="vm_tls_tofu_pinned">TLS: certificaatvingerafdruk vertrouwd en vastgezet. Toekomstige verbindingen controleren: %1$s</string>
-    <string name="vm_cert_first_seen">Eerste verbinding met een server waarvan het certificaat niet wordt gecontroleerd: gestopt voor het inloggen, dus er is geen wachtwoord verstuurd. De vingerafdruk van het certificaat is %1$s. Controleer die bij wie de server beheert, open dan de instellingen van dit netwerk en kies ‘Dit certificaat vertrouwen’.</string>
+    <string name="vm_cert_first_seen">Eerste verbinding met een server waarvan het certificaat niet wordt gecontroleerd: gestopt voor het inloggen, dus er is geen wachtwoord verstuurd. De vingerafdruk van het certificaat is %1$s. Controleer die bij wie de server beheert, open dan de instellingen van dit netwerk en kies ‘Dit certificaat vertrouwen’. Je kunt ook /trust typen.</string>
     <string name="vm_cert_hostname_mismatch">Hostnaam van certificaat komt niet overeen! Verbonden met %1$s maar het certificaat is uitgegeven voor: %2$s - Verbinding geweigerd. Automatisch opnieuw verbinden gestopt. Is dit de server die je bedoelde en heeft hij alleen een verkeerd ingesteld of verouderd certificaat, open dan de netwerkinstellingen en tik op \'Deze certificaatnamen vertrouwen\'. Had je dit niet verwacht, accepteer het dan niet: iemand onderschept mogelijk de verbinding.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->
@@ -2266,6 +2266,14 @@
     <string name="vm_status_reconnecting_in">Opnieuw verbinden over %1$ss…</string>
     <string name="vm_rmreconns_done">Opnieuw verbinden gestopt: %1$s</string>
     <string name="vm_rmreconns_none">Geen netwerk wacht om opnieuw te verbinden.</string>
+    <string name="vm_trust_usage">Gebruik: /trust [vingerafdruk | list | reset]</string>
+    <string name="vm_trust_nothing">Op %1$s wacht geen certificaat om vertrouwd te worden.</string>
+    <string name="vm_trust_added">Het certificaat %1$s op %2$s wordt vertrouwd.</string>
+    <string name="vm_trust_already">Het certificaat %1$s wordt op %2$s al vertrouwd.</string>
+    <string name="vm_trust_list">Vertrouwde certificaten op %1$s: %2$s</string>
+    <string name="vm_trust_none">Op %1$s wordt geen certificaat vertrouwd.</string>
+    <string name="vm_trust_reset">Alle vertrouwde certificaten op %1$s vergeten. De volgende verbinding stopt bij het certificaat van de server, zodat je het kunt vertrouwen.</string>
+    <string name="vm_trust_unused">Vertrouwde certificaten worden alleen gebruikt zolang Ongeldige certificaten toestaan aan staat voor dit netwerk.</string>
     <string name="vm_status_paused_battery">Gepauzeerd (batterijbesparing)</string>
     <string name="vm_status_retrying">Opnieuw proberen te verbinden…</string>
     <string name="vm_status_connected_to">Verbonden met %1$s</string>
@@ -2298,7 +2306,7 @@
     <string name="vm_auth_halt_suffix">Automatisch opnieuw verbinden gestopt; tik op «Opnieuw verbinden» nadat je de inloggegevens hebt gecorrigeerd.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">De certificaatvingerafdruk van de server is GEWIJZIGD! Verwacht: %1$s. Ontvangen: %2$s  - Verbinding geweigerd. Automatisch opnieuw verbinden gestopt. Als deze server round-robin DNS gebruikt (irc.example.tld), open dan de netwerkinstellingen en tik op \'Vertrouw ook deze server\' om de nieuwe vingerafdruk toe te voegen zonder de andere te verliezen. Is het certificaat vervangen of vernieuwd, tik dan op \'Resetten en opnieuw vastzetten\' - dat verwerpt elke eerder vertrouwde vingerafdruk, en de volgende verbinding toont de nieuwe zodat je die kunt vertrouwen.</string>
+    <string name="vm_cert_changed">De certificaatvingerafdruk van de server is GEWIJZIGD! Verwacht: %1$s. Ontvangen: %2$s  - Verbinding geweigerd. Automatisch opnieuw verbinden gestopt. Als deze server round-robin DNS gebruikt (irc.example.tld), open dan de netwerkinstellingen en tik op \'Vertrouw ook deze server\' om de nieuwe vingerafdruk toe te voegen zonder de andere te verliezen. Is het certificaat vervangen of vernieuwd, tik dan op \'Resetten en opnieuw vastzetten\' - dat verwerpt elke eerder vertrouwde vingerafdruk, en de volgende verbinding toont de nieuwe zodat je die kunt vertrouwen. Met /trust vertrouw je deze ook.</string>
     <string name="vm_no_local_profile">geen lokaal profiel voor \"%1$s\" - maak er een aan om met deze upstream te verbinden.</string>
     <string name="vm_scrollback_divider">Terugblik uit logboeken, Laatste bericht: %1$s</string>
 
@@ -3050,6 +3058,7 @@
     <string name="cmd_cap">De IRCv3-mogelijkheden tonen die op dit netwerk in gebruik zijn</string>
     <string name="cmd_reconnect">De verbinding met dit netwerk verbreken en opnieuw verbinden</string>
     <string name="cmd_rmreconns">Stop het opnieuw verbinden van elk netwerk dat erop wacht; het blijft verbroken</string>
+    <string name="cmd_trust">Het certificaat vertrouwen waar dit netwerk bij stopte, of een via zijn SHA-256-vingerafdruk; de vertrouwde tonen, of ze allemaal vergeten</string>
     <string name="cmd_halfop">Iemand halfop geven in een kanaal</string>
     <string name="cmd_dehalfop">Iemands halfop afnemen</string>
     <string name="cmd_whowas">De server vragen naar iemand die is vertrokken</string>

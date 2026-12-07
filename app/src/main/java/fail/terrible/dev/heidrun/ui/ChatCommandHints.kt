@@ -237,6 +237,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("cap", "/cap", R.string.cmd_cap),
     IrcCommand("reconnect", "/reconnect", R.string.cmd_reconnect),
     IrcCommand("rmreconns", "/rmreconns", R.string.cmd_rmreconns),
+    IrcCommand("trust", "/trust [fingerprint | list | reset]", R.string.cmd_trust),
     IrcCommand("halfop", "/halfop <nick> [nick...] [#channel]", R.string.cmd_halfop),
     IrcCommand("dehalfop", "/dehalfop <nick> [nick...] [#channel]", R.string.cmd_dehalfop),
     IrcCommand("whowas", "/whowas <nick>", R.string.cmd_whowas),

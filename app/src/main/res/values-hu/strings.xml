@@ -2178,7 +2178,7 @@
     <string name="vm_halted_tls">Az automatikus újracsatlakozás leállt: a TLS hiba valószínűleg nem oldódik meg magától. Módosítsd a tanúsítványokra vonatkozó bizalmi beállításokat, majd csatlakozz újra kézzel.</string>
     <string name="vm_halted_unreachable">Az automatikus újracsatlakozás leállt: a kiszolgáló nem érhető el (a gépnév nem oldható fel, vagy a port zárva van). Ellenőrizd a kiszolgálót és a portot a Hálózati beállításokban, majd csatlakozz újra kézzel.</string>
     <string name="vm_tls_tofu_pinned">TLS: A tanúsítvány ujjlenyomata megbízhatónak jelölve és rögzítve. A további kapcsolatok ezt fogják ellenőrizni: %1$s</string>
-    <string name="vm_cert_first_seen">Első kapcsolódás egy szerverhez, amelynek tanúsítványát nem ellenőrzi: a bejelentkezés előtt leállt, így jelszó nem ment el. A tanúsítvány ujjlenyomata: %1$s. Ellenőrizd a szerver üzemeltetőjével, majd nyisd meg a hálózat beállításait, és válaszd a Tanúsítvány elfogadása lehetőséget.</string>
+    <string name="vm_cert_first_seen">Első kapcsolódás egy szerverhez, amelynek tanúsítványát nem ellenőrzi: a bejelentkezés előtt leállt, így jelszó nem ment el. A tanúsítvány ujjlenyomata: %1$s. Ellenőrizd a szerver üzemeltetőjével, majd nyisd meg a hálózat beállításait, és válaszd a Tanúsítvány elfogadása lehetőséget. A /trust parancsot is beírhatod.</string>
     <string name="vm_cert_hostname_mismatch">A tanúsítvány gépneve nem egyezik! Kapcsolódás ide: %1$s, de a tanúsítványt erre állították ki: %2$s - A kapcsolat elutasítva. Az automatikus újracsatlakozás leállt. Ha ez a kívánt szerver, és csak rosszul beállított vagy régi tanúsítványa van, nyisd meg a hálózat beállításait, és koppints a „Tanúsítványnevek elfogadása” gombra. Ha erre nem számítottál, ne fogadd el: lehet, hogy valaki lehallgatja a kapcsolatot.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->
@@ -2266,6 +2266,14 @@
     <string name="vm_status_reconnecting_in">Újracsatlakozás %1$s mp múlva…</string>
     <string name="vm_rmreconns_done">Újracsatlakozás leállítva: %1$s</string>
     <string name="vm_rmreconns_none">Egy hálózat sem vár újracsatlakozásra.</string>
+    <string name="vm_trust_usage">Használat: /trust [ujjlenyomat | list | reset]</string>
+    <string name="vm_trust_nothing">A(z) %1$s hálózaton nincs megbízásra váró tanúsítvány.</string>
+    <string name="vm_trust_added">A(z) %1$s tanúsítvány megbízható a(z) %2$s hálózaton.</string>
+    <string name="vm_trust_already">A(z) %1$s tanúsítvány már megbízható a(z) %2$s hálózaton.</string>
+    <string name="vm_trust_list">Megbízható tanúsítványok a(z) %1$s hálózaton: %2$s</string>
+    <string name="vm_trust_none">A(z) %1$s hálózaton nincs megbízható tanúsítvány.</string>
+    <string name="vm_trust_reset">A(z) %1$s hálózat minden megbízható tanúsítványa elfelejtve. A következő kapcsolódás megáll a kiszolgáló tanúsítványánál, hogy megbízhass benne.</string>
+    <string name="vm_trust_unused">A megbízható tanúsítványokat csak akkor használja, ha az Érvénytelen tanúsítványok jóváhagyása be van kapcsolva ennél a hálózatnál.</string>
     <string name="vm_status_paused_battery">Szüneteltetve (akkumulátorkímélő mód)</string>
     <string name="vm_status_retrying">Újrapróbálkozás a csatlakozással…</string>
     <string name="vm_status_connected_to">Kapcsolódva ehhez: %1$s</string>
@@ -2298,7 +2306,7 @@
     <string name="vm_auth_halt_suffix">Az automatikus újracsatlakozás leállt; a hitelesítő adatok javítása után koppints az újracsatlakozásra.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">A kiszolgáló tanúsítványának ujjlenyomata MEGVÁLTOZOTT! Várt: %1$s. Kapott: %2$s  - A kapcsolat elutasítva. Az automatikus újracsatlakozás leállt. Ha ez a kiszolgáló round-robin DNS-t használ (irc.example.tld), nyisd meg a Hálózati beállításokat, és koppints a \'Bízz meg ebben a kiszolgálóban is\' lehetőségre az új ujjlenyomat hozzáadásához a többi elvesztése nélkül. Ha a tanúsítványt cserélték vagy megújították, inkább a \'Visszaállítás és újrarögzítés\' lehetőséget válaszd - ez eldob minden korábban megbízhatónak jelölt ujjlenyomatot, és a következő kapcsolódáskor megmutatja az újat, hogy megbízhass benne.</string>
+    <string name="vm_cert_changed">A kiszolgáló tanúsítványának ujjlenyomata MEGVÁLTOZOTT! Várt: %1$s. Kapott: %2$s  - A kapcsolat elutasítva. Az automatikus újracsatlakozás leállt. Ha ez a kiszolgáló round-robin DNS-t használ (irc.example.tld), nyisd meg a Hálózati beállításokat, és koppints a \'Bízz meg ebben a kiszolgálóban is\' lehetőségre az új ujjlenyomat hozzáadásához a többi elvesztése nélkül. Ha a tanúsítványt cserélték vagy megújították, inkább a \'Visszaállítás és újrarögzítés\' lehetőséget válaszd - ez eldob minden korábban megbízhatónak jelölt ujjlenyomatot, és a következő kapcsolódáskor megmutatja az újat, hogy megbízhass benne. A /trust beírásával ebben is megbízol.</string>
     <string name="vm_no_local_profile">nincs helyi profil ehhez: \"%1$s\" - hozz létre egyet a felsőbb hálózathoz való kapcsolódáshoz.</string>
     <string name="vm_scrollback_divider">Visszagörgetés a naplókból, Utolsó üzenet: %1$s</string>
 
@@ -3050,6 +3058,7 @@
     <string name="cmd_cap">A hálózaton használt IRCv3-képességek megjelenítése</string>
     <string name="cmd_reconnect">Lecsatlakozás a hálózatról, majd újracsatlakozás</string>
     <string name="cmd_rmreconns">Leállítja minden újracsatlakozásra váró hálózat újracsatlakozását, és bontva hagyja</string>
+    <string name="cmd_trust">Megbízás abban a tanúsítványban, amelynél ez a hálózat megállt, vagy egyben a SHA-256 ujjlenyomata alapján; a megbízhatók listázása, vagy mindegyik elfelejtése</string>
     <string name="cmd_halfop">Félop jog adása valakinek egy csatornán</string>
     <string name="cmd_dehalfop">Valaki félop jogának elvétele</string>
     <string name="cmd_whowas">A szerver megkérdezése valakiről, aki kilépett</string>

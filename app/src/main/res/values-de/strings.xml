@@ -2178,7 +2178,7 @@
     <string name="vm_halted_tls">Automatische Wiederverbindung gestoppt: Ein TLS-Fehler behebt sich selten von selbst. Passe die Zertifikatsvertrauenseinstellungen an und verbinde dann manuell neu.</string>
     <string name="vm_halted_unreachable">Automatische Wiederverbindung gestoppt: Server nicht erreichbar (Hostname löst nicht auf oder der Port ist geschlossen). Prüfe Host und Port in den Netzwerkeinstellungen und verbinde dann manuell neu.</string>
     <string name="vm_tls_tofu_pinned">TLS: Zertifikat-Fingerabdruck vertraut und angeheftet. Künftige Verbindungen prüfen: %1$s</string>
-    <string name="vm_cert_first_seen">Erste Verbindung zu einem Server, dessen Zertifikat nicht geprüft wird: vor der Anmeldung gestoppt, es wurde also kein Passwort gesendet. Sein Zertifikat-Fingerabdruck ist %1$s. Prüfe ihn mit den Betreibern des Servers, öffne dann die Einstellungen dieses Netzwerks und wähle „Diesem Zertifikat vertrauen“.</string>
+    <string name="vm_cert_first_seen">Erste Verbindung zu einem Server, dessen Zertifikat nicht geprüft wird: vor der Anmeldung gestoppt, es wurde also kein Passwort gesendet. Sein Zertifikat-Fingerabdruck ist %1$s. Prüfe ihn mit den Betreibern des Servers, öffne dann die Einstellungen dieses Netzwerks und wähle „Diesem Zertifikat vertrauen“. Du kannst auch /trust eingeben.</string>
     <string name="vm_cert_hostname_mismatch">Zertifikat-Hostname stimmt nicht überein! Verbunden mit %1$s, aber das Zertifikat ist ausgestellt für: %2$s - Verbindung abgelehnt. Automatische Wiederverbindung gestoppt. Wenn das der gewünschte Server ist und er nur ein falsch eingerichtetes oder veraltetes Zertifikat hat, öffne die Netzwerkeinstellungen und tippe auf „Diesen Zertifikatsnamen vertrauen“. Wenn du das nicht erwartet hast, akzeptiere es nicht: Jemand könnte die Verbindung abfangen.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->
@@ -2266,6 +2266,14 @@
     <string name="vm_status_reconnecting_in">Neuer Verbindungsversuch in %1$ss…</string>
     <string name="vm_rmreconns_done">Neuverbindung abgebrochen: %1$s</string>
     <string name="vm_rmreconns_none">Kein Netzwerk wartet auf eine Neuverbindung.</string>
+    <string name="vm_trust_usage">Verwendung: /trust [Fingerabdruck | list | reset]</string>
+    <string name="vm_trust_nothing">Auf %1$s wartet kein Zertifikat darauf, vertraut zu werden.</string>
+    <string name="vm_trust_added">Dem Zertifikat %1$s auf %2$s wird vertraut.</string>
+    <string name="vm_trust_already">Dem Zertifikat %1$s wird auf %2$s schon vertraut.</string>
+    <string name="vm_trust_list">Vertraute Zertifikate auf %1$s: %2$s</string>
+    <string name="vm_trust_none">Auf %1$s wird keinem Zertifikat vertraut.</string>
+    <string name="vm_trust_reset">Alle vertrauten Zertifikate auf %1$s vergessen. Die nächste Verbindung hält beim Zertifikat des Servers an, damit du ihm vertrauen kannst.</string>
+    <string name="vm_trust_unused">Vertraute Zertifikate werden nur verwendet, solange Ungültige Zertifikate zulassen für dieses Netzwerk an ist.</string>
     <string name="vm_status_paused_battery">Pausiert (Energiesparmodus)</string>
     <string name="vm_status_retrying">Neuer Verbindungsversuch…</string>
     <string name="vm_status_connected_to">Verbunden mit %1$s</string>
@@ -2298,7 +2306,7 @@
     <string name="vm_auth_halt_suffix">Automatische Wiederverbindung gestoppt; tippe nach dem Korrigieren der Zugangsdaten auf Neu verbinden.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">Der Fingerabdruck des Serverzertifikats hat sich GEÄNDERT! Erwartet: %1$s. Erhalten: %2$s  - Verbindung abgelehnt. Automatische Wiederverbindung gestoppt. Wenn dieser Server Round-Robin-DNS nutzt (irc.example.tld), öffne die Netzwerkeinstellungen und tippe auf \'Diesem Server ebenfalls vertrauen\', um den neuen Fingerabdruck hinzuzufügen, ohne die anderen zu verlieren. Wurde das Zertifikat gewechselt oder erneuert, tippe stattdessen auf \'Zurücksetzen &amp; neu anheften\' - das verwirft alle bisher vertrauten Fingerabdrücke, und die nächste Verbindung zeigt dir den neuen, damit du ihm vertrauen kannst.</string>
+    <string name="vm_cert_changed">Der Fingerabdruck des Serverzertifikats hat sich GEÄNDERT! Erwartet: %1$s. Erhalten: %2$s  - Verbindung abgelehnt. Automatische Wiederverbindung gestoppt. Wenn dieser Server Round-Robin-DNS nutzt (irc.example.tld), öffne die Netzwerkeinstellungen und tippe auf \'Diesem Server ebenfalls vertrauen\', um den neuen Fingerabdruck hinzuzufügen, ohne die anderen zu verlieren. Wurde das Zertifikat gewechselt oder erneuert, tippe stattdessen auf \'Zurücksetzen &amp; neu anheften\' - das verwirft alle bisher vertrauten Fingerabdrücke, und die nächste Verbindung zeigt dir den neuen, damit du ihm vertrauen kannst. Mit /trust vertraust du auch diesem.</string>
     <string name="vm_no_local_profile">kein lokales Profil für \"%1$s\" - lege eines an, um dich mit diesem Upstream zu verbinden.</string>
     <string name="vm_scrollback_divider">Verlauf aus Protokollen, Letzte Nachricht: %1$s</string>
 
@@ -3050,6 +3058,7 @@
     <string name="cmd_cap">Die auf diesem Netzwerk genutzten IRCv3-Fähigkeiten zeigen</string>
     <string name="cmd_reconnect">Von diesem Netzwerk trennen und neu verbinden</string>
     <string name="cmd_rmreconns">Wartende Neuverbindungen aller Netzwerke abbrechen; sie bleiben getrennt</string>
+    <string name="cmd_trust">Dem Zertifikat vertrauen, an dem dieses Netzwerk angehalten hat, oder einem per SHA-256-Fingerabdruck; die vertrauten auflisten oder alle vergessen</string>
     <string name="cmd_halfop">Jemandem Halfop in einem Kanal geben</string>
     <string name="cmd_dehalfop">Jemandem Halfop nehmen</string>
     <string name="cmd_whowas">Den Server nach jemandem fragen, der gegangen ist</string>

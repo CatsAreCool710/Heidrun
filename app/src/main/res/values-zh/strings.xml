@@ -958,6 +958,10 @@
     <string name="style_bold">粗体</string>
     <string name="style_italic">斜体</string>
     <string name="style_bold_italic">粗体 + 斜体</string>
+    <string name="setting_names_layout">/names 布局</string>
+    <string name="names_layout_columns">分列</string>
+    <string name="names_layout_shrunk">分列，缩小以容纳</string>
+    <string name="names_layout_one_line">一行</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">振动强度</string>

@@ -958,6 +958,10 @@
     <string name="style_bold">Жирный</string>
     <string name="style_italic">Курсив</string>
     <string name="style_bold_italic">Жирный + Курсив</string>
+    <string name="setting_names_layout">Вид /names</string>
+    <string name="names_layout_columns">Столбцы</string>
+    <string name="names_layout_shrunk">Столбцы, мельче, чтобы поместились</string>
+    <string name="names_layout_one_line">Одна строка</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">Сила вибрации</string>

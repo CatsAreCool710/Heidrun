@@ -958,6 +958,10 @@
     <string name="style_bold">Grassetto</string>
     <string name="style_italic">Corsivo</string>
     <string name="style_bold_italic">Grassetto + Corsivo</string>
+    <string name="setting_names_layout">Disposizione di /names</string>
+    <string name="names_layout_columns">Colonne</string>
+    <string name="names_layout_shrunk">Colonne, più piccole per starci</string>
+    <string name="names_layout_one_line">Una riga</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">Forza vibrazione</string>

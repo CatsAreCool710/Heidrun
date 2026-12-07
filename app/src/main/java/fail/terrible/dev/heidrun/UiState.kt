@@ -62,6 +62,8 @@ data class UiMessage(
     val isAction: Boolean = false,
     /** True for MOTD body lines (372) so the UI can auto-size them to fit in one line. */
     val isMotd: Boolean = false,
+    /** Drawn at [NAMES_SHRUNK] of the text size, so /names's columns fit across the chat. */
+    val shrunk: Boolean = false,
     /**
      * IRCv3 message-id (msgid tag). When non-null, used to deduplicate messages that arrive
      * both via echo-message and chathistory replay, or after a bouncer reconnect.
@@ -373,6 +375,16 @@ enum class ThemeColor(val seed: Long?) {
 /** How we initiate DCC SEND connections. */
 enum class DccSendMode { AUTO, ACTIVE, PASSIVE }
 
+/** How /names lists a channel's people. */
+enum class NamesLayout {
+    /** In columns, as many as fit across the chat, as irssi lists them. */
+    COLUMNS,
+    /** In columns, in smaller text when that fits more of them, as the MOTD's art is shrunk. */
+    COLUMNS_SHRUNK,
+    /** On one line that wraps, as WeeChat, HexChat and senpai list them. */
+    ONE_LINE,
+}
+
 data class UiSettings(
     val themeMode: ThemeMode = ThemeMode.DARK,
     /** Accent colour for the Light, Dark and System themes. */
@@ -495,6 +507,8 @@ data class UiSettings(
     val replyQuoteUntagged: Boolean = false,
     /** A shape before each nick, the same for a nick every time, so people can be told apart without colour. */
     val nickMarkers: Boolean = false,
+    /** How /names lists a channel's people. */
+    val namesLayout: NamesLayout = NamesLayout.COLUMNS,
     /** A thicker focus outline, with a contrasting inner ring, for keyboard and switch users. */
     val thickFocus: Boolean = false,
     /** Secondary text (descriptions, timestamps, unsent messages) at full strength, not dimmed. */

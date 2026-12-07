@@ -182,7 +182,7 @@ What the server tells everyone, as opposed to the server notices for IRC operato
 
 ### Text
 
-- **App font**, Open Sans by default, and **Chat font**, Monospace by default: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance. **Chat font style** sets regular, bold, italic or bold italic.
+- **App font**, Open Sans by default, and **Chat font**, Monospace by default: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance. **Chat font style** sets regular, bold, italic or bold italic. **/names layout** sets how `/names` lists a channel's people: **Columns**, as many as fit across the chat; **Columns, smaller to fit**, in smaller text, down to three quarters of the size, when that fits more columns; or **One line**, every nick on one line that wraps, such as `@carol +dave bob`.
 - **Font size**: the size of chat text, from 60% to 200%, 100% by default. Reset to 100% puts it back.
 - **Chat line spacing**: Tight, Normal, the default, or Relaxed. The space between one message and the next.
 - **Font line height**: Tight, Normal, the default, or Relaxed. The space between the lines of one long message.

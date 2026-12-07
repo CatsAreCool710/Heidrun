@@ -958,6 +958,10 @@
     <string name="style_bold">Pogrubiony</string>
     <string name="style_italic">Kursywa</string>
     <string name="style_bold_italic">Pogrubiony + Kursywa</string>
+    <string name="setting_names_layout">Układ /names</string>
+    <string name="names_layout_columns">Kolumny</string>
+    <string name="names_layout_shrunk">Kolumny, mniejsze, by się zmieściły</string>
+    <string name="names_layout_one_line">Jedna linia</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">Siła wibracji</string>

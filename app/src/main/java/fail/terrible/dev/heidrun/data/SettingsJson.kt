@@ -164,6 +164,9 @@ internal object SettingsJson {
                 cameraFlashOnMention = o.optBoolean("cameraFlashOnMention", false),
                 thickFocus = o.optBoolean("thickFocus", false),
                 nickMarkers = o.optBoolean("nickMarkers", false),
+                namesLayout = runCatching {
+                    fail.terrible.dev.heidrun.NamesLayout.valueOf(o.optString("namesLayout", fail.terrible.dev.heidrun.NamesLayout.COLUMNS.name))
+                }.getOrDefault(fail.terrible.dev.heidrun.NamesLayout.COLUMNS),
                 // Saved under a new name since it became off by default.
                 swipeToReply = o.optBoolean("swipeToReplyOn", false),
                 replyNamesNick = o.optBoolean("replyNamesNick", true),
@@ -502,6 +505,7 @@ internal object SettingsJson {
         o.put("cameraFlashOnMention", s.cameraFlashOnMention)
         o.put("thickFocus", s.thickFocus)
         o.put("nickMarkers", s.nickMarkers)
+        o.put("namesLayout", s.namesLayout.name)
         o.put("swipeToReplyOn", s.swipeToReply)
         o.put("replyNamesNick", s.replyNamesNick)
         o.put("replyQuoteUntagged", s.replyQuoteUntagged)

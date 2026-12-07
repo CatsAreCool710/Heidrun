@@ -958,6 +958,10 @@
     <string name="style_bold">Negrito</string>
     <string name="style_italic">Itálico</string>
     <string name="style_bold_italic">Negrito + Itálico</string>
+    <string name="setting_names_layout">Disposição do /names</string>
+    <string name="names_layout_columns">Colunas</string>
+    <string name="names_layout_shrunk">Colunas, menores para caber</string>
+    <string name="names_layout_one_line">Uma linha</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">Força da vibração</string>

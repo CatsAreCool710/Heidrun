@@ -958,6 +958,10 @@
     <string name="style_bold">굵게</string>
     <string name="style_italic">기울임</string>
     <string name="style_bold_italic">굵게 + 기울임</string>
+    <string name="setting_names_layout">/names 배치</string>
+    <string name="names_layout_columns">열</string>
+    <string name="names_layout_shrunk">열, 들어가도록 작게</string>
+    <string name="names_layout_one_line">한 줄</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">진동 세기</string>

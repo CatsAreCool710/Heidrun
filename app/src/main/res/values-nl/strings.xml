@@ -958,6 +958,10 @@
     <string name="style_bold">Vet</string>
     <string name="style_italic">Cursief</string>
     <string name="style_bold_italic">Vet + Cursief</string>
+    <string name="setting_names_layout">Indeling van /names</string>
+    <string name="names_layout_columns">Kolommen</string>
+    <string name="names_layout_shrunk">Kolommen, kleiner zodat ze passen</string>
+    <string name="names_layout_one_line">Eén regel</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">Trillingssterkte</string>

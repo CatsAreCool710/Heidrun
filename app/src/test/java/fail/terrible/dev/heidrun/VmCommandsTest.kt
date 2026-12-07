@@ -109,6 +109,40 @@ class VmCommandsTest : VmTest() {
     }
 
     @Test
+    fun namesOnOneLineListsEveryNickInIt() {
+        val h = app(settings = { copy(namesLayout = NamesLayout.ONE_LINE) })
+        h.join("#c", "bob", "@carol", "+dave")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.waitFor { h.vm.state.value.nicklists[h.vm.bufKey(h.netId, "#c")]?.size == 4 }
+        h.type("/names", "#c")
+        h.waitFor { h.said("Total of 4 nicks [1 ops, 0 halfops, 1 voices, 2 normal]", "#c") }
+        val lines = h.lines("#c")
+        assertTrue(lines.toString(), "[Users #c]" in lines)
+        assertTrue(lines.toString(), "@carol +dave bob me" in lines)
+    }
+
+    @Test
+    fun namesSmallerToFitTakesMoreColumns() {
+        val h = app(settings = { copy(namesLayout = NamesLayout.COLUMNS_SHRUNK) })
+        val nicks = (1..9).map { "long_nick_no_$it" }
+        h.join("#c", *nicks.toTypedArray())
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.waitFor { h.vm.state.value.nicklists[h.vm.bufKey(h.netId, "#c")]?.size == 10 }
+        val all = (nicks + "me").map { ' ' to it }
+        val full = namesColumns(all, h.vm.namesWidth())
+        val small = namesColumns(all, h.vm.namesWidth(NAMES_SHRUNK))
+        // What the test needs: smaller text fits more columns here.
+        assertTrue("$full $small", small.size < full.size)
+        h.type("/names", "#c")
+        h.waitFor { h.said("Total of 10 nicks [0 ops, 0 halfops, 0 voices, 10 normal]", "#c") }
+        val rows = h.buffer("#c")!!.messages.filter { it.text.startsWith("[ ") }
+        assertEquals(small, rows.map { it.text })
+        assertTrue(rows.all { it.shrunk })
+        // Nothing else in the chat is drawn smaller.
+        assertTrue(h.buffer("#c")!!.messages.filterNot { it.text.startsWith("[ ") }.none { it.shrunk })
+    }
+
+    @Test
     fun settingsAfterSysinfoOrNpOpensTheirPage() {
         val h = app()
         h.type("/sysinfo settings")

@@ -958,6 +958,10 @@
     <string name="style_bold">太字</string>
     <string name="style_italic">斜体</string>
     <string name="style_bold_italic">太字 + 斜体</string>
+    <string name="setting_names_layout">/names の表示形式</string>
+    <string name="names_layout_columns">列</string>
+    <string name="names_layout_shrunk">列 (収まるよう小さく)</string>
+    <string name="names_layout_one_line">1 行</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">振動の強さ</string>

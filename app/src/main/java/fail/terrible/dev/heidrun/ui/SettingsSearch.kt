@@ -84,6 +84,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "font typeface custom monospace"),
     SettingsSearchEntry(R.string.chat_font_style, SettingsCategory.APPEARANCE,
         keywords = "bold italic"),
+    SettingsSearchEntry(R.string.setting_names_layout, SettingsCategory.APPEARANCE,
+        keywords = "names nicks columns users list"),
     SettingsSearchEntry(R.string.setting_compact_mode, SettingsCategory.APPEARANCE,
         keywords = "density compact"),
     SettingsSearchEntry(R.string.setting_network_tabs, SettingsCategory.APPEARANCE,

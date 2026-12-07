@@ -958,6 +958,10 @@
     <string name="style_bold">غامق</string>
     <string name="style_italic">مائل</string>
     <string name="style_bold_italic">غامق + مائل</string>
+    <string name="setting_names_layout">تخطيط /names</string>
+    <string name="names_layout_columns">أعمدة</string>
+    <string name="names_layout_shrunk">أعمدة، بخط أصغر لتتسع</string>
+    <string name="names_layout_one_line">سطر واحد</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">قوة الاهتزاز</string>

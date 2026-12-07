@@ -958,6 +958,10 @@
     <string name="style_bold">Gras</string>
     <string name="style_italic">Italique</string>
     <string name="style_bold_italic">Gras + Italique</string>
+    <string name="setting_names_layout">Disposition de /names</string>
+    <string name="names_layout_columns">Colonnes</string>
+    <string name="names_layout_shrunk">Colonnes, plus petites pour tenir</string>
+    <string name="names_layout_one_line">Une ligne</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">Force de vibration</string>

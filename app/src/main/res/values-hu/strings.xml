@@ -958,6 +958,10 @@
     <string name="style_bold">Kövér</string>
     <string name="style_italic">Dőlt</string>
     <string name="style_bold_italic">Kövér + Dőlt</string>
+    <string name="setting_names_layout">/names elrendezése</string>
+    <string name="names_layout_columns">Oszlopok</string>
+    <string name="names_layout_shrunk">Oszlopok, kisebben, hogy elférjenek</string>
+    <string name="names_layout_one_line">Egy sor</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">Rezgés erőssége</string>

@@ -4,6 +4,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ## [1.9.8] Unreleased
 ### Added
 - `/lag all` says each connected network's lag; `/lag` still says this one's.
+- A /names layout setting in Settings > Appearance: Columns, as before; Columns, smaller to fit, which draws the list smaller when that fits more columns, as a phone often has room for only one; or One line, every nick on one line that wraps.
 - A Show network icons switch in Settings > Media, off by default. The icon a network gives, from an address it chooses, was loaded whenever image previews were on, which told that site your IP address.
 ### Changed
 - Regain primary nick is off by default, and works as ZNC's keepnick does: it asks for your nick at once when whoever has it quits or changes nick, and every 30 seconds until then, without giving up. It stops when you change nick yourself or the server won't let you, as while you're banned on a channel, and no longer asks NickServ to GHOST or RECOVER it.

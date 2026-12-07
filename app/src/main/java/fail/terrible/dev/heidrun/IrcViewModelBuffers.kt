@@ -1207,7 +1207,8 @@ internal fun IrcViewModel.setTopic(key: String, topic: String?) {
 /**
  * [names], each with its prefixes, listed in [bufferKey] as irssi's /names lists them: "[Users #chan]",
  * then each as "[@nick  ]" in columns as wide as the chat shows, ops first, then the total, such as
- * "#chan: Total of 5 nicks [1 ops, 0 halfops, 1 voices, 3 normal]". [options] are /names's
+ * "#chan: Total of 5 nicks [1 ops, 0 halfops, 1 voices, 3 normal]". The /names layout setting may
+ * draw the columns smaller, to fit more, or put the nicks on one line instead. [options] are /names's
  * -ops, -halfops, -voices and -normal, which list only those, and -count, only the total.
  */
 internal fun IrcViewModel.appendNamesList(bufferKey: String, channel: String, names: List<String>, options: Set<String> = emptySet()) {
@@ -1230,7 +1231,22 @@ internal fun IrcViewModel.appendNamesList(bufferKey: String, channel: String, na
     }
     if ("count" !in options) {
         append(bufferKey, from = null, text = "[" + appContext.getString(R.string.vm_names_users, channel) + "]", isLocal = true, doNotify = false)
-        for (line in namesColumns(shown, namesWidth())) append(bufferKey, from = null, text = line, isLocal = true, doNotify = false)
+        when (_state.value.settings.namesLayout) {
+            NamesLayout.ONE_LINE -> {
+                val line = shown.joinToString(" ") { (sym, nick) -> if (sym == ' ') nick else "$sym$nick" }
+                append(bufferKey, from = null, text = line, isLocal = true, doNotify = false)
+            }
+            else -> {
+                val full = namesColumns(shown, namesWidth())
+                // Smaller, only when that fits more columns, so fewer rows.
+                val small = if (_state.value.settings.namesLayout == NamesLayout.COLUMNS_SHRUNK) {
+                    namesColumns(shown, namesWidth(NAMES_SHRUNK)).takeIf { it.size < full.size }
+                } else null
+                for (line in small ?: full) {
+                    append(bufferKey, from = null, text = line, isLocal = true, doNotify = false, shrunk = small != null)
+                }
+            }
+        }
     }
     val k = namesCounts(shown.map { it.first }, ps)
     append(bufferKey, from = null, text = appContext.getString(R.string.vm_names_total, channel, shown.size, k[0], k[1], k[2], k[3]), isLocal = true, doNotify = false)
@@ -1238,14 +1254,15 @@ internal fun IrcViewModel.appendNamesList(bufferKey: String, channel: String, na
 
 /**
  * How many characters of the chat's fixed-width text fit across the screen, after the time, as
- * irssi takes its window's width: so a phone gets fewer columns and more rows.
+ * irssi takes its window's width: so a phone gets fewer columns and more rows. [scale] is the
+ * text's size, smaller than the chat's for Columns, smaller to fit.
  */
-internal fun IrcViewModel.namesWidth(): Int {
+internal fun IrcViewModel.namesWidth(scale: Float = 1f): Int {
     val res = appContext.resources
     val s = _state.value.settings
     val widthDp = res.displayMetrics.widthPixels / res.displayMetrics.density
     // A fixed-width character is about 0.6 of the text size, 14 at the default size.
-    val charDp = 14f * 0.6f * s.fontScale * res.configuration.fontScale
+    val charDp = 14f * 0.6f * s.fontScale * res.configuration.fontScale * scale
     val stamp = if (s.showTimestamps) 9 else 0
     return ((widthDp - 32f) / charDp).toInt().minus(stamp).coerceAtLeast(16)
 }
@@ -1321,6 +1338,8 @@ internal fun IrcViewModel.append(
     readAloud: Boolean = true,
     /** False to keep the line out of the log, as a server notice's copies in every buffer. */
     logged: Boolean = true,
+    /** Drawn smaller, as /names's columns may be (see UiMessage.shrunk). */
+    shrunk: Boolean = false,
 ) {
     val nowMs = System.currentTimeMillis()
     val ts = timeMs ?: nowMs
@@ -1391,6 +1410,7 @@ internal fun IrcViewModel.append(
         text = text,
         isAction = isAction,
         isMotd = isMotd,
+        shrunk = shrunk,
         multiline = multiline,
         msgId = msgId,
         replyToMsgId = replyToMsgId,

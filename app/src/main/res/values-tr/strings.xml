@@ -958,6 +958,10 @@
     <string name="style_bold">Kalın</string>
     <string name="style_italic">İtalik</string>
     <string name="style_bold_italic">Kalın + İtalik</string>
+    <string name="setting_names_layout">/names düzeni</string>
+    <string name="names_layout_columns">Sütunlar</string>
+    <string name="names_layout_shrunk">Sütunlar, sığması için küçük</string>
+    <string name="names_layout_one_line">Tek satır</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">Titreşim gücü</string>

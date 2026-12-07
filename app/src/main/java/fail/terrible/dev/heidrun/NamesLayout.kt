@@ -18,6 +18,9 @@
 
 package fail.terrible.dev.heidrun
 
+/** How much smaller /names's text is drawn when Columns, smaller to fit, fits more columns. */
+internal const val NAMES_SHRUNK = 0.75f
+
 /**
  * A channel's people laid out as irssi's /names lays them out (fe-channels.c, display_sorted_nicks):
  * each as "[@nick   ] ", padded to its column's widest, the columns filled top to bottom, as many

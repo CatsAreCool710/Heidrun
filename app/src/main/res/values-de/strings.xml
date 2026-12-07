@@ -958,6 +958,10 @@
     <string name="style_bold">Fett</string>
     <string name="style_italic">Kursiv</string>
     <string name="style_bold_italic">Fett + Kursiv</string>
+    <string name="setting_names_layout">/names-Layout</string>
+    <string name="names_layout_columns">Spalten</string>
+    <string name="names_layout_shrunk">Spalten, kleiner, damit mehr passen</string>
+    <string name="names_layout_one_line">Eine Zeile</string>
 
     <!-- Vibration -->
     <string name="vibration_intensity">Vibrationsstärke</string>

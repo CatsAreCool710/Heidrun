@@ -125,6 +125,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.isSpecified
 import fail.terrible.dev.heidrun.NickStyle
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.SpeechExtra
@@ -634,13 +635,20 @@ internal fun SingleMessageItem(
                         MaterialTheme.colorScheme.onTertiary
                     else
                         androidx.compose.ui.graphics.Color.Black
+                    // /names's columns, drawn smaller so more fit across.
+                    val lineStyle = if (!m.shrunk) chatTextStyle else remember(chatTextStyle) {
+                        chatTextStyle.copy(
+                            fontSize = chatTextStyle.fontSize.takeIf { it.isSpecified }?.times(fail.terrible.dev.heidrun.NAMES_SHRUNK) ?: chatTextStyle.fontSize,
+                            lineHeight = chatTextStyle.lineHeight.takeIf { it.isSpecified }?.times(fail.terrible.dev.heidrun.NAMES_SHRUNK) ?: chatTextStyle.lineHeight,
+                        )
+                    }
                     IrcLinkifiedText(
                         text = ts + bodyText,
                         mircColorsEnabled = mircColorsEnabled,
                         ansiColorsEnabled = ansiColorsEnabled,
                         linkStyle = linkStyle,
                         onAnnotationClick = onAnnotationClick,
-                        style = chatTextStyle,
+                        style = lineStyle,
                         findHighlight = findHighlight,
                         findHighlightBg = hlBg,
                         findHighlightFg = hlFg,

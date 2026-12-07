@@ -255,6 +255,31 @@ class VmCoreTest : VmTest() {
     }
 
     @Test
+    fun aChangeMadeElsewhereWhileTheNetworksAreReadIsKept() {
+        val h = app()
+        val stop = java.util.concurrent.atomic.AtomicBoolean(false)
+        val lost = java.util.concurrent.atomic.AtomicInteger()
+        // Another thread changes the state meanwhile, as a restore does when it's done.
+        val other = kotlin.concurrent.thread {
+            var i = 0
+            while (!stop.get()) {
+                i++
+                h.vm._state.update { it.copy(backupMessage = "$i") }
+                if ((h.vm._state.value.backupMessage?.toIntOrNull() ?: 0) < i) lost.incrementAndGet()
+            }
+        }
+        try {
+            repeat(200) { n ->
+                h.suspending { h.repo.upsertNetwork(h.vm.state.value.networks.first { it.id == h.netId }.copy(realname = "r$n")) }
+            }
+        } finally {
+            stop.set(true)
+            other.join()
+        }
+        assertEquals(0, lost.get())
+    }
+
+    @Test
     fun finishingTheWelcomeKeepsWhatWasChosen() {
         val h = app(profile = { copy(nick = "HeidrunUser") }, registers = false)
         h.vm.completeWelcome(null, "newnick", keepEncrypted = true)

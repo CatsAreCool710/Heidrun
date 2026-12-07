@@ -47,6 +47,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -1135,13 +1136,16 @@ class IrcViewModel(
         }
         viewModelScope.launch {
             repo.networksFlow.collect { saved ->
-                val st = _state.value
-                // Changes made here and not yet saved are kept; see saveNetworkNow.
-                val nets = if (networkWritesPending.get() > 0) st.networks else saved
-                val active = st.activeNetworkId ?: nets.firstOrNull()?.id
-                val next = st.copy(networks = nets, activeNetworkId = active)
-
-                _state.value = next
+                // As an update, not a read and a write: a change made meanwhile on another
+                // thread, such as a restore's result, would otherwise be put back.
+                var chosen: String? = null
+                val st = _state.getAndUpdate { st ->
+                    // Changes made here and not yet saved are kept; see saveNetworkNow.
+                    val nets = if (networkWritesPending.get() > 0) st.networks else saved
+                    chosen = st.activeNetworkId ?: nets.firstOrNull()?.id
+                    st.copy(networks = nets, activeNetworkId = chosen)
+                }
+                val active = chosen
                 active?.let { ensureServerBuffer(it) }
                 if (st.selectedBuffer.isBlank() && active != null) {
                     _state.update { st -> st.copy(selectedBuffer = serverKey(active), screen = AppScreen.NETWORKS) }

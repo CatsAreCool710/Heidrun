@@ -150,4 +150,38 @@ class VmChatHistoryTest : VmTest() {
         h.hear("@+draft/unreact=👍;+draft/reply=m1 :carol!c@h TAGMSG #c")
         h.waitFor { h.buffer("#c")!!.messages.first { it.msgId == "m1" }.reactions.isEmpty() }
     }
+
+    /** Joined to #c, its latest history answered with nothing, and carol reacting to [msgId], not here. */
+    private fun reactionToOneNotHere(msgId: String): VmHarness {
+        val h = app(caps = caps)
+        h.join("#c", "bob", "carol")
+        request(h, "#c", 0)
+        reply(h, "#c", emptyList())
+        h.hear("@+draft/react=👍;+draft/reply=$msgId :carol!c@h TAGMSG #c")
+        return h
+    }
+
+    @Test
+    fun aReactionToAMessageNotHereFetchesItAndLandsOnIt() {
+        val h = reactionToOneNotHere("old1")
+        // The message's surroundings, by its id, as the chathistory spec's AROUND has it.
+        val req = request(h, "#c", 1)
+        assertTrue(req, req.startsWith("CHATHISTORY AROUND #c msgid=old1 "))
+        val t = System.currentTimeMillis() - 3_600_000
+        h.server.send(":srv BATCH +r chathistory #c")
+        h.server.send("@batch=r;time=${iso.format(java.time.Instant.ofEpochMilli(t))};msgid=old1 :bob!b@h PRIVMSG #c :way back")
+        h.hear(":srv BATCH -r")
+        h.waitFor { h.buffer("#c")!!.messages.any { it.msgId == "old1" && it.reactions["👍"] == setOf("carol") } }
+        assertTrue(h.lines("#c").none { "reacted" in it })
+    }
+
+    @Test
+    fun aReactionToAMessageTheServerNoLongerHasIsSaidInWords() {
+        val h = reactionToOneNotHere("gone1")
+        request(h, "#c", 1)
+        reply(h, "#c", emptyList())
+        val said = h.ctx.getString(R.string.reaction_added, "carol", "👍")
+        h.waitFor { h.lines("#c").any { it == "* $said" } }
+    }
+
 }

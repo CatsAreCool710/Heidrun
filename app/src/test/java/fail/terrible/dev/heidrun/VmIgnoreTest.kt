@@ -37,6 +37,23 @@ class VmIgnoreTest : VmTest() {
     }
 
     @Test
+    fun someoneIgnoredNeitherTypesNorReacts() {
+        // As their messages don't come, neither does their typing or a reaction, nor its sound.
+        val h = app(caps = "echo-message message-tags")
+        h.join("#c", "me", "bob", "carol")
+        h.type("/ignore bob")
+        h.waitFor { h.ignored().isNotEmpty() }
+        h.hear("@msgid=m1 :me!u@h PRIVMSG #c :hello")
+        h.hear("@+typing=active :bob!b@h TAGMSG #c")
+        h.hear("@+draft/react=👍;+draft/reply=m1 :bob!b@h TAGMSG #c")
+        h.hear("@+typing=active :carol!c@h TAGMSG #c")
+        h.hear("@+draft/react=👋;+draft/reply=m1 :carol!c@h TAGMSG #c")
+        val c = h.buffer("#c")!!
+        assertTrue(c.typingNicks.toString(), "carol" in c.typingNicks && "bob" !in c.typingNicks)
+        assertTrue(c.messages.last { it.msgId == "m1" }.reactions == mapOf("👋" to setOf("carol")))
+    }
+
+    @Test
     fun aHostMaskHidesEveryoneFromThere() {
         val h = ignoring("*!*@bad.example")
         h.hear(":troll!t@bad.example PRIVMSG #c :spam")

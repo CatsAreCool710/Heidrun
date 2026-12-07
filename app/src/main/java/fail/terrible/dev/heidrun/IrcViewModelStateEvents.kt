@@ -408,6 +408,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             // draft/typing: update per-buffer typing indicator set.
             // Silently ignore if user has opted out of receiving typing indicators.
             if (!_state.value.settings.receiveTypingIndicator) return
+            // Someone ignored doesn't show or sound as typing, as their messages don't.
+            if (isIgnoredSender(netId, ev.nick, if (isChannelOnNet(netId, ev.target)) IgnoreType.CHANNEL else IgnoreType.PRIVATE)) return
             // Never show OURSELVES as typing.
             val selfNick = _state.value.connections[netId]?.myNick ?: runtimes[netId]?.myNick
             if (sameNick(netId, ev.nick, selfNick) || isRecentOwnNick(netId, ev.nick)) return
@@ -508,6 +510,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         // draft/message-reactions: an emoji reaction was added or removed.
         // Surface as a brief status line in the target buffer.
         is IrcEvent.MessageReaction -> {
+            // Someone ignored doesn't react, as their messages don't come.
+            if (isIgnoredSender(netId, ev.fromNick, if (isChannelOnNet(netId, ev.target)) IgnoreType.CHANNEL else IgnoreType.PRIVATE)) return
             val bufKey = resolveBufferKey(netId, ev.target)
             val reaction = PendingReaction(
                 parentId = ev.msgId,

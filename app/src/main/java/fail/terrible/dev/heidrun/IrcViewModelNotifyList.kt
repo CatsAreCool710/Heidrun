@@ -132,10 +132,14 @@ internal fun silenceMasks(profile: fail.terrible.dev.heidrun.data.NetworkProfile
     }
 }
 
-/** Sends [netId]'s current SILENCE masks to its connection, which syncs the difference. */
+/**
+ * Sends [netId]'s current SILENCE masks to its connection, which syncs the difference. Not through
+ * a bouncer: its one connection to the network is shared, so the list would hide them from your
+ * other clients and its own log too, and outlast this connection.
+ */
 internal fun IrcViewModel.syncSilence(netId: String) {
     val c = runtimes[netId]?.client ?: return
-    if (!c.registered) return
+    if (!c.registered || c.isBouncer) return
     val profile = _state.value.networks.firstOrNull { it.id == netId } ?: return
     val masks = silenceMasks(profile)
     launchLogged { c.silenceSync(masks) }

@@ -24,6 +24,19 @@ import org.junit.Test
 
 /** /ignore by mask and by kind: what each hides, and what it leaves. */
 class VmIgnoreTest : VmTest() {
+    @Test
+    fun throughABouncerIgnoringSomeoneIsntSilencedOnTheServer() {
+        val welcome = listOf(":srv 001 me :Welcome", ":srv 005 me CHANTYPES=# SILENCE=15 :are supported", ":srv 376 me :End of MOTD")
+        val direct = app(welcome = welcome)
+        direct.vm.sendInput("/ignore troll", serverKey(direct.netId))
+        direct.sent { it == "SILENCE +troll!*@*" }
+        val bouncer = app(welcome = welcome, profile = { copy(isBouncer = true) })
+        bouncer.vm.sendInput("/ignore troll", serverKey(bouncer.netId))
+        bouncer.vm.sendInput("/raw ISON marker", serverKey(bouncer.netId))
+        bouncer.sent { it == "ISON marker" }
+        assertTrue(bouncer.server.pending().none { it.startsWith("SILENCE") })
+    }
+
     private fun VmHarness.type(line: String, where: String = "#c") = vm.sendInput(line, vm.bufKey(netId, where))
     private fun VmHarness.ignored(): List<String> = vm.state.value.networks.first { it.id == netId }.ignoredNicks
     private fun VmHarness.shows(text: String, where: String = "#c") = lines(where).any { text in it }

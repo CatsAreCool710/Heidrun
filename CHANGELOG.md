@@ -24,6 +24,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - DCC send mode's Auto says what it does: it tries passive DCC, and the transfer stops if there's no reply. It said it fell back to active.
 - A notice from someone that names a channel, such as "come to #c", goes to their conversation or where it would otherwise, not into that channel; a service's, or one starting with the channel in brackets as a bot's welcome does, still goes there, as in other clients.
 - Report, Send to the channel's operators, is offered only where the server passes the notice on: when you're voiced or more, or on servers that take it from anyone, such as InspIRCd, Ergo and ircu. Solanum, UnrealIRCd and others refuse it without voice, and Hybrid drops it without a word.
+- Ignoring someone through ZNC or another bouncer no longer adds them to the network's SILENCE list, which the bouncer's one connection shares, so it hid them from your other clients and the bouncer's log too, and stayed after you disconnected.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

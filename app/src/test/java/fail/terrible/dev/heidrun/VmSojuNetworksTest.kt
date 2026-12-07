@@ -142,4 +142,23 @@ class VmSojuNetworksTest : VmTest() {
         h.waitFor { h.message() != null }
         assertTrue(h.server.pending().none { it.startsWith("BOUNCER ADDNETWORK") })
     }
+
+    @Test
+    fun whichNetworksAreTurnedOffIsReadFromBouncerServUnshown() {
+        val h = soju()
+        h.vm.refreshBouncerNetworks(h.netId)
+        h.sent { it == "PRIVMSG BouncerServ :network status" }
+        // As soju words each network (service.go, handleServiceNetworkStatus).
+        val bs = ":BouncerServ!BouncerServ@BouncerServ PRIVMSG me :"
+        h.hear("${bs}Libera (irc.libera.chat) [disabled]")
+        h.hear("${bs}oftc [connected, current]: 4 channels")
+        h.waitFor { h.vm.state.value.sojuNetworksOff[h.netId] == setOf("libera") }
+        assertTrue(h.lines("BouncerServ").isEmpty())
+        // Turned on again since.
+        h.vm.refreshBouncerNetworks(h.netId)
+        h.sent { it == "PRIVMSG BouncerServ :network status" }
+        h.hear("${bs}Libera (irc.libera.chat) [connected as me_]: 2 channels")
+        h.waitFor { h.vm.state.value.sojuNetworksOff[h.netId] == emptySet<String>() }
+    }
+
 }

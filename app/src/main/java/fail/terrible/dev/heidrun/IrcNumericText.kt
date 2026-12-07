@@ -62,12 +62,6 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
         "376" -> t ?: tr(R.string.core_motd_end)
         "422" -> t ?: tr(R.string.core_no_motd)
 
-        // ISUPPORT
-        "005" -> {
-            val tokens = msg.params.drop(1).filter { it.isNotBlank() }
-            if (tokens.isEmpty()) null else "ISUPPORT: " + tokens.joinToString(" ")
-        }
-
         // Host hidden
         "396" -> {
             // Typical: :server 396 <nick> <hiddenHost> :is now your hidden host

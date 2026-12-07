@@ -750,10 +750,10 @@ data class NetworkProfile(
     val tlsClientCertLabel: String? = null,
     /**
      * Present a certificate generated for this network alone (see NetworkCertificates) when no
-     * certificate is imported. On unless switched off, including profiles saved before it existed;
-     * the network's server buffer says so the first time it's presented.
+     * certificate is imported. Off until switched on, as in other clients; the network's server
+     * buffer says so the first time it's presented.
      */
-    val autoClientCert: Boolean = true,
+    val autoClientCert: Boolean = false,
 
     val nick: String,
     val altNick: String?,

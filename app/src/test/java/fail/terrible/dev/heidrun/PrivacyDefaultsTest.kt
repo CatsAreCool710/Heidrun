@@ -45,6 +45,14 @@ class PrivacyDefaultsTest {
     )
 
     @Test
+    fun aNetworksOwnCertificateIsOffUntilTurnedOn() {
+        // As in other clients, a network gets a certificate only when you ask for one.
+        assertEquals(false, fail.terrible.dev.heidrun.data.NetworkProfile(id = "n", name = "n", host = "h", port = 6697, useTls = true,
+            allowInvalidCerts = false, nick = "me", altNick = null, username = "u", realname = "r",
+            saslEnabled = false, saslMechanism = SaslMechanism.PLAIN, caps = CapPrefs(), autoJoin = emptyList()).autoClientCert)
+    }
+
+    @Test
     fun offInANewInstall() =
         assertEquals(emptyList<String>(), revealing(UiSettings()).filterValues { it }.keys.toList())
 

@@ -729,7 +729,7 @@ internal object SettingsJson {
     
                         tlsClientCertId = o.optString("tlsClientCertId", "").takeIf { it.isNotBlank() },
                         tlsClientCertLabel = o.optString("tlsClientCertLabel", "").takeIf { it.isNotBlank() },
-                        autoClientCert = o.optBoolean("autoClientCert", true),
+                        autoClientCert = o.optBoolean("autoClientCert", false),
     
                         nick = o.optString("nick", "HeidrunUser"),
                         altNick = o.optString("altNick", "").takeIf { it.isNotBlank() },

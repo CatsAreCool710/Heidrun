@@ -159,6 +159,28 @@ class VmChatHistoryTest : VmTest() {
         h.waitFor { h.buffer("#c")!!.historyExhausted }
     }
 
+    @Test
+    fun whatYouMissedIsSummedUpButNotScrollingBack() {
+        val h = app(caps = caps)
+        h.join("#c", "bob")
+        request(h, "#c", 0)
+        val t = System.currentTimeMillis() - 60_000
+        reply(h, "#c", listOf(t to "one"))
+        h.vm.loadOlderHistory(h.vm.bufKey(h.netId, "#c"))
+        request(h, "#c", 1)
+        reply(h, "#c", listOf(t - 2000 to "older a", t - 1000 to "older b"))
+        // Unasked, as Ergo replays private messages you missed. With the catch-up on joining
+        // #c, that's two messages in two conversations; the two scrolled back to aren't counted.
+        h.server.send(":srv BATCH +r1 chathistory bob")
+        h.server.send("@batch=r1;time=${iso.format(java.time.Instant.ofEpochMilli(t))};msgid=r1-0 :bob!b@h PRIVMSG me :psst")
+        h.hear(":srv BATCH -r1")
+        val res = h.ctx.resources
+        val summary = "*** " + h.ctx.getString(R.string.vm_replay_summary,
+            res.getQuantityString(R.plurals.vm_replay_messages, 2, 2),
+            res.getQuantityString(R.plurals.vm_replay_conversations, 2, 2))
+        h.waitFor(timeoutMs = TEST_TIMEOUT_MS + IrcViewModel.REPLAY_SUMMARY_QUIET_MS) { summary in h.lines("*server*") }
+    }
+
     /** A channel with lines kept from before, joined on a server that keeps history. */
     private fun joinWithKept(): Pair<VmHarness, Long> {
         val h = app(caps = caps) { copy(keepHistory = true) }

@@ -2177,7 +2177,7 @@
     <!-- IrcViewModel TLS/halt multi-line -->
     <string name="vm_halted_tls">Religação automática interrompida: é pouco provável que um erro de TLS se resolva sozinho. Ajuste as definições de confiança nos certificados e depois religue manualmente.</string>
     <string name="vm_halted_unreachable">Religação automática interrompida: servidor inacessível (o nome não é resolvido ou a porta está fechada). Verifique o servidor e a porta nas definições de rede e depois religue manualmente.</string>
-    <string name="vm_tls_tofu_pinned">TLS: impressão digital do certificado aprendida e fixada (TOFU). As ligações futuras verificarão: %1$s</string>
+    <string name="vm_tls_tofu_pinned">TLS: impressão digital do certificado considerada fidedigna e fixada. As ligações futuras verificarão: %1$s</string>
     <string name="vm_cert_first_seen">Primeira conexão a um servidor cujo certificado não é verificado: parou antes do login, então nenhuma senha foi enviada. A impressão digital do certificado é %1$s. Confira com quem administra o servidor, depois abra as configurações desta rede e escolha Confiar neste certificado.</string>
     <string name="vm_cert_hostname_mismatch">O nome de anfitrião do certificado não coincide! Ligado a %1$s, mas o certificado foi emitido para: %2$s - Ligação recusada. Religação automática parada. Se for o servidor pretendido e tiver apenas um certificado mal configurado ou antigo, abra as definições da rede e toque em «Confiar nestes nomes do certificado». Se não estava à espera disto, não aceite: alguém pode estar a intercetar a ligação.</string>
 
@@ -2298,7 +2298,7 @@
     <string name="vm_auth_halt_suffix">Religação automática interrompida; toque em «Reconectar» depois de corrigir as credenciais.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">A impressão digital do certificado do servidor MUDOU! Esperada: %1$s. Obtida: %2$s  - Ligação recusada. Religação automática interrompida. Se este servidor usar DNS round-robin (irc.example.tld), abra as definições de rede e toque em \'Confiar também neste servidor\' para adicionar a nova impressão digital sem perder as restantes. Se o certificado foi trocado ou renovado, toque antes em \'Restaurar e refixar\' - isso descarta todas as impressões digitais anteriormente fidedignas e volta a aprender do zero.</string>
+    <string name="vm_cert_changed">A impressão digital do certificado do servidor MUDOU! Esperada: %1$s. Obtida: %2$s  - Ligação recusada. Religação automática interrompida. Se este servidor usar DNS round-robin (irc.example.tld), abra as definições de rede e toque em \'Confiar também neste servidor\' para adicionar a nova impressão digital sem perder as restantes. Se o certificado foi trocado ou renovado, toque antes em \'Restaurar e refixar\' - isso descarta todas as impressões digitais anteriormente fidedignas, e a próxima ligação mostra a nova para que possa confiar nela.</string>
     <string name="vm_no_local_profile">não há perfil local para \"%1$s\" - crie um para se ligar a esta rede superior.</string>
     <string name="vm_scrollback_divider">Histórico dos registos, Última mensagem: %1$s</string>
 

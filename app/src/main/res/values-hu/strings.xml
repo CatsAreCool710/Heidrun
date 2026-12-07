@@ -2177,7 +2177,7 @@
     <!-- IrcViewModel TLS/halt multi-line -->
     <string name="vm_halted_tls">Az automatikus újracsatlakozás leállt: a TLS hiba valószínűleg nem oldódik meg magától. Módosítsd a tanúsítványokra vonatkozó bizalmi beállításokat, majd csatlakozz újra kézzel.</string>
     <string name="vm_halted_unreachable">Az automatikus újracsatlakozás leállt: a kiszolgáló nem érhető el (a gépnév nem oldható fel, vagy a port zárva van). Ellenőrizd a kiszolgálót és a portot a Hálózati beállításokban, majd csatlakozz újra kézzel.</string>
-    <string name="vm_tls_tofu_pinned">TLS: A tanúsítvány ujjlenyomata megtanulva és rögzítve (TOFU). A további kapcsolatok ezt fogják ellenőrizni: %1$s</string>
+    <string name="vm_tls_tofu_pinned">TLS: A tanúsítvány ujjlenyomata megbízhatónak jelölve és rögzítve. A további kapcsolatok ezt fogják ellenőrizni: %1$s</string>
     <string name="vm_cert_first_seen">Első kapcsolódás egy szerverhez, amelynek tanúsítványát nem ellenőrzi: a bejelentkezés előtt leállt, így jelszó nem ment el. A tanúsítvány ujjlenyomata: %1$s. Ellenőrizd a szerver üzemeltetőjével, majd nyisd meg a hálózat beállításait, és válaszd a Tanúsítvány elfogadása lehetőséget.</string>
     <string name="vm_cert_hostname_mismatch">A tanúsítvány gépneve nem egyezik! Kapcsolódás ide: %1$s, de a tanúsítványt erre állították ki: %2$s - A kapcsolat elutasítva. Az automatikus újracsatlakozás leállt. Ha ez a kívánt szerver, és csak rosszul beállított vagy régi tanúsítványa van, nyisd meg a hálózat beállításait, és koppints a „Tanúsítványnevek elfogadása” gombra. Ha erre nem számítottál, ne fogadd el: lehet, hogy valaki lehallgatja a kapcsolatot.</string>
 
@@ -2298,7 +2298,7 @@
     <string name="vm_auth_halt_suffix">Az automatikus újracsatlakozás leállt; a hitelesítő adatok javítása után koppints az újracsatlakozásra.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">A kiszolgáló tanúsítványának ujjlenyomata MEGVÁLTOZOTT! Várt: %1$s. Kapott: %2$s  - A kapcsolat elutasítva. Az automatikus újracsatlakozás leállt. Ha ez a kiszolgáló round-robin DNS-t használ (irc.example.tld), nyisd meg a Hálózati beállításokat, és koppints a \'Bízz meg ebben a kiszolgálóban is\' lehetőségre az új ujjlenyomat hozzáadásához a többi elvesztése nélkül. Ha a tanúsítványt cserélték vagy megújították, inkább a \'Visszaállítás és újrarögzítés\' lehetőséget válaszd - ez eldob minden korábban megbízhatónak jelölt ujjlenyomatot, és elölről kezdi a tanulást.</string>
+    <string name="vm_cert_changed">A kiszolgáló tanúsítványának ujjlenyomata MEGVÁLTOZOTT! Várt: %1$s. Kapott: %2$s  - A kapcsolat elutasítva. Az automatikus újracsatlakozás leállt. Ha ez a kiszolgáló round-robin DNS-t használ (irc.example.tld), nyisd meg a Hálózati beállításokat, és koppints a \'Bízz meg ebben a kiszolgálóban is\' lehetőségre az új ujjlenyomat hozzáadásához a többi elvesztése nélkül. Ha a tanúsítványt cserélték vagy megújították, inkább a \'Visszaállítás és újrarögzítés\' lehetőséget válaszd - ez eldob minden korábban megbízhatónak jelölt ujjlenyomatot, és a következő kapcsolódáskor megmutatja az újat, hogy megbízhass benne.</string>
     <string name="vm_no_local_profile">nincs helyi profil ehhez: \"%1$s\" - hozz létre egyet a felsőbb hálózathoz való kapcsolódáshoz.</string>
     <string name="vm_scrollback_divider">Visszagörgetés a naplókból, Utolsó üzenet: %1$s</string>
 

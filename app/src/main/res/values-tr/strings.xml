@@ -2177,7 +2177,7 @@
     <!-- IrcViewModel TLS/halt multi-line -->
     <string name="vm_halted_tls">Otomatik yeniden bağlanma durduruldu: TLS hatasının kendiliğinden düzelmesi olası değildir. Sertifika güven ayarlarını değiştirip elle yeniden bağlanın.</string>
     <string name="vm_halted_unreachable">Otomatik yeniden bağlanma durduruldu: sunucuya ulaşılamıyor (ana makine adı çözümlenmiyor veya bağlantı noktası kapalı). Ağ Ayarları bölümünde ana makineyi ve bağlantı noktasını denetleyip elle yeniden bağlanın.</string>
-    <string name="vm_tls_tofu_pinned">TLS: Sertifika parmak izi öğrenildi ve sabitlendi (TOFU). Sonraki bağlantılar şunu doğrulayacak: %1$s</string>
+    <string name="vm_tls_tofu_pinned">TLS: Sertifika parmak izine güvenildi ve sabitlendi. Sonraki bağlantılar şunu doğrulayacak: %1$s</string>
     <string name="vm_cert_first_seen">Sertifikası denetlenmeyen bir sunucuya ilk bağlantı: giriş yapmadan önce durduruldu, bu yüzden parola gönderilmedi. Sertifika parmak izi %1$s. Sunucuyu yönetenle doğrula, sonra bu ağın ayarlarını açıp Bu sertifikaya güven\'i seç.</string>
     <string name="vm_cert_hostname_mismatch">Sertifika ana makine adı uyuşmuyor! %1$s adresine bağlanıldı ancak sertifika şunun için verilmiş: %2$s - Bağlantı reddedildi. Otomatik yeniden bağlanma durduruldu. Bağlanmak istediğiniz sunucu buysa ve yalnızca yanlış yapılandırılmış ya da eski bir sertifikası varsa, ağ ayarlarını açıp \'Bu sertifika adlarına güven\' düğmesine dokunun. Bunu beklemiyorsanız kabul etmeyin: biri bağlantıyı ele geçiriyor olabilir.</string>
 
@@ -2298,7 +2298,7 @@
     <string name="vm_auth_halt_suffix">Otomatik yeniden bağlanma durduruldu; kimlik bilgilerini düzelttikten sonra «Yeniden bağlan» düğmesine dokunun.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">Sunucu sertifikasının parmak izi DEĞİŞTİ! Beklenen: %1$s. Alınan: %2$s  - Bağlantı reddedildi. Otomatik yeniden bağlanma durduruldu. Bu sunucu round-robin DNS kullanıyorsa (irc.example.tld), Ağ Ayarları bölümünü açıp \'Bu sunucuya da güven (round-robin DNS)\' düğmesine dokunarak diğerlerini kaybetmeden yeni parmak izini ekleyin. Sertifika değiştirildiyse veya yenilendiyse bunun yerine \'Sıfırla ve yeniden sabitle (tümünü temizler)\' düğmesine dokunun - bu, daha önce güvenilen tüm parmak izlerini atar ve baştan öğrenir.</string>
+    <string name="vm_cert_changed">Sunucu sertifikasının parmak izi DEĞİŞTİ! Beklenen: %1$s. Alınan: %2$s  - Bağlantı reddedildi. Otomatik yeniden bağlanma durduruldu. Bu sunucu round-robin DNS kullanıyorsa (irc.example.tld), Ağ Ayarları bölümünü açıp \'Bu sunucuya da güven (round-robin DNS)\' düğmesine dokunarak diğerlerini kaybetmeden yeni parmak izini ekleyin. Sertifika değiştirildiyse veya yenilendiyse bunun yerine \'Sıfırla ve yeniden sabitle (tümünü temizler)\' düğmesine dokunun - bu, daha önce güvenilen tüm parmak izlerini atar ve sonraki bağlantı, güvenebilmeniz için yenisini gösterir.</string>
     <string name="vm_no_local_profile">\"%1$s\" için yerel profil yok - bu üst akışa bağlanmak için bir tane ekleyin.</string>
     <string name="vm_scrollback_divider">Günlüklerden geri kaydırma, Son mesaj: %1$s</string>
 

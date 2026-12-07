@@ -2177,7 +2177,7 @@
     <!-- IrcViewModel TLS/halt multi-line -->
     <string name="vm_halted_tls">自动重连已停止：TLS 错误通常不会自行恢复。请调整证书信任设置，然后手动重连。</string>
     <string name="vm_halted_unreachable">自动重连已停止：无法访问服务器（主机名无法解析或端口已关闭）。请在网络设置中检查主机和端口，然后手动重连。</string>
-    <string name="vm_tls_tofu_pinned">TLS：已记录并固定证书指纹（TOFU）。今后的连接将校验：%1$s</string>
+    <string name="vm_tls_tofu_pinned">TLS：已信任并固定证书指纹。今后的连接将校验：%1$s</string>
     <string name="vm_cert_first_seen">首次连接到不检查证书的服务器：已在登录前停止，因此没有发送密码。其证书指纹为 %1$s。请向服务器管理员核对，然后打开此网络的设置并选择“信任此证书”。</string>
     <string name="vm_cert_hostname_mismatch">证书主机名不匹配！已连接到 %1$s，但证书颁发给：%2$s - 已拒绝连接。已停止自动重新连接。如果这确实是你要连接的服务器，只是证书配置有误或较旧，请打开网络设置并点按“信任这些证书名称”。如果这出乎你的意料，请不要接受：可能有人正在拦截连接。</string>
 
@@ -2298,7 +2298,7 @@
     <string name="vm_auth_halt_suffix">自动重连已停止；更正凭据后请点按「重新连接」。</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">服务器证书指纹已更改！预期：%1$s. 收到：%2$s  - 已拒绝连接。自动重连已停止。如果此服务器使用轮询 DNS（irc.example.tld），请打开网络设置并点按「也信任此服务器」，即可在不丢失其他指纹的情况下添加新指纹。如果证书是更换或续期的，请改为点按「重置并重新固定」，这会丢弃此前信任的全部指纹并重新开始学习。</string>
+    <string name="vm_cert_changed">服务器证书指纹已更改！预期：%1$s. 收到：%2$s  - 已拒绝连接。自动重连已停止。如果此服务器使用轮询 DNS（irc.example.tld），请打开网络设置并点按「也信任此服务器」，即可在不丢失其他指纹的情况下添加新指纹。如果证书是更换或续期的，请改为点按「重置并重新固定」，这会丢弃此前信任的全部指纹，下次连接时会显示新指纹供你信任。</string>
     <string name="vm_no_local_profile">没有对应「%1$s」的本地配置 - 请创建一个以连接到该上游网络。</string>
     <string name="vm_scrollback_divider">来自日志的回溯, 最后一条消息：%1$s</string>
 

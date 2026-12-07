@@ -445,8 +445,8 @@ internal fun ColumnScope.ConnectionSection(
                         }
                         KitButton(label = stringResource(R.string.network_reset_pinned_cert), onClick = {
                                 // Reset & re-pin: clear EVERY pinned fingerprint
-                                // (primary + extras). Next connect with allowInvalidCerts
-                                // re-learns from scratch.
+                                // (primary + extras). The next connect with allowInvalidCerts
+                                // stops at the new certificate for the user to trust.
                                 onSave(
                                     n0.copy(
                                         tlsTofuFingerprint = null,

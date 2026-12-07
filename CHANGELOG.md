@@ -13,6 +13,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Certificate for this network, in a network's settings, is off for a new network, as other clients make no certificate unless you ask. A network that has it on keeps it.
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old, as irssi and HexChat keep one; only the option to resume it goes. It was deleted from your downloads folder.
 ### Fixed
+- When a server's certificate changes, the message no longer says Reset & re-pin learns the new one by itself: the next connection stops at it for you to trust, as it does. Trusting a certificate says it's trusted, not learned on first use.
 - After a bouncer or an always-on server replayed what you missed, such as ZNC's playback, soju's or Ergo's, Heidrun didn't say how many messages it replayed from how many conversations, or what ended the last connection.
 - WHOIS on UnrealIRCd, Bahamut and ngIRCd said a registered nick was "logged in as" the server's words, such as "alice is logged in as is identified for this nick". It now shows the server's words after the nick.
 - Servers' STS policies saved at almost the same moment could be saved in the wrong order, so one was forgotten the next time Heidrun started.

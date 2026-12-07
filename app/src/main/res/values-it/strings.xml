@@ -2177,7 +2177,7 @@
     <!-- IrcViewModel TLS/halt multi-line -->
     <string name="vm_halted_tls">Riconnessione automatica interrotta: è improbabile che un errore TLS si risolva da sé. Modifica le impostazioni di fiducia dei certificati, poi riconnettiti manualmente.</string>
     <string name="vm_halted_unreachable">Riconnessione automatica interrotta: server non raggiungibile (il nome host non si risolve o la porta è chiusa). Controlla host e porta nelle impostazioni di rete, poi riconnettiti manualmente.</string>
-    <string name="vm_tls_tofu_pinned">TLS: impronta del certificato appresa e fissata (TOFU). Le connessioni future verificheranno: %1$s</string>
+    <string name="vm_tls_tofu_pinned">TLS: impronta del certificato considerata affidabile e fissata. Le connessioni future verificheranno: %1$s</string>
     <string name="vm_cert_first_seen">Prima connessione a un server il cui certificato non viene verificato: interrotta prima dell’accesso, quindi non è stata inviata alcuna password. L’impronta del certificato è %1$s. Verificala con chi gestisce il server, poi apri le impostazioni di questa rete e scegli Fidati di questo certificato.</string>
     <string name="vm_cert_hostname_mismatch">Nome host del certificato non corrispondente! Connesso a %1$s ma il certificato è emesso per: %2$s - Connessione rifiutata. Riconnessione automatica interrotta. Se è il server che intendevi e ha solo un certificato configurato male o datato, apri le impostazioni della rete e tocca «Considera attendibili questi nomi del certificato». Se non te lo aspettavi, non accettarlo: qualcuno potrebbe intercettare la connessione.</string>
 
@@ -2298,7 +2298,7 @@
     <string name="vm_auth_halt_suffix">Riconnessione automatica interrotta; tocca «Riconnetti» dopo aver corretto le credenziali.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">L\'impronta del certificato del server è CAMBIATA! Attesa: %1$s. Ricevuta: %2$s  - Connessione rifiutata. Riconnessione automatica interrotta. Se questo server usa un DNS round-robin (irc.example.tld), apri le impostazioni di rete e tocca \'Fidati anche di questo server\' per aggiungere la nuova impronta senza perdere le altre. Se il certificato è stato sostituito o rinnovato, tocca invece \'Reimposta e rifissa\' - questo scarta ogni impronta considerata affidabile in precedenza e riparte da zero.</string>
+    <string name="vm_cert_changed">L\'impronta del certificato del server è CAMBIATA! Attesa: %1$s. Ricevuta: %2$s  - Connessione rifiutata. Riconnessione automatica interrotta. Se questo server usa un DNS round-robin (irc.example.tld), apri le impostazioni di rete e tocca \'Fidati anche di questo server\' per aggiungere la nuova impronta senza perdere le altre. Se il certificato è stato sostituito o rinnovato, tocca invece \'Reimposta e rifissa\' - questo scarta ogni impronta considerata affidabile in precedenza, e la prossima connessione ti mostrerà quella nuova perché tu possa fidartene.</string>
     <string name="vm_no_local_profile">nessun profilo locale per \"%1$s\" - creane uno per connetterti a questo upstream.</string>
     <string name="vm_scrollback_divider">Cronologia dai log, Ultimo messaggio: %1$s</string>
 

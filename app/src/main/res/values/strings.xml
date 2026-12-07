@@ -2165,7 +2165,7 @@
     <!-- IrcViewModel TLS/halt multi-line -->
     <string name="vm_halted_tls">Auto-reconnect halted: TLS error is unlikely to fix itself. Adjust certificate trust settings, then reconnect manually.</string>
     <string name="vm_halted_unreachable">Auto-reconnect halted: server unreachable (hostname doesn\'t resolve or port is closed). Check the host and port in the network\'s settings, then reconnect.</string>
-    <string name="vm_tls_tofu_pinned">TLS: certificate fingerprint learned and pinned on first use. Future connections will check it: %1$s</string>
+    <string name="vm_tls_tofu_pinned">TLS: certificate fingerprint trusted and pinned. Future connections will check it: %1$s</string>
     <string name="vm_cert_first_seen">First connection to a server whose certificate isn\'t checked: stopped before logging in, so no password was sent. Its certificate fingerprint is %1$s. Check it with whoever runs the server, then open this network\'s settings and choose Trust this certificate.</string>
     <string name="vm_cert_hostname_mismatch">Certificate hostname mismatch! Connected to %1$s but the certificate is issued for: %2$s  - Connection refused. Auto-reconnect halted. If this is the server you meant and it simply has a misconfigured or legacy certificate, open the network\'s settings and tap \'Trust these certificate names\'. If you did not expect this, do not accept it: someone may be intercepting the connection.</string>
 
@@ -2286,7 +2286,7 @@
     <string name="vm_auth_halt_suffix">Auto-reconnect halted; tap reconnect after fixing credentials.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">Server certificate fingerprint has CHANGED! Expected: %1$s. Got: %2$s  - Connection refused. Auto-reconnect halted. If this server uses round-robin DNS (irc.example.tld), open the network\'s settings and tap \'Trust this server too\' to add the new fingerprint without losing the others. If the cert was rotated/renewed, tap \'Reset &amp; re-pin\' instead - that discards every previously-trusted fingerprint and re-learns from scratch.</string>
+    <string name="vm_cert_changed">Server certificate fingerprint has CHANGED! Expected: %1$s. Got: %2$s  - Connection refused. Auto-reconnect halted. If this server uses round-robin DNS (irc.example.tld), open the network\'s settings and tap \'Trust this server too\' to add the new fingerprint without losing the others. If the cert was rotated/renewed, tap \'Reset &amp; re-pin\' instead - that discards every previously-trusted fingerprint, and the next connection shows the new one for you to trust.</string>
     <string name="vm_no_local_profile">no local profile for \"%1$s\" - add one to connect to this upstream.</string>
     <string name="vm_scrollback_divider">Scrollback from logs, Last message: %1$s</string>
 

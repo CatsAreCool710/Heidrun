@@ -113,6 +113,12 @@ class VmOtrEndedTest : VmTest() {
     }
 
     @Test
+    fun aMsgIsntShownAsSent() {
+        val h = endedByBob()
+        assertEquals(1, h.typed("/msg bob words").size)
+    }
+
+    @Test
     fun systemInfoIsntShownAsSent() {
         val h = endedByBob()
         assertEquals(1, h.typed("/sysinfo").size)

@@ -346,6 +346,14 @@ class IrcClient(val config: IrcConfig) {
     internal fun otrActive(target: String): Boolean =
         !isChannelName(target) &&
             (otr?.state(target) ?: fail.terrible.dev.heidrun.crypto.OtrBridge.State.PLAINTEXT) != fail.terrible.dev.heidrun.crypto.OtrBridge.State.PLAINTEXT
+    /**
+     * True when a plain send to [target] is refused, as [privmsg] refuses it: +AGE is on for it, or
+     * an OTR conversation with it has ended. Each says so itself; nothing is shown as sent.
+     */
+    internal fun sendRefused(target: String): Boolean =
+        ageEnabledForTarget?.invoke(target) == true ||
+            (!isChannelName(target) && otr?.state(target) == fail.terrible.dev.heidrun.crypto.OtrBridge.State.FINISHED)
+
     /** Set by the VM: returns true when the user has manually turned on +AGE for [target].
      *  Used by [privmsg] to fail closed so a +AGE buffer never ships plaintext (see guard there). */
     @Volatile var ageEnabledForTarget: ((target: String) -> Boolean)? = null

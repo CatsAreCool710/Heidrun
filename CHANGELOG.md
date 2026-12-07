@@ -12,6 +12,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - The suggestions for `/close`, `/grep`, `/search`, `/ignore`, `/unquiet` and `/alias` show what they take: a buffer, text to find, ignore types, a ban type and `defaults`, and that `/grep` and `/search` work without text.
 - `/list` with arguments, such as `/list >50`, sends them to the server as typed, rather than listing every channel.
 - A `/notice` to a conversation with a key or Off-the-Record is shown and logged as sent plain, as it is: notices go as typed, as in other clients, but were marked encrypted.
+- `/msg` and `/amsg` don't show a message as sent where it wasn't: to a conversation with +AGE on, or one whose Off-the-Record conversation has ended.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

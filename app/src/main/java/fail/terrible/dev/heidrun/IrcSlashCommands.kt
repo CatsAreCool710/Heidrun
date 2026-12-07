@@ -93,12 +93,16 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             // rather than opening a query buffer. Several targets go in groups the server's
             // TARGMAX allows, rather than being refused.
             val targets = target.split(',').filter { it.isNotBlank() }
+            // Shown only for those it goes to: one refused says so, and isn't shown as sent.
+            val sentTo = targets.filterNot { sendRefused(it) }
             if (targets.size > privmsgTargetMax) {
                 for (group in targets.chunked(privmsgTargetMax)) privmsg(group.joinToString(","), msg, suppressEcho = true)
             } else {
                 privmsg(target, msg, suppressEcho = true)
             }
-            commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = target, text = msg))
+            if (sentTo.isNotEmpty()) {
+                commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = sentTo.joinToString(","), text = msg))
+            }
         }
         // /query <nick> [message] - open a PM buffer with a user (buffer switching handled in ViewModel)
         // /query with no message just opens the buffer; with a message it sends it too.
@@ -191,9 +195,10 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 return
             }
             for (chan in joinedChannelCases.values.toList()) {
+                val refused = sendRefused(chan)
                 privmsg(chan, msg)
-                // Echo locally only if the server won't reflect it back via echo-message.
-                if (!hasCap("echo-message")) {
+                // Echo locally only if the server won't reflect it back via echo-message, and it went.
+                if (!hasCap("echo-message") && !refused) {
                     commandEvents.send(
                         IrcEvent.ChatMessage(
                             from = currentNick,

@@ -393,22 +393,25 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
 /**
  * Minimal self-contained network image
  */
+/** A script's picture at [url], if [allowed] lets it be reached. Blocking. */
+internal fun fetchScriptImage(url: String, allowed: (String) -> Boolean): android.graphics.Bitmap? {
+    if (!allowed(url)) return null
+    return runCatching {
+        val conn = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+        conn.connectTimeout = 8000
+        conn.readTimeout = 8000
+        // A redirect could lead to an address the check above refused.
+        conn.instanceFollowRedirects = false
+        conn.inputStream.use { android.graphics.BitmapFactory.decodeStream(it) }
+    }.getOrNull()
+}
+
 @Composable
 private fun RemoteImage(url: String, modifier: Modifier, scale: String? = null, alt: String? = null) {
     var bitmap by remember(url) { mutableStateOf<ImageBitmap?>(null) }
     val allowed = LocalScriptImagesAllowed.current
     LaunchedEffect(url, allowed) {
-        bitmap = withContext(Dispatchers.IO) {
-            if (!allowed(url)) return@withContext null
-            runCatching {
-                val conn = java.net.URL(url).openConnection() as java.net.HttpURLConnection
-                conn.connectTimeout = 8000
-                conn.readTimeout = 8000
-                // A redirect could lead to an address the check above refused.
-                conn.instanceFollowRedirects = false
-                conn.inputStream.use { android.graphics.BitmapFactory.decodeStream(it) }?.asImageBitmap()
-            }.getOrNull()
-        }
+        bitmap = withContext(Dispatchers.IO) { fetchScriptImage(url, allowed)?.asImageBitmap() }
     }
     val b = bitmap
     if (b != null) {

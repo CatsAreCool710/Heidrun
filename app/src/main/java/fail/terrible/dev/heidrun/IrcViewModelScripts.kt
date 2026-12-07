@@ -839,6 +839,10 @@ fun IrcViewModel.scriptNetworkAllowed(url: String): Boolean = scriptNetworkAllow
  */
 fun IrcViewModel.scriptNetworkAllowedResolved(url: String): Boolean = scriptNetworkAllowed(url, resolve = true)
 
+/** Whether a script may load the image at [url]: Let scripts load images is on, and the address is one it may reach. Blocking. */
+fun IrcViewModel.scriptImageAllowed(url: String): Boolean =
+    _state.value.settings.scriptImagesEnabled && scriptNetworkAllowedResolved(url)
+
 fun IrcViewModel.scriptAppCommand(network: String?, buffer: String?, line: String) {
     // One line: a value such as a multiline message's text can't start a second command.
     val cmd = scriptCommandLine(line)

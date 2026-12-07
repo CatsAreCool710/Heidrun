@@ -98,7 +98,7 @@ import fail.terrible.dev.heidrun.reportText
 import fail.terrible.dev.heidrun.closeReport
 import fail.terrible.dev.heidrun.canReportToOps
 import fail.terrible.dev.heidrun.reportQuotesToOps
-import fail.terrible.dev.heidrun.scriptNetworkAllowedResolved
+import fail.terrible.dev.heidrun.scriptImageAllowed
 import fail.terrible.dev.heidrun.answerTerms
 import fail.terrible.dev.heidrun.showTerms
 import fail.terrible.dev.heidrun.ignoreNick
@@ -422,8 +422,7 @@ fun AppRoot(
             androidx.compose.material3.LocalMinimumInteractiveComponentSize provides
                 (if (state.settings.largerTargets) 56.dp else 48.dp),
             fail.terrible.dev.heidrun.ui.script.LocalScriptImagesAllowed provides remember(state.settings.scriptImagesEnabled) {
-                val on = state.settings.scriptImagesEnabled
-                { url: String -> on && vm.scriptNetworkAllowedResolved(url) }
+                { url: String -> vm.scriptImageAllowed(url) }
             },
         ) {
 

@@ -123,10 +123,9 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
             val awayMsg = t?.takeIf { it != "*" } ?: tr(R.string.core_away_default)
             tr(R.string.core_whois_away, nick, awayMsg)
         }
-        "307" -> {
-            val nick = p(1) ?: return null
-            t?.let { tr(R.string.core_whois_logged_in_as, nick, it) }
-        }
+        // RPL_WHOISREGNICK: a registered nick, not an account, worded by each ircd:
+        // "is identified for this nick" (UnrealIRCd), "is a registered nick" (ngIRCd).
+        "307" -> asSent()
         "311" -> {
             val nick = p(1) ?: return null
             val user = p(2) ?: "?"

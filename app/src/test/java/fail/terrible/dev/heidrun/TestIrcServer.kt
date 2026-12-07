@@ -122,7 +122,11 @@ internal class FakeIrcServer(
     private fun tagDenied(name: String): Boolean =
         if ("*" in tagDeny) "-$name" !in tagDeny else name in tagDeny
 
+    /** When set, the server answers nothing, as a link gone dead does. */
+    @Volatile var mute = false
+
     private fun handle(line: String) {
+        if (mute) return
         val cmd = line.split(' ').dropWhile { it.startsWith("@") }.firstOrNull()
         when {
             line.startsWith("CAP LS") -> { acked.clear(); send(":srv CAP * LS :$caps") }

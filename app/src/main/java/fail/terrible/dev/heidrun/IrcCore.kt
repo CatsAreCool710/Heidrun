@@ -99,6 +99,12 @@ class IrcClient(val config: IrcConfig) {
     /** How long regaining waits between tries; shorter in tests. */
     internal var nickRetryMs = ConnectionConstants.NICK_RECLAIM_RETRY_INTERVAL_MS
 
+    /** How long registering may take, and the server may be silent, before the connection is given up; shorter in tests. */
+    internal var registrationTimeoutMs = ConnectionConstants.REGISTRATION_TIMEOUT_MS
+    internal var pingTimeoutMs = ConnectionConstants.PING_TIMEOUT_MS
+    /** When set, the time between pings and before the first; for tests. */
+    internal var pingIntervalForTestMs: Long? = null
+
     /** Latched when the server refuses nick changes outright (Ergo strict nick-reservation). */
     @Volatile internal var nickChangeRefused = false
     /** The account you're logged in to on this connection, from 900; null until then, and after 901. */
@@ -2482,6 +2488,7 @@ class IrcClient(val config: IrcConfig) {
      * ([ConnectionConstants.BACKGROUND_PING_INTERVAL_MS]) but kept under the read timeout.
      */
     internal fun pingIntervalMs(): Long = when {
+        pingIntervalForTestMs != null -> pingIntervalForTestMs!!
         !AppVisibility.isForeground -> ConnectionConstants.BACKGROUND_PING_INTERVAL_MS
         isBouncer -> 90_000L
         else -> 60_000L
@@ -2679,7 +2686,7 @@ class IrcClient(val config: IrcConfig) {
         // Registration / SASL watchdog: if 001 has not arrived within
         // REGISTRATION_TIMEOUT_MS the server may be ignoring us or SASL has stalled.
         val registrationWatchdogJob = launch {
-            delay(ConnectionConstants.REGISTRATION_TIMEOUT_MS)
+            delay(registrationTimeoutMs)
             if (!registered && !userClosing) {
                 lastQuitReason = tr(R.string.core_disconnect_registration_timeout)
                 lastQuitCode = DisconnectCode.REGISTRATION_TIMEOUT
@@ -2687,7 +2694,7 @@ class IrcClient(val config: IrcConfig) {
                 send(IrcEvent.Error(
                     tr(
                         R.string.core_error_registration_timeout,
-                        ConnectionConstants.REGISTRATION_TIMEOUT_MS / 1000,
+                        registrationTimeoutMs / 1000,
                     ),
                     transient = true,
                 ))
@@ -2697,7 +2704,7 @@ class IrcClient(val config: IrcConfig) {
 
         val pingJob = launch {
             // Wait a moment so the socket is fully established.
-            delay(5_000)
+            delay(pingIntervalForTestMs ?: 5_000)
             while (true) {
                 // Recomputed every cycle, so foreground changes apply on the next ping.
                 delay(pingIntervalMs())
@@ -2708,7 +2715,7 @@ class IrcClient(val config: IrcConfig) {
                 // send our own PING below to elicit traffic on an otherwise-idle (but
                 // healthy) connection so lastInboundAtMs keeps refreshing.
                 val now = System.currentTimeMillis()
-                if (!userClosing && now - lastInboundAtMs > ConnectionConstants.PING_TIMEOUT_MS) {
+                if (!userClosing && now - lastInboundAtMs > pingTimeoutMs) {
                     lastQuitReason = tr(R.string.core_disconnect_ping_timeout)
                     lastQuitCode = DisconnectCode.PING_TIMEOUT
                     localCloseCause = (lastQuitReason!! to lastQuitCode)

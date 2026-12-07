@@ -65,6 +65,19 @@ class IrcClientZncTest {
     }
 
     @Test
+    fun withoutThePlaybackModuleARejoinAsksForNothing() {
+        // Without it, ZNC plays a detached channel's buffer on the rejoin by itself.
+        val h = IrcTestHarness(ZNC_CAPS.split(' ').filterNot { it == "znc.in/playback" }.joinToString(" "), configure = {
+            it.copy(bouncerKind = BouncerKind.ZNC, zncLastSeen = mapOf("#chan" to 1200.25))
+        }).also { harnesses += it }
+        h.run { h.client.sendRaw("JOIN #chan") }
+        h.server.expect { it == "JOIN #chan" }
+        h.server.send(":me!u@h JOIN #chan")
+        h.server.send("PING :done")
+        assertEquals("PONG :done", h.server.expect { it.startsWith("ZNC *playback") || it.startsWith("PONG") })
+    }
+
+    @Test
     fun aFirstConnectionPlaysEverything() {
         val h = znc()
         assertEquals("ZNC *playback PLAY * 0", h.server.expect { it.startsWith("ZNC *playback") })

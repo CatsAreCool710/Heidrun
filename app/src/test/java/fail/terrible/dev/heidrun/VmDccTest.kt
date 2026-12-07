@@ -20,6 +20,7 @@ package fail.terrible.dev.heidrun
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -80,6 +81,19 @@ class VmDccTest : VmTest() {
         h.waitFor { h.offers().isEmpty() }
         assertTrue(h.lines("*server*").any { "notes.txt" in it })
         assertTrue(h.vm.state.value.dccTransfers.isEmpty())
+    }
+
+    @Test
+    fun rejectingKeepsWhatWasReceivedButDoesntResumeIt() {
+        // As irssi and HexChat: a partial file is yours, and may be all you have of it.
+        val h = dcc()
+        val part = java.io.File.createTempFile("notes", ".txt").apply { writeText("half"); deleteOnExit() }
+        h.vm.dccPartials.put(PartialTransfer("bob", "notes.txt", 100, part.path, 4))
+        h.offer()
+        h.vm.rejectDcc(h.offers().single())
+        h.waitFor { h.offers().isEmpty() }
+        assertTrue(part.exists())
+        assertNull(h.vm.dccPartials.get("bob", "notes.txt", 100))
     }
 
     @Test

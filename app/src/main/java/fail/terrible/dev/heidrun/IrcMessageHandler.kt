@@ -48,6 +48,7 @@ internal suspend fun IrcClient.handleMessageCommand(
                 if (!playbackHistory && old != null && newNick != null && nickEquals(old, currentNick)) {
                     currentNick = newNick
                 }
+                if (!playbackHistory && old != null) regainingNick?.let { if (nickEquals(old, it)) nickFreed.trySend(Unit) }
             }
 
             "PRIVMSG" -> onPrivmsg(out, msg, irc, serverTimeMs, playbackHistory, nowMs)
@@ -62,6 +63,7 @@ internal suspend fun IrcClient.handleMessageCommand(
 
             "QUIT" -> {
                 val nick = msg.prefixNick() ?: return
+                if (!playbackHistory) regainingNick?.let { if (nickEquals(nick, it)) nickFreed.trySend(Unit) }
                 // A QUIT in a netsplit batch is still a quit, for the member lists; it's also kept
                 // for the one line naming everyone, shown in its place if Fold netsplits is on.
                 val batchId = msg.tags["batch"]

@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ prosi o identyfikację: ponowne logowanie</string>
     <string name="vm_quakenet_no_challenge">Q nie zaoferował %1$s, więc hasło nie zostało wysłane.</string>
     <string name="setting_nick_regain">Odzyskuj główny nick</string>
-    <string name="setting_nick_regain_desc">Gdy łączysz się z zapasowym nickiem, bo Twój jest zajęty, przez kilka minut próbuje wrócić do Twojego.</string>
+    <string name="setting_nick_regain_desc">Gdy łączysz się z zapasowym nickiem, bo Twój jest zajęty, próbuje wrócić do Twojego: od razu, gdy ten, kto go używa, wyjdzie lub zmieni nick, a do tego czasu co 30 sekund.</string>
     <string name="setting_enable_notifications">Pokazuj powiadomienia</string>
     <string name="notif_group_alerts">Alerty</string>
     <string name="dnd_title">Nie przeszkadzać</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(poczekaj na pełne połączenie i spróbuj ponownie)</string>
     <string name="core_reg_hint_temp_unavailable">(spróbuj później)</string>
     <string name="core_age_plaintext_refused">+AGE jest włączone dla %1$s, ale ta wiadomość nie była zaszyfrowana, więc NIE została wysłana (Heidrun nie wyśle jej otwartym tekstem). Wyłącz tutaj +AGE, aby rozmawiać normalnie.</string>
-    <string name="core_nick_still_in_use">%1$s jest nadal zajęty; ponawianie odbywa się po cichu w tle (zawieszona sesja zwykle znika w ciągu kilku minut).</string>
-    <string name="core_nick_gave_up">Zaprzestano prób odzyskania %1$s, nick jest nadal zajęty. Użyj /nick %1$s, aby spróbować ponownie.</string>
     <string name="core_oversize_line_dropped">Odrzucono zbyt duży przychodzący wiersz IRC (&gt;32 KiB). Połączenie utrzymane; kolejne odrzucenia będą ciche.</string>
     <string name="core_sasl_handler_error">Błąd obsługi SASL: %1$s</string>
     <string name="core_monitor_list_full_rejected">Lista MONITOR jest pełna (limit: %1$s). Nie udało się dodać: %2$s</string>

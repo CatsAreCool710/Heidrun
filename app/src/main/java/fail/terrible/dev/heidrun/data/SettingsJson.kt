@@ -380,7 +380,7 @@ internal object SettingsJson {
                 ctcpRepliesEnabled = o.optBoolean("ctcpRepliesEnabled", true),
                 ctcpVersionReply = o.optString("ctcpVersionReply", ""),
                 ctcpUserinfoReply = o.optString("ctcpUserinfoReply", ""),
-                nickRegainEnabled = o.optBoolean("nickRegainEnabled", true),
+                nickRegainEnabled = o.optBoolean("nickRegainEnabled", false),
                 ownNickColorInt = o.opt("ownNickColorInt")?.let { (it as? Int) ?: (it as? Long)?.toInt() },
                 mircColorsEnabled = o.optBoolean("mircColorsEnabled", true),
                 ansiColorsEnabled = o.optBoolean("ansiColorsEnabled", true),

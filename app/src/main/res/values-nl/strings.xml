@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ vraagt je te identificeren: opnieuw inloggen</string>
     <string name="vm_quakenet_no_challenge">Q bood %1$s niet aan, dus je wachtwoord is niet verstuurd.</string>
     <string name="setting_nick_regain">Primaire nick heroveren</string>
-    <string name="setting_nick_regain_desc">Als je verbindt met een alternatieve nick omdat de jouwe bezet is, wordt een paar minuten lang geprobeerd terug te wisselen.</string>
+    <string name="setting_nick_regain_desc">Als je verbindt met een alternatieve nick omdat de jouwe bezet is, wordt geprobeerd terug te wisselen: meteen wanneer wie hem heeft vertrekt of van nick wisselt, en tot dan elke 30 seconden.</string>
     <string name="setting_enable_notifications">Meldingen tonen</string>
     <string name="notif_group_alerts">Meldingen</string>
     <string name="dnd_title">Niet storen</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(wacht tot de verbinding volledig tot stand is gekomen en probeer het opnieuw)</string>
     <string name="core_reg_hint_temp_unavailable">(probeer het later opnieuw)</string>
     <string name="core_age_plaintext_refused">+AGE staat aan voor %1$s, maar dit bericht was niet versleuteld en is daarom NIET verstuurd (Heidrun zet het niet onversleuteld op de lijn). Schakel +AGE hier uit om normaal te chatten.</string>
-    <string name="core_nick_still_in_use">%1$s is nog steeds in gebruik; er wordt stilletjes op de achtergrond opnieuw geprobeerd (een blijven hangen sessie verdwijnt meestal binnen een paar minuten).</string>
-    <string name="core_nick_gave_up">Gestopt met pogingen om %1$s te heroveren, nog steeds in gebruik. Gebruik /nick %1$s om het opnieuw te proberen.</string>
     <string name="core_oversize_line_dropped">Een te grote binnenkomende IRC-regel is genegeerd (&gt;32 KiB). De verbinding blijft in stand; volgende gevallen worden stil afgehandeld.</string>
     <string name="core_sasl_handler_error">Fout in de SASL-afhandeling: %1$s</string>
     <string name="core_monitor_list_full_rejected">De MONITOR-lijst is vol (limiet: %1$s). Kon niet toevoegen: %2$s</string>

@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ が認証を求めています: 再ログインします</string>
     <string name="vm_quakenet_no_challenge">Q が %1$s を提示しなかったため、パスワードは送信されませんでした。</string>
     <string name="setting_nick_regain">主ニックを取り戻す</string>
-    <string name="setting_nick_regain_desc">ニックが使用中のため代替ニックで接続した場合、数分間元のニックへの切り替えを試み続けます。</string>
+    <string name="setting_nick_regain_desc">ニックが使用中のため代替ニックで接続した場合、元のニックへの切り替えを試み続けます。使っている人が退出するかニックを変えたらすぐに、それまでは30秒ごとに試みます。</string>
     <string name="setting_enable_notifications">通知を表示</string>
     <string name="notif_group_alerts">アラート</string>
     <string name="dnd_title">おやすみモード</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(接続が完了するまで待ってからもう一度お試しください)</string>
     <string name="core_reg_hint_temp_unavailable">(しばらくしてからもう一度お試しください)</string>
     <string name="core_age_plaintext_refused">%1$s では +AGE が有効ですが、このメッセージは暗号化されていなかったため送信しませんでした (Heidrun は平文で流しません)。通常どおり会話するには、ここで +AGE をオフにしてください。</string>
-    <string name="core_nick_still_in_use">%1$s はまだ使用中です。バックグラウンドで静かに再試行しています (残っているセッションはたいてい数分で解消します)。</string>
-    <string name="core_nick_gave_up">%1$s の取り戻しを断念しました。まだ使用中です。もう一度試すには /nick %1$s を使ってください。</string>
     <string name="core_oversize_line_dropped">大きすぎる受信 IRC 行を破棄しました (32KiB 超)。接続は維持されます。以降の破棄は通知しません。</string>
     <string name="core_sasl_handler_error">SASL 処理のエラー: %1$s</string>
     <string name="core_monitor_list_full_rejected">MONITOR リストがいっぱいです (上限: %1$s)。追加できませんでした: %2$s</string>

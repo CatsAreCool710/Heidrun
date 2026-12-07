@@ -209,6 +209,8 @@ internal class IrcTestHarness(
     echoes: Boolean = true,
     /** The server answers as a network would; off for a test that sends every answer itself. */
     simulate: Boolean = true,
+    /** Settings of the client's own, made before it connects. */
+    setup: (IrcClient) -> Unit = {},
 ) {
     val server = FakeIrcServer(caps, welcome, echoes, simulate)
     val client = IrcClient(
@@ -223,6 +225,7 @@ internal class IrcTestHarness(
     private val scope = CoroutineScope(Dispatchers.IO)
 
     init {
+        setup(client)
         client.strings = { id, _ -> "s$id" }
         client.plurals = { id, q, _ -> "p$id/$q" }
         scope.launch { client.events().collect { events.add(it) } }

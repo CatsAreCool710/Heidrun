@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ pide que te identifiques: iniciando sesión de nuevo</string>
     <string name="vm_quakenet_no_challenge">Q no ofreció %1$s, así que tu contraseña no se envió.</string>
     <string name="setting_nick_regain">Recuperar el nick principal</string>
-    <string name="setting_nick_regain_desc">Si te conectas con un nick alternativo porque el tuyo está ocupado, sigue intentando volver a él durante unos minutos.</string>
+    <string name="setting_nick_regain_desc">Si te conectas con un nick alternativo porque el tuyo está ocupado, sigue intentando volver a él: en cuanto quien lo tiene se va o cambia de nick, y cada 30 segundos hasta entonces.</string>
     <string name="setting_enable_notifications">Mostrar notificaciones</string>
     <string name="notif_group_alerts">Avisos</string>
     <string name="dnd_title">No molestar</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(espera a estar conectado del todo e inténtalo de nuevo)</string>
     <string name="core_reg_hint_temp_unavailable">(inténtalo más tarde)</string>
     <string name="core_age_plaintext_refused">+AGE está activo para %1$s pero este mensaje no iba cifrado, así que NO se ha enviado (Heidrun no lo pondrá en claro en la red). Desactiva +AGE aquí para chatear con normalidad.</string>
-    <string name="core_nick_still_in_use">%1$s sigue en uso; se reintentará en silencio en segundo plano (una sesión colgada suele liberarse en unos minutos).</string>
-    <string name="core_nick_gave_up">Se abandona el intento de recuperar %1$s, sigue en uso. Usa /nick %1$s para reintentarlo.</string>
     <string name="core_oversize_line_dropped">Se descartó una línea IRC entrante demasiado larga (&gt;32 KiB). La conexión sigue abierta; los siguientes descartes serán silenciosos.</string>
     <string name="core_sasl_handler_error">Error del gestor SASL: %1$s</string>
     <string name="core_monitor_list_full_rejected">La lista MONITOR está llena (límite: %1$s). No se pudo añadir: %2$s</string>

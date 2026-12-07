@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ가 인증을 요청함: 다시 로그인합니다</string>
     <string name="vm_quakenet_no_challenge">Q가 %1$s을(를) 제공하지 않아 비밀번호를 보내지 않았습니다.</string>
     <string name="setting_nick_regain">기본 닉 되찾기</string>
-    <string name="setting_nick_regain_desc">닉이 사용 중이라 대체 닉으로 접속한 경우, 몇 분 동안 원래 닉으로 되돌아가기를 계속 시도합니다.</string>
+    <string name="setting_nick_regain_desc">닉이 사용 중이라 대체 닉으로 접속한 경우, 원래 닉으로 되돌아가기를 계속 시도합니다. 사용 중인 사람이 나가거나 닉을 바꾸면 즉시, 그 전까지는 30초마다 시도합니다.</string>
     <string name="setting_enable_notifications">알림 표시</string>
     <string name="notif_group_alerts">알림 받기</string>
     <string name="dnd_title">방해 금지</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(완전히 연결될 때까지 기다렸다가 다시 시도하세요)</string>
     <string name="core_reg_hint_temp_unavailable">(나중에 다시 시도하세요)</string>
     <string name="core_age_plaintext_refused">%1$s에 +AGE가 켜져 있지만 이 메시지는 암호화되지 않아 전송하지 않았습니다 (Heidrun는 평문으로 내보내지 않습니다). 평소처럼 대화하려면 여기서 +AGE를 끄세요.</string>
-    <string name="core_nick_still_in_use">%1$s은(는) 아직 사용 중입니다. 백그라운드에서 조용히 다시 시도합니다 (남아 있는 세션은 보통 몇 분 안에 정리됩니다).</string>
-    <string name="core_nick_gave_up">%1$s 되찾기를 중단했습니다. 아직 사용 중입니다. 다시 시도하려면 /nick %1$s 명령을 쓰세요.</string>
     <string name="core_oversize_line_dropped">너무 큰 수신 IRC 줄을 버렸습니다 (32KiB 초과). 연결은 유지되며, 이후 폐기는 알리지 않습니다.</string>
     <string name="core_sasl_handler_error">SASL 처리 오류: %1$s</string>
     <string name="core_monitor_list_full_rejected">MONITOR 목록이 가득 찼습니다 (제한: %1$s). 추가하지 못했습니다: %2$s</string>

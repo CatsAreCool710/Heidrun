@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ kimlik doğrulama istedi: yeniden giriş yapılıyor</string>
     <string name="vm_quakenet_no_challenge">Q %1$s sunmadı, bu yüzden parolan gönderilmedi.</string>
     <string name="setting_nick_regain">Birincil nick\'i geri al</string>
-    <string name="setting_nick_regain_desc">Nick\'in kullanımda olduğu için yedek bir nick ile bağlandığında, birkaç dakika boyunca kendi nick\'ine dönmeyi dener.</string>
+    <string name="setting_nick_regain_desc">Nick\'in kullanımda olduğu için yedek bir nick ile bağlandığında, kendi nick\'ine dönmeyi denemeye devam eder: onu kullanan çıktığında ya da nick değiştirdiğinde hemen, o zamana kadar da 30 saniyede bir.</string>
     <string name="setting_enable_notifications">Bildirimleri göster</string>
     <string name="notif_group_alerts">Uyarılar</string>
     <string name="dnd_title">Rahatsız etmeyin</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(tam olarak bağlanmayı bekleyip yeniden deneyin)</string>
     <string name="core_reg_hint_temp_unavailable">(daha sonra yeniden deneyin)</string>
     <string name="core_age_plaintext_refused">%1$s için +AGE açık ancak bu mesaj şifrelenmemişti, bu yüzden gönderilmedi (Heidrun onu ağa açık biçimde koymaz). Normal sohbet için +AGE özelliğini burada kapatın.</string>
-    <string name="core_nick_still_in_use">%1$s hâlâ kullanımda; arka planda sessizce yeniden deneniyor (askıda kalan oturum genellikle birkaç dakika içinde temizlenir).</string>
-    <string name="core_nick_gave_up">%1$s geri alınmaya çalışılmaktan vazgeçildi, hâlâ kullanımda. Yeniden denemek için /nick %1$s kullanın.</string>
     <string name="core_oversize_line_dropped">Aşırı büyük bir gelen IRC satırı atıldı (&gt;32 KiB). Bağlantı korundu; sonraki atmalar sessiz olacak.</string>
     <string name="core_sasl_handler_error">SASL işleyici hatası: %1$s</string>
     <string name="core_monitor_list_full_rejected">MONITOR listesi dolu (sınır: %1$s). Eklenemedi: %2$s</string>

@@ -806,7 +806,7 @@ data class UiSettings(
     /** Own CTCP USERINFO and FINGER reply; blank for the real name. */
     val ctcpUserinfoReply: String = "",
     /** Switch back to the configured nick after connecting on a fallback. */
-    val nickRegainEnabled: Boolean = true,
+    val nickRegainEnabled: Boolean = false,
     /**
      * Custom colour for your own nick, stored as ARGB int (e.g. 0xFF_FF6600.toInt()).
      * Null means "Auto" - let [NickColors.colorForNick] pick a colour from the hash,

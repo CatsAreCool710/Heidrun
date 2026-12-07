@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ asked you to identify: logging in again</string>
     <string name="vm_quakenet_no_challenge">Q didn\'t offer %1$s, so your password wasn\'t sent.</string>
     <string name="setting_nick_regain">Regain primary nick</string>
-    <string name="setting_nick_regain_desc">When you connect on an alternate nick because yours is taken, keep trying to switch back to it for a few minutes.</string>
+    <string name="setting_nick_regain_desc">When you connect on an alternate nick because yours is taken, keep trying to switch back to it: at once when whoever has it leaves or changes nick, and every 30 seconds until then.</string>
     <string name="setting_enable_notifications">Show notifications</string>
     <string name="notif_group_alerts">Alerts</string>
     <string name="dnd_title">Do not disturb</string>
@@ -2433,8 +2433,6 @@
     <string name="core_reg_hint_not_connected">(wait until fully connected, then try again)</string>
     <string name="core_reg_hint_temp_unavailable">(try again later)</string>
     <string name="core_age_plaintext_refused">+AGE is on for %1$s but this message wasn\'t encrypted, so it was NOT sent (Heidrun will not put it on the wire in the clear). Turn off +AGE here to chat normally.</string>
-    <string name="core_nick_still_in_use">%1$s is still in use; retrying quietly in the background (a lingering session usually clears within a few minutes).</string>
-    <string name="core_nick_gave_up">Gave up trying to regain %1$s, still in use. Use /nick %1$s to retry.</string>
     <string name="core_oversize_line_dropped">Dropped an oversize inbound IRC line (&gt;32 KiB). Connection kept alive; further drops will be silent.</string>
     <string name="core_sasl_handler_error">SASL handler error: %1$s</string>
     <string name="core_monitor_list_full_rejected">MONITOR list is full (limit: %1$s). Could not add: %2$s</string>

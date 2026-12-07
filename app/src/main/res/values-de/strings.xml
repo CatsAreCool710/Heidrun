@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ möchte, dass du dich identifizierst: erneute Anmeldung</string>
     <string name="vm_quakenet_no_challenge">Q hat %1$s nicht angeboten, daher wurde dein Passwort nicht gesendet.</string>
     <string name="setting_nick_regain">Primären Nick zurückerlangen</string>
-    <string name="setting_nick_regain_desc">Wenn du mit einem Ausweich-Nick verbindest, weil deiner belegt ist, wird einige Minuten lang versucht, zu ihm zurückzuwechseln.</string>
+    <string name="setting_nick_regain_desc">Wenn du mit einem Ausweich-Nick verbindest, weil deiner belegt ist, wird weiter versucht, zu ihm zurückzuwechseln: sofort, wenn ihn jemand freigibt oder den Nick wechselt, und bis dahin alle 30 Sekunden.</string>
     <string name="setting_enable_notifications">Benachrichtigungen anzeigen</string>
     <string name="notif_group_alerts">Hinweise</string>
     <string name="dnd_title">Nicht stören</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(warte, bis die Verbindung vollständig steht, und versuche es dann erneut)</string>
     <string name="core_reg_hint_temp_unavailable">(versuche es später erneut)</string>
     <string name="core_age_plaintext_refused">+AGE ist für %1$s aktiv, aber diese Nachricht war nicht verschlüsselt, daher wurde sie NICHT gesendet (Heidrun überträgt sie nicht im Klartext). Schalte +AGE hier aus, um normal zu chatten.</string>
-    <string name="core_nick_still_in_use">%1$s ist noch in Verwendung; es wird im Hintergrund still weiter versucht (eine hängende Sitzung löst sich meist innerhalb weniger Minuten auf).</string>
-    <string name="core_nick_gave_up">Zurückerlangen von %1$s aufgegeben, der Nick ist weiterhin in Verwendung. Nutze /nick %1$s für einen neuen Versuch.</string>
     <string name="core_oversize_line_dropped">Eine übergroße eingehende IRC-Zeile (&gt;32 KiB) wurde verworfen. Die Verbindung bleibt bestehen; weitere Verwerfungen erfolgen stillschweigend.</string>
     <string name="core_sasl_handler_error">Fehler im SASL-Handler: %1$s</string>
     <string name="core_monitor_list_full_rejected">Die MONITOR-Liste ist voll (Limit: %1$s). Nicht hinzugefügt: %2$s</string>

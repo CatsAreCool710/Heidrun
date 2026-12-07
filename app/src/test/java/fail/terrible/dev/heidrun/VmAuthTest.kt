@@ -351,6 +351,7 @@ class VmAuthTest : VmTest() {
             }
         },
         network = { this.services = services; account("me", "hunter2"); user("me") },
+        settings = { copy(nickRegainEnabled = true) },
     )
 
     private fun VmHarness.nick() = vm.state.value.connections[netId]?.myNick
@@ -359,30 +360,8 @@ class VmAuthTest : VmTest() {
     private fun VmHarness.onFallback() = waitFor { nick() == "me2" }
 
     @Test
-    fun ghostFreesYourNickOnAthemeAndErgo() {
-        for (s in listOf(FakeIrcState.Services.ATHEME, FakeIrcState.Services.ERGO)) {
-            val h = nickHeld(s)
-            h.onFallback()
-            h.waitFor(20_000) { h.nick() == "me" }
-            assertTrue(s.name, h.server.pending().any { it == "PRIVMSG NickServ :GHOST me" })
-            assertTrue(s.name, h.server.pending().none { "RECOVER" in it || "hunter2" in it })
-            h.close()
-        }
-    }
-
-    @Test
-    fun recoverFreesItOnAnope() {
-        val h = nickHeld(FakeIrcState.Services.ANOPE)
-        h.onFallback()
-        h.waitFor(20_000) { h.nick() == "me" }
-        // GHOST first, which Anope 2 doesn't know, then its own RECOVER.
-        assertTrue(h.server.pending().toString(), h.server.pending().any { it == "PRIVMSG NickServ :GHOST me" })
-        assertTrue(h.server.pending().toString(), h.server.pending().any { it == "PRIVMSG NickServ :RECOVER me" })
-    }
-
-    @Test
-    fun notLoggedInNickServIsntAsked() {
-        val h = nickHeld(FakeIrcState.Services.ATHEME, sasl = false)
+    fun nickServIsntAsked() {
+        val h = nickHeld(FakeIrcState.Services.ATHEME)
         h.sent { it == "NICK me" }
         val until = System.currentTimeMillis() + 6_000
         h.waitFor(10_000) { System.currentTimeMillis() > until }

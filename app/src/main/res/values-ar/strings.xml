@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">طلب NickServ تعريفك: يُعاد تسجيل الدخول</string>
     <string name="vm_quakenet_no_challenge">لم يعرض Q الخوارزمية %1$s، لذلك لم تُرسل كلمة مرورك.</string>
     <string name="setting_nick_regain">استعادة النيك الأساسي</string>
-    <string name="setting_nick_regain_desc">عند الاتصال بنيك بديل لأن نيكك مستخدم، يواصل المحاولة للعودة إليه لبضع دقائق.</string>
+    <string name="setting_nick_regain_desc">عند الاتصال بنيك بديل لأن نيكك مستخدم، يواصل المحاولة للعودة إليه: فورًا عندما يغادر من يستخدمه أو يغيّر نيكه، وكل 30 ثانية حتى ذلك الحين.</string>
     <string name="setting_enable_notifications">إظهار الإشعارات</string>
     <string name="notif_group_alerts">التنبيهات</string>
     <string name="dnd_title">عدم الإزعاج</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(انتظر حتى يكتمل الاتصال، ثم حاول مرة أخرى)</string>
     <string name="core_reg_hint_temp_unavailable">(حاول مرة أخرى لاحقاً)</string>
     <string name="core_age_plaintext_refused">‏+AGE مفعّل لـ %1$s لكن هذه الرسالة لم تكن مشفّرة، لذا لم تُرسل (لن يضعها Heidrun على الشبكة كنص واضح). عطّل +AGE هنا للدردشة بشكل طبيعي.</string>
-    <string name="core_nick_still_in_use">‏%1$s ما زال مستخدماً؛ تُعاد المحاولة بهدوء في الخلفية (عادةً ما تنتهي الجلسة العالقة خلال بضع دقائق).</string>
-    <string name="core_nick_gave_up">توقفت محاولات استعادة %1$s، وما زال مستخدماً. استخدم ‎/nick %1$s لإعادة المحاولة.</string>
     <string name="core_oversize_line_dropped">أُسقط سطر IRC وارد كبير جداً (&gt;32 كيبيبايت). تم إبقاء الاتصال؛ وستكون عمليات الإسقاط اللاحقة صامتة.</string>
     <string name="core_sasl_handler_error">خطأ في معالج SASL: %1$s</string>
     <string name="core_monitor_list_full_rejected">قائمة MONITOR ممتلئة (الحد: %1$s). تعذّرت الإضافة: %2$s</string>

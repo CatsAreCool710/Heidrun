@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ просить ідентифікуватися: повторний вхід</string>
     <string name="vm_quakenet_no_challenge">Q не запропонував %1$s, тому пароль не надіслано.</string>
     <string name="setting_nick_regain">Повертати основний нік</string>
-    <string name="setting_nick_regain_desc">Якщо ви підключилися під запасним ніком, бо ваш зайнятий, кілька хвилин намагатися повернути його.</string>
+    <string name="setting_nick_regain_desc">Якщо ви підключилися під запасним ніком, бо ваш зайнятий, продовжувати спроби повернути його: одразу, коли той, хто його має, вийде або змінить нік, а доти що 30 секунд.</string>
     <string name="setting_enable_notifications">Показувати сповіщення</string>
     <string name="notif_group_alerts">Оповіщення</string>
     <string name="dnd_title">Не турбувати</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(дочекайтеся повного підключення, потім спробуйте ще раз)</string>
     <string name="core_reg_hint_temp_unavailable">(спробуйте пізніше)</string>
     <string name="core_age_plaintext_refused">+AGE увімкнено для %1$s, але це повідомлення не було зашифровано, тому його НЕ надіслано (Heidrun не передає його у відкритому вигляді). Вимкніть +AGE тут, щоб спілкуватися звичайним чином.</string>
-    <string name="core_nick_still_in_use">%1$s досі зайнято; повторні спроби виконуються тихо у фоні (зависла сесія зазвичай звільняється протягом кількох хвилин).</string>
-    <string name="core_nick_gave_up">Спроби повернути %1$s припинено, нік досі зайнято. Скористайтеся /nick %1$s для повторної спроби.</string>
     <string name="core_oversize_line_dropped">Відкинуто завелику вхідну лінію IRC (&gt;32 КіБ). З\'єднання збережено; подальші відкидання будуть без повідомлень.</string>
     <string name="core_sasl_handler_error">Помилка обробника SASL: %1$s</string>
     <string name="core_monitor_list_full_rejected">Список MONITOR заповнений (обмеження: %1$s). Не вдалося додати: %2$s</string>

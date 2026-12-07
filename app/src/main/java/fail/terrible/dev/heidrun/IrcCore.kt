@@ -88,7 +88,13 @@ class IrcClient(val config: IrcConfig) {
     @Volatile var rawLogEnabled = false
 
     /** Try to switch back to the configured nick after registering on a fallback. Applied live. */
-    @Volatile var nickRegainEnabled = true
+    @Volatile var nickRegainEnabled = false
+
+    /** The nick being regained, while it is; a 435 clears it, which stops the regaining. */
+    @Volatile internal var regainingNick: String? = null
+
+    /** Told when whoever has [regainingNick] quits or changes nick, so it's asked for at once. */
+    internal val nickFreed = Channel<Unit>(Channel.CONFLATED)
 
     /** Latched when the server refuses nick changes outright (Ergo strict nick-reservation). */
     @Volatile internal var nickChangeRefused = false
@@ -2902,6 +2908,13 @@ class IrcClient(val config: IrcConfig) {
 				// A hard refusal of a nick change. Some IRCd's answer /NICK with 400 ERR_UNKNOWNERROR
 				// "NICK :You must use your account name as your nickname" when nick-reservation
 				// is strict; other ircds use 447 ERR_CANTCHANGENICK. Retrying can never succeed
+				// 435, banned on a channel, so no nick change while that lasts: stop regaining, as
+				// ZNC's keepnick does. The server's reason is shown as it is.
+				if (msg.command == "435" && regainingNick != null) {
+					regainingNick = null
+					nickFreed.trySend(Unit)
+				}
+
 				if ((msg.command == "400" && msg.params.getOrNull(1).equals("NICK", true)) ||
 					msg.command == "447"
 				) {

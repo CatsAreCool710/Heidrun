@@ -110,14 +110,10 @@ object ConnectionConstants {
 
     // ---- Primary-nick reclaim (after registering on a fallback/alt nick) ----
     // When the configured nick was taken at registration (usually our own ghost session
-    // after a mobile reconnect), retry NICK <primary> with exponential backoff until it
-    // frees up, the user takes manual control, or we give up.
+    // after a mobile reconnect), retry NICK <primary> until it frees up or the user takes
+    // manual control.
     const val NICK_RECLAIM_INITIAL_DELAY_MS = 3_000L   // let SASL/services reclaim & a fast ghost ping-timeout settle
     const val NICK_RECLAIM_RESPONSE_GRACE_MS = 2_000L  // wait for the server to confirm the NICK or reply 433/437
-    // After the first attempt fails, retry quiety until the server's ping-timeout (~180s, see
-    // PING_TIMEOUT_MS), so there's nothing to announce in between
+    // Between attempts, as ZNC's keepnick; a quit or nick change by whoever has it is sooner.
     const val NICK_RECLAIM_RETRY_INTERVAL_MS = 30_000L
-    // Keep retrying for ~2× the ping-timeout, comfortably past when a ghost should clear. If
-    // the nick is still held after that, it's likely a real user, so stop and tell the user.
-    const val NICK_RECLAIM_TOTAL_WINDOW_MS = 360_000L
 }

@@ -177,31 +177,63 @@ class IrcClientNumericsTest {
         // Not a bouncer, which keeps the nick itself.
         configure = { it.copy(isBouncer = false) },
         echoes = false, simulate = false,
+        setup = { it.nickRegainEnabled = true },
     ).also {
         harnesses += it
         it.client.strings = { id, args -> "$id(" + args.joinToString("|") + ")" }
+        // The NICK sent to register, so what's expected next is a try to regain it.
+        it.server.expect { l -> l == "NICK me" }
     }
 
     @Test
-    fun loggedInTheOldSessionIsGhostedAndTheNickTaken() {
-        val h = onAFallbackNick()
-        h.server.send(":srv 900 me_ me_!u@h acct :You are now logged in as acct")
-        h.server.expect { it == "PRIVMSG NickServ :GHOST me" }
-        h.server.expect { it == "NICK me" }
-        h.server.send(":me_!u@h NICK :me")
-        h.await<IrcEvent.ServerText> { it.text == "*** ${R.string.core_regained_nick}(me)" }
-        // No password goes with it: services free a nick only for the account that owns it.
-        assertTrue(h.server.pending().filter { it.startsWith("PRIVMSG NickServ") }
-            .all { it == "PRIVMSG NickServ :GHOST me" || it == "PRIVMSG NickServ :RECOVER me" })
+    fun regainingIsOffUntilTurnedOn() {
+        assertFalse(UiSettings().nickRegainEnabled)
+        assertFalse(fail.terrible.dev.heidrun.data.SettingsJson.parseSettings("{}").nickRegainEnabled)
+        assertFalse(IrcClient(IrcConfig(host = "h", port = 6667, useTls = false, allowInvalidCerts = false,
+            nick = "me", altNick = null, username = "u", realname = "r")).nickRegainEnabled)
     }
 
     @Test
-    fun notLoggedInItAsksOnceThenWaits() {
+    fun whenItsHolderQuitsTheNickIsAskedForAtOnce() {
         val h = onAFallbackNick()
         h.await<IrcEvent.ServerText> { it.text == "*** ${R.string.core_regaining_nick}(me)" }
         h.server.expect { it == "NICK me" }
-        h.await<IrcEvent.ServerText> { it.text == "*** ${R.string.core_nick_still_in_use}(me)" }
-        assertFalse(h.server.pending().any { "GHOST" in it || "RECOVER" in it })
+        // Long before the next try, 30 seconds on.
+        h.server.send(":me!u@old.host QUIT :Ping timeout: 180 seconds")
+        h.server.expect { it == "NICK me" }
+        h.server.send(":me_!u@h NICK :me")
+        h.await<IrcEvent.ServerText> { it.text == "*** ${R.string.core_regained_nick}(me)" }
+    }
+
+    @Test
+    fun whenItsHolderChangesNickTheNickIsAskedForAtOnce() {
+        val h = onAFallbackNick()
+        h.server.expect { it == "NICK me" }
+        h.server.send(":me!u@else.host NICK :someone")
+        h.server.expect { it == "NICK me" }
+    }
+
+    @Test
+    fun nickServIsntAskedEvenLoggedIn() {
+        // As ZNC's keepnick: only NICK is sent. Freeing a nick from someone is yours to ask.
+        val h = onAFallbackNick()
+        h.server.send(":srv 900 me_ me_!u@h acct :You are now logged in as acct")
+        assertEquals("NICK me", h.server.expect { "NickServ" in it || it == "NICK me" })
+        // Past when GHOST once followed it.
+        Thread.sleep(2_500)
+        assertFalse(h.server.pending().any { "NickServ" in it })
+    }
+
+    @Test
+    fun bannedFromChangingNickItStops() {
+        val h = onAFallbackNick()
+        h.server.expect { it == "NICK me" }
+        h.server.send(":srv 435 me_ me #c :Cannot change nickname while banned on channel")
+        h.sync("banned")
+        h.server.send(":me!u@old.host QUIT :Ping timeout: 180 seconds")
+        h.sync("quit")
+        Thread.sleep(2_500)
+        assertFalse(h.server.pending().any { it == "NICK me" })
     }
 
     @Test

@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ chiede di identificarti: nuovo accesso in corso</string>
     <string name="vm_quakenet_no_challenge">Q non ha offerto %1$s, quindi la tua password non è stata inviata.</string>
     <string name="setting_nick_regain">Recupera il nick principale</string>
-    <string name="setting_nick_regain_desc">Se ti connetti con un nick alternativo perché il tuo è occupato, continua a provare a tornare al tuo per qualche minuto.</string>
+    <string name="setting_nick_regain_desc">Se ti connetti con un nick alternativo perché il tuo è occupato, continua a provare a tornare al tuo: subito quando chi lo usa esce o cambia nick, e ogni 30 secondi fino ad allora.</string>
     <string name="setting_enable_notifications">Mostra notifiche</string>
     <string name="notif_group_alerts">Avvisi</string>
     <string name="dnd_title">Non disturbare</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(attendi la connessione completa, poi riprova)</string>
     <string name="core_reg_hint_temp_unavailable">(riprova più tardi)</string>
     <string name="core_age_plaintext_refused">+AGE è attivo per %1$s ma questo messaggio non era cifrato, quindi NON è stato inviato (Heidrun non lo trasmette in chiaro). Disattiva +AGE qui per chattare normalmente.</string>
-    <string name="core_nick_still_in_use">%1$s è ancora in uso; nuovi tentativi in background senza avvisi (una sessione rimasta appesa si libera di solito in pochi minuti).</string>
-    <string name="core_nick_gave_up">Tentativi di recuperare %1$s abbandonati, è ancora in uso. Usa /nick %1$s per riprovare.</string>
     <string name="core_oversize_line_dropped">Scartata una riga IRC in arrivo troppo grande (&gt;32 KiB). Connessione mantenuta attiva; gli scarti successivi saranno silenziosi.</string>
     <string name="core_sasl_handler_error">Errore del gestore SASL: %1$s</string>
     <string name="core_monitor_list_full_rejected">La lista MONITOR è piena (limite: %1$s). Impossibile aggiungere: %2$s</string>

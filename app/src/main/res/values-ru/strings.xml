@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ просит идентифицироваться: повторный вход</string>
     <string name="vm_quakenet_no_challenge">Q не предложил %1$s, поэтому пароль не отправлен.</string>
     <string name="setting_nick_regain">Возвращать основной ник</string>
-    <string name="setting_nick_regain_desc">Если вы подключились под запасным ником, потому что ваш занят, несколько минут продолжать попытки вернуть его.</string>
+    <string name="setting_nick_regain_desc">Если вы подключились под запасным ником, потому что ваш занят, продолжать попытки вернуть его: сразу, когда его владелец выйдет или сменит ник, а до тех пор каждые 30 секунд.</string>
     <string name="setting_enable_notifications">Показывать уведомления</string>
     <string name="notif_group_alerts">Оповещения</string>
     <string name="dnd_title">Не беспокоить</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(дождитесь полного подключения и попробуйте снова)</string>
     <string name="core_reg_hint_temp_unavailable">(попробуйте позже)</string>
     <string name="core_age_plaintext_refused">+AGE включён для %1$s, но это сообщение не было зашифровано, поэтому оно НЕ отправлено (Heidrun не передаёт его в открытом виде). Выключите +AGE здесь, чтобы общаться обычным образом.</string>
-    <string name="core_nick_still_in_use">%1$s всё ещё занят; повторные попытки идут тихо в фоне (зависшая сессия обычно освобождается в течение нескольких минут).</string>
-    <string name="core_nick_gave_up">Попытки вернуть %1$s прекращены, ник всё ещё занят. Используйте /nick %1$s для повторной попытки.</string>
     <string name="core_oversize_line_dropped">Отброшена слишком большая входящая строка IRC (&gt;32 КиБ). Подключение сохранено; дальнейшие отбрасывания будут без уведомлений.</string>
     <string name="core_sasl_handler_error">Ошибка обработчика SASL: %1$s</string>
     <string name="core_monitor_list_full_rejected">Список MONITOR заполнен (ограничение: %1$s). Не удалось добавить: %2$s</string>

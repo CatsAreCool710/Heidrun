@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">NickServ 要求验证：正在重新登录</string>
     <string name="vm_quakenet_no_challenge">Q 未提供 %1$s，因此未发送你的密码。</string>
     <string name="setting_nick_regain">取回主昵称</string>
-    <string name="setting_nick_regain_desc">因昵称被占用而使用备用昵称连接时，在几分钟内持续尝试切换回原昵称。</string>
+    <string name="setting_nick_regain_desc">因昵称被占用而使用备用昵称连接时，持续尝试切换回原昵称：占用者离开或更改昵称时立即尝试，在此之前每 30 秒尝试一次。</string>
     <string name="setting_enable_notifications">显示通知</string>
     <string name="notif_group_alerts">提醒</string>
     <string name="dnd_title">勿扰</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">（请等待完全连接后重试）</string>
     <string name="core_reg_hint_temp_unavailable">（请稍后重试）</string>
     <string name="core_age_plaintext_refused">%1$s 已启用 +AGE，但这条消息未加密，因此没有发送（Heidrun 不会以明文发出）。若要正常聊天，请在此关闭 +AGE。</string>
-    <string name="core_nick_still_in_use">%1$s 仍被占用；正在后台静默重试（滞留的会话通常会在几分钟内释放）。</string>
-    <string name="core_nick_gave_up">已放弃取回 %1$s，该昵称仍被占用。可使用 /nick %1$s 重试。</string>
     <string name="core_oversize_line_dropped">已丢弃过大的传入 IRC 行（超过 32 KiB）。连接保持不变；后续丢弃不再提示。</string>
     <string name="core_sasl_handler_error">SASL 处理出错：%1$s</string>
     <string name="core_monitor_list_full_rejected">MONITOR 列表已满（上限：%1$s）。未能添加：%2$s</string>

@@ -24,6 +24,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.ProducerScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
 
 /** Handles one numeric reply: (message, server time, replayed as history, now). */
@@ -74,10 +75,10 @@ internal fun IrcClient.buildNumericHandlers(
         }
     )
 
-    // Reclaim the configured nick after reconnecting on a fallback. When the primary nick
-    // was taken at registration, most often our own ghost session lingering after a
-    // mobile/Wi-Fi reconnect; try once, then retry QUIETLY in the background until it
-    // frees, the user takes manual control, or we hit the give-up window.
+    // Regain the configured nick after connecting on a fallback, as ZNC's keepnick does: ask for
+    // it now, again the moment whoever has it quits or changes nick, and every 30 seconds
+    // between, quietly, until it's ours, you change nick yourself, or the server says it never
+    // will be. Nothing is asked of NickServ.
     suspend fun runNickReclaim() {
         // Set once the server tells us a nick change can never succeed on this connection
         // (account-locked nick). Cleared only by a reconnect, which rebuilds the client.
@@ -93,58 +94,24 @@ internal fun IrcClient.buildNumericHandlers(
         }
 
         send(IrcEvent.ServerText("*** " + tr(R.string.core_regaining_nick, target), code = "NICK"))
-        // Logged in to an account, as by SASL: NickServ can free the nick from an old session of
-        // yours now, rather than the server timing it out minutes later, as Halloy's ghost
-        // sequence does. GHOST on Atheme and Ergo; Anope 2 has RECOVER instead, so it follows
-        // while the nick is still taken. No password is sent: services free a nick only for the
-        // account that owns it, and say no otherwise.
-        val verbs = if (ownAccount != null) listOf("GHOST", "RECOVER") else emptyList()
-        for (verb in listOf(null) + verbs) {
-            if (verb != null) {
-                runCatching { writeLine("PRIVMSG ${config.nickServ} :$verb $target") }
+        regainingNick = target
+        try {
+            while (true) {
+                runCatching { writeLine("NICK $target") }
                 delay(ConnectionConstants.NICK_RECLAIM_RESPONSE_GRACE_MS)
-                // Anope's RECOVER may give us the nick itself.
                 if (nickEquals(currentNick, target)) {
                     send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
                     return
                 }
-                if (userClosing || !nickEquals(currentNick, fallback)) return
+                // Don't fight a deliberate /nick or a server-forced rename.
+                if (userClosing || nickChangeRefused || !nickRegainEnabled || !nickEquals(currentNick, fallback)) return
+                withTimeoutOrNull(ConnectionConstants.NICK_RECLAIM_RETRY_INTERVAL_MS) { nickFreed.receive() }
+                if (userClosing || nickChangeRefused || !nickRegainEnabled || regainingNick == null) return
+                if (!nickEquals(currentNick, fallback)) return
             }
-            runCatching { writeLine("NICK $target") }
-            delay(ConnectionConstants.NICK_RECLAIM_RESPONSE_GRACE_MS)
-            if (nickChangeRefused) return
-            if (nickEquals(currentNick, target)) {
-                send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
-                return
-            }
-            if (userClosing || !nickEquals(currentNick, fallback)) return
+        } finally {
+            regainingNick = null
         }
-
-        // Didn't free up immediately, almost always our own lingering session, which won't
-        // release the nick until the server times it out (~180s).
-        send(IrcEvent.ServerText(
-            "*** " + tr(R.string.core_nick_still_in_use, target), code = "NICK"))
-
-        val deadline = System.currentTimeMillis() + ConnectionConstants.NICK_RECLAIM_TOTAL_WINDOW_MS
-        while (System.currentTimeMillis() < deadline) {
-            delay(ConnectionConstants.NICK_RECLAIM_RETRY_INTERVAL_MS)
-            if (userClosing || nickChangeRefused || !nickRegainEnabled) return
-            if (nickEquals(currentNick, target)) {
-                send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
-                return
-            }
-            // Don't fight a deliberate /nick or a server-forced rename.
-            if (!nickEquals(currentNick, fallback)) return
-            runCatching { writeLine("NICK $target") }
-            delay(ConnectionConstants.NICK_RECLAIM_RESPONSE_GRACE_MS)
-            if (nickEquals(currentNick, target)) {
-                send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
-                return
-            }
-        }
-        send(IrcEvent.ServerText(
-            "*** " + tr(R.string.core_nick_gave_up, target),
-            code = "NICK"))
     }
 
     val numericHandlers: Map<String, NumericHandler> = mapOf(

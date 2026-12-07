@@ -505,7 +505,7 @@
     <string name="vm_identifying_again">A NickServ azonosítást kér: újbóli bejelentkezés</string>
     <string name="vm_quakenet_no_challenge">Q nem kínálta a(z) %1$s módszert, így a jelszavad nem lett elküldve.</string>
     <string name="setting_nick_regain">Elsődleges becenév visszaszerzése</string>
-    <string name="setting_nick_regain_desc">Ha foglalt a beceneved, és tartalék becenévvel csatlakozol, néhány percig próbál visszaváltani rá.</string>
+    <string name="setting_nick_regain_desc">Ha foglalt a beceneved, és tartalék becenévvel csatlakozol, tovább próbál visszaváltani rá: azonnal, amint aki használja kilép vagy becenevet vált, addig pedig 30 másodpercenként.</string>
     <string name="setting_enable_notifications">Értesítések megjelenítése</string>
     <string name="notif_group_alerts">Riasztások</string>
     <string name="dnd_title">Ne zavarjanak</string>
@@ -2445,8 +2445,6 @@
     <string name="core_reg_hint_not_connected">(várd meg a teljes kapcsolódást, majd próbáld újra)</string>
     <string name="core_reg_hint_temp_unavailable">(próbáld újra később)</string>
     <string name="core_age_plaintext_refused">A +AGE be van kapcsolva ehhez: %1$s, de ez az üzenet nem volt titkosítva, ezért NEM lett elküldve (a Heidrun nem küldi ki titkosítatlanul). A normál csevegéshez kapcsold ki itt a +AGE-t.</string>
-    <string name="core_nick_still_in_use">%1$s még mindig foglalt; a próbálkozás csendben folyik a háttérben (a bennragadt munkamenet általában néhány percen belül feloldódik).</string>
-    <string name="core_nick_gave_up">Feladtuk a becenév visszaszerzését: %1$s, még mindig foglalt. Az újrapróbálkozáshoz használd a /nick %1$s parancsot.</string>
     <string name="core_oversize_line_dropped">Egy túl nagy bejövő IRC sor eldobva (&gt;32 KiB). A kapcsolat megmarad; a további eldobások csendben történnek.</string>
     <string name="core_sasl_handler_error">SASL kezelési hiba: %1$s</string>
     <string name="core_monitor_list_full_rejected">A MONITOR lista megtelt (korlát: %1$s). Nem sikerült hozzáadni: %2$s</string>

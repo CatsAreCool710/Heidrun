@@ -42,7 +42,7 @@ When you quit or disconnect in Heidrun, ZNC treats it as Heidrun detaching: ZNC 
 
 ZNC keeps a buffer of recent lines for each channel and private message. How Heidrun gets them is set by **Playback**, shown with Server type at ZNC bouncer. It uses ZNC's playback module, which has to be loaded on ZNC; its instructions are with the module.
 
-- **Missed messages**, the default: once Heidrun has connected, it asks for every channel and private message at once, from the newest line it saw on that network. Heidrun remembers that place across restarts, so a reconnect doesn't repeat what you've read. Private messages are played too, which ZNC otherwise holds back. Joining a channel later doesn't ask again.
+- **Missed messages**, the default: once Heidrun has connected, it asks for every channel and private message at once, from the newest line it saw on that network. Heidrun remembers that place across restarts, so a reconnect doesn't repeat what you've read. Private messages are played too, which ZNC otherwise holds back. Joining a channel later doesn't ask again, except one you detached from: see [Detaching from a channel](#detaching-from-a-channel).
 - **Everything ZNC kept**: the whole of each buffer, every time you connect.
 - **Off**: Heidrun doesn't use the module, and ZNC plays its buffers its own way.
 
@@ -86,7 +86,7 @@ Heidrun asks ZNC for what you send from your other devices, so a channel or priv
 
 ## Detaching from a channel
 
-`/detach`, or **Detach from channel** in More actions, leaves a channel here while ZNC stays in it and keeps its history. With a screen reader, a channel in the buffer list has a Detach action too. `/join` brings it back. Heidrun offers this once ZNC is detected or chosen as the Server type.
+`/detach`, or **Detach from channel** in More actions, leaves a channel here while ZNC stays in it and keeps its history. With a screen reader, a channel in the buffer list has a Detach action too. `/join` brings it back, and with the playback module, what was said while you were away is played from the last line you saw there, as ZNC holds it back. Heidrun offers this once ZNC is detected or chosen as the Server type.
 
 ## Push notifications
 

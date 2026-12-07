@@ -157,11 +157,18 @@ class IrcClient(val config: IrcConfig) {
     /** Keys sent with outgoing JOINs, by casefolded channel, until the server confirms the join. */
     internal val joinKeys = java.util.concurrent.ConcurrentHashMap<String, String>()
 
-    /** Records the key for each keyed channel in an outgoing `JOIN <chans> [<keys>]`. */
+    /** Channels an outgoing JOIN asked for, by casefolded name, until the server confirms the join. */
+    internal val joinsSent: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    /**
+     * Records each channel in an outgoing `JOIN <chans> [<keys>]` in [joinsSent], and the key for
+     * each keyed one.
+     */
     private fun rememberJoinKeys(line: String) {
         if (!line.startsWith("JOIN ", ignoreCase = true)) return
         val args = line.substring(5).trim().split(' ').filter { it.isNotEmpty() }
         val chans = args.getOrNull(0)?.split(',') ?: return
+        chans.filter { it.isNotBlank() }.forEach { joinsSent += casefold(it.trim()) }
         val keys = args.getOrNull(1)?.split(',') ?: return
         chans.forEachIndexed { i, chan ->
             val key = keys.getOrNull(i)?.trim()
@@ -2742,6 +2749,7 @@ class IrcClient(val config: IrcConfig) {
         historyRequested.clear()
         namesRequested.clear()
         historyExpectUntil.clear()
+        joinsSent.clear()
         selfJoinServerMs.clear()
         serverClockOffsetMs = 0L
         serverClockFromEcho = false

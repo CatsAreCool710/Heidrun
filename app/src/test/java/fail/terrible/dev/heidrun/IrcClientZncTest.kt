@@ -54,6 +54,17 @@ class IrcClientZncTest {
     }
 
     @Test
+    fun rejoiningAChannelKeptWhileDetachedPlaysWhatItMissed() {
+        // ZNC holds a detached channel's buffer back on the rejoin, for a client with playback.
+        val h = znc(seen = mapOf("#chan" to 1200.25, "#other" to 1500.0))
+        h.server.expect { it.startsWith("ZNC *playback PLAY *") }
+        h.run { h.client.sendRaw("JOIN #chan") }
+        h.server.expect { it == "JOIN #chan" }
+        h.server.send(":me!u@h JOIN #chan")
+        assertEquals("ZNC *playback PLAY #chan 1200.251", h.server.expect { it.startsWith("ZNC *playback") })
+    }
+
+    @Test
     fun aFirstConnectionPlaysEverything() {
         val h = znc()
         assertEquals("ZNC *playback PLAY * 0", h.server.expect { it.startsWith("ZNC *playback") })

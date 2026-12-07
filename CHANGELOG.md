@@ -28,6 +28,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Ignoring someone through ZNC or another bouncer no longer adds them to the network's SILENCE list, which the bouncer's one connection shares, so it hid them from your other clients and the bouncer's log too, and stayed after you disconnected.
 - With Encoding at Automatic, once a connection is taken as UTF-8, a line in an old encoding reads as Windows-1252, as irssi reads it, where its accented letters showed as replacement characters.
 - A DCC file sent without its size is acknowledged in 32 bits, as irssi, HexChat and KVIrc do, where Heidrun sent 64 bits, which those senders misread.
+- Rejoining a channel you detached from on ZNC plays what was said while you were away, from the last line you saw there, with the playback module, which holds that back on a rejoin.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

@@ -86,6 +86,18 @@ internal suspend fun IrcClient.onJoin(
                 selfJoinServerMs[casefold(chan)] = serverTimeMs
             }
             val joinKey = if (nickEquals(nick, currentNick) && !chanHist) joinKeys.remove(casefold(chan)) else null
+            // Back in a channel ZNC kept while you were detached from it: with the playback
+            // module, ZNC holds its buffer back on the rejoin, and plays it once asked, now that
+            // the channel is attached again. From the last line seen there, as at connecting.
+            if (nickEquals(nick, currentNick) && !chanHist && joinsSent.remove(casefold(chan)) &&
+                isBouncer && irc.hasCap("znc.in/playback")
+            ) {
+                val fold = casefold(chan)
+                val from = if (config.zncPlayback == ZncPlayback.ALL) 0.0
+                    else zncLastSeen[fold] ?: config.zncLastSeen[fold] ?: zncNewestSeen()
+                historyExpectUntil[fold] = nowMs + 15_000L
+                zncCommandLine("*playback", "PLAY $chan ${zncTime(from)}")?.let { sendBackground(it) }
+            }
             send(
                 IrcEvent.Joined(
                     channel = chan,

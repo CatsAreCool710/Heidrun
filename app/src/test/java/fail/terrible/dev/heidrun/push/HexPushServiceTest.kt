@@ -114,6 +114,21 @@ class HexPushServiceTest {
     }
 
     @Test
+    fun anOtrMessageSaysItIsOneAndItsProtocolLinesMakeNothing() {
+        // Each form OTR's protocol (version 3) gives a line: a message, its pieces, a query, an error.
+        push(":bob!b@host PRIVMSG me :?OTR:AAMDc2VjcmV0.")
+        assertEquals(1, shown().size)
+        push(":carol!c@host PRIVMSG me :?OTR|5a73a599|27e31597,00001,00003,?OTR:AAMDcGFydA,")
+        push(":carol!c@host PRIVMSG me :?OTR|5a73a599|27e31597,00002,00003,cGFydHR3bw,")
+        push(":carol!c@host PRIVMSG me :?OTR,3,3,dGhyZWU,")
+        push(":dave!d@host PRIVMSG me :?OTRv23?")
+        push(":erin!e@host PRIVMSG me :?OTR Error: You sent encrypted data I didn't expect")
+        val all = shown().joinToString()
+        assertEquals(all, 2, shown().size)
+        assertTrue(all, "AAMD" !in all && "Error" !in all)
+    }
+
+    @Test
     fun whatFailedToDecryptMakesNothing() {
         push(":bob!b@host PRIVMSG me :hello", decrypted = false)
         assertNothing()

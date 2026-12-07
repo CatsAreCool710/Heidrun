@@ -19,6 +19,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.
 - With image and video previews on, a YouTube link's thumbnail waits for you to load it, as other previews do, instead of loading as the message is shown and telling YouTube your IP address.
 - `/age trust`, `/age reject` and `/age pending` are no longer also sent on as a message to the conversation they're typed in, which told the other person your decision.
+- A push notification for an Off-the-Record message says it's an encrypted message instead of showing its ciphertext, and OTR's key exchange and later pieces of a long message make none.
 
 ## [1.9.7] 2026-12-06
 ### Changed

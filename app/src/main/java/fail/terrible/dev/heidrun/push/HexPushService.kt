@@ -158,6 +158,12 @@ class HexPushService : PushService() {
                 else -> null
             }
         }
+        if (body.startsWith("?OTR")) {
+            // Off-the-Record: a message, whole or its first piece, shows as encrypted. Its key
+            // exchange, later pieces and errors make nothing, as its other protocol lines do.
+            val piece = OTR_PIECE.find(body)?.groupValues?.get(1)
+            return if (body.startsWith("?OTR:") || piece == "1") getString(fail.terrible.dev.heidrun.R.string.push_encrypted) else null
+        }
         if (fail.terrible.dev.heidrun.crypto.E2eScheme.detect(body) != null) {
             return getString(fail.terrible.dev.heidrun.R.string.push_encrypted)
         }
@@ -289,3 +295,6 @@ internal fun parseZncPushForm(form: String): Map<String, String> =
         if (k.isEmpty()) null
         else runCatching { k to java.net.URLDecoder.decode(pair.substringAfter('='), "UTF-8") }.getOrNull()
     }.toMap()
+
+/** An OTR message piece, version 3 (`?OTR|sender|receiver,k,n,`) or 2 (`?OTR,k,n,`): k is its number. */
+private val OTR_PIECE = Regex("^\\?OTR(?:\\|[0-9a-fA-F]+\\|[0-9a-fA-F]+)?,0*(\\d+),")

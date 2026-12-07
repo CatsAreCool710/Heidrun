@@ -82,6 +82,21 @@ class VmReplayedNoticeTest : VmTest() {
     }
 
     @Test
+    fun aPersonsNoticeNamingAChannelIsntPutInIt() {
+        // Only a service's, or one that starts with the channel in brackets as a bot's welcome does.
+        val h = soju()
+        h.join("#c")
+        // On screen, so where a notice with nowhere else to go is put.
+        h.join("#d")
+        h.look("#d")
+        h.hear(":bob!b@h NOTICE me :come to #c and see")
+        h.hear(":greeter!g@h NOTICE me :[#c] Welcome, read the rules")
+        h.waitFor { h.lines("#c").any { "Welcome" in it } }
+        assertFalse(h.lines("#c").any { "come to" in it })
+        h.waitFor { h.lines("#d").any { "come to" in it } }
+    }
+
+    @Test
     fun aReplayedNoticeGoesToTheConversationWithItsSender() {
         val h = soju()
         h.join("#c")

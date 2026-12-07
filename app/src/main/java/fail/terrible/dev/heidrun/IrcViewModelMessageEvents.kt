@@ -397,8 +397,9 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // Notice routing:
             //   1. Server notices (hostname prefix) go to *server*.
             //   2. A notice to a channel we have a buffer for goes there.
-            //   3. A notice naming a channel we have a buffer for goes there (service-bot
-            //     welcomes).
+            //   3. A notice naming a channel we have a buffer for goes there: any channel a
+            //     service names, or the one a notice starts with in brackets, as "[#c] Welcome",
+            //     as HexChat does. Anyone else naming a channel isn't put in it.
             //   4. Otherwise, a live one arriving within ~5 s of joining a single channel goes
             //     to that channel.
             //   5. Everything else goes to the selected buffer on this network, or *server*.
@@ -504,7 +505,9 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 storedNotice -> replyParentBufferKey() ?: senderPrivateBufferKey() ?: serverKey(netId)
                 else -> {
                     replyParentBufferKey()
-                        ?: firstMentionedKnownChannelKey()
+                        ?: firstMentionedKnownChannelKey()?.takeIf {
+                            isServiceNick(ev.from) || (ev.text.startsWith("[") && ev.text.getOrNull(1)?.let { it in chanTypesFor(netId) } == true)
+                        }
                         ?: senderPrivateBufferKey()
                         ?: recentlyJoinedChannelKey()
                         ?: run {

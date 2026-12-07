@@ -35,11 +35,14 @@ import java.util.concurrent.CopyOnWriteArrayList
 class VmFilehostTest : VmTest() {
     /** The Authorization each upload came with, or "" for none. */
     private val logins = CopyOnWriteArrayList<String>()
+    /** Each upload's Content-Disposition and body. */
+    private val files = CopyOnWriteArrayList<Pair<String, String>>()
     private var code = 201
     private val http = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
         createContext("/") { ex ->
-            ex.requestBody.readBytes()
+            val body = ex.requestBody.readBytes()
             if (ex.requestMethod == "POST") logins += ex.requestHeaders.getFirst("Authorization").orEmpty()
+            if (ex.requestMethod == "POST") files += ex.requestHeaders.getFirst("Content-Disposition").orEmpty() to String(body)
             if (ex.requestMethod == "POST" && code == 201) ex.responseHeaders.add("Location", "/f/1.txt")
             ex.sendResponseHeaders(if (ex.requestMethod == "POST") code else 404, -1)
             ex.close()
@@ -83,6 +86,20 @@ class VmFilehostTest : VmTest() {
         assertNull(url)
         assertEquals("", logins.single())
         assertTrue(err, "Credentials were not sent: the upload host localhost is not part of 127.0.0.1" in err!!)
+    }
+
+    @Test
+    fun aPickedFileGoesUpWithItsName() {
+        val h = app(welcome = offering("127.0.0.1"))
+        h.waitFor { h.vm.state.value.connections[h.netId]?.filehostUrl != null }
+        val f = java.io.File(h.ctx.cacheDir, "notes.txt").apply { writeText("picked") }
+        var done: Pair<String?, String?>? = null
+        h.vm.uploadFileToFilehost(h.netId, android.net.Uri.fromFile(f)) { url, err -> done = url to err }
+        h.waitFor { done != null }
+        assertEquals("http://127.0.0.1:${http.address.port}/f/1.txt" to null, done)
+        val (disposition, body) = files.single()
+        assertTrue(disposition, "filename=\"notes.txt\"" in disposition)
+        assertEquals("picked", body)
     }
 
     @Test

@@ -257,19 +257,22 @@ class DccTransferTest {
     }
 
     @Test
-    fun aFileOfUnknownSizeIsAckedIn64Bits() {
+    fun aFileOfUnknownSizeIsAckedIn32Bits() {
+        // As irssi, HexChat and KVIrc ack it: their senders read 4 bytes.
         val data = bytes(1_234)
-        val acked = CompletableDeferred<Long>()
+        val acked = CompletableDeferred<List<Long>>()
         val path = receivePassive(passiveOffer(0, "unknown.bin")) { s ->
             s.getOutputStream().write(data)
             s.shutdownOutput()
             val inp = DataInputStream(s.getInputStream())
-            var last = 0L
-            while (true) last = try { inp.readLong() } catch (_: java.io.IOException) { break }
-            acked.complete(last)
+            val all = mutableListOf<Long>()
+            while (true) all += try { inp.readInt().toLong() and 0xFFFFFFFFL } catch (_: java.io.IOException) { break }
+            acked.complete(all)
         }
         assertArrayEquals(data, File(path).readBytes())
-        assertEquals(1_234L, runBlocking { acked.await() })
+        val all = runBlocking { acked.await() }
+        assertEquals(all.toString(), 1_234L, all.last())
+        assertTrue(all.toString(), all.all { it in 1..1_234 })
         File(path).delete()
     }
 

@@ -1042,13 +1042,10 @@ class DccManager(ctx: Context) {
         // Best-effort; some platforms cap or ignore this. Not fatal if it fails.
         runCatching { sock.receiveBufferSize = 1 * 1024 * 1024 }
 
-        // ACK width selection. The peer's sender computes the same predicate from the
-        // same advertised size, so as long as we agree on size we agree on width.
-        // Special case: expectedSize == 0 means "unknown total". The receiver still
-        // accepts up to maxAccept (8 GiB), which exceeds the 32-bit ACK range, so a
-        // pure size-based predicate would silently wrap. Use 64-bit ACKs in that case;
-        // mIRC-derived senders generally tolerate either width on size=0 transfers.
-        val ack64 = expectedSize > 0xFFFFFFFFL || expectedSize == 0L
+        // ACK width: 64 bits only for a file of 4 GB or more, as KVIrc does; irssi and HexChat
+        // send 32 bits always, and their senders read 4 bytes, so a file of no given size gets
+        // 32 bits too, past 4 GB wrapping as theirs do.
+        val ack64 = expectedSize > 0xFFFFFFFFL
         val ackBuf = ByteArray(if (ack64) 8 else 4)
         val expected: Long? = expectedSize.takeIf { it > 0L }
 

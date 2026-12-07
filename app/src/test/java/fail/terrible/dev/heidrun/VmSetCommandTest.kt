@@ -178,4 +178,18 @@ class VmSetCommandTest : VmTest() {
         h.waitFor { h.vm.channelPrefsWritesPending.get() == 0 }
         h.waitFor { h.vm.channelPrefsFor(q).log == false }
     }
+
+    @Test
+    fun aSettingSavedWhileAnotherIsBeingSavedIsReadInOnceBothAre() {
+        val h = app()
+        // As when Heidrun starts: a change is being saved, and what's saved changes meanwhile.
+        h.vm.settingsWritesPending.incrementAndGet()
+        h.suspending { h.repo.updateSettings { it.copy(nowPlayingEnabled = true) } }
+        val readIn = System.currentTimeMillis() + 300
+        h.waitFor { System.currentTimeMillis() > readIn }
+        assertEquals(false, h.vm.state.value.settings.nowPlayingEnabled)
+        // Once the change is saved, what's saved is read in, with the other.
+        h.vm.settingsWriteDone()
+        h.waitFor { h.vm.state.value.settings.nowPlayingEnabled }
+    }
 }

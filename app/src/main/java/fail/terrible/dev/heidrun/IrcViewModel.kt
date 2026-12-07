@@ -45,6 +45,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -490,6 +491,9 @@ class IrcViewModel(
 
     /** Changes [updateSettings] has made in the state that aren't saved yet. */
     internal val settingsWritesPending = java.util.concurrent.atomic.AtomicInteger()
+
+    /** Goes up each time every change [updateSettings] made is saved, so what's saved is read in again. */
+    private val settingsSaved = MutableStateFlow(0)
 
     /** Network changes [saveNetworkNow] has made in the state that aren't saved yet. */
     internal val networkWritesPending = java.util.concurrent.atomic.AtomicInteger()
@@ -1039,10 +1043,11 @@ class IrcViewModel(
             var prevLogFolderUri: String? = null
             var lastPurgeKey: Triple<Boolean, Int, String?>? = null
             var lastHistoryPolicy: HistoryPolicy? = null
-            repo.settingsFlow.collect { saved ->
+            repo.settingsFlow.combine(settingsSaved) { saved, _ -> saved }.collect { saved ->
                 // A change made here is in the state at once, and saved after. Until every one
                 // is saved, what's read back can be from before a later change, which would
-                // undo it for a moment, so the state keeps its own.
+                // undo it for a moment, so the state keeps its own. Then what's saved is read
+                // in again, as a save that landed meanwhile was left out.
                 val s = if (_state.value.settingsLoaded && settingsWritesPending.get() > 0) _state.value.settings else saved
                 val st = _state.value
                 // Once the saved settings are in: a Do not disturb left on picks up its timer.
@@ -1650,9 +1655,13 @@ class IrcViewModel(
             try {
                 runCatching { repo.updateSettings { it.update() } }
             } finally {
-                settingsWritesPending.decrementAndGet()
+                settingsWriteDone()
             }
         }
+    }
+
+    internal fun settingsWriteDone() {
+        if (settingsWritesPending.decrementAndGet() == 0) settingsSaved.update { it + 1 }
     }
 
     fun setActiveNetwork(id: String) {

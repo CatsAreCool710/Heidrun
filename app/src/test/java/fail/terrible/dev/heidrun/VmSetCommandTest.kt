@@ -189,7 +189,7 @@ class VmSetCommandTest : VmTest() {
         h.waitFor { System.currentTimeMillis() > readIn }
         assertEquals(false, h.vm.state.value.settings.nowPlayingEnabled)
         // Once the change is saved, what's saved is read in, with the other.
-        h.vm.settingsWriteDone()
+        h.suspending { h.vm.settingsWriteDone() }
         h.waitFor { h.vm.state.value.settings.nowPlayingEnabled }
     }
 }

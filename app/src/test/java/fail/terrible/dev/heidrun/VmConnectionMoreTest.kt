@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import fail.terrible.dev.heidrun.connection.ConnectionConstants
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.withLock
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -369,5 +370,40 @@ class VmConnectionMoreTest : VmTest() {
         for (not in listOf("127.0.0.1", "::1", "localhost", "", "8.8.8.8", "2001:db8::1"))
             assertFalse(not, h.vm.reachesLocalNetwork(not))
         assertNull(h.vm.state.value.localNetworkWarningNetworkId)
+    }
+
+    @Test
+    fun allowingPlaintextSavesItAndConnects() {
+        val h = app(profile = { copy(allowInsecurePlaintext = false) }, registers = false)
+        h.waitFor { h.vm.state.value.plaintextWarningNetworkId == h.netId }
+        h.vm.allowPlaintextAndConnect(h.netId)
+        h.backFor(1)
+        assertNull(h.vm.state.value.plaintextWarningNetworkId)
+        assertTrue(h.profile().allowInsecurePlaintext)
+        val saved = h.suspending { h.repo.networksFlow.first() }
+        assertTrue(saved.first { it.id == h.netId }.allowInsecurePlaintext)
+        // From the Connect button, so its server buffer opens as that does.
+        assertEquals(h.vm.bufKey(h.netId, "*server*"), h.vm.state.value.selectedBuffer)
+    }
+
+    @Test
+    fun reconnectingStartsAFreshConnection() {
+        val h = app()
+        h.vm.setActiveNetwork(h.netId)
+        h.vm.reconnectActive()
+        h.backFor(2)
+        assertTrue(h.server.pending().toString(), "QUIT :Reconnecting" in h.server.pending())
+    }
+
+    @Test
+    fun reconnectingWhileDisconnectedConnects() {
+        val h = app()
+        h.vm.setActiveNetwork(h.netId)
+        h.vm.disconnectActive()
+        h.down()
+        h.waitFor { h.vm.runtimes[h.netId] == null }
+        h.vm.reconnectActive()
+        h.backFor(2)
+        assertTrue(h.netId in h.vm.desiredConnected)
     }
 }

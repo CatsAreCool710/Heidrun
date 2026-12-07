@@ -76,6 +76,19 @@ class VmServerRepliesTest : VmTest() {
     }
 
     @Test
+    fun joiningFromTheListOpensTheChannelAtOnce() {
+        val h = app()
+        h.server.state.channel("#one", "alice", topic = "The first")
+        h.vm.setActiveNetwork(h.netId)
+        h.vm.joinChannel("#one")
+        // Before the server answers.
+        assertEquals(h.vm.bufKey(h.netId, "#one"), h.vm.state.value.selectedBuffer)
+        h.sent { it == "JOIN #one" }
+        h.waitFor { h.lines("#one").any { "The first" in it } }
+        assertEquals(h.vm.bufKey(h.netId, "#one"), h.vm.state.value.selectedBuffer)
+    }
+
+    @Test
     fun modesBeforeATopicAreKeptAsSentAndCanBeTakenApart() {
         val h = app()
         // UnrealIRCd's STR_RPL_LIST, "%s %d :%s %s": the modes and the topic in one parameter.

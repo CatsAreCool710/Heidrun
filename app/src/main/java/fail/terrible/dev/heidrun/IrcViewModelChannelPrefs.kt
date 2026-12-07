@@ -97,6 +97,20 @@ fun IrcViewModel.moveBufferPin(bufferKey: String, up: Boolean) {
     toastText(appContext.getString(R.string.vm_pin_moved, splitKey(bufferKey).second, j + 1, pins.size))
 }
 
+/**
+ * The conversations' saved settings, [saved], as read in. While changes made here are still being
+ * saved they're kept, even over the first read, which can come late; once they're saved, what's
+ * saved is read in whole (see [storeChannelPrefs]).
+ */
+internal fun IrcViewModel.channelPrefsRead(saved: Map<String, ChannelPrefs>) {
+    val first = !channelPrefsLoaded
+    if (channelPrefsWritesPending.get() == 0) _state.update { it.copy(channelPrefs = saved) }
+    channelPrefsLoaded = true
+    syncPushNotifyPolicy()
+    // Buffers made before these were read get their scrollback now, kept or logged as they say.
+    if (first) _state.value.buffers.keys.forEach { ensureBuffer(it) }
+}
+
 /** [setChannelPrefs] without telling the bouncer. */
 internal fun IrcViewModel.storeChannelPrefs(bufferKey: String, prefs: ChannelPrefs) {
     val key = ChannelPrefsCodec.keyFor(bufferKey)

@@ -163,4 +163,19 @@ class VmSetCommandTest : VmTest() {
             System.currentTimeMillis() > until
         }
     }
+
+    @Test
+    fun aSettingChangedBeforeTheSavedOnesAreReadIsntUndoneByThem() {
+        val h = app()
+        h.join("#quiet", "me")
+        val q = h.vm.bufKey(h.netId, "#quiet")
+        // As when Heidrun starts slowly: the saved settings are read in after a change is made.
+        h.vm.channelPrefsLoaded = false
+        h.vm.setChannelPrefs(q, h.vm.channelPrefsFor(q).copy(log = false))
+        h.vm.channelPrefsRead(emptyMap())
+        assertEquals(false, h.vm.channelPrefsFor(q).log)
+        // Once it's saved, what's saved is read in, with it.
+        h.waitFor { h.vm.channelPrefsWritesPending.get() == 0 }
+        h.waitFor { h.vm.channelPrefsFor(q).log == false }
+    }
 }

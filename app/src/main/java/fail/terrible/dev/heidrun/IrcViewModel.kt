@@ -1119,15 +1119,7 @@ class IrcViewModel(
             }
         }
         viewModelScope.launch {
-            repo.channelPrefsFlow.collect { prefs ->
-                val first = !channelPrefsLoaded
-                // Changes made here and not yet saved are kept; see storeChannelPrefs.
-                if (first || channelPrefsWritesPending.get() == 0) _state.update { it.copy(channelPrefs = prefs) }
-                channelPrefsLoaded = true
-                syncPushNotifyPolicy()
-                // Buffers made before these were read get their scrollback now, kept or logged as they say.
-                if (first) _state.value.buffers.keys.forEach { ensureBuffer(it) }
-            }
+            repo.channelPrefsFlow.collect { prefs -> channelPrefsRead(prefs) }
         }
         viewModelScope.launch {
             repo.networksFlow.collect { saved ->

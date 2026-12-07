@@ -508,7 +508,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             }
             val origin = currentBuffer
             sendNotice(target, msg, suppressEcho = true)
-            commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = target, text = msg))
+            commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = target, text = msg, notice = true))
         }
         "invite" -> {
             val nick = parts.getOrNull(1)

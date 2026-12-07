@@ -347,8 +347,9 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 text = "* >${ev.target}< ${redactServiceText(ev.target, ev.text)}",
                 isLocal = true,
                 doNotify = false,
-                // Sent encrypted when the target has a key or OTR, so logged and badged as such.
-                encryption = localEncryption(netId, ev.target),
+                // A message is sent encrypted when the target has a key or OTR, so logged and
+                // badged as such. A notice goes as typed, as it does in other clients.
+                encryption = if (ev.notice) null else localEncryption(netId, ev.target),
             )
         }
 

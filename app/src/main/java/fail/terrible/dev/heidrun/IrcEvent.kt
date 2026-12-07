@@ -782,7 +782,7 @@ data class Notice(
     /**
      * An outgoing `/msg` or `/notice`, to be shown in the buffer the user typed it in.
      */
-    data class OutgoingEcho(val originBuffer: String, val target: String, val text: String) : IrcEvent()
+    data class OutgoingEcho(val originBuffer: String, val target: String, val text: String, val notice: Boolean = false) : IrcEvent()
 
     /**
      * A CTCP request and the automatic reply we sent, as a pair.

@@ -25,9 +25,29 @@ import org.junit.Test
 /** Dropping lines still waiting to go out, as a closed game's backlog is. */
 class IrcOutboundPurgeTest {
     @Test
+    fun aLineWaitingOutItsPaceIsDroppedToo() {
+        val t = IrcTestHarness("echo-message", configure = { it.copy(isBouncer = false, sendPace = SendPace.CAREFUL) })
+        try {
+            t.run { for (n in 1..3) t.client.sendRaw("PRIVMSG #g :AGE MSG $n") }
+            // The first goes at once; the writer then holds the second while it waits out its pace.
+            t.server.expect { it == "PRIVMSG #g :AGE MSG 1" }
+            Thread.sleep(200)
+            t.client.purgeOutbound { it.startsWith("PRIVMSG #g :") }
+            t.run { t.client.sendRaw("PRIVMSG #c :after") }
+            // Every line up to it, as expect takes the ones it passes.
+            val sent = mutableListOf<String>()
+            t.server.expect { sent += it; it == "PRIVMSG #c :after" }
+            assertFalse(sent.toString(), "PRIVMSG #g :AGE MSG 2" in sent || "PRIVMSG #g :AGE MSG 3" in sent)
+        } finally {
+            t.close()
+        }
+    }
+
+    @Test
     fun whatMatchesIsDroppedAndTheRestGoesInOrder() {
-        // Paced, so most of what's queued is still waiting when it's purged.
-        val t = IrcTestHarness("echo-message batch", configure = { it.copy(isBouncer = false, sendPace = SendPace.QUICK) })
+        // Paced, so most of what's queued is still waiting when it's purged: the slowest pace, so
+        // even a test thread held up for seconds purges before the 7th line's turn.
+        val t = IrcTestHarness("echo-message batch", configure = { it.copy(isBouncer = false, sendPace = SendPace.CAREFUL) })
         try {
             t.run {
                 for (n in 1..6) t.client.sendRaw("PRIVMSG #g :AGE MSG $n")

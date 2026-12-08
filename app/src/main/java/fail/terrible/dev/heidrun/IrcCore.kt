@@ -242,7 +242,20 @@ class IrcClient(val config: IrcConfig) {
         val who: WhoRequest? = null,
         /** Messages these lines send that the server will echo, recorded as they are written. */
         val sends: List<SendTrack> = emptyList(),
+        /** Its place in the order units were queued, for [purgeOutbound]. */
+        val seq: Long = 0,
     )
+
+    private val queuedSeq = java.util.concurrent.atomic.AtomicLong()
+
+    /** A [purgeOutbound]: what it drops, of the units queued before [before]. */
+    private class Purge(val before: Long, val pred: (String) -> Boolean)
+
+    /** The latest purges, for a unit the writer already holds, as while it waits out its pace. */
+    private val purges = java.util.concurrent.ConcurrentLinkedDeque<Purge>()
+
+    private fun purged(unit: OutboundUnit) =
+        purges.any { unit.seq < it.before && unit.lines.all(it.pred) }
 
     /** Outbound queue for what the user sends, and everything else not marked background. */
     private val outbound = Channel<OutboundUnit>(capacity = 300)
@@ -255,10 +268,13 @@ class IrcClient(val config: IrcConfig) {
 
     /**
      * Drop queued outbound lines matching [pred] now, e.g. a closed game's flood backlog. Drains
-     * the queue without suspending and re-enqueues the rest; a concurrent write may still send one
-     * matching line or slightly reorder the survivors.
+     * the queue without suspending and re-enqueues the rest, which a concurrent send may slightly
+     * reorder; a unit the writer already holds is dropped as it comes to be written.
      */
     fun purgeOutbound(pred: (String) -> Boolean) {
+        // Kept for the writer too, which drops a unit it holds that this covers.
+        purges.addLast(Purge(queuedSeq.get() + 1, pred))
+        while (purges.size > 16) purges.pollFirst()
         for (lane in listOf(outbound, outboundAutomatic, outboundBackground)) {
             val survivors = ArrayList<OutboundUnit>()
             while (true) {
@@ -1944,7 +1960,8 @@ class IrcClient(val config: IrcConfig) {
 
     private suspend fun enqueue(queued: OutboundUnit) {
         // Sent under [AutomaticSend], as by a script: it waits for what the user types.
-        val unit = if (!queued.background && currentCoroutineContext()[AutomaticSend] != null) queued.copy(automatic = true) else queued
+        val unit = (if (!queued.background && currentCoroutineContext()[AutomaticSend] != null) queued.copy(automatic = true) else queued)
+            .copy(seq = queuedSeq.incrementAndGet())
         noteQueued(unit)
         val lane = when {
             unit.background -> outboundBackground
@@ -2623,6 +2640,7 @@ class IrcClient(val config: IrcConfig) {
                             outboundBackground.onReceiveCatching { it.getOrNull() }
                         }
                         ?: break
+                    if (purged(unit)) continue
                     if (registered && !unpaced) {
                         val now = System.currentTimeMillis()
                         if (floodClock < now) floodClock = now
@@ -2650,6 +2668,8 @@ class IrcClient(val config: IrcConfig) {
                         }
                         floodClock += cost
                     }
+                    // Purged while it waited its turn.
+                    if (purged(unit)) continue
                     // Recorded before writing, so a reply can never arrive ahead of its record.
                     unit.who?.let { trackWho(it) }
                     noteSendsWritten(unit.sends)

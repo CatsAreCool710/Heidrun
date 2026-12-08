@@ -120,6 +120,29 @@ class VmSoundsTest : VmTest() {
     }
 
     @Test
+    fun lagSoundsAsItGoesHighAndAsItsNormalAgain() {
+        val h = app { copy(appSoundsEnabled = true, appSoundsOff = emptySet()) }
+        fun lag(ms: Long) {
+            h.clearSounds()
+            // Past the 250 ms a sound waits before it plays again.
+            Thread.sleep(300)
+            h.vm.handleEvent(h.netId, IrcEvent.LagUpdated(ms))
+        }
+        lag(4_000)
+        assertFalse(h.played(AppSound.LAG_HIGH))
+        lag(6_000)
+        assertTrue(h.played(AppSound.LAG_HIGH))
+        lag(7_000)
+        assertFalse("once", h.played(AppSound.LAG_HIGH))
+        lag(3_000)
+        assertFalse("not yet normal", h.played(AppSound.LAG_OK))
+        lag(500)
+        assertTrue(h.played(AppSound.LAG_OK))
+        lag(400)
+        assertFalse("once", h.played(AppSound.LAG_OK))
+    }
+
+    @Test
     fun withSoundsOffNothingPlays() {
         val h = app()
         h.join("#c", "alice")

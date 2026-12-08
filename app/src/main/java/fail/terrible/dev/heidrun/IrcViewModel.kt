@@ -2970,6 +2970,8 @@ class IrcViewModel(
         @Volatile var lastDropAtMs = 0L
         /** The couldn't-connect sound has played since it last connected: once, not for every retry. */
         @Volatile var failSounded = false
+        /** Lag high has sounded, and Lag back to normal not since. */
+        @Volatile var lagHigh = false
     }
 
     /** How many of Heidrun's sounds have loaded, when its sounds have been made. */

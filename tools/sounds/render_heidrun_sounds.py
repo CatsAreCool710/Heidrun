@@ -459,6 +459,14 @@ def heidrun_sounds():
     un = Score(0.7, "snd_unencrypted")
     un.pluck(0, note("A5"), 0.3).pluck(0.09, note("E5"), 0.3).pluck(0.18, note("A4"), 0.4)
     put("snd_unencrypted", un, lambda s: strings(s, 0.55, 0.3))
+    # Lag high: connected's tones, held and stepping down, slowing.
+    lh = Score(0.7, "snd_lag_high")
+    lh.tone(0, 1500, 0.12).tone(0.15, 1500, 0.27).tone(0.3, 1200, 0.42).tone(0.45, 1200, 0.6)
+    put("snd_lag_high", lh, lambda s: fade_h(s, 0, 0.6, 0.15))
+    # Lag back to normal: the same tones, stepping up.
+    lo = Score(0.7, "snd_lag_ok")
+    lo.tone(0, 1200, 0.12).tone(0.15, 1200, 0.27).tone(0.3, 1500, 0.42).tone(0.45, 1500, 0.6)
+    put("snd_lag_ok", lo, lambda s: fade_h(s, 0, 0.6, 0.15))
     return out
 
 

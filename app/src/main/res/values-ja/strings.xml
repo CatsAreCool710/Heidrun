@@ -726,6 +726,8 @@
     <string name="setting_sound_connected">接続</string>
     <string name="setting_sound_disconnected">切断</string>
     <string name="setting_sound_connect_failed">接続できませんでした</string>
+    <string name="setting_sound_lag_high">遅延が大きい</string>
+    <string name="setting_sound_lag_ok">遅延が通常に戻った</string>
     <string name="setting_sound_op">オペレーターになった</string>
     <string name="setting_sound_deop">オペレーターでなくなった</string>
     <string name="setting_sound_voice">発言権をもらった</string>

@@ -726,6 +726,8 @@
     <string name="setting_sound_connected">Подключено</string>
     <string name="setting_sound_disconnected">Отключено</string>
     <string name="setting_sound_connect_failed">Не удалось подключиться</string>
+    <string name="setting_sound_lag_high">Высокая задержка</string>
+    <string name="setting_sound_lag_ok">Задержка снова в норме</string>
     <string name="setting_sound_op">Вам дали оператора</string>
     <string name="setting_sound_deop">У вас забрали оператора</string>
     <string name="setting_sound_voice">Вам дали голос</string>

@@ -38,6 +38,10 @@ object ConnectionConstants {
      */
     const val BACKGROUND_PING_INTERVAL_MS = 120_000L
 
+    /** Lag at which Lag high sounds, and below which, after it, Lag back to normal does (ms). */
+    const val LAG_HIGH_MS = 5_000L
+    const val LAG_NORMAL_MS = 2_000L
+
     // --- Reconnect Backoff ---
 
     /** Minimum base delay for auto-reconnect (seconds). */

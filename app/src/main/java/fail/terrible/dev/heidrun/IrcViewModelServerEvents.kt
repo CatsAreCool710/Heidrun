@@ -45,7 +45,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         appendConnStatus(netId, "*** ${ev.text}", from = null, doNotify = false, isHighlight = false)
                     }
                     is IrcEvent.Connected -> {
-                        netHistory.getOrPut(netId) { IrcViewModel.NetHistory() }.apply { connects++; upSinceMs = System.currentTimeMillis(); failSounded = false }
+                        netHistory.getOrPut(netId) { IrcViewModel.NetHistory() }.apply { connects++; upSinceMs = System.currentTimeMillis(); failSounded = false; lagHigh = false }
                         manualDisconnecting.remove(netId)
                         // Do NOT reset reconnectAttempts here, the connection may be dropped
                         // immediately (Z-line, cert error, etc.).  The backoff is only cleared
@@ -84,6 +84,17 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                     }
                     is IrcEvent.LagUpdated -> {
                         ev.lagMs?.let { lagMeasured(netId, it) }
+                        // Once as it passes the high mark, and once as it's well below it again.
+                        ev.lagMs?.let { lag ->
+                            val h = netHistory.getOrPut(netId) { IrcViewModel.NetHistory() }
+                            if (!h.lagHigh && lag >= ConnectionConstants.LAG_HIGH_MS) {
+                                h.lagHigh = true
+                                playAppSound(AppSound.LAG_HIGH, networkDisplayName(netId))
+                            } else if (h.lagHigh && lag < ConnectionConstants.LAG_NORMAL_MS) {
+                                h.lagHigh = false
+                                playAppSound(AppSound.LAG_OK, networkDisplayName(netId))
+                            }
+                        }
                         if (!AppVisibility.isForeground) {
                             // Backgrounded: skip the startService() IPC call (notification text
                             // never shows lag values) and skip the state write entirely if the

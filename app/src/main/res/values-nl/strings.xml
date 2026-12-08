@@ -726,6 +726,8 @@
     <string name="setting_sound_connected">Verbonden</string>
     <string name="setting_sound_disconnected">Verbroken</string>
     <string name="setting_sound_connect_failed">Kan geen verbinding maken</string>
+    <string name="setting_sound_lag_high">Hoge vertraging</string>
+    <string name="setting_sound_lag_ok">Vertraging weer normaal</string>
     <string name="setting_sound_op">Je wordt operator</string>
     <string name="setting_sound_deop">Je bent geen operator meer</string>
     <string name="setting_sound_voice">Je krijgt voice</string>

@@ -565,6 +565,8 @@ internal fun scriptSoundNamed(name: String): AppSound? = when (name.lowercase(ja
     "dccfailed" -> AppSound.DCC_FAILED
     "encrypted" -> AppSound.ENCRYPTED
     "unencrypted" -> AppSound.UNENCRYPTED
+    "laghigh" -> AppSound.LAG_HIGH
+    "lagok" -> AppSound.LAG_OK
     else -> null
 }
 

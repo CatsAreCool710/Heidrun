@@ -726,6 +726,8 @@
     <string name="setting_sound_connected">Connecté</string>
     <string name="setting_sound_disconnected">Déconnecté</string>
     <string name="setting_sound_connect_failed">Connexion impossible</string>
+    <string name="setting_sound_lag_high">Latence élevée</string>
+    <string name="setting_sound_lag_ok">Latence revenue à la normale</string>
     <string name="setting_sound_op">Vous devenez opérateur</string>
     <string name="setting_sound_deop">Vous n\'êtes plus opérateur</string>
     <string name="setting_sound_voice">Vous obtenez la parole</string>

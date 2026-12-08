@@ -75,4 +75,6 @@ internal fun hapticPattern(sound: AppSound, p: HapticPrimitives): List<Pulse> = 
     AppSound.DCC_FAILED -> listOf(Pulse(60, 1f, 140, p.spin), Pulse(90, 1f, 0, p.thud))
     AppSound.ENCRYPTED -> listOf(Pulse(40, 0.7f, 50, p.click), Pulse(50, 0.7f, 60, p.rise), Pulse(90, 0.7f, 0, p.thud))
     AppSound.UNENCRYPTED -> listOf(Pulse(40, 0.7f, 50, p.click), Pulse(50, 0.7f, 40, p.fall), Pulse(50, 0.7f, 0, p.fall))
+    AppSound.LAG_HIGH -> listOf(Pulse(90, 0.7f, 60, p.thud), Pulse(90, 0.7f, 60, p.thud), Pulse(50, 0.7f, 100, p.fall), Pulse(90, 0.7f, 0, p.thud))
+    AppSound.LAG_OK -> listOf(Pulse(90, 0.7f, 60, p.thud), Pulse(90, 0.7f, 60, p.thud), Pulse(50, 0.7f, 100, p.rise), Pulse(90, 0.7f, 0, p.thud))
 }

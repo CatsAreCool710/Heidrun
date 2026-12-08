@@ -726,6 +726,8 @@
     <string name="setting_sound_connected">Csatlakozva</string>
     <string name="setting_sound_disconnected">Bontva</string>
     <string name="setting_sound_connect_failed">Nem sikerült csatlakozni</string>
+    <string name="setting_sound_lag_high">Magas késés</string>
+    <string name="setting_sound_lag_ok">A késés újra normális</string>
     <string name="setting_sound_op">Operátor leszel</string>
     <string name="setting_sound_deop">Már nem vagy operátor</string>
     <string name="setting_sound_voice">Hangot kapsz</string>

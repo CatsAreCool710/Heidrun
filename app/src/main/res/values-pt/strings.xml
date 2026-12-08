@@ -726,6 +726,8 @@
     <string name="setting_sound_connected">Conectado</string>
     <string name="setting_sound_disconnected">Desconectado</string>
     <string name="setting_sound_connect_failed">Não foi possível ligar</string>
+    <string name="setting_sound_lag_high">Atraso alto</string>
+    <string name="setting_sound_lag_ok">Atraso de volta ao normal</string>
     <string name="setting_sound_op">Passa a operador</string>
     <string name="setting_sound_deop">Deixa de ser operador</string>
     <string name="setting_sound_voice">Recebe voz</string>

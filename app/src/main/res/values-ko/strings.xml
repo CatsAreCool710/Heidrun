@@ -726,6 +726,8 @@
     <string name="setting_sound_connected">연결됨</string>
     <string name="setting_sound_disconnected">연결 끊김</string>
     <string name="setting_sound_connect_failed">연결할 수 없음</string>
+    <string name="setting_sound_lag_high">지연 높음</string>
+    <string name="setting_sound_lag_ok">지연 정상으로 복귀</string>
     <string name="setting_sound_op">운영자가 됨</string>
     <string name="setting_sound_deop">운영자에서 해제됨</string>
     <string name="setting_sound_voice">발언권을 받음</string>

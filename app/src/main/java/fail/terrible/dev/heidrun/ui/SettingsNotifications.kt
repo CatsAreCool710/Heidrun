@@ -516,7 +516,7 @@ internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf
         AppSound.IDENTIFY, AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.MEMO, AppSound.ENCRYPTED, AppSound.UNENCRYPTED,
     ),
     SettingsCategory.SOUNDS_CONNECTION to listOf(
-        AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.CONNECT_FAILED,
+        AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.CONNECT_FAILED, AppSound.LAG_HIGH, AppSound.LAG_OK,
     ),
     SettingsCategory.SOUNDS_NOTIFY_FILES to listOf(
         AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.DCC_OFFER, AppSound.DCC_DONE, AppSound.DCC_FAILED,

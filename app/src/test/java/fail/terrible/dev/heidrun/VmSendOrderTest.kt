@@ -25,7 +25,8 @@ import org.junit.Test
 class VmSendOrderTest : VmTest() {
     @Test
     fun whatYouTypeGoesBeforeAScriptsBacklog() {
-        val h = app()
+        // Paced, so the script's lines are still waiting when you type.
+        val h = app(profile = { copy(sendPace = SendPace.USUAL) })
         h.join("#c", "bob")
         val key = h.vm.bufKey(h.netId, "#c")
         h.vm.scriptManager.install("chatty.hex", "alias chatty { msg \$chan one | msg \$chan two | msg \$chan three | msg \$chan four | msg \$chan five | msg \$chan six | msg \$chan seven | msg \$chan eight }")

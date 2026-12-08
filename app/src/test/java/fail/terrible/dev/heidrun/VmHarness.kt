@@ -83,6 +83,9 @@ internal class VmHarness(
             nick = "me", altNick = null, username = "u", realname = "r",
             saslEnabled = false, saslMechanism = SaslMechanism.PLAIN, caps = CapPrefs(), autoJoin = emptyList(),
             autoClientCert = false,
+            // Unpaced, so a test sending more than the burst doesn't wait seconds a line and time
+            // out on a busy machine; a test of pacing sets a pace.
+            sendPace = SendPace.OFF,
         ).profile()
         // Passwords are kept in the secret store, as the network's settings save them.
         FakeAndroidKeyStore.install()

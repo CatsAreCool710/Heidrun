@@ -684,7 +684,7 @@
     <string name="sound_group_private">Особисті повідомлення та згадки</string>
     <string name="sound_group_channel">Події каналу</string>
     <string name="sound_group_you">Ваше становище в каналі</string>
-    <string name="sound_group_account">Служби й ваш обліковий запис</string>
+    <string name="sound_group_account">Сервіси, ваш обліковий запис і шифрування</string>
     <string name="sound_group_connection">З\'єднання</string>
     <string name="sound_group_notify_files">Список сповіщень і файли</string>
     <string name="sound_group_snotes">Серверні сповіщення і wallops</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">Вхід в обліковий запис</string>
     <string name="setting_sound_identify_failed">Вхід не вдався</string>
     <string name="setting_sound_memo">Нова нотатка</string>
+    <string name="setting_sound_encrypted">Шифрування ввімкнено</string>
+    <string name="setting_sound_unencrypted">Шифрування вимкнено</string>
     <string name="setting_sound_snote_connect">Хтось підключається до сервера</string>
     <string name="setting_sound_snote_exit">Хтось виходить із сервера</string>
     <string name="setting_sound_snote_alert">Kill, бан, флуд або невдалий вхід оператора</string>

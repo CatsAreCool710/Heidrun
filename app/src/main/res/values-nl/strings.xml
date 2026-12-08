@@ -684,7 +684,7 @@
     <string name="sound_group_private">Privéberichten en vermeldingen</string>
     <string name="sound_group_channel">Kanaalgebeurtenissen</string>
     <string name="sound_group_you">Jouw plek in een kanaal</string>
-    <string name="sound_group_account">Diensten en je account</string>
+    <string name="sound_group_account">Diensten, je account en versleuteling</string>
     <string name="sound_group_connection">Verbinding</string>
     <string name="sound_group_notify_files">Meldingslijst en bestanden</string>
     <string name="sound_group_snotes">Servermeldingen en wallops</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">Ingelogd op je account</string>
     <string name="setting_sound_identify_failed">Inloggen mislukt</string>
     <string name="setting_sound_memo">Een nieuwe memo</string>
+    <string name="setting_sound_encrypted">Versleuteling aan</string>
+    <string name="setting_sound_unencrypted">Versleuteling uit</string>
     <string name="setting_sound_snote_connect">Iemand verbindt met de server</string>
     <string name="setting_sound_snote_exit">Iemand verlaat de server</string>
     <string name="setting_sound_snote_alert">Een kill, ban, flood of mislukte oper-poging</string>

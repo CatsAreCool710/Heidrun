@@ -163,6 +163,11 @@ private fun IrcViewModel.onOtrEvent(netId: String, ev: OtrEvent) {
         is OtrEvent.SmpAborted -> s.getString(R.string.vm_otr_smp_aborted, n)
     }
     otrSay(netId, n, text)
+    when (ev) {
+        is OtrEvent.Started -> playAppSound(AppSound.ENCRYPTED, n)
+        is OtrEvent.Ended, is OtrEvent.EndedByPeer -> playAppSound(AppSound.UNENCRYPTED, n)
+        else -> Unit
+    }
     bumpE2eKeyVersion()
 }
 

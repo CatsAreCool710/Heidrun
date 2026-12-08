@@ -684,7 +684,7 @@
     <string name="sound_group_private">Messages privés et mentions</string>
     <string name="sound_group_channel">Événements des salons</string>
     <string name="sound_group_you">Votre place dans un salon</string>
-    <string name="sound_group_account">Services et votre compte</string>
+    <string name="sound_group_account">Services, votre compte et chiffrement</string>
     <string name="sound_group_connection">Connexion</string>
     <string name="sound_group_notify_files">Liste de suivi et fichiers</string>
     <string name="sound_group_snotes">Notices du serveur et wallops</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">Connecté à votre compte</string>
     <string name="setting_sound_identify_failed">Échec de connexion</string>
     <string name="setting_sound_memo">Un nouveau mémo</string>
+    <string name="setting_sound_encrypted">Chiffrement activé</string>
+    <string name="setting_sound_unencrypted">Chiffrement désactivé</string>
     <string name="setting_sound_snote_connect">Quelqu’un se connecte au serveur</string>
     <string name="setting_sound_snote_exit">Quelqu’un quitte le serveur</string>
     <string name="setting_sound_snote_alert">Un kill, un ban, un flood ou un échec opérateur</string>

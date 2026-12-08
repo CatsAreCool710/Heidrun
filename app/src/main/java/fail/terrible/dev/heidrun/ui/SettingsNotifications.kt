@@ -513,7 +513,7 @@ internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf
         AppSound.LOCKED, AppSound.INVITE,
     ),
     SettingsCategory.SOUNDS_ACCOUNT to listOf(
-        AppSound.IDENTIFY, AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.MEMO,
+        AppSound.IDENTIFY, AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.MEMO, AppSound.ENCRYPTED, AppSound.UNENCRYPTED,
     ),
     SettingsCategory.SOUNDS_CONNECTION to listOf(
         AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.CONNECT_FAILED,

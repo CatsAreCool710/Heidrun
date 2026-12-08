@@ -40,13 +40,16 @@ class VmOtrEndedTest : VmTest() {
     }
 
     /** In a private conversation with bob, who has started OTR with us and then ended it. */
-    private fun endedByBob(caps: String = "echo-message"): VmHarness {
+    private fun endedByBob(caps: String = "echo-message", sounds: Boolean = false): VmHarness {
         val h = app(
             caps = caps,
             network = { channel("#c", "bob") },
             // Unpaced, as the key exchange's long lines would otherwise wait their turn for seconds.
             profile = { copy(autoJoin = listOf(AutoJoinChannel("#c")), sendPace = SendPace.OFF) },
-            settings = { copy(sysinfoEnabled = true, sysinfoParts = setOf("app")) },
+            settings = {
+                copy(sysinfoEnabled = true, sysinfoParts = setOf("app"))
+                    .let { if (sounds) it.copy(appSoundsEnabled = true, appSoundsOff = emptySet()) else it }
+            },
         )
         h.waitFor { h.buffer("#c") != null }
         h.hear(":bob!b@h PRIVMSG me :hi")
@@ -84,6 +87,13 @@ class VmOtrEndedTest : VmTest() {
         hear(":srv NOTICE me :settled")
         assertEquals(line, sentBefore, toBob())
         return lines("bob").drop(before).filterNot { "settled" in it || it.startsWith("sync-") }
+    }
+
+    @Test
+    fun startingAndEndingSoundAsEncryptionOnAndOff() {
+        val h = endedByBob(sounds = true)
+        assertTrue(h.played(AppSound.ENCRYPTED))
+        h.waitFor { h.played(AppSound.UNENCRYPTED) }
     }
 
     @Test

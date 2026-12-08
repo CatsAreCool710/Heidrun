@@ -684,7 +684,7 @@
     <string name="sound_group_private">Mensagens privadas e menções</string>
     <string name="sound_group_channel">Eventos do canal</string>
     <string name="sound_group_you">O seu lugar num canal</string>
-    <string name="sound_group_account">Serviços e a sua conta</string>
+    <string name="sound_group_account">Serviços, a sua conta e encriptação</string>
     <string name="sound_group_connection">Ligação</string>
     <string name="sound_group_notify_files">Lista de avisos e ficheiros</string>
     <string name="sound_group_snotes">Avisos do servidor e wallops</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">Sessão iniciada na sua conta</string>
     <string name="setting_sound_identify_failed">Falha no início de sessão</string>
     <string name="setting_sound_memo">Uma nova nota</string>
+    <string name="setting_sound_encrypted">Encriptação ativada</string>
+    <string name="setting_sound_unencrypted">Encriptação desativada</string>
     <string name="setting_sound_snote_connect">Alguém se conecta ao servidor</string>
     <string name="setting_sound_snote_exit">Alguém sai do servidor</string>
     <string name="setting_sound_snote_alert">Um kill, banimento, flood ou tentativa de operador falhada</string>

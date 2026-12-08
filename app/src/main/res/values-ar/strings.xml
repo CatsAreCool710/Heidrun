@@ -684,7 +684,7 @@
     <string name="sound_group_private">الرسائل الخاصة والإشارات</string>
     <string name="sound_group_channel">أحداث القناة</string>
     <string name="sound_group_you">مكانك في القناة</string>
-    <string name="sound_group_account">الخدمات وحسابك</string>
+    <string name="sound_group_account">الخدمات وحسابك والتشفير</string>
     <string name="sound_group_connection">الاتصال</string>
     <string name="sound_group_notify_files">قائمة التنبيه والملفات</string>
     <string name="sound_group_snotes">إشعارات الخادم وWallops</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">تم تسجيل الدخول إلى حسابك</string>
     <string name="setting_sound_identify_failed">فشل تسجيل الدخول</string>
     <string name="setting_sound_memo">مذكرة جديدة</string>
+    <string name="setting_sound_encrypted">التشفير مفعّل</string>
+    <string name="setting_sound_unencrypted">التشفير معطّل</string>
     <string name="setting_sound_snote_connect">اتصال شخص بالخادم</string>
     <string name="setting_sound_snote_exit">مغادرة شخص للخادم</string>
     <string name="setting_sound_snote_alert">طرد أو حظر أو إغراق أو محاولة مشغّل فاشلة</string>

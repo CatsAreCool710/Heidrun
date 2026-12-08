@@ -71,6 +71,8 @@ internal val THEME_FILE_NAMES: Map<String, AppSound> = mapOf(
     "ctcp" to AppSound.CTCP,
     "dcc_done" to AppSound.DCC_DONE,
     "dcc_failed" to AppSound.DCC_FAILED,
+    "encrypted" to AppSound.ENCRYPTED,
+    "unencrypted" to AppSound.UNENCRYPTED,
 )
 
 /** The sound [fileName] is for in a theme, or null when it isn't one of [THEME_FILE_NAMES]. */

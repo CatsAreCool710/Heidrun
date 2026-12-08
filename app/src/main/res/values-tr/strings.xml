@@ -684,7 +684,7 @@
     <string name="sound_group_private">Özel mesajlar ve bahsedilmeler</string>
     <string name="sound_group_channel">Kanal olayları</string>
     <string name="sound_group_you">Kanaldaki yerin</string>
-    <string name="sound_group_account">Servisler ve hesabın</string>
+    <string name="sound_group_account">Hizmetler, hesabın ve şifreleme</string>
     <string name="sound_group_connection">Bağlantı</string>
     <string name="sound_group_notify_files">Bildirim listesi ve dosyalar</string>
     <string name="sound_group_snotes">Sunucu bildirimleri ve wallops</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">Hesabına giriş yapıldı</string>
     <string name="setting_sound_identify_failed">Giriş başarısız</string>
     <string name="setting_sound_memo">Yeni bir not</string>
+    <string name="setting_sound_encrypted">Şifreleme açık</string>
+    <string name="setting_sound_unencrypted">Şifreleme kapalı</string>
     <string name="setting_sound_snote_connect">Biri sunucuya bağlanıyor</string>
     <string name="setting_sound_snote_exit">Biri sunucudan ayrılıyor</string>
     <string name="setting_sound_snote_alert">Kill, yasak, flood ya da başarısız operatör girişi</string>

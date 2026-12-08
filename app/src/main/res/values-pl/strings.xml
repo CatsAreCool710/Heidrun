@@ -684,7 +684,7 @@
     <string name="sound_group_private">Prywatne wiadomości i wzmianki</string>
     <string name="sound_group_channel">Zdarzenia na kanale</string>
     <string name="sound_group_you">Twoje miejsce na kanale</string>
-    <string name="sound_group_account">Usługi i twoje konto</string>
+    <string name="sound_group_account">Usługi, twoje konto i szyfrowanie</string>
     <string name="sound_group_connection">Połączenie</string>
     <string name="sound_group_notify_files">Lista powiadamiania i pliki</string>
     <string name="sound_group_snotes">Powiadomienia serwera i wallopsy</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">Zalogowano na twoje konto</string>
     <string name="setting_sound_identify_failed">Logowanie nieudane</string>
     <string name="setting_sound_memo">Nowa notatka</string>
+    <string name="setting_sound_encrypted">Szyfrowanie włączone</string>
+    <string name="setting_sound_unencrypted">Szyfrowanie wyłączone</string>
     <string name="setting_sound_snote_connect">Ktoś łączy się z serwerem</string>
     <string name="setting_sound_snote_exit">Ktoś opuszcza serwer</string>
     <string name="setting_sound_snote_alert">Kill, ban, flood lub nieudana próba operatora</string>

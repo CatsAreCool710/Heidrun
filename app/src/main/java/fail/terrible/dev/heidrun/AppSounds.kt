@@ -88,7 +88,9 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     AWAY(R.raw.snd_away, "AWAY", R.string.setting_sound_away),
     CTCP(R.raw.snd_ctcp, "CTCP", R.string.setting_sound_ctcp),
     DCC_DONE(R.raw.snd_dcc_done, "DCC_DONE", R.string.setting_sound_dcc_done),
-    DCC_FAILED(R.raw.snd_dcc_failed, "DCC_FAILED", R.string.setting_sound_dcc_failed);
+    DCC_FAILED(R.raw.snd_dcc_failed, "DCC_FAILED", R.string.setting_sound_dcc_failed),
+    ENCRYPTED(R.raw.snd_encrypted, "ENCRYPTED", R.string.setting_sound_encrypted),
+    UNENCRYPTED(R.raw.snd_unencrypted, "UNENCRYPTED", R.string.setting_sound_unencrypted);
 
     companion object {
         /** One entry per setting, in the order Settings lists them. */
@@ -98,7 +100,7 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
          * Sounds added since 1.9.7, by [toggle]: off to start with, and off for settings saved before
          * they were added too, so an update doesn't start a new sound playing.
          */
-        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED", "SEND_FAILED", "AWAY", "CTCP", "DCC_DONE", "DCC_FAILED")
+        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED", "SEND_FAILED", "AWAY", "CTCP", "DCC_DONE", "DCC_FAILED", "ENCRYPTED", "UNENCRYPTED")
     }
 }
 

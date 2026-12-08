@@ -684,7 +684,7 @@
     <string name="sound_group_private">プライベートメッセージとメンション</string>
     <string name="sound_group_channel">チャンネルのイベント</string>
     <string name="sound_group_you">チャンネルでのあなたの立場</string>
-    <string name="sound_group_account">サービスとアカウント</string>
+    <string name="sound_group_account">サービス、アカウント、暗号化</string>
     <string name="sound_group_connection">接続</string>
     <string name="sound_group_notify_files">通知リストとファイル</string>
     <string name="sound_group_snotes">サーバー通知と Wallops</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">アカウントにログインした</string>
     <string name="setting_sound_identify_failed">ログインに失敗</string>
     <string name="setting_sound_memo">新しいメモ</string>
+    <string name="setting_sound_encrypted">暗号化オン</string>
+    <string name="setting_sound_unencrypted">暗号化オフ</string>
     <string name="setting_sound_snote_connect">誰かがサーバーに接続</string>
     <string name="setting_sound_snote_exit">誰かがサーバーから切断</string>
     <string name="setting_sound_snote_alert">KILL、BAN、フラッド、オペレーター昇格の失敗</string>

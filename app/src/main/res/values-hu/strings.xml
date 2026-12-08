@@ -684,7 +684,7 @@
     <string name="sound_group_private">Privát üzenetek és említések</string>
     <string name="sound_group_channel">Csatornaesemények</string>
     <string name="sound_group_you">A helyed egy csatornán</string>
-    <string name="sound_group_account">Szolgáltatások és a fiókod</string>
+    <string name="sound_group_account">Szolgáltatások, a fiókod és titkosítás</string>
     <string name="sound_group_connection">Kapcsolat</string>
     <string name="sound_group_notify_files">Értesítési lista és fájlok</string>
     <string name="sound_group_snotes">Szerverértesítések és wallopsok</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">Bejelentkezve a fiókodba</string>
     <string name="setting_sound_identify_failed">Sikertelen bejelentkezés</string>
     <string name="setting_sound_memo">Új jegyzet</string>
+    <string name="setting_sound_encrypted">Titkosítás be</string>
+    <string name="setting_sound_unencrypted">Titkosítás ki</string>
     <string name="setting_sound_snote_connect">Valaki csatlakozik a szerverhez</string>
     <string name="setting_sound_snote_exit">Valaki kilép a szerverről</string>
     <string name="setting_sound_snote_alert">Kidobás, kitiltás, flood vagy sikertelen operátor-belépés</string>

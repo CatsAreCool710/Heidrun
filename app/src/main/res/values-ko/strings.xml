@@ -684,7 +684,7 @@
     <string name="sound_group_private">개인 메시지와 멘션</string>
     <string name="sound_group_channel">채널 이벤트</string>
     <string name="sound_group_you">채널에서 나의 위치</string>
-    <string name="sound_group_account">서비스와 내 계정</string>
+    <string name="sound_group_account">서비스, 내 계정, 암호화</string>
     <string name="sound_group_connection">연결</string>
     <string name="sound_group_notify_files">알림 목록과 파일</string>
     <string name="sound_group_snotes">서버 알림과 Wallops</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">계정에 로그인됨</string>
     <string name="setting_sound_identify_failed">로그인 실패</string>
     <string name="setting_sound_memo">새 메모</string>
+    <string name="setting_sound_encrypted">암호화 켜짐</string>
+    <string name="setting_sound_unencrypted">암호화 꺼짐</string>
     <string name="setting_sound_snote_connect">누군가 서버에 접속</string>
     <string name="setting_sound_snote_exit">누군가 서버에서 나감</string>
     <string name="setting_sound_snote_alert">강제 종료, 차단, 도배, 운영자 로그인 실패</string>

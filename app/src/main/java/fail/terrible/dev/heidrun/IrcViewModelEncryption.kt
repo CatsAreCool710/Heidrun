@@ -73,10 +73,14 @@ fun IrcViewModel.enableAge(networkId: String, target: String) {
     }
     // The message field's lock shows it.
     bumpE2eKeyVersion()
+    // A channel's is on at once; a private conversation's once its handshake is done.
+    if (isChannelTarget(target)) playAppSound(AppSound.ENCRYPTED, target)
 }
 
 fun IrcViewModel.disableAge(networkId: String, target: String) {
+    val wasOn = ageEnabledPrefs.getBoolean(ageKey(networkId, target), false)
     ageEnabledPrefs.edit().remove(ageKey(networkId, target)).apply()
+    if (wasOn) playAppSound(AppSound.UNENCRYPTED, target)
     ageBridgeFor(networkId)?.disableChat(target)
     ageBridgeFor(networkId)?.disablePm(target)
     bumpE2eKeyVersion()

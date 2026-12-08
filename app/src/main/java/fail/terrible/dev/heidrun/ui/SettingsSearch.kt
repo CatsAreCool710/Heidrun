@@ -323,7 +323,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.sound_group_you, SettingsCategory.SOUNDS_YOU,
         keywords = "sound vibration op deop voice devoice kicked banned locked invite"),
     SettingsSearchEntry(R.string.sound_group_account, SettingsCategory.SOUNDS_ACCOUNT,
-        keywords = "sound vibration nickserv identify identified services memo"),
+        keywords = "sound vibration nickserv identify identified services memo encryption otr age"),
     SettingsSearchEntry(R.string.sound_group_connection, SettingsCategory.SOUNDS_CONNECTION,
         keywords = "sound vibration connected disconnected connection"),
     SettingsSearchEntry(R.string.sound_group_notify_files, SettingsCategory.SOUNDS_NOTIFY_FILES,

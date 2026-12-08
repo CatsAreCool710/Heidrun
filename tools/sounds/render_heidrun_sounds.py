@@ -451,6 +451,14 @@ def heidrun_sounds():
     df = Score(1.0, "snd_dcc_failed")
     df.run(0, ["G4", "E4", "C4"], gap=0.02).knock(0.2, 8, gain=0.8)
     put("snd_dcc_failed", df, lambda s: strings(s, 0.6, 0.25))
+    # Encryption on, a conversation now yours alone: private's plucks rising, and a lock's knock.
+    en = Score(0.7, "snd_encrypted")
+    en.pluck(0, note("E5"), 0.3).pluck(0.09, note("A5"), 0.3).knock(0.2, 10, gain=0.5)
+    put("snd_encrypted", en, lambda s: strings(s, 0.55, 0.3))
+    # Encryption off: private's plucks falling away, no lock.
+    un = Score(0.7, "snd_unencrypted")
+    un.pluck(0, note("A5"), 0.3).pluck(0.09, note("E5"), 0.3).pluck(0.18, note("A4"), 0.4)
+    put("snd_unencrypted", un, lambda s: strings(s, 0.55, 0.3))
     return out
 
 

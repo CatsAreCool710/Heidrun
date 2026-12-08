@@ -684,7 +684,7 @@
     <string name="sound_group_private">私信和提及</string>
     <string name="sound_group_channel">频道事件</string>
     <string name="sound_group_you">你在频道中的身份</string>
-    <string name="sound_group_account">服务和你的账号</string>
+    <string name="sound_group_account">服务、你的账户和加密</string>
     <string name="sound_group_connection">连接</string>
     <string name="sound_group_notify_files">通知列表和文件</string>
     <string name="sound_group_snotes">服务器通知和 Wallops</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">已登录你的账号</string>
     <string name="setting_sound_identify_failed">登录失败</string>
     <string name="setting_sound_memo">一条新备忘</string>
+    <string name="setting_sound_encrypted">加密已开启</string>
+    <string name="setting_sound_unencrypted">加密已关闭</string>
     <string name="setting_sound_snote_connect">有人连接到服务器</string>
     <string name="setting_sound_snote_exit">有人离开服务器</string>
     <string name="setting_sound_snote_alert">踢出、封禁、刷屏或管理员登录失败</string>

@@ -684,7 +684,7 @@
     <string name="sound_group_private">Private messages and mentions</string>
     <string name="sound_group_channel">Channel events</string>
     <string name="sound_group_you">Your place in a channel</string>
-    <string name="sound_group_account">Services and your account</string>
+    <string name="sound_group_account">Services, your account and encryption</string>
     <string name="sound_group_connection">Connection</string>
     <string name="sound_group_notify_files">Notify list and files</string>
     <string name="sound_group_snotes">Server notices and wallops</string>
@@ -738,6 +738,8 @@
     <string name="setting_sound_identified">Logged in to your account</string>
     <string name="setting_sound_identify_failed">Login failed</string>
     <string name="setting_sound_memo">A new memo</string>
+    <string name="setting_sound_encrypted">Encryption on</string>
+    <string name="setting_sound_unencrypted">Encryption off</string>
     <string name="setting_sound_snote_connect">Someone connects to the server</string>
     <string name="setting_sound_snote_exit">Someone leaves the server</string>
     <string name="setting_sound_snote_alert">A kill, ban, flood or failed oper attempt</string>

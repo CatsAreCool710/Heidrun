@@ -275,6 +275,7 @@ internal fun IrcViewModel.ageBridgeFor(netId: String?): fail.terrible.dev.heidru
                         else          -> "*** +AGE with $peer: $state"
                     }
                     append(bufKey(net, peer), from = null, text = line, isLocal = true, doNotify = false)
+                    if (state == "ESTABLISHED") playAppSound(AppSound.ENCRYPTED, peer)
                 },
                 onPmInterest = { peer ->
                     append(
@@ -562,6 +563,8 @@ internal fun scriptSoundNamed(name: String): AppSound? = when (name.lowercase(ja
     "ctcp" -> AppSound.CTCP
     "dccdone" -> AppSound.DCC_DONE
     "dccfailed" -> AppSound.DCC_FAILED
+    "encrypted" -> AppSound.ENCRYPTED
+    "unencrypted" -> AppSound.UNENCRYPTED
     else -> null
 }
 

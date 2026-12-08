@@ -475,9 +475,12 @@
     <string name="sysinfo_part_wifi">Standard Wi-Fi, banda, velocità di collegamento e sicurezza</string>
     <string name="sysinfo_part_network">Come sei connesso</string>
     <string name="sysinfo_part_netdetail">A consumo e velocità</string>
+    <string name="sysinfo_part_ircserver">Server, cifratura, bouncer e ritardo di questa rete</string>
     <string name="sysinfo_part_screenreader">Lettore di schermo</string>
     <string name="sysinfo_part_accessibility">Funzioni e strumenti di accessibilità</string>
     <string name="sysinfo_part_heidrun">Build di Heidrun, tempo attivo, reti e canali</string>
+    <string name="sysinfo_part_heidrunuse">Memoria, tempo CPU, log e script di Heidrun</string>
+    <string name="sysinfo_part_volumes">Volume di contenuti multimediali, suoneria, notifiche e accessibilità</string>
     <string name="sysinfo_part_services">Altri servizi che usano l\'accessibilità</string>
     <string name="sysinfo_part_audio">Dove esce ora il suono: altoparlante, cuffie, Bluetooth o apparecchio acustico</string>
     <string name="sysinfo_part_keyboards">Tastiere collegate, come i tasti di un display braille</string>

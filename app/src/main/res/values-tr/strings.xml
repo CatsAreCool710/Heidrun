@@ -475,9 +475,12 @@
     <string name="sysinfo_part_wifi">Wi-Fi standardı, bant, bağlantı hızı ve güvenlik</string>
     <string name="sysinfo_part_network">Nasıl çevrimiçisin</string>
     <string name="sysinfo_part_netdetail">Ölçülü ve bağlantı hızı</string>
+    <string name="sysinfo_part_ircserver">Bu ağın sunucusu, şifrelemesi, bouncer\'ı ve gecikmesi</string>
     <string name="sysinfo_part_screenreader">Ekran okuyucu</string>
     <string name="sysinfo_part_accessibility">Erişilebilirlik özellikleri ve araçları</string>
     <string name="sysinfo_part_heidrun">Heidrun sürümü, çalışma süresi, ağlar ve kanallar</string>
+    <string name="sysinfo_part_heidrunuse">Heidrun belleği, işlemci süresi, günlükler ve betikler</string>
+    <string name="sysinfo_part_volumes">Medya, zil, bildirim ve erişilebilirlik ses düzeyi</string>
     <string name="sysinfo_part_services">Erişilebilirliği kullanan diğer hizmetler</string>
     <string name="sysinfo_part_audio">Sesin şu an çaldığı yer: hoparlör, kulaklık, Bluetooth ya da işitme cihazı</string>
     <string name="sysinfo_part_keyboards">Bağlı klavyeler, örneğin bir braille ekranın tuşları</string>

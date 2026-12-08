@@ -475,9 +475,12 @@
     <string name="sysinfo_part_wifi">معيار Wi-Fi والنطاق وسرعة الاتصال والأمان</string>
     <string name="sysinfo_part_network">كيف أنت متصل</string>
     <string name="sysinfo_part_netdetail">الاتصال المحدود وسرعة الربط</string>
+    <string name="sysinfo_part_ircserver">خادم هذه الشبكة والتشفير والوسيط والتأخير</string>
     <string name="sysinfo_part_screenreader">قارئ الشاشة</string>
     <string name="sysinfo_part_accessibility">ميزات إمكانية الوصول وأدواتها</string>
     <string name="sysinfo_part_heidrun">إصدار Heidrun ومدة تشغيله والشبكات والقنوات</string>
+    <string name="sysinfo_part_heidrunuse">ذاكرة Heidrun ووقت المعالج والسجلات والنصوص البرمجية</string>
+    <string name="sysinfo_part_volumes">مستوى صوت الوسائط والرنين والإشعارات وإمكانية الوصول</string>
     <string name="sysinfo_part_services">خدمات أخرى تستخدم إمكانية الوصول</string>
     <string name="sysinfo_part_audio">أين يُشغَّل الصوت الآن: مكبر الصوت أو السماعات أو البلوتوث أو المعينة السمعية</string>
     <string name="sysinfo_part_keyboards">لوحات المفاتيح الموصولة، مثل مفاتيح شاشة برايل</string>

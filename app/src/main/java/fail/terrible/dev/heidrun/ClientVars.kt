@@ -33,6 +33,7 @@ internal val CLIENT_VAR_NAMES = listOf(
     "sensors", "software", "sleep", "netdetail", "accessibility", "heidrun", "automation", "services", "build", "baseband",
     "timezone", "carrier", "privateaddresses", "publicaddresses", "devicename",
     "charging", "codecs", "drm", "inputs", "state", "region", "security", "dns", "traffic", "restarts", "wifi",
+    "heidrunuse", "volumes", "ircserver",
     // What's playing, as /np has it.
     "track", "title", "artist", "album", "player", "albumartist", "genre", "year", "tracknumber", "disc",
     "composer", "show", "length", "position", "remaining", "progress", "playstate", "speed", "output", "volume", "link",

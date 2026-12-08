@@ -475,9 +475,12 @@
     <string name="sysinfo_part_wifi">Стандарт Wi-Fi, діапазон, швидкість з\'єднання і захист</string>
     <string name="sysinfo_part_network">Як ви в мережі</string>
     <string name="sysinfo_part_netdetail">Лімітне та швидкість</string>
+    <string name="sysinfo_part_ircserver">Сервер, шифрування, баунсер і затримка цієї мережі</string>
     <string name="sysinfo_part_screenreader">Програма читання з екрана</string>
     <string name="sysinfo_part_accessibility">Функції та інструменти спецможливостей</string>
     <string name="sysinfo_part_heidrun">Збірка Heidrun, час роботи, мережі й канали</string>
+    <string name="sysinfo_part_heidrunuse">Пам\'ять, час процесора, журнали й скрипти Heidrun</string>
+    <string name="sysinfo_part_volumes">Гучність медіа, дзвінка, сповіщень і доступності</string>
     <string name="sysinfo_part_services">Інші служби, що використовують спецможливості</string>
     <string name="sysinfo_part_audio">Куди зараз іде звук: динамік, навушники, Bluetooth чи слуховий апарат</string>
     <string name="sysinfo_part_keyboards">Підключені клавіатури, наприклад клавіші брайлівського дисплея</string>

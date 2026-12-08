@@ -174,4 +174,45 @@ class VmSysinfoPartsTest : VmTest() {
         assertTrue(h.vm.sysinfoValue("sleep")!!.startsWith("awake "))
         assertNull(h.vm.sysInfoPart("no such part"))
     }
+
+    @Test
+    fun memorySaysWhenItsLow() {
+        val h = app { copy(sysinfoEnabled = true) }
+        val mi = android.app.ActivityManager.MemoryInfo().apply { totalMem = 8L shl 30; availMem = 1L shl 28; lowMemory = true }
+        shadowOf(ctx.getSystemService(android.app.ActivityManager::class.java)).setMemoryInfo(mi)
+        assertTrue(h.vm.sysInfoPart("memory")!!, h.vm.sysInfoPart("memory")!!.endsWith(", low on memory"))
+        mi.lowMemory = false
+        shadowOf(ctx.getSystemService(android.app.ActivityManager::class.java)).setMemoryInfo(mi)
+        assertFalse(h.vm.sysInfoPart("memory")!!.contains("low on memory"))
+    }
+
+    @Test
+    fun whatHeidrunItselfIsUsing() {
+        val h = app { copy(sysinfoEnabled = true) }
+        val use = h.vm.sysInfoPart("heidrunuse")!!
+        assertTrue(use, Regex("""Heidrun is using: .+ memory, .+ CPU time, .+ of logs, \d+ scripts?""").matches(use))
+    }
+
+    @Test
+    fun eachVolumeAsAPercentage() {
+        val h = app { copy(sysinfoEnabled = true, sysinfoDecimals = 0) }
+        val am = ctx.getSystemService(android.media.AudioManager::class.java)
+        shadowOf(am).setStreamMaxVolume(10)
+        am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, 5, 0)
+        am.setStreamVolume(android.media.AudioManager.STREAM_RING, 10, 0)
+        am.setStreamVolume(android.media.AudioManager.STREAM_NOTIFICATION, 0, 0)
+        am.setStreamVolume(android.media.AudioManager.STREAM_ACCESSIBILITY, 8, 0)
+        assertEquals("Volume: media 50%, ring 100%, notifications 0%, accessibility 80%", h.vm.sysInfoPart("volumes"))
+    }
+
+    @Test
+    fun theServerItsSentOnAndItsLag() {
+        val h = app(welcome = listOf(":srv 001 me :Welcome", ":srv 004 me srv.example solanum-1.0 iow ov", ":srv 376 me :End of MOTD")) { copy(sysinfoEnabled = true) }
+        h.vm.openBuffer(h.vm.bufKey(h.netId, "*server*"))
+        h.vm.handleEvent(h.netId, IrcEvent.LagUpdated(120))
+        assertEquals("Server: srv.example solanum-1.0, lag 120 ms", h.vm.sysInfoPart("ircserver"))
+        // Not where there's no network.
+        h.suspending { h.vm.disconnectNetwork(h.netId).join() }
+        assertNull(h.vm.sysInfoPart("ircserver"))
+    }
 }

@@ -475,9 +475,12 @@
     <string name="sysinfo_part_wifi">WLAN-Standard, Band, Verbindungsgeschwindigkeit und Sicherheit</string>
     <string name="sysinfo_part_network">Wie du online bist</string>
     <string name="sysinfo_part_netdetail">Getaktet und Verbindungsgeschwindigkeit</string>
+    <string name="sysinfo_part_ircserver">Server, Verschlüsselung, Bouncer und Verzögerung dieses Netzwerks</string>
     <string name="sysinfo_part_screenreader">Screenreader</string>
     <string name="sysinfo_part_accessibility">Bedienungshilfen und Hilfswerkzeuge</string>
     <string name="sysinfo_part_heidrun">Heidruns Build, Laufzeit, Netzwerke und Kanäle</string>
+    <string name="sysinfo_part_heidrunuse">Heidruns Speicher, CPU-Zeit, Protokolle und Skripte</string>
+    <string name="sysinfo_part_volumes">Lautstärke für Medien, Klingelton, Benachrichtigungen und Bedienungshilfen</string>
     <string name="sysinfo_part_services">Andere Dienste, die Bedienungshilfen nutzen</string>
     <string name="sysinfo_part_audio">Wo Ton gerade läuft: Lautsprecher, Kopfhörer, Bluetooth oder Hörgerät</string>
     <string name="sysinfo_part_keyboards">Angeschlossene Tastaturen, etwa die Tasten einer Braillezeile</string>

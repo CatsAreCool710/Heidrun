@@ -475,9 +475,12 @@
     <string name="sysinfo_part_wifi">Wifi-standaard, band, verbindingssnelheid en beveiliging</string>
     <string name="sysinfo_part_network">Hoe je online bent</string>
     <string name="sysinfo_part_netdetail">Bemeterd en verbindingssnelheid</string>
+    <string name="sysinfo_part_ircserver">Server, versleuteling, bouncer en vertraging van dit netwerk</string>
     <string name="sysinfo_part_screenreader">Schermlezer</string>
     <string name="sysinfo_part_accessibility">Toegankelijkheidsfuncties en -hulpmiddelen</string>
     <string name="sysinfo_part_heidrun">Build van Heidrun, looptijd, netwerken en kanalen</string>
+    <string name="sysinfo_part_heidrunuse">Geheugen, CPU-tijd, logboeken en scripts van Heidrun</string>
+    <string name="sysinfo_part_volumes">Volume van media, beltoon, meldingen en toegankelijkheid</string>
     <string name="sysinfo_part_services">Andere diensten die toegankelijkheid gebruiken</string>
     <string name="sysinfo_part_audio">Waar geluid nu speelt: luidspreker, koptelefoon, Bluetooth of hoortoestel</string>
     <string name="sysinfo_part_keyboards">Aangesloten toetsenborden, zoals de toetsen van een brailleleesregel</string>

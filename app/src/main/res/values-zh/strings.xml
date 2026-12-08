@@ -475,9 +475,12 @@
     <string name="sysinfo_part_wifi">Wi-Fi 标准、频段、连接速度和安全性</string>
     <string name="sysinfo_part_network">联网方式</string>
     <string name="sysinfo_part_netdetail">按流量计费和连接速度</string>
+    <string name="sysinfo_part_ircserver">此网络的服务器、加密、保镖程序和延迟</string>
     <string name="sysinfo_part_screenreader">屏幕阅读器</string>
     <string name="sysinfo_part_accessibility">无障碍功能和工具</string>
     <string name="sysinfo_part_heidrun">Heidrun 构建、运行时间、网络和频道</string>
+    <string name="sysinfo_part_heidrunuse">Heidrun 的内存、CPU 时间、日志和脚本</string>
+    <string name="sysinfo_part_volumes">媒体、铃声、通知和无障碍音量</string>
     <string name="sysinfo_part_services">使用无障碍功能的其他服务</string>
     <string name="sysinfo_part_audio">声音当前输出到：扬声器、耳机、蓝牙或助听器</string>
     <string name="sysinfo_part_keyboards">已连接的键盘，例如点字显示器的按键</string>

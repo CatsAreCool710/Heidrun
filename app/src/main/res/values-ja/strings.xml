@@ -475,9 +475,12 @@
     <string name="sysinfo_part_wifi">Wi-Fi 規格、帯域、リンク速度、セキュリティ</string>
     <string name="sysinfo_part_network">接続の種類</string>
     <string name="sysinfo_part_netdetail">従量制と接続速度</string>
+    <string name="sysinfo_part_ircserver">このネットワークのサーバー、暗号化、バウンサー、遅延</string>
     <string name="sysinfo_part_screenreader">スクリーンリーダー</string>
     <string name="sysinfo_part_accessibility">ユーザー補助の機能とツール</string>
     <string name="sysinfo_part_heidrun">Heidrun のビルド、稼働時間、ネットワークとチャンネル</string>
+    <string name="sysinfo_part_heidrunuse">Heidrun のメモリ、CPU 時間、ログとスクリプト</string>
+    <string name="sysinfo_part_volumes">メディア、着信音、通知、ユーザー補助の音量</string>
     <string name="sysinfo_part_services">ユーザー補助を使うその他のサービス</string>
     <string name="sysinfo_part_audio">今の音声の出力先：スピーカー、ヘッドホン、Bluetooth、補聴器</string>
     <string name="sysinfo_part_keyboards">接続されたキーボード（点字ディスプレイのキーなど）</string>

@@ -475,9 +475,12 @@
     <string name="sysinfo_part_wifi">Wi-Fi szabvány, sáv, kapcsolati sebesség és biztonság</string>
     <string name="sysinfo_part_network">Hogyan vagy online</string>
     <string name="sysinfo_part_netdetail">Forgalomkorlátos és kapcsolati sebesség</string>
+    <string name="sysinfo_part_ircserver">Ennek a hálózatnak a szervere, titkosítása, bouncere és késése</string>
     <string name="sysinfo_part_screenreader">Képernyőolvasó</string>
     <string name="sysinfo_part_accessibility">Kisegítő funkciók és eszközök</string>
     <string name="sysinfo_part_heidrun">A Heidrun kiadása, futásideje, hálózatai és csatornái</string>
+    <string name="sysinfo_part_heidrunuse">A Heidrun memóriája, processzorideje, naplói és szkriptjei</string>
+    <string name="sysinfo_part_volumes">Média, csengés, értesítések és kisegítő lehetőségek hangereje</string>
     <string name="sysinfo_part_services">Kisegítő lehetőségeket használó egyéb szolgáltatások</string>
     <string name="sysinfo_part_audio">Hol szól most a hang: hangszóró, fejhallgató, Bluetooth vagy hallókészülék</string>
     <string name="sysinfo_part_keyboards">Csatlakoztatott billentyűzetek, például egy Braille-kijelző gombjai</string>

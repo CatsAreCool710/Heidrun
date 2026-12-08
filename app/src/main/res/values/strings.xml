@@ -475,9 +475,12 @@
     <string name="sysinfo_part_wifi">Wi-Fi standard, band, link speed and security</string>
     <string name="sysinfo_part_network">How you\'re online</string>
     <string name="sysinfo_part_netdetail">Metered and link speed</string>
+    <string name="sysinfo_part_ircserver">This network\'s server, encryption, bouncer and lag</string>
     <string name="sysinfo_part_screenreader">Screen reader</string>
     <string name="sysinfo_part_accessibility">Accessibility features and tools</string>
     <string name="sysinfo_part_heidrun">Heidrun\'s build, running time, networks and channels</string>
+    <string name="sysinfo_part_heidrunuse">Heidrun\'s memory, CPU time, logs and scripts</string>
+    <string name="sysinfo_part_volumes">Media, ring, notification and accessibility volume</string>
     <string name="sysinfo_part_services">Other services using accessibility</string>
     <string name="sysinfo_part_audio">Where sound plays now: speaker, headphones, Bluetooth or hearing aid</string>
     <string name="sysinfo_part_keyboards">Keyboards attached, such as a braille display\'s keys</string>

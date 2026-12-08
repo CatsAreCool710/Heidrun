@@ -318,10 +318,14 @@ internal val SYSINFO_PART_LIST = listOf(
     SysinfoPart("traffic", R.string.sysinfo_part_traffic),
     SysinfoPart("restarts", R.string.sysinfo_part_restarts),
     SysinfoPart("heidrun", R.string.sysinfo_part_heidrun),
+    SysinfoPart("heidrunuse", R.string.sysinfo_part_heidrunuse),
+    SysinfoPart("volumes", R.string.sysinfo_part_volumes),
     // These say more about you: how you're online, through a VPN or not, and a screen reader or
     // other aid tells of a disability. Off until chosen, as all but the usual ones are.
     SysinfoPart("network", R.string.sysinfo_part_network, revealing = true),
     SysinfoPart("netdetail", R.string.sysinfo_part_netdetail, revealing = true),
+    // The server this is sent on, and whether through a bouncer.
+    SysinfoPart("ircserver", R.string.sysinfo_part_ircserver, revealing = true),
     SysinfoPart("wifi", R.string.sysinfo_part_wifi, revealing = true),
     SysinfoPart("screenreader", R.string.sysinfo_part_screenreader, revealing = true),
     SysinfoPart("accessibility", R.string.sysinfo_part_accessibility, revealing = true),
@@ -391,7 +395,8 @@ internal fun IrcViewModel.sysInfoPart(key: String): String? = runCatching {
         "memory" -> {
             val mi = ActivityManager.MemoryInfo()
             (appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(mi)
-            "Memory: " + fmtAmounts(mi.totalMem, mi.availMem) + (swapTotalBytes()?.let { ", swap ${fmtBytes(it)}" } ?: "")
+            "Memory: " + fmtAmounts(mi.totalMem, mi.availMem) + (swapTotalBytes()?.let { ", swap ${fmtBytes(it)}" } ?: "") +
+                (if (mi.lowMemory) ", low on memory" else "")
         }
         "storage" -> {
             val stat = StatFs(android.os.Environment.getDataDirectory().absolutePath)
@@ -419,6 +424,7 @@ private val SYSINFO_LABELS = mapOf(
     "traffic" to "Data since restart", "restarts" to "Times started", "wifi" to "Wi-Fi",
     "charging" to "Charging", "codecs" to "Video", "drm" to "DRM", "inputs" to "Other input", "state" to "Phone state",
     "region" to "Region", "security" to "Security", "dns" to "DNS",
+    "heidrunuse" to "Heidrun is using", "volumes" to "Volume", "ircserver" to "Server",
 )
 
 /**
@@ -555,6 +561,32 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             val nets = st.connections.values.count { it.connected }
             val chans = st.buffers.keys.count { k -> splitKey(k).second.let { it.isNotEmpty() && it[0] in LIKELY_CHANNEL_PREFIXES } }
             "$build, running $running, on $nets ${if (nets == 1) "network" else "networks"}, $chans ${if (chans == 1) "channel" else "channels"}"
+        }
+        "heidrunuse" -> listOfNotNull(
+            "${fmtBytes(android.os.Debug.getPss() * 1024)} memory",
+            "${fmtUptime(android.os.Process.getElapsedCpuTime())} CPU time",
+            "${fmtBytes(logs.internalLogsSize())} of logs",
+            scriptManager.list().count { it.enabled && it.error == null }.let { "$it ${if (it == 1) "script" else "scripts"}" },
+        ).joinToString(", ")
+        "volumes" -> {
+            val am = appContext.getSystemService(android.media.AudioManager::class.java) ?: return@runCatching null
+            listOf(
+                android.media.AudioManager.STREAM_MUSIC to "media", android.media.AudioManager.STREAM_RING to "ring",
+                android.media.AudioManager.STREAM_NOTIFICATION to "notifications", android.media.AudioManager.STREAM_ACCESSIBILITY to "accessibility",
+            ).mapNotNull { (stream, name) ->
+                am.getStreamMaxVolume(stream).takeIf { it > 0 }?.let { "$name ${fmtPct(am.getStreamVolume(stream).toDouble() / it)}" }
+            }.joinToString(", ")
+        }
+        // This network's: its server's software, the encryption, a bouncer seen, and the lag.
+        "ircserver" -> {
+            val st = _state.value
+            val netId = splitKey(st.selectedBuffer).first
+            val conn = st.connections[netId]?.takeIf { it.connected } ?: return@runCatching null
+            val client = runtimes[netId]?.client
+            listOfNotNull(
+                client?.serverVersion, client?.tlsSummary?.let { "TLS $it" },
+                conn.detectedBouncer?.let { "through $it" }, conn.lagMs?.let { "lag $it ms" },
+            ).joinToString(", ")
         }
         "automation" -> enabledServices().filter { it.kind == ServiceKind.AUTOMATION }.joinToString(", ") { it.name }.ifBlank { "none" }
         "services" -> enabledServices().filter { it.kind == ServiceKind.OTHER }.joinToString(", ") { it.name }.ifBlank { "none" }

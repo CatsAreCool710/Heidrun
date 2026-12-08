@@ -692,8 +692,8 @@
     <string name="sound_group_notify_files">Értesítési lista és fájlok</string>
     <string name="sound_group_snotes">Szerverértesítések és wallopsok</string>
     <string name="sound_groups_heading">Hangok eseményenként</string>
-    <string name="sound_group_sounds_on">%2$d hangból %1$d bekapcsolva</string>
-    <string name="sound_group_vibrations_on">%2$d rezgésből %1$d bekapcsolva</string>
+    <string name="sound_group_sounds_on">Bekapcsolt hangok: %1$d / %2$d</string>
+    <string name="sound_group_vibrations_on">Bekapcsolt rezgések: %1$d / %2$d</string>
     <string name="sound_action_android">Csere Android-hangra</string>
     <string name="sound_action_file">Csere hangfájlra</string>
     <string name="sound_action_reset">Vissza a téma hangjára</string>

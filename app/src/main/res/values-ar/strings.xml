@@ -692,8 +692,8 @@
     <string name="sound_group_notify_files">قائمة التنبيه والملفات</string>
     <string name="sound_group_snotes">إشعارات الخادم وWallops</string>
     <string name="sound_groups_heading">الأصوات لكل حدث</string>
-    <string name="sound_group_sounds_on">%1$d من %2$d أصوات مفعّلة</string>
-    <string name="sound_group_vibrations_on">%1$d من %2$d اهتزازات مفعّلة</string>
+    <string name="sound_group_sounds_on">الأصوات المفعّلة: %1$d من %2$d</string>
+    <string name="sound_group_vibrations_on">الاهتزازات المفعّلة: %1$d من %2$d</string>
     <string name="sound_action_android">التغيير إلى صوت من Android</string>
     <string name="sound_action_file">التغيير إلى ملف صوتي</string>
     <string name="sound_action_reset">العودة إلى صوت السمة</string>

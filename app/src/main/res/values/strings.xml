@@ -692,8 +692,8 @@
     <string name="sound_group_notify_files">Notify list and files</string>
     <string name="sound_group_snotes">Server notices and wallops</string>
     <string name="sound_groups_heading">Sounds for each event</string>
-    <string name="sound_group_sounds_on">%1$d of %2$d sounds on</string>
-    <string name="sound_group_vibrations_on">%1$d of %2$d vibrations on</string>
+    <string name="sound_group_sounds_on">Sounds on: %1$d of %2$d</string>
+    <string name="sound_group_vibrations_on">Vibrations on: %1$d of %2$d</string>
     <string name="sound_action_android">Change to an Android sound</string>
     <string name="sound_action_file">Change to an audio file</string>
     <string name="sound_action_reset">Back to the theme\'s sound</string>

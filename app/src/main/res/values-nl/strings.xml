@@ -692,8 +692,8 @@
     <string name="sound_group_notify_files">Meldingslijst en bestanden</string>
     <string name="sound_group_snotes">Servermeldingen en wallops</string>
     <string name="sound_groups_heading">Geluiden per gebeurtenis</string>
-    <string name="sound_group_sounds_on">%1$d van %2$d geluiden aan</string>
-    <string name="sound_group_vibrations_on">%1$d van %2$d trillingen aan</string>
+    <string name="sound_group_sounds_on">Geluiden aan: %1$d van %2$d</string>
+    <string name="sound_group_vibrations_on">Trillingen aan: %1$d van %2$d</string>
     <string name="sound_action_android">Wijzigen naar een Android-geluid</string>
     <string name="sound_action_file">Wijzigen naar een audiobestand</string>
     <string name="sound_action_reset">Terug naar het geluid van het thema</string>

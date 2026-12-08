@@ -692,8 +692,8 @@
     <string name="sound_group_notify_files">Liste de suivi et fichiers</string>
     <string name="sound_group_snotes">Notices du serveur et wallops</string>
     <string name="sound_groups_heading">Sons pour chaque événement</string>
-    <string name="sound_group_sounds_on">%1$d sons sur %2$d activés</string>
-    <string name="sound_group_vibrations_on">%1$d vibrations sur %2$d activées</string>
+    <string name="sound_group_sounds_on">Sons activés : %1$d sur %2$d</string>
+    <string name="sound_group_vibrations_on">Vibrations activées : %1$d sur %2$d</string>
     <string name="sound_action_android">Remplacer par un son Android</string>
     <string name="sound_action_file">Remplacer par un fichier audio</string>
     <string name="sound_action_reset">Revenir au son du thème</string>

@@ -681,7 +681,16 @@
     <string name="sound_group_channel">Eventos do canal</string>
     <string name="sound_group_you">O seu lugar num canal</string>
     <string name="sound_group_account">Serviços e a sua conta</string>
-    <string name="sound_group_network">Ligação, lista de avisos e ficheiros</string>
+    <string name="sound_group_connection">Ligação</string>
+    <string name="sound_group_notify_files">Lista de avisos e ficheiros</string>
+    <string name="sound_groups_heading">Sons para cada evento</string>
+    <string name="sound_group_sounds_on">%1$d de %2$d sons ativados</string>
+    <string name="sound_group_vibrations_on">%1$d de %2$d vibrações ativadas</string>
+    <string name="sound_action_android">Mudar para um som do Android</string>
+    <string name="sound_action_file">Mudar para um arquivo de áudio</string>
+    <string name="sound_action_reset">Voltar ao som do tema</string>
+    <string name="haptic_action_feel">Pré-visualizar a vibração</string>
+    <string name="sound_snotes_also">Cada tipo de aviso do servidor também tem um interruptor de som em Avisos do servidor para operadores de IRC. Um som só toca com os dois ativados.</string>
     <string name="setting_buffer_sounds">Sons de mensagens e eventos</string>
     <string name="buffer_sounds_on_screen">A conversa no ecrã</string>
     <string name="buffer_sounds_current">A conversa em que está, mesmo em segundo plano</string>

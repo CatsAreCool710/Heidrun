@@ -681,7 +681,16 @@
     <string name="sound_group_channel">チャンネルのイベント</string>
     <string name="sound_group_you">チャンネルでのあなたの立場</string>
     <string name="sound_group_account">サービスとアカウント</string>
-    <string name="sound_group_network">接続、通知リスト、ファイル</string>
+    <string name="sound_group_connection">接続</string>
+    <string name="sound_group_notify_files">通知リストとファイル</string>
+    <string name="sound_groups_heading">イベントごとのサウンド</string>
+    <string name="sound_group_sounds_on">%2$d 個中 %1$d 個のサウンドがオン</string>
+    <string name="sound_group_vibrations_on">%2$d 個中 %1$d 個の振動がオン</string>
+    <string name="sound_action_android">Android のサウンドに変更</string>
+    <string name="sound_action_file">音声ファイルに変更</string>
+    <string name="sound_action_reset">テーマのサウンドに戻す</string>
+    <string name="haptic_action_feel">振動をプレビュー</string>
+    <string name="sound_snotes_also">サーバー通知の種類ごとに、IRCオペレーター向けサーバー通知にもサウンドのスイッチがあります。両方がオンのときだけ音が鳴ります。</string>
     <string name="setting_buffer_sounds">メッセージとイベントのサウンド</string>
     <string name="buffer_sounds_on_screen">画面に表示中の会話</string>
     <string name="buffer_sounds_current">今いる会話（バックグラウンドでも）</string>

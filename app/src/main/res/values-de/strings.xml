@@ -681,7 +681,16 @@
     <string name="sound_group_channel">Kanalereignisse</string>
     <string name="sound_group_you">Deine Stellung in einem Kanal</string>
     <string name="sound_group_account">Dienste und dein Konto</string>
-    <string name="sound_group_network">Verbindung, Benachrichtigungsliste und Dateien</string>
+    <string name="sound_group_connection">Verbindung</string>
+    <string name="sound_group_notify_files">Benachrichtigungsliste und Dateien</string>
+    <string name="sound_groups_heading">Töne für jedes Ereignis</string>
+    <string name="sound_group_sounds_on">%1$d von %2$d Tönen an</string>
+    <string name="sound_group_vibrations_on">%1$d von %2$d Vibrationen an</string>
+    <string name="sound_action_android">Zu einem Android-Ton ändern</string>
+    <string name="sound_action_file">Zu einer Audiodatei ändern</string>
+    <string name="sound_action_reset">Zurück zum Ton des Themas</string>
+    <string name="haptic_action_feel">Vibration in der Vorschau</string>
+    <string name="sound_snotes_also">Jede Art von Servermitteilung hat auch einen Tonschalter unter Servermitteilungen für IRC-Operatoren. Ein Ton spielt nur, wenn beide an sind.</string>
     <string name="setting_buffer_sounds">Töne für Nachrichten und Ereignisse</string>
     <string name="buffer_sounds_on_screen">Die Unterhaltung auf dem Bildschirm</string>
     <string name="buffer_sounds_current">Die Unterhaltung, in der du bist, auch im Hintergrund</string>

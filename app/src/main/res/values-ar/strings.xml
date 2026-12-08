@@ -681,7 +681,16 @@
     <string name="sound_group_channel">أحداث القناة</string>
     <string name="sound_group_you">مكانك في القناة</string>
     <string name="sound_group_account">الخدمات وحسابك</string>
-    <string name="sound_group_network">الاتصال وقائمة التنبيه والملفات</string>
+    <string name="sound_group_connection">الاتصال</string>
+    <string name="sound_group_notify_files">قائمة التنبيه والملفات</string>
+    <string name="sound_groups_heading">الأصوات لكل حدث</string>
+    <string name="sound_group_sounds_on">%1$d من %2$d أصوات مفعّلة</string>
+    <string name="sound_group_vibrations_on">%1$d من %2$d اهتزازات مفعّلة</string>
+    <string name="sound_action_android">التغيير إلى صوت من Android</string>
+    <string name="sound_action_file">التغيير إلى ملف صوتي</string>
+    <string name="sound_action_reset">العودة إلى صوت السمة</string>
+    <string name="haptic_action_feel">معاينة الاهتزاز</string>
+    <string name="sound_snotes_also">لكل نوع من إشعارات الخادم مفتاح صوت أيضًا في إشعارات الخادم لمشغلي IRC. لا يُشغَّل الصوت إلا عند تفعيل الاثنين.</string>
     <string name="setting_buffer_sounds">أصوات الرسائل والأحداث</string>
     <string name="buffer_sounds_on_screen">المحادثة المعروضة على الشاشة</string>
     <string name="buffer_sounds_current">المحادثة التي أنت فيها، حتى في الخلفية</string>

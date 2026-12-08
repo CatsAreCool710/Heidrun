@@ -82,7 +82,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -398,15 +400,37 @@ internal fun SoundRow(
     val playLabel = stringResource(R.string.sound_play_cd, label)
     val changeLabel = stringResource(R.string.sound_change_cd, label)
     val previewVibrationLabel = stringResource(R.string.haptic_feel_cd, label)
+    fun pickAndroidSound() = androidPicker.launch(Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
+        putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
+        putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+        putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, false)
+        putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, label)
+        chosen?.let { putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(it)) }
+    })
+    // The buttons below as actions on its switches too, so a screen reader needn't move to them.
+    val playAction = stringResource(R.string.sound_play)
+    val feelAction = stringResource(R.string.haptic_action_feel)
+    val androidAction = stringResource(R.string.sound_action_android)
+    val fileAction = stringResource(R.string.sound_action_file)
+    val resetAction = stringResource(R.string.sound_action_reset)
+    val actions = Modifier.semantics {
+        customActions = listOfNotNull(
+            if (s.appSoundsEnabled) CustomAccessibilityAction(playAction) { onPreview(snd); true } else null,
+            if (s.appHapticsEnabled) CustomAccessibilityAction(feelAction) { onPreviewVibration(snd); true } else null,
+            if (s.appSoundsEnabled) CustomAccessibilityAction(androidAction) { pickAndroidSound(); true } else null,
+            if (s.appSoundsEnabled) CustomAccessibilityAction(fileAction) { filePicker.launch(arrayOf("audio/*")); true } else null,
+            if (s.appSoundsEnabled && chosen != null) CustomAccessibilityAction(resetAction) { setChosen(null); true } else null,
+        )
+    }
     Column(Modifier.fillMaxWidth()) {
         // The sound and the vibration each have a switch, so an event can vibrate without a sound.
         if (s.appSoundsEnabled) {
-            SettingToggle(label, snd.toggle !in s.appSoundsOff) {
+            SettingToggle(label, snd.toggle !in s.appSoundsOff, modifier = actions) {
                 onUpdate { copy(appSoundsOff = if (snd.toggle in appSoundsOff) appSoundsOff - snd.toggle else appSoundsOff + snd.toggle) }
             }
         }
         if (s.appHapticsEnabled) {
-            SettingToggle(stringResource(R.string.haptic_for, label), snd.toggle !in s.appHapticsOff) {
+            SettingToggle(stringResource(R.string.haptic_for, label), snd.toggle !in s.appHapticsOff, modifier = actions) {
                 onUpdate { copy(appHapticsOff = if (snd.toggle in appHapticsOff) appHapticsOff - snd.toggle else appHapticsOff + snd.toggle) }
             }
         }
@@ -419,13 +443,7 @@ internal fun SoundRow(
             MenuButton(label = stringResource(R.string.sound_change), description = changeLabel) { close ->
                     DropdownMenuItem(text = { Text(stringResource(R.string.sound_android)) }, onClick = {
                         close()
-                        androidPicker.launch(Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
-                            putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
-                            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
-                            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, false)
-                            putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, label)
-                            chosen?.let { putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(it)) }
-                        })
+                        pickAndroidSound()
                     })
                     DropdownMenuItem(text = { Text(stringResource(R.string.sound_file)) }, onClick = {
                         close()
@@ -541,6 +559,15 @@ enum class SettingsCategory(
     SYSINFO(R.string.sysinfo_title, R.string.sysinfo_title_desc, Icons.Filled.Info, parent = EXTRAS),
     SNOTES(R.string.snote_title, R.string.snote_title_desc, Icons.Filled.Notifications, parent = NOTIFICATIONS),
     KEPT_HISTORY(R.string.settings_history_heading, R.string.kept_history_desc, Icons.AutoMirrored.Filled.Article, parent = LOGGING),
+    // In-app sounds' events, a page for each kind, as SOUND_GROUPS has them.
+    SOUNDS_MESSAGES(R.string.sound_group_messages, R.string.sound_group_messages, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    SOUNDS_PRIVATE(R.string.sound_group_private, R.string.sound_group_private, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    SOUNDS_CHANNEL(R.string.sound_group_channel, R.string.sound_group_channel, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    SOUNDS_YOU(R.string.sound_group_you, R.string.sound_group_you, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    SOUNDS_ACCOUNT(R.string.sound_group_account, R.string.sound_group_account, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    SOUNDS_CONNECTION(R.string.sound_group_connection, R.string.sound_group_connection, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    SOUNDS_NOTIFY_FILES(R.string.sound_group_notify_files, R.string.sound_group_notify_files, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    SOUNDS_SNOTES(R.string.snote_title, R.string.snote_title, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
 }
 
 /**

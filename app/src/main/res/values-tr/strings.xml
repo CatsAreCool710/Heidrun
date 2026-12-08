@@ -681,7 +681,16 @@
     <string name="sound_group_channel">Kanal olayları</string>
     <string name="sound_group_you">Kanaldaki yerin</string>
     <string name="sound_group_account">Servisler ve hesabın</string>
-    <string name="sound_group_network">Bağlantı, bildirim listesi ve dosyalar</string>
+    <string name="sound_group_connection">Bağlantı</string>
+    <string name="sound_group_notify_files">Bildirim listesi ve dosyalar</string>
+    <string name="sound_groups_heading">Her olayın sesi</string>
+    <string name="sound_group_sounds_on">%2$d sesten %1$d tanesi açık</string>
+    <string name="sound_group_vibrations_on">%2$d titreşimden %1$d tanesi açık</string>
+    <string name="sound_action_android">Bir Android sesiyle değiştir</string>
+    <string name="sound_action_file">Bir ses dosyasıyla değiştir</string>
+    <string name="sound_action_reset">Temanın sesine dön</string>
+    <string name="haptic_action_feel">Titreşimi önizle</string>
+    <string name="sound_snotes_also">Her sunucu bildirimi türünün IRC operatörleri için sunucu bildirimleri bölümünde de bir ses anahtarı vardır. Ses yalnızca ikisi de açıkken çalar.</string>
     <string name="setting_buffer_sounds">Mesaj ve olay sesleri</string>
     <string name="buffer_sounds_on_screen">Ekrandaki sohbet</string>
     <string name="buffer_sounds_current">Bulunduğun sohbet, arka planda da</string>

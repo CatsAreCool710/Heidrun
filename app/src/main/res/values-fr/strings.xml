@@ -681,7 +681,16 @@
     <string name="sound_group_channel">Événements des salons</string>
     <string name="sound_group_you">Votre place dans un salon</string>
     <string name="sound_group_account">Services et votre compte</string>
-    <string name="sound_group_network">Connexion, liste de suivi et fichiers</string>
+    <string name="sound_group_connection">Connexion</string>
+    <string name="sound_group_notify_files">Liste de suivi et fichiers</string>
+    <string name="sound_groups_heading">Sons pour chaque événement</string>
+    <string name="sound_group_sounds_on">%1$d sons sur %2$d activés</string>
+    <string name="sound_group_vibrations_on">%1$d vibrations sur %2$d activées</string>
+    <string name="sound_action_android">Remplacer par un son Android</string>
+    <string name="sound_action_file">Remplacer par un fichier audio</string>
+    <string name="sound_action_reset">Revenir au son du thème</string>
+    <string name="haptic_action_feel">Aperçu de la vibration</string>
+    <string name="sound_snotes_also">Chaque type de notice du serveur a aussi un interrupteur de son dans Notices du serveur pour les opérateurs IRC. Un son ne joue que si les deux sont activés.</string>
     <string name="setting_buffer_sounds">Sons des messages et événements</string>
     <string name="buffer_sounds_on_screen">La conversation à l\'écran</string>
     <string name="buffer_sounds_current">La conversation où vous êtes, même en arrière-plan</string>

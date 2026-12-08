@@ -681,7 +681,16 @@
     <string name="sound_group_channel">频道事件</string>
     <string name="sound_group_you">你在频道中的身份</string>
     <string name="sound_group_account">服务和你的账号</string>
-    <string name="sound_group_network">连接、通知列表和文件</string>
+    <string name="sound_group_connection">连接</string>
+    <string name="sound_group_notify_files">通知列表和文件</string>
+    <string name="sound_groups_heading">每个事件的声音</string>
+    <string name="sound_group_sounds_on">已开启 %1$d/%2$d 个声音</string>
+    <string name="sound_group_vibrations_on">已开启 %1$d/%2$d 个振动</string>
+    <string name="sound_action_android">更改为 Android 声音</string>
+    <string name="sound_action_file">更改为音频文件</string>
+    <string name="sound_action_reset">恢复为主题的声音</string>
+    <string name="haptic_action_feel">预览振动</string>
+    <string name="sound_snotes_also">每种服务器通知在“面向 IRC 操作员的服务器通知”中也有声音开关。两个都开启时才会播放声音。</string>
     <string name="setting_buffer_sounds">消息和事件的声音</string>
     <string name="buffer_sounds_on_screen">屏幕上的对话</string>
     <string name="buffer_sounds_current">你所在的对话（后台也算）</string>

@@ -681,7 +681,16 @@
     <string name="sound_group_channel">Zdarzenia na kanale</string>
     <string name="sound_group_you">Twoje miejsce na kanale</string>
     <string name="sound_group_account">Usługi i twoje konto</string>
-    <string name="sound_group_network">Połączenie, lista powiadamiania i pliki</string>
+    <string name="sound_group_connection">Połączenie</string>
+    <string name="sound_group_notify_files">Lista powiadamiania i pliki</string>
+    <string name="sound_groups_heading">Dźwięki dla każdego zdarzenia</string>
+    <string name="sound_group_sounds_on">Włączone dźwięki: %1$d z %2$d</string>
+    <string name="sound_group_vibrations_on">Włączone wibracje: %1$d z %2$d</string>
+    <string name="sound_action_android">Zmień na dźwięk Androida</string>
+    <string name="sound_action_file">Zmień na plik audio</string>
+    <string name="sound_action_reset">Wróć do dźwięku motywu</string>
+    <string name="haptic_action_feel">Podgląd wibracji</string>
+    <string name="sound_snotes_also">Każdy rodzaj powiadomienia serwera ma też przełącznik dźwięku w Powiadomieniach serwera dla operatorów IRC. Dźwięk gra tylko, gdy oba są włączone.</string>
     <string name="setting_buffer_sounds">Dźwięki wiadomości i zdarzeń</string>
     <string name="buffer_sounds_on_screen">Rozmowa na ekranie</string>
     <string name="buffer_sounds_current">Rozmowa, w której jesteś, także w tle</string>

@@ -681,7 +681,16 @@
     <string name="sound_group_channel">Kanaalgebeurtenissen</string>
     <string name="sound_group_you">Jouw plek in een kanaal</string>
     <string name="sound_group_account">Diensten en je account</string>
-    <string name="sound_group_network">Verbinding, meldingslijst en bestanden</string>
+    <string name="sound_group_connection">Verbinding</string>
+    <string name="sound_group_notify_files">Meldingslijst en bestanden</string>
+    <string name="sound_groups_heading">Geluiden per gebeurtenis</string>
+    <string name="sound_group_sounds_on">%1$d van %2$d geluiden aan</string>
+    <string name="sound_group_vibrations_on">%1$d van %2$d trillingen aan</string>
+    <string name="sound_action_android">Wijzigen naar een Android-geluid</string>
+    <string name="sound_action_file">Wijzigen naar een audiobestand</string>
+    <string name="sound_action_reset">Terug naar het geluid van het thema</string>
+    <string name="haptic_action_feel">Voorbeeld van de trilling</string>
+    <string name="sound_snotes_also">Elk soort servermelding heeft ook een geluidsschakelaar in Servermeldingen voor IRC-operators. Een geluid speelt alleen als beide aan staan.</string>
     <string name="setting_buffer_sounds">Geluiden voor berichten en gebeurtenissen</string>
     <string name="buffer_sounds_on_screen">Het gesprek op het scherm</string>
     <string name="buffer_sounds_current">Het gesprek waarin je bent, ook op de achtergrond</string>

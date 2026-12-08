@@ -681,7 +681,16 @@
     <string name="sound_group_channel">События канала</string>
     <string name="sound_group_you">Ваше положение в канале</string>
     <string name="sound_group_account">Службы и ваша учётная запись</string>
-    <string name="sound_group_network">Соединение, список уведомлений и файлы</string>
+    <string name="sound_group_connection">Соединение</string>
+    <string name="sound_group_notify_files">Список уведомлений и файлы</string>
+    <string name="sound_groups_heading">Звуки для каждого события</string>
+    <string name="sound_group_sounds_on">Включено звуков: %1$d из %2$d</string>
+    <string name="sound_group_vibrations_on">Включено вибраций: %1$d из %2$d</string>
+    <string name="sound_action_android">Заменить звуком Android</string>
+    <string name="sound_action_file">Заменить аудиофайлом</string>
+    <string name="sound_action_reset">Вернуть звук темы</string>
+    <string name="haptic_action_feel">Просмотр вибрации</string>
+    <string name="sound_snotes_also">У каждого вида серверных уведомлений есть и свой переключатель звука в разделе Серверные уведомления для IRC-операторов. Звук играет, только когда включены оба.</string>
     <string name="setting_buffer_sounds">Звуки сообщений и событий</string>
     <string name="buffer_sounds_on_screen">Разговор на экране</string>
     <string name="buffer_sounds_current">Разговор, в котором вы находитесь, даже в фоне</string>

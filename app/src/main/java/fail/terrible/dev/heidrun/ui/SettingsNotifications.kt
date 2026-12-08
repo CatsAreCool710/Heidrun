@@ -40,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import fail.terrible.dev.heidrun.AppSound
 import fail.terrible.dev.heidrun.AppSoundStream
@@ -52,10 +53,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.R
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
+import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
@@ -259,6 +262,7 @@ internal fun LazyListScope.soundSettings(
     onePage: Boolean,
     onPreviewSound: (AppSound) -> Unit,
     onPreviewHaptic: (AppSound) -> Unit,
+    onOpenGroup: (SettingsCategory) -> Unit = {},
 ) {
 if (onePage) item(key = "hdr_SOUNDS") { OnePageHeader(SettingsCategory.SOUNDS) }
 item(key = "app_sounds") {
@@ -401,41 +405,123 @@ if (s.appHapticsEnabled) {
         }
     }
 }
-if (s.appSoundsEnabled || s.appHapticsEnabled) {
-    // A switch per kind of sound, each with Play and Change, under a heading for its kind. Keys
-    // are the setting names, which are unique.
-    for ((group, sounds) in SOUND_GROUPS) {
-        item(key = "sound_group_$group") { SettingsSubheading(stringResource(group)) }
-        for (snd in sounds) {
-            item(key = "app_sound_" + snd.toggle) { SoundRow(snd, s, onUpdate, onPreviewSound, onPreviewHaptic) }
-        }
+// Each kind of event has a page of its own, opened from here; on one page they follow this one.
+if (!onePage && (s.appSoundsEnabled || s.appHapticsEnabled)) {
+    item(key = "sound_groups") { SettingsSubheading(stringResource(R.string.sound_groups_heading)) }
+    for ((page, sounds) in SOUND_GROUPS) {
+        item(key = "sound_group_" + page.name) { SoundGroupButton(page, sounds, s, onUpdate) { onOpenGroup(page) } }
     }
 }
 }
 
-/** Each event's sound, by kind, in the order the In-app sounds page lists them. */
-internal val SOUND_GROUPS: List<Pair<Int, List<AppSound>>> = listOf(
-    R.string.sound_group_messages to listOf(
+/**
+ * One kind of event's page: its own All on and All off, then a switch per event, each with Play
+ * and Change. Keys are the setting names, which are unique.
+ */
+internal fun LazyListScope.soundGroupSettings(
+    page: SettingsCategory,
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    onePage: Boolean,
+    onPreviewSound: (AppSound) -> Unit,
+    onPreviewHaptic: (AppSound) -> Unit,
+    onOpen: (SettingsCategory) -> Unit,
+) {
+    val sounds = SOUND_GROUPS.firstOrNull { it.first == page }?.second ?: return
+    val toggles = sounds.map { it.toggle }.toSet()
+    if (onePage) item(key = "hdr_${page.name}") { OnePageHeader(page) }
+    if (s.appSoundsEnabled) item(key = "${page.name}_sounds_all") {
+        AllOnOffButtons(
+            onLabel = stringResource(R.string.setting_all_sounds_on),
+            offLabel = stringResource(R.string.setting_all_sounds_off),
+            onAll = { onUpdate { copy(appSoundsOff = appSoundsOff - toggles) } },
+            offAll = { onUpdate { copy(appSoundsOff = appSoundsOff + toggles) } },
+        )
+    }
+    if (s.appHapticsEnabled) item(key = "${page.name}_haptics_all") {
+        AllOnOffButtons(
+            onLabel = stringResource(R.string.setting_all_vibrations_on),
+            offLabel = stringResource(R.string.setting_all_vibrations_off),
+            onAll = { onUpdate { copy(appHapticsOff = appHapticsOff - toggles) } },
+            offAll = { onUpdate { copy(appHapticsOff = appHapticsOff + toggles) } },
+        )
+    }
+    // Each kind of server notice also has its own sound switch there, and plays only with both on.
+    if (page == SettingsCategory.SOUNDS_SNOTES) item(key = "sounds_snotes_also") {
+        Column(Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.sound_snotes_also), style = MaterialTheme.typography.bodySmall)
+            KitButton(label = stringResource(R.string.settings_go_to, stringResource(R.string.snote_title)),
+                onClick = { onOpen(SettingsCategory.SNOTES) }, style = ButtonStyle.TEXT)
+        }
+    }
+    for (snd in sounds) {
+        item(key = "app_sound_" + snd.toggle) { SoundRow(snd, s, onUpdate, onPreviewSound, onPreviewHaptic) }
+    }
+}
+
+/**
+ * A kind of event's button on In-app sounds, saying how many of its sounds and vibrations are on.
+ * Its All on and All off are actions too, so a screen reader can switch them without opening it.
+ */
+@androidx.compose.runtime.Composable
+private fun SoundGroupButton(
+    page: SettingsCategory,
+    sounds: List<AppSound>,
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    onOpen: () -> Unit,
+) {
+    val title = stringResource(page.titleRes)
+    val toggles = sounds.map { it.toggle }.toSet()
+    val counts = listOfNotNull(
+        if (s.appSoundsEnabled) stringResource(R.string.sound_group_sounds_on, toggles.count { it !in s.appSoundsOff }, toggles.size) else null,
+        if (s.appHapticsEnabled) stringResource(R.string.sound_group_vibrations_on, toggles.count { it !in s.appHapticsOff }, toggles.size) else null,
+    ).joinToString(", ")
+    val feedback = LocalFeedback.current
+    val soundsOn = stringResource(R.string.setting_all_sounds_on)
+    val soundsOff = stringResource(R.string.setting_all_sounds_off)
+    val vibrationsOn = stringResource(R.string.setting_all_vibrations_on)
+    val vibrationsOff = stringResource(R.string.setting_all_vibrations_off)
+    val actions = listOfNotNull(
+        if (s.appSoundsEnabled) CustomAccessibilityAction(soundsOn) { feedback(soundsOn); onUpdate { copy(appSoundsOff = appSoundsOff - toggles) }; true } else null,
+        if (s.appSoundsEnabled) CustomAccessibilityAction(soundsOff) { feedback(soundsOff); onUpdate { copy(appSoundsOff = appSoundsOff + toggles) }; true } else null,
+        if (s.appHapticsEnabled) CustomAccessibilityAction(vibrationsOn) { feedback(vibrationsOn); onUpdate { copy(appHapticsOff = appHapticsOff - toggles) }; true } else null,
+        if (s.appHapticsEnabled) CustomAccessibilityAction(vibrationsOff) { feedback(vibrationsOff); onUpdate { copy(appHapticsOff = appHapticsOff + toggles) }; true } else null,
+    )
+    Column(Modifier.fillMaxWidth()) {
+        KitButton(label = title, onClick = onOpen, description = "$title, $counts",
+            modifier = Modifier.semantics { customActions = actions })
+        // Read with the button, so not again on its own.
+        Text(counts, style = MaterialTheme.typography.bodySmall, modifier = Modifier.clearAndSetSemantics {})
+    }
+}
+
+/** Each event's sound, by kind: a page for each, in the order In-app sounds lists them. */
+internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf(
+    SettingsCategory.SOUNDS_MESSAGES to listOf(
         AppSound.MESSAGE, AppSound.OWN_MESSAGE, AppSound.ACTION, AppSound.OWN_ACTION, AppSound.NOTICE, AppSound.OWN_NOTICE,
     ),
-    R.string.sound_group_private to listOf(
+    SettingsCategory.SOUNDS_PRIVATE to listOf(
         AppSound.PRIVATE, AppSound.OWN_PRIVATE, AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.REACTED,
         AppSound.OWN_REACTION, AppSound.TYPING,
     ),
-    R.string.sound_group_channel to listOf(
+    SettingsCategory.SOUNDS_CHANNEL to listOf(
         AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.OWN_KICK, AppSound.QUIT, AppSound.NICK, AppSound.TOPIC, AppSound.NETSPLIT, AppSound.KNOCK,
     ),
-    R.string.sound_group_you to listOf(
+    SettingsCategory.SOUNDS_YOU to listOf(
         AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.KICKED, AppSound.BANNED,
         AppSound.LOCKED, AppSound.INVITE,
     ),
-    R.string.sound_group_account to listOf(
+    SettingsCategory.SOUNDS_ACCOUNT to listOf(
         AppSound.IDENTIFY, AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.MEMO,
     ),
-    R.string.sound_group_network to listOf(
-        AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.DCC_OFFER,
+    SettingsCategory.SOUNDS_CONNECTION to listOf(
+        AppSound.CONNECTED, AppSound.DISCONNECTED,
     ),
-    R.string.snote_title to listOf(
+    SettingsCategory.SOUNDS_NOTIFY_FILES to listOf(
+        AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.DCC_OFFER,
+    ),
+    SettingsCategory.SOUNDS_SNOTES to listOf(
         AppSound.SNOTE_CONNECT, AppSound.SNOTE_EXIT, AppSound.SNOTE_ALERT, AppSound.SNOTE,
     ),
 )

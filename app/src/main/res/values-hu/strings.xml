@@ -681,7 +681,16 @@
     <string name="sound_group_channel">Csatornaesemények</string>
     <string name="sound_group_you">A helyed egy csatornán</string>
     <string name="sound_group_account">Szolgáltatások és a fiókod</string>
-    <string name="sound_group_network">Kapcsolat, értesítési lista és fájlok</string>
+    <string name="sound_group_connection">Kapcsolat</string>
+    <string name="sound_group_notify_files">Értesítési lista és fájlok</string>
+    <string name="sound_groups_heading">Hangok eseményenként</string>
+    <string name="sound_group_sounds_on">%2$d hangból %1$d bekapcsolva</string>
+    <string name="sound_group_vibrations_on">%2$d rezgésből %1$d bekapcsolva</string>
+    <string name="sound_action_android">Csere Android-hangra</string>
+    <string name="sound_action_file">Csere hangfájlra</string>
+    <string name="sound_action_reset">Vissza a téma hangjára</string>
+    <string name="haptic_action_feel">A rezgés előnézete</string>
+    <string name="sound_snotes_also">Minden szerverértesítés-típusnak van hangkapcsolója a Szerverértesítések IRC-operátoroknak oldalon is. A hang csak akkor szól, ha mindkettő be van kapcsolva.</string>
     <string name="setting_buffer_sounds">Üzenetek és események hangjai</string>
     <string name="buffer_sounds_on_screen">A képernyőn lévő beszélgetés</string>
     <string name="buffer_sounds_current">Az a beszélgetés, amelyikben vagy, a háttérben is</string>

@@ -577,7 +577,15 @@ fun SettingsScreen(
             }
 
             if (onePage || current == SettingsCategory.SOUNDS) {
-                soundSettings(s, onUpdate, onePage, onPreviewSound, onPreviewHaptic)
+                soundSettings(s, onUpdate, onePage, onPreviewSound, onPreviewHaptic, onOpenGroup = { picked = it })
+            }
+
+            // Each kind of event's sounds, a page of its own; on one page, each after In-app sounds.
+            for ((page, _) in SOUND_GROUPS) {
+                if ((onePage && (s.appSoundsEnabled || s.appHapticsEnabled)) || current == page) {
+                    soundGroupSettings(page, s, onUpdate, onePage, onPreviewSound, onPreviewHaptic,
+                        onOpen = { if (onePage) jumpTo = it else picked = it })
+                }
             }
 
             if (onePage || current == SettingsCategory.CHAT) {

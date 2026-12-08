@@ -184,4 +184,16 @@ class VmInputCommandsTest : VmTest() {
         h.sent { it == "PRIVMSG #c :hello" }
         assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("PRIVMSG $raw") })
     }
+
+    @Test
+    fun redactInTheRawLogNeedsTheChannelNamed() {
+        val h = app(caps = "echo-message draft/message-redaction") { copy(rawLog = true) }.also { it.join("#c", "bob") }
+        val raw = h.vm.RAW_BUFFER
+        h.waitFor { h.buffer(raw) != null }
+        h.type("/redact abc123", raw)
+        h.waitFor { h.lines(raw).any { it == "*** " + h.ctx.getString(R.string.core_redact_wrong_buffer) } }
+        h.type("/redact #c abc123", raw)
+        h.sent { it.startsWith("REDACT #c abc123") }
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("REDACT $raw") })
+    }
 }

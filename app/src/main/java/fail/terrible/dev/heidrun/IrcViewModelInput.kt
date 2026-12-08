@@ -1506,6 +1506,15 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
+                // The raw log and a DCC chat hold no message the server could redact: it needs the
+                // channel named there.
+                if (cmd == "redact" && (bufferName == RAW_BUFFER || isDccChatBufferName(bufferName))) {
+                    val a = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+                    if (a.size < 2 || !c.isChannelName(a[0])) {
+                        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.core_redact_wrong_buffer), isLocal = true, doNotify = false)
+                        return
+                    }
+                }
                 // A part of your own, so Close the buffer when you part closes it when it's done.
                 if (cmd == "part") {
                     val arg1 = cmdLine.substringAfter(' ', "").trim().substringBefore(' ').takeIf { it.isNotBlank() }

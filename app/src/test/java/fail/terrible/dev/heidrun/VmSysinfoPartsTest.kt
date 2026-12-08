@@ -210,6 +210,8 @@ class VmSysinfoPartsTest : VmTest() {
         val h = app(welcome = listOf(":srv 001 me :Welcome", ":srv 004 me srv.example solanum-1.0 iow ov", ":srv 376 me :End of MOTD")) { copy(sysinfoEnabled = true) }
         h.vm.openBuffer(h.vm.bufKey(h.netId, "*server*"))
         h.vm.handleEvent(h.netId, IrcEvent.LagUpdated(120))
+        // Read from the welcome on the connection's own thread.
+        h.waitFor { h.vm.runtimes[h.netId]?.client?.serverVersion != null }
         assertEquals("Server: srv.example solanum-1.0, lag 120 ms", h.vm.sysInfoPart("ircserver"))
         // Not where there's no network.
         h.suspending { h.vm.disconnectNetwork(h.netId).join() }

@@ -78,8 +78,13 @@ class SoundPagesTest {
         rule.waitForIdle()
     }
 
-    private val connection get() = str(R.string.sound_group_connection) + ", " +
-        str(R.string.sound_group_sounds_on, 1, 2) + ", " + str(R.string.sound_group_vibrations_on, 2, 2)
+    private val connectionSounds = SOUND_GROUPS.first { it.first == SettingsCategory.SOUNDS_CONNECTION }.second.map { it.toggle }
+
+    // All its sounds but Disconnected on, and its vibrations but those that start off.
+    private val connection get() = connectionSounds.size.let { n ->
+        str(R.string.sound_group_connection) + ", " + str(R.string.sound_group_sounds_on, n - 1, n) + ", " +
+            str(R.string.sound_group_vibrations_on, connectionSounds.count { it !in AppSound.OFF_AT_FIRST }, n)
+    }
 
     /** The Connection button, scrolled to, as it's below the page's other settings. */
     private fun connectionButton(): SemanticsNodeInteraction {
@@ -110,7 +115,7 @@ class SoundPagesTest {
         actions[0].action()
         assertEquals(emptySet<String>(), state.settings.appSoundsOff)
         actions[3].action()
-        assertEquals(AppSound.OFF_AT_FIRST + setOf("CONNECTED", "DISCONNECTED"), state.settings.appHapticsOff)
+        assertEquals(AppSound.OFF_AT_FIRST + connectionSounds, state.settings.appHapticsOff)
     }
 
     @Test

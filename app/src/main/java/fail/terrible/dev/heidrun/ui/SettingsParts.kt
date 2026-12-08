@@ -568,6 +568,8 @@ enum class SettingsCategory(
     SOUNDS_CONNECTION(R.string.sound_group_connection, R.string.sound_group_connection, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_NOTIFY_FILES(R.string.sound_group_notify_files, R.string.sound_group_notify_files, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_SNOTES(R.string.sound_group_snotes, R.string.sound_group_snotes, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    // What's read aloud, kind by kind, a page opened from Accessibility.
+    SPEECH_LEVELS(R.string.speech_levels_title, R.string.speech_levels_title, Icons.Filled.Accessibility, parent = ACCESSIBILITY),
     // Each group of server notices, a page opened from Server notices.
     SNOTES_PEOPLE(R.string.snote_group_people, R.string.snote_group_people, Icons.Filled.Notifications, parent = SNOTES),
     SNOTES_OPERS(R.string.snote_group_opers, R.string.snote_group_opers, Icons.Filled.Notifications, parent = SNOTES),

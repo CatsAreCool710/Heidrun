@@ -154,6 +154,10 @@
     <string name="speech_levels_server">Wiersze serwera czytane na głos</string>
     <string name="speech_levels_heidrun">Wiersze Heidrun czytane na głos</string>
     <string name="speech_levels_desc">Wzmianki o tobie są zawsze czytane. Nieczytane wiersze nadal widać na czacie. /set speech_levels też je zmienia i przyjmuje nazwy poziomów z irssi.</string>
+    <string name="speech_levels_title">Co jest czytane na głos</string>
+    <string name="speech_levels_on">Czytane na głos: %1$d z %2$d</string>
+    <string name="speech_levels_all_on">Czytaj wszystko na głos</string>
+    <string name="speech_levels_all_off">Nie czytaj niczego na głos</string>
     <string name="speech_level_public">Wiadomości na kanałach</string>
     <string name="speech_level_msgs">Wiadomości prywatne</string>
     <string name="speech_level_actions">Akcje</string>

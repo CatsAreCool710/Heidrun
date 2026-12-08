@@ -154,6 +154,10 @@
     <string name="speech_levels_server">Рядки сервера, що читаються вголос</string>
     <string name="speech_levels_heidrun">Рядки Heidrun, що читаються вголос</string>
     <string name="speech_levels_desc">Згадки про вас читаються завжди. Рядки, які не читаються, однаково видно в чаті. /set speech_levels теж змінює їх і розуміє назви рівнів irssi.</string>
+    <string name="speech_levels_title">Що читається вголос</string>
+    <string name="speech_levels_on">Читається вголос: %1$d з %2$d</string>
+    <string name="speech_levels_all_on">Читати все вголос</string>
+    <string name="speech_levels_all_off">Нічого не читати вголос</string>
     <string name="speech_level_public">Повідомлення в каналах</string>
     <string name="speech_level_msgs">Особисті повідомлення</string>
     <string name="speech_level_actions">Дії</string>

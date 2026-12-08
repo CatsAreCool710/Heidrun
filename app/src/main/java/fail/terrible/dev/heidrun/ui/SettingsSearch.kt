@@ -122,6 +122,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_reply_quote_untagged_desc, keywords = "reply quote replies answer"),
     SettingsSearchEntry(R.string.snote_short, SettingsCategory.SNOTES,
         descRes = R.string.snote_short_desc, keywords = "server notice snote short read speech oper"),
+    SettingsSearchEntry(R.string.speech_levels_title, SettingsCategory.SPEECH_LEVELS,
+        descRes = R.string.speech_levels_desc, keywords = "accessibility screen reader talkback speech speak read aloud levels"),
     SettingsSearchEntry(R.string.snote_group_people, SettingsCategory.SNOTES_PEOPLE,
         keywords = "server notice snote oper connect exit quit nick whois"),
     SettingsSearchEntry(R.string.snote_group_opers, SettingsCategory.SNOTES_OPERS,
@@ -537,6 +539,7 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.setting_busy_summary to readAloudNeed,
     R.string.setting_speech_buffers to readAloudNeed,
     R.string.setting_read_topic_join to readAloudNeed,
+    R.string.speech_levels_title to readAloudNeed,
     R.string.setting_collect_own_links to SearchNeed.Setting(R.string.setting_collect_links, SettingTargets.collectLinks) { it.collectLinks },
     R.string.setting_show_server_time to timestampsNeed,
     R.string.setting_time_when_changed to timestampsNeed,
@@ -583,7 +586,7 @@ private val SPEECH_LEVEL_NEEDS: Map<Int, SearchNeed> = SPEECH_LEVEL_GROUPS.flatM
 /** A search entry for each reading level's switch, found by its own name or irssi's. */
 private fun speechLevelSearchEntries(): Array<SettingsSearchEntry> = SPEECH_LEVEL_GROUPS.flatMap { it.second }.map { r ->
     val names = (listOf(r.level.name) + r.level.aliases).joinToString(" ") { it.lowercase() }
-    SettingsSearchEntry(r.label, SettingsCategory.ACCESSIBILITY, descRes = r.desc,
+    SettingsSearchEntry(r.label, SettingsCategory.SPEECH_LEVELS, descRes = r.desc,
         keywords = "accessibility screen reader talkback speech speak read aloud level $names")
 }.toTypedArray()
 

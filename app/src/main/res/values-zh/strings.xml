@@ -154,6 +154,10 @@
     <string name="speech_levels_server">朗读的服务器内容</string>
     <string name="speech_levels_heidrun">朗读的 Heidrun 内容</string>
     <string name="speech_levels_desc">提及你的内容总会朗读。不朗读的内容仍会显示在聊天中。/set speech_levels 也可以更改这些设置，并接受 irssi 的级别名称。</string>
+    <string name="speech_levels_title">朗读的内容</string>
+    <string name="speech_levels_on">朗读：%1$d/%2$d</string>
+    <string name="speech_levels_all_on">全部朗读</string>
+    <string name="speech_levels_all_off">全部不朗读</string>
     <string name="speech_level_public">频道消息</string>
     <string name="speech_level_msgs">私信</string>
     <string name="speech_level_actions">动作</string>

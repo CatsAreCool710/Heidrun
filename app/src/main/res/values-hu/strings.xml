@@ -154,6 +154,10 @@
     <string name="speech_levels_server">Felolvasott szerversorok</string>
     <string name="speech_levels_heidrun">Felolvasott Heidrun-sorok</string>
     <string name="speech_levels_desc">Az említéseidet mindig felolvassa. A fel nem olvasott sorok továbbra is megjelennek a csevegésben. A /set speech_levels ezeket is módosítja, és elfogadja az irssi szintneveit.</string>
+    <string name="speech_levels_title">Mit olvas fel</string>
+    <string name="speech_levels_on">Felolvasva: %1$d / %2$d</string>
+    <string name="speech_levels_all_on">Mindet felolvassa</string>
+    <string name="speech_levels_all_off">Egyiket sem olvassa fel</string>
     <string name="speech_level_public">Csatornaüzenetek</string>
     <string name="speech_level_msgs">Privát üzenetek</string>
     <string name="speech_level_actions">Műveletek</string>

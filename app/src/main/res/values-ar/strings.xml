@@ -154,6 +154,10 @@
     <string name="speech_levels_server">أسطر الخادم المقروءة بصوت عالٍ</string>
     <string name="speech_levels_heidrun">أسطر Heidrun المقروءة بصوت عالٍ</string>
     <string name="speech_levels_desc">تُقرأ الإشارات إليك دائمًا. الأسطر التي لا تُقرأ تبقى ظاهرة في المحادثة. يغيّر ‎/set speech_levels هذه أيضًا، ويقبل أسماء مستويات irssi.</string>
+    <string name="speech_levels_title">ما يُقرأ بصوت عالٍ</string>
+    <string name="speech_levels_on">تُقرأ بصوت عالٍ: %1$d من %2$d</string>
+    <string name="speech_levels_all_on">قراءة الكل بصوت عالٍ</string>
+    <string name="speech_levels_all_off">عدم قراءة أي منها</string>
     <string name="speech_level_public">رسائل القنوات</string>
     <string name="speech_level_msgs">الرسائل الخاصة</string>
     <string name="speech_level_actions">الأفعال</string>

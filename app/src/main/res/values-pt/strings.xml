@@ -154,6 +154,10 @@
     <string name="speech_levels_server">Linhas do servidor lidas em voz alta</string>
     <string name="speech_levels_heidrun">Linhas do Heidrun lidas em voz alta</string>
     <string name="speech_levels_desc">As menções a si são sempre lidas. As linhas não lidas continuam a aparecer na conversa. /set speech_levels também as altera e aceita os nomes de níveis do irssi.</string>
+    <string name="speech_levels_title">O que é lido em voz alta</string>
+    <string name="speech_levels_on">Lidos em voz alta: %1$d de %2$d</string>
+    <string name="speech_levels_all_on">Ler tudo em voz alta</string>
+    <string name="speech_levels_all_off">Não ler nada em voz alta</string>
     <string name="speech_level_public">Mensagens de canal</string>
     <string name="speech_level_msgs">Mensagens privadas</string>
     <string name="speech_level_actions">Ações</string>

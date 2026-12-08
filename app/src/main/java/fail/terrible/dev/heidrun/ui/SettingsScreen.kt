@@ -553,7 +553,11 @@ fun SettingsScreen(
             with(IndexingListScope(this, headingIndex)) {
             if (onePage) item(key = "one_page_jump") { OnePageJumpMenu { jumpTo = it } }
             if (onePage || current == SettingsCategory.ACCESSIBILITY) {
-                accessibilitySettings(state, s, ctx, onUpdate, onePage)
+                accessibilitySettings(state, s, ctx, onUpdate, onePage, onOpenSpeechLevels = { picked = SettingsCategory.SPEECH_LEVELS })
+            }
+
+            if (onePage || current == SettingsCategory.SPEECH_LEVELS) {
+                speechLevelSettings(s, onUpdate, onePage)
             }
 
             if (onePage || current == SettingsCategory.KEYBOARD) {

@@ -154,6 +154,10 @@
     <string name="speech_levels_server">Vorgelesene Serverzeilen</string>
     <string name="speech_levels_heidrun">Vorgelesene Zeilen von Heidrun</string>
     <string name="speech_levels_desc">Erwähnungen von dir werden immer vorgelesen. Nicht vorgelesene Zeilen erscheinen trotzdem im Chat. /set speech_levels ändert sie auch und versteht die Level-Namen von irssi.</string>
+    <string name="speech_levels_title">Was vorgelesen wird</string>
+    <string name="speech_levels_on">Vorgelesen: %1$d von %2$d</string>
+    <string name="speech_levels_all_on">Alle vorlesen</string>
+    <string name="speech_levels_all_off">Nichts vorlesen</string>
     <string name="speech_level_public">Kanalnachrichten</string>
     <string name="speech_level_msgs">Private Nachrichten</string>
     <string name="speech_level_actions">Aktionen</string>

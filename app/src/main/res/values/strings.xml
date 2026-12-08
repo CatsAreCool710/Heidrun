@@ -154,6 +154,10 @@
     <string name="speech_levels_server">Server lines read aloud</string>
     <string name="speech_levels_heidrun">Heidrun\'s lines read aloud</string>
     <string name="speech_levels_desc">Mentions of you are always read. Lines that aren\'t read still show in the chat. /set speech_levels changes these too, and takes irssi\'s level names.</string>
+    <string name="speech_levels_title">What\'s read aloud</string>
+    <string name="speech_levels_on">Read aloud: %1$d of %2$d</string>
+    <string name="speech_levels_all_on">Read all aloud</string>
+    <string name="speech_levels_all_off">Read none aloud</string>
     <string name="speech_level_public">Channel messages</string>
     <string name="speech_level_msgs">Private messages</string>
     <string name="speech_level_actions">Actions</string>

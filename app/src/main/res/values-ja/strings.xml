@@ -154,6 +154,10 @@
     <string name="speech_levels_server">読み上げるサーバーの行</string>
     <string name="speech_levels_heidrun">読み上げる Heidrun の行</string>
     <string name="speech_levels_desc">あなたへのメンションは常に読み上げます。読み上げない行もチャットには表示されます。/set speech_levels でも変更でき、irssi のレベル名も使えます。</string>
+    <string name="speech_levels_title">読み上げる内容</string>
+    <string name="speech_levels_on">読み上げ: %1$d / %2$d</string>
+    <string name="speech_levels_all_on">すべて読み上げる</string>
+    <string name="speech_levels_all_off">何も読み上げない</string>
     <string name="speech_level_public">チャンネルのメッセージ</string>
     <string name="speech_level_msgs">個人メッセージ</string>
     <string name="speech_level_actions">アクション</string>

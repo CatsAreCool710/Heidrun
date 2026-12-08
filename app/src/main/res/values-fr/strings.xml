@@ -154,6 +154,10 @@
     <string name="speech_levels_server">Lignes du serveur lues à voix haute</string>
     <string name="speech_levels_heidrun">Lignes de Heidrun lues à voix haute</string>
     <string name="speech_levels_desc">Les mentions de votre pseudo sont toujours lues. Les lignes non lues restent affichées dans la discussion. /set speech_levels les modifie aussi et accepte les noms de niveaux d\'irssi.</string>
+    <string name="speech_levels_title">Ce qui est lu à voix haute</string>
+    <string name="speech_levels_on">Lus à voix haute : %1$d sur %2$d</string>
+    <string name="speech_levels_all_on">Tout lire à voix haute</string>
+    <string name="speech_levels_all_off">Ne rien lire à voix haute</string>
     <string name="speech_level_public">Messages des salons</string>
     <string name="speech_level_msgs">Messages privés</string>
     <string name="speech_level_actions">Actions</string>

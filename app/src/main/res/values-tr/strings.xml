@@ -154,6 +154,10 @@
     <string name="speech_levels_server">Sesli okunan sunucu satırları</string>
     <string name="speech_levels_heidrun">Sesli okunan Heidrun satırları</string>
     <string name="speech_levels_desc">Senden bahsedilenler her zaman okunur. Okunmayan satırlar sohbette yine görünür. /set speech_levels de bunları değiştirir ve irssi\'nin düzey adlarını kabul eder.</string>
+    <string name="speech_levels_title">Sesli okunanlar</string>
+    <string name="speech_levels_on">Sesli okunan: %1$d / %2$d</string>
+    <string name="speech_levels_all_on">Tümünü sesli oku</string>
+    <string name="speech_levels_all_off">Hiçbirini sesli okuma</string>
     <string name="speech_level_public">Kanal iletileri</string>
     <string name="speech_level_msgs">Özel iletiler</string>
     <string name="speech_level_actions">Eylemler</string>

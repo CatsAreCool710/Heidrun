@@ -154,6 +154,10 @@
     <string name="speech_levels_server">Serverregels die worden voorgelezen</string>
     <string name="speech_levels_heidrun">Regels van Heidrun die worden voorgelezen</string>
     <string name="speech_levels_desc">Vermeldingen van jou worden altijd voorgelezen. Regels die niet worden voorgelezen, blijven zichtbaar in de chat. /set speech_levels wijzigt ze ook en kent de levelnamen van irssi.</string>
+    <string name="speech_levels_title">Wat wordt voorgelezen</string>
+    <string name="speech_levels_on">Voorgelezen: %1$d van %2$d</string>
+    <string name="speech_levels_all_on">Alles voorlezen</string>
+    <string name="speech_levels_all_off">Niets voorlezen</string>
     <string name="speech_level_public">Kanaalberichten</string>
     <string name="speech_level_msgs">Privéberichten</string>
     <string name="speech_level_actions">Acties</string>

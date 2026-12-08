@@ -154,6 +154,10 @@
     <string name="speech_levels_server">소리 내어 읽을 서버 줄</string>
     <string name="speech_levels_heidrun">소리 내어 읽을 Heidrun 줄</string>
     <string name="speech_levels_desc">나를 언급한 내용은 항상 읽습니다. 읽지 않는 줄도 대화에는 표시됩니다. /set speech_levels로도 바꿀 수 있으며 irssi의 레벨 이름을 쓸 수 있습니다.</string>
+    <string name="speech_levels_title">소리 내어 읽는 항목</string>
+    <string name="speech_levels_on">읽기: %1$d / %2$d</string>
+    <string name="speech_levels_all_on">모두 읽기</string>
+    <string name="speech_levels_all_off">읽지 않기</string>
     <string name="speech_level_public">채널 메시지</string>
     <string name="speech_level_msgs">개인 메시지</string>
     <string name="speech_level_actions">동작</string>

@@ -68,6 +68,7 @@ internal fun LazyListScope.accessibilitySettings(
     ctx: android.content.Context,
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
+    onOpenSpeechLevels: () -> Unit = {},
 ) {
 if (onePage) item(key = "hdr_ACCESSIBILITY") { OnePageHeader(SettingsCategory.ACCESSIBILITY) }
 
@@ -130,22 +131,18 @@ if (s.readMessagesAloud) {
         }
     }
 }
-if (s.readMessagesAloud) {
-    // What is read, kind by kind: the levels /set speech_levels takes, under plainer names. The note is about
-    // every group, so it comes before their headings rather than under the first.
-    item(key = "speech_levels_desc") {
-        Text(stringResource(R.string.speech_levels_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth())
-    }
-    for ((group, rows) in SPEECH_LEVEL_GROUPS) {
-        item(key = "speech_levels_$group") {
-            Heading(stringResource(group), style = MaterialTheme.typography.titleSmall, fontWeight = null)
-        }
-        for (r in rows) item(key = "speech_level_${r.level.name}") {
-            SettingToggle(stringResource(r.label), r.level in s.speechLevels, description = r.desc?.let { stringResource(it) }) {
-                onUpdate { copy(speechLevels = if (r.level in speechLevels) speechLevels - r.level else speechLevels + r.level) }
-            }
-        }
-    }
+// What is read, kind by kind, a page of its own; on one page, it follows Accessibility.
+if (s.readMessagesAloud && !onePage) item(key = "speech_levels_open") {
+    val all = SPEECH_LEVEL_GROUPS.flatMap { g -> g.second.map { it.level } }.toSet()
+    CountsButton(
+        stringResource(R.string.speech_levels_title),
+        stringResource(R.string.speech_levels_on, all.count { it in s.speechLevels }, all.size),
+        onOpenSpeechLevels,
+        listOf(
+            stringResource(R.string.speech_levels_all_on) to { onUpdate { copy(speechLevels = speechLevels + all) } },
+            stringResource(R.string.speech_levels_all_off) to { onUpdate { copy(speechLevels = speechLevels - all) } },
+        ),
+    )
 }
 // Not tied to reading aloud, so after what is.
 item(key = "keep_screen_on") {
@@ -532,3 +529,31 @@ internal val SPEECH_LEVEL_GROUPS: List<Pair<Int, List<SpeechLevelRow>>> = listOf
         SpeechLevelRow(SpeechLevel.MODES, R.string.event_mode_changes),
     ),
 )
+
+
+/**
+ * What's read aloud, kind by kind: the levels /set speech_levels takes, under plainer names, shown
+ * while Read messages aloud is on. The note is about every group, so it comes before their headings
+ * rather than under the first.
+ */
+internal fun LazyListScope.speechLevelSettings(
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    onePage: Boolean,
+) {
+    if (!s.readMessagesAloud) return
+    if (onePage) item(key = "hdr_SPEECH_LEVELS") { OnePageHeader(SettingsCategory.SPEECH_LEVELS) }
+    item(key = "speech_levels_desc") {
+        Text(stringResource(R.string.speech_levels_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth())
+    }
+    for ((group, rows) in SPEECH_LEVEL_GROUPS) {
+        item(key = "speech_levels_$group") {
+            Heading(stringResource(group), style = MaterialTheme.typography.titleSmall, fontWeight = null)
+        }
+        for (r in rows) item(key = "speech_level_${r.level.name}") {
+            SettingToggle(stringResource(r.label), r.level in s.speechLevels, description = r.desc?.let { stringResource(it) }) {
+                onUpdate { copy(speechLevels = if (r.level in speechLevels) speechLevels - r.level else speechLevels + r.level) }
+            }
+        }
+    }
+}

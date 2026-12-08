@@ -683,6 +683,7 @@
     <string name="sound_group_account">Servicios y tu cuenta</string>
     <string name="sound_group_connection">Conexión</string>
     <string name="sound_group_notify_files">Lista de avisos y archivos</string>
+    <string name="sound_group_snotes">Avisos del servidor y wallops</string>
     <string name="sound_groups_heading">Sonidos para cada evento</string>
     <string name="sound_group_sounds_on">%1$d de %2$d sonidos activados</string>
     <string name="sound_group_vibrations_on">%1$d de %2$d vibraciones activadas</string>
@@ -736,6 +737,7 @@
     <string name="setting_sound_snote_exit">Alguien deja el servidor</string>
     <string name="setting_sound_snote_alert">Un kill, baneo, flood o intento fallido de operador</string>
     <string name="setting_sound_snote">Otros avisos del servidor para operadores</string>
+    <string name="setting_sound_wallops">Wallops</string>
     <string name="setting_sound_actions">Acciones</string>
     <string name="setting_sound_own_actions">Tus acciones</string>
     <string name="setting_sound_notices">Avisos</string>

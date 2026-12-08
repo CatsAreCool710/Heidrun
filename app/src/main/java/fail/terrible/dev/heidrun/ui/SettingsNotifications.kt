@@ -522,7 +522,7 @@ internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf
         AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.DCC_OFFER,
     ),
     SettingsCategory.SOUNDS_SNOTES to listOf(
-        AppSound.SNOTE_CONNECT, AppSound.SNOTE_EXIT, AppSound.SNOTE_ALERT, AppSound.SNOTE,
+        AppSound.SNOTE_CONNECT, AppSound.SNOTE_EXIT, AppSound.SNOTE_ALERT, AppSound.SNOTE, AppSound.WALLOPS,
     ),
 )
 

@@ -671,8 +671,8 @@ data class UiSettings(
     val speechBuffers: BufferSounds = BufferSounds.ON_SCREEN,
     /** Say "Is Caps Lock on?" after a message sent all in capitals. On by default. */
     val capsLockCheck: Boolean = true,
-    /** [AppSound.toggle]s turned off. Kept as the ones off, so a new sound starts on. */
-    val appSoundsOff: Set<String> = emptySet(),
+    /** [AppSound.toggle]s turned off; those in [AppSound.OFF_AT_FIRST] to start with. */
+    val appSoundsOff: Set<String> = AppSound.OFF_AT_FIRST,
     /**
      * A mention or private message in the conversation on screen, which posts no notification,
      * still plays its sound (and vibration, with Vibrate on highlight), even with in-app sounds off.
@@ -696,7 +696,7 @@ data class UiSettings(
     /** How mention, highlight word and private message notifications sound while Heidrun isn't open. */
     val backgroundSoundRoute: BackgroundSoundRoute = BackgroundSoundRoute.ANDROID,
     /** Events whose vibration is off, by the same names as [appSoundsOff]; separate, so one can vibrate without a sound. */
-    val appHapticsOff: Set<String> = emptySet(),
+    val appHapticsOff: Set<String> = AppSound.OFF_AT_FIRST,
     /** Sounds the user picked in place of the theme's, by [AppSound.toggle], as content URIs. */
     val appSoundCustom: Map<String, String> = emptyMap(),
     /** The sound theme in use, by its folder; [HEIDRUN_THEME] for Heidrun's own sounds. */

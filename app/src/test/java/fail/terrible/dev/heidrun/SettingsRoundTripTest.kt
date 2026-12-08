@@ -146,6 +146,17 @@ class SettingsRoundTripTest {
     }
 
     @Test
+    fun aSoundAddedSinceTheyWereSavedStartsOff() {
+        // Saved before wallops had a sound, with every sound on.
+        val old = SettingsJson.parseSettings("""{"appSoundsOff":[],"appHapticsOff":["KICK"]}""")
+        assertTrue(AppSound.WALLOPS.toggle in old.appSoundsOff)
+        assertEquals(setOf("KICK", AppSound.WALLOPS.toggle), old.appHapticsOff)
+        // Switched on since, it stays on.
+        val on = old.copy(appSoundsOff = emptySet())
+        assertEquals(emptySet<String>(), SettingsJson.parseSettings(SettingsJson.toSettingsJson(on).toString()).appSoundsOff)
+    }
+
+    @Test
     fun defaultAliasesComeOnceAndARemovedOneStaysRemoved() {
         // Settings from before the defaults: they're added, yours kept.
         val before = SettingsJson.parseSettings("""{"commandAliases":{"hi":"/say hello"}}""")

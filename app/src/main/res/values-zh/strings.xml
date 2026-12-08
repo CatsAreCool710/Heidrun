@@ -683,6 +683,7 @@
     <string name="sound_group_account">服务和你的账号</string>
     <string name="sound_group_connection">连接</string>
     <string name="sound_group_notify_files">通知列表和文件</string>
+    <string name="sound_group_snotes">服务器通知和 Wallops</string>
     <string name="sound_groups_heading">每个事件的声音</string>
     <string name="sound_group_sounds_on">已开启 %1$d/%2$d 个声音</string>
     <string name="sound_group_vibrations_on">已开启 %1$d/%2$d 个振动</string>
@@ -736,6 +737,7 @@
     <string name="setting_sound_snote_exit">有人离开服务器</string>
     <string name="setting_sound_snote_alert">踢出、封禁、刷屏或管理员登录失败</string>
     <string name="setting_sound_snote">其他面向管理员的服务器通知</string>
+    <string name="setting_sound_wallops">Wallops</string>
     <string name="setting_sound_actions">动作</string>
     <string name="setting_sound_own_actions">你的动作</string>
     <string name="setting_sound_notices">通知消息</string>

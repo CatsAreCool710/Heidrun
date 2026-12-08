@@ -110,7 +110,7 @@ class SoundPagesTest {
         actions[0].action()
         assertEquals(emptySet<String>(), state.settings.appSoundsOff)
         actions[3].action()
-        assertEquals(setOf("CONNECTED", "DISCONNECTED"), state.settings.appHapticsOff)
+        assertEquals(AppSound.OFF_AT_FIRST + setOf("CONNECTED", "DISCONNECTED"), state.settings.appHapticsOff)
     }
 
     @Test

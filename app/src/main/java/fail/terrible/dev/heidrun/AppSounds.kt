@@ -80,11 +80,19 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     SNOTE_CONNECT(R.raw.snd_snote_connect, "SNOTE_CONNECT", R.string.setting_sound_snote_connect),
     SNOTE_EXIT(R.raw.snd_snote_exit, "SNOTE_EXIT", R.string.setting_sound_snote_exit),
     SNOTE_ALERT(R.raw.snd_snote_alert, "SNOTE_ALERT", R.string.setting_sound_snote_alert),
-    SNOTE(R.raw.snd_snote, "SNOTE", R.string.setting_sound_snote);
+    SNOTE(R.raw.snd_snote, "SNOTE", R.string.setting_sound_snote),
+    // Added since 1.9.7, off until switched on, as OFF_AT_FIRST says.
+    WALLOPS(R.raw.snd_wallops, "WALLOPS", R.string.setting_sound_wallops);
 
     companion object {
         /** One entry per setting, in the order Settings lists them. */
         val toggles: List<AppSound> get() = entries.distinctBy { it.toggle }
+
+        /**
+         * Sounds added since 1.9.7, by [toggle]: off to start with, and off for settings saved before
+         * they were added too, so an update doesn't start a new sound playing.
+         */
+        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS")
     }
 }
 

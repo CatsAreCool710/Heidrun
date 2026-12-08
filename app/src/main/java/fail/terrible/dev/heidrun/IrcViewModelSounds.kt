@@ -98,6 +98,7 @@ private val CAPTIONED = setOf(
     AppSound.NICK, AppSound.TOPIC, AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.REACTED,
     AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.BANNED, AppSound.LOCKED,
     AppSound.NETSPLIT, AppSound.KNOCK, AppSound.IDENTIFY, AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.MEMO,
+    AppSound.WALLOPS,
 )
 
 /**

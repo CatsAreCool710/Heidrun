@@ -328,8 +328,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "sound vibration connected disconnected connection"),
     SettingsSearchEntry(R.string.sound_group_notify_files, SettingsCategory.SOUNDS_NOTIFY_FILES,
         keywords = "sound vibration notify online offline monitor dcc file offer"),
-    SettingsSearchEntry(R.string.snote_title, SettingsCategory.SOUNDS_SNOTES,
-        keywords = "sound vibration server notices snotes oper"),
+    SettingsSearchEntry(R.string.sound_group_snotes, SettingsCategory.SOUNDS_SNOTES,
+        keywords = "sound vibration server notices snotes oper wallops globops locops operwall"),
     SettingsSearchEntry(R.string.vibration_intensity, SettingsCategory.NOTIFICATIONS,
         keywords = "vibrate haptic strength"),
 

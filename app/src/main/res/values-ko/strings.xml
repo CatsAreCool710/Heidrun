@@ -683,6 +683,7 @@
     <string name="sound_group_account">서비스와 내 계정</string>
     <string name="sound_group_connection">연결</string>
     <string name="sound_group_notify_files">알림 목록과 파일</string>
+    <string name="sound_group_snotes">서버 알림과 Wallops</string>
     <string name="sound_groups_heading">이벤트별 소리</string>
     <string name="sound_group_sounds_on">소리 %2$d개 중 %1$d개 켜짐</string>
     <string name="sound_group_vibrations_on">진동 %2$d개 중 %1$d개 켜짐</string>
@@ -736,6 +737,7 @@
     <string name="setting_sound_snote_exit">누군가 서버에서 나감</string>
     <string name="setting_sound_snote_alert">강제 종료, 차단, 도배, 운영자 로그인 실패</string>
     <string name="setting_sound_snote">운영자용 기타 서버 알림</string>
+    <string name="setting_sound_wallops">Wallops</string>
     <string name="setting_sound_actions">액션</string>
     <string name="setting_sound_own_actions">내 액션</string>
     <string name="setting_sound_notices">공지</string>

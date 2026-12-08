@@ -683,6 +683,7 @@
     <string name="sound_group_account">サービスとアカウント</string>
     <string name="sound_group_connection">接続</string>
     <string name="sound_group_notify_files">通知リストとファイル</string>
+    <string name="sound_group_snotes">サーバー通知と Wallops</string>
     <string name="sound_groups_heading">イベントごとのサウンド</string>
     <string name="sound_group_sounds_on">%2$d 個中 %1$d 個のサウンドがオン</string>
     <string name="sound_group_vibrations_on">%2$d 個中 %1$d 個の振動がオン</string>
@@ -736,6 +737,7 @@
     <string name="setting_sound_snote_exit">誰かがサーバーから切断</string>
     <string name="setting_sound_snote_alert">KILL、BAN、フラッド、オペレーター昇格の失敗</string>
     <string name="setting_sound_snote">オペレーター向けのほかのサーバー通知</string>
+    <string name="setting_sound_wallops">Wallops</string>
     <string name="setting_sound_actions">アクション</string>
     <string name="setting_sound_own_actions">自分のアクション</string>
     <string name="setting_sound_notices">通知メッセージ</string>

@@ -62,6 +62,17 @@ class VmSoundsTest : VmTest() {
     }
 
     @Test
+    fun wallopsSoundOnceSwitchedOn() {
+        // Off to start with, as a sound added since 1.9.7.
+        val h = soundsOn()
+        h.hear(":oper!o@h WALLOPS :rehashing")
+        assertFalse(h.played(AppSound.WALLOPS))
+        h.vm.updateSettings { copy(appSoundsOff = appSoundsOff - AppSound.WALLOPS.toggle) }
+        h.hear(":oper!o@h WALLOPS :rehashing again")
+        assertTrue(h.played(AppSound.WALLOPS))
+    }
+
+    @Test
     fun withSoundsOffNothingPlays() {
         val h = app()
         h.join("#c", "alice")

@@ -683,6 +683,7 @@
     <string name="sound_group_account">الخدمات وحسابك</string>
     <string name="sound_group_connection">الاتصال</string>
     <string name="sound_group_notify_files">قائمة التنبيه والملفات</string>
+    <string name="sound_group_snotes">إشعارات الخادم وWallops</string>
     <string name="sound_groups_heading">الأصوات لكل حدث</string>
     <string name="sound_group_sounds_on">%1$d من %2$d أصوات مفعّلة</string>
     <string name="sound_group_vibrations_on">%1$d من %2$d اهتزازات مفعّلة</string>
@@ -736,6 +737,7 @@
     <string name="setting_sound_snote_exit">مغادرة شخص للخادم</string>
     <string name="setting_sound_snote_alert">طرد أو حظر أو إغراق أو محاولة مشغّل فاشلة</string>
     <string name="setting_sound_snote">إشعارات خادم أخرى للمشغّلين</string>
+    <string name="setting_sound_wallops">Wallops</string>
     <string name="setting_sound_actions">الإجراءات</string>
     <string name="setting_sound_own_actions">إجراءاتك</string>
     <string name="setting_sound_notices">التنبيهات</string>

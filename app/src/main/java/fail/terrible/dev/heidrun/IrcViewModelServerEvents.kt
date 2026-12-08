@@ -603,6 +603,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 append(key, from = null, text = text, doNotify = false, isLocal = true, speechKind = speechKind,
                                     readAloud = key == st.selectedBuffer, logged = false)
                             }
+                            // As a server notice's, unless the server buffer is muted.
+                            if (code in WALLOPS_CODES && !isBufferMuted(serverKey(netId))) playAppSound(AppSound.WALLOPS, text)
                         }
 
         if (code == "442") {

@@ -683,6 +683,7 @@
     <string name="sound_group_account">Службы и ваша учётная запись</string>
     <string name="sound_group_connection">Соединение</string>
     <string name="sound_group_notify_files">Список уведомлений и файлы</string>
+    <string name="sound_group_snotes">Серверные уведомления и wallops</string>
     <string name="sound_groups_heading">Звуки для каждого события</string>
     <string name="sound_group_sounds_on">Включено звуков: %1$d из %2$d</string>
     <string name="sound_group_vibrations_on">Включено вибраций: %1$d из %2$d</string>
@@ -736,6 +737,7 @@
     <string name="setting_sound_snote_exit">Кто-то уходит с сервера</string>
     <string name="setting_sound_snote_alert">Kill, бан, флуд или неудачный вход оператора</string>
     <string name="setting_sound_snote">Другие уведомления сервера для операторов</string>
+    <string name="setting_sound_wallops">Wallops</string>
     <string name="setting_sound_actions">Действия</string>
     <string name="setting_sound_own_actions">Ваши действия</string>
     <string name="setting_sound_notices">Уведомления (notice)</string>

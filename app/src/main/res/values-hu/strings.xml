@@ -683,6 +683,7 @@
     <string name="sound_group_account">Szolgáltatások és a fiókod</string>
     <string name="sound_group_connection">Kapcsolat</string>
     <string name="sound_group_notify_files">Értesítési lista és fájlok</string>
+    <string name="sound_group_snotes">Szerverértesítések és wallopsok</string>
     <string name="sound_groups_heading">Hangok eseményenként</string>
     <string name="sound_group_sounds_on">%2$d hangból %1$d bekapcsolva</string>
     <string name="sound_group_vibrations_on">%2$d rezgésből %1$d bekapcsolva</string>
@@ -736,6 +737,7 @@
     <string name="setting_sound_snote_exit">Valaki kilép a szerverről</string>
     <string name="setting_sound_snote_alert">Kidobás, kitiltás, flood vagy sikertelen operátor-belépés</string>
     <string name="setting_sound_snote">Egyéb szerverüzenetek operátoroknak</string>
+    <string name="setting_sound_wallops">Wallops</string>
     <string name="setting_sound_actions">Műveletek</string>
     <string name="setting_sound_own_actions">Saját műveleteid</string>
     <string name="setting_sound_notices">Értesítők</string>

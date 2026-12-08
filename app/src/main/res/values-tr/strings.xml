@@ -683,6 +683,7 @@
     <string name="sound_group_account">Servisler ve hesabın</string>
     <string name="sound_group_connection">Bağlantı</string>
     <string name="sound_group_notify_files">Bildirim listesi ve dosyalar</string>
+    <string name="sound_group_snotes">Sunucu bildirimleri ve wallops</string>
     <string name="sound_groups_heading">Her olayın sesi</string>
     <string name="sound_group_sounds_on">%2$d sesten %1$d tanesi açık</string>
     <string name="sound_group_vibrations_on">%2$d titreşimden %1$d tanesi açık</string>
@@ -736,6 +737,7 @@
     <string name="setting_sound_snote_exit">Biri sunucudan ayrılıyor</string>
     <string name="setting_sound_snote_alert">Kill, yasak, flood ya da başarısız operatör girişi</string>
     <string name="setting_sound_snote">Operatörler için diğer sunucu bildirimleri</string>
+    <string name="setting_sound_wallops">Wallops</string>
     <string name="setting_sound_actions">Eylemler</string>
     <string name="setting_sound_own_actions">Eylemleriniz</string>
     <string name="setting_sound_notices">Bildirimler (notice)</string>

@@ -275,17 +275,17 @@ internal object SettingsJson {
                     .getOrDefault(fail.terrible.dev.heidrun.BufferSounds.ON_SCREEN),
                 bufferSounds = runCatching { fail.terrible.dev.heidrun.BufferSounds.valueOf(o.optString("bufferSounds", "ON_SCREEN")) }
                     .getOrDefault(fail.terrible.dev.heidrun.BufferSounds.ON_SCREEN),
-                appSoundsOff = o.optJSONArray("appSoundsOff")?.let { a ->
+                appSoundsOff = (o.optJSONArray("appSoundsOff")?.let { a ->
                     (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }.toSet()
-                } ?: emptySet(),
+                } ?: emptySet()) + soundsNewSince(o),
                 mentionSoundInView = o.optBoolean("mentionSoundInView", true),
                 notifyWhileOpen = o.optBoolean("notifyWhileOpen", true),
                 backgroundSoundRoute = runCatching {
                     fail.terrible.dev.heidrun.BackgroundSoundRoute.valueOf(o.optString("notificationSoundRoute", "ANDROID"))
                 }.getOrDefault(fail.terrible.dev.heidrun.BackgroundSoundRoute.ANDROID),
-                appHapticsOff = o.optJSONArray("appHapticsOff")?.let { a ->
+                appHapticsOff = (o.optJSONArray("appHapticsOff")?.let { a ->
                     (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }.toSet()
-                } ?: emptySet(),
+                } ?: emptySet()) + soundsNewSince(o),
                 appSoundCustom = o.optJSONObject("appSoundCustom")?.let { m ->
                     m.keys().asSequence().mapNotNull { k -> m.optString(k).takeIf { it.isNotBlank() }?.let { k to it } }.toMap()
                 } ?: emptyMap(),
@@ -584,6 +584,8 @@ internal object SettingsJson {
         o.put("timeOnlyWhenChanged", s.timeOnlyWhenChanged)
         o.put("appSoundsOff", JSONArray(s.appSoundsOff.sorted()))
         o.put("appHapticsOff", JSONArray(s.appHapticsOff.sorted()))
+        // The sounds there were, so one added later starts off: see soundsNewSince.
+        o.put("appSoundsKnown", JSONArray(fail.terrible.dev.heidrun.AppSound.toggles.map { it.toggle }.sorted()))
         o.put("mentionSoundInView", s.mentionSoundInView)
         o.put("notifyWhileOpen", s.notifyWhileOpen)
         o.put("notificationSoundRoute", s.backgroundSoundRoute.name)
@@ -1205,6 +1207,13 @@ internal object SettingsJson {
         return AutoJoinChannel(chan, key?.takeIf { it.isNotBlank() })
     }
 }
+
+/**
+ * Sounds in [fail.terrible.dev.heidrun.AppSound.OFF_AT_FIRST] added since these settings were
+ * saved, which start off as for someone new: their sound and vibration.
+ */
+private fun soundsNewSince(o: JSONObject): Set<String> =
+    fail.terrible.dev.heidrun.AppSound.OFF_AT_FIRST - o.strings("appSoundsKnown").orEmpty().toSet()
 
 /** [name]'s strings, in order, or null when it isn't there. */
 private fun org.json.JSONObject.strings(name: String): List<String>? =

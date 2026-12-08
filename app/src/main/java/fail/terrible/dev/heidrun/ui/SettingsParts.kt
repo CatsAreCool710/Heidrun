@@ -567,7 +567,7 @@ enum class SettingsCategory(
     SOUNDS_ACCOUNT(R.string.sound_group_account, R.string.sound_group_account, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_CONNECTION(R.string.sound_group_connection, R.string.sound_group_connection, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_NOTIFY_FILES(R.string.sound_group_notify_files, R.string.sound_group_notify_files, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
-    SOUNDS_SNOTES(R.string.snote_title, R.string.snote_title, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    SOUNDS_SNOTES(R.string.sound_group_snotes, R.string.sound_group_snotes, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
 }
 
 /**

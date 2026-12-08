@@ -422,6 +422,11 @@ def heidrun_sounds():
     sn = Score(0.7, "snd_snote")
     sn.knock(0, 14, gain=0.7).knock(0.065, 14, gain=0.7).sweep(0.14, note("E4"), note("A4"), 0.1, gain=0.6)
     put("snd_snote", sn, lambda s: fade_h(s, 0, 0.3, 0.06))
+    # Wallops, a message to the operators: the server's two bursts, then message's sweeps, said.
+    wa = Score(0.7, "snd_wallops")
+    wa.knock(0, 14, gain=0.7).knock(0.065, 14, gain=0.7)
+    wa.sweep(0.14, note("E4"), note("A4"), 0.07, gain=0.6).sweep(0.23, note("A4"), note("E5"), 0.07, gain=0.6)
+    put("snd_wallops", wa, lambda s: fade_h(s, 0, 0.35, 0.08))
     return out
 
 

@@ -683,6 +683,7 @@
     <string name="sound_group_account">Diensten en je account</string>
     <string name="sound_group_connection">Verbinding</string>
     <string name="sound_group_notify_files">Meldingslijst en bestanden</string>
+    <string name="sound_group_snotes">Servermeldingen en wallops</string>
     <string name="sound_groups_heading">Geluiden per gebeurtenis</string>
     <string name="sound_group_sounds_on">%1$d van %2$d geluiden aan</string>
     <string name="sound_group_vibrations_on">%1$d van %2$d trillingen aan</string>
@@ -736,6 +737,7 @@
     <string name="setting_sound_snote_exit">Iemand verlaat de server</string>
     <string name="setting_sound_snote_alert">Een kill, ban, flood of mislukte oper-poging</string>
     <string name="setting_sound_snote">Andere servermeldingen voor operators</string>
+    <string name="setting_sound_wallops">Wallops</string>
     <string name="setting_sound_actions">Acties</string>
     <string name="setting_sound_own_actions">Jouw acties</string>
     <string name="setting_sound_notices">Notices</string>

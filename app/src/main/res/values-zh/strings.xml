@@ -721,6 +721,7 @@
     <string name="setting_sound_private">私信</string>
     <string name="setting_sound_connected">已连接</string>
     <string name="setting_sound_disconnected">已断开</string>
+    <string name="setting_sound_connect_failed">无法连接</string>
     <string name="setting_sound_op">你成为管理员</string>
     <string name="setting_sound_deop">你不再是管理员</string>
     <string name="setting_sound_voice">你获得发言权</string>

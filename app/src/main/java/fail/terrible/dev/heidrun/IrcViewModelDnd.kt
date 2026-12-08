@@ -41,7 +41,7 @@ internal fun IrcViewModel.dndHolds(from: String?, isPrivate: Boolean): Boolean =
  * Connecting and disconnecting always sound: nothing else says the connection has gone.
  */
 internal fun IrcViewModel.dndHoldsSound(sound: AppSound, detail: String?): Boolean =
-    sound != AppSound.CONNECTED && sound != AppSound.DISCONNECTED &&
+    sound != AppSound.CONNECTED && sound != AppSound.DISCONNECTED && sound != AppSound.CONNECT_FAILED &&
         dndHolds(detail, isPrivate = sound == AppSound.PRIVATE)
 
 /** When Do not disturb ends, in words: "14:30", or a date and time when it isn't today. */

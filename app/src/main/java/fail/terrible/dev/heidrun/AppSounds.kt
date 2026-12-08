@@ -82,7 +82,8 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     SNOTE_ALERT(R.raw.snd_snote_alert, "SNOTE_ALERT", R.string.setting_sound_snote_alert),
     SNOTE(R.raw.snd_snote, "SNOTE", R.string.setting_sound_snote),
     // Added since 1.9.7, off until switched on, as OFF_AT_FIRST says.
-    WALLOPS(R.raw.snd_wallops, "WALLOPS", R.string.setting_sound_wallops);
+    WALLOPS(R.raw.snd_wallops, "WALLOPS", R.string.setting_sound_wallops),
+    CONNECT_FAILED(R.raw.snd_connect_failed, "CONNECT_FAILED", R.string.setting_sound_connect_failed);
 
     companion object {
         /** One entry per setting, in the order Settings lists them. */
@@ -92,7 +93,7 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
          * Sounds added since 1.9.7, by [toggle]: off to start with, and off for settings saved before
          * they were added too, so an update doesn't start a new sound playing.
          */
-        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS")
+        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED")
     }
 }
 

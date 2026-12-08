@@ -721,6 +721,7 @@
     <string name="setting_sound_private">Privát üzenetek</string>
     <string name="setting_sound_connected">Csatlakozva</string>
     <string name="setting_sound_disconnected">Bontva</string>
+    <string name="setting_sound_connect_failed">Nem sikerült csatlakozni</string>
     <string name="setting_sound_op">Operátor leszel</string>
     <string name="setting_sound_deop">Már nem vagy operátor</string>
     <string name="setting_sound_voice">Hangot kapsz</string>

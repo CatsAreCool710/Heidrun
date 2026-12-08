@@ -721,6 +721,7 @@
     <string name="setting_sound_private">Личные сообщения</string>
     <string name="setting_sound_connected">Подключено</string>
     <string name="setting_sound_disconnected">Отключено</string>
+    <string name="setting_sound_connect_failed">Не удалось подключиться</string>
     <string name="setting_sound_op">Вам дали оператора</string>
     <string name="setting_sound_deop">У вас забрали оператора</string>
     <string name="setting_sound_voice">Вам дали голос</string>

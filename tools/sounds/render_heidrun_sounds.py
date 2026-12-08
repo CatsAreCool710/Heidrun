@@ -427,6 +427,10 @@ def heidrun_sounds():
     wa.knock(0, 14, gain=0.7).knock(0.065, 14, gain=0.7)
     wa.sweep(0.14, note("E4"), note("A4"), 0.07, gain=0.6).sweep(0.23, note("A4"), note("E5"), 0.07, gain=0.6)
     put("snd_wallops", wa, lambda s: fade_h(s, 0, 0.35, 0.08))
+    # Couldn't connect: connected's tones, stepping up, and quit's door shut on them.
+    cf = Score(1.0, "snd_connect_failed")
+    cf.tone(0, 1200, 0.3).tone(0.1, 1500, 0.3).slam(0.22, 0.25, gain=0.7)
+    put("snd_connect_failed", cf, lambda s: fade_h(s, 0, 0.6, 0.2))
     return out
 
 

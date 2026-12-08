@@ -721,6 +721,7 @@
     <string name="setting_sound_private">Özel mesajlar</string>
     <string name="setting_sound_connected">Bağlandı</string>
     <string name="setting_sound_disconnected">Bağlantı kesildi</string>
+    <string name="setting_sound_connect_failed">Bağlanılamadı</string>
     <string name="setting_sound_op">Operatör yapıldın</string>
     <string name="setting_sound_deop">Artık operatör değilsin</string>
     <string name="setting_sound_voice">Ses hakkı verildi</string>

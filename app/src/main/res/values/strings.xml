@@ -721,6 +721,7 @@
     <string name="setting_sound_private">Private messages</string>
     <string name="setting_sound_connected">Connected</string>
     <string name="setting_sound_disconnected">Disconnected</string>
+    <string name="setting_sound_connect_failed">Couldn\'t connect</string>
     <string name="setting_sound_op">You\'re made an operator</string>
     <string name="setting_sound_deop">You\'re no longer an operator</string>
     <string name="setting_sound_voice">You\'re given voice</string>

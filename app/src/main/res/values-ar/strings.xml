@@ -721,6 +721,7 @@
     <string name="setting_sound_private">الرسائل الخاصة</string>
     <string name="setting_sound_connected">عند الاتصال</string>
     <string name="setting_sound_disconnected">عند قطع الاتصال</string>
+    <string name="setting_sound_connect_failed">تعذّر الاتصال</string>
     <string name="setting_sound_op">أصبحت مشرفًا</string>
     <string name="setting_sound_deop">لم تعد مشرفًا</string>
     <string name="setting_sound_voice">حصلت على صوت</string>

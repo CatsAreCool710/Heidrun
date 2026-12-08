@@ -73,6 +73,21 @@ class VmSoundsTest : VmTest() {
     }
 
     @Test
+    fun aFailedConnectSoundsOnceNotForEachRetry() {
+        val h = app { copy(appSoundsEnabled = true, appSoundsOff = emptySet(), autoReconnectEnabled = false) }
+        h.vm.handleEvent(h.netId, IrcEvent.Disconnected("Read timed out", DisconnectCode.READ_TIMEOUT))
+        assertTrue(h.played(AppSound.DISCONNECTED))
+        assertFalse(h.played(AppSound.CONNECT_FAILED))
+        h.vm.handleEvent(h.netId, IrcEvent.Disconnected("Connection refused", DisconnectCode.HOST_UNREACHABLE))
+        assertTrue(h.played(AppSound.CONNECT_FAILED))
+        h.clearSounds()
+        // Past the 250 ms a sound waits before it plays again.
+        Thread.sleep(300)
+        h.vm.handleEvent(h.netId, IrcEvent.Disconnected("Connection refused", DisconnectCode.HOST_UNREACHABLE))
+        assertFalse(h.played(AppSound.CONNECT_FAILED))
+    }
+
+    @Test
     fun withSoundsOffNothingPlays() {
         val h = app()
         h.join("#c", "alice")

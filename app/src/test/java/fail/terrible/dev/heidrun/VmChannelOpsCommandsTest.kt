@@ -168,6 +168,16 @@ class VmChannelOpsCommandsTest : VmTest() {
     }
 
     @Test
+    fun topicInAConversationNeedsAChannel() {
+        val h = inC()
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        h.type("/topic", "bob")
+        h.type("/topic #c Fresh", "bob")
+        h.sent { it == "TOPIC #c :Fresh" }
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("TOPIC bob") })
+    }
+
+    @Test
     fun amsgAndAmeGoToEveryChannel() {
         val h = inC()
         h.type("/amsg back now")

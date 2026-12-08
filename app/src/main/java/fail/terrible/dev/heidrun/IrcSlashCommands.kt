@@ -280,9 +280,13 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val firstArg = parts.getOrNull(1)
             val target = when {
                 firstArg != null && isChannelName(firstArg) -> firstArg
-                currentBuffer != "*server*" -> currentBuffer
-                firstArg != null -> firstArg  // last-resort: send as-is, server will 403
-                else -> return
+                isChannelName(currentBuffer) -> currentBuffer
+                // Not a channel, nor in one: a private conversation has no topic.
+                else -> {
+                    commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
+                        text = tr(R.string.core_needs_channel_first_arg, cmd), isPrivate = true))
+                    return
+                }
             }
             // Re-derive whether we consumed parts[1] as the channel: if the chosen
             // target equals firstArg AND firstArg looked like a channel, drop the

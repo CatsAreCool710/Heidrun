@@ -689,6 +689,8 @@ class NotificationHelper(private val ctx: Context) {
                 // Lets the system, watches and car screens offer it as the conversation's reply.
                 .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_REPLY)
                 .setShowsUserInterface(false)
+                // On a watch, offered on the notification itself rather than among its actions.
+                .extend(NotificationCompat.Action.WearableExtender().setHintDisplayActionInline(true))
                 .build()
         }.getOrNull()
     }

@@ -3,6 +3,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 
 ## [1.9.8] Unreleased
 ### Added
+- On a watch, Reply is offered on a conversation's notification itself.
 - Dismissing a conversation's notification on a watch dismisses it on the phone, and the other way round.
 - A conversation's notification has icons on Reply, Mark read and Mute, so they show as buttons with pictures on a watch.
 - A Show what the server supports (005) switch in Settings > Chat, off by default: on, the lines a server sends as you connect saying what it supports are shown in the server buffer as it sends them.

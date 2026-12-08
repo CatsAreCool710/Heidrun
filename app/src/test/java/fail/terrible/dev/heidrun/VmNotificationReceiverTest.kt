@@ -137,6 +137,17 @@ class VmNotificationReceiverTest : VmTest() {
     }
 
     @Test
+    fun onAWatchReplyIsOnTheNotificationItself() {
+        val h = app().asTheApps()
+        val n = h.messaged()
+        val reply = NotificationCompat.getAction(n, n.actions.indexOfFirst { it.title.toString() == h.ctx.getString(R.string.notif_reply) })!!
+        assertTrue(NotificationCompat.Action.WearableExtender(reply).hintDisplayActionInline)
+        // Not on the others: only Reply takes text.
+        val read = NotificationCompat.getAction(n, n.actions.indexOfFirst { it.title.toString() == h.ctx.getString(R.string.notif_mark_read) })!!
+        assertFalse(NotificationCompat.Action.WearableExtender(read).hintDisplayActionInline)
+    }
+
+    @Test
     fun inAChannelTheReplyNamesWhoItAnswers() {
         val h = app().asTheApps()
         h.join("#c", "alice")

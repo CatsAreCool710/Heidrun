@@ -781,10 +781,27 @@ class IrcClient(val config: IrcConfig) {
      * Truncate free-text command payloads (topic, away, quit, kick reasons) to the
      * server's advertised limit so the local view matches what the server will store,
      * instead of letting the server silently cut it. A no-op when the limit is unset.
+     * Servers count the limit in bytes, and most cut wherever it falls, even inside a
+     * character; this keeps whole characters, counted in UTF-8, which a legacy encoding
+     * never takes more bytes for.
      */
     internal fun clampLen(text: String, key: String): String {
         val lim = lengthLimits[key] ?: 0
-        return if (lim in 1 until text.length) text.take(lim) else text
+        if (lim <= 0) return text
+        var bytes = 0
+        var i = 0
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            bytes += when {
+                cp < 0x80 -> 1
+                cp < 0x800 -> 2
+                cp < 0x10000 -> 3
+                else -> 4
+            }
+            if (bytes > lim) return text.substring(0, i)
+            i += Character.charCount(cp)
+        }
+        return text
     }
 
     /**

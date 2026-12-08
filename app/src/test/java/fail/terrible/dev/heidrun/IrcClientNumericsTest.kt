@@ -45,6 +45,19 @@ class IrcClientNumericsTest {
     }
 
     @Test
+    fun aLengthLimitCountsBytesAndKeepsWholeCharacters() {
+        val h = harness()
+        val c = h.client
+        h.isupport("TOPICLEN=5", "AWAYLEN=3")
+        // As the servers count it: é is two bytes, so five bytes hold four letters of "héllo".
+        assertEquals("h\u00e9ll", c.clampLen("h\u00e9llo!", "TOPICLEN"))
+        // An emoji is four bytes, kept whole or left out, never cut in half.
+        assertEquals("ab", c.clampLen("ab\ud83d\ude00c", "TOPICLEN"))
+        assertEquals("ab", c.clampLen("ab\ud83d\ude00", "AWAYLEN"))
+        assertEquals("plain", c.clampLen("plain", "TOPICLEN"))
+    }
+
+    @Test
     fun isupportIsReadAsTheServerSaysIt() {
         val h = harness()
         val c = h.client

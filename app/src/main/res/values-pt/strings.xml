@@ -297,6 +297,7 @@
     <string name="typing_now">%1$s está digitando</string>
     <string name="typing_in">%1$s está digitando em %2$s</string>
     <string name="setting_sound_typing">Alguém digitando</string>
+    <string name="setting_sound_away">Está ausente</string>
     <string name="setting_sound_notify_online">Lista de aviso: online</string>
     <string name="setting_sound_notify_offline">Lista de aviso: offline</string>
     <string name="setting_sound_invite">Convites</string>

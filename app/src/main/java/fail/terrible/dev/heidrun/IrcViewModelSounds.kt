@@ -101,6 +101,7 @@ private val CAPTIONED = setOf(
     AppSound.WALLOPS,
     AppSound.CONNECT_FAILED,
     AppSound.SEND_FAILED,
+    AppSound.AWAY,
 )
 
 /**

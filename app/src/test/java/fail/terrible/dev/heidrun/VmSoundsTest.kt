@@ -88,6 +88,18 @@ class VmSoundsTest : VmTest() {
     }
 
     @Test
+    fun someoneAwaySoundsAsTheirMessageIsShown() {
+        val h = app { copy(appSoundsEnabled = true, appSoundsOff = emptySet()) }
+        h.hear(":srv 301 me bob :gone fishing")
+        assertTrue(h.played(AppSound.AWAY))
+        h.clearSounds()
+        Thread.sleep(300)
+        // The same away message again isn't shown, so isn't heard.
+        h.hear(":srv 301 me bob :gone fishing")
+        assertFalse(h.played(AppSound.AWAY))
+    }
+
+    @Test
     fun withSoundsOffNothingPlays() {
         val h = app()
         h.join("#c", "alice")

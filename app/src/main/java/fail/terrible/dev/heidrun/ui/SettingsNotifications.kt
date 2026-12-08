@@ -503,7 +503,7 @@ internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf
     ),
     SettingsCategory.SOUNDS_PRIVATE to listOf(
         AppSound.PRIVATE, AppSound.OWN_PRIVATE, AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.REACTED,
-        AppSound.OWN_REACTION, AppSound.TYPING,
+        AppSound.OWN_REACTION, AppSound.TYPING, AppSound.AWAY,
     ),
     SettingsCategory.SOUNDS_CHANNEL to listOf(
         AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.OWN_KICK, AppSound.QUIT, AppSound.NICK, AppSound.TOPIC, AppSound.NETSPLIT, AppSound.KNOCK,

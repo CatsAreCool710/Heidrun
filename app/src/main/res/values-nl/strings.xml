@@ -297,6 +297,7 @@
     <string name="typing_now">%1$s typt</string>
     <string name="typing_in">%1$s typt in %2$s</string>
     <string name="setting_sound_typing">Iemand typt</string>
+    <string name="setting_sound_away">Is afwezig</string>
     <string name="setting_sound_notify_online">Meldlijst: online</string>
     <string name="setting_sound_notify_offline">Meldlijst: offline</string>
     <string name="setting_sound_invite">Uitnodigingen</string>

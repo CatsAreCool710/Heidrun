@@ -557,6 +557,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         if (code == "301" && !ev.isWhoisReply && ev.awayNick != null && _state.value.settings.awayMessagesOnce && rt != null) {
                             if (rt.awayShown.put(casefoldText(netId, ev.awayNick), ev.text) == ev.text) return
                         }
+                        // Someone you wrote to is away: heard as it's shown.
+                        if (code == "301" && !ev.isWhoisReply && ev.awayNick != null) playAppSound(AppSound.AWAY, ev.awayNick)
                         // An error is in the server buffer, and copied as Where errors show, or Where
                         // channel errors show for one about a channel, which it names.
                         val channelError = code in CHANNEL_ERROR_CODES && !ev.isWhoisReply &&

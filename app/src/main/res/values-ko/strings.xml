@@ -297,6 +297,7 @@
     <string name="typing_now">%1$s 입력 중</string>
     <string name="typing_in">%2$s에서 %1$s 입력 중</string>
     <string name="setting_sound_typing">누군가 입력 중</string>
+    <string name="setting_sound_away">상대가 자리 비움</string>
     <string name="setting_sound_notify_online">알림 목록: 온라인</string>
     <string name="setting_sound_notify_offline">알림 목록: 오프라인</string>
     <string name="setting_sound_invite">초대</string>

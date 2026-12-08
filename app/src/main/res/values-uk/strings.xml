@@ -297,6 +297,7 @@
     <string name="typing_now">%1$s друкує</string>
     <string name="typing_in">%1$s друкує в %2$s</string>
     <string name="setting_sound_typing">Хтось друкує</string>
+    <string name="setting_sound_away">Співрозмовник відійшов</string>
     <string name="setting_sound_notify_online">Список стеження: у мережі</string>
     <string name="setting_sound_notify_offline">Список стеження: не в мережі</string>
     <string name="setting_sound_invite">Запрошення</string>

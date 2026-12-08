@@ -435,6 +435,10 @@ def heidrun_sounds():
     sf = Score(1.0, "snd_send_failed")
     sf.sweep(0, note("A4"), note("E4"), 0.08).knock(0.1, 8)
     put("snd_send_failed", sf, lambda s: fade_h(s, 0, 0.4, 0.15))
+    # They're away: private's plucks, soft, stepping down and staying there.
+    aw = Score(0.5, "snd_away")
+    aw.pluck(0, note("A4"), 0.3).pluck(0.15, note("E4"), 0.3).pluck(0.3, note("E4"), 0.4)
+    put("snd_away", aw, lambda s: strings(s, 0.6, 0.3), quiet=True)
     return out
 
 

@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -38,6 +39,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.SettingsRequest
+import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.ThemeColor
 import fail.terrible.dev.heidrun.ui.kit.CheckRow
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
@@ -131,5 +134,28 @@ class SettingsPartsScreenTest {
         val said = rule.onAllNodes(hasText(name) or hasContentDescription(name), useUnmergedTree = true)
             .fetchSemanticsNodes()
         assertEquals(1, said.size)
+    }
+
+    @Test
+    fun theTextSizesAreSaidByTheirButtonsNotAgainBetweenThem() {
+        var state by mutableStateOf(UiState())
+        state = state.copy(settings = state.settings.copy(nicklistFontOffset = 2))
+        rule.setContent {
+            SettingsScreen(
+                state = state,
+                onBack = {},
+                onUpdate = { f -> state = state.copy(settings = state.settings.f()) },
+                onOpenNetworks = {},
+                onOpenIgnoreList = {},
+                onSettingsRequestDone = { state = state.copy(settingsRequest = null) },
+            )
+        }
+        for ((row, size) in listOf("set_10" to "100%", "set_13" to "+2")) {
+            state = state.copy(settingsRequest = SettingsRequest("APPEARANCE", row))
+            rule.waitUntil(5_000) {
+                rule.onAllNodes(hasStateDescription(size), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            }
+            assertEquals(row, 0, rule.onAllNodes(hasText(size, substring = false), useUnmergedTree = true).fetchSemanticsNodes().size)
+        }
     }
 }

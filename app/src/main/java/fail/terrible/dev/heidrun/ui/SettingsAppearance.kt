@@ -171,10 +171,11 @@ item(key = "set_10") {
             // RemoteSafeSlider), and each says the size, which is read out as it changes.
             val sizeNow = "${Math.round(s.fontScale * 100)}%"
             StepButton(symbol = "−", description = stringResource(R.string.setting_size_smaller), state = sizeNow, onClick = { if (currentIdx > 0) onUpdate { copy(fontScale = fontSteps[currentIdx - 1]) } })
+            // For the eye: the buttons on either side say it.
             Text(
                 "${Math.round(s.fontScale * 100)}%",
                 style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(horizontal = 10.dp)
+                modifier = Modifier.padding(horizontal = 10.dp).clearAndSetSemantics {}
             )
             StepButton(symbol = "+", description = stringResource(R.string.setting_size_larger), state = sizeNow, onClick = { if (currentIdx < fontSteps.lastIndex) onUpdate { copy(fontScale = fontSteps[currentIdx + 1]) } })
         }
@@ -264,9 +265,9 @@ item(key = "set_13") {
             val offsetNow = if (s.nicklistFontOffset > 0) "+${s.nicklistFontOffset}" else "${s.nicklistFontOffset}"
             StepButton(symbol = "\u2212", description = stringResource(R.string.setting_size_smaller), state = offsetNow, onClick = { if (s.nicklistFontOffset > -3) onUpdate { copy(nicklistFontOffset = nicklistFontOffset - 1) } })
             Text(
-                if (s.nicklistFontOffset > 0) "+${s.nicklistFontOffset}" else "${s.nicklistFontOffset}",
+                offsetNow,
                 style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(horizontal = 10.dp)
+                modifier = Modifier.padding(horizontal = 10.dp).clearAndSetSemantics {}
             )
             StepButton(symbol = "+", description = stringResource(R.string.setting_size_larger), state = offsetNow, onClick = { if (s.nicklistFontOffset < 4) onUpdate { copy(nicklistFontOffset = nicklistFontOffset + 1) } })
         }

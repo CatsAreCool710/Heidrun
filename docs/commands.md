@@ -136,7 +136,7 @@ Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | `/devoice <nick> [nick...] [#channel]` | Remove voice (-v) from a user |
 | `/halfop <nick> [nick...] [#channel]` | Give someone half-op (+h). `/hop` for short |
 | `/dehalfop <nick> [nick...] [#channel]` | Take someone's half-op away. `/dehop` for short |
-| `/mode [target] <modes>` | Set channel or user modes. Your own modes show in the server buffer as they change, such as "Mode -w for you. Your modes: +ix", and `/umode` alone asks the server for them |
+| `/mode [target] <modes>` | Set channel or user modes. Without a target, modes are the channel's in a channel, and your own anywhere else. Your own modes show in the server buffer as they change, such as "Mode -w for you. Your modes: +ix", and `/umode` alone asks the server for them |
 
 For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the ban matches: `h` the host (the default), `n` the nick, `u` the username, `d` the domain, or `a` the account. For someone Heidrun hasn't seen yet, it asks the server who they are first. If the server doesn't say within 10 seconds, Heidrun says so and doesn't ban or kick them.
 

@@ -1459,6 +1459,11 @@ private suspend fun IrcViewModel.runSingleInput(
                         c.handleSlashCommand("mode $chan $args", bufferName)
                         return
                     }
+                    // Anywhere else they're your own user modes: the only nick whose modes you can set.
+                    if (chan.isBlank() && (t0.startsWith("+") || t0.startsWith("-"))) {
+                        c.handleSlashCommand("mode ${c.currentNick} $args", bufferName)
+                        return
+                    }
                 }
 
                 // Default MODE handling

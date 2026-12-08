@@ -178,6 +178,16 @@ class VmChannelOpsCommandsTest : VmTest() {
     }
 
     @Test
+    fun modesOnTheirOwnOutsideAChannelAreYours() {
+        val h = inC()
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        h.type("/mode +x", "bob")
+        h.sent { it == "MODE me +x" }
+        h.type("/mode -w+R", "*server*")
+        h.sent { it == "MODE me -w+R" }
+    }
+
+    @Test
     fun amsgAndAmeGoToEveryChannel() {
         val h = inC()
         h.type("/amsg back now")

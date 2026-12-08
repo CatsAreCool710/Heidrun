@@ -17,6 +17,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Certificate for this network, in a network's settings, is off for a new network, so none is made unless you ask. A network that has it on keeps it.
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old; only the option to resume it goes. It was deleted from your downloads folder.
 ### Fixed
+- `/mode` with modes alone, such as `/mode +x`, typed in a private conversation or the server buffer sent `MODE +x`, which the server refused. Outside a channel, modes on their own are now set on you.
 - A space inside the Nickname, Alternate nick or Username split the line that signs you in, so the server took only the first word, and a bouncer lost the network after it. A space inside one is now saved as `_`, and a network saved with one before connects with `_` in its place.
 - `/me` and `/slap` typed in the raw log sent the action to the server with `*raw*` as its target, and showed it there. They now say that text typed there is not sent, as a typed message does.
 - After the connection dropped, `/me`, `/slap`, `/msg`, `/notice`, `/amsg`, `/sysinfo`, `/flip` and other commands showed what you sent as if it went out, but it was lost. They now say you are not connected, as a typed message does.

@@ -495,14 +495,8 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 sendRaw("SETNAME :$newRealname")
             }
         }
-        "quit" -> {
-            val reason = typedFrom(1).trim()
-            val why = expandClientVars(reason) { clientVar(it) }
-            sendRaw(if (why.isBlank()) "QUIT" else "QUIT :${clampLen(why, "QUITLEN")}")
-            delay(500)
-            // Give time for QUIT to send before disconnect
-            disconnect(reason.ifBlank { "Quitting" })
-        }
+        // disconnect sends the QUIT, bare without a reason, and closes once it's out.
+        "quit" -> disconnect(typedFrom(1).trim())
         "notice" -> {
             val target = parts.getOrNull(1)
             val msg = typedFrom(2)

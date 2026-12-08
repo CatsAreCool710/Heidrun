@@ -299,6 +299,13 @@ item(key = "caps_lock_check") {
         onUpdate { copy(capsLockCheck = !capsLockCheck) }
     }
 }
+item(key = "read_suggestions") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_read_suggestions), s.readSuggestions, description = stringResource(R.string.setting_read_suggestions_desc)) {
+            onUpdate { copy(readSuggestions = !readSuggestions) }
+        }
+    }
+}
 item(key = "a11y_hdr_vision") { SettingsSubheading(stringResource(R.string.a11y_group_vision)) }
 // Shortcuts to the Appearance settings low vision needs most, kept in step with them.
 item(key = "a11y_high_contrast") {
@@ -394,13 +401,6 @@ item(key = "larger_targets") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets, description = stringResource(R.string.setting_larger_targets_desc)) {
             onUpdate { copy(largerTargets = !largerTargets) }
-        }
-    }
-}
-item(key = "read_suggestions") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_read_suggestions), s.readSuggestions, description = stringResource(R.string.setting_read_suggestions_desc)) {
-            onUpdate { copy(readSuggestions = !readSuggestions) }
         }
     }
 }

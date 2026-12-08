@@ -983,6 +983,33 @@ class NotificationHelper(private val ctx: Context) {
         return true
     }
 
+    /**
+     * Add [text], a reply you sent from it, to [buffer]'s conversation as yours, and repost it
+     * without alerting again. Returns false when it isn't showing.
+     */
+    fun showOwnReply(networkId: String, buffer: String, text: String): Boolean {
+        val tag = notifTagFor(networkId, buffer)
+        val missing = HashSet<String>()
+        synchronized(postLock) {
+            val post = lastPosts[tag] ?: return false
+            val showing = runCatching {
+                NotificationManagerCompat.from(ctx).activeNotifications
+                    .any { it.tag == tag && it.id == NOTIF_ID_CONVERSATION }
+            }.getOrDefault(false)
+            if (!showing) {
+                lastPosts.remove(tag)
+                return false
+            }
+            // No sender: yours.
+            val messages = (post.messages + PostedMessage(text, System.currentTimeMillis(), null))
+                .takeLast(MAX_CONVERSATION_MESSAGES)
+            val next = post.copy(messages = messages)
+            show(next, alertOnce = true, missing, silent = true)
+        }
+        fetchAvatars(tag, missing)
+        return true
+    }
+
     /** Silently reposts every conversation still in the shade, so a changed bubble setting applies to it. */
     fun refreshConversations() {
         for (tag in lastPosts.keys.toList()) refreshConversation(tag)

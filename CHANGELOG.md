@@ -11,6 +11,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - User modes on connect, in each network's Post-connect commands: modes such as `+x` set on you as soon as you're connected, before channels are joined and the commands run.
 - A Show network icons switch in Settings > Media, off by default. The icon a network gives, from an address it chooses, was loaded whenever image previews were on, which told that site your IP address.
 ### Changed
+- A reply from a conversation's notification is added to it as yours, and the notification stays, quietly, where it closed. On a watch too. Mark read still clears it.
 - `/slap` is a script now, **slap** in the catalogue: install it from Browse scripts, or type `/script install slap`, to slap someone around a bit with a fish again.
 - Regain primary nick is off by default, and works as ZNC's keepnick does: it asks for your nick at once when whoever has it quits or changes nick, and every 30 seconds until then, without giving up. It stops when you change nick yourself or the server won't let you, as while you're banned on a channel, and no longer asks NickServ to GHOST or RECOVER it.
 - A domain ban, `/ban nick d`, makes only the first part of the address a `*`: `dyn1.pool.isp.example` gives `*!*@*.pool.isp.example`, where it kept only the last two parts. An address in numbers has its last part made a `*`, as in `192.0.2.*`, where it was banned whole. It still never bans all of a country's `.co.uk` or `.com.au`.

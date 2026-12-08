@@ -141,9 +141,12 @@ class NotificationReplyReceiver : BroadcastReceiver() {
             runCatching { NotificationHelper(ctx).notifyReplyNotSent(netId, buffer, ctx.getString(R.string.notif_reply_terms_text)) }
         } else if (hasLiveConnection && vm != null) {
             vm.sendToBuffer(netId, buffer, replyText, from = from, originalText = originalText, msgId = replyMsgId)
-            // Cancel by tag as well as id: message notifications are posted under a
-            // per-buffer tag, and an untagged cancel matches nothing.
-            if (notifId >= 0) runCatching {
+            // The conversation shows the reply, on one line as it's sent; anything else it
+            // answered goes. Cancel by tag as well as id: message notifications are posted
+            // under a per-buffer tag, and an untagged cancel matches nothing.
+            val shown = notifId == NotificationHelper.NOTIF_ID_CONVERSATION &&
+                runCatching { NotificationHelper(ctx).showOwnReply(netId, buffer, replyText.replace("\r", "").replace("\n", " ")) }.getOrDefault(false)
+            if (!shown && notifId >= 0) runCatching {
                 NotificationManagerCompat.from(ctx)
                     .cancel(NotificationHelper.notifTagFor(netId, buffer), notifId)
             }

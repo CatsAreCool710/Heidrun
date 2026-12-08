@@ -22,6 +22,7 @@ import android.app.Notification
 import android.app.NotificationManager
 import android.content.Intent
 import android.os.Bundle
+import androidx.core.app.NotificationCompat
 import androidx.core.app.RemoteInput
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -84,13 +85,28 @@ class VmNotificationReceiverTest : VmTest() {
         return notificationWith("are you there")
     }
 
+    /** [buffer]'s conversation notification, while it's showing. */
+    private fun VmHarness.conversation(buffer: String): Notification? =
+        ctx.getSystemService(NotificationManager::class.java).activeNotifications
+            .firstOrNull { it.tag == NotificationHelper.notifTagFor(netId, buffer) && it.id == NotificationHelper.NOTIF_ID_CONVERSATION }
+            ?.notification
+
+    private fun Notification.said() =
+        NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(this)?.messages.orEmpty()
+
     @Test
-    fun aReplyIsSentAndTheNotificationGoes() {
+    fun aReplyIsSentAndShownInItsConversation() {
         val h = app().asTheApps()
         val n = h.messaged()
         h.deliver(h.reply(n), typed = "  yes, here  ")
         h.sent { it == "PRIVMSG alice :yes, here" }
-        h.waitFor { h.notifications().none { "are you there" in it } }
+        h.waitFor { h.conversation("alice")?.said()?.lastOrNull()?.text?.toString() == "yes, here" }
+        val shown = h.conversation("alice")!!
+        assertEquals(listOf("are you there", "yes, here"), shown.said().map { it.text.toString() })
+        // Yours: no one else's name on it.
+        assertEquals(null, shown.said().last().person)
+        // Shown again without sounding again.
+        assertTrue(shown.flags and Notification.FLAG_ONLY_ALERT_ONCE != 0)
     }
 
     @Test

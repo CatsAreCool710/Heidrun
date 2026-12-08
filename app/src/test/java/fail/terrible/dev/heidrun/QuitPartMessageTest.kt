@@ -44,6 +44,16 @@ class QuitPartMessageTest {
     }
 
     @Test
+    fun theQuitGoesAheadOfLinesWaitingOutTheirPace() {
+        val h = harness { it.copy(isBouncer = false, sendPace = SendPace.CAREFUL) }
+        // The first goes at once; the rest wait seconds for their turn.
+        h.run { for (n in 1..3) h.client.sendRaw("PRIVMSG #c :line $n") }
+        h.server.expect { it == "PRIVMSG #c :line 1" }
+        h.run { h.client.disconnect("bye") }
+        assertEquals("QUIT :bye", h.server.expect { it.startsWith("QUIT") })
+    }
+
+    @Test
     fun aQuitTypedWithAReasonSendsIt() {
         val h = harness()
         h.run { h.client.handleSlashCommand("quit off to bed, \$N", "*server*") }

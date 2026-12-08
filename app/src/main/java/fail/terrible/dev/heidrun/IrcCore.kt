@@ -20,7 +20,9 @@
 package fail.terrible.dev.heidrun
 
 import fail.terrible.dev.heidrun.connection.ConnectionConstants
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ProducerScope
@@ -256,6 +258,12 @@ class IrcClient(val config: IrcConfig) {
 
     private fun purged(unit: OutboundUnit) =
         purges.any { unit.seq < it.before && unit.lines.all(it.pred) }
+
+    /** Writes a line at once, ahead of the queue, while connected; for the QUIT. See [disconnect]. */
+    @Volatile private var writeNow: (suspend (String) -> Unit)? = null
+
+    /** Where the QUIT is written from, so a write stuck on a dead socket can be left behind. */
+    private val quitScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     /** Outbound queue for what the user sends, and everything else not marked background. */
     private val outbound = Channel<OutboundUnit>(capacity = 300)
@@ -1850,22 +1858,26 @@ class IrcClient(val config: IrcConfig) {
 		lastQuitReason = reason
 		lastQuitCode = DisconnectCode.USER_QUIT
 
-		// send QUIT before closing.
-		// Use trySend rather than suspending send: if the outbound channel is full (cap 300,
-		// common during disconnect storms when the writer is stuck on a dead socket), a
-		// suspending send hangs indefinitely. The delay(250) below would never fire and the
-		// socket would never close — surfaces as the UI freezing on "Disconnecting…" until
-		// the OS kills the app. Dropping the QUIT silently is acceptable: the server will
-		// see a TCP close shortly and disconnect us anyway, just without a custom reason.
 		// The quit message's variables, such as $J or $model, filled in as it goes.
 		val why = expandClientVars(reason) { clientVar(it) }.replace(Regex("[\r\n\u0000]"), " ").trim()
-		runCatching { outbound.trySend(OutboundUnit(listOf("QUIT :${clampLen(why, "QUITLEN")}"))) }
-
-		delay(250)
+		val quit = "QUIT :${clampLen(why, "QUITLEN")}"
+		// Written at once rather than queued, so it isn't held behind lines waiting out their pace,
+		// and the socket closes as soon as it's out. For a while at most: a write stuck on a dead
+		// socket is left behind and ends when the socket is closed below. Without a connection,
+		// queued with trySend, as a suspending send on a full queue would never return.
+		val write = writeNow
+		if (write != null && socket != null) {
+			val job = quitScope.launch { runCatching { write(quit) } }
+			withTimeoutOrNull(1_500L) { job.join() }
+		} else {
+			runCatching { outbound.trySend(OutboundUnit(listOf(quit))) }
+			delay(250)
+		}
 
 		// Close + null out the socket so isConnectedNow() becomes accurate immediately
 		val s = socket
 		socket = null
+		writeNow = null
 		runCatching { s?.close() }
 	}
 
@@ -2611,6 +2623,8 @@ class IrcClient(val config: IrcConfig) {
                 outputStream.flush()
             }
         }
+
+        writeNow = { line -> writeLine(line) }
 
         val writerJob = launch(Dispatchers.IO) {
             // flood pacing so bursts don't get us flood-disconnected mid-handshake.

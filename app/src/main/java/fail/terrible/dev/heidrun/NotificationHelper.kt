@@ -1083,6 +1083,8 @@ class NotificationHelper(private val ctx: Context) {
             .setOnlyAlertOnce(alertOnce)
             .setSilent(silent)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+            // Dismissed on a watch, it's dismissed here too, and the other way round.
+            .extend(NotificationCompat.WearableExtender().setDismissalId(tag))
         openBufferPendingIntent(post.networkId, post.buffer, post.msgId, post.msgAnchor)?.let { builder.setContentIntent(it) }
         // Without a network the reply has nowhere to go: the receiver looks the connection
         // up by id and would report the reply as undeliverable however well connected the

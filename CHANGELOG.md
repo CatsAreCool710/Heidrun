@@ -3,6 +3,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 
 ## [1.9.8] Unreleased
 ### Added
+- Dismissing a conversation's notification on a watch dismisses it on the phone, and the other way round.
 - A conversation's notification has icons on Reply, Mark read and Mute, so they show as buttons with pictures on a watch.
 - A Show what the server supports (005) switch in Settings > Chat, off by default: on, the lines a server sends as you connect saying what it supports are shown in the server buffer as it sends them.
 - `/trust` trusts the certificate a network with Allow invalid certificates on stopped at, the first one or a changed one, and connects again. `/trust` with a SHA-256 fingerprint, with or without colons, trusts that one too, `/trust list` shows the trusted ones and `/trust reset` forgets them all. The messages for a new or changed certificate mention it.

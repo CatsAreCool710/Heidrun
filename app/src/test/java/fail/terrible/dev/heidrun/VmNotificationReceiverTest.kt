@@ -125,6 +125,18 @@ class VmNotificationReceiverTest : VmTest() {
     }
 
     @Test
+    fun dismissingItOnAWatchDismissesItHereToo() {
+        val h = app().asTheApps()
+        h.join("#c", "alice")
+        val pm = h.messaged()
+        h.hear(":alice!a@h PRIVMSG #c :me: lunch?")
+        val chan = h.notificationWith("lunch?")
+        // One per conversation, the same however often it's posted again.
+        assertEquals(NotificationHelper.notifTagFor(h.netId, "alice"), NotificationCompat.WearableExtender(pm).dismissalId)
+        assertEquals(NotificationHelper.notifTagFor(h.netId, "#c"), NotificationCompat.WearableExtender(chan).dismissalId)
+    }
+
+    @Test
     fun inAChannelTheReplyNamesWhoItAnswers() {
         val h = app().asTheApps()
         h.join("#c", "alice")

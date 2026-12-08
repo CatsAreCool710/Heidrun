@@ -1245,6 +1245,8 @@
     <string name="network_send_pace_quick">Быстрее, для нестрогого сервера</string>
     <string name="network_send_pace_off">Выкл., для сервера без ограничений флуда</string>
     <string name="network_send_pace_desc">Как быстро уходят строки, когда их отправляется много сразу, например при вставке, чтобы сервер не отключил вас за флуд. Набранное вами уходит раньше того, что отправляют скрипты. Баунсер, который сам задаёт темп, не замедляется.</string>
+    <string name="network_connect_modes_label">Режимы пользователя при подключении</string>
+    <string name="network_connect_modes_hint">Устанавливаются сразу после подключения, до входа в каналы и выполнения команд ниже, например +x, который во многих сетях скрывает ваш хост. Пусто — ничего не устанавливается.</string>
     <string name="network_command_delay_label">Задержка перед командами (секунды)</string>
     <string name="network_command_delay_desc">Подождать столько секунд после подключения перед выполнением команд</string>
     <string name="network_service_auth_label">Своя команда входа</string>

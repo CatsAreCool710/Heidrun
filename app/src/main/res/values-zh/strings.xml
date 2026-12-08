@@ -1245,6 +1245,8 @@
     <string name="network_send_pace_quick">更快，用于宽松的服务器</string>
     <string name="network_send_pace_off">关闭，用于无刷屏限制的服务器</string>
     <string name="network_send_pace_desc">一次发送许多行（如粘贴）时，行的发送速度，以免服务器因刷屏断开你的连接。你输入的内容会先于脚本发送的内容。会自行控制节奏的保镖服务器（bouncer）不受此限制。</string>
+    <string name="network_connect_modes_label">连接时的用户模式</string>
+    <string name="network_connect_modes_hint">连接后立即设置，在加入频道和运行下方命令之前，例如 +x，在许多网络上可隐藏你的主机。留空则不设置。</string>
     <string name="network_command_delay_label">命令前延迟（秒）</string>
     <string name="network_command_delay_desc">连接后等待此秒数再执行命令</string>
     <string name="network_service_auth_label">自定义登录命令</string>

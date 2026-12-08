@@ -93,11 +93,20 @@ internal fun ColumnScope.PostCommandsSection(
     f: NetworkEditForm,
     visible: Boolean,
 ) {
+    var connectModes by f::connectModes
     var postDelayText by f::postDelayText
     var serviceAuthCommand by f::serviceAuthCommand
     var autoCommandsText by f::autoCommandsText
 
     CardSection(stringResource(R.string.network_section_postcmds), visible = visible) {
+        KitField(
+            value = connectModes,
+            onValueChange = { connectModes = it.filter { c -> c == '+' || c == '-' || c.isLetter() } },
+            label = stringResource(R.string.network_connect_modes_label),
+            hint = stringResource(R.string.network_connect_modes_hint),
+            imeAction = ImeAction.Done,
+        )
+
         KitField(
             value = postDelayText,
             onValueChange = { postDelayText = it.filter { c -> c.isDigit() } },

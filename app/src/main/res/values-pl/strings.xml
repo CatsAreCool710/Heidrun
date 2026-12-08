@@ -1245,6 +1245,8 @@
     <string name="network_send_pace_quick">Szybciej, dla pobłażliwego serwera</string>
     <string name="network_send_pace_off">Wyłączone, dla serwera bez limitów floodu</string>
     <string name="network_send_pace_desc">Jak szybko idą wiersze, gdy wiele wysyłasz naraz, np. przy wklejaniu, aby serwer nie rozłączył cię za flood. To, co piszesz, idzie przed tym, co wysyłają skrypty. Bouncer, który sam reguluje tempo, nigdy nie jest spowalniany.</string>
+    <string name="network_connect_modes_label">Tryby użytkownika po połączeniu</string>
+    <string name="network_connect_modes_hint">Ustawiane zaraz po połączeniu, przed dołączeniem do kanałów i wykonaniem poleceń poniżej, np. +x, który w wielu sieciach ukrywa twój host. Puste nie ustawia żadnego.</string>
     <string name="network_command_delay_label">Opóźnienie przed komendami (sekundy)</string>
     <string name="network_command_delay_desc">Czekaj tyle sekund po połączeniu przed wykonaniem komend</string>
     <string name="network_service_auth_label">Własne polecenie logowania</string>

@@ -814,6 +814,8 @@ data class NetworkProfile(
     val autoReconnect: Boolean = true,
 
     // Post-connect commands
+    /** User modes to set once connected, "+x" or "-w+R"; blank for none. */
+    val connectModes: String = "",
     val autoCommandDelaySeconds: Int = 0,
     val serviceAuthCommand: String? = null,
     /** The NickServ password: kept in SecretStore, never in the networks JSON; loaded here for the editor. */

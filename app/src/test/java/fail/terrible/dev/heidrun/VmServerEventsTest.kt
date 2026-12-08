@@ -93,6 +93,22 @@ class VmServerEventsTest : VmTest() {
     }
 
     @Test
+    fun userModesOnConnectAreSetBeforeTheCommands() {
+        val h = app(profile = { copy(connectModes = " x-w ", autoCommandsText = "/msg bob first") })
+        h.sent { it == "MODE me +x-w" }
+        h.sent { it == "PRIVMSG bob :first" }
+        val sent = h.server.pending()
+        assertTrue(sent.indexOf("MODE me +x-w") < sent.indexOf("PRIVMSG bob :first"))
+    }
+
+    @Test
+    fun userModesOnConnectAreOnlyModes() {
+        val h = app(profile = { copy(connectModes = "+x\r\nQUIT :bye") })
+        h.sent { it == "MODE me +xQUITbye" }
+        assertFalse(h.server.pending().any { it.startsWith("QUIT") })
+    }
+
+    @Test
     fun theMotdIsHiddenOnConnectButShownWhenAskedFor() {
         val h = app(
             welcome = listOf(":srv 001 me :Welcome", ":srv 375 me :- srv Message of the day -", ":srv 372 me :- Be nice",

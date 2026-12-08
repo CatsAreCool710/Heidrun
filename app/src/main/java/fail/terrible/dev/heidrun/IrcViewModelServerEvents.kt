@@ -1003,6 +1003,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         nickServUserHost.remove(netId)
                         identifyOffered.remove(netId)
                         viewModelScope.launch {
+                            // User modes on connect, at once: before the services login, channels and commands.
+                            connectModesLine(profile?.connectModes.orEmpty(), rt.client.currentNick)?.let { rt.client.sendRaw(it) }
+
                             // The services login: the NickServ password, or the Custom login command.
                             //    Runs first, before autojoin, so channels with +r can be joined. Not
                             //    once logged in to an account, as by SASL, as HexChat logs in one way.
@@ -1284,4 +1287,11 @@ fun IrcViewModel.trustFirstCertificate(netId: String) {
         append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_tls_tofu_pinned, fp), doNotify = false)
         connectNetwork(netId, force = true, clearAuthBlock = true)
     }
+}
+
+/** The MODE that sets [modes], "+x" or "-w+R", on [nick] once connected, with only mode letters and signs; null for none. */
+internal fun connectModesLine(modes: String, nick: String): String? {
+    val m = modes.filter { it == '+' || it == '-' || it in 'a'..'z' || it in 'A'..'Z' }
+    if (m.none { it.isLetter() }) return null
+    return "MODE $nick " + if (m[0] == '+' || m[0] == '-') m else "+$m"
 }

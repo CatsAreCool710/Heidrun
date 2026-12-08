@@ -8,6 +8,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - `/lag all` says each connected network's lag; `/lag` still says this one's.
 - A /names layout setting in Settings > Appearance: Columns, as before; Columns, smaller to fit, which draws the list smaller when that fits more columns, as a phone often has room for only one; or One line, every nick on one line that wraps.
 - Your own user modes show in the server buffer: all of them after connecting, such as "Your modes: +iwx", and each change, such as "Mode -w for you. Your modes: +ix", with who set it when it wasn't you. The server's answer to `/umode` and your server notice mask are worded too, and `$usermode` gives your modes in aliases and messages. They're read at the Mode changes speech level.
+- User modes on connect, in each network's Post-connect commands: modes such as `+x` set on you as soon as you're connected, before channels are joined and the commands run.
 - A Show network icons switch in Settings > Media, off by default. The icon a network gives, from an address it chooses, was loaded whenever image previews were on, which told that site your IP address.
 ### Changed
 - Regain primary nick is off by default, and works as ZNC's keepnick does: it asks for your nick at once when whoever has it quits or changes nick, and every 30 seconds until then, without giving up. It stops when you change nick yourself or the server won't let you, as while you're banned on a channel, and no longer asks NickServ to GHOST or RECOVER it.

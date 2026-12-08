@@ -1232,6 +1232,8 @@
     <string name="network_send_pace_quick">Faster, for a lenient server</string>
     <string name="network_send_pace_off">Off, for a server without flood limits</string>
     <string name="network_send_pace_desc">How fast lines go when many are sent at once, such as a paste, so the server doesn\'t disconnect you for flooding. What you type goes before what scripts send. A bouncer, which paces for you, isn\'t paced either way.</string>
+    <string name="network_connect_modes_label">User modes on connect</string>
+    <string name="network_connect_modes_hint">Set as soon as you\'re connected, before channels are joined and the commands below run, such as +x, which hides your host on many networks. Empty sets none.</string>
     <string name="network_command_delay_label">Delay before commands (seconds)</string>
     <string name="network_command_delay_desc">Wait this many seconds after connecting before running commands</string>
     <string name="network_service_auth_label">Custom login command</string>

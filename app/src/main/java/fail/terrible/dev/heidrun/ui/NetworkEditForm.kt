@@ -157,6 +157,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
     var autoJoinText by mutableStateOf(n0.autoJoin.joinToString("\n") { it.toLine() })
 
     // Post-connect commands
+    var connectModes by mutableStateOf(n0.connectModes)
     var postDelayText by mutableStateOf(n0.autoCommandDelaySeconds.toString())
     var serviceAuthCommand by mutableStateOf(n0.serviceAuthCommand ?: "")
     var nickServPassword by mutableStateOf(n0.nickServPassword ?: "")
@@ -258,6 +259,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
             zncClearAfterPlayback = zncClearAfterPlayback,
             sojuShareMutes = sojuShareMutes,
             sojuSharePins = sojuSharePins,
+            connectModes = connectModes.trim(),
             autoCommandDelaySeconds = postDelayText.toIntOrNull() ?: 0,
             serviceAuthCommand = serviceAuthCommand.trim().takeIf { it.isNotBlank() },
             nickServPassword = nickServPassword.trim().takeIf { it.isNotBlank() },

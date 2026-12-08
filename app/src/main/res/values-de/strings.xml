@@ -1245,6 +1245,8 @@
     <string name="network_send_pace_quick">Schneller, für einen großzügigen Server</string>
     <string name="network_send_pace_off">Aus, für einen Server ohne Flood-Grenzen</string>
     <string name="network_send_pace_desc">Wie schnell Zeilen gehen, wenn viele auf einmal gesendet werden, etwa beim Einfügen, damit der Server dich nicht wegen Floods trennt. Was du tippst, geht vor dem, was Skripte senden. Ein Bouncer, der selbst das Tempo regelt, wird nie gebremst.</string>
+    <string name="network_connect_modes_label">Benutzermodi beim Verbinden</string>
+    <string name="network_connect_modes_hint">Werden gesetzt, sobald du verbunden bist, bevor Kanäle betreten werden und die Befehle unten laufen, etwa +x, das in vielen Netzwerken deinen Host verbirgt. Leer setzt keine.</string>
     <string name="network_command_delay_label">Verzögerung vor Befehlen (Sekunden)</string>
     <string name="network_command_delay_desc">So viele Sekunden nach dem Verbinden warten, bevor Befehle ausgeführt werden</string>
     <string name="network_service_auth_label">Eigener Anmeldebefehl</string>

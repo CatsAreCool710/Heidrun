@@ -1245,6 +1245,8 @@
     <string name="network_send_pace_quick">Più veloce, per un server tollerante</string>
     <string name="network_send_pace_off">Disattivato, per un server senza limiti di flood</string>
     <string name="network_send_pace_desc">Quanto velocemente partono le righe quando ne invii molte insieme, come un incolla, così il server non ti disconnette per flood. Ciò che scrivi parte prima di ciò che inviano gli script. Un bouncer, che regola il ritmo per te, non viene mai rallentato.</string>
+    <string name="network_connect_modes_label">Modi utente alla connessione</string>
+    <string name="network_connect_modes_hint">Impostati appena sei connesso, prima di entrare nei canali e di eseguire i comandi qui sotto, come +x, che su molte reti nasconde il tuo host. Vuoto non ne imposta nessuno.</string>
     <string name="network_command_delay_label">Ritardo prima dei comandi (secondi)</string>
     <string name="network_command_delay_desc">Attendere questi secondi dopo la connessione prima di eseguire i comandi</string>
     <string name="network_service_auth_label">Comando di accesso personalizzato</string>

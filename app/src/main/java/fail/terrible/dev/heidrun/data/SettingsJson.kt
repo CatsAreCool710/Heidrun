@@ -827,6 +827,7 @@ internal object SettingsJson {
                             }.distinct()
                         } ?: emptyList(),
     
+                        connectModes = o.optString("connectModes", ""),
                         autoCommandDelaySeconds = o.optInt("autoCommandDelaySeconds", 0),
                         serviceAuthCommand = o.optString("serviceAuthCommand", "").takeIf { it.isNotBlank() },
                         identifyAgain = if (o.has("identifyAgain") && !o.isNull("identifyAgain")) o.optBoolean("identifyAgain") else null,
@@ -982,6 +983,7 @@ internal object SettingsJson {
                 o.put("highlightIgnoreMasks", JSONArray(n.highlightIgnoreMasks))
             }
 
+            o.put("connectModes", n.connectModes)
             o.put("autoCommandDelaySeconds", n.autoCommandDelaySeconds)
             o.put("serviceAuthCommand", n.serviceAuthCommand ?: "")
             n.identifyAgain?.let { o.put("identifyAgain", it) }

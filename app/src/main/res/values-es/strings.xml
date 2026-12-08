@@ -1245,6 +1245,8 @@
     <string name="network_send_pace_quick">Más rápido, para un servidor permisivo</string>
     <string name="network_send_pace_off">Desactivado, para un servidor sin límites de flood</string>
     <string name="network_send_pace_desc">Qué tan rápido salen las líneas cuando se envían muchas a la vez, como al pegar, para que el servidor no te desconecte por flood. Lo que escribes va antes que lo que envían los scripts. Un bouncer, que regula el ritmo por ti, nunca se frena.</string>
+    <string name="network_connect_modes_label">Modos de usuario al conectar</string>
+    <string name="network_connect_modes_hint">Se ponen en cuanto te conectas, antes de entrar en los canales y de ejecutar los comandos de abajo, como +x, que oculta tu host en muchas redes. Vacío no pone ninguno.</string>
     <string name="network_command_delay_label">Retraso antes de comandos (segundos)</string>
     <string name="network_command_delay_desc">Esperar estos segundos tras conectar antes de ejecutar comandos</string>
     <string name="network_service_auth_label">Comando de inicio de sesión propio</string>

@@ -1245,6 +1245,8 @@
     <string name="network_send_pace_quick">Gyorsabban, engedékeny szerverhez</string>
     <string name="network_send_pace_off">Ki, elárasztási korlát nélküli szerverhez</string>
     <string name="network_send_pace_desc">Milyen gyorsan mennek a sorok, ha sok megy egyszerre, például beillesztéskor, hogy a szerver ne bontsa a kapcsolatot elárasztás miatt. Amit gépelsz, az a szkriptek üzenetei előtt megy. A bouncert, amely helyetted szabályozza a tempót, sosem lassítja.</string>
+    <string name="network_connect_modes_label">Felhasználói módok csatlakozáskor</string>
+    <string name="network_connect_modes_hint">Csatlakozás után azonnal beállítva, a csatornákba lépés és az alábbi parancsok előtt, például +x, amely sok hálózaton elrejti a hostodat. Üresen egyet sem állít be.</string>
     <string name="network_command_delay_label">Parancsok előtti késleltetés (másodperc)</string>
     <string name="network_command_delay_desc">Parancsok futtatása előtt, kapcsolódást követően, várakozás ennyi másodpercig</string>
     <string name="network_service_auth_label">Egyéni bejelentkezési parancs</string>

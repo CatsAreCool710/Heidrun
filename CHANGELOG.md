@@ -17,6 +17,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Certificate for this network, in a network's settings, is off for a new network, so none is made unless you ask. A network that has it on keeps it.
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old; only the option to resume it goes. It was deleted from your downloads folder.
 ### Fixed
+- After the connection dropped, `/me`, `/slap`, `/msg`, `/notice`, `/amsg`, `/sysinfo`, `/flip` and other commands showed what you sent as if it went out, but it was lost. They now say you are not connected, as a typed message does.
 - `/topic` in a private conversation sent TOPIC with the other person's nick as the channel, which the server refused. It now says it needs a channel; `/topic #channel` works from anywhere.
 - In Appearance, the screen reader said the text size and the nick list text size again on their own between the Smaller and Larger buttons, which already say them. The size between them is now shown but not read.
 - In Appearance, the screen reader said the chosen theme colour twice: on its swatch, then again in the line under the swatches. The line is now shown but not read, as the swatch says it.

@@ -149,4 +149,18 @@ class VmConnectionTest : VmTest() {
         assertFalse(h.lines("#c").any { it == "hello?" })
         assertEquals(before, h.server.pending().size)
     }
+
+    @Test
+    fun whatYouTypeAfterTheConnectionDropsIsNotShownAsSent() {
+        val h = app { copy(autoReconnectEnabled = false) }
+        h.join("#c", "bob")
+        h.server.drop()
+        h.down()
+        h.type("/me waves", "#c")
+        h.type("/msg bob hi there", "#c")
+        val notConnected = "*** " + h.ctx.getString(R.string.vm_not_connected)
+        h.waitFor { h.lines("#c").count { it == notConnected } >= 2 }
+        assertTrue(h.lines("#c").toString(), h.lines("#c").none { "waves" in it })
+        assertTrue(h.lines("bob").toString(), h.lines("bob").none { "hi there" in it })
+    }
 }

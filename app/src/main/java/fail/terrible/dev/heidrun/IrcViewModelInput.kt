@@ -281,6 +281,9 @@ private suspend fun IrcViewModel.runSingleInput(
     // For network-bound commands, we'll surface a friendly "Not connected" message.
     val rt = runtimes[netId]
     val c = rt?.client
+    // A client can outlast its connection, as after a drop, until the next one replaces it: it's
+    // up when either the socket or the state says so. A line sent otherwise is lost.
+    val connected = c != null && (c.isConnectedNow() || _state.value.connections[netId]?.connected == true)
 
     // Spaces at the start are kept, as irssi and HexChat keep them: an indent goes as typed, and
     // a line that starts with a space is text, never a command. Blank lines before it go.
@@ -776,9 +779,9 @@ private suspend fun IrcViewModel.runSingleInput(
                 if (isDccChatBufferName(bufferName)) {
                     sendDccChatLine(currentKey, line, isAction = false)
                 } else if (ageOn(netId, bufferName)) {
-                    if (c != null) sendAgeText(netId, currentKey, bufferName, line)
+                    if (c != null && connected) sendAgeText(netId, currentKey, bufferName, line)
                     else append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
-                } else if (!isPseudoBuffer(bufferName) && c != null) {
+                } else if (!isPseudoBuffer(bufferName) && c != null && connected) {
                     if (otrHoldsBack(netId, currentKey, bufferName)) return
                     val enc = localEncryption(netId, bufferName)
                     for (chunk in outgoingChunks(netId, bufferName, line)) {
@@ -936,6 +939,10 @@ private suspend fun IrcViewModel.runSingleInput(
                     return
                 }
                 val rt = runtimes[netId] ?: return
+                if (!connected) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                    return
+                }
                 if (ageOn(netId, bufferName)) {
                     frames.forEachIndexed { i, f ->
                         if (i > 0) delay(800L)
@@ -1001,7 +1008,7 @@ private suspend fun IrcViewModel.runSingleInput(
             }
 
             "markread" -> {
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1016,7 +1023,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
             "motd" -> {
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1062,7 +1069,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     appendNamesList(currentKey, target, known, options)
                     return
                 }
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1082,7 +1089,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     sendDccChatLine(currentKey, msg, isAction = true)
                     return
                 }
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1126,7 +1133,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     sendDccChatLine(currentKey, msg, isAction = true)
                     return
                 }
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1148,7 +1155,7 @@ private suspend fun IrcViewModel.runSingleInput(
             }
 
             "banlist" -> {
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1180,7 +1187,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_quietlist_usage), doNotify = false)
                     return
                 }
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1199,7 +1206,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_exceptlist_usage), doNotify = false)
                     return
                 }
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1224,7 +1231,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_invexlist_usage), doNotify = false)
                     return
                 }
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1391,7 +1398,7 @@ private suspend fun IrcViewModel.runSingleInput(
             }
 
             "mode" -> {
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1479,7 +1486,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     scriptEngine.runCommand(cmd, cmdLine.substringAfter(' ', "").trim(), netId, bufferName)
                     return
                 }
-                if (c == null) {
+                if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
@@ -1529,11 +1536,7 @@ private suspend fun IrcViewModel.runSingleInput(
         sendDccChatLine(currentKey, fullMessage, isAction = false)
         return
     }
-    // Refuses to send when neither the socket nor the UI state reports a connection,
-    // since a stale client can remain in `runtimes` after a failed reconnect.
-    val liveConnected = c?.isConnectedNow() == true
-    val stateConnected = _state.value.connections[netId]?.connected == true
-    if (c == null || (!liveConnected && !stateConnected)) {
+    if (c == null || !connected) {
         append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
         return
     }

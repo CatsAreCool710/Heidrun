@@ -1486,6 +1486,11 @@ private suspend fun IrcViewModel.runSingleInput(
                 // A part of your own, so Close the buffer when you part closes it when it's done.
                 if (cmd == "part") {
                     val arg1 = cmdLine.substringAfter(' ', "").trim().substringBefore(' ').takeIf { it.isNotBlank() }
+                    // In a conversation there's no channel to leave: leaving it closes it, as /close does.
+                    if (bufferName != "*server*" && !c.isChannelName(bufferName) && (arg1 == null || !c.isChannelName(arg1))) {
+                        requestClose(currentKey)
+                        return
+                    }
                     val chan = arg1?.takeIf { isChannelOnNet(netId, it) } ?: bufferName.takeIf { it != "*server*" }
                     chan?.let { ownParts.add(resolveBufferKey(netId, it)) }
                 }

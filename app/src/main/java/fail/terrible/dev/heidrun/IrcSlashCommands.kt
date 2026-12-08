@@ -58,10 +58,11 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         "part" -> {
             val arg1 = parts.getOrNull(1)
             val hasChan = arg1 != null && isChannelName(arg1)
+            // A channel named, or the one you're in; never a conversation's nick.
             val chan = when {
                 hasChan -> arg1
-                currentBuffer != "*server*" -> currentBuffer
-                else -> arg1 ?: return
+                isChannelName(currentBuffer) -> currentBuffer
+                else -> return
             }
             val reason = (if (hasChan) parts.drop(2) else parts.drop(1)).joinToString(" ").trim()
             sendRaw(partCommand(chan, reason))

@@ -147,6 +147,18 @@ class VmChannelOpsCommandsTest : VmTest() {
     }
 
     @Test
+    fun partInAConversationClosesIt() {
+        val h = inC()
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        h.waitFor { h.buffer("bob") != null }
+        h.type("/part see you", "bob")
+        // Closed as /close closes it: at once, or asked about first while history is kept.
+        h.waitFor { h.buffer("bob") == null || h.vm.state.value.closeAsk?.key == h.vm.bufKey(h.netId, "bob") }
+        h.settled()
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("PART") })
+    }
+
+    @Test
     fun cycleInAConversationLeavesNothing() {
         val h = inC()
         h.hear(":bob!b@h PRIVMSG me :hi")

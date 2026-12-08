@@ -18,6 +18,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old; only the option to resume it goes. It was deleted from your downloads folder.
 ### Fixed
 - `/cycle` in a private conversation sent PART and JOIN with the other person's nick as the channel. It now does nothing there.
+- `/part` in a private conversation sent PART with the other person's nick, which the server refused. It now closes the conversation, as `/close` does.
 - Your quit message could be lost when quitting or exiting with messages still waiting to go out, or on a busy phone: the connection closed before the QUIT was sent. The QUIT now goes first, and the connection closes once it's out.
 - When a server's certificate changes, the message no longer says Reset & re-pin learns the new one by itself: the next connection stops at it for you to trust, as it does. Trusting a certificate says it's trusted, not learned on first use.
 - After a bouncer or an always-on server replayed what you missed, such as ZNC's playback, soju's or Ergo's, Heidrun didn't say how many messages it replayed from how many conversations, or what ended the last connection.

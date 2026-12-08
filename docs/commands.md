@@ -26,7 +26,7 @@ To send a message that starts with `/`, use `/say`, start it with `//`, which is
 | Command | What it does |
 | --- | --- |
 | `/join <channel> [key]` | Join a channel |
-| `/part [channel] [reason]` | Leave a channel. With **Close the buffer when you part** on, in Settings, Chat & Messages, its buffer closes too. `/leave` does the same |
+| `/part [channel] [reason]` | Leave a channel. With **Close the buffer when you part** on, in Settings, Chat & Messages, its buffer closes too. In a private conversation, it closes the conversation, as `/close` does. `/leave` does the same |
 | `/detach [channel]` | Through ZNC or soju: leave a channel here while the bouncer stays in it and keeps its history. `/join` brings it back. Also **Detach from channel** in More actions, and, with a screen reader, a Detach action on the channel in the buffer list. See [ZNC](znc.md#detaching-from-a-channel) and [soju](soju.md#detaching-from-a-channel) |
 | `/cycle [channel]` | Rejoin a channel (part then join) |
 | `/topic [new topic]` | Show or set the channel topic |

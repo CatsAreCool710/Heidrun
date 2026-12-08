@@ -110,6 +110,21 @@ class VmNotificationReceiverTest : VmTest() {
     }
 
     @Test
+    fun itsButtonsHaveIcons() {
+        val h = app().asTheApps()
+        val n = h.messaged()
+        val icons = n.actions.orEmpty().associate { it.title.toString() to it.getIcon()?.resId }
+        assertEquals(
+            mapOf(
+                h.ctx.getString(R.string.notif_reply) to R.drawable.ic_notif_reply,
+                h.ctx.getString(R.string.notif_mark_read) to R.drawable.ic_notif_mark_read,
+                h.ctx.getString(R.string.notif_mute_hour) to R.drawable.ic_notif_mute,
+            ),
+            icons,
+        )
+    }
+
+    @Test
     fun inAChannelTheReplyNamesWhoItAnswers() {
         val h = app().asTheApps()
         h.join("#c", "alice")

@@ -680,7 +680,7 @@ class NotificationHelper(private val ctx: Context) {
                 .build()
             val replyMsgId = msgAnchor?.takeIf { it.startsWith("msgid:") }?.removePrefix("msgid:")
             NotificationCompat.Action.Builder(
-                0,  // no icon
+                R.drawable.ic_notif_reply,
                 ctx.getString(R.string.notif_reply),
                 replyPendingIntent(networkId, buffer, notifId, from, originalText, replyMsgId),
             )
@@ -1092,7 +1092,7 @@ class NotificationHelper(private val ctx: Context) {
                 ?.let { builder.addAction(it) }
             conversationActionIntent(ACTION_MARK_READ, post.networkId, post.buffer)?.let {
                 builder.addAction(
-                    NotificationCompat.Action.Builder(0, ctx.getString(R.string.notif_mark_read), it)
+                    NotificationCompat.Action.Builder(R.drawable.ic_notif_mark_read, ctx.getString(R.string.notif_mark_read), it)
                         .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ)
                         .setShowsUserInterface(false)
                         .build()
@@ -1100,7 +1100,7 @@ class NotificationHelper(private val ctx: Context) {
             }
             conversationActionIntent(ACTION_MUTE_FOR, post.networkId, post.buffer)?.let {
                 builder.addAction(
-                    NotificationCompat.Action.Builder(0, ctx.getString(R.string.notif_mute_hour), it)
+                    NotificationCompat.Action.Builder(R.drawable.ic_notif_mute, ctx.getString(R.string.notif_mute_hour), it)
                         .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MUTE)
                         .setShowsUserInterface(false)
                         .build()

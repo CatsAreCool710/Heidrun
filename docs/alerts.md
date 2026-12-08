@@ -18,6 +18,16 @@ In Settings, Accessibility, under Hearing:
 - **Camera light for mentions**: off by default. The camera light blinks twice when you're mentioned or sent a private message while Heidrun is open.
 - **Flash for mentions**: off by default. A coloured frame shows round the screen for a moment when you're mentioned or sent a private message while Heidrun is open.
 
+## Mention and private message notifications
+
+Each conversation has one notification, with the messages it has for you, and three buttons:
+
+- **Reply**: type or say a reply without opening Heidrun. It's added to the notification as yours, and the notification stays, without sounding again, so you can see what you sent and reply again.
+- **Mark as read**: marks the conversation read, here and on your bouncer or server where it keeps read markers, and clears the notification.
+- **Mute for 1 hour**: no notifications for that conversation for an hour, and clears this one.
+
+On a smartwatch paired with your phone, these notifications show on the watch too, with no Heidrun app on the watch. Reply is offered on the notification itself, and dismissing a notification on the watch dismisses it on the phone, and the other way round.
+
 ## Do not disturb
 
 Heidrun has a Do not disturb of its own, for when you want IRC quiet but your phone and screen reader as usual: in a meeting, at night, or while you read something else. It's separate from Android's Do not disturb, which still applies as well.

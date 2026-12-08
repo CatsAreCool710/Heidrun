@@ -632,7 +632,7 @@
     <string name="setting_ask_invites_desc">أثناء فتح Heidrun، تسأل الدعوة عن الانضمام، مع «انضمام» و«تجاهل». التجاهل يغلقها فقط: لا يخبر IRC من دعاك. يمكنك أيضًا تجاهل دعواته القادمة، والتراجع عن ذلك في قائمة التجاهل.</string>
     <string name="setting_auto_join_invites">الانضمام التلقائي عند الدعوة</string>
     <string name="setting_part_closes">إغلاق المحادثة عند المغادرة</string>
-    <string name="setting_part_closes_desc">متوقف افتراضيًا، فتبقى القناة التي تغادرها بـ ‎/part أو ‎/leave في القائمة للقراءة أو العودة. عند تفعيله تُغلق كما في irssi، ويُعامل سجلها كما يحدد إعداد إغلاق المحادثة. الطرد لا يغلقها أبدًا.</string>
+    <string name="setting_part_closes_desc">متوقف افتراضيًا، فتبقى القناة التي تغادرها بـ ‎/part أو ‎/leave في القائمة للقراءة أو العودة. عند تفعيله تُغلق، ويُعامل سجلها كما يحدد إعداد إغلاق المحادثة. الطرد لا يغلقها أبدًا.</string>
     <string name="setting_list_modes_apart">أوضاع القناة منفصلة في قائمة القنوات</string>
     <string name="setting_list_modes_apart_desc">معطّل افتراضيًا، فيظهر موضوع القناة في قائمة القنوات كما يرسله الخادم، مع أي أوضاع يضعها قبله، مثل [+nt] على UnrealIRCd. عند التفعيل، تظهر الأوضاع بعد الموضوع، وحدها.</string>
     <string name="list_modes">الأوضاع: %1$s</string>
@@ -770,9 +770,9 @@
     <string name="setting_log_events_desc">مفعّل افتراضيًا. مع تغييرات الأسماء والأوضاع والموضوع عند الانضمام وCTCP.</string>
     <string name="setting_log_formatting">الاحتفاظ بالألوان والتنسيق</string>
     <string name="setting_log_day_changed">أسطر تغيّر اليوم في السجلات</string>
-    <string name="setting_log_day_changed_desc">مفعّل افتراضيًا. يحصل الملف غير المقسّم حسب اليوم على سطر irssi ‏«--- Day changed Mon Nov 30 2026» عند كتابة أول سطر من يوم جديد.</string>
+    <string name="setting_log_day_changed_desc">مفعّل افتراضيًا. يحصل الملف غير المقسّم حسب اليوم على سطر ‏«--- Day changed Mon Nov 30 2026» عند كتابة أول سطر من يوم جديد.</string>
     <string name="log_day_changed_daily">«ملف سجل جديد» مضبوط على كل يوم، فلكل يوم ملفه.</string>
-    <string name="setting_log_formatting_desc">متوقف افتراضيًا: السجلات نص عادي. عند التفعيل تبقى رموز ألوان IRC والخط العريض، كما يستطيع irssi، لعارض يُظهرها.</string>
+    <string name="setting_log_formatting_desc">متوقف افتراضيًا: السجلات نص عادي. عند التفعيل تبقى رموز ألوان IRC والخط العريض لعارض يُظهرها.</string>
     <string name="setting_log_split">ملف سجل جديد</string>
     <string name="log_split_none">واحد لكل محادثة</string>
     <string name="log_split_day">كل يوم</string>
@@ -846,7 +846,7 @@
     <string name="export_kind_none">اختر نوعًا واحدًا من الأسطر على الأقل</string>
     <string name="export_writing">الكتابة</string>
     <string name="export_keep_formatting">الإبقاء على الألوان والخط العريض</string>
-    <string name="export_keep_formatting_desc">كرموز IRC، يعرضها irssi وWeeChat وmIRC، وتظهر في تطبيقات أخرى كرموز غريبة</string>
+    <string name="export_keep_formatting_desc">كرموز IRC، لعميل IRC أو عارض يُظهرها، وتظهر في تطبيقات أخرى كرموز غريبة</string>
     <string name="export_hide_hosts">إخفاء المضيفين</string>
     <string name="export_hide_hosts_with_names">مخفيّة مع الأسماء</string>
     <string name="export_hide_names">إخفاء الأسماء</string>
@@ -854,7 +854,7 @@
     <string name="export_header">بدء كل ملف بما هو عليه</string>
     <string name="export_header_desc">أي محادثة وشبكة، وأول يوم، ومتى صُدّر</string>
     <string name="export_day_changed">أسطر تغيّر اليوم</string>
-    <string name="export_day_changed_desc">تعلّم كل يوم جديد كما يفعل irssi، كما يمكن لسجلات Heidrun</string>
+    <string name="export_day_changed_desc">تعلّم كل يوم جديد، كما يمكن لسجلات Heidrun</string>
     <string name="export_utc">الأوقات بتوقيت UTC</string>
     <string name="export_utc_desc">بدلًا من المنطقة الزمنية لهذا الهاتف. تتبعها الأيام والمدة الزمنية أيضًا.</string>
     <string name="export_time">الأوقات</string>
@@ -2116,7 +2116,7 @@
     <string name="vm_lastlog_end">نهاية سجل آخر الأسطر</string>
     <string name="vm_scrollback_usage">الاستخدام: ‎/scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">لا شيء محفوظ من ذلك الوقت في هذه المحادثة.</string>
-    <string name="cmd_lastlog">سرد الأسطر هنا التي تحوي النص، مما حُمّل وحُفظ، مثل ‎/lastlog في irssi</string>
+    <string name="cmd_lastlog">سرد الأسطر هنا التي تحوي النص، مما حُمّل وحُفظ</string>
     <string name="cmd_scrollback">الانتقال إلى وقت أو تاريخ في هذه المحادثة أو بدايتها أو نهايتها مع تحميل المحفوظ</string>
     <string name="menu_find">البحث في المحادثة</string>
     <string name="find_go">بحث</string>
@@ -2808,7 +2808,7 @@
     <string name="chat_day_changed">تغيّر اليوم إلى %1$s</string>
     <string name="setting_day_change">تغيّر اليوم</string>
     <string name="day_change_heading">عنوان: اليوم أو أمس أو التاريخ</string>
-    <string name="day_change_irssi">كما في irssi: تغيّر اليوم إلى 30 نوفمبر 2026</string>
+    <string name="day_change_irssi">سطر: تغيّر اليوم إلى 30 نوفمبر 2026</string>
     <string name="day_change_off">لا يُعرض</string>
     <string name="chat_day_yesterday">أمس</string>
     <string name="chat_fmt_bold">‏B</string>

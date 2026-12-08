@@ -632,7 +632,7 @@
     <string name="setting_ask_invites_desc">While Heidrun is open, an invite asks whether to join, with Join and Ignore. Ignore only closes it: IRC doesn\'t tell the person who invited you. You can also ignore their further invites, and undo that in the ignore list.</string>
     <string name="setting_auto_join_invites">Auto-join on invite</string>
     <string name="setting_part_closes">Close the buffer when you part</string>
-    <string name="setting_part_closes_desc">Off by default, so a channel you leave with /part or /leave stays in the list to read back or rejoin. On, it closes, as irssi does; its history is then as When you close a conversation says. Being kicked never closes it.</string>
+    <string name="setting_part_closes_desc">Off by default, so a channel you leave with /part or /leave stays in the list to read back or rejoin. On, it closes; its history is then as When you close a conversation says. Being kicked never closes it.</string>
     <string name="setting_list_modes_apart">Channel modes apart in the channel list</string>
     <string name="setting_list_modes_apart_desc">Off by default, so a channel\'s topic in the channel list is as the server sends it, with any modes it puts before it, such as [+nt] on UnrealIRCd. On, the modes are shown after the topic, on their own.</string>
     <string name="list_modes">Modes: %1$s</string>
@@ -770,9 +770,9 @@
     <string name="setting_log_events_desc">On by default. With nick and mode changes, the topic on joining and CTCPs.</string>
     <string name="setting_log_formatting">Keep colours and formatting</string>
     <string name="setting_log_day_changed">Day changed lines in logs</string>
-    <string name="setting_log_day_changed_desc">On by default. A file not split by day gets irssi\'s \"--- Day changed Mon Nov 30 2026\" as a new day\'s first line is written.</string>
+    <string name="setting_log_day_changed_desc">On by default. A file not split by day gets a \"--- Day changed Mon Nov 30 2026\" line as a new day\'s first line is written.</string>
     <string name="log_day_changed_daily">“New log file” is Each day, so each day has a file of its own.</string>
-    <string name="setting_log_formatting_desc">Off by default: logs are plain text. On, IRC\'s colour and bold codes stay in, as irssi can keep them, for a viewer that shows them.</string>
+    <string name="setting_log_formatting_desc">Off by default: logs are plain text. On, IRC\'s colour and bold codes stay in, for a viewer that shows them.</string>
     <string name="setting_log_split">New log file</string>
     <string name="log_split_none">One for each conversation</string>
     <string name="log_split_day">Each day</string>
@@ -846,7 +846,7 @@
     <string name="export_kind_none">Choose at least one kind of line</string>
     <string name="export_writing">Writing</string>
     <string name="export_keep_formatting">Keep colours and bold</string>
-    <string name="export_keep_formatting_desc">As IRC codes, which irssi, WeeChat and mIRC show, and other apps show as odd characters</string>
+    <string name="export_keep_formatting_desc">As IRC codes, for an IRC client or viewer that shows them; other apps show them as odd characters</string>
     <string name="export_hide_hosts">Hide hosts</string>
     <string name="export_hide_hosts_with_names">Hidden with names</string>
     <string name="export_hide_names">Hide names</string>
@@ -854,7 +854,7 @@
     <string name="export_header">Start each file with what it is</string>
     <string name="export_header_desc">Which conversation and network, the first day, and when it was exported</string>
     <string name="export_day_changed">Day changed lines</string>
-    <string name="export_day_changed_desc">Marks each new day as irssi does, as Heidrun\'s logs can</string>
+    <string name="export_day_changed_desc">Marks each new day, as Heidrun\'s logs can</string>
     <string name="export_utc">Times in UTC</string>
     <string name="export_utc_desc">Rather than this phone\'s time zone. Days and the time range follow it too.</string>
     <string name="export_time">Times</string>
@@ -2104,7 +2104,7 @@
     <string name="vm_lastlog_end">End of lastlog</string>
     <string name="vm_scrollback_usage">Usage: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Nothing is kept from then on in this conversation.</string>
-    <string name="cmd_lastlog">List the lines here that have the text, from what\'s loaded and kept, as irssi\'s /lastlog</string>
+    <string name="cmd_lastlog">List the lines here that have the text, from what\'s loaded and kept</string>
     <string name="cmd_scrollback">Go to a time or date in this conversation, its start or end, loading what\'s kept</string>
     <string name="menu_find">Find in conversation</string>
     <string name="find_go">Find</string>
@@ -2796,7 +2796,7 @@
     <string name="chat_day_changed">Day changed to %1$s</string>
     <string name="setting_day_change">Day changes</string>
     <string name="day_change_heading">A heading: Today, Yesterday or the date</string>
-    <string name="day_change_irssi">As irssi does: Day changed to 30 Nov 2026</string>
+    <string name="day_change_irssi">A line: Day changed to 30 Nov 2026</string>
     <string name="day_change_off">Not shown</string>
     <string name="chat_day_yesterday">Yesterday</string>
     <string name="chat_history_load_older">Load older messages</string>

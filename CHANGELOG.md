@@ -3,17 +3,17 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 
 ## [1.9.8] Unreleased
 ### Added
-- A Show what the server supports (005) switch in Settings > Chat, off by default: on, the lines a server sends as you connect saying what it supports are shown in the server buffer as it sends them, as irssi shows them.
+- A Show what the server supports (005) switch in Settings > Chat, off by default: on, the lines a server sends as you connect saying what it supports are shown in the server buffer as it sends them.
 - `/trust` trusts the certificate a network with Allow invalid certificates on stopped at, the first one or a changed one, and connects again. `/trust` with a SHA-256 fingerprint, with or without colons, trusts that one too, `/trust list` shows the trusted ones and `/trust reset` forgets them all. The messages for a new or changed certificate mention it.
 - `/lag all` says each connected network's lag; `/lag` still says this one's.
 - A /names layout setting in Settings > Appearance: Columns, as before; Columns, smaller to fit, which draws the list smaller when that fits more columns, as a phone often has room for only one; or One line, every nick on one line that wraps.
 - A Show network icons switch in Settings > Media, off by default. The icon a network gives, from an address it chooses, was loaded whenever image previews were on, which told that site your IP address.
 ### Changed
 - Regain primary nick is off by default, and works as ZNC's keepnick does: it asks for your nick at once when whoever has it quits or changes nick, and every 30 seconds until then, without giving up. It stops when you change nick yourself or the server won't let you, as while you're banned on a channel, and no longer asks NickServ to GHOST or RECOVER it.
-- A domain ban, `/ban nick d`, makes only the first part of the address a `*`, as irssi and KVIrc do: `dyn1.pool.isp.example` gives `*!*@*.pool.isp.example`, where it kept only the last two parts. An address in numbers has its last part made a `*`, as in `192.0.2.*`, where it was banned whole. It still never bans all of a country's `.co.uk` or `.com.au`.
-- Once logged in to your account as you connect, as by SASL, the NickServ password and Custom login command aren't sent as well, as HexChat logs in one way; services only said you were logged in already.
-- Certificate for this network, in a network's settings, is off for a new network, as other clients make no certificate unless you ask. A network that has it on keeps it.
-- A partly received DCC file is kept when you reject a new offer of it, and when it's a month old, as irssi and HexChat keep one; only the option to resume it goes. It was deleted from your downloads folder.
+- A domain ban, `/ban nick d`, makes only the first part of the address a `*`: `dyn1.pool.isp.example` gives `*!*@*.pool.isp.example`, where it kept only the last two parts. An address in numbers has its last part made a `*`, as in `192.0.2.*`, where it was banned whole. It still never bans all of a country's `.co.uk` or `.com.au`.
+- Once logged in to your account as you connect, as by SASL, the NickServ password and Custom login command aren't sent as well; services only said you were logged in already.
+- Certificate for this network, in a network's settings, is off for a new network, so none is made unless you ask. A network that has it on keeps it.
+- A partly received DCC file is kept when you reject a new offer of it, and when it's a month old; only the option to resume it goes. It was deleted from your downloads folder.
 ### Fixed
 - When a server's certificate changes, the message no longer says Reset & re-pin learns the new one by itself: the next connection stops at it for you to trust, as it does. Trusting a certificate says it's trusted, not learned on first use.
 - After a bouncer or an always-on server replayed what you missed, such as ZNC's playback, soju's or Ergo's, Heidrun didn't say how many messages it replayed from how many conversations, or what ended the last connection.
@@ -28,16 +28,16 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - The suggestions for `/amsg` and `/ame` say they reach every channel you're in on this network, not all open channels.
 - The suggestions for `/close`, `/grep`, `/search`, `/ignore`, `/unquiet` and `/alias` show what they take: a buffer, text to find, ignore types, a ban type and `defaults`, and that `/grep` and `/search` work without text.
 - `/list` with arguments, such as `/list >50`, sends them to the server as typed, rather than listing every channel.
-- A `/notice` to a conversation with a key or Off-the-Record is shown and logged as sent plain, as it is: notices go as typed, as in other clients, but were marked encrypted.
+- A `/notice` to a conversation with a key or Off-the-Record is shown and logged as sent plain, as it is: notices go as typed, but were marked encrypted.
 - `/msg` and `/amsg` don't show a message as sent where it wasn't: to a conversation with +AGE on, or one whose Off-the-Record conversation has ended.
 - Someone you ignore no longer shows as typing, sounds or is said as typing, or reacts to messages, as their messages don't come.
 - `/alias add` refuses a name that's one of Heidrun's own commands, such as `list`, which would never run, rather than saying it was saved.
 - DCC send mode's Auto says what it does: it tries passive DCC, and the transfer stops if there's no reply. It said it fell back to active.
-- A notice from someone that names a channel, such as "come to #c", goes to their conversation or where it would otherwise, not into that channel; a service's, or one starting with the channel in brackets as a bot's welcome does, still goes there, as in other clients.
+- A notice from someone that names a channel, such as "come to #c", goes to their conversation or where it would otherwise, not into that channel; a service's, or one starting with the channel in brackets as a bot's welcome does, still goes there.
 - Report, Send to the channel's operators, is offered only where the server passes the notice on: when you're voiced or more, or on servers that take it from anyone, such as InspIRCd, Ergo and ircu. Solanum, UnrealIRCd and others refuse it without voice, and Hybrid drops it without a word.
 - Ignoring someone through ZNC or another bouncer no longer adds them to the network's SILENCE list, which the bouncer's one connection shares, so it hid them from your other clients and the bouncer's log too, and stayed after you disconnected.
-- With Encoding at Automatic, once a connection is taken as UTF-8, a line in an old encoding reads as Windows-1252, as irssi reads it, where its accented letters showed as replacement characters.
-- A DCC file sent without its size is acknowledged in 32 bits, as irssi, HexChat and KVIrc do, where Heidrun sent 64 bits, which those senders misread.
+- With Encoding at Automatic, once a connection is taken as UTF-8, a line in an old encoding reads as Windows-1252, where its accented letters showed as replacement characters.
+- A DCC file sent without its size is acknowledged in 32 bits, where Heidrun sent 64 bits, which senders misread.
 - Rejoining a channel you detached from on ZNC plays what was said while you were away, from the last line you saw there, with the playback module, which holds that back on a rejoin.
 - A change made at the moment saved networks were being read could be lost, such as a restore's result, which then never showed.
 - Someone away who leaves, or is kicked from, the last channel you share with them is no longer still marked away.
@@ -307,15 +307,15 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - In a section of the network editor, such as Connection, the button at the top that goes back to the list of sections was read as Cancel, so it seemed there was no way back but the back gesture. It's now read as Back.
 - Leaving the network editor without saving, with Cancel or Back, now asks "Discard changes?" when you've changed something, instead of losing the changes at once.
 - Turning the phone while typing, such as a braille keyboard switching to landscape, rebuilt the chat screen when it became wide enough for the buffer list beside it, so the message field lost focus and the keyboard closed. The keyboard now stays open.
-- With ZNC, Heidrun asked for playback on every channel it joined, as messages to `*playback` that ZNC copied to your other clients, so irssi opened a query for it; so did setting up push and ZNC networks. It now asks for everything once after connecting, from the newest line seen, as Textual does, and sends its own module commands with ZNC's `ZNC` command, which other clients don't see. Showing the member list no longer asks ZNC for NAMES again, which irssi printed as a member list.
-- Regain primary nick no longer runs through a bouncer, which keeps the nick itself, so it doesn't fight the bouncer and your other clients for it. Closing a private message on ZNC clears ZNC's copy of it, as Textual does, so playback doesn't bring it back.
+- With ZNC, Heidrun asked for playback on every channel it joined, as messages to `*playback` that ZNC copied to your other clients, so they opened a query for it; so did setting up push and ZNC networks. It now asks for everything once after connecting, from the newest line seen, and sends its own module commands with ZNC's `ZNC` command, which other clients don't see. Showing the member list no longer asks ZNC for NAMES again, which irssi printed as a member list.
+- Regain primary nick no longer runs through a bouncer, which keeps the nick itself, so it doesn't fight the bouncer and your other clients for it. Closing a private message on ZNC clears ZNC's copy of it, so playback doesn't bring it back.
 
 ## [1.8.1] 2026-11-28
 ### Screen readers and braille
 - Settings, Accessibility is in a new order: Voice (Speak with, speed and pitch) first, then Read aloud, Messages from other buffers, under a heading of its own, How messages read, and Spoken alerts.
 
 ### Fixed
-- A notice written to you, such as NickServ's answer to `/ns help`, made no sound and wasn't read when it opened a buffer you weren't looking at. It now plays the notice sound wherever it lands, as irssi-sound does, and a private buffer opening where you aren't looking is said, such as "New query with NickServ". Read private messages from other buffers, in Settings, Accessibility, off by default, also reads it, such as "NickServ privately: …": private messages, and notices written to you, a service's one line per burst. Announce mentions from other buffers now reads only mentions.
+- A notice written to you, such as NickServ's answer to `/ns help`, made no sound and wasn't read when it opened a buffer you weren't looking at. It now plays the notice sound wherever it lands, and a private buffer opening where you aren't looking is said, such as "New query with NickServ". Read private messages from other buffers, in Settings, Accessibility, off by default, also reads it, such as "NickServ privately: …": private messages, and notices written to you, a service's one line per burst. Announce mentions from other buffers now reads only mentions.
 - Day headings and the first unread line were shown below the message they belong to, so a screen reader read the day's first message before its heading. They now come before it.
 
 ## [1.8.0] 2026-11-28
@@ -335,8 +335,8 @@ Heidrun's first release under its own name: HexDroid, taken rather too far for s
 - A notice a person sends you notifies as a private message does; a service's, a bouncer's, the server's and a bot's don't.
 - Notify for every message, in a channel's settings, notifies for all of its messages, in a Channel messages category of their own; muting still wins.
 - A reply to one of your messages counts as a mention, so it notifies and sounds as one, even without your nick in it.
-- Disconnecting yourself shows the server's goodbye in its own words, as irssi and HexChat do, then Disconnected, instead of the goodbye twice as a "Server error".
-- What's read aloud is chosen kind by kind, as irssi's message levels under plainer names: channel and private messages, actions, channel and private notices, CTCP replies, DCC, server replies, server notices, wallops, invitations, Heidrun's notices and notes, and each event. Mentions are always read. `/set speech_levels +JOINS -CRAP` changes them with irssi's names. These replace the events switch and its event chips, and earlier choices carry over.
+- Disconnecting yourself shows the server's goodbye in its own words, then Disconnected, instead of the goodbye twice as a "Server error".
+- What's read aloud is chosen kind by kind: channel and private messages, actions, channel and private notices, CTCP replies, DCC, server replies, server notices, wallops, invitations, Heidrun's notices and notes, and each event. Mentions are always read. `/set speech_levels +JOINS -CRAP` changes them with irssi's names. These replace the events switch and its event chips, and earlier choices carry over.
 - Server and service notices, such as NickServ's, are read aloud as messages rather than held back as events, and in the server buffer everything is read, as in a status window. Connecting says "Connecting to" the network at once.
 - Move to top and Move to bottom join Move up and Move down for reordering networks, as drag handle actions and on TV's network page. Stormux is first in the network list.
 - More actions ends in groups: Networks, Reconnect and Disconnect; Scripts, Settings and About; then Exit, last.
@@ -361,7 +361,7 @@ Heidrun's first release under its own name: HexDroid, taken rather too far for s
 - Network tabs show the connection by shape as well as colour, mention badges show @, your own reactions are outlined, and ASCII art has zoom buttons as well as pinch.
 - Each network's drag handle is named for it and says where a move put it; each tour step is read once; the floating window's tabs are larger; errors in the bouncer network form and the hex colour field are announced.
 - Password fields have a Show button and follow Android's Show passwords; the overflow menu's rows are full size; away nicks and two icons keep full contrast.
-- Speech commands, as in mIRC With Speech and AddiSpeak: `/ftts [on|off|here]`, `/tts voice|reader`, `/ttsrate`, `/ttspitch`, `/speak`, `/stfu`, `/last [#chan] [n]`, `/catchup [n]`, `/unread`, `/speechignore` and `/speechunignore` for a nick or channel, `/count`, `/lag`, `/typing` and `/spell [word]`.
+- Speech commands: `/ftts [on|off|here]`, `/tts voice|reader`, `/ttsrate`, `/ttspitch`, `/speak`, `/stfu`, `/last [#chan] [n]`, `/catchup [n]`, `/unread`, `/speechignore` and `/speechunignore` for a nick or channel, `/count`, `/lag`, `/typing` and `/spell [word]`.
 - Voice speed and Voice pitch, under Accessibility, Spoken alerts, for Heidrun's own voice; the screen reader keeps its own.
 
 - Dialogs work one way everywhere: Cancel first and the main button last, the title read as a heading, and a main button that can't be used yet saying what's missing instead of sitting greyed out. Risky choices, such as connecting without encryption or accepting files without asking, are marked, and on a TV focus starts on Cancel for them.
@@ -435,7 +435,7 @@ Heidrun's first release under its own name: HexDroid, taken rather too far for s
 - SASL adds SCRAM-SHA-512, preferred when the network offers it, and ECDSA-NIST256P-CHALLENGE: a login key kept in the phone's Keystore, registered once with NickServ.
 - The notify list works on servers without MONITOR, using WATCH or, failing that, asking once a minute with ISON.
 - On servers with SILENCE, people you ignore in private are blocked on the server too, so their messages never reach the phone.
-- Your own CTCP VERSION and USERINFO replies, as irssi's `ctcp_version_reply` and `ctcp_userinfo_reply`, in Settings, Privacy.
+- Your own CTCP VERSION and USERINFO replies, in Settings, Privacy.
 - `/sysinfo` can send one part, such as `/sysinfo memory`, show the details only to you with `-show`, and include the battery; System info format, in Settings, IRC, picks the parts and their order.
 - `/np` sends the music or podcast that's playing, worded by a template of your own. It's opt in: it needs Android's notification access, which the permissions screen explains and offers, and Heidrun keeps nothing from other apps' notifications.
 - Passive DCC chat, both ways: Heidrun accepts passive chat offers by listening and answering with its port, and offers passive chats itself when DCC send mode is Passive or a proxy is on, instead of refusing to chat through a proxy.

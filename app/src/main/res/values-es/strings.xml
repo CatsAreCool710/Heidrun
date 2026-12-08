@@ -632,7 +632,7 @@
     <string name="setting_ask_invites_desc">Mientras Heidrun está abierto, una invitación pregunta si unirte, con Unirse e Ignorar. Ignorar solo la cierra: IRC no se lo dice a quien te invitó. También puedes ignorar sus próximas invitaciones, y deshacerlo en la lista de ignorados.</string>
     <string name="setting_auto_join_invites">Unirse automáticamente al ser invitado</string>
     <string name="setting_part_closes">Cerrar el búfer al salir</string>
-    <string name="setting_part_closes_desc">Desactivado de forma predeterminada: un canal que dejas con /part o /leave sigue en la lista para releer o volver. Activado, se cierra como en irssi, y su historial sigue lo que diga «Al cerrar una conversación». Una expulsión nunca lo cierra.</string>
+    <string name="setting_part_closes_desc">Desactivado de forma predeterminada: un canal que dejas con /part o /leave sigue en la lista para releer o volver. Activado, se cierra, y su historial sigue lo que diga «Al cerrar una conversación». Una expulsión nunca lo cierra.</string>
     <string name="setting_list_modes_apart">Modos del canal aparte en la lista de canales</string>
     <string name="setting_list_modes_apart_desc">Desactivado por defecto: el tema de un canal en la lista aparece tal como lo envía el servidor, con los modos que ponga delante, como [+nt] en UnrealIRCd. Activado, los modos se muestran aparte, después del tema.</string>
     <string name="list_modes">Modos: %1$s</string>
@@ -770,9 +770,9 @@
     <string name="setting_log_events_desc">Activado de forma predeterminada. Con cambios de nick y modo, el tema al entrar y los CTCP.</string>
     <string name="setting_log_formatting">Conservar colores y formato</string>
     <string name="setting_log_day_changed">Líneas de cambio de día en los registros</string>
-    <string name="setting_log_day_changed_desc">Activado de forma predeterminada. Un archivo no dividido por días recibe la línea de irssi «--- Day changed Mon Nov 30 2026» al escribir la primera línea de un nuevo día.</string>
+    <string name="setting_log_day_changed_desc">Activado de forma predeterminada. Un archivo no dividido por días recibe la línea «--- Day changed Mon Nov 30 2026» al escribir la primera línea de un nuevo día.</string>
     <string name="log_day_changed_daily">«Nuevo archivo de registro» está en Cada día, así que cada día tiene su archivo.</string>
-    <string name="setting_log_formatting_desc">Desactivado de forma predeterminada: los registros son texto plano. Activado, se mantienen los códigos de color y negrita de IRC, como puede irssi, para un visor que los muestre.</string>
+    <string name="setting_log_formatting_desc">Desactivado de forma predeterminada: los registros son texto plano. Activado, se mantienen los códigos de color y negrita de IRC, para un visor que los muestre.</string>
     <string name="setting_log_split">Nuevo archivo de registro</string>
     <string name="log_split_none">Uno por conversación</string>
     <string name="log_split_day">Cada día</string>
@@ -846,7 +846,7 @@
     <string name="export_kind_none">Elige al menos un tipo de línea</string>
     <string name="export_writing">Escritura</string>
     <string name="export_keep_formatting">Mantener colores y negrita</string>
-    <string name="export_keep_formatting_desc">Como códigos IRC, que irssi, WeeChat y mIRC muestran y otras apps muestran como caracteres raros</string>
+    <string name="export_keep_formatting_desc">Como códigos IRC, para un cliente IRC o visor que los muestre; otras apps los muestran como caracteres raros</string>
     <string name="export_hide_hosts">Ocultar hosts</string>
     <string name="export_hide_hosts_with_names">Ocultos con los nombres</string>
     <string name="export_hide_names">Ocultar nombres</string>
@@ -854,7 +854,7 @@
     <string name="export_header">Empezar cada archivo diciendo qué es</string>
     <string name="export_header_desc">Qué conversación y red, el primer día y cuándo se exportó</string>
     <string name="export_day_changed">Líneas de cambio de día</string>
-    <string name="export_day_changed_desc">Marca cada día nuevo como irssi, como pueden los registros de Heidrun</string>
+    <string name="export_day_changed_desc">Marca cada día nuevo, como pueden los registros de Heidrun</string>
     <string name="export_utc">Horas en UTC</string>
     <string name="export_utc_desc">En lugar de la zona horaria de este teléfono. Los días y el periodo también la siguen.</string>
     <string name="export_time">Horas</string>
@@ -2116,7 +2116,7 @@
     <string name="vm_lastlog_end">Fin de lastlog</string>
     <string name="vm_scrollback_usage">Uso: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">No hay nada guardado desde entonces en esta conversación.</string>
-    <string name="cmd_lastlog">Listar aquí las líneas con el texto, de lo cargado y guardado, como /lastlog de irssi</string>
+    <string name="cmd_lastlog">Listar aquí las líneas con el texto, de lo cargado y guardado</string>
     <string name="cmd_scrollback">Ir a una hora o fecha de esta conversación, su inicio o su final, cargando lo guardado</string>
     <string name="menu_find">Buscar en la conversación</string>
     <string name="find_go">Buscar</string>
@@ -2808,7 +2808,7 @@
     <string name="chat_day_changed">El día cambió a %1$s</string>
     <string name="setting_day_change">Cambios de día</string>
     <string name="day_change_heading">Un encabezado: Hoy, Ayer o la fecha</string>
-    <string name="day_change_irssi">Como irssi: El día cambió a 30 nov 2026</string>
+    <string name="day_change_irssi">Una línea: El día cambió a 30 nov 2026</string>
     <string name="day_change_off">No se muestra</string>
     <string name="chat_day_yesterday">Ayer</string>
     <string name="chat_fmt_bold">N</string>

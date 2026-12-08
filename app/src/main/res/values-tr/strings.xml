@@ -632,7 +632,7 @@
     <string name="setting_ask_invites_desc">Heidrun açıkken bir davet, Katıl ve Yok say ile katılıp katılmayacağınızı sorar. Yok saymak yalnızca kapatır: IRC sizi davet edene bildirmez. Sonraki davetlerini de yok sayabilir, bunu yok sayma listesinden geri alabilirsiniz.</string>
     <string name="setting_auto_join_invites">Davette otomatik katıl</string>
     <string name="setting_part_closes">Ayrılınca arabelleği kapat</string>
-    <string name="setting_part_closes_desc">Varsayılan olarak kapalı; /part ya da /leave ile ayrıldığın kanal tekrar okumak ya da dönmek için listede kalır. Açıkken irssi\'deki gibi kapanır; geçmişi \"Bir konuşma kapatıldığında\" ayarına göre olur. Atılmak onu asla kapatmaz.</string>
+    <string name="setting_part_closes_desc">Varsayılan olarak kapalı; /part ya da /leave ile ayrıldığın kanal tekrar okumak ya da dönmek için listede kalır. Açıkken kapanır; geçmişi \"Bir konuşma kapatıldığında\" ayarına göre olur. Atılmak onu asla kapatmaz.</string>
     <string name="setting_list_modes_apart">Kanal listesinde kanal modları ayrı</string>
     <string name="setting_list_modes_apart_desc">Varsayılan olarak kapalı: kanal listesinde bir kanalın konusu, sunucunun gönderdiği gibi, önüne koyduğu modlarla, örneğin UnrealIRCd\'de [+nt], gösterilir. Açıkken modlar konunun ardından ayrı gösterilir.</string>
     <string name="list_modes">Modlar: %1$s</string>
@@ -770,9 +770,9 @@
     <string name="setting_log_events_desc">Varsayılan olarak açık. Nick ve mod değişiklikleri, girişteki konu ve CTCP\'lerle.</string>
     <string name="setting_log_formatting">Renkleri ve biçimlendirmeyi koru</string>
     <string name="setting_log_day_changed">Günlüklerde gün değişimi satırları</string>
-    <string name="setting_log_day_changed_desc">Varsayılan olarak açık. Güne göre bölünmeyen dosyaya, yeni günün ilk satırı yazılırken irssi\'nin \"--- Day changed Mon Nov 30 2026\" satırı eklenir.</string>
+    <string name="setting_log_day_changed_desc">Varsayılan olarak açık. Güne göre bölünmeyen dosyaya, yeni günün ilk satırı yazılırken \"--- Day changed Mon Nov 30 2026\" satırı eklenir.</string>
     <string name="log_day_changed_daily">\"Yeni günlük dosyası\" Her gün olarak ayarlı; her günün kendi dosyası var.</string>
-    <string name="setting_log_formatting_desc">Varsayılan olarak kapalı: günlükler düz metindir. Açıkken IRC\'nin renk ve kalın kodları, irssi\'nin koruyabildiği gibi, bunları gösteren bir görüntüleyici için kalır.</string>
+    <string name="setting_log_formatting_desc">Varsayılan olarak kapalı: günlükler düz metindir. Açıkken IRC\'nin renk ve kalın kodları, bunları gösteren bir görüntüleyici için kalır.</string>
     <string name="setting_log_split">Yeni günlük dosyası</string>
     <string name="log_split_none">Her konuşma için bir</string>
     <string name="log_split_day">Her gün</string>
@@ -846,7 +846,7 @@
     <string name="export_kind_none">En az bir satır türü seçin</string>
     <string name="export_writing">Yazım</string>
     <string name="export_keep_formatting">Renkleri ve kalını koru</string>
-    <string name="export_keep_formatting_desc">IRC kodları olarak; irssi, WeeChat ve mIRC gösterir, diğer uygulamalar tuhaf karakterler olarak gösterir</string>
+    <string name="export_keep_formatting_desc">IRC kodları olarak, bunları gösteren bir IRC istemcisi ya da görüntüleyici için; diğer uygulamalar tuhaf karakterler olarak gösterir</string>
     <string name="export_hide_hosts">Sunucuları gizle</string>
     <string name="export_hide_hosts_with_names">Adlarla birlikte gizli</string>
     <string name="export_hide_names">Adları gizle</string>
@@ -854,7 +854,7 @@
     <string name="export_header">Her dosyayı ne olduğuyla başlat</string>
     <string name="export_header_desc">Hangi sohbet ve ağ, ilk gün ve ne zaman dışa aktarıldığı</string>
     <string name="export_day_changed">Gün değişimi satırları</string>
-    <string name="export_day_changed_desc">irssi gibi her yeni günü işaretler; Heidrun günlükleri de yapabilir</string>
+    <string name="export_day_changed_desc">Her yeni günü işaretler; Heidrun günlükleri de yapabilir</string>
     <string name="export_utc">Saatler UTC olarak</string>
     <string name="export_utc_desc">Bu telefonun saat dilimi yerine. Günler ve zaman aralığı da buna uyar.</string>
     <string name="export_time">Saatler</string>
@@ -2116,7 +2116,7 @@
     <string name="vm_lastlog_end">lastlog sonu</string>
     <string name="vm_scrollback_usage">Kullanım: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Bu konuşmada o andan itibaren saklanan bir şey yok.</string>
-    <string name="cmd_lastlog">Metni içeren satırları yüklenen ve saklananlardan burada listele, irssi\'nin /lastlog\'u gibi</string>
+    <string name="cmd_lastlog">Metni içeren satırları yüklenen ve saklananlardan burada listele</string>
     <string name="cmd_scrollback">Bu konuşmada bir saate, tarihe, başına ya da sonuna git, saklananı yükleyerek</string>
     <string name="menu_find">Konuşmada bul</string>
     <string name="find_go">Bul</string>
@@ -2808,7 +2808,7 @@
     <string name="chat_day_changed">Gün değişti: %1$s</string>
     <string name="setting_day_change">Gün değişimleri</string>
     <string name="day_change_heading">Başlık: Bugün, Dün ya da tarih</string>
-    <string name="day_change_irssi">irssi gibi: Gün değişti: 30 Kas 2026</string>
+    <string name="day_change_irssi">Satır: Gün değişti: 30 Kas 2026</string>
     <string name="day_change_off">Gösterilmez</string>
     <string name="chat_day_yesterday">Dün</string>
     <string name="chat_fmt_bold">K</string>

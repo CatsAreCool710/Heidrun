@@ -8,7 +8,7 @@ If something here doesn't work with your screen reader, please tell us in #heidr
 
 Each message is one item, read the way Read messages aloud reads it: your read order, time and bracket settings apply when you swipe through messages too. Your screen reader can also say where you are, such as "37 of 400".
 
-The chat has headings: one for each day (Today, Yesterday, or the date) and one at the unread messages saying how many, so your screen reader's heading navigation moves a day at a time or straight to what's new. **Day changes**, in Settings, Chat & Messages, can make the day's heading irssi's "Day changed to 30 Nov 2026" line instead, still a heading, or leave it out.
+The chat has headings: one for each day (Today, Yesterday, or the date) and one at the unread messages saying how many, so your screen reader's heading navigation moves a day at a time or straight to what's new. **Day changes**, in Settings, Chat & Messages, can make the day's heading a "Day changed to 30 Nov 2026" line instead, still a heading, or leave it out.
 
 **Double-tap a message** to open Message actions. Depending on the message and the server, it offers:
 

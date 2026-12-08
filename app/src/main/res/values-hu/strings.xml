@@ -632,7 +632,7 @@
     <string name="setting_ask_invites_desc">Amíg a Heidrun nyitva van, a meghívás megkérdezi, csatlakozol-e, Csatlakozás és Figyelmen kívül gombbal. Ez csak bezárja: az IRC nem szól a meghívónak. A további meghívásait is figyelmen kívül hagyhatod, és ezt a mellőzési listában visszavonhatod.</string>
     <string name="setting_auto_join_invites">Automatikus belépés meghíváskor</string>
     <string name="setting_part_closes">Puffer bezárása kilépéskor</string>
-    <string name="setting_part_closes_desc">Alapból ki, így a /part vagy /leave paranccsal elhagyott csatorna a listában marad visszaolvasáshoz vagy visszalépéshez. Bekapcsolva bezárul, mint az irssi-ben; előzményei a „Beszélgetés bezárásakor” beállítás szerint alakulnak. Kirúgáskor sosem zárul be.</string>
+    <string name="setting_part_closes_desc">Alapból ki, így a /part vagy /leave paranccsal elhagyott csatorna a listában marad visszaolvasáshoz vagy visszalépéshez. Bekapcsolva bezárul; előzményei a „Beszélgetés bezárásakor” beállítás szerint alakulnak. Kirúgáskor sosem zárul be.</string>
     <string name="setting_list_modes_apart">Csatornamódok külön a csatornalistában</string>
     <string name="setting_list_modes_apart_desc">Alapból ki: a csatorna témája a listában úgy jelenik meg, ahogy a szerver küldi, az elé tett módokkal együtt, például [+nt] UnrealIRCd-n. Bekapcsolva a módok külön, a téma után jelennek meg.</string>
     <string name="list_modes">Módok: %1$s</string>
@@ -770,9 +770,9 @@
     <string name="setting_log_events_desc">Alapból be. A nick- és módváltásokkal, a belépéskori témával és a CTCP-kkel.</string>
     <string name="setting_log_formatting">Színek és formázás megtartása</string>
     <string name="setting_log_day_changed">Napváltás sorok a naplókban</string>
-    <string name="setting_log_day_changed_desc">Alapból be. A naponta nem bontott fájl megkapja az irssi „--- Day changed Mon Nov 30 2026” sorát, amikor egy új nap első sora íródik.</string>
+    <string name="setting_log_day_changed_desc">Alapból be. A naponta nem bontott fájl megkapja a „--- Day changed Mon Nov 30 2026” sort, amikor egy új nap első sora íródik.</string>
     <string name="log_day_changed_daily">Az „Új naplófájl” beállítás Naponta, így minden napnak saját fájlja van.</string>
-    <string name="setting_log_formatting_desc">Alapból ki: a naplók egyszerű szövegek. Bekapcsolva az IRC szín- és félkövér kódjai megmaradnak, ahogy az irssi is megtarthatja, egy megjelenítő számára.</string>
+    <string name="setting_log_formatting_desc">Alapból ki: a naplók egyszerű szövegek. Bekapcsolva az IRC szín- és félkövér kódjai megmaradnak egy megjelenítő számára.</string>
     <string name="setting_log_split">Új naplófájl</string>
     <string name="log_split_none">Beszélgetésenként egy</string>
     <string name="log_split_day">Naponta</string>
@@ -846,7 +846,7 @@
     <string name="export_kind_none">Válassz legalább egy sorfajtát</string>
     <string name="export_writing">Írásmód</string>
     <string name="export_keep_formatting">Színek és félkövér megtartása</string>
-    <string name="export_keep_formatting_desc">IRC-kódokként, amelyeket az irssi, a WeeChat és a mIRC megjelenít, más alkalmazások furcsa karakterekként</string>
+    <string name="export_keep_formatting_desc">IRC-kódokként, egy őket megjelenítő IRC-kliens vagy megjelenítő számára; más alkalmazások furcsa karakterekként mutatják</string>
     <string name="export_hide_hosts">Gépnevek elrejtése</string>
     <string name="export_hide_hosts_with_names">A nevekkel együtt rejtve</string>
     <string name="export_hide_names">Nevek elrejtése</string>
@@ -854,7 +854,7 @@
     <string name="export_header">Minden fájl kezdődjön azzal, mi az</string>
     <string name="export_header_desc">Melyik beszélgetés és hálózat, az első nap, és mikor exportálták</string>
     <string name="export_day_changed">Napváltás sorok</string>
-    <string name="export_day_changed_desc">Minden új napot jelöl, ahogy az irssi, ahogy a Heidrun naplói is tudják</string>
+    <string name="export_day_changed_desc">Minden új napot jelöl, ahogy a Heidrun naplói is tudják</string>
     <string name="export_utc">Időpontok UTC-ben</string>
     <string name="export_utc_desc">A telefon időzónája helyett. A napok és az időszak is ehhez igazodnak.</string>
     <string name="export_time">Időpontok</string>
@@ -2116,7 +2116,7 @@
     <string name="vm_lastlog_end">Lastlog vége</string>
     <string name="vm_scrollback_usage">Használat: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Ettől kezdve semmi sincs megőrizve ebben a beszélgetésben.</string>
-    <string name="cmd_lastlog">Az ittenti, szöveget tartalmazó sorok listázása a betöltöttből és megőrzöttből, mint az irssi /lastlog</string>
+    <string name="cmd_lastlog">Az ittenti, szöveget tartalmazó sorok listázása a betöltöttből és megőrzöttből</string>
     <string name="cmd_scrollback">Ugrás a beszélgetés egy időpontjára vagy dátumára, elejére vagy végére, a megőrzött betöltésével</string>
     <string name="menu_find">Keresés a beszélgetésben</string>
     <string name="find_go">Keresés</string>
@@ -2808,7 +2808,7 @@
     <string name="chat_day_changed">Új nap: %1$s</string>
     <string name="setting_day_change">Napváltások</string>
     <string name="day_change_heading">Címsor: Ma, Tegnap vagy a dátum</string>
-    <string name="day_change_irssi">Ahogy az irssi: Új nap: 2026. nov. 30.</string>
+    <string name="day_change_irssi">Sor: Új nap: 2026. nov. 30.</string>
     <string name="day_change_off">Nem jelenik meg</string>
     <string name="chat_day_yesterday">Tegnap</string>
     <string name="chat_fmt_bold">F</string>

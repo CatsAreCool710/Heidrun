@@ -632,7 +632,7 @@
     <string name="setting_ask_invites_desc">Heidrun 打开时，邀请会询问是否加入，提供“加入”和“忽略”。忽略只是关闭它：IRC 不会告知邀请你的人。你也可以忽略其之后的邀请，并在忽略列表中撤销。</string>
     <string name="setting_auto_join_invites">受邀时自动加入</string>
     <string name="setting_part_closes">离开时关闭缓冲区</string>
-    <string name="setting_part_closes_desc">默认关闭：用 /part 或 /leave 离开的频道会留在列表中，便于回看或重新加入。打开后会像 irssi 一样关闭，其历史按「关闭对话时，其历史」处理。被踢出时不会关闭。</string>
+    <string name="setting_part_closes_desc">默认关闭：用 /part 或 /leave 离开的频道会留在列表中，便于回看或重新加入。打开后会关闭，其历史按「关闭对话时，其历史」处理。被踢出时不会关闭。</string>
     <string name="setting_list_modes_apart">在频道列表中单独显示频道模式</string>
     <string name="setting_list_modes_apart_desc">默认关闭：频道列表中的频道主题按服务器发送的原样显示，包括服务器放在前面的模式，例如 UnrealIRCd 的 [+nt]。开启后，模式会在主题之后单独显示。</string>
     <string name="list_modes">模式：%1$s</string>
@@ -770,9 +770,9 @@
     <string name="setting_log_events_desc">默认打开。包括昵称和模式变更、加入时的主题以及 CTCP。</string>
     <string name="setting_log_formatting">保留颜色和格式</string>
     <string name="setting_log_day_changed">日志中的日期变更行</string>
-    <string name="setting_log_day_changed_desc">默认打开。未按天拆分的文件在新一天的第一行写入时，会加入 irssi 的「--- Day changed Mon Nov 30 2026」。</string>
+    <string name="setting_log_day_changed_desc">默认打开。未按天拆分的文件在新一天的第一行写入时，会加入一行「--- Day changed Mon Nov 30 2026」。</string>
     <string name="log_day_changed_daily">「新日志文件」设为每天，因此每天都有单独的文件。</string>
-    <string name="setting_log_formatting_desc">默认关闭：日志为纯文本。打开后会像 irssi 一样保留 IRC 的颜色和粗体代码，供能显示它们的查看器使用。</string>
+    <string name="setting_log_formatting_desc">默认关闭：日志为纯文本。打开后会保留 IRC 的颜色和粗体代码，供能显示它们的查看器使用。</string>
     <string name="setting_log_split">新日志文件</string>
     <string name="log_split_none">每个对话一个</string>
     <string name="log_split_day">每天</string>
@@ -846,7 +846,7 @@
     <string name="export_kind_none">请至少选择一种行</string>
     <string name="export_writing">写法</string>
     <string name="export_keep_formatting">保留颜色和粗体</string>
-    <string name="export_keep_formatting_desc">保留为 IRC 代码，irssi、WeeChat 和 mIRC 会显示，其他应用会显示为奇怪的字符</string>
+    <string name="export_keep_formatting_desc">保留为 IRC 代码，供能显示它们的 IRC 客户端或查看器使用，其他应用会显示为奇怪的字符</string>
     <string name="export_hide_hosts">隐藏主机</string>
     <string name="export_hide_hosts_with_names">随名字一起隐藏</string>
     <string name="export_hide_names">隐藏名字</string>
@@ -854,7 +854,7 @@
     <string name="export_header">每个文件开头写明内容</string>
     <string name="export_header_desc">哪个对话和网络、第一天，以及导出时间</string>
     <string name="export_day_changed">日期变更行</string>
-    <string name="export_day_changed_desc">像 irssi 一样标记每个新的一天，Heidrun 的日志也可以</string>
+    <string name="export_day_changed_desc">标记每个新的一天，Heidrun 的日志也可以</string>
     <string name="export_utc">时间使用 UTC</string>
     <string name="export_utc_desc">代替这部手机的时区。日期和时间范围也随之改变。</string>
     <string name="export_time">时间</string>
@@ -2116,7 +2116,7 @@
     <string name="vm_lastlog_end">lastlog 结束</string>
     <string name="vm_scrollback_usage">用法：/scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">此对话中从那时起没有保存任何内容。</string>
-    <string name="cmd_lastlog">在此列出包含该文本的行（来自已加载和已保存的内容），如 irssi 的 /lastlog</string>
+    <string name="cmd_lastlog">在此列出包含该文本的行（来自已加载和已保存的内容）</string>
     <string name="cmd_scrollback">跳到此对话中的某个时间或日期、开头或结尾，并加载已保存的内容</string>
     <string name="menu_find">在对话中查找</string>
     <string name="find_go">查找</string>
@@ -2808,7 +2808,7 @@
     <string name="chat_day_changed">日期已变更为 %1$s</string>
     <string name="setting_day_change">日期变更</string>
     <string name="day_change_heading">标题：今天、昨天或日期</string>
-    <string name="day_change_irssi">像 irssi：日期已变更为 2026年11月30日</string>
+    <string name="day_change_irssi">一行：日期已变更为 2026年11月30日</string>
     <string name="day_change_off">不显示</string>
     <string name="chat_day_yesterday">昨天</string>
     <string name="chat_fmt_bold">粗体</string>

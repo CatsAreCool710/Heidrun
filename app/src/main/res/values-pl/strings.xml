@@ -632,7 +632,7 @@
     <string name="setting_ask_invites_desc">Gdy Heidrun jest otwarty, zaproszenie pyta, czy dołączyć, z przyciskami Dołącz i Ignoruj. Ignorowanie tylko je zamyka: IRC nie informuje zapraszającego. Możesz też ignorować kolejne zaproszenia od tej osoby i cofnąć to na liście ignorowanych.</string>
     <string name="setting_auto_join_invites">Automatyczne dołączanie po zaproszeniu</string>
     <string name="setting_part_closes">Zamknij bufor po wyjściu</string>
-    <string name="setting_part_closes_desc">Domyślnie wyłączone, więc kanał opuszczony przez /part lub /leave zostaje na liście do czytania lub powrotu. Włączone zamyka go jak irssi; jego historia działa wtedy wg ustawienia „Po zamknięciu rozmowy”. Wyrzucenie nigdy go nie zamyka.</string>
+    <string name="setting_part_closes_desc">Domyślnie wyłączone, więc kanał opuszczony przez /part lub /leave zostaje na liście do czytania lub powrotu. Włączone zamyka go; jego historia działa wtedy wg ustawienia „Po zamknięciu rozmowy”. Wyrzucenie nigdy go nie zamyka.</string>
     <string name="setting_list_modes_apart">Tryby kanału osobno na liście kanałów</string>
     <string name="setting_list_modes_apart_desc">Domyślnie wyłączone: temat kanału na liście jest taki, jak wysyła go serwer, z trybami przed nim, np. [+nt] na UnrealIRCd. Po włączeniu tryby są pokazywane osobno, po temacie.</string>
     <string name="list_modes">Tryby: %1$s</string>
@@ -770,9 +770,9 @@
     <string name="setting_log_events_desc">Domyślnie włączone. Ze zmianami nicka i trybu, tematem przy wejściu i CTCP.</string>
     <string name="setting_log_formatting">Zachowaj kolory i formatowanie</string>
     <string name="setting_log_day_changed">Wiersze zmiany dnia w logach</string>
-    <string name="setting_log_day_changed_desc">Domyślnie włączone. Plik niedzielony na dni dostaje wiersz irssi „--- Day changed Mon Nov 30 2026” przy pierwszym wierszu nowego dnia.</string>
+    <string name="setting_log_day_changed_desc">Domyślnie włączone. Plik niedzielony na dni dostaje wiersz „--- Day changed Mon Nov 30 2026” przy pierwszym wierszu nowego dnia.</string>
     <string name="log_day_changed_daily">„Nowy plik logu” to Codziennie, więc każdy dzień ma własny plik.</string>
-    <string name="setting_log_formatting_desc">Domyślnie wyłączone: logi to zwykły tekst. Włączone zachowuje kody kolorów i pogrubienia IRC, jak irssi, dla przeglądarki, która je pokaże.</string>
+    <string name="setting_log_formatting_desc">Domyślnie wyłączone: logi to zwykły tekst. Włączone zachowuje kody kolorów i pogrubienia IRC dla przeglądarki, która je pokaże.</string>
     <string name="setting_log_split">Nowy plik logu</string>
     <string name="log_split_none">Jeden na rozmowę</string>
     <string name="log_split_day">Codziennie</string>
@@ -846,7 +846,7 @@
     <string name="export_kind_none">Wybierz co najmniej jeden rodzaj wierszy</string>
     <string name="export_writing">Zapis</string>
     <string name="export_keep_formatting">Zachowaj kolory i pogrubienie</string>
-    <string name="export_keep_formatting_desc">Jako kody IRC, które irssi, WeeChat i mIRC pokazują, a inne aplikacje jako dziwne znaki</string>
+    <string name="export_keep_formatting_desc">Jako kody IRC, dla klienta IRC lub przeglądarki, która je pokaże; inne aplikacje pokazują je jako dziwne znaki</string>
     <string name="export_hide_hosts">Ukryj hosty</string>
     <string name="export_hide_hosts_with_names">Ukryte razem z nazwami</string>
     <string name="export_hide_names">Ukryj nazwy</string>
@@ -854,7 +854,7 @@
     <string name="export_header">Zacznij każdy plik od tego, czym jest</string>
     <string name="export_header_desc">Która rozmowa i sieć, pierwszy dzień i kiedy wyeksportowano</string>
     <string name="export_day_changed">Wiersze zmiany dnia</string>
-    <string name="export_day_changed_desc">Oznacza każdy nowy dzień jak irssi, tak jak mogą logi Heidrun</string>
+    <string name="export_day_changed_desc">Oznacza każdy nowy dzień, tak jak mogą logi Heidrun</string>
     <string name="export_utc">Godziny w UTC</string>
     <string name="export_utc_desc">Zamiast strefy czasowej tego telefonu. Dni i okres też się do niej stosują.</string>
     <string name="export_time">Godziny</string>
@@ -2116,7 +2116,7 @@
     <string name="vm_lastlog_end">Koniec lastlog</string>
     <string name="vm_scrollback_usage">Użycie: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Od tego momentu w tej rozmowie nic nie zachowano.</string>
-    <string name="cmd_lastlog">Wypisz tu wiersze z tekstem, z wczytanych i zachowanych, jak /lastlog w irssi</string>
+    <string name="cmd_lastlog">Wypisz tu wiersze z tekstem, z wczytanych i zachowanych</string>
     <string name="cmd_scrollback">Przejdź do czasu lub daty w tej rozmowie, jej początku lub końca, wczytując zachowane</string>
     <string name="menu_find">Znajdź w rozmowie</string>
     <string name="find_go">Znajdź</string>
@@ -2808,7 +2808,7 @@
     <string name="chat_day_changed">Zmiana dnia na %1$s</string>
     <string name="setting_day_change">Zmiany dnia</string>
     <string name="day_change_heading">Nagłówek: Dziś, Wczoraj lub data</string>
-    <string name="day_change_irssi">Jak irssi: Zmiana dnia na 30 lis 2026</string>
+    <string name="day_change_irssi">Wiersz: Zmiana dnia na 30 lis 2026</string>
     <string name="day_change_off">Nie pokazuj</string>
     <string name="chat_day_yesterday">Wczoraj</string>
     <string name="chat_fmt_bold">B</string>

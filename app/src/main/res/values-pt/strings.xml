@@ -632,7 +632,7 @@
     <string name="setting_ask_invites_desc">Enquanto o Heidrun está aberto, um convite pergunta se deseja entrar, com Entrar e Ignorar. Ignorar apenas o fecha: o IRC não avisa quem convidou você. Você também pode ignorar os próximos convites dessa pessoa, e desfazer isso na lista de ignorados.</string>
     <string name="setting_auto_join_invites">Entrar automaticamente ao ser convidado</string>
     <string name="setting_part_closes">Fechar o buffer ao sair</string>
-    <string name="setting_part_closes_desc">Desativado por padrão: um canal que deixa com /part ou /leave fica na lista para reler ou voltar. Ativado, fecha como no irssi; o histórico segue «Ao fechar uma conversa». Uma expulsão nunca o fecha.</string>
+    <string name="setting_part_closes_desc">Desativado por padrão: um canal que deixa com /part ou /leave fica na lista para reler ou voltar. Ativado, fecha; o histórico segue «Ao fechar uma conversa». Uma expulsão nunca o fecha.</string>
     <string name="setting_list_modes_apart">Modos do canal à parte na lista de canais</string>
     <string name="setting_list_modes_apart_desc">Desligado por padrão: o tópico de um canal na lista aparece como o servidor envia, com os modos que ele põe antes, como [+nt] no UnrealIRCd. Ligado, os modos aparecem à parte, depois do tópico.</string>
     <string name="list_modes">Modos: %1$s</string>
@@ -770,9 +770,9 @@
     <string name="setting_log_events_desc">Ativado por padrão. Com mudanças de nick e modo, o tópico ao entrar e os CTCP.</string>
     <string name="setting_log_formatting">Manter cores e formatação</string>
     <string name="setting_log_day_changed">Linhas de mudança de dia nos registos</string>
-    <string name="setting_log_day_changed_desc">Ativado por padrão. Um ficheiro não dividido por dia recebe a linha do irssi «--- Day changed Mon Nov 30 2026» na primeira linha de um novo dia.</string>
+    <string name="setting_log_day_changed_desc">Ativado por padrão. Um ficheiro não dividido por dia recebe a linha «--- Day changed Mon Nov 30 2026» na primeira linha de um novo dia.</string>
     <string name="log_day_changed_daily">«Novo ficheiro de registo» está em Cada dia, por isso cada dia tem o seu ficheiro.</string>
-    <string name="setting_log_formatting_desc">Desativado por padrão: os registos são texto simples. Ativado, os códigos de cor e negrito do IRC ficam, como o irssi pode guardar, para um visualizador que os mostre.</string>
+    <string name="setting_log_formatting_desc">Desativado por padrão: os registos são texto simples. Ativado, os códigos de cor e negrito do IRC ficam, para um visualizador que os mostre.</string>
     <string name="setting_log_split">Novo ficheiro de registo</string>
     <string name="log_split_none">Um por conversa</string>
     <string name="log_split_day">Cada dia</string>
@@ -846,7 +846,7 @@
     <string name="export_kind_none">Escolha pelo menos um tipo de linha</string>
     <string name="export_writing">Escrita</string>
     <string name="export_keep_formatting">Manter cores e negrito</string>
-    <string name="export_keep_formatting_desc">Como códigos IRC, que o irssi, o WeeChat e o mIRC mostram e outras apps mostram como caracteres estranhos</string>
+    <string name="export_keep_formatting_desc">Como códigos IRC, para um cliente IRC ou visualizador que os mostre; outras apps mostram-nos como caracteres estranhos</string>
     <string name="export_hide_hosts">Ocultar hosts</string>
     <string name="export_hide_hosts_with_names">Ocultos com os nomes</string>
     <string name="export_hide_names">Ocultar nomes</string>
@@ -854,7 +854,7 @@
     <string name="export_header">Começar cada ficheiro pelo que é</string>
     <string name="export_header_desc">Que conversa e rede, o primeiro dia e quando foi exportado</string>
     <string name="export_day_changed">Linhas de mudança de dia</string>
-    <string name="export_day_changed_desc">Marca cada novo dia como o irssi, como podem os registos do Heidrun</string>
+    <string name="export_day_changed_desc">Marca cada novo dia, como podem os registos do Heidrun</string>
     <string name="export_utc">Horas em UTC</string>
     <string name="export_utc_desc">Em vez do fuso horário deste telemóvel. Os dias e o período também o seguem.</string>
     <string name="export_time">Horas</string>
@@ -2116,7 +2116,7 @@
     <string name="vm_lastlog_end">Fim de lastlog</string>
     <string name="vm_scrollback_usage">Uso: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Não há nada guardado a partir daí nesta conversa.</string>
-    <string name="cmd_lastlog">Listar aqui as linhas com o texto, do carregado e guardado, como o /lastlog do irssi</string>
+    <string name="cmd_lastlog">Listar aqui as linhas com o texto, do carregado e guardado</string>
     <string name="cmd_scrollback">Ir para uma hora ou data desta conversa, o início ou o fim, carregando o guardado</string>
     <string name="menu_find">Procurar na conversa</string>
     <string name="find_go">Procurar</string>
@@ -2808,7 +2808,7 @@
     <string name="chat_day_changed">O dia mudou para %1$s</string>
     <string name="setting_day_change">Mudanças de dia</string>
     <string name="day_change_heading">Um título: Hoje, Ontem ou a data</string>
-    <string name="day_change_irssi">Como o irssi: O dia mudou para 30 nov 2026</string>
+    <string name="day_change_irssi">Uma linha: O dia mudou para 30 nov 2026</string>
     <string name="day_change_off">Não mostrado</string>
     <string name="chat_day_yesterday">Ontem</string>
     <string name="chat_fmt_bold">N</string>

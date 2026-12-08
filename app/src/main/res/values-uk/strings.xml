@@ -632,7 +632,7 @@
     <string name="setting_ask_invites_desc">Поки Heidrun відкрито, запрошення питає, чи увійти, з кнопками «Увійти» та «Ігнорувати». Це лише закриває його: IRC не повідомляє того, хто запросив. Можна також ігнорувати подальші запрошення й скасувати це у списку ігнорованих.</string>
     <string name="setting_auto_join_invites">Автовхід за запрошенням</string>
     <string name="setting_part_closes">Закривати буфер під час виходу</string>
-    <string name="setting_part_closes_desc">Типово вимкнено: канал, з якого ви вийшли через /part або /leave, лишається в списку, щоб перечитати чи повернутися. Увімкнено — закривається, як в irssi; його історія тоді за налаштуванням «Під час закриття розмови». Кік ніколи його не закриває.</string>
+    <string name="setting_part_closes_desc">Типово вимкнено: канал, з якого ви вийшли через /part або /leave, лишається в списку, щоб перечитати чи повернутися. Увімкнено — закривається; його історія тоді за налаштуванням «Під час закриття розмови». Кік ніколи його не закриває.</string>
     <string name="setting_list_modes_apart">Режими каналу окремо в списку каналів</string>
     <string name="setting_list_modes_apart_desc">Типово вимкнено: тема каналу в списку показується так, як її надіслав сервер, з режимами перед нею, наприклад [+nt] на UnrealIRCd. Якщо ввімкнути, режими показуються окремо, після теми.</string>
     <string name="list_modes">Режими: %1$s</string>
@@ -770,9 +770,9 @@
     <string name="setting_log_events_desc">Типово ввімкнено. Зі змінами ніків і режимів, темою під час входу та CTCP.</string>
     <string name="setting_log_formatting">Зберігати кольори й оформлення</string>
     <string name="setting_log_day_changed">Рядки зміни дня в журналах</string>
-    <string name="setting_log_day_changed_desc">Типово ввімкнено. У файл, не поділений за днями, перед першим рядком нового дня пишеться рядок irssi «--- Day changed Mon Nov 30 2026».</string>
+    <string name="setting_log_day_changed_desc">Типово ввімкнено. У файл, не поділений за днями, перед першим рядком нового дня пишеться рядок «--- Day changed Mon Nov 30 2026».</string>
     <string name="log_day_changed_daily">«Новий файл журналу» — Щодня, тож кожен день має свій файл.</string>
-    <string name="setting_log_formatting_desc">Типово вимкнено: журнали — звичайний текст. Увімкнено — коди кольору й жирного IRC лишаються, як в irssi, для переглядача, що їх показує.</string>
+    <string name="setting_log_formatting_desc">Типово вимкнено: журнали — звичайний текст. Увімкнено — коди кольору й жирного IRC лишаються для переглядача, що їх показує.</string>
     <string name="setting_log_split">Новий файл журналу</string>
     <string name="log_split_none">Один на розмову</string>
     <string name="log_split_day">Щодня</string>
@@ -846,7 +846,7 @@
     <string name="export_kind_none">Виберіть хоча б один вид рядків</string>
     <string name="export_writing">Запис</string>
     <string name="export_keep_formatting">Зберігати кольори й жирний</string>
-    <string name="export_keep_formatting_desc">Як коди IRC: irssi, WeeChat і mIRC їх показують, а інші застосунки — як дивні символи</string>
+    <string name="export_keep_formatting_desc">Як коди IRC, для IRC-клієнта чи переглядача, що їх показує; інші застосунки показують їх як дивні символи</string>
     <string name="export_hide_hosts">Приховувати хости</string>
     <string name="export_hide_hosts_with_names">Приховані разом з іменами</string>
     <string name="export_hide_names">Приховувати імена</string>
@@ -854,7 +854,7 @@
     <string name="export_header">Починати кожен файл із того, що це</string>
     <string name="export_header_desc">Яка розмова й мережа, перший день і коли експортовано</string>
     <string name="export_day_changed">Рядки зміни дня</string>
-    <string name="export_day_changed_desc">Позначає кожен новий день, як irssi, як уміють журнали Heidrun</string>
+    <string name="export_day_changed_desc">Позначає кожен новий день, як уміють журнали Heidrun</string>
     <string name="export_utc">Час в UTC</string>
     <string name="export_utc_desc">Замість часового поясу цього телефона. Дні й період теж ідуть за ним.</string>
     <string name="export_time">Час</string>
@@ -2116,7 +2116,7 @@
     <string name="vm_lastlog_end">Кінець lastlog</string>
     <string name="vm_scrollback_usage">Використання: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Відтоді в цій розмові нічого не збережено.</string>
-    <string name="cmd_lastlog">Перелічити тут рядки з текстом із завантаженого й збереженого, як /lastlog в irssi</string>
+    <string name="cmd_lastlog">Перелічити тут рядки з текстом із завантаженого й збереженого</string>
     <string name="cmd_scrollback">Перейти до часу чи дати в цій розмові, до початку чи кінця, завантаживши збережене</string>
     <string name="menu_find">Знайти в розмові</string>
     <string name="find_go">Знайти</string>
@@ -2808,7 +2808,7 @@
     <string name="chat_day_changed">День змінився на %1$s</string>
     <string name="setting_day_change">Зміна дня</string>
     <string name="day_change_heading">Заголовок: Сьогодні, Учора або дата</string>
-    <string name="day_change_irssi">Як в irssi: День змінився на 30 лист. 2026</string>
+    <string name="day_change_irssi">Рядок: День змінився на 30 лист. 2026</string>
     <string name="day_change_off">Не показувати</string>
     <string name="chat_day_yesterday">Учора</string>
     <string name="chat_fmt_bold">Ж</string>

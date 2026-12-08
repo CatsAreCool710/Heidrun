@@ -69,10 +69,11 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         "cycle" -> {
             val arg1 = parts.getOrNull(1)
             val hasChan = arg1 != null && isChannelName(arg1)
+            // A channel named, or the one you're in; in a conversation there's none to cycle.
             val chan = when {
                 hasChan -> arg1
-                currentBuffer != "*server*" -> currentBuffer
-                else -> arg1 ?: return
+                isChannelName(currentBuffer) -> currentBuffer
+                else -> return
             }
             val key = if (hasChan) parts.getOrNull(2) else parts.getOrNull(1)
             sendRaw("PART $chan :Rejoining")

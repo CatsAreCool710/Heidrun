@@ -664,7 +664,21 @@ fun IrcViewModel.scriptEcho(network: String?, buffer: String?, from: String?, te
 
 fun IrcViewModel.scriptSendMessage(network: String?, buffer: String, text: String) {
     val net = network ?: _state.value.activeNetworkId ?: return
+    // As for typed text: the server window and the raw log are not message targets, a DCC chat
+    // goes over its own connection, and nothing is shown as sent while the network is down.
+    if (isPseudoBuffer(buffer)) {
+        append(resolveBufferKey(net, buffer), from = null, text = "*** " + appContext.getString(R.string.vm_server_buffer_text), isLocal = true, doNotify = false)
+        return
+    }
+    if (isDccChatBufferName(buffer)) {
+        sendDccChatLine(resolveBufferKey(net, buffer), text, isAction = false)
+        return
+    }
     val rt = runtimes[net] ?: return
+    if (!rt.client.isConnectedNow() && _state.value.connections[net]?.connected != true) {
+        append(resolveBufferKey(net, buffer), from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+        return
+    }
     // Script output is generated rather than typed, so it often runs long, and it goes after
     // what the user types.
     viewModelScope.launch(IrcClient.AutomaticSend()) {

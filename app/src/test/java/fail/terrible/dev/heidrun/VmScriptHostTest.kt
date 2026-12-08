@@ -298,4 +298,32 @@ class VmScriptHostTest : VmTest() {
         assertTrue(h.vm.scriptSetting("lang")!!.isNotEmpty())
         assertNull(h.vm.scriptSetting("password"))
     }
+
+    @Test
+    fun aScriptsLineToTheServerWindowOrRawLogIsNotSent() {
+        val h = app(caps = "") { copy(rawLog = true) }
+        val raw = h.vm.RAW_BUFFER
+        h.waitFor { h.buffer(raw) != null }
+        h.vm.scriptSendMessage(h.netId, "*server*", "to the server window")
+        h.vm.scriptSendMessage(h.netId, raw, "to the raw log")
+        val notSent = "*** " + h.ctx.getString(R.string.vm_server_buffer_text)
+        h.waitFor { h.lines("*server*").any { it == notSent } && h.lines(raw).any { it == notSent } }
+        h.vm.scriptSendMessage(h.netId, "bob", "settled")
+        h.sent { it == "PRIVMSG bob :settled" }
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("PRIVMSG *server*") || it.startsWith("PRIVMSG $raw") })
+        assertTrue(h.lines("*server*").toString(), h.lines("*server*").none { "to the server window" in it })
+    }
+
+    @Test
+    fun aScriptsLineAfterTheConnectionDropsIsNotShownAsSent() {
+        // Without echo-message, where a script's line is shown as it's sent.
+        val h = app(caps = "") { copy(autoReconnectEnabled = false) }
+        h.join("#c", "bob")
+        h.server.drop()
+        h.waitFor { h.vm.state.value.connections[h.netId]?.connected != true }
+        h.vm.scriptSendMessage(h.netId, "#c", "from a script")
+        val notConnected = "*** " + h.ctx.getString(R.string.vm_not_connected)
+        h.waitFor { h.lines("#c").any { it == notConnected } }
+        assertTrue(h.lines("#c").toString(), h.lines("#c").none { "from a script" in it })
+    }
 }

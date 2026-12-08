@@ -103,4 +103,15 @@ class VmDccChatTest : VmTest() {
         h.waitFor { h.lines("*server*").any { "DCC" in it } }
         assertTrue(h.server.pending().none { "DCC CHAT" in it })
     }
+
+    @Test
+    fun aScriptsLineGoesOverTheChat() {
+        val h = dcc()
+        val s = h.chatWithBob()
+        h.vm.scriptSendMessage(h.netId, h.chat, "from a script")
+        s.soTimeout = 5_000
+        assertEquals("from a script", BufferedReader(InputStreamReader(s.getInputStream())).readLine())
+        h.waitFor { h.lines(h.chat).contains("from a script") }
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("PRIVMSG ${h.chat}") })
+    }
 }

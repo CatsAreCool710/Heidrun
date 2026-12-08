@@ -17,6 +17,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Certificate for this network, in a network's settings, is off for a new network, so none is made unless you ask. A network that has it on keeps it.
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old; only the option to resume it goes. It was deleted from your downloads folder.
 ### Fixed
+- `/names` with no channel named, typed in a private conversation or a DCC chat, asked the server for the names in a channel called after the nick or the DCC chat. It now says how to use it, as it does in the server buffer.
 - A topic, away message, quit message or kick reason longer than the server allows was shortened by characters, but servers count bytes, so text with accents, other scripts or emoji was still cut by the server, sometimes in the middle of a character, and an emoji could be split in two. It's now shortened by bytes, to whole characters.
 - `/mode` with modes alone, such as `/mode +x`, typed in a private conversation or the server buffer sent `MODE +x`, which the server refused. Outside a channel, modes on their own are now set on you.
 - A space inside the Nickname, Alternate nick or Username split the line that signs you in, so the server took only the first word, and a bouncer lost the network after it. A space inside one is now saved as `_`, and a network saved with one before connects with `_` in its place.

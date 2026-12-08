@@ -1056,8 +1056,9 @@ private suspend fun IrcViewModel.runSingleInput(
                 // you're in from the list Heidrun keeps, any other from the server.
                 val words = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
                 val options = words.filter { it.startsWith("-") }.map { it.drop(1).lowercase() }.toSet()
+                // Nothing named: the channel this is, if it is one.
                 val target = words.firstOrNull { !it.startsWith("-") }
-                    ?: bufferName.takeIf { it != "*server*" && !isPseudoBuffer(it) }.orEmpty()
+                    ?: bufferName.takeIf { isChannelOnNet(netId, it) }.orEmpty()
 
                 if (target.isBlank()) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_usage), isLocal = true, doNotify = false)

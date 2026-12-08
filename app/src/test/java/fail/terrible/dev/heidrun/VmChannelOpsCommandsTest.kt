@@ -188,6 +188,17 @@ class VmChannelOpsCommandsTest : VmTest() {
     }
 
     @Test
+    fun namesAloneOutsideAChannelSaysHowToUseIt() {
+        val h = inC()
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        h.type("/names", "bob")
+        h.waitFor { h.lines("bob").any { it == "*** " + h.ctx.getString(R.string.vm_names_usage) } }
+        h.type("/names #elsewhere", "bob")
+        h.sent { it.startsWith("NAMES #elsewhere") }
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("NAMES bob") })
+    }
+
+    @Test
     fun amsgAndAmeGoToEveryChannel() {
         val h = inC()
         h.type("/amsg back now")

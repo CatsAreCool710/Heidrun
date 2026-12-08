@@ -47,7 +47,7 @@ private val SNOTE_GROUPS = listOf(
 )
 
 /**
- * Server notices, opened from IRC: for an operator, what each kind of server notice does, shown
+ * Server notices, opened from Notifications: for an operator, what each kind of server notice does, shown
  * and read, shown only or hidden, with a sound and a notification of its own. Only in Heidrun:
  * the server and other clients still get every notice.
  */

@@ -32,7 +32,7 @@ import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 
 /**
- * System info, opened from IRC: a switch for the whole of it, then one for each part /sysinfo
+ * System info, opened from Extras: a switch for the whole of it, then one for each part /sysinfo
  * sends, in the order it sends them. The usual ones are on to start with; those that tell others much are under a heading of
  * their own, and stay off until chosen.
  */

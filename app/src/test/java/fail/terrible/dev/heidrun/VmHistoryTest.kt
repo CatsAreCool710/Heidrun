@@ -335,13 +335,13 @@ class VmHistoryTest : VmTest() {
     fun partingClosesTheBufferOnlyWhenChosen() {
         val h = app()
         h.join("#a", "bob")
+        // The server answers each part itself; one more from the test would be a second part.
         h.vm.sendInput("/part", h.vm.bufKey(h.netId, "#a"))
-        h.hear(":me!u@h PART #a")
+        h.waitFor { h.lines("#a").any { "You have left channel #a" in it } }
         assertTrue(h.buffer("#a") != null)
         h.vm.updateSettings { copy(partClosesBuffer = true) }
         h.join("#b", "bob")
         h.vm.sendInput("/part", h.vm.bufKey(h.netId, "#b"))
-        h.hear(":me!u@h PART #b")
         h.waitFor { h.buffer("#b") == null }
         // A part you didn't ask for, such as a bouncer's detach, leaves it open.
         h.join("#d", "bob")

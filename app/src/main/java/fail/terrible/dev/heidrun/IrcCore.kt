@@ -253,9 +253,11 @@ class IrcClient(val config: IrcConfig) {
     /** A [purgeOutbound]: what it drops, of the units queued before [before]. */
     private class Purge(val before: Long, val pred: (String) -> Boolean)
 
-    /** The latest purges, for a unit the writer already holds, as while it waits out its pace. */
+    /** The latest purges, which the writer checks each unit against before and after its pace. */
     private val purges = java.util.concurrent.ConcurrentLinkedDeque<Purge>()
 
+    // A unit goes only if every line in it matches: a batch is all-or-nothing, since a
+    // half-dropped batch is exactly the corruption this queue prevents.
     private fun purged(unit: OutboundUnit) =
         purges.any { unit.seq < it.before && unit.lines.all(it.pred) }
 
@@ -275,24 +277,13 @@ class IrcClient(val config: IrcConfig) {
     private val outboundBackground = Channel<OutboundUnit>(capacity = 300)
 
     /**
-     * Drop queued outbound lines matching [pred] now, e.g. a closed game's flood backlog. Drains
-     * the queue without suspending and re-enqueues the rest, which a concurrent send may slightly
-     * reorder; a unit the writer already holds is dropped as it comes to be written.
+     * Drop the outbound lines queued so far that match [pred], e.g. a closed game's flood backlog.
+     * The writer skips them as it comes to them, without waiting out their pace, so the rest keep
+     * their order; taking them off the queue here would race the writer for it.
      */
     fun purgeOutbound(pred: (String) -> Boolean) {
-        // Kept for the writer too, which drops a unit it holds that this covers.
         purges.addLast(Purge(queuedSeq.get() + 1, pred))
-        while (purges.size > 16) purges.pollFirst()
-        for (lane in listOf(outbound, outboundAutomatic, outboundBackground)) {
-            val survivors = ArrayList<OutboundUnit>()
-            while (true) {
-                val unit = lane.tryReceive().getOrNull() ?: break
-                // Drop a unit only if every line in it matches; a batch is all-or-nothing,
-                // since a half-dropped batch is exactly the corruption this queue prevents.
-                if (!unit.lines.all(pred)) survivors.add(unit)
-            }
-            for (unit in survivors) lane.trySend(unit)
-        }
+        while (purges.size > 64) purges.pollFirst()
     }
 
     /**

@@ -27,6 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
@@ -36,6 +38,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.ThemeColor
 import fail.terrible.dev.heidrun.ui.kit.CheckRow
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
 import org.junit.Assert.assertEquals
@@ -119,5 +122,14 @@ class SettingsPartsScreenTest {
         assertNull(went)
         rule.onNodeWithText(ctx.getString(R.string.settings_go_to, str(R.string.setting_show_timestamps))).performClick()
         assertEquals(SettingTargets.showTimestamps, went)
+    }
+
+    @Test
+    fun theChosenThemeColourIsSaidOnce() {
+        rule.setContent { ThemeColorPicker(ThemeColor.DEFAULT, null, {}, {}) }
+        val name = str(R.string.theme_colour_default)
+        val said = rule.onAllNodes(hasText(name) or hasContentDescription(name), useUnmergedTree = true)
+            .fetchSemanticsNodes()
+        assertEquals(1, said.size)
     }
 }

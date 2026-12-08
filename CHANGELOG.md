@@ -17,6 +17,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Certificate for this network, in a network's settings, is off for a new network, so none is made unless you ask. A network that has it on keeps it.
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old; only the option to resume it goes. It was deleted from your downloads folder.
 ### Fixed
+- In Appearance, the screen reader said the chosen theme colour twice: on its swatch, then again in the line under the swatches. The line is now shown but not read, as the swatch says it.
 - `/cycle` in a private conversation sent PART and JOIN with the other person's nick as the channel. It now does nothing there.
 - `/part` in a private conversation sent PART with the other person's nick, which the server refused. It now closes the conversation, as `/close` does.
 - Your quit message could be lost when quitting or exiting with messages still waiting to go out, or on a busy phone: the connection closed before the QUIT was sent. The QUIT now goes first, and the connection closes once it's out.

@@ -835,10 +835,12 @@ internal fun ThemeColorPicker(
                 }
             }
         }
+        // The chosen colour's name, for the eye: the screen reader has it from the chosen swatch.
         Text(
             themeColorLabel(shown),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.clearAndSetSemantics {},
         )
     }
 }

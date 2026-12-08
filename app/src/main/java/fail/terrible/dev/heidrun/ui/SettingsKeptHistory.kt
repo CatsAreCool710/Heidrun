@@ -27,6 +27,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiSettings
@@ -121,18 +126,26 @@ internal fun LazyListScope.keptHistorySettings(
     if (!closed.isNullOrEmpty()) {
         item(key = "closed_hdr") { SettingsSubheading(stringResource(R.string.closed_conversations), Modifier.settingTarget("closed_hdr")) }
         for (c in closed) item(key = "closed_${c.netId}_${c.buffer}") {
-            Column(Modifier.fillMaxWidth()) {
-                val name = stringResource(R.string.closed_conversation_on, c.buffer, c.network ?: stringResource(R.string.closed_network_gone))
+            val name = stringResource(R.string.closed_conversation_on, c.buffer, c.network ?: stringResource(R.string.closed_network_gone))
+            val open = stringResource(R.string.closed_open)
+            val export = stringResource(R.string.setting_history_export)
+            val delete = stringResource(R.string.setting_history_delete)
+            // One stop for a screen reader: opened with a tap, saved or deleted as actions. A
+            // deleted network's can't be opened, which its name says.
+            val canOpen = c.network != null
+            Column(Modifier.fillMaxWidth().clearAndSetSemantics {
+                contentDescription = name
+                if (canOpen) onClick(open) { onOpenClosed(c); true }
+                customActions = listOf(
+                    CustomAccessibilityAction(export) { onExportClosed(c); true },
+                    CustomAccessibilityAction(delete) { onDeleteClosed(c); true },
+                )
+            }) {
                 Text(name)
-                // Each read with the conversation it's for, as the same buttons are on every row.
-                val open = stringResource(R.string.closed_open)
-                val export = stringResource(R.string.setting_history_export)
-                val delete = stringResource(R.string.setting_history_delete)
                 androidx.compose.foundation.layout.FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
-                    // A deleted network's can't be opened, which the line above says.
-                    if (c.network != null) KitButton(label = open, onClick = { onOpenClosed(c) }, description = "$open, $name")
-                    KitButton(label = export, onClick = { onExportClosed(c) }, description = "$export, $name")
-                    KitButton(label = delete, onClick = { onDeleteClosed(c) }, destructive = true, description = "$delete, $name")
+                    if (canOpen) KitButton(label = open, onClick = { onOpenClosed(c) })
+                    KitButton(label = export, onClick = { onExportClosed(c) })
+                    KitButton(label = delete, onClick = { onDeleteClosed(c) }, destructive = true)
                 }
             }
         }

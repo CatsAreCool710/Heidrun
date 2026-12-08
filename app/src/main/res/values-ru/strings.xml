@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">Все раскрывающие части выкл.</string>
     <string name="sysinfo_group_parts">Части</string>
     <string name="sysinfo_group_format">Как записывается</string>
+    <string name="sysinfo_group_little">Части, раскрывающие мало</string>
+    <string name="sysinfo_group_on">Включено: %1$d из %2$d</string>
     <string name="sysinfo_sizes">Размеры</string>
     <string name="sysinfo_sizes_1024">ГБ, по 1024</string>
     <string name="sysinfo_sizes_1000">ГБ, по 1000, как в настройках Android</string>

@@ -248,6 +248,12 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_ignore_list_desc, keywords = "ignore block mute"),
     SettingsSearchEntry(R.string.sysinfo_enabled, SettingsCategory.SYSINFO,
         descRes = R.string.sysinfo_enabled_desc, keywords = "sysinfo system info phone details device extras"),
+    SettingsSearchEntry(R.string.sysinfo_group_little, SettingsCategory.SYSINFO_LITTLE,
+        keywords = "sysinfo system info parts battery chip display cameras software"),
+    SettingsSearchEntry(R.string.sysinfo_group_revealing, SettingsCategory.SYSINFO_REVEALING,
+        descRes = R.string.sysinfo_revealing_note, keywords = "sysinfo system info parts network wifi screen reader accessibility server"),
+    SettingsSearchEntry(R.string.sysinfo_group_very_revealing, SettingsCategory.SYSINFO_VERY_REVEALING,
+        descRes = R.string.sysinfo_very_revealing_note, keywords = "sysinfo system info parts time zone carrier ip address dns device name"),
     SettingsSearchEntry(R.string.np_enabled, SettingsCategory.EXTRAS,
         descRes = R.string.np_enabled_desc, keywords = "np now playing music podcast track extras"),
     SettingsSearchEntry(R.string.settings_scripts, SettingsCategory.EXTRAS,
@@ -540,6 +546,9 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.setting_speech_buffers to readAloudNeed,
     R.string.setting_read_topic_join to readAloudNeed,
     R.string.speech_levels_title to readAloudNeed,
+    R.string.sysinfo_group_little to sysinfoNeed,
+    R.string.sysinfo_group_revealing to sysinfoNeed,
+    R.string.sysinfo_group_very_revealing to sysinfoNeed,
     R.string.setting_collect_own_links to SearchNeed.Setting(R.string.setting_collect_links, SettingTargets.collectLinks) { it.collectLinks },
     R.string.setting_show_server_time to timestampsNeed,
     R.string.setting_time_when_changed to timestampsNeed,
@@ -573,6 +582,7 @@ private val timestampsNeed get() = SearchNeed.Setting(R.string.setting_show_time
 private val pushNeed get() = SearchNeed.Setting(R.string.setting_webpush, SettingTargets.webPush) { it.webPushEnabled }
 private val keepHistoryNeed get() = SearchNeed.Setting(R.string.setting_keep_history, SettingTargets.keepHistory) { it.keepHistory }
 private val loggingNeed get() = SearchNeed.Setting(R.string.setting_enable_logging, SettingTargets.logging) { it.loggingEnabled }
+private val sysinfoNeed get() = SearchNeed.Setting(R.string.sysinfo_enabled, SettingTargets.sysinfo) { it.sysinfoEnabled }
 private val dccNeed get() = SearchNeed.Setting(R.string.setting_enable_dcc, SettingTargets.dcc) { it.dccEnabled }
 
 /** What [entry] needs before its screen shows it, if anything. */

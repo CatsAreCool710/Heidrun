@@ -33,20 +33,21 @@ import fail.terrible.dev.heidrun.ui.kit.KitButton
 
 /**
  * System info, opened from Extras: a switch for the whole of it, then one for each part /sysinfo
- * sends, in the order it sends them. The usual ones are on to start with; those that tell others much are under a heading of
- * their own, and stay off until chosen.
+ * sends, in the order it sends them, on three pages by how much they tell, each opened from a
+ * button here; on one page, each follows. The usual ones are on to start with; the rest stay off
+ * until chosen.
  */
 internal fun LazyListScope.sysinfoSettings(
     s: UiSettings,
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
-    /** What each part sends from this phone, by key; null while it's still being read. */
-    preview: Map<String, String?>? = null,
+    onOpen: (SettingsCategory) -> Unit = {},
 ) {
     if (onePage) item(key = "hdr_SYSINFO") { OnePageHeader(SettingsCategory.SYSINFO) }
     // The whole extra, off to start with; off, there's nothing else to choose.
     item(key = "sysinfo_enabled") {
-        SettingToggle(stringResource(R.string.sysinfo_enabled), s.sysinfoEnabled, description = stringResource(R.string.sysinfo_enabled_desc)) {
+        SettingToggle(stringResource(R.string.sysinfo_enabled), s.sysinfoEnabled, description = stringResource(R.string.sysinfo_enabled_desc),
+            modifier = Modifier.settingTarget("sysinfo_enabled")) {
             onUpdate { copy(sysinfoEnabled = !sysinfoEnabled) }
         }
     }
@@ -61,50 +62,68 @@ internal fun LazyListScope.sysinfoSettings(
     }
     item(key = "sysinfo_hdr_format") { SettingsSubheading(stringResource(R.string.sysinfo_group_format)) }
     item(key = "sysinfo_format") { FormatPickers(s, onUpdate) }
+    if (onePage) return
     item(key = "sysinfo_hdr_parts") { SettingsSubheading(stringResource(R.string.sysinfo_group_parts)) }
-    val safe = SYSINFO_PART_LIST.filter { !it.revealing }.map { it.key }.toSet()
-    val revealing = SYSINFO_PART_LIST.filter { it.revealing && !it.veryRevealing }.map { it.key }.toSet()
-    val veryRevealing = SYSINFO_PART_LIST.filter { it.veryRevealing }.map { it.key }.toSet()
-    item(key = "sysinfo_parts_all") {
-        AllOnOffButtons(
-            onLabel = stringResource(R.string.sysinfo_parts_all_on),
-            offLabel = stringResource(R.string.sysinfo_parts_all_off),
-            onAll = { onUpdate { copy(sysinfoParts = sysinfoParts + safe) } },
-            offAll = { onUpdate { copy(sysinfoParts = sysinfoParts - safe) } },
+    for ((page, parts) in SYSINFO_GROUPS) item(key = "sysinfo_open_${page.name}") {
+        val keys = parts.map { it.key }.toSet()
+        val labels = SYSINFO_GROUP_ALL.getValue(page)
+        CountsButton(
+            stringResource(page.titleRes),
+            stringResource(R.string.sysinfo_group_on, keys.count { it in s.sysinfoParts }, keys.size),
+            { onOpen(page) },
+            listOf(
+                stringResource(labels.first) to { onUpdate { copy(sysinfoParts = sysinfoParts + keys) } },
+                stringResource(labels.second) to { onUpdate { copy(sysinfoParts = sysinfoParts - keys) } },
+            ),
         )
     }
-    for (part in SYSINFO_PART_LIST.filter { !it.revealing }) {
-        item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }
-    }
-    item(key = "sysinfo_hdr_revealing") { SettingsSubheading(stringResource(R.string.sysinfo_group_revealing)) }
-    item(key = "sysinfo_revealing_note") {
-        Text(stringResource(R.string.sysinfo_revealing_note), style = MaterialTheme.typography.bodySmall)
-    }
-    item(key = "sysinfo_revealing_all") {
-        AllOnOffButtons(
-            onLabel = stringResource(R.string.sysinfo_revealing_all_on),
-            offLabel = stringResource(R.string.sysinfo_revealing_all_off),
-            onAll = { onUpdate { copy(sysinfoParts = sysinfoParts + revealing) } },
-            offAll = { onUpdate { copy(sysinfoParts = sysinfoParts - revealing) } },
-        )
-    }
-    for (part in SYSINFO_PART_LIST.filter { it.revealing && !it.veryRevealing }) {
-        item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }
-    }
+}
+
+/** The parts, by how much they tell: those that tell little, those that reveal more, and those that say who or where you are. */
+internal val SYSINFO_GROUPS: List<Pair<SettingsCategory, List<fail.terrible.dev.heidrun.SysinfoPart>>> = listOf(
+    SettingsCategory.SYSINFO_LITTLE to SYSINFO_PART_LIST.filter { !it.revealing },
+    SettingsCategory.SYSINFO_REVEALING to SYSINFO_PART_LIST.filter { it.revealing && !it.veryRevealing },
+    SettingsCategory.SYSINFO_VERY_REVEALING to SYSINFO_PART_LIST.filter { it.veryRevealing },
+)
+
+/** Each group's All on and All off, and the note above its parts, if it has one. */
+private val SYSINFO_GROUP_ALL = mapOf(
+    SettingsCategory.SYSINFO_LITTLE to (R.string.sysinfo_parts_all_on to R.string.sysinfo_parts_all_off),
+    SettingsCategory.SYSINFO_REVEALING to (R.string.sysinfo_revealing_all_on to R.string.sysinfo_revealing_all_off),
+    SettingsCategory.SYSINFO_VERY_REVEALING to (R.string.sysinfo_very_revealing_all_on to R.string.sysinfo_very_revealing_all_off),
+)
+private val SYSINFO_GROUP_NOTE = mapOf(
+    SettingsCategory.SYSINFO_REVEALING to R.string.sysinfo_revealing_note,
     // Who you are or where: apart, so turning on the revealing parts doesn't send these.
-    item(key = "sysinfo_hdr_very_revealing") { SettingsSubheading(stringResource(R.string.sysinfo_group_very_revealing)) }
-    item(key = "sysinfo_very_revealing_note") {
-        Text(stringResource(R.string.sysinfo_very_revealing_note), style = MaterialTheme.typography.bodySmall)
+    SettingsCategory.SYSINFO_VERY_REVEALING to R.string.sysinfo_very_revealing_note,
+)
+
+/** A group's page: its note, All on and All off, and a switch for each of its parts. */
+internal fun LazyListScope.sysinfoPartSettings(
+    page: SettingsCategory,
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    onePage: Boolean,
+    /** What each part sends from this phone, by key; null while it's still being read. */
+    preview: Map<String, String?>? = null,
+) {
+    if (!s.sysinfoEnabled) return
+    val parts = SYSINFO_GROUPS.firstOrNull { it.first == page }?.second ?: return
+    val keys = parts.map { it.key }.toSet()
+    val labels = SYSINFO_GROUP_ALL.getValue(page)
+    if (onePage) item(key = "sysinfo_hdr_${page.name}") { SettingsSubheading(stringResource(page.titleRes)) }
+    SYSINFO_GROUP_NOTE[page]?.let { note ->
+        item(key = "sysinfo_note_${page.name}") { Text(stringResource(note), style = MaterialTheme.typography.bodySmall) }
     }
-    item(key = "sysinfo_very_revealing_all") {
+    item(key = "sysinfo_all_${page.name}") {
         AllOnOffButtons(
-            onLabel = stringResource(R.string.sysinfo_very_revealing_all_on),
-            offLabel = stringResource(R.string.sysinfo_very_revealing_all_off),
-            onAll = { onUpdate { copy(sysinfoParts = sysinfoParts + veryRevealing) } },
-            offAll = { onUpdate { copy(sysinfoParts = sysinfoParts - veryRevealing) } },
+            onLabel = stringResource(labels.first),
+            offLabel = stringResource(labels.second),
+            onAll = { onUpdate { copy(sysinfoParts = sysinfoParts + keys) } },
+            offAll = { onUpdate { copy(sysinfoParts = sysinfoParts - keys) } },
         )
     }
-    for (part in SYSINFO_PART_LIST.filter { it.veryRevealing }) {
+    for (part in parts) {
         item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }
     }
 }

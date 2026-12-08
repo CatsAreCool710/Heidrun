@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">Alle onthullende onderdelen uit</string>
     <string name="sysinfo_group_parts">Delen</string>
     <string name="sysinfo_group_format">Hoe het wordt geschreven</string>
+    <string name="sysinfo_group_little">Delen die weinig prijsgeven</string>
+    <string name="sysinfo_group_on">Aan: %1$d van %2$d</string>
     <string name="sysinfo_sizes">Groottes</string>
     <string name="sysinfo_sizes_1024">GB, geteld per 1024</string>
     <string name="sysinfo_sizes_1000">GB, geteld per 1000, zoals Androids Instellingen</string>

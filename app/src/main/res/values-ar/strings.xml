@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">إيقاف كل الأجزاء الكاشفة</string>
     <string name="sysinfo_group_parts">الأجزاء</string>
     <string name="sysinfo_group_format">طريقة الكتابة</string>
+    <string name="sysinfo_group_little">أجزاء تكشف القليل</string>
+    <string name="sysinfo_group_on">المفعّلة: %1$d من %2$d</string>
     <string name="sysinfo_sizes">الأحجام</string>
     <string name="sysinfo_sizes_1024">GB، بحساب 1024</string>
     <string name="sysinfo_sizes_1000">GB، بحساب 1000، كما تعرضها إعدادات Android</string>

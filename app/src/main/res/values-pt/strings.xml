@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">Todas as partes reveladoras desativadas</string>
     <string name="sysinfo_group_parts">Partes</string>
     <string name="sysinfo_group_format">Como é escrito</string>
+    <string name="sysinfo_group_little">Partes que revelam pouco</string>
+    <string name="sysinfo_group_on">Ativadas: %1$d de %2$d</string>
     <string name="sysinfo_sizes">Tamanhos</string>
     <string name="sysinfo_sizes_1024">GB, contados em 1024</string>
     <string name="sysinfo_sizes_1000">GB, contados em 1000, como nas Definições do Android</string>

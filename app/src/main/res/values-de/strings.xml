@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">Alle aufschlussreichen Teile aus</string>
     <string name="sysinfo_group_parts">Teile</string>
     <string name="sysinfo_group_format">Wie es geschrieben wird</string>
+    <string name="sysinfo_group_little">Teile, die wenig verraten</string>
+    <string name="sysinfo_group_on">An: %1$d von %2$d</string>
     <string name="sysinfo_sizes">Größen</string>
     <string name="sysinfo_sizes_1024">GB, in 1024ern gezählt</string>
     <string name="sysinfo_sizes_1000">GB, in 1000ern gezählt, wie in Androids Einstellungen</string>

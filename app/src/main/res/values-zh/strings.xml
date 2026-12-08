@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">透露更多的部分全部关闭</string>
     <string name="sysinfo_group_parts">部分</string>
     <string name="sysinfo_group_format">书写方式</string>
+    <string name="sysinfo_group_little">透露较少的部分</string>
+    <string name="sysinfo_group_on">已开启：%1$d/%2$d</string>
     <string name="sysinfo_sizes">大小</string>
     <string name="sysinfo_sizes_1024">GB（按 1024 计算）</string>
     <string name="sysinfo_sizes_1000">GB（按 1000 计算，与 Android 设置一致）</string>

@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">詳しく明かす項目をすべてオフ</string>
     <string name="sysinfo_group_parts">項目</string>
     <string name="sysinfo_group_format">書き方</string>
+    <string name="sysinfo_group_little">あまり明かさない項目</string>
+    <string name="sysinfo_group_on">オン: %1$d / %2$d</string>
     <string name="sysinfo_sizes">サイズ</string>
     <string name="sysinfo_sizes_1024">GB（1024 単位で計算）</string>
     <string name="sysinfo_sizes_1000">GB（1000 単位、Android の設定と同じ）</string>

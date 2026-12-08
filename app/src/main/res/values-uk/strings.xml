@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">Усі розкривні частини вимк.</string>
     <string name="sysinfo_group_parts">Частини</string>
     <string name="sysinfo_group_format">Як записується</string>
+    <string name="sysinfo_group_little">Частини, що розкривають мало</string>
+    <string name="sysinfo_group_on">Увімкнено: %1$d з %2$d</string>
     <string name="sysinfo_sizes">Розміри</string>
     <string name="sysinfo_sizes_1024">ГБ, по 1024</string>
     <string name="sysinfo_sizes_1000">ГБ, по 1000, як у налаштуваннях Android</string>

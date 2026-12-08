@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">All revealing parts off</string>
     <string name="sysinfo_group_parts">Parts</string>
     <string name="sysinfo_group_format">How it\'s written</string>
+    <string name="sysinfo_group_little">Parts that reveal little</string>
+    <string name="sysinfo_group_on">On: %1$d of %2$d</string>
     <string name="sysinfo_sizes">Sizes</string>
     <string name="sysinfo_sizes_1024">GB, counted in 1024s</string>
     <string name="sysinfo_sizes_1000">GB, counted in 1000s, as Android\'s Settings shows</string>

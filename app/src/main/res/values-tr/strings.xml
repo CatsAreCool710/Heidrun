@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">Tüm açığa vuran bölümler kapalı</string>
     <string name="sysinfo_group_parts">Parçalar</string>
     <string name="sysinfo_group_format">Nasıl yazılır</string>
+    <string name="sysinfo_group_little">Az şey açığa vuran parçalar</string>
+    <string name="sysinfo_group_on">Açık: %1$d / %2$d</string>
     <string name="sysinfo_sizes">Boyutlar</string>
     <string name="sysinfo_sizes_1024">GB, 1024\'lük</string>
     <string name="sysinfo_sizes_1000">GB, 1000\'lik, Android Ayarlar\'daki gibi</string>

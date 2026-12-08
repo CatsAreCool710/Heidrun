@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">더 드러내는 항목 모두 끄기</string>
     <string name="sysinfo_group_parts">항목</string>
     <string name="sysinfo_group_format">표기 방식</string>
+    <string name="sysinfo_group_little">적게 드러내는 항목</string>
+    <string name="sysinfo_group_on">켜짐: %1$d / %2$d</string>
     <string name="sysinfo_sizes">크기</string>
     <string name="sysinfo_sizes_1024">GB(1024 단위)</string>
     <string name="sysinfo_sizes_1000">GB(1000 단위, Android 설정과 같음)</string>

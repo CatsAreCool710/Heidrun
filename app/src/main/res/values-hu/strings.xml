@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">Minden többet eláruló rész ki</string>
     <string name="sysinfo_group_parts">Részek</string>
     <string name="sysinfo_group_format">Hogyan írja</string>
+    <string name="sysinfo_group_little">Keveset eláruló részek</string>
+    <string name="sysinfo_group_on">Bekapcsolva: %1$d / %2$d</string>
     <string name="sysinfo_sizes">Méretek</string>
     <string name="sysinfo_sizes_1024">GB, 1024-es számolással</string>
     <string name="sysinfo_sizes_1000">GB, 1000-es számolással, ahogy az Android Beállítások mutatja</string>

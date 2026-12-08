@@ -568,6 +568,10 @@ enum class SettingsCategory(
     SOUNDS_CONNECTION(R.string.sound_group_connection, R.string.sound_group_connection, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_NOTIFY_FILES(R.string.sound_group_notify_files, R.string.sound_group_notify_files, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_SNOTES(R.string.sound_group_snotes, R.string.sound_group_snotes, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    // System info's parts, by how much they tell, each a page opened from System info.
+    SYSINFO_LITTLE(R.string.sysinfo_group_little, R.string.sysinfo_group_little, Icons.Filled.Info, parent = SYSINFO),
+    SYSINFO_REVEALING(R.string.sysinfo_group_revealing, R.string.sysinfo_group_revealing, Icons.Filled.Info, parent = SYSINFO),
+    SYSINFO_VERY_REVEALING(R.string.sysinfo_group_very_revealing, R.string.sysinfo_group_very_revealing, Icons.Filled.Info, parent = SYSINFO),
     // What's read aloud, kind by kind, a page opened from Accessibility.
     SPEECH_LEVELS(R.string.speech_levels_title, R.string.speech_levels_title, Icons.Filled.Accessibility, parent = ACCESSIBILITY),
     // Each group of server notices, a page opened from Server notices.
@@ -742,6 +746,7 @@ internal object SettingTargets {
     val dcc = SettingTarget(SettingsCategory.MEDIA, "set_86")
     val keepHistory = SettingTarget(SettingsCategory.KEPT_HISTORY, "keep_history")
     val logging = SettingTarget(SettingsCategory.LOGGING, "set_74")
+    val sysinfo = SettingTarget(SettingsCategory.SYSINFO, "sysinfo_enabled")
 }
 
 /**

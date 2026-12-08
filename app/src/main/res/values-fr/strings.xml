@@ -431,6 +431,8 @@
     <string name="sysinfo_revealing_all_off">Toutes les parties révélatrices désactivées</string>
     <string name="sysinfo_group_parts">Parties</string>
     <string name="sysinfo_group_format">Mise en forme</string>
+    <string name="sysinfo_group_little">Parties qui en disent peu</string>
+    <string name="sysinfo_group_on">Activées : %1$d sur %2$d</string>
     <string name="sysinfo_sizes">Tailles</string>
     <string name="sysinfo_sizes_1024">Go, comptés par 1024</string>
     <string name="sysinfo_sizes_1000">Go, comptés par 1000, comme dans les Paramètres d\'Android</string>

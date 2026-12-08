@@ -383,6 +383,9 @@
     <string name="snote_group_opers">Operatori</string>
     <string name="snote_group_bans">Ban e kill</string>
     <string name="snote_group_servers">Server</string>
+    <string name="snote_groups_heading">Ogni tipo di avviso</string>
+    <string name="snote_group_shown">Mostrati: %1$d di %2$d</string>
+    <string name="snote_group_notify_on">Notifiche attive: %1$d di %2$d</string>
     <string name="snote_read">Mostra e leggi ad alta voce</string>
     <string name="snote_show">Solo mostra</string>
     <string name="snote_hide">Nascondi</string>

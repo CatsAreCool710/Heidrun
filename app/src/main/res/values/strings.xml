@@ -383,6 +383,9 @@
     <string name="snote_group_opers">Operators</string>
     <string name="snote_group_bans">Bans and kills</string>
     <string name="snote_group_servers">Servers</string>
+    <string name="snote_groups_heading">Each kind of notice</string>
+    <string name="snote_group_shown">Shown: %1$d of %2$d</string>
+    <string name="snote_group_notify_on">Notifications on: %1$d of %2$d</string>
     <string name="snote_read">Show and read aloud</string>
     <string name="snote_show">Show only</string>
     <string name="snote_hide">Hide</string>

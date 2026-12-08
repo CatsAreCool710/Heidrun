@@ -383,6 +383,9 @@
     <string name="snote_group_opers">Операторы</string>
     <string name="snote_group_bans">Баны и kill</string>
     <string name="snote_group_servers">Серверы</string>
+    <string name="snote_groups_heading">Каждый вид уведомлений</string>
+    <string name="snote_group_shown">Показано: %1$d из %2$d</string>
+    <string name="snote_group_notify_on">Включено уведомлений: %1$d из %2$d</string>
     <string name="snote_read">Показывать и читать вслух</string>
     <string name="snote_show">Только показывать</string>
     <string name="snote_hide">Скрывать</string>

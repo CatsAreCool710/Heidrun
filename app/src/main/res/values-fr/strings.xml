@@ -383,6 +383,9 @@
     <string name="snote_group_opers">Opérateurs</string>
     <string name="snote_group_bans">Bans et kills</string>
     <string name="snote_group_servers">Serveurs</string>
+    <string name="snote_groups_heading">Chaque type d\'avis</string>
+    <string name="snote_group_shown">Affichés : %1$d sur %2$d</string>
+    <string name="snote_group_notify_on">Notifications activées : %1$d sur %2$d</string>
     <string name="snote_read">Afficher et lire à voix haute</string>
     <string name="snote_show">Afficher seulement</string>
     <string name="snote_hide">Masquer</string>

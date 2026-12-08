@@ -383,6 +383,9 @@
     <string name="snote_group_opers">オペレーター</string>
     <string name="snote_group_bans">BAN と KILL</string>
     <string name="snote_group_servers">サーバー</string>
+    <string name="snote_groups_heading">通知の種類ごと</string>
+    <string name="snote_group_shown">表示: %1$d / %2$d</string>
+    <string name="snote_group_notify_on">オンの通知: %1$d / %2$d</string>
     <string name="snote_read">表示して読み上げる</string>
     <string name="snote_show">表示のみ</string>
     <string name="snote_hide">非表示</string>

@@ -477,22 +477,27 @@ private fun SoundGroupButton(
         if (s.appSoundsEnabled) stringResource(R.string.sound_group_sounds_on, toggles.count { it !in s.appSoundsOff }, toggles.size) else null,
         if (s.appHapticsEnabled) stringResource(R.string.sound_group_vibrations_on, toggles.count { it !in s.appHapticsOff }, toggles.size) else null,
     ).joinToString(", ")
+    CountsButton(title, counts, onOpen, listOfNotNull(
+        if (s.appSoundsEnabled) stringResource(R.string.setting_all_sounds_on) to { onUpdate { copy(appSoundsOff = appSoundsOff - toggles) } } else null,
+        if (s.appSoundsEnabled) stringResource(R.string.setting_all_sounds_off) to { onUpdate { copy(appSoundsOff = appSoundsOff + toggles) } } else null,
+        if (s.appHapticsEnabled) stringResource(R.string.setting_all_vibrations_on) to { onUpdate { copy(appHapticsOff = appHapticsOff - toggles) } } else null,
+        if (s.appHapticsEnabled) stringResource(R.string.setting_all_vibrations_off) to { onUpdate { copy(appHapticsOff = appHapticsOff + toggles) } } else null,
+    ))
+}
+
+/**
+ * A button opening a page of settings, read with how many of them are on, such as "Sounds on:
+ * 3 of 9", and with [actions], each a label and what it does, to change them without opening it.
+ */
+@androidx.compose.runtime.Composable
+internal fun CountsButton(title: String, counts: String, onOpen: () -> Unit, actions: List<Pair<String, () -> Unit>>) {
     val feedback = LocalFeedback.current
-    val soundsOn = stringResource(R.string.setting_all_sounds_on)
-    val soundsOff = stringResource(R.string.setting_all_sounds_off)
-    val vibrationsOn = stringResource(R.string.setting_all_vibrations_on)
-    val vibrationsOff = stringResource(R.string.setting_all_vibrations_off)
-    val actions = listOfNotNull(
-        if (s.appSoundsEnabled) CustomAccessibilityAction(soundsOn) { feedback(soundsOn); onUpdate { copy(appSoundsOff = appSoundsOff - toggles) }; true } else null,
-        if (s.appSoundsEnabled) CustomAccessibilityAction(soundsOff) { feedback(soundsOff); onUpdate { copy(appSoundsOff = appSoundsOff + toggles) }; true } else null,
-        if (s.appHapticsEnabled) CustomAccessibilityAction(vibrationsOn) { feedback(vibrationsOn); onUpdate { copy(appHapticsOff = appHapticsOff - toggles) }; true } else null,
-        if (s.appHapticsEnabled) CustomAccessibilityAction(vibrationsOff) { feedback(vibrationsOff); onUpdate { copy(appHapticsOff = appHapticsOff + toggles) }; true } else null,
-    )
+    val custom = actions.map { (label, act) -> CustomAccessibilityAction(label) { feedback(label); act(); true } }
     Column(Modifier.fillMaxWidth()) {
-        KitButton(label = title, onClick = onOpen, description = "$title, $counts",
-            modifier = Modifier.semantics { customActions = actions })
+        KitButton(label = title, onClick = onOpen, description = if (counts.isEmpty()) title else "$title, $counts",
+            modifier = Modifier.semantics { customActions = custom })
         // Read with the button, so not again on its own.
-        Text(counts, style = MaterialTheme.typography.bodySmall, modifier = Modifier.clearAndSetSemantics {})
+        if (counts.isNotEmpty()) Text(counts, style = MaterialTheme.typography.bodySmall, modifier = Modifier.clearAndSetSemantics {})
     }
 }
 

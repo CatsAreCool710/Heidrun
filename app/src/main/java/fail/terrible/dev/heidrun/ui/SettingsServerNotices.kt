@@ -38,23 +38,25 @@ import fail.terrible.dev.heidrun.ui.kit.KitButton
 /** How a kind of server notice is shown. */
 private enum class SnoteShown { READ, SHOW, HIDE }
 
-/** The kinds, grouped as the page lists them. */
-private val SNOTE_GROUPS = listOf(
-    R.string.snote_group_people to listOf(ServerNoteKind.CONNECT, ServerNoteKind.EXIT, ServerNoteKind.NICK, ServerNoteKind.WHOIS),
-    R.string.snote_group_opers to listOf(ServerNoteKind.OPER, ServerNoteKind.OPER_FAILED, ServerNoteKind.OVERRIDE, ServerNoteKind.REHASH),
-    R.string.snote_group_bans to listOf(ServerNoteKind.KILL, ServerNoteKind.BAN, ServerNoteKind.UNBAN, ServerNoteKind.FLOOD),
-    R.string.snote_group_servers to listOf(ServerNoteKind.NETSPLIT, ServerNoteKind.LINK),
+/** The kinds, grouped, each group a page of its own. */
+internal val SNOTE_GROUPS: List<Pair<SettingsCategory, List<ServerNoteKind>>> = listOf(
+    SettingsCategory.SNOTES_PEOPLE to listOf(ServerNoteKind.CONNECT, ServerNoteKind.EXIT, ServerNoteKind.NICK, ServerNoteKind.WHOIS),
+    SettingsCategory.SNOTES_OPERS to listOf(ServerNoteKind.OPER, ServerNoteKind.OPER_FAILED, ServerNoteKind.OVERRIDE, ServerNoteKind.REHASH),
+    SettingsCategory.SNOTES_BANS to listOf(ServerNoteKind.KILL, ServerNoteKind.BAN, ServerNoteKind.UNBAN, ServerNoteKind.FLOOD),
+    SettingsCategory.SNOTES_SERVERS to listOf(ServerNoteKind.NETSPLIT, ServerNoteKind.LINK),
 )
 
 /**
  * Server notices, opened from Notifications: for an operator, what each kind of server notice does, shown
  * and read, shown only or hidden, with a sound and a notification of its own. Only in Heidrun:
- * the server and other clients still get every notice.
+ * the server and other clients still get every notice. The kinds are in groups, each a page
+ * opened from a button here; on one page, each group follows.
  */
 internal fun LazyListScope.serverNoticeSettings(
     s: UiSettings,
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
+    onOpen: (SettingsCategory) -> Unit = {},
 ) {
     if (onePage) item(key = "hdr_SNOTES") { OnePageHeader(SettingsCategory.SNOTES) }
     item(key = "snote_intro") {
@@ -90,10 +92,44 @@ internal fun LazyListScope.serverNoticeSettings(
             offAll = { onUpdate { copy(snoteNotify = snoteNotify - keys) } },
         )
     }
-    for ((group, kinds) in SNOTE_GROUPS) {
-        item(key = "snote_hdr_$group") { SettingsSubheading(stringResource(group)) }
-        for (kind in kinds) item(key = "snote_" + kind.key) { KindRows(kind, s, onUpdate) }
-    }
+    if (onePage) return
+    item(key = "snote_groups_hdr") { SettingsSubheading(stringResource(R.string.snote_groups_heading)) }
+    for ((page, kinds) in SNOTE_GROUPS) item(key = "snote_open_${page.name}") { SnoteGroupButton(page, kinds, s, onUpdate) { onOpen(page) } }
+}
+
+/** A group's page: each of its kinds, how it's shown, its sound, notification and where it's read. */
+internal fun LazyListScope.snoteGroupSettings(
+    page: SettingsCategory,
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    onePage: Boolean,
+) {
+    val kinds = SNOTE_GROUPS.firstOrNull { it.first == page }?.second ?: return
+    if (onePage) item(key = "snote_hdr_${page.name}") { SettingsSubheading(stringResource(page.titleRes)) }
+    for (kind in kinds) item(key = "snote_" + kind.key) { KindRows(kind, s, onUpdate) }
+}
+
+/** A group's button, saying how many of its kinds are shown, sound and notify, and switching those. */
+@androidx.compose.runtime.Composable
+private fun SnoteGroupButton(
+    page: SettingsCategory,
+    kinds: List<ServerNoteKind>,
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    onOpen: () -> Unit,
+) {
+    val keys = kinds.map { it.key }.toSet()
+    val counts = listOf(
+        stringResource(R.string.snote_group_shown, keys.count { it !in s.snoteHidden }, keys.size),
+        stringResource(R.string.sound_group_sounds_on, keys.count { it in s.snoteSound }, keys.size),
+        stringResource(R.string.snote_group_notify_on, keys.count { it in s.snoteNotify }, keys.size),
+    ).joinToString(", ")
+    CountsButton(stringResource(page.titleRes), counts, onOpen, listOf(
+        stringResource(R.string.setting_all_sounds_on) to { onUpdate { copy(snoteSound = snoteSound + keys) } },
+        stringResource(R.string.setting_all_sounds_off) to { onUpdate { copy(snoteSound = snoteSound - keys) } },
+        stringResource(R.string.snote_all_notify_on) to { onUpdate { copy(snoteNotify = snoteNotify + keys) } },
+        stringResource(R.string.snote_all_notify_off) to { onUpdate { copy(snoteNotify = snoteNotify - keys) } },
+    ))
 }
 
 /** Where a line shows, as [ShownWhere]: for server notices, invites and errors alike. */

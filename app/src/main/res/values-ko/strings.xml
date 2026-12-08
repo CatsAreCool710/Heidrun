@@ -383,6 +383,9 @@
     <string name="snote_group_opers">운영자</string>
     <string name="snote_group_bans">차단과 강제 종료</string>
     <string name="snote_group_servers">서버</string>
+    <string name="snote_groups_heading">알림 종류별</string>
+    <string name="snote_group_shown">표시: %1$d / %2$d</string>
+    <string name="snote_group_notify_on">켜진 알림: %1$d / %2$d</string>
     <string name="snote_read">표시하고 읽기</string>
     <string name="snote_show">표시만</string>
     <string name="snote_hide">숨기기</string>

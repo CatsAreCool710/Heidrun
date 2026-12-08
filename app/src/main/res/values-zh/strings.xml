@@ -383,6 +383,9 @@
     <string name="snote_group_opers">管理员</string>
     <string name="snote_group_bans">封禁与踢出</string>
     <string name="snote_group_servers">服务器</string>
+    <string name="snote_groups_heading">每种通知</string>
+    <string name="snote_group_shown">显示：%1$d/%2$d</string>
+    <string name="snote_group_notify_on">已开启的通知：%1$d/%2$d</string>
     <string name="snote_read">显示并朗读</string>
     <string name="snote_show">仅显示</string>
     <string name="snote_hide">隐藏</string>

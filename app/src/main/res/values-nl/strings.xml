@@ -383,6 +383,9 @@
     <string name="snote_group_opers">Operators</string>
     <string name="snote_group_bans">Bans en kills</string>
     <string name="snote_group_servers">Servers</string>
+    <string name="snote_groups_heading">Elk soort melding</string>
+    <string name="snote_group_shown">Getoond: %1$d van %2$d</string>
+    <string name="snote_group_notify_on">Meldingen aan: %1$d van %2$d</string>
     <string name="snote_read">Tonen en voorlezen</string>
     <string name="snote_show">Alleen tonen</string>
     <string name="snote_hide">Verbergen</string>

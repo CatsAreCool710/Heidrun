@@ -573,7 +573,11 @@ fun SettingsScreen(
             }
 
             if (onePage || current == SettingsCategory.SNOTES) {
-                serverNoticeSettings(s, onUpdate, onePage)
+                serverNoticeSettings(s, onUpdate, onePage, onOpen = { picked = it })
+            }
+            // Each group of server notices, a page of its own; on one page, each after Server notices.
+            for ((page, _) in SNOTE_GROUPS) {
+                if (onePage || current == page) snoteGroupSettings(page, s, onUpdate, onePage)
             }
 
             if (onePage || current == SettingsCategory.SOUNDS) {

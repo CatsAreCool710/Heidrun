@@ -383,6 +383,9 @@
     <string name="snote_group_opers">المشغّلون</string>
     <string name="snote_group_bans">الحظر والطرد</string>
     <string name="snote_group_servers">الخوادم</string>
+    <string name="snote_groups_heading">كل نوع من الإشعارات</string>
+    <string name="snote_group_shown">المعروضة: %1$d من %2$d</string>
+    <string name="snote_group_notify_on">الإشعارات المفعّلة: %1$d من %2$d</string>
     <string name="snote_read">عرض وقراءة بصوت عالٍ</string>
     <string name="snote_show">عرض فقط</string>
     <string name="snote_hide">إخفاء</string>

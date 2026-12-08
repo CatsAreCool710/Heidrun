@@ -383,6 +383,9 @@
     <string name="snote_group_opers">Operátorok</string>
     <string name="snote_group_bans">Kitiltások és kidobások</string>
     <string name="snote_group_servers">Szerverek</string>
+    <string name="snote_groups_heading">Az értesítések fajtái</string>
+    <string name="snote_group_shown">Megjelenítve: %1$d / %2$d</string>
+    <string name="snote_group_notify_on">Bekapcsolt értesítések: %1$d / %2$d</string>
     <string name="snote_read">Megjelenítés és felolvasás</string>
     <string name="snote_show">Csak megjelenítés</string>
     <string name="snote_hide">Elrejtés</string>

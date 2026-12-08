@@ -383,6 +383,9 @@
     <string name="snote_group_opers">Operatörler</string>
     <string name="snote_group_bans">Yasaklar ve kill’ler</string>
     <string name="snote_group_servers">Sunucular</string>
+    <string name="snote_groups_heading">Her bildirim türü</string>
+    <string name="snote_group_shown">Gösterilen: %1$d / %2$d</string>
+    <string name="snote_group_notify_on">Açık bildirimler: %1$d / %2$d</string>
     <string name="snote_read">Göster ve sesli oku</string>
     <string name="snote_show">Yalnızca göster</string>
     <string name="snote_hide">Gizle</string>

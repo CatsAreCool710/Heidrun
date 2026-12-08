@@ -48,7 +48,7 @@ Different people notice different things. A flash is no use to someone who can't
 | `sound <name>` | One of Heidrun's own sounds, such as `sound mention` or `sound join`, with its caption when **Captions for sounds** is on. | People who can hear it, and, through the caption, people who can't. |
 | `speak <text>` | Said through the screen reader or Heidrun's voice. | People listening. See [Speaking](#speaking-for-what-isnt-on-screen). |
 
-The names `sound` knows are: message, action, notice, private, mention, highlight, join, part, quit, nick, topic, typing, invite, kick, dcc, online, offline, connected, disconnected, op, deop, voice, devoice, banned, locked, netsplit, knock, identify, identified, identifyfailed and memo. A name it doesn't know is ignored.
+The names `sound` knows are: message, action, notice, private, mention, highlight, join, part, quit, nick, topic, typing, invite, kick, dcc, online, offline, connected, disconnected, op, deop, voice, devoice, banned, locked, netsplit, knock, identify, identified, identifyfailed, memo, wallops, connectfailed, sendfailed, away, ctcp, dccdone, dccfailed, encrypted, unencrypted, laghigh and lagok. A name it doesn't know is ignored.
 
 Each one follows the person's own settings:
 

@@ -75,6 +75,17 @@ The setting is the sound's name in Settings, In-app sounds.
 | `snote_exit` | Someone leaves the server | For operators: a server notice that someone left. |
 | `snote_alert` | A kill, ban, flood or failed oper attempt | For operators: a server notice of trouble. |
 | `snote` | Other server notices for operators | For operators: any other server notice. |
+| `wallops` | Wallops | A wallops, globops, locops or operwall message. |
+| `connect_failed` | Couldn't connect | Connecting to a network fails, once until it connects again. |
+| `send_failed` | Couldn't send | The server refuses a message you sent. |
+| `away` | They're away | Someone you message is away. |
+| `ctcp` | CTCP requests | Someone sends you a CTCP request, such as VERSION. |
+| `dcc_done` | Files sent or received | A file transfer finishes. |
+| `dcc_failed` | File transfers failed | A file transfer fails. |
+| `encrypted` | Encryption on | A conversation or channel becomes encrypted, by OTR or +AGE. |
+| `unencrypted` | Encryption off | Encryption ends in a conversation or channel. |
+| `lag_high` | Lag high | Lag to a network goes over 5 seconds. |
+| `lag_ok` | Lag back to normal | Lag goes back under 2 seconds. |
 
 ## 3. Write theme.txt
 

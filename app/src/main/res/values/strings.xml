@@ -298,6 +298,7 @@
     <string name="typing_in">%1$s is typing in %2$s</string>
     <string name="setting_sound_typing">Someone typing</string>
     <string name="setting_sound_away">They\'re away</string>
+    <string name="setting_sound_ctcp">CTCP requests</string>
     <string name="setting_sound_notify_online">Notify list: online</string>
     <string name="setting_sound_notify_offline">Notify list: offline</string>
     <string name="setting_sound_invite">Invites</string>

@@ -356,6 +356,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
 
         is IrcEvent.CtcpExchange -> {
             // Request and reply are shown as a pair, in the buffer the user is looking at
+            playAppSound(AppSound.CTCP, ev.fromNick)
             val destKey = currentBufferOrServer(netId)
             ensureBuffer(destKey)
             val myNick = _state.value.connections[netId]?.myNick ?: _state.value.myNick

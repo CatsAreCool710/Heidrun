@@ -439,6 +439,10 @@ def heidrun_sounds():
     aw = Score(0.5, "snd_away")
     aw.pluck(0, note("A4"), 0.3).pluck(0.15, note("E4"), 0.3).pluck(0.3, note("E4"), 0.4)
     put("snd_away", aw, lambda s: strings(s, 0.6, 0.3), quiet=True)
+    # A CTCP request: the server's two bursts, then a pluck, as asked of you.
+    ct = Score(0.5, "snd_ctcp")
+    ct.knock(0, 14, gain=0.6).knock(0.065, 14, gain=0.6).pluck(0.14, note("E5"), 0.3)
+    put("snd_ctcp", ct, lambda s: fade_h(s, 0, 0.4, 0.15), quiet=True)
     return out
 
 

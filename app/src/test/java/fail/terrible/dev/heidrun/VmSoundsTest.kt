@@ -100,6 +100,14 @@ class VmSoundsTest : VmTest() {
     }
 
     @Test
+    fun aCtcpRequestSounds() {
+        val h = app { copy(appSoundsEnabled = true, appSoundsOff = emptySet()) }
+        h.hear(":bob!b@h PRIVMSG me :VERSION")
+        h.waitFor { h.played(AppSound.CTCP) }
+        assertTrue(h.played(AppSound.CTCP))
+    }
+
+    @Test
     fun withSoundsOffNothingPlays() {
         val h = app()
         h.join("#c", "alice")

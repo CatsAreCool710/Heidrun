@@ -298,6 +298,7 @@
     <string name="typing_in">%1$s écrit dans %2$s</string>
     <string name="setting_sound_typing">Quelqu\'un écrit</string>
     <string name="setting_sound_away">Absent</string>
+    <string name="setting_sound_ctcp">Requêtes CTCP</string>
     <string name="setting_sound_notify_online">Liste de suivi : en ligne</string>
     <string name="setting_sound_notify_offline">Liste de suivi : hors ligne</string>
     <string name="setting_sound_invite">Invitations</string>

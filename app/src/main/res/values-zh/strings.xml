@@ -298,6 +298,7 @@
     <string name="typing_in">%1$s 正在 %2$s 中输入</string>
     <string name="setting_sound_typing">有人正在输入</string>
     <string name="setting_sound_away">对方离开</string>
+    <string name="setting_sound_ctcp">CTCP 请求</string>
     <string name="setting_sound_notify_online">通知列表：上线</string>
     <string name="setting_sound_notify_offline">通知列表：下线</string>
     <string name="setting_sound_invite">邀请</string>

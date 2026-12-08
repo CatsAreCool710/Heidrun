@@ -298,6 +298,7 @@
     <string name="typing_in">%1$s tippt in %2$s</string>
     <string name="setting_sound_typing">Jemand tippt</string>
     <string name="setting_sound_away">Abwesend</string>
+    <string name="setting_sound_ctcp">CTCP-Anfragen</string>
     <string name="setting_sound_notify_online">Benachrichtigungsliste: online</string>
     <string name="setting_sound_notify_offline">Benachrichtigungsliste: offline</string>
     <string name="setting_sound_invite">Einladungen</string>

@@ -85,7 +85,8 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     WALLOPS(R.raw.snd_wallops, "WALLOPS", R.string.setting_sound_wallops),
     CONNECT_FAILED(R.raw.snd_connect_failed, "CONNECT_FAILED", R.string.setting_sound_connect_failed),
     SEND_FAILED(R.raw.snd_send_failed, "SEND_FAILED", R.string.setting_sound_send_failed),
-    AWAY(R.raw.snd_away, "AWAY", R.string.setting_sound_away);
+    AWAY(R.raw.snd_away, "AWAY", R.string.setting_sound_away),
+    CTCP(R.raw.snd_ctcp, "CTCP", R.string.setting_sound_ctcp);
 
     companion object {
         /** One entry per setting, in the order Settings lists them. */
@@ -95,7 +96,7 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
          * Sounds added since 1.9.7, by [toggle]: off to start with, and off for settings saved before
          * they were added too, so an update doesn't start a new sound playing.
          */
-        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED", "SEND_FAILED", "AWAY")
+        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED", "SEND_FAILED", "AWAY", "CTCP")
     }
 }
 

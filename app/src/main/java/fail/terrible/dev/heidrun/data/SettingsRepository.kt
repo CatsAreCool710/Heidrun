@@ -957,9 +957,11 @@ data class NetworkProfile(
             port = port,
             useTls = useTls,
             allowInvalidCerts = allowInvalidCerts,
-            nick = nick,
-            altNick = altNick,
-            username = username,
+            // One word each, as a space would split the line they go in: as saved before the form
+            // joined them.
+            nick = nick.ircWord(),
+            altNick = altNick?.ircWord()?.takeIf { it.isNotEmpty() },
+            username = username.ircWord(),
             realname = realname,
             serverPassword = serverPasswordOverride ?: serverPassword,
             sasl = sasl,
@@ -991,3 +993,6 @@ data class NetworkProfile(
         )
     }
 }
+
+/** [this] as one word, as a nick or username must be: spaces inside it become underscores. */
+internal fun String.ircWord(): String = trim().replace(Regex("\\s+"), "_")

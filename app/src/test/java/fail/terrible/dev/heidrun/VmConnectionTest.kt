@@ -163,4 +163,11 @@ class VmConnectionTest : VmTest() {
         assertTrue(h.lines("#c").toString(), h.lines("#c").none { "waves" in it })
         assertTrue(h.lines("bob").toString(), h.lines("bob").none { "hi there" in it })
     }
+
+    @Test
+    fun aSpaceInTheNickOrUsernameDoesNotSplitTheRegistration() {
+        val h = app(profile = { copy(nick = "my nick", altNick = "my  alt", username = "jeremiah t") })
+        h.sent { it == "NICK my_nick" }
+        h.sent { it.startsWith("USER jeremiah_t 0 * :") }
+    }
 }

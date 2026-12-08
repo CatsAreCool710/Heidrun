@@ -26,6 +26,7 @@ import fail.terrible.dev.heidrun.CapPrefs
 import fail.terrible.dev.heidrun.ClientCertFormat
 import fail.terrible.dev.heidrun.data.AutoJoinChannel
 import fail.terrible.dev.heidrun.data.NetworkProfile
+import fail.terrible.dev.heidrun.data.ircWord
 import fail.terrible.dev.heidrun.connection.ProxyConfig
 
 /**
@@ -230,9 +231,9 @@ internal class NetworkEditForm(n0: NetworkProfile) {
             tlsClientCertId = tlsClientCertId,
             tlsClientCertLabel = tlsClientCertLabel.trim().takeIf { it.isNotBlank() },
             autoClientCert = autoClientCert,
-            nick = nick.trim().ifBlank { "HeidrunUser" },
-            altNick = altNick.trim().takeIf { it.isNotBlank() },
-            username = username.trim().ifBlank { "heidrun" },
+            nick = nick.ircWord().ifBlank { "HeidrunUser" },
+            altNick = altNick.ircWord().takeIf { it.isNotBlank() },
+            username = username.ircWord().ifBlank { "heidrun" },
             realname = realname.trim().ifBlank { "Heidrun IRC for Android" },
             saslEnabled = saslEnabled,
             saslMechanism = saslMechanism,

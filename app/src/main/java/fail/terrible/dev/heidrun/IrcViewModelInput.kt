@@ -1094,7 +1094,12 @@ private suspend fun IrcViewModel.runSingleInput(
                     return
                 }
 
-                val target = if (bufferName == "*server*") return else bufferName
+                // The server window and the raw log are not message targets, as for typed text.
+                if (isPseudoBuffer(bufferName)) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_server_buffer_text), isLocal = true, doNotify = false)
+                    return
+                }
+                val target = bufferName
                 if (ageOn(netId, target)) {
                     append(currentKey, from = null, doNotify = false,
                         text = "*** " + appContext.getString(R.string.vm_age_no_action, target))
@@ -1138,7 +1143,12 @@ private suspend fun IrcViewModel.runSingleInput(
                     return
                 }
 
-                val target = if (bufferName == "*server*") return else bufferName
+                // The server window and the raw log are not message targets, as for typed text.
+                if (isPseudoBuffer(bufferName)) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_server_buffer_text), isLocal = true, doNotify = false)
+                    return
+                }
+                val target = bufferName
                 if (ageOn(netId, target)) {
                     append(currentKey, from = null, doNotify = false,
                         text = "*** " + appContext.getString(R.string.vm_age_no_action, target))

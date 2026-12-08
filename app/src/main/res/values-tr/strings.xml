@@ -743,6 +743,7 @@
     <string name="setting_sound_own_actions">Eylemleriniz</string>
     <string name="setting_sound_notices">Bildirimler (notice)</string>
     <string name="setting_sound_own_notices">Bildirimleriniz (notice)</string>
+    <string name="setting_sound_send_failed">Gönderilemedi</string>
     <string name="setting_sound_own_private">Özel mesajlarınız</string>
     <string name="setting_sound_joins">Katılmalar</string>
     <string name="setting_sound_parts">Ayrılmalar</string>

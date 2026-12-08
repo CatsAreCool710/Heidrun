@@ -743,6 +743,7 @@
     <string name="setting_sound_own_actions">Saját műveleteid</string>
     <string name="setting_sound_notices">Értesítők</string>
     <string name="setting_sound_own_notices">Saját értesítőid</string>
+    <string name="setting_sound_send_failed">Nem sikerült elküldeni</string>
     <string name="setting_sound_own_private">Saját privát üzeneteid</string>
     <string name="setting_sound_joins">Belépések</string>
     <string name="setting_sound_parts">Kilépések</string>

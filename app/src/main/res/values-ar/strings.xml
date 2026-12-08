@@ -743,6 +743,7 @@
     <string name="setting_sound_own_actions">إجراءاتك</string>
     <string name="setting_sound_notices">التنبيهات</string>
     <string name="setting_sound_own_notices">تنبيهاتك</string>
+    <string name="setting_sound_send_failed">تعذّر الإرسال</string>
     <string name="setting_sound_own_private">رسائلك الخاصة</string>
     <string name="setting_sound_joins">الانضمامات</string>
     <string name="setting_sound_parts">المغادرات</string>

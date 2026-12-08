@@ -499,7 +499,7 @@ private fun SoundGroupButton(
 /** Each event's sound, by kind: a page for each, in the order In-app sounds lists them. */
 internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf(
     SettingsCategory.SOUNDS_MESSAGES to listOf(
-        AppSound.MESSAGE, AppSound.OWN_MESSAGE, AppSound.ACTION, AppSound.OWN_ACTION, AppSound.NOTICE, AppSound.OWN_NOTICE,
+        AppSound.MESSAGE, AppSound.OWN_MESSAGE, AppSound.ACTION, AppSound.OWN_ACTION, AppSound.NOTICE, AppSound.OWN_NOTICE, AppSound.SEND_FAILED,
     ),
     SettingsCategory.SOUNDS_PRIVATE to listOf(
         AppSound.PRIVATE, AppSound.OWN_PRIVATE, AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.REACTED,

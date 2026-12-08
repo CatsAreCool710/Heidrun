@@ -68,4 +68,5 @@ internal fun hapticPattern(sound: AppSound, p: HapticPrimitives): List<Pulse> = 
     AppSound.SNOTE -> listOf(Pulse(90, 0.7f, 40, p.thud), Pulse(90, 0.7f, 40, p.thud), Pulse(50, 0.7f, 0, p.rise))
     AppSound.WALLOPS -> listOf(Pulse(90, 0.7f, 40, p.thud), Pulse(90, 0.7f, 40, p.thud), Pulse(50, 0.7f, 40, p.rise), Pulse(50, 0.7f, 0, p.rise))
     AppSound.CONNECT_FAILED -> listOf(Pulse(90, 1f, 40, p.thud), Pulse(50, 1f, 70, p.rise), Pulse(90, 1f, 0, p.thud))
+    AppSound.SEND_FAILED -> listOf(Pulse(50, 1f, 50, p.fall), Pulse(90, 1f, 0, p.thud))
 }

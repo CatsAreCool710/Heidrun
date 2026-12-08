@@ -431,6 +431,10 @@ def heidrun_sounds():
     cf = Score(1.0, "snd_connect_failed")
     cf.tone(0, 1200, 0.3).tone(0.1, 1500, 0.3).slam(0.22, 0.25, gain=0.7)
     put("snd_connect_failed", cf, lambda s: fade_h(s, 0, 0.6, 0.2))
+    # Couldn't send: your message's sweep falling, and the server's knock turning it away.
+    sf = Score(1.0, "snd_send_failed")
+    sf.sweep(0, note("A4"), note("E4"), 0.08).knock(0.1, 8)
+    put("snd_send_failed", sf, lambda s: fade_h(s, 0, 0.4, 0.15))
     return out
 
 

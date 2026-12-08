@@ -43,6 +43,21 @@ class VmUndeliveredTest : VmTest() {
     }
 
     @Test
+    fun aRefusedMessageSoundsOnceItsSoundIsOn() {
+        val h = app(caps = "echo-message labeled-response batch", echoes = false) {
+            copy(appSoundsEnabled = true, appSoundsOff = appSoundsOff - AppSound.SEND_FAILED.toggle)
+        }
+        h.join("#c", "bob")
+        h.say("hello there")
+        h.hear("@label=${label(h.sent { it.endsWith(":hello there") })} :srv ACK")
+        assertFalse(h.played(AppSound.SEND_FAILED))
+        h.say("and again")
+        h.hear("@label=${label(h.sent { it.endsWith(":and again") })} :srv 404 me #c :Cannot send to channel")
+        h.waitFor { h.failed().isNotEmpty() }
+        assertTrue(h.played(AppSound.SEND_FAILED))
+    }
+
+    @Test
     fun onlyTheNewestCopyOfARepeatedLineIsMarked() {
         val h = app(caps = "echo-message labeled-response batch", echoes = false)
         h.join("#c", "bob")

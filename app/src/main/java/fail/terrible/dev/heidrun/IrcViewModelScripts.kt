@@ -557,6 +557,7 @@ internal fun scriptSoundNamed(name: String): AppSound? = when (name.lowercase(ja
     "identify" -> AppSound.IDENTIFY; "identified" -> AppSound.IDENTIFIED; "identifyfailed" -> AppSound.IDENTIFY_FAILED
     "memo" -> AppSound.MEMO; "wallops" -> AppSound.WALLOPS
     "connectfailed" -> AppSound.CONNECT_FAILED
+    "sendfailed" -> AppSound.SEND_FAILED
     else -> null
 }
 

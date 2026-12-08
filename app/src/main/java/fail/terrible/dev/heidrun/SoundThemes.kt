@@ -66,6 +66,7 @@ internal val THEME_FILE_NAMES: Map<String, AppSound> = mapOf(
     "snote_alert" to AppSound.SNOTE_ALERT, "snote" to AppSound.SNOTE,
     "wallops" to AppSound.WALLOPS,
     "connect_failed" to AppSound.CONNECT_FAILED,
+    "send_failed" to AppSound.SEND_FAILED,
 )
 
 /** The sound [fileName] is for in a theme, or null when it isn't one of [THEME_FILE_NAMES]. */

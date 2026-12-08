@@ -743,6 +743,7 @@
     <string name="setting_sound_own_actions">Ваши действия</string>
     <string name="setting_sound_notices">Уведомления (notice)</string>
     <string name="setting_sound_own_notices">Ваши уведомления (notice)</string>
+    <string name="setting_sound_send_failed">Не удалось отправить</string>
     <string name="setting_sound_own_private">Ваши личные сообщения</string>
     <string name="setting_sound_joins">Входы</string>
     <string name="setting_sound_parts">Выходы</string>

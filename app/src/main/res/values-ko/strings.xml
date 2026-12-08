@@ -743,6 +743,7 @@
     <string name="setting_sound_own_actions">내 액션</string>
     <string name="setting_sound_notices">공지</string>
     <string name="setting_sound_own_notices">내 공지</string>
+    <string name="setting_sound_send_failed">보낼 수 없음</string>
     <string name="setting_sound_own_private">내 개인 메시지</string>
     <string name="setting_sound_joins">참여</string>
     <string name="setting_sound_parts">나가기</string>

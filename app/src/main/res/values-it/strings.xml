@@ -743,6 +743,7 @@
     <string name="setting_sound_own_actions">Le tue azioni</string>
     <string name="setting_sound_notices">Notice</string>
     <string name="setting_sound_own_notices">Le tue notice</string>
+    <string name="setting_sound_send_failed">Impossibile inviare</string>
     <string name="setting_sound_own_private">I tuoi messaggi privati</string>
     <string name="setting_sound_joins">Ingressi</string>
     <string name="setting_sound_parts">Uscite</string>

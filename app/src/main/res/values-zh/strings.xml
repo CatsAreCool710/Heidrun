@@ -743,6 +743,7 @@
     <string name="setting_sound_own_actions">你的动作</string>
     <string name="setting_sound_notices">通知消息</string>
     <string name="setting_sound_own_notices">你的通知消息</string>
+    <string name="setting_sound_send_failed">无法发送</string>
     <string name="setting_sound_own_private">你的私信</string>
     <string name="setting_sound_joins">加入</string>
     <string name="setting_sound_parts">离开</string>

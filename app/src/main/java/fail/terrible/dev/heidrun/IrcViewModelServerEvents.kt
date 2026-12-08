@@ -329,8 +329,13 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             doNotify = false,
                         )
                     }
-                    is IrcEvent.SendResolved -> resolveOwnSends(netId, ev.ids, ev.failed)
+                    is IrcEvent.SendResolved -> {
+                        resolveOwnSends(netId, ev.ids, ev.failed)
+                        // The server turned it away.
+                        if (ev.failed) playAppSound(AppSound.SEND_FAILED)
+                    }
                     is IrcEvent.MultilineSendFailed -> {
+                        playAppSound(AppSound.SEND_FAILED)
                         val key = ev.target?.let { bufKey(netId, it) }
                         if (ev.sendIds.isNotEmpty()) {
                             resolveOwnSends(netId, ev.sendIds, failed = true)

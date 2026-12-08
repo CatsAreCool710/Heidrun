@@ -100,6 +100,7 @@ private val CAPTIONED = setOf(
     AppSound.NETSPLIT, AppSound.KNOCK, AppSound.IDENTIFY, AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.MEMO,
     AppSound.WALLOPS,
     AppSound.CONNECT_FAILED,
+    AppSound.SEND_FAILED,
 )
 
 /**

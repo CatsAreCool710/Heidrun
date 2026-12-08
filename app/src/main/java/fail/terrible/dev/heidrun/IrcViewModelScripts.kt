@@ -560,6 +560,8 @@ internal fun scriptSoundNamed(name: String): AppSound? = when (name.lowercase(ja
     "sendfailed" -> AppSound.SEND_FAILED
     "away" -> AppSound.AWAY
     "ctcp" -> AppSound.CTCP
+    "dccdone" -> AppSound.DCC_DONE
+    "dccfailed" -> AppSound.DCC_FAILED
     else -> null
 }
 

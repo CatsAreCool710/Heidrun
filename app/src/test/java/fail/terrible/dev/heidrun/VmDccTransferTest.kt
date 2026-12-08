@@ -31,7 +31,8 @@ import kotlin.concurrent.thread
  * it listens on, takes the file when the sender connects, and says whether it came.
  */
 class VmDccTransferTest : VmTest() {
-    private fun dcc() = app(settings = { copy(dccEnabled = true, dccIncomingPortMin = 41_700, dccIncomingPortMax = 41_800) })
+    private fun dcc() = app(settings = { copy(dccEnabled = true, dccIncomingPortMin = 41_700, dccIncomingPortMax = 41_800,
+        appSoundsEnabled = true, appSoundsOff = emptySet()) })
 
     /** bob offering [file] of [size] bytes by passive DCC, token 77, and it accepted. */
     private fun VmHarness.acceptPassive(file: String, size: Long): DccOffer {
@@ -78,6 +79,8 @@ class VmDccTransferTest : VmTest() {
         assertTrue(h.lines("*server*").toString(), h.lines("*server*").any { "notes.bin" in it && port.toString() in it })
         val saved = h.ctx.getString(R.string.notif_dcc_file_done_text, "notes.bin", h.ctx.getString(R.string.dcc_saved_downloads))
         h.waitFor { h.notifications().any { saved in it } }
+        h.waitFor { h.played(AppSound.DCC_DONE) }
+        assertFalse(h.played(AppSound.DCC_FAILED))
     }
 
     @Test
@@ -129,6 +132,8 @@ class VmDccTransferTest : VmTest() {
         val t = h.incoming(offer)
         assertFalse("taken as received", t.done)
         assertTrue(t.error!!, "0" in t.error!!)
+        h.waitFor { h.played(AppSound.DCC_FAILED) }
+        assertFalse(h.played(AppSound.DCC_DONE))
     }
 
     @Test
@@ -140,5 +145,8 @@ class VmDccTransferTest : VmTest() {
         h.waitFor { h.incoming(offer).error != null }
         assertEquals(h.ctx.getString(R.string.dcc_cancelled), h.incoming(offer).error)
         assertFalse(h.incoming(offer).done)
+        // You stopped it: no failure sound.
+        Thread.sleep(300)
+        assertFalse(h.played(AppSound.DCC_FAILED))
     }
 }

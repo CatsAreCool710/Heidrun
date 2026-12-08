@@ -304,6 +304,8 @@
     <string name="setting_sound_invite">Convites</string>
     <string name="setting_sound_kicked">Você é expulso</string>
     <string name="setting_sound_dcc_offer">Ofertas de arquivos e chat</string>
+    <string name="setting_sound_dcc_done">Arquivos enviados ou recebidos</string>
+    <string name="setting_sound_dcc_failed">Transferências de arquivos com falha</string>
     <string name="setting_sound_reacted">Reações a si</string>
     <string name="setting_sound_own_reaction">As suas reações</string>
     <string name="setting_sound_nick">Mudanças de apelido</string>

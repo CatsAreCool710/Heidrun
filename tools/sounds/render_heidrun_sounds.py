@@ -443,6 +443,14 @@ def heidrun_sounds():
     ct = Score(0.5, "snd_ctcp")
     ct.knock(0, 14, gain=0.6).knock(0.065, 14, gain=0.6).pluck(0.14, note("E5"), 0.3)
     put("snd_ctcp", ct, lambda s: fade_h(s, 0, 0.4, 0.15), quiet=True)
+    # A file sent or received: the offer's strum up, landing on two plucks rising.
+    dd = Score(1.0, "snd_dcc_done")
+    dd.run(0, ["C4", "E4", "G4", "C5"], gap=0.02).pluck(0.2, note("E5"), 0.3).pluck(0.32, note("G5"), 0.4)
+    put("snd_dcc_done", dd, lambda s: strings(s, 0.7, 0.3))
+    # A file transfer failed: the offer's strum falling, and a knock where it stopped.
+    df = Score(1.0, "snd_dcc_failed")
+    df.run(0, ["G4", "E4", "C4"], gap=0.02).knock(0.2, 8, gain=0.8)
+    put("snd_dcc_failed", df, lambda s: strings(s, 0.6, 0.25))
     return out
 
 

@@ -304,6 +304,8 @@
     <string name="setting_sound_invite">Uitnodigingen</string>
     <string name="setting_sound_kicked">Je wordt gekickt</string>
     <string name="setting_sound_dcc_offer">Bestands- en chataanbiedingen</string>
+    <string name="setting_sound_dcc_done">Bestanden verzonden of ontvangen</string>
+    <string name="setting_sound_dcc_failed">Mislukte bestandsoverdrachten</string>
     <string name="setting_sound_reacted">Reacties op jou</string>
     <string name="setting_sound_own_reaction">Je reacties</string>
     <string name="setting_sound_nick">Nickwijzigingen</string>

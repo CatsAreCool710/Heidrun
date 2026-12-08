@@ -304,6 +304,8 @@
     <string name="setting_sound_invite">Davetler</string>
     <string name="setting_sound_kicked">Atıldığınızda</string>
     <string name="setting_sound_dcc_offer">Dosya ve sohbet teklifleri</string>
+    <string name="setting_sound_dcc_done">Gönderilen veya alınan dosyalar</string>
+    <string name="setting_sound_dcc_failed">Başarısız dosya aktarımları</string>
     <string name="setting_sound_reacted">Sana tepkiler</string>
     <string name="setting_sound_own_reaction">Tepkilerin</string>
     <string name="setting_sound_nick">Takma ad değişiklikleri</string>

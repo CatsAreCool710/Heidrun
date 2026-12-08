@@ -304,6 +304,8 @@
     <string name="setting_sound_invite">招待</string>
     <string name="setting_sound_kicked">自分がキックされたとき</string>
     <string name="setting_sound_dcc_offer">ファイルとチャットの申し出</string>
+    <string name="setting_sound_dcc_done">ファイルの送信・受信完了</string>
+    <string name="setting_sound_dcc_failed">ファイル転送の失敗</string>
     <string name="setting_sound_reacted">あなたへのリアクション</string>
     <string name="setting_sound_own_reaction">あなたのリアクション</string>
     <string name="setting_sound_nick">ニックネームの変更</string>

@@ -304,6 +304,8 @@
     <string name="setting_sound_invite">Meghívások</string>
     <string name="setting_sound_kicked">Kirúgnak</string>
     <string name="setting_sound_dcc_offer">Fájl- és csevegésajánlatok</string>
+    <string name="setting_sound_dcc_done">Elküldött vagy fogadott fájlok</string>
+    <string name="setting_sound_dcc_failed">Sikertelen fájlátvitelek</string>
     <string name="setting_sound_reacted">Reakciók rád</string>
     <string name="setting_sound_own_reaction">A reakcióid</string>
     <string name="setting_sound_nick">Becenévváltások</string>

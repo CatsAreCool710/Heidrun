@@ -210,6 +210,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
             // Clear the partial record on success (don't delete the file — it IS the completed download).
             dccPartials.remove(offer.from, baseName, offer.size)
             notifier.notifyFileDone(netId, offer.filename, dccSavedWhere(savedPath))
+            playAppSound(AppSound.DCC_DONE, offer.filename)
         } catch (t: Throwable) {
             // A user cancel manifests in two ways depending on timing: as a
             // CancellationException at a suspension point, OR as an IOException
@@ -226,6 +227,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
                 else it.copy(error = msg, endTimeMs = System.currentTimeMillis())
             }
             if (!cancelled) {
+                playAppSound(AppSound.DCC_FAILED, offer.filename)
                 alert(AlertEvent.TRANSFER_FAILED, offer.netId,
                     title = appContext.getString(R.string.alert_transfer_failed_title, offer.filename), text = msg, key = offer.filename)
             }
@@ -750,6 +752,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
             }) }
             outgoingSendJobs.remove(jobKey)
             append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_send_complete, offerName, target), doNotify = false)
+            playAppSound(AppSound.DCC_DONE, offerName)
             scriptEvent("FILESENT", netId, "", target, text = offerName, fields = mapOf("filename" to offerName))
 
         } catch (t: Throwable) {
@@ -768,6 +771,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                     else it
                 }) }
                 if (!cancelled) {
+                    playAppSound(AppSound.DCC_FAILED, fn)
                     append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true, doNotify = false)
                     alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, fn), text = msg, key = fn)
                 }
@@ -775,6 +779,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
             } ?: run {
                 _state.update { stErr -> stErr.copy(dccTransfers = stErr.dccTransfers + DccTransferState.Outgoing(target = target, filename = "(unknown)", done = true, error = msg, endTimeMs = System.currentTimeMillis())) }
                 if (!cancelled) {
+                    playAppSound(AppSound.DCC_FAILED, targetNick)
                     append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true, doNotify = false)
                     alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, targetNick), text = msg, key = targetNick)
                 }

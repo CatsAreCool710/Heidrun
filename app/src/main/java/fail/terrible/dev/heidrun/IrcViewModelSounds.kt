@@ -103,6 +103,8 @@ private val CAPTIONED = setOf(
     AppSound.SEND_FAILED,
     AppSound.AWAY,
     AppSound.CTCP,
+    AppSound.DCC_DONE,
+    AppSound.DCC_FAILED,
 )
 
 /**

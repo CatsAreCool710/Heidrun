@@ -304,6 +304,8 @@
     <string name="setting_sound_invite">초대</string>
     <string name="setting_sound_kicked">내가 추방됨</string>
     <string name="setting_sound_dcc_offer">파일 및 채팅 제안</string>
+    <string name="setting_sound_dcc_done">파일 보내기 또는 받기 완료</string>
+    <string name="setting_sound_dcc_failed">파일 전송 실패</string>
     <string name="setting_sound_reacted">나에 대한 반응</string>
     <string name="setting_sound_own_reaction">내 반응</string>
     <string name="setting_sound_nick">닉네임 변경</string>

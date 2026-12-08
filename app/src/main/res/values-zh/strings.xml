@@ -304,6 +304,8 @@
     <string name="setting_sound_invite">邀请</string>
     <string name="setting_sound_kicked">你被踢出</string>
     <string name="setting_sound_dcc_offer">文件和聊天请求</string>
+    <string name="setting_sound_dcc_done">文件已发送或接收</string>
+    <string name="setting_sound_dcc_failed">文件传输失败</string>
     <string name="setting_sound_reacted">对你的回应</string>
     <string name="setting_sound_own_reaction">你的回应</string>
     <string name="setting_sound_nick">昵称变更</string>

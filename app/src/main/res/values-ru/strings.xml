@@ -304,6 +304,8 @@
     <string name="setting_sound_invite">Приглашения</string>
     <string name="setting_sound_kicked">Вас выгнали</string>
     <string name="setting_sound_dcc_offer">Предложения файлов и чатов</string>
+    <string name="setting_sound_dcc_done">Файлы отправлены или получены</string>
+    <string name="setting_sound_dcc_failed">Сбои передачи файлов</string>
     <string name="setting_sound_reacted">Реакции на вас</string>
     <string name="setting_sound_own_reaction">Ваши реакции</string>
     <string name="setting_sound_nick">Смена ников</string>

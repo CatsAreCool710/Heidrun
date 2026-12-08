@@ -304,6 +304,8 @@
     <string name="setting_sound_invite">الدعوات</string>
     <string name="setting_sound_kicked">طردك</string>
     <string name="setting_sound_dcc_offer">عروض الملفات والدردشة</string>
+    <string name="setting_sound_dcc_done">الملفات المرسلة أو المستلمة</string>
+    <string name="setting_sound_dcc_failed">فشل نقل الملفات</string>
     <string name="setting_sound_reacted">التفاعلات معك</string>
     <string name="setting_sound_own_reaction">تفاعلاتك</string>
     <string name="setting_sound_nick">تغييرات الاسم المستعار</string>

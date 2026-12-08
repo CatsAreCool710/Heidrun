@@ -304,6 +304,8 @@
     <string name="setting_sound_invite">Einladungen</string>
     <string name="setting_sound_kicked">Du wirst gekickt</string>
     <string name="setting_sound_dcc_offer">Datei- und Chatangebote</string>
+    <string name="setting_sound_dcc_done">Dateien gesendet oder empfangen</string>
+    <string name="setting_sound_dcc_failed">Dateiübertragungen fehlgeschlagen</string>
     <string name="setting_sound_reacted">Reaktionen auf dich</string>
     <string name="setting_sound_own_reaction">Deine Reaktionen</string>
     <string name="setting_sound_nick">Nickänderungen</string>

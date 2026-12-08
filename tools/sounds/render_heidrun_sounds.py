@@ -452,14 +452,17 @@ IRSSI_PULSES = {
 }
 
 
+# Sounds whose file is named otherwise than their AppSound: a highlight word's keeps its file's
+# name, as notification categories made with it link to it.
+ENUM_NAMES = {"snd_highlight": "HIGHLIGHT_WORD"}
+
+
 def kotlin(scores):
-    names = {"snd_" + k.lower(): k for k in IRSSI_PULSES}
     rows = {}
     for key, pulses in IRSSI_PULSES.items():
         rows[key] = pulses
     for name, (score, _, _) in scores.items():
-        rows[name[len("snd_"):].upper()] = score.pulses()
-    del names
+        rows[ENUM_NAMES.get(name, name[len("snd_"):].upper())] = score.pulses()
 
     def fmt(p):
         ms, level, gap, kind = p

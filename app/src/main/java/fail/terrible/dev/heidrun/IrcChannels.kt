@@ -270,6 +270,18 @@ internal suspend fun IrcClient.onTopic(
     }
 }
 
+/** The user modes [current], letters in order, after the change [modes], such as "+x-w". */
+internal fun withUserModes(current: String, modes: String): String {
+    val letters = current.toCollection(mutableSetOf())
+    var adding = true
+    for (ch in modes) when {
+        ch == '+' -> adding = true
+        ch == '-' -> adding = false
+        ch.isLetter() -> if (adding) letters += ch else letters -= ch
+    }
+    return letters.sorted().joinToString("")
+}
+
 internal suspend fun IrcClient.onMode(
     out: ProducerScope<IrcEvent>,
     msg: IrcMessage,
@@ -286,11 +298,23 @@ internal suspend fun IrcClient.onMode(
             // Detect +o/+O on our own nick - covers auto-oper via services,
             // not just explicit /OPER (which triggers 381 RPL_YOUREOPER).
             if (nickEquals(target, currentNick)) {
-                // Strict RFC2812 IRCd's send the final MODE parameter
-                // as a trailing parameter, e.g.  :nick!u@h MODE #chan -v :target
-                // the target nick then lives in msg.trailing, not msg.params. Fold trailing
-                // back in as the last positional parameter so mode arguments stay aligned.
-                val modeStr = msg.params.getOrNull(1) ?: msg.trailing ?: ""
+                // Servers send the modes as the trailing parameter, :me!u@h MODE me :+iw, and a
+                // snomask after +s as another, :me!u@h MODE me +s :+cF.
+                val words = (msg.params.drop(1) + listOfNotNull(msg.trailing)).filter { it.isNotBlank() }
+                val modeStr = words.firstOrNull() ?: ""
+                val before = userModes
+                userModes = withUserModes(before, modeStr)
+                val now = if (userModes.isEmpty()) tr(R.string.core_your_modes_none) else "+$userModes"
+                val change = words.joinToString(" ")
+                val setter = msg.prefixNick()
+                val byOther = msg.prefix?.contains('!') == true && setter != null && !nickEquals(setter, currentNick)
+                val text = when {
+                    byOther -> tr(R.string.core_your_mode_change_by, setter!!, change, now)
+                    // All of them at once, as the server or a bouncer says after connecting.
+                    before.isEmpty() && '-' !in modeStr && words.size == 1 -> tr(R.string.core_your_modes, now)
+                    else -> tr(R.string.core_your_mode_change, change, now)
+                }
+                if (modeStr.isNotEmpty()) send(IrcEvent.ServerText(text, code = "MODE"))
                 var adding = true
                 for (ch in modeStr) {
                     when (ch) {

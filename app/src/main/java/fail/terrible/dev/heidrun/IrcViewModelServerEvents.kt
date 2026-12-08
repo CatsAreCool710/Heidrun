@@ -587,6 +587,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             val speechKind = when (code) {
                                 "WALLOPS", "GLOBOPS", "LOCOPS", "OPERWALL" -> "wallops"
                                 "SNOTICE" -> "snotice"
+                                "MODE", "221", "008" -> "mode"
                                 else -> if (channelError || isError) "server" else null
                             }
                             append(

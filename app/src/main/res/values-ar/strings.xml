@@ -2441,6 +2441,11 @@
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">أنت الآن مشغّل IRC</string>
+    <string name="core_your_modes">أوضاعك: %1$s</string>
+    <string name="core_your_modes_none">لا شيء</string>
+    <string name="core_your_mode_change">الوضع %1$s لك. أوضاعك: %2$s</string>
+    <string name="core_your_mode_change_by">يضبط %1$s الوضع %2$s عليك. أوضاعك: %3$s</string>
+    <string name="core_your_snomask">قناع إشعارات الخادم لديك: %1$s</string>
     <string name="core_sets_mode">يضبط %1$s الوضع %2$s%3$s</string>
     <string name="core_invited_to">دعا %1$s المستخدم %2$s إلى %3$s</string>
     <string name="core_bouncer_error">خطأ الـ bouncer: %1$s</string>

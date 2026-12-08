@@ -2441,6 +2441,11 @@
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">Je bent nu IRC-operator</string>
+    <string name="core_your_modes">Je modi: %1$s</string>
+    <string name="core_your_modes_none">geen</string>
+    <string name="core_your_mode_change">Modus %1$s voor jou. Je modi: %2$s</string>
+    <string name="core_your_mode_change_by">%1$s stelt modus %2$s voor je in. Je modi: %3$s</string>
+    <string name="core_your_snomask">Je servermeldingsmasker: %1$s</string>
     <string name="core_sets_mode">%1$s stelt modus %2$s%3$s in</string>
     <string name="core_invited_to">%1$s heeft %2$s uitgenodigd voor %3$s</string>
     <string name="core_bouncer_error">Bouncerfout: %1$s</string>

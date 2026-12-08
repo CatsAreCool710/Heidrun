@@ -2441,6 +2441,11 @@
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">IRC オペレーターになりました</string>
+    <string name="core_your_modes">あなたのモード: %1$s</string>
+    <string name="core_your_modes_none">なし</string>
+    <string name="core_your_mode_change">あなたにモード %1$s。あなたのモード: %2$s</string>
+    <string name="core_your_mode_change_by">%1$s があなたにモード %2$s を設定しました。あなたのモード: %3$s</string>
+    <string name="core_your_snomask">あなたのサーバー通知マスク: %1$s</string>
     <string name="core_sets_mode">%1$s がモード %2$s%3$s を設定しました</string>
     <string name="core_invited_to">%1$s が %2$s を %3$s に招待しました</string>
     <string name="core_bouncer_error">バウンサーのエラー: %1$s</string>

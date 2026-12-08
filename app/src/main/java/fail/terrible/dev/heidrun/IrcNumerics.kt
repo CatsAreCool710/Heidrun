@@ -485,6 +485,18 @@ internal fun IrcClient.buildNumericHandlers(
             ownAccount = null
             send(IrcEvent.AccountChanged(currentNick, "*"))
         },
+        // RPL_UMODEIS: your modes, "+iw", or "+" for none.
+        "221" to handler@{ msg, _, _, _ ->
+            val modes = msg.params.getOrNull(1) ?: msg.trailing ?: return@handler
+            userModes = withUserModes("", modes)
+            val now = if (userModes.isEmpty()) tr(R.string.core_your_modes_none) else "+$userModes"
+            send(IrcEvent.ServerText(tr(R.string.core_your_modes, now), code = "221"))
+        },
+        // RPL_SNOMASKIS: your server notice mask, "+cF".
+        "008" to handler@{ msg, _, _, _ ->
+            val mask = msg.params.getOrNull(1) ?: msg.trailing ?: return@handler
+            send(IrcEvent.ServerText(tr(R.string.core_your_snomask, mask), code = "008"))
+        },
         "381" to handler@{ msg, _, _, _ ->
             // RPL_YOUREOPER
             val text = msg.trailing ?: msg.params.drop(1).joinToString(" ").trim().ifBlank { tr(R.string.core_youre_oper) }

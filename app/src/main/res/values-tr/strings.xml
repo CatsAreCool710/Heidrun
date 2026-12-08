@@ -2441,6 +2441,11 @@
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">Artık bir IRC operatörüsünüz</string>
+    <string name="core_your_modes">Kipleriniz: %1$s</string>
+    <string name="core_your_modes_none">yok</string>
+    <string name="core_your_mode_change">Sizin için %1$s kipi. Kipleriniz: %2$s</string>
+    <string name="core_your_mode_change_by">%1$s size şu kipi ayarlıyor: %2$s. Kipleriniz: %3$s</string>
+    <string name="core_your_snomask">Sunucu bildirimi maskeniz: %1$s</string>
     <string name="core_sets_mode">%1$s şu kipi ayarlıyor: %2$s%3$s</string>
     <string name="core_invited_to">%1$s, %2$s kullanıcısını %3$s kanalına davet etti</string>
     <string name="core_bouncer_error">Bouncer hatası: %1$s</string>

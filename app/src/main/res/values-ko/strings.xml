@@ -2441,6 +2441,11 @@
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">이제 IRC 오퍼레이터입니다</string>
+    <string name="core_your_modes">내 모드: %1$s</string>
+    <string name="core_your_modes_none">없음</string>
+    <string name="core_your_mode_change">나에게 모드 %1$s. 내 모드: %2$s</string>
+    <string name="core_your_mode_change_by">%1$s이(가) 나에게 모드 %2$s을(를) 설정했습니다. 내 모드: %3$s</string>
+    <string name="core_your_snomask">내 서버 알림 마스크: %1$s</string>
     <string name="core_sets_mode">%1$s이(가) 모드 %2$s%3$s을(를) 설정했습니다</string>
     <string name="core_invited_to">%1$s이(가) %2$s을(를) %3$s에 초대했습니다</string>
     <string name="core_bouncer_error">바운서 오류: %1$s</string>

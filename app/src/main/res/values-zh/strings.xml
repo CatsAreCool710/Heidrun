@@ -2441,6 +2441,11 @@
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">你现在是 IRC 管理员</string>
+    <string name="core_your_modes">你的模式：%1$s</string>
+    <string name="core_your_modes_none">无</string>
+    <string name="core_your_mode_change">你的模式变更 %1$s。你的模式：%2$s</string>
+    <string name="core_your_mode_change_by">%1$s 为你设置了模式 %2$s。你的模式：%3$s</string>
+    <string name="core_your_snomask">你的服务器通知掩码：%1$s</string>
     <string name="core_sets_mode">%1$s 设置了模式 %2$s%3$s</string>
     <string name="core_invited_to">%1$s 邀请 %2$s 加入 %3$s</string>
     <string name="core_bouncer_error">bouncer 错误：%1$s</string>

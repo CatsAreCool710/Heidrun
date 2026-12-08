@@ -2441,6 +2441,11 @@
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">Тепер ви оператор IRC</string>
+    <string name="core_your_modes">Ваші режими: %1$s</string>
+    <string name="core_your_modes_none">немає</string>
+    <string name="core_your_mode_change">Режим %1$s для вас. Ваші режими: %2$s</string>
+    <string name="core_your_mode_change_by">%1$s встановлює вам режим %2$s. Ваші режими: %3$s</string>
+    <string name="core_your_snomask">Ваша маска сповіщень сервера: %1$s</string>
     <string name="core_sets_mode">%1$s встановлює режим %2$s%3$s</string>
     <string name="core_invited_to">%1$s запросив %2$s до %3$s</string>
     <string name="core_bouncer_error">Помилка bouncer\'а: %1$s</string>

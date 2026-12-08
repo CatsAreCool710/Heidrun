@@ -2441,6 +2441,11 @@
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">Mostantól IRC operátor vagy</string>
+    <string name="core_your_modes">Módjaid: %1$s</string>
+    <string name="core_your_modes_none">nincs</string>
+    <string name="core_your_mode_change">%1$s mód neked. Módjaid: %2$s</string>
+    <string name="core_your_mode_change_by">%1$s módot állít rád: %2$s. Módjaid: %3$s</string>
+    <string name="core_your_snomask">Szerverüzenet-maszkod: %1$s</string>
     <string name="core_sets_mode">%1$s módot állít: %2$s%3$s</string>
     <string name="core_invited_to">%1$s meghívta őt: %2$s ide: %3$s</string>
     <string name="core_bouncer_error">Bouncer hiba: %1$s</string>

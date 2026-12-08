@@ -567,6 +567,9 @@ class IrcClient(val config: IrcConfig) {
     /** BOT ISUPPORT token: the user-mode letter that flags a bot (e.g. 'B'). Null = unset. */
     @Volatile internal var botModeChar: Char? = null
 
+    /** Your own user modes as the server last said, their letters in order, "iwx"; empty for none. */
+    @Volatile internal var userModes: String = ""
+
     /** BOUNCER_NETID ISUPPORT token: the soju network this connection is bound to. Null = unbound. */
     @Volatile internal var bouncerNetId: String? = null
 
@@ -2458,6 +2461,7 @@ class IrcClient(val config: IrcConfig) {
         filehostUrl = null
         networkIconUrl = null
         botModeChar = null
+        userModes = ""
         bouncerNetId = null
         safeRate = false
         extbanPrefix = null

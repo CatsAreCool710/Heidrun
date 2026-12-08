@@ -41,6 +41,7 @@ internal fun IrcClient.clientVar(name: String): String? = when (name) {
     "sysarch" -> runCatching { android.os.Build.SUPPORTED_ABIS?.firstOrNull() }.getOrNull()
     "N" -> currentNick
     "Y" -> config.realname
+    "usermode" -> userModes.takeIf { it.isNotEmpty() }?.let { "+$it" } ?: ""
     "Z" -> java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).apply {
         if (config.proxy.enabled) timeZone = java.util.TimeZone.getTimeZone("UTC")
     }.format(java.util.Date())

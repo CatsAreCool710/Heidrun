@@ -2441,6 +2441,11 @@
 
     <!-- IrcCore: status lines for server-driven events -->
     <string name="core_youre_oper">Ahora eres operador de IRC</string>
+    <string name="core_your_modes">Tus modos: %1$s</string>
+    <string name="core_your_modes_none">ninguno</string>
+    <string name="core_your_mode_change">Modo %1$s para ti. Tus modos: %2$s</string>
+    <string name="core_your_mode_change_by">%1$s te pone el modo %2$s. Tus modos: %3$s</string>
+    <string name="core_your_snomask">Tu máscara de avisos del servidor: %1$s</string>
     <string name="core_sets_mode">%1$s pone el modo %2$s%3$s</string>
     <string name="core_invited_to">%1$s ha invitado a %2$s a %3$s</string>
     <string name="core_bouncer_error">Error del bouncer: %1$s</string>

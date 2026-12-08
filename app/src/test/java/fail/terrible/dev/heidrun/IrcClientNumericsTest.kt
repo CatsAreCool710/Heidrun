@@ -156,6 +156,41 @@ class IrcClientNumericsTest {
     }
 
     @Test
+    fun yourOwnModesAreShownAndKept() {
+        val h = harness()
+        // As servers and ZNC send them after connecting: all at once, from you or the server.
+        h.server.send(":me!u@h MODE me :+iw")
+        h.await<IrcEvent.ServerText> { it.code == "MODE" && it.text == "${R.string.core_your_modes}(+iw)" }
+        h.server.send(":me!u@h MODE me :-w+x")
+        h.await<IrcEvent.ServerText> { it.text == "${R.string.core_your_mode_change}(-w+x|+ix)" }
+        h.server.send(":NickServ!s@services MODE me :+r")
+        h.await<IrcEvent.ServerText> { it.text == "${R.string.core_your_mode_change_by}(NickServ|+r|+irx)" }
+        h.server.send(":srv MODE me :-ix")
+        h.await<IrcEvent.ServerText> { it.text == "${R.string.core_your_mode_change}(-ix|+r)" }
+        // A snomask with +s, as the server echoes it.
+        h.server.send(":me!u@h MODE me +s :+cF")
+        h.await<IrcEvent.ServerText> { it.text == "${R.string.core_your_mode_change}(+s +cF|+rs)" }
+        assertEquals("+rs", h.client.clientVar("usermode"))
+        h.server.send(":me!u@h MODE me :-rs")
+        h.await<IrcEvent.ServerText> { it.text == "${R.string.core_your_mode_change}(-rs|${R.string.core_your_modes_none}())" }
+        assertEquals("", h.client.clientVar("usermode"))
+    }
+
+    @Test
+    fun theServersAnswersAboutYourModesAreWorded() {
+        val h = harness()
+        h.server.send(":srv 221 me +Bi")
+        h.await<IrcEvent.ServerText> { it.code == "221" && it.text == "${R.string.core_your_modes}(+Bi)" }
+        assertEquals("+Bi", h.client.clientVar("usermode"))
+        // soju's, with none.
+        h.server.send(":soju 221 me :+")
+        h.await<IrcEvent.ServerText> { it.code == "221" && it.text == "${R.string.core_your_modes}(${R.string.core_your_modes_none}())" }
+        assertEquals("", h.client.clientVar("usermode"))
+        h.server.send(":srv 008 me +cF :Server notice mask")
+        h.await<IrcEvent.ServerText> { it.code == "008" && it.text == "${R.string.core_your_snomask}(+cF)" }
+    }
+
+    @Test
     fun theMonitorListComesAsOneLine() {
         val h = harness()
         h.server.send(":srv 732 me :alice,bob!b@h")

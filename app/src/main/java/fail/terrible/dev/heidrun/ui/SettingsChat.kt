@@ -66,6 +66,7 @@ import fail.terrible.dev.heidrun.R
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import fail.terrible.dev.heidrun.NamesLayout
 import fail.terrible.dev.heidrun.PasteService
 import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.UiState
@@ -231,6 +232,18 @@ item(key = "list_modes_apart") {
     SettingToggle(stringResource(R.string.setting_list_modes_apart), s.listModesApart, description = stringResource(R.string.setting_list_modes_apart_desc)) {
         onUpdate { copy(listModesApart = !listModesApart) }
     }
+}
+item(key = "set_names_layout") {
+    ChoicePicker(
+        label = stringResource(R.string.setting_names_layout),
+        choices = listOf(
+            NamesLayout.COLUMNS to stringResource(R.string.names_layout_columns),
+            NamesLayout.COLUMNS_SHRUNK to stringResource(R.string.names_layout_shrunk),
+            NamesLayout.ONE_LINE to stringResource(R.string.names_layout_one_line),
+        ),
+        current = s.namesLayout,
+        onPick = { onUpdate { copy(namesLayout = it) } },
+    )
 }
 // What happens in the chat when someone invites you: where it shows and whether to join.
 item(key = "chat_hdr_invites") { SettingsSubheading(stringResource(R.string.notif_group_invites)) }

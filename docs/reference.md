@@ -139,6 +139,7 @@ Heidrun's own sounds and vibrations have a Settings category of their own.
 - **Include your own links**: off by default, and greyed out until Collect links is on. Keeps the links you post too.
 - **Close the buffer when you part**: off by default, so a channel you leave with `/part` or `/leave` stays in the list to read back or rejoin. On, it closes, and its history goes as **When you close a conversation, its history** says, under [Kept history](#kept-history). Being kicked never closes it.
 - **Channel modes apart in the channel list**: off by default, so a channel's topic in the channel list is as the server sends it, with any modes it puts before it, such as `[+nt]` on UnrealIRCd. On, the modes are shown after the topic, on their own, as "Modes: +nt".
+- **/names layout**: Columns by default. Sets how `/names` lists a channel's people: **Columns**, as many as fit across the chat; **Columns, smaller to fit**, in smaller text, down to three quarters of the size, when that fits more columns; or **One line**, every nick on one line that wraps, such as `@carol +dave bob`.
 
 ### Invites
 
@@ -183,7 +184,7 @@ What the server tells everyone, as opposed to the server notices for IRC operato
 
 ### Text
 
-- **App font**, Open Sans by default, and **Chat font**, Monospace by default: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance. **Chat font style** sets regular, bold, italic or bold italic. **/names layout** sets how `/names` lists a channel's people: **Columns**, as many as fit across the chat; **Columns, smaller to fit**, in smaller text, down to three quarters of the size, when that fits more columns; or **One line**, every nick on one line that wraps, such as `@carol +dave bob`.
+- **App font**, Open Sans by default, and **Chat font**, Monospace by default: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance. **Chat font style** sets regular, bold, italic or bold italic.
 - **Font size**: the size of chat text, from 60% to 200%, 100% by default. Reset to 100% puts it back.
 - **Chat line spacing**: Tight, Normal, the default, or Relaxed. The space between one message and the next.
 - **Font line height**: Tight, Normal, the default, or Relaxed. The space between the lines of one long message.

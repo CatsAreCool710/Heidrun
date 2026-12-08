@@ -46,7 +46,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import fail.terrible.dev.heidrun.NamesLayout
 import fail.terrible.dev.heidrun.R
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -139,18 +138,6 @@ item(key = "set_7") {
     ChatFontStylePicker(current = s.chatFontStyle) { style ->
         onUpdate { copy(chatFontStyle = style) }
     }
-}
-item(key = "set_names_layout") {
-    ChoicePicker(
-        label = stringResource(R.string.setting_names_layout),
-        choices = listOf(
-            NamesLayout.COLUMNS to stringResource(R.string.names_layout_columns),
-            NamesLayout.COLUMNS_SHRUNK to stringResource(R.string.names_layout_shrunk),
-            NamesLayout.ONE_LINE to stringResource(R.string.names_layout_one_line),
-        ),
-        current = s.namesLayout,
-        onPick = { onUpdate { copy(namesLayout = it) } },
-    )
 }
 item(key = "set_10") {
     val fontSteps = listOf(0.60f, 0.70f, 0.75f, 0.80f, 0.85f, 0.90f, 0.95f, 1.00f,

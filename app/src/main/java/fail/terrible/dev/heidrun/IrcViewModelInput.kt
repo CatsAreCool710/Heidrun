@@ -25,7 +25,6 @@ import fail.terrible.dev.heidrun.IrcViewModel.Companion.AWAY_POLL_INTERVAL_MS
 import fail.terrible.dev.heidrun.IrcViewModel.Companion.AWAY_POLL_MAX_MEMBERS
 import fail.terrible.dev.heidrun.IrcViewModel.Companion.DCC_MIME_FILTER
 import fail.terrible.dev.heidrun.IrcViewModel.Companion.MAX_ALIAS_DEPTH
-import fail.terrible.dev.heidrun.IrcViewModel.Companion.SLAP_FISH
 import fail.terrible.dev.heidrun.IrcViewModel.NamesRequest
 import fail.terrible.dev.heidrun.data.IgnoreRules
 import kotlinx.coroutines.Dispatchers
@@ -48,7 +47,7 @@ internal val OWN_COMMANDS = setOf(
     "ignore", "invexlist", "knockout", "lagcheck", "lastlog", "list", "log", "markread", "me",
     "mentions", "mode", "motd", "mylag", "names", "nlist", "notify", "nowplaying", "np", "otr", "pin",
     "quietlist", "quit", "react", "reconnect", "rmreconns", "sasl", "say", "script", "scrollback",
-    "search", "set", "slap", "sysinfo", "timer", "toggle", "trust", "unalias", "unignore", "unnotify",
+    "search", "set", "sysinfo", "timer", "toggle", "trust", "unalias", "unignore", "unnotify",
     "unpin", "unreact", "uptime", "window",
 )
 
@@ -1123,45 +1122,6 @@ private suspend fun IrcViewModel.runSingleInput(
                     recordLocalSend(netId, currentKey, chunk, isAction = true, sendIds = listOf(id))
                     append(currentKey, from = meNick, text = chunk, isAction = true, isLocal = true, encryption = actionEnc)
                 }
-                return
-            }
-
-            "slap" -> {
-                val victim = cmdLine.substringAfter(' ', "").trim().substringBefore(' ').trim()
-                if (victim.isBlank()) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_slap_usage), doNotify = false)
-                    return
-                }
-                val msg = "slaps $victim around a bit with ${SLAP_FISH.random()}"
-
-                // DCC CHAT buffer: send over the DCC socket instead of IRC.
-                if (isDccChatBufferName(bufferName)) {
-                    sendDccChatLine(currentKey, msg, isAction = true)
-                    return
-                }
-                if (c == null || !connected) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
-                    return
-                }
-
-                // The server window and the raw log are not message targets, as for typed text.
-                if (isPseudoBuffer(bufferName)) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_server_buffer_text), isLocal = true, doNotify = false)
-                    return
-                }
-                val target = bufferName
-                if (ageOn(netId, target)) {
-                    append(currentKey, from = null, doNotify = false,
-                        text = "*** " + appContext.getString(R.string.vm_age_no_action, target))
-                    return
-                }
-                if (otrHoldsBack(netId, currentKey, target)) return
-                // Route through ctcp() so privmsg()'s E2E hook can encrypt the ACTION
-                // body when a per-target key is set, exactly like /me above.
-                val id = c.ctcp(target, "ACTION $msg")
-                val actionEnc = localEncryption(netId, target)
-                recordLocalSend(netId, currentKey, msg, isAction = true, sendIds = listOf(id))
-                append(currentKey, from = st.connections[netId]?.myNick ?: st.myNick, text = msg, isAction = true, isLocal = true, encryption = actionEnc)
                 return
             }
 

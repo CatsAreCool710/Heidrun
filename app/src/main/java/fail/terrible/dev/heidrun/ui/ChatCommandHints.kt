@@ -208,7 +208,6 @@ internal val IRC_COMMANDS = listOf(
 
     // Misc
     IrcCommand("alias", "/alias [list | add <name> <expansion> | remove <name> | defaults]", R.string.cmd_alias),
-    IrcCommand("slap", "/slap <nick>", R.string.cmd_slap),
     IrcCommand("flip", "/flip", R.string.cmd_flip),
     IrcCommand("raw", "/raw <command>", R.string.cmd_raw),
     IrcCommand("quote", "/quote <command>", R.string.cmd_quote),

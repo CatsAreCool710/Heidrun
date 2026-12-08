@@ -177,9 +177,8 @@ class VmInputCommandsTest : VmTest() {
         val raw = h.vm.RAW_BUFFER
         h.waitFor { h.buffer(raw) != null }
         h.type("/me waves", raw)
-        h.type("/slap bob", raw)
         val notSent = "*** " + h.ctx.getString(R.string.vm_server_buffer_text)
-        h.waitFor { h.lines(raw).count { it == notSent } >= 2 }
+        h.waitFor { h.lines(raw).any { it == notSent } }
         h.type("hello", "#c")
         h.sent { it == "PRIVMSG #c :hello" }
         assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("PRIVMSG $raw") })

@@ -2137,7 +2137,6 @@
     <string name="vm_unignore_usage">使い方: /unignore &lt;nick&gt;</string>
     <string name="vm_not_connected">接続していません。</string>
     <string name="vm_names_usage">使い方: /names #channel</string>
-    <string name="vm_slap_usage">使い方: /slap &lt;nick&gt;</string>
 
     <!-- IrcViewModel multi-line status -->
     <string name="vm_reconnect_halted">自動再接続を停止しました: %1$s (手動で再接続してください)</string>
@@ -3038,7 +3037,6 @@
     <string name="cmd_locops">LOCOPS メッセージを送ります (IRCop)</string>
     <string name="cmd_operwall">OPERWALL メッセージを送ります (IRCop)</string>
     <string name="cmd_alias">コマンドのエイリアスを一覧表示・作成・削除します。引数なしで自分のエイリアスを一覧表示します</string>
-    <string name="cmd_slap">ユーザーを魚で叩きます</string>
     <string name="cmd_raw">サーバーに生の IRC 行を送ります</string>
     <string name="cmd_quote">/raw の別名 — サーバーに生の IRC 行を送ります</string>
     <string name="cmd_sysinfo">端末の情報、またはその一部を送信（例: /sysinfo memory）。safe は詳しく明かす項目を除きます。-show は自分にだけ表示</string>

@@ -2125,7 +2125,6 @@
     <string name="vm_unignore_usage">Usage: /unignore &lt;nick&gt;</string>
     <string name="vm_not_connected">Not connected.</string>
     <string name="vm_names_usage">Usage: /names #channel</string>
-    <string name="vm_slap_usage">Usage: /slap &lt;nick&gt;</string>
 
     <!-- IrcViewModel multi-line status -->
     <string name="vm_reconnect_halted">Auto-reconnect halted: %1$s (manual reconnect needed)</string>
@@ -3030,7 +3029,6 @@
     <string name="cmd_locops">Send a LOCOPS message (IRCop)</string>
     <string name="cmd_operwall">Send an OPERWALL message (IRCop)</string>
     <string name="cmd_alias">List, create, or delete an alias cmd. With no argument, lists your aliases</string>
-    <string name="cmd_slap">Slap a user with a fish</string>
     <string name="cmd_raw">Send a raw IRC line to the server</string>
     <string name="cmd_quote">Alias for /raw — send a raw IRC line to the server</string>
     <string name="cmd_sysinfo">Send your phone\'s details, or one part of them, such as /sysinfo memory; safe leaves out the parts that reveal more; -show shows them only to you</string>

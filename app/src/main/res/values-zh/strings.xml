@@ -2137,7 +2137,6 @@
     <string name="vm_unignore_usage">用法：/unignore &lt;nick&gt;</string>
     <string name="vm_not_connected">未连接。</string>
     <string name="vm_names_usage">用法：/names #channel</string>
-    <string name="vm_slap_usage">用法：/slap &lt;nick&gt;</string>
 
     <!-- IrcViewModel multi-line status -->
     <string name="vm_reconnect_halted">自动重连已停止：%1$s（需要手动重连）</string>
@@ -3038,7 +3037,6 @@
     <string name="cmd_locops">发送 LOCOPS 消息（IRCop）</string>
     <string name="cmd_operwall">发送 OPERWALL 消息（IRCop）</string>
     <string name="cmd_alias">列出、创建或删除命令别名。不带参数时列出你的别名</string>
-    <string name="cmd_slap">用鱼拍打用户</string>
     <string name="cmd_raw">向服务器发送原始 IRC 行</string>
     <string name="cmd_quote">/raw 的别名 — 向服务器发送原始 IRC 行</string>
     <string name="cmd_sysinfo">发送手机信息或其中一部分，如 /sysinfo memory；safe 不含透露更多的部分；-show 只显示给你</string>

@@ -292,16 +292,6 @@ class IrcViewModel(
          */
         const val SELF_SEND_RETAIN_MS = 15 * 60_000L
 
-        /** Fish used by the /slap command, picked at random. */
-        val SLAP_FISH = listOf(
-            "a large trout", "a slippery eel", "a giant squid", "a rubber halibut",
-            "a flapping salmon", "a tiny herring", "a fierce piranha", "a bucket of sardines",
-            "a frozen mackerel", "an irate pufferfish", "a soggy catfish", "a wet flounder",
-            "a tin of anchovies", "a startled clownfish", "a barracuda", "a sturgeon",
-            "a confused cod", "a haddock", "a swordfish (flat side)", "a jellyfish",
-            "an electric eel", "a koi carp", "a sardine", "an anchovy", "a kipper",
-        )
-
         /** Time allowed to resolve a server name when checking whether it is on the local network. */
         internal const val LAN_LOOKUP_TIMEOUT_MS = 5_000
 

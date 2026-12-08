@@ -101,12 +101,6 @@ class VmOtrEndedTest : VmTest() {
     }
 
     @Test
-    fun aSlapIsntShownAsSent() {
-        val h = endedByBob()
-        assertEquals(1, h.typed("/slap carol").size)
-    }
-
-    @Test
     fun aSaidLineIsntShownAsSent() {
         val h = endedByBob()
         assertEquals(1, h.typed("/say /plain words").size)

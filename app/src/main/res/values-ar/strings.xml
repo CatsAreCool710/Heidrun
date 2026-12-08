@@ -2137,7 +2137,6 @@
     <string name="vm_unignore_usage">الاستخدام: ‎/unignore &lt;nick&gt;</string>
     <string name="vm_not_connected">غير متصل.</string>
     <string name="vm_names_usage">الاستخدام: ‎/names ‎#channel</string>
-    <string name="vm_slap_usage">الاستخدام: ‎/slap &lt;nick&gt;</string>
 
     <!-- IrcViewModel multi-line status -->
     <string name="vm_reconnect_halted">أُوقفت إعادة الاتصال التلقائية: %1$s (يلزم إعادة الاتصال يدوياً)</string>
@@ -3038,7 +3037,6 @@
     <string name="cmd_locops">يرسل رسالة LOCOPS (IRCop)</string>
     <string name="cmd_operwall">يرسل رسالة OPERWALL (IRCop)</string>
     <string name="cmd_alias">يسرد اختصارات الأوامر أو ينشئها أو يحذفها. بدون معطيات يسرد اختصاراتك</string>
-    <string name="cmd_slap">يصفع مستخدماً بسمكة</string>
     <string name="cmd_raw">يرسل سطر IRC خاماً إلى الخادم</string>
     <string name="cmd_quote">اختصار لـ ‎/raw — يرسل سطر IRC خاماً إلى الخادم</string>
     <string name="cmd_sysinfo">إرسال تفاصيل هاتفك أو جزء منها، مثل ‎/sysinfo memory؛ safe يستبعد الأجزاء التي تكشف أكثر؛ ‎-show يعرضها لك فقط</string>

@@ -123,17 +123,6 @@ class VmCommandsMoreTest : VmTest() {
     }
 
     @Test
-    fun slapNeedsSomeoneAndIsAnAction() {
-        val h = inAChannel()
-        h.type("/slap")
-        h.shows(R.string.vm_slap_usage)
-        h.type("/slap bob")
-        val sent = h.sent { it.startsWith("PRIVMSG #c :\u0001ACTION slaps bob around a bit with ") }
-        assertTrue(sent, sent.endsWith("\u0001"))
-        h.waitFor { h.buffer("#c")!!.messages.any { it.isAction && it.text.startsWith("slaps bob around a bit with ") } }
-    }
-
-    @Test
     fun flipSendsBothFramesInOrder() {
         val h = inAChannel()
         h.type("/flip")

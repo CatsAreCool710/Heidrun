@@ -201,6 +201,10 @@ class HexEngineTest {
         assertEquals("well ¯\\_(ツ)_/¯", h.host.sent.first().text)
         assertTrue(h.host.commands.any { Regex("""me rolls 2d6: \d+ \+ \d+ = \d+""").matches(it.text) })
         assertTrue(h.out.any { it.startsWith("Usage: /roll") })
+        h.cmd("slap bob")
+        h.cmd("slap")
+        assertTrue(h.host.commands.toString(), h.host.commands.any { Regex("me slaps bob around a bit with an? .+").matches(it.text) })
+        assertTrue(h.out.any { it.startsWith("Usage: /slap") })
     }
 
     // ---- views ----

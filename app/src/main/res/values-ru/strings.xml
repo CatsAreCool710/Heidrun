@@ -2137,7 +2137,6 @@
     <string name="vm_unignore_usage">Использование: /unignore &lt;nick&gt;</string>
     <string name="vm_not_connected">Нет подключения.</string>
     <string name="vm_names_usage">Использование: /names #channel</string>
-    <string name="vm_slap_usage">Использование: /slap &lt;nick&gt;</string>
 
     <!-- IrcViewModel multi-line status -->
     <string name="vm_reconnect_halted">Автоподключение остановлено: %1$s (нужно переподключиться вручную)</string>
@@ -3038,7 +3037,6 @@
     <string name="cmd_locops">Отправляет сообщение LOCOPS (IRCop)</string>
     <string name="cmd_operwall">Отправляет сообщение OPERWALL (IRCop)</string>
     <string name="cmd_alias">Показывает, создаёт или удаляет алиас команды. Без аргументов показывает ваши алиасы</string>
-    <string name="cmd_slap">Бьёт пользователя рыбой</string>
     <string name="cmd_raw">Отправляет серверу необработанную строку IRC</string>
     <string name="cmd_quote">То же, что /raw — отправляет серверу необработанную строку IRC</string>
     <string name="cmd_sysinfo">Отправить сведения о телефоне или их часть, например /sysinfo memory; safe не включает раскрывающие части; -show показывает только вам</string>

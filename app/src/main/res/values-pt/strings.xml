@@ -2137,7 +2137,6 @@
     <string name="vm_unignore_usage">Utilização: /unignore &lt;nick&gt;</string>
     <string name="vm_not_connected">Sem ligação.</string>
     <string name="vm_names_usage">Utilização: /names #channel</string>
-    <string name="vm_slap_usage">Utilização: /slap &lt;nick&gt;</string>
 
     <!-- IrcViewModel multi-line status -->
     <string name="vm_reconnect_halted">Religação automática interrompida: %1$s (é necessário religar manualmente)</string>
@@ -3038,7 +3037,6 @@
     <string name="cmd_locops">Envia uma mensagem LOCOPS (IRCop)</string>
     <string name="cmd_operwall">Envia uma mensagem OPERWALL (IRCop)</string>
     <string name="cmd_alias">Lista, cria ou elimina um alias de comando. Sem argumentos, lista os seus aliases</string>
-    <string name="cmd_slap">Esbofeteia um utilizador com um peixe</string>
     <string name="cmd_raw">Envia uma linha IRC em bruto para o servidor</string>
     <string name="cmd_quote">Alias de /raw — envia uma linha IRC em bruto para o servidor</string>
     <string name="cmd_sysinfo">Enviar os dados do telemóvel, ou uma parte, como /sysinfo memory; safe deixa de fora as partes que revelam mais; -show mostra-os só a si</string>

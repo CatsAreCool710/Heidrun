@@ -2137,7 +2137,6 @@
     <string name="vm_unignore_usage">Használat: /unignore &lt;nick&gt;</string>
     <string name="vm_not_connected">Nincs kapcsolat.</string>
     <string name="vm_names_usage">Használat: /names #channel</string>
-    <string name="vm_slap_usage">Használat: /slap &lt;nick&gt;</string>
 
     <!-- IrcViewModel multi-line status -->
     <string name="vm_reconnect_halted">Az automatikus újracsatlakozás leállt: %1$s (kézi újracsatlakozás szükséges)</string>
@@ -3038,7 +3037,6 @@
     <string name="cmd_locops">LOCOPS üzenet küldése (IRCop)</string>
     <string name="cmd_operwall">OPERWALL üzenet küldése (IRCop)</string>
     <string name="cmd_alias">Alias parancs listázása, létrehozása vagy törlése. Argumentum nélkül listázza az aliasaidat</string>
-    <string name="cmd_slap">Felhasználó megcsapása egy hallal</string>
     <string name="cmd_raw">Nyers IRC sor küldése a kiszolgálónak</string>
     <string name="cmd_quote">A /raw másik neve — nyers IRC sor küldése a kiszolgálónak</string>
     <string name="cmd_sysinfo">A telefonod adatainak vagy egy részüknek elküldése, például /sysinfo memory; a safe kihagyja a többet eláruló részeket; a -show csak neked mutatja</string>

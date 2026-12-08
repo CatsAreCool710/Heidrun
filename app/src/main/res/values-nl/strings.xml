@@ -2137,7 +2137,6 @@
     <string name="vm_unignore_usage">Gebruik: /unignore &lt;nick&gt;</string>
     <string name="vm_not_connected">Niet verbonden.</string>
     <string name="vm_names_usage">Gebruik: /names #channel</string>
-    <string name="vm_slap_usage">Gebruik: /slap &lt;nick&gt;</string>
 
     <!-- IrcViewModel multi-line status -->
     <string name="vm_reconnect_halted">Automatisch opnieuw verbinden gestopt: %1$s (handmatig opnieuw verbinden nodig)</string>
@@ -3038,7 +3037,6 @@
     <string name="cmd_locops">Stuurt een LOCOPS-bericht (IRCop)</string>
     <string name="cmd_operwall">Stuurt een OPERWALL-bericht (IRCop)</string>
     <string name="cmd_alias">Toont, maakt of verwijdert een aliascommando. Zonder argument toont het je aliassen</string>
-    <string name="cmd_slap">Slaat een gebruiker met een vis</string>
     <string name="cmd_raw">Stuurt een ruwe IRC-regel naar de server</string>
     <string name="cmd_quote">Alias voor /raw — stuurt een ruwe IRC-regel naar de server</string>
     <string name="cmd_sysinfo">De gegevens van je telefoon versturen, of een deel, zoals /sysinfo memory; safe laat de onthullende onderdelen weg; -show toont ze alleen aan jou</string>

@@ -140,7 +140,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
                     else -> p.copy(receivedBytes = onDisk).takeIf { onDisk in 1 until p.size }
                 }
             }
-            if (resumeFrom != null && partial == null) dccPartials.remove(offer.from, baseName, offer.size)
+            if (resumeFrom != null && partial == null) dccPartials.remove(offer.from, baseName, offer.size, offer.netId)
             // If resuming, run the CTCP RESUME / ACCEPT handshake first. If the sender
             // doesn't ACCEPT within the timeout (it may not support RESUME), we silently
             // fall back to a fresh download — better UX than failing the transfer.
@@ -208,7 +208,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
                 fields = mapOf("filename" to offer.filename, "filesize" to offer.size.toString(), "path" to savedPath),
             )
             // Clear the partial record on success (don't delete the file — it IS the completed download).
-            dccPartials.remove(offer.from, baseName, offer.size)
+            dccPartials.remove(offer.from, baseName, offer.size, offer.netId)
             notifier.notifyFileDone(netId, offer.filename, dccSavedWhere(savedPath))
             playAppSound(AppSound.DCC_DONE, offer.filename)
         } catch (t: Throwable) {
@@ -246,6 +246,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
                         receivedBytes = partialBytes,
                         secure = offer.secure,
                         turbo = offer.turbo,
+                        netId = offer.netId,
                     )
                 )
             }
@@ -1039,7 +1040,7 @@ fun IrcViewModel.acceptDccResume(offer: DccOffer) {
  */
 fun IrcViewModel.getPartialFor(offer: DccOffer): PartialTransfer? {
     val baseName = offer.filename.substringAfterLast('/').substringAfterLast('\\')
-    return dccPartials.get(offer.from, baseName, offer.size)
+    return dccPartials.get(offer.from, baseName, offer.size, offer.netId)
 }
 
 /**
@@ -1085,7 +1086,7 @@ fun IrcViewModel.rejectDcc(offer: DccOffer) {
     // No resuming this offer's partial file now. The file stays, as in irssi and HexChat: it's
     // yours, and may be all you have of it.
     val baseName = offer.filename.substringAfterLast('/').substringAfterLast('\\')
-    dccPartials.remove(offer.from, baseName, offer.size)
+    dccPartials.remove(offer.from, baseName, offer.size, offer.netId)
     append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_rejected, offer.filename), doNotify = false)
 }
 

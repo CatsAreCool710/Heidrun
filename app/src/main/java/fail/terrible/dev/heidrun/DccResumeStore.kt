@@ -28,7 +28,7 @@ import org.json.JSONObject
 
 /**
  * An interrupted incoming DCC transfer, kept so a later matching offer can be resumed. Keyed by
- * sender, file name and size, not IP or port, which change between sessions.
+ * network, sender, file name and size, not IP or port, which change between sessions.
  */
 data class PartialTransfer(
     val from: String,
@@ -40,13 +40,17 @@ data class PartialTransfer(
     val lastUpdatedMs: Long = System.currentTimeMillis(),
     val secure: Boolean = false,
     val turbo: Boolean = false,
+    /** The network it came over; empty for one kept before networks were noted. */
+    val netId: String = "",
 ) {
-    fun key(): String = makeKey(from, filename, size)
+    fun key(): String = makeKey(from, filename, size, netId)
 
     companion object {
-        fun makeKey(from: String, filename: String, size: Long): String {
+        fun makeKey(from: String, filename: String, size: Long, netId: String = ""): String {
             val base = filename.substringAfterLast('/').substringAfterLast('\\')
-            return "${from.lowercase()}|$base|$size"
+            val sender = "${from.lowercase()}|$base|$size"
+            // The same nick on another network is someone else.
+            return if (netId.isEmpty()) sender else "$netId|$sender"
         }
     }
 }
@@ -68,9 +72,10 @@ class DccResumeStore(ctx: Context) {
         pruneExpired()
     }
 
-    fun get(from: String, filename: String, size: Long): PartialTransfer? {
-        val key = PartialTransfer.makeKey(from, filename, size)
-        val p = cache[key] ?: return null
+    fun get(from: String, filename: String, size: Long, netId: String = ""): PartialTransfer? {
+        // Or one kept before networks were noted, which can be from any.
+        val p = cache[PartialTransfer.makeKey(from, filename, size, netId)]
+            ?: cache[PartialTransfer.makeKey(from, filename, size)] ?: return null
         // Be defensive: an entry with zero received bytes is useless for resume.
         // We deliberately do NOT check that the underlying saved file still exists
         // here, because `get` is called from UI composition and shouldn't block on
@@ -88,9 +93,10 @@ class DccResumeStore(ctx: Context) {
         persist()
     }
 
-    fun remove(from: String, filename: String, size: Long) {
-        val key = PartialTransfer.makeKey(from, filename, size)
-        if (cache.remove(key) != null) persist()
+    fun remove(from: String, filename: String, size: Long, netId: String = "") {
+        val gone = cache.remove(PartialTransfer.makeKey(from, filename, size, netId)) != null
+        val oldGone = netId.isNotEmpty() && cache.remove(PartialTransfer.makeKey(from, filename, size)) != null
+        if (gone || oldGone) persist()
     }
 
     /**
@@ -151,6 +157,7 @@ class DccResumeStore(ctx: Context) {
         put("lastUpdatedMs", p.lastUpdatedMs)
         put("secure", p.secure)
         put("turbo", p.turbo)
+        put("netId", p.netId)
     }
 
     private fun fromJson(o: JSONObject): PartialTransfer? {
@@ -162,7 +169,8 @@ class DccResumeStore(ctx: Context) {
         val last = o.optLong("lastUpdatedMs", System.currentTimeMillis())
         val secure = o.optBoolean("secure", false)
         val turbo = o.optBoolean("turbo", false)
-        return PartialTransfer(from, filename, size, savedPath, received, last, secure, turbo)
+        val netId = o.optString("netId")
+        return PartialTransfer(from, filename, size, savedPath, received, last, secure, turbo, netId)
     }
 
     companion object {

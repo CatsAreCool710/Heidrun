@@ -64,6 +64,24 @@ class DccResumeStoreTest {
     }
 
     @Test
+    fun theSameNickOnAnotherNetworkIsSomeoneElse() {
+        val store = DccResumeStore(ctx)
+        store.put(PartialTransfer("bob", "film.mkv", 1000, partial().path, 4, netId = "libera"))
+        assertEquals(4L, store.get("bob", "film.mkv", 1000, netId = "libera")?.receivedBytes)
+        assertNull(store.get("bob", "film.mkv", 1000, netId = "oftc"))
+        // Kept after a restart.
+        assertNull(DccResumeStore(ctx).get("bob", "film.mkv", 1000, netId = "oftc"))
+        store.remove("bob", "film.mkv", 1000, netId = "oftc")
+        assertEquals(4L, store.get("bob", "film.mkv", 1000, netId = "libera")?.receivedBytes)
+    }
+
+    @Test
+    fun oneKeptBeforeNetworksWereNotedStillMatches() {
+        storeFile.writeText("""[{"from":"bob","filename":"film.mkv","size":1000,"savedPath":"${partial().path.replace("\\", "\\\\")}","receivedBytes":4}]""")
+        assertEquals(4L, DccResumeStore(ctx).get("bob", "film.mkv", 1000, netId = "libera")?.receivedBytes)
+    }
+
+    @Test
     fun nothingReceivedIsNothingToResume() {
         val store = DccResumeStore(ctx)
         store.put(PartialTransfer("bob", "film.mkv", 1000, partial().path, 0))

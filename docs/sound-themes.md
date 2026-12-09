@@ -30,6 +30,12 @@ theme has two files for the same sound, such as `join.wav` and `join.ogg`, only 
 
 The setting is the sound's name in Settings, In-app sounds, on its kind of event's page.
 
+A theme's sound plays only while **In-app sounds** is on, which it isn't to start with, and its own
+setting is on. Most start on once In-app sounds is, but these start off: Wallops, Couldn't
+connect, Couldn't send, They're away, CTCP requests, Files sent or received, File transfers
+failed, Encryption on, Encryption off, Lag high and Lag back to normal. To hear your file for one
+of them, turn its setting on first.
+
 | File name | Setting | Plays when |
 |---|---|---|
 | `message` | New messages | Someone says something in a channel. |

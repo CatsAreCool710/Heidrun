@@ -54,4 +54,16 @@ class UnreadPlacesTest {
         assertEquals(1, target)
         assertEquals(3L, firstUnreadMessage(2, reversed, target)?.id)
     }
+
+    @Test
+    fun atTheEndWithTheUnreadOnScreenThereIsNowhereToJump() {
+        // Rows 0 to 3 on screen at the bottom, the first unread in row 1: already in view.
+        assertEquals(true, unreadOnScreen(1, topVisible = 3))
+        // Scrolled up past it.
+        assertEquals(true, unreadOnScreen(1, topVisible = 6))
+        // Above the screen: the jump still has somewhere to go.
+        assertEquals(false, unreadOnScreen(5, topVisible = 3))
+        // Nothing unread.
+        assertEquals(false, unreadOnScreen(-1, topVisible = 3))
+    }
 }

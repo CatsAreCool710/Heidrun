@@ -999,6 +999,13 @@ internal fun ChatMessagesPane(
 internal fun firstUnreadMessage(firstUnreadIndex: Int, reversedMessages: List<UiMessage>, target: Int): UiMessage? =
     if (target < 0 || firstUnreadIndex < 0) null else reversedMessages.getOrNull(reversedMessages.size - 1 - firstUnreadIndex)
 
+/**
+ * Whether the first unread message, at display row [target], is on screen or below it, so Jump
+ * to unread has nowhere to go: the list is newest first, so it is once the top row shown,
+ * [topVisible], reaches it.
+ */
+internal fun unreadOnScreen(target: Int, topVisible: Int): Boolean = target >= 0 && topVisible >= target
+
 internal fun unreadPlaces(
     firstUnreadIndex: Int,
     showSeparator: Boolean,

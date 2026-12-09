@@ -1103,15 +1103,8 @@ fun ChatScreen(
         snapshotFlow { listState.isScrollInProgress to listState.firstVisibleItemIndex }
             .collect { (scrolling, idx) ->
                 if (scrolling && idx > 0) userScrolledUp = true
-                // Dismiss the jump-to-unread button once the user has manually scrolled
-                // at or beyond the unread marker (idx >= unreadScrollTarget in reversed layout).
-                val target = unreadScrollTarget
-                if (scrolling && target >= 0 && idx >= target) hasReachedUnread = true
                 // Only clear the flag once the fling/scroll has fully come to rest at index 0.
-                if (!scrolling && idx == 0) {
-                    userScrolledUp = false
-                    hasReachedUnread = false  // reset on return to bottom so new unreads show button again
-                }
+                if (!scrolling && idx == 0) userScrolledUp = false
             }
     }
 
@@ -1162,6 +1155,17 @@ fun ChatScreen(
     }
 
     val reversedMessages = remember(messages) { messages.reversed() }
+
+    // The jump-to-unread button goes once the first unread message has been on screen, however
+    // it got there, and comes back only when another message is the first unread one.
+    val firstUnreadId = messages.getOrNull(firstUnreadIndex)?.id
+    LaunchedEffect(selected, firstUnreadId) {
+        hasReachedUnread = false
+        snapshotFlow {
+            unreadOnScreen(unreadScrollTarget, listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1)
+        }.first { it }
+        hasReachedUnread = true
+    }
 
     /**
      * Scrolls to the first unread message and moves the screen reader there, as the Jump to

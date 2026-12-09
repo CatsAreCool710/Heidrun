@@ -76,6 +76,17 @@ class VmConnectionMoreTest : VmTest() {
     }
 
     @Test
+    fun whoWasTypingIsForgottenWhenTheConnectionGoes() {
+        val h = app(caps = "echo-message message-tags")
+        h.join("#c", "me", "bob")
+        h.hear("@+typing=active :bob!b@h TAGMSG #c")
+        h.waitFor { "bob" in h.buffer("#c")!!.typingNicks }
+        h.server.drop()
+        // Not still typing, as nothing would say otherwise now.
+        h.waitFor(5_000) { h.buffer("#c")!!.typingNicks.isEmpty() }
+    }
+
+    @Test
     fun withNoNetworkItWaitsAndComesBackWhenOneReturns() {
         val h = app()
         h.network(internet = false)

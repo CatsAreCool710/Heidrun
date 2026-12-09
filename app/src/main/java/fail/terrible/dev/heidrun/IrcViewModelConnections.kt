@@ -577,6 +577,12 @@ internal fun IrcViewModel.cleanupNetworkMaps(netId: String, resetReconnectState:
     // Typing expiry jobs: cancel and remove all for this network
     val typingKeys = receivedTypingExpiryJobs.keys.filter { it.startsWith(chanPrefix) }
     typingKeys.forEach { receivedTypingExpiryJobs.remove(it)?.cancel() }
+    // And who was typing: nothing will say they stopped now.
+    _state.update { st ->
+        val typing = st.buffers.filter { (k, b) -> k.startsWith(chanPrefix) && b.typingNicks.isNotEmpty() }
+        if (typing.isEmpty()) st
+        else st.copy(buffers = st.buffers + typing.mapValues { (_, b) -> b.copy(typingNicks = emptySet()) })
+    }
     // Notice-routing recently-joined fallback: drop entries for buffers on this network.
     // The opportunistic eviction in the JOIN handler already prunes by the 5-second
     // window cutoff, but if a user disconnects from a network without joining anything

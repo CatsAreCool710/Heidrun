@@ -332,6 +332,21 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun aClosedChannelStaysClosedWhenSomeoneInItChangesNickAndQuits() {
+        val h = app()
+        for (c in listOf("#a", "#b")) {
+            h.join(c, "bob")
+            h.hear(":srv 366 me $c :End of /NAMES list.")
+        }
+        h.vm.sendInput("/close", h.vm.bufKey(h.netId, "#a"))
+        h.waitFor { h.buffer("#a") == null }
+        h.hear(":bob!b@h NICK robert")
+        h.hear(":robert!b@h QUIT :bye")
+        h.waitFor { h.lines("#b").any { "robert" in it && "bye" in it } }
+        org.junit.Assert.assertNull(h.buffer("#a")?.log?.messages?.map { it.text }?.toString(), h.buffer("#a"))
+    }
+
+    @Test
     fun partingClosesTheBufferOnlyWhenChosen() {
         val h = app()
         h.join("#a", "bob")

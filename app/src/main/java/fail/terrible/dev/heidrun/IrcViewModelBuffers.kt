@@ -948,6 +948,10 @@ internal fun IrcViewModel.removeBuffer(key: String) {
     scrollbackFloorMs.remove(key)
     keptHistoryDone.remove(key)
     smartFilter.forgetBuffer(key)
+    // Who was in it goes too: else a nick change there rebuilds its member list, and their
+    // next quit or nick change opens the closed channel again.
+    chanNickCase.remove(key)
+    chanNickStatus.remove(key)
     runCatching { notifier.removeConversation(splitKey(key).first, name) }
     dropPendingReactions(key)
     joinStartId.remove(key)

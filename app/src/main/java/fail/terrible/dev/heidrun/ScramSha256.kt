@@ -27,6 +27,12 @@ import kotlin.experimental.xor
 
 /** Minimum PBKDF2 iteration count mandated by RFC 7677 for SCRAM-SHA-256, and used for SHA-512 too. */
 private const val SCRAM_MIN_ITERATIONS = 4096
+/**
+ * The most iterations a server may ask for. Servers use a few thousand; a million takes a phone a
+ * second or two. More, up to two billion, would keep it busy for most of an hour, with nothing
+ * able to stop it, as the work can't be cancelled.
+ */
+private const val SCRAM_MAX_ITERATIONS = 1_000_000
 
 /** Maximum server nonce length we accept (defensive bound against malformed/malicious servers). */
 private const val SCRAM_MAX_NONCE_LENGTH = 512
@@ -78,7 +84,7 @@ class ScramSha256Client(
 
             // RFC 7677 mandates a minimum of 4096 iterations for SCRAM-SHA-256.
             // Accepting fewer would reduce the PBKDF2 security margin to near-zero.
-            if (iter < SCRAM_MIN_ITERATIONS) return ScramNext.Done(false)
+            if (iter < SCRAM_MIN_ITERATIONS || iter > SCRAM_MAX_ITERATIONS) return ScramNext.Done(false)
 
             // The server nonce is our nonce plus the server's own appended randomness.
             // A server that echoes ours back unchanged has contributed no entropy, which

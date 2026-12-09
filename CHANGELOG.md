@@ -92,6 +92,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Restoring a backup that points one of your networks at another server, port, TLS setting or proxy no longer keeps that network's saved passwords, so a backup someone else made can't send them to its server.
 - An +AGM message a server sends again with a time near now is no longer read as new: its time must match when it was sent. A first-version +AGM message, which doesn't say who sent it, is only read in history.
 - An +AGE channel message read before Heidrun restarted is no longer read again as new if the server sends it again.
+- A server asking SCRAM sign-in for over a million rounds is refused, instead of keeping the phone busy for up to an hour.
 
 ## [1.9.7] 2026-12-06
 ### Changed

@@ -72,4 +72,12 @@ class ScramClientTest {
         val final = (c.onServerMessage("r=nX,s=${b64.encodeToString(ByteArray(16))},i=4096") as ScramNext.SendClientFinal).clientFinal
         assertTrue(Base64.getDecoder().decode(final.substringAfter(",p=")).size == 64)
     }
+
+    @Test(timeout = 5_000)
+    fun aServerAskingForEndlessWorkIsRefused() {
+        // Two billion rounds would keep the phone busy for most of an hour.
+        val c = ScramSha256Client("u", "p", "n")
+        c.clientFirstMessage()
+        assertEquals(ScramNext.Done(false), c.onServerMessage("r=nX,s=${b64.encodeToString(ByteArray(16))},i=2147483647"))
+    }
 }

@@ -1430,6 +1430,8 @@ fun ChatScreen(
         reactionDetails = null
     }
 
+    // The highlight last scrolled to, so one not yet reached isn't taken as left behind.
+    var highlightScrolledTo by remember { mutableStateOf<String?>(null) }
     // Drive scroll and flicker. Re-runs when the anchor changes, the list grows (scrollback
     // finished loading) or the display map arrives. Until msgIdToDisplayIdxHoisted is populated
     // (cold notification tap, first frame), resolveAnchor only has the reversedMessages index,
@@ -1455,9 +1457,11 @@ fun ChatScreen(
             // through and completes with the approximate index rather than leaving
             // the anchor to interfere with future taps.
             listState.scrollToItemMotion(reduceMotion, displayIdx)
+            highlightScrolledTo = anchor
             return@LaunchedEffect
         }
         listState.scrollToItemMotion(reduceMotion, displayIdx)
+        highlightScrolledTo = anchor
         // Use the pre-built reverse map for O(1) msgId lookup instead of a linear scan.
         flickerMsgId = displayIdxToMsgIdHoisted[displayIdx]
         // The flash is only seen; move the screen reader there too.
@@ -1485,7 +1489,7 @@ fun ChatScreen(
             skipFirstIsAtBottom.value = false
             return@LaunchedEffect
         }
-        if (isAtBottom && state.pendingHighlightAnchor != null) {
+        if (highlightLeftBehind(state.pendingHighlightAnchor, highlightScrolledTo, isAtBottom)) {
             flickerMsgId = null
             flickerAlpha.snapTo(0f)
             onHighlightConsumed()
@@ -2561,3 +2565,11 @@ fun ChatScreen(
         viewModel = viewModel,
     )
 }
+
+/**
+ * True when the highlight a notification asked for, [anchor], is left behind on coming back to
+ * the bottom, and can go: only once it was scrolled to, [scrolledTo]. Before, being at the bottom
+ * is only where a conversation opened from the notification starts.
+ */
+internal fun highlightLeftBehind(anchor: String?, scrolledTo: String?, isAtBottom: Boolean): Boolean =
+    isAtBottom && anchor != null && anchor == scrolledTo

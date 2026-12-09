@@ -74,4 +74,11 @@ class ClientVarsTest {
         // OperServ isn't OPER as a word.
         assertEquals("/msg OperServ STATS on a SM-F776U1", performLineVars("/msg OperServ STATS on a \$model", ::lookup))
     }
+
+    @Test
+    fun everySysinfoPartAndWhatsPlayingIsAVariable() {
+        // Each is filled in only if its name is matched: one missing from the list is sent as typed.
+        val playing = NowPlayingReader.PLACEHOLDERS.map { if (it == "state") "playstate" else it }
+        assertEquals(emptyList<String>(), (SYSINFO_PARTS + playing).filter { it !in CLIENT_VAR_NAMES })
+    }
 }

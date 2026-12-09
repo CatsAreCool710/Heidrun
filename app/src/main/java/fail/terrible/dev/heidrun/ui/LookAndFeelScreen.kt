@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -56,8 +57,10 @@ import fail.terrible.dev.heidrun.withPresence
  * chosen, so the screen itself shows it. Also opened again from Settings, Appearance.
  */
 @Composable
-fun LookAndFeelScreen(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit, onContinue: () -> Unit) {
+fun LookAndFeelScreen(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit, onContinue: () -> Unit, onBack: (() -> Unit)? = null) {
     val title = stringResource(R.string.firstrun_look_title)
+    // Opened by Choose again, Back goes back to Settings, keeping what's chosen.
+    BackHandler(enabled = onBack != null) { onBack?.invoke() }
     Column(
         modifier = Modifier
             .fillMaxSize()

@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -52,8 +53,10 @@ import fail.terrible.dev.heidrun.withVibration
  * Settings, In-app sounds.
  */
 @Composable
-fun SoundsAndSpeechScreen(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit, onContinue: () -> Unit) {
+fun SoundsAndSpeechScreen(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit, onContinue: () -> Unit, onBack: (() -> Unit)? = null) {
     val title = stringResource(R.string.firstrun_sound_title)
+    // Opened by Choose again, Back goes back to Settings, keeping what's chosen.
+    BackHandler(enabled = onBack != null) { onBack?.invoke() }
     val soundsPage = stringResource(SettingsCategory.SOUNDS.titleRes)
     Column(
         modifier = Modifier

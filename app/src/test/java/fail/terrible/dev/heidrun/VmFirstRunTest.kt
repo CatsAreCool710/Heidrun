@@ -56,4 +56,37 @@ class VmFirstRunTest : VmTest() {
         h.waitFor { SetupStep.SOUNDS in h.vm.state.value.settings.setupStepsDone }
         assertEquals(SetupStep.ALL, h.vm.state.value.settings.setupStepsDone)
     }
+
+    /** Choose again: set up long ago, Permissions and all, with [step] to do again. */
+    private fun choosingAgain(step: String): VmHarness {
+        val h = app { copy(setupStepsDone = SetupStep.ALL - step, permissionsStepDone = true) }
+        h.waitFor { h.vm.state.value.settings.permissionsStepDone }
+        return h
+    }
+
+    @Test
+    fun lookAndFeelChosenAgainGoesBackToAppearance() {
+        val h = choosingAgain(SetupStep.LOOK)
+        h.vm.completeLookStep()
+        h.waitFor { h.vm.state.value.settingsRequest != null }
+        assertEquals(AppScreen.SETTINGS, h.vm.state.value.screen)
+        assertEquals("APPEARANCE", h.vm.state.value.settingsRequest?.page)
+    }
+
+    @Test
+    fun soundsAndSpeechChosenAgainGoesBackToInAppSounds() {
+        val h = choosingAgain(SetupStep.SOUNDS)
+        h.vm.completeSoundStep()
+        h.waitFor { h.vm.state.value.settingsRequest != null }
+        assertEquals(AppScreen.SETTINGS, h.vm.state.value.screen)
+        assertEquals("SOUNDS", h.vm.state.value.settingsRequest?.page)
+    }
+
+    @Test
+    fun aFirstSetupGoesOnToTheNextStep() {
+        val h = app { copy(setupStepsDone = emptySet(), permissionsStepDone = false) }
+        h.vm.completeLookStep()
+        h.waitFor { SetupStep.LOOK in h.vm.state.value.settings.setupStepsDone }
+        assertEquals(null, h.vm.state.value.settingsRequest)
+    }
 }

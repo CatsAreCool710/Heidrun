@@ -1698,12 +1698,22 @@ class IrcViewModel(
     }
 
     fun completeLookStep() {
+        val again = chosenAgain()
         updateSettings { copy(setupStepsDone = setupStepsDone + SetupStep.LOOK) }
+        if (again) openSettingsAt("APPEARANCE")
     }
 
     fun completeSoundStep() {
+        val again = chosenAgain()
         updateSettings { copy(setupStepsDone = setupStepsDone + SetupStep.SOUNDS) }
+        if (again) openSettingsAt("SOUNDS")
     }
+
+    /**
+     * Whether a setup step showing now was opened by Choose again in Settings, which it goes back
+     * to: set up already, Permissions and all, a step a first setup comes to after these.
+     */
+    fun chosenAgain(): Boolean = _state.value.settings.permissionsStepDone
 
     /**
      * Once: a language set to the phone's own, as setup used to set it, is cleared, so Heidrun

@@ -402,9 +402,11 @@ fun AppRoot(
                 }
             )
         } else if (showLook) {
-            LookAndFeelScreen(state.settings, onUpdate = { vm.updateSettings(it) }, onContinue = { vm.completeLookStep() })
+            LookAndFeelScreen(state.settings, onUpdate = { vm.updateSettings(it) }, onContinue = { vm.completeLookStep() },
+                onBack = if (vm.chosenAgain()) { { vm.completeLookStep() } } else null)
         } else if (showSounds) {
-            SoundsAndSpeechScreen(state.settings, onUpdate = { vm.updateSettings(it) }, onContinue = { vm.completeSoundStep() })
+            SoundsAndSpeechScreen(state.settings, onUpdate = { vm.updateSettings(it) }, onContinue = { vm.completeSoundStep() },
+                onBack = if (vm.chosenAgain()) { { vm.completeSoundStep() } } else null)
         } else if (showPermissions) {
             PermissionsScreen(onContinue = { vm.completePermissionsStep() })
         } else if (showHelp) {

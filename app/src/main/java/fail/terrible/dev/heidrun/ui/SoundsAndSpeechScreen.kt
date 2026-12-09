@@ -101,11 +101,14 @@ fun SoundsAndSpeechScreen(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings)
                 )
                 Text(stringResource(R.string.firstrun_sounds_note, soundsPage), style = MaterialTheme.typography.bodySmall)
             }
-            // What goes with the sounds, once there are some.
-            if (s.appSoundsEnabled) {
+            // What goes with the sounds, once there are some, and vibration while it's on, so
+            // it can be turned off with no sounds.
+            if (s.appSoundsEnabled || s.appHapticsEnabled) {
                 SettingToggle(stringResource(R.string.firstrun_vibrate), s.appHapticsEnabled, description = stringResource(R.string.firstrun_vibrate_desc)) {
                     onUpdate { withVibration(!appHapticsEnabled) }
                 }
+            }
+            if (s.appSoundsEnabled) {
                 BufferSoundsSetting(s, onUpdate)
                 SettingToggle(stringResource(R.string.setting_sounds_hidden_events), s.soundsForHiddenEvents,
                     description = stringResource(R.string.setting_sounds_hidden_events_desc)) {

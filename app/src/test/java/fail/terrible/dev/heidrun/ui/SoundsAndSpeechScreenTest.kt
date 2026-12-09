@@ -71,6 +71,15 @@ class SoundsAndSpeechScreenTest {
     }
 
     @Test
+    fun vibrationWithNoSoundsCanStillBeTurnedOff() {
+        // As someone who chose vibration alone in Settings finds it on Choose again.
+        var settings by mutableStateOf(UiSettings(appSoundsEnabled = false, appHapticsEnabled = true))
+        rule.setContent { SoundsAndSpeechScreen(settings, { settings = settings.it() }, {}) }
+        rule.onRow(str(R.string.firstrun_vibrate)).performScrollTo().performClick()
+        assertFalse(settings.appHapticsEnabled)
+    }
+
+    @Test
     fun chooseAgainInInAppSoundsOpensTheStepAgain() {
         var settings by mutableStateOf(UiSettings(setupStepsDone = setOf(SetupStep.SOUNDS)))
         rule.setContent {

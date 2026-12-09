@@ -594,10 +594,11 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
             // With Keep history on, the kept lines, as they were shown; the log's when nothing is
             // kept there yet, as for the server buffer, which never is, or history just turned on.
             // Lines kept since the buffer opened, such as the join's own, which on a busy phone
-            // can be kept before this reads, are on screen already and aren't history from before.
+            // can be kept before this reads, are on screen already and aren't history from before:
+            // left out of the read, so they don't take the place of an older line.
             val read: Pair<List<UiMessage>?, List<String>> = try {
                 val fromHistory = if (!keepsHistory(key) || isPseudoBuffer(bufferName)) null else
-                    withContext(historyLane) { history.lines(netId, bufferName, maxLines, { nextUiMsgId.getAndIncrement() }, messagesOnly = st.settings.historyMessagesOnly) }
+                    withContext(historyLane) { history.lines(netId, bufferName, maxLines, { nextUiMsgId.getAndIncrement() }, beforeMs = loadStartMs - 2_000L + 1, messagesOnly = st.settings.historyMessagesOnly) }
                         .takeIf { kept -> kept.any { it.timeMs <= loadStartMs - 2_000L } }
                 fromHistory to (if (fromHistory != null) emptyList() else logs.readTail(netName, bufferName, maxLines, st.settings.logFolderUri))
             } catch (t: Throwable) {

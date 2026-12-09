@@ -94,6 +94,23 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun aLineKeptAsTheChannelOpensDoesntPushAnOlderOneOut() {
+        val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }
+        val start = System.currentTimeMillis() - 24L * 60 * 60 * 1000
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                for (i in 1..160) h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = start + i * 1000L, from = "bob", text = "kept $i", msgId = "k$i"))
+                // As the join's own line can be, on a busy phone, before the kept lines are read.
+                h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = System.currentTimeMillis(), from = "bob", text = "just now", msgId = "now"))
+            }
+        }
+        h.join("#old", "bob")
+        fun kept() = h.lines("#old").filter { it.startsWith("kept ") }
+        h.waitFor { kept().size == 100 }
+        assertEquals("kept 61", kept().first())
+    }
+
+    @Test
     fun aChannelOpensWithWhatWasKeptAndPagesBackThroughIt() {
         val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }
         val day = 24L * 60 * 60 * 1000

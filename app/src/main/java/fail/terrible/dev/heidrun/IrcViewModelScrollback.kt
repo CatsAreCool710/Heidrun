@@ -90,7 +90,12 @@ internal fun IrcViewModel.goToLine(key: String, m: UiMessage) {
  * first with [N] lines either side, the newest [count] of them; -count says only how many.
  */
 internal fun IrcViewModel.lastlogCommand(key: String, args: String) {
-    val say = { t: String -> append(key, from = null, text = t, isLocal = true, doNotify = false) }
+    // Its own lines are noted, so a later /lastlog doesn't find them.
+    val say = { t: String ->
+        append(key, from = null, text = t, isLocal = true, doNotify = false)
+        _state.value.buffers[key]?.messages?.lastOrNull()?.let { lastlogLines += it.id }
+        Unit
+    }
     val words = args.trim().split(Regex("\\s+")).filter { it.isNotBlank() }.toMutableList()
     var before = 0
     var after = 0
@@ -113,7 +118,7 @@ internal fun IrcViewModel.lastlogCommand(key: String, args: String) {
     val query = (if (limit != null) rest.dropLast(1) else rest).joinToString(" ")
     if (query.isBlank()) return say("*** " + appContext.getString(R.string.vm_lastlog_usage))
     val (netId, bufferName) = splitKey(key)
-    val loaded = _state.value.buffers[key]?.messages.orEmpty().filter { !it.isSessionDivider }
+    val loaded = _state.value.buffers[key]?.messages.orEmpty().filter { !it.isSessionDivider && it.id !in lastlogLines }
     viewModelScope.launch {
         val kept = if (!keepsHistory(key)) emptyList() else runCatching {
             withContext(historyLane) { history.lines(netId, bufferName, LASTLOG_KEPT_LINES, { 0L }) }

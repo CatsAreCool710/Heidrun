@@ -481,6 +481,9 @@ class IrcViewModel(
      */
     internal val bouncerNetworksSaid = java.util.concurrent.ConcurrentHashMap<String, MutableMap<String, String?>>()
 
+    /** The ids of the lines /lastlog wrote, which a later /lastlog leaves out. */
+    internal val lastlogLines: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
     /**
      * Networks whose last attempt failed authentication (464, SASL 904/905/906). Auto-reconnect
      * skips them until the user reconnects, edits the profile or toggles autoConnect.

@@ -106,6 +106,20 @@ class VmFindTest : VmTest() {
     }
 
     @Test
+    fun lastlogDoesntFindItsOwnEarlierResults() {
+        val h = app()
+        h.join("#c", "me", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :apple pie")
+        h.type("/lastlog apple", "#c")
+        h.waitFor { h.lines("#c").count { "apple pie" in it } == 2 && h.lines("#c").last().startsWith("***") }
+        val count = "*** " + h.ctx.getString(R.string.vm_lastlog_count, 1)
+        h.type("/lastlog -count apple", "#c")
+        // Its answer is the one line after the first's five.
+        h.waitFor { h.lines("#c").size >= 6 }
+        assertTrue(h.lines("#c").toString(), count in h.lines("#c"))
+    }
+
+    @Test
     fun lastlogWithLinesAround() {
         val h = app()
         h.join("#c", "me", "bob")

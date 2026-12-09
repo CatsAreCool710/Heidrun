@@ -117,6 +117,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Resetting a keyboard shortcut to its default takes that key from any action given it since, instead of leaving one key set for two actions.
 - Going to a setting, from search, a Go to button or a command, finds it when it's above where the page is scrolled to.
 - The description of Play sounds in the background no longer says Do Not Disturb always keeps them quiet; it names the Play anyway choice below it.
+- With a reply waiting, closing a message's actions without choosing Reply puts the screen reader back on the message, instead of nowhere.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

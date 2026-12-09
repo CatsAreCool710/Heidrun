@@ -1065,10 +1065,12 @@ fun ChatScreen(
     LaunchedEffect(longPressedMessage, actionsChildOpen) {
         val open = longPressedMessage
         if (open != null) {
+            if (actionsMsgId == null) ui.replyWhenActionsOpened = pendingReply
             actionsMsgId = open.id
         } else if (actionsMsgId != null && !actionsChildOpen) {
-            if (pendingReply == null) a11yFocusKey = actionsMsgId
+            focusAfterActions(actionsMsgId, ui.replyWhenActionsOpened, pendingReply)?.let { a11yFocusKey = it }
             actionsMsgId = null
+            ui.replyWhenActionsOpened = null
         }
     }
     // The nick actions give focus back to the message or user list row they were opened from,

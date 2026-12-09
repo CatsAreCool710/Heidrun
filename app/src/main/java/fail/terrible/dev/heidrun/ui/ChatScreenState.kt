@@ -73,6 +73,8 @@ internal class ChatScreenState {
     /** A user list nick to move focus to, briefly, after the nick actions close. */
     var nicklistFocusNick by mutableStateOf<String?>(null)
     var actionsMsgId by mutableStateOf<Any?>(null)
+    /** The reply waiting when the message actions opened, to tell whether they chose Reply. */
+    var replyWhenActionsOpened by mutableStateOf<UiMessage?>(null)
     var showSwitcher by mutableStateOf(false)
     var flickerMsgId by mutableStateOf<Long?>(null)
     var msgIdToDisplayIdxHoisted by mutableStateOf(emptyMap<Long, Int>())
@@ -110,6 +112,13 @@ internal class TopicUiState(initialTopic: String?) {
     var topicExpanded by mutableStateOf(false)
     var topicHasOverflow by mutableStateOf(false)
 }
+
+/**
+ * Where the screen reader goes once the message actions for [msgId] close: back to the message,
+ * unless they chose Reply, when the input has it. A reply already waiting before doesn't count.
+ */
+internal fun focusAfterActions(msgId: Any?, replyBefore: UiMessage?, replyAfter: UiMessage?): Any? =
+    if (replyAfter == null || replyAfter == replyBefore) msgId else null
 
 /** The chat screen's [ChatScreenState], kept across recompositions. */
 @Composable

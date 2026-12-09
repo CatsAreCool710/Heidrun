@@ -98,6 +98,16 @@ class ScriptCatalogueTest : VmTest() {
     }
 
     @Test
+    fun aNameThatHadToBeCleanedStillStartsOff() {
+        val h = app()
+        val m = h.vm.scriptManager
+        // Saved as ab.hex: a name can't reach outside the scripts folder.
+        val info = m.install("a..b.hex", "alias ab { }")
+        assertEquals("ab.hex", info.name)
+        assertFalse(m.list().first { it.name == "ab.hex" }.enabled)
+    }
+
+    @Test
     fun repositoriesAreKeptAndRemoved() {
         val h = app()
         val m = h.vm.scriptManager

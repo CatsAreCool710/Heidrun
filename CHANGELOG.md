@@ -125,6 +125,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A server asking SCRAM sign-in for over five million rounds is refused, instead of keeping the phone busy for up to an hour.
 - An animated GIF preview is shrunk to about the screen's size as it's decoded, as other pictures are, so a small file claiming huge dimensions can't use up the app's memory. On Android 9 and later.
 - A server's STS policy with a very long duration is kept, instead of the number wrapping round so that the policy ended at once and the next connection could go unencrypted.
+- A script added with .. in its name starts switched off, as every new script does, instead of running at once.
 
 ## [1.9.7] 2026-12-06
 ### Changed

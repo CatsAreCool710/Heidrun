@@ -73,6 +73,9 @@ class ScriptStore(context: Context, private val ext: String = "js") {
 
     fun delete(name: String): Boolean = File(dir, sanitise(name)).delete()
 
+    /** The name [name] is saved under. */
+    fun fileName(name: String): String = sanitise(name)
+
     fun list(): List<String> =
         (dir.listFiles { f -> f.isFile && f.name.endsWith(dotExt) } ?: emptyArray())
             .map { it.name }
@@ -277,10 +280,8 @@ class ScriptManager(
     /** Source for an editor/preview. */
     fun read(name: String): String? = store.read(name)
 
-    private fun ensureExt(name: String): String {
-        val dot = ".${engine.scriptExtension}"
-        return if (name.endsWith(dot)) name else "$name$dot"
-    }
+    /** [name] as it's saved, with its extension and cleaned as the store cleans it. */
+    private fun ensureExt(name: String): String = store.fileName(name)
 
     companion object {
         const val PREFS = "heidrun_scripts"

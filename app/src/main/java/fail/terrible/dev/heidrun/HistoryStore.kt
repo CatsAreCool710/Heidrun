@@ -270,6 +270,17 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         forgetOlderThan(policy.days, nowMs)
         if (policy.eventsSooner) forgetEventsOlderThan(policy.eventDays, nowMs)
         trimTo(policy.maxMb * 1024L * 1024L, eventsFirst = policy.eventsSooner)
+        compactIfMuchIsFree()
+    }
+
+    /**
+     * Gives the space of forgotten lines back once a quarter of the file is free: compacting
+     * rewrites the whole file, too much to do for every few lines that go.
+     */
+    private fun compactIfMuchIsFree() {
+        fun pragma(name: String) = db.rawQuery("PRAGMA $name", null).use { if (it.moveToFirst()) it.getLong(0) else 0L }
+        val pages = pragma("page_count")
+        if (pages > 0 && pragma("freelist_count") * 4 >= pages) db.execSQL("VACUUM")
     }
 
     /** Forgets lines older than [days] days; 0 keeps them all. Returns how many went. */
@@ -278,8 +289,9 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
 
     /** Forgets [netId]'s lines, or only [buffer]'s with one given. */
     fun forget(netId: String, buffer: String? = null): Int =
-        if (buffer == null) db.delete("lines", "net = ?", arrayOf(netId))
-        else db.delete("lines", "net = ? AND buffer = ?", arrayOf(netId, buffer.lowercase()))
+        (if (buffer == null) db.delete("lines", "net = ?", arrayOf(netId))
+        else db.delete("lines", "net = ? AND buffer = ?", arrayOf(netId, buffer.lowercase())))
+            .also { if (it > 0) compactIfMuchIsFree() }
 
     /** Forgets every line, and gives the space back. */
     fun forgetAll() {

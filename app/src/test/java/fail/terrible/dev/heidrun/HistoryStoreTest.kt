@@ -188,6 +188,22 @@ class HistoryStoreTest {
     }
 
     @Test
+    fun forgettingGivesTheSpaceBack() {
+        val words = "x".repeat(400)
+        for (i in 1..300) store.add("n1", "#c", line(i, "a", "$i $words"))
+        for (i in 1..30) store.add("n2", "#c", line(i, "a", "$i $words"))
+        val full = store.usedBytes()
+        store.forget("n1")
+        assertTrue("${store.usedBytes()} of $full", store.usedBytes() <= full / 2)
+        // And lines past their days, as a tidy forgets them.
+        val day = 24L * 60 * 60 * 1000
+        for (i in 1..300) store.add("n1", "#c", line(i, "a", "$i $words"))
+        val again = store.usedBytes()
+        store.tidy(HistoryPolicy(days = 1, eventsSooner = false, eventDays = 0, maxMb = 0), nowMs = t0 + 2 * day)
+        assertTrue("${store.usedBytes()} of $again", store.usedBytes() <= again / 2)
+    }
+
+    @Test
     fun aSizeLimitForgetsTheOldestEventsFirst() {
         val words = "x".repeat(400)
         for (i in 1..300) store.add("n1", "#c", line(i, if (i % 2 == 0) null else "a", "$i $words"), event = i % 2 == 0)

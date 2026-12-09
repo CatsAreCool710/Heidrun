@@ -80,6 +80,29 @@ internal class ChatScreenState {
     var msgIdToDisplayIdxHoisted by mutableStateOf(emptyMap<Long, Int>())
     var msgStrToDisplayIdxHoisted by mutableStateOf(emptyMap<String, Int>())
     var msgIdToTextHoisted by mutableStateOf(emptyMap<String, Pair<String?, String>>())
+
+    /**
+     * Closes what belongs to the conversation being left, so nothing left open acts on the one
+     * opened instead.
+     */
+    fun closeBufferSheets() {
+        copyRangeMode = false
+        selectedMsgIds = emptySet()
+        reactionDetails = null
+        // Without giving focus back: what it went back to was in the conversation left.
+        actionsMsgId = null
+        replyWhenActionsOpened = null
+        longPressedMessage = null
+        confirmRedact = null
+        customReactionFor = null
+        nickActionsFromMsg = null
+        nickActionsFromList = null
+        showNickActions = false
+        confirmAutoAcceptFor = null
+        showChanOps = false
+        showChanListSheet = false
+        showTopicQuickEdit = false
+    }
 }
 
 /** UI state for the open conversation, started afresh when another is opened. */

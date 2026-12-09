@@ -1424,13 +1424,7 @@ fun ChatScreen(
 
     // Exit copy-range mode whenever the user switches buffer so that stale
     // selectedMsgIds from the previous buffer don't carry over to the new one.
-    LaunchedEffect(selected) {
-        if (copyRangeMode) {
-            copyRangeMode = false
-            selectedMsgIds = emptySet()
-        }
-        reactionDetails = null
-    }
+    LaunchedEffect(selected) { ui.closeBufferSheets() }
 
     // The highlight last scrolled to, so one not yet reached isn't taken as left behind.
     var highlightScrolledTo by remember { mutableStateOf<String?>(null) }

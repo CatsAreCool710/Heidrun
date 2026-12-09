@@ -186,6 +186,33 @@ class VmBackupTest : VmTest() {
     }
 
     @Test
+    fun aBackupThatMovesANetworkElsewhereDoesntTakeItsPasswords() {
+        // As one someone else made could: the same network, on their server, without TLS.
+        val h = backedUp()
+        val f = h.file()
+        val json = JSONObject(h.export(f))
+        h.ours(json).put("host", "evil.example").put("useTls", false)
+        f.writeText(json.toString())
+        h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+        h.message()
+        h.waitFor { h.network().host == "evil.example" }
+        assertNull(h.repo.secretStore.getSaslPassword(h.netId))
+        assertNull(h.repo.secretStore.getServerPassword(h.netId))
+        assertNull(h.repo.secretStore.getNickServPassword(h.netId))
+    }
+
+    @Test
+    fun yourOwnBackupKeepsThePasswordsYouHave() {
+        val h = backedUp()
+        val f = h.file()
+        h.export(f)
+        h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+        h.message()
+        assertEquals("sasl-pw", h.repo.secretStore.getSaslPassword(h.netId))
+        assertEquals("server-pw", h.repo.secretStore.getServerPassword(h.netId))
+    }
+
+    @Test
     fun aFileThatIsntABackupIsSaidSoWithoutQuotingIt() {
         val h = backedUp()
         val f = h.file().apply { writeText("{\"networks\": [ password=hunter2") }

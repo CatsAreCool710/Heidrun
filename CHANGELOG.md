@@ -85,6 +85,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Avatars and network icons are fetched only from public addresses, or your own networks' servers, so an address someone else chose can't reach your phone or home network; a bouncer at home still shows the avatars uploaded to it. Link and image previews no longer even connect to such an address written as numbers, such as https://192.168.1.1/, before refusing it.
 - Let scripts load images is off by default, and a script's image is loaded only from an address scripts may reach: not your phone or home network, without following a redirect, and nothing while a network reached through a proxy is connected.
 - `/msg` to several targets at once, such as `/msg bob,#c hi`, sent plaintext to one with +AGE, Off-the-Record or a key on. Each encrypted one is now sent on its own, encrypted or refused as when messaged alone; the others still go together.
+- Restoring a backup that points one of your networks at another server, port, TLS setting or proxy no longer keeps that network's saved passwords, so a backup someone else made can't send them to its server.
 
 ## [1.9.7] 2026-12-06
 ### Changed

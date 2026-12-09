@@ -481,6 +481,10 @@ class SettingsRepository(
      * @throws IllegalArgumentException If the JSON is invalid or its version unsupported.
      * @throws BackupCrypto.WrongPassphrase If [passphrase] doesn't open the passwords.
      */
+    /** Where [n] connects: its server, port and TLS, and its proxy, as a password is sent to them. */
+    private fun endpoint(n: NetworkProfile) =
+        listOf(n.host.trim().lowercase(), n.port, n.useTls, n.proxyType, n.proxyHost.trim().lowercase(), n.proxyPort)
+
     suspend fun importBackup(json: String, passphrase: CharArray? = null): ImportResult {
         // A parse error's message can quote the file, passwords and all, so it isn't passed on.
         val root = try {
@@ -522,6 +526,8 @@ class SettingsRepository(
         val pendingSaslPasswords = mutableMapOf<String, String>()    // id → cleartext
 
         var restoredNetworkIds: Set<String> = emptySet()
+        // Networks the backup keeps but points somewhere else, whose passwords stay behind.
+        val movedIds = mutableSetOf<String>()
         var runCommands: List<String> = emptyList()
         store.editStore { prefs ->
             if (settingsJson != null) {
@@ -572,6 +578,11 @@ class SettingsRepository(
                 }
 
                 val oldIds = oldNetworks.map { it.id }.toSet()
+                val oldById = oldNetworks.associateBy { it.id }
+                for (n in restoredNetworks) {
+                    val old = oldById[n.id] ?: continue
+                    if (endpoint(old) != endpoint(n)) movedIds += n.id
+                }
                 val newIds = restoredNetworks.map { it.id }.toSet()
                 restoredNetworkIds = newIds
                 orphanedIds.addAll(oldIds - newIds)
@@ -583,6 +594,15 @@ class SettingsRepository(
         // leave the JSON pointing at non-existent secrets. SecretStore writes are individual
         // EncryptedSharedPreferences puts; if any one fails the others still take effect,
         // and the user can re-enter that one password manually.
+        // The passwords you have for a network go only where you sent them: a backup moving it
+        // to another server, port, TLS or proxy, as one someone else made could, gets none of
+        // them. Its own, when it has them, are written next.
+        for (id in movedIds) {
+            runCatching { secretStore.clearSaslPassword(id) }
+            runCatching { secretStore.clearServerPassword(id) }
+            runCatching { secretStore.clearProxyPassword(id) }
+            runCatching { secretStore.clearNickServPassword(id) }
+        }
         for ((id, pw) in pendingServerPasswords) runCatching { secretStore.setServerPassword(id, pw) }
         for ((id, pw) in pendingSaslPasswords) runCatching { secretStore.setSaslPassword(id, pw) }
         for ((id, sec) in restoredSecrets) {

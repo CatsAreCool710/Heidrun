@@ -382,6 +382,12 @@ class NotificationHelper(private val ctx: Context) {
     // version of each category, as Signal does: base id, then _s1, _s2 and so on.
 
     private val versions get() = ctx.getSharedPreferences("notification_channel_versions", Context.MODE_PRIVATE)
+    /** The sounds last applied to the categories: setting name to file, for those changed. */
+    private val applied get() = ctx.getSharedPreferences("notification_sounds_applied", Context.MODE_PRIVATE)
+
+    /** [sound] as last applied to the categories, as a network's new ones are made. */
+    private fun appliedSoundUri(sound: AppSound): android.net.Uri =
+        categorySoundUri(sound, applied.getString(sound.toggle, null))
 
     /** [base]'s current id: [base] itself, or [base]_s<version> once its sound has been replaced. */
     internal fun versioned(base: String): String {
@@ -437,6 +443,8 @@ class NotificationHelper(private val ctx: Context) {
         ensureChannels()
         ensureAlertChannels()
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return 0
+        // Kept, for a network's categories made later.
+        applied.edit().clear().apply { chosen.forEach { (k, v) -> putString(k, v) } }.apply()
         var done = 0
         for ((base, sound) in soundCategories(nm)) {
             val oldId = versioned(base)
@@ -497,15 +505,15 @@ class NotificationHelper(private val ctx: Context) {
         }
         val sound = NotificationChannel(soundId, ctx.getString(R.string.notif_channel_net_highlight_sound, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
             group = "heidrun_networks"
-            setSound(rawSoundUri(R.raw.snd_mention), messageSoundAttributes())
+            setSound(appliedSoundUri(AppSound.MENTION), messageSoundAttributes())
         }
         val pm = NotificationChannel(pmId, ctx.getString(R.string.notif_channel_net_pm, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
             group = "heidrun_networks"
-            setSound(rawSoundUri(R.raw.snd_private), messageSoundAttributes())
+            setSound(appliedSoundUri(AppSound.PRIVATE), messageSoundAttributes())
         }
         val word = NotificationChannel(wordId, ctx.getString(R.string.notif_channel_net_highlight_word, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
             group = "heidrun_networks"
-            setSound(rawSoundUri(R.raw.snd_highlight), messageSoundAttributes())
+            setSound(appliedSoundUri(AppSound.HIGHLIGHT_WORD), messageSoundAttributes())
         }
         runCatching {
             nm.createNotificationChannelGroup(android.app.NotificationChannelGroup("heidrun_networks", ctx.getString(R.string.notif_channel_group_networks)))

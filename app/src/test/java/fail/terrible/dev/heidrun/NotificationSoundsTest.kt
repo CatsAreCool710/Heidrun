@@ -89,6 +89,14 @@ class NotificationSoundsTest {
     }
 
     @Test
+    fun aNetworkSeenAfterSoundsWereAppliedGetsThemToo() {
+        helper.applyAppSounds(mapOf("MENTION" to "content://sounds.example/mention.ogg"))
+        helper.ensureNetworkChannels("Libera")
+        assertEquals("content://sounds.example/mention.ogg", channel(NotificationHelper.networkHighlightChannelId("Libera", sound = true))!!.sound.toString())
+        assertEquals("android.resource://${ctx.packageName}/raw/snd_private", channel(NotificationHelper.networkPmChannelId("Libera"))!!.sound.toString())
+    }
+
+    @Test
     fun whatYouSetForACategoryIsKept() {
         helper.ensureChannels()
         // As if changed in Android's settings: quieter, no vibration, no badge, through Do Not Disturb.

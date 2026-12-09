@@ -90,6 +90,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Push notifications no longer show as on but greyed out when no push app is installed, and a push app installed while Settings is open is found when you come back to it.
 - On a wide screen, Back from a page within a Settings page, such as Server notices for IRC operators, goes up to that page instead of leaving Settings.
 - Typing in Extra highlight words no longer loses a space or blank line you've just typed, or moves the cursor, as each word is saved.
+- With a physical keyboard, typing in the emoji search, or another field in a conversation, goes into that field instead of the message field.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

@@ -31,6 +31,7 @@ import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.text.SpanStyle
@@ -471,6 +472,19 @@ internal fun MotdLine(
  * modifier or a control key rather than text. Space counts as null because it
  * activates whatever control has focus.
  */
+/**
+ * A character typed with a physical keyboard, while [active], goes to [onTyped]: typing anywhere
+ * in the chat goes to the message field. Only what comes back unused, so a field with focus, such
+ * as the emoji search, keeps what's typed in it.
+ */
+internal fun Modifier.typingGoesToMessage(active: () -> Boolean, onTyped: (Char) -> Unit): Modifier =
+    onKeyEvent { ev ->
+        if (!active()) return@onKeyEvent false
+        val typed = typedCharacter(ev) ?: return@onKeyEvent false
+        onTyped(typed)
+        true
+    }
+
 internal fun typedCharacter(ev: KeyEvent): Char? {
     if (ev.type != KeyEventType.KeyDown) return null
     if (ev.isCtrlPressed || ev.isAltPressed || ev.isMetaPressed) return null

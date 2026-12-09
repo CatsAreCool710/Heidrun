@@ -2154,19 +2154,15 @@ fun ChatScreen(
     val scaffold: @Composable () -> Unit = {
         Scaffold(
             modifier = Modifier
-                .onPreviewKeyEvent { ev ->
-                    if (chatShortcut(ev)) return@onPreviewKeyEvent true
-                    // With a physical keyboard, typing anywhere in the chat goes to the
-                    // message field the way a desktop client behaves.
-                    if (!hardwareKeyboard || inputHasFocus) return@onPreviewKeyEvent false
-                    val typed = typedCharacter(ev) ?: return@onPreviewKeyEvent false
+                .onPreviewKeyEvent { ev -> chatShortcut(ev) }
+                // With a physical keyboard, typing anywhere in the chat goes to the message field.
+                .typingGoesToMessage(active = { hardwareKeyboard && !inputHasFocus }) { typed ->
                     val start = input.selection.min
                     val end = input.selection.max
                     val text = input.text.substring(0, start) + typed + input.text.substring(end)
                     input = TextFieldValue(text, TextRange(start + 1))
                     onTypingChanged(text)
                     runCatching { inputFocus.requestFocus() }
-                    true
                 }
                 // Clear of the navigation bar and of camera cutouts at the sides, as on a cover
                 // screen or a phone held sideways.

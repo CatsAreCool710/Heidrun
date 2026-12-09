@@ -21,6 +21,9 @@
 package fail.terrible.dev.heidrun
 
 import fail.terrible.dev.heidrun.ui.SETTINGS_SEARCH_INDEX
+import fail.terrible.dev.heidrun.ui.SOUND_GROUPS
+import fail.terrible.dev.heidrun.ui.SearchNeed
+import fail.terrible.dev.heidrun.ui.need
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -39,5 +42,15 @@ class SettingsSearchTest {
         assertTrue(names.size > 50)
         val missing = names.filter { n -> R.string::class.java.getField(n).getInt(null) !in indexed }
         assertEquals(emptyList<String>(), missing)
+    }
+
+    @Test
+    fun aSoundGroupsResultAsksForSoundsOrVibrationFirst() {
+        // Its page shows nothing with both off, as they are to start with.
+        for ((page, _) in SOUND_GROUPS) {
+            val need = SETTINGS_SEARCH_INDEX.first { it.category == page }.need as? SearchNeed.Setting
+            assertTrue(page.name, need != null && !need.isOn(UiSettings()))
+            assertTrue(page.name, need!!.isOn(UiSettings(appSoundsEnabled = true)) && need.isOn(UiSettings(appHapticsEnabled = true)))
+        }
     }
 }

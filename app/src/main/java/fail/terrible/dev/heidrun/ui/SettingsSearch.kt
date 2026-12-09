@@ -589,7 +589,12 @@ private val sysinfoNeed get() = SearchNeed.Setting(R.string.sysinfo_enabled, Set
 private val dccNeed get() = SearchNeed.Setting(R.string.setting_enable_dcc, SettingTargets.dcc) { it.dccEnabled }
 
 /** What [entry] needs before its screen shows it, if anything. */
-val SettingsSearchEntry.need: SearchNeed? get() = SEARCH_NEEDS[titleRes] ?: SPEECH_LEVEL_NEEDS[titleRes]
+val SettingsSearchEntry.need: SearchNeed? get() = SEARCH_NEEDS[titleRes] ?: SPEECH_LEVEL_NEEDS[titleRes] ?: SOUND_GROUP_NEEDS[titleRes]
+
+/** Each kind of event's sounds, a page that shows nothing until In-app sounds or In-app vibration is on. */
+private val SOUND_GROUP_NEEDS: Map<Int, SearchNeed> = SOUND_GROUPS.associate { (page, _) ->
+    page.titleRes to SearchNeed.Setting(R.string.setting_app_sounds, SettingTargets.appSounds) { it.appSoundsEnabled || it.appHapticsEnabled }
+}
 
 /** The reading levels' switches, shown while Read messages aloud is on. */
 private val SPEECH_LEVEL_NEEDS: Map<Int, SearchNeed> = SPEECH_LEVEL_GROUPS.flatMap { it.second }.associate { r ->

@@ -98,6 +98,8 @@ A reply to one of your messages counts as a mention too, with or without your ni
 
 ## In-app sounds
 
+**Choose again**, at the top, opens the Sounds and speech screen from setup again: a set of sounds, vibration with them, what helps when they can't be heard, and speech.
+
 Heidrun's own sounds and vibrations have a Settings category of their own.
 
 - **In-app sounds**: off by default. Short sounds for messages and events, from your sound theme, played while Heidrun is open, from the buffers you choose, and with Play sounds in the background, while it isn't too. Once on, each kind has its own switch: new messages, messages you send, actions, your actions, notices, your notices, private messages, your private messages, mentions, highlight words, joins, parts, kicks, kicking someone yourself, quits, someone typing, your notify list coming online and going offline, invites, being kicked, file and chat offers, nick changes, topic changes, connected and disconnected, reactions to you and your reactions. Being kicked, invites, offers and your notify list sound wherever you are in Heidrun; nick and topic changes, like joins, in the buffers Sounds for messages and events chooses. Joins, parts and quits sound only when their line is shown, so hidden or smart-filtered ones stay quiet. An operator's server notices have four sounds, as Server notices for IRC operators, in Settings, Notifications, turns them on kind by kind: someone connecting, someone leaving, trouble (a kill, a ban, a flood or a failed oper attempt), and the rest; a netsplit has the netsplit sound. They sound wherever you are in Heidrun.

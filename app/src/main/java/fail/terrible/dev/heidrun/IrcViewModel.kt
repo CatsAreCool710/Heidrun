@@ -1698,7 +1698,11 @@ class IrcViewModel(
     }
 
     fun completeLookStep() {
-        updateSettings { copy(lookStepDone = true) }
+        updateSettings { copy(setupStepsDone = setupStepsDone + SetupStep.LOOK) }
+    }
+
+    fun completeSoundStep() {
+        updateSettings { copy(setupStepsDone = setupStepsDone + SetupStep.SOUNDS) }
     }
 
     /**
@@ -1725,7 +1729,7 @@ class IrcViewModel(
                 loggingEnabled = keepLogs,
                 logEncrypted = keepEncrypted && (keepHistory || keepLogs),
                 // The Look and feel step comes next, offering the phone's own light or dark first.
-                themeMode = if (lookStepDone) themeMode else fail.terrible.dev.heidrun.data.ThemeMode.SYSTEM,
+                themeMode = if (SetupStep.LOOK in setupStepsDone) themeMode else fail.terrible.dev.heidrun.data.ThemeMode.SYSTEM,
             )
         }
     }

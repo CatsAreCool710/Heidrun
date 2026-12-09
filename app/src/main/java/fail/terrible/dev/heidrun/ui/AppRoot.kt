@@ -273,9 +273,11 @@ fun AppRoot(
         !welcomeCompletedThisSession
     // Then the theme, fonts and how chat looks. Each step is saved, since choosing a language on
     // the welcome screen can recreate the activity.
-    val showLook = state.settingsLoaded && !showWelcome && !state.settings.lookStepDone
+    val showLook = state.settingsLoaded && !showWelcome && fail.terrible.dev.heidrun.SetupStep.LOOK !in state.settings.setupStepsDone
+    // Then sounds, vibration and speech.
+    val showSounds = state.settingsLoaded && !showWelcome && !showLook && fail.terrible.dev.heidrun.SetupStep.SOUNDS !in state.settings.setupStepsDone
     // Then the permissions step.
-    val showPermissions = state.settingsLoaded && !showWelcome && !showLook && !state.settings.permissionsStepDone
+    val showPermissions = state.settingsLoaded && !showWelcome && !showLook && !showSounds && !state.settings.permissionsStepDone
     // Last, where to get help.
     val showHelp = state.settingsLoaded && !showWelcome && !showPermissions && !state.settings.helpStepDone
 
@@ -401,6 +403,8 @@ fun AppRoot(
             )
         } else if (showLook) {
             LookAndFeelScreen(state.settings, onUpdate = { vm.updateSettings(it) }, onContinue = { vm.completeLookStep() })
+        } else if (showSounds) {
+            SoundsAndSpeechScreen(state.settings, onUpdate = { vm.updateSettings(it) }, onContinue = { vm.completeSoundStep() })
         } else if (showPermissions) {
             PermissionsScreen(onContinue = { vm.completePermissionsStep() })
         } else if (showHelp) {

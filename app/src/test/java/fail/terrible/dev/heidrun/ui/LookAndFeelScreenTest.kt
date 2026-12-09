@@ -33,6 +33,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.core.app.ActivityOptionsCompat
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.SetupStep
 import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.UiState
 import org.junit.Assert.assertFalse
@@ -74,11 +75,11 @@ class LookAndFeelScreenTest {
 
     @Test
     fun chooseAgainInAppearanceOpensTheStepAgain() {
-        var settings by mutableStateOf(UiSettings(lookStepDone = true))
+        var settings by mutableStateOf(UiSettings(setupStepsDone = setOf(SetupStep.LOOK)))
         rule.setContent {
             LazyColumn { appearanceSettings(UiState(), settings, ctx, { settings = settings.it() }, onePage = false, noPicker, noPicker) }
         }
         rule.onRow(str(R.string.firstrun_choose_again)).performClick()
-        assertFalse(settings.lookStepDone)
+        assertFalse(SetupStep.LOOK in settings.setupStepsDone)
     }
 }

@@ -65,4 +65,53 @@ class FirstRunChoicesTest {
         // A mix none of the choices makes, such as joins alone hidden, shows none chosen.
         assertNull(UiSettings().copy(hideJoins = true).presence())
     }
+
+    @Test
+    fun everySoundIsInExactlyOneSet() {
+        val added = SoundSet.entries.flatMap { it.adds }
+        assertEquals("a sound in two sets", added.size, added.toSet().size)
+        assertEquals("a sound in no set", AppSound.entries.toSet(), added.toSet())
+    }
+
+    @Test
+    fun eachSetHasEverySoundOfTheOneBefore() {
+        assertEquals(listOf(0, 10, 25, 38, 44, AppSound.entries.size), SoundSet.entries.map { it.sounds.size })
+        for ((smaller, larger) in SoundSet.entries.zipWithNext()) assertTrue(larger.sounds.containsAll(smaller.sounds))
+    }
+
+    @Test
+    fun eachSetTurnsOnItsSoundsAndNoOthers() {
+        for (set in SoundSet.entries.drop(1)) {
+            // From every sound on, so each set has to turn off what it doesn't want.
+            val s = UiSettings().copy(appSoundsOff = emptySet()).withSoundSet(set)
+            assertTrue(s.appSoundsEnabled)
+            for (a in AppSound.entries) assertEquals("$set ${a.name}", a in set.sounds, a.toggle !in s.appSoundsOff)
+            assertEquals(set, s.soundSet())
+        }
+    }
+
+    @Test
+    fun noSoundsTurnsOffSoundsAndVibration() {
+        val s = UiSettings().withSoundSet(SoundSet.EVERY).withVibration(true).withSoundSet(SoundSet.NONE)
+        assertFalse(s.appSoundsEnabled || s.appHapticsEnabled)
+        assertEquals(SoundSet.NONE, s.soundSet())
+        assertEquals(SoundSet.NONE, UiSettings().soundSet())
+    }
+
+    @Test
+    fun vibrationsFollowTheSoundsOn() {
+        val s = UiSettings().withSoundSet(SoundSet.ESSENTIALS).withVibration(true)
+        assertTrue(s.appHapticsEnabled)
+        assertEquals(s.appSoundsOff, s.appHapticsOff)
+        // A larger set chosen afterwards brings its vibrations too.
+        val more = s.withSoundSet(SoundSet.EVERY)
+        assertEquals(more.appSoundsOff, more.appHapticsOff)
+        assertFalse(s.withVibration(false).appHapticsEnabled)
+    }
+
+    @Test
+    fun soundsChangedOneByOneShowNoSetChosen() {
+        val s = UiSettings().withSoundSet(SoundSet.ESSENTIALS)
+        assertNull(s.copy(appSoundsOff = s.appSoundsOff + AppSound.MENTION.toggle).soundSet())
+    }
 }

@@ -32,7 +32,7 @@ import org.json.JSONObject
 
 /** Saved keys that are the app's own bookkeeping, not settings. */
 private val NOT_SETTINGS = setOf(
-    "welcomeCompleted", "termsAccepted", "permissionsStepDone", "helpStepDone", "lookStepDone", "customFontPath",
+    "welcomeCompleted", "termsAccepted", "permissionsStepDone", "helpStepDone", "setupStepsDone", "customFontPath",
     "customChatFontPath", "logFolderUri", "dccDownloadFolderUri", "bufferPaneFracLandscape",
     "nickPaneFracLandscape", "portraitNickPaneFrac",
 )

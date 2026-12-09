@@ -191,10 +191,10 @@ class SettingsRoundTripTest {
     }
 
     @Test
-    fun onlyANewSetupShowsLookAndFeel() {
-        assertTrue(!SettingsJson.parseSettings("{}").lookStepDone)
-        // Settings from before it came: the welcome is done, so the choosing was too.
-        assertTrue(SettingsJson.parseSettings("""{"welcomeCompleted":true}""").lookStepDone)
-        assertTrue(!SettingsJson.parseSettings("""{"welcomeCompleted":true,"lookStepDone":false}""").lookStepDone)
+    fun onlyANewSetupShowsLookAndFeelAndSoundsAndSpeech() {
+        assertEquals(emptySet<String>(), SettingsJson.parseSettings("{}").setupStepsDone)
+        // Settings from before they came: the welcome is done, so the choosing was too.
+        assertEquals(SetupStep.ALL, SettingsJson.parseSettings("""{"welcomeCompleted":true}""").setupStepsDone)
+        assertEquals(setOf(SetupStep.LOOK), SettingsJson.parseSettings("""{"welcomeCompleted":true,"setupStepsDone":["LOOK"]}""").setupStepsDone)
     }
 }

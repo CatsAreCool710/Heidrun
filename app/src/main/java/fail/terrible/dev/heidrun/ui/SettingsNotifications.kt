@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import fail.terrible.dev.heidrun.AppSound
 import fail.terrible.dev.heidrun.AppSoundStream
 import fail.terrible.dev.heidrun.HapticType
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -57,6 +58,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.UiState
+import fail.terrible.dev.heidrun.ui.kit.ActionRow
 import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.KitButton
@@ -265,6 +267,10 @@ internal fun LazyListScope.soundSettings(
     onOpenGroup: (SettingsCategory) -> Unit = {},
 ) {
 if (onePage) item(key = "hdr_SOUNDS") { OnePageHeader(SettingsCategory.SOUNDS) }
+// The setup step's choices again, all on one screen.
+item(key = "sound_again") {
+    ActionRow(label = stringResource(R.string.firstrun_choose_again), description = stringResource(R.string.firstrun_sound_title), onClick = { onUpdate { copy(setupStepsDone = setupStepsDone - fail.terrible.dev.heidrun.SetupStep.SOUNDS) } })
+}
 item(key = "app_sounds") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_app_sounds), s.appSoundsEnabled, description = stringResource(R.string.setting_app_sounds_desc), modifier = Modifier.settingTarget("app_sounds"), reveals = true) {
@@ -312,20 +318,7 @@ item(key = "app_sound_volume") {
     }
 }
 // Which buffers sound: the one on screen, the one you're in, or all.
-if (s.appSoundsEnabled) item(key = "buffer_sounds") {
-    Column(Modifier.fillMaxWidth()) {
-        ChoicePicker(
-            label = stringResource(R.string.setting_buffer_sounds),
-            choices = listOf(
-                fail.terrible.dev.heidrun.BufferSounds.ON_SCREEN to stringResource(R.string.buffer_sounds_on_screen),
-                fail.terrible.dev.heidrun.BufferSounds.CURRENT to stringResource(R.string.buffer_sounds_current),
-                fail.terrible.dev.heidrun.BufferSounds.ALL to stringResource(R.string.buffer_sounds_all),
-            ),
-            current = s.bufferSounds,
-        ) { v -> onUpdate { copy(bufferSounds = v) } }
-        Text(stringResource(R.string.setting_buffer_sounds_desc), style = MaterialTheme.typography.bodySmall)
-    }
-}
+if (s.appSoundsEnabled) item(key = "buffer_sounds") { BufferSoundsSetting(s, onUpdate) }
 if (s.appSoundsEnabled) item(key = "hidden_event_sounds") {
     SettingToggle(stringResource(R.string.setting_sounds_hidden_events), s.soundsForHiddenEvents,
         description = stringResource(R.string.setting_sounds_hidden_events_desc)) {
@@ -665,5 +658,22 @@ internal fun AllOnOffButtons(onLabel: String, offLabel: String, onAll: () -> Uni
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         KitButton(label = onLabel, onClick = { feedback(onLabel); onAll() })
         KitButton(label = offLabel, onClick = { feedback(offLabel); offAll() })
+    }
+}
+
+/** Which buffers sound: the one on screen, the one you're in, or all. */
+@Composable
+internal fun BufferSoundsSetting(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_buffer_sounds),
+            choices = listOf(
+                fail.terrible.dev.heidrun.BufferSounds.ON_SCREEN to stringResource(R.string.buffer_sounds_on_screen),
+                fail.terrible.dev.heidrun.BufferSounds.CURRENT to stringResource(R.string.buffer_sounds_current),
+                fail.terrible.dev.heidrun.BufferSounds.ALL to stringResource(R.string.buffer_sounds_all),
+            ),
+            current = s.bufferSounds,
+        ) { v -> onUpdate { copy(bufferSounds = v) } }
+        Text(stringResource(R.string.setting_buffer_sounds_desc), style = MaterialTheme.typography.bodySmall)
     }
 }

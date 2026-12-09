@@ -395,8 +395,9 @@ internal object SettingsJson {
                 permissionsStepDone = o.optBoolean("permissionsStepDone", false),
                 // Shown only in a new setup: whoever got past permissions before it came is done.
                 helpStepDone = o.optBoolean("helpStepDone", o.optBoolean("permissionsStepDone", false)),
-                // Also only in a new setup: whoever got past the welcome before it came has chosen.
-                lookStepDone = o.optBoolean("lookStepDone", o.optBoolean("welcomeCompleted", false)),
+                // Also only in a new setup: whoever got past the welcome before they came is done.
+                setupStepsDone = o.strings("setupStepsDone")?.toSet()
+                    ?: if (o.optBoolean("welcomeCompleted", false)) fail.terrible.dev.heidrun.SetupStep.ALL else emptySet(),
                 appLanguage = o.optString("appLanguage", "").takeIf { it.isNotBlank() },
                 portraitNicklistOverlay = o.optBoolean("portraitNicklistOverlay", true),
                 portraitNickPaneFrac = o.optDouble("portraitNickPaneFrac", 0.20).toFloat(),
@@ -675,7 +676,7 @@ internal object SettingsJson {
         o.put("termsAccepted", s.termsAccepted)
         o.put("permissionsStepDone", s.permissionsStepDone)
         o.put("helpStepDone", s.helpStepDone)
-        o.put("lookStepDone", s.lookStepDone)
+        o.put("setupStepsDone", JSONArray(s.setupStepsDone.sorted()))
         o.put("appLanguage", s.appLanguage ?: "")
         o.put("portraitNicklistOverlay", s.portraitNicklistOverlay)
         o.put("portraitNickPaneFrac", s.portraitNickPaneFrac.toDouble())

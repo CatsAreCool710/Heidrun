@@ -39,6 +39,7 @@ import fail.terrible.dev.heidrun.SpeechExtra
 import fail.terrible.dev.heidrun.SpeechLevel
 import fail.terrible.dev.heidrun.actionFor
 import fail.terrible.dev.heidrun.keyFor
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -87,17 +88,7 @@ item(key = "set_70") {
     }
 }
 // Heidrun's own voice only, so shown only with it: the screen reader keeps its own speed and pitch.
-if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) item(key = "voice_rate") {
-    val rateName = stringResource(R.string.setting_voice_rate)
-    val pitchName = stringResource(R.string.setting_voice_pitch)
-    Column(Modifier.fillMaxWidth()) {
-        Text(rateName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.speechRate, { v -> onUpdate { copy(speechRate = (v * 10).roundToInt() / 10f) } }, 0.5f..3f, 0.1f, rateName, "${"%.1f".format(s.speechRate)}")
-        Text(pitchName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.speechPitch, { v -> onUpdate { copy(speechPitch = (v * 10).roundToInt() / 10f) } }, 0.5f..2f, 0.1f, pitchName, "${"%.1f".format(s.speechPitch)}")
-        Text(stringResource(R.string.setting_voice_rate_desc), style = MaterialTheme.typography.bodySmall)
-    }
-}
+if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) item(key = "voice_rate") { VoiceRateAndPitch(s, onUpdate) }
 item(key = "a11y_hdr_aloud") { SettingsSubheading(stringResource(R.string.a11y_group_aloud)) }
 item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud, modifier = Modifier.settingTarget("set_67"), reveals = true) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
 // Shown while reading aloud is on, as is the list of what's read further down.
@@ -555,5 +546,19 @@ internal fun LazyListScope.speechLevelSettings(
                 onUpdate { copy(speechLevels = if (r.level in speechLevels) speechLevels - r.level else speechLevels + r.level) }
             }
         }
+    }
+}
+
+/** Text-to-speech's rate and pitch, for Heidrun's own voice. */
+@Composable
+internal fun VoiceRateAndPitch(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
+    val rateName = stringResource(R.string.setting_voice_rate)
+    val pitchName = stringResource(R.string.setting_voice_pitch)
+    Column(Modifier.fillMaxWidth()) {
+        Text(rateName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+        RemoteSafeSlider(s.speechRate, { v -> onUpdate { copy(speechRate = (v * 10).roundToInt() / 10f) } }, 0.5f..3f, 0.1f, rateName, "${"%.1f".format(s.speechRate)}")
+        Text(pitchName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+        RemoteSafeSlider(s.speechPitch, { v -> onUpdate { copy(speechPitch = (v * 10).roundToInt() / 10f) } }, 0.5f..2f, 0.1f, pitchName, "${"%.1f".format(s.speechPitch)}")
+        Text(stringResource(R.string.setting_voice_rate_desc), style = MaterialTheme.typography.bodySmall)
     }
 }

@@ -20,7 +20,6 @@ package fail.terrible.dev.heidrun
 
 import fail.terrible.dev.heidrun.data.ThemeMode
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The setup steps after the welcome screen. */
@@ -28,7 +27,7 @@ class VmFirstRunTest : VmTest() {
 
     @Test
     fun aNewSetupOffersThePhonesOwnLightOrDarkAfterTheWelcome() {
-        val h = app { copy(welcomeCompleted = false, lookStepDone = false, themeMode = ThemeMode.DARK) }
+        val h = app { copy(welcomeCompleted = false, setupStepsDone = emptySet(), themeMode = ThemeMode.DARK) }
         h.vm.completeWelcome(null, "me")
         h.waitFor { h.vm.state.value.settings.welcomeCompleted }
         assertEquals(ThemeMode.SYSTEM, h.vm.state.value.settings.themeMode)
@@ -36,7 +35,7 @@ class VmFirstRunTest : VmTest() {
 
     @Test
     fun theWelcomeKeepsAThemeAlreadyChosen() {
-        val h = app { copy(welcomeCompleted = false, lookStepDone = true, themeMode = ThemeMode.DARK) }
+        val h = app { copy(welcomeCompleted = false, setupStepsDone = setOf(SetupStep.LOOK), themeMode = ThemeMode.DARK) }
         h.vm.completeWelcome(null, "me")
         h.waitFor { h.vm.state.value.settings.welcomeCompleted }
         assertEquals(ThemeMode.DARK, h.vm.state.value.settings.themeMode)
@@ -44,9 +43,17 @@ class VmFirstRunTest : VmTest() {
 
     @Test
     fun continuingFromLookAndFeelEndsThatStep() {
-        val h = app { copy(lookStepDone = false) }
+        val h = app { copy(setupStepsDone = emptySet()) }
         h.vm.completeLookStep()
-        h.waitFor { h.vm.state.value.settings.lookStepDone }
-        assertTrue(h.vm.state.value.settings.lookStepDone)
+        h.waitFor { SetupStep.LOOK in h.vm.state.value.settings.setupStepsDone }
+        assertEquals(setOf(SetupStep.LOOK), h.vm.state.value.settings.setupStepsDone)
+    }
+
+    @Test
+    fun continuingFromSoundsAndSpeechEndsThatStep() {
+        val h = app { copy(setupStepsDone = setOf(SetupStep.LOOK)) }
+        h.vm.completeSoundStep()
+        h.waitFor { SetupStep.SOUNDS in h.vm.state.value.settings.setupStepsDone }
+        assertEquals(SetupStep.ALL, h.vm.state.value.settings.setupStepsDone)
     }
 }

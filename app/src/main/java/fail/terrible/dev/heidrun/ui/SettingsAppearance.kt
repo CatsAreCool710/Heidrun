@@ -75,7 +75,7 @@ internal fun LazyListScope.appearanceSettings(
 if (onePage) item(key = "hdr_APPEARANCE") { OnePageHeader(SettingsCategory.APPEARANCE) }
 // The setup step's choices again, all on one screen.
 item(key = "look_again") {
-    ActionRow(label = stringResource(R.string.firstrun_choose_again), description = stringResource(R.string.firstrun_look_title), onClick = { onUpdate { copy(lookStepDone = false) } })
+    ActionRow(label = stringResource(R.string.firstrun_choose_again), description = stringResource(R.string.firstrun_look_title), onClick = { onUpdate { copy(setupStepsDone = setupStepsDone - fail.terrible.dev.heidrun.SetupStep.LOOK) } })
 }
 item(key = "app_hdr_theme") { SettingsSubheading(stringResource(R.string.appearance_group_theme)) }
 item(key = "set_2") {

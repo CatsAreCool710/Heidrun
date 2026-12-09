@@ -14,6 +14,15 @@ Next, **Look and feel** shows three sample chat lines, a join, a message and an 
 
 Choose Continue when you're done. Everything here is also in Settings, under Appearance and Chat & Messages, and **Choose again**, at the top of Appearance, opens this screen again.
 
+Next, **Sounds and speech**:
+
+- **Sounds**: Heidrun's own sounds, as one of six sets, each with everything in the one before. **No sounds**, the default, plays none; notifications still sound as Android has them set. **Essentials** is connecting and disconnecting, anything that failed, mentions, highlight words, private messages and being kicked. **Conversations** adds messages, actions, notices, reactions, invites, bans, memos, files, your notify list, being identified and encryption. **Conversations and channels** adds ops and voice, topics, knocks, identifying, and what you send yourself. **Conversations, channels and who comes and goes** adds joins, parts, quits, kicks, nick changes and netsplits. **Every sound** adds typing, away, CTCP, lag, server notices and wallops. Each sound can be switched on or off afterwards, on its kind's page in In-app sounds.
+- With a set chosen: **Vibrate with them**, a vibration of its own for each sound that's on; **Sounds for messages and events**, which buffers sound; **Play sounds for hidden events**; and **Play sounds in the background**.
+- **Hearing**: **Captions for sounds**, **Flash for mentions** and **Camera light for mentions**.
+- **Speech**: **Read messages aloud** and **Speak with**. With Screen reader, messages are read only while a screen reader is on; Text-to-speech reads them in Android's own voice, for anyone, at the rate and pitch shown with it.
+
+Choose Continue when you're done. Everything here is also in Settings, under In-app sounds and Accessibility, and **Choose again**, at the top of In-app sounds, opens this screen again.
+
 Then the Permissions screen offers these. Nothing is asked until you choose it:
 
 - **Notifications**: choose Allow, and Android asks whether Heidrun may show notifications. Allow it if you want to hear about mentions and private messages while Heidrun is in the background.

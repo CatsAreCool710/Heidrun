@@ -23,6 +23,13 @@ package fail.terrible.dev.heidrun
  * anyway, so everything chosen there can be changed again in Settings.
  */
 
+/** The setup steps after the welcome screen, as kept in [UiSettings.setupStepsDone]. */
+object SetupStep {
+    const val LOOK = "LOOK"
+    const val SOUNDS = "SOUNDS"
+    val ALL = setOf(LOOK, SOUNDS)
+}
+
 /** How joins, parts and quits show, on the Look and feel screen. */
 enum class PresenceChoice { EACH, GROUP, RECENT, HIDE }
 
@@ -37,3 +44,61 @@ fun UiSettings.withPresence(p: PresenceChoice): UiSettings = copy(
 
 /** The choice these settings are, or null when they're a mix none of them makes. */
 fun UiSettings.presence(): PresenceChoice? = PresenceChoice.entries.firstOrNull { withPresence(it) == this }
+
+/**
+ * The sets of sounds on the Sounds and speech screen. Each has every sound of the one before it
+ * and [adds] its own, so every sound is first turned on by exactly one set.
+ */
+enum class SoundSet(val adds: List<AppSound>) {
+    NONE(emptyList()),
+    ESSENTIALS(listOf(
+        AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.CONNECT_FAILED, AppSound.SEND_FAILED,
+        AppSound.IDENTIFY_FAILED, AppSound.DCC_FAILED, AppSound.MENTION, AppSound.HIGHLIGHT_WORD,
+        AppSound.PRIVATE, AppSound.KICKED,
+    )),
+    CONVERSATIONS(listOf(
+        AppSound.MESSAGE, AppSound.ACTION, AppSound.NOTICE, AppSound.REACTED, AppSound.INVITE,
+        AppSound.BANNED, AppSound.LOCKED, AppSound.MEMO, AppSound.DCC_OFFER, AppSound.DCC_DONE,
+        AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.IDENTIFIED, AppSound.ENCRYPTED,
+        AppSound.UNENCRYPTED,
+    )),
+    CHANNELS(listOf(
+        AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.TOPIC, AppSound.KNOCK,
+        AppSound.OWN_MESSAGE, AppSound.OWN_ACTION, AppSound.OWN_NOTICE, AppSound.OWN_PRIVATE,
+        AppSound.OWN_REACTION, AppSound.OWN_KICK, AppSound.IDENTIFY,
+    )),
+    COMINGS_AND_GOINGS(listOf(
+        AppSound.JOIN, AppSound.PART, AppSound.QUIT, AppSound.KICK, AppSound.NICK, AppSound.NETSPLIT,
+    )),
+    EVERY(listOf(
+        AppSound.TYPING, AppSound.AWAY, AppSound.CTCP, AppSound.LAG_HIGH, AppSound.LAG_OK,
+        AppSound.SNOTE_CONNECT, AppSound.SNOTE_EXIT, AppSound.SNOTE_ALERT, AppSound.SNOTE, AppSound.WALLOPS,
+    ));
+
+    /** Every sound this set has on. */
+    val sounds: Set<AppSound> get() = entries.take(ordinal + 1).flatMap { it.adds }.toSet()
+}
+
+/**
+ * [set]'s settings: In-app sounds on with its sounds and no others, or off for [SoundSet.NONE],
+ * which turns off In-app vibration too. Vibrations, when on, follow the sounds.
+ */
+fun UiSettings.withSoundSet(set: SoundSet): UiSettings {
+    if (set == SoundSet.NONE) return copy(appSoundsEnabled = false, appHapticsEnabled = false)
+    val off = AppSound.entries.filter { it !in set.sounds }.map { it.toggle }.toSet()
+    val keys = AppSound.entries.map { it.toggle }.toSet()
+    return copy(
+        appSoundsEnabled = true,
+        appSoundsOff = appSoundsOff - keys + off,
+        appHapticsOff = if (appHapticsEnabled) appHapticsOff - keys + off else appHapticsOff,
+    )
+}
+
+/** The set these settings are, or null when the sounds on are a mix none of them makes. */
+fun UiSettings.soundSet(): SoundSet? =
+    if (!appSoundsEnabled) SoundSet.NONE
+    else SoundSet.entries.drop(1).firstOrNull { set -> AppSound.entries.all { (it.toggle !in appSoundsOff) == (it in set.sounds) } }
+
+/** In-app vibration on, a vibration for each sound that's on, or off. */
+fun UiSettings.withVibration(on: Boolean): UiSettings =
+    copy(appHapticsEnabled = on, appHapticsOff = if (on) appSoundsOff else appHapticsOff)

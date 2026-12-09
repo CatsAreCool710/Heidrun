@@ -847,8 +847,12 @@ data class UiSettings(
     val permissionsStepDone: Boolean = false,
     /** The last setup step, saying where to get help. */
     val helpStepDone: Boolean = false,
-    /** The setup step after the welcome screen, choosing the theme, fonts and how chat looks. */
-    val lookStepDone: Boolean = false,
+    /**
+     * The setup steps after the welcome screen that are done, from [SetupStep]: Look and feel, then
+     * Sounds and speech. One set, not a switch for each, as this class is at about the most
+     * arguments the JVM allows its constructor.
+     */
+    val setupStepsDone: Set<String> = emptySet(),
     val appLanguage: String? = null,
     val portraitNicklistOverlay: Boolean = true,
     // Same intent as nickPaneFracLandscape: start at the narrowest allowed.

@@ -3117,7 +3117,7 @@
     <string name="script_cmd_unloaded">%1$s выключен.</string>
     <string name="script_cmd_reloaded">Скрипты перезагружены.</string>
     <string name="script_cmd_not_found">Ни в одном каталоге нет скрипта %1$s.</string>
-    <string name="sysinfo_unknown_part">В /sysinfo нет части %1$s. Части: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_unknown_part">В /sysinfo нет части %1$s. Части: %2$s.</string>
     <string name="sysinfo_off">Сведения о системе выключены. Включить их можно через /sysinfo settings.</string>
     <string name="cmd_np">Отправить, какая музыка или подкаст играет; -show показывает только вам</string>
     <string name="np_no_access">Чтобы видеть, что играет, /np нужен доступ к уведомлениям Android. Разрешите его в Настройки, Конфиденциальность, Проверить разрешения, Сейчас играет.</string>

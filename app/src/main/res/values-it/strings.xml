@@ -3117,7 +3117,7 @@
     <string name="script_cmd_unloaded">%1$s è disattivato.</string>
     <string name="script_cmd_reloaded">Script ricaricati.</string>
     <string name="script_cmd_not_found">Nessun catalogo ha uno script chiamato %1$s.</string>
-    <string name="sysinfo_unknown_part">/sysinfo non ha una parte chiamata %1$s. Parti: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_unknown_part">/sysinfo non ha una parte chiamata %1$s. Parti: %2$s.</string>
     <string name="sysinfo_off">Le info di sistema sono disattivate. /sysinfo settings le attiva.</string>
     <string name="cmd_np">Invia la musica o il podcast in riproduzione; -show lo mostra solo a te</string>
     <string name="np_no_access">/np ha bisogno dell\'accesso alle notifiche di Android per vedere cosa è in riproduzione. Consentilo in Impostazioni, Privacy, Rivedi autorizzazioni, In riproduzione.</string>

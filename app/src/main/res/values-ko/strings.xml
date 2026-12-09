@@ -3117,7 +3117,7 @@
     <string name="script_cmd_unloaded">%1$s을(를) 껐습니다.</string>
     <string name="script_cmd_reloaded">스크립트를 다시 불러왔습니다.</string>
     <string name="script_cmd_not_found">%1$s(이)라는 스크립트가 있는 카탈로그가 없습니다.</string>
-    <string name="sysinfo_unknown_part">/sysinfo에는 %1$s 항목이 없습니다. 항목: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_unknown_part">/sysinfo에는 %1$s 항목이 없습니다. 항목: %2$s.</string>
     <string name="sysinfo_off">시스템 정보가 꺼져 있습니다. /sysinfo settings로 켤 수 있습니다.</string>
     <string name="cmd_np">재생 중인 음악이나 팟캐스트를 보냅니다. -show는 나에게만 표시</string>
     <string name="np_no_access">/np가 재생 중인 항목을 보려면 Android 알림 접근 권한이 필요합니다. 설정, 개인정보, 권한 검토, 지금 재생 중에서 허용하세요.</string>

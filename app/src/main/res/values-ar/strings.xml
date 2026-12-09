@@ -3117,7 +3117,7 @@
     <string name="script_cmd_unloaded">%1$s معطل.</string>
     <string name="script_cmd_reloaded">أُعيد تحميل النصوص البرمجية.</string>
     <string name="script_cmd_not_found">لا يوجد في أي فهرس نص برمجي باسم %1$s.</string>
-    <string name="sysinfo_unknown_part">لا يوجد في /sysinfo جزء باسم %1$s. الأجزاء: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_unknown_part">لا يوجد في /sysinfo جزء باسم %1$s. الأجزاء: %2$s.</string>
     <string name="sysinfo_off">معلومات النظام متوقفة. يشغّلها /sysinfo settings.</string>
     <string name="cmd_np">أرسل ما يُشغَّل من موسيقى أو بودكاست؛ ‎-show يعرضه لك فقط</string>
     <string name="np_no_access">يحتاج ‎/np إلى إذن الوصول إلى الإشعارات في Android ليعرف ما يُشغَّل. اسمح به من الإعدادات، الخصوصية، مراجعة الأذونات، قيد التشغيل الآن.</string>

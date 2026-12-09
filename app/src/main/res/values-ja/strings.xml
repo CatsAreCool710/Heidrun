@@ -3117,7 +3117,7 @@
     <string name="script_cmd_unloaded">%1$s をオフにしました。</string>
     <string name="script_cmd_reloaded">スクリプトを再読み込みしました。</string>
     <string name="script_cmd_not_found">%1$s という名前のスクリプトはどのカタログにもありません。</string>
-    <string name="sysinfo_unknown_part">/sysinfo に %1$s という項目はありません。項目: app, device, cpu, memory, storage, graphics, uptime, battery。</string>
+    <string name="sysinfo_unknown_part">/sysinfo に %1$s という項目はありません。項目: %2$s。</string>
     <string name="sysinfo_off">システム情報はオフです。/sysinfo settings でオンにできます。</string>
     <string name="cmd_np">再生中の音楽やポッドキャストを送信。-show は自分にだけ表示</string>
     <string name="np_no_access">/np が再生中の内容を知るには Android の通知へのアクセスが必要です。設定 › プライバシー › 権限を確認 › 再生中 で許可してください。</string>

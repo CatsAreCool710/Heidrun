@@ -3117,7 +3117,7 @@
     <string name="script_cmd_unloaded">%1$s est désactivé.</string>
     <string name="script_cmd_reloaded">Scripts rechargés.</string>
     <string name="script_cmd_not_found">Aucun catalogue n\'a de script nommé %1$s.</string>
-    <string name="sysinfo_unknown_part">/sysinfo n\'a pas de partie nommée %1$s. Parties : app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_unknown_part">/sysinfo n\'a pas de partie nommée %1$s. Parties : %2$s.</string>
     <string name="sysinfo_off">Les infos système sont désactivées. /sysinfo settings les active.</string>
     <string name="cmd_np">Envoyer la musique ou le podcast en cours ; -show le montre à vous seul</string>
     <string name="np_no_access">/np a besoin de l\'accès aux notifications d\'Android pour voir ce qui est en cours. Autorisez-le dans Paramètres, Confidentialité, Vérifier les autorisations, En cours de lecture.</string>

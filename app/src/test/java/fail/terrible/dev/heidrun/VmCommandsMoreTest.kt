@@ -136,9 +136,12 @@ class VmCommandsMoreTest : VmTest() {
     fun sysinfoSendsAPartToTheChannelOrShowsIt() {
         val h = inAChannel(settings = { copy(sysinfoEnabled = true) })
         h.type("/sysinfo nonsense")
-        h.shows(R.string.sysinfo_unknown_part, "nonsense")
+        // Every part it has, the newest too.
+        val parts = SYSINFO_PARTS.joinToString(", ")
+        assertTrue("heidrunuse" in parts && "ircserver" in parts)
+        h.shows(R.string.sysinfo_unknown_part, "nonsense", parts)
         h.type("/sysinfo uptime -show")
-        h.waitFor { h.lines("#c").any { it.startsWith("*** ") && it != "*** " + h.ctx.getString(R.string.sysinfo_unknown_part, "nonsense") } }
+        h.waitFor { h.lines("#c").any { it.startsWith("*** ") && it != "*** " + h.ctx.getString(R.string.sysinfo_unknown_part, "nonsense", parts) } }
         assertTrue(h.server.pending().none { it.startsWith("PRIVMSG #c") })
         h.type("/sysinfo uptime")
         val sent = h.sent { it.startsWith("PRIVMSG #c :") }

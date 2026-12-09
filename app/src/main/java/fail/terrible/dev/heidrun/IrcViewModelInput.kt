@@ -758,7 +758,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 }
                 val safeOnly = part == "safe"
                 if (part != null && !safeOnly && part !in SYSINFO_PARTS) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.sysinfo_unknown_part, part), isLocal = true, doNotify = false)
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.sysinfo_unknown_part, part, SYSINFO_PARTS.joinToString(", ")), isLocal = true, doNotify = false)
                     return
                 }
                 val line = withContext(Dispatchers.Default) {

@@ -245,7 +245,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("links", "/links", R.string.cmd_links),
     IrcCommand("map", "/map", R.string.cmd_map),
     IrcCommand("hexeval", "/hexeval <expression>", R.string.cmd_hexeval),
-    IrcCommand("sysinfo", "/sysinfo [settings | safe | app | device | cpu | memory | storage | graphics | uptime | battery] [-show]", R.string.cmd_sysinfo),
+    IrcCommand("sysinfo", "/sysinfo [settings | safe | <part>] [-show]", R.string.cmd_sysinfo),
 
     // Query / services shorthands
     IrcCommand("query", "/query <nick> [message]", R.string.cmd_query),

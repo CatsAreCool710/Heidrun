@@ -3117,7 +3117,7 @@
     <string name="script_cmd_unloaded">A(z) %1$s ki van kapcsolva.</string>
     <string name="script_cmd_reloaded">Szkriptek újratöltve.</string>
     <string name="script_cmd_not_found">Egyik katalógusban sincs %1$s nevű szkript.</string>
-    <string name="sysinfo_unknown_part">A /sysinfo-nak nincs %1$s nevű része. Részek: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="sysinfo_unknown_part">A /sysinfo-nak nincs %1$s nevű része. Részek: %2$s.</string>
     <string name="sysinfo_off">A rendszerinformáció ki van kapcsolva. A /sysinfo settings bekapcsolja.</string>
     <string name="cmd_np">Elküldi, milyen zene vagy podcast szól; a -show csak neked mutatja</string>
     <string name="np_no_access">A /np-nek szüksége van az Android értesítés-hozzáférésére, hogy lássa, mi szól. Engedélyezd: Beállítások, Adatvédelem, Engedélyek áttekintése, Most szól.</string>

@@ -3117,7 +3117,7 @@
     <string name="script_cmd_unloaded">%1$s 已关闭。</string>
     <string name="script_cmd_reloaded">已重新载入脚本。</string>
     <string name="script_cmd_not_found">没有任何目录包含名为 %1$s 的脚本。</string>
-    <string name="sysinfo_unknown_part">/sysinfo 没有名为 %1$s 的部分。部分：app, device, cpu, memory, storage, graphics, uptime, battery。</string>
+    <string name="sysinfo_unknown_part">/sysinfo 没有名为 %1$s 的部分。部分：%2$s。</string>
     <string name="sysinfo_off">系统信息已关闭。用 /sysinfo settings 打开。</string>
     <string name="cmd_np">发送正在播放的音乐或播客；-show 只显示给你</string>
     <string name="np_no_access">/np 需要 Android 的通知访问权限才能看到正在播放的内容。请在 设置 › 隐私 › 检查权限 › 正在播放 中允许。</string>

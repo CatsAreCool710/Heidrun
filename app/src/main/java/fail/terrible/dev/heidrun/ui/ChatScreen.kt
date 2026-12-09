@@ -1496,8 +1496,12 @@ fun ChatScreen(
 
     // Scroll when the find overlay navigates to a new result.
     val findOverlay = state.findOverlay
-    LaunchedEffect(findOverlay?.currentIndex, findOverlay?.bufferKey, selected) {
+    // The find result last scrolled to by the list's own map, so the list growing doesn't move
+    // back to it; until then, the map arriving scrolls again.
+    var findScrolledFor by remember { mutableStateOf<Any?>(null) }
+    LaunchedEffect(findOverlay?.currentIndex, findOverlay?.bufferKey, selected, msgIdToDisplayIdxHoisted) {
         val ov = findOverlay ?: return@LaunchedEffect
+        if (findScrolledFor === ov) return@LaunchedEffect
         val isGlobal = ov.bufferKey.startsWith("GLOBAL:")
         if (!isGlobal && ov.bufferKey != selected) return@LaunchedEffect
         val targetId = ov.matchIds.getOrNull(ov.currentIndex) ?: return@LaunchedEffect
@@ -1511,20 +1515,18 @@ fun ChatScreen(
                 // selected == targetKey and reversedMessages is updated.
                 onSelectBuffer(targetKey)
             } else if (targetKey == selected) {
-                val displayIdx = msgIdToDisplayIdxHoisted[targetId]
-                    ?: reversedMessages.indexOfFirst { it.id == targetId }
-                if (displayIdx >= 0) {
-                    listState.scrollToItemMotion(reduceMotion, displayIdx)
+                findSpot(targetId, msgIdToDisplayIdxHoisted, reversedMessages)?.let { spot ->
+                    listState.scrollToItemMotion(reduceMotion, spot.index)
                     a11yFocusKey = targetId
+                    if (spot.exact) findScrolledFor = ov
                 }
             }
         } else {
-            val displayIdx = msgIdToDisplayIdxHoisted[targetId]
-                ?: reversedMessages.indexOfFirst { it.id == targetId }
             // Focus the match too, so the screen reader reads it, not just the count.
-            if (displayIdx >= 0) {
-                listState.scrollToItemMotion(reduceMotion, displayIdx)
+            findSpot(targetId, msgIdToDisplayIdxHoisted, reversedMessages)?.let { spot ->
+                listState.scrollToItemMotion(reduceMotion, spot.index)
                 a11yFocusKey = targetId
+                if (spot.exact) findScrolledFor = ov
             }
         }
     }

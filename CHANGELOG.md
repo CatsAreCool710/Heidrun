@@ -120,6 +120,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - With a reply waiting, closing a message's actions without choosing Reply puts the screen reader back on the message, instead of nowhere.
 - When another conversation opens, such as from a notification, a message's actions, a reaction, nick actions, channel tools and the topic editor from the one left are closed, instead of staying open and acting on the new one.
 - A topic being written in channel tools or the topic editor is kept when someone changes the channel's topic meanwhile, instead of being replaced.
+- Finding across all conversations lands on the right line after moving to another conversation, instead of near it where lines are drawn together.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

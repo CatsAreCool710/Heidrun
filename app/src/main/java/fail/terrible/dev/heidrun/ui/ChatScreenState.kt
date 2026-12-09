@@ -128,6 +128,20 @@ internal class NetworkUiState {
     var showNotifyList by mutableStateOf(false)
 }
 
+/** Where a find result is in the chat's list, and whether the list's own map said so. */
+internal data class FindSpot(val index: Int, val exact: Boolean)
+
+/**
+ * Where [targetId] is in the chat's list: from [displayIdx], the list's map, or until that has it
+ * (just after moving to another conversation) its place in [reversed], which drifts where lines
+ * are drawn together.
+ */
+internal fun findSpot(targetId: Long, displayIdx: Map<Long, Int>, reversed: List<UiMessage>): FindSpot? {
+    displayIdx[targetId]?.let { return FindSpot(it, exact = true) }
+    val i = reversed.indexOfFirst { it.id == targetId }
+    return if (i >= 0) FindSpot(i, exact = false) else null
+}
+
 /** A topic being written, starting from the channel's own. */
 @Stable
 internal class TopicDraft(topic: String?) {

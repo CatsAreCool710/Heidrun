@@ -266,6 +266,12 @@ internal fun IrcViewModel.ageBridgeFor(netId: String?): fail.terrible.dev.heidru
                 // Saved at once (commit), as nothing under a reservation is sent before it's kept.
                 savedSeq = { slot -> ageSeqPrefs.getInt("$net|$slot", 0) },
                 saveSeq = { slot, through -> ageSeqPrefs.edit().putInt("$net|$slot", through).commit() },
+                // What each sender was last read at, so a restart doesn't read it again.
+                savedSeen = { slot ->
+                    val prefix = "$net|$slot|seen|"
+                    ageSeqPrefs.all.mapNotNull { (k, v) -> if (k.startsWith(prefix) && v is Int) k.removePrefix(prefix) to v else null }.toMap()
+                },
+                saveSeen = { slot, fp, seq -> ageSeqPrefs.edit().putInt("$net|$slot|seen|$fp", seq).apply() },
                 debug = { },
                 onPmState = { peer, state, detail ->
                     val line = when (state) {

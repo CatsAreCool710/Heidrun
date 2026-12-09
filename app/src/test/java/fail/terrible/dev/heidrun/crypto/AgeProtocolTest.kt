@@ -197,6 +197,21 @@ class AgeProtocolTest {
     }
 
     @Test
+    fun aRestartedChannelStillDropsWhatItAlreadyRead() {
+        // Sealed the same key after a restart, bob is handed a message he read before it.
+        val saved = HashMap<String, Int>()
+        val a = channel(alice)
+        val before = AgeChannel(p, "game1", bob, fp(bob), key, 0, 0, onSeen = { fp, seq -> saved[fp] = seq })
+            .apply { addMember(fp(alice), alice.sigPub) }
+        val m = a.encrypt(b("fold"))
+        assertEquals(AgeChannel.Decrypted.Ok::class, before.decrypt(m)::class)
+        val after = AgeChannel(p, "game1", bob, fp(bob), key, 0, 0, seen = saved)
+            .apply { addMember(fp(alice), alice.sigPub) }
+        assertTrue(dropped(after.decrypt(m))!!.startsWith("replay"))
+        assertEquals(AgeChannel.Decrypted.Ok::class, after.decrypt(a.encrypt(b("call")))::class)
+    }
+
+    @Test
     fun replaysAndOldMovesAreDropped() {
         val a = channel(alice); val bb = channel(bob)
         val m1 = a.encrypt(b("one")); val m2 = a.encrypt(b("two"))

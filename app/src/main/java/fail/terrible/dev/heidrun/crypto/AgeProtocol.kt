@@ -420,6 +420,13 @@ class AgeChannel(
      * faster than [initialSendSeq] assumes, then restarted, would repeat nonces.
      */
     private val reserve: (throughSeq: Int) -> Unit = {},
+    /** The highest seq a run before this one accepted from each sender, by fingerprint. */
+    seen: Map<String, Int> = emptyMap(),
+    /**
+     * Saves each seq accepted, by its sender's fingerprint, for [seen] after a restart: the same
+     * group key is sealed again then, and nothing in `AGE CHAT` but the seq tells a repeat apart.
+     */
+    private val onSeen: (fpHex: String, seq: Int) -> Unit = { _, _ -> },
 ) {
     private var key: ByteArray = groupKey.copyOf()
     private var epoch: Int = epoch
@@ -436,8 +443,8 @@ class AgeChannel(
      */
     fun usesKey(k: ByteArray): Boolean = p.constantTimeEquals(key, k)
 
-    /** Highest seq accepted per sender fp (monotonic replay guard). */
-    private val lastSeqByFp = HashMap<String, Int>()
+    /** Highest seq accepted per sender fp (monotonic replay guard), from [seen] at first. */
+    private val lastSeqByFp = HashMap<String, Int>().apply { for ((fp, seq) in seen) put(fp.lowercase(), seq) }
     /** Pinned signing keys of members, fpHex -> sigPub. */
     private val memberSigKeys = HashMap<String, ByteArray>()
 
@@ -509,6 +516,7 @@ class AgeChannel(
             val last = lastSeqByFp[fp.lowercase()]
             if (last != null && seq <= last) return Decrypted.Dropped("replay/old seq $seq")
             lastSeqByFp[fp.lowercase()] = seq
+            onSeen(fp.lowercase(), seq)
 
             Decrypted.Ok(fp, seq, move)
         } catch (e: Throwable) {

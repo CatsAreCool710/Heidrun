@@ -52,6 +52,10 @@ class AgeScriptCapabilities(
     private val savedSeq: (slot: String) -> Int = { 0 },
     /** Saves a channel's reservation, by [seqSlot], before anything under it is sent. */
     private val saveSeq: (slot: String, throughSeq: Int) -> Unit = { _, _ -> },
+    /** The highest seq a run before this one read from each sender on a channel, by [seqSlot]. */
+    private val savedSeen: (slot: String) -> Map<String, Int> = { emptyMap() },
+    /** Saves the seq just read from a sender, by [seqSlot], so a restart doesn't read it again. */
+    private val saveSeen: (slot: String, fpHex: String, seq: Int) -> Unit = { _, _, _ -> },
 ) {
     private val channels = HashMap<String, AgeChannel>()              // channel -> AgeChannel (keyed)
     /** The seq the next channel built for a name must start at or above, kept across rebuilds. */
@@ -109,7 +113,8 @@ class AgeScriptCapabilities(
         // Above the clock, anything this run sent, and anything a run before it reserved.
         val slot = seqSlot(channel, k)
         val firstSeq = maxOf(AgeChannel.initialSendSeq(System.currentTimeMillis()), seqFloor[channel] ?: 0, savedSeq(slot))
-        val ch = AgeChannel(p, channel, me, myFp, groupKey = k, firstSeq = firstSeq, reserve = { saveSeq(slot, it) })
+        val ch = AgeChannel(p, channel, me, myFp, groupKey = k, firstSeq = firstSeq, reserve = { saveSeq(slot, it) },
+            seen = savedSeen(slot), onSeen = { fp, seq -> saveSeen(slot, fp, seq) })
         channels[channel] = ch
         pendingMembers.remove(channel)?.forEach { fp -> keyFor(fp)?.let { (sig, _) -> ch.addMember(fp, sig) } }
         return ch

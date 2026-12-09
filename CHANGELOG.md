@@ -87,6 +87,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - `/msg` to several targets at once, such as `/msg bob,#c hi`, sent plaintext to one with +AGE, Off-the-Record or a key on. Each encrypted one is now sent on its own, encrypted or refused as when messaged alone; the others still go together.
 - Restoring a backup that points one of your networks at another server, port, TLS setting or proxy no longer keeps that network's saved passwords, so a backup someone else made can't send them to its server.
 - An +AGM message a server sends again with a time near now is no longer read as new: its time must match when it was sent. A first-version +AGM message, which doesn't say who sent it, is only read in history.
+- An +AGE channel message read before Heidrun restarted is no longer read again as new if the server sends it again.
 
 ## [1.9.7] 2026-12-06
 ### Changed

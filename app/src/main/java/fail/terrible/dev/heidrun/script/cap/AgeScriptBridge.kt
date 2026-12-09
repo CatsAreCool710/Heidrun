@@ -62,6 +62,8 @@ class AgeScriptBridge(
     /** A channel's saved seq reservation, and saving it; see AgeChannel's reserve. Memory-only by default. */
     private val savedSeq: (slot: String) -> Int = { 0 },
     private val saveSeq: (slot: String, throughSeq: Int) -> Unit = { _, _ -> },
+    private val savedSeen: (slot: String) -> Map<String, Int> = { emptyMap() },
+    private val saveSeen: (slot: String, fpHex: String, seq: Int) -> Unit = { _, _, _ -> },
     /** Diagnostic hook: receives one-line strings tracing the PM handshake, so a field log can show
      *  exactly where a handshake stalls (who was/wasn't enabled, which frame failed to open, etc.).
      *  No-op by default. */
@@ -141,6 +143,8 @@ class AgeScriptBridge(
         raiseSignal = raiseSignal,
         savedSeq = savedSeq,
         saveSeq = saveSeq,
+        savedSeen = savedSeen,
+        saveSeen = saveSeen,
     )
 
     /** Identities a peer announced that clash with the key pinned for their nick, awaiting the

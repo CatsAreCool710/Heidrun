@@ -103,6 +103,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Reconnecting to soju no longer announces each of its networks as discovered again.
 - /lastlog no longer finds the lines an earlier /lastlog listed.
 - A network's notification categories made after you applied Heidrun's sounds to them get those sounds, instead of the ones Heidrun started with.
+- Join on an invite notification, and accepting a file from a notification, work after Heidrun was closed and opened again since the notification came.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

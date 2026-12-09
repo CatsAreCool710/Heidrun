@@ -232,7 +232,7 @@ fun IrcViewModel.handleIntent(intent: Intent?) {
         return
     }
 
-    if (action == NotificationHelper.ACTION_ACCEPT_DCC && NotificationHelper.hasActionToken(intent)) {
+    if (action == NotificationHelper.ACTION_ACCEPT_DCC && NotificationHelper.hasActionToken(appContext, intent)) {
         val from     = intent.getStringExtra(NotificationHelper.EXTRA_DCC_FROM)     ?: ""
         val filename = intent.getStringExtra(NotificationHelper.EXTRA_DCC_FILENAME) ?: ""
         val notifId  = intent.getIntExtra(NotificationHelper.EXTRA_NOTIF_ID, -1)

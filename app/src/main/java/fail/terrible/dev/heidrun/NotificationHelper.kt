@@ -172,11 +172,20 @@ class NotificationHelper(private val ctx: Context) {
          * action is honoured only with this process's token.
          */
         const val EXTRA_ACTION_TOKEN = "extra_action_token"
-        private val actionToken: String = java.util.UUID.randomUUID().toString()
+        /**
+         * The secret Heidrun's notification actions carry, so another app can't send them. Kept
+         * in Heidrun's own storage: a notification outlives the process that posted it.
+         */
+        internal fun actionToken(ctx: Context): String = synchronized(this) {
+            val prefs = ctx.getSharedPreferences("notification_action_token", Context.MODE_PRIVATE)
+            prefs.getString("token", null) ?: java.util.UUID.randomUUID().toString().also {
+                prefs.edit().putString("token", it).commit()
+            }
+        }
 
-        /** True when [intent] came from one of this process's notifications. */
-        fun hasActionToken(intent: Intent): Boolean =
-            runCatching { intent.getStringExtra(EXTRA_ACTION_TOKEN) }.getOrNull() == actionToken
+        /** True when [intent] came from one of Heidrun's notifications. */
+        fun hasActionToken(ctx: Context, intent: Intent): Boolean =
+            runCatching { intent.getStringExtra(EXTRA_ACTION_TOKEN) }.getOrNull() == actionToken(ctx)
 
         fun cancelAll(ctx: Context) {
             lastPosts.clear()
@@ -351,7 +360,7 @@ class NotificationHelper(private val ctx: Context) {
             val i = Intent(ctx, MainActivity::class.java)
                 .putExtra(EXTRA_NETWORK_ID, networkId)
                 .putExtra(EXTRA_ACTION, ACTION_JOIN)
-                .putExtra(EXTRA_ACTION_TOKEN, actionToken)
+                .putExtra(EXTRA_ACTION_TOKEN, actionToken(ctx))
                 .putExtra(EXTRA_JOIN_CHANNEL, join)
             safePi { PendingIntent.getActivity(ctx, nextPiRequestCode(), i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE) }
                 ?.let { builder.addAction(0, ctx.getString(R.string.list_join_button), it) }
@@ -626,7 +635,7 @@ class NotificationHelper(private val ctx: Context) {
         val i = Intent(ctx, MainActivity::class.java)
             .putExtra(EXTRA_NETWORK_ID, networkId)
             .putExtra(EXTRA_ACTION, action)
-            .putExtra(EXTRA_ACTION_TOKEN, actionToken)
+            .putExtra(EXTRA_ACTION_TOKEN, actionToken(ctx))
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or
             PendingIntent.FLAG_IMMUTABLE
         val rc = if (stableRequestCode >= 0) stableRequestCode else nextPiRequestCode()
@@ -1274,7 +1283,7 @@ class NotificationHelper(private val ctx: Context) {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             putExtra(EXTRA_NETWORK_ID, networkId)
             putExtra(EXTRA_ACTION, ACTION_ACCEPT_DCC)
-            putExtra(EXTRA_ACTION_TOKEN, actionToken)
+            putExtra(EXTRA_ACTION_TOKEN, actionToken(ctx))
             putExtra(EXTRA_DCC_FROM, from)
             putExtra(EXTRA_DCC_FILENAME, filename)
             putExtra(EXTRA_NOTIF_ID, notifId)

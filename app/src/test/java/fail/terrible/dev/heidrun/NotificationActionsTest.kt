@@ -64,6 +64,17 @@ class NotificationActionsTest {
     private fun tags() = nm.activeNotifications.map { it.tag }
 
     @Test
+    fun aNotificationFromAnEarlierRunStillWorks() {
+        // As the run before this one left it: its notifications carry this.
+        ctx.getSharedPreferences("notification_action_token", Context.MODE_PRIVATE).edit().putString("token", "from-before").commit()
+        val tapped = Intent().putExtra(NotificationHelper.EXTRA_ACTION_TOKEN, "from-before")
+        assertTrue(NotificationHelper.hasActionToken(ctx, tapped))
+        // One another app made up doesn't.
+        assertFalse(NotificationHelper.hasActionToken(ctx, Intent().putExtra(NotificationHelper.EXTRA_ACTION_TOKEN, "guess")))
+        assertFalse(NotificationHelper.hasActionToken(ctx, Intent()))
+    }
+
+    @Test
     fun muteHoldsForAnHourWithoutStartingTheApp() {
         pm("n1", "bob", "hi")
         pm("n1", "carol", "hello")

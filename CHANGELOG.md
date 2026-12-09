@@ -76,6 +76,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Someone away who leaves, or is kicked from, the last channel you share with them is no longer still marked away.
 - A nick change by someone whose events you ignore, or one the smart filter held back, played its sound with no line shown.
 - A link preview that failed to load, such as one that's Wi-Fi only while you're on mobile data, now tries again when you press it again.
+- With the speech engine set to Text-to-speech on a phone where no voice engine can start, messages are read by the screen reader instead of not at all.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

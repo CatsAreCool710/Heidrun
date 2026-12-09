@@ -48,6 +48,8 @@ internal class TtsSpeaker(private val context: Context) {
     @Volatile var pitch: Float = 1f
     /** Lines handed to the engine and not yet finished. */
     private val pending = AtomicInteger()
+    /** Starts an engine; a test's may fail as it starts. */
+    internal var newEngine: (Context, TextToSpeech.OnInitListener) -> TextToSpeech = { c, l -> TextToSpeech(c, l) }
 
     /**
      * Speaks [text], from the conversation [key]. Returns false when the engine can't be used
@@ -77,7 +79,14 @@ internal class TtsSpeaker(private val context: Context) {
         waiting.add(skippedFirst(cut, text))
         if (tts == null) {
             failedAtMs = 0L
-            tts = TextToSpeech(context.applicationContext) { status -> onInit(status) }
+            val engine = newEngine(context.applicationContext) { status -> onInit(status) }
+            // With no engine to bind, Android fails it before returning it, so onInit has
+            // already said so: this one is dead, and the screen reader says the line.
+            if (failedAtMs != 0L) {
+                runCatching { engine.shutdown() }
+                return false
+            }
+            tts = engine
         }
         return true
     }
@@ -102,16 +111,17 @@ internal class TtsSpeaker(private val context: Context) {
 
     @Synchronized
     private fun onInit(status: Int) {
-        val engine = tts ?: return
         if (status != TextToSpeech.SUCCESS) {
             // Give up on this engine for now; speak() returns false until it's time to retry.
-            runCatching { engine.shutdown() }
+            // It may come before the engine is kept, which speak() then shuts down.
+            runCatching { tts?.shutdown() }
             tts = null
             ready = false
             waiting.clear()
             failedAtMs = System.currentTimeMillis()
             return
         }
+        val engine = tts ?: return
         engine.setAudioAttributes(
             AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)

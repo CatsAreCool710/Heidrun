@@ -62,6 +62,12 @@ private fun IrcViewModel.settingValues(): Map<String, Any> {
         .toMap()
 }
 
+/** True when setting [key] keeps [value] as given, saved and read back. */
+private fun IrcViewModel.keeps(key: String, value: String): Boolean {
+    val probe = repo.toSettingsJson(_state.value.settings).put(key, value)
+    return repo.toSettingsJson(repo.parseSettings(probe.toString())).opt(key) == value
+}
+
 /** /set [name [value]], /set -default <name>, /toggle <name> [on|off]. */
 internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String) -> Unit) {
     val values = settingValues()
@@ -105,8 +111,10 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
         current is Int || current is Long -> value.toLongOrNull()?.let { if (current is Int) it.toInt() else it }
             ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
         current is Number -> value.toDoubleOrNull() ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
-        // A choice such as SCREEN_READER is saved in capitals; let it be typed in any case.
-        current is String && current.isNotEmpty() && current.all { it.isUpperCase() || it == '_' || it.isDigit() } ->
+        // A choice such as SCREEN_READER is saved in capitals; let it be typed in any case. Known
+        // by what it keeps, not its value: text that's in capitals stays text. A choice drops what
+        // isn't one, and keeps the name in capitals.
+        current is String && keeps(key, value.uppercase().replace(' ', '_')) && !keeps(key, "~") ->
             value.uppercase().replace(' ', '_')
         else -> value
     }

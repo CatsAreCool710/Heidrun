@@ -82,6 +82,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Open conversations at the first unread message, the Jump to unread key and action, and the jump-to-unread button now work as a conversation opens, not only once you've scrolled up.
 - Account bans and a script's $account no longer use an account someone has since logged out of, or one from whoever last had a nick before they quit.
 - A /timer stops when the conversation it was set in closes, instead of running its command in whichever conversation is open.
+- /set no longer turns text into capitals with underscores when the setting's text was in capitals before, such as a part message of BRB.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

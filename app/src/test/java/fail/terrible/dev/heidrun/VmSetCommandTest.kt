@@ -72,6 +72,16 @@ class VmSetCommandTest : VmTest() {
     }
 
     @Test
+    fun textInCapitalsDoesntMakeTheNextInCapitals() {
+        val h = app()
+        h.type("/set part_message BRB")
+        h.waitFor { h.settings.partMessage == "BRB" }
+        h.type("/set part_message See you later")
+        h.waitFor { h.saidLine("part_message = See you later") || h.said("SEE_YOU_LATER") }
+        assertEquals("See you later", h.settings.partMessage)
+    }
+
+    @Test
     fun aChoiceTakesAnyCase() {
         val h = app()
         h.type("/set time_format h24")

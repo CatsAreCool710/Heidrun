@@ -2182,6 +2182,18 @@ class IrcClient(val config: IrcConfig) {
         replyToMsgId: String? = null,
         suppressEcho: Boolean = false,
     ): Long? {
+        // Several targets at once, as /msg sends: each check below is for one conversation, so
+        // one that's encrypted, or refuses plaintext, goes on its own; the rest still go together.
+        if (',' in target) {
+            val targets = target.split(',').filter { it.isNotBlank() }
+            val own = targets.filter { encrypts(it) || sendRefused(it) }
+            if (own.isNotEmpty()) {
+                val rest = targets - own.toSet()
+                var firstId = if (rest.isNotEmpty()) privmsg(rest.joinToString(","), text, replyToMsgId, suppressEcho) else null
+                for (t in own) privmsg(t, text, replyToMsgId, suppressEcho).let { if (firstId == null) firstId = it }
+                return firstId
+            }
+        }
         // This is a safeguard in case callers don't pre-split multiline messages.
         val sanitizedText = text.replace("\r", "").replace("\n", " ")
         // Anything else sent to BouncerServ ends a background status read, so its answer, such
@@ -2271,12 +2283,17 @@ class IrcClient(val config: IrcConfig) {
     fun multilineSendAvailable(target: String): Boolean {
         if (!hasCap("batch")) return false
         if (!hasCap("draft/multiline")) return false
-        if (ageEnabledForTarget?.invoke(target) == true) return false
-        if (otrActive(target)) return false
-        val codec = e2eCodec ?: return true
+        return !encrypts(target)
+    }
+
+    /** True when what's sent to [target] is encrypted: +AGE, Off-the-Record or a key for it. */
+    internal fun encrypts(target: String): Boolean {
+        if (ageEnabledForTarget?.invoke(target) == true) return true
+        if (otrActive(target)) return true
+        val codec = e2eCodec ?: return false
         // encryptOutgoing returns the argument identity-unchanged when no key is set.
         val probe = "\u0000probe"
-        return codec.encryptOutgoing(target, probe, currentNick) === probe
+        return codec.encryptOutgoing(target, probe, currentNick) !== probe
     }
 
     /**

@@ -81,6 +81,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A push notification for an Off-the-Record message says it's an encrypted message instead of showing its ciphertext, and OTR's key exchange and later pieces of a long message make none.
 - Avatars and network icons are fetched only from public addresses, or your own networks' servers, so an address someone else chose can't reach your phone or home network; a bouncer at home still shows the avatars uploaded to it. Link and image previews no longer even connect to such an address written as numbers, such as https://192.168.1.1/, before refusing it.
 - Let scripts load images is off by default, and a script's image is loaded only from an address scripts may reach: not your phone or home network, without following a redirect, and nothing while a network reached through a proxy is connected.
+- `/msg` to several targets at once, such as `/msg bob,#c hi`, sent plaintext to one with +AGE, Off-the-Record or a key on. Each encrypted one is now sent on its own, encrypted or refused as when messaged alone; the others still go together.
 
 ## [1.9.7] 2026-12-06
 ### Changed

@@ -34,6 +34,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old; only the option to resume it goes. It was deleted from your downloads folder.
 - App volume, in In-app sounds, starts at 50% on a new install. A volume already saved stays as it is.
 - Scripts' regexes use RE2 syntax, matching in time in proportion to the text. Lookaround, backreferences and the x flag in event headers aren't supported, and \w, \d, \s and \b match ASCII only; see the scripting guide.
+- Regexes in Mute highlights from use RE2 syntax, as scripts' do: no lookaround or backreferences.
 ### Removed
 - +AGM version 1 messages, which say neither who sent them nor when, are no longer read, even in history. The +AGM wire format now describes version 2 alone.
 ### Fixed
@@ -139,6 +140,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A server's STS policy with a very long duration is kept, instead of the number wrapping round so that the policy ended at once and the next connection could go unencrypted.
 - A script added with .. in its name starts switched off, as every new script does, instead of running at once.
 - A script's regex, in $re_match and the other regex functions or in an event header, can no longer freeze Heidrun: some patterns took minutes against the wrong line.
+- A regex in Mute highlights from, or a wildcard in it, the ignore list or a script's event filter, can no longer freeze Heidrun: some took minutes against a nick or line that nearly matched.
 
 ## [1.9.7] 2026-12-06
 ### Changed

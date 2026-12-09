@@ -34,13 +34,17 @@ object NotifyMasks {
         nick?.trim()?.withoutNickPrefix()?.takeIf { it.isNotBlank() }
 
     /** Match an IRC-style glob pattern (*, ?) against [input], case-insensitive. */
-    fun matchIrcGlob(pattern: String, input: String): Boolean = globRegex(pattern).matches(input)
+    fun matchIrcGlob(pattern: String, input: String): Boolean = globRegex(pattern).matcher(input).matches()
 
     /** Patterns made into regexes once, as the same few masks are matched against every line. */
-    private val globs = java.util.concurrent.ConcurrentHashMap<String, Regex>()
+    private val globs = java.util.concurrent.ConcurrentHashMap<String, com.google.re2j.Pattern>()
 
-    /** [pattern] as a regex: `*` any run, `?` any one character, the rest as written, ignoring case. */
-    fun globRegex(pattern: String): Regex {
+    /**
+     * [pattern] as a regex: `*` any run, `?` any one character, the rest as written, ignoring case.
+     * RE2/J, as a mask such as `*a*a*a*b`, from a script's filter or a list, would take a
+     * backtracking matcher minutes over a long line that nearly matches.
+     */
+    fun globRegex(pattern: String): com.google.re2j.Pattern {
         globs[pattern]?.let { return it }
         if (globs.size > 512) globs.clear()
         val rx = buildString {
@@ -48,10 +52,10 @@ object NotifyMasks {
             for (ch in pattern) when (ch) {
                 '*' -> append(".*")
                 '?' -> append(".")
-                else -> append(Regex.escape(ch.toString()))
+                else -> append(com.google.re2j.Pattern.quote(ch.toString()))
             }
         }
-        return Regex(rx).also { globs[pattern] = it }
+        return com.google.re2j.Pattern.compile(rx).also { globs[pattern] = it }
     }
 
     /**
@@ -66,8 +70,10 @@ object NotifyMasks {
             when {
                 m.isEmpty() -> false
                 m.length >= 2 && m.startsWith("/") && m.endsWith("/") ->
+                    // RE2/J, as for globs; it has no lookaround or backreferences.
                     runCatching {
-                        Regex(m.substring(1, m.length - 1), RegexOption.IGNORE_CASE).containsMatchIn(base)
+                        com.google.re2j.Pattern.compile(m.substring(1, m.length - 1), com.google.re2j.Pattern.CASE_INSENSITIVE)
+                            .matcher(base).find()
                     }.getOrDefault(false)
                 m.contains('*') || m.contains('?') -> matchIrcGlob(m, base)
                 else -> m.equals(base, ignoreCase = true)

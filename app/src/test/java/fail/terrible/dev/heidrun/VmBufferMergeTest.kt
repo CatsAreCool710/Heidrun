@@ -41,6 +41,21 @@ class VmBufferMergeTest : VmTest() {
     }
 
     @Test
+    fun aConversationFollowsANickChangeInAnotherCase() {
+        val h = app()
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        // The server's casemapping makes Bob and bob one nick.
+        h.hear(":Bob!b@h NICK robert")
+        h.waitFor { h.buffer("robert") != null }
+        assertNull(h.buffer("bob"))
+        assertTrue(h.lines("robert").toString(), h.lines("robert").any { "hi" in it })
+        // A change of case alone renames it.
+        h.hear(":robert!b@h NICK Robert")
+        h.waitFor { h.buffer("Robert") != null }
+        assertNull(h.buffer("robert"))
+    }
+
+    @Test
     fun aDraftIsKeptWhenTheyAreFolded() {
         val h = app()
         h.hear(":bob!b@h PRIVMSG me :hi")

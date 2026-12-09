@@ -1237,8 +1237,11 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             val rebuilt = chanNickCase.keys
                                 .filter { it.startsWith("$netId::") }
                                 .associateWith { rebuildNicklist(netId, it) }
-                            val oldKey = bufKey(netId, ev.oldNick)
-                            val newKey = bufKey(netId, ev.newNick)
+                            // By the server's casemapping, so a conversation opened as bob follows Bob.
+                            val oldKey = resolveBufferKey(netId, ev.oldNick)
+                            // One already open under the new nick in another case is that one; a
+                            // change of case alone renames the conversation to it.
+                            val newKey = resolveBufferKey(netId, ev.newNick).takeIf { it != oldKey } ?: bufKey(netId, ev.newNick)
 
                             // As an update of the state as it is, so a change made meanwhile is kept.
                             val before = _state.getAndUpdate { st1 ->

@@ -151,6 +151,16 @@ class VmSetCommandTest : VmTest() {
     }
 
     @Test
+    fun aNumberTooBigIsRefusedRatherThanWrappedRound() {
+        val h = app()
+        val before = h.vm.state.value.settings.maxScrollbackLines
+        // 2^32 + 100: wrapped round, it would be 100.
+        h.type("/set max_scrollback_lines 4294967396")
+        h.waitFor { h.said("4294967396") }
+        assertEquals(before, h.vm.state.value.settings.maxScrollbackLines)
+    }
+
+    @Test
     fun chansetMuteForAWhile() {
         val h = app()
         h.join("#c", "me")

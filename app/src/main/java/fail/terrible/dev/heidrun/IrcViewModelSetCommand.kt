@@ -108,7 +108,8 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
             else -> parseBool(value) ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
         }
         toggle -> { say(appContext.getString(R.string.set_not_boolean, snake(key))); return }
-        current is Int || current is Long -> value.toLongOrNull()?.let { if (current is Int) it.toInt() else it }
+        // One too big for the setting is refused, not wrapped round.
+        current is Int || current is Long -> (if (current is Int) value.toIntOrNull() else value.toLongOrNull())
             ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
         current is Number -> value.toDoubleOrNull() ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
         // A choice such as SCREEN_READER is saved in capitals; let it be typed in any case. Known

@@ -66,6 +66,15 @@ internal fun IrcViewModel.showsOthersEvent(netId: String, chanKey: String, kind:
     }
 }
 
+/**
+ * Whether a [kind] event by [nick], [shown] or not, plays its sound: when it's shown, and with
+ * Play sounds for hidden events on, when it's only hidden or smart-filtered. Someone whose events
+ * are ignored stays quiet either way.
+ */
+internal fun IrcViewModel.soundsEvent(netId: String, kind: ChannelEventKind, nick: String, shown: Boolean): Boolean =
+    shown || (_state.value.settings.soundsForHiddenEvents &&
+        !(isIgnoredEventKind(kind) && isIgnoredSender(netId, nick, IgnoreType.EVENTS)))
+
 internal fun IrcViewModel.isIgnoredEventKind(kind: ChannelEventKind): Boolean =
     kind == ChannelEventKind.JOIN || kind == ChannelEventKind.PART ||
         kind == ChannelEventKind.QUIT || kind == ChannelEventKind.NICK

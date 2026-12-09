@@ -713,6 +713,8 @@
     <string name="buffer_sounds_current">Rozmowa, w której jesteś, także w tle</string>
     <string name="buffer_sounds_all">Każdy bufor</string>
     <string name="setting_buffer_sounds_desc">Które rozmowy odtwarzają dźwięki wiadomości, akcji, wejść, wyjść, rozłączeń, wyrzuceń oraz zmian nicka i tematu. Każda rozmowa to dużo dźwięków w dużych kanałach; wyłącz pojedyncze dźwięki poniżej albo wycisz rozmowę. Gdy Heidrun nie jest na ekranie, grają tylko przy włączonym Odtwarzaj dźwięki w tle.</string>
+    <string name="setting_sounds_hidden_events">Odtwarzaj dźwięki ukrytych zdarzeń</string>
+    <string name="setting_sounds_hidden_events_desc">Ukryte wejścia, wyjścia, rozłączenia, zmiany nicków i wyrzucenia, lub wstrzymane przez inteligentny filtr, nadal odtwarzają swój dźwięk. Osoba, której zdarzenia ignorujesz, pozostaje cicha.</string>
     <string name="setting_app_sounds_background">Odtwarzaj dźwięki w tle</string>
     <string name="setting_app_sounds_background_desc">Dźwięki w aplikacji grają także wtedy, gdy Heidrun nie jest na ekranie, zamiast dźwięków powiadomień: wzmianki, prywatne wiadomości, powiadomienia do ciebie, zaproszenia, wyrzucenie, twoja lista powiadamiania oraz łączenie i rozłączanie. Tryb Nie przeszkadzać w Androidzie je wycisza. Po ponownym uruchomieniu telefonu czekają, aż raz otworzysz Heidrun.</string>
     <string name="setting_app_sounds_android_dnd">Gdy Nie przeszkadzać w Androidzie jest włączone</string>

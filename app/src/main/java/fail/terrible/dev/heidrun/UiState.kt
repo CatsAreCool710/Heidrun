@@ -664,6 +664,8 @@ data class UiSettings(
     val appSoundsAndroidDnd: AndroidDndSounds = AndroidDndSounds.FOLLOW,
     /** Which buffers' message and event sounds play; see [BufferSounds]. The one on screen by default. */
     val bufferSounds: BufferSounds = BufferSounds.ON_SCREEN,
+    /** Joins, parts, quits, nick changes and kicks that are hidden or smart-filtered still sound. */
+    val soundsForHiddenEvents: Boolean = false,
     /**
      * Which buffers are read aloud while Heidrun is open, as for [bufferSounds]: lines from a buffer
      * not on screen say where they're from. The one on screen by default.

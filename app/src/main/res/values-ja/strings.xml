@@ -713,6 +713,8 @@
     <string name="buffer_sounds_current">今いる会話（バックグラウンドでも）</string>
     <string name="buffer_sounds_all">すべてのバッファ</string>
     <string name="setting_buffer_sounds_desc">どの会話で、メッセージ、アクション、参加、退出、切断、キック、ニックネームやトピックの変更のサウンドを鳴らすか。すべての会話にすると大きなチャンネルではにぎやかです。下で個別のサウンドをオフにするか、会話をミュートしてください。Heidrun が画面にないときは、「バックグラウンドでサウンドを再生」がオンのときだけ鳴ります。</string>
+    <string name="setting_sounds_hidden_events">非表示のイベントでもサウンドを鳴らす</string>
+    <string name="setting_sounds_hidden_events_desc">非表示にした、またはスマートフィルターで保留された入室、退室、切断、ニックネーム変更、キックでもサウンドが鳴ります。イベントを無視している相手は鳴りません。</string>
     <string name="setting_app_sounds_background">バックグラウンドでサウンドを再生</string>
     <string name="setting_app_sounds_background_desc">Heidrun が画面に表示されていないときも、通知音の代わりにアプリ内サウンドを再生します。メンション、プライベートメッセージ、あなた宛ての通知、招待、キック、通知リスト、接続と切断です。Android のサイレントモード中は鳴りません。スマートフォンの再起動後は、Heidrun を一度開くまで鳴りません。</string>
     <string name="setting_app_sounds_android_dnd">Android のおやすみモードがオンのとき</string>

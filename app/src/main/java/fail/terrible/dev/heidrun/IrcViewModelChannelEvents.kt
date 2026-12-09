@@ -139,8 +139,9 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             val folded = ev.netsplit && st0.settings.foldNetsplits
             val joinShown = !folded && if (isSelfJoin) showsEvent(chanKey, ChannelEventKind.JOIN)
                 else showsOthersEvent(netId, chanKey, ChannelEventKind.JOIN, ev.nick, ev.timeMs)
-            // Sounds follow what's shown, so hidden or smart-filtered joins stay quiet.
-            if (joinShown && !ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.JOIN, ev.nick)
+            // Sounds follow what's shown, so hidden or smart-filtered joins stay quiet unless
+            // Play sounds for hidden events is on.
+            if (!folded && soundsEvent(netId, ChannelEventKind.JOIN, ev.nick, joinShown) && !ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.JOIN, ev.nick)
             val holdJoin = !folded && !joinShown && !isSelfJoin && showsEvent(chanKey, ChannelEventKind.JOIN) && smartFilterOn(chanKey) &&
                 !isIgnoredSender(netId, ev.nick, IgnoreType.EVENTS, ev.userHost)
             if ((joinShown || holdJoin) && !(ev.isHistory && isSelfJoin)) {
@@ -338,7 +339,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
 
             val partShown = if (isMe) showsEvent(chanKey, ChannelEventKind.PART)
                 else showsOthersEvent(netId, chanKey, ChannelEventKind.PART, ev.nick, ev.timeMs)
-            if (partShown && !ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.PART, ev.nick)
+            if (soundsEvent(netId, ChannelEventKind.PART, ev.nick, partShown) && !ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.PART, ev.nick)
             if (!isMe) smartFilter.left(chanKey, casefoldText(netId, ev.nick))
             if (partShown) {
                 val msg = if (isMe) {
@@ -407,7 +408,14 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 val myNick = st0.connections[netId]?.myNick ?: st0.myNick
                 val kickedMe = sameNick(netId, ev.victim, myNick)
                 if (!kickedMe) smartFilter.left(chanKey, casefoldText(netId, ev.victim))
-                if (!kickedMe && !showsEvent(chanKey, ChannelEventKind.KICK)) return@run
+                if (!kickedMe && !showsEvent(chanKey, ChannelEventKind.KICK)) {
+                    // Hidden, so not shown; heard only with Play sounds for hidden events on.
+                    if (!ev.isHistory && soundsEvent(netId, ChannelEventKind.KICK, ev.victim, false) && bufferSoundsFor(chanKey)) {
+                        val byMe = ev.byNick?.let { sameNick(netId, it, myNick) } == true
+                        playAppSound(if (byMe) AppSound.OWN_KICK else AppSound.KICK, ev.victim)
+                    }
+                    return@run
+                }
                 // Someone else's kick, and yours, have sounds of their own in the buffer, as
                 // parts do; being kicked yourself has its own, wherever you are in the app.
                 if (!ev.isHistory && kickedMe) alert(
@@ -545,7 +553,8 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             if (!isMeQuit) for (k in targets) smartFilter.left(k, foldedNick)
             // A netsplit's quits sound once, as a netsplit, wherever you are; others as quits.
             if (!ev.isHistory && !ownReplay && isNetsplitReason(reason)) playAppSoundOnce(netId, AppSound.NETSPLIT, reason, windowMs = 30_000L)
-            else if (!ev.isHistory && !ownReplay && shownTargets.any { bufferSoundsFor(it) }) playAppSound(AppSound.QUIT, ev.nick)
+            else if (!ev.isHistory && !ownReplay && !folded &&
+                targets.any { soundsEvent(netId, ChannelEventKind.QUIT, ev.nick, it in shownTargets) && bufferSoundsFor(it) }) playAppSound(AppSound.QUIT, ev.nick)
             if (shownTargets.isNotEmpty() && !ownReplay) {
                 val host = ev.userHost ?: "*!*@*"
                 val line = if (st0.settings.hideHostnames) {

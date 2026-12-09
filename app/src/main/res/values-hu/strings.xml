@@ -713,6 +713,8 @@
     <string name="buffer_sounds_current">Az a beszélgetés, amelyikben vagy, a háttérben is</string>
     <string name="buffer_sounds_all">Minden puffer</string>
     <string name="setting_buffer_sounds_desc">Mely beszélgetések üzenetei, műveletei, belépései, kilépései, kirúgásai, valamint becenév- és témaváltásai szólaljanak meg. Nagy csatornákban minden beszélgetés zajos; lent egyenként kikapcsolhatod a hangokat, vagy elnémíthatsz egy beszélgetést. Amikor a Heidrun nincs a képernyőn, csak a Hangok lejátszása a háttérben bekapcsolásával szólnak.</string>
+    <string name="setting_sounds_hidden_events">Hangok lejátszása rejtett eseményekhez</string>
+    <string name="setting_sounds_hidden_events_desc">A rejtett, vagy az okos szűrő által visszatartott belépések, kilépések, kilépések a szerverről, névváltások és kirúgások mégis megszólalnak. Akinek az eseményeit figyelmen kívül hagyod, az csendben marad.</string>
     <string name="setting_app_sounds_background">Hangok lejátszása a háttérben</string>
     <string name="setting_app_sounds_background_desc">Az alkalmazás hangjai akkor is megszólalnak, amikor a Heidrun nincs a képernyőn, az értesítési hangok helyett: említések, privát üzenetek, neked szóló értesítések, meghívások, kirúgás, az értesítési listád, valamint csatlakozás és bontás. Az Android Ne zavarjanak módja elnémítja őket. A telefon újraindítása után megvárják, hogy egyszer megnyisd a Heidrunt.</string>
     <string name="setting_app_sounds_android_dnd">Ha az Android Ne zavarjanak módja be van kapcsolva</string>

@@ -713,6 +713,8 @@
     <string name="buffer_sounds_current">The buffer you\'re in, even in the background</string>
     <string name="buffer_sounds_all">Every buffer</string>
     <string name="setting_buffer_sounds_desc">Which buffers\' messages, actions, joins, parts, quits, kicks, and nick and topic changes make their sound. Every buffer is busy in large channels; turn single sounds off below, or mute a buffer. While Heidrun isn\'t on screen, they play only with Play sounds in the background on.</string>
+    <string name="setting_sounds_hidden_events">Play sounds for hidden events</string>
+    <string name="setting_sounds_hidden_events_desc">Joins, parts, quits, nick changes and kicks that are hidden, or held back by the smart filter, still make their sound. Someone whose events you ignore stays quiet.</string>
     <string name="setting_app_sounds_background">Play sounds in the background</string>
     <string name="setting_app_sounds_background_desc">In-app sounds play while Heidrun isn\'t on screen too, instead of notification sounds: mentions, private messages, notices to you, invites, being kicked, your notify list, and connecting and disconnecting. Android\'s Do Not Disturb keeps them quiet. After the phone restarts, they wait until you\'ve opened Heidrun once.</string>
     <string name="setting_app_sounds_android_dnd">When Android\'s Do Not Disturb is on</string>

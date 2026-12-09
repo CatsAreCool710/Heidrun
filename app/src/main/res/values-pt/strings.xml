@@ -713,6 +713,8 @@
     <string name="buffer_sounds_current">A conversa em que está, mesmo em segundo plano</string>
     <string name="buffer_sounds_all">Todos os buffers</string>
     <string name="setting_buffer_sounds_desc">Quais conversas tocam o som das mensagens, ações, entradas, saídas, desconexões, expulsões e mudanças de nick e de tópico. Todas as conversas é barulhento em canais grandes; desligue sons individuais abaixo, ou silencie uma conversa. Quando o Heidrun não está no ecrã, só tocam com Reproduzir sons em segundo plano ligado.</string>
+    <string name="setting_sounds_hidden_events">Reproduzir sons de eventos ocultos</string>
+    <string name="setting_sounds_hidden_events_desc">Entradas, saídas, desconexões, mudanças de nick e expulsões ocultas, ou retidas pelo filtro inteligente, continuam a tocar o seu som. Quem tem os eventos ignorados fica em silêncio.</string>
     <string name="setting_app_sounds_background">Reproduzir sons em segundo plano</string>
     <string name="setting_app_sounds_background_desc">Os sons da app tocam também quando o Heidrun não está no ecrã, em vez dos sons das notificações: menções, mensagens privadas, avisos dirigidos a si, convites, expulsões, a sua lista de avisos e a ligação e o fim da ligação. O modo Não incomodar do Android silencia-os. Depois de reiniciar o telemóvel, esperam até ter aberto o Heidrun uma vez.</string>
     <string name="setting_app_sounds_android_dnd">Quando o Não incomodar do Android está ativo</string>

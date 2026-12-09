@@ -326,6 +326,12 @@ if (s.appSoundsEnabled) item(key = "buffer_sounds") {
         Text(stringResource(R.string.setting_buffer_sounds_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
+if (s.appSoundsEnabled) item(key = "hidden_event_sounds") {
+    SettingToggle(stringResource(R.string.setting_sounds_hidden_events), s.soundsForHiddenEvents,
+        description = stringResource(R.string.setting_sounds_hidden_events_desc)) {
+        onUpdate { copy(soundsForHiddenEvents = !soundsForHiddenEvents) }
+    }
+}
 item(key = "app_sounds_background") {
     // Android plays an app's sound in the background only from a foreground service, which
     // Keep the connection alive is, so this waits for it.

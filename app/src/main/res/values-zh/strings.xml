@@ -713,6 +713,8 @@
     <string name="buffer_sounds_current">你所在的对话（后台也算）</string>
     <string name="buffer_sounds_all">所有缓冲区</string>
     <string name="setting_buffer_sounds_desc">哪些对话会为消息、动作、加入、离开、退出、踢出以及昵称和主题变更播放声音。所有对话在大频道里会很吵；可以在下面单独关闭某些声音，或把对话静音。Heidrun 不在屏幕上时，只有打开“在后台播放声音”才会响。</string>
+    <string name="setting_sounds_hidden_events">为隐藏的事件播放声音</string>
+    <string name="setting_sounds_hidden_events_desc">已隐藏或被智能过滤暂缓显示的加入、离开、退出、昵称更改和踢出仍会播放声音。你忽略其事件的人不会发出声音。</string>
     <string name="setting_app_sounds_background">在后台播放声音</string>
     <string name="setting_app_sounds_background_desc">Heidrun 不在屏幕上时，也会用应用内声音代替通知音：提及、私信、发给你的通知、邀请、被踢出、你的通知列表，以及连接和断开。Android 的勿扰模式会让它们静音。手机重启后，要等你打开一次 Heidrun 才会响。</string>
     <string name="setting_app_sounds_android_dnd">Android 勿扰模式开启时</string>

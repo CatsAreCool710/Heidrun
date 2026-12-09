@@ -713,6 +713,8 @@
     <string name="buffer_sounds_current">La conversation où vous êtes, même en arrière-plan</string>
     <string name="buffer_sounds_all">Tous les tampons</string>
     <string name="setting_buffer_sounds_desc">Les conversations dont les messages, actions, arrivées, départs, déconnexions, expulsions et changements de pseudo et de sujet jouent leur son. Toutes les conversations, c\'est bruyant dans les grands salons ; désactivez des sons un par un plus bas, ou mettez une conversation en sourdine. Quand Heidrun n\'est pas à l\'écran, ils ne jouent qu\'avec Jouer les sons en arrière-plan activé.</string>
+    <string name="setting_sounds_hidden_events">Jouer les sons des événements masqués</string>
+    <string name="setting_sounds_hidden_events_desc">Les arrivées, départs, déconnexions, changements de pseudo et expulsions masqués, ou retenus par le filtre intelligent, jouent quand même leur son. Une personne dont vous ignorez les événements reste silencieuse.</string>
     <string name="setting_app_sounds_background">Jouer les sons en arrière-plan</string>
     <string name="setting_app_sounds_background_desc">Les sons de l\'app sont joués aussi quand Heidrun n\'est pas à l\'écran, à la place des sons de notification : mentions, messages privés, notices qui vous sont adressées, invitations, expulsions, votre liste de suivi, connexion et déconnexion. Le mode Ne pas déranger d\'Android les rend silencieux. Après un redémarrage du téléphone, ils attendent que vous ayez ouvert Heidrun une fois.</string>
     <string name="setting_app_sounds_android_dnd">Quand le Ne pas déranger d’Android est activé</string>

@@ -713,6 +713,8 @@
     <string name="buffer_sounds_current">지금 있는 대화(백그라운드에서도)</string>
     <string name="buffer_sounds_all">모든 버퍼</string>
     <string name="setting_buffer_sounds_desc">어떤 대화에서 메시지, 행동, 입장, 퇴장, 종료, 강퇴, 닉네임과 주제 변경 소리를 낼지 정합니다. 모든 대화로 하면 큰 채널에서는 시끄럽습니다. 아래에서 소리를 하나씩 끄거나 대화를 음소거하세요. Heidrun이 화면에 없을 때는 백그라운드에서 소리 재생이 켜져 있어야만 납니다.</string>
+    <string name="setting_sounds_hidden_events">숨긴 이벤트도 소리 재생</string>
+    <string name="setting_sounds_hidden_events_desc">숨겼거나 스마트 필터가 보류한 입장, 퇴장, 종료, 닉네임 변경, 강퇴도 소리가 납니다. 이벤트를 무시한 사람은 조용합니다.</string>
     <string name="setting_app_sounds_background">백그라운드에서 소리 재생</string>
     <string name="setting_app_sounds_background_desc">Heidrun이 화면에 없을 때도 알림 소리 대신 앱 내 소리가 납니다. 멘션, 개인 메시지, 나에게 온 알림, 초대, 강퇴, 알림 목록, 연결과 연결 끊김입니다. Android의 방해 금지 모드에서는 나지 않습니다. 휴대폰을 다시 시작한 뒤에는 Heidrun을 한 번 열 때까지 나지 않습니다.</string>
     <string name="setting_app_sounds_android_dnd">Android 방해 금지 모드가 켜져 있을 때</string>

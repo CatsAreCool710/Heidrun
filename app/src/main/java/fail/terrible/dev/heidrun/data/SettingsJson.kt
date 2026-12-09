@@ -279,6 +279,7 @@ internal object SettingsJson {
                     (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }.toSet()
                 } ?: emptySet()) + soundsNewSince(o),
                 mentionSoundInView = o.optBoolean("mentionSoundInView", true),
+                soundsForHiddenEvents = o.optBoolean("soundsForHiddenEvents", false),
                 notifyWhileOpen = o.optBoolean("notifyWhileOpen", true),
                 backgroundSoundRoute = runCatching {
                     fail.terrible.dev.heidrun.BackgroundSoundRoute.valueOf(o.optString("notificationSoundRoute", "ANDROID"))
@@ -570,6 +571,7 @@ internal object SettingsJson {
         o.put("appSoundsInBackground", s.appSoundsInBackground)
         o.put("appSoundsAndroidDnd", s.appSoundsAndroidDnd.name)
         o.put("bufferSounds", s.bufferSounds.name)
+        o.put("soundsForHiddenEvents", s.soundsForHiddenEvents)
         o.put("speechBuffers", s.speechBuffers.name)
         o.put("capsLockCheck", s.capsLockCheck)
         o.put("invitesShown", s.invitesShown.name)

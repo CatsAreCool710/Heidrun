@@ -3,6 +3,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 
 ## [1.9.8] Unreleased
 ### Added
+- A Play sounds for hidden events switch in Settings, In-app sounds, off by default: on, joins, parts, quits, nick changes and kicks that are hidden or held back by the smart filter still make their sound.
 - On a watch, Reply is offered on a conversation's notification itself.
 - Dismissing a conversation's notification on a watch dismisses it on the phone, and the other way round.
 - A conversation's notification has icons on Reply, Mark read and Mute, so they show as buttons with pictures on a watch.

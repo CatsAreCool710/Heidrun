@@ -713,6 +713,8 @@
     <string name="buffer_sounds_current">Het gesprek waarin je bent, ook op de achtergrond</string>
     <string name="buffer_sounds_all">Elke buffer</string>
     <string name="setting_buffer_sounds_desc">Welke gesprekken het geluid laten horen van berichten, acties, binnenkomen, vertrekken, afsluiten, eruit schoppen en nick- en onderwerpwijzigingen. Elk gesprek is druk in grote kanalen; zet hieronder losse geluiden uit, of demp een gesprek. Als Heidrun niet op het scherm staat, klinken ze alleen met Geluiden op de achtergrond afspelen aan.</string>
+    <string name="setting_sounds_hidden_events">Geluiden afspelen voor verborgen gebeurtenissen</string>
+    <string name="setting_sounds_hidden_events_desc">Binnenkomsten, vertrekken, afmeldingen, nickwijzigingen en kicks die verborgen zijn, of door het slimme filter worden tegengehouden, laten toch hun geluid horen. Iemand van wie je de gebeurtenissen negeert, blijft stil.</string>
     <string name="setting_app_sounds_background">Geluiden op de achtergrond afspelen</string>
     <string name="setting_app_sounds_background_desc">De app-geluiden klinken ook als Heidrun niet op het scherm staat, in plaats van meldingsgeluiden: vermeldingen, privéberichten, mededelingen aan jou, uitnodigingen, eruit geschopt worden, je meldingslijst en verbinden en verbreken. Niet storen van Android houdt ze stil. Na het herstarten van de telefoon wachten ze tot je Heidrun één keer hebt geopend.</string>
     <string name="setting_app_sounds_android_dnd">Als Android\'s Niet storen aan staat</string>

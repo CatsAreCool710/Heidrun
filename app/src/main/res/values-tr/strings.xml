@@ -713,6 +713,8 @@
     <string name="buffer_sounds_current">Bulunduğun sohbet, arka planda da</string>
     <string name="buffer_sounds_all">Her arabellek</string>
     <string name="setting_buffer_sounds_desc">Hangi sohbetlerin mesaj, eylem, katılma, ayrılma, çıkma, atılma ile takma ad ve konu değişikliği seslerini çalacağı. Her sohbet büyük kanallarda gürültülüdür; aşağıdan tek tek sesleri kapat ya da bir sohbeti sessize al. Heidrun ekranda değilken yalnızca Sesleri arka planda çal açıkken çalarlar.</string>
+    <string name="setting_sounds_hidden_events">Gizli olaylar için ses çal</string>
+    <string name="setting_sounds_hidden_events_desc">Gizlenen ya da akıllı filtrenin beklettiği katılmalar, ayrılmalar, çıkışlar, takma ad değişiklikleri ve atılmalar yine de sesini çalar. Olaylarını yok saydığın kişi sessiz kalır.</string>
     <string name="setting_app_sounds_background">Sesleri arka planda çal</string>
     <string name="setting_app_sounds_background_desc">Heidrun ekranda değilken de bildirim sesleri yerine uygulama içi sesler çalar: bahsedilmeler, özel mesajlar, sana gelen bildirimler, davetler, atılma, bildirim listen ve bağlanma ile bağlantının kesilmesi. Android\'in Rahatsız Etmeyin modu onları susturur. Telefon yeniden başlatıldıktan sonra Heidrun\'ı bir kez açana kadar beklerler.</string>
     <string name="setting_app_sounds_android_dnd">Android\'in Rahatsız Etmeyin modu açıkken</string>

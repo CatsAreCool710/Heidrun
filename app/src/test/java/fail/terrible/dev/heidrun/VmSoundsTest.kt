@@ -151,4 +151,68 @@ class VmSoundsTest : VmTest() {
         h.hear(":alice!a@h PRIVMSG #c :hi")
         assertFalse(h.played(AppSound.MESSAGE))
     }
+
+    private val hideAll: UiSettings.() -> UiSettings = {
+        copy(appSoundsEnabled = true, hideJoins = true, hideParts = true, hideQuits = true, hideNickChanges = true, hideKicks = true)
+    }
+
+    /** A join, part, quit, nick change and kick in #c, which is on screen, each a moment apart. */
+    private fun channelEvents(h: VmHarness) {
+        h.hear(":dave!d@h JOIN #c")
+        Thread.sleep(300)
+        h.hear(":dave!d@h PART #c")
+        Thread.sleep(300)
+        h.hear(":alice!a@h QUIT :gone")
+        Thread.sleep(300)
+        h.hear(":bob!b@h NICK robert")
+        Thread.sleep(300)
+        h.hear(":robert!b@h KICK #c carol")
+    }
+
+    @Test
+    fun hiddenEventsStayQuiet() {
+        val h = app(settings = hideAll)
+        h.join("#c", "alice", "bob", "carol")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.look("#c")
+        h.clearSounds()
+        channelEvents(h)
+        for (s in listOf(AppSound.JOIN, AppSound.PART, AppSound.QUIT, AppSound.NICK, AppSound.KICK)) assertFalse(s.name, h.played(s))
+    }
+
+    @Test
+    fun hiddenEventsSoundWhenAskedTo() {
+        val h = app { hideAll().copy(soundsForHiddenEvents = true) }
+        h.join("#c", "alice", "bob", "carol")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.look("#c")
+        h.clearSounds()
+        channelEvents(h)
+        for (s in listOf(AppSound.JOIN, AppSound.PART, AppSound.QUIT, AppSound.NICK, AppSound.KICK)) assertTrue(s.name, h.played(s))
+    }
+
+    @Test
+    fun aSmartFilteredJoinSoundsOnlyWhenAskedTo() {
+        val h = app { copy(appSoundsEnabled = true, smartFilter = true) }
+        h.join("#c", "alice")
+        h.look("#c")
+        h.clearSounds()
+        h.hear(":dave!d@h JOIN #c")
+        assertFalse(h.played(AppSound.JOIN))
+        h.vm.updateSettings { copy(soundsForHiddenEvents = true) }
+        Thread.sleep(300)
+        h.hear(":erin!e@h JOIN #c")
+        assertTrue(h.played(AppSound.JOIN))
+    }
+
+    @Test
+    fun someoneIgnoredStaysQuietEvenSo() {
+        val h = app { hideAll().copy(soundsForHiddenEvents = true) }
+        h.join("#c", "alice")
+        h.look("#c")
+        h.vm.sendInput("/ignore dave EVENTS", serverKey(h.netId))
+        h.clearSounds()
+        h.hear(":dave!d@h JOIN #c")
+        assertFalse(h.played(AppSound.JOIN))
+    }
 }

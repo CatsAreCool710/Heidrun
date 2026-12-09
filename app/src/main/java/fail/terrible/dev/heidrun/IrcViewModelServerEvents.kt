@@ -878,7 +878,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                         ?.takeIf { it.useTls }?.port
                                     stsPolicies[hostKey] = StsPolicyEntry(
                                         port = prev?.port ?: securePort,
-                                        expiresAtMs = System.currentTimeMillis() + dur * 1000L,
+                                        expiresAtMs = stsExpiresAt(System.currentTimeMillis(), dur),
                                         durationSec = dur,
                                     )
                                     persistStsPolicies()

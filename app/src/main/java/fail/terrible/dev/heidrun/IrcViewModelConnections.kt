@@ -144,7 +144,7 @@ internal fun IrcViewModel.rescheduleStsOnClose(netId: String) {
     val host = _state.value.networks.firstOrNull { it.id == netId }?.host?.trim()?.lowercase() ?: return
     val entry = stsPolicies[host] ?: return
     if (entry.durationSec <= 0) return
-    stsPolicies[host] = entry.copy(expiresAtMs = System.currentTimeMillis() + entry.durationSec * 1000L)
+    stsPolicies[host] = entry.copy(expiresAtMs = stsExpiresAt(System.currentTimeMillis(), entry.durationSec))
     persistStsPolicies()
 }
 

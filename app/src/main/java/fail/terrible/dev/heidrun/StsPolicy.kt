@@ -71,3 +71,11 @@ data class StsPolicyEntry(
 ) {
     fun isActive(nowMs: Long): Boolean = expiresAtMs > nowMs
 }
+
+/**
+ * When a policy of [durationSec] seconds, from [nowMs], ends. The spec sets no limit, and one past
+ * what a number of milliseconds holds lasts for good, rather than wrapping round to the past and
+ * ending at once.
+ */
+internal fun stsExpiresAt(nowMs: Long, durationSec: Long): Long =
+    if (durationSec > (Long.MAX_VALUE - nowMs) / 1000L) Long.MAX_VALUE else nowMs + durationSec * 1000L

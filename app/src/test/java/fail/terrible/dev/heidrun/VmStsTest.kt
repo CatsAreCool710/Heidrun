@@ -63,6 +63,15 @@ class VmStsTest : VmTest() {
     @After fun closeListeners() = listeners.forEach { runCatching { it.socket.close() } }
 
     @Test
+    fun aVeryLongDurationLastsRatherThanEndingAtOnce() {
+        // The spec sets no limit; in milliseconds this one is past what a number holds.
+        val now = System.currentTimeMillis()
+        assertTrue(stsExpiresAt(now, 100_000_000_000_000_000L) > now)
+        assertEquals(Long.MAX_VALUE, stsExpiresAt(now, Long.MAX_VALUE))
+        assertEquals(now + 86_400_000L, stsExpiresAt(now, 86_400))
+    }
+
+    @Test
     fun aPlaintextServerNamingATlsPortIsLeftForIt() {
         val tls = listener()
         val h = app(caps = "echo-message sts=port=${tls.socket.localPort}", registers = false)

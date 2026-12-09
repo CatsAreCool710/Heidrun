@@ -186,6 +186,22 @@ class VmCommandsTest : VmTest() {
     }
 
     @Test
+    fun aTimerStopsWhenItsConversationCloses() {
+        val h = app()
+        h.join("#a", "bob")
+        h.join("#b", "bob")
+        h.type("/timer hi 0 1 hello", "#a")
+        h.waitFor { h.said("Timer hi runs", "#a") }
+        h.vm.sendInput("/close", h.vm.bufKey(h.netId, "#a"))
+        h.waitFor { h.buffer("#a") == null }
+        h.vm.openBuffer(h.vm.bufKey(h.netId, "#b"))
+        h.later(3_000)
+        // Not said where you happen to be instead.
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it == "PRIVMSG #b :hello" })
+        assertTrue(h.vm.commandTimers.isEmpty())
+    }
+
+    @Test
     fun commandsTheServerHears() {
         // A server with halfops, for /halfop.
         val h = app(welcome = listOf(":srv 001 me :Welcome", ":srv 005 me CHANTYPES=# PREFIX=(ohv)@%+ :are supported", ":srv 376 me :End of MOTD"))

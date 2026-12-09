@@ -151,6 +151,8 @@ internal fun IrcViewModel.timerCommand(key: String, arg: String) {
             val job = viewModelScope.launch {
                 while (timer.times == 0 || timer.ran < timer.times) {
                     delay(seconds * 1000L)
+                    // Its conversation closed, it stops, rather than run wherever you are.
+                    if (!_state.value.buffers.containsKey(key)) break
                     timer.ran++
                     sendInput(command, key)
                 }

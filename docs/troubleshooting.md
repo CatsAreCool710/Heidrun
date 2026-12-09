@@ -64,7 +64,7 @@ When you send a file or start a DCC chat, the other person's client connects to 
 
 ## Some keyboard shortcuts don't work
 
-- Heidrun's keys use Ctrl because screen readers keep Alt: TalkBack's and SandFly's shortcut key is Alt unless you change it, and a key held with it goes to the screen reader first. If you've set Heidrun's keys to use Alt, such as irssi's own layout, set your screen reader's key to something else, such as Meta or Insert.
+- Heidrun's keys use Ctrl because screen readers keep Alt: TalkBack's and SandFly's shortcut key is Alt unless you change it, and a key held with it goes to the screen reader first. If you've set Heidrun's keys to use Alt, such as the number keys for buffers, set your screen reader's key to something else, such as Meta or Insert.
 - Pressing Ctrl on its own stops TalkBack's speech, so a Ctrl shortcut also cuts off whatever was being read. That's expected.
 - Change any key in Settings, Keyboard.
 

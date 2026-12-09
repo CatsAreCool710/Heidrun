@@ -43,7 +43,7 @@ other text is kept as text: `echo -a one; two` shows `one; two`, and so does
 Whitespace is not significant beyond separating tokens; `{` / `}` group bodies and
 may span lines. Statements are separated by newlines or by `|` on one line. eg:
 (`poker_deal | return`). A `|` always separates statements, inside a function's brackets
-too, as in mIRC: write `$chr(124)` for a `|` in text, such as `$split(%s, $chr(124))`.
+too: write `$chr(124)` for a `|` in text, such as `$split(%s, $chr(124))`.
 
 ### Options
 
@@ -148,7 +148,7 @@ These read the same in any handler:
 | `$ticks` | milliseconds from a steady clock, for measuring intervals; only differences between readings mean anything |
 | `$time` | the local time as `HH:mm:ss` |
 | `$date` | today's date as `yyyy-MM-dd` |
-| `$asctime` | the local date and time, as mIRC writes it: `Fri Nov 29 14:30:00 2026` |
+| `$asctime` | the local date and time, such as `Fri Nov 29 14:30:00 2026` |
 | `$screen.landscape` / `$screen.tv` | `1` or `0` |
 | `$screen.width` / `$screen.height` | the display size in dp, for choosing a `view` layout |
 | `$screen.reader` | `1` while a screen reader using explore by touch, such as TalkBack, is on, otherwise `0` |
@@ -396,7 +396,7 @@ side; only that side is worked out, so `$iif(%n > 0, $calc(10 / %n), none)` neve
 1 `*!*user@host`, 2 `*!*@host` (the default), 3 `*!*user@*.domain`, 4 `*!*@*.domain`;
 5 to 9 are the same with the nick kept.
 
-A negative `n` counts from the other end, as in mIRC: `$left(s,-2)` is all but the last
+A negative `n` counts from the other end: `$left(s,-2)` is all but the last
 two characters and `$right(s,-2)` all but the first two.
 
 **Regex** (Java/Kotlin flavour; input capped at 20 000 chars):

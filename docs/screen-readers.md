@@ -223,7 +223,7 @@ The dividers beside the side panes, in landscape and with the side nicklist in p
 
 ## Keyboards
 
-With a Bluetooth or USB keyboard, Heidrun's keys are irssi-style, held with Ctrl rather than Alt. Screen readers keep Alt for themselves (TalkBack's and SandFly's shortcut key is Alt unless you change it), so keys with Alt would never reach Heidrun; none of them claims Ctrl without its own key held.
+With a Bluetooth or USB keyboard, Heidrun's keys are held with Ctrl rather than Alt. Screen readers keep Alt for themselves (TalkBack's and SandFly's shortcut key is Alt unless you change it), so keys with Alt would never reach Heidrun; none of them claims Ctrl without its own key held.
 
 | Key | What it does |
 | --- | --- |
@@ -258,7 +258,7 @@ With a Bluetooth or USB keyboard, Heidrun's keys are irssi-style, held with Ctrl
 | Ctrl+W | Delete the word before the cursor |
 | Ctrl+B, Ctrl+K, Ctrl+-, Ctrl+O | Put in bold, a colour code, underline, or reset formatting |
 
-Every key that isn't line editing can be changed in Settings, Keyboard, and Previous buffer with activity can be given a key there too. For irssi's own layout, set the number keys for buffers to Alt: Alt+1 to Alt+0, and Alt+Q to Alt+O for 11 to 19. That works best with your screen reader's key set to something other than Alt, such as Meta or Insert. irssi-style commands work too: `/window 3`, `/window goto rust`, `/window next`, `/window prev`, `/window list` and `/window close`, and the short forms `/w`, `/wc`, `/j` and `/q`.
+Every key that isn't line editing can be changed in Settings, Keyboard, and Previous buffer with activity can be given a key there too. To switch buffers with Alt, set the number keys for buffers to Alt: Alt+1 to Alt+0, and Alt+Q to Alt+O for 11 to 19. That works best with your screen reader's key set to something other than Alt, such as Meta or Insert. Window commands work too: `/window 3`, `/window goto rust`, `/window next`, `/window prev`, `/window list` and `/window close`, and the short forms `/w`, `/wc`, `/j` and `/q`.
 
 The keys that can be changed are also in Android's keyboard shortcuts list: press Meta+/ (Search+/ on a Chromebook) to hear them, under Heidrun.
 

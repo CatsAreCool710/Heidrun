@@ -2977,6 +2977,14 @@ class IrcClient(val config: IrcConfig) {
 					regainingNick = null
 					nickFreed.trySend(Unit)
 				}
+				// The nick being regained refused outright: 432, reserved or not allowed, or 437, held,
+				// as by services or a nick delay. Asking again would only bring the same error each time.
+				// A 437 for a channel is a join, not this.
+				if ((msg.command == "432" || msg.command == "437") &&
+					regainingNick?.let { nickEquals(msg.params.getOrNull(1).orEmpty(), it) } == true) {
+					regainingNick = null
+					nickFreed.trySend(Unit)
+				}
 
 				if ((msg.command == "400" && msg.params.getOrNull(1).equals("NICK", true)) ||
 					msg.command == "447"

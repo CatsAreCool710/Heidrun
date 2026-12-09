@@ -288,6 +288,28 @@ class IrcClientNumericsTest {
     }
 
     @Test
+    fun aNickTheServerWontAllowStopsIt() {
+        // 432, reserved or not allowed, and 437, held, as by services or a nick delay: asked
+        // about every two seconds here, so a try after either would show.
+        for (code in listOf("432", "437")) {
+            val h = onAFallbackNick(retryMs = 300)
+            h.server.expect { it == "NICK me" }
+            h.server.send(":srv $code me_ me :Nickname is unavailable")
+            h.sync("refused $code")
+            Thread.sleep(3_000)
+            assertFalse(code, h.server.pending().any { it == "NICK me" })
+        }
+    }
+
+    @Test
+    fun aChannelThatsUnavailableDoesntStopIt() {
+        val h = onAFallbackNick(retryMs = 300)
+        h.server.expect { it == "NICK me" }
+        h.server.send(":srv 437 me_ #c :Nick/channel is temporarily unavailable")
+        h.server.expect { it == "NICK me" }
+    }
+
+    @Test
     fun withNoOneLeavingItAsksAgainLater() {
         // Every 30 seconds, as ZNC's keepnick; sooner here.
         val h = onAFallbackNick(retryMs = 300)

@@ -37,6 +37,22 @@ class VmScriptValuesTest : VmTest() {
     }
 
     @Test
+    fun anAccountGoneIsForgotten() {
+        val h = app(caps = "echo-message account-tag")
+        h.join("#c", "alice")
+        h.hear("@account=alicea :alice!al@host.example PRIVMSG #c :hi")
+        assertEquals("alicea", h.value("account", "alice"))
+        // With account tags on, a line without one is from someone logged out.
+        h.hear(":alice!al@host.example PRIVMSG #c :logged out now")
+        assertEquals("", h.value("account", "alice"))
+        h.hear("@account=alicea :alice!al@host.example PRIVMSG #c :back in")
+        h.hear(":alice!al@host.example QUIT :bye")
+        // Whoever takes the nick next isn't her.
+        assertEquals("", h.value("account", "alice"))
+        assertEquals("", h.value("address", "alice"))
+    }
+
+    @Test
     fun awayAndBack() {
         val h = app()
         assertEquals("false", h.value("away"))

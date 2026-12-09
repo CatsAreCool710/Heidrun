@@ -649,7 +649,16 @@ class IrcClient(val config: IrcConfig) {
         val nick = prefix.substring(0, bang)
         val user = prefix.substring(bang + 1, at)
         val host = prefix.substring(at + 1)
-        noteUser(nick, user, host, msg.tags["account"])
+        // Lines in a batch may be history, which says nothing of now.
+        val live = "batch" !in msg.tags
+        // With account tags on, a line without one is from someone logged out.
+        val account = msg.tags["account"] ?: if (live && hasCap("account-tag")) "*" else null
+        if (msg.command == "QUIT" && live) {
+            // Whoever takes the nick next isn't them.
+            synchronized(knownUsers) { knownUsers.remove(casefold(nick)) }
+            return
+        }
+        noteUser(nick, user, host, account)
         if (msg.command == "NICK") {
             val newNick = msg.params.getOrNull(0) ?: msg.trailing
             if (!newNick.isNullOrBlank()) {

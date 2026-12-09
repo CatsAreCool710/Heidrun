@@ -676,7 +676,7 @@
     <string name="notif_apply_app_sounds_done">Categorie con il tuo tema sonoro: %1$d</string>
     <string name="notif_sounds_out_of_date">Le notifiche hanno ancora i suoni di prima dell\'ultima modifica. Usa di nuovo il tema sonoro per le notifiche per dare loro quelli nuovi.</string>
     <string name="setting_app_sounds">Suoni nell\'app</string>
-    <string name="setting_app_sounds_desc">Brevi suoni per messaggi ed eventi, dal tuo tema sonoro, ognuno con il suo interruttore, Riproduci e Cambia qui sotto. Suonano con Heidrun aperto, dai buffer scelti qui sotto, e con Riproduci i suoni in background anche quando non lo è.</string>
+    <string name="setting_app_sounds_desc">Brevi suoni per messaggi ed eventi, dal tuo tema sonoro. L\'interruttore, Riproduci e Cambia di ogni suono sono nella pagina del suo tipo di evento, in Suoni per ogni evento. Suonano con Heidrun aperto, dai buffer scelti qui sotto, e con Riproduci i suoni in background anche quando non lo è.</string>
     <string name="sound_theme">Tema sonoro</string>
     <string name="sound_theme_desc">Cambia tutti i suoni di Heidrun in una volta. Aggiungi un tema da uno zip; la pagina Creare un tema sonoro della guida spiega come farne uno.</string>
     <string name="sound_theme_by">%1$s, di %2$s</string>

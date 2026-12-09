@@ -676,7 +676,7 @@
     <string name="notif_apply_app_sounds_done">Categorieën met je geluidsthema: %1$d</string>
     <string name="notif_sounds_out_of_date">Meldingen hebben nog de geluiden van voor je laatste wijziging. Gebruik het geluidsthema opnieuw voor meldingen om ze de nieuwe te geven.</string>
     <string name="setting_app_sounds">Geluiden in de app</string>
-    <string name="setting_app_sounds_desc">Korte geluiden voor berichten en gebeurtenissen, uit je geluidsthema, elk met schakelaar, Afspelen en Wijzigen hieronder. Ze klinken terwijl Heidrun open is, uit de buffers die je hieronder kiest, en met Geluiden op de achtergrond afspelen ook als het niet open is.</string>
+    <string name="setting_app_sounds_desc">Korte geluiden voor berichten en gebeurtenissen, uit je geluidsthema. De schakelaar, Afspelen en Wijzigen van elk geluid staan op de pagina van zijn soort gebeurtenis, onder Geluiden per gebeurtenis. Ze klinken terwijl Heidrun open is, uit de buffers die je hieronder kiest, en met Geluiden op de achtergrond afspelen ook als het niet open is.</string>
     <string name="sound_theme">Geluidsthema</string>
     <string name="sound_theme_desc">Stelt alle geluiden van Heidrun in één keer in. Voeg een thema toe uit een zip; de pagina Een geluidsthema maken in de handleiding laat zien hoe je er een maakt.</string>
     <string name="sound_theme_by">%1$s, door %2$s</string>

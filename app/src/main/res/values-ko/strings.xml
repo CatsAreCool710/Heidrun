@@ -676,7 +676,7 @@
     <string name="notif_apply_app_sounds_done">사운드 테마로 바꾼 알림 카테고리: %1$d</string>
     <string name="notif_sounds_out_of_date">알림에는 아직 마지막 변경 전의 소리가 있습니다. 새 소리를 주려면 사운드 테마를 알림에 사용을 다시 누르세요.</string>
     <string name="setting_app_sounds">앱 내 소리</string>
-    <string name="setting_app_sounds_desc">사운드 테마에서 가져온 메시지와 이벤트용 짧은 소리로, 각각 아래에 스위치, 재생, 변경이 있습니다. Heidrun이 열려 있을 때 아래에서 고른 버퍼에서 울리며, 백그라운드에서 소리 재생을 켜면 열려 있지 않을 때도 울립니다.</string>
+    <string name="setting_app_sounds_desc">사운드 테마에서 가져온 메시지와 이벤트용 짧은 소리입니다. 각 소리의 스위치, 재생, 변경은 이벤트별 소리 아래, 그 이벤트 종류의 페이지에 있습니다. Heidrun이 열려 있을 때 아래에서 고른 버퍼에서 울리며, 백그라운드에서 소리 재생을 켜면 열려 있지 않을 때도 울립니다.</string>
     <string name="sound_theme">사운드 테마</string>
     <string name="sound_theme_desc">Heidrun의 앱 내 소리를 한 번에 설정합니다. 테마는 zip에서 추가합니다. 만드는 방법은 사용자 안내서의 사운드 테마 만들기 페이지에 있습니다.</string>
     <string name="sound_theme_by">%1$s, 만든 이 %2$s</string>

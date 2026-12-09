@@ -676,7 +676,7 @@
     <string name="notif_apply_app_sounds_done">Notification categories given your sound theme: %1$d</string>
     <string name="notif_sounds_out_of_date">Notifications still have the sounds from before your last change. Use the sound theme for notifications again to give them the new ones.</string>
     <string name="setting_app_sounds">In-app sounds</string>
-    <string name="setting_app_sounds_desc">Short sounds for messages and events, from your sound theme, each with its switch, Play and Change below. They play while Heidrun is open, from the buffers you choose below, and with Play sounds in the background, while it isn\'t too.</string>
+    <string name="setting_app_sounds_desc">Short sounds for messages and events, from your sound theme. Each sound\'s switch, Play and Change are on its kind of event\'s page, under Sounds for each event. They play while Heidrun is open, from the buffers you choose below, and with Play sounds in the background, while it isn\'t too.</string>
     <string name="sound_theme">Sound theme</string>
     <string name="sound_theme_desc">Sets all of Heidrun\'s in-app sounds at once. Add a theme from a zip; the user guide\'s Making a sound theme page shows how to make one.</string>
     <string name="sound_theme_by">%1$s, by %2$s</string>

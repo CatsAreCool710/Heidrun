@@ -676,7 +676,7 @@
     <string name="notif_apply_app_sounds_done">Kategorie z twoim motywem dźwięków: %1$d</string>
     <string name="notif_sounds_out_of_date">Powiadomienia mają jeszcze dźwięki sprzed ostatniej zmiany. Użyj ponownie motywu dźwięków do powiadomień, aby dostały nowe.</string>
     <string name="setting_app_sounds">Dźwięki w aplikacji</string>
-    <string name="setting_app_sounds_desc">Krótkie dźwięki dla wiadomości i zdarzeń z twojego motywu dźwięków, każdy z przełącznikiem, Odtwórz i Zmień poniżej. Grają, gdy Heidrun jest otwarty, z buforów wybranych poniżej, a z Odtwarzaj dźwięki w tle także, gdy nie jest.</string>
+    <string name="setting_app_sounds_desc">Krótkie dźwięki dla wiadomości i zdarzeń z twojego motywu dźwięków. Przełącznik, Odtwórz i Zmień każdego dźwięku są na stronie jego rodzaju zdarzenia, w Dźwięki dla każdego zdarzenia. Grają, gdy Heidrun jest otwarty, z buforów wybranych poniżej, a z Odtwarzaj dźwięki w tle także, gdy nie jest.</string>
     <string name="sound_theme">Motyw dźwięków</string>
     <string name="sound_theme_desc">Ustawia wszystkie dźwięki Heidrun naraz. Motyw dodaje się z pliku zip; strona Tworzenie motywu dźwięków w przewodniku pokazuje, jak go zrobić.</string>
     <string name="sound_theme_by">%1$s, autor: %2$s</string>

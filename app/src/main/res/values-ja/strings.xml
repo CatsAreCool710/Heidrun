@@ -676,7 +676,7 @@
     <string name="notif_apply_app_sounds_done">サウンドテーマにした通知カテゴリ: %1$d</string>
     <string name="notif_sounds_out_of_date">通知はまだ最後の変更前のサウンドです。新しいサウンドにするには、もう一度「サウンドテーマを通知に使う」を使ってください。</string>
     <string name="setting_app_sounds">アプリ内サウンド</string>
-    <string name="setting_app_sounds_desc">サウンドテーマに含まれる、メッセージやイベント用の短いサウンドで、それぞれ下にスイッチ、再生、変更があります。Heidrun を開いている間、下で選んだバッファで鳴り、「バックグラウンドでサウンドを再生」をオンにすると開いていないときも鳴ります。</string>
+    <string name="setting_app_sounds_desc">サウンドテーマに含まれる、メッセージやイベント用の短いサウンドです。各サウンドのスイッチ、再生、変更は、「イベントごとのサウンド」にあるその種類のイベントのページにあります。Heidrun を開いている間、下で選んだバッファで鳴り、「バックグラウンドでサウンドを再生」をオンにすると開いていないときも鳴ります。</string>
     <string name="sound_theme">サウンドテーマ</string>
     <string name="sound_theme_desc">Heidrun のアプリ内サウンドをまとめて設定します。テーマは zip から追加します。作り方はユーザーガイドの「サウンドテーマを作る」で説明しています。</string>
     <string name="sound_theme_by">%1$s (作成: %2$s)</string>

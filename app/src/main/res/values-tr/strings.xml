@@ -676,7 +676,7 @@
     <string name="notif_apply_app_sounds_done">Ses teması verilen kategoriler: %1$d</string>
     <string name="notif_sounds_out_of_date">Bildirimlerde hâlâ son değişikliğinden önceki sesler var. Yenilerini vermek için ses temasını bildirimlerde yeniden kullan.</string>
     <string name="setting_app_sounds">Uygulama içi sesler</string>
-    <string name="setting_app_sounds_desc">Ses temandan gelen, mesajlar ve olaylar için kısa sesler; her birinin aşağıda anahtarı, Çal ve Değiştir düğmesi var. Heidrun açıkken, aşağıda seçtiğin arabelleklerden çalarlar; Sesleri arka planda çal ile açık değilken de çalarlar.</string>
+    <string name="setting_app_sounds_desc">Ses temandan gelen, mesajlar ve olaylar için kısa sesler. Her sesin anahtarı, Çal ve Değiştir düğmesi, Her olayın sesi altında, olay türünün sayfasındadır. Heidrun açıkken, aşağıda seçtiğin arabelleklerden çalarlar; Sesleri arka planda çal ile açık değilken de çalarlar.</string>
     <string name="sound_theme">Ses teması</string>
     <string name="sound_theme_desc">Heidrun\'ın tüm uygulama içi seslerini bir kerede ayarlar. Bir zip dosyasından tema ekle; kılavuzdaki Ses teması yapma sayfası nasıl yapılacağını anlatır.</string>
     <string name="sound_theme_by">%1$s, yapan: %2$s</string>

@@ -676,7 +676,7 @@
     <string name="notif_apply_app_sounds_done">A hangtémát kapott értesítési kategóriák: %1$d</string>
     <string name="notif_sounds_out_of_date">Az értesítéseknek még a legutóbbi változtatás előtti hangjaik vannak. Használd újra a hangtémát az értesítésekhez, hogy az újakat kapják.</string>
     <string name="setting_app_sounds">Alkalmazáson belüli hangok</string>
-    <string name="setting_app_sounds_desc">Rövid hangok üzenetekhez és eseményekhez a hangtémádból, mindegyik kapcsolóval, Lejátszás és Csere gombbal alább. Akkor szólnak, amikor a Heidrun nyitva van, az alább választott pufferekből, és a Hangok lejátszása a háttérben beállítással akkor is, amikor nincs.</string>
+    <string name="setting_app_sounds_desc">Rövid hangok üzenetekhez és eseményekhez a hangtémádból. Minden hang kapcsolója, Lejátszás és Csere gombja az eseménytípusa oldalán van, a Hangok eseményenként alatt. Akkor szólnak, amikor a Heidrun nyitva van, az alább választott pufferekből, és a Hangok lejátszása a háttérben beállítással akkor is, amikor nincs.</string>
     <string name="sound_theme">Hangtéma</string>
     <string name="sound_theme_desc">Egyszerre állítja be a Heidrun összes hangját. Témát zipből adhatsz hozzá; a kézikönyv Hangtéma készítése oldala megmutatja, hogyan készíthetsz egyet.</string>
     <string name="sound_theme_by">%1$s, készítette: %2$s</string>

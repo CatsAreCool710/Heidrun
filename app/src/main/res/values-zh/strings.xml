@@ -676,7 +676,7 @@
     <string name="notif_apply_app_sounds_done">已使用声音主题的通知类别：%1$d</string>
     <string name="notif_sounds_out_of_date">通知仍是你上次更改之前的声音。再次使用“将声音主题用于通知”即可换成新的声音。</string>
     <string name="setting_app_sounds">应用内声音</string>
-    <string name="setting_app_sounds_desc">来自你的声音主题、用于消息和事件的短声音，下方每个都有开关、播放和更改。Heidrun 打开时，它们在下方所选的缓冲区中播放；打开“在后台播放声音”后，未打开时也会播放。</string>
+    <string name="setting_app_sounds_desc">来自你的声音主题、用于消息和事件的短声音。每个声音的开关、播放和更改在“每个事件的声音”下其事件类型的页面中。Heidrun 打开时，它们在下方所选的缓冲区中播放；打开“在后台播放声音”后，未打开时也会播放。</string>
     <string name="sound_theme">声音主题</string>
     <string name="sound_theme_desc">一次设置 Heidrun 的所有应用内声音。可从 zip 添加主题；用户指南的“制作声音主题”页面介绍了制作方法。</string>
     <string name="sound_theme_by">%1$s，作者 %2$s</string>

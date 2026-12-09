@@ -231,13 +231,23 @@ item(key = "set_50") {
 item(key = "irc_hdr_push") { SettingsSubheading(stringResource(R.string.irc_group_push)) }
 item(key = "set_55") {
     // Web Push. Needs both a distributor app on the device and a server that supports the extension
-    val distributors = remember { fail.terrible.dev.heidrun.push.WebPushManager.availableDistributors(ctx) }
+    // Looked for again on coming back, as one may have been installed meanwhile.
+    var distributors by remember { androidx.compose.runtime.mutableStateOf(fail.terrible.dev.heidrun.push.WebPushManager.availableDistributors(ctx)) }
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) distributors = fail.terrible.dev.heidrun.push.WebPushManager.availableDistributors(ctx)
+        }
+        lifecycleOwner.lifecycle.addObserver(obs)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(obs) }
+    }
     val current = fail.terrible.dev.heidrun.push.WebPushManager.currentDistributor(ctx)
     Column(Modifier.fillMaxWidth()) {
         // Without a push app it can't be on, and says so in place of being only greyed out.
         SwitchRow(
             label = stringResource(R.string.setting_webpush),
-            checked = s.webPushEnabled,
+            // Without a push app it isn't on, whatever was saved, so it isn't shown on and stuck.
+            checked = s.webPushEnabled && distributors.isNotEmpty(),
             onCheckedChange = { want ->
                 onUpdate { copy(webPushEnabled = want) }
                 onWebPushToggled(want)
@@ -250,7 +260,7 @@ item(key = "set_55") {
         )
         // ZNC push leaves the message out unless asked: it can't be encrypted on the way.
         // Push's own settings, shown with it on; the length is greyed out until the text is sent.
-        if (s.webPushEnabled) {
+        if (s.webPushEnabled && distributors.isNotEmpty()) {
             SettingToggle(stringResource(R.string.setting_znc_push_text), s.zncPushText, description = stringResource(R.string.setting_znc_push_text_desc)) {
                 onUpdate { copy(zncPushText = !zncPushText) }
             }
@@ -278,7 +288,7 @@ item(key = "set_55") {
             }
         }
         // Loading ZNC modules: asked first unless these say not to.
-        if (s.webPushEnabled) {
+        if (s.webPushEnabled && distributors.isNotEmpty()) {
             SettingToggle(stringResource(R.string.setting_znc_autoload_push), s.zncAutoLoadPush, description = stringResource(R.string.setting_znc_autoload_push_desc)) {
                 onUpdate { copy(zncAutoLoadPush = !zncAutoLoadPush) }
             }

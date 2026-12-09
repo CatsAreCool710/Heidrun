@@ -121,7 +121,10 @@ object WebPushManager {
     }
 
     /** Distributor apps installed on this device that can carry our push messages. */
-    fun availableDistributors(ctx: Context): List<String> = UnifiedPush.getDistributors(ctx)
+    fun availableDistributors(ctx: Context): List<String> = distributorsOf(ctx)
+
+    /** Where [availableDistributors] looks; a test puts in what's installed. */
+    internal var distributorsOf: (Context) -> List<String> = { UnifiedPush.getDistributors(it) }
 
     /**
      * Ask the saved distributor for an endpoint, bound to [vapid], the server's key. One

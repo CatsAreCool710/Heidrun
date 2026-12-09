@@ -28,11 +28,15 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.R
@@ -78,14 +82,21 @@ private fun AliasesPage(aliases: Map<String, String>, onUpdate: (UiSettings.() -
             },
             onRemove = {
                 onUpdate { copy(commandAliases = commandAliases - open) }
-                returnTo = null
+                returnTo = focusAfterRemoving(aliases.keys, open)
                 editing = null
             },
         )
         return
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        KitButton(label = stringResource(R.string.settings_add_alias), onClick = { editing = "" }, style = ButtonStyle.FILLED)
+        val addFocus = remember { FocusRequester() }
+        LaunchedEffect(returnTo) {
+            if (returnTo != ADD_ALIAS) return@LaunchedEffect
+            runCatching { addFocus.requestFocus() }
+            returnTo = null
+        }
+        KitButton(label = stringResource(R.string.settings_add_alias), onClick = { editing = "" }, style = ButtonStyle.FILLED,
+            modifier = Modifier.focusRequester(addFocus))
         Text(stringResource(R.string.settings_alias_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (aliases.isEmpty()) {
             Text(stringResource(R.string.settings_no_aliases), style = MaterialTheme.typography.bodyMedium)
@@ -100,6 +111,16 @@ private fun AliasesPage(aliases: Map<String, String>, onUpdate: (UiSettings.() -
             )
         }
     }
+}
+
+/** Where the focus goes back to after the last alias is removed: Add, as no alias is named so. */
+internal const val ADD_ALIAS = " add"
+
+/** Where the focus goes once [removed] is: the alias after it, or before it if it was last; Add once there are none. */
+internal fun focusAfterRemoving(names: Set<String>, removed: String): String {
+    val sorted = names.sorted()
+    val at = sorted.indexOf(removed)
+    return sorted.getOrNull(at + 1) ?: sorted.getOrNull(at - 1)?.takeIf { at > 0 } ?: ADD_ALIAS
 }
 
 /** One alias: its name and the command it stands for, Save, and Remove last for one already made. */

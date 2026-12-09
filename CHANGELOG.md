@@ -113,6 +113,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Searching the settings no longer finds settings their screen isn't showing: the highest incoming DCC port and the sound theme say what to turn on first, and the timestamp format, accent colour and bubbles are left out while they aren't shown.
 - Going back from a page within a settings page, such as a group of sounds or Kept history, puts focus on the button that opened it, instead of the top of the page.
 - After deleting logs, focus goes to the line saying none are saved, instead of being lost with the buttons that went.
+- After removing an alias, focus goes to the next one in the list, or the one before if it was last, or Add alias once there are none, instead of being lost.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

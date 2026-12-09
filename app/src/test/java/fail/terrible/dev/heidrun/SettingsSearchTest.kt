@@ -20,11 +20,14 @@
 
 package fail.terrible.dev.heidrun
 
+import fail.terrible.dev.heidrun.data.ThemeMode
 import fail.terrible.dev.heidrun.ui.SETTINGS_SEARCH_INDEX
 import fail.terrible.dev.heidrun.ui.SOUND_GROUPS
 import fail.terrible.dev.heidrun.ui.SearchNeed
 import fail.terrible.dev.heidrun.ui.need
+import fail.terrible.dev.heidrun.ui.shownWith
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -52,5 +55,24 @@ class SettingsSearchTest {
             assertTrue(page.name, need != null && !need.isOn(UiSettings()))
             assertTrue(page.name, need!!.isOn(UiSettings(appSoundsEnabled = true)) && need.isOn(UiSettings(appHapticsEnabled = true)))
         }
+    }
+
+    @Test
+    fun aResultLeadsOnlyToWhatItsScreenShows() {
+        fun entry(res: Int) = SETTINGS_SEARCH_INDEX.first { it.titleRes == res }
+        fun shown(res: Int, s: UiSettings) = entry(res).shownWith(s, hasLogs = true) &&
+            (entry(res).need as? SearchNeed.Setting)?.isOn?.invoke(s) != false
+        // Under a switch: said to need it first.
+        assertFalse(shown(R.string.setting_incoming_port_max, UiSettings()))
+        assertTrue(shown(R.string.setting_incoming_port_max, UiSettings(dccEnabled = true)))
+        assertFalse(shown(R.string.sound_theme, UiSettings()))
+        assertTrue(shown(R.string.sound_theme, UiSettings(appSoundsEnabled = true)))
+        // Shown only with a choice made: left out till then.
+        assertFalse(entry(R.string.setting_timestamp_format).shownWith(UiSettings(), hasLogs = true))
+        assertTrue(entry(R.string.setting_timestamp_format).shownWith(UiSettings(timeFormat = TimeFormat.CUSTOM), hasLogs = true))
+        assertTrue(entry(R.string.setting_theme_colour).shownWith(UiSettings(), hasLogs = true))
+        assertFalse(entry(R.string.setting_theme_colour).shownWith(UiSettings(themeMode = ThemeMode.MATRIX), hasLogs = true))
+        // Bubbles are on Android 11 and later only.
+        assertTrue(entry(R.string.setting_bubbles).need is SearchNeed.Shown)
     }
 }

@@ -537,6 +537,15 @@ sealed interface SearchNeed {
      * first, and opening it goes to that one, at [target].
      */
     class Setting(val parentRes: Int, val target: SettingTarget? = null, val isOn: (UiSettings) -> Boolean) : SearchNeed
+    /** Shown only while [isShown], as for a choice made or the phone's Android: left out till then. */
+    class Shown(val isShown: (UiSettings) -> Boolean) : SearchNeed
+}
+
+/** Whether this result's screen shows it, so it leads somewhere: left out when not. */
+internal fun SettingsSearchEntry.shownWith(settings: UiSettings, hasLogs: Boolean): Boolean = when (val n = need) {
+    SearchNeed.Logs -> hasLogs
+    is SearchNeed.Shown -> n.isShown(settings)
+    else -> true
 }
 
 /** The indexed settings a screen shows only sometimes, by their title. */
@@ -578,6 +587,17 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.setting_dcc_secure to dccNeed,
     R.string.setting_download_folder to dccNeed,
     R.string.setting_incoming_port_min to dccNeed,
+    R.string.setting_incoming_port_max to dccNeed,
+    R.string.sound_theme to SearchNeed.Setting(R.string.setting_app_sounds, SettingTargets.appSounds) { it.appSoundsEnabled },
+    R.string.setting_timestamp_format to SearchNeed.Shown { it.showTimestamps && it.timeFormat == fail.terrible.dev.heidrun.TimeFormat.CUSTOM },
+    R.string.setting_theme_colour to SearchNeed.Shown { it.themeMode !in themesWithTheirOwnColours },
+    R.string.setting_bubbles to SearchNeed.Shown { android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R },
+)
+
+/** Themes with colours of their own, which show no accent colour to pick. */
+private val themesWithTheirOwnColours = setOf(
+    fail.terrible.dev.heidrun.data.ThemeMode.MATRIX, fail.terrible.dev.heidrun.data.ThemeMode.TERMINAL,
+    fail.terrible.dev.heidrun.data.ThemeMode.HIGH_CONTRAST_DARK, fail.terrible.dev.heidrun.data.ThemeMode.HIGH_CONTRAST_LIGHT,
 )
 
 private val readAloudNeed get() = SearchNeed.Setting(R.string.setting_read_messages_aloud, SettingTargets.readAloud) { it.readMessagesAloud }
@@ -712,7 +732,7 @@ fun SettingsSearchResults(
     modifier: Modifier = Modifier,
 ) {
     // A result for something its screen isn't showing would lead nowhere.
-    val results = found.filter { it.need != SearchNeed.Logs || hasLogs }
+    val results = found.filter { it.shownWith(settings, hasLogs) }
     if (results.isEmpty()) {
         val none = stringResource(R.string.settings_search_none)
         Column(

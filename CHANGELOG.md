@@ -110,6 +110,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A file offered by someone on one network is no longer offered to resume into a part-received file of the same name and size from someone with the same nick on another network.
 - /chanset highlight with nothing after it shows the conversation's highlight words instead of removing them; /chanset highlight default removes them.
 - /set refuses a number too big for the setting, instead of wrapping it round to a different value.
+- Searching the settings no longer finds settings their screen isn't showing: the highest incoming DCC port and the sound theme say what to turn on first, and the timestamp format, accent colour and bubbles are left out while they aren't shown.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

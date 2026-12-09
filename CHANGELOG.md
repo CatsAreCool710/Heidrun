@@ -95,6 +95,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Opening a highlight's notification into another conversation scrolls to the message and moves the screen reader there, instead of sometimes staying at the bottom.
 - A conversation's last log lines are written to the file within a few seconds, instead of waiting for its next line or for Heidrun to go to the background.
 - When Android restarts Heidrun's connection service after stopping the app, its notification says Connecting instead of Connected before anything has connected.
+- An /ison typed while the notify list's check is waiting to be sent shows its answer, instead of the answer being taken as the check's and the check's shown.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

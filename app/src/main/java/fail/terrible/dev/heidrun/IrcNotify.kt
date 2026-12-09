@@ -146,7 +146,6 @@ internal suspend fun IrcClient.isonLoop() {
             }
             if (cur.isNotEmpty()) out += "ISON $cur"
             isonPending = out.size
-            repeat(out.size) { isonOwners.addLast(true) }
             isonSeen.clear()
             out
         }

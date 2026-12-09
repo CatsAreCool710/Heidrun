@@ -197,4 +197,24 @@ class IrcClientNotifyTest {
         h.server.send(":srv 303 me :someone")
         h.await<IrcEvent.ServerText> { it.code == "303" && it.text == "[303] someone" }
     }
+
+    @Test
+    fun aTypedIsonThatGoesFirstIsAnsweredAsTyped() {
+        // Paced, as a network is, so the poll waits in the background lane.
+        val h = IrcTestHarness(
+            "echo-message",
+            listOf(":srv 001 me :Welcome", ":srv 005 me CHANTYPES=# NICKLEN=30 :are supported", ":srv 376 me :End of MOTD"),
+            configure = { it.copy(isBouncer = false, sendPace = SendPace.QUICK) },
+        ).also { harnesses += it }
+        h.server.state.user("zed")
+        // Past the burst, so what's queued next waits its turn.
+        h.run { repeat(7) { h.client.sendRaw("PRIVMSG #c :line $it") } }
+        h.run { h.client.notifyStart(listOf("alice")) }
+        // Typed after the poll was queued, but sent before it.
+        h.run { h.client.sendRaw("ISON zed") }
+        val order = listOf(h.server.expect { it.startsWith("ISON") }, h.server.expect { it.startsWith("ISON") })
+        assertEquals(listOf("ISON zed", "ISON alice"), order)
+        h.await<IrcEvent.ServerText> { it.code == "303" && "zed" in it.text }
+        h.status("alice", false)
+    }
 }

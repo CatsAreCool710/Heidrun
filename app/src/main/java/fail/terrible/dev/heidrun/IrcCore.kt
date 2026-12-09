@@ -1927,10 +1927,7 @@ class IrcClient(val config: IrcConfig) {
         sendRaw("PING :$token")
     }
 
-    suspend fun sendRaw(line: String) {
-        if (line.startsWith("ISON ", ignoreCase = true)) synchronized(notifyLock) { isonOwners.addLast(false) }
-        sendLine(line)
-    }
+    suspend fun sendRaw(line: String) = sendLine(line)
 
     /** [sendRaw] for a message the server will echo, recorded as [track] when written. */
     private suspend fun sendTracked(line: String, track: SendTrack?) =
@@ -2721,6 +2718,11 @@ class IrcClient(val config: IrcConfig) {
                     // Recorded before writing, so a reply can never arrive ahead of its record.
                     unit.who?.let { trackWho(it) }
                     noteSendsWritten(unit.sends)
+                    // Whose each ISON is, in the order they go: the notify poll's wait in the
+                    // background lane, so one typed meanwhile can go ahead of them.
+                    for (line in unit.lines) if (line.startsWith("ISON ", ignoreCase = true)) {
+                        synchronized(notifyLock) { isonOwners.addLast(unit.background) }
+                    }
                     for (line in unit.lines) {
                         noteModeQuery(line, unit.silentModeQuery)
                         writeLine(line)

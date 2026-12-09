@@ -233,6 +233,18 @@ class VmNotificationsMoreTest : VmTest() {
     }
 
     @Test
+    fun theSameNameOnAnotherNetworkIsntOnScreen() {
+        val h = app()
+        h.join("#Chan", "alice")
+        h.look("#Chan")
+        val net = splitBufferKey(h.vm.state.value.selectedBuffer).first
+        assertTrue(h.vm.isBufferActivelyVisible("#chan", net))
+        assertFalse(h.vm.isBufferActivelyVisible("#chan", "elsewhere"))
+        // Not known: taken by the name, as before.
+        assertTrue(h.vm.isBufferActivelyVisible("#chan", ""))
+    }
+
+    @Test
     fun aPushedMessageBelongsToTheNetworkWithThatConversation() {
         val h = app()
         h.join("#c", "alice")

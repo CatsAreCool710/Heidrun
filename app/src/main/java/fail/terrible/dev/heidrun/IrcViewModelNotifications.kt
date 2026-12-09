@@ -301,15 +301,17 @@ internal fun IrcViewModel.refreshConnectionNotification(statusOverride: String? 
  * True when [buffer] is the conversation currently on screen in the foreground app.
  *
  * The name is compared under the selected network's CASEMAPPING, because a pushed
- * message names a target rather than one of our buffer keys.
+ * message names a target rather than one of our buffer keys. [netId], when known, must be the
+ * network on screen too: the same name elsewhere is another conversation.
  */
-fun IrcViewModel.isBufferActivelyVisible(buffer: String): Boolean {
+fun IrcViewModel.isBufferActivelyVisible(buffer: String, netId: String = ""): Boolean {
     if (buffer.isBlank()) return false
     if (!AppVisibility.isForeground) return false
     val st = _state.value
     if (st.screen != AppScreen.CHAT) return false
     val selected = st.selectedBuffer.takeIf { it.isNotBlank() } ?: return false
     val (selNet, selBuf) = splitKey(selected)
+    if (netId.isNotEmpty() && netId != selNet) return false
     return casefoldText(selNet, selBuf) == casefoldText(selNet, buffer)
 }
 

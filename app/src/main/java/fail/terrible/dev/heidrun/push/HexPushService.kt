@@ -191,7 +191,7 @@ class HexPushService : PushService() {
         val (netId, netName) = knownNet ?: resolvePushNetwork(buffer)
 
         // The user is looking at this conversation, so the message is already on screen.
-        if (isBufferOnScreen(buffer)) return
+        if (isBufferOnScreen(buffer, netId)) return
 
         // Sender on the highlight-ignore list: the message still reaches the buffer over
         // the connection, it just raises no alert.
@@ -268,10 +268,10 @@ class HexPushService : PushService() {
      *
      * False whenever this process has no ViewModel
      */
-    private fun isBufferOnScreen(buffer: String): Boolean {
+    private fun isBufferOnScreen(buffer: String, netId: String): Boolean {
         val app = applicationContext as? fail.terrible.dev.heidrun.HeidrunApp ?: return false
         val vm = app.ircViewModelOrNull ?: return false
-        return runCatching { vm.isBufferActivelyVisible(buffer) }.getOrDefault(false)
+        return runCatching { vm.isBufferActivelyVisible(buffer, netId) }.getOrDefault(false)
     }
 
     override fun onUnregistered(instance: String) {

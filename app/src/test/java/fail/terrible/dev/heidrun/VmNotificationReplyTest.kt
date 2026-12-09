@@ -46,6 +46,18 @@ class VmNotificationReplyTest : VmTest() {
     }
 
     @Test
+    fun aReplyStartingWithAWordLikeTheirNickStillNamesThem() {
+        val h = app()
+        h.join("#c", "bob")
+        h.reply("#c", "Bobby said hi")
+        assertEquals(listOf("PRIVMSG #c :bob: Bobby said hi"), h.sentTo("#c"))
+        val q = app(settings = { copy(replyQuoteUntagged = true) })
+        q.join("#c", "bob")
+        q.reply("#c", "Bobby said hi", original = "")
+        assertEquals(listOf("PRIVMSG #c :bob: Bobby said hi"), q.sentTo("#c"))
+    }
+
+    @Test
     fun aReplyStartedWithTheirNickIsntNamedTwice() {
         val h = app()
         h.join("#c", "bob")

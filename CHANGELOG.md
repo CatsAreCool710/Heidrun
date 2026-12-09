@@ -105,6 +105,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A network's notification categories made after you applied Heidrun's sounds to them get those sounds, instead of the ones Heidrun started with.
 - Join on an invite notification, and accepting a file from a notification, work after Heidrun was closed and opened again since the notification came.
 - History kept on the phone takes less space once old lines go by age, or a conversation's or network's history is deleted, instead of the file staying as large as it ever was.
+- Sending a file or starting a DCC chat with someone you're in an OTR conversation with works, instead of the offer being encrypted where their client can't act on it, or not sent once OTR was ended.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

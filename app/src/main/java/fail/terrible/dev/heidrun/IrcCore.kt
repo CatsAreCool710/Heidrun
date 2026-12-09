@@ -2208,8 +2208,10 @@ class IrcClient(val config: IrcConfig) {
 
         // Off-the-Record, while a conversation with [target] is on: sent in fragments that fit
         // a line once the server adds our prefix. The first fragment's echo settles the send;
-        // the others' are dropped. Nothing goes out once they've ended it.
-        if (!isChannelName(target)) {
+        // the others' are dropped. Nothing goes out once they've ended it. A CTCP other than
+        // ACTION, such as a DCC offer, is for their client to act on, so it goes in the clear.
+        val clientCtcp = sanitizedText.startsWith("\u0001") && !sanitizedText.startsWith("\u0001ACTION ")
+        if (!isChannelName(target) && !clientCtcp) {
             val fragmentSize = ((serverLinelen ?: 512) - 160).coerceIn(200, 4000)
             otr?.encrypt(target, sanitizedText, fragmentSize)?.let { parts ->
                 if (parts.isEmpty()) return null

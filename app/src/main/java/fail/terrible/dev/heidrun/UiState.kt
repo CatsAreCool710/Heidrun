@@ -847,6 +847,8 @@ data class UiSettings(
     val permissionsStepDone: Boolean = false,
     /** The last setup step, saying where to get help. */
     val helpStepDone: Boolean = false,
+    /** The setup step after the welcome screen, choosing the theme, fonts and how chat looks. */
+    val lookStepDone: Boolean = false,
     val appLanguage: String? = null,
     val portraitNicklistOverlay: Boolean = true,
     // Same intent as nickPaneFracLandscape: start at the narrowest allowed.

@@ -21,6 +21,7 @@
 
 package fail.terrible.dev.heidrun.ui
 
+import fail.terrible.dev.heidrun.ui.theme.fontFamilyForChoice
 import android.content.Intent
 import android.media.RingtoneManager
 import android.net.Uri
@@ -918,7 +919,9 @@ internal fun FontPicker(
     current: FontChoice,
     customFontName: String? = null,
     onPick: (FontChoice) -> Unit,
-    onPickCustom: (() -> Unit)? = null
+    onPickCustom: (() -> Unit)? = null,
+    /** Each font's name drawn in that font. */
+    inOwnFont: Boolean = false,
 ) {
     val currentLabel = when (current) {
         FontChoice.OPEN_SANS -> "Open Sans"
@@ -928,18 +931,27 @@ internal fun FontPicker(
         FontChoice.CUSTOM -> customFontName ?: stringResource(R.string.theme_colour_custom)
     }
     // Open Sans is the default UI font. A custom font is picked as a file, not set directly.
-    ChoicePicker(
-        label = fieldLabel,
-        choices = listOfNotNull(
-            FontChoice.OPEN_SANS to stringResource(R.string.font_open_sans),
-            FontChoice.INTER to stringResource(R.string.font_inter),
-            FontChoice.MONOSPACE to stringResource(R.string.font_monospace),
-            FontChoice.ATKINSON_HYPERLEGIBLE to stringResource(R.string.font_atkinson),
-            if (onPickCustom != null) FontChoice.CUSTOM to stringResource(R.string.settings_custom_font) else null,
-        ),
-        current = current,
-        shown = currentLabel,
-    ) { choice -> if (choice == FontChoice.CUSTOM) onPickCustom?.invoke() else onPick(choice) }
+    val choices = listOfNotNull(
+        FontChoice.OPEN_SANS to stringResource(R.string.font_open_sans),
+        FontChoice.INTER to stringResource(R.string.font_inter),
+        FontChoice.MONOSPACE to stringResource(R.string.font_monospace),
+        FontChoice.ATKINSON_HYPERLEGIBLE to stringResource(R.string.font_atkinson),
+        if (onPickCustom != null) FontChoice.CUSTOM to stringResource(R.string.settings_custom_font) else null,
+    )
+    val pick: (FontChoice) -> Unit = { choice -> if (choice == FontChoice.CUSTOM) onPickCustom?.invoke() else onPick(choice) }
+    if (inOwnFont) {
+        AnnotatedChoicePicker(
+            label = fieldLabel,
+            choices = choices.map { (c, name) ->
+                c to buildAnnotatedString { withStyle(SpanStyle(fontFamily = fontFamilyForChoice(c))) { append(name) } }
+            },
+            current = current,
+            shown = currentLabel,
+            onPick = pick,
+        )
+    } else {
+        ChoicePicker(label = fieldLabel, choices = choices, current = current, shown = currentLabel, onPick = pick)
+    }
 }
 
 @Composable

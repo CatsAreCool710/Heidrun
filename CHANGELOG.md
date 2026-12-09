@@ -3,6 +3,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 
 ## [1.9.8] Unreleased
 ### Added
+- A Look and feel screen in setup, after the welcome: the theme, starting from System default, the accent colour, the app and chat fonts, each drawn in its own font, the font size, Don't dim text, Larger touch targets, timestamps, nick colours, compact mode and how joins, parts and quits show, with sample chat lines drawn as you choose. Choose again, at the top of Settings, Appearance, opens it again. Anyone updating has already set up, so doesn't see it.
 - A Play sounds for hidden events switch in Settings, In-app sounds, off by default: on, joins, parts, quits, nick changes and kicks that are hidden or held back by the smart filter still make their sound.
 - On a watch, Reply is offered on a conversation's notification itself.
 - Dismissing a conversation's notification on a watch dismisses it on the phone, and the other way round.

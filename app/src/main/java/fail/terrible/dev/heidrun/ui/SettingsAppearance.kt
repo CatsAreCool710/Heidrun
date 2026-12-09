@@ -35,6 +35,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,6 +56,7 @@ import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.data.ThemeMode
 import androidx.compose.foundation.layout.width
+import fail.terrible.dev.heidrun.ui.kit.ActionRow
 import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.StepButton
@@ -71,6 +73,10 @@ internal fun LazyListScope.appearanceSettings(
     chatFontPicker: androidx.activity.result.ActivityResultLauncher<Array<String>>,
 ) {
 if (onePage) item(key = "hdr_APPEARANCE") { OnePageHeader(SettingsCategory.APPEARANCE) }
+// The setup step's choices again, all on one screen.
+item(key = "look_again") {
+    ActionRow(label = stringResource(R.string.firstrun_choose_again), description = stringResource(R.string.firstrun_look_title), onClick = { onUpdate { copy(lookStepDone = false) } })
+}
 item(key = "app_hdr_theme") { SettingsSubheading(stringResource(R.string.appearance_group_theme)) }
 item(key = "set_2") {
     LanguagePicker(
@@ -86,26 +92,7 @@ item(key = "set_3") {
 }
 if (s.themeMode != ThemeMode.MATRIX && s.themeMode != ThemeMode.TERMINAL &&
     s.themeMode != ThemeMode.HIGH_CONTRAST_DARK && s.themeMode != ThemeMode.HIGH_CONTRAST_LIGHT) {
-    item(key = "set_4") {
-        var showCustom by remember { mutableStateOf(false) }
-        if (showCustom) {
-            NickColourPickerDialog(
-                initial = s.themeColorCustomInt?.let { Color(it) } ?: Color(0xFF2563EB.toInt()),
-                title = stringResource(R.string.setting_theme_colour),
-                onDismiss = { showCustom = false },
-                onConfirm = { picked ->
-                    onUpdate { copy(themeColor = ThemeColor.CUSTOM, themeColorCustomInt = picked.toArgb()) }
-                    showCustom = false
-                },
-            )
-        }
-        ThemeColorPicker(
-            current = s.themeColor,
-            customInt = s.themeColorCustomInt,
-            onPick = { c -> onUpdate { copy(themeColor = c) } },
-            onCustom = { showCustom = true },
-        )
-    }
+    item(key = "set_4") { AccentColourSetting(s, onUpdate) }
 }
 item(key = "app_hdr_text") { SettingsSubheading(stringResource(R.string.appearance_group_text)) }
 item(key = "set_5") {
@@ -139,70 +126,7 @@ item(key = "set_7") {
         onUpdate { copy(chatFontStyle = style) }
     }
 }
-item(key = "set_10") {
-    val fontSteps = listOf(0.60f, 0.70f, 0.75f, 0.80f, 0.85f, 0.90f, 0.95f, 1.00f,
-                           1.05f, 1.10f, 1.15f, 1.20f, 1.30f, 1.40f, 1.50f, 1.75f, 2.00f)
-    val currentIdx = fontSteps.indexOfMinBy { kotlin.math.abs(it - s.fontScale) }
-        .coerceIn(0, fontSteps.lastIndex)
-    Column {
-        Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                stringResource(R.string.setting_font_size_label),
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.weight(1f)
-            )
-            // Both stay enabled, doing nothing at the end, so focus isn't dropped there (as in
-            // RemoteSafeSlider), and each says the size, which is read out as it changes.
-            val sizeNow = "${Math.round(s.fontScale * 100)}%"
-            StepButton(symbol = "−", description = stringResource(R.string.setting_size_smaller), state = sizeNow, onClick = { if (currentIdx > 0) onUpdate { copy(fontScale = fontSteps[currentIdx - 1]) } })
-            // For the eye: the buttons on either side say it.
-            Text(
-                "${Math.round(s.fontScale * 100)}%",
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(horizontal = 10.dp).clearAndSetSemantics {}
-            )
-            StepButton(symbol = "+", description = stringResource(R.string.setting_size_larger), state = sizeNow, onClick = { if (currentIdx < fontSteps.lastIndex) onUpdate { copy(fontScale = fontSteps[currentIdx + 1]) } })
-        }
-        // Not on TV. A Slider consumes D-pad left and right to change its value
-        // and centre does nothing, so focus lands on it and cannot be moved off
-        // again. The minus and plus buttons above cover the same ground with the
-        // remote, so the slider is simply not offered there.
-        if (!isTvDevice()) {
-            val sliderName = stringResource(R.string.setting_font_size_label)
-            val sliderValue = "${Math.round(s.fontScale * 100)}%"
-            Slider(
-                value = currentIdx.toFloat(),
-                onValueChange = { v ->
-                    val idx = v.toInt().coerceIn(0, fontSteps.lastIndex)
-                    onUpdate { copy(fontScale = fontSteps[idx]) }
-                },
-                valueRange = 0f..(fontSteps.lastIndex.toFloat()),
-                steps = fontSteps.lastIndex - 1,
-                // The slider moves over step numbers; say the size they stand for.
-                modifier = Modifier.semantics {
-                    contentDescription = sliderName
-                    stateDescription = sliderValue
-                },
-            )
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically) {
-            Text("60%", style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {})
-            KitButton(
-                label = stringResource(R.string.settings_reset_100),
-                onClick = { onUpdate { copy(fontScale = 1.0f) } },
-                enabled = s.fontScale != 1.0f,
-                textStyle = MaterialTheme.typography.labelSmall,
-            )
-            Text("200%", style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {})
-        }
-    }
-}
+item(key = "set_10") { FontSizeSetting(s, onUpdate) }
 item(key = "set_11") {
     // Gap between messages. Glyph size is the font-size slider above and the
     // leading within a message is the control below, so all three are
@@ -281,4 +205,94 @@ item(key = "set_9") {
     }
 }
 
+}
+
+/** The accent colour's choices, with a dialog for picking a colour of your own. */
+@Composable
+internal fun AccentColourSetting(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
+    var showCustom by remember { mutableStateOf(false) }
+    if (showCustom) {
+        NickColourPickerDialog(
+            initial = s.themeColorCustomInt?.let { Color(it) } ?: Color(0xFF2563EB.toInt()),
+            title = stringResource(R.string.setting_theme_colour),
+            onDismiss = { showCustom = false },
+            onConfirm = { picked ->
+                onUpdate { copy(themeColor = ThemeColor.CUSTOM, themeColorCustomInt = picked.toArgb()) }
+                showCustom = false
+            },
+        )
+    }
+    ThemeColorPicker(
+        current = s.themeColor,
+        customInt = s.themeColorCustomInt,
+        onPick = { c -> onUpdate { copy(themeColor = c) } },
+        onCustom = { showCustom = true },
+    )
+}
+
+/** The size of text: steps down and up, a slider but on TV, and a reset to 100%. */
+@Composable
+internal fun FontSizeSetting(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
+    val fontSteps = listOf(0.60f, 0.70f, 0.75f, 0.80f, 0.85f, 0.90f, 0.95f, 1.00f,
+                           1.05f, 1.10f, 1.15f, 1.20f, 1.30f, 1.40f, 1.50f, 1.75f, 2.00f)
+    val currentIdx = fontSteps.indexOfMinBy { kotlin.math.abs(it - s.fontScale) }
+        .coerceIn(0, fontSteps.lastIndex)
+    Column {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                stringResource(R.string.setting_font_size_label),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f)
+            )
+            // Both stay enabled, doing nothing at the end, so focus isn't dropped there (as in
+            // RemoteSafeSlider), and each says the size, which is read out as it changes.
+            val sizeNow = "${Math.round(s.fontScale * 100)}%"
+            StepButton(symbol = "−", description = stringResource(R.string.setting_size_smaller), state = sizeNow, onClick = { if (currentIdx > 0) onUpdate { copy(fontScale = fontSteps[currentIdx - 1]) } })
+            // For the eye: the buttons on either side say it.
+            Text(
+                "${Math.round(s.fontScale * 100)}%",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(horizontal = 10.dp).clearAndSetSemantics {}
+            )
+            StepButton(symbol = "+", description = stringResource(R.string.setting_size_larger), state = sizeNow, onClick = { if (currentIdx < fontSteps.lastIndex) onUpdate { copy(fontScale = fontSteps[currentIdx + 1]) } })
+        }
+        // Not on TV. A Slider consumes D-pad left and right to change its value
+        // and centre does nothing, so focus lands on it and cannot be moved off
+        // again. The minus and plus buttons above cover the same ground with the
+        // remote, so the slider is simply not offered there.
+        if (!isTvDevice()) {
+            val sliderName = stringResource(R.string.setting_font_size_label)
+            val sliderValue = "${Math.round(s.fontScale * 100)}%"
+            Slider(
+                value = currentIdx.toFloat(),
+                onValueChange = { v ->
+                    val idx = v.toInt().coerceIn(0, fontSteps.lastIndex)
+                    onUpdate { copy(fontScale = fontSteps[idx]) }
+                },
+                valueRange = 0f..(fontSteps.lastIndex.toFloat()),
+                steps = fontSteps.lastIndex - 1,
+                // The slider moves over step numbers; say the size they stand for.
+                modifier = Modifier.semantics {
+                    contentDescription = sliderName
+                    stateDescription = sliderValue
+                },
+            )
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically) {
+            Text("60%", style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {})
+            KitButton(
+                label = stringResource(R.string.settings_reset_100),
+                onClick = { onUpdate { copy(fontScale = 1.0f) } },
+                enabled = s.fontScale != 1.0f,
+                textStyle = MaterialTheme.typography.labelSmall,
+            )
+            Text("200%", style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {})
+        }
+    }
 }

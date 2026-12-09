@@ -1697,6 +1697,10 @@ class IrcViewModel(
         updateSettings { copy(helpStepDone = true) }
     }
 
+    fun completeLookStep() {
+        updateSettings { copy(lookStepDone = true) }
+    }
+
     /**
      * Once: a language set to the phone's own, as setup used to set it, is cleared, so Heidrun
      * follows the phone, region and all. One chosen apart from the phone's stays.
@@ -1720,6 +1724,8 @@ class IrcViewModel(
                 keepHistory = keepHistory,
                 loggingEnabled = keepLogs,
                 logEncrypted = keepEncrypted && (keepHistory || keepLogs),
+                // The Look and feel step comes next, offering the phone's own light or dark first.
+                themeMode = if (lookStepDone) themeMode else fail.terrible.dev.heidrun.data.ThemeMode.SYSTEM,
             )
         }
     }

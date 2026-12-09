@@ -177,6 +177,8 @@ What the server tells everyone, as opposed to the server notices for IRC operato
 
 ## Appearance
 
+**Choose again**, at the top, opens the Look and feel screen from setup again: the theme, fonts and size, and how chat looks, with sample lines drawn as you choose.
+
 ### Language and theme
 
 - **Language**: Heidrun's language, or System to follow your phone.

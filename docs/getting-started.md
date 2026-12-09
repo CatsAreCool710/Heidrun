@@ -6,7 +6,15 @@ The first time you open Heidrun, it asks for your language, your phone's to star
 
 Under Keeping conversations, it also offers **Keep history**, to keep conversations on the phone to scroll back through, **Keep text logs**, and **Keep encrypted messages**. All three are off to start with. You can change them later in Settings, History and logs.
 
-Next, the Permissions screen offers these. Nothing is asked until you choose it:
+Next, **Look and feel** shows three sample chat lines, a join, a message and an action, drawn as you choose, and changes Heidrun as you go:
+
+- **Theme**: System default to start with, which follows your phone's light or dark, or Light, Dark, a high contrast theme, Matrix or Terminal, and an **Accent colour** for buttons, switches and headings with the themes that take one.
+- **Text and controls**: the **App font** and **Chat font**, each font's name drawn in that font, including Atkinson Hyperlegible, which makes easily confused letters such as I, l and 1 easy to tell apart; the font size; **Don't dim text**; and **Larger touch targets**.
+- **Chat**: **Show timestamps**, **Colourise nicks**, **Compact mode**, and how joins, parts and quits show: **Show each one**, **Group them**, **Only for people who spoke recently**, or **Hide them**. Kicks and nick changes still show with Hide them.
+
+Choose Continue when you're done. Everything here is also in Settings, under Appearance and Chat & Messages, and **Choose again**, at the top of Appearance, opens this screen again.
+
+Then the Permissions screen offers these. Nothing is asked until you choose it:
 
 - **Notifications**: choose Allow, and Android asks whether Heidrun may show notifications. Allow it if you want to hear about mentions and private messages while Heidrun is in the background.
 - **Stay connected**: choose Allow, and Android asks whether Heidrun may always run in the background. Allow it, so Android doesn't close Heidrun with the screen off. **Tips for your phone** opens [dontkillmyapp.com](https://dontkillmyapp.com/)'s page for your phone's maker, which covers the extra settings some makers add.

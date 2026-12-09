@@ -44,4 +44,14 @@ class UnreadPlacesTest {
     fun withNothingUnreadThereIsNeither() {
         assertEquals(-1 to -1, unreadPlaces(-1, showSeparator = true, reversed, rows))
     }
+
+    @Test
+    fun itLandsOnTheFirstUnreadWhereLinesShareARow() {
+        // Messages 4 and 5 drawn as one row, as joins grouped together are: rows are 4-5, 3, 2, 1.
+        val grouped = mapOf(5L to 0, 4L to 0, 3L to 1, 2L to 2, 1L to 3)
+        // Unread from message 3.
+        val (_, target) = unreadPlaces(2, showSeparator = false, reversed, grouped)
+        assertEquals(1, target)
+        assertEquals(3L, firstUnreadMessage(2, reversed, target)?.id)
+    }
 }

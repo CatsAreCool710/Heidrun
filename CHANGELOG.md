@@ -91,6 +91,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - On a wide screen, Back from a page within a Settings page, such as Server notices for IRC operators, goes up to that page instead of leaving Settings.
 - Typing in Extra highlight words no longer loses a space or blank line you've just typed, or moves the cursor, as each word is saved.
 - With a physical keyboard, typing in the emoji search, or another field in a conversation, goes into that field instead of the message field.
+- Jump to unread puts the screen reader on the first unread message, and the button gives its time, when lines above it are grouped together, instead of a later message.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

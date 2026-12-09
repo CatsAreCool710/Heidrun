@@ -1167,7 +1167,7 @@ fun ChatScreen(
     fun jumpToFirstUnread(): Boolean {
         val target = unreadScrollTarget
         if (target < 0) return false
-        val landOn = reversedMessages.getOrNull(target)?.id
+        val landOn = firstUnreadMessage(firstUnreadIndex, reversedMessages, target)?.id
         scope.launch {
             runCatching { listState.scrollToItemMotion(reduceMotion, target) }
             userScrolledUp = true

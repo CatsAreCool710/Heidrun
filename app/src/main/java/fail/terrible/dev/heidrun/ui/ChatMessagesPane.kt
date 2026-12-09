@@ -829,7 +829,7 @@ internal fun ChatMessagesPane(
         if (unreadScrollTarget >= 0 && !hasReachedUnread) {
             val unreadCount = buf?.unread ?: 0
             // Find the timestamp of the oldest unread message for the "since HH:mm" label.
-            val firstUnreadMsg = reversedMessages.getOrNull(unreadScrollTarget)
+            val firstUnreadMsg = firstUnreadMessage(firstUnreadIndex, reversedMessages, unreadScrollTarget)
             val phone24 = android.text.format.DateFormat.is24HourFormat(androidx.compose.ui.platform.LocalContext.current)
             val sinceTime = firstUnreadMsg?.let { msg ->
                 runCatching {
@@ -992,6 +992,13 @@ internal fun ChatMessagesPane(
  * none: [firstUnreadIndex] is the first unread message, oldest first, or -1. The separator is
  * drawn only with [showSeparator].
  */
+/**
+ * The first unread message, which Jump to unread lands on. Found from [firstUnreadIndex], not
+ * [target]: that's a row on screen, and lines drawn together, such as grouped joins, share one.
+ */
+internal fun firstUnreadMessage(firstUnreadIndex: Int, reversedMessages: List<UiMessage>, target: Int): UiMessage? =
+    if (target < 0 || firstUnreadIndex < 0) null else reversedMessages.getOrNull(reversedMessages.size - 1 - firstUnreadIndex)
+
 internal fun unreadPlaces(
     firstUnreadIndex: Int,
     showSeparator: Boolean,

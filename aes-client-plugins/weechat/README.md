@@ -1,6 +1,6 @@
 # Heidrun AGM encryption WeeChat script
 
-This is +AGM version 2: each message is tied to its conversation and its sender, and carries the time it was sent, so one replayed more than 10 minutes later is refused. It works with Heidrun's current +AGM; older copies of this plugin, and version 1 messages, don't.
+This is +AGM version 2: each message is tied to its conversation and its sender, and carries the time it was sent, so one replayed more than 10 minutes later is refused. It works with Heidrun's current +AGM; older copies of this plugin don't.
 
 A WeeChat script that adds support for Heidrun's `+AGM` (AES-256-GCM)
 end-to-end encryption scheme, for chatting securely with Heidrun users from a
@@ -115,21 +115,26 @@ Implements the format in `dev-docs/agm-wire-format.md`. Summary:
 ```
 +AGM <base64-nopad(version || nonce || ciphertext || tag)>
 
-version    = 1 byte   (0x01)
+version    = 1 byte   (0x02)
 nonce      = 12 bytes (random per message)
-ciphertext = N bytes  (AES-256-GCM)
+ciphertext = N bytes  (AES-256-GCM of the body)
 tag        = 16 bytes (GCM auth tag)
+
+body = be64(send time in ms) || UTF-8 text
 ```
 
-The AAD (which the GCM tag is bound to) is the **canonical conversation id**,
-lowercased UTF-8:
+The AAD (which the GCM tag is bound to) is `heidrun/+AGM/v2`, a NUL, the
+**canonical conversation id**, a NUL and the sender's nick, lowercased UTF-8.
+The conversation id is:
 
 - **channel:** the channel name
 - **query:** the two participants' nicks, lowercased, sorted, joined with a NUL
 
-so a ciphertext from one conversation cannot be replayed into another, and a
-query decrypts identically regardless of who sent it. A bounded per-conversation
-nonce cache additionally drops replays back into the *same* conversation.
+so a ciphertext from one conversation cannot be replayed into another, a
+query decrypts identically regardless of who sent it, and one person's message
+can't be passed off as another's. The send time lets a message replayed more
+than 10 minutes later be refused, and a bounded per-conversation nonce cache
+drops replays back into the *same* conversation sooner.
 
 ## Limitations
 

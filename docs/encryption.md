@@ -30,7 +30,7 @@ If someone's identity changes later, Heidrun doesn't accept it silently. It tell
 
 +AGM uses one random key that everyone in the channel or query shares. Anyone with the key can read and send messages.
 
-Each message is tied to its channel or query and to who sent it, so it can't be moved elsewhere or passed off as someone else's, and it carries the time it was sent: a live message stamped more than 10 minutes from your phone's time, earlier or later, is refused as a replay, unless it comes from history. This is +AGM version 2; messages in version 1, from before, are read only from history. Anyone with the key can still write as anyone, so share it only with people you trust.
+Each message is tied to its channel or query and to who sent it, so it can't be moved elsewhere or passed off as someone else's, and it carries the time it was sent: a live message stamped more than 10 minutes from your phone's time, earlier or later, is refused as a replay, unless it comes from history. This is +AGM version 2. Anyone with the key can still write as anyone, so share it only with people you trust.
 
 1. Open Secure Chat and choose Generate key.
 2. Choose Reveal key to share, and give the key to the others privately, not in the channel.

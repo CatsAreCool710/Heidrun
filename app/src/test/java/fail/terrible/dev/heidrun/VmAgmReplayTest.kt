@@ -67,7 +67,7 @@ class VmAgmReplayTest : VmTest() {
 
     @Test
     fun aFirstVersionMessageIsntReadWithOnlyAnOldTime() {
-        // Version 1 says nothing of who sent it, so only history may bring it.
+        // Version 1 says nothing of who sent it, so isn't read at all.
         val h = inChannelWithAKey()
         val nonce = ByteArray(12) { 7 }
         val ct = AesGcm.seal(keyBytes, nonce, "pinned on bob".toByteArray(StandardCharsets.UTF_8), "#c".toByteArray(StandardCharsets.UTF_8))

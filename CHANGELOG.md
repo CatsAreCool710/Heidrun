@@ -33,6 +33,10 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Certificate for this network, in a network's settings, is off for a new network, so none is made unless you ask. A network that has it on keeps it.
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old; only the option to resume it goes. It was deleted from your downloads folder.
 - App volume, in In-app sounds, starts at 50% on a new install. A volume already saved stays as it is.
+### Removed
+
+- +AGM version 1 messages, which say neither who sent them nor when, are no longer read, even in history. The +AGM wire format now describes version 2 alone.
+
 ### Fixed
 - A script's message in the server window or the raw log was sent to the server with that window's name as its target, and in a DCC chat it went to the server instead of over the chat. After the connection dropped, it was shown as sent but lost. These now go as typed text does: not sent from the server window or raw log, over the chat in a DCC chat, and said to be not connected.
 - `/redact` with only a message ID, typed in the raw log or a DCC chat, sent the redaction with the raw log or DCC chat as its target. It now says to run it from the channel or conversation the message is in; `/redact #channel` with the ID still works from there.
@@ -97,7 +101,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Let scripts load images is off by default, and a script's image is loaded only from an address scripts may reach: not your phone or home network, without following a redirect, and nothing while a network reached through a proxy is connected.
 - `/msg` to several targets at once, such as `/msg bob,#c hi`, sent plaintext to one with +AGE, Off-the-Record or a key on. Each encrypted one is now sent on its own, encrypted or refused as when messaged alone; the others still go together.
 - Restoring a backup that points one of your networks at another server, port, TLS setting or proxy no longer keeps that network's saved passwords, so a backup someone else made can't send them to its server.
-- An +AGM message a server sends again with a time near now is no longer read as new: its time must match when it was sent. A first-version +AGM message, which doesn't say who sent it, is only read in history.
+- An +AGM message a server sends again with a time near now is no longer read as new: its time must match when it was sent.
 - An +AGE channel message read before Heidrun restarted is no longer read again as new if the server sends it again.
 - A server asking SCRAM sign-in for over five million rounds is refused, instead of keeping the phone busy for up to an hour.
 

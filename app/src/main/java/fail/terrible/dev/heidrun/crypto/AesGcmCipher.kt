@@ -31,9 +31,6 @@ import java.security.SecureRandom
  * [MAX_AGE_MS] from now is refused, so one replayed after a restart, when the cache of recent
  * nonces is empty, isn't taken as new. Nonces are random per message, never counters, since a
  * counter reset under the same key would break GCM.
- *
- * Version 1, with the conversation alone as the AAD and no time, is read only from history
- * playback, for what was sent before.
  */
 internal class AesGcmCipher(private val key: ByteArray) : E2eCipher {
     init {
@@ -75,33 +72,27 @@ internal class AesGcmCipher(private val key: ByteArray) : E2eCipher {
             return null
         }
         if (raw.size < 1 + NONCE_LEN + TAG_BYTES) return null
-        // Version 1 only as history, which may hold what was sent before version 2. Not on a
-        // server's time alone: it seals in neither its time nor its sender.
-        val v2 = raw[0] == VERSION
-        if (!v2 && !(raw[0] == VERSION_1 && allowRepeat && claimedAtMs == null)) return null
+        if (raw[0] != VERSION) return null
 
         val nonce = raw.copyOfRange(1, 1 + NONCE_LEN)
         val ctAndTag = raw.copyOfRange(1 + NONCE_LEN, raw.size)
 
-        // Computed once and reused for both the AAD and the replay-cache key so the two
-        // can never disagree about how the conversation id is folded.
+        // The conversation folded as the AAD folds it, for the replay cache.
         val convLower = aadContext.lowercase(java.util.Locale.ROOT)
 
         // AesGcm.open returns null on a bad tag (wrong key, tamper, or wrong AAD
         // i.e. replayed-across-conversations); surface that as a failed decrypt.
         val ptBytes = AesGcm.open(
             key, nonce, ctAndTag,
-            if (v2) aadV2(aadContext, sender) else convLower.toByteArray(StandardCharsets.UTF_8),
+            aadV2(aadContext, sender),
         ) ?: return null
-        val plaintext = if (v2) {
-            if (ptBytes.size < TIME_LEN) return null
-            val sentAt = java.nio.ByteBuffer.wrap(ptBytes, 0, TIME_LEN).long
-            // Live messages are new: one sent long ago is a replay, unless history brings it.
-            if (!allowRepeat && kotlin.math.abs(now() - sentAt) > MAX_AGE_MS) return null
-            // Taken as a repeat by the server's time alone, it must have been sent then.
-            if (claimedAtMs != null && kotlin.math.abs(claimedAtMs - sentAt) > MAX_AGE_MS) return null
-            String(ptBytes, TIME_LEN, ptBytes.size - TIME_LEN, StandardCharsets.UTF_8)
-        } else String(ptBytes, StandardCharsets.UTF_8)
+        if (ptBytes.size < TIME_LEN) return null
+        val sentAt = java.nio.ByteBuffer.wrap(ptBytes, 0, TIME_LEN).long
+        // Live messages are new: one sent long ago is a replay, unless history brings it.
+        if (!allowRepeat && kotlin.math.abs(now() - sentAt) > MAX_AGE_MS) return null
+        // Taken as a repeat by the server's time alone, it must have been sent then.
+        if (claimedAtMs != null && kotlin.math.abs(claimedAtMs - sentAt) > MAX_AGE_MS) return null
+        val plaintext = String(ptBytes, TIME_LEN, ptBytes.size - TIME_LEN, StandardCharsets.UTF_8)
 
         // Replay guard
         val replayKey = convLower + "\u0000" +
@@ -136,7 +127,6 @@ internal class AesGcmCipher(private val key: ByteArray) : E2eCipher {
         /** The clock messages are timed by; a test can set it. */
         internal var now: () -> Long = { System.currentTimeMillis() }
         private const val VERSION: Byte = 0x02
-        private const val VERSION_1: Byte = 0x01
         private const val TIME_LEN = 8
         /** How far a live message's time may be from now: clocks differ, and lines can be slow. */
         private const val MAX_AGE_MS = 10 * 60_000L

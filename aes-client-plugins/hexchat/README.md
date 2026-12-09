@@ -1,6 +1,6 @@
 # Heidrun AGM encryption HexChat plugin
 
-This is +AGM version 2: each message is tied to its conversation and its sender, and carries the time it was sent, so one replayed more than 10 minutes later is refused. It works with Heidrun's current +AGM; older copies of this plugin, and version 1 messages, don't.
+This is +AGM version 2: each message is tied to its conversation and its sender, and carries the time it was sent, so one replayed more than 10 minutes later is refused. It works with Heidrun's current +AGM; older copies of this plugin don't.
 
 A HexChat plugin that adds support for Heidrun's `+AGM` (AES-256-GCM) end-to-end
 encryption scheme, for chatting securely with Heidrun users from a desktop IRC
@@ -84,19 +84,24 @@ the Heidrun repository. Summary:
 ```
 +AGM <base64(version || nonce || ciphertext || tag)>
 
-version    = 1 byte   (0x01)
+version    = 1 byte   (0x02)
 nonce      = 12 bytes (random per message)
-ciphertext = N bytes  (AES-256-GCM)
+ciphertext = N bytes  (AES-256-GCM of the body)
 tag        = 16 bytes (GCM auth tag)
 
-AAD = canonical conversation id, lowercased UTF-8:
+body = be64(send time in ms) || UTF-8 text
+
+AAD = "heidrun/+AGM/v2" NUL conversation NUL sender, lowercased UTF-8, where
+      conversation is a canonical id:
         channel -> the channel name
         query   -> the two nicks, lowercased + sorted, joined with NUL
 ```
 
 Binding the tag to the conversation prevents replay across conversations: a
 ciphertext for `#secret` will not decrypt under any key in `#public`, and a
-query decrypts identically in both directions.
+query decrypts identically in both directions. Binding it to the sender stops
+one person's message being passed off as another's, and the send time lets a
+message replayed more than 10 minutes later be refused.
 
 ## Limitations
 

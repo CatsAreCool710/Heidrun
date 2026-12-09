@@ -62,12 +62,13 @@ class AesGcmCipherTest {
     }
 
     @Test
-    fun versionOneOnlyFromHistory() {
+    fun versionOneIsntRead() {
+        // Neither its time nor its sender is sealed in, so it isn't read, live or as history.
         val nonce = ByteArray(12) { 1 }
         val ct = AesGcm.seal(key, nonce, "before".toByteArray(StandardCharsets.UTF_8), "#chan".toByteArray(StandardCharsets.UTF_8))
         val raw = byteArrayOf(0x01) + nonce + ct
         val line = "+AGM " + Base64.encodeToString(raw, Base64.NO_WRAP or Base64.NO_PADDING)
         assertNull(cipher().decrypt(line, "#chan", sender = "alice"))
-        assertEquals("before", cipher().decrypt(line, "#chan", allowRepeat = true, sender = "alice"))
+        assertNull(cipher().decrypt(line, "#chan", allowRepeat = true, sender = "alice"))
     }
 }

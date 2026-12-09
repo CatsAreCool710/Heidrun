@@ -6,10 +6,6 @@ This document is the authoritative reference for the `+AGM` scheme as Heidrun
 speaks it. Any client that wants to interoperate with Heidrun's AGM-encrypted
 channels needs to implement this exactly.
 
-`+AGM` began in HexDroid as version 1. Version 2 binds each message to its
-sender and its send time; see [Version 1](#version-1) for what changed. HexDroid
-speaks version 1, so the two no longer read each other's live messages.
-
 ## Goal
 
 Encrypted message content over IRC's PRIVMSG/NOTICE primitives, with:
@@ -123,14 +119,6 @@ nonce cache below can't catch after a restart, when the cache is empty. History
 played back by a server or bouncer is old by nature, so it's read whatever its
 time.
 
-## Version 1
-
-Version 1, HexDroid's, is the same but for three things: the version byte is
-`0x01`, the body is the plaintext alone, with no send time, and the AAD is the
-conversation identifier alone. Receivers SHOULD read version 1 only from
-history, never live, so it can't be used to get round version 2's sender and
-time checks. Senders MUST send version 2.
-
 ## Key material
 
 Keys are 32 bytes of cryptographically random data. Implementations MUST NOT
@@ -200,7 +188,6 @@ since there is no content to protect.
 | ---------------------------------- | --------------------------------------------------- |
 | Wrong key (tag mismatch)           | Display the raw `+AGM ...` line with a tamper hint  |
 | Wrong scheme version               | Same as above                                       |
-| Version 1 arriving live            | Same as above; read only from history               |
 | Send time over 10 minutes away     | Same as above, unless it's history                  |
 | Malformed base64                   | Same as above                                       |
 | Truncated payload                  | Same as above                                       |

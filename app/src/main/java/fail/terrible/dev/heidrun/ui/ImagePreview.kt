@@ -302,12 +302,10 @@ private suspend fun fetchBitmap(url: String, ctx: Context): FetchResult = withCo
                 // non-premultiplied one throws when Compose draws it.
 
                 // Downsample to roughly the on-screen size
-                val targetMaxDim = 1600
                 var inSample = 1
                 BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { probe ->
                     BitmapFactory.decodeByteArray(bytes, 0, bytes.size, probe)
-                    val largest = maxOf(probe.outWidth, probe.outHeight)
-                    while (largest > 0 && largest / inSample > targetMaxDim) inSample *= 2
+                    inSample = previewSampleSize(probe.outWidth, probe.outHeight)
                 }
 
                     val decodeOpts = BitmapFactory.Options().apply {
@@ -510,7 +508,7 @@ private fun AnimatedGif(bytes: ByteArray, modifier: Modifier = Modifier, descrip
                 if (android.os.Build.VERSION.SDK_INT >= 28) {
                     android.graphics.ImageDecoder.decodeDrawable(
                         android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes))
-                    )
+                    ) { decoder, info, _ -> decoder.setTargetSampleSize(gifSampleSize(info.size.width, info.size.height)) }
                 } else {
                     // API 26/27: Movie for GIF playback via a custom drawable. Movie is
                     // deprecated in API 29 but is the only option below API 28.
@@ -788,3 +786,17 @@ fun InlinePreview(
         }
     }
 }
+
+/** How much to shrink a picture, by halves, for its longest side to be at most 1600 pixels, about the screen's. */
+internal fun previewSampleSize(width: Int, height: Int): Int {
+    val largest = maxOf(width, height)
+    var sample = 1
+    while (largest > 0 && largest / sample > 1600) sample *= 2
+    return sample
+}
+
+/**
+ * How much to shrink an animated GIF as it's decoded, as a still picture is: a small file may say
+ * it's thousands of pixels across, and each frame would take that much memory.
+ */
+internal fun gifSampleSize(width: Int, height: Int): Int = previewSampleSize(width, height)

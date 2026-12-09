@@ -106,6 +106,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - An +AGM message a server sends again with a time near now is no longer read as new: its time must match when it was sent.
 - An +AGE channel message read before Heidrun restarted is no longer read again as new if the server sends it again.
 - A server asking SCRAM sign-in for over five million rounds is refused, instead of keeping the phone busy for up to an hour.
+- An animated GIF preview is shrunk to about the screen's size as it's decoded, as other pictures are, so a small file claiming huge dimensions can't use up the app's memory. On Android 9 and later.
 
 ## [1.9.7] 2026-12-06
 ### Changed

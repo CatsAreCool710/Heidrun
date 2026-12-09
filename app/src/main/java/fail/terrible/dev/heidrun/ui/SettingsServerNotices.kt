@@ -105,7 +105,7 @@ internal fun LazyListScope.snoteGroupSettings(
     onePage: Boolean,
 ) {
     val kinds = SNOTE_GROUPS.firstOrNull { it.first == page }?.second ?: return
-    if (onePage) item(key = "snote_hdr_${page.name}") { SettingsSubheading(stringResource(page.titleRes)) }
+    if (onePage) item(key = "hdr_${page.name}") { OnePageHeader(page) }
     for (kind in kinds) item(key = "snote_" + kind.key) { KindRows(kind, s, onUpdate) }
 }
 

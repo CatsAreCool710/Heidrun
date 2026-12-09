@@ -111,7 +111,7 @@ internal fun LazyListScope.sysinfoPartSettings(
     val parts = SYSINFO_GROUPS.firstOrNull { it.first == page }?.second ?: return
     val keys = parts.map { it.key }.toSet()
     val labels = SYSINFO_GROUP_ALL.getValue(page)
-    if (onePage) item(key = "sysinfo_hdr_${page.name}") { SettingsSubheading(stringResource(page.titleRes)) }
+    if (onePage) item(key = "hdr_${page.name}") { OnePageHeader(page) }
     SYSINFO_GROUP_NOTE[page]?.let { note ->
         item(key = "sysinfo_note_${page.name}") { Text(stringResource(note), style = MaterialTheme.typography.bodySmall) }
     }

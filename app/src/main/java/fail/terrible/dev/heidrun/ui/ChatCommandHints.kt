@@ -115,7 +115,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("topic", "/topic [channel] [new topic]", R.string.cmd_topic),
     IrcCommand("invite", "/invite <nick> [channel]", R.string.cmd_invite),
     IrcCommand("knock", "/knock <channel> [reason]", R.string.cmd_knock),
-    IrcCommand("list", "/list", R.string.cmd_list),
+    IrcCommand("list", "/list [filter]", R.string.cmd_list),
     IrcCommand("names", "/names [-ops | -halfops | -voices | -normal | -count] [channel]", R.string.cmd_names),
 
     // Buffer management
@@ -245,7 +245,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("links", "/links", R.string.cmd_links),
     IrcCommand("map", "/map", R.string.cmd_map),
     IrcCommand("hexeval", "/hexeval <expression>", R.string.cmd_hexeval),
-    IrcCommand("sysinfo", "/sysinfo [settings | safe | <part>] [-show]", R.string.cmd_sysinfo),
+    IrcCommand("sysinfo", "/sysinfo [part | safe | settings] [-show]", R.string.cmd_sysinfo),
 
     // Query / services shorthands
     IrcCommand("query", "/query <nick> [message]", R.string.cmd_query),
@@ -284,7 +284,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("mentions", "/mentions", R.string.cmd_mentions),
     IrcCommand("register", "/register [account] [email] <password>", R.string.cmd_register),
     IrcCommand("verify", "/verify [account] <code>", R.string.cmd_verify),
-    IrcCommand("metadata", "/metadata [target] <sub> | <key> [value]", R.string.cmd_metadata),
+    IrcCommand("metadata", "/metadata [<key> [value]] | <target> get|list|sync|clear | sub|unsub <key> | subs", R.string.cmd_metadata),
     IrcCommand("redact", "/redact [target] <msgid> [reason]", R.string.cmd_redact),
 )
 

@@ -81,9 +81,7 @@ class CommandHintsTest {
         val doc = File("../docs/commands.md").readText()
         val rows = Regex("^\\| `(/[^`]+)` \\|", RegexOption.MULTILINE).findAll(doc).map { usage(it.groupValues[1]) }
             .groupBy { it.removePrefix("/").substringBefore(' ') }
-        // /sysinfo's hint names each part, where the page says "part".
-        val summarised = setOf("sysinfo")
-        val differ = IRC_COMMANDS.filter { it.usage.startsWith("/") && it.name !in summarised }
+        val differ = IRC_COMMANDS.filter { it.usage.startsWith("/") }
             .mapNotNull { c -> rows[c.name]?.singleOrNull()?.takeIf { it != usage(c.usage) }?.let { "${c.usage}  /  $it" } }
         assertEquals(emptyList<String>(), differ)
     }

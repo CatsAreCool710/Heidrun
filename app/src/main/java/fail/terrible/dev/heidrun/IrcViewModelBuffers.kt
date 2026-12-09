@@ -1379,6 +1379,7 @@ internal fun IrcViewModel.append(
                 doNotify = doNotify,
                 isMotd = isMotd,
                 multiline = multiline,
+                speechKind = speechKind,
                 isError = isError,
                 msgId = msgId,
                 replyToMsgId = replyToMsgId,
@@ -1390,6 +1391,13 @@ internal fun IrcViewModel.append(
                 fromOper = fromOper,
                 fromBot = fromBot,
                 relayedBy = relayedBy,
+                presence = presence,
+                isConnAlert = isConnAlert,
+                noticeFrom = noticeFrom,
+                spokenText = spokenText,
+                readAloud = readAloud,
+                logged = logged,
+                shrunk = shrunk,
             )
         }
     ) return

@@ -47,6 +47,23 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun aLineHeldForASlowReadKeepsWhatItIs() {
+        val h = app()
+        h.join("#c", "bob")
+        val key = h.vm.bufKey(h.netId, "#c")
+        h.vm.scrollbackLoads[key] = IrcViewModel.ScrollbackLoad(System.currentTimeMillis(), key)
+        h.vm.append(key, null, "carol joined", timeMs = System.currentTimeMillis() - 3_600_000, isHistory = true,
+            presence = Presence.JOIN, shrunk = true)
+        assertTrue(h.buffer("#c")!!.log.messages.none { it.text == "carol joined" })
+        h.vm.scrollbackLoads.remove(key)
+        h.vm.flushDeferredReplays(key)
+        h.waitFor { h.buffer("#c")!!.log.messages.any { it.text == "carol joined" } }
+        val m = h.buffer("#c")!!.log.messages.first { it.text == "carol joined" }
+        assertEquals(Presence.JOIN, m.presence)
+        assertTrue(m.shrunk)
+    }
+
+    @Test
     fun nothingIsKeptToStartWith() {
         val h = app()
         h.join("#c", "bob")

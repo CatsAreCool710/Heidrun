@@ -1,0 +1,68 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun.ui
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ApplicationProvider
+import fail.terrible.dev.heidrun.R
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowNetworkCapabilities
+
+/** A preview that failed loads again when its button is pressed again. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class InlinePreviewRetryTest {
+    @get:Rule
+    val rule = createComposeRule()
+
+    private val ctx = ApplicationProvider.getApplicationContext<Context>()
+
+    private fun onTransport(transport: Int) {
+        val cm = ctx.getSystemService(ConnectivityManager::class.java)
+        val caps = ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addTransportType(transport)
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
+    }
+
+    @Test
+    fun pressingAFailedPreviewTriesAgain() {
+        onTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+        rule.setContent { InlinePreview("https://example.invalid/a.png", previewsEnabled = true, wifiOnly = true) }
+        rule.onNodeWithText(ctx.getString(R.string.img_load_preview)).performClick()
+        val wifiOnly = ctx.getString(R.string.img_wifi_only)
+        rule.onNodeWithText(wifiOnly).assertExists()
+        // On Wi-Fi now, so another try gets past that.
+        onTransport(NetworkCapabilities.TRANSPORT_WIFI)
+        rule.onNodeWithText(wifiOnly).performClick()
+        rule.waitForIdle()
+        rule.onAllNodesWithText(wifiOnly).assertCountEquals(0)
+    }
+}

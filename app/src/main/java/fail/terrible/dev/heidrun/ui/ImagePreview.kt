@@ -49,6 +49,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -353,7 +354,7 @@ private val previewStateSaver = Saver<PreviewState, String>(
         is PreviewState.Ready   -> "ready" // bitmap can't cross process boundary; re-fetch
     }},
     restore = { saved -> when (saved) {
-        "ready"  -> PreviewState.Loading // trigger a re-fetch; loadRequested will be true
+        "ready"  -> PreviewState.Loading // trigger a re-fetch; loadTries will be above 0
         "failed" -> PreviewState.Failed("Failed to load preview")  // transient; re-fetch overwrites it
         else     -> PreviewState.Idle
     }}
@@ -596,12 +597,13 @@ fun InlinePreview(
     var state        by rememberSaveable(url, stateSaver = previewStateSaver) {
         mutableStateOf<PreviewState>(PreviewState.Idle)
     }
-    var loadRequested by rememberSaveable(url) { mutableStateOf(false) }
+    // Each press of the button is a try, so one after a failure loads again.
+    var loadTries by rememberSaveable(url) { mutableIntStateOf(0) }
     // Not rememberSaveable: playing state must reset when scrolled away.
     var isPlaying     by remember(url) { mutableStateOf(false) }
 
-    LaunchedEffect(url, loadRequested) {
-        if (!loadRequested) return@LaunchedEffect
+    LaunchedEffect(url, loadTries) {
+        if (loadTries == 0) return@LaunchedEffect
         if (state is PreviewState.Ready) return@LaunchedEffect
         if (wifiOnly && !isOnWifi(context)) {
             state = PreviewState.Failed(res.getString(R.string.img_wifi_only))
@@ -655,7 +657,7 @@ fun InlinePreview(
     when (val s = state) {
         is PreviewState.Idle, is PreviewState.Failed -> {
             androidx.compose.material3.OutlinedButton(
-                onClick = { loadRequested = true },
+                onClick = { loadTries++ },
                 modifier = Modifier.padding(top = 2.dp).focusHighlight(RoundedCornerShape(6.dp)),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                 shape = RoundedCornerShape(6.dp),
@@ -764,7 +766,7 @@ fun InlinePreview(
                             )
                         }
                         IconButton(
-                            onClick = { state = PreviewState.Idle; loadRequested = false },
+                            onClick = { state = PreviewState.Idle; loadTries = 0 },
                             modifier = Modifier
                                 .align(Alignment.TopEnd)
                                 .padding(4.dp)

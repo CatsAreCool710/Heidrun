@@ -1167,9 +1167,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         }
 
                         val lineColoured = colorEvent(line, 10)  // cyan
-                        // Someone else's nick change, in the conversation on screen.
+                        // Someone else's nick change, as its line shows: not ignored, hidden or held back.
                         if (!ev.isHistory && !isMe && targets.any { bufferSoundsFor(it) &&
-                                soundsEvent(netId, IrcViewModel.ChannelEventKind.NICK, ev.oldNick, showsEvent(it, IrcViewModel.ChannelEventKind.NICK)) }) {
+                                soundsEvent(netId, IrcViewModel.ChannelEventKind.NICK, ev.oldNick, showsOthersEvent(netId, it, IrcViewModel.ChannelEventKind.NICK, ev.oldNick, ev.timeMs)) }) {
                             playAppSound(AppSound.NICK, "${ev.oldNick} → ${ev.newNick}")
                         }
                         val nickAt = ev.timeMs ?: System.currentTimeMillis()

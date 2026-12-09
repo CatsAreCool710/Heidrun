@@ -215,4 +215,20 @@ class VmSoundsTest : VmTest() {
         h.hear(":dave!d@h JOIN #c")
         assertFalse(h.played(AppSound.JOIN))
     }
+
+    @Test
+    fun aNickChangeThatIsntShownStaysQuiet() {
+        val h = app { copy(appSoundsEnabled = true, smartFilter = true) }
+        h.join("#c", "alice", "bob")
+        h.look("#c")
+        // Ignored for events: no line, so no sound.
+        h.vm.sendInput("/ignore alice EVENTS", serverKey(h.netId))
+        h.clearSounds()
+        h.hear(":alice!a@h NICK alicia")
+        assertFalse(h.played(AppSound.NICK))
+        // Held back by the smart filter, as bob hasn't spoken: no line yet, so no sound either.
+        Thread.sleep(300)
+        h.hear(":bob!b@h NICK robert")
+        assertFalse(h.played(AppSound.NICK))
+    }
 }

@@ -200,7 +200,7 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | `CTCP` | a CTCP request (not `/me`) | `$text` e.g. `VERSION` or `PING 1234`; Heidrun still answers the ones it knows |
 | `CTCPREPLY` | a reply to a CTCP you sent | `$text` is the command and reply |
 | `SNOTICE` | a server notice, alongside NOTICE | |
-| `NOTIFY` / `UNOTIFY` | someone on your `/monitor` list comes online / goes offline | `$nick` |
+| `NOTIFY` / `UNOTIFY` | someone on your notify list (`/notify`) comes online / goes offline | `$nick` |
 | `APPACTIVE` | the app comes to the front / goes to the background | `$appactive` is `true` / `false` |
 | `FILERCVD` / `FILESENT` | a DCC transfer finishes | `$filename`; received files also `$filesize`, `$path` |
 | `NICK` | someone changes nick | `$nick` is the old nick, `$newnick` the new |
@@ -340,7 +340,8 @@ One command per statement (verb first). Full set:
 | `stfu` | stop speaking now, as `/stfu` does |
 | `dnd on\|off\|<minutes>` | turn Heidrun's Do not disturb on until turned off, off, or on for 1 to 10080 minutes; sets away when Set away while on is on. Anything else is ignored |
 
-`flash`, `vibrate`, `sound` and `speak` work only while Heidrun is open, and are held
+`flash`, `vibrate` and `speak` work only while Heidrun is open, and `sound` while it isn't
+only with Play sounds in the background on, without its vibration. All four are held
 while its Do not disturb is on: a held `sound` still shows its caption, and `connected`,
 `disconnected`, and `private` with Let private messages through on, sound anyway, as
 Heidrun's own do. `notify` works with Heidrun closed, and during Do not disturb is posted

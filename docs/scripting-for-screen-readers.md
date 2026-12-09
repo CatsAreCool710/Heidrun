@@ -297,7 +297,7 @@ Turn your script on in Settings, Extras, Scripts, and reload it after each chang
 2. **Turn on Remove animations**, in Android's accessibility settings. Only a `game` view should still move.
 3. **Try it fast.** Tap a button many times quickly. Past five in five seconds, speech, flashes, vibrations, sounds and notifications are dropped; make sure nothing important was in them.
 
-If something isn't working, `log <text>` writes to the script log, and an error there is often why a view or a line is missing.
+If something isn't working, `log <text>` writes to Android's system log (logcat, tag `HexScript`), which you can read with adb, and an error there is often why a view or a line is missing.
 
 ## Examples
 

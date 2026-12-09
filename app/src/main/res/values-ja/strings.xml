@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">使用中の機能: %1$s</string>
     <string name="vm_allserv_usage">使い方: /allserv コマンド（例: /allserv /away 昼食）</string>
     <string name="vm_allchan_usage">使い方: /allchan コマンド（例: /allchan /me 手を振る）</string>
+    <string name="vm_all_nested">/allchan と /allserv は、エイリアス経由でもそれ以外でも、互いや自分自身をもう一度実行できません。</string>
     <string name="vm_timer_none">動作中のタイマーはありません。</string>
     <string name="vm_uptime">Heidrun は %1$s、端末は %2$s 動いています。</string>
     <string name="vm_lag_line">%1$s への遅延: %2$d ミリ秒</string>

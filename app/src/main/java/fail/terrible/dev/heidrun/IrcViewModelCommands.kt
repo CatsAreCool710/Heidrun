@@ -90,16 +90,26 @@ private fun commandOf(arg: String): String? {
     return c.takeIf { c.length > 1 && name !in setOf("allserv", "allchan") }
 }
 
+/**
+ * How deep the command /allserv or /allchan runs is in aliases: near the limit, so an alias in it
+ * still runs, once, but one that comes back to /allserv or /allchan finds itself at the limit
+ * and is refused. Passed on as it is, each one would run the next on every network or channel
+ * with the depth started again, without end.
+ */
+private fun allDepth(aliasDepth: Int) = maxOf(aliasDepth + 1, IrcViewModel.MAX_ALIAS_DEPTH - 1)
+
 /** /allserv <command>: the command on every connected network, as typed in its server buffer. */
-internal fun IrcViewModel.allservCommand(key: String, arg: String) {
+internal fun IrcViewModel.allservCommand(key: String, arg: String, aliasDepth: Int) {
     val command = commandOf(arg) ?: return say(key, appContext.getString(R.string.vm_allserv_usage))
-    for (net in _state.value.connections.filterValues { it.connected }.keys) sendInput(command, serverKey(net))
+    if (aliasDepth >= IrcViewModel.MAX_ALIAS_DEPTH) return say(key, appContext.getString(R.string.vm_all_nested))
+    for (net in _state.value.connections.filterValues { it.connected }.keys) sendInputInternal(command, allDepth(aliasDepth), serverKey(net))
 }
 
 /** /allchan <command>: the command in every channel on this network. */
-internal fun IrcViewModel.allchanCommand(netId: String, key: String, arg: String) {
+internal fun IrcViewModel.allchanCommand(netId: String, key: String, arg: String, aliasDepth: Int) {
     val command = commandOf(arg) ?: return say(key, appContext.getString(R.string.vm_allchan_usage))
-    for (chan in conversationKeys(netId).filter { isChannelOnNet(netId, splitKey(it).second) }) sendInput(command, chan)
+    if (aliasDepth >= IrcViewModel.MAX_ALIAS_DEPTH) return say(key, appContext.getString(R.string.vm_all_nested))
+    for (chan in conversationKeys(netId).filter { isChannelOnNet(netId, splitKey(it).second) }) sendInputInternal(command, allDepth(aliasDepth), chan)
 }
 
 /** A command run every [seconds], [times] times or with 0 until stopped, from where it was started. */

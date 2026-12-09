@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">Genutzte Fähigkeiten: %1$s</string>
     <string name="vm_allserv_usage">Verwendung: /allserv Befehl, etwa /allserv /away Mittag</string>
     <string name="vm_allchan_usage">Verwendung: /allchan Befehl, etwa /allchan /me winkt</string>
+    <string name="vm_all_nested">/allchan und /allserv können einander oder sich selbst nicht erneut ausführen, weder über einen Alias noch anders.</string>
     <string name="vm_timer_none">Es laufen keine Timer.</string>
     <string name="vm_uptime">Heidrun läuft seit %1$s, das Telefon seit %2$s.</string>
     <string name="vm_lag_line">Verzögerung zu %1$s: %2$d ms</string>

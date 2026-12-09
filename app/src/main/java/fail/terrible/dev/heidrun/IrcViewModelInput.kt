@@ -683,8 +683,8 @@ private suspend fun IrcViewModel.runSingleInput(
                 else sendInputInternal("/alias remove $name", aliasDepth + 1, currentKey)
                 return
             }
-            "allserv" -> { allservCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
-            "allchan" -> { allchanCommand(netId, currentKey, cmdLine.substringAfter(' ', "")); return }
+            "allserv" -> { allservCommand(currentKey, cmdLine.substringAfter(' ', ""), aliasDepth); return }
+            "allchan" -> { allchanCommand(netId, currentKey, cmdLine.substringAfter(' ', ""), aliasDepth); return }
             "cap" -> { capCommand(netId, currentKey); return }
             "reconnect" -> { reconnectNetwork(netId); return }
             "rmreconns" -> { rmreconnsCommand(currentKey); return }

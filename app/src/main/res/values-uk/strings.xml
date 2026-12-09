@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">Використовувані можливості: %1$s</string>
     <string name="vm_allserv_usage">Використання: /allserv команда, наприклад /allserv /away обід</string>
     <string name="vm_allchan_usage">Використання: /allchan команда, наприклад /allchan /me махає</string>
+    <string name="vm_all_nested">/allchan і /allserv не можуть знову запускати одне одного чи самих себе, ні через псевдонім, ні інакше.</string>
     <string name="vm_timer_none">Таймери не запущено.</string>
     <string name="vm_uptime">Heidrun працює %1$s, а телефон %2$s.</string>
     <string name="vm_lag_line">Затримка до %1$s: %2$d мс</string>

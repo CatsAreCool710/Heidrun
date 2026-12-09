@@ -2996,6 +2996,7 @@
     <string name="vm_cap_list">Capabilities in use: %1$s</string>
     <string name="vm_allserv_usage">Usage: /allserv command, such as /allserv /away lunch</string>
     <string name="vm_allchan_usage">Usage: /allchan command, such as /allchan /me waves</string>
+    <string name="vm_all_nested">/allchan and /allserv can\'t run each other or themselves again, through an alias or otherwise.</string>
     <string name="vm_timer_none">No timers are running.</string>
     <string name="vm_uptime">Heidrun has been running for %1$s, and the phone for %2$s.</string>
     <string name="vm_lag_line">Lag to %1$s: %2$d ms</string>

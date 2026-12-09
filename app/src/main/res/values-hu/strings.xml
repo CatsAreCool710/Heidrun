@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">Használt képességek: %1$s</string>
     <string name="vm_allserv_usage">Használat: /allserv parancs, például /allserv /away ebéd</string>
     <string name="vm_allchan_usage">Használat: /allchan parancs, például /allchan /me integet</string>
+    <string name="vm_all_nested">Az /allchan és az /allserv nem futtathatja egymást vagy önmagát újra, sem aliason keresztül, sem máshogy.</string>
     <string name="vm_timer_none">Nem fut időzítő.</string>
     <string name="vm_uptime">A Heidrun %1$s, a telefon %2$s óta fut.</string>
     <string name="vm_lag_line">Késés ide: %1$s: %2$d ms</string>

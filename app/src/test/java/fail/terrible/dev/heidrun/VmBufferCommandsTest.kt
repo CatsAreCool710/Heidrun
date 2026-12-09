@@ -47,6 +47,31 @@ class VmBufferCommandsTest : VmTest() {
     }
 
     @Test
+    fun anAliasThatRunsAllchanOnItselfStops() {
+        val h = app()
+        for (c in listOf("#a", "#b", "#c")) h.join(c, "me", "bob")
+        h.type("/alias add boom allchan /boom")
+        h.waitFor { h.aliases()["boom"] == "allchan /boom" }
+        h.type("/boom")
+        val nested = h.ctx.getString(R.string.vm_all_nested)
+        h.waitFor(10_000) { listOf("#a", "#b", "#c").any { c -> h.lines(c).any { nested in it } } }
+        // A moment for any more to come, of which there should be none.
+        Thread.sleep(1_000)
+        assertTrue(h.server.pending().toString(), h.server.pending().count { it.startsWith("BOOM", ignoreCase = true) } <= 3)
+    }
+
+    @Test
+    fun anAliasStillRunsInAllchan() {
+        val h = app()
+        for (c in listOf("#a", "#b")) h.join(c, "me", "bob")
+        h.type("/alias add wave /say hi all")
+        h.waitFor { "wave" in h.aliases() }
+        h.type("/allchan /wave", "#a")
+        h.sent { it == "PRIVMSG #a :hi all" }
+        h.sent { it == "PRIVMSG #b :hi all" }
+    }
+
+    @Test
     fun aBadAliasNameIsRefused() {
         val h = app()
         h.join("#c", "me")

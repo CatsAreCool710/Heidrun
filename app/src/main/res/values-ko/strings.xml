@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">사용 중인 기능: %1$s</string>
     <string name="vm_allserv_usage">사용법: /allserv 명령, 예: /allserv /away 점심</string>
     <string name="vm_allchan_usage">사용법: /allchan 명령, 예: /allchan /me 손을 흔든다</string>
+    <string name="vm_all_nested">/allchan과 /allserv는 별칭을 통하든 다른 방법이든 서로나 자기 자신을 다시 실행할 수 없습니다.</string>
     <string name="vm_timer_none">실행 중인 타이머가 없습니다.</string>
     <string name="vm_uptime">Heidrun은 %1$s, 휴대전화는 %2$s 동안 켜져 있습니다.</string>
     <string name="vm_lag_line">%1$s 지연: %2$dms</string>

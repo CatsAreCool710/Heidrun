@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">القدرات المستخدمة: %1$s</string>
     <string name="vm_allserv_usage">الاستخدام: ‎/allserv أمر، مثل ‎/allserv /away lunch</string>
     <string name="vm_allchan_usage">الاستخدام: ‎/allchan أمر، مثل ‎/allchan /me يلوّح</string>
+    <string name="vm_all_nested">لا يمكن للأمرين /allchan و/allserv تشغيل أحدهما الآخر أو نفسيهما مرة أخرى، عبر اسم مستعار أو غيره.</string>
     <string name="vm_timer_none">لا توجد مؤقتات تعمل.</string>
     <string name="vm_uptime">يعمل Heidrun منذ %1$s، والهاتف منذ %2$s.</string>
     <string name="vm_lag_line">التأخر إلى %1$s: %2$d م.ث</string>

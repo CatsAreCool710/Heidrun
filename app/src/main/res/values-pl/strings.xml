@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">Używane możliwości: %1$s</string>
     <string name="vm_allserv_usage">Użycie: /allserv polecenie, np. /allserv /away obiad</string>
     <string name="vm_allchan_usage">Użycie: /allchan polecenie, np. /allchan /me macha</string>
+    <string name="vm_all_nested">/allchan i /allserv nie mogą uruchamiać siebie nawzajem ani ponownie samych siebie, przez alias ani w inny sposób.</string>
     <string name="vm_timer_none">Nie działa żaden minutnik.</string>
     <string name="vm_uptime">Heidrun działa od %1$s, a telefon od %2$s.</string>
     <string name="vm_lag_line">Opóźnienie do %1$s: %2$d ms</string>

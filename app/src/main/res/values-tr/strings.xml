@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">Kullanılan yetenekler: %1$s</string>
     <string name="vm_allserv_usage">Kullanım: /allserv komut, örneğin /allserv /away yemek</string>
     <string name="vm_allchan_usage">Kullanım: /allchan komut, örneğin /allchan /me el sallar</string>
+    <string name="vm_all_nested">/allchan ve /allserv, bir takma ad üzerinden ya da başka şekilde, birbirini veya kendini yeniden çalıştıramaz.</string>
     <string name="vm_timer_none">Çalışan zamanlayıcı yok.</string>
     <string name="vm_uptime">Heidrun %1$s, telefon %2$s süredir çalışıyor.</string>
     <string name="vm_lag_line">%1$s gecikmesi: %2$d ms</string>

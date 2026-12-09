@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">在用的功能：%1$s</string>
     <string name="vm_allserv_usage">用法：/allserv 命令，如 /allserv /away 吃饭</string>
     <string name="vm_allchan_usage">用法：/allchan 命令，如 /allchan /me 挥手</string>
+    <string name="vm_all_nested">/allchan 和 /allserv 不能再次运行彼此或自身，无论是通过别名还是其他方式。</string>
     <string name="vm_timer_none">没有正在运行的计时器。</string>
     <string name="vm_uptime">Heidrun 已运行 %1$s，手机已运行 %2$s。</string>
     <string name="vm_lag_line">到 %1$s 的延迟：%2$d 毫秒</string>

@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">Mogelijkheden in gebruik: %1$s</string>
     <string name="vm_allserv_usage">Gebruik: /allserv opdracht, zoals /allserv /away lunch</string>
     <string name="vm_allchan_usage">Gebruik: /allchan opdracht, zoals /allchan /me zwaait</string>
+    <string name="vm_all_nested">/allchan en /allserv kunnen elkaar of zichzelf niet opnieuw uitvoeren, via een alias of anders.</string>
     <string name="vm_timer_none">Er lopen geen timers.</string>
     <string name="vm_uptime">Heidrun draait %1$s, de telefoon %2$s.</string>
     <string name="vm_lag_line">Vertraging naar %1$s: %2$d ms</string>

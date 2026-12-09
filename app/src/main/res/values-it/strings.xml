@@ -3004,6 +3004,7 @@
     <string name="vm_cap_list">Capacità in uso: %1$s</string>
     <string name="vm_allserv_usage">Uso: /allserv comando, come /allserv /away pranzo</string>
     <string name="vm_allchan_usage">Uso: /allchan comando, come /allchan /me saluta</string>
+    <string name="vm_all_nested">/allchan e /allserv non possono eseguirsi a vicenda né rieseguire se stessi, tramite un alias o in altro modo.</string>
     <string name="vm_timer_none">Nessun timer in corso.</string>
     <string name="vm_uptime">Heidrun è in funzione da %1$s, il telefono da %2$s.</string>
     <string name="vm_lag_line">Ritardo verso %1$s: %2$d ms</string>

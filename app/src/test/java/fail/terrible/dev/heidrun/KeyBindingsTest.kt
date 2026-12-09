@@ -59,6 +59,19 @@ class KeyBindingsTest {
     }
 
     @Test
+    fun resettingAKeyTakesItFromAnyActionThatHadIt() {
+        // GO_TO's key given to another, and GO_TO given another key.
+        val other = ChatAction.entries.first { it != ChatAction.GO_TO && defaults.keyFor(it) != null }
+        val f5 = KeyCombo(keyCode = KeyEvent.KEYCODE_F5)
+        val s = defaults.copy(keyBindings = mapOf(other.id to ChatAction.GO_TO.default.encode(), ChatAction.GO_TO.id to f5.encode()))
+        val reset = s.copy(keyBindings = s.resetKey(ChatAction.GO_TO))
+        assertEquals(ChatAction.GO_TO.default, reset.keyFor(ChatAction.GO_TO))
+        // One key, one action: the other has none now, as when a key is chosen.
+        assertNull(reset.keyFor(other))
+        assertEquals(ChatAction.GO_TO, reset.actionFor(ChatAction.GO_TO.default))
+    }
+
+    @Test
     fun aChosenKeyIsSavedAndReadBack() {
         val combo = KeyCombo(ctrl = true, alt = true, shift = true, meta = true, keyCode = KeyEvent.KEYCODE_F5)
         assertEquals(combo, KeyCombo.decode(combo.encode()))

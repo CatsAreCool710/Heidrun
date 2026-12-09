@@ -144,5 +144,16 @@ fun UiSettings.keyFor(action: ChatAction): KeyCombo? {
     return if (saved.isEmpty()) null else KeyCombo.decode(saved) ?: action.default
 }
 
+/**
+ * The key bindings with [action] back on its default key. The key moves there from any action
+ * given it since, as a key chosen does, so one key never does two things.
+ */
+fun UiSettings.resetKey(action: ChatAction): Map<String, String> {
+    val reset = copy(keyBindings = keyBindings - action.id)
+    val key = reset.keyFor(action) ?: return reset.keyBindings
+    val taken = ChatAction.entries.firstOrNull { it != action && reset.keyFor(it) == key }
+    return if (taken == null) reset.keyBindings else reset.keyBindings + (taken.id to "")
+}
+
 /** The action the combination is the key for, if any. */
 fun UiSettings.actionFor(combo: KeyCombo): ChatAction? = ChatAction.entries.firstOrNull { keyFor(it) == combo }

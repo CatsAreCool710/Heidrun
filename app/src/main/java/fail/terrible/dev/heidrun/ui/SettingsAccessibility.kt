@@ -39,6 +39,7 @@ import fail.terrible.dev.heidrun.SpeechExtra
 import fail.terrible.dev.heidrun.SpeechLevel
 import fail.terrible.dev.heidrun.actionFor
 import fail.terrible.dev.heidrun.keyFor
+import fail.terrible.dev.heidrun.resetKey
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -463,7 +464,7 @@ for (action in fail.terrible.dev.heidrun.ChatAction.entries) {
                     }
                     capturing = false
                 },
-                onReset = { onUpdate { copy(keyBindings = keyBindings - action.id) }; capturing = false },
+                onReset = { onUpdate { copy(keyBindings = resetKey(action)) }; capturing = false },
                 onTurnOff = { onUpdate { copy(keyBindings = keyBindings + (action.id to "")) }; capturing = false },
                 onDismiss = { capturing = false },
             )

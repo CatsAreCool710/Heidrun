@@ -149,6 +149,11 @@ internal fun logLinesSince(lines: List<String>, cutoffMs: Long): List<String> {
  * Line-based log writer, a file per buffer, or per buffer and day or month,, under <filesDir>/logs/<network>/ or
  * <treeUri>/<network>/. Keeps a bounded set of handles open; [closeAll] flushes and releases them.
  */
+/** Writes out log lines left waiting for their flush, for every [LogWriter]. */
+private val logFlusher = java.util.concurrent.Executors.newSingleThreadScheduledExecutor { r ->
+    Thread(r, "log-flush").apply { isDaemon = true }
+}
+
 class LogWriter(private val ctx: Context) {
     /** How lines are split into files, as Settings say: one file for each conversation, or one each day or month. */
     @Volatile var split: LogSplit = LogSplit.NONE
@@ -161,6 +166,9 @@ class LogWriter(private val ctx: Context) {
     // costs one fewer write call per message; flushAll() covers the process being killed.
     private val lastFlushMs = ConcurrentHashMap<String, Long>()
     private val FLUSH_INTERVAL_MS = 5_000L
+    // Files with a line waiting for its flush, so a quiet conversation's last lines are written
+    // out when the interval is up rather than at its next line, however long that is.
+    private val flushDue = ConcurrentHashMap.newKeySet<String>()
 
     // Open handles for internal log files, so a line does not reopen the file.
     private val openWriters = HandleCache<BufferedWriter>(MAX_OPEN_WRITERS) { lastFlushMs.remove(it) }
@@ -228,6 +236,8 @@ class LogWriter(private val ctx: Context) {
                 if (now - (lastFlushMs[cacheKey] ?: 0L) >= FLUSH_INTERVAL_MS) {
                     writer.flush()
                     lastFlushMs[cacheKey] = now
+                } else if (flushDue.add(cacheKey)) {
+                    logFlusher.schedule({ flushLater(cacheKey) }, FLUSH_INTERVAL_MS, java.util.concurrent.TimeUnit.MILLISECONDS)
                 }
             } finally {
                 openWriters.release(cacheKey)
@@ -240,6 +250,16 @@ class LogWriter(private val ctx: Context) {
      * Call when the app goes to background so buffered lines reach disk before
      * the process might be killed by the OS.
      */
+    /** Writes out what's waiting for [cacheKey]'s file, if it's still open. */
+    private fun flushLater(cacheKey: String) {
+        flushDue.remove(cacheKey)
+        synchronized(writeLockFor(cacheKey)) {
+            val writer = openWriters.peek(cacheKey) ?: return
+            runCatching { writer.flush() }
+            lastFlushMs[cacheKey] = System.currentTimeMillis()
+        }
+    }
+
     fun flushAll() {
         val now = System.currentTimeMillis()
         for ((key, writer) in openWriters.snapshot()) {

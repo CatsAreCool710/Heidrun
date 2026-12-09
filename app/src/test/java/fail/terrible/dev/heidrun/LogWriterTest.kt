@@ -57,6 +57,16 @@ class LogWriterTest {
         File(ctx.filesDir, "logs/$net").listFiles()?.map { it.name }?.sorted().orEmpty()
 
     @Test
+    fun aLineIsOnDiskSoonWithoutAnotherAfterIt() {
+        log("#quiet", "first")
+        // Within the interval of the first, so not written out with it.
+        log("#quiet", "last word")
+        Thread.sleep(6_500)
+        val file = File(ctx.filesDir, "logs/Libera/" + files().single())
+        assertTrue(file.readText(), "last word" in file.readText())
+    }
+
+    @Test
     fun namesAFileSystemWouldRefuseAreMadeSafe() {
         log("*server*", "a")
         log("server", "b")

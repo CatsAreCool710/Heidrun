@@ -93,6 +93,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - With a physical keyboard, typing in the emoji search, or another field in a conversation, goes into that field instead of the message field.
 - Jump to unread puts the screen reader on the first unread message, and the button gives its time, when lines above it are grouped together, instead of a later message.
 - Opening a highlight's notification into another conversation scrolls to the message and moves the screen reader there, instead of sometimes staying at the bottom.
+- A conversation's last log lines are written to the file within a few seconds, instead of waiting for its next line or for Heidrun to go to the background.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

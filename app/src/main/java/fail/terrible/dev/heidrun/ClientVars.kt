@@ -28,6 +28,7 @@ internal val CLIENT_VAR_NAMES = listOf(
     "sysname", "sysrelease", "sysarch",
     "manufacturer", "model", "device", "sdk", "soc", "cpu", "gpu", "memory", "storage",
     "resolution", "refresh", "locale", "kernel", "patch", "battery", "uptime", "network", "screenreader",
+    "usermode",
     // As /sysinfo's parts give them.
     "graphics", "batteryhealth", "power", "chip", "cpufreq", "gles", "display", "screen", "screens", "fold", "hardware", "features", "cameras", "haptics", "audio", "keyboards", "keyboard", "developer",
     "sensors", "software", "sleep", "netdetail", "accessibility", "heidrun", "automation", "services", "build", "baseband",

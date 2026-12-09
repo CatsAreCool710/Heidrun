@@ -29,6 +29,7 @@ class ClientVarsTest {
         "J" to "1.8.3", "sysname" to "Android", "sysrelease" to "16", "sysarch" to "arm64-v8a",
         "N" to "alice", "Y" to "Alice Liddell", "Z" to "14:05",
         "manufacturer" to "samsung", "model" to "SM-F776U1", "battery" to "54%", "screenreader" to "TalkBack",
+        "usermode" to "+iwx",
     )
     private val asked = mutableListOf<String>()
     private fun lookup(name: String): String? { asked += name; return values[name] }
@@ -42,6 +43,11 @@ class ClientVarsTest {
     fun thePhonesVariables() {
         assertEquals("Leaving from a samsung SM-F776U1 at 54%, with TalkBack", expandClientVars("Leaving from a \$manufacturer \$model at \$battery, with \$screenreader", ::lookup))
         assertEquals("alice on Android 16 at 14:05, v1.8.3", expandClientVars("\$N on \$sysname \$sysrelease at \$Z, v\$j", ::lookup))
+    }
+
+    @Test
+    fun yourOwnUserModes() {
+        assertEquals("alice is +iwx", expandClientVars("\$N is \$usermode", ::lookup))
     }
 
     @Test

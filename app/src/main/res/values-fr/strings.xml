@@ -754,7 +754,7 @@
     <string name="firstrun_group_speech">Voix</string>
     <string name="firstrun_speech_engine_desc">Avec %1$s, les messages ne sont lus que lorsqu\'un lecteur d\'écran est actif. %2$s les lit avec la voix d\'Android, pour tout le monde.</string>
     <string name="setting_app_sounds_background">Jouer les sons en arrière-plan</string>
-    <string name="setting_app_sounds_background_desc">Les sons de l\'app sont joués aussi quand Heidrun n\'est pas à l\'écran, à la place des sons de notification : mentions, messages privés, notices qui vous sont adressées, invitations, expulsions, votre liste de suivi, connexion et déconnexion. Le mode Ne pas déranger d\'Android les rend silencieux. Après un redémarrage du téléphone, ils attendent que vous ayez ouvert Heidrun une fois.</string>
+    <string name="setting_app_sounds_background_desc">Les sons de l\'app sont joués aussi quand Heidrun n\'est pas à l\'écran, à la place des sons de notification : mentions, messages privés, notices qui vous sont adressées, invitations, expulsions, votre liste de suivi, connexion et déconnexion. Le mode Ne pas déranger d\'Android les rend silencieux, sauf si vous choisissez Jouer quand même ci-dessous. Après un redémarrage du téléphone, ils attendent que vous ayez ouvert Heidrun une fois.</string>
     <string name="setting_app_sounds_android_dnd">Quand le Ne pas déranger d’Android est activé</string>
     <string name="android_dnd_sounds_follow">Le respecter</string>
     <string name="android_dnd_sounds_play">Jouer quand même</string>

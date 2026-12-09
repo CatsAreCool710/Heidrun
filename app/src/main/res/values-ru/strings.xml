@@ -754,7 +754,7 @@
     <string name="firstrun_group_speech">Речь</string>
     <string name="firstrun_speech_engine_desc">С вариантом «%1$s» сообщения читаются, только пока включена программа чтения с экрана. «%2$s» читает их голосом Android, для всех.</string>
     <string name="setting_app_sounds_background">Воспроизводить звуки в фоне</string>
-    <string name="setting_app_sounds_background_desc">Звуки в приложении звучат и когда Heidrun нет на экране, вместо звуков уведомлений: упоминания, личные сообщения, адресованные вам уведомления, приглашения, исключения, ваш список уведомлений, подключение и отключение. Режим «Не беспокоить» в Android их глушит. После перезапуска телефона они ждут, пока вы один раз откроете Heidrun.</string>
+    <string name="setting_app_sounds_background_desc">Звуки в приложении звучат и когда Heidrun нет на экране, вместо звуков уведомлений: упоминания, личные сообщения, адресованные вам уведомления, приглашения, исключения, ваш список уведомлений, подключение и отключение. Режим «Не беспокоить» в Android их глушит, если ниже не выбрано «Воспроизводить всё равно». После перезапуска телефона они ждут, пока вы один раз откроете Heidrun.</string>
     <string name="setting_app_sounds_android_dnd">Когда в Android включено «Не беспокоить»</string>
     <string name="android_dnd_sounds_follow">Следовать ему</string>
     <string name="android_dnd_sounds_play">Воспроизводить всё равно</string>

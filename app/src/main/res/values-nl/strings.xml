@@ -754,7 +754,7 @@
     <string name="firstrun_group_speech">Spraak</string>
     <string name="firstrun_speech_engine_desc">Met %1$s worden berichten alleen voorgelezen terwijl een schermlezer aan staat. %2$s leest ze voor met de eigen stem van Android, voor iedereen.</string>
     <string name="setting_app_sounds_background">Geluiden op de achtergrond afspelen</string>
-    <string name="setting_app_sounds_background_desc">De app-geluiden klinken ook als Heidrun niet op het scherm staat, in plaats van meldingsgeluiden: vermeldingen, privéberichten, mededelingen aan jou, uitnodigingen, eruit geschopt worden, je meldingslijst en verbinden en verbreken. Niet storen van Android houdt ze stil. Na het herstarten van de telefoon wachten ze tot je Heidrun één keer hebt geopend.</string>
+    <string name="setting_app_sounds_background_desc">De app-geluiden klinken ook als Heidrun niet op het scherm staat, in plaats van meldingsgeluiden: vermeldingen, privéberichten, mededelingen aan jou, uitnodigingen, eruit geschopt worden, je meldingslijst en verbinden en verbreken. Niet storen van Android houdt ze stil, tenzij je hieronder Toch afspelen kiest. Na het herstarten van de telefoon wachten ze tot je Heidrun één keer hebt geopend.</string>
     <string name="setting_app_sounds_android_dnd">Als Android\'s Niet storen aan staat</string>
     <string name="android_dnd_sounds_follow">Volgen</string>
     <string name="android_dnd_sounds_play">Toch afspelen</string>

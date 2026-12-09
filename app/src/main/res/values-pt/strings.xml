@@ -754,7 +754,7 @@
     <string name="firstrun_group_speech">Voz</string>
     <string name="firstrun_speech_engine_desc">Com %1$s, as mensagens só são lidas enquanto um leitor de ecrã estiver ativo. %2$s lê-as com a voz do Android, para qualquer pessoa.</string>
     <string name="setting_app_sounds_background">Reproduzir sons em segundo plano</string>
-    <string name="setting_app_sounds_background_desc">Os sons da app tocam também quando o Heidrun não está no ecrã, em vez dos sons das notificações: menções, mensagens privadas, avisos dirigidos a si, convites, expulsões, a sua lista de avisos e a ligação e o fim da ligação. O modo Não incomodar do Android silencia-os. Depois de reiniciar o telemóvel, esperam até ter aberto o Heidrun uma vez.</string>
+    <string name="setting_app_sounds_background_desc">Os sons da app tocam também quando o Heidrun não está no ecrã, em vez dos sons das notificações: menções, mensagens privadas, avisos dirigidos a si, convites, expulsões, a sua lista de avisos e a ligação e o fim da ligação. O modo Não incomodar do Android silencia-os, a menos que escolha Tocar mesmo assim abaixo. Depois de reiniciar o telemóvel, esperam até ter aberto o Heidrun uma vez.</string>
     <string name="setting_app_sounds_android_dnd">Quando o Não incomodar do Android está ativo</string>
     <string name="android_dnd_sounds_follow">Respeitar</string>
     <string name="android_dnd_sounds_play">Tocar mesmo assim</string>

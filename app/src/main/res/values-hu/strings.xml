@@ -754,7 +754,7 @@
     <string name="firstrun_group_speech">Beszéd</string>
     <string name="firstrun_speech_engine_desc">A(z) %1$s beállítással az üzeneteket csak bekapcsolt képernyőolvasó mellett olvassa fel. A(z) %2$s az Android saját hangján olvassa fel őket, bárkinek.</string>
     <string name="setting_app_sounds_background">Hangok lejátszása a háttérben</string>
-    <string name="setting_app_sounds_background_desc">Az alkalmazás hangjai akkor is megszólalnak, amikor a Heidrun nincs a képernyőn, az értesítési hangok helyett: említések, privát üzenetek, neked szóló értesítések, meghívások, kirúgás, az értesítési listád, valamint csatlakozás és bontás. Az Android Ne zavarjanak módja elnémítja őket. A telefon újraindítása után megvárják, hogy egyszer megnyisd a Heidrunt.</string>
+    <string name="setting_app_sounds_background_desc">Az alkalmazás hangjai akkor is megszólalnak, amikor a Heidrun nincs a képernyőn, az értesítési hangok helyett: említések, privát üzenetek, neked szóló értesítések, meghívások, kirúgás, az értesítési listád, valamint csatlakozás és bontás. Az Android Ne zavarjanak módja elnémítja őket, hacsak lent nem a Lejátszás így is lehetőséget választod. A telefon újraindítása után megvárják, hogy egyszer megnyisd a Heidrunt.</string>
     <string name="setting_app_sounds_android_dnd">Ha az Android Ne zavarjanak módja be van kapcsolva</string>
     <string name="android_dnd_sounds_follow">Követés</string>
     <string name="android_dnd_sounds_play">Lejátszás így is</string>

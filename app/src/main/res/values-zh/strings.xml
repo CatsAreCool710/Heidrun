@@ -754,7 +754,7 @@
     <string name="firstrun_group_speech">朗读</string>
     <string name="firstrun_speech_engine_desc">选“%1$s”时，仅在屏幕阅读器开启时朗读消息。“%2$s”用 Android 自带的语音朗读，任何人都能用。</string>
     <string name="setting_app_sounds_background">在后台播放声音</string>
-    <string name="setting_app_sounds_background_desc">Heidrun 不在屏幕上时，也会用应用内声音代替通知音：提及、私信、发给你的通知、邀请、被踢出、你的通知列表，以及连接和断开。Android 的勿扰模式会让它们静音。手机重启后，要等你打开一次 Heidrun 才会响。</string>
+    <string name="setting_app_sounds_background_desc">Heidrun 不在屏幕上时，也会用应用内声音代替通知音：提及、私信、发给你的通知、邀请、被踢出、你的通知列表，以及连接和断开。Android 的勿扰模式会让它们静音，除非你在下面选择“照样播放”。手机重启后，要等你打开一次 Heidrun 才会响。</string>
     <string name="setting_app_sounds_android_dnd">Android 勿扰模式开启时</string>
     <string name="android_dnd_sounds_follow">遵循</string>
     <string name="android_dnd_sounds_play">照样播放</string>

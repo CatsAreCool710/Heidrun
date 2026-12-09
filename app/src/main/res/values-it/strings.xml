@@ -754,7 +754,7 @@
     <string name="firstrun_group_speech">Voce</string>
     <string name="firstrun_speech_engine_desc">Con %1$s, i messaggi vengono letti solo mentre è attivo uno screen reader. %2$s li legge con la voce di Android, per chiunque.</string>
     <string name="setting_app_sounds_background">Riproduci i suoni in background</string>
-    <string name="setting_app_sounds_background_desc">I suoni dell\'app vengono riprodotti anche quando Heidrun non è sullo schermo, al posto di quelli delle notifiche: menzioni, messaggi privati, avvisi rivolti a te, inviti, espulsioni, la tua lista di notifica e connessione e disconnessione. La modalità Non disturbare di Android li silenzia. Dopo il riavvio del telefono, aspettano che tu abbia aperto Heidrun una volta.</string>
+    <string name="setting_app_sounds_background_desc">I suoni dell\'app vengono riprodotti anche quando Heidrun non è sullo schermo, al posto di quelli delle notifiche: menzioni, messaggi privati, avvisi rivolti a te, inviti, espulsioni, la tua lista di notifica e connessione e disconnessione. La modalità Non disturbare di Android li silenzia, a meno che tu non scelga Riproduci comunque qui sotto. Dopo il riavvio del telefono, aspettano che tu abbia aperto Heidrun una volta.</string>
     <string name="setting_app_sounds_android_dnd">Quando il Non disturbare di Android è attivo</string>
     <string name="android_dnd_sounds_follow">Rispettarlo</string>
     <string name="android_dnd_sounds_play">Riproduci comunque</string>

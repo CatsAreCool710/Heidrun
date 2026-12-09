@@ -754,7 +754,7 @@
     <string name="firstrun_group_speech">النطق</string>
     <string name="firstrun_speech_engine_desc">مع %1$s، تُقرأ الرسائل فقط عندما يكون قارئ الشاشة مفعّلًا. %2$s يقرؤها بصوت Android نفسه، لأي شخص.</string>
     <string name="setting_app_sounds_background">تشغيل الأصوات في الخلفية</string>
-    <string name="setting_app_sounds_background_desc">تُشغَّل الأصوات داخل التطبيق أيضًا عندما لا يكون Heidrun على الشاشة، بدلًا من أصوات الإشعارات: الإشارات والرسائل الخاصة والإشعارات الموجّهة إليك والدعوات والطرد وقائمة التنبيه والاتصال وقطعه. يُبقيها وضع عدم الإزعاج في Android صامتة. بعد إعادة تشغيل الهاتف، تنتظر حتى تفتح Heidrun مرة واحدة.</string>
+    <string name="setting_app_sounds_background_desc">تُشغَّل الأصوات داخل التطبيق أيضًا عندما لا يكون Heidrun على الشاشة، بدلًا من أصوات الإشعارات: الإشارات والرسائل الخاصة والإشعارات الموجّهة إليك والدعوات والطرد وقائمة التنبيه والاتصال وقطعه. يُبقيها وضع عدم الإزعاج في Android صامتة، إلا إذا اخترت «التشغيل على أي حال» أدناه. بعد إعادة تشغيل الهاتف، تنتظر حتى تفتح Heidrun مرة واحدة.</string>
     <string name="setting_app_sounds_android_dnd">عند تشغيل «عدم الإزعاج» في Android</string>
     <string name="android_dnd_sounds_follow">اتباعه</string>
     <string name="android_dnd_sounds_play">التشغيل على أي حال</string>

@@ -754,7 +754,7 @@
     <string name="firstrun_group_speech">Sprache</string>
     <string name="firstrun_speech_engine_desc">Mit %1$s werden Nachrichten nur vorgelesen, solange ein Screenreader läuft. %2$s liest sie mit Androids eigener Stimme vor, für alle.</string>
     <string name="setting_app_sounds_background">Töne im Hintergrund abspielen</string>
-    <string name="setting_app_sounds_background_desc">Die App-Töne spielen auch, wenn Heidrun nicht auf dem Bildschirm ist, statt der Benachrichtigungstöne: Erwähnungen, private Nachrichten, Hinweise an dich, Einladungen, Rauswürfe, deine Benachrichtigungsliste sowie Verbinden und Trennen. „Bitte nicht stören“ von Android hält sie still. Nach einem Neustart des Telefons warten sie, bis du Heidrun einmal geöffnet hast.</string>
+    <string name="setting_app_sounds_background_desc">Die App-Töne spielen auch, wenn Heidrun nicht auf dem Bildschirm ist, statt der Benachrichtigungstöne: Erwähnungen, private Nachrichten, Hinweise an dich, Einladungen, Rauswürfe, deine Benachrichtigungsliste sowie Verbinden und Trennen. „Bitte nicht stören“ von Android hält sie still, außer du wählst unten „Trotzdem abspielen“. Nach einem Neustart des Telefons warten sie, bis du Heidrun einmal geöffnet hast.</string>
     <string name="setting_app_sounds_android_dnd">Wenn Androids Nicht stören an ist</string>
     <string name="android_dnd_sounds_follow">Folgen</string>
     <string name="android_dnd_sounds_play">Trotzdem abspielen</string>

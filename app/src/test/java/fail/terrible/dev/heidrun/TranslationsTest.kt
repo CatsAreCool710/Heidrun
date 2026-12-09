@@ -111,6 +111,17 @@ class TranslationsTest {
     }
 
     @Test
+    fun backgroundSoundsNameTheWayToPlayThemInDoNotDisturb() {
+        // Do Not Disturb keeps them quiet unless the setting after it says Play anyway.
+        val wrong = (listOf(File(res, "values")) + locales).filterNot { dir ->
+            val s = strings(dir)
+            val desc = s["setting_app_sounds_background_desc"] ?: return@filterNot true
+            desc.contains(s.getValue("android_dnd_sounds_play"))
+        }.map { it.name }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    @Test
     fun translationsTakeTheSameArguments() {
         val wrong = mutableListOf<String>()
         for (dir in locales) {

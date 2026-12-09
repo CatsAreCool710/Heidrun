@@ -100,6 +100,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Sending a lot, such as a long paste or a script's output, just as a connection drops no longer leaves the sending stuck for good.
 - When a connection drops, people who were typing are no longer shown as typing until it's back.
 - A pushed message for a channel or private chat is notified when a conversation of the same name on another network is the one on screen.
+- Reconnecting to soju no longer announces each of its networks as discovered again.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

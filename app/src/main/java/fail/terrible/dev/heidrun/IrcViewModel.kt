@@ -475,6 +475,13 @@ class IrcViewModel(
         java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /**
+     * Per network, the bouncer's networks already said on its server buffer, with the state
+     * said: soju resends the whole list on each connect, which isn't news. Kept across
+     * reconnects, unlike the list itself.
+     */
+    internal val bouncerNetworksSaid = java.util.concurrent.ConcurrentHashMap<String, MutableMap<String, String?>>()
+
+    /**
      * Networks whose last attempt failed authentication (464, SASL 904/905/906). Auto-reconnect
      * skips them until the user reconnects, edits the profile or toggles autoConnect.
      */

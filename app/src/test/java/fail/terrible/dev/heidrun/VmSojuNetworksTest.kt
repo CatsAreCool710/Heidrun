@@ -54,6 +54,24 @@ class VmSojuNetworksTest : VmTest() {
     }
 
     @Test
+    fun theListResentOnReconnectIsntNewsAgain() {
+        val h = soju()
+        h.network("1", "name=Libera;host=irc.libera.chat;state=connected")
+        h.waitFor { h.upstreams()["1"] != null }
+        fun told() = h.lines("*server*").count { "Libera" in it }
+        val once = told()
+        h.server.drop()
+        h.waitFor(timeoutMs = 3 * TEST_TIMEOUT_MS) { h.server.connections == 2 && h.vm.state.value.connections[h.netId]?.connected == true }
+        // soju sends the whole list again on each connect.
+        h.network("1", "name=Libera;host=irc.libera.chat;state=connected")
+        h.waitFor { h.upstreams()["1"] != null }
+        assertEquals(once, told())
+        // A change while away is still said.
+        h.network("1", "state=disconnected")
+        assertTrue(h.lines("*server*").any { "Libera" in it && "disconnected" in it })
+    }
+
+    @Test
     fun anAttributeLeftOutStaysAndOneSentEmptyGoes() {
         val h = soju()
         h.network("1", "name=Libera;host=irc.libera.chat;nickname=me;realname=Me")

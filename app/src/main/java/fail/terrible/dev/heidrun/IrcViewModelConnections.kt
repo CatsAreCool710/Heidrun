@@ -597,6 +597,7 @@ internal fun IrcViewModel.cleanupNetworkMaps(netId: String, resetReconnectState:
     // disconnect, profile deletion, import cleanup).
     if (resetReconnectState) {
         pingTimeoutTimestamps.remove(netId)
+        bouncerNetworksSaid.remove(netId)
         reconnectAttempts.remove(netId)
         // Disconnected on purpose, or gone: what was joined by hand isn't rejoined.
         carriedManualJoins.remove(netId)

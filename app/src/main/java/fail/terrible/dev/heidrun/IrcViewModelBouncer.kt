@@ -183,7 +183,9 @@ internal fun IrcViewModel.handleBouncerNetwork(netId: String, ev: IrcEvent.Bounc
     val serverKey = serverKey(netId)
     val prev = _state.value.bouncerNetworks[netId]?.get(ev.networkId)
 
+    val said = bouncerNetworksSaid.getOrPut(netId) { java.util.Collections.synchronizedMap(HashMap()) }
     if (ev.removed) {
+        said.remove(ev.networkId)
         _state.update { st ->
             val inner = st.bouncerNetworks[netId] ?: return@update st
             st.copy(bouncerNetworks = st.bouncerNetworks + (netId to (inner - ev.networkId)))
@@ -207,10 +209,11 @@ internal fun IrcViewModel.handleBouncerNetwork(netId: String, ev: IrcEvent.Bounc
     }
 
     // Report only a first sighting or a change of state: soju resends the whole list on
-    // every connect.
+    // every connect, and the list is dropped with each connection, so what was said is kept.
     val nameStr = merged.name ?: ev.networkId
-    val isNew = prev == null
-    val stateChanged = prev != null && prev.state != merged.state && merged.state != null
+    val isNew = !said.containsKey(ev.networkId)
+    val stateChanged = !isNew && said[ev.networkId] != merged.state && merged.state != null
+    if (isNew || stateChanged) said[ev.networkId] = merged.state
     if (isNew || stateChanged) {
         val stateStr = merged.state ?: "unknown"
         val hostStr = if (merged.host != null) " (${merged.host})" else ""

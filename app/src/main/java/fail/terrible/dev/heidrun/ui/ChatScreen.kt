@@ -1526,10 +1526,6 @@ fun ChatScreen(
             }
         }
     }
-    // Only show the separator when the user has scrolled up to read history.
-    // At the bottom they can already see new messages, so rendering it there is just noise
-    // (and it always appears at the very bottom when there's only one new message).
-    val reversedUnreadIndex = if (firstUnreadIndex >= 0 && userScrolledUp) messages.size - 1 - firstUnreadIndex else -1
 
     val density = LocalDensity.current
 
@@ -1732,7 +1728,10 @@ fun ChatScreen(
             presenceShown = presenceShown,
             onReactionDetailsChange = { reactionDetails = it },
             reversedMessages = reversedMessages,
-            reversedUnreadIndex = reversedUnreadIndex,
+            // Only show the separator when the user has scrolled up to read history.
+            // At the bottom they can already see new messages, so rendering it there is just noise
+            // (and it always appears at the very bottom when there's only one new message).
+            showUnreadSeparator = userScrolledUp,
             scope = scope,
             selBufName = selBufName,
             selNetUnproxied = selNetUnproxied,

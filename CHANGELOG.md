@@ -79,6 +79,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - With the speech engine set to Text-to-speech on a phone where no voice engine can start, messages are read by the screen reader instead of not at all.
 - A channel you closed no longer opens again when someone who was in it changes nick and then quits or changes nick again.
 - An alias that runs /allchan or /allserv on itself no longer repeats without end until Heidrun stops responding; it's refused, with a message saying why.
+- Open conversations at the first unread message, the Jump to unread key and action, and the jump-to-unread button now work as a conversation opens, not only once you've scrolled up.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

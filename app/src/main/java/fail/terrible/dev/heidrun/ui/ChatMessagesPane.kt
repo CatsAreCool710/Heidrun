@@ -209,7 +209,7 @@ internal fun ChatMessagesPane(
     presenceShown: SnapshotStateList<Long>,
     onReactionDetailsChange: (ReactionDetailsTarget?) -> Unit,
     reversedMessages: List<UiMessage>,
-    reversedUnreadIndex: Int,
+    showUnreadSeparator: Boolean,
     scope: kotlinx.coroutines.CoroutineScope,
     selBufName: String,
     selNetUnproxied: Boolean,
@@ -397,9 +397,7 @@ internal fun ChatMessagesPane(
                 onMsgStrToDisplayIdxHoistedChange(msgStrToDisplayIdx)
                 onMsgIdToTextHoistedChange(msgIdToText)
             }
-            val unreadDisplayIdx = if (reversedUnreadIndex in reversedMessages.indices)
-                msgIdToDisplayIdx[reversedMessages[reversedUnreadIndex].id] ?: -1
-            else -1
+            val (unreadDisplayIdx, unreadTarget) = unreadPlaces(firstUnreadIndex, showUnreadSeparator, reversedMessages, msgIdToDisplayIdx)
 
             // Keep the hoisted state in sync so the FAB outside BoxWithConstraints
             // always knows the current display-item index of the first unread message.
@@ -407,11 +405,6 @@ internal fun ChatMessagesPane(
             // when the user hasn't scrolled up yet (that's exactly when they need it).
             // Written after composition, not during it: a state written while composing is a
             // backwards write that recomposes again.
-            val unreadTarget = if (firstUnreadIndex >= 0)
-                if (unreadDisplayIdx >= 0) unreadDisplayIdx
-                else if (reversedUnreadIndex in reversedMessages.indices) reversedUnreadIndex
-                else -1
-            else -1
             LaunchedEffect(unreadTarget) { onUnreadScrollTargetChange(unreadTarget) }
 
         // SelectionContainer is deliberately not used: around a LazyColumn it throws when items
@@ -992,4 +985,24 @@ internal fun ChatMessagesPane(
         }
     }
 } // end outer Box
+}
+
+/**
+ * Where the unread separator goes and where Jump to unread lands, as display indices, -1 for
+ * none: [firstUnreadIndex] is the first unread message, oldest first, or -1. The separator is
+ * drawn only with [showSeparator].
+ */
+internal fun unreadPlaces(
+    firstUnreadIndex: Int,
+    showSeparator: Boolean,
+    reversedMessages: List<UiMessage>,
+    msgIdToDisplayIdx: Map<Long, Int>,
+): Pair<Int, Int> {
+    if (firstUnreadIndex < 0) return -1 to -1
+    val r = reversedMessages.size - 1 - firstUnreadIndex
+    val m = reversedMessages.getOrNull(r) ?: return -1 to -1
+    // The jump goes there whether or not the separator shows: at the bottom, as a
+    // conversation opens, is when it's needed.
+    val target = msgIdToDisplayIdx[m.id] ?: r
+    return (if (showSeparator) msgIdToDisplayIdx[m.id] ?: -1 else -1) to target
 }

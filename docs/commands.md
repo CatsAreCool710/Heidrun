@@ -32,7 +32,7 @@ To send a message that starts with `/`, use `/say`, start it with `//`, which is
 | `/topic [channel] [new topic]` | Show or set a channel's topic: the one you're in, or the one named. In a private conversation, name the channel |
 | `/invite <nick> [channel]` | Invite a user to a channel |
 | `/knock <channel> [reason]` | Ask for an invite to an invite-only channel |
-| `/list` | List all channels on the server |
+| `/list [filter]` | List the server's channels; a filter, such as `>50` for those with more than 50 people, is passed to the server |
 | `/names [-ops\|-halfops\|-voices\|-normal\|-count] [channel]` | List the people in a channel: `[Users #channel]`, each as `[@nick  ]` in columns as wide as your screen, ops first (Settings > Chat & Messages > /names layout can make the columns smaller, to fit more, or put them on one line), then `#channel: Total of 5 nicks [1 ops, 0 halfops, 1 voices, 3 normal]`. A channel you're in comes from the list Heidrun keeps, any other from the server. `-ops`, `-halfops`, `-voices` and `-normal` list only those, and `-count` only the total. `/n` and `/nicks` do the same |
 | `/nlist [on\|off]` | Show or hide the nick list, beside the chat or as the pop-up list, whichever way the chat shows it; on its own it switches. `show` and `hide` work too |
 
@@ -295,7 +295,7 @@ What Heidrun itself does with each is in [ZNC](znc.md), [soju](soju.md) and [Erg
 | `/mentions` | Open the list of messages that mention you |
 | `/register [account] [email] <password>` | Create a services account (IRCv3 account-registration) |
 | `/verify [account] <code>` | Complete account verification (email/CAPTCHA code) |
-| `/metadata [target] <sub> \| <key> [value]` | View or set IRCv3 metadata (display-name, avatar) |
+| `/metadata [<key> [value]] \| <target> get\|list\|sync\|clear \| sub\|unsub <key> \| subs` | IRCv3 metadata, such as display-name or avatar: alone, list yours; `<key> <value>` sets one of yours, and `<key>` alone clears it; `<target> get`, `list`, `sync` or `clear` for someone else's or a channel's; `sub` and `unsub` choose the keys you're told about, and `subs` lists them |
 | `/redact [target] <msgid> [reason]` | Delete a message for everyone (IRCv3 message-redaction) |
 
 ## Encryption

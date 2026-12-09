@@ -441,7 +441,7 @@ Your own CTCP replies, your quit message, typed or set, your part and auto-away 
 - Each `/sysinfo` part as a variable, its value alone: `$batteryhealth`, `$power`, `$chip`, `$cpufreq`, `$gles`, `$display`, `$screen`, `$screens`, `$fold`, `$hardware`, `$features`, `$sensors`, `$cameras`, `$haptics`, `$software`, `$sleep`, `$netdetail`, `$accessibility`, `$heidrun`, `$automation`, `$services`, `$audio`, `$keyboards`, `$keyboard`, `$developer`, `$build`, `$baseband`, `$timezone`, `$carrier`, `$privateaddresses`, `$publicaddresses`, `$devicename`, `$traffic`, `$restarts`, `$wifi`, `$charging`, `$codecs`, `$drm`, `$inputs`, `$state`, `$region`, `$security`, `$dns`, `$heidrunuse`, `$volumes` and `$ircserver`, and `$graphics` as `$gpu`.
 - `$memory` the memory, `$storage` the free and total storage, `$resolution` and `$refresh` the screen, `$battery` the charge, such as 54%, `$uptime` how long the phone has been on, `$network` how it's online (in an alias, `$network` is the network you're on instead), such as Wi-Fi, and `$screenreader` the screen reader on, such as TalkBack.
 
-So `Heidrun v$J on a $manufacturer $model, $battery` might quit with "Heidrun v1.8.3 on a samsung SM-F776U1, 54%". A variable without a value, or a name Heidrun doesn't know, stays as written; in an alias it's left empty.
+So `Heidrun v$J on a $manufacturer $model, $battery` might quit with "Heidrun v1.8.3 on a samsung SM-F776U1, 54%". A variable without a value, or a name Heidrun doesn't know, stays as written; in an alias, one Heidrun knows that has no value is left empty.
 
 ## Settings by command
 

@@ -69,7 +69,7 @@ internal class BlowfishCipher(private val key: ByteArray) : E2eCipher {
         return "${scheme.wirePrefix} *$b64"
     }
 
-    override fun decrypt(wireText: String, aadContext: String, allowRepeat: Boolean, sender: String): String? {
+    override fun decrypt(wireText: String, aadContext: String, allowRepeat: Boolean, sender: String, claimedAtMs: Long?): String? {
         val prefix = "${scheme.wirePrefix} "
         if (!wireText.startsWith(prefix)) return null
         val body = wireText.substring(prefix.length).trim()

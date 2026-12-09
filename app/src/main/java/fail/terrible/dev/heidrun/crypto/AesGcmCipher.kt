@@ -64,7 +64,7 @@ internal class AesGcmCipher(private val key: ByteArray) : E2eCipher {
         return "${scheme.wirePrefix} " + Base64.encodeToString(out, Base64.NO_WRAP or Base64.NO_PADDING)
     }
 
-    override fun decrypt(wireText: String, aadContext: String, allowRepeat: Boolean, sender: String): String? {
+    override fun decrypt(wireText: String, aadContext: String, allowRepeat: Boolean, sender: String, claimedAtMs: Long?): String? {
         val prefix = "${scheme.wirePrefix} "
         if (!wireText.startsWith(prefix)) return null
         val b64 = wireText.substring(prefix.length).trim()
@@ -75,9 +75,10 @@ internal class AesGcmCipher(private val key: ByteArray) : E2eCipher {
             return null
         }
         if (raw.size < 1 + NONCE_LEN + TAG_BYTES) return null
-        // Version 1 only as history, which may hold what was sent before version 2.
+        // Version 1 only as history, which may hold what was sent before version 2. Not on a
+        // server's time alone: it seals in neither its time nor its sender.
         val v2 = raw[0] == VERSION
-        if (!v2 && !(raw[0] == VERSION_1 && allowRepeat)) return null
+        if (!v2 && !(raw[0] == VERSION_1 && allowRepeat && claimedAtMs == null)) return null
 
         val nonce = raw.copyOfRange(1, 1 + NONCE_LEN)
         val ctAndTag = raw.copyOfRange(1 + NONCE_LEN, raw.size)
@@ -97,6 +98,8 @@ internal class AesGcmCipher(private val key: ByteArray) : E2eCipher {
             val sentAt = java.nio.ByteBuffer.wrap(ptBytes, 0, TIME_LEN).long
             // Live messages are new: one sent long ago is a replay, unless history brings it.
             if (!allowRepeat && kotlin.math.abs(now() - sentAt) > MAX_AGE_MS) return null
+            // Taken as a repeat by the server's time alone, it must have been sent then.
+            if (claimedAtMs != null && kotlin.math.abs(claimedAtMs - sentAt) > MAX_AGE_MS) return null
             String(ptBytes, TIME_LEN, ptBytes.size - TIME_LEN, StandardCharsets.UTF_8)
         } else String(ptBytes, StandardCharsets.UTF_8)
 

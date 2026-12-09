@@ -451,9 +451,12 @@ internal suspend fun IrcClient.onPrivmsg(
         // its ACTION framing. A failed decrypt keeps the wire text visible for
         // diagnosis.
         // Playback repeats ciphertexts already seen; append() deduplicates those.
-        val replayedLine = playbackHistory || isHeuristicHistory(buf, serverTimeMs, nowMs) ||
+        // Taken as a repeat by its old time alone, the server's word, it's held to that time.
+        val historyLine = playbackHistory || isHeuristicHistory(buf, serverTimeMs, nowMs)
+        val replayedLine = historyLine ||
             (serverTimeMs != null && serverTimeMs < serverNowMs(nowMs) - BufferLog.REPLAY_SUSPICION_MS)
-        val codecResult = e2eCodec?.decryptIncoming(buf, rawText, currentNick, replay = replayedLine, sender = from)
+        val codecResult = e2eCodec?.decryptIncoming(buf, rawText, currentNick, replay = replayedLine, sender = from,
+            claimedAtMs = serverTimeMs.takeIf { replayedLine && !historyLine })
         // One refused as FiSH's older ECB mode says so, in place of its ciphertext.
         val text = if (codecResult?.outcome == fail.terrible.dev.heidrun.crypto.E2eCodec.Outcome.REFUSED_WEAK) tr(R.string.core_fish_ecb_refused)
             else codecResult?.text ?: rawText
@@ -616,9 +619,11 @@ internal suspend fun IrcClient.onNotice(
         // against a #channel's key.
         val rawNoticeText = text
         val noticeLookupTarget = if (isChannel) target else from
-        val noticeReplayed = playbackHistory || isHeuristicHistory(histBuf, serverTimeMs, nowMs) ||
+        val noticeHistory = playbackHistory || isHeuristicHistory(histBuf, serverTimeMs, nowMs)
+        val noticeReplayed = noticeHistory ||
             (serverTimeMs != null && serverTimeMs < serverNowMs(nowMs) - BufferLog.REPLAY_SUSPICION_MS)
-        val noticeCodecResult = e2eCodec?.decryptIncoming(noticeLookupTarget, rawNoticeText, currentNick, replay = noticeReplayed, sender = from)
+        val noticeCodecResult = e2eCodec?.decryptIncoming(noticeLookupTarget, rawNoticeText, currentNick, replay = noticeReplayed, sender = from,
+            claimedAtMs = serverTimeMs.takeIf { noticeReplayed && !noticeHistory })
         val noticeText = if (noticeCodecResult?.outcome == fail.terrible.dev.heidrun.crypto.E2eCodec.Outcome.REFUSED_WEAK) tr(R.string.core_fish_ecb_refused)
             else noticeCodecResult?.text ?: rawNoticeText
         val noticeEncryption: fail.terrible.dev.heidrun.crypto.E2eScheme? = noticeCodecResult?.let { r ->

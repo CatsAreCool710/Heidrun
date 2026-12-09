@@ -38,7 +38,9 @@ internal interface E2eCipher {
      * [aadContext] must match the sender's. Callers show the wire text with a tamper hint on null.
      * [allowRepeat] accepts a ciphertext already seen, as history playback delivers one again.
      * [sender] is who sent it, which authenticated schemes bind in too, so a message can't be
-     * passed off as someone else's; Blowfish ignores it.
+     * passed off as someone else's; Blowfish ignores it. [claimedAtMs] is the server's time for a
+     * line taken as a repeat by that time alone, not by history playback: authenticated schemes
+     * hold it to the time sealed in, so a server can't pass an old message off as new.
      */
-    fun decrypt(wireText: String, aadContext: String, allowRepeat: Boolean = false, sender: String = ""): String?
+    fun decrypt(wireText: String, aadContext: String, allowRepeat: Boolean = false, sender: String = "", claimedAtMs: Long? = null): String?
 }

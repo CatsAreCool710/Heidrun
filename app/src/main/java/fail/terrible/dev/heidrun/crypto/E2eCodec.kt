@@ -81,7 +81,7 @@ class E2eCodec(
     data class Result(val text: String, val scheme: E2eScheme?, val outcome: Outcome)
 
     /** [replay] is true for history playback, which may deliver a ciphertext already seen. */
-    fun decryptIncoming(target: String, wireText: String, selfNick: String, replay: Boolean = false, sender: String = ""): Result {
+    fun decryptIncoming(target: String, wireText: String, selfNick: String, replay: Boolean = false, sender: String = "", claimedAtMs: Long? = null): Result {
         val detected = E2eScheme.detect(wireText)
             ?: return Result(wireText, null, Outcome.PASSTHROUGH)
 
@@ -102,7 +102,7 @@ class E2eCodec(
             return Result(wireText, detected, Outcome.REFUSED_WEAK)
         }
 
-        val pt = cipherFor(entry).decrypt(wireText, aadContext(target, selfNick), allowRepeat = replay, sender = sender)
+        val pt = cipherFor(entry).decrypt(wireText, aadContext(target, selfNick), allowRepeat = replay, sender = sender, claimedAtMs = claimedAtMs)
             ?: return Result(wireText, detected, Outcome.FAILED)
 
         return Result(pt, detected, Outcome.DECRYPTED)

@@ -128,10 +128,23 @@ internal class NetworkUiState {
     var showNotifyList by mutableStateOf(false)
 }
 
+/** A topic being written, starting from the channel's own. */
+@Stable
+internal class TopicDraft(topic: String?) {
+    private var shown = topic ?: ""
+    var text by mutableStateOf(shown)
+
+    /** The channel's topic changed: shown instead, unless something else has been typed. */
+    fun follow(topic: String?) {
+        val edited = text != shown
+        shown = topic ?: ""
+        if (!edited) text = shown
+    }
+}
+
 /** UI state for the channel topic, started afresh when the conversation or its topic changes. */
 @Stable
-internal class TopicUiState(initialTopic: String?) {
-    var opsTopic by mutableStateOf(initialTopic ?: "")
+internal class TopicUiState {
     var topicExpanded by mutableStateOf(false)
     var topicHasOverflow by mutableStateOf(false)
 }

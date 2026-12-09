@@ -781,8 +781,10 @@ fun ChatScreen(
     var opsReason by ui::opsReason
     // Ban mask keyword passed to /ban and /kb: h host (default), n nick, a account, d domain.
     var opsBanType by ui::opsBanType
-    val topicUi = remember(selected, topic) { TopicUiState(topic) }
-    var opsTopic by topicUi::opsTopic
+    val topicUi = remember(selected, topic) { TopicUiState() }
+    val topicDraft = remember(selected) { TopicDraft(topic) }
+    LaunchedEffect(topicDraft, topic) { topicDraft.follow(topic) }
+    var opsTopic by topicDraft::text
     var showTopicQuickEdit by ui::showTopicQuickEdit
     /**
      * Whether the EncryptionDialog is currently open. Owned at this scope so the
@@ -2401,7 +2403,9 @@ fun ChatScreen(
 
     // Topic quick-edit dialog appears when an op long-presses the topic bar.
     if (showTopicQuickEdit && canTopic) {
-        var editTopicText by remember(topic) { mutableStateOf(topic ?: "") }
+        val editDraft = remember { TopicDraft(topic) }
+        LaunchedEffect(topic) { editDraft.follow(topic) }
+        var editTopicText by editDraft::text
         KitDialog(
             title = stringResource(R.string.topic_edit_title),
             onDismiss = { showTopicQuickEdit = false },

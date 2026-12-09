@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,12 +50,18 @@ item(key = "hdr_HIGHLIGHTS") { SettingsSubheading(stringResource(R.string.sectio
 item(key = "set_42") { SettingToggle(stringResource(R.string.setting_highlight_on_nick), s.highlightOnNick) { onUpdate { copy(highlightOnNick = !highlightOnNick) } } }
 
 item(key = "set_43") {
-    var wordsText by remember(s.extraHighlightWords) { mutableStateOf(s.extraHighlightWords.joinToString("\n")) }
+    fun wordsOf(text: String) = text.lines().map { it.trim() }.filter { it.isNotBlank() }.distinct()
+    var wordsText by remember { mutableStateOf(s.extraHighlightWords.joinToString("\n")) }
+    // Kept as typed, spaces and blank lines too; replaced only when the words change elsewhere,
+    // as by /hilight.
+    LaunchedEffect(s.extraHighlightWords) {
+        if (wordsOf(wordsText) != s.extraHighlightWords) wordsText = s.extraHighlightWords.joinToString("\n")
+    }
     KitField(
         value = wordsText,
         onValueChange = { v ->
             wordsText = v
-            val words = v.lines().map { it.trim() }.filter { it.isNotBlank() }.distinct()
+            val words = wordsOf(v)
             onUpdate { copy(extraHighlightWords = words) }
         },
         label = stringResource(R.string.setting_extra_highlights),

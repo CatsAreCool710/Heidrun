@@ -316,8 +316,11 @@ fun SettingsScreen(
         else picked = picked?.parent
     }
 
+    // Back goes up from the open category: on a narrow screen to the list, beside the list only
+    // from a page within a page, such as Server notices within Notifications.
+    val backGoesUp = !onePage && picked != null && (!railLayout || picked?.parent != null)
     // Back closes search first, then the open category, then the screen.
-    BackHandler(enabled = searchOpen || (!onePage && !railLayout && picked != null)) {
+    BackHandler(enabled = searchOpen || backGoesUp) {
         if (searchOpen) closeSearch() else upOrOut()
     }
 
@@ -336,7 +339,7 @@ fun SettingsScreen(
                         onClick = {
                             when {
                                 searchOpen -> closeSearch()
-                                !onePage && !railLayout && picked != null -> upOrOut()
+                                backGoesUp -> upOrOut()
                                 else -> onBack()
                             }
                         },

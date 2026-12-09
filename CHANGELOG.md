@@ -86,6 +86,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - History played back while a conversation's saved lines were still loading no longer loses what kind of line it was: joins, parts and quits are grouped and filtered again, and a server notice's copies stay out of the log.
 - A private conversation follows someone's nick change when the server gives their nick in another case than the conversation's, and a change of case alone renames it.
 - Push notifications no longer show as on but greyed out when no push app is installed, and a push app installed while Settings is open is found when you come back to it.
+- On a wide screen, Back from a page within a Settings page, such as Server notices for IRC operators, goes up to that page instead of leaving Settings.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

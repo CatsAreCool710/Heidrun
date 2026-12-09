@@ -115,6 +115,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - After deleting logs, focus goes to the line saying none are saved, instead of being lost with the buttons that went.
 - After removing an alias, focus goes to the next one in the list, or the one before if it was last, or Add alias once there are none, instead of being lost.
 - Resetting a keyboard shortcut to its default takes that key from any action given it since, instead of leaving one key set for two actions.
+- Going to a setting, from search, a Go to button or a command, finds it when it's above where the page is scrolled to.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

@@ -424,14 +424,19 @@ fun SettingsScreen(
             withFrameNanos { }
             withFrameNanos { }
             try {
+                // Down from where the page is, then once from the top, for a row above it.
+                var fromTop = false
                 for (step in 0 until 100) {
                     val hit = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == target.key }
                     if (hit != null) {
                         listState.scrollToItem(hit.index)
                         break
                     }
-                    if (!listState.canScrollForward) break
-                    listState.scrollBy(listState.layoutInfo.viewportSize.height * 0.9f)
+                    if (!listState.canScrollForward) {
+                        if (fromTop) break
+                        fromTop = true
+                        listState.scrollToItem(0)
+                    } else listState.scrollBy(listState.layoutInfo.viewportSize.height * 0.9f)
                     withFrameNanos { }
                 }
             } catch (e: CancellationException) {

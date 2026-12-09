@@ -129,6 +129,20 @@ class HexPushServiceTest {
     }
 
     @Test
+    fun otrKeyExchangeMakesNothing() {
+        // Starting a session: DH-Commit, DH-Key, Reveal-Signature and Signature, whole or in pieces.
+        push(":bob!b@host PRIVMSG me :?OTR:AAMCc2VjcmV0.")
+        push(":bob!b@host PRIVMSG me :?OTR:AAMKc2VjcmV0.")
+        push(":bob!b@host PRIVMSG me :?OTR:AAMRc2VjcmV0.")
+        push(":bob!b@host PRIVMSG me :?OTR:AAMSc2VjcmV0.")
+        push(":bob!b@host PRIVMSG me :?OTR|5a73a599|27e31597,00001,00002,?OTR:AAMRcGFydA,")
+        assertNothing()
+        // Version 2's messages are still messages.
+        push(":carol!c@host PRIVMSG me :?OTR:AAIDc2VjcmV0.")
+        assertEquals(1, shown().size)
+    }
+
+    @Test
     fun whatFailedToDecryptMakesNothing() {
         push(":bob!b@host PRIVMSG me :hello", decrypted = false)
         assertNothing()

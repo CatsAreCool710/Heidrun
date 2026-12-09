@@ -161,8 +161,7 @@ class HexPushService : PushService() {
         if (body.startsWith("?OTR")) {
             // Off-the-Record: a message, whole or its first piece, shows as encrypted. Its key
             // exchange, later pieces and errors make nothing, as its other protocol lines do.
-            val piece = OTR_PIECE.find(body)?.groupValues?.get(1)
-            return if (body.startsWith("?OTR:") || piece == "1") getString(fail.terrible.dev.heidrun.R.string.push_encrypted) else null
+            return if (OTR_DATA.containsMatchIn(body)) getString(fail.terrible.dev.heidrun.R.string.push_encrypted) else null
         }
         if (fail.terrible.dev.heidrun.crypto.E2eScheme.detect(body) != null) {
             return getString(fail.terrible.dev.heidrun.R.string.push_encrypted)
@@ -297,4 +296,9 @@ internal fun parseZncPushForm(form: String): Map<String, String> =
     }.toMap()
 
 /** An OTR message piece, version 3 (`?OTR|sender|receiver,k,n,`) or 2 (`?OTR,k,n,`): k is its number. */
-private val OTR_PIECE = Regex("^\\?OTR(?:\\|[0-9a-fA-F]+\\|[0-9a-fA-F]+)?,0*(\\d+),")
+/**
+ * An Off-the-Record message, whole or its first piece: after "?OTR:", its base64 starts with the
+ * protocol version, 3 or 2, and type 3, a data message, as "AAMD" or "AAID". The key exchange's
+ * messages are other types.
+ */
+private val OTR_DATA = Regex("^(?:\\?OTR(?:\\|[0-9a-fA-F]+\\|[0-9a-fA-F]+)?,0*1,\\d+,)?\\?OTR:AA[MI]D")

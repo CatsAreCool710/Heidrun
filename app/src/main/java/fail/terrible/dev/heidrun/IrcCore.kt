@@ -3507,6 +3507,11 @@ class IrcClient(val config: IrcConfig) {
 		} finally {
 			joinedChannelCases.clear()
 			runCatching { writerJob.cancel() }
+			// Nothing will write them out now: closed, so a send drops its line rather than wait
+			// for room in a full queue for good. A reconnect makes a new client.
+			runCatching { outbound.close() }
+			runCatching { outboundAutomatic.close() }
+			runCatching { outboundBackground.close() }
 			// Nothing written on this connection will be answered now.
 			synchronized(awaitingEchoes) { awaitingEchoes.clear() }
 			synchronized(modeQueries) { modeQueries.clear() }

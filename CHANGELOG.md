@@ -97,6 +97,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - When Android restarts Heidrun's connection service after stopping the app, its notification says Connecting instead of Connected before anything has connected.
 - An /ison typed while the notify list's check is waiting to be sent shows its answer, instead of the answer being taken as the check's and the check's shown.
 - On servers with a Unicode case mapping, such as rfc7613 or rfc8265, nicks like a[b and a{b are no longer taken as the same person, and on rfc1459-strict servers a^b and a~b aren't either.
+- Sending a lot, such as a long paste or a script's output, just as a connection drops no longer leaves the sending stuck for good.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

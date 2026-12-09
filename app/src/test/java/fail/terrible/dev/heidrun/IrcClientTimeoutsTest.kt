@@ -79,4 +79,17 @@ class IrcClientTimeoutsTest {
             server.close()
         }
     }
+
+    @Test
+    fun sendingAfterTheConnectionEndsDoesntWait() {
+        val h = IrcTestHarness("echo-message").also { harnesses += it }
+        // The server goes, without the client being closed.
+        h.server.drop()
+        h.await<IrcEvent.Disconnected> { true }
+        // More than the queue holds, with nothing left to write them out.
+        val done = kotlinx.coroutines.runBlocking {
+            kotlinx.coroutines.withTimeoutOrNull(5_000) { repeat(400) { h.client.sendRaw("PRIVMSG #c :$it") }; true }
+        }
+        assertEquals(true, done)
+    }
 }

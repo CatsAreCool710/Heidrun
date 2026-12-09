@@ -73,6 +73,14 @@ class ScramClientTest {
         assertTrue(Base64.getDecoder().decode(final.substringAfter(",p=")).size == 64)
     }
 
+    @Test
+    fun theMostAthemeAllowsIsAccepted() {
+        // Atheme's pbkdf2v2_rounds goes up to five million.
+        val c = ScramSha256Client("u", "p", "n")
+        c.clientFirstMessage()
+        assertTrue(c.onServerMessage("r=nX,s=${b64.encodeToString(ByteArray(16))},i=5000000") is ScramNext.SendClientFinal)
+    }
+
     @Test(timeout = 5_000)
     fun aServerAskingForEndlessWorkIsRefused() {
         // Two billion rounds would keep the phone busy for most of an hour.

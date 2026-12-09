@@ -241,7 +241,7 @@ For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the 
 | `/flip` | Flip a table |
 | `/set [name] [value] \| -default <name>` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one. See [Settings by command](reference.md#settings-by-command) |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |
-| `/chanset [speech\|mute\|highlight\|typing\|pin\|history\|log] [value]` | Show or change this buffer's own settings. `mute` takes on, off, or a length such as `30m`, `8h`, `1d` or `1w`; `pin` takes on or off; `history` takes on to always keep this buffer's history, off never to, or default to follow Keep history; `log` does the same for its text log and Enable logging. |
+| `/chanset [speech\|mute\|highlight\|typing\|pin\|history\|log] [value]` | Show or change this buffer's own settings. `mute` takes on, off, or a length such as `30m`, `8h`, `1d` or `1w`; `highlight` takes words, or default for none of its own; `pin` takes on or off; `history` takes on to always keep this buffer's history, off never to, or default to follow Keep history; `log` does the same for its text log and Enable logging. |
 | `/pin`, `/unpin` | Pin this channel or query to the top of its network in the buffer list, after the server buffer, or unpin it. `/pin up` and `/pin down` move it among the network's pins. |
 
 ## Private messages and services

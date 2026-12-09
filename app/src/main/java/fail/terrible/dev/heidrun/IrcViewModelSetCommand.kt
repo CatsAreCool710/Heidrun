@@ -210,7 +210,10 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
             say("mute = ${shown(on)}")
         }
         "highlight" -> {
-            val list = value.split(Regex("[\\s,]+")).filter { it.isNotBlank() }
+            if (value.isEmpty()) { say("highlight = ${p.highlightWords.joinToString(" ")}"); return }
+            // Default is no words of its own.
+            val list = if (value.equals("default", ignoreCase = true)) emptyList()
+                else value.split(Regex("[\\s,]+")).filter { it.isNotBlank() }
             setChannelPrefs(bufferKey, p.copy(highlightWords = list))
             say("highlight = ${list.joinToString(" ")}")
         }

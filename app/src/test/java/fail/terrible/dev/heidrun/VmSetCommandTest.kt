@@ -136,6 +136,21 @@ class VmSetCommandTest : VmTest() {
     }
 
     @Test
+    fun chansetHighlightAloneShowsTheWords() {
+        val h = app()
+        h.join("#c", "me", "bob")
+        val c = h.vm.bufKey(h.netId, "#c")
+        h.type("/chanset highlight apple pear", "#c")
+        h.waitFor { h.vm.channelPrefsFor(c).highlightWords == listOf("apple", "pear") }
+        h.type("/chanset highlight", "#c")
+        h.waitFor { h.lines("#c").count { it == "highlight = apple pear" } == 2 }
+        assertEquals(listOf("apple", "pear"), h.vm.channelPrefsFor(c).highlightWords)
+        // Default is none of its own.
+        h.type("/chanset highlight default", "#c")
+        h.waitFor { h.vm.channelPrefsFor(c).highlightWords.isEmpty() }
+    }
+
+    @Test
     fun chansetMuteForAWhile() {
         val h = app()
         h.join("#c", "me")

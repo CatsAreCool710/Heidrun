@@ -108,6 +108,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Sending a file or starting a DCC chat with someone you're in an OTR conversation with works, instead of the offer being encrypted where their client can't act on it, or not sent once OTR was ended.
 - A conversation opening with its kept history shows as many earlier lines as the scrollback setting says, instead of sometimes one fewer on a busy phone.
 - A file offered by someone on one network is no longer offered to resume into a part-received file of the same name and size from someone with the same nick on another network.
+- /chanset highlight with nothing after it shows the conversation's highlight words instead of removing them; /chanset highlight default removes them.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

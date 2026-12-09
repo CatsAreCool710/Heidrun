@@ -742,7 +742,7 @@ fun SettingsScreen(
             confirmLabel = stringResource(R.string.delete),
             onConfirm = {
                 confirmDeleteLogs = false
-                onDeleteLogs { logsScope.launch { logsBytes = onMeasureLogs() } }
+                onDeleteLogs { logsScope.launch { logsBytes = onMeasureLogs(); focusRow("logs_size") } }
             },
             onDismiss = { confirmDeleteLogs = false },
         )

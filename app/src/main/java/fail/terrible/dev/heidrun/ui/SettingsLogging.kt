@@ -184,7 +184,8 @@ item(key = "set_76") {
                     else -> stringResource(R.string.setting_logs_size, size)
                 },
                 style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(top = 8.dp),
+                // Takes the focus once the logs are deleted, which takes the buttons away.
+                modifier = Modifier.padding(top = 8.dp).settingTarget("logs_size"),
             )
             if (bytes > 0L) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

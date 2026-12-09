@@ -65,9 +65,9 @@ object RemoteBitmaps {
     private const val RETRY_AFTER_MS = 10 * 60_000L
 
     /**
-     * The hosts of your own servers, in lower case: each network's server, and where it keeps
-     * uploads (FILEHOST). You chose them, so they're fetched from on your phone or home network
-     * too, as a bouncer there keeps the avatars uploaded to it.
+     * The hosts of your own servers, in lower case: each network's server. You chose them, so
+     * they're fetched from on your phone or home network too, as a bouncer there keeps the avatars
+     * uploaded to it. Uploads kept elsewhere (FILEHOST) are the server's choice, so not these.
      */
     @Volatile var ownHosts: () -> Set<String> = { emptySet() }
 

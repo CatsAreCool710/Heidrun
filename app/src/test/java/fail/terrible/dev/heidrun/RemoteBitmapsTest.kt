@@ -42,6 +42,23 @@ class RemoteBitmapsTest {
     }
 
     @Test
+    fun onlyAnUploadPlaceOnYourOwnServerIsYours() {
+        // FILEHOST is the server's to say: one elsewhere, as on your home network, isn't yours.
+        val net = { id: String -> fail.terrible.dev.heidrun.data.NetworkProfile(id = id, name = id, host = "Bnc.Example",
+            port = 6697, useTls = true, allowInvalidCerts = false, nick = "me", altNick = null, username = "u", realname = "r",
+            saslEnabled = false, saslMechanism = fail.terrible.dev.heidrun.SaslMechanism.PLAIN,
+            caps = fail.terrible.dev.heidrun.CapPrefs(), autoJoin = emptyList()) }
+        val state = UiState(
+            networks = listOf(net("a"), net("b")),
+            connections = mapOf(
+                "a" to NetConnState(filehostUrl = "https://bnc.example/uploads"),
+                "b" to NetConnState(filehostUrl = "http://192.168.1.5/upload"),
+            ),
+        )
+        assertEquals(setOf("bnc.example"), state.ownServerHosts())
+    }
+
+    @Test
     fun yourOwnServerIsReachedAtHomeToo() = localWebServer { port, reached ->
         // A bouncer on your home network keeps the avatars uploaded to it; another address there
         // is still refused.

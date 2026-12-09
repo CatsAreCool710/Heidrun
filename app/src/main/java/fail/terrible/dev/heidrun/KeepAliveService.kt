@@ -158,16 +158,19 @@ class KeepAliveService : Service() {
     private var postedKey: String? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val action = intent?.action ?: ACTION_UPDATE
+        // Started again by Android after the app was stopped, with nothing to say: what onCreate
+        // showed stands, not a status of Connected before anything has connected.
+        if (intent == null) return START_STICKY
+        val action = intent.action ?: ACTION_UPDATE
         if (action == ACTION_STOP) {
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
             return START_NOT_STICKY
         }
 
-        val networkId = intent?.getStringExtra(EXTRA_NETWORK_ID) ?: ""
-        val serverLabel = intent?.getStringExtra(EXTRA_SERVER_LABEL) ?: getString(R.string.app_name)
-        val status = intent?.getStringExtra(EXTRA_STATUS) ?: getString(R.string.vm_status_connected)
+        val networkId = intent.getStringExtra(EXTRA_NETWORK_ID) ?: ""
+        val serverLabel = intent.getStringExtra(EXTRA_SERVER_LABEL) ?: getString(R.string.app_name)
+        val status = intent.getStringExtra(EXTRA_STATUS) ?: getString(R.string.vm_status_connected)
 
         // Already showing exactly this: nothing to do. Building and reposting costs several calls
         // into the system on the main thread, which slow ROMs can't afford on every update.

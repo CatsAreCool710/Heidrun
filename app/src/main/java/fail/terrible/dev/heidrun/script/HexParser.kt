@@ -35,7 +35,7 @@ class HexBlock(
     /** mIRC-style target: `#` channels, `?` private, or a comma list of channel globs. */
     val target: String? = null,
     /** Match text given as a regex (mIRC's `$` prefix); used instead of [filter] when set. */
-    val regex: Regex? = null,
+    val regex: com.google.re2j.Pattern? = null,
 ) {
     enum class Kind { EVENT, ALIAS }
 }
@@ -233,19 +233,23 @@ class HexParser(source: String) {
      * mIRC regex match text, `/pattern/flags`, with flags i, m, s and x; others are ignored.
      * Null when [match] isn't in that form.
      */
-    private fun mircRegex(match: String): Regex? {
+    /**
+     * RE2/J, as for the script's own regexes, so no line can hang the app: no lookaround or
+     * backreferences, and no x flag, which is refused rather than leaving its spaces to be matched.
+     */
+    private fun mircRegex(match: String): com.google.re2j.Pattern? {
         if (!match.startsWith("/")) return null
         val end = match.lastIndexOf('/')
         if (end <= 0) return null
-        val opts = mutableSetOf<RegexOption>()
+        var opts = 0
         for (c in match.substring(end + 1)) when (c) {
-            'i' -> opts += RegexOption.IGNORE_CASE
-            'm' -> opts += RegexOption.MULTILINE
-            's' -> opts += RegexOption.DOT_MATCHES_ALL
-            'x' -> opts += RegexOption.COMMENTS
+            'i' -> opts = opts or com.google.re2j.Pattern.CASE_INSENSITIVE
+            'm' -> opts = opts or com.google.re2j.Pattern.MULTILINE
+            's' -> opts = opts or com.google.re2j.Pattern.DOTALL
+            'x' -> throw HexError("bad regex in event header: the x flag isn't supported")
         }
         return try {
-            Regex(match.substring(1, end), opts)
+            com.google.re2j.Pattern.compile(match.substring(1, end), opts)
         } catch (e: Exception) {
             throw HexError("bad regex in event header: ${e.message}")
         }

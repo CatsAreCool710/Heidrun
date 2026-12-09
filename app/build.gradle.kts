@@ -260,6 +260,9 @@ dependencies {
     // low-level org.bouncycastle.crypto.* classes directly (no JCA provider registration), so it
     // never collides with Android's platform-repackaged com.android.org.bouncycastle.
     implementation("org.bouncycastle:bcprov-jdk18on:1.78.1")
+    // Scripts' regexes: RE2/J matches in time linear in the text, so no pattern can hang the app
+    // as a backtracking one can.
+    implementation("com.google.re2j:re2j:1.9")
     // Off-the-Record messaging (OTR 2 and 3) for private conversations. Apache-2.0, pure Java
     // over the platform's JCA (DSA, DH, AES, SHA), with no dependencies of its own.
     implementation("org.jitsi:org.otr4j:0.23")

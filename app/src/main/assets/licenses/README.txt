@@ -5,6 +5,7 @@ Licences of Heidrun and of the work it includes. The Licences screen in About li
   Kotlin and kotlinx, OkHttp, the UnifiedPush connector, otr4j, and the Material Symbols robot icon
 - MIT-bouncycastle.txt: Bouncy Castle
 - MIT-android-youtube-player.txt: android-youtube-player, by Pierfrancesco Soffritti
+- BSD-re2j.txt: RE2/J, by Google, derived from RE2 in Go by The Go Authors
 - WTFPL-irssi-sound.txt: irssi-sound, by Jeremiah Ticket and Storm Dragon
 - Unicode-3.0.txt: the emoji picker's emoji, names and keywords, from Unicode's emoji list and
   CLDR, by Unicode, Inc. tools/emoji/make_emoji_data.py makes assets/emoji from them

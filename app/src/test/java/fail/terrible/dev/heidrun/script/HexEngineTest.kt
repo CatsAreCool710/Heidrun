@@ -52,6 +52,21 @@ class HexEngineTest {
     }
 
     @Test
+    fun aHeaderRegexItCantMatchSafelyIsRefusedWhenLoaded() {
+        val h = Hex(
+            "look" to "on §*:TEXT:/^(?!spam)/:#:{ echo -a ok }",
+            "spaced" to "on §*:TEXT:/a b/x:#:{ echo -a ok }",
+            "fine" to "on §*:TEXT:/^(.*a){12}b/:#:{ echo -a matched }",
+        )
+        assertTrue(h.errors["look"]!!.contains("bad regex in event header"))
+        assertTrue(h.errors["spaced"]!!.contains("x flag"))
+        assertEquals(null, h.errors["fine"])
+        // A near miss that a backtracking matcher would take minutes over.
+        h.text("a".repeat(40) + "!", buffer = "#a11y")
+        assertEquals(emptyList<String>(), h.out)
+    }
+
+    @Test
     fun rewriteChangesTheLineAndHaltHidesIt() {
         val h = Hex("t" to """
             on TEXT:*colour* { rewrite §replace(§text,colour,color) }

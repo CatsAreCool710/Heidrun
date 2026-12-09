@@ -142,7 +142,7 @@ class HexScriptBackend : ScriptBackend {
     )
 
     private fun filterMatches(block: HexBlock, text: String): Boolean {
-        block.regex?.let { return it.containsMatchIn(text) }
+        block.regex?.let { return it.matcher(text).find() }
         val f = block.filter ?: return true
         return glob(f, text)
     }
@@ -774,10 +774,10 @@ class HexScriptBackend : ScriptBackend {
         "asctime" -> asctime(a.getOrNull(0)?.toLongOrNull() ?: (System.currentTimeMillis() / 1000), a.getOrNull(1)?.takeIf { it.isNotEmpty() })
         "duration" -> duration(a.getOrNull(0)?.toDoubleOrNull()?.toLong() ?: 0L, a.getOrNull(1) == "short")
         "mask" -> mask(a.getOrNull(0) ?: "", a.getOrNull(1)?.toIntOrNull()?.coerceIn(0, 9) ?: 2)
-        "re_match" -> { val r = reOf(a.getOrNull(1) ?: ""); (r != null && r.containsMatchIn((a.getOrNull(0) ?: "").take(RE_MAX))).toString() }
-        "re_find" -> { val r = reOf(a.getOrNull(1) ?: ""); r?.find((a.getOrNull(0) ?: "").take(RE_MAX))?.value ?: "" }
-        "re_group" -> { val r = reOf(a.getOrNull(1) ?: ""); val n = a.getOrNull(2)?.toIntOrNull() ?: 0; r?.find((a.getOrNull(0) ?: "").take(RE_MAX))?.groupValues?.getOrNull(n) ?: "" }
-        "re_replace" -> { val r = reOf(a.getOrNull(1) ?: ""); val src = (a.getOrNull(0) ?: "").take(RE_MAX); val rep = a.getOrNull(2) ?: ""; if (r == null) src else r.replace(src) { rep } }   // literal replacement (no $1 refs; $ is the script sigil)
+        "re_match" -> (reMatcher(a)?.find() == true).toString()
+        "re_find" -> reMatcher(a)?.takeIf { it.find() }?.group() ?: ""
+        "re_group" -> { val n = a.getOrNull(2)?.toIntOrNull() ?: 0; reMatcher(a)?.takeIf { it.find() && n in 0..it.groupCount() }?.group(n) ?: "" }
+        "re_replace" -> { val src = (a.getOrNull(0) ?: "").take(RE_MAX); val rep = a.getOrNull(2) ?: ""; reOf(a.getOrNull(1) ?: "")?.matcher(src)?.replaceAll(com.google.re2j.Matcher.quoteReplacement(rep)) ?: src }   // literal replacement (no $1 refs; $ is the script sigil)
         // Unknown identifier => empty (the function set is closed). Log it: a call reaches here only
         // when it looks like a function ($name(...)) but no built-in/alias matched
         else -> UNKNOWN_FUNCTION
@@ -799,14 +799,19 @@ class HexScriptBackend : ScriptBackend {
 
     /**
      * Compiled patterns keyed by source, most recently used last; an invalid pattern caches as
-     * null. Unsynchronised because every script call runs on the main thread.
+     * null. Unsynchronised because every script call runs on the main thread. RE2/J, as it takes
+     * time in proportion to the text whatever the pattern, so no script can hang the app; it has
+     * no lookaround or backreferences, and a pattern with them is invalid.
      */
-    private val reCache = object : LinkedHashMap<String, Regex?>(32, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Regex?>) = size > RE_CACHE_MAX
+    private val reCache = object : LinkedHashMap<String, com.google.re2j.Pattern?>(32, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, com.google.re2j.Pattern?>) = size > RE_CACHE_MAX
     }
-    private fun reOf(pattern: String): Regex? =
+    private fun reOf(pattern: String): com.google.re2j.Pattern? =
         if (pattern.length > RE_MAX) null
-        else reCache.getOrPut(pattern) { runCatching { Regex(pattern) }.getOrNull() }
+        else reCache.getOrPut(pattern) { runCatching { com.google.re2j.Pattern.compile(pattern) }.getOrNull() }
+    /** A matcher for the pattern [a] gives second over the text it gives first, if the pattern is valid. */
+    private fun reMatcher(a: List<String>): com.google.re2j.Matcher? =
+        reOf(a.getOrNull(1) ?: "")?.matcher((a.getOrNull(0) ?: "").take(RE_MAX))
     private val RE_MAX = 20000   // cap regex input length to bound pathological patterns
 
     private fun jsonFlat(body: String, key: String): String {

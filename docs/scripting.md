@@ -230,8 +230,11 @@ Headers pasted from mIRC work too: `on *:TEXT:*hello*:#:{` is read as
 `<level>:<event>:<match>:<target>:`. The level (and prefixes such as `@` or `!`) is
 ignored, since Heidrun has no user levels. The match text works like a filter (it may
 contain spaces and colons); with a `$` in the level it's a regex instead, as in
-`on $*:TEXT:/^!seen (\S+)/i:#:{`. The target is `#` for channels, `?` for private
-messages, `*` for both, or a comma list such as `#help,#dev`. `on *:SIGNAL:name:` and
+`on $*:TEXT:/^!seen (\S+)/i:#:{`, written as for `$re_match` below, with the flags `i`
+(any case), `m` (`^` and `$` at each line) and `s` (`.` matches a line break). A regex it
+can't take, or the `x` flag, stops the script loading with an error. The target is `#` for
+channels, `?` for private messages, `*` for both, or a comma list such as `#help,#dev`.
+`on *:SIGNAL:name:` and
 `on *:START:` work too, as `on SIGNAL:name` and `on LOAD`. For JOIN, PART, KICK and MODE the target is
 the channel list. A handler for an event Heidrun never raises is reported at load in Android's
 system log (logcat, tag `HexScript`), which you can read with adb; Heidrun doesn't show it.
@@ -399,12 +402,15 @@ side; only that side is worked out, so `$iif(%n > 0, $calc(10 / %n), none)` neve
 A negative `n` counts from the other end: `$left(s,-2)` is all but the last
 two characters and `$right(s,-2)` all but the first two.
 
-**Regex** (Java/Kotlin flavour; input capped at 20 000 chars):
+**Regex** (RE2 syntax; input capped at 20 000 chars). Matching takes time in proportion to
+the text, whatever the pattern, so no regex can hang Heidrun. There's no lookaround
+(`(?=…)`, `(?!…)`, `(?<=…)`, `(?<!…)`) and no backreferences (`\1`), and `\w`, `\d`,
+`\s` and `\b` match ASCII only: use `\pL` for any letter and `\pN` for any digit.
 `$re_match(s,pattern)`→bool `$re_find(s,pattern)` (first whole match)
 `$re_group(s,pattern,n)` (capture group n; 0 = whole match)
 `$re_replace(s,pattern,to)` (literal replacement - no `$1` backrefs, since `$` is the
-script sigil). An invalid pattern makes `re_match`/`re_find`/`re_group` return empty and
-`re_replace` return the input unchanged.
+script sigil). An invalid pattern makes `re_match` return false, `re_find` and `re_group`
+return empty and `re_replace` return the input unchanged.
 
 **Math:** `$calc(expr)` (arithmetic `+ - * / %` with parens, e.g. `$calc((%pot + %bet) % 2)`)
 `$mod(a,b)` `$idiv(a,b)` (integer/floor division) `$int(x)` (floor) `$round(x[,dp])` `$ceil(x)` `$abs(x)` `$pow(a,b)`

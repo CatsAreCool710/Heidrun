@@ -176,6 +176,20 @@ class HexLanguageTest {
         assertEquals("abcN", eval("§re_replace(abc123,\\d+,N)"))
         // A bad pattern matches nothing and replaces nothing, rather than stopping the script.
         assertEquals("false abc", eval("§re_match(abc,[) §re_replace(abc,[,x)"))
+        // Lookaround and backreferences aren't supported, so make a bad pattern too.
+        assertEquals("false false", eval("§re_match(abc,a(?=b)) §re_match(abab,(ab)\\1)"))
+        // A group the pattern hasn't got, or one that took no part, is empty.
+        assertEquals("[] []", eval("[§re_group(abc,(b),2)] [§re_group(abc,(x)?b,1)]"))
+    }
+
+    @Test(timeout = 10_000)
+    fun noPatternTakesLongToMatch() {
+        // Against a near miss, a backtracking matcher tries every way to share the a's out among
+        // the twelve, and would hang the app for minutes. (Android's matcher also takes that long
+        // over nested repeats such as (a+)+b, which the JVM's remembers its way through.)
+        val near = "a".repeat(40) + "!"
+        assertEquals("false", eval("§re_match($near,(.*a){12}b)"))
+        assertEquals("", eval("§re_find($near,(.*a){12}b)"))
     }
 
     // ---- numbers ----

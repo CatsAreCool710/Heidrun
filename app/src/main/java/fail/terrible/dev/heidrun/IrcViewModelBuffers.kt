@@ -1933,8 +1933,8 @@ internal fun IrcViewModel.withSpeechExtras(netId: String, m: UiMessage, line: St
 }
 
 /** What the review keys read for [m]: its words with what's said around it, as the list says it. */
-fun IrcViewModel.reviewSpeech(m: UiMessage, netId: String = splitKey(_state.value.selectedBuffer).first): String =
-    withSpeechExtras(netId, m, spokenMessage(m, splitKey(_state.value.selectedBuffer).let { (net, name) -> isChannelOnNet(net, name) }))
+fun IrcViewModel.reviewSpeech(m: UiMessage, key: String = _state.value.selectedBuffer): String =
+    splitKey(key).let { (netId, name) -> withSpeechExtras(netId, m, spokenMessage(m, isChannelOnNet(netId, name))) }
 
 /** Says [text] now through the chosen speech engine, as for reviewing messages. */
 fun IrcViewModel.speakNow(text: String) = announceForScreenReader(text)

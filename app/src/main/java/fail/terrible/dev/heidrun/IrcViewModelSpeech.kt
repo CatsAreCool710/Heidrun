@@ -100,7 +100,7 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
             val key = target?.let { resolveBufferKey(netId, it) } ?: currentKey
             val lines = st.buffers[key]?.messages.orEmpty().filter { it.text.isNotBlank() }
             val m = lines.getOrNull(lines.size - n) ?: return str(R.string.speech_nothing)
-            speakNow(reviewSpeech(m, splitKey(key).first))
+            speakNow(reviewSpeech(m, key))
             null
         }
         "catchup" -> {
@@ -112,7 +112,7 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
             if (from < 0) return str(R.string.speech_no_unread)
             val lines = buf.messages.drop(from).filter { it.text.isNotBlank() }.take(n)
             if (lines.isEmpty()) return str(R.string.speech_no_unread)
-            for (m in lines) speakNow(reviewSpeech(m, splitKey(currentKey).first))
+            for (m in lines) speakNow(reviewSpeech(m, currentKey))
             null
         }
         "unread" -> { speakUnreadSummary(); null }

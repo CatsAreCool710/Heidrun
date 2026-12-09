@@ -28,7 +28,7 @@ Name each file exactly as below, in lowercase, followed by its extension, such a
 `notify_online.wav`. The extension's case doesn't matter, so `notify_online.WAV` works too. If a
 theme has two files for the same sound, such as `join.wav` and `join.ogg`, only one is used.
 
-The setting is the sound's name in Settings, In-app sounds.
+The setting is the sound's name in Settings, In-app sounds, on its kind of event's page.
 
 | File name | Setting | Plays when |
 |---|---|---|

@@ -129,7 +129,8 @@ if (s.readMessagesAloud && !onePage) item(key = "speech_levels_open") {
         stringResource(R.string.speech_levels_title),
         stringResource(R.string.speech_levels_on, all.count { it in s.speechLevels }, all.size),
         onOpenSpeechLevels,
-        listOf(
+        targetKey = SettingsCategory.SPEECH_LEVELS.openerKey,
+        actions = listOf(
             stringResource(R.string.speech_levels_all_on) to { onUpdate { copy(speechLevels = speechLevels + all) } },
             stringResource(R.string.speech_levels_all_off) to { onUpdate { copy(speechLevels = speechLevels - all) } },
         ),

@@ -75,6 +75,7 @@ internal fun LazyListScope.sysinfoSettings(
                 stringResource(labels.first) to { onUpdate { copy(sysinfoParts = sysinfoParts + keys) } },
                 stringResource(labels.second) to { onUpdate { copy(sysinfoParts = sysinfoParts - keys) } },
             ),
+            targetKey = page.openerKey,
         )
     }
 }

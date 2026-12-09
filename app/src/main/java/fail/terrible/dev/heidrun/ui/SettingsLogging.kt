@@ -78,7 +78,7 @@ if (onePage) item(key = "hdr_LOGGING") { OnePageHeader(SettingsCategory.LOGGING)
 // The history kept to scroll back through has a page of its own; on one page it follows this one.
 if (!onePage) item(key = "kept_history_open") {
     Column(Modifier.fillMaxWidth()) {
-        KitButton(label = stringResource(R.string.settings_history_heading), onClick = onOpenKeptHistory)
+        KitButton(label = stringResource(R.string.settings_history_heading), onClick = onOpenKeptHistory, modifier = Modifier.settingTarget("kept_history_open"))
         Text(stringResource(R.string.kept_history_desc), style = MaterialTheme.typography.bodySmall)
     }
 }

@@ -313,7 +313,13 @@ fun SettingsScreen(
     var openedByCommand by remember { mutableStateOf<SettingsCategory?>(null) }
     fun upOrOut() {
         if (openedByCommand != null && picked == openedByCommand) { openedByCommand = null; onBack() }
-        else picked = picked?.parent
+        else {
+            // Back on the page above, on the button that opened this one.
+            val from = picked
+            picked = from?.parent
+            val key = from?.openerKey
+            if (from?.parent != null && key != null) goneTo = SettingTarget(from.parent, key)
+        }
     }
 
     // Back goes up from the open category: on a narrow screen to the list, beside the list only
@@ -573,7 +579,7 @@ fun SettingsScreen(
                 // Server notices has a page of its own; on one page it follows this one.
                 if (!onePage) item(key = "snote_open") {
                     Column(Modifier.fillMaxWidth()) {
-                        KitButton(label = stringResource(R.string.snote_title), onClick = { picked = SettingsCategory.SNOTES })
+                        KitButton(label = stringResource(R.string.snote_title), onClick = { picked = SettingsCategory.SNOTES }, modifier = Modifier.settingTarget("snote_open"))
                         Text(stringResource(R.string.snote_title_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }

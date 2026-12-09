@@ -476,7 +476,7 @@ private fun SoundGroupButton(
         if (s.appSoundsEnabled) stringResource(R.string.sound_group_sounds_on, toggles.count { it !in s.appSoundsOff }, toggles.size) else null,
         if (s.appHapticsEnabled) stringResource(R.string.sound_group_vibrations_on, toggles.count { it !in s.appHapticsOff }, toggles.size) else null,
     ).joinToString(", ")
-    CountsButton(title, counts, onOpen, listOfNotNull(
+    CountsButton(title, counts, onOpen, targetKey = page.openerKey, actions = listOfNotNull(
         if (s.appSoundsEnabled) stringResource(R.string.setting_all_sounds_on) to { onUpdate { copy(appSoundsOff = appSoundsOff - toggles) } } else null,
         if (s.appSoundsEnabled) stringResource(R.string.setting_all_sounds_off) to { onUpdate { copy(appSoundsOff = appSoundsOff + toggles) } } else null,
         if (s.appHapticsEnabled) stringResource(R.string.setting_all_vibrations_on) to { onUpdate { copy(appHapticsOff = appHapticsOff - toggles) } } else null,
@@ -487,14 +487,15 @@ private fun SoundGroupButton(
 /**
  * A button opening a page of settings, read with how many of them are on, such as "Sounds on:
  * 3 of 9", and with [actions], each a label and what it does, to change them without opening it.
+ * [targetKey]: its row's key, so it takes the focus as a setting gone to does, as on coming back.
  */
 @androidx.compose.runtime.Composable
-internal fun CountsButton(title: String, counts: String, onOpen: () -> Unit, actions: List<Pair<String, () -> Unit>>) {
+internal fun CountsButton(title: String, counts: String, onOpen: () -> Unit, actions: List<Pair<String, () -> Unit>>, targetKey: String? = null) {
     val feedback = LocalFeedback.current
     val custom = actions.map { (label, act) -> CustomAccessibilityAction(label) { feedback(label); act(); true } }
     Column(Modifier.fillMaxWidth()) {
         KitButton(label = title, onClick = onOpen, description = if (counts.isEmpty()) title else "$title, $counts",
-            modifier = Modifier.semantics { customActions = custom })
+            modifier = (if (targetKey != null) Modifier.settingTarget(targetKey) else Modifier).semantics { customActions = custom })
         // Read with the button, so not again on its own.
         if (counts.isNotEmpty()) Text(counts, style = MaterialTheme.typography.bodySmall, modifier = Modifier.clearAndSetSemantics {})
     }

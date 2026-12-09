@@ -57,7 +57,7 @@ if (onePage) item(key = "hdr_EXTRAS") { OnePageHeader(SettingsCategory.EXTRAS) }
 // /sysinfo has a page of its own, a switch for each part; on one page it follows this one.
 if (!onePage) item(key = "sysinfo_open") {
     Column(Modifier.fillMaxWidth()) {
-        KitButton(label = stringResource(R.string.sysinfo_title), onClick = onOpenSysinfo)
+        KitButton(label = stringResource(R.string.sysinfo_title), onClick = onOpenSysinfo, modifier = Modifier.settingTarget("sysinfo_open"))
         Text(stringResource(R.string.sysinfo_title_desc), style = MaterialTheme.typography.bodySmall)
     }
 }

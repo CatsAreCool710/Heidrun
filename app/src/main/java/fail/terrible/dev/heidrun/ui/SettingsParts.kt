@@ -582,6 +582,18 @@ enum class SettingsCategory(
     SNOTES_SERVERS(R.string.snote_group_servers, R.string.snote_group_servers, Icons.Filled.Notifications, parent = SNOTES),
 }
 
+/** The key of the row on its parent page that opens this page, which takes the focus on coming back. */
+internal val SettingsCategory.openerKey: String? get() = when {
+    this == SettingsCategory.SYSINFO -> "sysinfo_open"
+    this == SettingsCategory.SNOTES -> "snote_open"
+    this == SettingsCategory.KEPT_HISTORY -> "kept_history_open"
+    this == SettingsCategory.SPEECH_LEVELS -> "speech_levels_open"
+    parent == SettingsCategory.SOUNDS -> "sound_group_$name"
+    parent == SettingsCategory.SYSINFO -> "sysinfo_open_$name"
+    parent == SettingsCategory.SNOTES -> "snote_open_$name"
+    else -> null
+}
+
 /**
  * Category list for the settings screen. Shown as a rail beside the content pane on
  * TV and tablets, and as the top level page on phones.

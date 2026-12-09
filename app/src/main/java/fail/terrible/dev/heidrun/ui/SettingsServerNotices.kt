@@ -124,7 +124,7 @@ private fun SnoteGroupButton(
         stringResource(R.string.sound_group_sounds_on, keys.count { it in s.snoteSound }, keys.size),
         stringResource(R.string.snote_group_notify_on, keys.count { it in s.snoteNotify }, keys.size),
     ).joinToString(", ")
-    CountsButton(stringResource(page.titleRes), counts, onOpen, listOf(
+    CountsButton(stringResource(page.titleRes), counts, onOpen, targetKey = page.openerKey, actions = listOf(
         stringResource(R.string.setting_all_sounds_on) to { onUpdate { copy(snoteSound = snoteSound + keys) } },
         stringResource(R.string.setting_all_sounds_off) to { onUpdate { copy(snoteSound = snoteSound - keys) } },
         stringResource(R.string.snote_all_notify_on) to { onUpdate { copy(snoteNotify = snoteNotify + keys) } },

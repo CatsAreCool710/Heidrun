@@ -43,4 +43,22 @@ class CaseMappingTest {
         assertEquals(false, conn.watchStatus("Carol"))
         assertEquals(null, conn.watchStatus("dave"))
     }
+
+    @Test
+    fun aUnicodeCaseMappingFoldsLettersOnly() {
+        // PRECIS (rfc7613, rfc8265) folds letters, Unicode ones too, but leaves [ and { apart:
+        // a[b and a{b are two people there.
+        for (cm in listOf("rfc7613", "rfc8265")) {
+            assertEquals("äbc[d]", ircCasefold("ÄBC[D]", cm))
+            assertTrue(ircCasefold("a[b", cm) != ircCasefold("a{b", cm))
+            assertTrue(ircCasefold("a^b", cm) != ircCasefold("a~b", cm))
+        }
+        // rfc1459 still folds them together.
+        assertEquals(ircCasefold("a{b", "rfc1459"), ircCasefold("A[B", "rfc1459"))
+        // rfc1459-strict, however it's spelt, folds the brackets but not ^ and ~.
+        for (cm in listOf("rfc1459-strict", "strict-rfc1459")) {
+            assertEquals(ircCasefold("a{b", cm), ircCasefold("A[B", cm))
+            assertTrue(ircCasefold("a^b", cm) != ircCasefold("a~b", cm))
+        }
+    }
 }

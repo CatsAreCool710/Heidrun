@@ -25,8 +25,9 @@ import java.util.Locale
 
 /**
  * Case-fold [s] under the ISUPPORT CASEMAPPING [caseMapping], shared by IrcClient.casefold() and
- * the ViewModel. rfc1459 and strict-rfc1459 fold A-Z and the []\\{}| pairs (plain rfc1459 also ^
- * and ~); ascii folds A-Z only; anything else uses full Unicode lowercasing plus the rfc1459 pairs.
+ * the ViewModel. rfc1459 and rfc1459-strict fold A-Z and the []\\{}| pairs (plain rfc1459 also ^
+ * and ~); ascii folds A-Z only; anything else, such as PRECIS's rfc7613 and rfc8265, uses full
+ * Unicode lowercasing alone.
  */
 internal fun ircCasefold(s: String, caseMapping: String): String {
     val cm = caseMapping.lowercase(Locale.ROOT)
@@ -35,7 +36,8 @@ internal fun ircCasefold(s: String, caseMapping: String): String {
         var ch = ch0
         if (ch in 'A'..'Z') ch = (ch.code + 32).toChar()
         when (cm) {
-            "rfc1459", "strict-rfc1459" -> {
+            // rfc1459-strict as the spec and Ergo spell it; strict-rfc1459 as older servers do.
+            "rfc1459", "rfc1459-strict", "strict-rfc1459" -> {
                 ch = when (ch) {
                     '[', '{' -> '{'
                     ']', '}' -> '}'
@@ -45,16 +47,9 @@ internal fun ircCasefold(s: String, caseMapping: String): String {
                 if (cm == "rfc1459" && (ch == '^' || ch == '~')) ch = '~'
             }
             "ascii" -> { /* ASCII A-Z already handled above */ }
-            else -> {
-                ch = ch.lowercaseChar()
-                ch = when (ch) {
-                    '[', '{' -> '{'
-                    ']', '}' -> '}'
-                    '\\', '|' -> '|'
-                    '^', '~' -> '~'
-                    else -> ch
-                }
-            }
+            // Unicode mappings, such as PRECIS's rfc7613 and rfc8265, fold letters only: a[b and
+            // a{b are two people there.
+            else -> ch = ch.lowercaseChar()
         }
         sb.append(ch)
     }

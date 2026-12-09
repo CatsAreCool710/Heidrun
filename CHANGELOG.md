@@ -32,6 +32,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Once logged in to your account as you connect, as by SASL, the NickServ password and Custom login command aren't sent as well; services only said you were logged in already.
 - Certificate for this network, in a network's settings, is off for a new network, so none is made unless you ask. A network that has it on keeps it.
 - A partly received DCC file is kept when you reject a new offer of it, and when it's a month old; only the option to resume it goes. It was deleted from your downloads folder.
+- App volume, in In-app sounds, starts at 50% on a new install. A volume already saved stays as it is.
 ### Fixed
 - A script's message in the server window or the raw log was sent to the server with that window's name as its target, and in a DCC chat it went to the server instead of over the chat. After the connection dropped, it was shown as sent but lost. These now go as typed text does: not sent from the server window or raw log, over the chat in a DCC chat, and said to be not connected.
 - `/redact` with only a message ID, typed in the raw log or a DCC chat, sent the redaction with the raw log or DCC chat as its target. It now says to run it from the channel or conversation the message is in; `/redact #channel` with the ID still works from there.

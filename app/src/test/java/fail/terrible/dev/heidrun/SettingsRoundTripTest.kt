@@ -197,4 +197,11 @@ class SettingsRoundTripTest {
         assertEquals(SetupStep.ALL, SettingsJson.parseSettings("""{"welcomeCompleted":true}""").setupStepsDone)
         assertEquals(setOf(SetupStep.LOOK), SettingsJson.parseSettings("""{"welcomeCompleted":true,"setupStepsDone":["LOOK"]}""").setupStepsDone)
     }
+
+    @Test
+    fun appVolumeStartsHalfwayAndKeepsWhatWasSaved() {
+        assertEquals(0.5f, UiSettings().appSoundVolume)
+        assertEquals(0.5f, SettingsJson.parseSettings("{}").appSoundVolume)
+        assertEquals(1.0f, SettingsJson.parseSettings("""{"appSoundVolume":1.0}""").appSoundVolume)
+    }
 }

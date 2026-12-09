@@ -292,7 +292,7 @@ internal object SettingsJson {
                 } ?: emptyMap(),
                 soundTheme = o.optString("soundTheme", fail.terrible.dev.heidrun.HEIDRUN_THEME),
                 notifSoundsApplied = o.optString("notifSoundsApplied", ""),
-                appSoundVolume = o.optDouble("appSoundVolume", 1.0).toFloat().coerceIn(0f, 1f),
+                appSoundVolume = o.optDouble("appSoundVolume", 0.5).toFloat().coerceIn(0f, 1f),
                 appHapticsEnabled = o.optBoolean("appHapticsEnabled", false),
                 appHapticType = runCatching { fail.terrible.dev.heidrun.HapticType.valueOf(o.optString("appHapticType", "EFFECTS")) }
                     .getOrDefault(fail.terrible.dev.heidrun.HapticType.EFFECTS),

@@ -705,7 +705,7 @@ data class UiSettings(
     val soundTheme: String = HEIDRUN_THEME,
     /** The sounds last given to notification categories, as [soundsFingerprint]; empty if never. */
     val notifSoundsApplied: String = "",
-    val appSoundVolume: Float = 1.0f,
+    val appSoundVolume: Float = 0.5f,
     /** The audio channel the app's sounds play on. */
     val appSoundStream: AppSoundStream = AppSoundStream.NOTIFICATION,
     /** Vibrations for the same events as the app's sounds, with or without the sounds. */

@@ -268,6 +268,13 @@ data class IrcConfig(
      */
     val caughtUpTo: Map<String, Double> = emptyMap(),
     /**
+     * The newest second, epoch seconds, the server had sent lines live in before this connection,
+     * and a key for each of them ([liveLineKey]): catching up from it asks from its start and
+     * drops these.
+     */
+    val lastLiveSecond: Long = 0L,
+    val lastLiveSecondKeys: Set<String> = emptySet(),
+    /**
      * SOCKS proxy to tunnel this connection through. Default [ProxyConfig] has
      * type NONE (direct connection)
      */

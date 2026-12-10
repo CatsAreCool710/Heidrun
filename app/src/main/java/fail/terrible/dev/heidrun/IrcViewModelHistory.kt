@@ -323,7 +323,15 @@ internal fun IrcViewModel.requestHistoryCatchup(
     // held message's second would be skipped: by time, ask from just before that second, the overlap
     // dropped as copies. Not after a line not shown, as a page of only joins and quits, nor after
     // what it had caught up to: either would only bring those back again.
-    val askFromMs = if (held != null && heldMs != null && held.id >= 0 && fromMs == heldMs) heldMs / 1000 * 1000 - 1 else fromMs
+    // Likewise from the start of the second it had caught up to, when the lines sent live in that
+    // second were saved, so they're dropped as they come again, hidden ones too.
+    val savedSecond = rt.client.config.lastLiveSecond
+    val askFromMs = when {
+        held != null && heldMs != null && held.id >= 0 && fromMs == heldMs -> heldMs / 1000 * 1000 - 1
+        liveSeen != null && fromMs == liveSeen && savedSecond > 0L && Math.floorDiv(liveSeen, 1000L) == savedSecond -> savedSecond * 1000 - 1
+        else -> fromMs
+    }
+    val overlapsSaved = savedSecond > 0L && askFromMs != null && Math.floorDiv(askFromMs + 1, 1000L) == savedSecond
     val fromTs = askFromMs?.let { runCatching { ChatHistoryController.anchorTimestamp(it) }.getOrNull() }
     val toTs = to?.let { runCatching { ChatHistoryController.anchorTimestamp(it.timeMs) }.getOrNull() }
 
@@ -340,8 +348,9 @@ internal fun IrcViewModel.requestHistoryCatchup(
                     toTimestamp = toTs,
                     toMsgId = to.msgId.takeUnless { byTime },
                     limit = limit,
+                    overlapsLastSecond = overlapsSaved,
                 )
-                else -> rt.client.requestChatHistoryAfter(target, fromTs, fromMsgId, limit)
+                else -> rt.client.requestChatHistoryAfter(target, fromTs, fromMsgId, limit, overlapsSaved)
             }
         }.getOrNull()
         if (request != null) {

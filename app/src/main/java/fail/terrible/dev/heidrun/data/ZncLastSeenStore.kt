@@ -61,6 +61,44 @@ class ZncLastSeenStore(context: Context, private val scope: CoroutineScope) {
     @Synchronized
     fun noteCaughtUp(netId: String, buffer: String, timeMs: Long) = bump(caughtUpKey(netId, buffer), timeMs)
 
+    private val secondPrefs = context.getSharedPreferences("heidrun_last_live_second", Context.MODE_PRIVATE)
+    private val lastSecond = HashMap<String, Pair<Long, Set<String>>>()
+    private var secondsLoaded = false
+    private var secondSaveJob: Job? = null
+
+    /** The newest second [netId]'s server sent lines live in, and a key for each; see [noteLiveSecond]. */
+    @Synchronized
+    fun lastLiveSecond(netId: String): Pair<Long, Set<String>> {
+        loadSeconds()
+        return lastSecond[netId] ?: (0L to emptySet())
+    }
+
+    /** Records that [netId]'s server sent the lines [keys] live in second [sec]. */
+    @Synchronized
+    fun noteLiveSecond(netId: String, sec: Long, keys: Set<String>) {
+        loadSeconds()
+        if (sec < (lastSecond[netId]?.first ?: 0L)) return
+        lastSecond[netId] = sec to keys
+        if (secondSaveJob?.isActive == true) return
+        secondSaveJob = scope.launch(Dispatchers.IO) {
+            delay(5_000L)
+            val snapshot = synchronized(this@ZncLastSeenStore) { HashMap(lastSecond) }
+            secondPrefs.edit().apply {
+                for ((net, v) in snapshot) putString(net, (listOf(v.first.toString()) + v.second).joinToString("\n"))
+            }.apply()
+        }
+    }
+
+    private fun loadSeconds() {
+        if (secondsLoaded) return
+        secondsLoaded = true
+        for ((net, v) in secondPrefs.all) {
+            val lines = (v as? String)?.split('\n') ?: continue
+            val sec = lines.firstOrNull()?.toLongOrNull() ?: continue
+            lastSecond[net] = sec to lines.drop(1).toSet()
+        }
+    }
+
     /** How far each of [netId]'s buffers had caught up, in epoch seconds, keyed by lower-cased name. */
     @Synchronized
     fun caughtUpForNetwork(netId: String): Map<String, Double> {

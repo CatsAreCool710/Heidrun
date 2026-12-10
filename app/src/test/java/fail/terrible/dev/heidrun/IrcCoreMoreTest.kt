@@ -345,4 +345,24 @@ class IrcCoreMoreTest {
         assertNull(c.parseMaskType("everything"))
         assertNull(c.parseMaskType(null))
     }
+
+    @Test
+    fun aCatchUpFromTheSavedSecondDropsWhatCameLiveInItEvenHidden() {
+        // Asked from that second's start, as soju's log files keep only whole seconds: what came
+        // live in it comes again, a nick change too, which nothing shown could be matched with.
+        val sec = 1_800_000_000L
+        val at = java.time.format.DateTimeFormatter.ISO_INSTANT.format(java.time.Instant.ofEpochSecond(sec))
+        val nick = ":carol!c@h NICK carol2"
+        val h = harness(caps = "echo-message batch server-time message-tags draft/chathistory", configure = {
+            it.copy(lastLiveSecond = sec, lastLiveSecondKeys = setOfNotNull(IrcParser().parse(nick)?.let(::liveLineKey)))
+        })
+        h.run { h.client.requestChatHistoryAfter("#c", "2027-01-15T07:59:59.999Z", null, 50, overlapsLastSecond = true) }
+        h.server.send(":srv BATCH +s chathistory #c")
+        h.server.send("@batch=s;time=$at $nick")
+        h.server.send("@batch=s;time=$at :bob!b@h PRIVMSG #c :missed in that second")
+        h.server.send(":srv BATCH -s")
+        h.sync("done")
+        assertTrue(h.events.any { it is IrcEvent.ChatMessage && it.text == "missed in that second" })
+        assertFalse(h.events.any { it is IrcEvent.NickChanged })
+    }
 }

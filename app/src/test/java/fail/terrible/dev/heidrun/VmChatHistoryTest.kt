@@ -286,6 +286,34 @@ class VmChatHistoryTest : VmTest() {
         assertFalse(h.buffer("#c")!!.historyGapOpen)
     }
 
+    @Test
+    fun theSecondCaughtUpToIsAskedForAgainWithoutWhatCameLiveInIt() {
+        // soju's log files keep whole seconds, and its live times are cut to them too, so a line
+        // after the last one seen, in the same second, is only fetched by asking from its start.
+        val h = app(caps = caps, welcome = byTimestamp)
+        h.join("#c", "bob")
+        request(h, "#c", 0)
+        reply(h, "#c", emptyList())
+        val sec = System.currentTimeMillis() / 1000 - 2
+        fun at(s: Long) = iso.format(java.time.Instant.ofEpochSecond(s))
+        h.hear("@time=${at(sec - 1)} :bob!b@h PRIVMSG #c :said live")
+        h.hear("@time=${at(sec)} :dave!d@h JOIN #c")
+        val daveLines = { h.lines("#c").count { "dave" in it } }
+        h.waitFor { daveLines() == 1 && h.vm.zncLastSeen.lastLiveSecond(h.netId).first == sec }
+        h.server.drop()
+        h.waitFor(timeoutMs = 3 * TEST_TIMEOUT_MS) { requests(h, "#c").any { it.startsWith("CHATHISTORY AFTER #c ") } }
+        val after = requests(h, "#c").first { it.startsWith("CHATHISTORY AFTER #c ") }
+        val from = java.time.Instant.parse(after.substringAfter("timestamp=").substringBefore(' ')).toEpochMilli()
+        assertTrue(after, from < sec * 1000)
+        // The join seen live comes again with the line missed in its second.
+        h.server.send(":srv BATCH +s chathistory #c")
+        h.server.send("@batch=s;time=${at(sec)} :dave!d@h JOIN #c")
+        h.server.send("@batch=s;time=${at(sec)} :bob!b@h PRIVMSG #c :missed in that second")
+        h.hear(":srv BATCH -s")
+        h.waitFor { h.lines("#c").contains("missed in that second") }
+        assertEquals(1, daveLines())
+    }
+
     /** Saves that #c had caught up to [ms] on an earlier connection, as if Heidrun had been closed since. */
     private fun caughtUpBefore(ms: Long) {
         androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()

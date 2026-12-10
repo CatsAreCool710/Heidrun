@@ -647,6 +647,19 @@ class IrcClient(val config: IrcConfig) {
      */
     @Volatile var onLiveServerTime: ((Long) -> Unit)? = null
 
+    /**
+     * Called with the newest second the server sent live lines in, epoch seconds, and a key for
+     * each line in it, of any kind, shown or not: saved, so catching up can ask again from that
+     * second's start and drop these. See [liveLineKey].
+     */
+    @Volatile var onLiveSecond: ((Long, Set<String>) -> Unit)? = null
+
+    /** The newest second lines were sent live in, and their keys. */
+    private var liveSecond = 0L
+    /** Targets whose catch-up asked from the start of the saved second, until its reply ends. */
+    private val overlapTargets: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val liveSecondKeys = LinkedHashSet<String>()
+
     /** Called once ZNC has played every buffer, so they're caught up to the live conversation. */
     @Volatile var onPlaybackDone: (() -> Unit)? = null
 
@@ -1541,6 +1554,31 @@ class IrcClient(val config: IrcConfig) {
         }
     }
 
+    /** Adds [msg], sent live at [timeMs], to the newest second's keys, starting afresh in a later second. */
+    private fun noteLiveSecond(msg: IrcMessage, timeMs: Long) {
+        val key = liveLineKey(msg) ?: return
+        val sec = Math.floorDiv(timeMs, 1000L)
+        if (sec < liveSecond) return
+        if (sec > liveSecond) { liveSecond = sec; liveSecondKeys.clear() }
+        if (liveSecondKeys.size >= MAX_LIVE_SECOND_KEYS || !liveSecondKeys.add(key)) return
+        onLiveSecond?.invoke(sec, liveSecondKeys.toSet())
+    }
+
+    /**
+     * Whether [msg], in the reply to a catch-up that asked from the saved second, was already sent live in the second saved before
+     * this connection: catching up asks again from that second's start, as a store may keep only
+     * whole seconds, as soju's log files do, so these come back.
+     */
+    private fun seenInLastSecond(msg: IrcMessage): Boolean {
+        if (config.lastLiveSecondKeys.isEmpty() || overlapTargets.isEmpty()) return false
+        val batch = msg.tags["batch"] ?: return false
+        val target = chathistoryBatchTargets[batch] ?: return false
+        if (casefold(target) !in overlapTargets) return false
+        val t = parseServerTimeMs(msg.tags) ?: return false
+        if (Math.floorDiv(t, 1000L) != config.lastLiveSecond) return false
+        return liveLineKey(msg)?.let { it in config.lastLiveSecondKeys } == true
+    }
+
     /**
      * Max age of a [PendingBan] before it's discarded. A nick's WHOIS normally completes
      * in < 1 s on a healthy connection; 10 s is generous enough to cover a bouncer
@@ -2129,10 +2167,12 @@ class IrcClient(val config: IrcConfig) {
         toTimestamp: String? = null,
         toMsgId: String? = null,
         limit: Int = 50,
+        overlapsLastSecond: Boolean = false,
     ): HistoryRequest? {
         if (!hasChathistoryCap()) return null
         val a = historySelector(fromTimestamp, fromMsgId) ?: return null
         val b = historySelector(toTimestamp, toMsgId) ?: return null
+        if (overlapsLastSecond && a.startsWith("timestamp=")) overlapTargets.add(casefold(target))
         return sendHistory("BETWEEN", target, a, b, limit)
     }
 
@@ -2147,10 +2187,12 @@ class IrcClient(val config: IrcConfig) {
         target: String,
         afterTimestamp: String?,
         afterMsgId: String? = null,
-        limit: Int = 100
+        limit: Int = 100,
+        overlapsLastSecond: Boolean = false,
     ): HistoryRequest? {
         if (!hasChathistoryCap()) return null
         val anchor = historySelector(afterTimestamp, afterMsgId) ?: return null
+        if (overlapsLastSecond && anchor.startsWith("timestamp=")) overlapTargets.add(casefold(target))
         return sendHistory("AFTER", target, anchor, null, limit)
     }
 
@@ -2864,6 +2906,7 @@ class IrcClient(val config: IrcConfig) {
         batchLabels.clear()
         chathistoryBatchLines.clear()
         chathistoryBatchNewest.clear()
+        overlapTargets.clear()
         synchronized(pendingSearches) { pendingSearches.clear() }
         searchBatches.clear()
         pendingVerifyAccount = null
@@ -2974,6 +3017,7 @@ class IrcClient(val config: IrcConfig) {
 				// whether to display it. Whether a batch was empty is a fact about the wire,
 				// not about how many of its lines we chose to show.
 				countChathistoryLine(msg.tags)
+				if (seenInLastSecond(msg)) continue
 				closeModeReplyBefore(msg)
 				noteQueryAnswer(msg)
 
@@ -3224,6 +3268,7 @@ class IrcClient(val config: IrcConfig) {
 						val closingLines = chathistoryBatchLines.remove(id) ?: 0
 						val closingNewest = chathistoryBatchNewest.remove(id)
 						chathistoryBatchTargets.remove(id)?.let {
+							overlapTargets.remove(casefold(it))
 							send(IrcEvent.HistoryBatchEnd(it, closingLabel, closingLines, closingNewest?.first, closingNewest?.second))
 						}
 						closeSearchBatch(this, id)
@@ -3353,6 +3398,7 @@ class IrcClient(val config: IrcConfig) {
 				// Stamped well before now is a playback without a batch, as ZNC's can be.
 				if (!playbackHistory && serverTimeMs != null && serverTimeMs >= serverNowMs(nowMs) - 15_000L) {
 					onLiveServerTime?.invoke(serverTimeMs)
+					noteLiveSecond(msg, serverTimeMs)
 				}
 
 				// server numerics (MOTD/WHOIS/errors/etc)
@@ -3620,4 +3666,26 @@ internal fun registeredOnlyMode(chanModes: String?, wallchops: Boolean): Char? {
         'r' in plain -> 'r'
         else -> null
     }
+}
+
+/** Most lines kept from one second for [IrcClient.onLiveSecond]. */
+private const val MAX_LIVE_SECOND_KEYS = 500
+
+/**
+ * What identifies [msg] when it's sent again from history: its command, sender and what it said
+ * or did, the same whether live or rebuilt from a log that kept only the text, as soju's does.
+ * Null for a line history doesn't hold.
+ */
+internal fun liveLineKey(msg: IrcMessage): String? {
+    val nick = msg.prefixNick()?.lowercase(java.util.Locale.ROOT) ?: return null
+    val p = msg.allParams
+    val detail = when (msg.command) {
+        "PRIVMSG", "NOTICE", "TOPIC" -> p.lastOrNull() ?: return null
+        "NICK", "JOIN", "PART" -> p.firstOrNull()?.lowercase(java.util.Locale.ROOT) ?: return null
+        "KICK" -> p.take(2).joinToString(" ").lowercase(java.util.Locale.ROOT)
+        "QUIT" -> ""
+        "MODE" -> p.joinToString(" ")
+        else -> return null
+    }
+    return "${msg.command} $nick $detail"
 }

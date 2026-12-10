@@ -125,6 +125,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Finding across all conversations lands on the right line after moving to another conversation, instead of near it where lines are drawn together.
 - The Jump to unread button no longer stays when the first unread message is already on screen, or comes back when you reach the end after reading past it.
 - Catching up on reconnecting no longer shows an old nick change, join or other event again each time: it starts after the newest line the server sent while connected, of any kind and whether shown or not, not after the newest message.
+- On soju or another server with chat history, private messages sent while you were away now come back when more than 50 conversations have history: Heidrun asked for the 50 that had been quiet longest instead of the 50 most recently active.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

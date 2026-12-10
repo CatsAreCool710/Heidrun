@@ -2482,14 +2482,15 @@ class IrcClient(val config: IrcConfig) {
     /**
      * Ask for the targets with stored history (CHATHISTORY TARGETS), to find buffers, PMs
      * especially, that gained messages while offline. Replies arrive as [IrcEvent.HistoryTarget].
-     * Only with draft/chathistory.
+     * Only with draft/chathistory. Now goes first: the limit counts from the first bound, as
+     * for BETWEEN, so the server keeps the most recently active targets, not the oldest.
      */
     suspend fun requestChatHistoryTargets(limit: Int = 50) {
         if (!hasChathistoryCap()) return
         if (!historyTimestampOk()) return
         val from = historyEpochTimestamp()
         val now = historyTimestamp(java.time.Instant.now())
-        sendRaw("${labelTag()}CHATHISTORY TARGETS timestamp=$from timestamp=$now ${clampHistoryLimit(limit)}")
+        sendRaw("${labelTag()}CHATHISTORY TARGETS timestamp=$now timestamp=$from ${clampHistoryLimit(limit)}")
     }
 
     /** Send a CTCP request, framed in \u0001. Returns the send id as [privmsg] does. */

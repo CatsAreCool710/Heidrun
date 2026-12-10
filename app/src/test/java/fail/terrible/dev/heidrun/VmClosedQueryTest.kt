@@ -36,6 +36,16 @@ class VmClosedQueryTest : VmTest() {
     private fun VmHarness.isOpen(name: String) = key(name) in vm.state.value.buffers
     private fun VmHarness.listed(name: String, time: String) = hear(":srv CHATHISTORY TARGETS $name timestamp=$time")
 
+    @Test
+    fun theMostRecentlyActiveConversationsAreAskedFor() {
+        // The limit counts from the first bound, so now goes first, or soju lists the oldest.
+        val h = soju()
+        h.waitFor { h.server.pending().any { it.startsWith("CHATHISTORY TARGETS ") } }
+        val bounds = Regex("timestamp=(\\S+)").findAll(h.server.pending().first { it.startsWith("CHATHISTORY TARGETS ") })
+            .map { java.time.Instant.parse(it.groupValues[1]) }.toList()
+        assertTrue(bounds.toString(), bounds[0] > bounds[1])
+    }
+
     /** bob's [time] line, replayed in a batch of [type]. */
     private fun VmHarness.replayed(type: String, time: String) {
         hear(":srv BATCH +r1 $type bob")

@@ -647,6 +647,9 @@ class IrcClient(val config: IrcConfig) {
      */
     @Volatile var onLiveServerTime: ((Long) -> Unit)? = null
 
+    /** Called once ZNC has played every buffer, so they're caught up to the live conversation. */
+    @Volatile var onPlaybackDone: (() -> Unit)? = null
+
     /** Record the sender of [msg] from its `nick!user@host` prefix and account tag; a NICK carries over. */
     private fun noteSender(msg: IrcMessage) {
         val prefix = msg.prefix ?: return
@@ -2976,6 +2979,10 @@ class IrcClient(val config: IrcConfig) {
 					// the token only feeds the lag readout. Servers that don't echo our token just
 					// show no lag figure.
 					val payload = msg.trailing ?: msg.params.lastOrNull() ?: ""
+					if (payload == ZNC_PLAYED_TOKEN) {
+						onPlaybackDone?.invoke()
+						continue
+					}
 					val tok = pendingLagPingToken
 					val sentAt = pendingLagPingSentAtMs
 					if (tok != null && sentAt != null && payload == tok) {

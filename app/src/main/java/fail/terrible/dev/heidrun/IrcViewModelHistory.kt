@@ -296,10 +296,11 @@ internal fun IrcViewModel.requestHistoryCatchup(
     // After leaving a channel, what was missed starts when we left, which is later than
     // the last message held when the channel was quiet.
     val leftAt = if (after == null && !needsMsgId) leftChannelAtMs.remove(key) else null
-    // Nor before the newest line the server sent live last time, of any kind, shown or not:
-    // everything before it had arrived, and joins, nick changes and the like are replayed
+    // Nor before what it had caught up to last time, by the newest line the server sent live
+    // once it had, of any kind, shown or not: joins, nick changes and the like are replayed
     // too. Not for a buffer holding nothing, which starts from the newest page instead.
-    val liveSeen = (rt.client.config.lastLiveSeen * 1000).roundToLong()
+    val caughtUp = rt.client.config.caughtUpTo[splitKey(key).second.lowercase(java.util.Locale.ROOT)] ?: 0.0
+    val liveSeen = (caughtUp * 1000).roundToLong()
         .takeIf { after == null && !needsMsgId && it > 0L && (held != null || leftAt != null) }
     val fromMs = when {
         liveSeen != null && liveSeen > maxOf(held?.timeMs ?: 0L, leftAt ?: 0L) -> liveSeen
@@ -351,6 +352,7 @@ internal fun IrcViewModel.onCatchupPage(page: CatchupPage) {
     val anchored = (catchupAnchorMs[page.bufferKey] ?: 0L) > 0L
     if (page.complete || page.lines < page.requested || !anchored) {
         clearHistoryGap(page.bufferKey)
+        markCaughtUp(page.bufferKey)
         return
     }
     // A full page that ended where the last one started means the requests are going in
@@ -367,6 +369,38 @@ internal fun IrcViewModel.onCatchupPage(page: CatchupPage) {
         netId, page.bufferKey, page.target, page.round + 1,
         claimSlot = false, after = next, limit = page.requested,
     )
+}
+
+/**
+ * [key] has caught up: everything up to the live conversation has arrived. From now on each line
+ * its network sends live says how far, saved for catching up from next time. Until then, as
+ * while a catch-up runs, stops at a gap, or wasn't made, the time saved before is kept, so
+ * nothing in between is skipped if Heidrun is closed meanwhile.
+ */
+internal fun IrcViewModel.markCaughtUp(key: String) {
+    caughtUpBuffers.add(key)
+    val (netId, name) = splitKey(key)
+    liveServerMs[netId]?.let { zncLastSeen.noteCaughtUp(netId, name, it) }
+}
+
+/**
+ * ZNC has played [netId]'s buffers: every conversation, and every channel we're in, has caught
+ * up. A channel kept while detached is played on its own when it's joined again.
+ */
+internal fun IrcViewModel.markZncPlayed(netId: String) {
+    val st = _state.value
+    for (k in st.buffers.keys) {
+        if (!k.startsWith("$netId::")) continue
+        if (isChannelOnNet(netId, splitKey(k).second) && k !in st.nicklists) continue
+        markCaughtUp(k)
+    }
+}
+
+/** [netId]'s server sent a line live at [timeMs]: each of its caught-up buffers has caught up to it. */
+internal fun IrcViewModel.noteLiveLine(netId: String, timeMs: Long) {
+    liveServerMs.merge(netId, timeMs, ::maxOf)
+    val prefix = "$netId::"
+    for (k in caughtUpBuffers) if (k.startsWith(prefix)) zncLastSeen.noteCaughtUp(netId, k.removePrefix(prefix), timeMs)
 }
 
 /** Fetch [channel]'s history once its saved log has been read, so the anchor is known. */

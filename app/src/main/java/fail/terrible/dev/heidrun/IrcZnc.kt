@@ -246,14 +246,19 @@ internal suspend fun IrcClient.zncPlayAll() {
     val from = if (config.zncPlayback == ZncPlayback.ALL) 0.0 else zncNewestSeen()
     zncCommandLine("*playback", "PLAY * ${zncTime(from)}")?.let { sendBackground(it) }
     if (config.zncClearAfterPlayback) zncCommandLine("*playback", "CLEAR *")?.let { sendBackground(it) }
+    // ZNC answers this only once the playback is sent, so the answer says it's all in.
+    sendBackground("PING :$ZNC_PLAYED_TOKEN")
 }
+
+/** The PING sent after asking for ZNC's playback, whose answer means it has all arrived. */
+internal const val ZNC_PLAYED_TOKEN = "heidrun-played"
 
 /**
  * The newest line seen on this network, in epoch seconds, now or saved from before; 0 for none.
- * Any line seen live counts, a join or nick change as well as a message, shown or not.
+ * Any line seen live once caught up counts, a join or nick change as well as a message, shown or not.
  */
 internal fun IrcClient.zncNewestSeen(): Double =
-    (zncLastSeen.values + config.zncLastSeen.values + config.lastLiveSeen).maxOrNull() ?: 0.0
+    (zncLastSeen.values + config.zncLastSeen.values + config.caughtUpTo.values).maxOrNull() ?: 0.0
 
 /**
  * A playback time as ZNC's playback module reads it: epoch seconds with milliseconds. A

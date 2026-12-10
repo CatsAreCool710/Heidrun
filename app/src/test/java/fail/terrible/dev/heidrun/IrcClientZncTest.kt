@@ -32,15 +32,18 @@ class IrcClientZncTest {
 
     private val harnesses = mutableListOf<IrcTestHarness>()
 
-    private fun znc(mode: ZncPlayback = ZncPlayback.MISSED, seen: Map<String, Double> = emptyMap(), clear: Boolean = false, live: Double = 0.0) =
+    private fun znc(
+        mode: ZncPlayback = ZncPlayback.MISSED, seen: Map<String, Double> = emptyMap(), clear: Boolean = false,
+        caughtUp: Map<String, Double> = emptyMap(), setup: (IrcClient) -> Unit = {},
+    ) =
         IrcTestHarness(ZNC_CAPS, configure = {
-            it.copy(bouncerKind = BouncerKind.ZNC, zncPlayback = mode, zncLastSeen = seen, zncClearAfterPlayback = clear, lastLiveSeen = live)
-        }).also { harnesses += it }
+            it.copy(bouncerKind = BouncerKind.ZNC, zncPlayback = mode, zncLastSeen = seen, zncClearAfterPlayback = clear, caughtUpTo = caughtUp)
+        }, setup = setup).also { harnesses += it }
 
     @Test
-    fun playbackStartsAfterTheNewestLineSeenLiveOfAnyKind() {
-        // A nick change seen after the last message isn't played again.
-        val h = znc(seen = mapOf("#chan" to 1200.25), live = 1300.5)
+    fun playbackStartsAfterWhatItHadCaughtUpTo() {
+        // A nick change seen after the last message, once caught up, isn't played again.
+        val h = znc(seen = mapOf("#chan" to 1200.25), caughtUp = mapOf("#chan" to 1300.5))
         assertEquals("ZNC *playback PLAY * 1300.501", h.server.expect { it.startsWith("ZNC *playback") })
         h.run { h.client.sendRaw("JOIN #chan") }
         h.server.expect { it == "JOIN #chan" }
@@ -62,6 +65,16 @@ class IrcClientZncTest {
         h.server.send(":me!u@h JOIN #chan")
         h.server.send("PING :done")
         assertEquals("PONG :done", h.server.expect { playback(it) || it.startsWith("PONG") })
+    }
+
+    @Test
+    fun thePlaybackIsKnownToBeInOnceZncAnswersThePingAfterIt() {
+        var done = false
+        val h = znc(setup = { it.onPlaybackDone = { done = true } })
+        // The PING goes after the playback is asked for, so ZNC sends the playback first; the
+        // test server answers it, as ZNC does.
+        h.server.expect { it.startsWith("ZNC *playback PLAY *") }
+        h.waitFor { done }
     }
 
     @Test

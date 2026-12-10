@@ -31,7 +31,7 @@ import java.util.Locale
  * When each buffer on a ZNC network last had a line, in epoch seconds, so playback asks only
  * for what came in since. ZNC's playback module doesn't tell clients this; it's taken from the
  * server-time of the lines themselves. Saved a few seconds after a change, not on every line.
- * Also the newest line each network sent live, which chat history catches up from too.
+ * Also how far each buffer had caught up, which chat history catches up from too.
  */
 class ZncLastSeenStore(context: Context, private val scope: CoroutineScope) {
     private val prefs = context.getSharedPreferences("heidrun_znc_last_seen", Context.MODE_PRIVATE)
@@ -51,21 +51,22 @@ class ZncLastSeenStore(context: Context, private val scope: CoroutineScope) {
     @Synchronized
     fun note(netId: String, buffer: String, timeMs: Long) = bump(key(netId, buffer), timeMs)
 
-    /** Kept apart from the buffers', so [forNetwork] doesn't list it as one. */
-    private fun liveKey(netId: String) = "live\n" + netId
+    /** Kept apart from the buffers' own, so [forNetwork] doesn't list them. */
+    private fun caughtUpKey(netId: String, buffer: String) = "live\n" + key(netId, buffer)
 
     /**
-     * Records a line [netId]'s server sent live at [timeMs], by its server-time, whatever kind of
-     * line and whether shown or not: everything on that network before it has arrived.
+     * Records that everything [netId]'s server sent for [buffer] up to [timeMs], by server-time,
+     * has arrived: a line sent live once the buffer had caught up, of any kind, shown or not.
      */
     @Synchronized
-    fun noteLive(netId: String, timeMs: Long) = bump(liveKey(netId), timeMs)
+    fun noteCaughtUp(netId: String, buffer: String, timeMs: Long) = bump(caughtUpKey(netId, buffer), timeMs)
 
-    /** The newest line [netId]'s server sent live, in epoch seconds, or null if none is known. */
+    /** How far each of [netId]'s buffers had caught up, in epoch seconds, keyed by lower-cased name. */
     @Synchronized
-    fun liveSeen(netId: String): Double? {
+    fun caughtUpForNetwork(netId: String): Map<String, Double> {
         load()
-        return seen[liveKey(netId)]
+        val prefix = "live\n$netId\n"
+        return seen.filterKeys { it.startsWith(prefix) }.mapKeys { it.key.removePrefix(prefix) }
     }
 
     private fun bump(k: String, timeMs: Long) {

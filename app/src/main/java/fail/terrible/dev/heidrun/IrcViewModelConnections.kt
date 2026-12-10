@@ -907,7 +907,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
                     ctcpUserinfoReply = st.settings.ctcpUserinfoReply,
                     partMessage = st.settings.partMessage,
                     zncLastSeen = if (profile.bouncerKind != BouncerKind.PLAIN) zncLastSeen.forNetwork(netId) else emptyMap(),
-                    lastLiveSeen = zncLastSeen.liveSeen(netId) ?: 0.0,
+                    caughtUpTo = zncLastSeen.caughtUpForNetwork(netId),
                 ).let { c ->
                     // ECDSA login signs with this network's key in Android Keystore.
                     val sasl = c.sasl
@@ -1021,6 +1021,9 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     for ((k, v) in lastLoggedServerMs) {
         if (k.startsWith("$netId::")) loggedBeforeConnectMs.merge(k, v, ::maxOf)
     }
+    // Nothing is caught up on a new connection until its catch-up or playback says so.
+    liveServerMs.remove(netId)
+    caughtUpBuffers.removeAll { it.startsWith("$netId::") }
 
     val client = IrcClient(cfg.copy(pinnedNetwork = chosenNetwork))
     // Set before the connect coroutine starts so the handshake itself is logged, which
@@ -1028,7 +1031,8 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     client.rawLogEnabled = _state.value.settings.rawLog
     client.nickRegainEnabled = _state.value.settings.nickRegainEnabled
     client.ctcpIgnored = { nick, userHost -> isIgnoredSender(netId, nick, IgnoreType.CTCP, userHost) }
-    client.onLiveServerTime = { zncLastSeen.noteLive(netId, it) }
+    client.onLiveServerTime = { noteLiveLine(netId, it) }
+    client.onPlaybackDone = { markZncPlayed(netId) }
     // Wire localized status text into the protocol engine (and its session).
     client.strings = { id, args -> appContext.getString(id, *args) }
     client.deviceVars = { name -> sharedVar(name) }

@@ -310,6 +310,8 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             if (isMe) {
                 val leftKey = resolveBufferKey(netId, ev.channel)
                 chatHistory.releaseCatchup(leftKey)
+                // Out of it, what's said there doesn't arrive, however much else does.
+                caughtUpBuffers.remove(leftKey)
                 leftChannelAtMs[leftKey] = ev.timeMs ?: System.currentTimeMillis()
                 val pendingKey = popPendingCloseForChannel(netId, ev.channel)
                 // Closed with its history deleted: what came in before the part went too.
@@ -467,6 +469,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 if (!victimIsMe) forgetAwayIfUnseen(netId, ev.victim)
                 if (victimIsMe) {
                     chatHistory.releaseCatchup(chanKey)
+                    caughtUpBuffers.remove(chanKey)
                     leftChannelAtMs[chanKey] = ev.timeMs ?: System.currentTimeMillis()
                     chanNickCase[chanKey] = mutableMapOf()
                     chanNickStatus[chanKey] = mutableMapOf()

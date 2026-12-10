@@ -213,14 +213,29 @@ class VmChatHistoryTest : VmTest() {
         assertTrue(h.lines("#c").none { it == gapText(h) })
     }
 
+    /** Saves that #c had caught up to [ms] on an earlier connection, as if Heidrun had been closed since. */
+    private fun caughtUpBefore(ms: Long) {
+        androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+            .getSharedPreferences("heidrun_znc_last_seen", android.content.Context.MODE_PRIVATE)
+            .edit().putString("live\ntest\n#c", (ms / 1000.0).toString()).commit()
+    }
+
+    /** How far #c is saved as caught up, in milliseconds. */
+    private fun caughtUpTo(h: VmHarness) =
+        h.vm.zncLastSeen.caughtUpForNetwork(h.netId)["#c"]?.let { Math.round(it * 1000) }
+
+    /** A line sent live in #c now, once it's shown, so anything it was going to change has. */
+    private fun liveLine(h: VmHarness) {
+        h.hear("@time=${iso.format(java.time.Instant.now())} :bob!b@h PRIVMSG #c :live now")
+        h.waitFor { h.lines("#c").contains("live now") }
+    }
+
     @Test
-    fun catchingUpStartsAfterTheLastLineSeenLiveOfAnyKind() {
+    fun catchingUpStartsAfterWhatItHadCaughtUpTo() {
         // Last time, a nick change came in half an hour after the newest message kept: it's not
         // asked for again, as a nick change that wasn't kept would be shown again on each connect.
         val seenLive = System.currentTimeMillis() - 1_800_000
-        androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
-            .getSharedPreferences("heidrun_znc_last_seen", android.content.Context.MODE_PRIVATE)
-            .edit().putString("live\ntest", (seenLive / 1000.0).toString()).commit()
+        caughtUpBefore(seenLive)
         val (h, _) = joinWithKept()
         val first = request(h, "#c", 0)
         assertTrue(first, first.startsWith("CHATHISTORY AFTER #c ") &&
@@ -228,13 +243,44 @@ class VmChatHistoryTest : VmTest() {
     }
 
     @Test
-    fun whatsSeenLiveIsNotedThoughNotShown() {
+    fun onceCaughtUpWhatsSeenLiveIsNotedThoughNotShown() {
         val h = app(caps = caps, settings = { copy(hideNickChanges = true) })
         h.join("#c", "bob")
+        request(h, "#c", 0)
+        reply(h, "#c", emptyList())
         val at = System.currentTimeMillis()
         h.hear("@time=${iso.format(java.time.Instant.ofEpochMilli(at))} :bob!b@h NICK bobby")
-        h.waitFor { h.vm.zncLastSeen.liveSeen(h.netId)?.let { (it * 1000).toLong() >= at - 1 } == true }
+        h.waitFor { (caughtUpTo(h) ?: 0L) >= at }
         assertTrue(h.lines("#c").none { "bobby" in it })
+    }
+
+    @Test
+    fun whileStillCatchingUpWhatItHadCaughtUpToIsKept() {
+        // As if Heidrun were closed now, or #c were past the most caught up at once: the next
+        // connect must still ask for what's between.
+        val before = System.currentTimeMillis() - 1_800_000
+        caughtUpBefore(before)
+        val (h, _) = joinWithKept()
+        request(h, "#c", 0)
+        liveLine(h)
+        assertEquals(before, caughtUpTo(h))
+    }
+
+    @Test
+    fun aCatchUpLeftWithAGapKeepsWhatItHadCaughtUpTo() {
+        val before = System.currentTimeMillis() - 1_800_000
+        caughtUpBefore(before)
+        val (h, _) = joinWithKept()
+        var at = before
+        for (round in 0 until ChatHistoryController.MAX_CATCHUP_ROUNDS) {
+            val req = request(h, "#c", round)
+            val limit = req.substringAfterLast(' ').toInt()
+            reply(h, "#c", (1..limit).map { at + it * 1000L to "r$round-$it" })
+            at += limit * 1000L
+        }
+        h.waitFor { h.buffer("#c")!!.historyGapOpen }
+        liveLine(h)
+        assertEquals(before, caughtUpTo(h))
     }
 
     @Test

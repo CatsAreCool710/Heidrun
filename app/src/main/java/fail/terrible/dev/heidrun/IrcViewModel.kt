@@ -136,6 +136,14 @@ class IrcViewModel(
     internal val loggedBeforeConnectMs: MutableMap<String, Long> =
         java.util.concurrent.ConcurrentHashMap()
 
+    /** Per network, the server-time of the newest line its server sent live on this connection. */
+    internal val liveServerMs: MutableMap<String, Long> =
+        java.util.concurrent.ConcurrentHashMap()
+
+    /** Buffers caught up on this connection: everything up to the live conversation has arrived. */
+    internal val caughtUpBuffers: MutableSet<String> =
+        java.util.concurrent.ConcurrentHashMap.newKeySet()
+
     /** A disk scrollback read in progress. [key] follows the buffer if it is renamed meanwhile. */
     internal class ScrollbackLoad(val startedAtMs: Long, @Volatile var key: String)
 

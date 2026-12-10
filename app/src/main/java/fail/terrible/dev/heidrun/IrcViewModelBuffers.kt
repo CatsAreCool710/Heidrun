@@ -818,6 +818,7 @@ internal fun IrcViewModel.renameBufferState(from: String, to: String) {
     catchupCursor.remove(from)?.let { catchupCursor[to] = it }
     joinStartId.remove(from)?.let { joinStartId[to] = it }
     leftChannelAtMs.remove(from)?.let { leftChannelAtMs[to] = it }
+    if (caughtUpBuffers.remove(from)) caughtUpBuffers.add(to)
     pendingJoinCatchups.remove(from)?.let { pendingJoinCatchups[to] = it }
     lastLoggedServerMs.remove(from)?.let { lastLoggedServerMs.merge(to, it, ::maxOf) }
     loggedBeforeConnectMs.remove(from)?.let { loggedBeforeConnectMs.merge(to, it, ::maxOf) }
@@ -957,6 +958,7 @@ internal fun IrcViewModel.removeBuffer(key: String) {
     dropPendingReactions(key)
     joinStartId.remove(key)
     leftChannelAtMs.remove(key)
+    caughtUpBuffers.remove(key)
     catchupCursor.remove(key)
     pendingJoinCatchups.remove(key)
     dropDeferredReplays(key)

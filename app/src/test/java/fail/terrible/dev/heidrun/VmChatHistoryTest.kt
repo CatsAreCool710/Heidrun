@@ -271,6 +271,21 @@ class VmChatHistoryTest : VmTest() {
         assertTrue(next, from < second)
     }
 
+    @Test
+    fun nothingAfterAMsgidTheServerNoLongerHasIsAskedAgainByTime() {
+        // Ergo and UnrealIRCd answer nothing after a msgid they've dropped, as one from a saved log.
+        val (h, kept) = joinWithKept()
+        val first = request(h, "#c", 0)
+        assertTrue(first, " msgid=k1 " in first)
+        reply(h, "#c", emptyList())
+        val second = request(h, "#c", 1)
+        assertTrue(second, " timestamp=" in second && " msgid=" !in second)
+        assertTrue(second, java.time.Instant.parse(second.substringAfter("timestamp=").substringBefore(' ')).toEpochMilli() <= kept)
+        reply(h, "#c", listOf(kept + 1000 to "missed"))
+        h.waitFor { h.lines("#c").contains("missed") }
+        assertFalse(h.buffer("#c")!!.historyGapOpen)
+    }
+
     /** Saves that #c had caught up to [ms] on an earlier connection, as if Heidrun had been closed since. */
     private fun caughtUpBefore(ms: Long) {
         androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()

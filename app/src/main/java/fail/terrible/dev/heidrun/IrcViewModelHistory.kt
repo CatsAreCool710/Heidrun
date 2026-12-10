@@ -277,6 +277,7 @@ internal fun IrcViewModel.requestHistoryCatchup(
     after: UiMessage? = null,
     limit: Int = ChatHistoryController.PAGE_SIZE,
     maxSlots: Int = ChatHistoryController.MAX_CATCHUP_TARGETS,
+    byTime: Boolean = false,
 ) {
     val rt = runtimes[netId] ?: return
     if (!rt.client.supportsChatHistory()) return
@@ -309,7 +310,7 @@ internal fun IrcViewModel.requestHistoryCatchup(
         leftAt != null && (heldMs == null || leftAt > heldMs) -> leftAt
         else -> heldMs
     }
-    val fromMsgId = if (held != null && fromMs == heldMs) held.msgId else null
+    val fromMsgId = if (held != null && fromMs == heldMs && !byTime) held.msgId else null
     // The far end: the oldest message this session saw arrive live, which bounds the
     // gap on both sides. Absent until traffic arrives, which is usually a moment after
     // connecting, and absent for a buffer whose catch-up beat the first message to it.
@@ -337,14 +338,14 @@ internal fun IrcViewModel.requestHistoryCatchup(
                     fromTimestamp = fromTs,
                     fromMsgId = fromMsgId,
                     toTimestamp = toTs,
-                    toMsgId = to.msgId,
+                    toMsgId = to.msgId.takeUnless { byTime },
                     limit = limit,
                 )
                 else -> rt.client.requestChatHistoryAfter(target, fromTs, fromMsgId, limit)
             }
         }.getOrNull()
         if (request != null) {
-            chatHistory.expectCatchup(key, target, request.label, request.limit, round)
+            chatHistory.expectCatchup(key, target, request.label, request.limit, round, request.byMsgId)
         }
     }
 }
@@ -357,6 +358,16 @@ internal fun IrcViewModel.requestHistoryCatchup(
 internal fun IrcViewModel.onCatchupPage(page: CatchupPage) {
     // A LATEST page had no gap to fill: older messages are reached by scrolling up.
     val anchored = (catchupAnchorMs[page.bufferKey] ?: 0L) > 0L
+    // Nothing after a msgid can mean the server no longer has it, as Ergo and UnrealIRCd answer
+    // for one they've dropped, so ask again by its time before taking it as caught up.
+    val (netId, _) = splitKey(page.bufferKey)
+    if (page.lines == 0 && page.byMsgId && anchored && runtimes[netId]?.client?.acceptsHistoryTimestamps() == true) {
+        requestHistoryCatchup(
+            netId, page.bufferKey, page.target, page.round,
+            claimSlot = false, after = catchupCursor[page.bufferKey], limit = page.requested, byTime = true,
+        )
+        return
+    }
     if (page.complete || page.lines < page.requested || !anchored) {
         clearHistoryGap(page.bufferKey)
         markCaughtUp(page.bufferKey)
@@ -374,7 +385,6 @@ internal fun IrcViewModel.onCatchupPage(page: CatchupPage) {
         markHistoryGap(page.bufferKey)
         return
     }
-    val (netId, _) = splitKey(page.bufferKey)
     requestHistoryCatchup(
         netId, page.bufferKey, page.target, page.round + 1,
         claimSlot = false, after = next, limit = page.requested,

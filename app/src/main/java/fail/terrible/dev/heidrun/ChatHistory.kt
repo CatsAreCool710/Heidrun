@@ -93,6 +93,8 @@ data class CatchupPage(
     val complete: Boolean,
     /** Which request of this catch-up it answers, counting from zero. */
     val round: Int,
+    /** True when the request was anchored on a msgid, which a server may no longer have. */
+    val byMsgId: Boolean = false,
     /** The newest message the reply carried, shown or not, where the next page starts. */
     val newest: UiMessage? = null,
     /**
@@ -158,6 +160,7 @@ class ChatHistoryController(
         val label: String?,
         val requested: Int,
         val round: Int,
+        val byMsgId: Boolean = false,
         val registeredMs: Long = System.currentTimeMillis(),
         var complete: Boolean = false,
         var receiving: Boolean = false,
@@ -289,6 +292,7 @@ class ChatHistoryController(
                     lines = lines,
                     complete = match.batch.complete,
                     round = match.batch.round,
+                    byMsgId = match.batch.byMsgId,
                     newest = match.batch.newest,
                     newestLineMs = newestMs,
                     newestLineMsgId = newestMsgId,
@@ -349,12 +353,12 @@ class ChatHistoryController(
      * Note that a catch-up reply is expected for [bufferKey], so [resolve] can tell it apart
      * from a backfill's and report it as a [CatchupPage] when it closes.
      */
-    fun expectCatchup(bufferKey: String, target: String, label: String?, requested: Int, round: Int) {
+    fun expectCatchup(bufferKey: String, target: String, label: String?, requested: Int, round: Int, byMsgId: Boolean = false) {
         val now = System.currentTimeMillis()
         // A reply that never came must not sit here waiting to match an unrelated batch.
         foreignBatches.removeAll { now - it.registeredMs > FOREIGN_BATCH_TTL_MS }
         if (foreignBatches.size >= MAX_FOREIGN_BATCHES) foreignBatches.removeAt(0)
-        foreignBatches.add(ForeignBatch(bufferKey, target, label, requested, round))
+        foreignBatches.add(ForeignBatch(bufferKey, target, label, requested, round, byMsgId))
     }
 
     /**

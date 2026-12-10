@@ -2033,7 +2033,8 @@ class IrcClient(val config: IrcConfig) {
      * without labeled-response. [limit] is the count sent after the server's ceiling, which
      * a short reply is measured against.
      */
-    data class HistoryRequest(val label: String?, val limit: Int)
+    /** A history request sent: its label, its limit, and whether it was anchored on a msgid. */
+    data class HistoryRequest(val label: String?, val limit: Int, val byMsgId: Boolean = false)
 
     /** True when a WHO can fetch every member's host and account in one WHOX reply. */
     fun whoxAvailable(): Boolean = whoxSupported && config.capPrefs.whox
@@ -2094,7 +2095,7 @@ class IrcClient(val config: IrcConfig) {
         val tag = if (label != null) "@label=$label " else ""
         val mid = if (second != null) "$first $second" else first
         sendBackground("${tag}CHATHISTORY $sub $target $mid $effective")
-        return HistoryRequest(label, effective)
+        return HistoryRequest(label, effective, byMsgId = first.startsWith("msgid="))
     }
 
     /**

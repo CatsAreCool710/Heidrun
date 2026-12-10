@@ -94,7 +94,8 @@ internal suspend fun IrcClient.onJoin(
             ) {
                 val fold = casefold(chan)
                 val from = if (config.zncPlayback == ZncPlayback.ALL) 0.0
-                    else zncLastSeen[fold] ?: config.zncLastSeen[fold] ?: zncNewestSeen()
+                    // No earlier than the newest line seen live, of any kind, before connecting.
+                    else maxOf(zncLastSeen[fold] ?: config.zncLastSeen[fold] ?: zncNewestSeen(), config.lastLiveSeen)
                 historyExpectUntil[fold] = nowMs + 15_000L
                 zncCommandLine("*playback", "PLAY $chan ${zncTime(from)}")?.let { sendBackground(it) }
             }

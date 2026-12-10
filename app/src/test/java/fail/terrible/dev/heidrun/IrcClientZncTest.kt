@@ -32,10 +32,21 @@ class IrcClientZncTest {
 
     private val harnesses = mutableListOf<IrcTestHarness>()
 
-    private fun znc(mode: ZncPlayback = ZncPlayback.MISSED, seen: Map<String, Double> = emptyMap(), clear: Boolean = false) =
+    private fun znc(mode: ZncPlayback = ZncPlayback.MISSED, seen: Map<String, Double> = emptyMap(), clear: Boolean = false, live: Double = 0.0) =
         IrcTestHarness(ZNC_CAPS, configure = {
-            it.copy(bouncerKind = BouncerKind.ZNC, zncPlayback = mode, zncLastSeen = seen, zncClearAfterPlayback = clear)
+            it.copy(bouncerKind = BouncerKind.ZNC, zncPlayback = mode, zncLastSeen = seen, zncClearAfterPlayback = clear, lastLiveSeen = live)
         }).also { harnesses += it }
+
+    @Test
+    fun playbackStartsAfterTheNewestLineSeenLiveOfAnyKind() {
+        // A nick change seen after the last message isn't played again.
+        val h = znc(seen = mapOf("#chan" to 1200.25), live = 1300.5)
+        assertEquals("ZNC *playback PLAY * 1300.501", h.server.expect { it.startsWith("ZNC *playback") })
+        h.run { h.client.sendRaw("JOIN #chan") }
+        h.server.expect { it == "JOIN #chan" }
+        h.server.send(":me!u@h JOIN #chan")
+        assertEquals("ZNC *playback PLAY #chan 1300.501", h.server.expect { it.startsWith("ZNC *playback") })
+    }
 
     @After
     fun tearDown() = harnesses.forEach { it.close() }

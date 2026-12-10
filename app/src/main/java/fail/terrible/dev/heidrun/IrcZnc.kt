@@ -248,9 +248,12 @@ internal suspend fun IrcClient.zncPlayAll() {
     if (config.zncClearAfterPlayback) zncCommandLine("*playback", "CLEAR *")?.let { sendBackground(it) }
 }
 
-/** The newest line seen on this network, in epoch seconds, now or saved from before; 0 for none. */
+/**
+ * The newest line seen on this network, in epoch seconds, now or saved from before; 0 for none.
+ * Any line seen live counts, a join or nick change as well as a message, shown or not.
+ */
 internal fun IrcClient.zncNewestSeen(): Double =
-    (zncLastSeen.values + config.zncLastSeen.values).maxOrNull() ?: 0.0
+    (zncLastSeen.values + config.zncLastSeen.values + config.lastLiveSeen).maxOrNull() ?: 0.0
 
 /**
  * A playback time as ZNC's playback module reads it: epoch seconds with milliseconds. A

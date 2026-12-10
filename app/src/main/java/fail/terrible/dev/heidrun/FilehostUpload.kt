@@ -24,6 +24,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.nio.charset.StandardCharsets
 import java.util.Base64
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /**
  * Upload client for soju.im/FILEHOST (draft/FILEHOST): POST the file to the advertised URL with the
@@ -72,9 +73,9 @@ internal object FilehostUpload {
     }
 
     /**
-     * True when [a] and [b] plausibly belong to the same operator: equal, one a subdomain of
-     * the other, or siblings under a parent that is not a bare two-letter-TLD suffix such as
-     * co.uk. A heuristic without a public suffix list, erring towards false.
+     * True when [a] and [b] belong to the same operator: equal, or under the same registrable
+     * domain by the public suffix list, so siblings under a shared suffix such as co.uk or
+     * duckdns.org, each someone else's, are not.
      */
     fun sameSite(a: String, b: String): Boolean {
         val x = a.lowercase().trimEnd('.')
@@ -82,13 +83,12 @@ internal object FilehostUpload {
         if (x.isEmpty() || y.isEmpty()) return false
         if (x == y) return true
         if (isIpLiteral(x) || isIpLiteral(y)) return false
-        if (x.endsWith(".$y") || y.endsWith(".$x")) return true
-        val px = x.substringAfter('.', "")
-        val py = y.substringAfter('.', "")
-        if (px.isEmpty() || px != py) return false
-        val labels = px.split('.')
-        return labels.size >= 3 || (labels.size == 2 && labels[1].length > 2)
+        val site = registrableDomain(x) ?: return false
+        return site == registrableDomain(y)
     }
+
+    private fun registrableDomain(host: String): String? =
+        runCatching { "https://$host/".toHttpUrlOrNull()?.topPrivateDomain() }.getOrNull()
 
     private fun isIpLiteral(host: String): Boolean =
         host.contains(':') || host.all { it.isDigit() || it == '.' }

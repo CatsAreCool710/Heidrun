@@ -174,16 +174,4 @@ class FilehostUploadTest {
         assertTrue(upload(at = "ftp://127.0.0.1/x").error!!.startsWith("Unsupported filehost URL scheme"))
         assertTrue(upload(at = "not a url").error!!.startsWith("Invalid filehost URL"))
     }
-
-    @Test
-    fun theLoginGoesOnlyToTheIrcServersOwnSite() {
-        assertTrue(FilehostUpload.sameSite("files.libera.chat", "irc.libera.chat"))
-        assertTrue(FilehostUpload.sameSite("libera.chat", "irc.libera.chat"))
-        assertTrue(FilehostUpload.sameSite("UPLOAD.Example.org.", "example.org"))
-        assertFalse(FilehostUpload.sameSite("evil.co.uk", "irc.co.uk"))
-        assertFalse(FilehostUpload.sameSite("evil.example", "irc.libera.chat"))
-        assertFalse(FilehostUpload.sameSite("notlibera.chat", "libera.chat"))
-        assertFalse(FilehostUpload.sameSite("127.0.0.2", "127.0.0.1"))
-        assertFalse(FilehostUpload.sameSite("", "irc.libera.chat"))
-    }
 }

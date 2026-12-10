@@ -96,6 +96,17 @@ class IrcClientZncTest {
     }
 
     @Test
+    fun aRejoinedChannelWithBracketsInItsNameUsesItsOwnTime() {
+        // Under rfc1459 [ folds to {, but the saved times are filed under the name lower-cased.
+        val h = znc(seen = mapOf("#dev[ops]" to 1200.25, "#other" to 1500.0))
+        h.server.expect { it.startsWith("ZNC *playback PLAY *") }
+        h.run { h.client.sendRaw("JOIN #dev[ops]") }
+        h.server.expect { it == "JOIN #dev[ops]" }
+        h.server.send(":me!u@h JOIN #dev[ops]")
+        assertEquals("ZNC *playback PLAY #dev[ops] 1200.251", h.server.expect { it.startsWith("ZNC *playback") })
+    }
+
+    @Test
     fun withoutThePlaybackModuleARejoinAsksForNothing() {
         // Without it, ZNC plays a detached channel's buffer on the rejoin by itself.
         val h = IrcTestHarness(ZNC_CAPS.split(' ').filterNot { it == "znc.in/playback" }.joinToString(" "), configure = {

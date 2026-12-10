@@ -293,6 +293,8 @@ internal fun IrcViewModel.requestHistoryCatchup(
         ?: buf?.messages
             ?.filter { usable(it) && (it.fromLog || it.id < heldBefore) }
             ?.maxByOrNull { it.timeMs }
+    // A line sent here is shown at the phone's time; its echo says when the server had it.
+    val heldMs = held?.let { it.echoedMs ?: it.timeMs }
     // After leaving a channel, what was missed starts when we left, which is later than
     // the last message held when the channel was quiet.
     val leftAt = if (after == null && !needsMsgId) leftChannelAtMs.remove(key) else null
@@ -303,11 +305,11 @@ internal fun IrcViewModel.requestHistoryCatchup(
     val liveSeen = (caughtUp * 1000).roundToLong()
         .takeIf { after == null && !needsMsgId && it > 0L && (held != null || leftAt != null) }
     val fromMs = when {
-        liveSeen != null && liveSeen > maxOf(held?.timeMs ?: 0L, leftAt ?: 0L) -> liveSeen
-        leftAt != null && (held == null || leftAt > held.timeMs) -> leftAt
-        else -> held?.timeMs
+        liveSeen != null && liveSeen > maxOf(heldMs ?: 0L, leftAt ?: 0L) -> liveSeen
+        leftAt != null && (heldMs == null || leftAt > heldMs) -> leftAt
+        else -> heldMs
     }
-    val fromMsgId = if (held != null && fromMs == held.timeMs) held.msgId else null
+    val fromMsgId = if (held != null && fromMs == heldMs) held.msgId else null
     // The far end: the oldest message this session saw arrive live, which bounds the
     // gap on both sides. Absent until traffic arrives, which is usually a moment after
     // connecting, and absent for a buffer whose catch-up beat the first message to it.
@@ -315,7 +317,7 @@ internal fun IrcViewModel.requestHistoryCatchup(
         ?.takeIf { usable(it) && fromMs != null && it.timeMs > fromMs }
 
     catchupAnchorMs[key] = fromMs ?: 0L
-    if (held != null && fromMs == held.timeMs) catchupCursor[key] = held
+    if (held != null && fromMs == heldMs) catchupCursor[key] = held
     val fromTs = fromMs?.let { runCatching { ChatHistoryController.anchorTimestamp(it) }.getOrNull() }
     val toTs = to?.let { runCatching { ChatHistoryController.anchorTimestamp(it.timeMs) }.getOrNull() }
 

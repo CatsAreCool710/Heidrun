@@ -229,6 +229,27 @@ class VmChatHistoryTest : VmTest() {
         assertFalse(h.buffer("#c")!!.historyGapOpen)
     }
 
+    /** The welcome of a server that takes only timestamps as history references, as soju. */
+    private val byTimestamp = listOf(":srv 001 me :Welcome", ":srv 005 me CHANTYPES=# PREFIX=(ov)@+ MSGREFTYPES=timestamp :are supported", ":srv 376 me :End of MOTD")
+
+    @Test
+    fun aLineOfYoursIsCaughtUpFromByTheServersTimeNotThePhones() {
+        val h = app(caps = caps, welcome = byTimestamp, echoes = false)
+        h.join("#c", "bob")
+        request(h, "#c", 0)
+        reply(h, "#c", emptyList())
+        h.vm.sendInput("brb", h.vm.bufKey(h.netId, "#c"))
+        h.sent { it.startsWith("PRIVMSG #c :brb") }
+        // The phone's clock is 20 seconds ahead of the server's.
+        val echoedAt = System.currentTimeMillis() - 20_000
+        h.hear("@time=${iso.format(java.time.Instant.ofEpochMilli(echoedAt))};msgid=own1 :me!u@h PRIVMSG #c :brb")
+        h.server.drop()
+        h.waitFor(timeoutMs = 3 * TEST_TIMEOUT_MS) { requests(h, "#c").any { it.startsWith("CHATHISTORY AFTER #c ") } }
+        val after = requests(h, "#c").first { it.startsWith("CHATHISTORY AFTER #c ") }
+        val from = java.time.Instant.parse(after.substringAfter("timestamp=").substringBefore(' ')).toEpochMilli()
+        assertTrue("$after, echoed ${iso.format(java.time.Instant.ofEpochMilli(echoedAt))}", from <= echoedAt)
+    }
+
     /** Saves that #c had caught up to [ms] on an earlier connection, as if Heidrun had been closed since. */
     private fun caughtUpBefore(ms: Long) {
         androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()

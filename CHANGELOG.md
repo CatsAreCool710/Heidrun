@@ -130,6 +130,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Catching up on a channel after a netsplit or other burst of joins and quits no longer stops at them and marks a gap: the next page is asked for after the newest line of any kind, so the messages after the burst arrive.
 - Two messages with the same words from the same person a moment apart, such as lol said twice, both show when caught up on or played back, as they did live, instead of one being taken for a copy of the other: each has its own message ID.
 - When the last message before a reconnect was one of yours, catching up starts from when the server had it, not from your phone's clock, so a reply sent just after it is no longer skipped when the phone's clock runs ahead.
+- On soju, catching up no longer skips messages sent in the same second as the last one fetched: its log files keep whole seconds, so Heidrun now asks from the start of that second and drops the copies.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

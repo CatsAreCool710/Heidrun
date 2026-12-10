@@ -250,6 +250,27 @@ class VmChatHistoryTest : VmTest() {
         assertTrue("$after, echoed ${iso.format(java.time.Instant.ofEpochMilli(echoedAt))}", from <= echoedAt)
     }
 
+    @Test
+    fun aPageEndingInsideASecondIsFollowedOnFromThatSecondsStart() {
+        // soju's log files keep whole seconds, and AFTER is strict: asking after a page's last
+        // line would skip the others stored in its second.
+        val h = app(caps = caps, welcome = byTimestamp) { copy(keepHistory = true) }
+        val kept = System.currentTimeMillis() - 3_600_000
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                h.vm.history.add(h.netId, "#c", UiMessage(id = 0, timeMs = kept, from = "bob", text = "kept line", msgId = "k1"))
+            }
+        }
+        h.join("#c", "bob")
+        val limit = request(h, "#c", 0).substringAfterLast(' ').toInt()
+        val second = (kept / 1000 + 10) * 1000
+        // The last two lines of a full page share a second.
+        reply(h, "#c", (1..limit).map { i -> second + minOf(i - limit + 1, 0) * 1000L to "line $i" })
+        val next = request(h, "#c", 1)
+        val from = java.time.Instant.parse(next.substringAfter("timestamp=").substringBefore(' ')).toEpochMilli()
+        assertTrue(next, from < second)
+    }
+
     /** Saves that #c had caught up to [ms] on an earlier connection, as if Heidrun had been closed since. */
     private fun caughtUpBefore(ms: Long) {
         androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()

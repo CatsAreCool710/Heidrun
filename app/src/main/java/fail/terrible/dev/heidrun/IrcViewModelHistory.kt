@@ -318,7 +318,12 @@ internal fun IrcViewModel.requestHistoryCatchup(
 
     catchupAnchorMs[key] = fromMs ?: 0L
     if (held != null && fromMs == heldMs) catchupCursor[key] = held
-    val fromTs = fromMs?.let { runCatching { ChatHistoryController.anchorTimestamp(it) }.getOrNull() }
+    // A store may keep whole seconds, as soju's log files do, and AFTER is strict, so lines in the
+    // held message's second would be skipped: by time, ask from just before that second, the overlap
+    // dropped as copies. Not after a line not shown, as a page of only joins and quits, nor after
+    // what it had caught up to: either would only bring those back again.
+    val askFromMs = if (held != null && heldMs != null && held.id >= 0 && fromMs == heldMs) heldMs / 1000 * 1000 - 1 else fromMs
+    val fromTs = askFromMs?.let { runCatching { ChatHistoryController.anchorTimestamp(it) }.getOrNull() }
     val toTs = to?.let { runCatching { ChatHistoryController.anchorTimestamp(it.timeMs) }.getOrNull() }
 
     viewModelScope.launch {

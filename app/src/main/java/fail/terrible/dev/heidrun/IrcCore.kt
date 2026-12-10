@@ -640,6 +640,13 @@ class IrcClient(val config: IrcConfig) {
      */
     @Volatile var ctcpIgnored: ((nick: String, userHost: String?) -> Boolean)? = null
 
+    /**
+     * Given the server-time of each line the server sends live, of any kind and whether it's
+     * shown or not, so catching up next time starts after it. Not for replayed lines: those
+     * are one buffer's, and say nothing of the others.
+     */
+    @Volatile var onLiveServerTime: ((Long) -> Unit)? = null
+
     /** Record the sender of [msg] from its `nick!user@host` prefix and account tag; a NICK carries over. */
     private fun noteSender(msg: IrcMessage) {
         val prefix = msg.prefix ?: return
@@ -3326,6 +3333,10 @@ class IrcClient(val config: IrcConfig) {
 					(openPlaybackBatches.size == 1 && serverTimeMs != null && serverTimeMs < (serverNowMs(nowMs) - 15_000L))
 
 				val isHistory = playbackHistory || isHeuristicHistory(null, serverTimeMs, nowMs) // Target will be set per-event
+				// Stamped well before now is a playback without a batch, as ZNC's can be.
+				if (!playbackHistory && serverTimeMs != null && serverTimeMs >= serverNowMs(nowMs) - 15_000L) {
+					onLiveServerTime?.invoke(serverTimeMs)
+				}
 
 				// server numerics (MOTD/WHOIS/errors/etc)
 				var numericText = formatNumeric(msg)

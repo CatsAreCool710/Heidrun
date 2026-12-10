@@ -31,6 +31,7 @@ import java.util.Locale
  * When each buffer on a ZNC network last had a line, in epoch seconds, so playback asks only
  * for what came in since. ZNC's playback module doesn't tell clients this; it's taken from the
  * server-time of the lines themselves. Saved a few seconds after a change, not on every line.
+ * Also the newest line each network sent live, which chat history catches up from too.
  */
 class ZncLastSeenStore(context: Context, private val scope: CoroutineScope) {
     private val prefs = context.getSharedPreferences("heidrun_znc_last_seen", Context.MODE_PRIVATE)
@@ -48,9 +49,27 @@ class ZncLastSeenStore(context: Context, private val scope: CoroutineScope) {
 
     /** Records a line in [buffer] at [timeMs], if it's newer than the last one seen. */
     @Synchronized
-    fun note(netId: String, buffer: String, timeMs: Long) {
+    fun note(netId: String, buffer: String, timeMs: Long) = bump(key(netId, buffer), timeMs)
+
+    /** Kept apart from the buffers', so [forNetwork] doesn't list it as one. */
+    private fun liveKey(netId: String) = "live\n" + netId
+
+    /**
+     * Records a line [netId]'s server sent live at [timeMs], by its server-time, whatever kind of
+     * line and whether shown or not: everything on that network before it has arrived.
+     */
+    @Synchronized
+    fun noteLive(netId: String, timeMs: Long) = bump(liveKey(netId), timeMs)
+
+    /** The newest line [netId]'s server sent live, in epoch seconds, or null if none is known. */
+    @Synchronized
+    fun liveSeen(netId: String): Double? {
         load()
-        val k = key(netId, buffer)
+        return seen[liveKey(netId)]
+    }
+
+    private fun bump(k: String, timeMs: Long) {
+        load()
         val secs = timeMs / 1000.0
         if ((seen[k] ?: 0.0) >= secs) return
         seen[k] = secs

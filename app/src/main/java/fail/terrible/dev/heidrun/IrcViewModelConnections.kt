@@ -907,6 +907,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
                     ctcpUserinfoReply = st.settings.ctcpUserinfoReply,
                     partMessage = st.settings.partMessage,
                     zncLastSeen = if (profile.bouncerKind != BouncerKind.PLAIN) zncLastSeen.forNetwork(netId) else emptyMap(),
+                    lastLiveSeen = zncLastSeen.liveSeen(netId) ?: 0.0,
                 ).let { c ->
                     // ECDSA login signs with this network's key in Android Keystore.
                     val sasl = c.sasl
@@ -1027,6 +1028,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     client.rawLogEnabled = _state.value.settings.rawLog
     client.nickRegainEnabled = _state.value.settings.nickRegainEnabled
     client.ctcpIgnored = { nick, userHost -> isIgnoredSender(netId, nick, IgnoreType.CTCP, userHost) }
+    client.onLiveServerTime = { zncLastSeen.noteLive(netId, it) }
     // Wire localized status text into the protocol engine (and its session).
     client.strings = { id, args -> appContext.getString(id, *args) }
     client.deviceVars = { name -> sharedVar(name) }

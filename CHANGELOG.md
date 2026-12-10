@@ -124,6 +124,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A topic being written in channel tools or the topic editor is kept when someone changes the channel's topic meanwhile, instead of being replaced.
 - Finding across all conversations lands on the right line after moving to another conversation, instead of near it where lines are drawn together.
 - The Jump to unread button no longer stays when the first unread message is already on screen, or comes back when you reach the end after reading past it.
+- Catching up on reconnecting no longer shows an old nick change, join or other event again each time: it starts after the newest line the server sent while connected, of any kind and whether shown or not, not after the newest message.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

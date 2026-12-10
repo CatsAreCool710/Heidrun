@@ -262,6 +262,11 @@ data class IrcConfig(
      */
     val zncLastSeen: Map<String, Double> = emptyMap(),
     /**
+     * The newest line the server sent live before this connection, of any kind, in epoch
+     * seconds; 0 for none. Everything before it had arrived, so catching up starts no earlier.
+     */
+    val lastLiveSeen: Double = 0.0,
+    /**
      * SOCKS proxy to tunnel this connection through. Default [ProxyConfig] has
      * type NONE (direct connection)
      */

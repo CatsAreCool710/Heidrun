@@ -31,6 +31,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
+import kotlin.math.roundToLong
 import android.os.Build
 import kotlinx.coroutines.job
 
@@ -295,7 +296,13 @@ internal fun IrcViewModel.requestHistoryCatchup(
     // After leaving a channel, what was missed starts when we left, which is later than
     // the last message held when the channel was quiet.
     val leftAt = if (after == null && !needsMsgId) leftChannelAtMs.remove(key) else null
+    // Nor before the newest line the server sent live last time, of any kind, shown or not:
+    // everything before it had arrived, and joins, nick changes and the like are replayed
+    // too. Not for a buffer holding nothing, which starts from the newest page instead.
+    val liveSeen = (rt.client.config.lastLiveSeen * 1000).roundToLong()
+        .takeIf { after == null && !needsMsgId && it > 0L && (held != null || leftAt != null) }
     val fromMs = when {
+        liveSeen != null && liveSeen > maxOf(held?.timeMs ?: 0L, leftAt ?: 0L) -> liveSeen
         leftAt != null && (held == null || leftAt > held.timeMs) -> leftAt
         else -> held?.timeMs
     }

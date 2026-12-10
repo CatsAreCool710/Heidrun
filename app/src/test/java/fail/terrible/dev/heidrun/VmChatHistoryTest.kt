@@ -214,6 +214,30 @@ class VmChatHistoryTest : VmTest() {
     }
 
     @Test
+    fun catchingUpStartsAfterTheLastLineSeenLiveOfAnyKind() {
+        // Last time, a nick change came in half an hour after the newest message kept: it's not
+        // asked for again, as a nick change that wasn't kept would be shown again on each connect.
+        val seenLive = System.currentTimeMillis() - 1_800_000
+        androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+            .getSharedPreferences("heidrun_znc_last_seen", android.content.Context.MODE_PRIVATE)
+            .edit().putString("live\ntest", (seenLive / 1000.0).toString()).commit()
+        val (h, _) = joinWithKept()
+        val first = request(h, "#c", 0)
+        assertTrue(first, first.startsWith("CHATHISTORY AFTER #c ") &&
+            " timestamp=${iso.format(java.time.Instant.ofEpochMilli(seenLive))} " in first)
+    }
+
+    @Test
+    fun whatsSeenLiveIsNotedThoughNotShown() {
+        val h = app(caps = caps, settings = { copy(hideNickChanges = true) })
+        h.join("#c", "bob")
+        val at = System.currentTimeMillis()
+        h.hear("@time=${iso.format(java.time.Instant.ofEpochMilli(at))} :bob!b@h NICK bobby")
+        h.waitFor { h.vm.zncLastSeen.liveSeen(h.netId)?.let { (it * 1000).toLong() >= at - 1 } == true }
+        assertTrue(h.lines("#c").none { "bobby" in it })
+    }
+
+    @Test
     fun aCatchUpThatNeverEndsMarksTheGap() {
         val (h, kept) = joinWithKept()
         var at = kept

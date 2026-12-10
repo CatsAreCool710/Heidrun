@@ -97,6 +97,15 @@ class VmSharingTest : VmTest() {
     }
 
     @Test
+    fun aShortcutThatIsntAnIrcNameOpensNoConversation() {
+        val h = inC()
+        h.vm.handleShareIntent(textShare("hi", "conv:${h.netId.lowercase()}::bob timestamp=2099-01-01T00:00:00.000Z"))
+        // It goes to the chooser instead.
+        h.waitFor { h.vm.state.value.pendingShare != null }
+        assertTrue(h.vm.state.value.buffers.keys.none { ' ' in it })
+    }
+
+    @Test
     fun filesToAShortcutWaitToBeAgreedTo() {
         val h = inC()
         h.vm.handleShareIntent(fileShare("content://media/external/images/1", shortcut = NotificationHelper.conversationShortcutId(h.netId, "#c")))

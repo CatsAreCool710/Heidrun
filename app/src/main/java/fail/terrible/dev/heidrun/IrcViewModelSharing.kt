@@ -108,7 +108,8 @@ internal fun IrcViewModel.bufferForShortcutId(id: String): String? {
     val rest = id.removePrefix("conv:")
     for (net in st.networks) {
         val prefix = net.id.lowercase(Locale.ROOT) + "::"
-        if (rest.startsWith(prefix)) return resolveBufferKey(net.id, rest.removePrefix(prefix))
+        // Any app can send this, so only an IRC name opens a conversation.
+        if (rest.startsWith(prefix)) return rest.removePrefix(prefix).takeIf { isIrcName(it) }?.let { resolveBufferKey(net.id, it) }
     }
     return null
 }

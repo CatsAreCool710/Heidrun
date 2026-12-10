@@ -254,11 +254,12 @@ internal suspend fun IrcClient.zncPlayAll() {
 internal const val ZNC_PLAYED_TOKEN = "heidrun-played"
 
 /**
- * The newest line seen on this network, in epoch seconds, now or saved from before; 0 for none.
- * Any line seen live once caught up counts, a join or nick change as well as a message, shown or not.
+ * How far this network had caught up, in epoch seconds; 0 for not yet, so all ZNC holds is
+ * played and what's already here is dropped as a duplicate. Saved only once a playback was all
+ * in, then by any line seen live, a join or nick change as well as a message, shown or not: a
+ * line played back before the connection dropped says nothing of the buffers still to come.
  */
-internal fun IrcClient.zncNewestSeen(): Double =
-    (zncLastSeen.values + config.zncLastSeen.values + config.caughtUpTo.values).maxOrNull() ?: 0.0
+internal fun IrcClient.zncNewestSeen(): Double = config.caughtUpTo.values.maxOrNull() ?: 0.0
 
 /**
  * A playback time as ZNC's playback module reads it: epoch seconds with milliseconds. A

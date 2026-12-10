@@ -276,6 +276,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // ZNC playback starts each buffer from its newest line seen, live or played back.
             if (runtimes[netId]?.client?.isBouncer == true) {
                 zncLastSeen.note(netId, if (!ev.isPrivate || fromMe) ev.target else ev.from, ev.timeMs ?: System.currentTimeMillis())
+                if (ev.isHistory) ev.timeMs?.let { playedServerMs.merge(netId, it, ::maxOf) }
             }
             if (!fromMe && isIgnoredSender(netId, ev.from, if (ev.isPrivate) IgnoreType.PRIVATE else IgnoreType.CHANNEL)) return
             val st = _state.value

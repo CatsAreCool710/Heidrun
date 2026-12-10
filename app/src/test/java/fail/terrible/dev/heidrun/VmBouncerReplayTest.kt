@@ -43,6 +43,36 @@ class VmBouncerReplayTest : VmTest() {
         h.hear(":irc.znc.in BATCH -$id")
     }
 
+    /** The times ZNC's playback was asked to start from, in epoch seconds, first connection first. */
+    private fun playedFrom(h: VmHarness) =
+        h.server.pending().filter { it.startsWith("ZNC *playback PLAY * ") }.map { it.substringAfterLast(' ').toDouble() }
+
+    @Test
+    fun aPlaybackCutOffIsAskedForAgainFromWhereItStarted() {
+        val h = app(caps = caps)
+        h.join("#a", "bob")
+        h.waitFor { playedFrom(h).isNotEmpty() }
+        // #a is played, then the connection drops before the rest is: they're still to come.
+        playback(h, "#a", listOf("bob" to "newest in a"))
+        h.server.drop()
+        h.waitFor(timeoutMs = 3 * TEST_TIMEOUT_MS) { playedFrom(h).size > 1 }
+        assertEquals(playedFrom(h)[0], playedFrom(h)[1], 0.0)
+    }
+
+    @Test
+    fun onceThePlaybackIsAllInTheNextStartsAfterIt() {
+        val h = app(caps = caps)
+        h.join("#a", "bob")
+        h.waitFor { playedFrom(h).isNotEmpty() }
+        val playedAt = System.currentTimeMillis() - 60_000
+        playback(h, "#a", listOf("bob" to "newest in a"))
+        // ZNC's answer to the PING sent after asking: all of the playback is in.
+        h.hear(":srv PONG srv :$ZNC_PLAYED_TOKEN")
+        h.server.drop()
+        h.waitFor(timeoutMs = 3 * TEST_TIMEOUT_MS) { playedFrom(h).size > 1 }
+        assertTrue(playedFrom(h).toString(), playedFrom(h)[1] * 1000 >= playedAt - 1_000)
+    }
+
     @Test
     fun yourOwnLineReplayedIsntShownTwice() {
         val h = app(caps = caps)

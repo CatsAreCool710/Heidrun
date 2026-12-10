@@ -385,14 +385,17 @@ internal fun IrcViewModel.markCaughtUp(key: String) {
 
 /**
  * ZNC has played [netId]'s buffers: every conversation, and every channel we're in, has caught
- * up. A channel kept while detached is played on its own when it's joined again.
+ * up, to the newest line played or seen live, as all of the playback is in. A channel kept while
+ * detached is played on its own when it's joined again.
  */
 internal fun IrcViewModel.markZncPlayed(netId: String) {
     val st = _state.value
+    val upTo = maxOf(liveServerMs[netId] ?: 0L, playedServerMs[netId] ?: 0L)
     for (k in st.buffers.keys) {
         if (!k.startsWith("$netId::")) continue
         if (isChannelOnNet(netId, splitKey(k).second) && k !in st.nicklists) continue
         markCaughtUp(k)
+        if (upTo > 0L) zncLastSeen.noteCaughtUp(netId, splitKey(k).second, upTo)
     }
 }
 

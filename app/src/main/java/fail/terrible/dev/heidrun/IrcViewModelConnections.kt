@@ -1023,6 +1023,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     }
     // Nothing is caught up on a new connection until its catch-up or playback says so.
     liveServerMs.remove(netId)
+    playedServerMs.remove(netId)
     caughtUpBuffers.removeAll { it.startsWith("$netId::") }
 
     val client = IrcClient(cfg.copy(pinnedNetwork = chosenNetwork))

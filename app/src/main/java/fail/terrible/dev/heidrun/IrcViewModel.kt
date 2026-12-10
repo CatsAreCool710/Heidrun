@@ -140,6 +140,10 @@ class IrcViewModel(
     internal val liveServerMs: MutableMap<String, Long> =
         java.util.concurrent.ConcurrentHashMap()
 
+    /** Per network, the server-time of the newest line its bouncer played back on this connection. */
+    internal val playedServerMs: MutableMap<String, Long> =
+        java.util.concurrent.ConcurrentHashMap()
+
     /** Buffers caught up on this connection: everything up to the live conversation has arrived. */
     internal val caughtUpBuffers: MutableSet<String> =
         java.util.concurrent.ConcurrentHashMap.newKeySet()

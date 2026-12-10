@@ -55,16 +55,23 @@ class IrcClientZncTest {
     fun tearDown() = harnesses.forEach { it.close() }
 
     @Test
-    fun everythingIsPlayedOnceFromTheNewestLineSeen() {
-        val h = znc(seen = mapOf("bob" to 1000.0, "#chan" to 1200.25))
+    fun everythingIsPlayedOnceFromWhereItHadCaughtUpTo() {
+        val h = znc(seen = mapOf("bob" to 1000.0, "#chan" to 1200.25), caughtUp = mapOf("bob" to 1100.0, "#chan" to 1150.5))
         // One request for every channel and query, and as ZNC's own command,
         // which ZNC doesn't copy to the network's other clients as it does a PRIVMSG.
+        // Not from the newest line seen: one played back before a drop says nothing of the rest.
         val playback = { it: String -> it.contains("playback", ignoreCase = true) }
-        assertEquals("ZNC *playback PLAY * 1200.251", h.server.expect(playback))
+        assertEquals("ZNC *playback PLAY * 1150.501", h.server.expect(playback))
         // Joining a channel asks for nothing more: the answer to a later PING comes next.
         h.server.send(":me!u@h JOIN #chan")
         h.server.send("PING :done")
         assertEquals("PONG :done", h.server.expect { playback(it) || it.startsWith("PONG") })
+    }
+
+    @Test
+    fun withNothingCaughtUpYetAllOfItIsPlayed() {
+        val h = znc(seen = mapOf("#chan" to 1200.25))
+        assertEquals("ZNC *playback PLAY * 0", h.server.expect { it.startsWith("ZNC *playback") })
     }
 
     @Test

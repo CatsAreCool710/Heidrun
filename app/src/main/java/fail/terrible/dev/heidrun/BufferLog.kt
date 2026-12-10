@@ -89,7 +89,8 @@ data class BufferLog(
         val couldBeReplay =
             origin == MessageOrigin.REPLAY || msg.timeMs < nowMs - REPLAY_SUSPICION_MS
         val duplicateById = knownDuplicate || (msg.msgId != null && seenIds.contains(msg.msgId))
-        val duplicateBySig = !duplicateById && couldBeReplay && matchesKnownSignature(msg, seenSigs, skewSeconds)
+        val duplicateBySig = !duplicateById && couldBeReplay && matchesKnownSignature(msg, seenSigs, skewSeconds) &&
+            !isAnotherMessage(msg, messages, skewSeconds)
 
         if (duplicateById || duplicateBySig) {
             val base = if (duplicateBySig) adoptingId(msg, skewSeconds) else this
@@ -138,7 +139,7 @@ data class BufferLog(
             val sig = signatureOf(m)
             val skew = skewFor(m, isOwn, SIGNATURE_SKEW_SECONDS)
             val knownById = m.msgId != null && ids.contains(m.msgId)
-            val knownBySig = !knownById && matchesKnownSignature(m, sigs, skew)
+            val knownBySig = !knownById && matchesKnownSignature(m, sigs, skew) && !isAnotherMessage(m, adopted.messages, skew, fresh)
             if (knownBySig) adopted = adopted.adoptingId(m, skew)
             if (m.msgId != null) ids = ids.adding(m.msgId)
             sigs = sigs.adding(sig)
@@ -263,8 +264,9 @@ data class BufferLog(
         var sigs = seenSigs
         val fresh = ArrayList<UiMessage>(incoming.size)
         for (m in incoming) {
+            val skew = skewFor(m, isOwn, skewSeconds)
             val known = (m.msgId != null && ids.contains(m.msgId)) ||
-                matchesKnownSignature(m, sigs, skewFor(m, isOwn, skewSeconds))
+                (matchesKnownSignature(m, sigs, skew) && !isAnotherMessage(m, messages, skew, fresh))
             if (m.msgId != null) ids = ids.adding(m.msgId)
             sigs = sigs.adding(signatureOf(m))
             if (!known) fresh.add(m)
@@ -360,6 +362,26 @@ data class BufferLog(
         if (m.from != null && isOwn(m)) maxOf(default, OWN_SIGNATURE_SKEW_SECONDS) else default
 
     /** True when any signature within the clock-skew window is already known. */
+    /**
+     * Whether [msg], though its sender and words match a copy seen, is another message: it has a
+     * msgid, and every copy held near its time carries a different one, as when "lol" is said
+     * twice. A copy with none, from a log or sent here before its echo, may be this one.
+     */
+    private fun isAnotherMessage(msg: UiMessage, held: List<UiMessage>, skewSeconds: Long, more: List<UiMessage> = emptyList()): Boolean {
+        val id = msg.msgId ?: return false
+        val sec = msg.timeMs / 1000
+        val body = normaliseBody(msg)
+        val who = normaliseSender(msg)
+        var matched = false
+        for (m in held.asSequence() + more.asSequence()) {
+            if (kotlin.math.abs(m.timeMs / 1000 - sec) > skewSeconds) continue
+            if (normaliseSender(m) != who || normaliseBody(m) != body) continue
+            if (m.msgId == null || m.msgId == id) return false
+            matched = true
+        }
+        return matched
+    }
+
     private fun matchesKnownSignature(
         msg: UiMessage,
         sigs: PersistentSet<String> = seenSigs,

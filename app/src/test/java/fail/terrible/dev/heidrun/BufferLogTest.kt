@@ -116,4 +116,17 @@ class BufferLogTest {
         assertEquals(listOf("--- earlier ---", "hi"), log.texts)
         assertTrue(log.offer(line(now, null, "--- earlier ---"), MessageOrigin.REPLAY) is BufferLog.Insert.Added)
     }
+
+    @Test
+    fun twoMessagesWithTheSameWordsButTheirOwnIdsBothShow() {
+        // "lol" said twice, replayed: each has its own msgid, so they're two messages.
+        val log = BufferLog().add(line(now, "a", "lol", msgId = "m1"), MessageOrigin.REPLAY)
+        assertTrue(log.offer(line(now + 2_000, "a", "lol", msgId = "m2"), MessageOrigin.REPLAY) is BufferLog.Insert.Added)
+        // Within one page too.
+        val m = BufferLog().merge(listOf(line(now, "a", "lol", msgId = "m1"), line(now + 2_000, "a", "lol", msgId = "m2")), baseCap = 10, maxExtra = 100, growCapacity = false)
+        assertEquals(2, m.log.messages.size)
+        // A copy with no msgid, as from a log, is still taken to be the same message.
+        val logged = BufferLog().add(line(now, "a", "lol"), MessageOrigin.REPLAY)
+        assertTrue(logged.offer(line(now + 1_000, "a", "lol", msgId = "m1"), MessageOrigin.REPLAY) is BufferLog.Insert.Duplicate)
+    }
 }

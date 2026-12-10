@@ -85,7 +85,9 @@ class VmSharingTest : VmTest() {
     fun heidrunsOwnFilesAndPlainPathsArentTaken() {
         val h = inC()
         val own = "content://${h.ctx.packageName}.fileprovider/logs/chat.log"
-        assertTrue(h.vm.handleShareIntent(fileShare(own, "file:///sdcard/secret.txt")))
+        // Nor with a user id before it, which Android drops before opening it.
+        val ownForUser = "content://0@${h.ctx.packageName}.fileprovider/logs/chat.log"
+        assertTrue(h.vm.handleShareIntent(fileShare(own, ownForUser, "file:///sdcard/secret.txt")))
         h.hear(":srv NOTICE me :settled")
         // With nothing usable left, there's nothing to share.
         assertNull(h.vm.state.value.pendingShare)

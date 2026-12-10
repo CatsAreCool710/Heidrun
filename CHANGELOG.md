@@ -144,6 +144,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A script's regex, in $re_match and the other regex functions or in an event header, can no longer freeze Heidrun: some patterns took minutes against the wrong line.
 - A regex in Mute highlights from, or a wildcard in it, the ignore list or a script's event filter, can no longer freeze Heidrun: some took minutes against a nick or line that nearly matched.
 - Your network's password is sent with an upload only to a file host on the network's own site, by the public suffix list. Before, a host under a shared name such as duckdns.org or ddns.net counted as the same site, so evil.duckdns.org could get the password of a bouncer at me.duckdns.org.
+- Another app can no longer have one of Heidrun's own files, such as a chat log, uploaded through a share by writing a user id such as 0@ before Heidrun's file provider in its address.
 
 ## [1.9.7] 2026-12-06
 ### Changed

@@ -54,7 +54,8 @@ internal fun IrcViewModel.handleShareIntent(intent: Intent): Boolean {
         .filter { it.scheme.equals("content", ignoreCase = true) }
         // Never this app's own files: another app could otherwise point a share at our chat logs
         // and have them uploaded, as Android's guidance on URIs from other apps' intents warns.
-        .filterNot { it.authority.equals(appContext.packageName + ".fileprovider", ignoreCase = true) }
+        // By host, as Android drops a user id such as 0@ before the authority when opening one.
+        .filterNot { it.authority?.substringAfterLast('@').equals(appContext.packageName + ".fileprovider", ignoreCase = true) }
         .take(MAX_SHARED_FILES)
     if (text == null && uris.isEmpty()) return true
 

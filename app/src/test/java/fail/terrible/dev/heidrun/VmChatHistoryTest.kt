@@ -213,6 +213,22 @@ class VmChatHistoryTest : VmTest() {
         assertTrue(h.lines("#c").none { it == gapText(h) })
     }
 
+    @Test
+    fun aPageOfOnlyJoinsAndQuitsIsFollowedOnAfterThem() {
+        // As after a netsplit: the events count towards the page, as soju counts them.
+        val (h, kept) = joinWithKept()
+        val limit = request(h, "#c", 0).substringAfterLast(' ').toInt()
+        val id = "b${++batches}"
+        h.server.send(":srv BATCH +$id chathistory #c")
+        (1..limit).forEach { h.server.send("@batch=$id;time=${iso.format(java.time.Instant.ofEpochMilli(kept + it * 1000L))};msgid=$id-$it :u$it!u@h JOIN #c") }
+        h.hear(":srv BATCH -$id")
+        val second = request(h, "#c", 1)
+        assertTrue(second, anchoredOn(second, "$id-$limit", kept + limit * 1000L))
+        reply(h, "#c", listOf(kept + (limit + 1) * 1000L to "after the split"))
+        h.waitFor { h.lines("#c").contains("after the split") }
+        assertFalse(h.buffer("#c")!!.historyGapOpen)
+    }
+
     /** Saves that #c had caught up to [ms] on an earlier connection, as if Heidrun had been closed since. */
     private fun caughtUpBefore(ms: Long) {
         androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()

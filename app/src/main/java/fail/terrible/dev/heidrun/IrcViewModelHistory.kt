@@ -357,7 +357,10 @@ internal fun IrcViewModel.onCatchupPage(page: CatchupPage) {
     }
     // A full page that ended where the last one started means the requests are going in
     // circles, which a server that answers BETWEEN from the far end does.
-    val next = page.newest
+    // After the newest line of any kind: a page of only joins and quits, as after a netsplit,
+    // ends after them, not on the last message before them.
+    val next = page.newest?.takeIf { m -> page.newestLineMs == null || m.timeMs >= page.newestLineMs }
+        ?: page.newestLineMs?.let { UiMessage(id = -1, timeMs = it, from = "", text = "", msgId = page.newestLineMsgId) }
     val advanced = next != null && next.timeMs > (catchupAnchorMs[page.bufferKey] ?: 0L)
     if (next != null && advanced) catchupCursor[page.bufferKey] = next
     if (!advanced || page.round + 1 >= ChatHistoryController.MAX_CATCHUP_ROUNDS) {
@@ -429,7 +432,11 @@ internal fun IrcViewModel.markHistoryGap(key: String) {
         if (buf.historyGapOpen) return@update st
         // The gap follows the last message the catch-up reached.
         val cursor = catchupCursor[key]
-        val cursorAt = cursor?.let { c -> buf.messages.indexOfLast { it.id == c.id || (c.msgId != null && it.msgId == c.msgId) } } ?: -1
+        val cursorAt = cursor?.let { c ->
+            buf.messages.indexOfLast { it.id == c.id || (c.msgId != null && it.msgId == c.msgId) }
+                // A page's newest line that isn't shown, such as a join, is placed by its time.
+                .takeIf { it >= 0 || c.id >= 0 } ?: buf.messages.indexOfLast { it.timeMs <= c.timeMs }
+        } ?: -1
         val at = if (cursorAt >= 0) cursorAt + 1 else buf.messages.size
         val marker = UiMessage(
             id = nextUiMsgId.getAndIncrement(),

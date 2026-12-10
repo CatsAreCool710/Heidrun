@@ -752,11 +752,15 @@ data class Notice(
      * @param lines how many lines the batch carried, whatever their type. This is what "the
      *   server returned an empty batch" means: counting only the lines that become visible
      *   messages reads a batch of nothing but JOIN and PART events as empty.
+     * @param newestMs server-time of the batch's newest line of any kind, shown or not.
+     * @param newestMsgId that line's msgid, if it had one.
      */
     data class HistoryBatchEnd(
         val target: String,
         val label: String? = null,
         val lines: Int = 0,
+        val newestMs: Long? = null,
+        val newestMsgId: String? = null,
     ) : IrcEvent()
 
     /**

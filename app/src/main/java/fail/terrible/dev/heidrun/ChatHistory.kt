@@ -95,6 +95,12 @@ data class CatchupPage(
     val round: Int,
     /** The newest message the reply carried, shown or not, where the next page starts. */
     val newest: UiMessage? = null,
+    /**
+     * Server-time of the reply's newest line of any kind, a join or quit as well as a message,
+     * and its msgid: where the next page starts when that's newer than [newest].
+     */
+    val newestLineMs: Long? = null,
+    val newestLineMsgId: String? = null,
 )
 
 /**
@@ -269,7 +275,7 @@ class ChatHistoryController(
      * it was empty. Counting only the lines that became visible messages read a batch of
      * nothing but joins and parts as empty, retiring the control on the first request.
      */
-    fun onBatchClose(bufferKey: String?, label: String?, lines: Int = 0) {
+    fun onBatchClose(bufferKey: String?, label: String?, lines: Int = 0, newestMs: Long? = null, newestMsgId: String? = null) {
         when (val match = resolve(bufferKey, label, consume = true)) {
             is Match.Ours -> {
                 match.backfill.linesInBatch = lines
@@ -284,6 +290,8 @@ class ChatHistoryController(
                     complete = match.batch.complete,
                     round = match.batch.round,
                     newest = match.batch.newest,
+                    newestLineMs = newestMs,
+                    newestLineMsgId = newestMsgId,
                 )
             )
             Match.None -> Unit

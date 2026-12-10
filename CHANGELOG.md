@@ -127,6 +127,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Catching up on reconnecting no longer shows an old nick change, join or other event again each time: it starts after the newest line the server sent while connected, of any kind and whether shown or not, not after the newest message.
 - On soju or another server with chat history, private messages sent while you were away now come back when more than 50 conversations have history: Heidrun asked for the 50 that had been quiet longest instead of the 50 most recently active.
 - On ZNC, a connection that drops while the playback is arriving no longer loses the rest of it: the next playback starts from where every conversation had caught up, not from the newest line played before the drop, which skipped the channels and private messages still to come. The first connection after updating plays all ZNC holds once; what's already here isn't shown twice.
+- Catching up on a channel after a netsplit or other burst of joins and quits no longer stops at them and marks a gap: the next page is asked for after the newest line of any kind, so the messages after the burst arrive.
 ### Security
 - An +AGE message in a channel is labelled and read as [encrypted], not [encrypted, forward secret]: a channel shares one group key until someone leaves, so only queries are forward secret.
 - Report, Send to the channel's operators, no longer quotes a message from an encrypted channel, or one that came encrypted, in its notice, which isn't encrypted and the server could read.

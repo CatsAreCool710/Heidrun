@@ -1389,6 +1389,8 @@ class IrcClient(val config: IrcConfig) {
 
     /** Lines seen so far inside each open chathistory batch, keyed by batch id. */
     private val chathistoryBatchLines = mutableMapOf<String, Int>()
+    /** Per open chathistory batch, the server-time and msgid of its newest line of any kind. */
+    private val chathistoryBatchNewest = mutableMapOf<String, Pair<Long, String?>>()
 
     /**
      * Target channel of each open playback batch. A replayed QUIT carries no channel of its
@@ -1533,6 +1535,10 @@ class IrcClient(val config: IrcConfig) {
         if (!chathistoryBatchTargets.containsKey(batch)) return
         if (tags.containsKey("draft/chathistory-context")) return
         chathistoryBatchLines[batch] = (chathistoryBatchLines[batch] ?: 0) + 1
+        parseServerTimeMs(tags)?.let { t ->
+            val prev = chathistoryBatchNewest[batch]
+            if (prev == null || t >= prev.first) chathistoryBatchNewest[batch] = t to tags["msgid"]
+        }
     }
 
     /**
@@ -2856,6 +2862,7 @@ class IrcClient(val config: IrcConfig) {
         chathistoryBatchTargets.clear()
         batchLabels.clear()
         chathistoryBatchLines.clear()
+        chathistoryBatchNewest.clear()
         synchronized(pendingSearches) { pendingSearches.clear() }
         searchBatches.clear()
         pendingVerifyAccount = null
@@ -3214,8 +3221,9 @@ class IrcClient(val config: IrcConfig) {
 						playbackBatchTargets.remove(id)
 						val closingLabel = batchLabels.remove(id)
 						val closingLines = chathistoryBatchLines.remove(id) ?: 0
+						val closingNewest = chathistoryBatchNewest.remove(id)
 						chathistoryBatchTargets.remove(id)?.let {
-							send(IrcEvent.HistoryBatchEnd(it, closingLabel, closingLines))
+							send(IrcEvent.HistoryBatchEnd(it, closingLabel, closingLines, closingNewest?.first, closingNewest?.second))
 						}
 						closeSearchBatch(this, id)
 						// CLIENTCERT LIST answers with one batch, empty when nothing is pinned.

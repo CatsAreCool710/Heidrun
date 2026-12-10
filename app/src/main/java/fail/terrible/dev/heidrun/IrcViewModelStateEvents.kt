@@ -306,7 +306,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
 
         is IrcEvent.HistoryBatchEnd -> {
             val key = resolveBufferKey(netId, ev.target)
-            chatHistory.onBatchClose(key, ev.label, ev.lines)
+            chatHistory.onBatchClose(key, ev.label, ev.lines, ev.newestMs, ev.newestMsgId)
             // A replay that nothing followed still gets its boundary drawn. When this
             // batch was a backfill the merge does it instead, so nothing is pending here.
             // Lines still held for the saved log are not in the buffer yet, so the

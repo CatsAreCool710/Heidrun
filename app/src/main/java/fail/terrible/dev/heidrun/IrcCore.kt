@@ -2615,46 +2615,7 @@ class IrcClient(val config: IrcConfig) {
     fun events(): Flow<IrcEvent> = channelFlow {
         send(IrcEvent.Status(tr(R.string.core_connecting)))
 
-        val s = try {
-            withContext(Dispatchers.IO) { openSocket() }
-        } catch (t: Throwable) {
-            // TOFU pin mismatch gets its own structured event so the UI can show the
-            // stored-vs-actual fingerprints and the user can make an informed choice
-            // (legitimate cert renewal vs. suspected MITM).
-            if (t is TlsFingerprintMismatchException) {
-                send(IrcEvent.TlsFingerprintChanged(stored = t.stored, actual = t.actual))
-                sendDisconnectedOnce(
-                    tr(R.string.core_disconnect_tls_fingerprint_changed),
-                    DisconnectCode.TLS_FINGERPRINT_CHANGED,
-                )
-                return@channelFlow
-            }
-            if (t is TlsFingerprintUnconfirmedException) {
-                send(IrcEvent.TlsFingerprintFirstSeen(t.actual))
-                sendDisconnectedOnce(
-                    tr(R.string.core_disconnect_tls_unconfirmed),
-                    DisconnectCode.TLS_FINGERPRINT_UNCONFIRMED,
-                )
-                return@channelFlow
-            }
-            if (t is TlsHostnameMismatchException) {
-                send(IrcEvent.TlsHostnameMismatch(expected = t.expected, sans = t.identities))
-                sendDisconnectedOnce(
-                    tr(R.string.core_disconnect_tls_hostname_mismatch),
-                    DisconnectCode.TLS_HOSTNAME_MISMATCH,
-                )
-                return@channelFlow
-            }
-            val msg = friendlyErrorMessage(t)
-            // One Disconnected event carrying the "Connect failed: …" prefix, which the ViewModel
-            // renders with error styling. Mid-stream socket errors use a "Connection error: …"
-            // prefix the same way.
-            sendDisconnectedOnce(
-                tr(R.string.core_disconnect_connect_failed, msg),
-                connectFailureCode(t),
-            )
-            return@channelFlow
-        }
+        val s = openSocketOrReport() ?: return@channelFlow
 
         socket = s
 
@@ -2719,139 +2680,13 @@ class IrcClient(val config: IrcConfig) {
 
         writeNow = { line -> writeLine(line) }
 
-        val writerJob = launch(Dispatchers.IO) {
-            // flood pacing so bursts don't get us flood-disconnected mid-handshake.
-            // Registration lines are exempt: servers are lenient before 001 and pacing them would
-            // slow every connect. A `floodClock` tracks the virtual time by which the queued penalty
-            // is "paid"; when it runs more than floodBurstMs ahead of now we wait for it to catch up.
-            //
-            // Bouncer connections are exempt.
-            var floodClock = System.currentTimeMillis()
-            // A typed line that arrived while a background unit waited out its pacing, and that
-            // background unit, put back to go after it.
-            var jumped: OutboundUnit? = null
-            var heldBack: OutboundUnit? = null
-            try {
-                while (true) {
-                    // What the user typed, then what scripts and announcements say, then the
-                    // background queries: a held-back automatic line before another one.
-                    val unit = jumped?.also { jumped = null }
-                        ?: outbound.tryReceive().getOrNull()
-                        ?: heldBack?.takeIf { !it.background }?.also { heldBack = null }
-                        ?: outboundAutomatic.tryReceive().getOrNull()
-                        ?: heldBack?.also { heldBack = null }
-                        ?: select<OutboundUnit?> {
-                            // select favours the first clause, so typed lines go first.
-                            outbound.onReceiveCatching { it.getOrNull() }
-                            outboundAutomatic.onReceiveCatching { it.getOrNull() }
-                            outboundBackground.onReceiveCatching { it.getOrNull() }
-                        }
-                        ?: break
-                    if (purged(unit)) continue
-                    if (registered && !unpaced) {
-                        val now = System.currentTimeMillis()
-                        if (floodClock < now) floodClock = now
-                        // Charge the whole unit, then write its lines back-to-back. Pacing
-                        // between them would let other queued commands interleave, which is
-                        // fatal inside a BATCH. An unpaced unit (multiline) costs one line's
-                        // base penalty against later traffic but is never delayed.
-                        val cost = if (unit.paced) {
-                            floodPenaltyMs * unit.lines.size + unit.lines.sumOf { it.length } * floodPerCharMs
-                        } else floodPenaltyMs
-                        val ahead = if (unit.paced) floodClock + cost - now - floodBurstMs else 0L
-                        if (ahead > 0) {
-                            if (unit.background || unit.automatic) {
-                                // Wait, but let a typed line that arrives meanwhile go first.
-                                val typed = withTimeoutOrNull(ahead) { outbound.receiveCatching() }
-                                if (typed != null) {
-                                    if (typed.isClosed) break
-                                    jumped = typed.getOrNull()
-                                    heldBack = unit
-                                    continue
-                                }
-                            } else {
-                                delay(ahead)
-                            }
-                        }
-                        floodClock += cost
-                    }
-                    // Purged while it waited its turn.
-                    if (purged(unit)) continue
-                    // Recorded before writing, so a reply can never arrive ahead of its record.
-                    unit.who?.let { trackWho(it) }
-                    noteSendsWritten(unit.sends)
-                    // Whose each ISON is, in the order they go: the notify poll's wait in the
-                    // background lane, so one typed meanwhile can go ahead of them.
-                    for (line in unit.lines) if (line.startsWith("ISON ", ignoreCase = true)) {
-                        synchronized(notifyLock) { isonOwners.addLast(unit.background) }
-                    }
-                    for (line in unit.lines) {
-                        noteModeQuery(line, unit.silentModeQuery)
-                        writeLine(line)
-                    }
-                }
-            } catch (t: Throwable) {
-                // If writes start failing (common during network handovers or SSL close),
-                // force-close the socket so the read loop can notice and emit Disconnected.
-                if (!userClosing) {
-                    lastQuitReason = friendlyErrorMessage(t)
-                    lastQuitCode = errorCode(t)
-                    localCloseCause = (tr(R.string.core_disconnect_connection_error, lastQuitReason!!) to lastQuitCode)
-                    runCatching { s.close() }
-                }
-                // If userClosing, this is expected (socket was closed while a write was pending)
-            }
-        }
+        val writerJob = launch(Dispatchers.IO) { runWriter(s) { writeLine(it) } }
 
         // Registration / SASL watchdog: if 001 has not arrived within
         // REGISTRATION_TIMEOUT_MS the server may be ignoring us or SASL has stalled.
-        val registrationWatchdogJob = launch {
-            delay(registrationTimeoutMs)
-            if (!registered && !userClosing) {
-                lastQuitReason = tr(R.string.core_disconnect_registration_timeout)
-                lastQuitCode = DisconnectCode.REGISTRATION_TIMEOUT
-                localCloseCause = (lastQuitReason!! to lastQuitCode)
-                send(IrcEvent.Error(
-                    tr(
-                        R.string.core_error_registration_timeout,
-                        registrationTimeoutMs / 1000,
-                    ),
-                    transient = true,
-                ))
-                runCatching { s.close() }
-            }
-        }
+        val registrationWatchdogJob = launch { watchRegistration(s) }
 
-        val pingJob = launch {
-            // Wait a moment so the socket is fully established.
-            delay(pingIntervalForTestMs ?: 5_000)
-            while (true) {
-                // Recomputed every cycle, so foreground changes apply on the next ping.
-                delay(pingIntervalMs())
-
-                // Liveness is decided by whether ANY data has arrived recently, not by
-                // whether our lag-ping token came back.A link is dead only when it has gone genuinely silent:
-                // no PONG, no server PING, no message at all for PING_TIMEOUT_MS. We still
-                // send our own PING below to elicit traffic on an otherwise-idle (but
-                // healthy) connection so lastInboundAtMs keeps refreshing.
-                val now = System.currentTimeMillis()
-                if (!userClosing && now - lastInboundAtMs > pingTimeoutMs) {
-                    lastQuitReason = tr(R.string.core_disconnect_ping_timeout)
-                    lastQuitCode = DisconnectCode.PING_TIMEOUT
-                    localCloseCause = (lastQuitReason!! to lastQuitCode)
-                    runCatching { s.close() }
-                    continue
-                }
-
-                val token = "hexlag-$now"
-                pendingLagPingToken = token
-                // Capture send time after writeLine so RTT is pure network latency,
-                // not including coroutine scheduling jitter from delay().
-                val writeResult = runCatching { writeLine("PING :$token") }
-                pendingLagPingSentAtMs = System.currentTimeMillis()
-                if (writeResult.isFailure && !userClosing) runCatching { s.close() }
-            }
-        }
+        val pingJob = launch { runPings(s) { writeLine(it) } }
 
         // Waiting bans that hear nothing in time are said to have failed. It sleeps until the
         // oldest is due and wakes only while one waits.
@@ -2876,676 +2711,13 @@ class IrcClient(val config: IrcConfig) {
         // Read-loop state lives in class fields so the handlers outside events() can reach it.
         // Reset it on every events() invocation (one IrcClient may technically be reused,
         // although in practice we create a fresh one per connect).
-        historyRequested.clear()
-        namesRequested.clear()
-        historyExpectUntil.clear()
-        joinsSent.clear()
-        selfJoinServerMs.clear()
-        serverClockOffsetMs = 0L
-        serverClockFromEcho = false
-        zncLastSeen.clear()
-        openPlaybackBatches.clear()
-        playbackBatchTargets.clear()
-        openNetsplitBatches.clear()
-        netsplitBuffer.clear()
-        netsplitServers.clear()
-        registeredQuits.clear()
-        registeredRejoins.clear()
-        monitorListBuffer.clear()
-        watchListBuffer.clear()
-        synchronized(notifyLock) {
-            notifyWatched.clear()
-            notifyRemovedEarly.clear()
-            silenceWanted.clear()
-        }
-        notifyListGiven = false
-        silenceGiven = false
-        resetServerFeatures()
-        lastHistoryRefType = null
-        chathistoryBatchTargets.clear()
-        batchLabels.clear()
-        chathistoryBatchLines.clear()
-        chathistoryBatchNewest.clear()
-        overlapTargets.clear()
-        synchronized(pendingSearches) { pendingSearches.clear() }
-        searchBatches.clear()
-        pendingVerifyAccount = null
-        openMultilineBatches.clear()
+        resetReadLoopState()
 
         val numericHandlers = buildNumericHandlers(this, { writeLine(it) }, registrationWatchdogJob)
 
 		try {
-			send(IrcEvent.Status(tr(R.string.core_negotiating_caps)))
-			// PASS goes first. The password gets a leading colon only when it contains a space or
-			// starts with one, as some bouncers don't strip it. It is skipped for a bouncer when SASL
-			// is also configured, since the bouncer would treat it as a second login attempt.
-			val skipPass = config.sasl is SaslConfig.Enabled && config.isBouncer
-			if (!skipPass) {
-				// effectivePassLine prepends the bouncer username + network selector when
-				// applicable (e.g. "alice/libera:secret") so the bouncer can route the
-				// connection to the right upstream. For non-bouncer profiles or already-
-				// hand-formatted passwords, this is a no-op pass-through.
-				config.effectivePassLine(config.serverPassword)?.let { pw ->
-					writeLine(if (pw.contains(' ') || pw.startsWith(':')) "PASS :$pw" else "PASS $pw")
-				}
-			}
-			writeLine("CAP LS 302")
-			writeLine("NICK ${config.nick}")
-			writeLine("USER ${config.effectiveAuthIdentity(config.username)} 0 * :${config.realname}")
-			send(IrcEvent.Connected("${config.host}:${config.port}"))
-			// Track if we've notified about encoding detection
-			var encodingNotified = false
-
-			// Track oversize-line drops so we surface a single user-visible notice on
-			// the first occurrence per connection. Further drops are silent to avoid
-			// a torrent of status messages if a server is wedged emitting huge lines.
-			var truncatedNotified = false
-			var lastTruncatedCount = 0
-
-			// Seed the liveness clock at connection time so a server that completes the
-			// socket/TLS handshake but then says nothing still gets a full PING_TIMEOUT_MS
-			// grace window before the stall detector acts (rather than tripping instantly
-			// off the 0L default).
-			lastInboundAtMs = System.currentTimeMillis()
-
-			while (true) {
-				val prevEncoding = lineReader.encoding
-				val line = withContext(Dispatchers.IO) { lineReader.readLine() } ?: break
-
-				// Raw log, incoming. Before parsing, so a line we fail to parse is still visible.
-				if (rawLogEnabled && line.isNotEmpty()) send(IrcEvent.RawLine(false, redactRawLine(line)))
-				if (line.isNotEmpty()) noteRecentRaw(false, line)
-
-				// Any successful read proves the link is alive, stamp it before parsing so
-				// every kind of inbound line (PONG with or without our token, server PING,
-				// PRIVMSG, even a truncated oversize line) refreshes liveness. The ping
-				// coroutine reads this instead of requiring our lag-ping token to be echoed.
-				lastInboundAtMs = System.currentTimeMillis()
-
-				// A truncated line returned as "" — skip parsing, but surface the fact
-				// to the user once so they know something was dropped rather than
-				// silently swallowed.
-				if (lineReader.truncatedLineCount > lastTruncatedCount) {
-					lastTruncatedCount = lineReader.truncatedLineCount
-					if (!truncatedNotified) {
-						truncatedNotified = true
-						send(IrcEvent.ServerText(
-							"*** " + tr(R.string.core_oversize_line_dropped)
-						))
-					}
-					continue
-				}
-
-				// Notify user if encoding was auto-detected and changed
-				if (!encodingNotified && lineReader.hasDetectedNonUtf8() && prevEncoding != lineReader.encoding) {
-					// Give the detected encoding a friendly label (e.g. "Cyrillic (Windows-1251)")
-					val enc = lineReader.encoding
-					val label = when (enc.uppercase().replace("-", "").replace("_", "")) {
-						"WINDOWS1251", "CP1251" -> "Cyrillic (Windows-1251)"
-						"WINDOWS1252", "CP1252" -> "Western European (Windows-1252)"
-						"WINDOWS1256", "CP1256" -> "Arabic (Windows-1256)"
-						"WINDOWS1254", "CP1254" -> "Turkish (Windows-1254)"
-						"WINDOWS1253", "CP1253" -> "Greek (Windows-1253)"
-						"WINDOWS1255", "CP1255" -> "Hebrew (Windows-1255)"
-						"KOI8R" -> "Cyrillic (KOI8-R)"
-						"KOI8U" -> "Cyrillic (KOI8-U)"
-						"ISO88591" -> "Latin-1 (ISO-8859-1)"
-						"ISO88592" -> "Central European (ISO-8859-2)"
-						"ISO88597" -> "Greek (ISO-8859-7)"
-						"ISO88598" -> "Hebrew (ISO-8859-8)"
-						"ISO88599" -> "Turkish (ISO-8859-9)"
-						"GBK", "GB2312", "GB18030" -> "Chinese ($enc)"
-						"SHIFTJIS", "SHIFTJIS2004" -> "Japanese (Shift_JIS)"
-						"EUCJP" -> "Japanese (EUC-JP)"
-						"EUCKR" -> "Korean (EUC-KR)"
-						else -> enc
-					}
-					send(IrcEvent.ServerText("*** " + tr(R.string.core_legacy_encoding, label)))
-					encodingNotified = true
-				}
-
-				send(IrcEvent.ServerLine(line))
-				val msg = parser.parse(line) ?: continue
-				if (searchBatches.isNotEmpty() && collectSearchLine(msg)) continue
-				noteSender(msg)
-				noteServerClock(msg)
-				// A line a handler can't cope with is logged and skipped. It must not end the connection:
-				// a bouncer would replay it after reconnecting, and the client would loop.
-				try {
-
-				// Count the line against its chathistory batch before anything decides
-				// whether to display it. Whether a batch was empty is a fact about the wire,
-				// not about how many of its lines we chose to show.
-				countChathistoryLine(msg.tags)
-				if (seenInLastSecond(msg)) continue
-				closeModeReplyBefore(msg)
-				noteQueryAnswer(msg)
-
-				if (msg.command == "PING") {
-					val payload = msg.trailing ?: msg.params.firstOrNull() ?: ""
-					writeLine("PONG :$payload")
-					continue
-				}
-
-				if (msg.command == "PONG") {
-					// Liveness was already refreshed by lastInboundAtMs when this line was read;
-					// the token only feeds the lag readout. Servers that don't echo our token just
-					// show no lag figure.
-					val payload = msg.trailing ?: msg.params.lastOrNull() ?: ""
-					if (payload == ZNC_PLAYED_TOKEN) {
-						onPlaybackDone?.invoke()
-						continue
-					}
-					val tok = pendingLagPingToken
-					val sentAt = pendingLagPingSentAtMs
-					if (tok != null && sentAt != null && payload == tok) {
-						val lag = (System.currentTimeMillis() - sentAt).coerceAtLeast(0L)
-						lastLagMs = lag
-						pendingLagPingToken = null
-						pendingLagPingSentAtMs = null
-						send(IrcEvent.LagUpdated(lag))
-					}
-					continue
-				}
-
-				// A hard refusal of a nick change. Some IRCd's answer /NICK with 400 ERR_UNKNOWNERROR
-				// "NICK :You must use your account name as your nickname" when nick-reservation
-				// is strict; other ircds use 447 ERR_CANTCHANGENICK. Retrying can never succeed
-				// 435, banned on a channel, so no nick change while that lasts: stop regaining, as
-				// ZNC's keepnick does. The server's reason is shown as it is.
-				if (msg.command == "435" && regainingNick != null) {
-					regainingNick = null
-					nickFreed.trySend(Unit)
-				}
-				// The nick being regained refused outright: 432, reserved or not allowed, or 437, held,
-				// as by services or a nick delay. Asking again would only bring the same error each time.
-				// A 437 for a channel is a join, not this.
-				if ((msg.command == "432" || msg.command == "437") &&
-					regainingNick?.let { nickEquals(msg.params.getOrNull(1).orEmpty(), it) } == true) {
-					regainingNick = null
-					nickFreed.trySend(Unit)
-				}
-
-				if ((msg.command == "400" && msg.params.getOrNull(1).equals("NICK", true)) ||
-					msg.command == "447"
-				) {
-					val already = nickChangeRefused
-					nickChangeRefused = true
-					if (!already) {
-						val why = msg.trailing ?: msg.params.lastOrNull() ?: ""
-						send(IrcEvent.Error(tr(R.string.core_nick_change_refused, why)))
-					}
-					continue
-				}
-
-				// 432 ERR_ERRONEUSNICKNAME before registration: the server won't take this nick at
-				// all, so a suffix can't help. Try the alt nick, then a plain one any server accepts.
-				if (msg.command == "432" && !registered) {
-					// soju sends its login's name mismatches as 432 too ("Network name mismatch in
-					// usernames"): a login problem, which another nick wouldn't fix.
-					val why = msg.trailing.orEmpty()
-					if (why.contains("mismatch in usernames", ignoreCase = true)) {
-						send(IrcEvent.AuthFailed(reason = why, source = "SOJU_MISMATCH"))
-						continue
-					}
-					val rejected = msg.params.getOrNull(1)?.takeIf { it != "*" } ?: lastNickTried ?: config.nick
-					val alt = config.altNick
-					if (!triedAltNick && !alt.isNullOrBlank() && alt != rejected) {
-						triedAltNick = true
-						lastNickTried = alt
-						writeLine("NICK $alt")
-						send(IrcEvent.Status(tr(R.string.core_nick_erroneous_next, rejected, alt)))
-					} else if (!usingSafeNick) {
-						usingSafeNick = true
-						val next = SAFE_NICK_BASE + (1000 + rng.nextInt(9000)).toString()
-						lastNickTried = next
-						writeLine("NICK $next")
-						send(IrcEvent.Status(tr(R.string.core_nick_erroneous_next, rejected, next)))
-					} else {
-						// No nick will do: stop here rather than wait for the server's timeout and
-						// try the same again on every reconnect.
-						send(IrcEvent.Error(tr(R.string.core_nick_erroneous_give_up, rejected)))
-						send(IrcEvent.AuthFailed(reason = why.ifBlank { rejected }, source = "NICK"))
-						writeLine("QUIT")
-					}
-					continue
-				}
-
-				// 437 ERR_UNAVAILRESOURCE before registration means the nick is held for now
-				// (nick delay, or reserved by services), which is handled like a nick in use.
-				// After registration, a 433 answering a /nick we sent is shown. Others, such as
-				// Ergo's queued ones for nicks tried before SASL finished, are not.
-				if (msg.command == "433" && registered) {
-					if (nickChangeSent) {
-						nickChangeSent = false
-						val taken = msg.params.getOrNull(1)?.takeIf { it != "*" } ?: ""
-						send(IrcEvent.Error(tr(R.string.core_nick_taken, taken)))
-					}
-					continue
-				}
-				if (msg.command == "433" || (msg.command == "437" && !registered)) {
-					// Ignore 433 after successful registration — Ergo (and other servers with
-					// SASL nick-reclaim) may send queued 433s for nicks tried pre-SASL after
-					// the 001 welcome is already issued with the correct nick. Acting on them
-					// would cause an endless collision loop.
-					if (!registered) {
-						// A server that cuts a long nick to its NICKLEN reports the cut nick, so a
-						// suffix appended past that length would be cut off again on every retry.
-						val sent = lastNickTried ?: config.nick
-						val rejected = msg.params.getOrNull(1)?.takeIf { it != "*" }
-						if (rejected != null && rejected.length < sent.length) observedNickLen = rejected.length
-						val alt = config.altNick
-						if (!triedAltNick && !alt.isNullOrBlank()) {
-							triedAltNick = true
-							lastNickTried = alt
-							writeLine("NICK $alt")
-							send(IrcEvent.Status(tr(R.string.core_nick_in_use_alt, alt)))
-						} else {
-							val suffix = "_" + (1000 + rng.nextInt(9000)).toString()
-							val base = if (usingSafeNick) SAFE_NICK_BASE else alt?.takeIf { it.isNotBlank() } ?: config.nick
-							val room = observedNickLen?.let { (it - suffix.length).coerceAtLeast(1) } ?: base.length
-							val next = base.take(room) + suffix
-							lastNickTried = next
-							writeLine("NICK $next")
-							send(IrcEvent.Status(tr(R.string.core_nick_in_use_next, next)))
-						}
-					}
-					continue
-				}
-
-				// Guard the session state machine: the SCRAM path can throw from the JCE
-				// primitives. A failure is reported as an Error event rather than ending the
-				// connect coroutine.
-				val hsActions = runCatching { irc.onMessage(msg) }.getOrElse { t ->
-					send(IrcEvent.Error(tr(R.string.core_sasl_handler_error, t.message ?: t.javaClass.simpleName)))
-					emptyList()
-				}
-				for (a in hsActions) when (a) {
-					is IrcAction.Send -> writeLine(a.line)
-					is IrcAction.EmitStatus -> send(IrcEvent.Status(a.text))
-					is IrcAction.EmitError -> send(IrcEvent.Error(a.text))
-					is IrcAction.EmitCapNew -> send(IrcEvent.CapNew(a.caps))
-					is IrcAction.EmitCapDel -> send(IrcEvent.CapDel(a.caps))
-					is IrcAction.EmitSts -> send(IrcEvent.StsReceived(config.host, config.useTls, a.port, a.durationSec))
-					is IrcAction.EmitAuthFailed -> send(IrcEvent.AuthFailed(reason = a.reason, source = "SASL"))
-				}
-
-				// BATCH tracking (used for draft/chathistory, draft/event-playback, labeled-response).
-				if (msg.command == "BATCH") {
-					// allParams, not params: any of these three can arrive as the trailing
-					// parameter and mean exactly the same thing.
-					val idToken = msg.allParams.getOrNull(0) ?: continue
-					if (idToken.startsWith("+")) {
-						val id = idToken.drop(1)
-						val type = msg.allParams.getOrNull(1) ?: ""
-						if (type.contains("chathistory", ignoreCase = true) ||
-							type.contains("event-playback", ignoreCase = true) ||
-							type.contains("playback", ignoreCase = true)
-						) {
-							openPlaybackBatches.add(id)
-							msg.allParams.getOrNull(2)?.takeIf { isChannelName(it) }
-								?.let { playbackBatchTargets[id] = it }
-						}
-						// A CHATHISTORY batch names its target in param 2, which may be a nick
-						// as readily as a channel. Recorded and announced so the ViewModel can
-						// tell an explicit backfill's reply from ordinary catch-up replay.
-						// A server wrapping its reply in a labeled-response batch puts the label
-						// on the wrapper, so the inner batch looks up to its parent.
-						val batchLabel = msg.tags["label"]?.takeIf { it.isNotBlank() }
-							?: msg.tags["batch"]?.let { batchLabels[it] }
-						if (batchLabel != null) {
-							if (batchLabels.size >= MAX_TRACKED_BATCHES) {
-								batchLabels.remove(batchLabels.keys.first())
-							}
-							batchLabels[id] = batchLabel
-						}
-						if (type.equals("soju.im/search", ignoreCase = true)) openSearchBatch(id, batchLabel)
-						if (type.equals("soju.im/client-cert", ignoreCase = true) && clientCertBatches.size < MAX_TRACKED_BATCHES) {
-							clientCertBatches[id] = 0
-						}
-						if (type.contains("chathistory", ignoreCase = true)) {
-							val histTarget = msg.allParams.getOrNull(2)?.takeIf { it.isNotBlank() }
-							if (histTarget != null) {
-								// Evict rather than refuse: refusing left the close event unsent.
-								if (chathistoryBatchTargets.size >= MAX_TRACKED_BATCHES) {
-									chathistoryBatchTargets.remove(chathistoryBatchTargets.keys.first())
-								}
-								chathistoryBatchTargets[id] = histTarget
-								// draft/chathistory-end on the opener means this page is the last
-								// one. Servers that probe limit+1 to detect truncation send a
-								// complete final page of exactly the requested size, so page
-								// length alone cannot tell the client when to stop asking.
-								val complete = if (msg.tags.containsKey("draft/chathistory-end")) true else null
-								send(IrcEvent.HistoryBatchStart(histTarget, batchLabel, complete))
-							}
-						}
-						// Batches nest, and playback-ness is inherited: a multiline message
-						// replayed through CHATHISTORY opens an inner draft/multiline batch tagged
-						// with the outer one, and its lines reference the inner id. Record the
-						// parent so those lines count as replay.
-						val parentBatch = msg.tags["batch"]
-						if (parentBatch != null && openPlaybackBatches.contains(parentBatch)) {
-							openPlaybackBatches.add(id)
-							playbackBatchTargets[parentBatch]?.let { playbackBatchTargets[id] = it }
-						}
-						// netsplit/netjoin: track so we can collapse the JOIN/QUIT flood.
-						if (type.equals("netsplit", ignoreCase = true) || type.equals("netjoin", ignoreCase = true)) {
-							openNetsplitBatches[id] = type.lowercase()
-							// "BATCH +id netsplit irc.hub other.host": the servers are on the opening line.
-							// A network hiding its links sends "*.net *.split" or "*.net *.join", no names at all.
-							netsplitServers[id] = msg.allParams.drop(2).filter { it.isNotBlank() && !it.startsWith("*") }.joinToString(", ")
-						}
-						// IRCv3 multiline: BATCH +<id> draft/multiline <target>
-						// Captures the target and the BATCH-level tags (server-time, msgid,
-						// account, etc.); inner PRIVMSG/NOTICE lines tagged with batch=<id>
-						// will be buffered instead of emitted, and flushed together when
-						// BATCH -<id> closes.
-						if (type.equals("draft/multiline", ignoreCase = true) ||
-							type.equals("multiline", ignoreCase = true)
-						) {
-							val target = msg.allParams.getOrNull(2) ?: ""
-							if (target.isNotBlank() && openMultilineBatches.size < multilineMaxOpenBatches) {
-								openMultilineBatches[id] = MultilineBatchState(
-									target = target,
-									command = "PRIVMSG",  // overwritten on first inner line
-									openTags = msg.tags,
-									openSenderPrefix = msg.prefix,
-								)
-							}
-						}
-						// labeled-response: BATCH +<id> labeled-response - the reply batch for
-						// a labeled outbound command (e.g. CHATHISTORY or PRIVMSG with echo-message).
-						// We don't need to open any special state for it; incoming messages within
-						// this batch already carry the label tag for correlation. The batch is
-						// effectively a signal that the server is delivering a grouped reply.
-						// We do NOT add it to openPlaybackBatches to avoid misclassifying the
-						// echoed PRIVMSG reply as history.
-					} else if (idToken.startsWith("-")) {
-						val id = idToken.drop(1)
-						openPlaybackBatches.remove(id)
-						playbackBatchTargets.remove(id)
-						val closingLabel = batchLabels.remove(id)
-						val closingLines = chathistoryBatchLines.remove(id) ?: 0
-						val closingNewest = chathistoryBatchNewest.remove(id)
-						chathistoryBatchTargets.remove(id)?.let {
-							overlapTargets.remove(casefold(it))
-							send(IrcEvent.HistoryBatchEnd(it, closingLabel, closingLines, closingNewest?.first, closingNewest?.second))
-						}
-						closeSearchBatch(this, id)
-						// CLIENTCERT LIST answers with one batch, empty when nothing is pinned.
-						if (clientCertBatches.remove(id) == 0) {
-							send(IrcEvent.ServerText(tr(R.string.core_clientcert_none), code = "CLIENTCERT"))
-						}
-						// Flush a closing multiline batch as a single ChatMessage / Notice
-						// event with the joined body. Per spec: lines without
-						// +draft/multiline-concat get a "\n" separator; lines WITH it get
-						// no separator (handles flood-control mid-paragraph splits).
-						val mlState = openMultilineBatches.remove(id)
-						if (mlState != null) {
-							val joined = buildString {
-								for ((idx, part) in mlState.parts.withIndex()) {
-									if (idx > 0 && !part.second) append('\n')
-									append(part.first)
-								}
-							}
-							// Per spec, the BATCH command MAY carry a prefix but the
-							// authoritative sender lives on each inner PRIVMSG/NOTICE line.
-							// Prefer the inner-line prefix; fall back to the BATCH-line
-							// prefix if for some reason the inner lines arrived unprefixed
-							// (which would be a server bug, but we degrade gracefully).
-							val effectivePrefix = mlState.innerSenderPrefix ?: mlState.openSenderPrefix
-							val from = effectivePrefix?.substringBefore('!') ?: ""
-							if (from.isNotBlank() && joined.isNotEmpty()) {
-								val tagsTime = parseServerTimeMs(mlState.openTags)
-								val msgid = mlState.openTags["msgid"]
-								val account = mlState.openTags["account"]
-								val replyTo = mlState.openTags["+draft/reply"] ?: mlState.openTags["+reply"]
-								val isChan = isChannelName(mlState.target)
-								// A PM's batch target is whoever received it, which for an incoming
-								// message is us. Name the buffer after the other party, as the
-								// single-line PRIVMSG path does, or the conversation opens against
-								// our own nick.
-								val convo = when {
-									isChan -> mlState.target
-									nickEquals(from, currentNick) -> mlState.target
-									else -> from
-								}
-								val nowMs2 = System.currentTimeMillis()
-								// Reuse the same is-history determination the per-message
-								// path uses (msg-time + heuristic) so a multiline message
-								// replayed via chathistory is still classified correctly.
-								val isHistMl = isPlaybackHistory(mlState.openTags) ||
-									isHeuristicHistory(mlState.target, tagsTime, nowMs2)
-								// Each line of the batch is encrypted on its own, as single lines are:
-								// decrypt each, and mark the message encrypted only when all were.
-								val mlDecoded = mlState.parts.map { (part, _) ->
-									e2eCodec?.decryptIncoming(convo, part, currentNick, replay = isHistMl, sender = from)
-								}
-								val mlText = if (mlDecoded.none { it?.outcome == fail.terrible.dev.heidrun.crypto.E2eCodec.Outcome.DECRYPTED }) joined
-								else buildString {
-									for ((idx, part) in mlState.parts.withIndex()) {
-										if (idx > 0 && !part.second) append('\n')
-										append(mlDecoded[idx]?.text ?: part.first)
-									}
-								}
-								val mlEncryption = mlDecoded.firstOrNull()?.scheme?.takeIf {
-									mlDecoded.all { d -> d?.outcome == fail.terrible.dev.heidrun.crypto.E2eCodec.Outcome.DECRYPTED }
-								}
-								val ownMl = if (nickEquals(from, currentNick) && !isPlaybackHistory(mlState.openTags)) {
-									confirmEcho(
-										notice = mlState.command.equals("NOTICE", ignoreCase = true),
-										rawTarget = mlState.target,
-										text = joined,
-										label = closingLabel,
-										serverTimeMs = parseServerTimeMs(mlState.openTags),
-									)
-								} else null
-								if (mlState.command.equals("NOTICE", ignoreCase = true)) {
-									send(IrcEvent.Notice(
-										from = from,
-										target = convo,
-										text = mlText,
-										isPrivate = !isChan,
-										isServer = false,
-										encryption = mlEncryption,
-										timeMs = tagsTime,
-										isHistory = isHistMl,
-										msgId = msgid,
-										replyToMsgId = replyTo,
-									))
-								} else {
-									send(IrcEvent.ChatMessage(
-										from = from,
-										target = convo,
-										text = mlText,
-										isPrivate = !isChan,
-										encryption = mlEncryption,
-										isAction = false,  // multiline never carries CTCP wrapping
-										multiline = true,
-										timeMs = tagsTime,
-										isHistory = isHistMl,
-										msgId = msgid,
-										replyToMsgId = replyTo,
-										senderAccount = account,
-										ownSendId = ownMl?.id,
-									))
-								}
-							}
-						}
-						// Flush buffered netsplit/netjoin events as a single collapsed status line.
-						val batchType = openNetsplitBatches.remove(id)
-						if (batchType != null) {
-							val buffered = netsplitBuffer.remove(id)
-							val servers = netsplitServers.remove(id).orEmpty()
-							if (!buffered.isNullOrEmpty()) {
-								// Everyone in it by nick, and the two servers, in words rather than an arrow.
-								val verb = tr(if (batchType == "netsplit") R.string.core_netsplit_word else R.string.core_netjoin_word)
-								val serverInfo = if (servers.isNotBlank()) " ($servers)" else ""
-								val nicks = buffered.mapNotNull { it.prefixNick() }.distinct().joinToString(", ")
-								send(IrcEvent.ServerText("*** " + tr(R.string.core_netsplit, verb, serverInfo, nicks), code = batchType.uppercase()))
-							}
-						}
-					}
-					continue
-				}
-
-				val nowMs = System.currentTimeMillis()
-				val serverTimeMs = parseServerTimeMs(msg.tags)
-				val playbackHistory = isPlaybackHistory(msg.tags) ||
-					(openPlaybackBatches.size == 1 && serverTimeMs != null && serverTimeMs < (serverNowMs(nowMs) - 15_000L))
-
-				val isHistory = playbackHistory || isHeuristicHistory(null, serverTimeMs, nowMs) // Target will be set per-event
-				// Stamped well before now is a playback without a batch, as ZNC's can be.
-				if (!playbackHistory && serverTimeMs != null && serverTimeMs >= serverNowMs(nowMs) - 15_000L) {
-					onLiveServerTime?.invoke(serverTimeMs)
-					noteLiveSecond(msg, serverTimeMs)
-				}
-
-				// server numerics (MOTD/WHOIS/errors/etc)
-				var numericText = formatNumeric(msg)
-
-				// 718: someone was blocked by caller ID (+g). The line still shows below; this lets
-				// the app offer to accept them. Not for replays, which are old news.
-				if (msg.command == "718" && !playbackHistory) {
-					msg.params.getOrNull(1)?.takeIf { it.isNotBlank() }?.let { who ->
-						send(IrcEvent.CallerIdBlocked(who, msg.params.getOrNull(2)?.takeIf { it.isNotBlank() }))
-					}
-				}
-
-				// 464 ERR_PASSWDMISMATCH: the server PASS was rejected. Emit AuthFailed so the
-				// ViewModel halts auto-reconnect instead of retrying the same password; the numeric
-				// still renders below.
-				if (msg.command == "464") {
-					send(IrcEvent.AuthFailed(
-						reason = msg.trailing ?: tr(R.string.core_password_incorrect),
-						source = "PASS"
-					))
-				}
-
-				// Bans waiting on a WHOIS for the target's user, host or account.
-				if (pendingBansByNick.isNotEmpty()) handlePendingBanReply(msg)
-
-				// Route WHOIS numerics back to the buffer where the WHOIS was invoked.
-				val whoisTargetBuffer: String? = run {
-					// Every numeric an ircd may answer WHOIS with. Anything missing here is
-					// printed in the server buffer instead of beside the reply it belongs to.
-					val whoisCodes = setOf(
-						"275","276","301","307","310","311","312","313","317","318","319","320","330",
-						"335","337","338","339","344","350","378","379","760",
-						"616",
-						"401","406",
-						"671","672","673","674","675"
-					)
-					if (msg.command !in whoisCodes) return@run null
-					val nick = msg.params.getOrNull(1) ?: return@run null
-					val fold = casefold(nick)
-					synchronized(pendingWhoisBufferByNick) {
-						val buf = pendingWhoisBufferByNick[fold]
-						// Not at 401: a server sends 318 after it all the same, as Solanum's
-						// do_whois does, and that belongs here too.
-						if (buf != null && (msg.command == "318" || msg.command == "406")) {
-							pendingWhoisBufferByNick.remove(fold)
-						}
-						buf
-					}
-				}
-				val specialNumericCodes = setOf(
-					"303","512","600","601","602","604","605","606","607", // notify list: ISON and WATCH, see IrcNotify.kt
-					"315",           // RPL_ENDOFWHO (sent after WHOX nicklist query; suppress from buffers)
-					"324",
-					"354",           // WHOX reply (handled silently; WhoxReply event emitted)
-					"367","368", // ban list
-					"346","347", // +I (invex) list
-					"348","349", // +e (except) list
-					"728","729", // +q (quiet) list
-					"470","471","472","473","474","475","476","477"
-				)
-				// 324 and 329 answer a MODE <channel> query, including the one the channel-ops
-				// drawer fires on open. Drop them for those, and otherwise route them to the
-				// channel they describe rather than the status buffer.
-				var modeNumericBuffer: String? = null
-				if (msg.command == "329" || msg.command == "324") {
-					val chan = msg.allParams.getOrNull(1)
-					if (chan != null) {
-						if (isSilentModeReply(chan)) numericText = null else modeNumericBuffer = chan
-						// 329 ends the reply; after a 324 it may still follow.
-						if (msg.command == "329") {
-							finishModeQuery(casefold(chan))
-							modeReplyOpen = null
-						} else {
-							modeReplyOpen = casefold(chan)
-						}
-					}
-				}
-				// An error about a channel, such as not being its operator, names the channel, so
-				// the view model can show it there too, as Where channel errors show says.
-				val channelErrorBuffer = if (msg.command in CHANNEL_ERROR_CODES) {
-					msg.params.drop(1).firstOrNull { isChannelName(it) }
-				} else null
-				if (numericText != null && msg.command !in specialNumericCodes) {
-					send(IrcEvent.ServerText(
-						numericText,
-						code = msg.command,
-						bufferName = modeNumericBuffer ?: whoisTargetBuffer ?: channelErrorBuffer,
-						isWhoisReply = whoisTargetBuffer != null,
-						awayNick = if (msg.command == "301") msg.params.getOrNull(1) else null,
-					))
-				} else if (msg.command.length == 3 && msg.command.all { it.isDigit() }
-					&& msg.command !in setOf(
-						"001",
-						"315",
-						"321","322","323",
-						// 324/329 are the MODE-query pair.
-						"324","329",
-						"332","333",
-						"352","353","354","366",
-						"367","368",
-						"346","347",
-						"348","349",
-						"728","729",
-						"433",
-						"470","471","472","473","474","475","476","477",
-						// draft/metadata-2 numerics: the metadata handlers already surface
-						// these (761/766 update the nick display silently; 770/771/772 emit a
-						// friendly status line; 774 retries the sync). Suppress the raw
-						// "[NNN] ..." fallback so they don't also spam the server window.
-						"761","766","770","771","772","774",
-						// The notify list's WATCH and ISON answers, handled in IrcNotify.kt.
-						"303","512","600","601","602","604","605","606","607",
-						// SASL numerics: emitted as Status/Error by IrcSession's CAP state
-						// machine. Suppress the raw-form fallback so the user sees each
-						// event once, not twice.
-						"902","903","904","905","906","907","908"
-					)
-				) {
-					// surface unknown numerics in a readable form, even if raw server lines are hidden.
-					val bodyParts = (msg.params.drop(1).map { stripIrcFormatting(it) } + listOfNotNull(msg.trailing?.let { stripIrcFormatting(it) }))
-						.filter { it.isNotBlank() }
-					val body = bodyParts.joinToString(" ")
-					if (body.isNotBlank()) {
-						send(IrcEvent.ServerText("[${msg.command}] $body", code = msg.command))
-					}
-				}
-
-				if (msg.command.length == 3 && msg.command.all { it.isDigit() }) {
-					val h = numericHandlers[msg.command]
-					if (h != null) {
-						h(msg, serverTimeMs, playbackHistory, nowMs)
-						continue
-					}
-				}
-
-				handleMessageCommand(this, msg, irc, serverTimeMs, playbackHistory, nowMs)
-				} catch (e: kotlinx.coroutines.CancellationException) {
-					throw e
-				} catch (e: kotlinx.coroutines.channels.ClosedSendChannelException) {
-					throw e
-				} catch (e: java.io.IOException) {
-					throw e
-				} catch (t: Throwable) {
-					android.util.Log.w("IrcCore", "skipped a line that failed to process: ${msg.command}", t)
-				}
-			}
+			sendRegistration { writeLine(it) }
+			readLines(lineReader, irc, numericHandlers) { writeLine(it) }
 
 			// If the user requested a disconnect, don't surface "EOF" as an error.
 			if (userClosing) {
@@ -3613,6 +2785,944 @@ class IrcClient(val config: IrcConfig) {
 			}
 			runCatching { s.close() }
 		}
+	}
+
+    /**
+     * Opens the socket for [events]. A failure is reported here, with the events its cause calls
+     * for and one Disconnected, and gives null.
+     */
+    private suspend fun ProducerScope<IrcEvent>.openSocketOrReport(): Socket? {
+        return try {
+            withContext(Dispatchers.IO) { openSocket() }
+        } catch (t: Throwable) {
+            // TOFU pin mismatch gets its own structured event so the UI can show the
+            // stored-vs-actual fingerprints and the user can make an informed choice
+            // (legitimate cert renewal vs. suspected MITM).
+            if (t is TlsFingerprintMismatchException) {
+                send(IrcEvent.TlsFingerprintChanged(stored = t.stored, actual = t.actual))
+                sendDisconnectedOnce(
+                    tr(R.string.core_disconnect_tls_fingerprint_changed),
+                    DisconnectCode.TLS_FINGERPRINT_CHANGED,
+                )
+                return null
+            }
+            if (t is TlsFingerprintUnconfirmedException) {
+                send(IrcEvent.TlsFingerprintFirstSeen(t.actual))
+                sendDisconnectedOnce(
+                    tr(R.string.core_disconnect_tls_unconfirmed),
+                    DisconnectCode.TLS_FINGERPRINT_UNCONFIRMED,
+                )
+                return null
+            }
+            if (t is TlsHostnameMismatchException) {
+                send(IrcEvent.TlsHostnameMismatch(expected = t.expected, sans = t.identities))
+                sendDisconnectedOnce(
+                    tr(R.string.core_disconnect_tls_hostname_mismatch),
+                    DisconnectCode.TLS_HOSTNAME_MISMATCH,
+                )
+                return null
+            }
+            val msg = friendlyErrorMessage(t)
+            // One Disconnected event carrying the "Connect failed: …" prefix, which the ViewModel
+            // renders with error styling. Mid-stream socket errors use a "Connection error: …"
+            // prefix the same way.
+            sendDisconnectedOnce(
+                tr(R.string.core_disconnect_connect_failed, msg),
+                connectFailureCode(t),
+            )
+            return null
+        }
+    }
+
+    /**
+     * The writer job of [events]: takes units off the outbound queues in order of priority, paces
+     * them and writes their lines with [writeLine]. When a write fails it closes [s], so the read
+     * loop notices.
+     */
+    private suspend fun runWriter(s: Socket, writeLine: suspend (String) -> Unit) {
+        // flood pacing so bursts don't get us flood-disconnected mid-handshake.
+        // Registration lines are exempt: servers are lenient before 001 and pacing them would
+        // slow every connect. A `floodClock` tracks the virtual time by which the queued penalty
+        // is "paid"; when it runs more than floodBurstMs ahead of now we wait for it to catch up.
+        //
+        // Bouncer connections are exempt.
+        var floodClock = System.currentTimeMillis()
+        // A typed line that arrived while a background unit waited out its pacing, and that
+        // background unit, put back to go after it.
+        var jumped: OutboundUnit? = null
+        var heldBack: OutboundUnit? = null
+        try {
+            while (true) {
+                // What the user typed, then what scripts and announcements say, then the
+                // background queries: a held-back automatic line before another one.
+                val unit = jumped?.also { jumped = null }
+                    ?: outbound.tryReceive().getOrNull()
+                    ?: heldBack?.takeIf { !it.background }?.also { heldBack = null }
+                    ?: outboundAutomatic.tryReceive().getOrNull()
+                    ?: heldBack?.also { heldBack = null }
+                    ?: select<OutboundUnit?> {
+                        // select favours the first clause, so typed lines go first.
+                        outbound.onReceiveCatching { it.getOrNull() }
+                        outboundAutomatic.onReceiveCatching { it.getOrNull() }
+                        outboundBackground.onReceiveCatching { it.getOrNull() }
+                    }
+                    ?: break
+                if (purged(unit)) continue
+                if (registered && !unpaced) {
+                    val now = System.currentTimeMillis()
+                    if (floodClock < now) floodClock = now
+                    // Charge the whole unit, then write its lines back-to-back. Pacing
+                    // between them would let other queued commands interleave, which is
+                    // fatal inside a BATCH. An unpaced unit (multiline) costs one line's
+                    // base penalty against later traffic but is never delayed.
+                    val cost = if (unit.paced) {
+                        floodPenaltyMs * unit.lines.size + unit.lines.sumOf { it.length } * floodPerCharMs
+                    } else floodPenaltyMs
+                    val ahead = if (unit.paced) floodClock + cost - now - floodBurstMs else 0L
+                    if (ahead > 0) {
+                        if (unit.background || unit.automatic) {
+                            // Wait, but let a typed line that arrives meanwhile go first.
+                            val typed = withTimeoutOrNull(ahead) { outbound.receiveCatching() }
+                            if (typed != null) {
+                                if (typed.isClosed) break
+                                jumped = typed.getOrNull()
+                                heldBack = unit
+                                continue
+                            }
+                        } else {
+                            delay(ahead)
+                        }
+                    }
+                    floodClock += cost
+                }
+                // Purged while it waited its turn.
+                if (purged(unit)) continue
+                // Recorded before writing, so a reply can never arrive ahead of its record.
+                unit.who?.let { trackWho(it) }
+                noteSendsWritten(unit.sends)
+                // Whose each ISON is, in the order they go: the notify poll's wait in the
+                // background lane, so one typed meanwhile can go ahead of them.
+                for (line in unit.lines) if (line.startsWith("ISON ", ignoreCase = true)) {
+                    synchronized(notifyLock) { isonOwners.addLast(unit.background) }
+                }
+                for (line in unit.lines) {
+                    noteModeQuery(line, unit.silentModeQuery)
+                    writeLine(line)
+                }
+            }
+        } catch (t: Throwable) {
+            // If writes start failing (common during network handovers or SSL close),
+            // force-close the socket so the read loop can notice and emit Disconnected.
+            if (!userClosing) {
+                lastQuitReason = friendlyErrorMessage(t)
+                lastQuitCode = errorCode(t)
+                localCloseCause = (tr(R.string.core_disconnect_connection_error, lastQuitReason!!) to lastQuitCode)
+                runCatching { s.close() }
+            }
+            // If userClosing, this is expected (socket was closed while a write was pending)
+        }
+    }
+
+    /** The registration watchdog of [events]: closes [s] when 001 has not come in time. */
+    private suspend fun ProducerScope<IrcEvent>.watchRegistration(s: Socket) {
+        delay(registrationTimeoutMs)
+        if (!registered && !userClosing) {
+            lastQuitReason = tr(R.string.core_disconnect_registration_timeout)
+            lastQuitCode = DisconnectCode.REGISTRATION_TIMEOUT
+            localCloseCause = (lastQuitReason!! to lastQuitCode)
+            send(IrcEvent.Error(
+                tr(
+                    R.string.core_error_registration_timeout,
+                    registrationTimeoutMs / 1000,
+                ),
+                transient = true,
+            ))
+            runCatching { s.close() }
+        }
+    }
+
+    /**
+     * The ping job of [events]: sends our lag PING with [writeLine] every [pingIntervalMs], and
+     * closes [s] when nothing at all has arrived for the ping timeout.
+     */
+    private suspend fun runPings(s: Socket, writeLine: suspend (String) -> Unit) {
+        // Wait a moment so the socket is fully established.
+        delay(pingIntervalForTestMs ?: 5_000)
+        while (true) {
+            // Recomputed every cycle, so foreground changes apply on the next ping.
+            delay(pingIntervalMs())
+
+            // Liveness is decided by whether ANY data has arrived recently, not by
+            // whether our lag-ping token came back.A link is dead only when it has gone genuinely silent:
+            // no PONG, no server PING, no message at all for PING_TIMEOUT_MS. We still
+            // send our own PING below to elicit traffic on an otherwise-idle (but
+            // healthy) connection so lastInboundAtMs keeps refreshing.
+            val now = System.currentTimeMillis()
+            if (!userClosing && now - lastInboundAtMs > pingTimeoutMs) {
+                lastQuitReason = tr(R.string.core_disconnect_ping_timeout)
+                lastQuitCode = DisconnectCode.PING_TIMEOUT
+                localCloseCause = (lastQuitReason!! to lastQuitCode)
+                runCatching { s.close() }
+                continue
+            }
+
+            val token = "hexlag-$now"
+            pendingLagPingToken = token
+            // Capture send time after writeLine so RTT is pure network latency,
+            // not including coroutine scheduling jitter from delay().
+            val writeResult = runCatching { writeLine("PING :$token") }
+            pendingLagPingSentAtMs = System.currentTimeMillis()
+            if (writeResult.isFailure && !userClosing) runCatching { s.close() }
+        }
+    }
+
+    /** Clears the read-loop state held in class fields, at the start of each [events]. */
+    private fun resetReadLoopState() {
+        historyRequested.clear()
+        namesRequested.clear()
+        historyExpectUntil.clear()
+        joinsSent.clear()
+        selfJoinServerMs.clear()
+        serverClockOffsetMs = 0L
+        serverClockFromEcho = false
+        zncLastSeen.clear()
+        openPlaybackBatches.clear()
+        playbackBatchTargets.clear()
+        openNetsplitBatches.clear()
+        netsplitBuffer.clear()
+        netsplitServers.clear()
+        registeredQuits.clear()
+        registeredRejoins.clear()
+        monitorListBuffer.clear()
+        watchListBuffer.clear()
+        synchronized(notifyLock) {
+            notifyWatched.clear()
+            notifyRemovedEarly.clear()
+            silenceWanted.clear()
+        }
+        notifyListGiven = false
+        silenceGiven = false
+        resetServerFeatures()
+        lastHistoryRefType = null
+        chathistoryBatchTargets.clear()
+        batchLabels.clear()
+        chathistoryBatchLines.clear()
+        chathistoryBatchNewest.clear()
+        overlapTargets.clear()
+        synchronized(pendingSearches) { pendingSearches.clear() }
+        searchBatches.clear()
+        pendingVerifyAccount = null
+        openMultilineBatches.clear()
+    }
+
+	/** Sends the registration lines with [writeLine]: PASS when there is one, CAP LS, NICK and USER. */
+	private suspend fun ProducerScope<IrcEvent>.sendRegistration(writeLine: suspend (String) -> Unit) {
+		send(IrcEvent.Status(tr(R.string.core_negotiating_caps)))
+		// PASS goes first. The password gets a leading colon only when it contains a space or
+		// starts with one, as some bouncers don't strip it. It is skipped for a bouncer when SASL
+		// is also configured, since the bouncer would treat it as a second login attempt.
+		val skipPass = config.sasl is SaslConfig.Enabled && config.isBouncer
+		if (!skipPass) {
+			// effectivePassLine prepends the bouncer username + network selector when
+			// applicable (e.g. "alice/libera:secret") so the bouncer can route the
+			// connection to the right upstream. For non-bouncer profiles or already-
+			// hand-formatted passwords, this is a no-op pass-through.
+			config.effectivePassLine(config.serverPassword)?.let { pw ->
+				writeLine(if (pw.contains(' ') || pw.startsWith(':')) "PASS :$pw" else "PASS $pw")
+			}
+		}
+		writeLine("CAP LS 302")
+		writeLine("NICK ${config.nick}")
+		writeLine("USER ${config.effectiveAuthIdentity(config.username)} 0 * :${config.realname}")
+		send(IrcEvent.Connected("${config.host}:${config.port}"))
+	}
+
+	/**
+	 * The read loop of [events]: reads lines from [lineReader] until the connection ends, and hands
+	 * each parsed one to [handleLine].
+	 */
+	private suspend fun ProducerScope<IrcEvent>.readLines(
+		lineReader: EncodingLineReader,
+		irc: IrcSession,
+		numericHandlers: Map<String, NumericHandler>,
+		writeLine: suspend (String) -> Unit,
+	) {
+		// Track if we've notified about encoding detection
+		var encodingNotified = false
+
+		// Track oversize-line drops so we surface a single user-visible notice on
+		// the first occurrence per connection. Further drops are silent to avoid
+		// a torrent of status messages if a server is wedged emitting huge lines.
+		var truncatedNotified = false
+		var lastTruncatedCount = 0
+
+		// Seed the liveness clock at connection time so a server that completes the
+		// socket/TLS handshake but then says nothing still gets a full PING_TIMEOUT_MS
+		// grace window before the stall detector acts (rather than tripping instantly
+		// off the 0L default).
+		lastInboundAtMs = System.currentTimeMillis()
+
+		while (true) {
+			val prevEncoding = lineReader.encoding
+			val line = withContext(Dispatchers.IO) { lineReader.readLine() } ?: break
+
+			// Raw log, incoming. Before parsing, so a line we fail to parse is still visible.
+			if (rawLogEnabled && line.isNotEmpty()) send(IrcEvent.RawLine(false, redactRawLine(line)))
+			if (line.isNotEmpty()) noteRecentRaw(false, line)
+
+			// Any successful read proves the link is alive, stamp it before parsing so
+			// every kind of inbound line (PONG with or without our token, server PING,
+			// PRIVMSG, even a truncated oversize line) refreshes liveness. The ping
+			// coroutine reads this instead of requiring our lag-ping token to be echoed.
+			lastInboundAtMs = System.currentTimeMillis()
+
+			// A truncated line returned as "" — skip parsing, but surface the fact
+			// to the user once so they know something was dropped rather than
+			// silently swallowed.
+			if (lineReader.truncatedLineCount > lastTruncatedCount) {
+				lastTruncatedCount = lineReader.truncatedLineCount
+				if (!truncatedNotified) {
+					truncatedNotified = true
+					send(IrcEvent.ServerText(
+						"*** " + tr(R.string.core_oversize_line_dropped)
+					))
+				}
+				continue
+			}
+
+			// Notify user if encoding was auto-detected and changed
+			if (!encodingNotified && lineReader.hasDetectedNonUtf8() && prevEncoding != lineReader.encoding) {
+				// Give the detected encoding a friendly label (e.g. "Cyrillic (Windows-1251)")
+				val enc = lineReader.encoding
+				val label = when (enc.uppercase().replace("-", "").replace("_", "")) {
+					"WINDOWS1251", "CP1251" -> "Cyrillic (Windows-1251)"
+					"WINDOWS1252", "CP1252" -> "Western European (Windows-1252)"
+					"WINDOWS1256", "CP1256" -> "Arabic (Windows-1256)"
+					"WINDOWS1254", "CP1254" -> "Turkish (Windows-1254)"
+					"WINDOWS1253", "CP1253" -> "Greek (Windows-1253)"
+					"WINDOWS1255", "CP1255" -> "Hebrew (Windows-1255)"
+					"KOI8R" -> "Cyrillic (KOI8-R)"
+					"KOI8U" -> "Cyrillic (KOI8-U)"
+					"ISO88591" -> "Latin-1 (ISO-8859-1)"
+					"ISO88592" -> "Central European (ISO-8859-2)"
+					"ISO88597" -> "Greek (ISO-8859-7)"
+					"ISO88598" -> "Hebrew (ISO-8859-8)"
+					"ISO88599" -> "Turkish (ISO-8859-9)"
+					"GBK", "GB2312", "GB18030" -> "Chinese ($enc)"
+					"SHIFTJIS", "SHIFTJIS2004" -> "Japanese (Shift_JIS)"
+					"EUCJP" -> "Japanese (EUC-JP)"
+					"EUCKR" -> "Korean (EUC-KR)"
+					else -> enc
+				}
+				send(IrcEvent.ServerText("*** " + tr(R.string.core_legacy_encoding, label)))
+				encodingNotified = true
+			}
+
+			send(IrcEvent.ServerLine(line))
+			val msg = parser.parse(line) ?: continue
+			if (searchBatches.isNotEmpty() && collectSearchLine(msg)) continue
+			noteSender(msg)
+			noteServerClock(msg)
+			// A line a handler can't cope with is logged and skipped. It must not end the connection:
+			// a bouncer would replay it after reconnecting, and the client would loop.
+			try {
+				handleLine(msg, irc, numericHandlers, writeLine)
+			} catch (e: kotlinx.coroutines.CancellationException) {
+				throw e
+			} catch (e: kotlinx.coroutines.channels.ClosedSendChannelException) {
+				throw e
+			} catch (e: java.io.IOException) {
+				throw e
+			} catch (t: Throwable) {
+				android.util.Log.w("IrcCore", "skipped a line that failed to process: ${msg.command}", t)
+			}
+		}
+	}
+
+	/**
+	 * Handles one parsed line from the server: PING and PONG, the nick replies, the session's
+	 * handshake, batches, and then the numerics and commands.
+	 */
+	private suspend fun ProducerScope<IrcEvent>.handleLine(
+		msg: IrcMessage,
+		irc: IrcSession,
+		numericHandlers: Map<String, NumericHandler>,
+		writeLine: suspend (String) -> Unit,
+	) {
+		// Count the line against its chathistory batch before anything decides
+		// whether to display it. Whether a batch was empty is a fact about the wire,
+		// not about how many of its lines we chose to show.
+		countChathistoryLine(msg.tags)
+		if (seenInLastSecond(msg)) return
+		closeModeReplyBefore(msg)
+		noteQueryAnswer(msg)
+
+		if (msg.command == "PING") {
+			val payload = msg.trailing ?: msg.params.firstOrNull() ?: ""
+			writeLine("PONG :$payload")
+			return
+		}
+
+		if (msg.command == "PONG") {
+			// Liveness was already refreshed by lastInboundAtMs when this line was read;
+			// the token only feeds the lag readout. Servers that don't echo our token just
+			// show no lag figure.
+			val payload = msg.trailing ?: msg.params.lastOrNull() ?: ""
+			if (payload == ZNC_PLAYED_TOKEN) {
+				onPlaybackDone?.invoke()
+				return
+			}
+			val tok = pendingLagPingToken
+			val sentAt = pendingLagPingSentAtMs
+			if (tok != null && sentAt != null && payload == tok) {
+				val lag = (System.currentTimeMillis() - sentAt).coerceAtLeast(0L)
+				lastLagMs = lag
+				pendingLagPingToken = null
+				pendingLagPingSentAtMs = null
+				send(IrcEvent.LagUpdated(lag))
+			}
+			return
+		}
+
+		if (handleNickReply(msg, writeLine)) return
+
+		runSessionActions(msg, irc, writeLine)
+
+		// BATCH tracking (used for draft/chathistory, draft/event-playback, labeled-response).
+		if (msg.command == "BATCH") {
+			handleBatch(msg)
+			return
+		}
+
+		handleReply(msg, irc, numericHandlers)
+	}
+
+	/**
+	 * Handles the replies about our nick: a refused change, and a nick that is erroneous, in use or
+	 * held, for which another is tried with [writeLine] before registration. True when [msg] was
+	 * one of these and needs nothing more.
+	 */
+	private suspend fun ProducerScope<IrcEvent>.handleNickReply(msg: IrcMessage, writeLine: suspend (String) -> Unit): Boolean {
+		// A hard refusal of a nick change. Some IRCd's answer /NICK with 400 ERR_UNKNOWNERROR
+		// "NICK :You must use your account name as your nickname" when nick-reservation
+		// is strict; other ircds use 447 ERR_CANTCHANGENICK. Retrying can never succeed
+		// 435, banned on a channel, so no nick change while that lasts: stop regaining, as
+		// ZNC's keepnick does. The server's reason is shown as it is.
+		if (msg.command == "435" && regainingNick != null) {
+			regainingNick = null
+			nickFreed.trySend(Unit)
+		}
+		// The nick being regained refused outright: 432, reserved or not allowed, or 437, held,
+		// as by services or a nick delay. Asking again would only bring the same error each time.
+		// A 437 for a channel is a join, not this.
+		if ((msg.command == "432" || msg.command == "437") &&
+			regainingNick?.let { nickEquals(msg.params.getOrNull(1).orEmpty(), it) } == true) {
+			regainingNick = null
+			nickFreed.trySend(Unit)
+		}
+
+		if ((msg.command == "400" && msg.params.getOrNull(1).equals("NICK", true)) ||
+			msg.command == "447"
+		) {
+			val already = nickChangeRefused
+			nickChangeRefused = true
+			if (!already) {
+				val why = msg.trailing ?: msg.params.lastOrNull() ?: ""
+				send(IrcEvent.Error(tr(R.string.core_nick_change_refused, why)))
+			}
+			return true
+		}
+
+		// 432 ERR_ERRONEUSNICKNAME before registration: the server won't take this nick at
+		// all, so a suffix can't help. Try the alt nick, then a plain one any server accepts.
+		if (msg.command == "432" && !registered) {
+			// soju sends its login's name mismatches as 432 too ("Network name mismatch in
+			// usernames"): a login problem, which another nick wouldn't fix.
+			val why = msg.trailing.orEmpty()
+			if (why.contains("mismatch in usernames", ignoreCase = true)) {
+				send(IrcEvent.AuthFailed(reason = why, source = "SOJU_MISMATCH"))
+				return true
+			}
+			val rejected = msg.params.getOrNull(1)?.takeIf { it != "*" } ?: lastNickTried ?: config.nick
+			val alt = config.altNick
+			if (!triedAltNick && !alt.isNullOrBlank() && alt != rejected) {
+				triedAltNick = true
+				lastNickTried = alt
+				writeLine("NICK $alt")
+				send(IrcEvent.Status(tr(R.string.core_nick_erroneous_next, rejected, alt)))
+			} else if (!usingSafeNick) {
+				usingSafeNick = true
+				val next = SAFE_NICK_BASE + (1000 + rng.nextInt(9000)).toString()
+				lastNickTried = next
+				writeLine("NICK $next")
+				send(IrcEvent.Status(tr(R.string.core_nick_erroneous_next, rejected, next)))
+			} else {
+				// No nick will do: stop here rather than wait for the server's timeout and
+				// try the same again on every reconnect.
+				send(IrcEvent.Error(tr(R.string.core_nick_erroneous_give_up, rejected)))
+				send(IrcEvent.AuthFailed(reason = why.ifBlank { rejected }, source = "NICK"))
+				writeLine("QUIT")
+			}
+			return true
+		}
+
+		// 437 ERR_UNAVAILRESOURCE before registration means the nick is held for now
+		// (nick delay, or reserved by services), which is handled like a nick in use.
+		// After registration, a 433 answering a /nick we sent is shown. Others, such as
+		// Ergo's queued ones for nicks tried before SASL finished, are not.
+		if (msg.command == "433" && registered) {
+			if (nickChangeSent) {
+				nickChangeSent = false
+				val taken = msg.params.getOrNull(1)?.takeIf { it != "*" } ?: ""
+				send(IrcEvent.Error(tr(R.string.core_nick_taken, taken)))
+			}
+			return true
+		}
+		if (msg.command == "433" || (msg.command == "437" && !registered)) {
+			// Ignore 433 after successful registration — Ergo (and other servers with
+			// SASL nick-reclaim) may send queued 433s for nicks tried pre-SASL after
+			// the 001 welcome is already issued with the correct nick. Acting on them
+			// would cause an endless collision loop.
+			if (!registered) {
+				// A server that cuts a long nick to its NICKLEN reports the cut nick, so a
+				// suffix appended past that length would be cut off again on every retry.
+				val sent = lastNickTried ?: config.nick
+				val rejected = msg.params.getOrNull(1)?.takeIf { it != "*" }
+				if (rejected != null && rejected.length < sent.length) observedNickLen = rejected.length
+				val alt = config.altNick
+				if (!triedAltNick && !alt.isNullOrBlank()) {
+					triedAltNick = true
+					lastNickTried = alt
+					writeLine("NICK $alt")
+					send(IrcEvent.Status(tr(R.string.core_nick_in_use_alt, alt)))
+				} else {
+					val suffix = "_" + (1000 + rng.nextInt(9000)).toString()
+					val base = if (usingSafeNick) SAFE_NICK_BASE else alt?.takeIf { it.isNotBlank() } ?: config.nick
+					val room = observedNickLen?.let { (it - suffix.length).coerceAtLeast(1) } ?: base.length
+					val next = base.take(room) + suffix
+					lastNickTried = next
+					writeLine("NICK $next")
+					send(IrcEvent.Status(tr(R.string.core_nick_in_use_next, next)))
+				}
+			}
+			return true
+		}
+
+		return false
+	}
+
+	/** Gives [msg] to the session's handshake state machine and carries out what it asks for. */
+	private suspend fun ProducerScope<IrcEvent>.runSessionActions(
+		msg: IrcMessage,
+		irc: IrcSession,
+		writeLine: suspend (String) -> Unit,
+	) {
+		// Guard the session state machine: the SCRAM path can throw from the JCE
+		// primitives. A failure is reported as an Error event rather than ending the
+		// connect coroutine.
+		val hsActions = runCatching { irc.onMessage(msg) }.getOrElse { t ->
+			send(IrcEvent.Error(tr(R.string.core_sasl_handler_error, t.message ?: t.javaClass.simpleName)))
+			emptyList()
+		}
+		for (a in hsActions) when (a) {
+			is IrcAction.Send -> writeLine(a.line)
+			is IrcAction.EmitStatus -> send(IrcEvent.Status(a.text))
+			is IrcAction.EmitError -> send(IrcEvent.Error(a.text))
+			is IrcAction.EmitCapNew -> send(IrcEvent.CapNew(a.caps))
+			is IrcAction.EmitCapDel -> send(IrcEvent.CapDel(a.caps))
+			is IrcAction.EmitSts -> send(IrcEvent.StsReceived(config.host, config.useTls, a.port, a.durationSec))
+			is IrcAction.EmitAuthFailed -> send(IrcEvent.AuthFailed(reason = a.reason, source = "SASL"))
+		}
+	}
+
+	/** Handles a BATCH line: [openBatch] for its start, [closeBatch] for its end. */
+	private suspend fun ProducerScope<IrcEvent>.handleBatch(msg: IrcMessage) {
+		// allParams, not params: any of these three can arrive as the trailing
+		// parameter and mean exactly the same thing.
+		val idToken = msg.allParams.getOrNull(0) ?: return
+		if (idToken.startsWith("+")) {
+			openBatch(msg, idToken.drop(1))
+		} else if (idToken.startsWith("-")) {
+			closeBatch(idToken.drop(1))
+		}
+	}
+
+	/** Records the batch [id] that [msg] opens, by its type. */
+	private suspend fun ProducerScope<IrcEvent>.openBatch(msg: IrcMessage, id: String) {
+		val type = msg.allParams.getOrNull(1) ?: ""
+		if (type.contains("chathistory", ignoreCase = true) ||
+			type.contains("event-playback", ignoreCase = true) ||
+			type.contains("playback", ignoreCase = true)
+		) {
+			openPlaybackBatches.add(id)
+			msg.allParams.getOrNull(2)?.takeIf { isChannelName(it) }
+				?.let { playbackBatchTargets[id] = it }
+		}
+		// A CHATHISTORY batch names its target in param 2, which may be a nick
+		// as readily as a channel. Recorded and announced so the ViewModel can
+		// tell an explicit backfill's reply from ordinary catch-up replay.
+		// A server wrapping its reply in a labeled-response batch puts the label
+		// on the wrapper, so the inner batch looks up to its parent.
+		val batchLabel = msg.tags["label"]?.takeIf { it.isNotBlank() }
+			?: msg.tags["batch"]?.let { batchLabels[it] }
+		if (batchLabel != null) {
+			if (batchLabels.size >= MAX_TRACKED_BATCHES) {
+				batchLabels.remove(batchLabels.keys.first())
+			}
+			batchLabels[id] = batchLabel
+		}
+		if (type.equals("soju.im/search", ignoreCase = true)) openSearchBatch(id, batchLabel)
+		if (type.equals("soju.im/client-cert", ignoreCase = true) && clientCertBatches.size < MAX_TRACKED_BATCHES) {
+			clientCertBatches[id] = 0
+		}
+		if (type.contains("chathistory", ignoreCase = true)) {
+			val histTarget = msg.allParams.getOrNull(2)?.takeIf { it.isNotBlank() }
+			if (histTarget != null) {
+				// Evict rather than refuse: refusing left the close event unsent.
+				if (chathistoryBatchTargets.size >= MAX_TRACKED_BATCHES) {
+					chathistoryBatchTargets.remove(chathistoryBatchTargets.keys.first())
+				}
+				chathistoryBatchTargets[id] = histTarget
+				// draft/chathistory-end on the opener means this page is the last
+				// one. Servers that probe limit+1 to detect truncation send a
+				// complete final page of exactly the requested size, so page
+				// length alone cannot tell the client when to stop asking.
+				val complete = if (msg.tags.containsKey("draft/chathistory-end")) true else null
+				send(IrcEvent.HistoryBatchStart(histTarget, batchLabel, complete))
+			}
+		}
+		// Batches nest, and playback-ness is inherited: a multiline message
+		// replayed through CHATHISTORY opens an inner draft/multiline batch tagged
+		// with the outer one, and its lines reference the inner id. Record the
+		// parent so those lines count as replay.
+		val parentBatch = msg.tags["batch"]
+		if (parentBatch != null && openPlaybackBatches.contains(parentBatch)) {
+			openPlaybackBatches.add(id)
+			playbackBatchTargets[parentBatch]?.let { playbackBatchTargets[id] = it }
+		}
+		// netsplit/netjoin: track so we can collapse the JOIN/QUIT flood.
+		if (type.equals("netsplit", ignoreCase = true) || type.equals("netjoin", ignoreCase = true)) {
+			openNetsplitBatches[id] = type.lowercase()
+			// "BATCH +id netsplit irc.hub other.host": the servers are on the opening line.
+			// A network hiding its links sends "*.net *.split" or "*.net *.join", no names at all.
+			netsplitServers[id] = msg.allParams.drop(2).filter { it.isNotBlank() && !it.startsWith("*") }.joinToString(", ")
+		}
+		// IRCv3 multiline: BATCH +<id> draft/multiline <target>
+		// Captures the target and the BATCH-level tags (server-time, msgid,
+		// account, etc.); inner PRIVMSG/NOTICE lines tagged with batch=<id>
+		// will be buffered instead of emitted, and flushed together when
+		// BATCH -<id> closes.
+		if (type.equals("draft/multiline", ignoreCase = true) ||
+			type.equals("multiline", ignoreCase = true)
+		) {
+			val target = msg.allParams.getOrNull(2) ?: ""
+			if (target.isNotBlank() && openMultilineBatches.size < multilineMaxOpenBatches) {
+				openMultilineBatches[id] = MultilineBatchState(
+					target = target,
+					command = "PRIVMSG",  // overwritten on first inner line
+					openTags = msg.tags,
+					openSenderPrefix = msg.prefix,
+				)
+			}
+		}
+		// labeled-response: BATCH +<id> labeled-response - the reply batch for
+		// a labeled outbound command (e.g. CHATHISTORY or PRIVMSG with echo-message).
+		// We don't need to open any special state for it; incoming messages within
+		// this batch already carry the label tag for correlation. The batch is
+		// effectively a signal that the server is delivering a grouped reply.
+		// We do NOT add it to openPlaybackBatches to avoid misclassifying the
+		// echoed PRIVMSG reply as history.
+	}
+
+	/** Ends the batch [id]: forgets it, and sends what was held until it closed. */
+	private suspend fun ProducerScope<IrcEvent>.closeBatch(id: String) {
+		openPlaybackBatches.remove(id)
+		playbackBatchTargets.remove(id)
+		val closingLabel = batchLabels.remove(id)
+		val closingLines = chathistoryBatchLines.remove(id) ?: 0
+		val closingNewest = chathistoryBatchNewest.remove(id)
+		chathistoryBatchTargets.remove(id)?.let {
+			overlapTargets.remove(casefold(it))
+			send(IrcEvent.HistoryBatchEnd(it, closingLabel, closingLines, closingNewest?.first, closingNewest?.second))
+		}
+		closeSearchBatch(this, id)
+		// CLIENTCERT LIST answers with one batch, empty when nothing is pinned.
+		if (clientCertBatches.remove(id) == 0) {
+			send(IrcEvent.ServerText(tr(R.string.core_clientcert_none), code = "CLIENTCERT"))
+		}
+		// Flush a closing multiline batch as a single ChatMessage / Notice
+		// event with the joined body. Per spec: lines without
+		// +draft/multiline-concat get a "\n" separator; lines WITH it get
+		// no separator (handles flood-control mid-paragraph splits).
+		val mlState = openMultilineBatches.remove(id)
+		if (mlState != null) flushMultilineBatch(mlState, closingLabel)
+		// Flush buffered netsplit/netjoin events as a single collapsed status line.
+		val batchType = openNetsplitBatches.remove(id)
+		if (batchType != null) {
+			val buffered = netsplitBuffer.remove(id)
+			val servers = netsplitServers.remove(id).orEmpty()
+			if (!buffered.isNullOrEmpty()) {
+				// Everyone in it by nick, and the two servers, in words rather than an arrow.
+				val verb = tr(if (batchType == "netsplit") R.string.core_netsplit_word else R.string.core_netjoin_word)
+				val serverInfo = if (servers.isNotBlank()) " ($servers)" else ""
+				val nicks = buffered.mapNotNull { it.prefixNick() }.distinct().joinToString(", ")
+				send(IrcEvent.ServerText("*** " + tr(R.string.core_netsplit, verb, serverInfo, nicks), code = batchType.uppercase()))
+			}
+		}
+	}
+
+	/**
+	 * Sends a closed multiline batch as one message or notice. [closingLabel] is the label the
+	 * batch carried, which confirms our own echoed message.
+	 */
+	private suspend fun ProducerScope<IrcEvent>.flushMultilineBatch(mlState: MultilineBatchState, closingLabel: String?) {
+		val joined = buildString {
+			for ((idx, part) in mlState.parts.withIndex()) {
+				if (idx > 0 && !part.second) append('\n')
+				append(part.first)
+			}
+		}
+		// Per spec, the BATCH command MAY carry a prefix but the
+		// authoritative sender lives on each inner PRIVMSG/NOTICE line.
+		// Prefer the inner-line prefix; fall back to the BATCH-line
+		// prefix if for some reason the inner lines arrived unprefixed
+		// (which would be a server bug, but we degrade gracefully).
+		val effectivePrefix = mlState.innerSenderPrefix ?: mlState.openSenderPrefix
+		val from = effectivePrefix?.substringBefore('!') ?: ""
+		if (from.isNotBlank() && joined.isNotEmpty()) {
+			val tagsTime = parseServerTimeMs(mlState.openTags)
+			val msgid = mlState.openTags["msgid"]
+			val account = mlState.openTags["account"]
+			val replyTo = mlState.openTags["+draft/reply"] ?: mlState.openTags["+reply"]
+			val isChan = isChannelName(mlState.target)
+			// A PM's batch target is whoever received it, which for an incoming
+			// message is us. Name the buffer after the other party, as the
+			// single-line PRIVMSG path does, or the conversation opens against
+			// our own nick.
+			val convo = when {
+				isChan -> mlState.target
+				nickEquals(from, currentNick) -> mlState.target
+				else -> from
+			}
+			val nowMs2 = System.currentTimeMillis()
+			// Reuse the same is-history determination the per-message
+			// path uses (msg-time + heuristic) so a multiline message
+			// replayed via chathistory is still classified correctly.
+			val isHistMl = isPlaybackHistory(mlState.openTags) ||
+				isHeuristicHistory(mlState.target, tagsTime, nowMs2)
+			// Each line of the batch is encrypted on its own, as single lines are:
+			// decrypt each, and mark the message encrypted only when all were.
+			val mlDecoded = mlState.parts.map { (part, _) ->
+				e2eCodec?.decryptIncoming(convo, part, currentNick, replay = isHistMl, sender = from)
+			}
+			val mlText = if (mlDecoded.none { it?.outcome == fail.terrible.dev.heidrun.crypto.E2eCodec.Outcome.DECRYPTED }) joined
+			else buildString {
+				for ((idx, part) in mlState.parts.withIndex()) {
+					if (idx > 0 && !part.second) append('\n')
+					append(mlDecoded[idx]?.text ?: part.first)
+				}
+			}
+			val mlEncryption = mlDecoded.firstOrNull()?.scheme?.takeIf {
+				mlDecoded.all { d -> d?.outcome == fail.terrible.dev.heidrun.crypto.E2eCodec.Outcome.DECRYPTED }
+			}
+			val ownMl = if (nickEquals(from, currentNick) && !isPlaybackHistory(mlState.openTags)) {
+				confirmEcho(
+					notice = mlState.command.equals("NOTICE", ignoreCase = true),
+					rawTarget = mlState.target,
+					text = joined,
+					label = closingLabel,
+					serverTimeMs = parseServerTimeMs(mlState.openTags),
+				)
+			} else null
+			if (mlState.command.equals("NOTICE", ignoreCase = true)) {
+				send(IrcEvent.Notice(
+					from = from,
+					target = convo,
+					text = mlText,
+					isPrivate = !isChan,
+					isServer = false,
+					encryption = mlEncryption,
+					timeMs = tagsTime,
+					isHistory = isHistMl,
+					msgId = msgid,
+					replyToMsgId = replyTo,
+				))
+			} else {
+				send(IrcEvent.ChatMessage(
+					from = from,
+					target = convo,
+					text = mlText,
+					isPrivate = !isChan,
+					encryption = mlEncryption,
+					isAction = false,  // multiline never carries CTCP wrapping
+					multiline = true,
+					timeMs = tagsTime,
+					isHistory = isHistMl,
+					msgId = msgid,
+					replyToMsgId = replyTo,
+					senderAccount = account,
+					ownSendId = ownMl?.id,
+				))
+			}
+		}
+	}
+
+	/**
+	 * Handles a line that is neither handshake nor batch: shows a numeric's text, then runs its
+	 * handler from [numericHandlers], or the command's.
+	 */
+	private suspend fun ProducerScope<IrcEvent>.handleReply(
+		msg: IrcMessage,
+		irc: IrcSession,
+		numericHandlers: Map<String, NumericHandler>,
+	) {
+		val nowMs = System.currentTimeMillis()
+		val serverTimeMs = parseServerTimeMs(msg.tags)
+		val playbackHistory = isPlaybackHistory(msg.tags) ||
+			(openPlaybackBatches.size == 1 && serverTimeMs != null && serverTimeMs < (serverNowMs(nowMs) - 15_000L))
+
+		val isHistory = playbackHistory || isHeuristicHistory(null, serverTimeMs, nowMs) // Target will be set per-event
+		// Stamped well before now is a playback without a batch, as ZNC's can be.
+		if (!playbackHistory && serverTimeMs != null && serverTimeMs >= serverNowMs(nowMs) - 15_000L) {
+			onLiveServerTime?.invoke(serverTimeMs)
+			noteLiveSecond(msg, serverTimeMs)
+		}
+
+		// server numerics (MOTD/WHOIS/errors/etc)
+		var numericText = formatNumeric(msg)
+
+		// 718: someone was blocked by caller ID (+g). The line still shows below; this lets
+		// the app offer to accept them. Not for replays, which are old news.
+		if (msg.command == "718" && !playbackHistory) {
+			msg.params.getOrNull(1)?.takeIf { it.isNotBlank() }?.let { who ->
+				send(IrcEvent.CallerIdBlocked(who, msg.params.getOrNull(2)?.takeIf { it.isNotBlank() }))
+			}
+		}
+
+		// 464 ERR_PASSWDMISMATCH: the server PASS was rejected. Emit AuthFailed so the
+		// ViewModel halts auto-reconnect instead of retrying the same password; the numeric
+		// still renders below.
+		if (msg.command == "464") {
+			send(IrcEvent.AuthFailed(
+				reason = msg.trailing ?: tr(R.string.core_password_incorrect),
+				source = "PASS"
+			))
+		}
+
+		// Bans waiting on a WHOIS for the target's user, host or account.
+		if (pendingBansByNick.isNotEmpty()) handlePendingBanReply(msg)
+
+		// Route WHOIS numerics back to the buffer where the WHOIS was invoked.
+		val whoisTargetBuffer: String? = run {
+			// Every numeric an ircd may answer WHOIS with. Anything missing here is
+			// printed in the server buffer instead of beside the reply it belongs to.
+			val whoisCodes = setOf(
+				"275","276","301","307","310","311","312","313","317","318","319","320","330",
+				"335","337","338","339","344","350","378","379","760",
+				"616",
+				"401","406",
+				"671","672","673","674","675"
+			)
+			if (msg.command !in whoisCodes) return@run null
+			val nick = msg.params.getOrNull(1) ?: return@run null
+			val fold = casefold(nick)
+			synchronized(pendingWhoisBufferByNick) {
+				val buf = pendingWhoisBufferByNick[fold]
+				// Not at 401: a server sends 318 after it all the same, as Solanum's
+				// do_whois does, and that belongs here too.
+				if (buf != null && (msg.command == "318" || msg.command == "406")) {
+					pendingWhoisBufferByNick.remove(fold)
+				}
+				buf
+			}
+		}
+		val specialNumericCodes = setOf(
+			"303","512","600","601","602","604","605","606","607", // notify list: ISON and WATCH, see IrcNotify.kt
+			"315",           // RPL_ENDOFWHO (sent after WHOX nicklist query; suppress from buffers)
+			"324",
+			"354",           // WHOX reply (handled silently; WhoxReply event emitted)
+			"367","368", // ban list
+			"346","347", // +I (invex) list
+			"348","349", // +e (except) list
+			"728","729", // +q (quiet) list
+			"470","471","472","473","474","475","476","477"
+		)
+		// 324 and 329 answer a MODE <channel> query, including the one the channel-ops
+		// drawer fires on open. Drop them for those, and otherwise route them to the
+		// channel they describe rather than the status buffer.
+		var modeNumericBuffer: String? = null
+		if (msg.command == "329" || msg.command == "324") {
+			val chan = msg.allParams.getOrNull(1)
+			if (chan != null) {
+				if (isSilentModeReply(chan)) numericText = null else modeNumericBuffer = chan
+				// 329 ends the reply; after a 324 it may still follow.
+				if (msg.command == "329") {
+					finishModeQuery(casefold(chan))
+					modeReplyOpen = null
+				} else {
+					modeReplyOpen = casefold(chan)
+				}
+			}
+		}
+		// An error about a channel, such as not being its operator, names the channel, so
+		// the view model can show it there too, as Where channel errors show says.
+		val channelErrorBuffer = if (msg.command in CHANNEL_ERROR_CODES) {
+			msg.params.drop(1).firstOrNull { isChannelName(it) }
+		} else null
+		if (numericText != null && msg.command !in specialNumericCodes) {
+			send(IrcEvent.ServerText(
+				numericText,
+				code = msg.command,
+				bufferName = modeNumericBuffer ?: whoisTargetBuffer ?: channelErrorBuffer,
+				isWhoisReply = whoisTargetBuffer != null,
+				awayNick = if (msg.command == "301") msg.params.getOrNull(1) else null,
+			))
+		} else if (msg.command.length == 3 && msg.command.all { it.isDigit() }
+			&& msg.command !in setOf(
+				"001",
+				"315",
+				"321","322","323",
+				// 324/329 are the MODE-query pair.
+				"324","329",
+				"332","333",
+				"352","353","354","366",
+				"367","368",
+				"346","347",
+				"348","349",
+				"728","729",
+				"433",
+				"470","471","472","473","474","475","476","477",
+				// draft/metadata-2 numerics: the metadata handlers already surface
+				// these (761/766 update the nick display silently; 770/771/772 emit a
+				// friendly status line; 774 retries the sync). Suppress the raw
+				// "[NNN] ..." fallback so they don't also spam the server window.
+				"761","766","770","771","772","774",
+				// The notify list's WATCH and ISON answers, handled in IrcNotify.kt.
+				"303","512","600","601","602","604","605","606","607",
+				// SASL numerics: emitted as Status/Error by IrcSession's CAP state
+				// machine. Suppress the raw-form fallback so the user sees each
+				// event once, not twice.
+				"902","903","904","905","906","907","908"
+			)
+		) {
+			// surface unknown numerics in a readable form, even if raw server lines are hidden.
+			val bodyParts = (msg.params.drop(1).map { stripIrcFormatting(it) } + listOfNotNull(msg.trailing?.let { stripIrcFormatting(it) }))
+				.filter { it.isNotBlank() }
+			val body = bodyParts.joinToString(" ")
+			if (body.isNotBlank()) {
+				send(IrcEvent.ServerText("[${msg.command}] $body", code = msg.command))
+			}
+		}
+
+		if (msg.command.length == 3 && msg.command.all { it.isDigit() }) {
+			val h = numericHandlers[msg.command]
+			if (h != null) {
+				h(msg, serverTimeMs, playbackHistory, nowMs)
+				return
+			}
+		}
+
+		handleMessageCommand(this, msg, irc, serverTimeMs, playbackHistory, nowMs)
 	}
 
 }

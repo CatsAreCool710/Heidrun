@@ -2,6 +2,8 @@
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.9.9] Unreleased
+### Changed
+- With more than one network connected, their keep-alive pings go out together, so the phone's radio wakes once for them rather than once for each network.
 
 ## [1.9.8] 2026-12-10
 ### Added

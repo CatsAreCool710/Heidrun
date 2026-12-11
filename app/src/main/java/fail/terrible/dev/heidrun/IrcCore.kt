@@ -2949,8 +2949,9 @@ class IrcClient(val config: IrcConfig) {
         // Wait a moment so the socket is fully established.
         delay(pingIntervalForTestMs ?: 5_000)
         while (true) {
-            // Recomputed every cycle, so foreground changes apply on the next ping.
-            delay(pingIntervalMs())
+            // Recomputed every cycle, so foreground changes apply on the next ping. On the beat
+            // every connection keeps, so their pings go out together and wake the radio once.
+            delay(msUntilBeat(pingIntervalMs()))
 
             // Liveness is decided by whether ANY data has arrived recently, not by
             // whether our lag-ping token came back.A link is dead only when it has gone genuinely silent:
@@ -3777,6 +3778,14 @@ internal fun registeredOnlyMode(chanModes: String?, wallchops: Boolean): Char? {
         else -> null
     }
 }
+
+/**
+ * How long until the next beat of [intervalMs] on a clock every connection shares, never more
+ * than [intervalMs]: connections waiting on it act together, so their pings wake the radio once
+ * rather than once each.
+ */
+internal fun msUntilBeat(intervalMs: Long, nowMs: Long = System.nanoTime() / 1_000_000): Long =
+    intervalMs - Math.floorMod(nowMs, intervalMs)
 
 /** Most lines kept from one second for [IrcClient.onLiveSecond]. */
 private const val MAX_LIVE_SECOND_KEYS = 500

@@ -3,7 +3,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 
 ## [1.9.9] Unreleased
 ### Changed
-- With more than one network connected, their keep-alive pings go out together, so the phone's radio wakes once for them rather than once for each network.
+- With more than one network connected, their keep-alive pings go out together, and so do the notify list's checks on servers without MONITOR or WATCH, so the phone's radio wakes once for them rather than once for each network.
 
 ## [1.9.8] 2026-12-10
 ### Added

@@ -122,10 +122,13 @@ internal object WatchLines {
     }
 }
 
-/** Asks ISON after the notify list once a minute, or sooner when [IrcClient.isonKick] says so. */
+/**
+ * Asks ISON after the notify list once a minute, on the beat the pings keep so it wakes the radio
+ * with them, or sooner when [IrcClient.isonKick] says so.
+ */
 internal suspend fun IrcClient.isonLoop() {
     while (true) {
-        withTimeoutOrNull(ISON_INTERVAL_MS) { isonKick.receive() }
+        withTimeoutOrNull(msUntilBeat(isonIntervalForTestMs ?: ISON_INTERVAL_MS)) { isonKick.receive() }
         if (!notifyStarted || notifyMethod() != NotifyMethod.ISON) continue
         val lines = synchronized(notifyLock) {
             // Asked again mid-poll, such as for someone just added: poll once this one is in.

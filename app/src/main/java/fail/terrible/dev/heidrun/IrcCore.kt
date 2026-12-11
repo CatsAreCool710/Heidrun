@@ -106,6 +106,8 @@ class IrcClient(val config: IrcConfig) {
     internal var pingTimeoutMs = ConnectionConstants.PING_TIMEOUT_MS
     /** When set, the time between pings and before the first; for tests. */
     internal var pingIntervalForTestMs: Long? = null
+    /** The notify list's ISON interval in a test; a minute otherwise. */
+    internal var isonIntervalForTestMs: Long? = null
 
     /** Latched when the server refuses nick changes outright (Ergo strict nick-reservation). */
     @Volatile internal var nickChangeRefused = false

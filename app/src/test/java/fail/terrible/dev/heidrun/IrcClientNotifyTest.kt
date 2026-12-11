@@ -23,6 +23,7 @@ package fail.terrible.dev.heidrun
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The notify list by MONITOR, WATCH or ISON, whichever the server offers. */
@@ -216,5 +217,23 @@ class IrcClientNotifyTest {
         assertEquals(listOf("ISON zed", "ISON alice"), order)
         h.await<IrcEvent.ServerText> { it.code == "303" && "zed" in it.text }
         h.status("alice", false)
+    }
+
+    @Test
+    fun isonIsPolledOnTheBeatThePingsKeep() {
+        val beat = 1_000L
+        val h = IrcTestHarness(
+            "echo-message",
+            listOf(":srv 001 me :Welcome", ":srv 005 me CHANTYPES=# NICKLEN=30 :are supported", ":srv 376 me :End of MOTD"),
+            setup = { it.isonIntervalForTestMs = beat },
+        ).also { harnesses += it }
+        fun nowMs() = System.nanoTime() / 1_000_000
+        // Handed over half a beat after a beat, so the first poll goes then; the next ones wait
+        // for the beat rather than a whole interval from it.
+        while (Math.floorMod(nowMs(), beat) !in 500L..510L) Thread.sleep(1)
+        h.run { h.client.notifyStart(listOf("alice")) }
+        h.server.expect { it.startsWith("ISON") }
+        val polled = List(2) { h.server.expect { it.startsWith("ISON") }; nowMs() }
+        for (t in polled) assertTrue("polled at $polled", Math.floorMod(t, beat) < 200)
     }
 }

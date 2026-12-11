@@ -1673,7 +1673,7 @@ class IrcViewModel(
      */
     internal suspend fun settingsWriteDone() {
         if (settingsWritesPending.decrementAndGet() != 0) return
-        val saved = runCatching { repo.settingsFlow.first() }.getOrNull() ?: return
+        val saved = runCatching { repo.savedSettings() }.getOrNull() ?: return
         if (settingsWritesPending.get() == 0 && saved != _state.value.settings) settingsReread.emit(saved)
     }
 

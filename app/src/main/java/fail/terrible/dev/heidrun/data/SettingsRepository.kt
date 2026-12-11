@@ -94,6 +94,13 @@ class SettingsRepository(
         parseSettings(prefs[Keys.SETTINGS_JSON])
     }
 
+    /**
+     * The settings as saved, after every write before this: read in the store's own update,
+     * changing nothing, as [settingsFlow] can still give what was there before the last write.
+     */
+    suspend fun savedSettings(): UiSettings =
+        parseSettings(withContext(storeLane) { store.updateData { it } }[Keys.SETTINGS_JSON])
+
     val networksFlow: Flow<List<NetworkProfile>> = store.data.map { prefs ->
         parseNetworks(prefs[Keys.NETWORKS_JSON])
     }

@@ -1,6 +1,8 @@
 # Changelog
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
+## [1.9.9] Unreleased
+
 ## [1.9.8] 2026-12-10
 ### Added
 - A Sounds and speech screen in setup, after Look and feel: Heidrun's own sounds as one of six sets, from No sounds to Every sound, then vibration with them, which buffers sound, sounds for hidden events and in the background, captions, flashes and the camera light, and reading messages aloud with the screen reader or text-to-speech. Choose again, at the top of Settings, In-app sounds, opens it again. Anyone updating has already set up, so doesn't see it.

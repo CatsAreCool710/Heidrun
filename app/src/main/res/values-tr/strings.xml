@@ -706,7 +706,6 @@
     <string name="sound_action_android">Bir Android sesiyle değiştir</string>
     <string name="sound_action_file">Bir ses dosyasıyla değiştir</string>
     <string name="sound_action_reset">Temanın sesine dön</string>
-    <string name="haptic_action_feel">Titreşimi önizle</string>
     <string name="sound_snotes_also">Her sunucu bildirimi türünün IRC operatörleri için sunucu bildirimleri bölümünde de bir ses anahtarı vardır. Ses yalnızca ikisi de açıkken çalar.</string>
     <string name="setting_buffer_sounds">Mesaj ve olay sesleri</string>
     <string name="buffer_sounds_on_screen">Ekrandaki sohbet</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">Bildirim kategorileri</string>
     <string name="setting_notif_categories_desc">Heidrun için Android ayarlarını açar. Orada her ağın kendi Bahsedilmeler, Vurgu sözcükleri ve Özel mesajlar kategorisi vardır; her birinin kendi sesi, titreşimi ve önemi olur ve hepsi kapatılabilir.</string>
     <string name="notif_sounds_explain">Heidrun\'ın iki ses takımı vardır. Bildirim sesleri, Heidrun ekranda değilken bildirimleriyle birlikte çalar ve Android tarafından tutulur: aşağıdaki Bildirim kategorilerinde telefonundaki herhangi bir sesi seçerek değiştirebilir ya da Ses temasını bildirimlerde kullan ile onlara Heidrun\'ın seslerini verebilirsin. Uygulama içi sesler Heidrun\'ın kendi sesleridir ve ses düzeyleriyle birlikte Ayarlar, Uygulama içi sesler altında ayarlanır; orada Sesleri arka planda çal açıksa bildirim seslerinin yerine bunlar çalar.</string>
-    <string name="sound_play">Çal</string>
-    <string name="sound_play_cd">%1$s sesini çal</string>
+    <string name="sound_preview">Önizle</string>
+    <string name="sound_preview_cd">%1$s önizle</string>
     <string name="sound_change">Değiştir</string>
     <string name="sound_change_cd">%1$s sesini değiştir</string>
     <string name="haptic_for">%1$s: titreşim</string>
-    <string name="haptic_feel">Önizle</string>
-    <string name="haptic_feel_cd">%1$s titreşimini önizle</string>
     <string name="sound_android">Android sesleri</string>
     <string name="sound_file">Ses dosyası</string>
     <string name="sound_reset">Temanın sesi</string>

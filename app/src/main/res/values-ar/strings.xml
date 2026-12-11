@@ -706,7 +706,6 @@
     <string name="sound_action_android">التغيير إلى صوت من Android</string>
     <string name="sound_action_file">التغيير إلى ملف صوتي</string>
     <string name="sound_action_reset">العودة إلى صوت السمة</string>
-    <string name="haptic_action_feel">معاينة الاهتزاز</string>
     <string name="sound_snotes_also">لكل نوع من إشعارات الخادم مفتاح صوت أيضًا في إشعارات الخادم لمشغلي IRC. لا يُشغَّل الصوت إلا عند تفعيل الاثنين.</string>
     <string name="setting_buffer_sounds">أصوات الرسائل والأحداث</string>
     <string name="buffer_sounds_on_screen">المحادثة المعروضة على الشاشة</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">فئات الإشعارات</string>
     <string name="setting_notif_categories_desc">يفتح إعدادات Android لـ Heidrun. لكل شبكة هناك فئات الإشارات وكلمات التمييز والرسائل الخاصة، ولكل منها صوتها واهتزازها وأهميتها، ويمكن إيقاف أيٍّ منها.</string>
     <string name="notif_sounds_explain">لدى Heidrun مجموعتان من الأصوات. أصوات الإشعارات تُشغَّل مع إشعارات Heidrun حين لا يكون على الشاشة، ويحفظها Android: غيّرها في فئات الإشعارات أدناه، حيث يمكنك اختيار أي صوت على هاتفك، أو امنحها أصوات Heidrun داخل التطبيق باستخدام سمة الأصوات للإشعارات. الأصوات داخل التطبيق هي أصوات Heidrun الخاصة، وتُضبط في الإعدادات، الأصوات داخل التطبيق، مع مستوى صوتها؛ وإذا فعّلت هناك تشغيل الأصوات في الخلفية فإنها تُشغَّل بدلًا من أصوات الإشعارات.</string>
-    <string name="sound_play">تشغيل</string>
-    <string name="sound_play_cd">تشغيل صوت %1$s</string>
+    <string name="sound_preview">معاينة</string>
+    <string name="sound_preview_cd">معاينة %1$s</string>
     <string name="sound_change">تغيير</string>
     <string name="sound_change_cd">تغيير صوت %1$s</string>
     <string name="haptic_for">%1$s: اهتزاز</string>
-    <string name="haptic_feel">معاينة</string>
-    <string name="haptic_feel_cd">معاينة اهتزاز %1$s</string>
     <string name="sound_android">أصوات Android</string>
     <string name="sound_file">ملف صوتي</string>
     <string name="sound_reset">صوت السمة</string>

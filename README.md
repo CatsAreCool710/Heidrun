@@ -43,7 +43,7 @@ Heidrun changes quickly. Some things may not work as expected, and some wording 
 
 - Short sounds for what happens in the buffer on screen, the buffer you're in, or every buffer, and in the background if you like, mostly from [irssi-sound](https://git.stormux.org/storm/irssi-sound), levelled to be heard through a phone speaker, on the audio channel you choose; sound themes change them all at once
 - A distinct vibration for each kind of event, using the phone's rich haptics and textures TalkBack doesn't, so a message, a mention, a private message, a join and a part can be told apart by touch alone
-- Each event has its own sound switch and vibration switch, with Play and Preview, so anything can sound, vibrate, both, or neither
+- Each event has its own sound switch and vibration switch, with a Preview that plays what they have on, so anything can sound, vibrate, both, or neither
 
 ### Keyboard
 

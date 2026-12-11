@@ -119,18 +119,51 @@ class SoundPagesTest {
     }
 
     @Test
-    fun anEventsSwitchesPlayAndChangeItsSound() {
+    fun anEventsSwitchesPreviewAndChangeItsSound() {
         show(SettingsCategory.SOUNDS_CONNECTION)
         val label = str(R.string.setting_sound_connected)
-        val want = listOf(R.string.sound_play, R.string.haptic_action_feel, R.string.sound_action_android, R.string.sound_action_file).map { str(it) }
+        val want = listOf(R.string.sound_preview, R.string.sound_action_android, R.string.sound_action_file).map { str(it) }
         for (row in listOf(label, str(R.string.haptic_for, label))) {
             val actions = rule.onRow(row).fetchSemanticsNode().config[SemanticsActions.CustomActions]
             assertEquals(row, want, actions.map { it.label })
         }
-        val actions = rule.onRow(label).fetchSemanticsNode().config[SemanticsActions.CustomActions]
-        actions[0].action()
-        actions[1].action()
-        assertEquals(listOf("sound ${AppSound.CONNECTED.name}", "vibration ${AppSound.CONNECTED.name}"), played)
+    }
+
+    /** What an event's Preview action plays, with its sound and vibration switches as given. */
+    private fun previewed(sound: AppSound, soundOn: Boolean, vibrationOn: Boolean): List<String> {
+        state = state.copy(settings = state.settings.copy(
+            appSoundsOff = if (soundOn) emptySet() else setOf(sound.toggle),
+            appHapticsOff = if (vibrationOn) emptySet() else setOf(sound.toggle),
+        ))
+        rule.waitForIdle()
+        played.clear()
+        rule.onRow(str(sound.labelRes)).fetchSemanticsNode().config[SemanticsActions.CustomActions].first().action()
+        return played.toList()
+    }
+
+    @Test
+    fun previewPlaysWhatAnEventsSwitchesHaveOn() {
+        show(SettingsCategory.SOUNDS_CONNECTION)
+        val e = AppSound.CONNECTED
+        assertEquals(listOf("sound CONNECTED", "vibration CONNECTED"), previewed(e, soundOn = true, vibrationOn = true))
+        assertEquals(listOf("sound CONNECTED"), previewed(e, soundOn = true, vibrationOn = false))
+        assertEquals(listOf("vibration CONNECTED"), previewed(e, soundOn = false, vibrationOn = true))
+    }
+
+    @Test
+    fun previewPlaysBothWhileBothAreOff() {
+        // So an event can be tried before it's turned on.
+        show(SettingsCategory.SOUNDS_CONNECTION)
+        assertEquals(listOf("sound CONNECTED", "vibration CONNECTED"), previewed(AppSound.CONNECTED, soundOn = false, vibrationOn = false))
+    }
+
+    @Test
+    fun theButtonIsOnePreviewNamedForItsEvent() {
+        show(SettingsCategory.SOUNDS_CONNECTION)
+        val label = str(R.string.setting_sound_connected)
+        played.clear()
+        rule.onNode(hasContentDescription(str(R.string.sound_preview_cd, label))).performClick()
+        assertEquals(listOf("sound CONNECTED", "vibration CONNECTED"), played)
     }
 
     @Test

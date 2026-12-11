@@ -706,7 +706,6 @@
     <string name="sound_action_android">更改为 Android 声音</string>
     <string name="sound_action_file">更改为音频文件</string>
     <string name="sound_action_reset">恢复为主题的声音</string>
-    <string name="haptic_action_feel">预览振动</string>
     <string name="sound_snotes_also">每种服务器通知在“面向 IRC 操作员的服务器通知”中也有声音开关。两个都开启时才会播放声音。</string>
     <string name="setting_buffer_sounds">消息和事件的声音</string>
     <string name="buffer_sounds_on_screen">屏幕上的对话</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">通知类别</string>
     <string name="setting_notif_categories_desc">打开 Heidrun 的 Android 设置。每个网络都有自己的提及、高亮词和私信类别，各自有声音、振动和重要程度，也都可以关闭。</string>
     <string name="notif_sounds_explain">Heidrun 有两组声音。通知声音在 Heidrun 不在屏幕上时随通知播放，由 Android 保存：可在下方的“通知类别”中改为手机上的任意声音，或用“将声音主题用于通知”给它们设置 Heidrun 的应用内声音。应用内声音是 Heidrun 自己的声音，在设置的“应用内声音”中设置，包括音量；若在那里打开“在后台播放声音”，它们会代替通知声音播放。</string>
-    <string name="sound_play">播放</string>
-    <string name="sound_play_cd">播放“%1$s”声音</string>
+    <string name="sound_preview">预览</string>
+    <string name="sound_preview_cd">预览 %1$s</string>
     <string name="sound_change">更改</string>
     <string name="sound_change_cd">更改“%1$s”声音</string>
     <string name="haptic_for">%1$s：振动</string>
-    <string name="haptic_feel">预览</string>
-    <string name="haptic_feel_cd">预览 %1$s 的振动</string>
     <string name="sound_android">Android 声音</string>
     <string name="sound_file">音频文件</string>
     <string name="sound_reset">主题的声音</string>

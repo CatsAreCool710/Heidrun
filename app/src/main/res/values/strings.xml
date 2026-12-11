@@ -706,7 +706,6 @@
     <string name="sound_action_android">Change to an Android sound</string>
     <string name="sound_action_file">Change to an audio file</string>
     <string name="sound_action_reset">Back to the theme\'s sound</string>
-    <string name="haptic_action_feel">Preview the vibration</string>
     <string name="sound_snotes_also">Each kind of server notice also has a sound switch in Server notices for IRC operators. A sound plays only when both are on.</string>
     <string name="setting_buffer_sounds">Sounds for messages and events</string>
     <string name="buffer_sounds_on_screen">The buffer on screen</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">Notification categories</string>
     <string name="setting_notif_categories_desc">Opens Android\'s settings for Heidrun. Each network has its own Mentions, Highlight words and Private messages there, each with its own sound, vibration and importance, and any of them can be turned off.</string>
     <string name="notif_sounds_explain">Heidrun has two sets of sounds. Notification sounds play with Heidrun\'s notifications while it isn\'t on screen, and Android keeps them: change them in Notification categories, below, where you can pick any sound on your phone, or give them Heidrun\'s in-app sounds with Use the sound theme for notifications. In-app sounds are Heidrun\'s own, set in Settings, In-app sounds, with their volume; with Play sounds in the background on there, they play instead of notification sounds.</string>
-    <string name="sound_play">Play</string>
-    <string name="sound_play_cd">Play the %1$s sound</string>
+    <string name="sound_preview">Preview</string>
+    <string name="sound_preview_cd">Preview %1$s</string>
     <string name="sound_change">Change</string>
     <string name="sound_change_cd">Change the %1$s sound</string>
     <string name="haptic_for">%1$s: vibrate</string>
-    <string name="haptic_feel">Preview</string>
-    <string name="haptic_feel_cd">Preview the vibration for %1$s</string>
     <string name="sound_android">Android sounds</string>
     <string name="sound_file">Audio file</string>
     <string name="sound_reset">The theme\'s sound</string>

@@ -706,7 +706,6 @@
     <string name="sound_action_android">Wijzigen naar een Android-geluid</string>
     <string name="sound_action_file">Wijzigen naar een audiobestand</string>
     <string name="sound_action_reset">Terug naar het geluid van het thema</string>
-    <string name="haptic_action_feel">Voorbeeld van de trilling</string>
     <string name="sound_snotes_also">Elk soort servermelding heeft ook een geluidsschakelaar in Servermeldingen voor IRC-operators. Een geluid speelt alleen als beide aan staan.</string>
     <string name="setting_buffer_sounds">Geluiden voor berichten en gebeurtenissen</string>
     <string name="buffer_sounds_on_screen">Het gesprek op het scherm</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">Meldingscategorieën</string>
     <string name="setting_notif_categories_desc">Opent de Android-instellingen voor Heidrun. Elk netwerk heeft daar eigen Vermeldingen, Markeerwoorden en Privéberichten, elk met een eigen geluid, trilling en belang, en elk kan uit.</string>
     <string name="notif_sounds_explain">Heidrun heeft twee soorten geluiden. Meldingsgeluiden klinken bij de meldingen van Heidrun als het niet op het scherm staat, en Android beheert ze: wijzig ze hieronder in Meldingscategorieën, waar je elk geluid op je telefoon kunt kiezen, of geef ze de geluiden van Heidrun met Geluidsthema voor meldingen gebruiken. Geluiden in de app zijn die van Heidrun zelf, ingesteld in Instellingen, Geluiden in de app, met hun volume; staat daar Geluiden op de achtergrond afspelen aan, dan klinken ze in plaats van meldingsgeluiden.</string>
-    <string name="sound_play">Afspelen</string>
-    <string name="sound_play_cd">Geluid voor %1$s afspelen</string>
+    <string name="sound_preview">Voorbeeld</string>
+    <string name="sound_preview_cd">Voorbeeld voor %1$s</string>
     <string name="sound_change">Wijzigen</string>
     <string name="sound_change_cd">Geluid voor %1$s wijzigen</string>
     <string name="haptic_for">%1$s: trillen</string>
-    <string name="haptic_feel">Voorbeeld</string>
-    <string name="haptic_feel_cd">Voorbeeld van de trilling voor %1$s</string>
     <string name="sound_android">Android-geluiden</string>
     <string name="sound_file">Audiobestand</string>
     <string name="sound_reset">Geluid van het thema</string>

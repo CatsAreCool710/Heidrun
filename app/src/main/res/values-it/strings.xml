@@ -706,7 +706,6 @@
     <string name="sound_action_android">Cambia con un suono di Android</string>
     <string name="sound_action_file">Cambia con un file audio</string>
     <string name="sound_action_reset">Torna al suono del tema</string>
-    <string name="haptic_action_feel">Anteprima della vibrazione</string>
     <string name="sound_snotes_also">Ogni tipo di avviso del server ha anche un interruttore del suono in Avvisi del server per operatori IRC. Un suono viene riprodotto solo con entrambi attivi.</string>
     <string name="setting_buffer_sounds">Suoni di messaggi ed eventi</string>
     <string name="buffer_sounds_on_screen">La conversazione sullo schermo</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">Categorie di notifiche</string>
     <string name="setting_notif_categories_desc">Apre le impostazioni di Android per Heidrun. Lì ogni rete ha le sue Menzioni, Parole evidenziate e Messaggi privati, ognuna con suono, vibrazione e importanza propri, e ognuna si può disattivare.</string>
     <string name="notif_sounds_explain">Heidrun ha due serie di suoni. I suoni di notifica accompagnano le notifiche di Heidrun quando non è sullo schermo, e li conserva Android: cambiali qui sotto in Categorie di notifica, dove puoi scegliere qualsiasi suono del telefono, oppure dai loro i suoni dell\'app con Usa il tema sonoro per le notifiche. I suoni dell\'app sono quelli di Heidrun, impostati in Impostazioni, Suoni dell\'app, con il loro volume; con Riproduci i suoni in background attivo lì, suonano al posto dei suoni di notifica.</string>
-    <string name="sound_play">Riproduci</string>
-    <string name="sound_play_cd">Riproduci il suono di %1$s</string>
+    <string name="sound_preview">Anteprima</string>
+    <string name="sound_preview_cd">Anteprima per %1$s</string>
     <string name="sound_change">Cambia</string>
     <string name="sound_change_cd">Cambia il suono di %1$s</string>
     <string name="haptic_for">%1$s: vibrazione</string>
-    <string name="haptic_feel">Anteprima</string>
-    <string name="haptic_feel_cd">Anteprima della vibrazione per %1$s</string>
     <string name="sound_android">Suoni di Android</string>
     <string name="sound_file">File audio</string>
     <string name="sound_reset">Suono del tema</string>

@@ -369,8 +369,8 @@ internal fun NickColourPickerDialog(
 }
 
 /**
- * One of the app's sounds: its switch, Play to hear it, and Change to pick an Android sound or
- * an audio file instead, or go back to Heidrun's.
+ * One of the app's sounds: its switches, Preview to hear and feel it, and Change to pick an Android
+ * sound or an audio file instead, or go back to Heidrun's.
  */
 @Composable
 internal fun SoundRow(
@@ -398,9 +398,17 @@ internal fun SoundRow(
         }
     }
     var menu by remember { mutableStateOf(false) }
-    val playLabel = stringResource(R.string.sound_play_cd, label)
+    val previewLabel = stringResource(R.string.sound_preview_cd, label)
     val changeLabel = stringResource(R.string.sound_change_cd, label)
-    val previewVibrationLabel = stringResource(R.string.haptic_feel_cd, label)
+    // Preview plays what the event's switches have on; with both off, both, so it can be tried
+    // before it's turned on.
+    val soundOn = s.appSoundsEnabled && snd.toggle !in s.appSoundsOff
+    val vibrationOn = s.appHapticsEnabled && snd.toggle !in s.appHapticsOff
+    fun preview() {
+        val both = !soundOn && !vibrationOn
+        if (s.appSoundsEnabled && (soundOn || both)) onPreview(snd)
+        if (s.appHapticsEnabled && (vibrationOn || both)) onPreviewVibration(snd)
+    }
     fun pickAndroidSound() = androidPicker.launch(Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
         putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
         putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
@@ -409,15 +417,13 @@ internal fun SoundRow(
         chosen?.let { putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(it)) }
     })
     // The buttons below as actions on its switches too, so a screen reader needn't move to them.
-    val playAction = stringResource(R.string.sound_play)
-    val feelAction = stringResource(R.string.haptic_action_feel)
+    val previewAction = stringResource(R.string.sound_preview)
     val androidAction = stringResource(R.string.sound_action_android)
     val fileAction = stringResource(R.string.sound_action_file)
     val resetAction = stringResource(R.string.sound_action_reset)
     val actions = Modifier.semantics {
         customActions = listOfNotNull(
-            if (s.appSoundsEnabled) CustomAccessibilityAction(playAction) { onPreview(snd); true } else null,
-            if (s.appHapticsEnabled) CustomAccessibilityAction(feelAction) { onPreviewVibration(snd); true } else null,
+            CustomAccessibilityAction(previewAction) { preview(); true },
             if (s.appSoundsEnabled) CustomAccessibilityAction(androidAction) { pickAndroidSound(); true } else null,
             if (s.appSoundsEnabled) CustomAccessibilityAction(fileAction) { filePicker.launch(arrayOf("audio/*")); true } else null,
             if (s.appSoundsEnabled && chosen != null) CustomAccessibilityAction(resetAction) { setChosen(null); true } else null,
@@ -436,11 +442,8 @@ internal fun SoundRow(
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (s.appHapticsEnabled) {
-                KitButton(label = stringResource(R.string.haptic_feel), onClick = { onPreviewVibration(snd) }, description = previewVibrationLabel)
-            }
+            KitButton(label = stringResource(R.string.sound_preview), onClick = { preview() }, description = previewLabel)
             if (s.appSoundsEnabled) {
-            KitButton(label = stringResource(R.string.sound_play), onClick = { onPreview(snd) }, description = playLabel)
             MenuButton(label = stringResource(R.string.sound_change), description = changeLabel) { close ->
                     DropdownMenuItem(text = { Text(stringResource(R.string.sound_android)) }, onClick = {
                         close()

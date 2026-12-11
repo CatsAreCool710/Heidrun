@@ -706,7 +706,6 @@
     <string name="sound_action_android">Csere Android-hangra</string>
     <string name="sound_action_file">Csere hangfájlra</string>
     <string name="sound_action_reset">Vissza a téma hangjára</string>
-    <string name="haptic_action_feel">A rezgés előnézete</string>
     <string name="sound_snotes_also">Minden szerverértesítés-típusnak van hangkapcsolója a Szerverértesítések IRC-operátoroknak oldalon is. A hang csak akkor szól, ha mindkettő be van kapcsolva.</string>
     <string name="setting_buffer_sounds">Üzenetek és események hangjai</string>
     <string name="buffer_sounds_on_screen">A képernyőn lévő beszélgetés</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">Értesítési kategóriák</string>
     <string name="setting_notif_categories_desc">Megnyitja a Heidrun Android-beállításait. Ott minden hálózatnak saját Említések, Kiemelő szavak és Privát üzenetek kategóriája van, mindegyiknek saját hangja, rezgése és fontossága, és bármelyik kikapcsolható.</string>
     <string name="notif_sounds_explain">A Heidrunnak kétféle hangja van. Az értesítési hangok a Heidrun értesítéseivel szólnak, amikor nincs a képernyőn, és az Android tárolja őket: alább, az Értesítési kategóriákban módosíthatod őket, ahol a telefon bármely hangját választhatod, vagy megadhatod nekik az alkalmazás hangjait A hangtéma az értesítésekhez gombbal. Az alkalmazáshangok a Heidrun sajátjai, a Beállítások, Alkalmazáshangok alatt állíthatók, a hangerejükkel együtt; ha ott be van kapcsolva a Hangok lejátszása a háttérben, az értesítési hangok helyett ezek szólnak.</string>
-    <string name="sound_play">Lejátszás</string>
-    <string name="sound_play_cd">%1$s hang lejátszása</string>
+    <string name="sound_preview">Előnézet</string>
+    <string name="sound_preview_cd">%1$s előnézete</string>
     <string name="sound_change">Módosítás</string>
     <string name="sound_change_cd">%1$s hang módosítása</string>
     <string name="haptic_for">%1$s: rezgés</string>
-    <string name="haptic_feel">Előnézet</string>
-    <string name="haptic_feel_cd">%1$s rezgésének előnézete</string>
     <string name="sound_android">Android-hangok</string>
     <string name="sound_file">Hangfájl</string>
     <string name="sound_reset">A téma hangja</string>

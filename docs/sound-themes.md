@@ -137,7 +137,7 @@ Then copy the zip to your phone, if you made it elsewhere.
 3. **Sound theme** lists every theme you've added, with Heidrun's own. Under it, Heidrun says how
    many sounds the chosen theme has, and that the rest are Heidrun's.
 
-Each sound's **Play** button plays the sound in use, so you can check them one by one. **Change**
+Each event's **Preview** plays the sound in use while its sound switch is on, or while both its switches are off, so you can check them one by one. **Change**
 still sets a single sound over the theme's; choose **Change** again and **The theme's sound** to go
 back to the theme's.
 

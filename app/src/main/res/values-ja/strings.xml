@@ -706,7 +706,6 @@
     <string name="sound_action_android">Android のサウンドに変更</string>
     <string name="sound_action_file">音声ファイルに変更</string>
     <string name="sound_action_reset">テーマのサウンドに戻す</string>
-    <string name="haptic_action_feel">振動をプレビュー</string>
     <string name="sound_snotes_also">サーバー通知の種類ごとに、IRCオペレーター向けサーバー通知にもサウンドのスイッチがあります。両方がオンのときだけ音が鳴ります。</string>
     <string name="setting_buffer_sounds">メッセージとイベントのサウンド</string>
     <string name="buffer_sounds_on_screen">画面に表示中の会話</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">通知カテゴリ</string>
     <string name="setting_notif_categories_desc">Heidrun の Android 設定を開きます。ネットワークごとにメンション、ハイライト語、プライベートメッセージがあり、それぞれ音、バイブ、重要度を設定でき、オフにもできます。</string>
     <string name="notif_sounds_explain">Heidrun には 2 種類のサウンドがあります。通知音は Heidrun が画面に表示されていないときに通知と一緒に鳴り、Android が管理します。下の「通知カテゴリ」でスマートフォンの任意の音に変えるか、「サウンドテーマを通知に使う」で Heidrun のアプリ内サウンドを割り当てられます。アプリ内サウンドは Heidrun 独自の音で、設定の「アプリ内サウンド」で音量とともに設定します。そこで「バックグラウンドでサウンドを再生」をオンにすると、通知音の代わりに鳴ります。</string>
-    <string name="sound_play">再生</string>
-    <string name="sound_play_cd">「%1$s」のサウンドを再生</string>
+    <string name="sound_preview">プレビュー</string>
+    <string name="sound_preview_cd">%1$s をプレビュー</string>
     <string name="sound_change">変更</string>
     <string name="sound_change_cd">「%1$s」のサウンドを変更</string>
     <string name="haptic_for">%1$s: 振動</string>
-    <string name="haptic_feel">プレビュー</string>
-    <string name="haptic_feel_cd">%1$s の振動をプレビュー</string>
     <string name="sound_android">Android のサウンド</string>
     <string name="sound_file">音声ファイル</string>
     <string name="sound_reset">テーマのサウンド</string>

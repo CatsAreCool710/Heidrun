@@ -155,23 +155,32 @@ fun IrcViewModel.speakUnreadSummary() {
     )
 }
 
-/** Plays [sound] as it's set now, for Settings' Play button, whatever the switches say. */
+/**
+ * How long a preview waits: a screen reader vibrates as the button is activated, and a new
+ * vibration cuts off the one playing; so wait for its tap to finish, or the preview is lost under
+ * it. The sound waits too, so the two play together.
+ */
+private fun IrcViewModel.previewWaitMs(): Long {
+    val a11y = appContext.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
+    return if (a11y?.isTouchExplorationEnabled == true) 350L else 0L
+}
+
+/** Plays [sound] as it's set now, for an event's Preview in Settings, whatever the switches say. */
 fun IrcViewModel.previewAppSound(sound: AppSound) {
     val s = _state.value.settings
     val player = appSoundsFor(s.appSoundStream)
     player.applyCustom(soundsInUse(appContext, s))
-    player.preview(sound, s.appSoundVolume)
+    viewModelScope.launch {
+        kotlinx.coroutines.delay(previewWaitMs())
+        player.preview(sound, s.appSoundVolume)
+    }
 }
 
-/** Vibrates for [sound] as it's set now, for the Preview button beside each vibrate switch, whatever the switches say. */
+/** Vibrates for [sound] as it's set now, for an event's Preview in Settings, whatever the switches say. */
 fun IrcViewModel.previewAppHaptic(sound: AppSound) {
     val s = _state.value.settings
-    // A screen reader vibrates as the button is activated, and a new vibration cuts off the one
-    // playing; so wait for its tap to finish, or the preview is lost under it.
-    val a11y = appContext.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
-    val wait = if (a11y?.isTouchExplorationEnabled == true) 350L else 0L
     viewModelScope.launch {
-        kotlinx.coroutines.delay(wait)
+        kotlinx.coroutines.delay(previewWaitMs())
         appHaptics.play(sound, s.appHapticType, s.appHapticStrength, whenSilent = true)
     }
 }

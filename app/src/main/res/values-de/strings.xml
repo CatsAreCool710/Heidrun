@@ -706,7 +706,6 @@
     <string name="sound_action_android">Zu einem Android-Ton ändern</string>
     <string name="sound_action_file">Zu einer Audiodatei ändern</string>
     <string name="sound_action_reset">Zurück zum Ton des Themas</string>
-    <string name="haptic_action_feel">Vibration in der Vorschau</string>
     <string name="sound_snotes_also">Jede Art von Servermitteilung hat auch einen Tonschalter unter Servermitteilungen für IRC-Operatoren. Ein Ton spielt nur, wenn beide an sind.</string>
     <string name="setting_buffer_sounds">Töne für Nachrichten und Ereignisse</string>
     <string name="buffer_sounds_on_screen">Die Unterhaltung auf dem Bildschirm</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">Benachrichtigungskategorien</string>
     <string name="setting_notif_categories_desc">Öffnet die Android-Einstellungen für Heidrun. Dort hat jedes Netzwerk eigene Erwähnungen, Hervorhebungswörter und private Nachrichten, jeweils mit eigenem Ton, eigener Vibration und Wichtigkeit, und jede lässt sich ausschalten.</string>
     <string name="notif_sounds_explain">Heidrun hat zwei Gruppen von Tönen. Benachrichtigungstöne spielen mit Heidruns Benachrichtigungen, solange es nicht auf dem Bildschirm ist, und Android verwaltet sie: Ändere sie unten in den Benachrichtigungskategorien, wo du jeden Ton deines Telefons wählen kannst, oder gib ihnen mit „Tonthema für Benachrichtigungen verwenden“ Heidruns eigene Töne. Töne in der App sind Heidruns eigene, eingestellt unter Einstellungen, Töne in der App, samt ihrer Lautstärke; ist dort „Töne im Hintergrund abspielen“ an, spielen sie statt der Benachrichtigungstöne.</string>
-    <string name="sound_play">Abspielen</string>
-    <string name="sound_play_cd">Ton für %1$s abspielen</string>
+    <string name="sound_preview">Vorschau</string>
+    <string name="sound_preview_cd">Vorschau für %1$s</string>
     <string name="sound_change">Ändern</string>
     <string name="sound_change_cd">Ton für %1$s ändern</string>
     <string name="haptic_for">%1$s: vibrieren</string>
-    <string name="haptic_feel">Vorschau</string>
-    <string name="haptic_feel_cd">Vibration für %1$s in der Vorschau</string>
     <string name="sound_android">Android-Töne</string>
     <string name="sound_file">Audiodatei</string>
     <string name="sound_reset">Ton des Themas</string>

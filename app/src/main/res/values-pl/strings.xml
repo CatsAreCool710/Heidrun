@@ -706,7 +706,6 @@
     <string name="sound_action_android">Zmień na dźwięk Androida</string>
     <string name="sound_action_file">Zmień na plik audio</string>
     <string name="sound_action_reset">Wróć do dźwięku motywu</string>
-    <string name="haptic_action_feel">Podgląd wibracji</string>
     <string name="sound_snotes_also">Każdy rodzaj powiadomienia serwera ma też przełącznik dźwięku w Powiadomieniach serwera dla operatorów IRC. Dźwięk gra tylko, gdy oba są włączone.</string>
     <string name="setting_buffer_sounds">Dźwięki wiadomości i zdarzeń</string>
     <string name="buffer_sounds_on_screen">Rozmowa na ekranie</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">Kategorie powiadomień</string>
     <string name="setting_notif_categories_desc">Otwiera ustawienia Androida dla Heidrun. Każda sieć ma tam własne Wzmianki, Słowa wyróżniające i Prywatne wiadomości, każde z własnym dźwiękiem, wibracją i ważnością, a każde można wyłączyć.</string>
     <string name="notif_sounds_explain">Heidrun ma dwa zestawy dźwięków. Dźwięki powiadomień grają z powiadomieniami Heidrun, gdy nie jest na ekranie, i przechowuje je Android: zmień je poniżej w Kategoriach powiadomień, gdzie możesz wybrać dowolny dźwięk z telefonu, albo nadaj im dźwięki aplikacji przyciskiem Użyj motywu dźwięków do powiadomień. Dźwięki w aplikacji to własne dźwięki Heidrun, ustawiane w Ustawienia, Dźwięki w aplikacji, razem z głośnością; gdy jest tam włączone Odtwarzaj dźwięki w tle, grają zamiast dźwięków powiadomień.</string>
-    <string name="sound_play">Odtwórz</string>
-    <string name="sound_play_cd">Odtwórz dźwięk: %1$s</string>
+    <string name="sound_preview">Podgląd</string>
+    <string name="sound_preview_cd">Podgląd: %1$s</string>
     <string name="sound_change">Zmień</string>
     <string name="sound_change_cd">Zmień dźwięk: %1$s</string>
     <string name="haptic_for">%1$s: wibracja</string>
-    <string name="haptic_feel">Podgląd</string>
-    <string name="haptic_feel_cd">Podgląd wibracji dla: %1$s</string>
     <string name="sound_android">Dźwięki Androida</string>
     <string name="sound_file">Plik audio</string>
     <string name="sound_reset">Dźwięk motywu</string>

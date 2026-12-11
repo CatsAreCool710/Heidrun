@@ -706,7 +706,6 @@
     <string name="sound_action_android">Заменить звуком Android</string>
     <string name="sound_action_file">Заменить аудиофайлом</string>
     <string name="sound_action_reset">Вернуть звук темы</string>
-    <string name="haptic_action_feel">Просмотр вибрации</string>
     <string name="sound_snotes_also">У каждого вида серверных уведомлений есть и свой переключатель звука в разделе Серверные уведомления для IRC-операторов. Звук играет, только когда включены оба.</string>
     <string name="setting_buffer_sounds">Звуки сообщений и событий</string>
     <string name="buffer_sounds_on_screen">Разговор на экране</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">Категории уведомлений</string>
     <string name="setting_notif_categories_desc">Открывает настройки Android для Heidrun. Там у каждой сети свои Упоминания, Слова подсветки и Личные сообщения, у каждой свой звук, вибрация и важность, и любую можно отключить.</string>
     <string name="notif_sounds_explain">У Heidrun два набора звуков. Звуки уведомлений звучат с уведомлениями Heidrun, когда он не на экране, и их хранит Android: измените их ниже в разделе «Категории уведомлений», где можно выбрать любой звук телефона, или дайте им звуки приложения кнопкой «Использовать звуковую тему для уведомлений». Звуки в приложении — собственные звуки Heidrun, они настраиваются в «Настройки», «Звуки в приложении», вместе с громкостью; если там включено «Воспроизводить звуки в фоне», они звучат вместо звуков уведомлений.</string>
-    <string name="sound_play">Прослушать</string>
-    <string name="sound_play_cd">Прослушать звук «%1$s»</string>
+    <string name="sound_preview">Просмотр</string>
+    <string name="sound_preview_cd">Просмотр: %1$s</string>
     <string name="sound_change">Изменить</string>
     <string name="sound_change_cd">Изменить звук «%1$s»</string>
     <string name="haptic_for">%1$s: вибрация</string>
-    <string name="haptic_feel">Просмотр</string>
-    <string name="haptic_feel_cd">Просмотр вибрации: %1$s</string>
     <string name="sound_android">Звуки Android</string>
     <string name="sound_file">Аудиофайл</string>
     <string name="sound_reset">Звук темы</string>

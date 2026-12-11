@@ -706,7 +706,6 @@
     <string name="sound_action_android">Замінити звуком Android</string>
     <string name="sound_action_file">Замінити аудіофайлом</string>
     <string name="sound_action_reset">Повернути звук теми</string>
-    <string name="haptic_action_feel">Попередній перегляд вібрації</string>
     <string name="sound_snotes_also">Кожен вид серверних сповіщень має ще й свій перемикач звуку в розділі Серверні сповіщення для IRC-операторів. Звук грає, лише коли ввімкнено обидва.</string>
     <string name="setting_buffer_sounds">Звуки повідомлень і подій</string>
     <string name="buffer_sounds_on_screen">Розмова на екрані</string>
@@ -826,13 +825,11 @@
     <string name="setting_notif_categories">Категорії сповіщень</string>
     <string name="setting_notif_categories_desc">Відкриває налаштування Android для Heidrun. Там кожна мережа має власні Згадки, Слова підсвічування та Особисті повідомлення, кожне зі своїм звуком, вібрацією й важливістю, і будь-яке можна вимкнути.</string>
     <string name="notif_sounds_explain">У Heidrun два набори звуків. Звуки сповіщень звучать зі сповіщеннями Heidrun, коли він не на екрані, і їх зберігає Android: змініть їх нижче в розділі «Категорії сповіщень», де можна вибрати будь-який звук телефона, або дайте їм звуки застосунку кнопкою «Використати звукову тему для сповіщень». Звуки в застосунку — власні звуки Heidrun, вони налаштовуються в «Налаштування», «Звуки в застосунку», разом із гучністю; якщо там увімкнено «Відтворювати звуки у фоні», вони звучать замість звуків сповіщень.</string>
-    <string name="sound_play">Прослухати</string>
-    <string name="sound_play_cd">Прослухати звук «%1$s»</string>
+    <string name="sound_preview">Попередній перегляд</string>
+    <string name="sound_preview_cd">Попередній перегляд: %1$s</string>
     <string name="sound_change">Змінити</string>
     <string name="sound_change_cd">Змінити звук «%1$s»</string>
     <string name="haptic_for">%1$s: вібрація</string>
-    <string name="haptic_feel">Попередній перегляд</string>
-    <string name="haptic_feel_cd">Попередній перегляд вібрації: %1$s</string>
     <string name="sound_android">Звуки Android</string>
     <string name="sound_file">Аудіофайл</string>
     <string name="sound_reset">Звук теми</string>

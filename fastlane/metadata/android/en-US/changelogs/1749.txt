@@ -1,0 +1,7 @@
+New Look and feel and Sounds and speech screens in setup, Play sounds for hidden events, Reply and dismiss on a watch, /trust, /lag all, and new in-app sounds, off until you turn them on.
+
+Security: your network's password goes only to an upload host on its own site, and other apps can't have Heidrun's own files uploaded.
+
+Many fixes, among them catching up on soju, ZNC and other servers without losing or repeating messages.
+
+See the full changelog on GitHub.

@@ -333,6 +333,24 @@ internal fun MessageActionsSheet(
                         }
                     )
                 }
+                // The channels it names, to join: in the chat that's a tap, or a screen reader's
+                // action, and not every screen reader offers those.
+                val ctxChannels = remember(ctxMsg.id, ctxMsg.text) {
+                    messageChannels(ctxMsg.text).distinct().take(5).toList()
+                }
+                if (ctxChannels.isNotEmpty() && ctxUrls.isEmpty()) HorizontalDivider()
+                for (chan in ctxChannels) {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.chat_join_channel, chan), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        leadingContent = {
+                            Icon(Icons.Default.Add, contentDescription = null)
+                        },
+                        modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
+                            onLongPressedMessageChange(null)
+                            onSend("/join $chan")
+                        }
+                    )
+                }
             }
         }
     }

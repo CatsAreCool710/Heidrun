@@ -278,6 +278,18 @@ class AgeScriptBridgeTest {
     }
 
     @Test
+    fun ourOwnAnnounceComingBackUnderANewNickIsntAConflict() {
+        val net = Net(); val alice = net.person("alice")
+        net.join("alice", "#c"); alice.bridge.enableChat("#c")
+        // A server with echo-message sends our own lines back to us, before and after we change nick.
+        alice.bridge.onAgeLine("#c", "alice", ident(alice))
+        alice.nick = "alicia"
+        alice.bridge.onAgeLine("#c", "alicia", ident(alice))
+        assertEquals(emptyList<String>(), alice.conflicts)
+        assertEquals(emptyList<String>(), alice.bridge.pendingIdentNicks())
+    }
+
+    @Test
     fun aKnownKeyUnderANewNickIsReadOnceTrusted() {
         val (net, people) = channel()
         // Someone who doesn't hand out the channel's key, so the key they come back to is the others'.

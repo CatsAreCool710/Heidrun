@@ -813,7 +813,10 @@ class AgeScriptBridge(
         // A conflicting key is NOT pinned; hold it and ask the user. Everything in takeIdent is
         // skipped for this announce, so an unaccepted key never enters the roster and never
         // gets sealed to or verified against.
-        if (heldForUser(channel, from, identity)) return
+        // Our own identity is ours under any nick, and isn't pinned: the server echoing our
+        // announce after we change nick, or someone sending it back to us, is nothing to decide.
+        val ours = AgeFingerprint.hex(AgeFingerprint.of(p, identity)).equals(myFp, ignoreCase = true)
+        if (!ours && heldForUser(channel, from, identity)) return
         takeIdent(channel, from, identity)
     }
 

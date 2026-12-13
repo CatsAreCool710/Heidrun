@@ -316,7 +316,8 @@ internal fun ChannelListsSheet(
                                             Text(meta, style = MaterialTheme.typography.bodySmall)
                                         }
                                     }
-                                    KitButton(label = ui.removeLabel, onClick = {
+                                    // Named with its entry: every row's button reads the same otherwise.
+                                    KitButton(label = ui.removeLabel, description = "${ui.removeLabel}, ${e.mask}", onClick = {
                                             scope.launch {
                                                 onSend("/mode $selBufName -${ui.removeMode} ${e.mask}")
                                                 delay(250)

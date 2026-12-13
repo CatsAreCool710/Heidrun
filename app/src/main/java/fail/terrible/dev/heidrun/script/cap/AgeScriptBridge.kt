@@ -612,6 +612,9 @@ class AgeScriptBridge(
      *  The departed member keeps only the old key, so future AGE CHAT lines won't decrypt for them. */
     private fun rekeyChannel(channel: String) {
         groupKeys[channel] = p.randomBytes(32)
+        // The key is ours now. Left naming whoever minted the old one, they could sign us a
+        // key of their own after leaving and it would pass as a re-key from the minter.
+        keyMinter[channel] = me.sigPub
         caps.resetChannel(channel)
         roster[channel]?.keys?.toList()?.forEach { caps.addMember(channel, it) }   // re-register on the fresh channel
         roster[channel]?.toList()?.forEach { (fp, nick) ->

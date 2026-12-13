@@ -363,6 +363,26 @@ class AgeScriptBridgeTest {
     }
 
     @Test
+    fun whoLeftCantChangeTheKeyOfWhoTookOver() {
+        val (net, people) = channel()
+        // The lowest fingerprint hands out the channel's key; when they leave, the next lowest does.
+        val (owner, next, third) = people.sortedBy { it.bridge.myFp.lowercase() }
+        net.part(owner.nick, "#c"); net.pump()
+        // Whoever left signs the new owner a key of their own choosing.
+        val now = System.currentTimeMillis()
+        val payload = AgeInvite.Payload(
+            gameId = "#c", groupKey = p.randomBytes(32), params = "",
+            members = listOf(AgeInvite.Member(next.nick, next.bridge.myFp)),
+            hostSigPub = owner.id.sigPub, issuedAt = now, expiresAt = now + 60_000,
+        )
+        val blob = AgeInvite.build(p, owner.id, next.id.publicBundle(), next.nick, payload)
+        AgeWire.inviteChunks("x1", blob).forEach { next.bridge.onAgeLine(owner.nick, owner.nick, it) }
+        // The new owner is still on the key the others have.
+        assertTrue(next.bridge.sendChat("#c", "still ours")); net.pump()
+        assertTrue(third.heard.toString(), third.heard.contains("#c ${next.nick}: still ours"))
+    }
+
+    @Test
     fun anInviteForAChannelWhereAgeIsntInUseIsntTaken() {
         val net = Net()
         val mallory = net.person("mallory"); val bob = net.person("bob")

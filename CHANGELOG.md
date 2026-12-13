@@ -21,6 +21,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A channel you closed came back in the buffer list, with an unread count and nobody in it, when someone spoke there in the moment before the server confirmed you had left.
 - Load older stopped at a page of history that held only joins, parts and quits: each press fetched that page again, and what was said before it was never reached.
 - Kept history dropped a line of yours when you sent the same words again within a minute: both showed on screen, but only the first was there after a restart, in search or in an export.
+- A pause for an unstable network could be forgotten when Heidrun started, if it was read while something else was being saved.
 ### Security
 - Disconnect if the login fails, in a network's SASL settings, also quits when the login can't be made: the server doesn't offer SASL or the mechanism chosen, no SASL password is saved, PLAIN would go without TLS, or the exchange stops part way. It acted only when the server refused the login, so in those cases Heidrun finished connecting and joined channels without your account or its hidden host.
 - A notification for a notice someone sent you was posted for the buffer the notice was shown in, so Reply on it went to that channel, or to whoever's conversation was open, not to the sender. The notification is now the sender's own conversation, and Reply answers them.

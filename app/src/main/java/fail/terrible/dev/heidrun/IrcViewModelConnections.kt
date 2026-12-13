@@ -57,7 +57,9 @@ internal suspend fun IrcViewModel.ensureFlapPausedLoaded() {
 internal suspend fun IrcViewModel.loadFlapPausedLocked() {
     if (flapPausedLoaded) return
     val now = System.currentTimeMillis()
-    val stored = runCatching { repo.readFlapPaused() }.getOrDefault(emptyMap())
+    // A read that failed says nothing of what's stored: it's tried again next time, not taken
+    // for an empty store, which would forget a pause for good.
+    val stored = runCatching { repo.readFlapPaused() }.getOrNull() ?: return
     flapPausedLoaded = true
     // Drop entries older than 2× the flap window so a week-old pause doesn't
     // block reconnect forever after a stable period.

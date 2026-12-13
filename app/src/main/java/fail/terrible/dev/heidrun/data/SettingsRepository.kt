@@ -628,12 +628,12 @@ class SettingsRepository(
 
     private fun flapKey() = stringPreferencesKey("flap_paused_v2_json")
 
-    /** Read the current map of netId → pausedAtMs from DataStore (snapshot read). */
-    suspend fun readFlapPaused(): Map<String, Long> {
-        return store.data.map { prefs ->
-            parseFlapJson(prefs[flapKey()])
-        }.first()
-    }
+    /**
+     * The map of netId → pausedAtMs as saved, after every write before this: read in the store's
+     * own update, changing nothing, as a plain read can run beside a write and miss what's there.
+     */
+    suspend fun readFlapPaused(): Map<String, Long> =
+        parseFlapJson(withContext(storeLane) { store.updateData { it } }[flapKey()])
 
     /** Persist the full flap-paused map atomically. */
     suspend fun writeFlapPaused(map: Map<String, Long>) {

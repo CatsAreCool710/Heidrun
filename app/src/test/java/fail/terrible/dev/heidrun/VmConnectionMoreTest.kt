@@ -22,6 +22,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import fail.terrible.dev.heidrun.connection.ConnectionConstants
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -521,5 +522,23 @@ class VmConnectionMoreTest : VmTest() {
         h.backFor(2)
         // Its next drop is an ordinary one, reconnected as usual.
         assertFalse(h.netId in h.vm.flapPaused)
+    }
+
+    @Test
+    fun aStoredPauseReadsAsWrittenWhileTheStoreIsBeingWritten() {
+        val h = app()
+        val stored = mapOf("lately" to System.currentTimeMillis())
+        h.suspending { h.repo.writeFlapPaused(stored) }
+        // Read again and again while it's written again and again: every read is what was stored.
+        val wrong = h.suspending {
+            kotlinx.coroutines.coroutineScope {
+                val writer = launch(kotlinx.coroutines.Dispatchers.IO) { repeat(500) { h.repo.writeFlapPaused(stored) } }
+                var bad = 0
+                repeat(1500) { if (runCatching { h.repo.readFlapPaused() }.getOrNull() != stored) bad++ }
+                writer.join()
+                bad
+            }
+        }
+        assertEquals(0, wrong)
     }
 }

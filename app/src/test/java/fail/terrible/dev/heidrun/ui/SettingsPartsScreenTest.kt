@@ -158,4 +158,22 @@ class SettingsPartsScreenTest {
             assertEquals(row, 0, rule.onAllNodes(hasText(size, substring = false), useUnmergedTree = true).fetchSemanticsNodes().size)
         }
     }
+
+    @Test
+    fun previewPlaysWhatARealEventWould() {
+        val all = fail.terrible.dev.heidrun.UiSettings(appSoundsOff = emptySet(), appHapticsOff = emptySet())
+        val join = fail.terrible.dev.heidrun.AppSound.JOIN
+        val mention = fail.terrible.dev.heidrun.AppSound.MENTION
+        // An ordinary event: what its switches have on.
+        assertEquals(true to false, previewPlays(all.copy(appSoundsEnabled = true, appHapticsEnabled = false), join))
+        assertEquals(false to true, previewPlays(all.copy(appSoundsEnabled = false, appHapticsEnabled = true), join))
+        // Both switched off: both, so it can be tried before it's turned on.
+        val off = setOf(join.toggle)
+        assertEquals(true to true, previewPlays(all.copy(appSoundsEnabled = true, appHapticsEnabled = true, appSoundsOff = off, appHapticsOff = off), join))
+        // A mention sounds with In-app sounds off, and vibrates as Vibrate on highlight says
+        // with In-app vibration off.
+        assertEquals(true to true, previewPlays(all.copy(appSoundsEnabled = false, appHapticsEnabled = true), mention))
+        assertEquals(true to true, previewPlays(all.copy(appSoundsEnabled = true, appHapticsEnabled = false, vibrateOnHighlight = true), mention))
+        assertEquals(true to false, previewPlays(all.copy(appSoundsEnabled = true, appHapticsEnabled = false, vibrateOnHighlight = false), mention))
+    }
 }

@@ -6,7 +6,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Close, for the conversation you're in, in the More actions menu.
 - A message's actions list the channels it mentions, to join.
 ### Changed
-- Each event in In-app sounds has one Preview in place of Play and a separate vibration Preview. It plays what the event's switches have on, its sound, its vibration or both, and both while both are off. With a screen reader on, the sound waits for its tap as the vibration does, so they play together.
+- Each event in In-app sounds has one Preview in place of Play and a separate vibration Preview. It plays what the event's switches have on, its sound, its vibration or both, and both while both are off. For a mention, a highlight word and a private message it plays what a real one does: its sound with In-app sounds off too, and its vibration as Vibrate on highlight says with In-app vibration off. With a screen reader on, the sound waits for its tap as the vibration does, so they play together.
 - With more than one network connected, their keep-alive pings go out together, and so do the notify list's checks on servers without MONITOR or WATCH, so the phone's radio wakes once for them rather than once for each network.
 ### Fixed
 - With logs saved to a folder you chose and Keep logs for (days) set, old files of your own in that folder's subfolders were deleted with the old logs: any file not changed within that many days, and any folder, with everything in it. Only `.txt` log files are removed or trimmed now.

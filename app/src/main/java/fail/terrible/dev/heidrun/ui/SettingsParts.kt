@@ -369,6 +369,21 @@ internal fun NickColourPickerDialog(
 }
 
 /**
+ * What an event's Preview plays, its sound and its vibration: what a real one would with the
+ * switches as they are; with neither, both, so it can be tried before it's turned on.
+ *
+ * A mention, a highlight word and a private message sound as alerts (playAlertSound): with In-app
+ * sounds off they still play their sound, and with In-app vibration off they vibrate as Vibrate
+ * on highlight says.
+ */
+internal fun previewPlays(s: UiSettings, snd: AppSound): Pair<Boolean, Boolean> {
+    val alert = snd == AppSound.MENTION || snd == AppSound.HIGHLIGHT_WORD || snd == AppSound.PRIVATE
+    val soundOn = if (s.appSoundsEnabled) snd.toggle !in s.appSoundsOff else alert
+    val vibrationOn = if (s.appHapticsEnabled) snd.toggle !in s.appHapticsOff else alert && s.vibrateOnHighlight
+    return if (!soundOn && !vibrationOn) s.appSoundsEnabled to s.appHapticsEnabled else soundOn to vibrationOn
+}
+
+/**
  * One of the app's sounds: its switches, Preview to hear and feel it, and Change to pick an Android
  * sound or an audio file instead, or go back to Heidrun's.
  */
@@ -400,14 +415,10 @@ internal fun SoundRow(
     var menu by remember { mutableStateOf(false) }
     val previewLabel = stringResource(R.string.sound_preview_cd, label)
     val changeLabel = stringResource(R.string.sound_change_cd, label)
-    // Preview plays what the event's switches have on; with both off, both, so it can be tried
-    // before it's turned on.
-    val soundOn = s.appSoundsEnabled && snd.toggle !in s.appSoundsOff
-    val vibrationOn = s.appHapticsEnabled && snd.toggle !in s.appHapticsOff
     fun preview() {
-        val both = !soundOn && !vibrationOn
-        if (s.appSoundsEnabled && (soundOn || both)) onPreview(snd)
-        if (s.appHapticsEnabled && (vibrationOn || both)) onPreviewVibration(snd)
+        val (sound, vibration) = previewPlays(s, snd)
+        if (sound) onPreview(snd)
+        if (vibration) onPreviewVibration(snd)
     }
     fun pickAndroidSound() = androidPicker.launch(Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
         putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)

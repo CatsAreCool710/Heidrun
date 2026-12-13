@@ -414,8 +414,8 @@ if (!onePage && (s.appSoundsEnabled || s.appHapticsEnabled)) {
 }
 
 /**
- * One kind of event's page: its own All on and All off, then a switch per event, each with Play
- * and Change. Keys are the setting names, which are unique.
+ * One kind of event's page: its own All on and All off, then a switch per event, each with
+ * Preview and Change. Keys are the setting names, which are unique.
  */
 internal fun LazyListScope.soundGroupSettings(
     page: SettingsCategory,

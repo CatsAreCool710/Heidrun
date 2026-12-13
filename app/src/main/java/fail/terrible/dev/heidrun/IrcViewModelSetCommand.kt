@@ -43,6 +43,9 @@ private fun folded(name: String): String = name.replace("_", "").replace("-", ""
 private fun shown(v: Any?): String = when (v) {
     is Boolean -> if (v) "ON" else "OFF"
     null, JSONObject.NULL -> ""
+    // A decimal setting is held as a float, and saved wider: 1.1 comes back as 1.100000023841858.
+    // Shown as the float it is.
+    is Double -> if (v.toFloat().toDouble() == v) v.toFloat().toString() else v.toString()
     else -> v.toString()
 }
 
@@ -112,7 +115,8 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
         current is Int || current is Long -> (if (current is Int) value.toIntOrNull() else value.toLongOrNull())
             ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
         // NaN, Infinity and a number too big to hold, such as 1e999, read as numbers and can't be saved.
-        current is Number -> value.toDoubleOrNull()?.takeIf { it.toFloat().isFinite() }
+        // As the float the setting holds, so what's typed is compared with what was kept.
+        current is Number -> value.toFloatOrNull()?.takeIf { it.isFinite() }?.toDouble()
             ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
         // A choice such as SCREEN_READER is saved in capitals; let it be typed in any case. Known
         // by what it keeps, not its value: text that's in capitals stays text. A choice drops what

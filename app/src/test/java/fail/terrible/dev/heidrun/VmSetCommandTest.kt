@@ -179,6 +179,26 @@ class VmSetCommandTest : VmTest() {
     }
 
     @Test
+    fun aDecimalIsTakenAndShownAsTyped() {
+        val h = app()
+        // Each is held as a float, which read back as 1.100000023841858 and was refused for it.
+        h.type("/set font_scale 1.1")
+        h.waitFor { h.saidLine("font_scale = 1.1") }
+        assertEquals(1.1f, h.settings.fontScale)
+        h.type("/set speech_rate 1.3")
+        h.waitFor { h.saidLine("speech_rate = 1.3") }
+        assertEquals(1.3f, h.settings.speechRate)
+        h.type("/set app_sound_volume 0.70")
+        h.waitFor { h.saidLine("app_sound_volume = 0.7") }
+        assertEquals(0.7f, h.settings.appSoundVolume)
+        // And listed the same way.
+        h.type("/set chat_line_spacing")
+        h.waitFor { h.saidLine("chat_line_spacing = 0.15") }
+        h.type("/set font_scale")
+        h.waitFor { h.lines("*server*").count { it == "font_scale = 1.1" } == 2 }
+    }
+
+    @Test
     fun chansetMuteForAWhile() {
         val h = app()
         h.join("#c", "me")

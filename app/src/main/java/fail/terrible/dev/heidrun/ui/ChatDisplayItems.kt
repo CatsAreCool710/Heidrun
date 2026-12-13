@@ -96,6 +96,11 @@ private fun stripEmoji(s: String): String {
  * Returns true when a chat message line looks like it belongs to a bot-generated
  * ASCII/ANSI art block rather than normal coloured conversation.
  */
+// Maximum time gap between consecutive art lines before the block is split.
+// Art bots paste lines in rapid succession; a gap of ≥60 s almost certainly
+// means two separate art pastes that should not be rendered as one block.
+private const val ART_TIME_GAP_MS = 60_000L
+
 private fun looksLikeArt(text: String): Boolean {
     // Examine stripped content for structural shape, plus ANSI SGR and mIRC colour
     // codes as additional signals. The block-size gate (≥2 consecutive lines from
@@ -196,6 +201,14 @@ private sealed class RawItem {
 }
 
 /** Whether two times fall on the same local calendar day. */
+/**
+ * Whether [older], a line of art, belongs in one block with [newer], the art line after it: from
+ * the same person, and close in time. Two people's lines aren't one piece of art, and each keeps
+ * its own nick, time and actions.
+ */
+internal fun sameArtBlock(newer: UiMessage, older: UiMessage): Boolean =
+    newer.from == older.from && newer.timeMs - older.timeMs <= ART_TIME_GAP_MS
+
 internal fun sameDay(a: Long, b: Long): Boolean {
     val ca = java.util.Calendar.getInstance().apply { timeInMillis = a }
     val cb = java.util.Calendar.getInstance().apply { timeInMillis = b }
@@ -301,11 +314,6 @@ internal fun rememberDisplayItems(
             artRun.clear()
         }
 
-        // Maximum time gap between consecutive art lines before the block is split.
-        // Art bots paste lines in rapid succession; a gap of ≥60 s almost certainly
-        // means two separate art pastes that should not be rendered as one block.
-        val ART_TIME_GAP_MS = 60_000L
-
         for (msg in reversedMessages) {
             // /me action messages are excluded: their text is rendered with a "* nick"
             // prefix in normal chat, so absorbing them into an art block would strip that
@@ -316,7 +324,7 @@ internal fun rememberDisplayItems(
                 // line, flush the current run and start a new block. reversedMessages is
                 // newest-first, so artRun.last() is the message directly preceding this
                 // one in time (it is newer than msg).
-                if (artRun.isNotEmpty() && artRun.last().timeMs - msg.timeMs > ART_TIME_GAP_MS) {
+                if (artRun.isNotEmpty() && !sameArtBlock(artRun.last(), msg)) {
                     flushArtRun()
                 }
                 artRun.add(msg)

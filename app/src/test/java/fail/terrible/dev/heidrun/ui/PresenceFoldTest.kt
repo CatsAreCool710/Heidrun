@@ -43,4 +43,14 @@ class PresenceFoldTest {
         assertEquals(5, (after as DisplayItem.Presence).msgs.size)
         assertEquals(before.key, after.key)
     }
+
+    @Test
+    fun artFromTwoPeopleIsntOneBlock() {
+        fun line(id: Long, from: String) = UiMessage(id = id, timeMs = id * 1000L, from = from, text = "?????")
+        // One person's lines within a minute are one piece of art.
+        assertEquals(true, sameArtBlock(line(5, "alice"), line(4, "alice")))
+        assertEquals(false, sameArtBlock(line(90, "alice"), line(4, "alice")))
+        // Someone else's line is theirs, with its own nick, time and actions.
+        assertEquals(false, sameArtBlock(line(5, "bob"), line(4, "alice")))
+    }
 }

@@ -208,9 +208,18 @@ internal fun IrcViewModel.dispatchAge(event: String, fields: Map<String, String>
     }
 }
 
+/** Whether [nick]'s messages in [target], a channel or a private conversation, are ignored. */
+internal fun IrcViewModel.ageSenderIgnored(netId: String, target: String, nick: String): Boolean =
+    isIgnoredSender(
+        netId, nick,
+        if (isChannelTarget(target)) fail.terrible.dev.heidrun.data.IgnoreType.CHANNEL else fail.terrible.dev.heidrun.data.IgnoreType.PRIVATE,
+    )
+
 /** Deliver a decrypted inbound +AGE channel message into the chat buffer (shown with a padlock). */
 internal fun IrcViewModel.appendIncomingAgeChat(channel: String, fromNick: String, text: String, netId: String? = null) {
     val net = netId ?: _state.value.activeNetworkId ?: return
+    // Decrypted here, after the ignore list was applied to the line it came in, so it's applied again.
+    if (ageSenderIgnored(net, channel, fromNick)) return
     append(bufKey(net, channel), from = fromNick, text = text,
            encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.AGE)
 }
@@ -288,8 +297,9 @@ internal fun IrcViewModel.ageBridgeFor(netId: String?): fail.terrible.dev.heidru
                 onIdentConflict = { target, nick, newFp, pinnedFp, pinnedNick ->
                     // The key was not pinned and waits for the user. Say so in the buffer
                     // they're looking at, and notify, so a changed key can't pass unnoticed.
-                    // A key known as someone else's is said to be theirs.
-                    append(
+                    // A key known as someone else's is said to be theirs. Not for someone
+                    // ignored there: the key is held all the same, and /age pending lists it.
+                    if (!ageSenderIgnored(net, target, nick)) append(
                         bufKey(net, target), from = null,
                         text = "*** " + if (pinnedNick.isNotEmpty()) appContext.getString(R.string.vm_age_key_other_nick, nick, newFp.take(16), pinnedNick)
                             else appContext.getString(R.string.vm_age_key_warning, nick, newFp.take(16), pinnedFp.take(16)),

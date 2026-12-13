@@ -1408,7 +1408,8 @@ internal fun IrcViewModel.append(
     // A sender on this network's highlight-ignore list never highlights or alerts; the
     // message still gets appended. effectiveHighlight is used everywhere below in place
     // of the raw isHighlight so the badge, colour intent, and tray alert all agree.
-    val senderNotifyIgnored = from != null && isNotifyIgnoredSender(splitKey(bufferKey).first, from)
+    // A notice has no sender here, so its own is asked about.
+    val senderNotifyIgnored = (from ?: noticeFrom)?.let { isNotifyIgnoredSender(splitKey(bufferKey).first, it) } == true
     val effectiveHighlight = isHighlight && !senderNotifyIgnored
     // A highlight word has its own sound; irssi-sound's hilight is kept for your nick.
     val mentionSound = if (effectiveHighlight && !isPrivate &&

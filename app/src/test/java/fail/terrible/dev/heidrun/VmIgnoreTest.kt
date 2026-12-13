@@ -143,4 +143,14 @@ class VmIgnoreTest : VmTest() {
         h.hear(":troll!t@bad.example PRIVMSG #c :heard now")
         assertTrue("ignored=${h.ignored()}", h.shows("heard now"))
     }
+
+    @Test
+    fun someoneWhoseNotificationsAreIgnoredDoesntNotifyByNoticeEither() {
+        val h = app()
+        h.vm.ignoreNotifications(h.netId, "bob")
+        h.background()
+        h.hear(":bob!b@h NOTICE me :psst")
+        assertTrue(h.vm.state.value.buffers.values.any { b -> b.messages.any { "psst" in it.text } })
+        assertTrue(h.notifications().toString(), h.notifications().none { "psst" in it })
+    }
 }

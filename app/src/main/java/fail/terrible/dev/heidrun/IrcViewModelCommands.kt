@@ -148,7 +148,7 @@ internal fun IrcViewModel.timerCommand(key: String, arg: String) {
             val command = arg.trim().split(Regex("\\s+"), limit = 4)[3].let { if (it.startsWith("/")) it else "/say $it" }
             commandTimers.remove(name)?.job?.cancel()
             lateinit var timer: CommandTimer
-            val job = viewModelScope.launch {
+            val job = viewModelScope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
                 while (timer.times == 0 || timer.ran < timer.times) {
                     delay(seconds * 1000L)
                     // Its conversation closed, it stops, rather than run wherever you are.
@@ -160,6 +160,8 @@ internal fun IrcViewModel.timerCommand(key: String, arg: String) {
             }
             timer = CommandTimer(seconds, times, command, job)
             commandTimers[name] = timer
+            // Started only once it's kept: a launch that ran at once read the timer before it was there.
+            job.start()
             say(key, appContext.getString(R.string.vm_timer_started, name, command, seconds))
         }
         else -> say(key, appContext.getString(R.string.vm_timer_usage))

@@ -353,4 +353,15 @@ class VmCommandsTest : VmTest() {
         h.type("/lagcheck")
         h.waitFor { h.lines("*server*").any { "Test" in it && "ms" in it } }
     }
+
+    @Test
+    fun aTimerStartedOnALaterLineOfWhatYouTypedRuns() {
+        val h = app()
+        h.join("#a", "bob")
+        // The second command runs after the first has waited for something.
+        h.type("/sysinfo\n/timer hi 1 1 hello", "#a")
+        h.waitFor { h.said("Timer hi runs", "#a") }
+        h.later(1_500)
+        h.waitFor { h.server.pending().any { it == "PRIVMSG #a :hello" } }
+    }
 }

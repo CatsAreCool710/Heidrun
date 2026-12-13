@@ -18,9 +18,12 @@
 
 package fail.terrible.dev.heidrun.script.cap
 
+import fail.terrible.dev.heidrun.crypto.AgeFingerprint
 import fail.terrible.dev.heidrun.crypto.AgeIdent
 import fail.terrible.dev.heidrun.crypto.AgeIdentity
+import fail.terrible.dev.heidrun.crypto.AgeInvite
 import fail.terrible.dev.heidrun.crypto.AgeStore
+import fail.terrible.dev.heidrun.crypto.AgeWire
 import fail.terrible.dev.heidrun.crypto.BouncyCastleAgePrimitives
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -262,5 +265,32 @@ class AgeScriptBridgeTest {
         val line = net.wire.drop(before).first { it.startsWith("AGE CHAT") }
         carol.bridge.onAgeLine("#c", "bob", line)
         assertTrue(carol.heard.none { "after carol left" in it })
+    }
+
+    @Test
+    fun anInviteForAChannelWhereAgeIsntInUseIsntTaken() {
+        val net = Net()
+        val mallory = net.person("mallory"); val bob = net.person("bob")
+        // Both use +AGE in #games, so mallory has bob's identity.
+        for (who in listOf(mallory, bob)) { net.join(who.nick, "#games"); who.bridge.enableChat("#games"); net.pump() }
+        assertTrue(bob.bridge.chatReady("#games"))
+        // mallory seals bob a key for #secret, where bob has never turned +AGE on.
+        val now = System.currentTimeMillis()
+        val payload = AgeInvite.Payload(
+            gameId = "#secret", groupKey = p.randomBytes(32), params = "",
+            members = listOf(AgeInvite.Member("bob", AgeFingerprint.hex(AgeFingerprint.of(p, bob.id.publicBundle())))),
+            hostSigPub = mallory.id.sigPub, issuedAt = now, expiresAt = now + 60_000,
+        )
+        val blob = AgeInvite.build(p, mallory.id, bob.id.publicBundle(), "bob", payload)
+        AgeWire.inviteChunks("x1", blob).forEach { bob.bridge.onAgeLine("mallory", "mallory", it) }
+        assertFalse(bob.bridge.chatReady("#secret"))
+        // Turning it on there later makes a key of bob's own, not mallory's.
+        net.join("bob", "#secret"); bob.bridge.enableChat("#secret"); net.pump()
+        assertTrue(bob.bridge.chatReady("#secret"))
+        assertTrue(bob.bridge.sendChat("#secret", "for members only")); net.pump()
+        val line = net.wire.last { it.startsWith("AGE CHAT") }
+        net.join("mallory", "#secret")
+        mallory.bridge.onAgeLine("#secret", "bob", line)
+        assertTrue(mallory.heard.none { "for members only" in it })
     }
 }

@@ -374,6 +374,10 @@ names). It does **not** prove the sender may set this channel's key. Without a s
 authorisation step, any peer holding our public IDENT could self-sign an invite naming
 itself owner, seal it to us, and rotate us onto a key it controls. So:
 
+- **Only for a channel we have announced our identity on.** Turning `+AGE` on in a channel, or
+  joining or hosting a game there, announces it, and an owner invites those who announced. An
+  invite naming any other channel comes from someone who learned our identity elsewhere; it is
+  dropped, or its key would be kept and then used when `+AGE` is turned on there later.
 - **First key for a channel is trust-on-first-use.** We hold no key, so there is nothing to
   steal; this is the same first-contact exposure as identity pinning.
 - **Re-keying a channel we already hold a key for** is refused unless one of the following

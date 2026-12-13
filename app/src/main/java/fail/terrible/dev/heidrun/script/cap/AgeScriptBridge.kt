@@ -902,6 +902,11 @@ class AgeScriptBridge(
         }.getOrNull() ?: return
         if (open !is AgeInvite.Open.Ok) return
         val pl = open.payload
+        // Only for a channel we use +AGE on ourselves: turned on here, or a game joined, each of
+        // which announces our identity on it, and whoever invites us got it there. An invite
+        // naming any other channel is from someone who saw our identity elsewhere; its key would
+        // be kept, and used in place of making one when +AGE is turned on there later.
+        if (pl.gameId !in announcedSelf) return
 
         // Authorise the key. The first key for a channel is trust-on-first-use, like identity
         // pinning; re-keying an established channel must come from its current minter or, for a

@@ -114,4 +114,14 @@ class VmDccChatTest : VmTest() {
         h.waitFor { h.lines(h.chat).contains("from a script") }
         assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("PRIVMSG ${h.chat}") })
     }
+
+    @Test
+    fun whatIsTypedGoesWithItsSpacesAsTyped() {
+        val h = dcc()
+        val s = h.chatWithBob()
+        h.vm.sendInput("  a    b", h.vm.bufKey(h.netId, h.chat))
+        val reader = BufferedReader(InputStreamReader(s.getInputStream()))
+        assertEquals("  a    b", reader.readLine())
+        h.waitFor { h.lines(h.chat).contains("  a    b") }
+    }
 }

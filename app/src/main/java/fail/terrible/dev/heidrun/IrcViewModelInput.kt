@@ -1498,18 +1498,16 @@ private suspend fun IrcViewModel.runSingleInput(
 
     // Keep the user's line structure: the send path below sends one PRIVMSG per line, or
     // one multiline BATCH where the server supports it. DCC CHAT and +AGE still use the
-    // flattened form.
+    // flattened form: one line, each of its lines as typed, spaces and all.
     val messageLines = textBody
         .replace("\r\n", "\n")
         .replace('\r', '\n')
         .split('\n')
         .dropWhile { it.isBlank() }
         .dropLastWhile { it.isBlank() }
-    val fullMessage = messageLines.joinToString(" ") { it.trim() }
-        .replace(Regex("\\s{2,}"), " ")
-        .trim()
+    val fullMessage = messageLines.joinToString(" ")
 
-    if (fullMessage.isEmpty()) return
+    if (fullMessage.isBlank()) return
 
     // The server window and the raw log are not message targets.
     if (isPseudoBuffer(bufferName)) {

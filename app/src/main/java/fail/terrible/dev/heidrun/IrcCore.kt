@@ -3500,13 +3500,16 @@ class IrcClient(val config: IrcConfig) {
 			val msgid = mlState.openTags["msgid"]
 			val account = mlState.openTags["account"]
 			val replyTo = mlState.openTags["+draft/reply"] ?: mlState.openTags["+reply"]
-			val isChan = isChannelName(mlState.target)
+			// One to a channel's ops or voiced (STATUSMSG, "@#chan") is the channel's, as a single
+			// line to them is.
+			val mlTarget = normalizeMsgTarget(mlState.target)
+			val isChan = isChannelName(mlTarget)
 			// A PM's batch target is whoever received it, which for an incoming
 			// message is us. Name the buffer after the other party, as the
 			// single-line PRIVMSG path does, or the conversation opens against
 			// our own nick.
 			val convo = when {
-				isChan -> mlState.target
+				isChan -> mlTarget
 				nickEquals(from, currentNick) -> mlState.target
 				else -> from
 			}
@@ -3515,7 +3518,7 @@ class IrcClient(val config: IrcConfig) {
 			// path uses (msg-time + heuristic) so a multiline message
 			// replayed via chathistory is still classified correctly.
 			val isHistMl = isPlaybackHistory(mlState.openTags) ||
-				isHeuristicHistory(mlState.target, tagsTime, nowMs2)
+				isHeuristicHistory(mlTarget, tagsTime, nowMs2)
 			// Each line of the batch is encrypted on its own, as single lines are:
 			// decrypt each, and mark the message encrypted only when all were.
 			val mlDecoded = mlState.parts.map { (part, _) ->

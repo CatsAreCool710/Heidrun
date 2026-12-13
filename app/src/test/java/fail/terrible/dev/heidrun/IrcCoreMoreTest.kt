@@ -365,4 +365,20 @@ class IrcCoreMoreTest {
         assertTrue(h.events.any { it is IrcEvent.ChatMessage && it.text == "missed in that second" })
         assertFalse(h.events.any { it is IrcEvent.NickChanged })
     }
+
+    @Test
+    fun aMultilineMessageToAChannelsOpsIsTheChannels() {
+        val h = harness(
+            "echo-message batch draft/multiline message-tags",
+            welcome = listOf(":srv 001 me :Welcome", ":srv 005 me CHANTYPES=# PREFIX=(ov)@+ STATUSMSG=@+ :are supported", ":srv 376 me :End of MOTD"),
+        )
+        h.server.send(":alice!a@h BATCH +ml draft/multiline @#c")
+        h.server.send("@batch=ml :alice!a@h PRIVMSG @#c :first")
+        h.server.send("@batch=ml :alice!a@h PRIVMSG @#c :second")
+        h.server.send(":srv BATCH -ml")
+        val m = h.await<IrcEvent.ChatMessage> { it.from == "alice" }
+        assertEquals("#c", m.target)
+        assertFalse(m.isPrivate)
+        assertEquals("first\nsecond", m.text)
+    }
 }

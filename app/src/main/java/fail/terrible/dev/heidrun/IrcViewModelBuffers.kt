@@ -1990,7 +1990,7 @@ fun IrcViewModel.speakNow(text: String) = announceForScreenReader(text)
  * every buffer of its network at once, so this keeps it to one reading.
  */
 private fun IrcViewModel.firstConnAlert(key: String): Boolean {
-    val now = System.currentTimeMillis()
+    val now = monotonicMs()
     val prev = lastSpokenConnAlert.getAndSet(key to now)
     return prev == null || prev.first != key || now - prev.second > 5_000
 }

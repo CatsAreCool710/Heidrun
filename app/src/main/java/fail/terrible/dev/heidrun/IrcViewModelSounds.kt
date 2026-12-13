@@ -97,7 +97,7 @@ internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null, 
     val withHaptic = inApp && s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
     if (!withSound && !withHaptic) return noteSound(sound.name, "not played: its sound and vibration are off")
     noteSound(sound.name, if (withSound) "played" + (if (inApp) "" else " in the background") else "vibrated only")
-    if (System.currentTimeMillis() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
+    if (monotonicMs() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
     if (withSound) {
         val player = appSoundsFor(s.appSoundStream)
         player.applyCustom(soundsInUse(appContext, s))
@@ -212,7 +212,7 @@ fun IrcViewModel.previewAppHaptic(sound: AppSound) {
  * a login said by both the server and NickServ, or a netsplit's many quits.
  */
 internal fun IrcViewModel.playAppSoundOnce(netId: String, sound: AppSound, detail: String? = null, windowMs: Long = 5_000L) {
-    val now = System.currentTimeMillis()
+    val now = monotonicMs()
     val key = "$netId|${sound.name}"
     val last = soundOnceAtMs[key]
     if (last != null && now - last < windowMs) return

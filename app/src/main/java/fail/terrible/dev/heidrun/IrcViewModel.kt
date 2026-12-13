@@ -662,7 +662,7 @@ class IrcViewModel(
         return AppSounds(appContext, stream).also { soundPlayer = stream to it }
     }
     /** A /notice just sent sounds as a notice, not again as the message line it echoes as. */
-    @Volatile internal var ownSoundQuietUntilMs = 0L
+    @Volatile internal var ownSoundQuietUntilMs = Long.MIN_VALUE
     /** The connection alert last read aloud, keyed "netId|text", and when: see firstConnAlert. */
     internal val lastSpokenConnAlert = java.util.concurrent.atomic.AtomicReference<Pair<String, Long>?>(null)
     /**

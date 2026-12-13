@@ -60,7 +60,7 @@ internal fun busySummaryDelayMs(countingForMs: Long): Long =
  */
 internal fun IrcViewModel.speechBusy(bufferKey: String): Boolean {
     if (!_state.value.settings.speechBusySummary) return false
-    val now = System.currentTimeMillis()
+    val now = monotonicMs()
     val b = speechBursts.getOrPut(bufferKey) { SpeechBurst() }
     synchronized(b) {
         while (b.spokenAt.isNotEmpty() && now - b.spokenAt.first() > BUSY_WINDOW_MS) b.spokenAt.removeFirst()

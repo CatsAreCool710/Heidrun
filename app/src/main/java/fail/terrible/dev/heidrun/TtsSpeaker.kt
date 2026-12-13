@@ -58,7 +58,7 @@ internal class TtsSpeaker(private val context: Context) {
     @Synchronized
     fun speak(text: String, key: String? = null): Boolean {
         if (text.isBlank()) return true
-        if (failedAtMs != 0L && System.currentTimeMillis() - failedAtMs < RETRY_AFTER_MS) return false
+        if (failedAtMs != 0L && monotonicMs() - failedAtMs < RETRY_AFTER_MS) return false
         // A new conversation starts afresh rather than after the old one's backlog.
         val flush = key != null && lastKey != null && key != lastKey
         lastKey = key ?: lastKey
@@ -118,7 +118,7 @@ internal class TtsSpeaker(private val context: Context) {
             tts = null
             ready = false
             waiting.clear()
-            failedAtMs = System.currentTimeMillis()
+            failedAtMs = monotonicMs()
             return
         }
         val engine = tts ?: return

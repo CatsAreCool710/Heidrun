@@ -158,7 +158,7 @@ internal class AppSounds(context: Context, stream: AppSoundStream) {
                 p.play(id, v, v, 1, 0, 1f)
             }
             pendingPlays.remove(id)?.let { (v, at) ->
-                if (System.currentTimeMillis() - at <= LATE_MS) p.play(id, v, v, 1, 0, 1f)
+                if (monotonicMs() - at <= LATE_MS) p.play(id, v, v, 1, 0, 1f)
             }
         }
         ids = AppSound.entries.associateWith { pool.load(appContext, it.res, 1) }
@@ -203,7 +203,8 @@ internal class AppSounds(context: Context, stream: AppSoundStream) {
      */
     fun play(sound: AppSound, volume: Float) {
         val id = idFor(sound) ?: return
-        val now = System.currentTimeMillis()
+        // Not the phone's clock: set back, it kept this sound quiet until it caught up.
+        val now = monotonicMs()
         val prev = lastPlayed[sound]
         if (prev != null && now - prev < 250) return
         lastPlayed[sound] = now

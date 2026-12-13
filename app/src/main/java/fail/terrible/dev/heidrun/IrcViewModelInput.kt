@@ -297,7 +297,7 @@ private suspend fun IrcViewModel.runSingleInput(
         // /notice sounds as your notice, and its echo as a message line stays quiet.
         if (fromUser && strippedForCommandCheck.startsWith("/notice ", ignoreCase = true) &&
             isBufferInView(currentKey)) {
-            ownSoundQuietUntilMs = System.currentTimeMillis() + 1_000
+            ownSoundQuietUntilMs = monotonicMs() + 1_000
             playAppSound(AppSound.OWN_NOTICE)
         }
         val (firstLine, restLines) = SlashInput.splitFirstLine(trimmed)

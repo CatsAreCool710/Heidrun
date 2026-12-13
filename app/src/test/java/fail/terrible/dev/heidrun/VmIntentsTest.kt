@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 import android.app.NotificationManager
 import android.content.Intent
 import android.os.Bundle
+import kotlinx.coroutines.flow.update
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -137,5 +138,24 @@ class VmIntentsTest : VmTest() {
         h.vm.handleIntent(null)
         assertEquals(h.vm.bufKey(h.netId, "#c"), h.selected())
         assertNull(h.vm.state.value.pendingHighlightAnchor)
+    }
+
+    @Test
+    fun aTapThatStartsHeidrunWaitsForTheSavedNetworks() {
+        val h = app()
+        h.join("#c", "alice")
+        h.join("#other")
+        h.look("#other")
+        h.background()
+        h.hear(":alice!a@h PRIVMSG #c :me: look here")
+        val tap = h.tapped("look here")
+        // As when the tap itself started Heidrun: its networks aren't read yet.
+        val saved = h.vm.state.value.networks
+        h.vm.networksRead.value = false
+        h.vm._state.update { it.copy(networks = emptyList()) }
+        h.vm.handleIntent(tap)
+        h.vm._state.update { it.copy(networks = saved) }
+        h.vm.networksRead.value = true
+        h.waitFor { h.selected() == h.vm.bufKey(h.netId, "#c") }
     }
 }

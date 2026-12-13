@@ -75,6 +75,9 @@ class IrcViewModel(
     /** Buffers open in an expanded bubble, which count as on screen. */
     internal val bubblesShowing: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
+    /** Whether the saved networks have been read: until then, what opened Heidrun waits for them. */
+    internal val networksRead = MutableStateFlow(false)
+
     /** Recent errors, oldest first, for the debug report. Guarded by itself. */
     internal val recentErrors = ArrayDeque<DebugError>()
     /** What was read aloud lately and how, oldest first, for the debug report. Guarded by itself. */
@@ -1162,6 +1165,7 @@ class IrcViewModel(
                 if (st.selectedBuffer.isBlank() && active != null) {
                     _state.update { st -> st.copy(selectedBuffer = serverKey(active), screen = AppScreen.NETWORKS) }
                 }
+                networksRead.value = true
                 syncPushNotifyPolicy()
                 maybeAutoConnect()
                 maybeRestoreDesiredConnections()

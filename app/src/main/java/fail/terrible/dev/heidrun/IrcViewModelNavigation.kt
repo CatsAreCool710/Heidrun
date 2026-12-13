@@ -30,6 +30,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.Instant
 import java.time.format.DateTimeFormatter
 
@@ -204,6 +205,23 @@ fun IrcViewModel.handleIntent(intent: Intent?) {
     // Text or files shared from another app, directly to a conversation or through the chooser.
     if (handleShareIntent(intent)) return
 
+    // Started by this intent: the saved networks are still being read, and a link or a
+    // notification is checked against them.
+    if (!networksRead.value) {
+        viewModelScope.launch {
+            withTimeoutOrNull(NETWORKS_READ_WAIT_MS) { networksRead.first { it } }
+            handleIntentWithNetworks(intent)
+        }
+        return
+    }
+    handleIntentWithNetworks(intent)
+}
+
+/** How long what opened Heidrun waits for the saved networks to be read. */
+private const val NETWORKS_READ_WAIT_MS = 5_000L
+
+/** [handleIntent], once the saved networks are known. */
+private fun IrcViewModel.handleIntentWithNetworks(intent: Intent) {
     // Handle irc:// and ircs:// deep links before any notification extras.
     if (intent.action == Intent.ACTION_VIEW) {
         val uriString = intent.dataString

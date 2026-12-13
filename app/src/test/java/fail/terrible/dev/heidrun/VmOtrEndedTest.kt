@@ -40,7 +40,7 @@ class VmOtrEndedTest : VmTest() {
     }
 
     /** In a private conversation with bob, who has started OTR with us and then ended it. */
-    private fun endedByBob(caps: String = "echo-message", sounds: Boolean = false): VmHarness {
+    private fun endedByBob(caps: String = "echo-message", sounds: Boolean = false, end: Boolean = true): VmHarness {
         val h = app(
             caps = caps,
             network = { channel("#c", "bob") },
@@ -68,6 +68,7 @@ class VmOtrEndedTest : VmTest() {
         }
         h.type("/otr init")
         pump { h.vm.otrState(h.netId, "bob") == State.ENCRYPTED && bob.state("me") == State.ENCRYPTED }
+        if (!end) return h
         bob.end("me")
         pump { h.vm.otrState(h.netId, "bob") == State.FINISHED }
         // Its note is written just after, and mustn't be counted as what a test's typing added.
@@ -146,5 +147,15 @@ class VmOtrEndedTest : VmTest() {
         h.hear(":srv NOTICE me :settled")
         assertEquals(sentBefore, toBob())
         assertTrue(h.lines("bob").drop(before).toString(), h.lines("bob").none { "from a script" in it })
+    }
+
+    @Test
+    fun aNickChangeThatEndsOffTheRecordIsSaid() {
+        val h = endedByBob(end = false)
+        h.hear(":bob!b@h NICK robert")
+        h.waitFor { h.buffer("robert") != null }
+        // The conversation was with bob's nick, and can't follow him: what's typed next would go plain.
+        val said = h.ctx.getString(R.string.vm_nick_change_encryption_off, "bob", "robert")
+        h.waitFor { h.lines("robert").any { said in it } }
     }
 }

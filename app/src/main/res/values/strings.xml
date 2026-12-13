@@ -2644,6 +2644,7 @@
     <string name="vm_otr_unreadable">A message from %1$s couldn\'t be decrypted. Starting again with /otr init may help.</string>
     <string name="vm_otr_error">Off-the-Record error with %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">The next message from %1$s arrived unencrypted.</string>
+    <string name="vm_nick_change_encryption_off">%1$s is now %2$s. Encryption isn\'t on with %2$s: what you send isn\'t encrypted until you turn it on again.</string>
     <string name="vm_otr_smp_asked">%1$s wants to verify you, and asks: %2$s Answer in Encryption, or with /otr auth and the answer.</string>
     <string name="vm_otr_smp_asked_secret">%1$s wants to verify you with a secret you share. Answer in Encryption, or with /otr auth and the secret.</string>
     <string name="vm_otr_smp_ok">%1$s is verified.</string>

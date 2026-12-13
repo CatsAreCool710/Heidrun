@@ -2656,6 +2656,7 @@
     <string name="vm_otr_unreadable">Egy üzenetet tőle: %1$s nem sikerült visszafejteni. Segíthet újraindítani: /otr init.</string>
     <string name="vm_otr_error">Off-the-Record hiba vele: %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">A következő üzenet tőle: %1$s titkosítás nélkül érkezett.</string>
+    <string name="vm_nick_change_encryption_off">%1$s új neve %2$s. A titkosítás nincs bekapcsolva vele (%2$s): amit küldesz, nem titkosított, amíg újra be nem kapcsolod.</string>
     <string name="vm_otr_smp_asked">%1$s ellenőrizni szeretne, és ezt kérdezi: %2$s Válaszolj a Titkosításban, vagy a /otr auth paranccsal és a válasszal.</string>
     <string name="vm_otr_smp_asked_secret">%1$s egy közös titokkal szeretne ellenőrizni. Válaszolj a Titkosításban, vagy a /otr auth paranccsal és a titokkal.</string>
     <string name="vm_otr_smp_ok">%1$s ellenőrizve.</string>

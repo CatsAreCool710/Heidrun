@@ -20,6 +20,7 @@ package fail.terrible.dev.heidrun
 
 import fail.terrible.dev.heidrun.crypto.BlowfishCipher
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import javax.crypto.Cipher
@@ -136,5 +137,33 @@ class VmBlowfishTest : VmTest() {
         assertTrue(h.vm.importE2eKey(h.netId, "#d", "AAAA") is IrcViewModel.E2eImportResult.Failure)
         h.vm.clearE2eKeyForTarget(h.netId, "#c")
         assertEquals(null, h.vm.getE2eKeyInfo(h.netId, "#c"))
+    }
+
+    @Test
+    fun aKeyFollowsSomeoneWhoChangesNick() {
+        val h = app()
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        h.waitFor { h.buffer("bob") != null }
+        assertTrue(h.vm.setE2eBlowfishPassphrase(h.netId, "bob", "sekrit key") is IrcViewModel.E2eImportResult.Success)
+        h.hear(":bob!b@h NICK robert")
+        h.waitFor { h.buffer("robert") != null }
+        // What's typed next still goes encrypted, to the nick they have now.
+        h.vm.sendInput("meet at noon", h.vm.bufKey(h.netId, "robert"))
+        val line = h.sent { it.startsWith("PRIVMSG robert :") }
+        assertTrue(line, line.startsWith("PRIVMSG robert :+OK "))
+        // The nick they left has no key: whoever takes it isn't them.
+        assertEquals(null, h.vm.e2eKeyStore.get(h.netId, "bob"))
+    }
+
+    @Test
+    fun ageStaysOnForSomeoneWhoChangesNick() {
+        val h = app()
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        h.waitFor { h.buffer("bob") != null }
+        h.vm.enableAge(h.netId, "bob")
+        h.hear(":bob!b@h NICK robert")
+        h.waitFor { h.buffer("robert") != null }
+        assertTrue(h.vm.isEncryptedConversation(h.netId, "robert"))
+        assertFalse(h.vm.isEncryptedConversation(h.netId, "bob"))
     }
 }

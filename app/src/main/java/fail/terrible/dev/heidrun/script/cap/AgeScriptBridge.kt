@@ -565,6 +565,9 @@ class AgeScriptBridge(
         for (members in roster.values) {
             for (e in members.entries) if (e.value.equals(oldNick, ignoreCase = true)) e.setValue(newNick)
         }
+        // The identity they announced is theirs under the new nick, for a private conversation
+        // that follows them.
+        liveIdentFp.remove(oldNick)?.let { liveIdentFp[newNick] = it }
     }
 
     /** Our connection dropped, which leaves every channel: tell scripts, as for leaving one. */

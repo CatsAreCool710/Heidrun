@@ -2656,6 +2656,7 @@
     <string name="vm_otr_unreadable">无法解密来自 %1$s 的一条消息。用 /otr init 重新开始可能会有帮助。</string>
     <string name="vm_otr_error">与 %1$s 的 Off-the-Record 出错：%2$s</string>
     <string name="vm_otr_unencrypted">来自 %1$s 的下一条消息未加密。</string>
+    <string name="vm_nick_change_encryption_off">%1$s 现在是 %2$s。与 %2$s 的加密未开启：在你重新开启之前，你发送的内容不会加密。</string>
     <string name="vm_otr_smp_asked">%1$s 想验证你，问道：%2$s 请在“加密”中或用 /otr auth 加答案来回答。</string>
     <string name="vm_otr_smp_asked_secret">%1$s 想用你们共享的秘密验证你。请在“加密”中或用 /otr auth 加秘密来回答。</string>
     <string name="vm_otr_smp_ok">%1$s 已验证。</string>

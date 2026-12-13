@@ -86,6 +86,39 @@ fun IrcViewModel.disableAge(networkId: String, target: String) {
     bumpE2eKeyVersion()
 }
 
+/**
+ * [oldNick] is now [newNick]. Encryption is kept by nick, and they're still the same person, so
+ * it follows them: their key, and +AGE's switch, move to the new nick, and what's typed next
+ * isn't sent in the clear. An Off-the-Record conversation can't move; that it's no longer on is
+ * said in the conversation.
+ */
+internal fun IrcViewModel.followEncryption(netId: String, oldNick: String, newNick: String) {
+    // A change of case alone is the same key.
+    if (isChannelTarget(oldNick) || oldNick.equals(newNick, ignoreCase = true)) return
+    if (!isEncryptedConversation(netId, oldNick)) return
+    e2eKeyStore.get(netId, oldNick)?.let { entry ->
+        if (e2eKeyStore.get(netId, newNick) == null) e2eKeyStore.set(netId, newNick, entry)
+        // Whoever takes the nick they left isn't them.
+        e2eKeyStore.clear(netId, oldNick)
+    }
+    if (ageEnabledPrefs.getBoolean(ageKey(netId, oldNick), false)) {
+        ageEnabledPrefs.edit().remove(ageKey(netId, oldNick)).putBoolean(ageKey(netId, newNick), true).apply()
+        // Its session was made with the old nick, so it's agreed again; what's typed until then is held.
+        ageBridgeFor(netId)?.let { bridge ->
+            bridge.disablePm(oldNick)
+            bridge.enablePm(newNick)
+            if (!bridge.pmReady(newNick)) scheduleAgePmGrace(netId, newNick, bridge)
+        }
+    }
+    bumpE2eKeyVersion()
+    if (isEncryptedConversation(netId, newNick)) return
+    val text = appContext.getString(R.string.vm_nick_change_encryption_off, oldNick, newNick)
+    val key = resolveBufferKey(netId, newNick)
+    if (_state.value.buffers.containsKey(key)) append(key, from = null, text = "*** $text", isLocal = true, doNotify = false)
+    playAppSound(AppSound.UNENCRYPTED, newNick)
+    if (_state.value.selectedBuffer == key) feedback(text, Feedback.ERROR)
+}
+
 fun IrcViewModel.markAgeContactVerified(networkId: String, target: String) {
     val p = ageP ?: return
     val store = ageStore ?: return

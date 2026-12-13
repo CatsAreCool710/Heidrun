@@ -2656,6 +2656,7 @@
     <string name="vm_otr_unreadable">Не удалось расшифровать сообщение от %1$s. Может помочь перезапуск: /otr init.</string>
     <string name="vm_otr_error">Ошибка Off-the-Record с %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">Следующее сообщение от %1$s пришло незашифрованным.</string>
+    <string name="vm_nick_change_encryption_off">%1$s теперь %2$s. Шифрование с %2$s не включено: то, что вы отправляете, не шифруется, пока вы не включите его снова.</string>
     <string name="vm_otr_smp_asked">%1$s хочет проверить вас и спрашивает: %2$s Ответьте в «Шифровании» или командой /otr auth с ответом.</string>
     <string name="vm_otr_smp_asked_secret">%1$s хочет проверить вас общим секретом. Ответьте в «Шифровании» или командой /otr auth с секретом.</string>
     <string name="vm_otr_smp_ok">%1$s проверен.</string>

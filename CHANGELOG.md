@@ -21,6 +21,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A notification for a notice someone sent you was posted for the buffer the notice was shown in, so Reply on it went to that channel, or to whoever's conversation was open, not to the sender. The notification is now the sender's own conversation, and Reply answers them.
 - With SCRAM-SHA-256 or SCRAM-SHA-512, a server that said the login had succeeded before proving it knows your password was believed. That's a failed login now, as a proof that doesn't check out is, so Disconnect if the login fails quits there too.
 - +AGE: an invite to a channel's key was taken for a channel where you hadn't turned +AGE on, from anyone who had your +AGE identity from another channel. Its key was then used when you did turn +AGE on there, so they could read what you sent. An invite is only taken for a channel you use +AGE in.
+- When someone you had an encrypted private conversation with changed nick, the conversation carried on under the new nick but its encryption stayed with the old one, so what you typed next was sent unencrypted, with nothing said. A +OK key and +AGE now go to the new nick with them, and where an Off-the-Record conversation can't, Heidrun says in the conversation that encryption isn't on.
 
 ## [1.9.8] 2026-12-10
 ### Added

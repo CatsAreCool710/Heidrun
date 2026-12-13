@@ -60,6 +60,10 @@ For FiSH, you and the other person type the same Passphrase. Use at least 12 cha
 
 Heidrun sends FiSH in its CBC mode. Messages in the older ECB mode are refused, with a line in their place saying so, unless **Read FiSH messages in the older ECB mode** is on, in Settings, Privacy: ECB shows when parts of a message repeat, so turn it on only for someone whose client can't send CBC. With HexChat's FiSHLiM, which uses ECB unless told otherwise, set the key with `/setkey cbc:passphrase`, so it sends CBC too.
 
+## When someone changes nick
+
+A key, +AGE and Off-the-Record are each kept for a nick. When the person you're talking to in a query changes nick, their +OK key and +AGE go to the new nick with them, so what you type next is still encrypted; +AGE agrees its keys again first, and holds what you type until it has. An Off-the-Record conversation can't follow a nick. Heidrun says in the query that encryption isn't on with the new nick, and you start it again.
+
 ## Messages that weren't encrypted
 
 In a channel or query with encryption on, a message someone sent without it is marked with an open padlock and [not encrypted], which screen readers say first. It may be from someone without the key, or a client that isn't set up for it. Anyone on the network could read it, and could have written it.

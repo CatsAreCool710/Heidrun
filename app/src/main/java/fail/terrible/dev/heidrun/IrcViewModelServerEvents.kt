@@ -1288,6 +1288,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 // one person, so fold them together.
                                 if (collides) mergeDuplicateBuffers(newKey, listOf(oldKey))
                             }
+                            // Encryption is kept by nick, and this is still the same person.
+                            if (!isMe) followEncryption(netId, ev.oldNick, ev.newNick)
                         }
                     }
         else -> Unit

@@ -2656,6 +2656,7 @@
     <string name="vm_otr_unreadable">Non è stato possibile decifrare un messaggio di %1$s. Riavviare con /otr init può aiutare.</string>
     <string name="vm_otr_error">Errore Off-the-Record con %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">Il prossimo messaggio di %1$s è arrivato non cifrato.</string>
+    <string name="vm_nick_change_encryption_off">%1$s ora è %2$s. La crittografia non è attiva con %2$s: ciò che invii non è crittografato finché non la riattivi.</string>
     <string name="vm_otr_smp_asked">%1$s vuole verificarti e chiede: %2$s Rispondi in Cifratura o con /otr auth e la risposta.</string>
     <string name="vm_otr_smp_asked_secret">%1$s vuole verificarti con un segreto che condividete. Rispondi in Cifratura o con /otr auth e il segreto.</string>
     <string name="vm_otr_smp_ok">%1$s è verificato.</string>

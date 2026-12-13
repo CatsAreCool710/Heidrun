@@ -2656,6 +2656,7 @@
     <string name="vm_otr_unreadable">Een bericht van %1$s kon niet worden ontsleuteld. Opnieuw beginnen met /otr init kan helpen.</string>
     <string name="vm_otr_error">Off-the-Record-fout met %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">Het volgende bericht van %1$s kwam onversleuteld binnen.</string>
+    <string name="vm_nick_change_encryption_off">%1$s heet nu %2$s. Versleuteling staat niet aan met %2$s: wat je verstuurt is niet versleuteld tot je die weer aanzet.</string>
     <string name="vm_otr_smp_asked">%1$s wil je verifiëren en vraagt: %2$s Antwoord in Versleuteling of met /otr auth en het antwoord.</string>
     <string name="vm_otr_smp_asked_secret">%1$s wil je verifiëren met een gedeeld geheim. Antwoord in Versleuteling of met /otr auth en het geheim.</string>
     <string name="vm_otr_smp_ok">%1$s is geverifieerd.</string>

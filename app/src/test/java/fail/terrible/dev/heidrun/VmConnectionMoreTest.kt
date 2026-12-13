@@ -480,4 +480,16 @@ class VmConnectionMoreTest : VmTest() {
         h.idle(300)
         assertEquals(tries, h.server.connections)
     }
+
+    @Test
+    fun withKeepAliveOffWhatWasConnectedLastTimeIsntBroughtBack() {
+        val h = app { copy(keepAliveInBackground = false) }
+        // As at a start: the saved set holds a network connected when the process last ended.
+        h.vm.desiredConnected.add("left-connected")
+        h.vm.desiredNetworkIdsApplied = false
+        h.vm.maybeRestoreDesiredConnections()
+        // It's forgotten, so a change of network or a return to the app doesn't connect it; the
+        // one connected in this run stays.
+        assertEquals(setOf(h.netId), h.vm.desiredConnected.toSet())
+    }
 }

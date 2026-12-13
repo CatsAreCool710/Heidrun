@@ -16,6 +16,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Quit on the connection notification didn't stop a network that was waiting to reconnect, which then connected again by itself.
 - In a DCC chat or a +AGE conversation, spaces at the start and end of what you typed were removed, and several spaces together became one. It's sent as typed.
 - A message that began with AGE and one of +AGE's own words, such as "AGE PM me later", wasn't shown, with +AGE on or off. Only +AGE's own lines are left out now.
+- With Keep the connection alive off, a network that was connected when Heidrun was last closed, or ended by Android, connected by itself the next time Heidrun was opened, even with Auto-connect off for it.
 ### Security
 - Disconnect if the login fails, in a network's SASL settings, also quits when the login can't be made: the server doesn't offer SASL or the mechanism chosen, no SASL password is saved, PLAIN would go without TLS, or the exchange stops part way. It acted only when the server refused the login, so in those cases Heidrun finished connecting and joined channels without your account or its hidden host.
 - A notification for a notice someone sent you was posted for the buffer the notice was shown in, so Reply on it went to that channel, or to whoever's conversation was open, not to the sender. The notification is now the sender's own conversation, and Reply answers them.

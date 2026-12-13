@@ -370,7 +370,16 @@ internal fun IrcViewModel.maybeRestoreDesiredConnections() {
     if (!st.settingsLoaded) return
     if (st.networks.isEmpty()) return
 
-    if (!st.settings.keepAliveInBackground) return
+    if (!st.settings.keepAliveInBackground) {
+        // Nothing is restored without it. What was connected when the process last ended isn't
+        // now, and is forgotten, or the next change of network or return to the app would
+        // connect it unasked. Networks with Auto-connect on come back through that.
+        desiredNetworkIdsApplied = true
+        val before = desiredConnected.size
+        desiredConnected.retainAll { it in runtimes.keys || it in deferredConnects }
+        if (desiredConnected.size != before) persistDesiredNetworkIds()
+        return
+    }
 
     desiredNetworkIdsApplied = true
     val existing = st.networks.map { it.id }.toSet()

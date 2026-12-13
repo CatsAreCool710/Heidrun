@@ -2008,7 +2008,11 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
     noteReading(text, ss)
     ttsSpeaker.rate = ss.speechRate
     ttsSpeaker.pitch = ss.speechPitch
-    if (ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, key)) { noteSpeech("voice", text); return }
+    // The engine starts afresh when you change buffer, dropping the old one's backlog. That's
+    // the buffer on screen: a line read from another buffer waits its turn, and doesn't cut
+    // off the one being read.
+    val reading = if (key != null) _state.value.selectedBuffer else null
+    if (ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, reading)) { noteSpeech("voice", text); return }
     val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return
     if (!manager.isEnabled) { noteSpeech("not read, no screen reader on", text); return }
     noteSpeech("screen reader", text)

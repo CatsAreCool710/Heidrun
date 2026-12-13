@@ -18,11 +18,35 @@
 
 package fail.terrible.dev.heidrun
 
+import android.speech.tts.TextToSpeech
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import org.robolectric.Shadows.shadowOf
 
 /** Reading aloud when lines come from more than one buffer, or faster than they can be read. */
 class VmSpeechFlowTest : VmTest() {
+    @Test
+    fun aLineFromAnotherBufferDoesntCutOffTheOneBeingRead() {
+        val h = app { copy(readMessagesAloud = true, speechEngine = SpeechEngine.TEXT_TO_SPEECH, speechBuffers = BufferSounds.ALL) }
+        var engine: TextToSpeech? = null
+        h.vm.ttsSpeaker.newEngine = { c, l -> TextToSpeech(c, l).also { engine = it } }
+        h.join("#a", "alice")
+        h.join("#b", "bob")
+        h.look("#a")
+        // The engine that read the lines of connecting and joining is put away, so the next
+        // line starts this test's.
+        h.vm.ttsSpeaker.shutdown()
+        h.hear(":alice!a@h PRIVMSG #a :first")
+        h.waitFor { engine != null }
+        // The engine has started: what waited for it is said.
+        shadowOf(engine).onInitListener.onInit(TextToSpeech.SUCCESS)
+        h.waitFor { shadowOf(engine).spokenTextList.isNotEmpty() }
+        h.hear(":bob!b@h PRIVMSG #b :second")
+        h.waitFor { shadowOf(engine).spokenTextList.size >= 2 }
+        // Added after the line being read, not in its place: you haven't changed buffer.
+        assertEquals(TextToSpeech.QUEUE_ADD, shadowOf(engine).queueMode)
+    }
+
     @Test
     fun aBufferThatStaysBusyIsStillSummedUp() {
         // The count is read after four seconds of quiet.

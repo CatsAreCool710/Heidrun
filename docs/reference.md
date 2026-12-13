@@ -453,7 +453,7 @@ So `Heidrun v$J on a $manufacturer $model, $battery` might quit with "Heidrun v1
 Most app-wide settings can also be read and changed by typing a command. Each is named after the key it's saved under, in lower case with underscores, such as `group_presence` or `speech_engine`, which can differ from its label: Enable logging is `logging_enabled`. `/set` lists them all. Lists, such as aliases and highlight words, the log and download folders, and network settings are changed on their screens. Scripts' options are listed too, as `script.option`.
 
 - `/set` lists every setting and its value. `/set speech` lists the ones whose name contains "speech".
-- `/set group_presence on` changes one. Choices are typed as words, such as `/set speech_engine text_to_speech`.
+- `/set group_presence on` changes one. Choices are typed as words, such as `/set speech_engine text_to_speech`. A value the setting can't take, such as a number outside what its screen allows, is refused, and the setting stays as it was.
 - `/set -default group_presence` puts it back to how it started.
 - `/toggle group_presence` turns an on/off setting the other way.
 - `/set speech_levels +JOINS -CRAP` changes what's read aloud, with irssi's level names. See [Screen readers](screen-readers.md) for the names.

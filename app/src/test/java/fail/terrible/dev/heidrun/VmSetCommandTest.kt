@@ -199,6 +199,58 @@ class VmSetCommandTest : VmTest() {
     }
 
     @Test
+    fun aNumberOutsideWhatTheSettingAllowsIsRefused() {
+        val h = app()
+        val before = h.settings
+        // Each was answered as set, and shown in Settings, while the nearest allowed was used.
+        val outside = listOf(
+            "font_scale" to "5", "font_scale" to "0.5",
+            "chat_font_line_height" to "0.5", "chat_font_line_height" to "2.5",
+            "chat_line_spacing" to "-1",
+            "nicklist_font_offset" to "-4", "nicklist_font_offset" to "5",
+            "auto_reconnect_delay_sec" to "4", "auto_reconnect_delay_sec" to "601",
+            "max_scrollback_lines" to "50", "max_scrollback_lines" to "5001",
+            "irc_history_limit" to "-1", "irc_history_limit" to "501",
+            "history_days" to "-1", "history_days" to "3651",
+            "history_event_days" to "-1", "history_event_days" to "3651",
+            "history_max_mb" to "-1", "history_max_mb" to "100001",
+            "dcc_incoming_port_min" to "0", "dcc_incoming_port_min" to "65536",
+            "dcc_incoming_port_max" to "0", "dcc_incoming_port_max" to "65536",
+            "np_announce_after_sec" to "-1", "np_announce_every_min" to "-1",
+        )
+        // A refusal names the value and the setting; an answer that it's set has "=" in it.
+        fun refusals(name: String, bad: String) = h.lines("*server*").count { bad in it && name in it && "=" !in it }
+        for ((name, bad) in outside) {
+            val sofar = refusals(name, bad)
+            h.type("/set $name $bad")
+            h.waitFor { refusals(name, bad) > sofar }
+        }
+        assertEquals(before, h.settings)
+        // Each end of what's allowed is taken.
+        val ends = listOf(
+            "font_scale" to "0.6", "font_scale" to "2.0",
+            "chat_font_line_height" to "0.9", "chat_font_line_height" to "2.0",
+            "chat_line_spacing" to "0.0",
+            "nicklist_font_offset" to "-3", "nicklist_font_offset" to "4",
+            "auto_reconnect_delay_sec" to "5", "auto_reconnect_delay_sec" to "600",
+            "max_scrollback_lines" to "100", "max_scrollback_lines" to "5000",
+            "irc_history_limit" to "0", "irc_history_limit" to "500",
+            "history_days" to "0", "history_days" to "3650",
+            "history_event_days" to "0", "history_event_days" to "3650",
+            "history_max_mb" to "0", "history_max_mb" to "100000",
+            "dcc_incoming_port_min" to "1", "dcc_incoming_port_min" to "65535",
+            "dcc_incoming_port_max" to "1", "dcc_incoming_port_max" to "65535",
+            "np_announce_after_sec" to "0", "np_announce_every_min" to "0",
+        )
+        for ((name, ok) in ends) {
+            h.type("/set $name $ok")
+            h.waitFor { h.saidLine("$name = $ok") }
+        }
+        assertEquals(2.0f, h.settings.fontScale)
+        assertEquals(5000, h.settings.maxScrollbackLines)
+    }
+
+    @Test
     fun chansetMuteForAWhile() {
         val h = app()
         h.join("#c", "me")

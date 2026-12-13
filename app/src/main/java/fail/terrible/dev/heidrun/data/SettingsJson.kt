@@ -88,7 +88,9 @@ internal object SettingsJson {
                         o.optString("nickStyle", fail.terrible.dev.heidrun.NickStyle.ANGLE.name)
                     )
                 }.getOrDefault(fail.terrible.dev.heidrun.NickStyle.ANGLE),
-                fontScale = o.optDouble("fontScale", 1.0).toFloat(),
+                // Numbers are kept to what each setting's screen offers and its use allows, so one from
+                // /set or a backup is never shown as set while another is used.
+                fontScale = o.optDouble("fontScale", 1.0).toFloat().coerceIn(0.6f, 2f),
                 fontChoice = parseFontChoice(o.optString("fontChoice", fail.terrible.dev.heidrun.FontChoice.OPEN_SANS.name), fail.terrible.dev.heidrun.FontChoice.OPEN_SANS),
 
                 chatFontChoice = parseFontChoice(o.optString("chatFontChoice", fail.terrible.dev.heidrun.FontChoice.MONOSPACE.name), fail.terrible.dev.heidrun.FontChoice.MONOSPACE),
@@ -101,14 +103,14 @@ internal object SettingsJson {
                 // scheme (1.0/1.2/1.45) and is mapped across.
                 chatLineSpacing = o.optDouble("chatLineSpacing", 0.15).toFloat().let { v ->
                     when {
-                        v < 1.0f -> v
+                        v < 1.0f -> v.coerceAtLeast(0f)
                         v < 1.1f -> 0.0f
                         v < 1.33f -> 0.15f
                         else -> 0.45f
                     }
                 },
-                chatFontLineHeight = o.optDouble("chatFontLineHeight", 1.15).toFloat(),
-                nicklistFontOffset = o.optInt("nicklistFontOffset", 0),
+                chatFontLineHeight = o.optDouble("chatFontLineHeight", 1.15).toFloat().coerceIn(0.9f, 2f),
+                nicklistFontOffset = o.optInt("nicklistFontOffset", 0).coerceIn(-3, 4),
                 customFontPath = o.optString("customFontPath", "").takeIf { it.isNotBlank() },
                 customChatFontPath = o.optString("customChatFontPath", "").takeIf { it.isNotBlank() },
 
@@ -238,7 +240,10 @@ internal object SettingsJson {
                 connectOnBoot = o.optBoolean("connectOnBoot", false),
                 connectOnBootWifiOnly = o.optBoolean("connectOnBootWifiOnly", false),
                 autoReconnectEnabled = o.optBoolean("autoReconnectEnabled", true),
-                autoReconnectDelaySec = o.optInt("autoReconnectDelaySec", 10),
+                autoReconnectDelaySec = o.optInt("autoReconnectDelaySec", 10).coerceIn(
+                    fail.terrible.dev.heidrun.connection.ConnectionConstants.RECONNECT_BASE_DELAY_MIN_SEC,
+                    fail.terrible.dev.heidrun.connection.ConnectionConstants.RECONNECT_BASE_DELAY_MAX_SEC,
+                ),
                 // A new key: the old autoConnectOnStartup was saved off and never shown.
                 connectOnStart = o.optBoolean("connectOnStart", true),
                 rejoinOnKick = o.optBoolean("rejoinOnKick", false),
@@ -267,8 +272,8 @@ internal object SettingsJson {
                 lineFilters = o.strings("lineFilters")?.filter { it.isNotBlank() }
                     ?: emptyList(),
                 autoJoinInvites = o.optBoolean("autoJoinInvites", false),
-                npAnnounceAfterSec = o.optInt("npAnnounceAfterSec", 30),
-                npAnnounceEveryMin = o.optInt("npAnnounceEveryMin", 3),
+                npAnnounceAfterSec = o.optInt("npAnnounceAfterSec", 30).coerceAtLeast(0),
+                npAnnounceEveryMin = o.optInt("npAnnounceEveryMin", 3).coerceAtLeast(0),
                 showServerTime = o.optBoolean("showServerTime", false),
                 timeOnlyWhenChanged = o.optBoolean("timeOnlyWhenChanged", false),
                 speechBuffers = runCatching { fail.terrible.dev.heidrun.BufferSounds.valueOf(o.optString("speechBuffers", "ON_SCREEN")) }
@@ -314,18 +319,20 @@ internal object SettingsJson {
                 dayChange = runCatching { DayChange.valueOf(o.optString("dayChange", "HEADING")) }.getOrDefault(DayChange.HEADING),
                 pageSize = runCatching { PageSize.valueOf(o.optString("pageSize", "FULL")) }.getOrDefault(PageSize.FULL),
                 keepHistory = o.optBoolean("keepHistory", false),
-                historyDays = o.optInt("historyDays", 90),
+                historyDays = o.optInt("historyDays", 90).coerceIn(0, 3650),
                 historyEventsSooner = o.optBoolean("historyEventsSooner", false),
-                historyEventDays = o.optInt("historyEventDays", 7),
-                historyMaxMb = o.optInt("historyMaxMb", 0),
+                // 0 is kept, though its field starts at 1: it has always meant events go with the rest.
+                historyEventDays = o.optInt("historyEventDays", 7).coerceIn(0, 3650),
+                historyMaxMb = o.optInt("historyMaxMb", 0).coerceIn(0, 100_000),
                 historyMessagesOnly = o.optBoolean("historyMessagesOnly", false),
                 closedHistory = runCatching { ClosedHistory.valueOf(o.optString("closedHistory", "KEEP")) }.getOrDefault(ClosedHistory.KEEP),
                 partClosesBuffer = o.optBoolean("partClosesBuffer", false),
                 listModesApart = o.optBoolean("listModesApart", false),
-                maxScrollbackLines = o.optInt("maxScrollbackLines", 800),
+                // From 100, which is what's used, though its field starts at 200.
+                maxScrollbackLines = o.optInt("maxScrollbackLines", 800).coerceIn(100, 5000),
                 logFolderUri = o.optString("logFolderUri", "").takeIf { it.isNotBlank() },
 
-                ircHistoryLimit = o.optInt("ircHistoryLimit", 50),
+                ircHistoryLimit = o.optInt("ircHistoryLimit", 50).coerceIn(0, 500),
                 ircHistoryCountsAsUnread = o.optBoolean("ircHistoryCountsAsUnread", false),
                 rawLog = o.optBoolean("rawLog", false),
                 ircHistoryTriggersNotifications = o.optBoolean("ircHistoryTriggersNotifications", false),
@@ -335,8 +342,8 @@ internal object SettingsJson {
                     fail.terrible.dev.heidrun.DccSendMode.valueOf(o.optString("dccSendMode", fail.terrible.dev.heidrun.DccSendMode.AUTO.name))
                 }.getOrDefault(fail.terrible.dev.heidrun.DccSendMode.AUTO),
                 dccSecure = o.optBoolean("dccSecure", false),
-                dccIncomingPortMin = o.optInt("dccIncomingPortMin", 5000),
-                dccIncomingPortMax = o.optInt("dccIncomingPortMax", 5010),
+                dccIncomingPortMin = o.optInt("dccIncomingPortMin", 5000).coerceIn(1, 65535),
+                dccIncomingPortMax = o.optInt("dccIncomingPortMax", 5010).coerceIn(1, 65535),
                 dccDownloadFolderUri = o.optString("dccDownloadFolderUri", "").takeIf { it.isNotBlank() },
 
                 // A legacy ctcpVersionReply key is ignored; the VERSION reply is derived from

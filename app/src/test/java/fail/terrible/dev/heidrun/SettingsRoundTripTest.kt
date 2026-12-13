@@ -199,6 +199,47 @@ class SettingsRoundTripTest {
     }
 
     @Test
+    fun aSavedNumberOutsideWhatItsSettingAllowsIsReadAsTheNearestAllowed() {
+        // As from a backup, or a file saved before /set kept to these: what was used all along.
+        val high = SettingsJson.parseSettings(
+            """{"fontScale":5,"chatFontLineHeight":3,"nicklistFontOffset":9,"autoReconnectDelaySec":9999,
+               "maxScrollbackLines":99999,"ircHistoryLimit":9999,"historyDays":99999,"historyEventDays":99999,
+               "historyMaxMb":9999999,"dccIncomingPortMin":70000,"dccIncomingPortMax":70000}"""
+        )
+        assertEquals(2.0f, high.fontScale)
+        assertEquals(2.0f, high.chatFontLineHeight)
+        assertEquals(4, high.nicklistFontOffset)
+        assertEquals(600, high.autoReconnectDelaySec)
+        assertEquals(5000, high.maxScrollbackLines)
+        assertEquals(500, high.ircHistoryLimit)
+        assertEquals(3650, high.historyDays)
+        assertEquals(3650, high.historyEventDays)
+        assertEquals(100_000, high.historyMaxMb)
+        assertEquals(65535, high.dccIncomingPortMin)
+        assertEquals(65535, high.dccIncomingPortMax)
+        val low = SettingsJson.parseSettings(
+            """{"fontScale":0.1,"chatFontLineHeight":0.1,"chatLineSpacing":-1,"nicklistFontOffset":-9,
+               "autoReconnectDelaySec":0,"maxScrollbackLines":1,"ircHistoryLimit":-5,"historyDays":-5,
+               "historyEventDays":-5,"historyMaxMb":-5,"dccIncomingPortMin":0,"dccIncomingPortMax":-1,
+               "npAnnounceAfterSec":-5,"npAnnounceEveryMin":-5}"""
+        )
+        assertEquals(0.6f, low.fontScale)
+        assertEquals(0.9f, low.chatFontLineHeight)
+        assertEquals(0f, low.chatLineSpacing)
+        assertEquals(-3, low.nicklistFontOffset)
+        assertEquals(5, low.autoReconnectDelaySec)
+        assertEquals(100, low.maxScrollbackLines)
+        assertEquals(0, low.ircHistoryLimit)
+        assertEquals(0, low.historyDays)
+        assertEquals(0, low.historyEventDays)
+        assertEquals(0, low.historyMaxMb)
+        assertEquals(1, low.dccIncomingPortMin)
+        assertEquals(1, low.dccIncomingPortMax)
+        assertEquals(0, low.npAnnounceAfterSec)
+        assertEquals(0, low.npAnnounceEveryMin)
+    }
+
+    @Test
     fun appVolumeStartsHalfwayAndKeepsWhatWasSaved() {
         assertEquals(0.5f, UiSettings().appSoundVolume)
         assertEquals(0.5f, SettingsJson.parseSettings("{}").appSoundVolume)

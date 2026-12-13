@@ -29,6 +29,8 @@ import java.util.concurrent.ConcurrentHashMap
 internal class SpeechBurst {
     val spokenAt = ArrayDeque<Long>()
     var counted = 0
+    /** When the first of the lines now counted came. */
+    var countingSince = 0L
     var summary: Job? = null
 }
 
@@ -40,6 +42,16 @@ private const val BUSY_LINES = 4
 private const val BUSY_WINDOW_MS = 8_000L
 /** The count is read once the conversation has been quiet this long. */
 private const val SUMMARY_AFTER_MS = 4_000L
+
+/** And no later than this after the first line was counted, however busy it stays. */
+private const val SUMMARY_AT_MOST_MS = 20_000L
+
+/**
+ * How long to wait before reading the count, [countingForMs] after the first line was counted:
+ * until the conversation has been quiet a while, but not for ever in one that never is.
+ */
+internal fun busySummaryDelayMs(countingForMs: Long): Long =
+    minOf(SUMMARY_AFTER_MS, SUMMARY_AT_MOST_MS - countingForMs).coerceAtLeast(0L)
 
 /**
  * True when [bufferKey] is too busy to read every line: the line is counted instead, and once
@@ -56,13 +68,14 @@ internal fun IrcViewModel.speechBusy(bufferKey: String): Boolean {
             b.spokenAt.addLast(now)
             return false
         }
-        b.counted++
+        if (b.counted++ == 0) b.countingSince = now
         noteSpeech("held for a count", splitKey(bufferKey).second)
         b.summary?.cancel()
         b.summary = viewModelScope.launch {
-            delay(SUMMARY_AFTER_MS)
+            delay(busySummaryDelayMs(now - b.countingSince))
             val n = synchronized(b) { b.counted.also { b.counted = 0; b.spokenAt.clear() } }
-            if (n > 0) {
+            // Not once Heidrun has been left, or Do not disturb has come on, since the lines came.
+            if (n > 0 && AppVisibility.isForeground && !dndOn(_state.value.settings.dndUntilMs)) {
                 val name = splitKey(bufferKey).second
                 speakNow(appContext.resources.getQuantityString(R.plurals.busy_summary, n, n, name))
             }

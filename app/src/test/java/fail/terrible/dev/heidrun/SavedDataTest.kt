@@ -25,6 +25,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.data.SettingsRepository
+import fail.terrible.dev.heidrun.data.settingsFileDamaged
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -134,5 +135,29 @@ class SavedDataTest {
         assertEquals(true, prefs[booleanPreferencesKey("secrets_migrated_v1")])
         assertEquals(true, prefs[booleanPreferencesKey("secrets_migrated_v2")])
         assertEquals("[{not json", prefs[stringPreferencesKey("networks_json")])
+    }
+
+    @Test
+    fun aDamagedSettingsFileStartsAfreshRatherThanFailingEveryStart() {
+        val file = File(ctx.filesDir, "damaged_${System.nanoTime()}.preferences_pb")
+        file.writeBytes(byteArrayOf(0x7f, 0x7f, 0x7f, 0x7f, 0x01, 0x02))
+        val damaged = PreferenceDataStoreFactory.create(corruptionHandler = settingsFileDamaged { file }, scope = scope) { file }
+        val read = read { SettingsRepository(ctx, damaged).settingsFlow.first() }
+        assertEquals(UiSettings(), read)
+        // What couldn't be read is kept beside it.
+        assertTrue(File(file.path + ".damaged").exists())
+    }
+
+    @Test
+    fun aSettingsFileThatCantBeReadGivesDefaultsNotACrash() {
+        val unreadable = object : androidx.datastore.core.DataStore<androidx.datastore.preferences.core.Preferences> {
+            override val data = kotlinx.coroutines.flow.flow<androidx.datastore.preferences.core.Preferences> { throw java.io.IOException("unreadable") }
+            override suspend fun updateData(transform: suspend (androidx.datastore.preferences.core.Preferences) -> androidx.datastore.preferences.core.Preferences) =
+                throw java.io.IOException("unreadable")
+        }
+        val r = SettingsRepository(ctx, unreadable)
+        assertEquals(UiSettings(), read { r.settingsFlow.first() })
+        // The networks of a first start, as with nothing saved.
+        assertEquals(read { repo.networksFlow.first() }.map { it.id }, read { r.networksFlow.first() }.map { it.id })
     }
 }

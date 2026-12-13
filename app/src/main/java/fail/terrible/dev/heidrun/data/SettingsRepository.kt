@@ -26,7 +26,10 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.preferencesDataStoreFile
 import fail.terrible.dev.heidrun.CapPrefs
 import fail.terrible.dev.heidrun.ChatFontStyle
 import fail.terrible.dev.heidrun.SaslConfig
@@ -34,17 +37,48 @@ import fail.terrible.dev.heidrun.SaslMechanism
 import fail.terrible.dev.heidrun.UiSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
+import java.io.IOException
 import java.time.Instant
 
 
 
-private val Context.dataStore by preferencesDataStore(name = "heidrun_prefs")
+private const val STORE_NAME = "heidrun_prefs"
+
+@Volatile private var appStore: DataStore<Preferences>? = null
+private val appStoreLock = Any()
+
+/** The app's own store, one for the process, as preferencesDataStore keeps it, in the same file. */
+private val Context.dataStore: DataStore<Preferences>
+    get() = appStore ?: synchronized(appStoreLock) {
+        appStore ?: applicationContext.let { app ->
+            PreferenceDataStoreFactory.create(
+                corruptionHandler = settingsFileDamaged { app.preferencesDataStoreFile(STORE_NAME) },
+            ) { app.preferencesDataStoreFile(STORE_NAME) }.also { appStore = it }
+        }
+    }
+
+/**
+ * What a settings file that can't be parsed is replaced with: nothing, so Heidrun starts as
+ * new rather than failing at every start. The damaged [file] is kept beside it, as
+ * "...damaged", in case something can be got back from it.
+ */
+internal fun settingsFileDamaged(file: () -> File): ReplaceFileCorruptionHandler<Preferences> =
+    ReplaceFileCorruptionHandler {
+        runCatching { file().let { f -> f.copyTo(File(f.path + ".damaged"), overwrite = true) } }
+        emptyPreferences()
+    }
+
+/** The store's contents, or none when the file can't be read just now, rather than a crash. */
+private fun DataStore<Preferences>.readable(): Flow<Preferences> =
+    data.catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
 
 /**
  * Writes to the store from a background thread, whoever asks. DataStore applies a change on the
@@ -90,7 +124,7 @@ class SettingsRepository(
         val CHANNEL_PREFS_JSON = stringPreferencesKey("channel_prefs_json")
     }
 
-    val settingsFlow: Flow<UiSettings> = store.data.map { prefs ->
+    val settingsFlow: Flow<UiSettings> = store.readable().map { prefs ->
         parseSettings(prefs[Keys.SETTINGS_JSON])
     }
 
@@ -101,12 +135,12 @@ class SettingsRepository(
     suspend fun savedSettings(): UiSettings =
         parseSettings(withContext(storeLane) { store.updateData { it } }[Keys.SETTINGS_JSON])
 
-    val networksFlow: Flow<List<NetworkProfile>> = store.data.map { prefs ->
+    val networksFlow: Flow<List<NetworkProfile>> = store.readable().map { prefs ->
         parseNetworks(prefs[Keys.NETWORKS_JSON])
     }
 
     /** Per-buffer settings, keyed by [ChannelPrefsCodec.keyFor]. */
-    val channelPrefsFlow: Flow<Map<String, ChannelPrefs>> = store.data
+    val channelPrefsFlow: Flow<Map<String, ChannelPrefs>> = store.readable()
         .map { prefs -> prefs[Keys.CHANNEL_PREFS_JSON] }
         .distinctUntilChanged()
         .map { ChannelPrefsCodec.decode(it) }
@@ -142,7 +176,7 @@ class SettingsRepository(
         }
     }
 
-    val lastNetworkIdFlow: Flow<String?> = store.data.map { prefs ->
+    val lastNetworkIdFlow: Flow<String?> = store.readable().map { prefs ->
         prefs[Keys.LAST_NETWORK_ID]
     }
 
@@ -153,7 +187,7 @@ class SettingsRepository(
      * This is deliberately separate from NetworkProfile.autoConnect (startup behavior) so that
      * once a user hits "Connect", we can restore and keep trying across process death / service restarts.
      */
-    val desiredNetworkIdsFlow: Flow<Set<String>> = store.data.map { prefs ->
+    val desiredNetworkIdsFlow: Flow<Set<String>> = store.readable().map { prefs ->
         parseDesiredNetworkIds(prefs[Keys.DESIRED_NETWORK_IDS_JSON])
     }
 

@@ -20,6 +20,7 @@
 package fail.terrible.dev.heidrun
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
 class RedactRawLineTest {
@@ -55,5 +56,23 @@ class RedactRawLineTest {
         assertEquals("SET <hidden>", redactServiceText("nickserv", "SET PASSWORD hunter2"))
         assertEquals("hello there", redactServiceText("NickServ", "hello there"))
         assertEquals("IDENTIFY me", redactServiceText("alice", "IDENTIFY me"))
+    }
+
+    @Test
+    fun theServerBuffersLogHidesPasswordsAndLeavesOutWhatPeopleSay() {
+        // The server's own lines are kept as they came.
+        assertEquals(":srv 001 me :Welcome", serverLogLine(":srv 001 me :Welcome"))
+        assertEquals(":srv NOTICE me :*** Looking up your hostname", serverLogLine(":srv NOTICE me :*** Looking up your hostname"))
+        assertEquals(":NickServ!NickServ@services. NOTICE me :You are now identified", serverLogLine(":NickServ!NickServ@services. NOTICE me :You are now identified"))
+        // What people say is their conversation's, which has its own logging switches.
+        assertEquals(null, serverLogLine("@time=2026-01-01T00:00:00.000Z :bob!b@h PRIVMSG me :a private word"))
+        assertEquals(null, serverLogLine(":bob!b@h PRIVMSG #c :hello"))
+        assertEquals(null, serverLogLine(":bob!b@h NOTICE me :psst"))
+        assertEquals(null, serverLogLine("@+typing=active :bob!b@h TAGMSG me"))
+        // Our own message to a service, echoed back, has its password in it.
+        assertEquals(null, serverLogLine(":me!u@h PRIVMSG NickServ :IDENTIFY hunter2"))
+        // A password in a line that is kept is hidden, as in the raw view.
+        assertEquals(redactRawLine(":bob!b@h MODE #c +k sekrit"), serverLogLine(":bob!b@h MODE #c +k sekrit"))
+        assertFalse(serverLogLine(":bob!b@h MODE #c +k sekrit")!!.contains("sekrit"))
     }
 }

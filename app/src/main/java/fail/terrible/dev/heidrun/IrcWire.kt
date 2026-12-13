@@ -136,6 +136,23 @@ internal fun redactServiceText(target: String, text: String): String {
 }
 
 /**
+ * [line] as the server buffer's log keeps it, or null to leave it out. It's the log of what the
+ * server says: passwords are hidden as in the raw view, and what people say isn't written, as
+ * that belongs to their conversations' logs, which have their own switches. A service's notice
+ * is kept, as the server buffer shows those.
+ */
+internal fun serverLogLine(line: String): String? {
+    val rest = if (line.startsWith("@")) line.substringAfter(' ', "") else line
+    val prefix = if (rest.startsWith(":")) rest.substring(1).substringBefore(' ') else ""
+    val body = if (rest.startsWith(":")) rest.substringAfter(' ', "") else rest
+    when (body.substringBefore(' ').uppercase(Locale.ROOT)) {
+        "PRIVMSG", "TAGMSG" -> return null
+        "NOTICE" -> if ('!' in prefix && prefix.substringBefore('!').lowercase(Locale.ROOT) !in SERVICE_NICKS) return null
+    }
+    return redactRawLine(line)
+}
+
+/**
  * Strip credentials from a raw protocol line before it is shown or copied.
  */
 internal fun redactRawLine(line: String): String {

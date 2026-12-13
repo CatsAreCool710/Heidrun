@@ -301,7 +301,7 @@ The welcome screen asks about **Keep history**, **Keep text logs** (Enable loggi
 ### Text logs
 
 - **Enable logging**: off by default. A plain text file for each conversation, to export or read in other apps. With Keep history off, a buffer opens with the end of its log instead. `/log on` and `/log off` change it by typing. Once it's on, these show below it:
-  - **Log server buffer** (off) and **Log private conversations** (on).
+  - **Log server buffer** (off) and **Log private conversations** (on). The server buffer's log keeps what the server sends, with passwords and channel keys hidden. What people say isn't in it: that's in their own buffers' logs, when those are kept.
   - **Log joins, parts and quits** (on), with nick and mode changes, the topic on joining and CTCPs.
   - **Keep colours and formatting** (off): IRC's colour and bold codes stay in the file, for a viewer that shows them.
   - **Day changed lines in logs** (on): a file not split by day gets a "--- Day changed Mon Nov 30 2026" line as a new day's first line is written. Reading a log back skips these lines. Greyed out while New log file is Each day, since each day then has a file of its own.

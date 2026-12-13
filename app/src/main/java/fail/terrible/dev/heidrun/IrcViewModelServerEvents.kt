@@ -526,11 +526,11 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         if (stNow.settings.loggingEnabled && stNow.settings.logServerBuffer) {
                             val netName = stNow.networks.firstOrNull { it.id == netId }?.name ?: netId
                             val ts = System.currentTimeMillis()
-                            val line = ev.line
-                            val logLine = formatLogLine(ts, from = null, text = line, isAction = false)
+                            // What the server says, with passwords hidden; not what people say.
+                            val logLine = serverLogLine(ev.line)?.let { formatLogLine(ts, from = null, text = it, isAction = false) }
                             val logFolderUri = stNow.settings.logFolderUri
                             // Off the main thread, in the same ordered lane as other log writes.
-                            viewModelScope.launch(logLane) {
+                            if (logLine != null) viewModelScope.launch(logLane) {
                                 runCatching { logs.append(netName, "*server*", logLine, logFolderUri) }
                             }
                         }

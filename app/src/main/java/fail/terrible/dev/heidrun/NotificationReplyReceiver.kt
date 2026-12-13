@@ -33,6 +33,15 @@ import kotlinx.coroutines.launch
  */
 class NotificationReplyReceiver : BroadcastReceiver() {
 
+    internal companion object {
+        /**
+         * Whether a reply waits for the terms of use to be agreed to. Not while the saved
+         * settings are still being read, as when Heidrun was started for this reply: they
+         * aren't known yet, and it isn't connected either, which is the reason then given.
+         */
+        fun termsBlockReply(settingsLoaded: Boolean, termsAccepted: Boolean): Boolean = settingsLoaded && !termsAccepted
+    }
+
     override fun onReceive(ctx: Context, intent: Intent) {
         // Outer guard: a throw here shows the system crash dialog. Expected cases (missing extras,
         // no live connection) are handled above; this catches the unexpected.
@@ -134,7 +143,7 @@ class NotificationReplyReceiver : BroadcastReceiver() {
             vm?.hasLiveConnection(netId) == true
         }
 
-        if (vm != null && !vm.state.value.settings.termsAccepted) {
+        if (vm != null && termsBlockReply(vm.state.value.settingsLoaded, vm.state.value.settings.termsAccepted)) {
             // Nothing is sent before the terms of use are agreed to, which needs Heidrun open:
             // the reply waits in the conversation's message box.
             runCatching { vm.keepFailedReply(netId, buffer, replyText) }

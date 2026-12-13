@@ -19,6 +19,7 @@
 package fail.terrible.dev.heidrun
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -119,5 +120,14 @@ class VmNotificationReplyTest : VmTest() {
         h.reply("#c", "fine")
         h.sentTo("#c")
         assertEquals(h.vm.bufKey(h.netId, "#other"), h.vm.state.value.selectedBuffer)
+    }
+
+    @Test
+    fun aReplyBeforeSettingsAreReadIsntHeldForTheTerms() {
+        // Heidrun just started for the reply: whether the terms were agreed to isn't known yet,
+        // so that isn't the reason given; not being connected is.
+        assertFalse(NotificationReplyReceiver.termsBlockReply(settingsLoaded = false, termsAccepted = false))
+        assertTrue(NotificationReplyReceiver.termsBlockReply(settingsLoaded = true, termsAccepted = false))
+        assertFalse(NotificationReplyReceiver.termsBlockReply(settingsLoaded = true, termsAccepted = true))
     }
 }

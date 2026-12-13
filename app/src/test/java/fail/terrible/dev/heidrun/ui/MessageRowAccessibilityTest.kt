@@ -158,6 +158,23 @@ class MessageRowAccessibilityTest {
     }
 
     @Test
+    fun aMessageNamingManyChannelsAndLinksKeepsItsOwnActionsAndFewerThanComposeAllows() {
+        val text = (1..40).joinToString(" ") { "#c$it" } + " " + (1..40).joinToString(" ") { "https://example.org/$it" }
+        show(msg(text), onDelete = {}, onAddReaction = {})
+        val labels = rule.onNodeWithContentDescription("bob $text").actions().map { it.label }
+        // Compose stops the app when a screen reader reads an item with 32 actions or more.
+        assertTrue("${labels.size} actions", labels.size < 32)
+        val own = listOf(
+            str(R.string.chat_reply_to, "bob"), str(R.string.copy), str(R.string.chat_react_custom),
+            str(R.string.chat_delete_message), str(R.string.chat_user_options, "bob"),
+        )
+        assertEquals(own, labels.filter { it in own })
+        // Some of each, from the start of the message.
+        assertTrue(labels.toString(), str(R.string.chat_join_channel, "#c1") in labels)
+        assertTrue(labels.toString(), str(R.string.chat_open_link, "https://example.org/1") in labels)
+    }
+
+    @Test
     fun reactAndDeleteOnlyForAMessageWithAnId() {
         show(msg("hi"), onDelete = {}, onAddReaction = {})
         val labels = rule.onNodeWithContentDescription("bob hi").actions().map { it.label }

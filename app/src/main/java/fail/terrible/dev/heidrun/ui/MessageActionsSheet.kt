@@ -29,7 +29,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Reply
 import androidx.compose.material.icons.automirrored.filled.Send
@@ -115,10 +117,12 @@ internal fun MessageActionsSheet(
         // Named as a pane, so the screen reader says which sheet opened.
         val sheetTitle = stringResource(R.string.chat_message_actions)
         ModalBottomSheet(onDismissRequest = { onLongPressedMessageChange(null) }, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
+            // It scrolls: a message can name more links and channels than a screen has room for.
             Column(
                 Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding()
+                    .verticalScroll(rememberScrollState())
                     .padding(bottom = 16.dp),
             ) {
                 // Preview of the message being acted on
@@ -316,9 +320,10 @@ internal fun MessageActionsSheet(
                     )
                 }
                 // Links contained in the message, listed here too: a quick path from
-                // the actions sheet, alongside the inline links themselves.
+                // the actions sheet, alongside the inline links themselves. Every one, as
+                // the message's row has room for only so many as a screen reader's actions.
                 val ctxUrls = remember(ctxMsg.id, ctxMsg.text) {
-                    messageUrls(ctxMsg.text).distinct().take(5).toList()
+                    messageUrls(ctxMsg.text).distinct().toList()
                 }
                 if (ctxUrls.isNotEmpty()) HorizontalDivider()
                 for (url in ctxUrls) {
@@ -336,7 +341,7 @@ internal fun MessageActionsSheet(
                 // The channels it names, to join: in the chat that's a tap, or a screen reader's
                 // action, and not every screen reader offers those.
                 val ctxChannels = remember(ctxMsg.id, ctxMsg.text) {
-                    messageChannels(ctxMsg.text).distinct().take(5).toList()
+                    messageChannels(ctxMsg.text).distinct().toList()
                 }
                 if (ctxChannels.isNotEmpty() && ctxUrls.isEmpty()) HorizontalDivider()
                 for (chan in ctxChannels) {

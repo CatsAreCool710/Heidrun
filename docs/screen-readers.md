@@ -18,7 +18,7 @@ The chat has headings: one for each day (Today, Yesterday, or the date) and one 
 - Copy messages…, which lets you select several messages to copy at once. While selecting, each message says whether it's selected, and double-tapping it selects or unselects it.
 - Report…, for someone else's message, which sends a report to the channel's operators or copies it for the network's staff, with your reason if you give one, and can ignore them too. See [Terms of use](terms.md).
 - Delete message, on servers that support it, which removes the message for everyone. It asks first, and the server decides whose messages you may delete.
-- The message's links, up to five, each opening its address, and Join, followed by the channel, for up to five #channels it mentions.
+- The message's links, each opening its address, and Join, followed by the channel, for each #channel it mentions.
 
 Some actions are also on the message itself, in your screen reader's actions menu (in TalkBack, swipe up then right, or tap with three fingers):
 
@@ -29,6 +29,8 @@ Some actions are also on the message itself, in your screen reader's actions men
 - **Open**, followed by the address, once for each link in the message.
 - **Join**, followed by the channel, once for each #channel the message mentions.
 - **Options for**, followed by the sender's nick: whois, private message, ignore and the rest.
+
+A message with a great many links and channels has as many of them in this menu as there is room for, some of each. Double-tap the message for all of them.
 
 Links are real links, so they also appear in TalkBack's Links menu.
 

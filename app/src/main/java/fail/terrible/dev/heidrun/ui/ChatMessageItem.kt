@@ -543,22 +543,27 @@ internal fun SingleMessageItem(
                     if (!copyRangeMode) {
                         // Reply, copy, react and delete, the sheet's usual actions, then each link
                         // in the message, as actions alongside the screen reader's own Links menu.
-                        customActions = listOfNotNull(
+                        val ownActions = listOfNotNull(
                             if (canSwipeReply && replyLabel != null)
                                 CustomAccessibilityAction(replyLabel) { onSwipeReply(); true }
                             else null,
                             onCopy?.let { copy -> CustomAccessibilityAction(copyLabel) { copy(); true } },
                             reactId?.let { id -> CustomAccessibilityAction(reactLabel) { onAddReaction?.invoke(id); true } },
                             if (canDelete) CustomAccessibilityAction(deleteLabel) { onDelete?.invoke(); true } else null,
-                        ) + linkUrls.zip(linkLabels) { url, label ->
-                            CustomAccessibilityAction(label) { onAnnotationClick(ANN_URL, url); true }
-                        } + channels.zip(channelLabels) { chan, label ->
-                            CustomAccessibilityAction(label) { onAnnotationClick(ANN_CHAN, chan); true }
-                        } + listOfNotNull(
+                        )
+                        val nickAction = listOfNotNull(
                             nickActionsLabel?.let { label ->
                                 CustomAccessibilityAction(label) { onAnnotationClick(ANN_NICK, baseNick(fromNick)); true }
                             }
                         )
+                        // Only as many links and channels as there's room for: Compose stops the
+                        // app when a row with 32 actions is read. The actions sheet lists the rest.
+                        val (linkRoom, channelRoom) = rowActionShare(ownActions.size + nickAction.size, linkUrls.size, channels.size)
+                        customActions = ownActions + linkUrls.zip(linkLabels).take(linkRoom).map { (url, label) ->
+                            CustomAccessibilityAction(label) { onAnnotationClick(ANN_URL, url); true }
+                        } + channels.zip(channelLabels).take(channelRoom).map { (chan, label) ->
+                            CustomAccessibilityAction(label) { onAnnotationClick(ANN_CHAN, chan); true }
+                        } + nickAction
                     }
                     // A held message is only dimmed on screen; say it is still sending.
                     // "37 of 400": where this message is in the backlog.

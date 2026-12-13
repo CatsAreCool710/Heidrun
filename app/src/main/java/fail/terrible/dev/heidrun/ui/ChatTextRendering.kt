@@ -101,6 +101,25 @@ internal fun messageUrls(text: String): Sequence<String> =
 internal fun messageChannels(text: String): List<String> =
     computeLinkSpans(stripIrcFormatting(text)).filter { it.tag == ANN_CHAN }.map { it.annotation }
 
+/**
+ * The most actions a message's row offers a screen reader, its own included. Compose allows an
+ * item fewer than 32, and stops the app when one with more is read.
+ */
+internal const val MAX_MESSAGE_ROW_ACTIONS = 24
+
+/**
+ * How many of a message's links and channels its row has room to offer as actions, beside the
+ * [own] ones it always has: all of them when they fit in [limit], and otherwise a share of the
+ * room each, so a line of channels doesn't leave out its one link. The message's actions list
+ * every one.
+ */
+internal fun rowActionShare(own: Int, links: Int, channels: Int, limit: Int = MAX_MESSAGE_ROW_ACTIONS): Pair<Int, Int> {
+    val room = (limit - own).coerceAtLeast(0)
+    if (links + channels <= room) return links to channels
+    val keptLinks = minOf(links, maxOf(room / 2, room - channels))
+    return keptLinks to minOf(channels, room - keptLinks)
+}
+
 private fun computeLinkSpans(text: String): List<LinkSpan> {
     // Fast path: this runs two regexes, and mIRC-coloured text (especially ASCII art) is split
     // into hundreds of short runs that each call here. If a run can't contain a URL ("://") or a

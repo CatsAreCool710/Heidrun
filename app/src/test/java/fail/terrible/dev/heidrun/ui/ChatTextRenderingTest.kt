@@ -24,6 +24,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Links and channels found in a message, and mIRC colours and styles shown as text styles. */
@@ -48,6 +49,27 @@ class ChatTextRenderingTest {
         // A comma ends a channel name, so "#a,0" can't become JOIN 0.
         assertEquals(listOf("#a"), messageChannels("#a,0"))
         assertEquals(listOf("#heidrun"), messageChannels("come to #heidrun."))
+    }
+
+    @Test
+    fun aRowsLinksAndChannelsShareTheRoomItsOwnActionsLeave() {
+        // All of them while they fit.
+        assertEquals(3 to 4, rowActionShare(own = 5, links = 3, channels = 4))
+        assertEquals(10 to 9, rowActionShare(own = 5, links = 10, channels = 9))
+        // More than fit: a share each, and never more in all than the limit.
+        assertEquals(9 to 10, rowActionShare(own = 5, links = 40, channels = 40))
+        assertEquals(1 to 18, rowActionShare(own = 5, links = 1, channels = 200))
+        assertEquals(18 to 1, rowActionShare(own = 5, links = 200, channels = 1))
+        assertEquals(0 to 21, rowActionShare(own = 3, links = 0, channels = 28))
+        for (own in 0..6) for (links in 0..70 step 7) for (channels in 0..70 step 7) {
+            val (l, c) = rowActionShare(own, links, channels)
+            assertTrue("$own $links $channels", l in 0..links && c in 0..channels)
+            assertTrue("$own $links $channels", own + l + c <= MAX_MESSAGE_ROW_ACTIONS)
+            // Nothing is left out while there's room for it.
+            if (l < links || c < channels) assertEquals(MAX_MESSAGE_ROW_ACTIONS, own + l + c)
+        }
+        // Compose stops the app at 32 actions on one item.
+        assertTrue(MAX_MESSAGE_ROW_ACTIONS < 32)
     }
 
     private val link = SpanStyle()

@@ -78,7 +78,8 @@ internal suspend fun IrcClient.onJoin(
             msg.params.getOrNull(1)?.takeIf { it.isNotBlank() && it != "*" }
         } else null
         val extRealname = if (irc.hasCap("extended-join")) msg.trailing else null
-        if (irc.hasCap("extended-join")) noteUser(nick, account = extAccount ?: "*")
+        // Not from a replayed join: that's the account they had then.
+        if (irc.hasCap("extended-join") && !playbackHistory) noteUser(nick, account = extAccount ?: "*")
 
         for (chan in chans) {
             val chanHist = playbackHistory || isHeuristicHistory(chan, serverTimeMs, nowMs)

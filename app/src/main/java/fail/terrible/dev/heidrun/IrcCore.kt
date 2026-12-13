@@ -674,6 +674,9 @@ class IrcClient(val config: IrcConfig) {
         val nick = prefix.substring(0, bang)
         val user = prefix.substring(bang + 1, at)
         val host = prefix.substring(at + 1)
+        // A replayed line is history: its address and account are from then, and would replace
+        // the ones they have now, which a ban is made from.
+        if (isReplayedLine(msg.tags)) return
         // Lines in a batch may be history, which says nothing of now.
         val live = "batch" !in msg.tags
         // With account tags on, a line without one is from someone logged out.

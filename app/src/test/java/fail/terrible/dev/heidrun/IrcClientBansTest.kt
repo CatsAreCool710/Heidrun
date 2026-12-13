@@ -242,4 +242,21 @@ class IrcClientBansTest {
         assertEquals("MODE #c +b *!*@seen.example", h.mode())
         assertTrue(h.server.pending().none { it.startsWith("WHOIS") })
     }
+
+    @Test
+    fun anAddressFromReplayedHistoryIsntBanned() {
+        val h = IrcTestHarness("echo-message batch draft/chathistory server-time extended-join account-tag", echoes = false, simulate = false).also { harnesses += it }
+        // bob is here now, from one address and logged in.
+        h.server.send(":bob!bobby@new.isp.example JOIN #c bobacct :Bob")
+        // An old line and join of bob's, replayed from before: another address, not logged in.
+        h.server.send(":srv BATCH +hist chathistory #c")
+        h.server.send("@batch=hist;time=2026-11-01T10:00:00.000Z :bob!old@old.host.example JOIN #c * :Bob")
+        h.server.send("@batch=hist;time=2026-11-01T10:00:01.000Z :bob!old@old.host.example PRIVMSG #c :hello")
+        h.server.send(":srv BATCH -hist")
+        h.sync("replayed")
+        h.ban("bob")
+        assertEquals("MODE #c +b *!*@new.isp.example", h.mode())
+        h.ban("bob", BanMaskType.ACCOUNT)
+        assertTrue(h.mode().endsWith("bobacct"))
+    }
 }

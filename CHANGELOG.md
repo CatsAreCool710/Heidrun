@@ -11,6 +11,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A private message in the conversation on screen played the mention sound and vibration, not the private message ones, so the Mentions switch in In-app sounds decided it, and with Do not disturb letting private messages through it was read but made no sound.
 - A notice someone sent to you made no sound or vibration when it was shown in the buffer on screen, or in another buffer with While you're using Heidrun off. It sounds as a private message does.
 - Someone whose notifications you ignore still notified you by sending a notice. Their notices are shown without a notification, as their messages are.
+- `/ban`, `/kickban` and `/mute` could use an address from messages the server or a bouncer replayed, not the one the person has now, so the ban missed them.
 ### Security
 - Disconnect if the login fails, in a network's SASL settings, also quits when the login can't be made: the server doesn't offer SASL or the mechanism chosen, no SASL password is saved, PLAIN would go without TLS, or the exchange stops part way. It acted only when the server refused the login, so in those cases Heidrun finished connecting and joined channels without your account or its hidden host.
 - A notification for a notice someone sent you was posted for the buffer the notice was shown in, so Reply on it went to that channel, or to whoever's conversation was open, not to the sender. The notification is now the sender's own conversation, and Reply answers them.

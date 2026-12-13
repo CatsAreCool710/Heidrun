@@ -37,6 +37,21 @@ class VmMsgTargetsTest : VmTest() {
     }
 
     @Test
+    fun textThatStartsWithAgesNameIsntSentPlainToAnAgeTarget() {
+        val h = app()
+        h.join("#c", "alice")
+        h.vm.enableAge(h.netId, "#c")
+        // +AGE's own lines start "AGE " and never go this way, so nothing sent this way is one.
+        h.vm.sendInput("/msg #c +AGE is on here, so this is private", serverKey(h.netId))
+        h.vm.sendInput("/msg bob after", serverKey(h.netId))
+        h.sent { it == "PRIVMSG bob :after" }
+        val sent = h.server.pending()
+        assertTrue(sent.toString(), sent.none { "this is private" in it })
+        val refused = h.ctx.getString(R.string.core_age_plaintext_refused, "#c")
+        h.waitFor { h.vm.state.value.buffers.values.any { b -> b.messages.any { refused in it.text } } }
+    }
+
+    @Test
     fun plainTargetsStillGoTogether() {
         val h = app()
         h.vm.sendInput("/msg bob,carol hi", serverKey(h.netId))

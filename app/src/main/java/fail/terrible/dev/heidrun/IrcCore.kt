@@ -2337,11 +2337,11 @@ class IrcClient(val config: IrcConfig) {
             }
         }
         val tag = if (tagPairs.isEmpty()) "" else tagPairs.joinToString(";", prefix = "@", postfix = " ")
-        // +AGE fail-closed backstop. Manual and scripted +AGE both emit AGE-prefixed ciphertext, so a
-        // payload reaching here WITHOUT that prefix for an +AGE-enabled target means something tried to
-        // put plaintext on the wire while the UI shows a padlock. Refuse.
-        if (ageEnabledForTarget?.invoke(target) == true &&
-            !payload.startsWith("${fail.terrible.dev.heidrun.crypto.E2eScheme.AGE.wirePrefix} ")) {
+        // +AGE fail-closed backstop. Manual and scripted +AGE both send their "AGE ..." lines
+        // raw, never through here, so anything reaching here for an +AGE-enabled target is
+        // plaintext about to go on the wire while the UI shows a padlock, whatever it starts
+        // with. Refuse.
+        if (ageEnabledForTarget?.invoke(target) == true) {
             commandEvents.send(IrcEvent.Error(
                 tr(R.string.core_age_plaintext_refused, target)))
             return null

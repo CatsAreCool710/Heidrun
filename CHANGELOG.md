@@ -42,6 +42,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - An action sent as "action" in lower case, or with no words after it, was shown as a message with its control characters. It's shown as an action.
 - A long report to a channel's operators was cut off by the server, with nothing to say so. It's sent in as many notices as it takes.
 - Each connect and reconnect kept the phone awake for a full minute, however quickly it connected. It's kept awake only until the server has welcomed you.
+- Setting the phone's clock forward by more than three minutes, by hand or by a correction from the network, dropped every connection with Ping timeout.
 ### Security
 - Disconnect if the login fails, in a network's SASL settings, also quits when the login can't be made: the server doesn't offer SASL or the mechanism chosen, no SASL password is saved, PLAIN would go without TLS, or the exchange stops part way. It acted only when the server refused the login, so in those cases Heidrun finished connecting and joined channels without your account or its hidden host.
 - A notification for a notice someone sent you was posted for the buffer the notice was shown in, so Reply on it went to that channel, or to whoever's conversation was open, not to the sender. The notification is now the sender's own conversation, and Reply answers them.

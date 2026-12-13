@@ -485,6 +485,9 @@ class IrcClient(val config: IrcConfig) {
     // Time of the last line received from the server, of ANY kind.
     // The stall detector keys off this rather than off our lag-ping token being echoed,
     // because older RFC-1459 daemons reply to a client PING without mirroring the token
+    // On a clock that only goes forward and stops while the phone sleeps, as the wait between
+    // pings does: by the phone's own clock, setting it forward, or a long sleep, made a quiet
+    // but healthy connection look dead.
     @Volatile private var lastInboundAtMs: Long = 0L
 
     // ISUPPORT-derived server features (defaults are RFC1459-ish)
@@ -2966,7 +2969,7 @@ class IrcClient(val config: IrcConfig) {
             // send our own PING below to elicit traffic on an otherwise-idle (but
             // healthy) connection so lastInboundAtMs keeps refreshing.
             val now = System.currentTimeMillis()
-            if (!userClosing && now - lastInboundAtMs > pingTimeoutMs) {
+            if (!userClosing && monotonicMs() - lastInboundAtMs > pingTimeoutMs) {
                 lastQuitReason = tr(R.string.core_disconnect_ping_timeout)
                 lastQuitCode = DisconnectCode.PING_TIMEOUT
                 localCloseCause = (lastQuitReason!! to lastQuitCode)
@@ -3068,7 +3071,7 @@ class IrcClient(val config: IrcConfig) {
 		// socket/TLS handshake but then says nothing still gets a full PING_TIMEOUT_MS
 		// grace window before the stall detector acts (rather than tripping instantly
 		// off the 0L default).
-		lastInboundAtMs = System.currentTimeMillis()
+		lastInboundAtMs = monotonicMs()
 
 		while (true) {
 			val prevEncoding = lineReader.encoding
@@ -3082,7 +3085,7 @@ class IrcClient(val config: IrcConfig) {
 			// every kind of inbound line (PONG with or without our token, server PING,
 			// PRIVMSG, even a truncated oversize line) refreshes liveness. The ping
 			// coroutine reads this instead of requiring our lag-ping token to be echoed.
-			lastInboundAtMs = System.currentTimeMillis()
+			lastInboundAtMs = monotonicMs()
 
 			// A truncated line returned as "" — skip parsing, but surface the fact
 			// to the user once so they know something was dropped rather than

@@ -266,6 +266,13 @@ internal fun ctcpActionBody(text: String): String? {
     }
 }
 
+/**
+ * Milliseconds on a clock that only goes forward, for measuring how long ago something was. The
+ * phone's own clock can be set, forward or back, by hand or by the network; this one can't. It
+ * stops while the phone sleeps, as a coroutine's delay does. Not a time of day.
+ */
+internal fun monotonicMs(): Long = System.nanoTime() / 1_000_000L
+
 /** Split [text] into pieces of at most [maxBytes] UTF-8 bytes, never mid-codepoint. */
 internal fun splitByUtf8Bytes(text: String, maxBytes: Int): List<String> {
     val bytes = text.toByteArray(Charsets.UTF_8)

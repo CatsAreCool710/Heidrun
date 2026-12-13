@@ -325,6 +325,14 @@ internal fun IrcViewModel.popPendingCloseForChannel(netId: String, channel: Stri
     return match
 }
 
+/** Whether [key] is a channel closed here whose part the server hasn't confirmed yet. */
+internal fun IrcViewModel.isClosingChannel(key: String): Boolean {
+    if (pendingCloseAfterPart.isEmpty()) return false
+    val (netId, name) = splitKey(key)
+    val fold = casefoldText(netId, name)
+    return pendingCloseAfterPart.any { k -> splitKey(k).let { (nid, bn) -> nid == netId && casefoldText(netId, bn) == fold } }
+}
+
 internal fun IrcViewModel.splitKey(key: String): Pair<String, String> = splitBufferKey(key)
 
 internal fun IrcViewModel.normalizeIncomingBufferName(netId: String, raw: String?): String {
@@ -553,6 +561,8 @@ internal fun IrcViewModel.ensureServerBuffer(netId: String) {
 }
 
 internal fun IrcViewModel.ensureBuffer(key: String) {
+    // Closed, with its part still on its way: what's said there meanwhile doesn't bring it back.
+    if (!_state.value.buffers.containsKey(key) && isClosingChannel(key)) return
     // Use atomic update to prevent race conditions when multiple events create buffers.
     var created = false
     _state.update { st0: UiState ->
@@ -1347,6 +1357,9 @@ internal fun IrcViewModel.append(
     /** Drawn smaller, as /names's columns may be (see UiMessage.shrunk). */
     shrunk: Boolean = false,
 ) {
+    // A channel closed here, its part still on its way: a line for it would make the buffer
+    // again, with nobody in it.
+    if (!_state.value.buffers.containsKey(bufferKey) && isClosingChannel(bufferKey)) return
     val nowMs = System.currentTimeMillis()
     val ts = timeMs ?: nowMs
     // A buffer made just now, or by this line, has had nothing in it yet.

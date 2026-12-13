@@ -142,4 +142,22 @@ class VmClosedQueryTest : VmTest() {
         h.listed("bob", now.minusSeconds(60).toString())
         assertTrue(h.isOpen("bob"))
     }
+
+    @Test
+    fun aClosedChannelStaysClosedWhenSomethingIsSaidBeforeThePartIsConfirmed() {
+        val h = app()
+        h.join("#c", "bob")
+        // The server says nothing to the part yet, so a line can arrive before its answer.
+        h.server.mute = true
+        h.vm.finishClose(h.key("#c"), deleteHistory = false, parted = false)
+        h.hear(":bob!b@h PRIVMSG #c :still talking")
+        assertEquals(null, h.buffer("#c"))
+        h.server.mute = false
+        h.hear(":me!u@h PART #c")
+        assertEquals(null, h.buffer("#c"))
+        // Joined again, it's a channel like any other.
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :welcome back")
+        assertTrue(h.lines("#c").any { "welcome back" in it })
+    }
 }

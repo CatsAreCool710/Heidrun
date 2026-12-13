@@ -502,7 +502,22 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 ev.from.isNotBlank() && closedSince(resolveBufferKey(netId, ev.from), ev.timeMs)
             ) return
 
+            // Your own notice to someone, sent from another of your clients: where one typed here
+            // is shown and worded the same, with who it was to, in the conversation with them if
+            // it's open and the server buffer otherwise, not as a notice in whatever is on screen.
+            val ownToPerson = !ev.isServer && isMyNick(netId, ev.from) && !isChanTarget &&
+                !targetIsServerBuffer && !isMyNick(netId, normTarget)
+            fun recipientBufferKey(): String? {
+                val fold = casefoldText(netId, normTarget)
+                return st.buffers.keys.firstOrNull { k ->
+                    val (nid, bn) = splitKey(k)
+                    nid == netId && !isPseudoBuffer(bn) && !isChannelOnNet(netId, bn) &&
+                        casefoldText(netId, bn) == fold
+                }
+            }
+
             val destKey = when {
+                ownToPerson -> recipientBufferKey() ?: serverKey(netId)
                 ev.isServer -> serverKey(netId)
                 targetIsServerBuffer -> serverKey(netId)
                 isChanTarget -> resolveBufferKey(netId, normTarget)
@@ -531,7 +546,9 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 fromNick.startsWith("*") ||
                 fromNick.equals("BouncerServ", ignoreCase = true)
             )
-            val rendered = if (isBouncerPseudo) {
+            val rendered = if (ownToPerson) {
+                "* >$normTarget< ${redactServiceText(normTarget, ev.text)}"
+            } else if (isBouncerPseudo) {
                 "<$fromNick> ${ev.text}"
             } else {
                 "* <${ev.from}> ${ev.text}"

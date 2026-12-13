@@ -102,4 +102,20 @@ class VmMessagesTest : VmTest() {
         h.hear(":alice!a@h PRIVMSG #c :AGE CHAT #c 0a1b2c3d 0 7 $sealed")
         assertTrue(h.lines("#c").toString(), h.lines("#c").none { it.startsWith("AGE ") })
     }
+
+    @Test
+    fun yourNoticeFromAnotherOfYourClientsSaysWhoItWasTo() {
+        val h = app()
+        h.join("#c", "alice")
+        h.hear(":alice!a@h PRIVMSG me :hi")
+        h.waitFor { h.buffer("alice") != null }
+        h.look("#c")
+        h.hear(":me!u@h NOTICE alice :on my way")
+        h.waitFor { h.lines("alice").any { it == "* >alice< on my way" } }
+        assertTrue(h.lines("#c").toString(), h.lines("#c").none { "on my way" in it })
+        // With no conversation open with them, the server buffer, still saying who it was to.
+        h.hear(":me!u@h NOTICE carol :hello")
+        h.waitFor { h.lines("*server*").any { it == "* >carol< hello" } }
+        assertTrue(h.lines("#c").toString(), h.lines("#c").none { "hello" in it })
+    }
 }

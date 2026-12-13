@@ -2,6 +2,8 @@
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
 ## [1.9.9] Unreleased
+### Added
+- Close, for the conversation you're in, in the More actions menu.
 ### Changed
 - Each event in In-app sounds has one Preview in place of Play and a separate vibration Preview. It plays what the event's switches have on, its sound, its vibration or both, and both while both are off. With a screen reader on, the sound waits for its tap as the vibration does, so they play together.
 - With more than one network connected, their keep-alive pings go out together, and so do the notify list's checks on servers without MONITOR or WATCH, so the phone's radio wakes once for them rather than once for each network.

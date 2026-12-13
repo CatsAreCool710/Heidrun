@@ -103,6 +103,7 @@ import fail.terrible.dev.heidrun.openMentions
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.pinnedInNetwork
+import fail.terrible.dev.heidrun.requestClose
 import fail.terrible.dev.heidrun.sendSojuChannelUpdate
 import fail.terrible.dev.heidrun.serverSupportsAccountReg
 import fail.terrible.dev.heidrun.serverSupportsMetadata
@@ -511,6 +512,11 @@ internal fun ChatTopBar(
                                 if (at > 0) conversation += MenuEntry(stringResource(R.string.menu_pin_up)) { onOverflowExpandedChange(false); viewModel.moveBufferPin(selKey, true) }
                                 if (at in 0 until pins.lastIndex) conversation += MenuEntry(stringResource(R.string.menu_pin_down)) { onOverflowExpandedChange(false); viewModel.moveBufferPin(selKey, false) }
                             }
+                            // Close, here as well as on the conversation's row and tab, where it's a
+                            // screen reader's action only: not every screen reader offers those.
+                            val closeEntry = MenuEntry(stringResource(R.string.chat_cd_close_label, selBufName)) {
+                                onOverflowExpandedChange(false); viewModel.requestClose(selKey)
+                            }
                             if (isChannel && canDetach(state, bufferKey(selNetId, selBufName)) { k: String -> splitBufferKey(k) }) {
                                 conversation += MenuEntry(stringResource(R.string.menu_detach)) { onOverflowExpandedChange(false); viewModel.sendInput("/detach") }
                                 // soju's own options for this channel, as set or found by detection.
@@ -518,6 +524,8 @@ internal fun ChatTopBar(
                                     conversation += MenuEntry(stringResource(R.string.menu_soju_channel)) { onOverflowExpandedChange(false); sojuChannelOpen = bufferKey(selNetId, selBufName) }
                                 }
                             }
+                            // Last, as it can't be undone from here.
+                            conversation += closeEntry
                         }
                         if (viewModel != null) {
                             // Mentions and the notify list live in the conversation list's toolbar,

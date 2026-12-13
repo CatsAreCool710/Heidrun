@@ -227,12 +227,14 @@ internal class IrcTestHarness(
     )
     val events = CopyOnWriteArrayList<IrcEvent>()
     private val scope = CoroutineScope(Dispatchers.IO)
+    /** Collects the connection's events, and ends when the connection's flow does. */
+    val collector: kotlinx.coroutines.Job
 
     init {
         setup(client)
         client.strings = { id, _ -> "s$id" }
         client.plurals = { id, q, _ -> "p$id/$q" }
-        scope.launch { client.events().collect { events.add(it) } }
+        collector = scope.launch { client.events().collect { events.add(it) } }
         waitFor { client.hasCap("echo-message") && events.any { it is IrcEvent.ISupport } }
     }
 

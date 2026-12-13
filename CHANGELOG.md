@@ -45,6 +45,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Setting the phone's clock forward by more than three minutes, by hand or by a correction from the network, dropped every connection with Ping timeout.
 - After the phone's clock was set back, what you typed was held back until the clock caught up.
 - After the phone's clock was set back, a sound could stay silent, and a busy buffer's lines stay uncounted, until the clock caught up.
+- After a connection dropped and no reconnect followed, its background work went on: the notify list was still asked after each minute, and on a fallback nick Heidrun kept trying to take your nick back on a connection that had gone.
 ### Security
 - Disconnect if the login fails, in a network's SASL settings, also quits when the login can't be made: the server doesn't offer SASL or the mechanism chosen, no SASL password is saved, PLAIN would go without TLS, or the exchange stops part way. It acted only when the server refused the login, so in those cases Heidrun finished connecting and joined channels without your account or its hidden host.
 - A notification for a notice someone sent you was posted for the buffer the notice was shown in, so Reply on it went to that channel, or to whoever's conversation was open, not to the sender. The notification is now the sender's own conversation, and Reply answers them.

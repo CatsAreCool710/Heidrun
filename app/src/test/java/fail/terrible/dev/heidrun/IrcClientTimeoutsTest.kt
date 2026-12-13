@@ -92,4 +92,14 @@ class IrcClientTimeoutsTest {
         }
         assertEquals(true, done)
     }
+
+    @Test
+    fun whatWasStartedForAConnectionEndsWithIt() {
+        val h = IrcTestHarness("echo-message").also { harnesses += it }
+        h.server.drop()
+        h.await<IrcEvent.Disconnected> { true }
+        // The notify list's poll and the rest end too, so the connection's flow does: left
+        // running they kept it open, and went on writing to a socket that had gone.
+        h.waitFor { h.collector.isCompleted }
+    }
 }

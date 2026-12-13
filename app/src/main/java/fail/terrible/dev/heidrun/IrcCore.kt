@@ -23,6 +23,7 @@ import fail.terrible.dev.heidrun.connection.ConnectionConstants
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ProducerScope
@@ -2794,6 +2795,10 @@ class IrcClient(val config: IrcConfig) {
 				}
 			}
 			runCatching { s.close() }
+			// The loops started for this connection, such as the notify list's poll and getting the
+			// nick back, end with it. Left running they kept this flow open for good, and went on
+			// writing to a socket that had gone.
+			coroutineContext.cancelChildren()
 		}
 	}
 

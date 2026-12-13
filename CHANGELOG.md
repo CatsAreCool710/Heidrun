@@ -33,6 +33,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Tapping a notification, or opening an irc:// link to a network you have saved, while Heidrun wasn't running opened the network list: the tap was handled before the saved networks had been read. It now waits for them, and opens the conversation or asks about the link.
 - A settings file that was damaged made Heidrun fail at every start until its data was cleared. Heidrun now starts as new, and keeps the damaged file beside the new one.
 - A private message that arrived by push, while Heidrun wasn't running, vibrated with the mention pattern. It vibrates as a private message.
+- `/lagcheck` typed again within ten seconds was told "didn't answer" early, by the first check's ten seconds running out.
 ### Security
 - Disconnect if the login fails, in a network's SASL settings, also quits when the login can't be made: the server doesn't offer SASL or the mechanism chosen, no SASL password is saved, PLAIN would go without TLS, or the exchange stops part way. It acted only when the server refused the login, so in those cases Heidrun finished connecting and joined channels without your account or its hidden host.
 - A notification for a notice someone sent you was posted for the buffer the notice was shown in, so Reply on it went to that channel, or to whoever's conversation was open, not to the sender. The notification is now the sender's own conversation, and Reply answers them.

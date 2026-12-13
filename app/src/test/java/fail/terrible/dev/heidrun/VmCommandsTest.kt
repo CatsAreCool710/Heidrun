@@ -364,4 +364,21 @@ class VmCommandsTest : VmTest() {
         h.later(1_500)
         h.waitFor { h.server.pending().any { it == "PRIVMSG #a :hello" } }
     }
+
+    @Test
+    fun aSecondLagcheckIsntAnsweredByTheFirstOnesTimeout() {
+        val h = app()
+        val noAnswer = h.ctx.getString(R.string.vm_lag_no_answer, "Test")
+        // A server that has stopped answering.
+        h.server.mute = true
+        h.type("/lagcheck")
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(6_000))
+        h.type("/lagcheck")
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(5_000))
+        // Eleven seconds after the first, five after the second: the second is still waiting.
+        assertTrue(h.lines("*server*").toString(), h.lines("*server*").none { noAnswer in it })
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(6_000))
+        h.waitFor { h.said(noAnswer) }
+        assertEquals(1, h.lines("*server*").count { noAnswer in it })
+    }
 }

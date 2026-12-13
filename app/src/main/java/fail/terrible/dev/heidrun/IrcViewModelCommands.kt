@@ -385,11 +385,13 @@ internal fun IrcViewModel.lagNowCommand(key: String, toChannel: Boolean) {
     if (rt == null || net == null || _state.value.connections[netId]?.connected != true) {
         return say(key, appContext.getString(R.string.vm_lag_none))
     }
-    lagChecks[netId] = key to toChannel
+    val asked = key to toChannel
+    lagChecks[netId] = asked
     viewModelScope.launch {
         rt.client.checkLagNow()
         kotlinx.coroutines.delay(10_000)
-        if (lagChecks.remove(netId) != null) say(key, appContext.getString(R.string.vm_lag_no_answer, net.name))
+        // This check's own entry only: a later one has put its own there, with its own ten seconds.
+        if (lagChecks[netId] === asked && lagChecks.remove(netId, asked)) say(key, appContext.getString(R.string.vm_lag_no_answer, net.name))
     }
 }
 

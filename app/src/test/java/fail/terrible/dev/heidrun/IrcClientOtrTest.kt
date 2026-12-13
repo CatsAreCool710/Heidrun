@@ -131,4 +131,16 @@ class IrcClientOtrTest {
         h.run { h.client.privmsg("bob", offer) }
         h.server.expect { it == "PRIVMSG bob :$offer" }
     }
+
+    @Test
+    fun someoneIgnoredGetsNoKeyExchange() {
+        h.client.otrIgnored = { nick, _ -> nick == "bob" }
+        bob.start("me")
+        exchange(4)
+        // Nothing of ours went back: no key exchange, and so nothing that shows our key.
+        assertEquals(OtrBridge.State.PLAINTEXT, me.state("bob"))
+        assertEquals(OtrBridge.State.PLAINTEXT, bob.state("me"))
+        // Their OTR lines aren't shown as messages either.
+        assertFalse(h.events.any { it is IrcEvent.ChatMessage && it.text.contains("?OTR") })
+    }
 }

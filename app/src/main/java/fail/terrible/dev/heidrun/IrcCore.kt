@@ -641,6 +641,8 @@ class IrcClient(val config: IrcConfig) {
      * and `user@host` when known.
      */
     @Volatile var ctcpIgnored: ((nick: String, userHost: String?) -> Boolean)? = null
+    /** Whether private messages from this sender are ignored: Off-the-Record doesn't answer them. */
+    @Volatile var otrIgnored: ((nick: String, userHost: String?) -> Boolean)? = null
 
     /**
      * Given the server-time of each line the server sends live, of any kind and whether it's

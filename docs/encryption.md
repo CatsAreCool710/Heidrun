@@ -44,7 +44,7 @@ The same can be done with commands: `/agm-key gen`, `/agm-key set`, `/agm-key cl
 
 ## Off-the-Record (OTR), for queries with other clients
 
-Off-the-Record (OTR versions 2 and 3) is the encryption irssi-otr, Pidgin, WeeChat's OTR script and many other clients use for queries. There's nothing to set up beforehand. On the Encryption screen choose OTR, then Start Off-the-Record, or type `/otr init`; the other person's client answers by itself. If they start one, Heidrun answers too. Each conversation gets fresh keys, so it stays private even if your key is taken later.
+Off-the-Record (OTR versions 2 and 3) is the encryption irssi-otr, Pidgin, WeeChat's OTR script and many other clients use for queries. There's nothing to set up beforehand. On the Encryption screen choose OTR, then Start Off-the-Record, or type `/otr init`; the other person's client answers by itself. If they start one, Heidrun answers too, unless you ignore their private messages. Each conversation gets fresh keys, so it stays private even if your key is taken later.
 
 To be sure you're talking to the right person, either compare fingerprints, shown on the Encryption screen or with `/otr info`, over some other channel and then switch on "I've checked their fingerprint" (`/otr trust`); or ask a question only they can answer (`/otr authq Where did we meet? at the station`). They're asked to answer in their client, and if the answers match, each of you is marked as verified. When someone asks you, the question appears in the query and in Secure Chat, where you can answer, or answer with `/otr auth` and the answer.
 

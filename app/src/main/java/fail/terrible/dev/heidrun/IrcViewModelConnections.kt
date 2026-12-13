@@ -1049,6 +1049,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     // since encryptOutgoing/decryptIncoming short-circuit on an empty cache.
     client.e2eCodec = fail.terrible.dev.heidrun.crypto.E2eCodec(netId, e2eKeyStore)
     client.otr = otrBridgeFor(netId)
+    client.otrIgnored = { nick, userHost -> isIgnoredSender(netId, nick, IgnoreType.PRIVATE, userHost) }
     // Fail-closed predicate for the +AGE manual path: tells IrcCore.privmsg to refuse plaintext
     // on any buffer where the user has turned on +AGE (typed +AGE messaging isn't wired yet).
     client.ageEnabledForTarget = { tgt -> ageEnabledPrefs.getBoolean(ageKey(netId, tgt), false) }

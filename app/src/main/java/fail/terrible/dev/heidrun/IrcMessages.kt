@@ -255,6 +255,10 @@ internal suspend fun IrcClient.onPrivmsg(
                 // Played back by a bouncer: old OTR lines can't be read now, and mustn't
                 // disturb the conversation going on.
                 if (textRaw.startsWith("?OTR")) return
+            } else if (runCatching { otrIgnored?.invoke(from, userHostOf(from)) }.getOrNull() == true) {
+                // Someone whose private messages are ignored gets no answer, so no key exchange,
+                // which would show them our key. Their OTR lines go with the rest of what they say.
+                if (textRaw.startsWith("?OTR")) return
             } else {
                 val r = otrBridge.receive(from, textRaw) ?: return
                 textRaw = r.text

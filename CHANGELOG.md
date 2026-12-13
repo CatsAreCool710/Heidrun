@@ -53,6 +53,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A /me action was copied as something the person said, "<alice> waves", and read and shown that way in a message's actions and the floating window. It's copied and shown as the chat shows it, "* alice waves".
 - With two file or chat offers waiting, rejecting or accepting one left the focus on the same button of the next, which read the same, and in the user list someone joining moved another person under the focus. Each offer's buttons name its file and who it's from, and offers and people keep the focus that was on them.
 - Every entry's button in a channel's ban, quiet, exception and invite lists read the same to a screen reader. Each says which entry it's for.
+- Every Load preview button read the same to a screen reader. Each says which link it's for.
 ### Security
 - Disconnect if the login fails, in a network's SASL settings, also quits when the login can't be made: the server doesn't offer SASL or the mechanism chosen, no SASL password is saved, PLAIN would go without TLS, or the exchange stops part way. It acted only when the server refused the login, so in those cases Heidrun finished connecting and joined channels without your account or its hidden host.
 - A notification for a notice someone sent you was posted for the buffer the notice was shown in, so Reply on it went to that channel, or to whoever's conversation was open, not to the sender. The notification is now the sender's own conversation, and Reply answers them.

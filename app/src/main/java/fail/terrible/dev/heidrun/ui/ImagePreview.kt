@@ -66,6 +66,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -654,9 +655,12 @@ fun InlinePreview(
 
     when (val s = state) {
         is PreviewState.Idle, is PreviewState.Failed -> {
+            // Named with its link: every message's button reads the same otherwise.
+            val loadLabel = stringResource(R.string.img_load_preview) + ", " + url.substringAfter("://")
             androidx.compose.material3.OutlinedButton(
                 onClick = { loadTries++ },
-                modifier = Modifier.padding(top = 2.dp).focusHighlight(RoundedCornerShape(6.dp)),
+                modifier = Modifier.padding(top = 2.dp).focusHighlight(RoundedCornerShape(6.dp))
+                    .then(if (s is PreviewState.Idle) Modifier.semantics { contentDescription = loadLabel } else Modifier),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                 shape = RoundedCornerShape(6.dp),
             ) {
@@ -672,6 +676,8 @@ fun InlinePreview(
                         else -> stringResource(R.string.img_load_preview)
                     },
                     style = MaterialTheme.typography.labelSmall,
+                    // Read from the button's name above, not twice.
+                    modifier = if (s is PreviewState.Idle) Modifier.clearAndSetSemantics {} else Modifier,
                 )
             }
         }

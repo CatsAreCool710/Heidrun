@@ -24,6 +24,7 @@ import android.net.NetworkCapabilities
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -56,7 +57,7 @@ class InlinePreviewRetryTest {
     fun pressingAFailedPreviewTriesAgain() {
         onTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
         rule.setContent { InlinePreview("https://example.invalid/a.png", previewsEnabled = true, wifiOnly = true) }
-        rule.onNodeWithText(ctx.getString(R.string.img_load_preview)).performClick()
+        rule.onNodeWithContentDescription(ctx.getString(R.string.img_load_preview), substring = true).performClick()
         val wifiOnly = ctx.getString(R.string.img_wifi_only)
         rule.onNodeWithText(wifiOnly).assertExists()
         // On Wi-Fi now, so another try gets past that.

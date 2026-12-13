@@ -365,7 +365,7 @@ internal fun ChannelToolsSheet(
                                         onSend(if (r.isBlank()) "/kick $selBufName $n" else "/kick $selBufName $n $r")
                                         onShowChanOpsChange(false)
                                     }
-                                }, style = ButtonStyle.FILLED)
+                                }, style = ButtonStyle.FILLED, enabled = opsNick.isNotBlank())
                         }
                         if (canBan) {
                             KitButton(label = stringResource(R.string.chat_ban), onClick = {
@@ -374,7 +374,7 @@ internal fun ChannelToolsSheet(
                                         onSend("/ban $selBufName $n $opsBanType")
                                         onShowChanOpsChange(false)
                                     }
-                                })
+                                }, enabled = opsNick.isNotBlank())
                             KitButton(
                                 label = stringResource(R.string.chat_kick_ban_btn),
                                 onClick = {
@@ -385,6 +385,7 @@ internal fun ChannelToolsSheet(
                                         onShowChanOpsChange(false)
                                     }
                                 },
+                                enabled = opsNick.isNotBlank(),
                             )
                         }
                     }

@@ -78,6 +78,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -240,6 +241,8 @@ internal fun ScriptEditorScreen(
                             DropdownMenuItem(text = { Text(stringResource(R.string.editor_undo)) }, onClick = { close(); doUndo() })
                             DropdownMenuItem(text = { Text(stringResource(R.string.editor_redo)) }, onClick = { close(); doRedo() })
                             DropdownMenuItem(
+                                // Its tick is a picture only: said as ticked or not.
+                                modifier = Modifier.semantics { toggleableState = androidx.compose.ui.state.ToggleableState(wrap) },
                                 text = { Text(stringResource(R.string.editor_wrap)) },
                                 trailingIcon = { Checkbox(checked = wrap, onCheckedChange = null) },
                                 onClick = { close(); wrap = !wrap },

@@ -400,7 +400,11 @@ internal fun IrcViewModel.maybeRestoreDesiredConnections() {
     if (targets.isEmpty()) return
     // Same rationale as maybeAutoConnect: stagger to avoid bouncer rate-limit bounces.
     viewModelScope.launch {
-        targets.forEachIndexed { i, id ->
+        // One paused for being unstable waits out its pause, which is timed in this run too.
+        ensureFlapPausedLoaded()
+        val paused = targets.filter { it in flapPaused }
+        paused.forEach { id -> setNetConn(id) { it.copy(status = appContext.getString(R.string.vm_status_unstable_reconnect)) } }
+        (targets - paused.toSet()).forEachIndexed { i, id ->
             if (i > 0) delay(CONNECT_FAN_OUT_DELAY_MS)
             connectNetwork(id)
         }
@@ -493,6 +497,7 @@ internal fun IrcViewModel.registerNetworkCallback() {
 internal fun IrcViewModel.reconnectDesiredDisconnected() {
     viewModelScope.launch {
         delay(1000) // Brief delay to let the network stabilize
+        ensureFlapPausedLoaded()
         val st = _state.value
         // Snapshot before iterating: connectNetwork() inside the loop body adds
         // to desiredConnected (and the auth-fail path may also remove from it
@@ -501,6 +506,9 @@ internal fun IrcViewModel.reconnectDesiredDisconnected() {
         val snapshot = desiredConnected.toList()
         for (netId in snapshot) {
             if (netId !in deferredConnects && !autoReconnectAllowed(netId)) continue
+            // Paused for being unstable: a network coming back is what an unstable link does all
+            // the time, so the pause holds until its time is up or you connect by hand.
+            if (netId in flapPaused) continue
             val conn = st.connections[netId]
             if (conn?.connected != true && conn?.connecting != true) {
                 val serverKey = serverKey(netId)

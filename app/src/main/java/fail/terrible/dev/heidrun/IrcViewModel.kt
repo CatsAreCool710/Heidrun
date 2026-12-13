@@ -2363,6 +2363,12 @@ class IrcViewModel(
             // In the normal case this is a no-op (init already loaded it); this guards
             // the race where a connect is requested before the init coroutine completes.
             ensureFlapPausedLoaded()
+            // Connecting by hand ends a pause for being unstable: it's the person's own retry, and
+            // the connection it makes is reconnected as usual when it next drops.
+            if ((clearAuthBlock || openServerBuffer) && netId in flapPaused) {
+                clearFlapPaused(netId)
+                pingTimeoutTimestamps.remove(netId)
+            }
             ensureStsPoliciesLoaded()
             var started = false
             withNetLock(netId) {
@@ -2511,9 +2517,12 @@ class IrcViewModel(
         if (networksToReconnect.isNotEmpty() && hasInternetConnection()) {
             viewModelScope.launch {
                 delay(500) // Brief delay to let UI settle
+                ensureFlapPausedLoaded()
                 for (netId in networksToReconnect) {
                     // Re-check: a reconnect job may have been scheduled in the meantime.
                     if (autoReconnectJobs.containsKey(netId)) continue
+                    // Paused for being unstable: it waits out its pause.
+                    if (netId in flapPaused) continue
                     val cur = _state.value.connections[netId]
                     if (cur?.connecting == true || cur?.connected == true) continue
                     append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.status_resuming), doNotify = false)

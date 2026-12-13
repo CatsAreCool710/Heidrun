@@ -492,4 +492,34 @@ class VmConnectionMoreTest : VmTest() {
         // one connected in this run stays.
         assertEquals(setOf(h.netId), h.vm.desiredConnected.toSet())
     }
+
+    @Test
+    fun aPausedNetworkWaitsOutItsPauseWhenTheNetworkComesBack() {
+        val h = app { copy(autoReconnectDelaySec = 5) }
+        h.vm.markFlapPaused(h.netId)
+        h.server.drop()
+        h.down()
+        h.idle(300)
+        val tries = h.server.connections
+        // As a network becoming available does, and as coming back to the app does.
+        h.vm.reconnectDesiredDisconnected()
+        h.vm.resyncConnectionsOnResume()
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(10))
+        h.idle(500)
+        assertEquals(tries, h.server.connections)
+        assertTrue(h.netId in h.vm.flapPaused)
+    }
+
+    @Test
+    fun connectingByHandEndsThePause() {
+        val h = app { copy(autoReconnectDelaySec = 5) }
+        h.vm.markFlapPaused(h.netId)
+        h.server.drop()
+        h.down()
+        // As Connect in the network list does.
+        h.vm.connectNetwork(h.netId, openServerBuffer = true)
+        h.backFor(2)
+        // Its next drop is an ordinary one, reconnected as usual.
+        assertFalse(h.netId in h.vm.flapPaused)
+    }
 }

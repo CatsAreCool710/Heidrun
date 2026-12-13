@@ -27,7 +27,8 @@ import org.junit.Test
 /**
  * SASL as the session plays it, line by line: which mechanism it uses of those the server offers,
  * when it won't, what it sends for PLAIN and EXTERNAL, and how each way of stopping still ends
- * capability negotiation so registration goes on.
+ * capability negotiation so registration goes on, or quits where the network asks to be
+ * disconnected if the login fails.
  */
 class IrcSessionSaslTest {
     private val parser = IrcParser()
@@ -39,11 +40,14 @@ class IrcSessionSaslTest {
         tls: Boolean = true,
         invalidCerts: Boolean = false,
         username: String = "heidrun",
+        disconnectOnFail: Boolean = false,
+        bouncer: Boolean = false,
     ) = IrcSession(
         IrcConfig(
             host = "irc.example.net", port = if (tls) 6697 else 6667, useTls = tls, allowInvalidCerts = invalidCerts,
             nick = "me", altNick = null, username = username, realname = "Me",
             sasl = SaslConfig.Enabled(mechanism, authcid, password),
+            saslDisconnectOnFail = disconnectOnFail, isBouncer = bouncer,
         ),
         SecureRandom(),
     ).apply { strings = { id, _ -> "#$id" } }
@@ -182,5 +186,76 @@ class IrcSessionSaslTest {
         val a = s.hear("AUTHENTICATE +")
         assertEquals(listOf("AUTHENTICATE *", "CAP END"), a.sent())
         assertTrue(a.said(R.string.session_sasl_prep_failed))
+    }
+
+    /** Quit, with the login said to have failed, and registration not ended. */
+    private fun quits(a: List<IrcAction>) {
+        assertEquals(a.sent().toString(), "QUIT", a.sent().lastOrNull())
+        assertTrue(a.sent().none { it == "CAP END" })
+        assertEquals(1, a.count { it is IrcAction.EmitAuthFailed })
+    }
+
+    @Test
+    fun withDisconnectOnFailALoginStoppedHereQuitsRatherThanRegistering() {
+        val noPassword = session(SaslMechanism.PLAIN, password = "", disconnectOnFail = true)
+        noPassword.offered("PLAIN")
+        quits(noPassword.hear("AUTHENTICATE +"))
+
+        val noTls = session(SaslMechanism.PLAIN, tls = false, disconnectOnFail = true)
+        noTls.offered("PLAIN")
+        quits(noTls.hear("AUTHENTICATE +"))
+
+        quits(session(SaslMechanism.EXTERNAL, disconnectOnFail = true).offered("PLAIN"))
+        quits(session(SaslMechanism.SCRAM_SHA_256, tls = false, disconnectOnFail = true).offered("PLAIN"))
+    }
+
+    @Test
+    fun withDisconnectOnFailTheServerStoppingTheLoginQuits() {
+        val aborted = session(SaslMechanism.PLAIN, disconnectOnFail = true)
+        aborted.offered("PLAIN")
+        quits(aborted.hear("AUTHENTICATE *"))
+
+        val odd = session(SaslMechanism.PLAIN, disconnectOnFail = true)
+        odd.offered("PLAIN")
+        quits(odd.hear("AUTHENTICATE Zm9v"))
+
+        val other = session(SaslMechanism.PLAIN, disconnectOnFail = true)
+        other.offered(null)
+        quits(other.hear(":srv 908 me SCRAM-SHA-256 :are available SASL mechanisms"))
+    }
+
+    @Test
+    fun withDisconnectOnFailAServerWithoutSaslIsQuit() {
+        val s = session(SaslMechanism.PLAIN, disconnectOnFail = true)
+        s.hear(":srv CAP * LS :echo-message server-time")
+        val a = s.hear(":srv CAP * ACK :echo-message server-time")
+        quits(a)
+        assertTrue(a.said(R.string.session_sasl_not_offered))
+
+        // Nothing it asks for at all, so there's no answer to wait for.
+        val bare = session(SaslMechanism.PLAIN, disconnectOnFail = true)
+        quits(bare.hear(":srv CAP * LS :example.org/unknown"))
+
+        // Refused when asked for.
+        val refused = session(SaslMechanism.PLAIN, disconnectOnFail = true)
+        refused.hear(":srv CAP * LS :sasl")
+        quits(refused.hear(":srv CAP * NAK :sasl"))
+    }
+
+    @Test
+    fun withDisconnectOnFailALoginThatSucceedsRegisters() {
+        val s = session(SaslMechanism.PLAIN, disconnectOnFail = true)
+        s.offered("PLAIN")
+        s.hear("AUTHENTICATE +")
+        assertEquals(listOf("CAP END"), s.hear(":srv 903 me :SASL authentication successful").sent())
+    }
+
+    @Test
+    fun aBouncerIsLeftToDropTheConnectionItself() {
+        val s = session(SaslMechanism.PLAIN, password = "", disconnectOnFail = true, bouncer = true)
+        s.offered("PLAIN")
+        val a = s.hear("AUTHENTICATE +").sent()
+        assertEquals("CAP END", a.last())
+        assertTrue(a.none { it == "QUIT" })
     }
 }

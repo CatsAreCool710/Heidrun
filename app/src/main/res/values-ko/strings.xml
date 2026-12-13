@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">SASL 시작 중…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL 인증에 성공했습니다</string>
+    <string name="session_sasl_not_offered">SASL: 이 서버는 SASL 로그인을 제공하지 않습니다.</string>
+    <string name="session_sasl_not_logged_in">SASL로 로그인되지 않았습니다</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN 중단: 암호화되지 않은 연결로는 비밀번호를 보내지 않습니다. TLS를 켜거나 SCRAM-SHA-256으로 바꾸세요.</string>
     <string name="session_sasl_mech_upgraded">SASL: 서버가 PLAIN을 제공하지 않아 대신 SCRAM-SHA-256을 사용합니다 (제공: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: 서버가 SCRAM-SHA-256을 제공하지 않아 PLAIN으로 대체합니다 (제공: %1$s). 비밀번호는 TLS 연결 안에서 서버로 전송됩니다.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">자동 재연결이 중단되었습니다: %1$s (수동으로 재연결해야 합니다)</string>
     <string name="vm_reconnect_halted_auth">자동 재연결이 중단되었습니다: 인증에 실패했습니다. 인증 정보를 수정한 뒤 수동으로 재연결하세요.</string>
     <string name="vm_status_auth_halted">인증 실패 — 재연결 중단</string>
-    <string name="vm_sasl_keystore_invalid">SASL 인증 정보를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). SASL 없이 연결합니다. services 인증을 복구하려면 네트워크 설정에서 SASL 비밀번호를 다시 입력하세요.</string>
+    <string name="vm_sasl_keystore_invalid">SASL 인증 정보를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). services 인증을 복구하려면 네트워크 설정에서 SASL 비밀번호를 다시 입력하세요.</string>
     <string name="vm_age_key_warning">+AGE 경고: %1$s이(가) 해당 닉에 고정된 키(%3$s)와 다른 키(%2$s)를 알렸습니다. 재설치 후나 두 번째 기기에서는 정상이지만, 닉 탈취도 이와 똑같이 보입니다. 결정하실 때까지 이 사용자의 +AGE 메시지는 무시됩니다. 다른 경로로 지문을 확인한 뒤: /age trust %1$s  또는  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

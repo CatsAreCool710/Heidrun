@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">Запуск SASL…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Аутентификация SASL прошла успешно</string>
+    <string name="session_sasl_not_offered">SASL: этот сервер не предлагает вход через SASL.</string>
+    <string name="session_sasl_not_logged_in">Вход через SASL не выполнен</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN прерван: пароль не будет отправлен по незашифрованному соединению. Включите TLS или переключитесь на SCRAM-SHA-256.</string>
     <string name="session_sasl_mech_upgraded">SASL: сервер не предлагает PLAIN, вместо него используется SCRAM-SHA-256 (предложено: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: сервер не предлагает SCRAM-SHA-256, выполняется откат к PLAIN (предложено: %1$s). Ваш пароль отправляется на сервер внутри TLS-соединения.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">Автоподключение остановлено: %1$s (нужно переподключиться вручную)</string>
     <string name="vm_reconnect_halted_auth">Автоподключение остановлено: ошибка аутентификации. Исправьте учётные данные, затем переподключитесь вручную.</string>
     <string name="vm_status_auth_halted">Ошибка аутентификации — переподключение остановлено</string>
-    <string name="vm_sasl_keystore_invalid">Учётные данные SASL недоступны. Ключ в Android Keystore стал недействительным (это может произойти после изменения биометрии или блокировки экрана). Подключение без SASL; пожалуйста, введите пароль SASL заново в настройках сети, чтобы восстановить аутентификацию в сервисах.</string>
+    <string name="vm_sasl_keystore_invalid">Учётные данные SASL недоступны. Ключ в Android Keystore стал недействительным (это может произойти после изменения биометрии или блокировки экрана). Пожалуйста, введите пароль SASL заново в настройках сети, чтобы восстановить аутентификацию в сервисах.</string>
     <string name="vm_age_key_warning">ПРЕДУПРЕЖДЕНИЕ +AGE: %1$s объявил ключ (%2$s), отличный от закреплённого за этим ником (%3$s). Это нормально после переустановки или на втором устройстве, но так же выглядит и захват ника. Сообщения +AGE от него игнорируются, пока вы не примете решение. Проверьте отпечаток по другому каналу связи, затем: /age trust %1$s  или  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

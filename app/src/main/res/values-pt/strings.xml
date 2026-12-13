@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">A iniciar o SASL…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Autenticação SASL bem-sucedida</string>
+    <string name="session_sasl_not_offered">SASL: este servidor não oferece login por SASL.</string>
+    <string name="session_sasl_not_logged_in">Sem login por SASL</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN cancelado: a palavra-passe não será enviada numa ligação não cifrada. Ative o TLS ou mude para SCRAM-SHA-256.</string>
     <string name="session_sasl_mech_upgraded">SASL: o servidor não oferece PLAIN, usando SCRAM-SHA-256 em vez disso (oferecidos: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: o servidor não oferece SCRAM-SHA-256, voltando para PLAIN (oferecidos: %1$s). Sua senha é enviada ao servidor dentro da conexão TLS.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">Religação automática interrompida: %1$s (é necessário religar manualmente)</string>
     <string name="vm_reconnect_halted_auth">Religação automática interrompida: a autenticação falhou. Corrija as credenciais e depois religue manualmente.</string>
     <string name="vm_status_auth_halted">Autenticação falhou — religação interrompida</string>
-    <string name="vm_sasl_keystore_invalid">Credenciais SASL indisponíveis. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). A ligar sem SASL; introduza novamente a sua palavra-passe SASL nas definições de rede para restaurar a autenticação nos services.</string>
+    <string name="vm_sasl_keystore_invalid">Credenciais SASL indisponíveis. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). Introduza novamente a sua palavra-passe SASL nas definições de rede para restaurar a autenticação nos services.</string>
     <string name="vm_age_key_warning">AVISO +AGE: %1$s anunciou uma chave (%2$s) diferente da que está fixada para esse nick (%3$s). É normal após uma reinstalação ou num segundo dispositivo, mas é também o aspeto de uma usurpação de nick. As mensagens +AGE dessa pessoa são ignoradas até você decidir. Verifique a impressão digital por outra via e depois: /age trust %1$s  ou  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

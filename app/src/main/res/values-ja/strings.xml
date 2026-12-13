@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">SASL を開始しています…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL 認証に成功しました</string>
+    <string name="session_sasl_not_offered">SASL: このサーバーは SASL ログインに対応していません。</string>
+    <string name="session_sasl_not_logged_in">SASL でログインしていません</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN を中止しました。暗号化されていない接続でパスワードは送信しません。TLS を有効にするか SCRAM-SHA-256 に切り替えてください。</string>
     <string name="session_sasl_mech_upgraded">SASL: サーバーが PLAIN を提供していないため、代わりに SCRAM-SHA-256 を使用します (提供: %1$s)。</string>
     <string name="session_sasl_mech_downgraded">SASL: サーバーが SCRAM-SHA-256 を提供していないため、PLAIN にフォールバックします (提供: %1$s)。パスワードは TLS 接続の内側でサーバーに送信されます。</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">自動再接続を停止しました: %1$s (手動で再接続してください)</string>
     <string name="vm_reconnect_halted_auth">自動再接続を停止しました: 認証に失敗しました。認証情報を修正してから手動で再接続してください。</string>
     <string name="vm_status_auth_halted">認証に失敗 — 再接続を停止</string>
-    <string name="vm_sasl_keystore_invalid">SASL の認証情報を利用できません。Android キーストアの鍵が無効になりました (生体認証や画面ロックの変更後に起こることがあります)。SASL なしで接続します。services 認証を復旧するには、ネットワーク設定で SASL パスワードを入力し直してください。</string>
+    <string name="vm_sasl_keystore_invalid">SASL の認証情報を利用できません。Android キーストアの鍵が無効になりました (生体認証や画面ロックの変更後に起こることがあります)。services 認証を復旧するには、ネットワーク設定で SASL パスワードを入力し直してください。</string>
     <string name="vm_age_key_warning">+AGE 警告: %1$s が、そのニックに固定された鍵 (%3$s) とは異なる鍵 (%2$s) を通知しました。再インストール後や2台目の端末では正常ですが、ニックの乗っ取りも同じように見えます。判断されるまで、この相手の +AGE メッセージは無視されます。別の手段でフィンガープリントを確認してから: /age trust %1$s  または  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

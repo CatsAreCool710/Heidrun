@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">SASL indítása…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">A SASL hitelesítés sikerült</string>
+    <string name="session_sasl_not_offered">SASL: ez a kiszolgáló nem kínál SASL-bejelentkezést.</string>
+    <string name="session_sasl_not_logged_in">Nincs bejelentkezve SASL-lel</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN megszakítva: a jelszó nem küldhető titkosítatlan kapcsolaton. Kapcsold be a TLS-t, vagy válts SCRAM-SHA-256 használatára.</string>
     <string name="session_sasl_mech_upgraded">SASL: a kiszolgáló nem kínál PLAIN mechanizmust, helyette SCRAM-SHA-256 lesz használva (kínált: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: a kiszolgáló nem kínál SCRAM-SHA-256 mechanizmust, visszalépés PLAIN-re (kínált: %1$s). A jelszavad a TLS-kapcsolaton belül jut el a kiszolgálóhoz.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">Az automatikus újracsatlakozás leállt: %1$s (kézi újracsatlakozás szükséges)</string>
     <string name="vm_reconnect_halted_auth">Az automatikus újracsatlakozás leállt: a hitelesítés nem sikerült. Javítsd a hitelesítő adatokat, majd csatlakozz újra kézzel.</string>
     <string name="vm_status_auth_halted">Sikertelen hitelesítés — az újracsatlakozás leállt</string>
-    <string name="vm_sasl_keystore_invalid">A SASL hitelesítő adatok nem érhetők el. Az Android Keystore kulcsa érvénytelenné vált (ez biometrikus vagy képernyőzár-módosítás után fordulhat elő). Kapcsolódás SASL nélkül; add meg újra a SASL jelszavad a Hálózati beállításokban a services hitelesítés helyreállításához.</string>
+    <string name="vm_sasl_keystore_invalid">A SASL hitelesítő adatok nem érhetők el. Az Android Keystore kulcsa érvénytelenné vált (ez biometrikus vagy képernyőzár-módosítás után fordulhat elő). Add meg újra a SASL jelszavad a Hálózati beállításokban a services hitelesítés helyreállításához.</string>
     <string name="vm_age_key_warning">+AGE FIGYELMEZTETÉS: %1$s a becenévhez rögzítettől (%3$s) eltérő kulcsot (%2$s) hirdetett meg. Újratelepítés után vagy második eszközön ez normális, de a becenév eltérítése is így néz ki. A tőle érkező +AGE üzenetek figyelmen kívül maradnak, amíg nem döntesz. Ellenőrizd az ujjlenyomatot más csatornán, majd: /age trust %1$s  vagy  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

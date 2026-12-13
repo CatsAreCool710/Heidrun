@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">Запуск SASL…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Автентифікація SASL успішна</string>
+    <string name="session_sasl_not_offered">SASL: цей сервер не пропонує вхід через SASL.</string>
+    <string name="session_sasl_not_logged_in">Вхід через SASL не виконано</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN перервано: пароль не буде надіслано незашифрованим з\'єднанням. Увімкніть TLS або перейдіть на SCRAM-SHA-256.</string>
     <string name="session_sasl_mech_upgraded">SASL: сервер не пропонує PLAIN, натомість використовується SCRAM-SHA-256 (запропоновано: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: сервер не пропонує SCRAM-SHA-256, виконується відкат до PLAIN (запропоновано: %1$s). Ваш пароль надсилається на сервер усередині TLS-з\'єднання.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">Автоперепідключення припинено: %1$s (потрібно перепідключитися вручну)</string>
     <string name="vm_reconnect_halted_auth">Автоперепідключення припинено: помилка автентифікації. Виправте облікові дані, потім перепідключіться вручну.</string>
     <string name="vm_status_auth_halted">Помилка автентифікації — перепідключення припинено</string>
-    <string name="vm_sasl_keystore_invalid">Облікові дані SASL недоступні. Ключ у Android Keystore став недійсним (це може статися після зміни біометрії або блокування екрана). Підключення без SASL; будь ласка, введіть пароль SASL заново в налаштуваннях мережі, щоб відновити автентифікацію в сервісах.</string>
+    <string name="vm_sasl_keystore_invalid">Облікові дані SASL недоступні. Ключ у Android Keystore став недійсним (це може статися після зміни біометрії або блокування екрана). Будь ласка, введіть пароль SASL заново в налаштуваннях мережі, щоб відновити автентифікацію в сервісах.</string>
     <string name="vm_age_key_warning">ПОПЕРЕДЖЕННЯ +AGE: %1$s оголосив ключ (%2$s), відмінний від закріпленого за цим ніком (%3$s). Це нормально після перевстановлення або на другому пристрої, але так само виглядає й захоплення ніка. Повідомлення +AGE від нього ігноруються, доки ви не вирішите. Перевірте відпечаток іншим каналом зв\'язку, потім: /age trust %1$s  або  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

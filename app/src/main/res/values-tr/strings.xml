@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">SASL başlatılıyor…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL kimlik doğrulaması başarılı</string>
+    <string name="session_sasl_not_offered">SASL: bu sunucu SASL ile giriş sunmuyor.</string>
+    <string name="session_sasl_not_logged_in">SASL ile giriş yapılmadı</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN iptal edildi: parola şifrelenmemiş bir bağlantı üzerinden gönderilmeyecek. TLS etkinleştirin ya da SCRAM-SHA-256 kullanın.</string>
     <string name="session_sasl_mech_upgraded">SASL: sunucu PLAIN sunmuyor, bunun yerine SCRAM-SHA-256 kullanılıyor (sunulan: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: sunucu SCRAM-SHA-256 sunmuyor, PLAIN\'e geri dönülüyor (sunulan: %1$s). Parolanız sunucuya TLS bağlantısı içinde gönderilir.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">Otomatik yeniden bağlanma durduruldu: %1$s (elle yeniden bağlanmak gerekir)</string>
     <string name="vm_reconnect_halted_auth">Otomatik yeniden bağlanma durduruldu: kimlik doğrulama başarısız. Kimlik bilgilerini düzeltip elle yeniden bağlanın.</string>
     <string name="vm_status_auth_halted">Kimlik doğrulama başarısız — yeniden bağlanma durduruldu</string>
-    <string name="vm_sasl_keystore_invalid">SASL kimlik bilgileri kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). SASL olmadan bağlanılıyor; services kimlik doğrulamasını geri kazanmak için lütfen SASL parolanızı Ağ Ayarları bölümünde yeniden girin.</string>
+    <string name="vm_sasl_keystore_invalid">SASL kimlik bilgileri kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Services kimlik doğrulamasını geri kazanmak için lütfen SASL parolanızı Ağ Ayarları bölümünde yeniden girin.</string>
     <string name="vm_age_key_warning">+AGE UYARISI: %1$s, o nick için sabitlenmiş anahtardan (%3$s) farklı bir anahtar (%2$s) duyurdu. Yeniden kurulumdan sonra veya ikinci bir cihazda bu normaldir, ancak nick ele geçirilmesi de böyle görünür. Siz karar verene kadar bu kişinin +AGE mesajları yok sayılır. Parmak izini başka bir kanaldan doğrulayın, sonra: /age trust %1$s  ya da  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

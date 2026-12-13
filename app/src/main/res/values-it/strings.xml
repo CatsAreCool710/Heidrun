@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">Avvio di SASL…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Autenticazione SASL riuscita</string>
+    <string name="session_sasl_not_offered">SASL: questo server non offre l\'accesso con SASL.</string>
+    <string name="session_sasl_not_logged_in">Accesso con SASL non effettuato</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN interrotto: la password non verrà inviata su una connessione non cifrata. Attiva TLS o passa a SCRAM-SHA-256.</string>
     <string name="session_sasl_mech_upgraded">SASL: il server non offre PLAIN, viene usato SCRAM-SHA-256 (offerti: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: il server non offre SCRAM-SHA-256, si ripiega su PLAIN (offerti: %1$s). La tua password viene inviata al server dentro la connessione TLS.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">Riconnessione automatica interrotta: %1$s (serve una riconnessione manuale)</string>
     <string name="vm_reconnect_halted_auth">Riconnessione automatica interrotta: autenticazione non riuscita. Correggi le credenziali, poi riconnettiti manualmente.</string>
     <string name="vm_status_auth_halted">Autenticazione non riuscita — riconnessione interrotta</string>
-    <string name="vm_sasl_keystore_invalid">Credenziali SASL non disponibili. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Connessione senza SASL; reinserisci la password SASL nelle impostazioni di rete per ripristinare l\'autenticazione sui services.</string>
+    <string name="vm_sasl_keystore_invalid">Credenziali SASL non disponibili. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinserisci la password SASL nelle impostazioni di rete per ripristinare l\'autenticazione sui services.</string>
     <string name="vm_age_key_warning">AVVISO +AGE: %1$s ha annunciato una chiave (%2$s) diversa da quella fissata per quel nick (%3$s). È normale dopo una reinstallazione o su un secondo dispositivo, ma è anche l\'aspetto tipico di un furto di nick. I suoi messaggi +AGE vengono ignorati finché non decidi. Verifica l\'impronta per un altro canale, poi: /age trust %1$s  oppure  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

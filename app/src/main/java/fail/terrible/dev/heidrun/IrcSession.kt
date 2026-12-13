@@ -93,6 +93,8 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     private var saslDone = false
     /** AUTHENTICATE was started this session; if not, a bouncer still needs its PASS. */
     private var saslStarted = false
+    /** True once the server has said the login succeeded (903). */
+    private var saslSucceeded = false
 
     /**
      * The mechanism this exchange is actually using. Normally the configured one, but
@@ -306,8 +308,10 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                 val chunks = buildCapReqChunks()
                 if (chunks.isEmpty()) {
                     // Nothing to request - end cap negotiation immediately.
-                    capEnded = true
-                    out += IrcAction.Send("CAP END")
+                    if (!quitNotLoggedIn(out)) {
+                        capEnded = true
+                        out += IrcAction.Send("CAP END")
+                    }
                 } else {
                     pendingCapReqs = chunks.size
                     chunks.forEach { out += IrcAction.Send(it) }
@@ -443,6 +447,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         when (m.command) {
             "903" -> {
                 saslDone = true; saslInProgress = false
+                saslSucceeded = true
                 out += IrcAction.EmitStatus(tr(R.string.session_sasl_success))
                 maybeCapEnd(out)
                 return out
@@ -450,6 +455,8 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
             "902", "904", "905", "906", "907" -> {
                 saslDone = true; saslInProgress = false
                 val reason = m.trailing ?: ""
+                // 907: logged in already, so there's no login to be without.
+                if (m.command == "907") saslSucceeded = true
                 // 904/905/906 mean the credentials were rejected, so emit AuthFailed once (bouncers
                 // can repeat the numeric). 907 is benign and excluded. 902 is a locked account, or
                 // on BitlBee a SASL username other than the nick, which it sends with no 904 after.
@@ -985,9 +992,32 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         if (wantSasl && !saslDone && enabledCaps.contains("sasl")) return
         // A bouncer set to log in by SASL skips PASS, so one that turned out not to take SASL
         // (ZNC before 1.10, or without saslplainauth) gets it now, before registration ends.
+        if (quitNotLoggedIn(out)) return
         if (config.isBouncer && wantSasl && !saslStarted) passForBouncer()?.let { out += IrcAction.Send(it) }
         capEnded = true
         out += IrcAction.Send("CAP END")
+    }
+
+    /**
+     * Quits in place of ending negotiation when the network is to be disconnected if the login
+     * fails and SASL hasn't succeeded, however it ended: stopped here (no password, PLAIN without
+     * TLS, a mechanism the server lacks), stopped by the server, or never offered. Registering
+     * would join channels without the login's cloak. A bouncer drops the connection itself.
+     * True when it quit.
+     */
+    private fun quitNotLoggedIn(out: MutableList<IrcAction>): Boolean {
+        if (!wantSasl || saslSucceeded || registered) return false
+        if (!config.saslDisconnectOnFail || config.isBouncer) return false
+        if (!enabledCaps.contains("sasl")) {
+            out += IrcAction.EmitError(tr(R.string.session_sasl_not_offered))
+        }
+        if (!saslAuthFailedEmitted) {
+            saslAuthFailedEmitted = true
+            out += IrcAction.EmitAuthFailed(tr(R.string.session_sasl_not_logged_in))
+        }
+        capEnded = true
+        out += IrcAction.Send("QUIT")
+        return true
     }
 
     /**

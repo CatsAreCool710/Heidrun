@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">Uruchamianie SASL…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Uwierzytelnianie SASL powiodło się</string>
+    <string name="session_sasl_not_offered">SASL: ten serwer nie oferuje logowania przez SASL.</string>
+    <string name="session_sasl_not_logged_in">Nie zalogowano przez SASL</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN przerwane: hasło nie zostanie wysłane przez nieszyfrowane połączenie. Włącz TLS albo przełącz się na SCRAM-SHA-256.</string>
     <string name="session_sasl_mech_upgraded">SASL: serwer nie oferuje PLAIN, użycie SCRAM-SHA-256 (oferowane: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: serwer nie oferuje SCRAM-SHA-256, powrót do PLAIN (oferowane: %1$s). Twoje hasło jest wysyłane do serwera wewnątrz połączenia TLS.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">Automatyczne łączenie zatrzymane: %1$s (wymagane ręczne połączenie)</string>
     <string name="vm_reconnect_halted_auth">Automatyczne łączenie zatrzymane: uwierzytelnianie nie powiodło się. Popraw dane logowania, a następnie połącz się ręcznie.</string>
     <string name="vm_status_auth_halted">Uwierzytelnianie nie powiodło się — łączenie zatrzymane</string>
-    <string name="vm_sasl_keystore_invalid">Dane logowania SASL są niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Łączenie bez SASL; wpisz ponownie hasło SASL w ustawieniach sieci, aby przywrócić uwierzytelnianie w services.</string>
+    <string name="vm_sasl_keystore_invalid">Dane logowania SASL są niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz ponownie hasło SASL w ustawieniach sieci, aby przywrócić uwierzytelnianie w services.</string>
     <string name="vm_age_key_warning">OSTRZEŻENIE +AGE: %1$s ogłosił klucz (%2$s) inny niż przypięty do tego nicka (%3$s). To normalne po ponownej instalacji lub na drugim urządzeniu, ale tak samo wygląda przejęcie nicka. Wiadomości +AGE od tej osoby są ignorowane, dopóki nie podejmiesz decyzji. Zweryfikuj odcisk palca inną drogą, a następnie: /age trust %1$s  albo  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

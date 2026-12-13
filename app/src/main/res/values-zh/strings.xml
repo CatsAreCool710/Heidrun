@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">正在启动 SASL…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL 认证成功</string>
+    <string name="session_sasl_not_offered">SASL：此服务器不提供 SASL 登录。</string>
+    <string name="session_sasl_not_logged_in">未通过 SASL 登录</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN 已中止：不会在未加密的连接上发送密码。请启用 TLS 或改用 SCRAM-SHA-256。</string>
     <string name="session_sasl_mech_upgraded">SASL：服务器不提供 PLAIN，改用 SCRAM-SHA-256（提供：%1$s）。</string>
     <string name="session_sasl_mech_downgraded">SASL：服务器不提供 SCRAM-SHA-256，回退到 PLAIN（提供：%1$s）。你的密码会在 TLS 连接内部发送给服务器。</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">自动重连已停止：%1$s（需要手动重连）</string>
     <string name="vm_reconnect_halted_auth">自动重连已停止：认证失败。请更正凭据后手动重连。</string>
     <string name="vm_status_auth_halted">认证失败 — 重连已停止</string>
-    <string name="vm_sasl_keystore_invalid">SASL 凭据不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。将不使用 SASL 进行连接；请在网络设置中重新输入 SASL 密码，以恢复 services 认证。</string>
+    <string name="vm_sasl_keystore_invalid">SASL 凭据不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入 SASL 密码，以恢复 services 认证。</string>
     <string name="vm_age_key_warning">+AGE 警告：%1$s 公布的密钥（%2$s）与为该昵称固定的密钥（%3$s）不同。重装后或在第二台设备上属于正常现象，但昵称被冒用时也是同样的表现。在你做出判断之前，将忽略此人的 +AGE 消息。请通过其他途径核对指纹，然后：/age trust %1$s  或  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

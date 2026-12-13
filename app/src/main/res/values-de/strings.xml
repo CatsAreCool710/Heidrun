@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">SASL wird gestartet…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL-Authentifizierung erfolgreich</string>
+    <string name="session_sasl_not_offered">SASL: Dieser Server bietet keine SASL-Anmeldung an.</string>
+    <string name="session_sasl_not_logged_in">Nicht per SASL angemeldet</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN abgebrochen: Das Passwort wird nicht über eine unverschlüsselte Verbindung gesendet. Aktiviere TLS oder wechsle zu SCRAM-SHA-256.</string>
     <string name="session_sasl_mech_upgraded">SASL: Der Server bietet PLAIN nicht an, stattdessen wird SCRAM-SHA-256 verwendet (angeboten: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: Der Server bietet SCRAM-SHA-256 nicht an, es wird auf PLAIN zurückgegriffen (angeboten: %1$s). Dein Passwort wird innerhalb der TLS-Verbindung an den Server gesendet.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">Automatische Wiederverbindung gestoppt: %1$s (manuelle Wiederverbindung nötig)</string>
     <string name="vm_reconnect_halted_auth">Automatische Wiederverbindung gestoppt: Authentifizierung fehlgeschlagen. Korrigiere die Zugangsdaten und verbinde dann manuell neu.</string>
     <string name="vm_status_auth_halted">Authentifizierung fehlgeschlagen — Wiederverbindung gestoppt</string>
-    <string name="vm_sasl_keystore_invalid">SASL-Zugangsdaten nicht verfügbar. Der Schlüssel im Android-Keystore wurde ungültig (das kann nach einer Änderung von Biometrie oder Displaysperre passieren). Es wird ohne SASL verbunden; bitte gib dein SASL-Passwort in den Netzwerkeinstellungen erneut ein, um die Services-Authentifizierung wiederherzustellen.</string>
+    <string name="vm_sasl_keystore_invalid">SASL-Zugangsdaten nicht verfügbar. Der Schlüssel im Android-Keystore wurde ungültig (das kann nach einer Änderung von Biometrie oder Displaysperre passieren). Bitte gib dein SASL-Passwort in den Netzwerkeinstellungen erneut ein, um die Services-Authentifizierung wiederherzustellen.</string>
     <string name="vm_age_key_warning">+AGE-WARNUNG: %1$s hat einen anderen Schlüssel (%2$s) angekündigt als den für diesen Nick angehefteten (%3$s). Nach einer Neuinstallation oder auf einem zweiten Gerät ist das normal, so sieht aber auch eine Nick-Übernahme aus. Die +AGE-Nachrichten werden ignoriert, bis du entscheidest. Prüfe den Fingerabdruck über einen anderen Weg und dann: /age trust %1$s  oder  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

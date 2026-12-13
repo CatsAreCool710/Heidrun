@@ -393,4 +393,32 @@ class VmAuthTest : VmTest() {
         h.hear(":srv NOTICE me :settled")
         assertTrue(h.lines("*server*").none { "nickname is registered" in it.lowercase() })
     }
+
+    @Test
+    fun aServerWithoutSaslIsQuitRatherThanJoinedWithoutTheLogin() {
+        val h = app(
+            caps = "echo-message",
+            profile = {
+                copy(saslEnabled = true, saslMechanism = SaslMechanism.SCRAM_SHA_256, saslAuthcid = "me", saslPassword = "hunter2",
+                    autoJoin = listOf(AutoJoinChannel("#c")))
+            },
+            registers = false,
+        )
+        h.sent { it.startsWith("QUIT") }
+        h.waitFor { h.netId in h.vm.authBlockedReconnect }
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it == "CAP END" || it.startsWith("JOIN") })
+    }
+
+    @Test
+    fun withDisconnectOffAServerWithoutSaslIsJoinedWithoutTheLogin() {
+        val h = app(
+            caps = "echo-message",
+            profile = {
+                copy(saslEnabled = true, saslMechanism = SaslMechanism.SCRAM_SHA_256, saslAuthcid = "me", saslPassword = "hunter2",
+                    saslDisconnectOnFail = false, autoJoin = listOf(AutoJoinChannel("#c")))
+            },
+        )
+        h.sent { it == "JOIN #c" }
+        assertTrue(h.server.pending().none { it.startsWith("QUIT") })
+    }
 }

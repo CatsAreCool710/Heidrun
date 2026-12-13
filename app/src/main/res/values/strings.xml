@@ -2076,6 +2076,8 @@
     <string name="session_starting_sasl">Starting SASL…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL authentication succeeded</string>
+    <string name="session_sasl_not_offered">SASL: this server doesn\'t offer SASL login.</string>
+    <string name="session_sasl_not_logged_in">Not logged in by SASL</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN aborted: refusing to send password over an unencrypted connection. Enable TLS or switch to SCRAM-SHA-256.</string>
     <string name="session_sasl_mech_upgraded">SASL: the server does not offer PLAIN, using SCRAM-SHA-256 instead (offered: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: the server does not offer SCRAM-SHA-256, falling back to PLAIN (offered: %1$s). Your password is sent to the server inside the TLS connection.</string>
@@ -2200,7 +2202,7 @@
     <string name="vm_reconnect_halted">Auto-reconnect halted: %1$s (manual reconnect needed)</string>
     <string name="vm_reconnect_halted_auth">Auto-reconnect halted: authentication failed. Fix credentials, then reconnect manually.</string>
     <string name="vm_status_auth_halted">Auth failed — reconnect halted</string>
-    <string name="vm_sasl_keystore_invalid">SASL login details unavailable. The Android Keystore key was invalidated, which can happen after a biometric or screen lock change. Connecting without SASL; enter your SASL password again in the network\'s settings to log in to services.</string>
+    <string name="vm_sasl_keystore_invalid">SASL login details unavailable. The Android Keystore key was invalidated, which can happen after a biometric or screen lock change. Enter your SASL password again in the network\'s settings to log in to services.</string>
     <string name="vm_age_key_warning">+AGE WARNING: %1$s announced a different key (%2$s) to the one pinned for that nick (%3$s). Normal after a reinstall or on a second device, and also what a nick takeover looks like. Their +AGE messages are ignored until you decide. Verify the fingerprint out of band, then: /age trust %1$s  or  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

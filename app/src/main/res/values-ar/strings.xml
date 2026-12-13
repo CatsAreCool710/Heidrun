@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">بدء SASL…</string>
     <string name="session_cap_nak">‏CAP NAK: %1$s</string>
     <string name="session_sasl_success">نجحت مصادقة SASL</string>
+    <string name="session_sasl_not_offered">SASL: هذا الخادم لا يوفّر تسجيل الدخول عبر SASL.</string>
+    <string name="session_sasl_not_logged_in">لم يتم تسجيل الدخول عبر SASL</string>
     <string name="session_sasl_plain_no_tls">أُلغي SASL PLAIN: لن تُرسل كلمة المرور عبر اتصال غير مشفّر. فعّل TLS أو انتقل إلى SCRAM-SHA-256.</string>
     <string name="session_sasl_mech_upgraded">SASL: الخادم لا يوفّر PLAIN، سيُستخدم SCRAM-SHA-256 بدلاً منه (المتوفّر: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: الخادم لا يوفّر SCRAM-SHA-256، وسيُرجَع إلى PLAIN (المتوفّر: %1$s). تُرسل كلمة المرور إلى الخادم داخل اتصال TLS.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">أُوقفت إعادة الاتصال التلقائية: %1$s (يلزم إعادة الاتصال يدوياً)</string>
     <string name="vm_reconnect_halted_auth">أُوقفت إعادة الاتصال التلقائية: فشلت المصادقة. صحّح بيانات الاعتماد، ثم أعد الاتصال يدوياً.</string>
     <string name="vm_status_auth_halted">فشلت المصادقة — أُوقفت إعادة الاتصال</string>
-    <string name="vm_sasl_keystore_invalid">بيانات اعتماد SASL غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). جارٍ الاتصال بدون SASL؛ الرجاء إعادة إدخال كلمة مرور SASL في إعدادات الشبكة لاستعادة المصادقة على الـ services.</string>
+    <string name="vm_sasl_keystore_invalid">بيانات اعتماد SASL غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). الرجاء إعادة إدخال كلمة مرور SASL في إعدادات الشبكة لاستعادة المصادقة على الـ services.</string>
     <string name="vm_age_key_warning">تحذير +AGE: أعلن %1$s مفتاحاً (%2$s) مختلفاً عن المثبَّت لذلك النيك (%3$s). هذا طبيعي بعد إعادة التثبيت أو على جهاز ثانٍ، وهو أيضاً ما يبدو عليه اختطاف النيك. تُتجاهل رسائل +AGE منه حتى تقرر. تحقّق من البصمة عبر وسيلة أخرى، ثم: ‎/age trust %1$s  أو  ‎/age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

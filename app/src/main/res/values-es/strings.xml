@@ -2091,6 +2091,8 @@
     <string name="session_starting_sasl">Iniciando SASL…</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Autenticación SASL correcta</string>
+    <string name="session_sasl_not_offered">SASL: este servidor no ofrece inicio de sesión con SASL.</string>
+    <string name="session_sasl_not_logged_in">No se inició sesión con SASL</string>
     <string name="session_sasl_plain_no_tls">SASL PLAIN cancelado: no se enviará la contraseña por una conexión sin cifrar. Activa TLS o cambia a SCRAM-SHA-256.</string>
     <string name="session_sasl_mech_upgraded">SASL: el servidor no ofrece PLAIN, se usa SCRAM-SHA-256 en su lugar (ofrece: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: el servidor no ofrece SCRAM-SHA-256, se recurre a PLAIN (ofrece: %1$s). Tu contraseña se envía al servidor dentro de la conexión TLS.</string>
@@ -2212,7 +2214,7 @@
     <string name="vm_reconnect_halted">Reconexión automática detenida: %1$s (hay que reconectar manualmente)</string>
     <string name="vm_reconnect_halted_auth">Reconexión automática detenida: falló la autenticación. Corrige las credenciales y reconecta manualmente.</string>
     <string name="vm_status_auth_halted">Falló la autenticación — reconexión detenida</string>
-    <string name="vm_sasl_keystore_invalid">Credenciales SASL no disponibles: la clave del Keystore de Android quedó invalidada (puede ocurrir tras cambiar la biometría o el bloqueo de pantalla). Conectando sin SASL; vuelve a introducir tu contraseña SASL en los ajustes de red para restaurar la autenticación con los servicios.</string>
+    <string name="vm_sasl_keystore_invalid">Credenciales SASL no disponibles: la clave del Keystore de Android quedó invalidada (puede ocurrir tras cambiar la biometría o el bloqueo de pantalla). Vuelve a introducir tu contraseña SASL en los ajustes de red para restaurar la autenticación con los servicios.</string>
     <string name="vm_age_key_warning">AVISO +AGE: %1$s ha anunciado una clave (%2$s) distinta de la fijada para ese nick (%3$s). Es normal tras una reinstalación o en un segundo dispositivo, pero también es el aspecto que tiene un secuestro de nick. Sus mensajes +AGE se ignoran hasta que decidas. Verifica la huella por otro medio y luego: /age trust %1$s  o  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

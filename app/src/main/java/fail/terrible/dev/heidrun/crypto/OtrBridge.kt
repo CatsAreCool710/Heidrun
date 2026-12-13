@@ -131,19 +131,36 @@ class OtrBridge(
      */
     @Synchronized
     fun receive(nick: String, text: String): Received? {
-        val otrish = text.contains("?OTR") || text.contains(WHITESPACE_TAG)
-        if (!otrish && nick.lowercase(Locale.ROOT) !in known) return Received(text, encrypted = false)
+        // OTR's own lines start with "?OTR": a request, an error, an encrypted message or a
+        // piece of one. otr4j looks for it anywhere in a line, so "do you use ?OTR" would be
+        // read as one of its own and lost, and "try ?OTRv23?" would start a key exchange.
+        // Those are someone's words, and are shown as sent.
+        val otrish = text.startsWith("?OTR") || text.contains(WHITESPACE_TAG)
+        val isKnown = nick.lowercase(Locale.ROOT) in known
+        if (!otrish && !isKnown) return Received(text, encrypted = false)
         val s = session(nick)
+        if (!otrish && text.contains("?OTR")) return plainFrom(nick, s, text)
         val whole = if (text.startsWith("?OTR|") || text.startsWith("?OTR,")) {
             assemble(nick, text, Integer.toUnsignedLong(s.senderInstanceTag.value)) ?: return null
         } else text
+        val encrypted = whole.startsWith("?OTR:")
         val plain = try {
             s.transformReceiving(whole)
         } catch (e: Exception) {
+            // Only an encrypted message has nothing to show. Anything else otr4j couldn't
+            // read, such as "?OTR" alone or "?OTRv3" with no end, is text someone typed.
+            if (!encrypted) return plainFrom(nick, s, text)
             events(OtrEvent.Error(nick, e.message ?: e.toString()))
             return null
         } ?: return null
-        return Received(fromOtrText(plain), encrypted = whole.startsWith("?OTR:"))
+        // An action travels as "/me ..." only inside OTR. A plain line that starts so is shown as sent.
+        return Received(if (encrypted) fromOtrText(plain) else plain, encrypted)
+    }
+
+    /** [text] as [nick] sent it, unencrypted, said to be so when a conversation is on, as otr4j says it. */
+    private fun plainFrom(nick: String, s: Session, text: String): Received {
+        if (stateOf(s) != State.PLAINTEXT) events(OtrEvent.Unencrypted(nick))
+        return Received(text, encrypted = false)
     }
 
     /**

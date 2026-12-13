@@ -178,6 +178,37 @@ class OtrBridgeTest {
     }
 
     @Test
+    fun aMessageThatOnlyMentionsOtrIsShownAsSent() {
+        // From someone OTR has never been used with: their words, whatever they hold.
+        for (text in listOf("do you use ?OTR", "?OTR", "try ?OTRv23? in your client", "it said ?OTR Error: no key", "?OTRv3")) {
+            assertEquals(text, OtrBridge.Received(text, encrypted = false), bob.receive("carol", text))
+        }
+        assertEquals(emptyList<OtrEvent>(), bobEvents)
+        // Nothing was answered, as a real request would be.
+        assertTrue(wire.toString(), wire.isEmpty())
+        assertEquals(State.PLAINTEXT, bob.state("carol"))
+    }
+
+    @Test
+    fun aPlainMessageInAnEncryptedConversationIsShownAsSentAndSaid() {
+        startEncrypted()
+        bobEvents.clear()
+        assertEquals(OtrBridge.Received("do you use ?OTR", encrypted = false), bob.receive("alice", "do you use ?OTR"))
+        assertEquals(listOf<OtrEvent>(OtrEvent.Unencrypted("alice")), bobEvents)
+        // A plain line that starts as an action is typed isn't one: only OTR's own lines carry actions so.
+        assertEquals(OtrBridge.Received("/me waves", encrypted = false), bob.receive("alice", "/me waves"))
+        assertEquals(State.ENCRYPTED, bob.state("alice"))
+    }
+
+    @Test
+    fun aRealRequestStillStartsAConversation() {
+        // As other clients send it: the request first, then words for clients without OTR.
+        assertNull(bob.receive("alice", "?OTRv23? alice is asking for an Off-the-Record conversation."))
+        pump()
+        assertEquals(State.ENCRYPTED, bob.state("alice"))
+    }
+
+    @Test
     fun checkingAFingerprintByHandTrustsIt() {
         startEncrypted()
         assertFalse(alice.isVerified("bob"))

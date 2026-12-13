@@ -927,6 +927,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             setNetConn(netId) { it.copy(detectedBouncer = found, alwaysOn = null, sojuClientCert = c.hasCap("soju.im/client-cert")) }
                             if (c.effectiveBouncer == BouncerKind.ZNC) {
                                 checkZncPushCoverage(netId)
+                                // The push app may have given this phone a new address while
+                                // this network wasn't connected.
+                                if (_state.value.settings.webPushEnabled) repointZncPush(only = netId)
                             }
                             if (c.hasCap("draft/persistence")) {
                                 c.persistenceQuiet = true

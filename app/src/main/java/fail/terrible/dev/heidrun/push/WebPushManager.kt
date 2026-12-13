@@ -181,6 +181,16 @@ object WebPushManager {
         return s
     }
 
+    private const val KEY_ZNC_URI = "znc_uri_"
+
+    /** The address ZNC push on [netId] was last told to post to, or null when it hasn't been told. */
+    fun zncUriSent(ctx: Context, netId: String): String? = prefs(ctx).getString(KEY_ZNC_URI + netId, null)
+
+    /** ZNC push on [netId] has been told to post to [uri]. */
+    fun rememberZncUri(ctx: Context, netId: String, uri: String) {
+        prefs(ctx).edit().putString(KEY_ZNC_URI + netId, uri).apply()
+    }
+
     private fun remember(ctx: Context, instance: String, vapid: String?) {
         val p = prefs(ctx)
         val e = p.edit().putString(KEY_VAPID + suffix(instance), vapid)

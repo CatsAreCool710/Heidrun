@@ -216,4 +216,33 @@ class VmZncPushSetupTest : VmTest() {
         assertEquals(1, h.lines("*server*").count { said in it })
         assertEquals(ZncPushMode.NONE, h.modeOf(h.netId))
     }
+
+    @Test
+    fun anAddressGivenWhileANetworkWasOfflineReachesItWhenItConnects() {
+        // The push app gave a new address while this network wasn't connected: nothing could be
+        // sent then, and ZNC would go on posting to the old one.
+        val h = znc(ZncPushMode.NETWORK)
+        val told = "ZNC *push set message_uri ${h.uri()}"
+        h.vm.connectNetwork(h.netId, force = true)
+        h.waitFor { h.server.connections == 2 }
+        h.waitFor { h.server.pending().count { it == told } == 1 }
+        // Told once: the next connect has nothing new to say.
+        h.vm.connectNetwork(h.netId, force = true)
+        h.waitFor { h.server.connections == 3 }
+        h.waitFor { h.vm.runtimes[h.netId]?.client?.registered == true }
+        h.hear(":srv NOTICE me :settled")
+        h.waitFor { h.lines("*server*").any { "settled" in it } }
+        assertEquals(1, h.server.pending().count { it == told })
+    }
+
+    @Test
+    fun aNetworkNotSetUpForPushIsToldNothingWhenItConnects() {
+        val h = znc(ZncPushMode.NONE)
+        h.vm.connectNetwork(h.netId, force = true)
+        h.waitFor { h.server.connections == 2 }
+        h.waitFor { h.vm.runtimes[h.netId]?.client?.registered == true }
+        h.hear(":srv NOTICE me :settled")
+        h.waitFor { h.lines("*server*").any { "settled" in it } }
+        assertTrue(h.server.pending().none { "message_uri" in it })
+    }
 }

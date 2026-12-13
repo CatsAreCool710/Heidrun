@@ -176,6 +176,7 @@ private fun IrcViewModel.configureZncPush(netId: String, setup: ZncPushSetup) {
             c.zncCommand("*push", "set service url")
         }.isSuccess
         if (!sent) { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return@launch }
+        pm.rememberZncUri(appContext, netId, uri)
         recordZncPushMode(netId, setup.mode)
         zncPushSay(netId, appContext.getString(if (forAccount) R.string.push_znc_sent_user else R.string.push_znc_sent))
     }
@@ -447,16 +448,23 @@ internal fun IrcViewModel.dropZncLoadPrompt(id: Long?) {
 
 /**
  * The push app gave this phone a new address: point ZNC push at it, on each connected network
- * it's set up for, or pushes would keep going to the old one and stop arriving.
+ * it's set up for, or pushes would keep going to the old one and stop arriving. A network that
+ * wasn't connected then is told when it next connects, [only] it: what each was last told is
+ * kept, so one that has the address already isn't told again.
  */
-internal fun IrcViewModel.repointZncPush() {
+internal fun IrcViewModel.repointZncPush(only: String? = null) {
     val pm = fail.terrible.dev.heidrun.push.WebPushManager
     val endpoint = pm.zncEndpoint(appContext) ?: return
     val s = _state.value.settings
     for (n in _state.value.networks) {
+        if (only != null && n.id != only) continue
         if (n.zncPushMode == ZncPushMode.NONE || !hasLiveConnection(n.id) || n.id in pendingZncPushSetup) continue
         val c = runtimes[n.id]?.client ?: continue
         val uri = zncPushUri(endpoint, pm.zncSecret(appContext), n.id, withText = s.zncPushText, zncNetwork = n.zncPushMode == ZncPushMode.USER)
-        launchLogged { c.zncCommand("*push", "set message_uri $uri") }
+        if (pm.zncUriSent(appContext, n.id) == uri) continue
+        launchLogged {
+            c.zncCommand("*push", "set message_uri $uri")
+            pm.rememberZncUri(appContext, n.id, uri)
+        }
     }
 }

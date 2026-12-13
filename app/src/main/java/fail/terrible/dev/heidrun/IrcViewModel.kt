@@ -2888,6 +2888,12 @@ class IrcViewModel(
      */
     fun applyWebPushSetting(enabled: Boolean) {
         if (enabled) {
+            // ZNC push's address went with the rest when this was turned off. Asked for again;
+            // each network set up for it is told the new one when it comes.
+            val pm = fail.terrible.dev.heidrun.push.WebPushManager
+            if (pm.zncEndpoint(appContext) == null && _state.value.networks.any { it.zncPushMode != ZncPushMode.NONE }) {
+                pm.registerZnc(appContext)
+            }
             for (netId in runtimes.keys.toList()) maybeRegisterWebPush(netId)
             return
         }

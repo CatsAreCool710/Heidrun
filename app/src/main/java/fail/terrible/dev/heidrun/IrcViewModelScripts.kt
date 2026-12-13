@@ -185,11 +185,6 @@ fun IrcViewModel.scriptHostTable(channel: String, members: List<Pair<String, Str
 fun IrcViewModel.onAgeWireLine(netId: String?, channel: String, from: String, line: String): Boolean =
     ageBridgeFor(netId)?.onAgeLine(channel, from, line) ?: false
 
-/** True if [text] is one of the bridge's wire verbs, so it must never be shown as chat. */
-internal fun IrcViewModel.isAgeProtocolVerb(text: String): Boolean =
-    text.substringAfter("AGE ", "").substringBefore(' ') in
-        setOf("IDENT", "MSG", "CHAT", "DEAL", "INVITE", "REKEY", "HELLO", "ACK", "PM", "FRAG")
-
 internal fun IrcViewModel.raiseAgeMsg(from: String, tokens: List<String>, chan: String = "") =
     dispatchAge(
         "SIGNAL:AGE_MSG",

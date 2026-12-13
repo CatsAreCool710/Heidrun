@@ -83,4 +83,23 @@ class VmMessagesTest : VmTest() {
         assertTrue(h.lines("carol").toString(), h.lines("carol").any { "ping" in it })
         assertTrue(h.played(AppSound.PRIVATE))
     }
+
+    @Test
+    fun textThatOnlyStartsLikeAgeProtocolIsShown() {
+        val h = app()
+        h.join("#c", "alice")
+        h.hear(":alice!a@h PRIVMSG #c :AGE PM me when you are back")
+        h.hear(":alice!a@h PRIVMSG #c :AGE HELLO everyone")
+        assertTrue(h.lines("#c").toString(), h.lines("#c").containsAll(listOf("AGE PM me when you are back", "AGE HELLO everyone")))
+    }
+
+    @Test
+    fun aRealAgeProtocolLineIsntShownAsChat() {
+        val h = app()
+        h.join("#c", "alice")
+        val sealed = java.util.Base64.getEncoder().encodeToString(ByteArray(48) { it.toByte() })
+        h.hear(":alice!a@h PRIVMSG #c :AGE HELLO $sealed")
+        h.hear(":alice!a@h PRIVMSG #c :AGE CHAT #c 0a1b2c3d 0 7 $sealed")
+        assertTrue(h.lines("#c").toString(), h.lines("#c").none { it.startsWith("AGE ") })
+    }
 }

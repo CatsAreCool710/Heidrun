@@ -723,6 +723,30 @@ object AgeWire {
 
     fun rekey(gameId: String, epoch: Int): String = "AGE REKEY $gameId $epoch"
 
+    /**
+     * True when [line] has the shape of one of this protocol's lines: its verb, as many fields
+     * as that verb has, and a number or base64 where each belongs. Text that only starts with
+     * "AGE" and a verb, such as "AGE PM me later", isn't one: it's chat, and is shown.
+     */
+    fun isWireLine(line: String): Boolean {
+        val t = line.trim().split(' ')
+        if (t.size < 3 || t[0] != "AGE") return false
+        fun b64(i: Int, min: Int = 16) = t[i].length >= min && t[i].all { it in 'A'..'Z' || it in 'a'..'z' || it in '0'..'9' || it in "+/=" }
+        fun num(i: Int) = t[i].isNotEmpty() && t[i].all { it in '0'..'9' }
+        fun part(i: Int) = t[i].split('/').let { p -> p.size == 2 && p.all { n -> n.isNotEmpty() && n.all { it in '0'..'9' } } }
+        return when (t[1]) {
+            "IDENT" -> t.size == 7 && num(2) && b64(3) && b64(4) && num(5) && b64(6)
+            "HELLO", "ACK" -> t.size == 3 && b64(2)
+            "PM" -> t.size == 6 && b64(2) && num(3) && num(4) && b64(5)
+            // The last piece of a chunked blob can be a few characters.
+            "INVITE", "FRAG" -> t.size == 5 && part(3) && b64(4, min = 1)
+            "MSG", "CHAT" -> t.size == 7 && num(4) && num(5) && b64(6)
+            "DEAL" -> t.size == 4 && b64(3)
+            "REKEY" -> t.size == 4 && num(3)
+            else -> false
+        }
+    }
+
     /** Parse an `AGE REKEY <gameId> <epoch>` line into (gameId, epoch), or null. */
     fun parseRekey(line: String): Pair<String, Int>? {
         val t = line.trim().split(' ')

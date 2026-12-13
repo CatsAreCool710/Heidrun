@@ -264,8 +264,9 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             if (ev.text.startsWith("AGE ")) {
                 onAgeWireLine(netId, ageConv, ev.from, ev.text)
                 // Never render raw +AGE protocol in the buffer, even if the bridge was momentarily
-                // unavailable when the line arrived (it retries, so key agreement recovers).
-                if (isAgeProtocolVerb(ev.text)) return
+                // unavailable when the line arrived (it retries, so key agreement recovers). Only
+                // what has a protocol line's shape: text that starts "AGE PM" is someone's message.
+                if (fail.terrible.dev.heidrun.crypto.AgeWire.isWireLine(ev.text)) return
             }
             // Drop PRIVMSGs with a literally empty body (a stripped CTCP wrapper, `PRIVMSG
             // #chan :`), which would render as a bare "<nick> " line. Text that only looks

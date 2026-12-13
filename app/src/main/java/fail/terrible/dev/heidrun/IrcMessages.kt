@@ -442,14 +442,9 @@ internal suspend fun IrcClient.onPrivmsg(
             return
         }
 
-        // The closing \x01 may be missing (a long /me cut off by the server, or a sloppy
-        // client); it's still an action.
-        val isAction = textRaw.startsWith("\u0001ACTION ")
-        val rawText = if (isAction) {
-            textRaw.removePrefix("\u0001ACTION ").removeSuffix("\u0001")
-        } else {
-            textRaw
-        }
+        val actionBody = ctcpActionBody(textRaw)
+        val isAction = actionBody != null
+        val rawText = actionBody ?: textRaw
 
         // Decrypt after CTCP unwrapping, so an encrypted /me arrives here without
         // its ACTION framing. A failed decrypt keeps the wire text visible for

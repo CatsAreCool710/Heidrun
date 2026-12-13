@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class RedactRawLineTest {
@@ -74,5 +75,18 @@ class RedactRawLineTest {
         // A password in a line that is kept is hidden, as in the raw view.
         assertEquals(redactRawLine(":bob!b@h MODE #c +k sekrit"), serverLogLine(":bob!b@h MODE #c +k sekrit"))
         assertFalse(serverLogLine(":bob!b@h MODE #c +k sekrit")!!.contains("sekrit"))
+    }
+
+    @Test
+    fun anActionIsOneWhateverItsCaseAndWithNoWords() {
+        assertEquals("waves", ctcpActionBody("\u0001ACTION waves\u0001"))
+        // Cut off by the server before its closing mark.
+        assertEquals("waves", ctcpActionBody("\u0001ACTION waves"))
+        assertEquals("waves", ctcpActionBody("\u0001action waves\u0001"))
+        assertEquals("", ctcpActionBody("\u0001ACTION\u0001"))
+        // Not actions: another CTCP, and ordinary words.
+        assertNull(ctcpActionBody("\u0001ACTIONS speak\u0001"))
+        assertNull(ctcpActionBody("\u0001VERSION\u0001"))
+        assertNull(ctcpActionBody("ACTION waves"))
     }
 }

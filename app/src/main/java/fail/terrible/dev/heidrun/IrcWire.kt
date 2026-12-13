@@ -250,6 +250,22 @@ internal fun redactRawLine(line: String): String {
 /** Vendor client-only tag for read receipts in private messages. Value: the msgid read up to. */
 internal const val READ_RECEIPT_TAG = "hexdroid.org/read"
 
+/**
+ * The words of a CTCP ACTION, as /me sends, or null when [text] isn't one. The closing \u0001
+ * may be missing: a long /me cut off by the server, or a sloppy client. The name counts in any
+ * case, as other CTCPs' names do, and an action may have no words after it.
+ */
+internal fun ctcpActionBody(text: String): String? {
+    if (!text.startsWith("\u0001")) return null
+    val body = text.drop(1).removeSuffix("\u0001")
+    if (!body.startsWith("ACTION", ignoreCase = true)) return null
+    return when {
+        body.length == 6 -> ""
+        body[6] == ' ' -> body.substring(7)
+        else -> null
+    }
+}
+
 /** Split [text] into pieces of at most [maxBytes] UTF-8 bytes, never mid-codepoint. */
 internal fun splitByUtf8Bytes(text: String, maxBytes: Int): List<String> {
     val bytes = text.toByteArray(Charsets.UTF_8)

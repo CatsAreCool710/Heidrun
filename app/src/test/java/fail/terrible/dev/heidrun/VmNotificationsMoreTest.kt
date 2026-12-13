@@ -301,4 +301,26 @@ class VmNotificationsMoreTest : VmTest() {
             KeepAliveService.isRunning = false
         }
     }
+
+    @Test
+    fun aRepeatSoundsAsTheFirstAlertDid() {
+        val h = app(settings = { copy(repeatAlerts = 1, appSoundsEnabled = true, appSoundsInBackground = true, keepAliveInBackground = true) })
+        KeepAliveService.isRunning = true
+        try {
+            h.background()
+            h.hear(":alice!a@h PRIVMSG me :are you there")
+            h.waitFor { h.repeating("alice") }
+            val first = h.conversation("alice")!!
+            // Heidrun's own sound, with Play sounds in the background on, and none from Android.
+            assertTrue(h.played(AppSound.PRIVATE))
+            Thread.sleep(300)
+            h.clearSounds()
+            twoMinutesPass()
+            h.waitFor { h.conversation("alice") !== first }
+            h.waitFor { h.played(AppSound.PRIVATE) }
+            assertEquals(Notification.GROUP_ALERT_SUMMARY, h.conversation("alice")!!.groupAlertBehavior)
+        } finally {
+            KeepAliveService.isRunning = false
+        }
+    }
 }

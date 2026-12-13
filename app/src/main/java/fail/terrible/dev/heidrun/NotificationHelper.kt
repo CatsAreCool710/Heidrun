@@ -980,12 +980,16 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     /**
-     * Alert again for [buffer]'s conversation on [networkId], with its category's sound and
-     * vibration, if it's still in the shade. Returns false when it isn't, which ends the repeats.
+     * Alert again for [buffer]'s conversation on [networkId], if it's still in the shade, as
+     * the first alert sounded: with its category's sound and vibration, on Heidrun's volume
+     * where that's chosen, or with none when [silent], as Heidrun plays its own. Returns false
+     * when it isn't in the shade, which ends the repeats.
      */
-    fun realert(networkId: String, buffer: String): Boolean {
+    fun realert(networkId: String, buffer: String, silent: Boolean = false): Boolean {
         val tag = notifTagFor(networkId, buffer)
         val missing = HashSet<String>()
+        val loud = if (!silent) backgroundStream() else null
+        val channelId: String
         synchronized(postLock) {
             val post = lastPosts[tag] ?: return false
             val showing = runCatching {
@@ -996,8 +1000,10 @@ class NotificationHelper(private val ctx: Context) {
                 lastPosts.remove(tag)
                 return false
             }
-            show(post, alertOnce = false, missing)
+            show(post, alertOnce = false, missing, silent = silent || loud != null)
+            channelId = post.channelId
         }
+        if (loud != null) playOnStream(channelId, loud)
         fetchAvatars(tag, missing)
         return true
     }

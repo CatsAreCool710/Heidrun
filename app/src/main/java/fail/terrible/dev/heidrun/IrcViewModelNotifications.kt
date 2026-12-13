@@ -75,9 +75,10 @@ internal const val REPEAT_ALERT_INTERVAL_MS = 2 * 60_000L
  * Alert again for [bufferKey]'s notification, up to Repeat alerts times, while it's still in the
  * shade and Heidrun isn't on screen. A newer message starts the count again; reading or
  * dismissing the conversation, or muting it, ends it, as does turning Repeat alerts or these
- * notifications off meanwhile.
+ * notifications off meanwhile. [sound] is Heidrun's own for it, from [from], played again with
+ * each repeat when Play sounds in the background is on, as it was with the first alert.
  */
-internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage: Boolean) {
+internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage: Boolean, sound: AppSound? = null, from: String? = null) {
     repeatAlertJobs.remove(bufferKey)?.cancel()
     val times = _state.value.settings.repeatAlerts
     if (times <= 0) return
@@ -90,7 +91,9 @@ internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage
             val now = _state.value.settings
             if (done >= now.repeatAlerts || !now.notificationsEnabled || dndOn(now.dndUntilMs) ||
                 !(if (privateMessage) now.notifyOnPrivateMessages else now.notifyOnHighlights)) return@launch
-            if (!runCatching { notifier.realert(netId, bufferName) }.getOrDefault(false)) return@launch
+            val ownSound = backgroundSoundsOn()
+            if (!runCatching { notifier.realert(netId, bufferName, silent = ownSound) }.getOrDefault(false)) return@launch
+            if (ownSound && sound != null) playAlertSound(sound, from)
             val s = _state.value.settings
             if (s.vibrateOnHighlight) runCatching { vibrateForHighlight(s.vibrateIntensity, private = privateMessage) }
         }

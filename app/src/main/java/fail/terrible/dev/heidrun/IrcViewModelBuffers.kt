@@ -1829,7 +1829,7 @@ internal fun IrcViewModel.append(
                 if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity, private = true) }
                 }
-                if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(notifKey, privateMessage = true)
+                if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(notifKey, privateMessage = true, sound = AppSound.PRIVATE, from = from)
             }
             // Not a private message: each one counts as a highlight, and with Private messages
             // off it would notify here, as a mention.
@@ -1840,7 +1840,8 @@ internal fun IrcViewModel.append(
                 if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity) }
                 }
-                if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = false)
+                if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = false,
+                    sound = mentionSound.takeIf { st.settings.playSoundOnHighlight }, from = from)
             }
             // A channel set to notify for every message: someone else's line that isn't a mention.
             !isPrivate && from != null && !isFromMe && channelPrefsFor(bufferKey).notifyAll -> {

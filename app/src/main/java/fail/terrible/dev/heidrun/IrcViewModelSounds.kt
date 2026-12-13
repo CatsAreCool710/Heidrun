@@ -72,11 +72,12 @@ internal fun IrcViewModel.backgroundSoundsOffWhy(): String? {
     }
 }
 
-internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null) {
+internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null, inBubble: Boolean = false) {
     val s = _state.value.settings
     // In the background, only with Play sounds in the background on, and without vibrating:
-    // notifications still vibrate as Android has them set.
-    val inApp = AppVisibility.isForeground
+    // notifications still vibrate as Android has them set. A buffer open as a bubble is in
+    // view though Heidrun isn't in front, and its lines sound as they do in the app.
+    val inApp = AppVisibility.isForeground || inBubble
     if (!inApp) backgroundSoundsOffWhy()?.let { return noteSound(sound.name, "not played in the background: $it") }
     captionSound(sound, detail)
     // Do not disturb: shown as a caption, but not sounded or felt.
@@ -138,9 +139,9 @@ internal fun IrcViewModel.captionSound(sound: AppSound, detail: String?) {
  * screen, or elsewhere with Notify while open off. Plays even with in-app sounds off, unless they're
  * on and this one is switched off; vibrates as in-app vibration, or Vibrate on highlight, say.
  */
-internal fun IrcViewModel.playAlertSound(sound: AppSound, detail: String? = null) {
+internal fun IrcViewModel.playAlertSound(sound: AppSound, detail: String? = null, inBubble: Boolean = false) {
     val s = _state.value.settings
-    val inApp = AppVisibility.isForeground
+    val inApp = AppVisibility.isForeground || inBubble
     if (!inApp && !backgroundSoundsOn()) return
     captionSound(sound, detail)
     if (dndHoldsSound(sound, detail)) return

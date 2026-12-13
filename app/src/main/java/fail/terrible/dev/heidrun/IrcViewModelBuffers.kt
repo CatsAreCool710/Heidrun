@@ -1733,6 +1733,8 @@ internal fun IrcViewModel.append(
     // is appended with no sender, as notices are, and alerts as a private message from them.
     val alertFrom = from ?: noticeFrom?.takeIf { isPrivate }
     if ((isActivelyVisible || bufferSoundsFor(bufferKey)) && !isHistory && !staleLive && alertFrom != null) {
+        // Open as a bubble: in view, though Heidrun itself may not be in front.
+        val inBubble = bufferKey in bubblesShowing
         when {
             // Our own lines sound once, as they're sent, not again when the server echoes them.
             isFromMe -> if (isLocal) playAppSound(when {
@@ -1743,13 +1745,13 @@ internal fun IrcViewModel.append(
             // No notification here, so a mention or private message still sounds, as set. A
             // private message first: each one counts as a highlight too, and has its own sound.
             isPrivate -> if (isActivelyVisible) {
-                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, alertFrom) else playAppSound(AppSound.PRIVATE, alertFrom)
+                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, alertFrom, inBubble) else playAppSound(AppSound.PRIVATE, alertFrom, inBubble)
             }
             effectiveHighlight -> if (isActivelyVisible) {
-                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(mentionSound, from) else playAppSound(mentionSound, from)
+                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(mentionSound, from, inBubble) else playAppSound(mentionSound, from, inBubble)
             }
-            isAction -> playAppSound(AppSound.ACTION)
-            else -> playAppSound(AppSound.MESSAGE)
+            isAction -> playAppSound(AppSound.ACTION, inBubble = inBubble)
+            else -> playAppSound(AppSound.MESSAGE, inBubble = inBubble)
         }
     }
     if (effectiveHighlight && !isPrivate && !isLocal && !isFromMe && from != null &&

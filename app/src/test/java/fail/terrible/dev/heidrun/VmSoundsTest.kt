@@ -245,4 +245,18 @@ class VmSoundsTest : VmTest() {
         assertTrue(played.toString(), AppSound.PRIVATE in played)
         assertFalse(played.toString(), AppSound.MENTION in played)
     }
+
+    @Test
+    fun aMessageInAnOpenBubbleSoundsThoughHeidrunIsntInFront() {
+        val h = soundsOn()
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        h.waitFor { h.buffer("bob") != null }
+        // bob's conversation is open as a bubble, over another app.
+        h.vm.bubblesShowing.add(h.vm.bufKey(h.netId, "bob"))
+        h.background()
+        Thread.sleep(300)
+        h.clearSounds()
+        h.hear(":bob!b@h PRIVMSG me :again")
+        assertTrue(h.played(AppSound.PRIVATE))
+    }
 }

@@ -309,7 +309,7 @@ The welcome screen asks about **Keep history**, **Keep text logs** (Enable loggi
 - **Each conversation**: in its **Channel settings** or **Query settings**, **Text log** follows the app setting, or always or never logs that one, as `/chanset log` does.
 - **Log folder**: Internal storage, Heidrun's own, by default, or a folder you choose with **Choose folder**, and **Reset** to go back. Other apps that can read that folder can read the logs. If Heidrun loses access to the folder, as after restoring a backup on a new install, it says so here until you choose it again.
 - **Export logs** and **Delete logs**: shown once there are logs in Heidrun's own storage, with how much space they use. Export saves them as a zip; Delete asks first.
-- **Keep logs for (days)**: 14 by default, up to 365; 0 keeps them forever. A day's or month's file is deleted once all of it is older; a conversation's one file loses its lines older than that. Checked when Heidrun starts, when you change it, and each day as lines are written.
+- **Keep logs for (days)**: 14 by default, up to 365; 0 keeps them forever. A day's or month's file is deleted once all of it is older; a conversation's one file loses its lines older than that. Checked when Heidrun starts, when you change it, and each day as lines are written. In a log folder you chose, only `.txt` files in each network's folder are logs; anything else you keep there is left alone.
 - **Lines kept per buffer**: 800 by default, from 200 to 5000. How many lines each open buffer holds.
 
 ### Server history

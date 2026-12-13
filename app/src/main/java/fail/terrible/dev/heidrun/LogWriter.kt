@@ -619,7 +619,10 @@ class LogWriter(private val ctx: Context) {
         val netDirs = queryChildren(resolver, treeUri, rootDocId)
         for ((netDocId, netName, netMime) in netDirs) {
             if (netMime != Document.MIME_TYPE_DIR) continue
+            // Only what Heidrun writes there: .txt files, as the search reads. The folder is one
+            // someone picked, and may hold their own files and folders beside the logs.
             val files = queryChildren(resolver, treeUri, netDocId)
+                .filter { it.mime != Document.MIME_TYPE_DIR && it.name.trim().endsWith(".txt") }
             for ((fileDocId, _, _) in files) {
                 // Per file, so one document the provider objects to does not end the sweep.
                 runCatching {

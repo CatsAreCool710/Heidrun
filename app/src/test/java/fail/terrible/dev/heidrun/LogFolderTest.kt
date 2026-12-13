@@ -156,4 +156,21 @@ class LogFolderTest {
         log("#c", "written")
         assertEquals(listOf("written"), logs.readTail("Libera", "#c", 10, tree).map { it.substringAfterLast(' ') })
     }
+
+    @Test
+    fun onlyLogFilesAreSweptFromThePickedFolder() {
+        val old = System.currentTimeMillis() - 40 * day
+        log("#c", "recent")
+        logs.flushAll()
+        // Old files of someone's own, in the network's folder and in a folder beside it.
+        val photo = File(folder, "Libera/holiday.jpg").apply { writeText("x"); setLastModified(old) }
+        val inAlbum = File(folder, "Libera/album/one.jpg").apply { parentFile!!.mkdirs(); writeText("x") }
+        inAlbum.parentFile!!.setLastModified(old)
+        val letter = File(folder, "Documents/letter.pdf").apply { parentFile!!.mkdirs(); writeText("x"); setLastModified(old) }
+        logs.purgeOlderThan(30, tree)
+        assertTrue(photo.exists())
+        assertTrue(inAlbum.exists())
+        assertTrue(letter.exists())
+        assertEquals(listOf("recent"), logs.readTail("Libera", "#c", 10, tree).map { it.substringAfterLast(' ') })
+    }
 }

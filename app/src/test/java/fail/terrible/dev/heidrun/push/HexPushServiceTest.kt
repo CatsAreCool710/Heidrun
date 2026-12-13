@@ -242,4 +242,14 @@ class HexPushServiceTest {
     fun theZncFormIsDecoded() {
         assertEquals(mapOf("a" to "b c", "n" to "#x", "e" to ""), parseZncPushForm("a=b+c&n=%23x&e=&=nameless&bad=%zz\n"))
     }
+
+    @Test
+    fun aPrivateMessageVibratesAsOneAndAMentionAsAMention() {
+        settings({ copy(vibrateOnHighlight = true) })
+        val asPrivate = ArrayList<Boolean>()
+        service.vibrate = { _, private -> asPrivate += private }
+        push("@msgid=v1 :bob!b@host PRIVMSG me :hello there")
+        push("@msgid=v2 :bob!b@host PRIVMSG #chan :me: look")
+        assertEquals(listOf(true, false), asPrivate)
+    }
 }

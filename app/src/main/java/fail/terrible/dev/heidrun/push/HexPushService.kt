@@ -43,6 +43,10 @@ class HexPushService : PushService() {
 
     private val parser = IrcParser()
 
+    /** Vibrates for a notification, as a private message or as a mention; a test's records it. */
+    internal var vibrate: (fail.terrible.dev.heidrun.VibrateIntensity, Boolean) -> Unit =
+        { intensity, private -> vibrateForHighlight(applicationContext, intensity, private) }
+
     override fun onNewEndpoint(endpoint: PushEndpoint, instance: String) {
         // A distributor with no key set cannot receive encrypted pushes, and the spec
         // requires encryption, so an endpoint without keys is not usable.
@@ -234,9 +238,8 @@ class HexPushService : PushService() {
 
         // Nothing was posted when the connection had already notified for this message,
         // and buzzing for it would be the second alert the dedupe exists to prevent.
-        if (posted && policy.vibrate && !dndQuiet) {
-            vibrateForHighlight(applicationContext, policy.vibrateIntensity)
-        }
+        // A private message with its own pattern, as the connection vibrates for one.
+        if (posted && policy.vibrate && !dndQuiet) vibrate(policy.vibrateIntensity, !isChannel)
     }
 
     private fun notifyInvite(from: String, channel: String) {

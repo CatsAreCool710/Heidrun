@@ -310,7 +310,8 @@ internal object SettingsJson {
 
                 loggingEnabled = o.optBoolean("loggingEnabled", false),
                 logServerBuffer = o.optBoolean("logServerBuffer", false),
-                retentionDays = o.optInt("retentionDays", 14),
+                // A year at most, as its field allows and old logs are deleted by; 0 keeps them for ever.
+                retentionDays = o.optInt("retentionDays", 14).coerceIn(0, 365),
                 logSplit = runCatching { LogSplit.valueOf(o.optString("logSplit", "NONE")) }.getOrDefault(LogSplit.NONE),
                 logEvents = o.optBoolean("logEvents", true),
                 logQueries = o.optBoolean("logQueries", true),

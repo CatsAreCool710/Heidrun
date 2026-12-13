@@ -251,6 +251,25 @@ class VmSetCommandTest : VmTest() {
     }
 
     @Test
+    fun logsAreKeptForAYearAtMostSoMoreIsRefused() {
+        val h = app()
+        // 730 was taken and shown, while logs older than 365 days were deleted.
+        h.type("/set retention_days 730")
+        h.waitFor { h.lines("*server*").any { "730" in it && "retention_days" in it && "=" !in it } }
+        assertEquals(14, h.settings.retentionDays)
+        h.type("/set retention_days -1")
+        h.waitFor { h.lines("*server*").any { "-1" in it && "retention_days" in it && "=" !in it } }
+        assertEquals(14, h.settings.retentionDays)
+        h.type("/set retention_days 365")
+        h.waitFor { h.saidLine("retention_days = 365") }
+        assertEquals(365, h.settings.retentionDays)
+        // 0 keeps them for ever.
+        h.type("/set retention_days 0")
+        h.waitFor { h.saidLine("retention_days = 0") }
+        assertEquals(0, h.settings.retentionDays)
+    }
+
+    @Test
     fun chansetMuteForAWhile() {
         val h = app()
         h.join("#c", "me")

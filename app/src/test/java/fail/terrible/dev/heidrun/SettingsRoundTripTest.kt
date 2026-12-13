@@ -240,6 +240,16 @@ class SettingsRoundTripTest {
     }
 
     @Test
+    fun savedDaysToKeepLogsAreReadAsAYearAtMost() {
+        // What was used all along: more than 365 days deleted logs after 365.
+        assertEquals(365, SettingsJson.parseSettings("""{"retentionDays":730}""").retentionDays)
+        assertEquals(365, SettingsJson.parseSettings("""{"retentionDays":365}""").retentionDays)
+        // None or fewer has always meant for ever.
+        assertEquals(0, SettingsJson.parseSettings("""{"retentionDays":-3}""").retentionDays)
+        assertEquals(0, SettingsJson.parseSettings("""{"retentionDays":0}""").retentionDays)
+    }
+
+    @Test
     fun appVolumeStartsHalfwayAndKeepsWhatWasSaved() {
         assertEquals(0.5f, UiSettings().appSoundVolume)
         assertEquals(0.5f, SettingsJson.parseSettings("{}").appSoundVolume)

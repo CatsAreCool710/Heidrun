@@ -113,4 +113,16 @@ class VmNotificationsTest : VmTest() {
         h.hear(":alice!a@h PRIVMSG #c :back to normal")
         assertTrue(h.newSpeech().any { "back to normal" in it })
     }
+
+    @Test
+    fun withPrivateMessagesOffAPrivateMessageDoesntNotifyAsAMention() {
+        val h = app { copy(notifyOnPrivateMessages = false) }
+        h.join("#c", "alice")
+        h.background()
+        h.hear(":alice!a@h PRIVMSG me :quiet please")
+        assertFalse(h.notifications().toString(), h.notified("quiet please"))
+        // A mention in a channel still does.
+        h.hear(":alice!a@h PRIVMSG #c :me: over here")
+        assertTrue(h.notifications().toString(), h.notified("over here"))
+    }
 }

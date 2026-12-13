@@ -1739,7 +1739,7 @@ internal fun IrcViewModel.append(
     if (mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
         AppVisibility.isForeground && !st.settings.notifyWhileOpen && !senderNotifyIgnored &&
         !isBufferMuted(bufferKey) && !isHistory && from != null && !isFromMe &&
-        ((isPrivate && st.settings.notifyOnPrivateMessages) || (effectiveHighlight && st.settings.notifyOnHighlights))
+        (if (isPrivate) st.settings.notifyOnPrivateMessages else effectiveHighlight && st.settings.notifyOnHighlights)
     ) {
         playAlertSound(if (isPrivate) AppSound.PRIVATE else mentionSound, from)
     }
@@ -1803,7 +1803,9 @@ internal fun IrcViewModel.append(
                 }
                 if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = true)
             }
-            effectiveHighlight && st.settings.notifyOnHighlights -> {
+            // Not a private message: each one counts as a highlight, and with Private messages
+            // off it would notify here, as a mention.
+            effectiveHighlight && !isPrivate && st.settings.notifyOnHighlights -> {
                 val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, word = mentionSound == AppSound.HIGHLIGHT_WORD) }
                     .getOrDefault(false)
                 if (posted && ownSound && st.settings.playSoundOnHighlight) playAlertSound(mentionSound, from)

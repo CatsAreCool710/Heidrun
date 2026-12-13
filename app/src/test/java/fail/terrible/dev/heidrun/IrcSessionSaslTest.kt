@@ -258,4 +258,24 @@ class IrcSessionSaslTest {
         assertEquals("CAP END", a.last())
         assertTrue(a.none { it == "QUIT" })
     }
+
+    @Test
+    fun scramSuccessBeforeTheServerProvedItselfIsAFailedLogin() {
+        // A 903 after the first SCRAM step: nothing has shown the server knows the password.
+        val s = session(SaslMechanism.SCRAM_SHA_256, disconnectOnFail = true)
+        s.offered("SCRAM-SHA-256")
+        s.hear("AUTHENTICATE +")
+        val a = s.hear(":srv 903 me :SASL authentication successful")
+        quits(a)
+        assertTrue(a.said(R.string.session_scram_sig_failed))
+
+        // Carrying on without the login where the network says to, but not as logged in.
+        val off = session(SaslMechanism.SCRAM_SHA_256)
+        off.offered("SCRAM-SHA-256")
+        off.hear("AUTHENTICATE +")
+        val b = off.hear(":srv 903 me :SASL authentication successful")
+        assertEquals(listOf("CAP END"), b.sent())
+        assertEquals(1, b.count { it is IrcAction.EmitAuthFailed })
+        assertTrue(b.none { it is IrcAction.EmitStatus && it.text == "#${R.string.session_sasl_success}" })
+    }
 }

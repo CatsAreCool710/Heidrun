@@ -95,6 +95,8 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     private var saslStarted = false
     /** True once the server has said the login succeeded (903). */
     private var saslSucceeded = false
+    /** True once a SCRAM exchange has checked the server's signature, which proves it knows the password. */
+    private var scramVerified = false
 
     /**
      * The mechanism this exchange is actually using. Normally the configured one, but
@@ -254,6 +256,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         saslDone = false
         saslAuthFailedEmitted = false
         scram = null
+        scramVerified = false
         saslIncomingB64 = null
         ecdsaNameSent = false
         out += IrcAction.EmitStatus(tr(R.string.session_starting_sasl))
@@ -447,6 +450,21 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         when (m.command) {
             "903" -> {
                 saslDone = true; saslInProgress = false
+                // SCRAM is chosen because it proves the server: a success before its signature was
+                // checked comes from one that hasn't shown it knows the password, so it's a failed
+                // login, as a signature that doesn't verify is.
+                val scramMech = activeMechanism == SaslMechanism.SCRAM_SHA_256 || activeMechanism == SaslMechanism.SCRAM_SHA_512
+                if (scramMech && !scramVerified) {
+                    scram = null
+                    saslIncomingB64 = null
+                    out += IrcAction.EmitError(tr(R.string.session_scram_sig_failed))
+                    if (!saslAuthFailedEmitted) {
+                        saslAuthFailedEmitted = true
+                        out += IrcAction.EmitAuthFailed(tr(R.string.session_scram_sig_failed))
+                    }
+                    maybeCapEnd(out)
+                    return out
+                }
                 saslSucceeded = true
                 out += IrcAction.EmitStatus(tr(R.string.session_sasl_success))
                 maybeCapEnd(out)
@@ -959,6 +977,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                         out += IrcAction.EmitStatus(tr(R.string.session_scram_sig_verified))
                         out += IrcAction.Send("AUTHENTICATE +")
                         scram = null
+                        scramVerified = true
                     } else {
                         // Server signature verification failed (or server sent an "e=" error).
                         // Abort so the server doesn't hang waiting for our client-final, and

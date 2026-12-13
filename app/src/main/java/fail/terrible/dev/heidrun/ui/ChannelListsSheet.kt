@@ -71,9 +71,7 @@ import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.quietExtbanFor
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.KitField
@@ -100,7 +98,7 @@ internal fun ChannelListsSheet(
 ) {
     if (showChanListSheet && isChannel) {
         val banTimeFmt =
-            remember { SimpleDateFormat("EEE MMM dd HH:mm:ss yyyy", Locale.getDefault()) }
+            remember { java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.MEDIUM) }
 
         val listModes = state.connections[selNetId]?.listModes ?: "bqeI"
         val supportsExcept = listModes.contains('e')
@@ -310,7 +308,7 @@ internal fun ChannelListsSheet(
                                         val at = e.setAtMs?.let { banTimeFmt.format(Date(it)) }
                                         val meta = buildList {
                                             if (by != null) add(stringResource(R.string.chat_set_by, by))
-                                            if (at != null) add("at $at")
+                                            if (at != null) add(stringResource(R.string.chat_set_at, at))
                                         }.joinToString(" ")
                                         if (meta.isNotBlank()) {
                                             Text(meta, style = MaterialTheme.typography.bodySmall)

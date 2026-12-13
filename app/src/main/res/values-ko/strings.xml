@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">수신 채팅 제안</string>
     <string name="transfers_unknown_size">알 수 없는 크기</string>
     <string name="transfers_passive_port">패시브: 수락하면 Heidrun이 연결을 기다립니다</string>
+    <string name="transfers_passive">패시브</string>
     <string name="transfers_error">오류: %1$s</string>
     <string name="transfers_direction_in">수신</string>
     <string name="transfers_direction_out">발신</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">배경</string>
     <string name="chat_no_entries">항목 없음.</string>
     <string name="chat_set_by">%1$s이(가) 설정</string>
+    <string name="chat_set_at">%1$s</string>
     <string name="chat_refresh">새로 고침</string>
     <string name="chat_no_quiet_support">이 서버에서는 조용 목록이 지원되지 않습니다</string>
     <string name="chat_no_except_support">이 서버에서는 예외 목록이 지원되지 않습니다</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">SASL 시작 중…</string>
+    <string name="session_sasl_failed">SASL 인증에 실패했습니다</string>
+    <string name="session_sasl_mech_unsupported">SASL: 서버가 이 메커니즘을 지원하지 않습니다</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: 서버가 이 메커니즘을 지원하지 않습니다. 지원: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL 인증에 성공했습니다</string>
     <string name="session_sasl_not_offered">SASL: 이 서버는 SASL 로그인을 제공하지 않습니다.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">MONITOR 목록 (%1$s): %2$s</string>
     <string name="core_negotiating_caps">기능 협상 중…</string>
     <string name="core_legacy_encoding">구형 인코딩을 자동으로 감지했습니다: %1$s — 네트워크 설정에서 직접 지정할 수 있습니다</string>
+    <string name="enc_cyrillic">키릴 문자</string>
+    <string name="enc_western">서유럽어</string>
+    <string name="enc_central">중앙 유럽어</string>
+    <string name="enc_arabic">아랍어</string>
+    <string name="enc_turkish">터키어</string>
+    <string name="enc_greek">그리스어</string>
+    <string name="enc_hebrew">히브리어</string>
+    <string name="enc_chinese">중국어</string>
+    <string name="enc_japanese">일본어</string>
+    <string name="enc_korean">한국어</string>
     <string name="core_nick_in_use_alt">닉이 사용 중입니다. 대체 닉을 시도합니다: %1$s</string>
     <string name="core_nick_in_use_next">닉이 사용 중입니다. 시도합니다: %1$s</string>
     <string name="core_nick_erroneous_next">서버가 닉네임 %1$s을(를) 받아들이지 않습니다. 시도 중: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">%1$s의 주제: %2$s</string>
     <string name="vm_ev_topic_set_by">%1$s의 주제를 %3$s에 %2$s이(가) 설정했습니다</string>
     <string name="vm_ev_topic_changed_by">%1$s이(가) 주제를 다음으로 바꿨습니다: %2$s</string>
+    <string name="vm_topic_cleared">(주제 지움)</string>
     <string name="vm_ev_topic_changed">주제가 다음으로 바뀌었습니다: %1$s</string>
     <string name="vm_ev_unknown_time">알 수 없는 시각</string>
     <string name="vm_ev_your_host_now">이제 호스트는 %1$s@%2$s입니다</string>

@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">Вхідні пропозиції чату</string>
     <string name="transfers_unknown_size">невідомий розмір</string>
     <string name="transfers_passive_port">пасивний: Heidrun чекає на з\'єднання, коли ви приймете</string>
+    <string name="transfers_passive">пасивний</string>
     <string name="transfers_error">Помилка: %1$s</string>
     <string name="transfers_direction_in">Вхідний</string>
     <string name="transfers_direction_out">Вихідний</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">Тло</string>
     <string name="chat_no_entries">Записів немає.</string>
     <string name="chat_set_by">встановив %1$s</string>
+    <string name="chat_set_at">%1$s</string>
     <string name="chat_refresh">Оновити</string>
     <string name="chat_no_quiet_support">Списки заглушення не підтримуються на цьому сервері</string>
     <string name="chat_no_except_support">Списки винятків не підтримуються на цьому сервері</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">Запуск SASL…</string>
+    <string name="session_sasl_failed">Помилка автентифікації SASL</string>
+    <string name="session_sasl_mech_unsupported">SASL: сервер не підтримує цей механізм</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: сервер не підтримує цей механізм. Підтримує: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Автентифікація SASL успішна</string>
     <string name="session_sasl_not_offered">SASL: цей сервер не пропонує вхід через SASL.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">Список MONITOR (%1$s): %2$s</string>
     <string name="core_negotiating_caps">Узгодження можливостей…</string>
     <string name="core_legacy_encoding">Автоматично визначено старе кодування: %1$s — його можна задати явно в налаштуваннях мережі</string>
+    <string name="enc_cyrillic">Кирилиця</string>
+    <string name="enc_western">Західноєвропейська</string>
+    <string name="enc_central">Центральноєвропейська</string>
+    <string name="enc_arabic">Арабська</string>
+    <string name="enc_turkish">Турецька</string>
+    <string name="enc_greek">Грецька</string>
+    <string name="enc_hebrew">Іврит</string>
+    <string name="enc_chinese">Китайська</string>
+    <string name="enc_japanese">Японська</string>
+    <string name="enc_korean">Корейська</string>
     <string name="core_nick_in_use_alt">Нік зайнято; пробуємо альтернативний нік: %1$s</string>
     <string name="core_nick_in_use_next">Нік зайнято; пробуємо: %1$s</string>
     <string name="core_nick_erroneous_next">Сервер не приймає нік %1$s; пробую: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">Тема %1$s: %2$s</string>
     <string name="vm_ev_topic_set_by">Тему %1$s встановив %2$s о %3$s</string>
     <string name="vm_ev_topic_changed_by">%1$s змінив тему на: %2$s</string>
+    <string name="vm_topic_cleared">(тему очищено)</string>
     <string name="vm_ev_topic_changed">Тему змінено на: %1$s</string>
     <string name="vm_ev_unknown_time">невідомий час</string>
     <string name="vm_ev_your_host_now">Ваш хост тепер %1$s@%2$s</string>

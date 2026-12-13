@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">Inkomende chatverzoeken</string>
     <string name="transfers_unknown_size">onbekende grootte</string>
     <string name="transfers_passive_port">passief: Heidrun luistert als je accepteert</string>
+    <string name="transfers_passive">passief</string>
     <string name="transfers_error">Fout: %1$s</string>
     <string name="transfers_direction_in">Inkomend</string>
     <string name="transfers_direction_out">Uitgaand</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">Achtergrond</string>
     <string name="chat_no_entries">Geen vermeldingen.</string>
     <string name="chat_set_by">ingesteld door %1$s</string>
+    <string name="chat_set_at">op %1$s</string>
     <string name="chat_refresh">Vernieuwen</string>
     <string name="chat_no_quiet_support">Stille lijsten worden niet ondersteund op deze server</string>
     <string name="chat_no_except_support">Uitzonderingslijsten worden niet ondersteund op deze server</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">SASL starten…</string>
+    <string name="session_sasl_failed">SASL-authenticatie mislukt</string>
+    <string name="session_sasl_mech_unsupported">SASL: de server ondersteunt dit mechanisme niet</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: de server ondersteunt dit mechanisme niet. Wel ondersteund: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL-authenticatie geslaagd</string>
     <string name="session_sasl_not_offered">SASL: deze server biedt geen SASL-login aan.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">MONITOR-lijst (%1$s): %2$s</string>
     <string name="core_negotiating_caps">Capabilities onderhandelen…</string>
     <string name="core_legacy_encoding">Automatisch herkende verouderde codering: %1$s — je kunt dit expliciet instellen in de netwerkinstellingen</string>
+    <string name="enc_cyrillic">Cyrillisch</string>
+    <string name="enc_western">West-Europees</string>
+    <string name="enc_central">Centraal-Europees</string>
+    <string name="enc_arabic">Arabisch</string>
+    <string name="enc_turkish">Turks</string>
+    <string name="enc_greek">Grieks</string>
+    <string name="enc_hebrew">Hebreeuws</string>
+    <string name="enc_chinese">Chinees</string>
+    <string name="enc_japanese">Japans</string>
+    <string name="enc_korean">Koreaans</string>
     <string name="core_nick_in_use_alt">Nick in gebruik; alternatieve nick proberen: %1$s</string>
     <string name="core_nick_in_use_next">Nick in gebruik; proberen: %1$s</string>
     <string name="core_nick_erroneous_next">De server accepteert de nick %1$s niet; probeer: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">Onderwerp voor %1$s is: %2$s</string>
     <string name="vm_ev_topic_set_by">Onderwerp voor %1$s ingesteld door %2$s op %3$s</string>
     <string name="vm_ev_topic_changed_by">%1$s heeft het onderwerp gewijzigd in: %2$s</string>
+    <string name="vm_topic_cleared">(onderwerp gewist)</string>
     <string name="vm_ev_topic_changed">Onderwerp gewijzigd in: %1$s</string>
     <string name="vm_ev_unknown_time">onbekend tijdstip</string>
     <string name="vm_ev_your_host_now">Je host is nu %1$s@%2$s</string>

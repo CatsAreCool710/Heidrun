@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">收到的聊天邀请</string>
     <string name="transfers_unknown_size">大小未知</string>
     <string name="transfers_passive_port">被动：接受后由 Heidrun 等待连接</string>
+    <string name="transfers_passive">被动</string>
     <string name="transfers_error">错误: %1$s</string>
     <string name="transfers_direction_in">传入</string>
     <string name="transfers_direction_out">传出</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">背景</string>
     <string name="chat_no_entries">无条目。</string>
     <string name="chat_set_by">由 %1$s 设置</string>
+    <string name="chat_set_at">%1$s</string>
     <string name="chat_refresh">刷新</string>
     <string name="chat_no_quiet_support">此服务器不支持静音列表</string>
     <string name="chat_no_except_support">此服务器不支持例外列表</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">正在启动 SASL…</string>
+    <string name="session_sasl_failed">SASL 认证失败</string>
+    <string name="session_sasl_mech_unsupported">SASL：服务器不支持此机制</string>
+    <string name="session_sasl_mech_unsupported_list">SASL：服务器不支持此机制。支持：%1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL 认证成功</string>
     <string name="session_sasl_not_offered">SASL：此服务器不提供 SASL 登录。</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">MONITOR 列表（%1$s）：%2$s</string>
     <string name="core_negotiating_caps">正在协商能力…</string>
     <string name="core_legacy_encoding">已自动检测到旧式字符编码：%1$s — 你可以在网络设置中明确指定</string>
+    <string name="enc_cyrillic">西里尔文</string>
+    <string name="enc_western">西欧</string>
+    <string name="enc_central">中欧</string>
+    <string name="enc_arabic">阿拉伯文</string>
+    <string name="enc_turkish">土耳其文</string>
+    <string name="enc_greek">希腊文</string>
+    <string name="enc_hebrew">希伯来文</string>
+    <string name="enc_chinese">中文</string>
+    <string name="enc_japanese">日文</string>
+    <string name="enc_korean">韩文</string>
     <string name="core_nick_in_use_alt">昵称已被占用；正在尝试备用昵称：%1$s</string>
     <string name="core_nick_in_use_next">昵称已被占用；正在尝试：%1$s</string>
     <string name="core_nick_erroneous_next">服务器不接受昵称 %1$s；正在尝试：%2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">%1$s 的主题：%2$s</string>
     <string name="vm_ev_topic_set_by">%1$s 的主题由 %2$s 于 %3$s 设置</string>
     <string name="vm_ev_topic_changed_by">%1$s 将主题改为：%2$s</string>
+    <string name="vm_topic_cleared">（主题已清除）</string>
     <string name="vm_ev_topic_changed">主题已改为：%1$s</string>
     <string name="vm_ev_unknown_time">时间未知</string>
     <string name="vm_ev_your_host_now">你的主机现在是 %1$s@%2$s</string>

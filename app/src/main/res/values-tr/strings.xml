@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">Gelen sohbet teklifleri</string>
     <string name="transfers_unknown_size">bilinmeyen boyut</string>
     <string name="transfers_passive_port">pasif: kabul ettiğinizde Heidrun dinler</string>
+    <string name="transfers_passive">pasif</string>
     <string name="transfers_error">Hata: %1$s</string>
     <string name="transfers_direction_in">Gelen</string>
     <string name="transfers_direction_out">Giden</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">Arka plan</string>
     <string name="chat_no_entries">Giriş yok.</string>
     <string name="chat_set_by">%1$s tarafından ayarlandı</string>
+    <string name="chat_set_at">%1$s</string>
     <string name="chat_refresh">Yenile</string>
     <string name="chat_no_quiet_support">Sessiz listeler bu sunucuda desteklenmiyor</string>
     <string name="chat_no_except_support">Özel listeler bu sunucuda desteklenmiyor</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">SASL başlatılıyor…</string>
+    <string name="session_sasl_failed">SASL kimlik doğrulaması başarısız oldu</string>
+    <string name="session_sasl_mech_unsupported">SASL: sunucu bu mekanizmayı desteklemiyor</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: sunucu bu mekanizmayı desteklemiyor. Desteklediği: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL kimlik doğrulaması başarılı</string>
     <string name="session_sasl_not_offered">SASL: bu sunucu SASL ile giriş sunmuyor.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">MONITOR listesi (%1$s): %2$s</string>
     <string name="core_negotiating_caps">Yetenekler görüşülüyor…</string>
     <string name="core_legacy_encoding">Eski kodlama otomatik algılandı: %1$s — bunu Ağ Ayarları bölümünde açıkça belirtebilirsiniz</string>
+    <string name="enc_cyrillic">Kiril</string>
+    <string name="enc_western">Batı Avrupa</string>
+    <string name="enc_central">Orta Avrupa</string>
+    <string name="enc_arabic">Arapça</string>
+    <string name="enc_turkish">Türkçe</string>
+    <string name="enc_greek">Yunanca</string>
+    <string name="enc_hebrew">İbranice</string>
+    <string name="enc_chinese">Çince</string>
+    <string name="enc_japanese">Japonca</string>
+    <string name="enc_korean">Korece</string>
     <string name="core_nick_in_use_alt">Nick kullanımda; alternatif nick deneniyor: %1$s</string>
     <string name="core_nick_in_use_next">Nick kullanımda; deneniyor: %1$s</string>
     <string name="core_nick_erroneous_next">Sunucu %1$s takma adını kabul etmiyor; deneniyor: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">%1$s konusu: %2$s</string>
     <string name="vm_ev_topic_set_by">%1$s konusunu %2$s şu zamanda ayarladı: %3$s</string>
     <string name="vm_ev_topic_changed_by">%1$s konuyu şöyle değiştirdi: %2$s</string>
+    <string name="vm_topic_cleared">(konu temizlendi)</string>
     <string name="vm_ev_topic_changed">Konu şöyle değiştirildi: %1$s</string>
     <string name="vm_ev_unknown_time">bilinmeyen zaman</string>
     <string name="vm_ev_your_host_now">Ana makineniz artık: %1$s@%2$s</string>

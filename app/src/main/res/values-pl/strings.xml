@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">Przychodzące oferty chatu</string>
     <string name="transfers_unknown_size">nieznany rozmiar</string>
     <string name="transfers_passive_port">pasywny: Heidrun nasłuchuje po akceptacji</string>
+    <string name="transfers_passive">pasywny</string>
     <string name="transfers_error">Błąd: %1$s</string>
     <string name="transfers_direction_in">Przychodzący</string>
     <string name="transfers_direction_out">Wychodzący</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">Tło</string>
     <string name="chat_no_entries">Brak wpisów.</string>
     <string name="chat_set_by">ustawiony przez %1$s</string>
+    <string name="chat_set_at">%1$s</string>
     <string name="chat_refresh">Odśwież</string>
     <string name="chat_no_quiet_support">Ciche listy nie są obsługiwane na tym serwerze</string>
     <string name="chat_no_except_support">Listy wyjątków nie są obsługiwane na tym serwerze</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">Uruchamianie SASL…</string>
+    <string name="session_sasl_failed">Uwierzytelnianie SASL nie powiodło się</string>
+    <string name="session_sasl_mech_unsupported">SASL: serwer nie obsługuje tego mechanizmu</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: serwer nie obsługuje tego mechanizmu. Obsługuje: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Uwierzytelnianie SASL powiodło się</string>
     <string name="session_sasl_not_offered">SASL: ten serwer nie oferuje logowania przez SASL.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">Lista MONITOR (%1$s): %2$s</string>
     <string name="core_negotiating_caps">Negocjowanie możliwości…</string>
     <string name="core_legacy_encoding">Automatycznie wykryto starsze kodowanie: %1$s — możesz je wskazać wprost w ustawieniach sieci</string>
+    <string name="enc_cyrillic">Cyrylica</string>
+    <string name="enc_western">Zachodnioeuropejskie</string>
+    <string name="enc_central">Środkowoeuropejskie</string>
+    <string name="enc_arabic">Arabski</string>
+    <string name="enc_turkish">Turecki</string>
+    <string name="enc_greek">Grecki</string>
+    <string name="enc_hebrew">Hebrajski</string>
+    <string name="enc_chinese">Chiński</string>
+    <string name="enc_japanese">Japoński</string>
+    <string name="enc_korean">Koreański</string>
     <string name="core_nick_in_use_alt">Nick zajęty; próba nicka zapasowego: %1$s</string>
     <string name="core_nick_in_use_next">Nick zajęty; próba: %1$s</string>
     <string name="core_nick_erroneous_next">Serwer nie przyjmuje nicka %1$s; próbuję: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">Temat kanału %1$s: %2$s</string>
     <string name="vm_ev_topic_set_by">Temat kanału %1$s ustawił %2$s o %3$s</string>
     <string name="vm_ev_topic_changed_by">%1$s zmienił temat na: %2$s</string>
+    <string name="vm_topic_cleared">(temat wyczyszczony)</string>
     <string name="vm_ev_topic_changed">Zmieniono temat na: %1$s</string>
     <string name="vm_ev_unknown_time">nieznany czas</string>
     <string name="vm_ev_your_host_now">Twój host to teraz %1$s@%2$s</string>

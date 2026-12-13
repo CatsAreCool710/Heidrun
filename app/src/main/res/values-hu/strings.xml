@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">Bejövő csevegési kérelmek</string>
     <string name="transfers_unknown_size">ismeretlen méret</string>
     <string name="transfers_passive_port">passzív: a Heidrun figyel, ha elfogadod</string>
+    <string name="transfers_passive">passzív</string>
     <string name="transfers_error">Hiba: %1$s</string>
     <string name="transfers_direction_in">Bejövő</string>
     <string name="transfers_direction_out">Kimenő</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">Háttér</string>
     <string name="chat_no_entries">Nincs bejegyzés.</string>
     <string name="chat_set_by">beállította: %1$s</string>
+    <string name="chat_set_at">ekkor: %1$s</string>
     <string name="chat_refresh">Frissítés</string>
     <string name="chat_no_quiet_support">Ez a szerver nem támogat Némítás listát</string>
     <string name="chat_no_except_support">Ez a szerver nem támogat Kivétel listát</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">SASL indítása…</string>
+    <string name="session_sasl_failed">A SASL-hitelesítés sikertelen</string>
+    <string name="session_sasl_mech_unsupported">SASL: a szerver nem támogatja ezt a mechanizmust</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: a szerver nem támogatja ezt a mechanizmust. Ezeket támogatja: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">A SASL hitelesítés sikerült</string>
     <string name="session_sasl_not_offered">SASL: ez a kiszolgáló nem kínál SASL-bejelentkezést.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">MONITOR lista (%1$s): %2$s</string>
     <string name="core_negotiating_caps">Képességek egyeztetése…</string>
     <string name="core_legacy_encoding">Automatikusan felismert régi kódolás: %1$s — ezt kifejezetten beállíthatod a Hálózati beállításokban</string>
+    <string name="enc_cyrillic">Cirill</string>
+    <string name="enc_western">Nyugat-európai</string>
+    <string name="enc_central">Közép-európai</string>
+    <string name="enc_arabic">Arab</string>
+    <string name="enc_turkish">Török</string>
+    <string name="enc_greek">Görög</string>
+    <string name="enc_hebrew">Héber</string>
+    <string name="enc_chinese">Kínai</string>
+    <string name="enc_japanese">Japán</string>
+    <string name="enc_korean">Koreai</string>
     <string name="core_nick_in_use_alt">A becenév foglalt; másodlagos becenév kipróbálása: %1$s</string>
     <string name="core_nick_in_use_next">A becenév foglalt; kipróbálás: %1$s</string>
     <string name="core_nick_erroneous_next">A szerver nem fogadja el a(z) %1$s nicknevet; próbálkozás ezzel: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">A topik ehhez: %1$s: %2$s</string>
     <string name="vm_ev_topic_set_by">A topikot ehhez: %1$s %2$s állította be ekkor: %3$s</string>
     <string name="vm_ev_topic_changed_by">%1$s erre változtatta a topikot: %2$s</string>
+    <string name="vm_topic_cleared">(a topik törölve)</string>
     <string name="vm_ev_topic_changed">A topik erre változott: %1$s</string>
     <string name="vm_ev_unknown_time">ismeretlen időpont</string>
     <string name="vm_ev_your_host_now">A gépneved mostantól: %1$s@%2$s</string>

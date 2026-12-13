@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">受信チャットオファー</string>
     <string name="transfers_unknown_size">サイズ不明</string>
     <string name="transfers_passive_port">パッシブ: 承諾すると Heidrun が接続を待ちます</string>
+    <string name="transfers_passive">パッシブ</string>
     <string name="transfers_error">エラー: %1$s</string>
     <string name="transfers_direction_in">受信</string>
     <string name="transfers_direction_out">送信</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">背景</string>
     <string name="chat_no_entries">エントリなし。</string>
     <string name="chat_set_by">%1$sによって設定</string>
+    <string name="chat_set_at">%1$s</string>
     <string name="chat_refresh">更新</string>
     <string name="chat_no_quiet_support">このサーバーではquietリストはサポートされていません</string>
     <string name="chat_no_except_support">このサーバーでは例外リストはサポートされていません</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">SASL を開始しています…</string>
+    <string name="session_sasl_failed">SASL 認証に失敗しました</string>
+    <string name="session_sasl_mech_unsupported">SASL: サーバーはこのメカニズムに対応していません</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: サーバーはこのメカニズムに対応していません。対応: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">SASL 認証に成功しました</string>
     <string name="session_sasl_not_offered">SASL: このサーバーは SASL ログインに対応していません。</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">MONITOR リスト (%1$s): %2$s</string>
     <string name="core_negotiating_caps">機能を交渉しています…</string>
     <string name="core_legacy_encoding">古い文字コードを自動検出しました: %1$s — ネットワーク設定で明示的に指定できます</string>
+    <string name="enc_cyrillic">キリル文字</string>
+    <string name="enc_western">西ヨーロッパ言語</string>
+    <string name="enc_central">中央ヨーロッパ言語</string>
+    <string name="enc_arabic">アラビア語</string>
+    <string name="enc_turkish">トルコ語</string>
+    <string name="enc_greek">ギリシャ語</string>
+    <string name="enc_hebrew">ヘブライ語</string>
+    <string name="enc_chinese">中国語</string>
+    <string name="enc_japanese">日本語</string>
+    <string name="enc_korean">韓国語</string>
     <string name="core_nick_in_use_alt">ニックが使用中です。代替ニックを試します: %1$s</string>
     <string name="core_nick_in_use_next">ニックが使用中です。試します: %1$s</string>
     <string name="core_nick_erroneous_next">サーバーはニックネーム %1$s を受け付けません。次を試します: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">%1$s のトピック: %2$s</string>
     <string name="vm_ev_topic_set_by">%1$s のトピックは %3$s に %2$s が設定しました</string>
     <string name="vm_ev_topic_changed_by">%1$s がトピックを次に変更しました: %2$s</string>
+    <string name="vm_topic_cleared">(トピックを消去)</string>
     <string name="vm_ev_topic_changed">トピックが次に変わりました: %1$s</string>
     <string name="vm_ev_unknown_time">不明な時刻</string>
     <string name="vm_ev_your_host_now">ホストが %1$s@%2$s になりました</string>

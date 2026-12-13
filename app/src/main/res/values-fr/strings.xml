@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">Offres de chat entrantes</string>
     <string name="transfers_unknown_size">taille inconnue</string>
     <string name="transfers_passive_port">passif : Heidrun écoute quand vous acceptez</string>
+    <string name="transfers_passive">passif</string>
     <string name="transfers_error">Erreur : %1$s</string>
     <string name="transfers_direction_in">Entrant</string>
     <string name="transfers_direction_out">Sortant</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">Arrière-plan</string>
     <string name="chat_no_entries">Aucune entrée.</string>
     <string name="chat_set_by">défini par %1$s</string>
+    <string name="chat_set_at">le %1$s</string>
     <string name="chat_refresh">Actualiser</string>
     <string name="chat_no_quiet_support">Les listes de silence ne sont pas prises en charge sur ce serveur</string>
     <string name="chat_no_except_support">Les listes d\'exceptions ne sont pas prises en charge sur ce serveur</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL : %1$s</string>
     <string name="session_cap_ack">CAP ACK : %1$s</string>
     <string name="session_starting_sasl">Démarrage de SASL…</string>
+    <string name="session_sasl_failed">Échec de l\'authentification SASL</string>
+    <string name="session_sasl_mech_unsupported">SASL : le serveur ne prend pas en charge ce mécanisme</string>
+    <string name="session_sasl_mech_unsupported_list">SASL : le serveur ne prend pas en charge ce mécanisme. Il prend en charge : %1$s</string>
     <string name="session_cap_nak">CAP NAK : %1$s</string>
     <string name="session_sasl_success">Authentification SASL réussie</string>
     <string name="session_sasl_not_offered">SASL : ce serveur ne propose pas la connexion au compte par SASL.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">Liste MONITOR (%1$s) : %2$s</string>
     <string name="core_negotiating_caps">Négociation des capacités…</string>
     <string name="core_legacy_encoding">Encodage hérité détecté automatiquement : %1$s — vous pouvez le définir explicitement dans les paramètres du réseau</string>
+    <string name="enc_cyrillic">Cyrillique</string>
+    <string name="enc_western">Europe occidentale</string>
+    <string name="enc_central">Europe centrale</string>
+    <string name="enc_arabic">Arabe</string>
+    <string name="enc_turkish">Turc</string>
+    <string name="enc_greek">Grec</string>
+    <string name="enc_hebrew">Hébreu</string>
+    <string name="enc_chinese">Chinois</string>
+    <string name="enc_japanese">Japonais</string>
+    <string name="enc_korean">Coréen</string>
     <string name="core_nick_in_use_alt">Pseudo déjà utilisé ; essai du pseudo de secours : %1$s</string>
     <string name="core_nick_in_use_next">Pseudo déjà utilisé ; essai de : %1$s</string>
     <string name="core_nick_erroneous_next">Le serveur n\'accepte pas le pseudo %1$s ; essai : %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">Sujet de %1$s : %2$s</string>
     <string name="vm_ev_topic_set_by">Sujet de %1$s défini par %2$s le %3$s</string>
     <string name="vm_ev_topic_changed_by">%1$s a changé le sujet en : %2$s</string>
+    <string name="vm_topic_cleared">(sujet effacé)</string>
     <string name="vm_ev_topic_changed">Sujet changé en : %1$s</string>
     <string name="vm_ev_unknown_time">date inconnue</string>
     <string name="vm_ev_your_host_now">Votre hôte est maintenant %1$s@%2$s</string>

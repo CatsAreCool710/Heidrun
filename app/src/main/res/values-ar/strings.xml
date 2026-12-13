@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">عروض الدردشة الواردة</string>
     <string name="transfers_unknown_size">حجم غير معروف</string>
     <string name="transfers_passive_port">سلبي: يستمع Heidrun عند القبول</string>
+    <string name="transfers_passive">سلبي</string>
     <string name="transfers_error">خطأ: %1$s</string>
     <string name="transfers_direction_in">وارد</string>
     <string name="transfers_direction_out">صادر</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">الخلفية</string>
     <string name="chat_no_entries">لا توجد إدخالات.</string>
     <string name="chat_set_by">تم التعيين بواسطة %1$s</string>
+    <string name="chat_set_at">في %1$s</string>
     <string name="chat_refresh">تحديث</string>
     <string name="chat_no_quiet_support">قوائم الصمت غير مدعومة على هذا الخادم</string>
     <string name="chat_no_except_support">قوائم الاستثناءات غير مدعومة على هذا الخادم</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">‏CAP DEL: %1$s</string>
     <string name="session_cap_ack">‏CAP ACK: %1$s</string>
     <string name="session_starting_sasl">بدء SASL…</string>
+    <string name="session_sasl_failed">فشلت مصادقة SASL</string>
+    <string name="session_sasl_mech_unsupported">SASL: الخادم لا يدعم هذه الآلية</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: الخادم لا يدعم هذه الآلية. يدعم: %1$s</string>
     <string name="session_cap_nak">‏CAP NAK: %1$s</string>
     <string name="session_sasl_success">نجحت مصادقة SASL</string>
     <string name="session_sasl_not_offered">SASL: هذا الخادم لا يوفّر تسجيل الدخول عبر SASL.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">قائمة MONITOR (%1$s): %2$s</string>
     <string name="core_negotiating_caps">جارٍ التفاوض على القدرات…</string>
     <string name="core_legacy_encoding">تم رصد ترميز قديم تلقائياً: %1$s — يمكنك تحديده صراحةً في إعدادات الشبكة</string>
+    <string name="enc_cyrillic">السيريلية</string>
+    <string name="enc_western">أوروبا الغربية</string>
+    <string name="enc_central">أوروبا الوسطى</string>
+    <string name="enc_arabic">العربية</string>
+    <string name="enc_turkish">التركية</string>
+    <string name="enc_greek">اليونانية</string>
+    <string name="enc_hebrew">العبرية</string>
+    <string name="enc_chinese">الصينية</string>
+    <string name="enc_japanese">اليابانية</string>
+    <string name="enc_korean">الكورية</string>
     <string name="core_nick_in_use_alt">النيك مستخدم؛ تجربة النيك البديل: %1$s</string>
     <string name="core_nick_in_use_next">النيك مستخدم؛ جارٍ تجربة: %1$s</string>
     <string name="core_nick_erroneous_next">لا يقبل الخادم الاسم المستعار %1$s؛ جارٍ تجربة: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">موضوع %1$s هو: %2$s</string>
     <string name="vm_ev_topic_set_by">ضبط %2$s موضوع %1$s في %3$s</string>
     <string name="vm_ev_topic_changed_by">غيّر %1$s الموضوع إلى: %2$s</string>
+    <string name="vm_topic_cleared">(تم مسح الموضوع)</string>
     <string name="vm_ev_topic_changed">تغيّر الموضوع إلى: %1$s</string>
     <string name="vm_ev_unknown_time">وقت غير معروف</string>
     <string name="vm_ev_your_host_now">مضيفك الآن هو %1$s@%2$s</string>

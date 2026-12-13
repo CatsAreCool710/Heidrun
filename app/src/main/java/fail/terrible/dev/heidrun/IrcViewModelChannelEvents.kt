@@ -681,7 +681,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             if (!ev.isHistory && showsEvent(chanKey, ChannelEventKind.TOPIC)) {
                 if (bufferSoundsFor(chanKey) && (ev.setter == null || !isMyNick(netId, ev.setter))) playAppSound(AppSound.TOPIC, ev.setter)
                 // Append a status line so the change is visible in the buffer.
-                val topicText = ev.topic?.takeIf { it.isNotBlank() } ?: "(topic cleared)"
+                val topicText = ev.topic?.takeIf { it.isNotBlank() } ?: appContext.getString(R.string.vm_topic_cleared)
                 val line = if (ev.setter != null)
                     "* " + appContext.getString(R.string.vm_ev_topic_changed_by, ev.setter, topicText)
                 else

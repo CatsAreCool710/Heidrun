@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">Входящие предложения чата</string>
     <string name="transfers_unknown_size">неизвестный размер</string>
     <string name="transfers_passive_port">пассивный: Heidrun ждёт подключения, когда вы примете</string>
+    <string name="transfers_passive">пассивный</string>
     <string name="transfers_error">Ошибка: %1$s</string>
     <string name="transfers_direction_in">Входящий</string>
     <string name="transfers_direction_out">Исходящий</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">Фон</string>
     <string name="chat_no_entries">Нет записей.</string>
     <string name="chat_set_by">установлено %1$s</string>
+    <string name="chat_set_at">%1$s</string>
     <string name="chat_refresh">Обновить</string>
     <string name="chat_no_quiet_support">Списки тишины не поддерживаются этим сервером</string>
     <string name="chat_no_except_support">Списки исключений не поддерживаются этим сервером</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">Запуск SASL…</string>
+    <string name="session_sasl_failed">Ошибка аутентификации SASL</string>
+    <string name="session_sasl_mech_unsupported">SASL: сервер не поддерживает этот механизм</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: сервер не поддерживает этот механизм. Поддерживает: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Аутентификация SASL прошла успешно</string>
     <string name="session_sasl_not_offered">SASL: этот сервер не предлагает вход через SASL.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">Список MONITOR (%1$s): %2$s</string>
     <string name="core_negotiating_caps">Согласование возможностей…</string>
     <string name="core_legacy_encoding">Автоматически определена устаревшая кодировка: %1$s — её можно задать явно в настройках сети</string>
+    <string name="enc_cyrillic">Кириллица</string>
+    <string name="enc_western">Западноевропейская</string>
+    <string name="enc_central">Центральноевропейская</string>
+    <string name="enc_arabic">Арабская</string>
+    <string name="enc_turkish">Турецкая</string>
+    <string name="enc_greek">Греческая</string>
+    <string name="enc_hebrew">Иврит</string>
+    <string name="enc_chinese">Китайская</string>
+    <string name="enc_japanese">Японская</string>
+    <string name="enc_korean">Корейская</string>
     <string name="core_nick_in_use_alt">Ник занят; пробуем альтернативный ник: %1$s</string>
     <string name="core_nick_in_use_next">Ник занят; пробуем: %1$s</string>
     <string name="core_nick_erroneous_next">Сервер не принимает ник %1$s; пробую: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">Тема %1$s: %2$s</string>
     <string name="vm_ev_topic_set_by">Тему %1$s установил %2$s в %3$s</string>
     <string name="vm_ev_topic_changed_by">%1$s изменил тему на: %2$s</string>
+    <string name="vm_topic_cleared">(тема очищена)</string>
     <string name="vm_ev_topic_changed">Тема изменена на: %1$s</string>
     <string name="vm_ev_unknown_time">неизвестное время</string>
     <string name="vm_ev_your_host_now">Ваш хост теперь %1$s@%2$s</string>

@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">Ofertas de chat recebidas</string>
     <string name="transfers_unknown_size">tamanho desconhecido</string>
     <string name="transfers_passive_port">passivo: o Heidrun escuta quando você aceita</string>
+    <string name="transfers_passive">passivo</string>
     <string name="transfers_error">Erro: %1$s</string>
     <string name="transfers_direction_in">Recebido</string>
     <string name="transfers_direction_out">Enviado</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">Fundo</string>
     <string name="chat_no_entries">Sem entradas.</string>
     <string name="chat_set_by">definido por %1$s</string>
+    <string name="chat_set_at">em %1$s</string>
     <string name="chat_refresh">Atualizar</string>
     <string name="chat_no_quiet_support">Listas silenciosas não suportadas neste servidor</string>
     <string name="chat_no_except_support">Listas de exceções não suportadas neste servidor</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">A iniciar o SASL…</string>
+    <string name="session_sasl_failed">Falha na autenticação SASL</string>
+    <string name="session_sasl_mech_unsupported">SASL: o servidor não suporta este mecanismo</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: o servidor não suporta este mecanismo. Suporta: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Autenticação SASL bem-sucedida</string>
     <string name="session_sasl_not_offered">SASL: este servidor não oferece login por SASL.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">Lista MONITOR (%1$s): %2$s</string>
     <string name="core_negotiating_caps">A negociar as capacidades…</string>
     <string name="core_legacy_encoding">Codificação antiga detetada automaticamente: %1$s — pode defini-la explicitamente nas definições de rede</string>
+    <string name="enc_cyrillic">Cirílico</string>
+    <string name="enc_western">Europa Ocidental</string>
+    <string name="enc_central">Europa Central</string>
+    <string name="enc_arabic">Árabe</string>
+    <string name="enc_turkish">Turco</string>
+    <string name="enc_greek">Grego</string>
+    <string name="enc_hebrew">Hebraico</string>
+    <string name="enc_chinese">Chinês</string>
+    <string name="enc_japanese">Japonês</string>
+    <string name="enc_korean">Coreano</string>
     <string name="core_nick_in_use_alt">Nick em uso; a tentar o nick alternativo: %1$s</string>
     <string name="core_nick_in_use_next">Nick em uso; a tentar: %1$s</string>
     <string name="core_nick_erroneous_next">O servidor não aceita o nick %1$s; tentando: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">O tópico de %1$s é: %2$s</string>
     <string name="vm_ev_topic_set_by">Tópico de %1$s definido por %2$s em %3$s</string>
     <string name="vm_ev_topic_changed_by">%1$s alterou o tópico para: %2$s</string>
+    <string name="vm_topic_cleared">(tópico removido)</string>
     <string name="vm_ev_topic_changed">Tópico alterado para: %1$s</string>
     <string name="vm_ev_unknown_time">hora desconhecida</string>
     <string name="vm_ev_your_host_now">O seu host é agora %1$s@%2$s</string>

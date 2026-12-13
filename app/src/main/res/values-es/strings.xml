@@ -1173,6 +1173,7 @@
     <string name="transfers_chat_offers_section">Ofertas de chat entrantes</string>
     <string name="transfers_unknown_size">tamaño desconocido</string>
     <string name="transfers_passive_port">pasivo: Heidrun escucha cuando aceptas</string>
+    <string name="transfers_passive">pasivo</string>
     <string name="transfers_error">Error: %1$s</string>
     <string name="transfers_direction_in">Entrante</string>
     <string name="transfers_direction_out">Saliente</string>
@@ -1677,6 +1678,7 @@
     <string name="chat_bg_colour">Fondo</string>
     <string name="chat_no_entries">Sin entradas.</string>
     <string name="chat_set_by">establecido por %1$s</string>
+    <string name="chat_set_at">el %1$s</string>
     <string name="chat_refresh">Actualizar</string>
     <string name="chat_no_quiet_support">Las listas silenciosas no son compatibles en este servidor</string>
     <string name="chat_no_except_support">Listas de excepciones no soportadas en este servidor</string>
@@ -2089,6 +2091,9 @@
     <string name="session_cap_del">CAP DEL: %1$s</string>
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">Iniciando SASL…</string>
+    <string name="session_sasl_failed">Falló la autenticación SASL</string>
+    <string name="session_sasl_mech_unsupported">SASL: el servidor no admite este mecanismo</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: el servidor no admite este mecanismo. Admite: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">Autenticación SASL correcta</string>
     <string name="session_sasl_not_offered">SASL: este servidor no ofrece inicio de sesión con SASL.</string>
@@ -2145,6 +2150,16 @@
     <string name="core_monitor_list">Lista MONITOR (%1$s): %2$s</string>
     <string name="core_negotiating_caps">Negociando capacidades…</string>
     <string name="core_legacy_encoding">Codificación antigua detectada automáticamente: %1$s — puedes fijarla en los ajustes de red</string>
+    <string name="enc_cyrillic">Cirílico</string>
+    <string name="enc_western">Europa occidental</string>
+    <string name="enc_central">Europa central</string>
+    <string name="enc_arabic">Árabe</string>
+    <string name="enc_turkish">Turco</string>
+    <string name="enc_greek">Griego</string>
+    <string name="enc_hebrew">Hebreo</string>
+    <string name="enc_chinese">Chino</string>
+    <string name="enc_japanese">Japonés</string>
+    <string name="enc_korean">Coreano</string>
     <string name="core_nick_in_use_alt">Nick en uso; probando con el nick alternativo: %1$s</string>
     <string name="core_nick_in_use_next">Nick en uso; probando con: %1$s</string>
     <string name="core_nick_erroneous_next">El servidor no acepta el nick %1$s; probando: %2$s</string>
@@ -2718,6 +2733,7 @@
     <string name="vm_ev_topic_is">Tema de %1$s: %2$s</string>
     <string name="vm_ev_topic_set_by">Tema de %1$s puesto por %2$s el %3$s</string>
     <string name="vm_ev_topic_changed_by">%1$s ha cambiado el tema a: %2$s</string>
+    <string name="vm_topic_cleared">(tema borrado)</string>
     <string name="vm_ev_topic_changed">Tema cambiado a: %1$s</string>
     <string name="vm_ev_unknown_time">hora desconocida</string>
     <string name="vm_ev_your_host_now">Tu host ahora es %1$s@%2$s</string>

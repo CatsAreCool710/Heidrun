@@ -481,7 +481,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                 if (m.command != "907" && !saslAuthFailedEmitted) {
                     saslAuthFailedEmitted = true
                     out += IrcAction.EmitAuthFailed(
-                        if (reason.isNotBlank()) "SASL: $reason" else "SASL authentication failed"
+                        if (reason.isNotBlank()) "SASL: $reason" else tr(R.string.session_sasl_failed)
                     )
                     // Quit before registration ends, so no channel is joined without the login's
                     // cloak; a bouncer drops the connection itself.
@@ -503,9 +503,9 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                 saslDone = true; saslInProgress = false
                 out += IrcAction.EmitError(
                     if (alternatives.isNotBlank())
-                        "SASL: mechanism not supported by server. Supported: $alternatives"
+                        tr(R.string.session_sasl_mech_unsupported_list, alternatives)
                     else
-                        "SASL: mechanism not supported by server"
+                        tr(R.string.session_sasl_mech_unsupported)
                 )
                 maybeCapEnd(out)
                 return out

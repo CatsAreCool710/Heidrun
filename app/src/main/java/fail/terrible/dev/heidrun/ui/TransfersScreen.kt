@@ -506,7 +506,7 @@ internal fun FileOfferCard(
             stringResource(R.string.transfers_from, offer.from),
             if (unitsInFull && offer.size > 0) spokenBytes(offer.size) else sizeShown,
             addressShown,
-            "passive".takeIf { offer.isPassive },
+            stringResource(R.string.transfers_passive).takeIf { offer.isPassive },
             "turbo".takeIf { offer.turbo },
             "tls".takeIf { offer.secure },
             partialSaid,
@@ -567,7 +567,7 @@ internal fun FileOfferCard(
                     )
                     if (offer.isPassive) {
                         InfoChip(
-                            text = "passive",
+                            text = stringResource(R.string.transfers_passive),
                             container = MaterialTheme.colorScheme.tertiaryContainer,
                             content = MaterialTheme.colorScheme.onTertiaryContainer,
                         )

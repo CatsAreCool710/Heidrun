@@ -69,4 +69,18 @@ class VmMessagesTest : VmTest() {
         h.hear(":alice!a@h KICK #c bob :bye")
         assertTrue(h.lines("#c").toString(), h.lines("#c").any { "bob" in it && "alice" in it && "bye" in it })
     }
+
+    @Test
+    fun aPersonsNoticeToYouSoundsInTheBufferOnScreen() {
+        val h = app { copy(appSoundsEnabled = true) }
+        // Not a channel just joined: a notice then is taken for its entry notice, which is quiet.
+        h.hear(":carol!c@h PRIVMSG me :hello")
+        h.look("carol")
+        // The same sound plays at most every quarter of a second, and carol's message played it.
+        Thread.sleep(300)
+        h.clearSounds()
+        h.hear(":bob!b@h NOTICE me :ping")
+        assertTrue(h.lines("carol").toString(), h.lines("carol").any { "ping" in it })
+        assertTrue(h.played(AppSound.PRIVATE))
+    }
 }

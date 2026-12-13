@@ -1711,8 +1711,10 @@ internal fun IrcViewModel.append(
     }
     // Sounds for the conversation on screen, where notifications stay quiet, and for others as
     // Sounds for messages and events says. A mention or private message elsewhere sounds once,
-    // with its notification or announcement, not here as well.
-    if ((isActivelyVisible || bufferSoundsFor(bufferKey)) && !isHistory && !staleLive && from != null) {
+    // with its notification or announcement, not here as well. A person's notice written to you
+    // is appended with no sender, as notices are, and alerts as a private message from them.
+    val alertFrom = from ?: noticeFrom?.takeIf { isPrivate }
+    if ((isActivelyVisible || bufferSoundsFor(bufferKey)) && !isHistory && !staleLive && alertFrom != null) {
         when {
             // Our own lines sound once, as they're sent, not again when the server echoes them.
             isFromMe -> if (isLocal) playAppSound(when {
@@ -1723,7 +1725,7 @@ internal fun IrcViewModel.append(
             // No notification here, so a mention or private message still sounds, as set. A
             // private message first: each one counts as a highlight too, and has its own sound.
             isPrivate -> if (isActivelyVisible) {
-                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, from) else playAppSound(AppSound.PRIVATE, from)
+                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, alertFrom) else playAppSound(AppSound.PRIVATE, alertFrom)
             }
             effectiveHighlight -> if (isActivelyVisible) {
                 if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(mentionSound, from) else playAppSound(mentionSound, from)
@@ -1739,10 +1741,10 @@ internal fun IrcViewModel.append(
     // Notify while open off: no notification while the app is open, just the sound.
     if (mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
         AppVisibility.isForeground && !st.settings.notifyWhileOpen && !senderNotifyIgnored &&
-        !isBufferMuted(bufferKey) && !isHistory && from != null && !isFromMe &&
+        !isBufferMuted(bufferKey) && !isHistory && alertFrom != null && !isFromMe &&
         (if (isPrivate) st.settings.notifyOnPrivateMessages else effectiveHighlight && st.settings.notifyOnHighlights)
     ) {
-        playAlertSound(if (isPrivate) AppSound.PRIVATE else mentionSound, from)
+        playAlertSound(if (isPrivate) AppSound.PRIVATE else mentionSound, alertFrom)
     }
     if (mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
         (st.settings.notifyWhileOpen || !AppVisibility.isForeground)) {

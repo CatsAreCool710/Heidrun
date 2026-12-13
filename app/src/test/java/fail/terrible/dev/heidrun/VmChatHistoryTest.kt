@@ -448,4 +448,25 @@ class VmChatHistoryTest : VmTest() {
         h.waitFor { h.lines("#c").any { it == "* $said" } }
     }
 
+    @Test
+    fun scrollingBackGetsPastAPageOfOnlyJoinsAndQuits() {
+        val h = app(caps = caps)
+        h.join("#c", "bob")
+        request(h, "#c", 0)
+        val t = System.currentTimeMillis() - 600_000
+        reply(h, "#c", listOf(t to "one"))
+        val key = h.vm.bufKey(h.netId, "#c")
+        h.vm.loadOlderHistory(key)
+        request(h, "#c", 1)
+        // As after a netsplit: a page with nothing anyone said.
+        val id = "b${++batches}"
+        h.server.send(":srv BATCH +$id chathistory #c")
+        (1..3).forEach { h.server.send("@batch=$id;time=${iso.format(java.time.Instant.ofEpochMilli(t - 10_000 + it * 1000L))};msgid=$id-$it :u$it!u@h JOIN #c") }
+        h.hear(":srv BATCH -$id")
+        h.waitFor { !h.buffer("#c")!!.historyLoading }
+        h.vm.loadOlderHistory(key)
+        // The next page is asked for from before that one, not the same one again.
+        val next = request(h, "#c", 2)
+        assertTrue(next, anchoredOn(next, "$id-1", t - 9_000))
+    }
 }

@@ -563,7 +563,10 @@ fun IrcViewModel.loadOlderHistory(key: String) {
     // request below falls through to LATEST, whose reply carries msgids to page from.
     val needsMsgId = !rt.client.acceptsHistoryTimestamps()
     val usable = { m: UiMessage -> m.from != null && (!needsMsgId || m.msgId != null) }
-    val oldest = historyAnchors[key]?.takeIf(usable) ?: buf.messages.firstOrNull(usable)
+    // The last page's oldest line is the server's own, with its time and id, whatever kind of
+    // line it is: a page of nothing but joins and quits is paged on from too, or it would be
+    // asked for again and again.
+    val oldest = historyAnchors[key]?.takeIf { !needsMsgId || it.msgId != null } ?: buf.messages.firstOrNull(usable)
     val anchorTs = oldest?.let {
         runCatching { ChatHistoryController.anchorTimestamp(it.timeMs) }.getOrNull()
     }

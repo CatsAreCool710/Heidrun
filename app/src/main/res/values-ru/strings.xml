@@ -2676,6 +2676,7 @@
     <string name="vm_otr_smp_asked">%1$s хочет проверить вас и спрашивает: %2$s Ответьте в «Шифровании» или командой /otr auth с ответом.</string>
     <string name="vm_otr_smp_asked_secret">%1$s хочет проверить вас общим секретом. Ответьте в «Шифровании» или командой /otr auth с секретом.</string>
     <string name="vm_otr_smp_ok">%1$s проверен.</string>
+    <string name="vm_otr_smp_answered">Ваш ответ совпал, так что %1$s проверил вас. Это не проверяет %1$s: для этого задайте свой вопрос или сравните отпечатки.</string>
     <string name="vm_otr_smp_failed">Проверка %1$s не удалась: ответы не совпали.</string>
     <string name="vm_otr_smp_aborted">Проверка %1$s остановлена.</string>
     <string name="vm_otr_starting">Запрос разговора Off-the-Record у %1$s.</string>

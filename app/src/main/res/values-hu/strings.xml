@@ -2676,6 +2676,7 @@
     <string name="vm_otr_smp_asked">%1$s ellenőrizni szeretne, és ezt kérdezi: %2$s Válaszolj a Titkosításban, vagy a /otr auth paranccsal és a válasszal.</string>
     <string name="vm_otr_smp_asked_secret">%1$s egy közös titokkal szeretne ellenőrizni. Válaszolj a Titkosításban, vagy a /otr auth paranccsal és a titokkal.</string>
     <string name="vm_otr_smp_ok">%1$s ellenőrizve.</string>
+    <string name="vm_otr_smp_answered">A válaszod egyezett, így %1$s ellenőrzött téged. Ez %1$s ellenőrzését nem jelenti: ahhoz tegyél fel saját kérdést, vagy hasonlítsd össze az ujjlenyomatokat.</string>
     <string name="vm_otr_smp_failed">%1$s ellenőrzése nem sikerült: a válaszok nem egyeztek.</string>
     <string name="vm_otr_smp_aborted">%1$s ellenőrzése leállt.</string>
     <string name="vm_otr_starting">Off-the-Record beszélgetés kérése tőle: %1$s.</string>

@@ -2676,6 +2676,7 @@
     <string name="vm_otr_smp_asked">%1$s veut vous vérifier et demande : %2$s Répondez dans Chiffrement, ou avec /otr auth suivi de la réponse.</string>
     <string name="vm_otr_smp_asked_secret">%1$s veut vous vérifier avec un secret que vous partagez. Répondez dans Chiffrement, ou avec /otr auth suivi du secret.</string>
     <string name="vm_otr_smp_ok">%1$s est vérifié.</string>
+    <string name="vm_otr_smp_answered">Votre réponse correspondait, donc %1$s vous a vérifié. Cela ne vérifie pas %1$s : pour cela, posez votre propre question ou comparez les empreintes.</string>
     <string name="vm_otr_smp_failed">La vérification de %1$s a échoué : les réponses ne correspondaient pas.</string>
     <string name="vm_otr_smp_aborted">La vérification de %1$s a été arrêtée.</string>
     <string name="vm_otr_starting">Demande d\'une conversation Off-the-Record à %1$s.</string>

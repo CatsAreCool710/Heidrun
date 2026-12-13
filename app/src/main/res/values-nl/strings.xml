@@ -2676,6 +2676,7 @@
     <string name="vm_otr_smp_asked">%1$s wil je verifiëren en vraagt: %2$s Antwoord in Versleuteling of met /otr auth en het antwoord.</string>
     <string name="vm_otr_smp_asked_secret">%1$s wil je verifiëren met een gedeeld geheim. Antwoord in Versleuteling of met /otr auth en het geheim.</string>
     <string name="vm_otr_smp_ok">%1$s is geverifieerd.</string>
+    <string name="vm_otr_smp_answered">Je antwoord kwam overeen, dus %1$s heeft jou geverifieerd. Daarmee is %1$s niet geverifieerd: stel daarvoor zelf een vraag of vergelijk de vingerafdrukken.</string>
     <string name="vm_otr_smp_failed">Verifiëren van %1$s mislukt: de antwoorden kwamen niet overeen.</string>
     <string name="vm_otr_smp_aborted">Verifiëren van %1$s is gestopt.</string>
     <string name="vm_otr_starting">%1$s wordt gevraagd om een Off-the-Record-gesprek.</string>

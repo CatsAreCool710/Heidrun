@@ -2664,6 +2664,7 @@
     <string name="vm_otr_smp_asked">%1$s wants to verify you, and asks: %2$s Answer in Encryption, or with /otr auth and the answer.</string>
     <string name="vm_otr_smp_asked_secret">%1$s wants to verify you with a secret you share. Answer in Encryption, or with /otr auth and the secret.</string>
     <string name="vm_otr_smp_ok">%1$s is verified.</string>
+    <string name="vm_otr_smp_answered">Your answer matched, so %1$s has verified you. It doesn\'t verify %1$s: for that, ask a question of your own or compare fingerprints.</string>
     <string name="vm_otr_smp_failed">Verifying %1$s failed: the answers didn\'t match.</string>
     <string name="vm_otr_smp_aborted">Verifying %1$s was stopped.</string>
     <string name="vm_otr_starting">Asking %1$s for an Off-the-Record conversation.</string>

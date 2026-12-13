@@ -75,6 +75,8 @@ class OtrBridge(
         /** They want to verify us: answer [question] (or a shared secret, when null). */
         data class SmpAsked(override val nick: String, val question: String?) : OtrEvent
         data class SmpResult(override val nick: String, val success: Boolean) : OtrEvent
+        /** Our answer to a question they chose was right: that verifies us to them, not them to us. */
+        data class SmpAnswered(override val nick: String) : OtrEvent
         data class SmpAborted(override val nick: String) : OtrEvent
     }
 
@@ -331,6 +333,14 @@ class OtrBridge(
             events(OtrEvent.SmpAsked(sessionID.userID, q))
         }
         override fun verify(sessionID: SessionID, fingerprint: String, approved: Boolean) {
+            // otr4j gives approved as false in one case: we answered a question they chose.
+            // Whoever asks knows the answer, so that shows them we know it and shows us nothing
+            // about them, and their key isn't trusted for it. It is true when we asked, and for
+            // a secret with no question, which each side has to know.
+            if (!approved) {
+                events(OtrEvent.SmpAnswered(sessionID.userID))
+                return
+            }
             keys.setTrusted(networkId, sessionID.userID, format(fingerprint), true)
             events(OtrEvent.SmpResult(sessionID.userID, success = true))
         }

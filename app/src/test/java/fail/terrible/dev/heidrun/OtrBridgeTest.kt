@@ -139,6 +139,33 @@ class OtrBridgeTest {
     }
 
     @Test
+    fun answeringTheirQuestionDoesntTrustTheirKey() {
+        startEncrypted()
+        // A question alice chose, and knows the answer to.
+        alice.verify("bob", "What is 2 and 2?", "4")
+        pump()
+        assertTrue(bob.answer("alice", "4"))
+        pump()
+        // It shows alice that bob knows the answer, and bob nothing about alice.
+        assertTrue(alice.isVerified("bob"))
+        assertFalse(bob.isVerified("alice"))
+        assertTrue(bobEvents.any { it is OtrEvent.SmpAnswered })
+        assertTrue(bobEvents.none { it is OtrEvent.SmpResult })
+    }
+
+    @Test
+    fun aSecretBothKnowTrustsBothKeys() {
+        startEncrypted()
+        alice.verify("bob", null, "rex")
+        pump()
+        assertTrue(bob.answer("alice", "rex"))
+        pump()
+        assertTrue(alice.isVerified("bob"))
+        assertTrue(bob.isVerified("alice"))
+        assertTrue(bobEvents.any { it is OtrEvent.SmpResult && it.success })
+    }
+
+    @Test
     fun aWrongAnswerFailsWithoutTrusting() {
         startEncrypted()
         alice.verify("bob", null, "rex")

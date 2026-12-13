@@ -2676,6 +2676,7 @@
     <string name="vm_otr_smp_asked">%1$s 想验证你，问道：%2$s 请在“加密”中或用 /otr auth 加答案来回答。</string>
     <string name="vm_otr_smp_asked_secret">%1$s 想用你们共享的秘密验证你。请在“加密”中或用 /otr auth 加秘密来回答。</string>
     <string name="vm_otr_smp_ok">%1$s 已验证。</string>
+    <string name="vm_otr_smp_answered">你的答案一致，所以 %1$s 已验证了你。这并不能验证 %1$s：要验证对方，请自己提一个问题，或核对指纹。</string>
     <string name="vm_otr_smp_failed">验证 %1$s 失败：答案不一致。</string>
     <string name="vm_otr_smp_aborted">已停止验证 %1$s。</string>
     <string name="vm_otr_starting">正在请求与 %1$s 进行 Off-the-Record 对话。</string>

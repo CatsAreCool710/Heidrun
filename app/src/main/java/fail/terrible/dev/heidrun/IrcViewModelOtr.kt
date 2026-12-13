@@ -160,6 +160,7 @@ private fun IrcViewModel.onOtrEvent(netId: String, ev: OtrEvent) {
         is OtrEvent.SmpAsked -> if (ev.question != null) s.getString(R.string.vm_otr_smp_asked, n, ev.question)
             else s.getString(R.string.vm_otr_smp_asked_secret, n)
         is OtrEvent.SmpResult -> s.getString(if (ev.success) R.string.vm_otr_smp_ok else R.string.vm_otr_smp_failed, n)
+        is OtrEvent.SmpAnswered -> s.getString(R.string.vm_otr_smp_answered, n)
         is OtrEvent.SmpAborted -> s.getString(R.string.vm_otr_smp_aborted, n)
     }
     otrSay(netId, n, text)

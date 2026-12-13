@@ -2676,6 +2676,7 @@
     <string name="vm_otr_smp_asked">%1$s があなたを確認したいと、こう尋ねています: %2$s 暗号化画面か、/otr auth と答えで答えてください。</string>
     <string name="vm_otr_smp_asked_secret">%1$s が共有の秘密であなたを確認したがっています。暗号化画面か、/otr auth と秘密で答えてください。</string>
     <string name="vm_otr_smp_ok">%1$s は確認済みです。</string>
+    <string name="vm_otr_smp_answered">答えが一致したので、%1$s はあなたを確認しました。これで %1$s が確認されたわけではありません。確認するには、自分から質問するか、フィンガープリントを比べてください。</string>
     <string name="vm_otr_smp_failed">%1$s の確認に失敗しました: 答えが一致しませんでした。</string>
     <string name="vm_otr_smp_aborted">%1$s の確認が中止されました。</string>
     <string name="vm_otr_starting">%1$s に Off-the-Record の会話を求めています。</string>

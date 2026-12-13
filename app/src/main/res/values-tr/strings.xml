@@ -2676,6 +2676,7 @@
     <string name="vm_otr_smp_asked">%1$s sizi doğrulamak istiyor ve soruyor: %2$s Şifreleme\'de ya da /otr auth ve yanıtla cevap verin.</string>
     <string name="vm_otr_smp_asked_secret">%1$s sizi ortak bir sırla doğrulamak istiyor. Şifreleme\'de ya da /otr auth ve sırla cevap verin.</string>
     <string name="vm_otr_smp_ok">%1$s doğrulandı.</string>
+    <string name="vm_otr_smp_answered">Yanıtınız eşleşti, yani %1$s sizi doğruladı. Bu %1$s için bir doğrulama değildir: bunun için kendiniz bir soru sorun ya da parmak izlerini karşılaştırın.</string>
     <string name="vm_otr_smp_failed">%1$s doğrulanamadı: yanıtlar eşleşmedi.</string>
     <string name="vm_otr_smp_aborted">%1$s doğrulaması durduruldu.</string>
     <string name="vm_otr_starting">%1$s kişisinden Off-the-Record konuşması isteniyor.</string>

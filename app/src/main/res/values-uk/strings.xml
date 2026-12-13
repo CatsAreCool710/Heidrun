@@ -2676,6 +2676,7 @@
     <string name="vm_otr_smp_asked">%1$s хоче перевірити вас і питає: %2$s Відповідайте у «Шифруванні» або командою /otr auth з відповіддю.</string>
     <string name="vm_otr_smp_asked_secret">%1$s хоче перевірити вас спільним секретом. Відповідайте у «Шифруванні» або командою /otr auth із секретом.</string>
     <string name="vm_otr_smp_ok">%1$s перевірено.</string>
+    <string name="vm_otr_smp_answered">Ваша відповідь збіглася, тож %1$s перевірив вас. Це не перевіряє %1$s: для цього поставте власне запитання або порівняйте відбитки.</string>
     <string name="vm_otr_smp_failed">Перевірка %1$s не вдалася: відповіді не збіглися.</string>
     <string name="vm_otr_smp_aborted">Перевірку %1$s зупинено.</string>
     <string name="vm_otr_starting">Запит розмови Off-the-Record у %1$s.</string>

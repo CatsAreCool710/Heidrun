@@ -2676,6 +2676,7 @@
     <string name="vm_otr_smp_asked">%1$s möchte dich überprüfen und fragt: %2$s Antworte unter Verschlüsselung oder mit /otr auth und der Antwort.</string>
     <string name="vm_otr_smp_asked_secret">%1$s möchte dich mit einem gemeinsamen Geheimnis überprüfen. Antworte unter Verschlüsselung oder mit /otr auth und dem Geheimnis.</string>
     <string name="vm_otr_smp_ok">%1$s ist überprüft.</string>
+    <string name="vm_otr_smp_answered">Deine Antwort passte, %1$s hat dich also überprüft. %1$s ist damit nicht überprüft: stelle dafür selbst eine Frage oder vergleiche die Fingerabdrücke.</string>
     <string name="vm_otr_smp_failed">Überprüfung von %1$s fehlgeschlagen: die Antworten passten nicht.</string>
     <string name="vm_otr_smp_aborted">Überprüfung von %1$s wurde abgebrochen.</string>
     <string name="vm_otr_starting">%1$s wird um ein Off-the-Record-Gespräch gebeten.</string>

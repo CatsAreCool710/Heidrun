@@ -2676,6 +2676,7 @@
     <string name="vm_otr_smp_asked">يريد %1$s التحقق منك، ويسأل: %2$s أجب في «التشفير» أو بالأمر /otr auth ثم الإجابة.</string>
     <string name="vm_otr_smp_asked_secret">يريد %1$s التحقق منك بسرّ مشترك بينكما. أجب في «التشفير» أو بالأمر /otr auth ثم السر.</string>
     <string name="vm_otr_smp_ok">تم التحقق من %1$s.</string>
+    <string name="vm_otr_smp_answered">إجابتك مطابقة، لذا تحقّق %1$s منك. هذا لا يتحقق من %1$s: لذلك اطرح سؤالاً من عندك أو قارن البصمات.</string>
     <string name="vm_otr_smp_failed">فشل التحقق من %1$s: الإجابتان غير متطابقتين.</string>
     <string name="vm_otr_smp_aborted">توقّف التحقق من %1$s.</string>
     <string name="vm_otr_starting">جارٍ طلب محادثة Off-the-Record من %1$s.</string>

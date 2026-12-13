@@ -725,11 +725,7 @@ internal fun ChatMessagesPane(
                         onSwipeReply = { onPendingReplyChange(m) },
                         onCopy = {
                             // As the message actions' Copy: "<nick> text", without formatting codes.
-                            val plain = buildString {
-                                if (m.from != null) append("<${m.from}> ")
-                                append(stripIrcFormatting(m.text))
-                            }
-                            copyText(copyCtx, plain, confirmation = null)
+                            copyText(copyCtx, copiedLine(m), confirmation = null)
                             announceCopied()
                         },
                         onDelete = m.msgId?.let { id -> onDeleteMessage?.let { delete -> { delete(id) } } },
@@ -794,12 +790,7 @@ internal fun ChatMessagesPane(
                             // one on screen, with the two dividers swapped.
                             val toCopy = messages
                                 .filter { it.id in selectedMsgIds }
-                                .joinToString("\n") { msg ->
-                                    buildString {
-                                        if (msg.from != null) append("<${msg.from}> ")
-                                        append(stripIrcFormatting(msg.text))
-                                    }
-                                }
+                                .joinToString("\n") { msg -> copiedLine(msg) }
                             if (toCopy.isNotBlank()) {
                                 copyText(copyCtx, toCopy, confirmation = null)
                                 announceCopied()

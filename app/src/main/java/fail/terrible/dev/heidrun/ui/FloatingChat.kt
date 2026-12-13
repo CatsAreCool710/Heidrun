@@ -83,7 +83,6 @@ import fail.terrible.dev.heidrun.IrcViewModel
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.data.NetworkProfile
 import fail.terrible.dev.heidrun.UiMessage
-import fail.terrible.dev.heidrun.stripIrcFormatting
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 import fail.terrible.dev.heidrun.ui.kit.readsAsBesideButtons
@@ -284,9 +283,9 @@ private fun FloatingTabs(
 /** One message, nick and text on a line. */
 @Composable
 private fun FloatingLine(m: UiMessage) {
-    val body = remember(m.text) { stripIrcFormatting(m.text) }
+    val line = remember(m.text, m.from, m.isAction) { oneLine(m, star = true) }
     Text(
-        text = if (m.from != null) "${m.from}: $body" else body,
+        text = line,
         style = MaterialTheme.typography.labelSmall,
         maxLines = 3,
         overflow = TextOverflow.Ellipsis,

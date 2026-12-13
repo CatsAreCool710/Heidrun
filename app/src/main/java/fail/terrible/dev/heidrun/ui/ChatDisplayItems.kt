@@ -202,6 +202,33 @@ private sealed class RawItem {
 
 /** Whether two times fall on the same local calendar day. */
 /**
+ * [m] as it's copied: "<nick> words", a /me as the chat shows it, "* nick words", and a line
+ * with no nick as it is, without formatting codes.
+ */
+internal fun copiedLine(m: UiMessage): String {
+    val body = stripIrcFormatting(m.text)
+    return when {
+        m.from == null -> body
+        m.isAction -> "* ${m.from} $body"
+        else -> "<${m.from}> $body"
+    }
+}
+
+/**
+ * [m] on one line with no brackets, which a screen reader would read out as "less than" and
+ * "greater than": "nick: words", and a /me as "nick words", after a [star] where it's shown
+ * rather than read.
+ */
+internal fun oneLine(m: UiMessage, star: Boolean = false): String {
+    val body = stripIrcFormatting(m.text)
+    return when {
+        m.from == null -> body
+        m.isAction -> (if (star) "* " else "") + "${m.from} $body"
+        else -> "${m.from}: $body"
+    }
+}
+
+/**
  * Whether [older], a line of art, belongs in one block with [newer], the art line after it: from
  * the same person, and close in time. Two people's lines aren't one piece of art, and each keeps
  * its own nick, time and actions.

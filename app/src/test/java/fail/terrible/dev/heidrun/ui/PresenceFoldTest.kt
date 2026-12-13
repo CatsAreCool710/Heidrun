@@ -53,4 +53,19 @@ class PresenceFoldTest {
         // Someone else's line is theirs, with its own nick, time and actions.
         assertEquals(false, sameArtBlock(line(5, "bob"), line(4, "alice")))
     }
+
+    @Test
+    fun anActionIsCopiedAndShownOnOneLineAsOne() {
+        val said = UiMessage(id = 1, timeMs = 0, from = "alice", text = "\u0002hello\u0002")
+        val waved = UiMessage(id = 2, timeMs = 0, from = "alice", text = "waves", isAction = true)
+        val status = UiMessage(id = 3, timeMs = 0, from = null, text = "alice joined")
+        assertEquals("<alice> hello", copiedLine(said))
+        // As the chat shows it, not as something alice said.
+        assertEquals("* alice waves", copiedLine(waved))
+        assertEquals("alice joined", copiedLine(status))
+        assertEquals("alice: hello", oneLine(said))
+        assertEquals("alice waves", oneLine(waved))
+        assertEquals("* alice waves", oneLine(waved, star = true))
+        assertEquals("alice joined", oneLine(status))
+    }
 }

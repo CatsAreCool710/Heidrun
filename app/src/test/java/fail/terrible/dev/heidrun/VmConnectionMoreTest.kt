@@ -463,4 +463,21 @@ class VmConnectionMoreTest : VmTest() {
             store.clear()
         }
     }
+
+    @Test
+    fun quitStopsANetworkThatIsWaitingToReconnect() {
+        val h = app { copy(autoReconnectDelaySec = 5) }
+        h.server.drop()
+        h.down()
+        h.waitFor { h.netId in h.vm.desiredConnected && h.status() != h.say(R.string.vm_status_connected) }
+        // The connection notification's Quit.
+        h.vm.disconnectAll()
+        h.waitFor { h.status() == h.say(R.string.vm_status_disconnected) }
+        assertFalse(h.netId in h.vm.desiredConnected)
+        val tries = h.server.connections
+        // Past where it would have tried again: nothing does.
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(60))
+        h.idle(300)
+        assertEquals(tries, h.server.connections)
+    }
 }

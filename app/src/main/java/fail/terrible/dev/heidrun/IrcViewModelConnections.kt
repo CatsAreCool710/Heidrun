@@ -1248,9 +1248,12 @@ fun IrcViewModel.exitApp(afterwards: (() -> Unit)? = null) {
     }
 }
 
-/** Disconnects every network, each sending its QUIT; the jobs doing it, to wait for. */
+/**
+ * Disconnects every network, each sending its QUIT; the jobs doing it, to wait for. One waiting
+ * to reconnect has no connection left to close, and is stopped too, or it would come back.
+ */
 fun IrcViewModel.disconnectAll(): List<kotlinx.coroutines.Job> =
-    runtimes.keys.toList().map { disconnectNetwork(it) }
+    (runtimes.keys.toSet() + desiredConnected).map { disconnectNetwork(it) }
 
 /**
  * Orderly shutdown when the app is swiped from recents with background persistence off: send

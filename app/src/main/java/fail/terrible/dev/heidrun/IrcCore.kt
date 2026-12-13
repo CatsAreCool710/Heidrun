@@ -2856,7 +2856,9 @@ class IrcClient(val config: IrcConfig) {
         // is "paid"; when it runs more than floodBurstMs ahead of now we wait for it to catch up.
         //
         // Bouncer connections are exempt.
-        var floodClock = System.currentTimeMillis()
+        // On a clock that only goes forward: by the phone's own, setting it back held typed
+        // lines until it caught up.
+        var floodClock = monotonicMs()
         // A typed line that arrived while a background unit waited out its pacing, and that
         // background unit, put back to go after it.
         var jumped: OutboundUnit? = null
@@ -2879,7 +2881,7 @@ class IrcClient(val config: IrcConfig) {
                     ?: break
                 if (purged(unit)) continue
                 if (registered && !unpaced) {
-                    val now = System.currentTimeMillis()
+                    val now = monotonicMs()
                     if (floodClock < now) floodClock = now
                     // Charge the whole unit, then write its lines back-to-back. Pacing
                     // between them would let other queued commands interleave, which is

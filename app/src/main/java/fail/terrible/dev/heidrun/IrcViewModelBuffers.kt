@@ -1335,6 +1335,8 @@ internal fun IrcViewModel.append(
     fromBot: Boolean = false,
     /** draft/relaymsg: who relayed it (see UiMessage.relayedBy). */
     relayedBy: String? = null,
+    /** A message as the server sent it, ours echoed back included; false for one typed here. */
+    fromServer: Boolean = false,
     /** A join, part or quit line (see UiMessage.presence). */
     presence: Presence? = null,
     /**
@@ -1588,7 +1590,9 @@ internal fun IrcViewModel.append(
     if (logged && !pending && keepsHistory(bufferKey) && !(isLocal && from == null && presence == null && speechKind == null) &&
         !isPseudoBuffer(splitKey(bufferKey).second) && mayShareDecrypted(encryption, st.settings.logEncrypted)
     ) {
-        keepInHistory(bufferKey, msg, isFromMe, event = isEventLine)
+        // One typed here, which has neither the server's time nor its id yet, is a new line
+        // even when it says what the last one did.
+        keepInHistory(bufferKey, msg, isFromMe, event = isEventLine, fresh = isFromMe && isLocal && !fromServer && timeMs == null && msgId == null && !isHistory)
     }
 
     // notifications
@@ -2022,13 +2026,13 @@ internal val HISTORY_EVENT_KINDS = setOf("join", "part", "quit", "nick", "mode",
 private const val TIDY_EVERY_LINES = 2000
 
 /** Keeps [msg] in [bufferKey]'s history, on its lane, so the line reaches the screen first. */
-internal fun IrcViewModel.keepInHistory(bufferKey: String, msg: UiMessage, own: Boolean, event: Boolean = false) {
+internal fun IrcViewModel.keepInHistory(bufferKey: String, msg: UiMessage, own: Boolean, event: Boolean = false, fresh: Boolean = false) {
     val (netId, bufferName) = splitKey(bufferKey)
     val skew = if (own) HistoryStore.OWN_SKEW_MS else HistoryStore.SKEW_MS
     viewModelScope.launch(historyLane) {
         runCatching {
             // The limits again every so many lines, as history grows while Heidrun runs.
-            if (history.add(netId, bufferName, msg, skew, event) && ++keptSinceTidy >= TIDY_EVERY_LINES) {
+            if (history.add(netId, bufferName, msg, skew, event, fresh) && ++keptSinceTidy >= TIDY_EVERY_LINES) {
                 keptSinceTidy = 0
                 val s = _state.value.settings
                 history.tidy(s.historyPolicy)

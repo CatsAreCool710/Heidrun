@@ -256,4 +256,15 @@ class HistoryStoreTest {
         assertEquals(listOf("Привет всем"), store.search("привет", 50, next).map { it.line.text })
         assertEquals(listOf("Ünïcode Straße"), store.search("ünïcode", 50, next).map { it.line.text })
     }
+
+    @Test
+    fun aLineTypedAgainIsKeptAgain() {
+        val own = HistoryStore.OWN_SKEW_MS
+        // Typed, then echoed by the server with its id; and the same words typed again.
+        assertTrue(store.add("n1", "#c", line(10, "me", "lol"), skewMs = own, fresh = true))
+        assertFalse(store.add("n1", "#c", line(11, "me", "lol", "a1"), skewMs = own))
+        assertTrue(store.add("n1", "#c", line(20, "me", "lol"), skewMs = own, fresh = true))
+        assertFalse(store.add("n1", "#c", line(21, "me", "lol", "a2"), skewMs = own))
+        assertEquals(listOf("lol", "lol"), texts())
+    }
 }

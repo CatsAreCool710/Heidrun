@@ -362,6 +362,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 fromBot = ev.fromBot,
                 relayedBy = ev.relayedBy,
                 multiline = ev.multiline,
+                fromServer = true,
             )
         }
         is IrcEvent.Notice -> {

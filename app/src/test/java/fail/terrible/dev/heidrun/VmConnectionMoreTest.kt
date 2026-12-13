@@ -541,4 +541,15 @@ class VmConnectionMoreTest : VmTest() {
         }
         assertEquals(0, wrong)
     }
+
+    @Test
+    fun theConnectWakeLockIsLetGoOnceRegistered() {
+        val h = app()
+        h.waitFor { h.vm.runtimes[h.netId]?.client?.registered == true }
+        h.hear(":srv NOTICE me :settled")
+        val lock = h.vm.connectWakeLocks[h.netId]
+        // Held for the handshake only, not for as long as the connection lasts.
+        assertTrue(lock != null)
+        assertFalse(lock!!.isHeld)
+    }
 }

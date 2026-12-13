@@ -1089,6 +1089,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
         // intensive initial handshake so Android can't suspend us mid-handshake.
         // Pass netId so concurrent multi-network connects each get their own lock.
         val connectWakeLock = KeepAliveService.acquireScopedWakeLock(appContext, netId)
+        connectWakeLocks[netId] = connectWakeLock
         try {
             // Outer try around the whole collection: events() can throw mid-stream (a write on
             // a socket that dropped during registration, an encoding error, a malformed
@@ -1107,6 +1108,9 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
                     // Handle events on Main: UI actions also write _state on Main, so every
                     // read-modify-write of _state happens on one thread. Handler throws are
                     // caught here; the outer try covers throws from the flow itself.
+                    // The handshake is over: the lock it was taken for is let go, rather than
+                    // held until its minute runs out.
+                    if (ev is IrcEvent.Registered) KeepAliveService.releaseScopedWakeLock(netId, connectWakeLock)
                     withContext(Dispatchers.Main.immediate) {
                         runCatching { handleEvent(netId, ev) }
                             .onFailure { t ->
@@ -1138,6 +1142,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
             }
         } finally {
             KeepAliveService.releaseScopedWakeLock(netId, connectWakeLock)
+            connectWakeLocks.remove(netId, connectWakeLock)
         }
     }
 

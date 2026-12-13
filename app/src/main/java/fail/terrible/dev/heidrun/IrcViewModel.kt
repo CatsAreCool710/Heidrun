@@ -75,6 +75,9 @@ class IrcViewModel(
     /** Buffers open in an expanded bubble, which count as on screen. */
     internal val bubblesShowing: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
+    /** The wake lock each network's connection took for its handshake, until it's let go. */
+    internal val connectWakeLocks = java.util.concurrent.ConcurrentHashMap<String, android.os.PowerManager.WakeLock>()
+
     /** Whether the saved networks have been read: until then, what opened Heidrun waits for them. */
     internal val networksRead = MutableStateFlow(false)
 

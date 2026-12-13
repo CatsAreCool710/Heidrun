@@ -1581,7 +1581,8 @@ private suspend fun IrcViewModel.runSingleInput(
             if (chunk.isEmpty()) continue
             val id = c.privmsg(bufferName, chunk)
             recordLocalSend(netId, currentKey, chunk, isAction = false, sendIds = listOf(id))
-            append(currentKey, from = myNick, text = chunk, isLocal = true, encryption = sendEncryption)
+            // A password typed to a service as a message is hidden where it's shown, as /msg's is.
+            append(currentKey, from = myNick, text = redactServiceText(bufferName, chunk), isLocal = true, encryption = sendEncryption)
         }
     }
 }

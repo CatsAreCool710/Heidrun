@@ -121,4 +121,16 @@ class VmOwnMessagesTest : VmTest() {
         assertEquals(1, h.mine("#c", "from my laptop").size)
         assertTrue(h.mine("#c", "from my laptop").single().msgId == "other1")
     }
+
+    @Test
+    fun aPasswordTypedToNickServAsAMessageIsHiddenWhereItsShown() {
+        val h = app()
+        h.hear(":NickServ!NickServ@services. PRIVMSG me :This nickname is registered.")
+        h.waitFor { h.buffer("NickServ") != null }
+        h.vm.sendInput("IDENTIFY hunter2", h.vm.bufKey(h.netId, "NickServ"))
+        // It goes as typed, and is shown, read and logged with the password hidden, as /msg's is.
+        assertEquals("PRIVMSG NickServ :IDENTIFY hunter2", h.sent { it.startsWith("PRIVMSG NickServ :") })
+        h.waitFor { h.lines("NickServ").any { it.startsWith("IDENTIFY") } }
+        assertTrue(h.lines("NickServ").toString(), h.lines("NickServ").none { "hunter2" in it })
+    }
 }

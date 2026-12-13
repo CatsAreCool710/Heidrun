@@ -241,4 +241,23 @@ class VmStsTest : VmTest() {
         h.waitFor { h.policy()!!.expiresAtMs > System.currentTimeMillis() + 290_000 }
         h.waitFor { h.saved()?.expiresAtMs?.let { it > System.currentTimeMillis() + 290_000 } == true }
     }
+
+    @Test
+    fun aPolicyFromAConnectionWhoseCertificateWasntCheckedIsntKept() {
+        // Its own certificate, allowed unchecked and pinned: kept, the policy would have the
+        // next connection refuse this same certificate.
+        val s = TlsServer(ipName = "127.0.0.1").also { tlsServers += it }
+        s.offer("duration=300")
+        val h = app(
+            profile = { copy(useTls = true, port = s.socket.localPort, allowInvalidCerts = true, tlsTofuFingerprint = s.fingerprint) },
+            registers = false,
+        )
+        h.waitFor { h.vm.runtimes[h.netId]?.client?.registered == true }
+        repeat(5) { org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); Thread.sleep(100) }
+        assertNull(h.policy())
+        // And it connects again, as it did before.
+        val before = s.lines.count { it.startsWith("NICK ") }
+        h.vm.connectNetwork(h.netId, force = true)
+        h.waitFor { s.lines.count { it.startsWith("NICK ") } > before }
+    }
 }

@@ -859,7 +859,14 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                     is IrcEvent.StsReceived -> viewModelScope.launch {
                         ensureStsPoliciesLoaded()
                         val hostKey = ev.host.trim().lowercase()
-                        if (ev.secure) {
+                        // Kept only from a connection whose certificate was checked, the spec's
+                        // connection "secure without any errors". One made with Allow invalid
+                        // certificates isn't that, and a policy kept from it would have every later
+                        // connection refuse the same certificate, pinned or not.
+                        val unchecked = runtimes[netId]?.client?.config?.allowInvalidCerts == true
+                        if (ev.secure && unchecked) {
+                            Unit
+                        } else if (ev.secure) {
                             // Persist/refresh (or delete) the policy - durations are only
                             // trustworthy over TLS. A port key on a secure connection is
                             // ignored per spec. The stored TLS port is the one this secure

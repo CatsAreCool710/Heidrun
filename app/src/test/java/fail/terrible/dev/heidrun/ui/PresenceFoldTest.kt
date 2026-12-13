@@ -68,4 +68,13 @@ class PresenceFoldTest {
         assertEquals("* alice waves", oneLine(waved, star = true))
         assertEquals("alice joined", oneLine(status))
     }
+
+    @Test
+    fun rowsWithNoIdOfTheirOwnGetKeysThatDifferAndStay() {
+        // Two offers the same in every way still get a key each: a list can't have one twice.
+        val keys = occurrenceKeys(listOf("alice:a.txt", "alice:a.txt", "bob:b.txt"))
+        assertEquals(3, keys.toSet().size)
+        // With the first gone bob's keeps its key, so the focus on it stays on it.
+        assertEquals(keys[2], occurrenceKeys(listOf("alice:a.txt", "bob:b.txt"))[1])
+    }
 }

@@ -229,6 +229,20 @@ internal fun oneLine(m: UiMessage, star: Boolean = false): String {
 }
 
 /**
+ * A key for each of [names], for a list whose rows have no id of their own: the name, and which
+ * one of that name it is, so two rows the same still differ. With keys a row keeps its place,
+ * and the focus on it, when a row above it goes or comes.
+ */
+internal fun occurrenceKeys(names: List<String>): List<String> {
+    val seen = HashMap<String, Int>()
+    return names.map { n ->
+        val nth = (seen[n] ?: 0) + 1
+        seen[n] = nth
+        "$n#$nth"
+    }
+}
+
+/**
  * Whether [older], a line of art, belongs in one block with [newer], the art line after it: from
  * the same person, and close in time. Two people's lines aren't one piece of art, and each keeps
  * its own nick, time and actions.

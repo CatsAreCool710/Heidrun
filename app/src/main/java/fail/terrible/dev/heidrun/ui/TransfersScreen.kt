@@ -482,7 +482,7 @@ private fun TransferEntry(
 
 /** An incoming file offer, with accept, resume and reject. */
 @Composable
-private fun FileOfferCard(
+internal fun FileOfferCard(
     offer: DccOffer,
     dccEnabled: Boolean,
     partialBytes: Long?,
@@ -598,11 +598,17 @@ private fun FileOfferCard(
 
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                KitButton(label = stringResource(R.string.transfers_accept), onClick = onAccept, enabled = dccEnabled, style = ButtonStyle.FILLED)
+                // Each named with its file and who it's from: with two offers waiting the
+                // buttons would read the same for both.
+                val what = "${offer.filename}, ${offer.from}"
+                val accept = stringResource(R.string.transfers_accept)
+                val resume = stringResource(R.string.transfers_resume)
+                val reject = stringResource(R.string.transfers_reject)
+                KitButton(label = accept, description = "$accept, $what", onClick = onAccept, enabled = dccEnabled, style = ButtonStyle.FILLED)
                 if (partialBytes != null) {
-                    KitButton(label = stringResource(R.string.transfers_resume), onClick = onAcceptResume, enabled = dccEnabled)
+                    KitButton(label = resume, description = "$resume, $what", onClick = onAcceptResume, enabled = dccEnabled)
                 }
-                KitButton(label = stringResource(R.string.transfers_reject), onClick = onReject)
+                KitButton(label = reject, description = "$reject, $what", onClick = onReject)
             }
         }
     }
@@ -610,7 +616,7 @@ private fun FileOfferCard(
 
 /** An incoming DCC chat offer. */
 @Composable
-private fun ChatOfferCard(
+internal fun ChatOfferCard(
     offer: DccChatOffer,
     dccEnabled: Boolean,
     onAccept: () -> Unit,
@@ -670,8 +676,10 @@ private fun ChatOfferCard(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                KitButton(label = stringResource(R.string.transfers_accept), onClick = onAccept, enabled = dccEnabled, style = ButtonStyle.FILLED)
-                KitButton(label = stringResource(R.string.transfers_reject), onClick = onReject)
+                val accept = stringResource(R.string.transfers_accept)
+                val reject = stringResource(R.string.transfers_reject)
+                KitButton(label = accept, description = "$accept, ${offer.from}", onClick = onAccept, enabled = dccEnabled, style = ButtonStyle.FILLED)
+                KitButton(label = reject, description = "$reject, ${offer.from}", onClick = onReject)
             }
         }
     }
@@ -827,7 +835,12 @@ fun TransfersScreen(
                         if (offerCount == 0) {
                             item { EmptyNote(stringResource(R.string.transfers_no_offers)) }
                         }
-                        items(state.dccOffers) { o ->
+                        // Keyed, so the focus stays on an offer when the one above it is taken or
+                        // turned down, rather than the next taking its place under the same button.
+                        val fileOffers = state.dccOffers
+                        val fileKeys = occurrenceKeys(fileOffers.map { "file:${it.netId}:${it.from}:${it.filename}" })
+                        items(count = fileOffers.size, key = { fileKeys[it] }) { i ->
+                            val o = fileOffers[i]
                             FileOfferCard(
                                 offer = o,
                                 dccEnabled = dccEnabled,
@@ -845,7 +858,10 @@ fun TransfersScreen(
                                     style = MaterialTheme.typography.titleSmall,
                                 )
                             }
-                            items(state.dccChatOffers) { o ->
+                            val chatOffers = state.dccChatOffers
+                            val chatKeys = occurrenceKeys(chatOffers.map { "chat:${it.netId}:${it.from}" })
+                            items(count = chatOffers.size, key = { chatKeys[it] }) { i ->
+                                val o = chatOffers[i]
                                 ChatOfferCard(
                                     offer = o,
                                     dccEnabled = dccEnabled,

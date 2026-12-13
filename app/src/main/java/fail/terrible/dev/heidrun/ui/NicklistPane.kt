@@ -142,8 +142,12 @@ internal fun NicklistPane(
             sortedBaseNicks.zip(colors).toMap<String, Color>()
         }
 
+        // Keyed by nick, so the focus stays on a person when someone joins or leaves above them,
+        // rather than the next person taking their place under it.
+        val nickKeys = remember(nicklist) { occurrenceKeys(nicklist.map { baseNick(it).lowercase() }) }
         LazyColumn(Modifier.fillMaxSize()) {
-            items(nicklist) { n ->
+            items(count = nicklist.size, key = { nickKeys[it] }) { i ->
+                val n = nicklist[i]
                 val cleaned = baseNick(n)
                 val nickDisplayName = metadataDisplayNames[cleaned.lowercase()]
                     ?.takeIf { !it.equals(cleaned, ignoreCase = true) }

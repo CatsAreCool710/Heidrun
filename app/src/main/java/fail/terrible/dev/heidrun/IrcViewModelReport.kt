@@ -131,8 +131,10 @@ fun IrcViewModel.sendReportToOps(t: ReportTarget, why: String): Boolean {
     val channel = t.buffer ?: return false
     if (!canReportToOps(t)) return false
     val rt = runtimes[t.netId] ?: return false
-    val line = "NOTICE @$channel :" + reportText(t, why, quote = reportQuotesToOps(t))
-    launchLogged { rt.client.sendRaw(line) }
+    // In as many notices as it takes to stay within the server's line length: one line too
+    // long is cut off by the server, with nothing to say the operators got only part.
+    val parts = splitByUtf8Bytes(reportText(t, why, quote = reportQuotesToOps(t)), outgoingByteBudget(t.netId, "@$channel"))
+    launchLogged { for (part in parts) rt.client.sendRaw("NOTICE @$channel :$part") }
     return true
 }
 

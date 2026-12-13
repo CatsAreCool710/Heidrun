@@ -174,4 +174,18 @@ class VmTermsReportTest : VmTest() {
         assertNull(h.vm.state.value.reportTarget)
         assertNotNull(h.vm.state.value.settings)
     }
+
+    @Test
+    fun aLongReportToOperatorsGoesInAsManyNoticesAsItNeeds() {
+        val h = app(welcome = withStatusMsg)
+        h.inC()
+        val t = ReportTarget(h.netId, "#c", "bob", "bad words", null)
+        val why = (1..120).joinToString(" ") { "word$it" }
+        assertTrue(h.vm.sendReportToOps(t, why))
+        h.waitFor { h.server.pending().any { it.startsWith("NOTICE @#c :") && it.endsWith("word120") } }
+        val sent = h.server.pending().filter { it.startsWith("NOTICE @#c :") }
+        // Each within the server's line length, and all of it there.
+        assertTrue(sent.toString(), sent.size > 1 && sent.all { it.toByteArray().size <= 510 })
+        assertTrue(sent.joinToString("") { it.removePrefix("NOTICE @#c :") }.contains("word1 word2"))
+    }
 }

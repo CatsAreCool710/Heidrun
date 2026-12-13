@@ -109,6 +109,22 @@ data class ViewProps(
 )
 
 /**
+ * The most a view's size, padding, gap, offset or text size is let be, in dp or sp. Compose can't
+ * lay out anything much past 32,000 pixels across, and stops the app when asked to. This is
+ * past the size of any screen, and well inside that limit on the densest one.
+ */
+internal const val MAX_VIEW_DP = 2000
+
+/**
+ * A size, padding or text size a script gave: none below nothing, which Compose stops the app
+ * for as it does for one far too big, and none past [MAX_VIEW_DP]. Null when it isn't a number.
+ */
+private fun viewDp(tok: String?): Int? = tok?.toIntOrNull()?.coerceIn(0, MAX_VIEW_DP)
+
+/** An offset or a gap, which may be below nothing, to overlap; 0 when it isn't a number. */
+private fun viewOffsetDp(tok: String?): Int = (tok?.toIntOrNull() ?: 0).coerceIn(-MAX_VIEW_DP, MAX_VIEW_DP)
+
+/**
  * Parses a .hex `view { ... }` body (after $/% substitution) into a [ScriptView] tree.
  *   column | row | stack | surface [<mods>] { ... }
  *   text "<string>" [<mods>]
@@ -221,25 +237,26 @@ class HexViewParser(body: String) {
                 "fit" -> p = p.copy(scale = "fit")
                 "stretch" -> p = p.copy(scale = "stretch")
                 "red", "back" -> {}
-                "radius" -> { p = p.copy(sizeDp = toks.getOrNull(++k)?.toIntOrNull()) }
-                "width" -> { p = p.copy(widthDp = toks.getOrNull(++k)?.toIntOrNull()) }
-                "height" -> { p = p.copy(heightDp = toks.getOrNull(++k)?.toIntOrNull()) }
-                "offsetx" -> { p = p.copy(offsetXDp = toks.getOrNull(++k)?.toIntOrNull() ?: 0) }
-                "offsety" -> { p = p.copy(offsetYDp = toks.getOrNull(++k)?.toIntOrNull() ?: 0) }
-                "border" -> { p = p.copy(borderColor = toks.getOrNull(++k)); if (toks.getOrNull(k + 1)?.toIntOrNull() != null) p = p.copy(borderWidthDp = toks[++k].toInt()) }
-                "size" -> { p = p.copy(sizeDp = toks.getOrNull(++k)?.toIntOrNull()) }
+                "radius" -> { p = p.copy(sizeDp = viewDp(toks.getOrNull(++k))) }
+                "width" -> { p = p.copy(widthDp = viewDp(toks.getOrNull(++k))) }
+                "height" -> { p = p.copy(heightDp = viewDp(toks.getOrNull(++k))) }
+                "offsetx" -> { p = p.copy(offsetXDp = viewOffsetDp(toks.getOrNull(++k))) }
+                "offsety" -> { p = p.copy(offsetYDp = viewOffsetDp(toks.getOrNull(++k))) }
+                "border" -> { p = p.copy(borderColor = toks.getOrNull(++k)); if (toks.getOrNull(k + 1)?.toIntOrNull() != null) p = p.copy(borderWidthDp = viewDp(toks[++k]) ?: 0) }
+                "size" -> { p = p.copy(sizeDp = viewDp(toks.getOrNull(++k))) }
                 // ring only: vertical squash as a multiple of the horizontal radius (1.0 = circle).
-                "ratio" -> { p = p.copy(ratio = toks.getOrNull(++k)?.toFloatOrNull()) }
-                "textsize" -> { p = p.copy(textSp = toks.getOrNull(++k)?.toIntOrNull()) }
+                "ratio" -> { p = p.copy(ratio = toks.getOrNull(++k)?.toFloatOrNull()?.takeIf { it.isFinite() }) }
+                "textsize" -> { p = p.copy(textSp = viewDp(toks.getOrNull(++k))) }
                 "color" -> { p = p.copy(color = toks.getOrNull(++k)) }
                 "bg" -> { p = p.copy(bg = toks.getOrNull(++k)) }
                 "bgimage" -> { p = p.copy(bgImage = toks.getOrNull(++k)) }
-                "weight" -> { p = p.copy(weight = toks.getOrNull(++k)?.toFloatOrNull()) }
-                "pad" -> { p = p.copy(padDp = toks.getOrNull(++k)?.toIntOrNull() ?: 0) }
-                "gap" -> { p = p.copy(gapDp = toks.getOrNull(++k)?.toIntOrNull() ?: 0) }
+                // Above zero, or left out: Compose stops the app for a weight of zero or less.
+                "weight" -> { p = p.copy(weight = toks.getOrNull(++k)?.toFloatOrNull()?.takeIf { it.isFinite() && it > 0f }) }
+                "pad" -> { p = p.copy(padDp = viewDp(toks.getOrNull(++k)) ?: 0) }
+                "gap" -> { p = p.copy(gapDp = viewOffsetDp(toks.getOrNull(++k))) }
                 "align" -> { p = p.copy(align = toks.getOrNull(++k)) }
                 "gradient" -> { p = p.copy(gradient = toks.getOrNull(++k)) }
-                "elevation", "elev" -> { p = p.copy(elevationDp = toks.getOrNull(++k)?.toIntOrNull() ?: 0) }
+                "elevation", "elev" -> { p = p.copy(elevationDp = viewDp(toks.getOrNull(++k)) ?: 0) }
             }
             k++
         }

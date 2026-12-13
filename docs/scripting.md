@@ -588,6 +588,10 @@ Value props: `width <dp>`, `height <dp>`, `size <dp>` (also written `radius`: th
 `bgimage <url>` (a `surface` background image, painted behind its child - layer a
 translucent `gradient` over it as a readability tint).
 
+A number a view can't be drawn with is put right when the view is read, so a mistake doesn't
+stop the app: a size, padding, text size, border width or elevation is kept from 0 to 2000, a
+`gap` or an offset from -2000 to 2000, and a `weight` that isn't above zero is left out.
+
 Screen reader props: `alt "<text>"` describes an `image`; an image without it is
 treated as decoration and skipped. `heading` makes a `text` a heading, which screen
 reader users can jump between, and the first heading also names the script's screen.

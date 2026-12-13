@@ -247,6 +247,44 @@ class HexEngineTest {
     }
 
     @Test
+    fun aViewsNumbersAreKeptToWhatCanBeDrawn() {
+        fun props(mods: String) = (HexViewParser("text \"a\" $mods").parse() as ScriptView.Text).props
+        // A weight has to be above zero: one that isn't is left out, as if not given.
+        for (bad in listOf("0", "-1", "NaN", "Infinity", "lots")) assertEquals(bad, null, props("weight $bad").weight)
+        assertEquals(2.5f, props("weight 2.5").weight)
+        // Nothing can be padded, sized or rounded by less than nothing.
+        assertEquals(0, props("pad -4").padDp)
+        assertEquals(0, props("size -5").sizeDp)
+        assertEquals(0, props("radius -5").sizeDp)
+        assertEquals(0, props("width -5").widthDp)
+        assertEquals(0, props("height -5").heightDp)
+        assertEquals(0, props("textsize -5").textSp)
+        assertEquals(0, props("elevation -5").elevationDp)
+        assertEquals(0, props("border #ff0000 -3").borderWidthDp)
+        // Nor by more than can be laid out.
+        assertEquals(MAX_VIEW_DP, props("pad 999999999").padDp)
+        assertEquals(MAX_VIEW_DP, props("size 300000").sizeDp)
+        assertEquals(MAX_VIEW_DP, props("width 999999999").widthDp)
+        assertEquals(MAX_VIEW_DP, props("height 999999999").heightDp)
+        assertEquals(MAX_VIEW_DP, props("textsize 999999999").textSp)
+        assertEquals(MAX_VIEW_DP, props("elev 999999999").elevationDp)
+        assertEquals(MAX_VIEW_DP, props("gap 999999999").gapDp)
+        assertEquals(MAX_VIEW_DP, props("border #ff0000 999999999").borderWidthDp)
+        assertEquals(MAX_VIEW_DP, props("offsetx 999999999").offsetXDp)
+        assertEquals(-MAX_VIEW_DP, props("offsety -999999999").offsetYDp)
+        // A gap or an offset below nothing overlaps, and is kept.
+        assertEquals(-8, props("gap -8").gapDp)
+        assertEquals(-20, props("offsetx -20").offsetXDp)
+        // A ring's ratio has to be a number.
+        assertEquals(null, props("ratio NaN").ratio)
+        assertEquals(0.5f, props("ratio 0.5").ratio)
+        // What was fine stays as written.
+        val fine = props("pad 8 size 40 width 120 height 30 textsize 18 elevation 4 gap 6 weight 1 border #ff0000 3")
+        assertEquals(listOf(8, 40, 120, 30, 18, 4, 6, 3), listOf(fine.padDp, fine.sizeDp, fine.widthDp, fine.heightDp, fine.textSp, fine.elevationDp, fine.gapDp, fine.borderWidthDp))
+        assertEquals(1f, fine.weight)
+    }
+
+    @Test
     fun ringPlacesSeatsAroundACircle() {
         val offsets = ringOffsets(4, 100.0, 100.0, stadium = false)
         assertEquals(4, offsets.size)

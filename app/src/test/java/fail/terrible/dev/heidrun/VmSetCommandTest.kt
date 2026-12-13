@@ -161,6 +161,24 @@ class VmSetCommandTest : VmTest() {
     }
 
     @Test
+    fun whatIsntAFiniteNumberIsRefused() {
+        val h = app()
+        // Each is a number to Kotlin, and none can be saved: the last is too big for the setting.
+        for (bad in listOf("NaN", "Infinity", "-Infinity", "1e999", "1e39")) {
+            val refusals = h.lines("*server*").count { bad in it && "font_scale" in it }
+            h.type("/set font_scale $bad")
+            h.waitFor { h.lines("*server*").count { bad in it && "font_scale" in it } > refusals }
+            assertEquals(1.0f, h.settings.fontScale)
+        }
+        h.type("/set speech_rate NaN")
+        h.waitFor { h.said("speech_rate") }
+        assertEquals(1.0f, h.settings.speechRate)
+        // Heidrun is still running, and takes the next one.
+        h.type("/set font_scale 1.5")
+        h.waitFor { h.settings.fontScale == 1.5f }
+    }
+
+    @Test
     fun chansetMuteForAWhile() {
         val h = app()
         h.join("#c", "me")

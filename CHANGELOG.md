@@ -10,6 +10,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - With more than one network connected, their keep-alive pings go out together, and so do the notify list's checks on servers without MONITOR or WATCH, so the phone's radio wakes once for them rather than once for each network.
 ### Fixed
 - A message naming about thirty channels or links, such as a line of `#a #b #c`, closed Heidrun for anyone using a screen reader, and again each time that conversation was opened. The message offers as many of them as actions as there is room for, and its actions sheet lists them all, where it listed five of each.
+- `/set` with a value that reads as a number and isn't one, such as `/set font_scale NaN`, `Infinity` or `1e999`, closed Heidrun. It's refused as a value the setting can't take.
 - With logs saved to a folder you chose and Keep logs for (days) set, old files of your own in that folder's subfolders were deleted with the old logs: any file not changed within that many days, and any folder, with everything in it. Only `.txt` log files are removed or trimmed now.
 - With Private messages off in Notifications and Mentions on, a private message still notified, as a mention, with its sound and repeat alerts. Private messages follow their own switch now.
 - A private message in the conversation on screen played the mention sound and vibration, not the private message ones, so the Mentions switch in In-app sounds decided it, and with Do not disturb letting private messages through it was read but made no sound.

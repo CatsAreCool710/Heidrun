@@ -111,7 +111,9 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
         // One too big for the setting is refused, not wrapped round.
         current is Int || current is Long -> (if (current is Int) value.toIntOrNull() else value.toLongOrNull())
             ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
-        current is Number -> value.toDoubleOrNull() ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
+        // NaN, Infinity and a number too big to hold, such as 1e999, read as numbers and can't be saved.
+        current is Number -> value.toDoubleOrNull()?.takeIf { it.toFloat().isFinite() }
+            ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
         // A choice such as SCREEN_READER is saved in capitals; let it be typed in any case. Known
         // by what it keeps, not its value: text that's in capitals stays text. A choice drops what
         // isn't one, and keeps the name in capitals.

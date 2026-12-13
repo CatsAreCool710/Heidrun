@@ -8,6 +8,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ### Fixed
 - With logs saved to a folder you chose and Keep logs for (days) set, old files of your own in that folder's subfolders were deleted with the old logs: any file not changed within that many days, and any folder, with everything in it. Only `.txt` log files are removed or trimmed now.
 - With Private messages off in Notifications and Mentions on, a private message still notified, as a mention, with its sound and repeat alerts. Private messages follow their own switch now.
+- A private message in the conversation on screen played the mention sound and vibration, not the private message ones, so the Mentions switch in In-app sounds decided it, and with Do not disturb letting private messages through it was read but made no sound.
 ### Security
 - Disconnect if the login fails, in a network's SASL settings, also quits when the login can't be made: the server doesn't offer SASL or the mechanism chosen, no SASL password is saved, PLAIN would go without TLS, or the exchange stops part way. It acted only when the server refused the login, so in those cases Heidrun finished connecting and joined channels without your account or its hidden host.
 

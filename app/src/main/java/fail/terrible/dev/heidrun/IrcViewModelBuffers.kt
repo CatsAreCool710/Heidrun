@@ -1720,14 +1720,15 @@ internal fun IrcViewModel.append(
                 isPrivate -> AppSound.OWN_PRIVATE
                 else -> AppSound.OWN_MESSAGE
             })
-            // No notification here, so a mention or private message still sounds, as set.
+            // No notification here, so a mention or private message still sounds, as set. A
+            // private message first: each one counts as a highlight too, and has its own sound.
+            isPrivate -> if (isActivelyVisible) {
+                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, from) else playAppSound(AppSound.PRIVATE, from)
+            }
             effectiveHighlight -> if (isActivelyVisible) {
                 if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(mentionSound, from) else playAppSound(mentionSound, from)
             }
             isAction -> playAppSound(AppSound.ACTION)
-            isPrivate -> if (isActivelyVisible) {
-                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, from) else playAppSound(AppSound.PRIVATE, from)
-            }
             else -> playAppSound(AppSound.MESSAGE)
         }
     }

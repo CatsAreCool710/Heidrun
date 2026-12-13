@@ -231,4 +231,18 @@ class VmSoundsTest : VmTest() {
         h.hear(":bob!b@h NICK robert")
         assertFalse(h.played(AppSound.NICK))
     }
+
+    @Test
+    fun aPrivateMessageInViewSoundsAsOneNotAsAMention() {
+        val h = soundsOn()
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        h.look("bob")
+        // The same sound plays at most every quarter of a second.
+        Thread.sleep(300)
+        h.clearSounds()
+        h.hear(":bob!b@h PRIVMSG me :again")
+        val played = AppSound.entries.filter { h.played(it) }
+        assertTrue(played.toString(), AppSound.PRIVATE in played)
+        assertFalse(played.toString(), AppSound.MENTION in played)
+    }
 }

@@ -86,9 +86,11 @@ class AgeScriptBridge(
      * ([rejectPendingIdent]). Benign causes (reinstall, second device) look identical to a nick
      * takeover from here, so this is a decision only the user can make. [target] is the channel or
      * PM the announce arrived on, so the prompt can be shown where the user is actually looking.
+     * The same when the key announced is one pinned for another nick: [pinnedNick] is that nick,
+     * and "" for a key not seen before.
      */
-    private val onIdentConflict: (target: String, nick: String, newFp: String, pinnedFp: String) -> Unit =
-        { _, _, _, _ -> },
+    private val onIdentConflict: (target: String, nick: String, newFp: String, pinnedFp: String, pinnedNick: String) -> Unit =
+        { _, _, _, _, _ -> },
 ) {
     val myFp: String = AgeFingerprint.hex(AgeFingerprint.of(p, me.publicBundle()))
 
@@ -147,20 +149,44 @@ class AgeScriptBridge(
         saveSeen = saveSeen,
     )
 
-    /** Identities a peer announced that clash with the key pinned for their nick, awaiting the
-     *  user's decision. Keyed by lower-case nick; only the newest announce per nick is held. */
-    private val pendingIdent = HashMap<String, AgePublicIdentity>()
+    /** Identities a peer announced that clash with the key pinned for their nick, or that are
+     *  pinned for another nick, awaiting the user's decision. Keyed by lower-case nick; only the
+     *  newest announce per nick is held. */
+    private val pendingIdent = HashMap<String, HeldIdent>()
+    /** An identity waiting on the user, and the channel or PM it was announced on. */
+    private class HeldIdent(val identity: AgePublicIdentity, val target: String)
+
+    /**
+     * True when [identity], announced by [nick] on [target], can't be taken as [nick]'s without
+     * the user: it is held, and the user is told, once for each key held.
+     */
+    private fun heldForUser(target: String, nick: String, identity: AgePublicIdentity): Boolean {
+        val result = store.observe(nick, identity)
+        if (result != AgeStore.Result.CONFLICT_KEY_FOR_NICK && result != AgeStore.Result.CONFLICT_NICK_FOR_KEY) return false
+        val fp = AgeFingerprint.hex(AgeFingerprint.of(p, identity))
+        val told = pendingIdentFp(nick) == fp
+        pendingIdent[nick.lowercase()] = HeldIdent(identity, target)
+        if (!told) onIdentConflict(
+            target, nick, fp, store.fingerprintForNick(nick).orEmpty(),
+            if (result == AgeStore.Result.CONFLICT_NICK_FOR_KEY) store.nickFor(fp).orEmpty() else "",
+        )
+        return true
+    }
+
+    /** True while [fp] is the key pinned for [nick], and so the one a session with them is made with. */
+    private fun pinnedFor(nick: String, fp: String): Boolean = store.nickFor(fp).equals(nick, ignoreCase = true)
 
     /** Fingerprint of the identity [nick] is currently waiting on a decision for, or null. */
     fun pendingIdentFp(nick: String): String? =
-        pendingIdent[nick.lowercase()]?.let { AgeFingerprint.hex(AgeFingerprint.of(p, it)) }
+        pendingIdent[nick.lowercase()]?.let { AgeFingerprint.hex(AgeFingerprint.of(p, it.identity)) }
 
     /** Nicks currently awaiting an identity decision. */
     fun pendingIdentNicks(): List<String> = pendingIdent.keys.toList()
 
     /** User accepted [nick]'s new key: pin it, replacing the old one, and let traffic flow again. */
     fun trustPendingIdent(nick: String): Boolean {
-        val id = pendingIdent.remove(nick.lowercase()) ?: return false
+        val held = pendingIdent.remove(nick.lowercase()) ?: return false
+        val id = held.identity
         store.pinConfirmed(nick, id)
         val fp = AgeFingerprint.hex(AgeFingerprint.of(p, id))
         // Re-attach the newly trusted key wherever this nick is a member, so their messages verify
@@ -172,6 +198,9 @@ class AgeScriptBridge(
                 runCatching { caps.addMember(channel, fp) }
             }
         }
+        // And where it was announced, it's taken as it would have been then: a key known under
+        // another nick is in no roster to re-attach, and a private session was never started.
+        takeIdent(held.target, nick, id)
         return true
     }
 
@@ -423,6 +452,9 @@ class AgeScriptBridge(
     /** On a PM peer's IDENT: if we are the deterministic initiator, send HELLO. */
     private fun onPmIdent(peerNick: String, peerFp: String) {
         if (peerNick !in pmPeers) return
+        // Only with the key pinned for this nick: one announced here earlier may since have been
+        // pinned for another nick, or belong to someone who changed nick onto this one.
+        if (!pinnedFor(peerNick, peerFp)) { debug("onPmIdent $peerNick fp=${peerFp.take(8)} NOT PINNED for nick"); return }
         val s = pmSessionFor(peerNick, peerFp)
         if (s.ratchet != null || s.helloSent) return
         val initiator = myFp.lowercase() < peerFp.lowercase()
@@ -452,15 +484,7 @@ class AgeScriptBridge(
             }
         val peerId = opened.initiator
         val peerFp = AgeFingerprint.hex(AgeFingerprint.of(p, peerId))
-        if (store.observe(peerNick, peerId) == AgeStore.Result.CONFLICT_KEY_FOR_NICK) {
-            pendingIdent[peerNick.lowercase()] = peerId
-            onIdentConflict(
-                peerNick, peerNick,
-                AgeFingerprint.hex(AgeFingerprint.of(p, peerId)),
-                store.fingerprintForNick(peerNick).orEmpty(),
-            )
-            return
-        }
+        if (heldForUser(peerNick, peerNick, peerId)) return
         val s = pmSessionFor(peerNick, peerFp)
         // Retry path: we already established this responder session but the initiator is HELLOing again,
         // which means our ACK never reached them. Re-send the SAME ACK (same stored ephemeral) so they
@@ -565,9 +589,16 @@ class AgeScriptBridge(
         for (members in roster.values) {
             for (e in members.entries) if (e.value.equals(oldNick, ignoreCase = true)) e.setValue(newNick)
         }
+        // Their pin goes with them, unless the new nick is pinned for someone else's key.
+        store.followNick(oldNick, newNick)
         // The identity they announced is theirs under the new nick, for a private conversation
-        // that follows them.
-        liveIdentFp.remove(oldNick)?.let { liveIdentFp[newNick] = it }
+        // that follows them: only while it's the key pinned for that nick.
+        liveIdentFp.remove(oldNick)?.let { if (pinnedFor(newNick, it)) liveIdentFp[newNick] = it }
+        // A key held under the old nick was announced by who now has the new one. Looked at
+        // again, it may be the key pinned for the new nick, and then there's nothing to decide.
+        pendingIdent.remove(oldNick.lowercase())?.let { held ->
+            onIdent(if (held.target.equals(oldNick, ignoreCase = true)) newNick else held.target, newNick, held.identity)
+        }
     }
 
     /** Our connection dropped, which leaves every channel: tell scripts, as for leaving one. */
@@ -766,67 +797,67 @@ class AgeScriptBridge(
                     if (!fp.equals(myFp, ignoreCase = true)) deliverChat(channel, roster[channel]?.get(fp) ?: from, text)
                 }
             }
-            "IDENT" -> AgeIdent.parse(p, line)?.let { parsed ->
-                // A conflicting key is NOT pinned; hold it and ask the user. Everything below is
-                // skipped for this announce, so an unaccepted key never enters the roster and never
-                // gets sealed to or verified against.
-                if (store.observe(from, parsed.identity) == AgeStore.Result.CONFLICT_KEY_FOR_NICK) {
-                    pendingIdent[from.lowercase()] = parsed.identity
-                    onIdentConflict(
-                        channel, from,
-                        AgeFingerprint.hex(AgeFingerprint.of(p, parsed.identity)),
-                        store.fingerprintForNick(from).orEmpty(),
-                    )
-                    return true
-                }
-                if (activeChannel.isEmpty()) activeChannel = channel        // first contact sets the game channel
-                val fp = AgeFingerprint.hex(AgeFingerprint.of(p, parsed.identity))
-                caps.addMember(channel, fp)                                 // key off the ARRIVAL channel, not a stale one
-                if (!fp.equals(myFp, ignoreCase = true)) {
-                    roster.getOrPut(channel) { LinkedHashMap() }[fp] = from
-                    // Reciprocal identity exchange for every AGE channel we're active on (chat AND game).
-                    // Only for a peer who joined AFTER our last IDENT here: they are the only ones who
-                    // could have missed it. A peer already present when we announced has our identity,
-                    // and answering them would just duplicate it on the wire. Without this exchange at
-                    // all, a late joiner on a game channel deadlocks: the host lacks the joiner (=> not
-                    // in the invite member list => invite rejected) or the joiner lacks the host (=> the
-                    // host's state is dropped as an unknown sender).
-                    val missedOurIdent = joinedSinceAnnounce[channel]?.contains(from.lowercase()) == true
-                    if (channel in announcedSelf && missedOurIdent && announcedBack.add("$channel\u0000$fp")) {
-                        announceIdent(channel)
-                    }
-                    onChatPeer(channel, fp, from)
-                    liveIdentFp[channel] = fp   // a live IDENT: peer is online now with this exact key
-                    debug("recv IDENT from=$from chan=$channel fp=${fp.take(8)} pmEnabled=${channel in pmPeers}")
-                    if (!isPmName(channel)) {
-                        // A +AGE peer announced on a channel. Nudge scripts (e.g. poker) so they can
-                        // re-run host election before anyone mints a group key; this is the script
-                        // side of the IDENT-timing gate: a racing/late identity is accounted for.
-                        raiseSignal("SIGNAL:AGE_PEER", mapOf("chan" to channel, "fp" to fp), emptyList())
-                        // If we minted this game channel's key, re-seal the same K_G to a newcomer.
-                        // A live IDENT first clears the `invited` dedup, since a rejoining or
-                        // restarted client has lost its in-memory K_G. Game channels only; chat
-                        // channels use inviteExisting.
-                        if (channel !in chatChannels && ready(channel) &&
-                            keyMinter[channel]?.let { p.constantTimeEquals(it, me.sigPub) } == true) {
-                            invited.remove("$channel\u0000$fp")
-                            inviteExisting(channel, fp, from)
-                        }
-                    }
-                    if (channel in pmPeers) {
-                        onPmIdent(channel, fp)
-                    } else if (isPmName(channel) && channel !in chatChannels && pmInterestNotified.add(channel)) {
-                        // The peer wants +AGE with us but we haven't turned it on. Prompt once so the
-                        // user can enable it, instead of silently swallowing their identity.
-                        onPmInterest(channel)
-                    }
-                }
-            }
+            "IDENT" -> AgeIdent.parse(p, line)?.let { parsed -> onIdent(channel, from, parsed.identity) }
             "INVITE" -> onInviteChunk(line)
             "REKEY" -> { /* epoch bump handled inside AgeChannel on next decrypt; no-op here */ }
             else -> return false   // "AGE " prefix but not one of ours — leave it for the chat view
         }
         return true
+    }
+
+    /** [from] announced [identity] on [channel]: taken, or held for the user to decide. */
+    private fun onIdent(channel: String, from: String, identity: AgePublicIdentity) {
+        // A conflicting key is NOT pinned; hold it and ask the user. Everything in takeIdent is
+        // skipped for this announce, so an unaccepted key never enters the roster and never
+        // gets sealed to or verified against.
+        if (heldForUser(channel, from, identity)) return
+        takeIdent(channel, from, identity)
+    }
+
+    /** [identity] is pinned for [from], who announced it on [channel]: use it there. */
+    private fun takeIdent(channel: String, from: String, identity: AgePublicIdentity) {
+        if (activeChannel.isEmpty()) activeChannel = channel        // first contact sets the game channel
+        val fp = AgeFingerprint.hex(AgeFingerprint.of(p, identity))
+        caps.addMember(channel, fp)                                 // key off the ARRIVAL channel, not a stale one
+        if (!fp.equals(myFp, ignoreCase = true)) {
+            roster.getOrPut(channel) { LinkedHashMap() }[fp] = from
+            // Reciprocal identity exchange for every AGE channel we're active on (chat AND game).
+            // Only for a peer who joined AFTER our last IDENT here: they are the only ones who
+            // could have missed it. A peer already present when we announced has our identity,
+            // and answering them would just duplicate it on the wire. Without this exchange at
+            // all, a late joiner on a game channel deadlocks: the host lacks the joiner (=> not
+            // in the invite member list => invite rejected) or the joiner lacks the host (=> the
+            // host's state is dropped as an unknown sender).
+            val missedOurIdent = joinedSinceAnnounce[channel]?.contains(from.lowercase()) == true
+            if (channel in announcedSelf && missedOurIdent && announcedBack.add("$channel\u0000$fp")) {
+                announceIdent(channel)
+            }
+            onChatPeer(channel, fp, from)
+            liveIdentFp[channel] = fp   // a live IDENT: peer is online now with this exact key
+            debug("recv IDENT from=$from chan=$channel fp=${fp.take(8)} pmEnabled=${channel in pmPeers}")
+            if (!isPmName(channel)) {
+                // A +AGE peer announced on a channel. Nudge scripts (e.g. poker) so they can
+                // re-run host election before anyone mints a group key; this is the script
+                // side of the IDENT-timing gate: a racing/late identity is accounted for.
+                raiseSignal("SIGNAL:AGE_PEER", mapOf("chan" to channel, "fp" to fp), emptyList())
+                // If we minted this game channel's key, re-seal the same K_G to a newcomer.
+                // A live IDENT first clears the `invited` dedup, since a rejoining or
+                // restarted client has lost its in-memory K_G. Game channels only; chat
+                // channels use inviteExisting.
+                if (channel !in chatChannels && ready(channel) &&
+                    keyMinter[channel]?.let { p.constantTimeEquals(it, me.sigPub) } == true) {
+                    invited.remove("$channel\u0000$fp")
+                    inviteExisting(channel, fp, from)
+                }
+            }
+            if (channel in pmPeers) {
+                onPmIdent(channel, fp)
+            } else if (isPmName(channel) && channel !in chatChannels && pmInterestNotified.add(channel)) {
+                // The peer wants +AGE with us but we haven't turned it on. Prompt once so the
+                // user can enable it, instead of silently swallowing their identity.
+                onPmInterest(channel)
+            }
+        }
     }
 
     /** Route a bare `AGE …` wire line to IRC. `AGE MSG` carries its channel as gameId (token 2);

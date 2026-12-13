@@ -2231,6 +2231,7 @@
     <string name="vm_status_auth_halted">Authentifizierung fehlgeschlagen — Wiederverbindung gestoppt</string>
     <string name="vm_sasl_keystore_invalid">SASL-Zugangsdaten nicht verfügbar. Der Schlüssel im Android-Keystore wurde ungültig (das kann nach einer Änderung von Biometrie oder Displaysperre passieren). Bitte gib dein SASL-Passwort in den Netzwerkeinstellungen erneut ein, um die Services-Authentifizierung wiederherzustellen.</string>
     <string name="vm_age_key_warning">+AGE-WARNUNG: %1$s hat einen anderen Schlüssel (%2$s) angekündigt als den für diesen Nick angehefteten (%3$s). Nach einer Neuinstallation oder auf einem zweiten Gerät ist das normal, so sieht aber auch eine Nick-Übernahme aus. Die +AGE-Nachrichten werden ignoriert, bis du entscheidest. Prüfe den Fingerabdruck über einen anderen Weg und dann: /age trust %1$s  oder  /age reject %1$s</string>
+    <string name="vm_age_key_other_nick">+AGE-WARNUNG: %1$s hat einen Schlüssel (%2$s) angekündigt, der für einen anderen Nick angeheftet ist: %3$s. Wenn %3$s den Nick gewechselt hat, ist das normal, so sieht es aber auch aus, wenn %3$s den Nick von jemand anderem benutzt. Die +AGE-Nachrichten werden ignoriert, bis du entscheidest. Prüfe den Fingerabdruck über einen anderen Weg und dann: /age trust %1$s  oder  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Verwendung: /banlist #channel</string>

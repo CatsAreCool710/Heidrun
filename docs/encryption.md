@@ -24,6 +24,8 @@ If someone's identity changes later, Heidrun doesn't accept it silently. It tell
 - `/age trust nick` accepts the new identity. Do this only if you know why it changed, for example they reinstalled their app.
 - `/age reject nick` refuses it and keeps the old one.
 
+The same happens when an identity Heidrun remembers for one nick is announced by another nick. It may be that person with a new nick, or that person using someone else's nick, so Heidrun says whose identity it is and waits for you to decide. When you see someone change nick, in a channel you share or in your query with them, their identity goes to the new nick with them and nothing is asked, unless Heidrun remembers a different identity for the new nick.
+
 +AGE works between Heidrun and HexDroid.
 
 ## +AGM: a shared key, for channels

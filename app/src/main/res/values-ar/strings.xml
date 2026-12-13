@@ -2231,6 +2231,7 @@
     <string name="vm_status_auth_halted">فشلت المصادقة — أُوقفت إعادة الاتصال</string>
     <string name="vm_sasl_keystore_invalid">بيانات اعتماد SASL غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). الرجاء إعادة إدخال كلمة مرور SASL في إعدادات الشبكة لاستعادة المصادقة على الـ services.</string>
     <string name="vm_age_key_warning">تحذير +AGE: أعلن %1$s مفتاحاً (%2$s) مختلفاً عن المثبَّت لذلك النيك (%3$s). هذا طبيعي بعد إعادة التثبيت أو على جهاز ثانٍ، وهو أيضاً ما يبدو عليه اختطاف النيك. تُتجاهل رسائل +AGE منه حتى تقرر. تحقّق من البصمة عبر وسيلة أخرى، ثم: ‎/age trust %1$s  أو  ‎/age reject %1$s</string>
+    <string name="vm_age_key_other_nick">تحذير +AGE: أعلن %1$s مفتاحاً (%2$s) مثبَّتاً لنيك آخر، %3$s. هذا طبيعي إذا غيّر %3$s النيك، وهو أيضاً ما يبدو عليه استخدام %3$s لنيك شخص آخر. تُتجاهل رسائل +AGE منه حتى تقرر. تحقّق من البصمة عبر وسيلة أخرى، ثم: ‎/age trust %1$s  أو  ‎/age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">الاستخدام: ‎/banlist ‎#channel</string>

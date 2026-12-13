@@ -2219,6 +2219,7 @@
     <string name="vm_status_auth_halted">Auth failed — reconnect halted</string>
     <string name="vm_sasl_keystore_invalid">SASL login details unavailable. The Android Keystore key was invalidated, which can happen after a biometric or screen lock change. Enter your SASL password again in the network\'s settings to log in to services.</string>
     <string name="vm_age_key_warning">+AGE WARNING: %1$s announced a different key (%2$s) to the one pinned for that nick (%3$s). Normal after a reinstall or on a second device, and also what a nick takeover looks like. Their +AGE messages are ignored until you decide. Verify the fingerprint out of band, then: /age trust %1$s  or  /age reject %1$s</string>
+    <string name="vm_age_key_other_nick">+AGE WARNING: %1$s announced a key (%2$s) that is pinned for another nick, %3$s. Normal when %3$s has changed nick, and also what %3$s using someone else\'s nick looks like. Their +AGE messages are ignored until you decide. Verify the fingerprint out of band, then: /age trust %1$s  or  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Usage: /banlist #channel</string>

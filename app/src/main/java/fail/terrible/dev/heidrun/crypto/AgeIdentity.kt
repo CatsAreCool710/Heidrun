@@ -116,13 +116,14 @@ class AgeStore(
 
     init { load() }
 
-    enum class Result { PINNED_NEW, MATCH, NICK_UPDATED, CONFLICT_KEY_FOR_NICK }
+    enum class Result { PINNED_NEW, MATCH, CONFLICT_NICK_FOR_KEY, CONFLICT_KEY_FOR_NICK }
 
     /**
      * Record a peer's announced identity under [nick]:
      *   PINNED_NEW             first sight of this key, pinned (TOFU)
      *   MATCH                  already pinned under this nick
-     *   NICK_UPDATED           already pinned, now under another nick
+     *   CONFLICT_NICK_FOR_KEY  already pinned, under another nick; the caller must warn and not
+     *     trust it for this nick
      *   CONFLICT_KEY_FOR_NICK  a different key for a pinned nick; the caller must warn and not
      *     trust it
      */
@@ -130,8 +131,12 @@ class AgeStore(
         val fp = AgeFingerprint.hex(AgeFingerprint.of(p, identity))
         val existing = pins[fp]
         if (existing != null) {
+            // The pin stays with the nick it was made for. Someone known who has another nick
+            // now, and someone known announcing their key as somebody else, look the same from
+            // here, so the caller decides via [pinConfirmed]; a change of nick seen on the
+            // server is followed by [followNick].
             return if (existing.lastNick.equals(nick, ignoreCase = true)) Result.MATCH
-            else { existing.lastNick = nick; save(); Result.NICK_UPDATED }
+            else Result.CONFLICT_NICK_FOR_KEY
         }
         // New key. Is there already a pin for this nick under a *different* key?
         val nickClash = pins.values.any { it.lastNick.equals(nick, ignoreCase = true) }
@@ -158,6 +163,23 @@ class AgeStore(
         pins[fp] = Pin(identity, nick, verified = false)
         save()
     }
+
+    /**
+     * [oldNick] was seen changing to [newNick] on the server, so a key pinned for the old nick is
+     * now pinned for the new one. Not when another key is pinned for the new nick: that one stays
+     * its key, and the key of whoever took the nick is a conflict when it's announced there.
+     */
+    fun followNick(oldNick: String, newNick: String) {
+        if (oldNick.equals(newNick, ignoreCase = true)) return
+        val moving = pins.filterValues { it.lastNick.equals(oldNick, ignoreCase = true) }
+        if (moving.isEmpty()) return
+        if (pins.any { (fp, pin) -> fp !in moving && pin.lastNick.equals(newNick, ignoreCase = true) }) return
+        moving.values.forEach { it.lastNick = newNick }
+        save()
+    }
+
+    /** The nick [fpHex] is pinned for, or null if it isn't pinned. */
+    fun nickFor(fpHex: String): String? = pins[fpHex]?.lastNick
 
     /** Fingerprint currently pinned for [nick], if any. */
     fun fingerprintForNick(nick: String): String? =

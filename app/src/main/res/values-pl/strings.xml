@@ -2231,6 +2231,7 @@
     <string name="vm_status_auth_halted">Uwierzytelnianie nie powiodło się — łączenie zatrzymane</string>
     <string name="vm_sasl_keystore_invalid">Dane logowania SASL są niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz ponownie hasło SASL w ustawieniach sieci, aby przywrócić uwierzytelnianie w services.</string>
     <string name="vm_age_key_warning">OSTRZEŻENIE +AGE: %1$s ogłosił klucz (%2$s) inny niż przypięty do tego nicka (%3$s). To normalne po ponownej instalacji lub na drugim urządzeniu, ale tak samo wygląda przejęcie nicka. Wiadomości +AGE od tej osoby są ignorowane, dopóki nie podejmiesz decyzji. Zweryfikuj odcisk palca inną drogą, a następnie: /age trust %1$s  albo  /age reject %1$s</string>
+    <string name="vm_age_key_other_nick">OSTRZEŻENIE +AGE: %1$s ogłosił klucz (%2$s) przypięty do innego nicka: %3$s. To normalne, jeśli %3$s zmienił nick, ale tak samo wygląda użycie cudzego nicka przez %3$s. Wiadomości +AGE od tej osoby są ignorowane, dopóki nie podejmiesz decyzji. Zweryfikuj odcisk palca inną drogą, a następnie: /age trust %1$s  albo  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Użycie: /banlist #channel</string>

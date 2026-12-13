@@ -2231,6 +2231,7 @@
     <string name="vm_status_auth_halted">Authenticatie mislukt — opnieuw verbinden gestopt</string>
     <string name="vm_sasl_keystore_invalid">SASL-inloggegevens niet beschikbaar. De sleutel in de Android Keystore is ongeldig geworden (dit kan gebeuren na een wijziging van biometrie of schermvergrendeling). Voer je SASL-wachtwoord opnieuw in bij de netwerkinstellingen om de authenticatie bij services te herstellen.</string>
     <string name="vm_age_key_warning">+AGE-WAARSCHUWING: %1$s kondigde een andere sleutel (%2$s) aan dan de sleutel die voor die nick is vastgezet (%3$s). Dat is normaal na een herinstallatie of op een tweede apparaat, maar zo ziet een overname van een nick er ook uit. Hun +AGE-berichten worden genegeerd totdat jij beslist. Controleer de vingerafdruk via een ander kanaal en daarna: /age trust %1$s  of  /age reject %1$s</string>
+    <string name="vm_age_key_other_nick">+AGE-WAARSCHUWING: %1$s kondigde een sleutel (%2$s) aan die voor een andere nick is vastgezet: %3$s. Dat is normaal als %3$s van nick is veranderd, maar zo ziet het er ook uit als %3$s de nick van iemand anders gebruikt. Hun +AGE-berichten worden genegeerd totdat jij beslist. Controleer de vingerafdruk via een ander kanaal en daarna: /age trust %1$s  of  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Gebruik: /banlist #channel</string>

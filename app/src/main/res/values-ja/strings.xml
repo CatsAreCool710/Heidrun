@@ -2231,6 +2231,7 @@
     <string name="vm_status_auth_halted">認証に失敗 — 再接続を停止</string>
     <string name="vm_sasl_keystore_invalid">SASL の認証情報を利用できません。Android キーストアの鍵が無効になりました (生体認証や画面ロックの変更後に起こることがあります)。services 認証を復旧するには、ネットワーク設定で SASL パスワードを入力し直してください。</string>
     <string name="vm_age_key_warning">+AGE 警告: %1$s が、そのニックに固定された鍵 (%3$s) とは異なる鍵 (%2$s) を通知しました。再インストール後や2台目の端末では正常ですが、ニックの乗っ取りも同じように見えます。判断されるまで、この相手の +AGE メッセージは無視されます。別の手段でフィンガープリントを確認してから: /age trust %1$s  または  /age reject %1$s</string>
+    <string name="vm_age_key_other_nick">+AGE 警告: %1$s が、別のニック %3$s に固定された鍵 (%2$s) を通知しました。%3$s がニックを変更した場合は正常ですが、%3$s が他人のニックを使っている場合も同じように見えます。判断されるまで、この相手の +AGE メッセージは無視されます。別の手段でフィンガープリントを確認してから: /age trust %1$s  または  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">使い方: /banlist #channel</string>

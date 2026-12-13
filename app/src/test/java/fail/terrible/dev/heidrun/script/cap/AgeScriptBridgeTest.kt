@@ -18,7 +18,9 @@
 
 package fail.terrible.dev.heidrun.script.cap
 
+import fail.terrible.dev.heidrun.crypto.AgeCodec
 import fail.terrible.dev.heidrun.crypto.AgeFingerprint
+import fail.terrible.dev.heidrun.crypto.AgeHandshake
 import fail.terrible.dev.heidrun.crypto.AgeIdent
 import fail.terrible.dev.heidrun.crypto.AgeIdentity
 import fail.terrible.dev.heidrun.crypto.AgeInvite
@@ -59,6 +61,11 @@ class AgeScriptBridgeTest {
             for (m in members[channel].orEmpty()) people.getValue(m).bridge.onMemberLeft(channel, nick)
         }
 
+        /** [old] comes back under another nick, without anyone having seen the change. */
+        fun returnsAs(old: String, new: String) {
+            people[new] = people.remove(old)!!.also { it.nick = new }
+        }
+
         /** Lines sent but not yet delivered are lost, as on a dropped connection. */
         fun lose() = queue.clear()
 
@@ -77,7 +84,7 @@ class AgeScriptBridgeTest {
         }
     }
 
-    private inner class Person(net: Net, val nick: String) {
+    private inner class Person(net: Net, var nick: String) {
         val id = AgeIdentity.generate(p)
         val store = AgeStore(p)
         /** What they were shown, as "where from: text". */
@@ -85,6 +92,8 @@ class AgeScriptBridgeTest {
         val flushed = mutableListOf<String>()
         val interest = mutableListOf<String>()
         val conflicts = mutableListOf<String>()
+        /** For each conflict, the nick the announced key is pinned for, or "" for a key not seen before. */
+        val knownAs = mutableListOf<String>()
         val bridge = AgeScriptBridge(
             p, id, store,
             sendPrivmsg = { target, line -> net.send(nick, target, line) },
@@ -93,7 +102,7 @@ class AgeScriptBridgeTest {
             deliverChat = { where, from, text -> heard += "$where $from: $text" },
             onPmFlushed = { flushed += it },
             onPmInterest = { interest += it },
-            onIdentConflict = { _, who, _, _ -> conflicts += who },
+            onIdentConflict = { _, who, _, _, pinnedFor -> conflicts += who; knownAs += pinnedFor },
         )
     }
 
@@ -203,6 +212,92 @@ class AgeScriptBridgeTest {
         assertTrue(bob.bridge.onAgeLine("alice", "alice", AgeIdent.announce(p, impostor, System.currentTimeMillis())))
         assertEquals(listOf("alice"), bob.conflicts)
         assertEquals(pinned, bob.store.fingerprintForNick("alice"))
+    }
+
+    private fun ident(who: Person) = AgeIdent.announce(p, who.id, System.currentTimeMillis())
+
+    @Test
+    fun aKeyPinnedForSomeoneElseDoesntTakeOverAConversation() {
+        val net = Net(); val alice = net.person("alice"); val bob = net.person("bob"); val mallory = net.person("mallory")
+        alice.bridge.enablePm("bob"); bob.bridge.enablePm("alice"); net.pump()
+        // bob has mallory's key, as mallory's.
+        bob.bridge.onAgeLine("mallory", "mallory", ident(mallory))
+        val pinned = bob.store.fingerprintForNick("alice")
+        // mallory, with alice's nick, announces her own key in the conversation, then starts a session.
+        assertTrue(bob.bridge.onAgeLine("alice", "alice", ident(mallory)))
+        val hello = AgeHandshake.buildHello(p, mallory.id, AgeHandshake.newEphemeral(p), bob.id.dhPub)
+        bob.bridge.onAgeLine("alice", "alice", "AGE HELLO ${AgeCodec.b64(hello)}")
+        net.lose()
+        assertEquals(listOf("alice"), bob.conflicts)
+        assertEquals(listOf("mallory"), bob.knownAs)
+        assertEquals(pinned, bob.store.fingerprintForNick("alice"))
+        // What bob types next still goes to alice's key.
+        assertEquals(AgeScriptBridge.PmSend.SENT, bob.bridge.sendOrHoldPm("alice", "for alice only")); net.pump()
+        assertEquals(listOf("bob bob: for alice only"), alice.heard)
+    }
+
+    @Test
+    fun aNickChangeOntoSomeoneElsesNickDoesntBringTheKey() {
+        val net = Net(); val alice = net.person("alice"); val bob = net.person("bob"); val mallory = net.person("mallory")
+        alice.bridge.enablePm("bob"); bob.bridge.enablePm("alice"); net.pump()
+        bob.bridge.onAgeLine("mallory", "mallory", ident(mallory))
+        // alice is away, and mallory changes nick to hers. bob's switch for alice is still on.
+        bob.bridge.onNickChange("mallory", "alice")
+        bob.bridge.enablePm("alice"); net.lose()
+        assertEquals(AgeScriptBridge.PmSend.SENT, bob.bridge.sendOrHoldPm("alice", "for alice only")); net.pump()
+        assertEquals(listOf("bob bob: for alice only"), alice.heard)
+        // And her key, announced under that nick, is held.
+        bob.bridge.onAgeLine("alice", "alice", ident(mallory))
+        assertEquals(listOf("alice"), bob.conflicts)
+    }
+
+    @Test
+    fun someoneSeenChangingNickKeepsTheirKey() {
+        val net = Net(); val alice = net.person("alice"); val bob = net.person("bob")
+        alice.bridge.enablePm("bob"); bob.bridge.enablePm("alice"); net.pump()
+        val pinned = bob.store.fingerprintForNick("alice")
+        bob.bridge.onNickChange("alice", "alicia")
+        bob.bridge.onAgeLine("alicia", "alicia", ident(alice))
+        assertEquals(emptyList<String>(), bob.conflicts)
+        assertEquals(pinned, bob.store.fingerprintForNick("alicia"))
+    }
+
+    @Test
+    fun aKeyHeldUnderAnotherNickIsTakenOnceTheyChangeBack() {
+        val net = Net(); val alice = net.person("alice"); val bob = net.person("bob")
+        alice.bridge.enablePm("bob"); bob.bridge.enablePm("alice"); net.pump()
+        // alice came back as alice_, and is told apart from someone with her nick only by asking.
+        bob.bridge.onAgeLine("alice_", "alice_", ident(alice))
+        bob.bridge.onAgeLine("alice_", "alice_", ident(alice))
+        assertEquals(listOf("alice_"), bob.conflicts)
+        assertEquals(listOf("alice_"), bob.bridge.pendingIdentNicks())
+        // She takes her nick again: the key is the one pinned for it, and there's nothing to decide.
+        bob.bridge.onNickChange("alice_", "alice")
+        assertEquals(emptyList<String>(), bob.bridge.pendingIdentNicks())
+        assertEquals(listOf("alice_"), bob.conflicts)
+    }
+
+    @Test
+    fun aKnownKeyUnderANewNickIsReadOnceTrusted() {
+        val (net, people) = channel()
+        // Someone who doesn't hand out the channel's key, so the key they come back to is the others'.
+        val carol = people.maxBy { it.bridge.myFp.lowercase() }
+        val (alice, bob) = people - carol
+        net.part(carol.nick, "#c"); net.pump()
+        // They come back as caz, with the same key.
+        net.returnsAs(carol.nick, "caz")
+        net.join("caz", "#c"); carol.bridge.announceIdent("#c"); net.pump()
+        assertEquals(listOf("caz"), bob.conflicts)
+        assertEquals(1, bob.knownAs.size)
+        assertTrue(bob.knownAs.single().isNotEmpty())
+        assertTrue(carol.bridge.sendChat("#c", "it's me")); net.pump()
+        assertTrue(bob.heard.none { "it's me" in it })
+        // Both accept them, so whichever of the two hands out the channel's key gives it to them.
+        assertTrue(alice.bridge.trustPendingIdent("caz")); assertTrue(bob.bridge.trustPendingIdent("caz")); net.pump()
+        assertTrue(carol.bridge.sendChat("#c", "me again")); net.pump()
+        assertTrue(bob.heard.toString(), bob.heard.contains("#c caz: me again"))
+        assertTrue(bob.bridge.sendChat("#c", "welcome back")); net.pump()
+        assertTrue(carol.heard.toString(), carol.heard.contains("#c ${bob.nick}: welcome back"))
     }
 
     @Test

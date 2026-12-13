@@ -2231,6 +2231,7 @@
     <string name="vm_status_auth_halted">Kimlik doğrulama başarısız — yeniden bağlanma durduruldu</string>
     <string name="vm_sasl_keystore_invalid">SASL kimlik bilgileri kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Services kimlik doğrulamasını geri kazanmak için lütfen SASL parolanızı Ağ Ayarları bölümünde yeniden girin.</string>
     <string name="vm_age_key_warning">+AGE UYARISI: %1$s, o nick için sabitlenmiş anahtardan (%3$s) farklı bir anahtar (%2$s) duyurdu. Yeniden kurulumdan sonra veya ikinci bir cihazda bu normaldir, ancak nick ele geçirilmesi de böyle görünür. Siz karar verene kadar bu kişinin +AGE mesajları yok sayılır. Parmak izini başka bir kanaldan doğrulayın, sonra: /age trust %1$s  ya da  /age reject %1$s</string>
+    <string name="vm_age_key_other_nick">+AGE UYARISI: %1$s, başka bir nick için, %3$s için sabitlenmiş bir anahtar (%2$s) duyurdu. %3$s nick değiştirdiyse bu normaldir, ancak %3$s başkasının nickini kullanıyorsa da böyle görünür. Siz karar verene kadar bu kişinin +AGE mesajları yok sayılır. Parmak izini başka bir kanaldan doğrulayın, sonra: /age trust %1$s  ya da  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Kullanım: /banlist #channel</string>

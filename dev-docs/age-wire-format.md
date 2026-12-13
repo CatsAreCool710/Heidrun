@@ -166,6 +166,9 @@ Pinning rules (these are the MITM / nick-takeover signal):
 - First IDENT for a peer → pin silently (TOFU).
 - A *different* key later under a known nick, or a pinned key under a different nick →
   **loud warning**, never auto-accept.
+- Heidrun moves a pin to the new nick when it sees the pinned nick change on the server
+  (`NICK`), unless another key is pinned for the new nick. Nothing else moves a pin without
+  the user.
 
 ## Safety numbers (fingerprints)
 

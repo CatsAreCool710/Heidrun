@@ -2231,6 +2231,7 @@
     <string name="vm_status_auth_halted">Échec d\'authentification — reconnexion interrompue</string>
     <string name="vm_sasl_keystore_invalid">Identifiants SASL indisponibles : la clé du Keystore Android a été invalidée (cela peut arriver après un changement de biométrie ou de verrouillage d\'écran). Saisissez à nouveau votre mot de passe SASL dans les paramètres du réseau pour rétablir l\'authentification auprès des services.</string>
     <string name="vm_age_key_warning">AVERTISSEMENT +AGE : %1$s a annoncé une clé (%2$s) différente de celle épinglée pour ce pseudo (%3$s). C\'est normal après une réinstallation ou sur un second appareil, mais c\'est aussi à quoi ressemble une usurpation de pseudo. Leurs messages +AGE sont ignorés jusqu\'à votre décision. Vérifiez l\'empreinte par un autre canal, puis : /age trust %1$s  ou  /age reject %1$s</string>
+    <string name="vm_age_key_other_nick">AVERTISSEMENT +AGE : %1$s a annoncé une clé (%2$s) épinglée pour un autre pseudo, %3$s. C\'est normal si %3$s a changé de pseudo, mais c\'est aussi à quoi ressemble %3$s utilisant le pseudo de quelqu\'un d\'autre. Leurs messages +AGE sont ignorés jusqu\'à votre décision. Vérifiez l\'empreinte par un autre canal, puis : /age trust %1$s  ou  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Utilisation : /banlist #canal</string>

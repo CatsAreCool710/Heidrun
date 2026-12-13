@@ -336,15 +336,35 @@ class AgeProtocolTest {
         val store = AgeStore(p, restore = { saved }, persist = { saved = it })
         assertEquals(AgeStore.Result.PINNED_NEW, store.observe("alice", alice.publicBundle()))
         assertEquals(AgeStore.Result.MATCH, store.observe("Alice", alice.publicBundle()))
-        assertEquals(AgeStore.Result.NICK_UPDATED, store.observe("alice_", alice.publicBundle()))
-        assertEquals(AgeStore.Result.CONFLICT_KEY_FOR_NICK, store.observe("alice_", eve.publicBundle()))
+        assertEquals(AgeStore.Result.CONFLICT_KEY_FOR_NICK, store.observe("alice", eve.publicBundle()))
         assertNull(store.fingerprintForNick("nobody"))
+        // Her key under another nick isn't taken for that nick: it stays pinned for alice.
+        assertEquals(AgeStore.Result.CONFLICT_NICK_FOR_KEY, store.observe("alice_", alice.publicBundle()))
+        assertEquals(fp(alice), store.fingerprintForNick("alice"))
+        assertNull(store.fingerprintForNick("alice_"))
+        // Seen changing nick on the server, the pin goes with her.
+        store.followNick("alice", "alice_")
+        assertEquals(AgeStore.Result.MATCH, store.observe("alice_", alice.publicBundle()))
+        assertNull(store.fingerprintForNick("alice"))
+        assertEquals(AgeStore.Result.CONFLICT_KEY_FOR_NICK, store.observe("alice_", eve.publicBundle()))
         // Only someone accepting the new key replaces the pin.
         store.pinConfirmed("alice_", eve.publicBundle())
         assertEquals(fp(eve), store.fingerprintForNick("alice_"))
         // And the pins come back after a restart.
         val again = AgeStore(p, restore = { saved }, persist = {})
         assertEquals(fp(eve), again.fingerprintForNick("alice_"))
+    }
+
+    @Test
+    fun aNickChangeOntoAPinnedNickDoesntMoveThePin() {
+        val store = AgeStore(p)
+        store.observe("alice", alice.publicBundle())
+        store.observe("eve", eve.publicBundle())
+        // eve takes the nick alice left free on the server. alice's key is still the one for it.
+        store.followNick("eve", "alice")
+        assertEquals(fp(alice), store.fingerprintForNick("alice"))
+        assertEquals(fp(eve), store.fingerprintForNick("eve"))
+        assertEquals(AgeStore.Result.CONFLICT_NICK_FOR_KEY, store.observe("alice", eve.publicBundle()))
     }
 
     // ---- encoding ----

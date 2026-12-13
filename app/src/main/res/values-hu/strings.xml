@@ -2231,6 +2231,7 @@
     <string name="vm_status_auth_halted">Sikertelen hitelesítés — az újracsatlakozás leállt</string>
     <string name="vm_sasl_keystore_invalid">A SASL hitelesítő adatok nem érhetők el. Az Android Keystore kulcsa érvénytelenné vált (ez biometrikus vagy képernyőzár-módosítás után fordulhat elő). Add meg újra a SASL jelszavad a Hálózati beállításokban a services hitelesítés helyreállításához.</string>
     <string name="vm_age_key_warning">+AGE FIGYELMEZTETÉS: %1$s a becenévhez rögzítettől (%3$s) eltérő kulcsot (%2$s) hirdetett meg. Újratelepítés után vagy második eszközön ez normális, de a becenév eltérítése is így néz ki. A tőle érkező +AGE üzenetek figyelmen kívül maradnak, amíg nem döntesz. Ellenőrizd az ujjlenyomatot más csatornán, majd: /age trust %1$s  vagy  /age reject %1$s</string>
+    <string name="vm_age_key_other_nick">+AGE FIGYELMEZTETÉS: %1$s olyan kulcsot (%2$s) hirdetett meg, amely egy másik becenévhez van rögzítve: %3$s. Ha %3$s becenevet váltott, ez normális, de az is így néz ki, ha %3$s valaki más becenevét használja. A tőle érkező +AGE üzenetek figyelmen kívül maradnak, amíg nem döntesz. Ellenőrizd az ujjlenyomatot más csatornán, majd: /age trust %1$s  vagy  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Használat: /banlist #channel</string>

@@ -285,12 +285,14 @@ internal fun IrcViewModel.ageBridgeFor(netId: String?): fail.terrible.dev.heidru
                         isLocal = true, doNotify = false,
                     )
                 },
-                onIdentConflict = { target, nick, newFp, pinnedFp ->
+                onIdentConflict = { target, nick, newFp, pinnedFp, pinnedNick ->
                     // The key was not pinned and waits for the user. Say so in the buffer
                     // they're looking at, and notify, so a changed key can't pass unnoticed.
+                    // A key known as someone else's is said to be theirs.
                     append(
                         bufKey(net, target), from = null,
-                        text = "*** " + appContext.getString(R.string.vm_age_key_warning, nick, newFp.take(16), pinnedFp.take(16)),
+                        text = "*** " + if (pinnedNick.isNotEmpty()) appContext.getString(R.string.vm_age_key_other_nick, nick, newFp.take(16), pinnedNick)
+                            else appContext.getString(R.string.vm_age_key_warning, nick, newFp.take(16), pinnedFp.take(16)),
                         isLocal = true, doNotify = true,
                     )
                 },

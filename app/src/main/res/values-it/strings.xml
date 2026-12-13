@@ -2231,6 +2231,7 @@
     <string name="vm_status_auth_halted">Autenticazione non riuscita — riconnessione interrotta</string>
     <string name="vm_sasl_keystore_invalid">Credenziali SASL non disponibili. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinserisci la password SASL nelle impostazioni di rete per ripristinare l\'autenticazione sui services.</string>
     <string name="vm_age_key_warning">AVVISO +AGE: %1$s ha annunciato una chiave (%2$s) diversa da quella fissata per quel nick (%3$s). È normale dopo una reinstallazione o su un secondo dispositivo, ma è anche l\'aspetto tipico di un furto di nick. I suoi messaggi +AGE vengono ignorati finché non decidi. Verifica l\'impronta per un altro canale, poi: /age trust %1$s  oppure  /age reject %1$s</string>
+    <string name="vm_age_key_other_nick">AVVISO +AGE: %1$s ha annunciato una chiave (%2$s) fissata per un altro nick, %3$s. È normale se %3$s ha cambiato nick, ma è anche l\'aspetto che ha %3$s quando usa il nick di qualcun altro. I suoi messaggi +AGE vengono ignorati finché non decidi. Verifica l\'impronta per un altro canale, poi: /age trust %1$s  oppure  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Uso: /banlist #channel</string>

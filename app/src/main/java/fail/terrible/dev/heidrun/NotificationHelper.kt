@@ -1264,7 +1264,8 @@ class NotificationHelper(private val ctx: Context) {
         runCatching { ShortcutManagerCompat.removeLongLivedShortcuts(ctx, listOf(id)) }
     }
 
-    fun notifyFileDone(networkId: String, filename: String, where: String) {
+    /** [silent]: posted without the category's sound, when Heidrun plays its own or Do not disturb is on. */
+    fun notifyFileDone(networkId: String, filename: String, where: String, silent: Boolean = false) {
         ensureChannels()
         val builder = NotificationCompat.Builder(ctx, CH_DCC)
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
@@ -1272,11 +1273,12 @@ class NotificationHelper(private val ctx: Context) {
             .setContentText(ctx.getString(R.string.notif_dcc_file_done_text, filename, where))
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setAutoCancel(true)
+            .setSilent(silent)
         openTransfersPendingIntent(networkId)?.let { builder.setContentIntent(it) }
         post(nextNotifId(), builder.build())
     }
 
-    fun notifyDccIncomingFile(networkId: String, from: String, filename: String) {
+    fun notifyDccIncomingFile(networkId: String, from: String, filename: String, silent: Boolean = false) {
         ensureChannels()
         val notifId = nextNotifId()
         val acceptIntent = Intent(ctx, MainActivity::class.java).apply {
@@ -1297,6 +1299,7 @@ class NotificationHelper(private val ctx: Context) {
             .setContentText(filename)
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setAutoCancel(true)
+            .setSilent(silent)
         openTransfersPendingIntent(networkId)?.let { builder.setContentIntent(it) }
         if (acceptPi != null) builder.addAction(0, ctx.getString(R.string.transfers_accept), acceptPi)
         // Reject without opening the app.
@@ -1318,7 +1321,7 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     /** Incoming DCC chat offer; tapping opens [dccBuffer] (a buffer name such as DCCCHAT:nick). */
-    fun notifyDccIncomingChat(networkId: String, from: String, dccBuffer: String? = null) {
+    fun notifyDccIncomingChat(networkId: String, from: String, dccBuffer: String? = null, silent: Boolean = false) {
         ensureChannels()
         val contentIntent = if (dccBuffer != null)
             openBufferPendingIntent(networkId, dccBuffer)
@@ -1331,6 +1334,7 @@ class NotificationHelper(private val ctx: Context) {
             .setContentText(ctx.getString(R.string.notif_dcc_incoming_chat_text))
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setAutoCancel(true)
+            .setSilent(silent)
         contentIntent?.let { builder.setContentIntent(it) }
         openTransfersPendingIntent(networkId)?.let { builder.addAction(0, ctx.getString(R.string.notif_open_transfers), it) }
         post(nextNotifId(), builder.build())

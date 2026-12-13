@@ -25,6 +25,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.net.Socket
 import kotlin.concurrent.thread
+import org.robolectric.Shadows.shadowOf
 
 /**
  * A file offered by passive DCC, accepted and received through the app: it answers with the port
@@ -148,5 +149,39 @@ class VmDccTransferTest : VmTest() {
         // You stopped it: no failure sound.
         Thread.sleep(300)
         assertFalse(h.played(AppSound.DCC_FAILED))
+    }
+
+    @Test
+    fun aFileOfferSoundsOnceWhileHeidrunIsOpen() {
+        val h = dcc()
+        h.clearSounds()
+        h.hear(":bob!b@host PRIVMSG me :\u0001DCC SEND notes.bin 2130706433 0 300 77\u0001")
+        val title = h.ctx.getString(R.string.notif_dcc_incoming_file_title, "bob")
+        val posted = { shadowOf(h.ctx.getSystemService(android.app.NotificationManager::class.java)).allNotifications
+            .firstOrNull { it.extras.getCharSequence("android.title")?.toString() == title } }
+        h.waitFor { posted() != null }
+        // Heidrun's own sound for the offer played, so its notification makes none.
+        assertTrue(h.played(AppSound.DCC_OFFER))
+        assertEquals(android.app.Notification.GROUP_ALERT_SUMMARY, posted()!!.groupAlertBehavior)
+    }
+
+    @Test
+    fun aFileThatCameIsntNotifiedWithNotificationsOff() {
+        val h = app(settings = { copy(dccEnabled = true, dccIncomingPortMin = 41_700, dccIncomingPortMax = 41_800,
+            appSoundsEnabled = true, appSoundsOff = emptySet(), notificationsEnabled = false) })
+        val offer = h.acceptPassive("notes.bin", 300)
+        val port = h.listeningPort("notes.bin")
+        val sender = thread(isDaemon = true) {
+            Socket("127.0.0.1", port).use { s ->
+                s.getOutputStream().write(ByteArray(300))
+                s.shutdownOutput()
+                runCatching { while (s.getInputStream().read() >= 0) Unit }
+            }
+        }
+        h.waitFor { h.incoming(offer).let { it.done || it.error != null } }
+        sender.join(2_000)
+        h.waitFor { h.played(AppSound.DCC_DONE) }
+        // Show notifications is off: the sound and the line say it, and nothing is posted.
+        assertTrue(h.notifications().toString(), h.notifications().none { "notes.bin" in it })
     }
 }

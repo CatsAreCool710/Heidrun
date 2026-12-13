@@ -102,7 +102,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
 
             append(serverKey(netId), from = null, speechKind = "dcc", text = "*** " + appContext.getString(R.string.vm_dcc_incoming, offer0.from, offer0.filename))
             if (st.settings.notificationsEnabled) {
-                notifier.notifyDccIncomingFile(netId, offer0.from, baseName)
+                notifier.notifyDccIncomingFile(netId, offer0.from, baseName, silent = notifiesSilently(AppSound.DCC_OFFER, offer0.from))
             }
         }
 
@@ -224,7 +224,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                     // Pass the DCC chat buffer key so the notification deep-links directly
                     // into the buffer (where Accept/Reject inline actions live), rather than
                     // requiring the user to navigate to the generic Transfers screen first.
-                    notifier.notifyDccIncomingChat(netId, offer0.from, dccBuffer = splitKey(chatKey).second)
+                    notifier.notifyDccIncomingChat(netId, offer0.from, dccBuffer = splitKey(chatKey).second,
+                        silent = notifiesSilently(AppSound.DCC_OFFER, offer0.from))
                 }
             }
         }

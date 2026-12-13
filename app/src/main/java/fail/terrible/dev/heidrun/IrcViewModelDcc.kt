@@ -209,7 +209,9 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
             )
             // Clear the partial record on success (don't delete the file — it IS the completed download).
             dccPartials.remove(offer.from, baseName, offer.size, offer.netId)
-            notifier.notifyFileDone(netId, offer.filename, dccSavedWhere(savedPath))
+            if (_state.value.settings.notificationsEnabled) {
+                notifier.notifyFileDone(netId, offer.filename, dccSavedWhere(savedPath), silent = notifiesSilently(AppSound.DCC_DONE, offer.from))
+            }
             playAppSound(AppSound.DCC_DONE, offer.filename)
         } catch (t: Throwable) {
             // A user cancel manifests in two ways depending on timing: as a

@@ -47,6 +47,16 @@ internal fun IrcViewModel.playsInBackground(sound: AppSound): Boolean {
 }
 
 /**
+ * Whether a notification for what [sound] plays for, from [from], is posted without a sound of
+ * its own: Heidrun's sound for it plays, here or in the background, or Do not disturb holds it.
+ */
+internal fun IrcViewModel.notifiesSilently(sound: AppSound, from: String?): Boolean {
+    val s = _state.value.settings
+    if (dndHoldsSound(sound, from)) return true
+    return if (AppVisibility.isForeground) s.appSoundsEnabled && sound.toggle !in s.appSoundsOff else playsInBackground(sound)
+}
+
+/**
  * Why Heidrun's own sounds don't play in the background now, for the sound report, or null when
  * they do: one of the settings, the keep-alive service not running, or Android's Do Not Disturb,
  * or a mode such as Sleep or Driving, with the filter Android reports.

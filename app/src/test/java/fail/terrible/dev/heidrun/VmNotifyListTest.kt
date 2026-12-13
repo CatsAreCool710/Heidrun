@@ -120,4 +120,14 @@ class VmNotifyListTest : VmTest() {
         h.type("/notify")
         h.waitFor { h.lines("*server*").any { it.startsWith("***") && "notify" in it.lowercase() } }
     }
+
+    @Test
+    fun namesBetweenCommasAreEachAdded() {
+        val h = watching()
+        h.type("/notify bob,carol")
+        h.waitFor { h.listed() == listOf("bob", "carol") }
+        h.waitFor { h.lines("*server*").any { it == "*** " + h.ctx.getString(R.string.vm_notify_added, "carol") } }
+        h.type("/notify -bob,carol")
+        h.waitFor { h.listed().isEmpty() }
+    }
 }

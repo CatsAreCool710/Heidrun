@@ -210,6 +210,13 @@ fun IrcViewModel.acceptCallerFromNotification(netId: String, nick: String) {
 internal fun IrcViewModel.handleNotifyCommand(netId: String, currentKey: String, cmd: String, arg: String) {
     fun say(text: String) = append(currentKey, from = null, text = "*** $text", isLocal = true, doNotify = false)
     val nick = arg.substringBefore(' ').trim()
+    // /notify alice,bob: each name in turn, a leading minus removing them all.
+    if (',' in nick) {
+        val minus = if (nick.startsWith("-")) "-" else ""
+        nick.removePrefix("-").split(',').map { it.trim().removePrefix("-") }.filter { it.isNotEmpty() }
+            .forEach { handleNotifyCommand(netId, currentKey, cmd, minus + it) }
+        return
+    }
     val removing = cmd == "unnotify" || nick.startsWith("-")
     val target = nick.removePrefix("-").removePrefix("+")
     if (target.isEmpty()) {

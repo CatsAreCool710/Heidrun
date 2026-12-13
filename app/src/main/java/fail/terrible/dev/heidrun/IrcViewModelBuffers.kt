@@ -1759,14 +1759,19 @@ internal fun IrcViewModel.append(
         // route the tap back to the correct buffer.  Keep them separate so that
         // the human-readable network name can be shown without being mistaken
         // for a channel name when the intent is handled.
-        val notifTitle = if (bufferName == "*server*") {
+        // A person's notice is shown wherever notices go, a channel or someone else's
+        // conversation among them, but its notification is their own conversation's: Reply
+        // answers the buffer it's posted for, which has to be the sender.
+        val noticeSender = noticeFrom?.takeIf { isPrivate && from == null }
+        val notifTitle = noticeSender ?: if (bufferName == "*server*") {
             st.networks.firstOrNull { it.id == netId }?.name ?: "Server"
         } else bufferName
         val netDisplayName = st.networks.firstOrNull { it.id == netId }?.name ?: ""
-        val bufferForNotif = bufferName  // always the real buffer key segment
+        val bufferForNotif = noticeSender ?: bufferName  // otherwise the real buffer key segment
+        val notifKey = if (noticeSender != null) resolveBufferKey(netId, noticeSender) else bufferKey
         // Snippet for quote-fallback when server lacks +reply cap.
         val originalSnippet = stripIrcFormatting(text).take(100)
-        val senderNick = from ?: ""
+        val senderNick = from ?: noticeSender ?: ""
         // The message as the conversation view shows it, under the sender's name.
         val notifBody = if (isAction && from != null) "* $from $cleanText" else cleanText
         val selfNick = st.connections[netId]?.myNick
@@ -1804,7 +1809,7 @@ internal fun IrcViewModel.append(
                 if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity, private = true) }
                 }
-                if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = true)
+                if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(notifKey, privateMessage = true)
             }
             // Not a private message: each one counts as a highlight, and with Private messages
             // off it would notify here, as a mention.

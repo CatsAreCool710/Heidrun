@@ -267,4 +267,18 @@ class VmNotificationsMoreTest : VmTest() {
         // One not imported: still told apart.
         assertEquals(h.netId to "Test – oftc", h.vm.zncPushNetwork(h.netId, "oftc"))
     }
+
+    @Test
+    fun aPersonsNoticeNotifiesAsTheirConversationSoAReplyGoesToThem() {
+        val h = app()
+        h.hear(":carol!c@h PRIVMSG me :hello")
+        h.look("carol")
+        h.background()
+        h.hear(":bob!b@h NOTICE me :what's your address?")
+        // Shown in the conversation that was open, carol's, but the notification, and so its
+        // Reply, is bob's.
+        assertTrue(h.lines("carol").toString(), h.lines("carol").any { "what's your address?" in it })
+        h.waitFor { h.conversation("bob") != null }
+        assertNull(h.conversation("carol"))
+    }
 }

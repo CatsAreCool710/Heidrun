@@ -796,6 +796,14 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     /**
+     * What marks a message as notified already: its id, the same from a push and from the
+     * connection. Without one the key is the second, the nick and the words, which are the same
+     * for a line someone says in two channels at once, so where it was said is part of it.
+     */
+    private fun notifiedKey(networkId: String, buffer: String, msgAnchor: String?): String? =
+        if (msgAnchor?.startsWith("ts:") == true) "$networkId|$buffer|$msgAnchor" else msgAnchor
+
+    /**
      * Post a highlight notification. Returns false when this message has already been notified.
      * [body] is the message without the sender, for the conversation view; [text] is the one-line
      * fallback. A channel highlight is shown as a group conversation.
@@ -803,7 +811,7 @@ class NotificationHelper(private val ctx: Context) {
     fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, word: Boolean = false, channelId: String? = null): Boolean {
         // One message, one ping: a Web Push and the live connection can both surface the
         // same message, and which of them fires depends on the bouncer's configuration.
-        if (!fail.terrible.dev.heidrun.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
+        if (!fail.terrible.dev.heidrun.data.NotifiedMessages.claim(ctx, notifiedKey(networkId, buffer, msgAnchor))) return false
         ensureChannels()
         // A channel's other messages have their own category, so their sound is set apart from mentions'.
         val channelId = channelId?.let { versioned(it) } ?: highlightChannelFor(networkName, playSound, word)
@@ -861,7 +869,7 @@ class NotificationHelper(private val ctx: Context) {
     /** Post a private-message notification. Returns false when this message has already been notified. */
     fun notifyPm(networkId: String, buffer: String, text: String, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false): Boolean {
         // See notifyHighlight: the same message can arrive by push and by connection.
-        if (!fail.terrible.dev.heidrun.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
+        if (!fail.terrible.dev.heidrun.data.NotifiedMessages.claim(ctx, notifiedKey(networkId, buffer, msgAnchor))) return false
         ensureChannels()
         val channelId = pmChannelFor(networkName)
         val loud = if (!silent) backgroundStream() else null

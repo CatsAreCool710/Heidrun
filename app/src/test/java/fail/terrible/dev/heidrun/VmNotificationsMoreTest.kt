@@ -323,4 +323,18 @@ class VmNotificationsMoreTest : VmTest() {
             KeepAliveService.isRunning = false
         }
     }
+
+    @Test
+    fun theSameWordsFromSomeoneInTwoChannelsAtOnceNotifyInBoth() {
+        val h = app(caps = "echo-message server-time message-tags")
+        h.join("#a", "alice")
+        h.join("#b", "alice")
+        h.background()
+        // In the same second, on a server that gives messages no ids.
+        val now = java.time.Instant.now()
+        h.hear("@time=$now :alice!a@h PRIVMSG #a :me: look")
+        h.hear("@time=$now :alice!a@h PRIVMSG #b :me: look")
+        h.waitFor { h.conversation("#a") != null }
+        h.waitFor { h.conversation("#b") != null }
+    }
 }

@@ -36,6 +36,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - `/lagcheck` typed again within ten seconds was told "didn't answer" early, by the first check's ten seconds running out.
 - `/notify alice,bob` said both were added and added neither. Names between commas are now each added, or removed with a leading minus.
 - Kick, Ban and Kick and ban in the channel tools did nothing, and said nothing, with no nick entered. They're unavailable until one is.
+- On a server that gives messages no ids, the same words from the same person in two channels in the same second were notified once, for one channel only. Each is notified.
 ### Security
 - Disconnect if the login fails, in a network's SASL settings, also quits when the login can't be made: the server doesn't offer SASL or the mechanism chosen, no SASL password is saved, PLAIN would go without TLS, or the exchange stops part way. It acted only when the server refused the login, so in those cases Heidrun finished connecting and joined channels without your account or its hidden host.
 - A notification for a notice someone sent you was posted for the buffer the notice was shown in, so Reply on it went to that channel, or to whoever's conversation was open, not to the sender. The notification is now the sender's own conversation, and Reply answers them.

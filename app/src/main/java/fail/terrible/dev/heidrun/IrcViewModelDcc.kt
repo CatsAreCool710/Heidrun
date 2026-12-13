@@ -229,7 +229,8 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
             if (!cancelled) {
                 playAppSound(AppSound.DCC_FAILED, offer.filename)
                 alert(AlertEvent.TRANSFER_FAILED, offer.netId,
-                    title = appContext.getString(R.string.alert_transfer_failed_title, offer.filename), text = msg, key = offer.filename)
+                    title = appContext.getString(R.string.alert_transfer_failed_title, offer.filename), text = msg, key = offer.filename,
+                    sounded = playsInBackground(AppSound.DCC_FAILED))
             }
             // Record the partial so a future offer can be RESUMEd, sized by what is on disk.
             val partialPath = cur?.savedPath
@@ -774,7 +775,8 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                 if (!cancelled) {
                     playAppSound(AppSound.DCC_FAILED, fn)
                     append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true, doNotify = false)
-                    alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, fn), text = msg, key = fn)
+                    alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, fn), text = msg, key = fn,
+                        sounded = playsInBackground(AppSound.DCC_FAILED))
                 }
                 else append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_send_cancelled, fn), doNotify = false)
             } ?: run {
@@ -782,7 +784,8 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                 if (!cancelled) {
                     playAppSound(AppSound.DCC_FAILED, targetNick)
                     append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true, doNotify = false)
-                    alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, targetNick), text = msg, key = targetNick)
+                    alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, targetNick), text = msg, key = targetNick,
+                        sounded = playsInBackground(AppSound.DCC_FAILED))
                 }
             }
             if (t is kotlinx.coroutines.CancellationException) throw t   // re-throw so coroutine completes correctly

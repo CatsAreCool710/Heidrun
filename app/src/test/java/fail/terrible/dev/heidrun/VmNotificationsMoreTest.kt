@@ -281,4 +281,24 @@ class VmNotificationsMoreTest : VmTest() {
         h.waitFor { h.conversation("bob") != null }
         assertNull(h.conversation("carol"))
     }
+
+    @Test
+    fun aLostConnectionSoundsOnceWhenHeidrunPlaysItsOwnSoundInTheBackground() {
+        val h = app { copy(appSoundsEnabled = true, appSoundsInBackground = true, keepAliveInBackground = true) }
+        KeepAliveService.isRunning = true
+        try {
+            h.background()
+            h.clearSounds()
+            h.server.drop()
+            val title = h.ctx.getString(R.string.alert_connection_lost_title, "Test")
+            val posted = { shadowOf(h.ctx.getSystemService(android.app.NotificationManager::class.java)).allNotifications
+                .firstOrNull { it.extras.getCharSequence("android.title")?.toString() == title } }
+            h.waitFor { posted() != null }
+            // Heidrun's own Disconnected sound played, so the notification makes none.
+            assertTrue(h.played(AppSound.DISCONNECTED))
+            assertEquals(android.app.Notification.GROUP_ALERT_SUMMARY, posted()!!.groupAlertBehavior)
+        } finally {
+            KeepAliveService.isRunning = false
+        }
+    }
 }

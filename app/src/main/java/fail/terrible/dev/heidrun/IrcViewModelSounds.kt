@@ -37,6 +37,16 @@ import kotlinx.coroutines.launch
 internal fun IrcViewModel.backgroundSoundsOn(): Boolean = backgroundSoundsOffWhy() == null
 
 /**
+ * Whether Heidrun plays [sound] itself now, while it isn't open: Play sounds in the background
+ * on, and the sound's own switch. An alert for the same event is then posted without a sound,
+ * so one event doesn't sound twice.
+ */
+internal fun IrcViewModel.playsInBackground(sound: AppSound): Boolean {
+    val s = _state.value.settings
+    return !AppVisibility.isForeground && backgroundSoundsOn() && s.appSoundsEnabled && sound.toggle !in s.appSoundsOff
+}
+
+/**
  * Why Heidrun's own sounds don't play in the background now, for the sound report, or null when
  * they do: one of the settings, the keep-alive service not running, or Android's Do Not Disturb,
  * or a mode such as Sleep or Driving, with the filter Android reports.

@@ -157,7 +157,7 @@ These change what you hear when you swipe to a message, what a braille display s
 - **Also read with each message**: what a message says besides its time, nick and text, when you swipe to it, on a braille display and with the review keys. Each is a switch with a hint below it, and all start on:
   - **Operator**: "[oper]" before a message from an IRC operator.
   - **Bot**: "[bot]" before a message from a bot, as the server marks it.
-  - **Encrypted or Off-the-Record**: how a message was encrypted, such as "[encrypted]" or "[Off-the-Record]".
+  - **Encrypted or Off-the-Record**: how a message was encrypted, such as "[weak encryption]" or "[Off-the-Record]".
   - **Display name**: the name someone chose besides their nick, after their message, such as "(Robert)", when the server shares one and it isn't just the nick again. The nick is always said.
   - **Read receipts**: "Read" after your message in a query once they've read it.
   - **Reactions**: who reacted with what, after the message.

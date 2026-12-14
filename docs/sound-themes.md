@@ -88,7 +88,7 @@ of them, turn its setting on first.
 | `ctcp` | CTCP requests | Someone sends you a CTCP request, such as VERSION. |
 | `dcc_done` | Files sent or received | A file transfer finishes. |
 | `dcc_failed` | File transfers failed | A file transfer fails. |
-| `encrypted` | Encryption on | A conversation or channel becomes encrypted, by OTR or +AGE. |
+| `encrypted` | Encryption on | A conversation becomes encrypted by Off-the-Record. |
 | `unencrypted` | Encryption off | Encryption ends in a conversation or channel. |
 | `lag_high` | Lag high | Lag to a network goes over 5 seconds. |
 | `lag_ok` | Lag back to normal | Lag goes back under 2 seconds. |

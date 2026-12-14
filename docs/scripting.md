@@ -415,7 +415,7 @@ return empty and `re_replace` return the input unchanged.
 **Math:** `$calc(expr)` (arithmetic `+ - * / %` with parens, e.g. `$calc((%pot + %bet) % 2)`)
 `$mod(a,b)` `$idiv(a,b)` (integer/floor division) `$int(x)` (floor) `$round(x[,dp])` `$ceil(x)` `$abs(x)` `$pow(a,b)`
 `$clamp(x,lo,hi)` `$rand(n)`→0..n−1 / `$rand(lo,hi)`>inclusive. `$rand`, `$pick` and
-`$shuffle` are fine for games but not unguessable; use `$age.rand(n)` for secrets: n random bytes as 2n hex digits, not a number.
+`$shuffle` are fine for games but not unguessable, so don't use them for secrets.
 `$min(…)`/`$max(…)` take either several numeric args **or** a single list
 `$max(3,9,2)` and `$max(%scores)` both work.
 
@@ -879,29 +879,11 @@ callbacks.
 
 ---
 
-## 14. `age.*` encrypted transport for scripted games **(Heidrun)**
+## 14. `age.*`, removed
 
-These are part of the app, not core language, used by games eg: `poker.hex` to run over the `+AGE`
-encrypted channel/among peers (and to drive practice bots locally):
-
-Commands: `age.join <chan>`, `age.host <chan>`, `age.send <chan> <tokens…>`
-(send to peers, fail-closed until keyed), `age.local <from> <tokens…>` (inject an
-event as another local seat - practice bots), `age.seal <fp> <c1> <c2>`,
-`age.close <chan>` (drop a closed table's keys and roster), `age.purge <chan>` (drop
-its queued outgoing lines).
-Functions: `$age.me` (your fingerprint), `$age.rand(n)`, `$age.sha(s)`,
-`$age.fp(nick)` (a pinned nick's fingerprint), `$age.ready(chan)` (`true` once keyed),
-`$age.owner(chan)` (the elected host: the lowest fingerprint present, identical on every
-client) and `$age.members(chan)` (the other +AGE members present, space-separated).
-
-Incoming peer messages surface as `SIGNAL:AGE_MSG` with the sender's fingerprint in
-`$from` and the payload tokens in `$1 $2...`. Sealed hole cards arrive as
-`SIGNAL:AGE_DEAL` with `$from` and the dealt tokens in `$data`. `SIGNAL:AGE_PEER`
-(`$chan`, `$fp`) fires when someone announces themselves on a channel,
-`SIGNAL:AGE_READY` (`$chan`) when a channel becomes keyed, and `SIGNAL:AGE_LEFT`
-(`$chan`, `$from`, `$nick`) when a member leaves by part, quit or kick; `$from` is your
-own fingerprint when you leave or lose the connection. See `poker.hex` for a
-full worked example.
+The `age.*` commands and functions, and the `SIGNAL:AGE_*` events, were removed with +AGE in
+Heidrun 1.9.9. A script that still uses them, such as `poker.hex`, can no longer play
+with other people over them.
 
 ---
 

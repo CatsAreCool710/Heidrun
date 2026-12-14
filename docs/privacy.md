@@ -7,7 +7,7 @@ This page lists everything Heidrun stores and everything it sends, and where.
 ## What Heidrun stores on your phone
 
 - Your networks and settings, including passwords you save for networks.
-- Encryption keys and the identities of people you talk to with +AGE.
+- Encryption keys, and the Off-the-Record fingerprints you've verified.
 - Certificates Heidrun makes for logging in with SASL EXTERNAL.
 - Kept history, if you turn on Keep history, which is off by default: your conversations, in Heidrun's own storage, for as long as you set.
 - Chat logs, if you turn on logging. Logging is off by default. Logs are kept in Heidrun's own storage, or in a folder you choose, for as long as you set under Keep logs for. Messages in encrypted channels and queries are kept out of both the history and the logs unless you turn on Keep encrypted messages.

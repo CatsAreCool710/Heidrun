@@ -32,7 +32,7 @@ Heidrun is still in development. Some things may not work as expected, and some 
 
 ## For developers
 
-Building Heidrun, the accessibility kit its screens are made from, releasing, and the +AGE and +AGM encryption protocols are documented [in the repository's dev-docs folder](https://github.com/CatsAreCool710/Heidrun/tree/main/dev-docs).
+Building Heidrun, the accessibility kit its screens are made from, and releasing are documented [in the repository's dev-docs folder](https://github.com/CatsAreCool710/Heidrun/tree/main/dev-docs).
 
 ## How Heidrun is made
 

@@ -30,7 +30,7 @@ Heidrun is an accessible, overengineered open-source IRC client for Android. It'
 - TLS by default with Trust On First Use (TOFU) pinning for self-signed certificates
 - SASL authentication: PLAIN, EXTERNAL (client certificates), SCRAM-SHA-256, SCRAM-SHA-512 and ECDSA keys
 - Credentials encrypted with the Android Keystore
-- Secure Chat with AES-256-GCM end-to-end encryption, Authenticated Group Exchange, FiSH for backwards compatibility, and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients.
+- Secure Chat with end-to-end encryption: FiSH for channels and private conversations, and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients.
 - Tor and SOCKS proxy support
 
 <b>Chat experience</b>
@@ -55,7 +55,7 @@ No ads, no analytics and no tracking. Your messages and credentials are sent onl
 IRCv3 features depend on server support. Background connectivity may vary depending on your device's battery settings.
 
 <b>Works with HexDroid</b>
-Heidrun is based on HexDroid by boxlabs. Encrypted chats with +AGE and +OK, and read receipts, work between Heidrun and HexDroid, and Heidrun's own plugins bring its encryption to HexChat, irssi and WeeChat.
+Heidrun is based on HexDroid by boxlabs. Encrypted chats with FiSH, and read receipts, work between Heidrun and HexDroid.
 
 Free and open source software, licensed under GPLv3.
 Source: https://github.com/CatsAreCool710/Heidrun

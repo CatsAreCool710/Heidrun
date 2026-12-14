@@ -13,7 +13,7 @@ To send a message that starts with `/`, use `/say`, start it with `//`, which is
 | `/me <action>` | Send a CTCP ACTION (/me waves) |
 | `/say <text>` | Send text as typed, even if it starts with / |
 | `/msg <nick> <message>` | Send a private message |
-| `/notice <target> <text>` | Send a NOTICE to a user or channel. It's encrypted with a +AGM or FiSH key; where +AGE or Off-the-Record is on, it isn't sent, and Heidrun says so |
+| `/notice <target> <text>` | Send a NOTICE to a user or channel. It's encrypted with a FiSH key; where Off-the-Record is on, it isn't sent, and Heidrun says so |
 | `/react <emoji> [n]` | Add an emoji reaction to a recent message (n = how many back; default 1) |
 | `/unreact <emoji> [n]` | Remove your emoji reaction from a recent message |
 | `/np [settings \| auto [on\|off]] [-show]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. `/np auto` turns announcing what's playing on or off for this buffer: it's then said here when the track changes. **Now playing format**, in Settings, Extras, changes what's sent; `/np settings` opens it. Needs Android's notification access, which `/np` says where to allow while it's missing, and **Use now playing**, in Settings, Extras, off to start with; off, `/np` says so and sends nothing, and `settings` still opens it. |
@@ -304,13 +304,6 @@ Most people set up encryption from Secure Chat in the More actions menu. See [En
 
 | Command | What it does |
 | --- | --- |
-| `/agm-key gen [target]` | Make a new +AGM key for this buffer, or for the given channel or nick, and show it so you can share it |
-| `/agm-key set <target> <key>` | Use a +AGM key someone shared with you |
-| `/agm-key clear <target>` | Remove the +AGM key, so messages are sent unencrypted |
-| `/agm-key info [target]` | Show the encryption in use and the key's fingerprint |
-| `/age pending` | List people whose +AGE identity changed and is waiting for your decision |
-| `/age trust <nick>` | Accept the new +AGE identity for that nick |
-| `/age reject <nick>` | Refuse the new +AGE identity and keep the old one |
 | `/otr init` | Start an Off-the-Record conversation in this query, or accept one they asked for. `/otr start` also works |
 | `/otr finish` | End it. `/otr end` also works |
 | `/otr info` | Show how it stands, with their fingerprint and yours |

@@ -74,7 +74,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Comprehensive IRCv3 support
 - Bouncer support (ZNC, soju) with profile discovery; ZNC playback of missed messages, private ones included, chosen per network, plus self-message, buffextras events and `/playback` and `/controlpanel`; soju network management, on-demand history, read and mute sync, push and certificate login; Ergo always-on with `/persistence`
 - File uploads from the message field on servers that offer them (soju, Ergo)
-- End-to-end encrypted chat per channel or query: automatic `+AGE`, AES-256-GCM (`+AGM`), Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for queries with irssi-otr, Pidgin and other OTR clients
+- End-to-end encrypted chat per channel or query: Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for queries with irssi-otr, Pidgin and other OTR clients
 - Scripting engine: sandboxed `.hex` scripts add commands, react to events, draw native UI, and call HTTP APIs; they can speak, reword what's read aloud, and draw screens that read well with a screen reader
 - TOFU certificate pinning, SASL (PLAIN / SCRAM-SHA-256 / SCRAM-SHA-512 / EXTERNAL / ECDSA-NIST256P-CHALLENGE), client certificates
 - DCC SEND/CHAT, including TLS-encrypted SSEND/SCHAT. RESUME support for file transfers and IPv6 support
@@ -97,7 +97,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 
 Most of HexDroid's own extras still work between the two apps:
 
-- **Encrypted chats** with `+AGE` and `+OK` work between Heidrun and HexDroid. `+AGM` doesn't any more: Heidrun's is version 2, which ties each message to its sender and refuses old ones replayed live, and HexDroid speaks version 1, which Heidrun reads only from history. Heidrun's plugins for HexChat, irssi and WeeChat, in [`aes-client-plugins`](aes-client-plugins), speak version 2. The protocols are documented in [`dev-docs`](dev-docs/README.md).
+- **Encrypted chats** with `+OK` (FiSH) work between Heidrun and HexDroid.
 - **Read receipts**, a HexDroid feature: in queries, when you both use Heidrun or HexDroid with Read receipts on, each can see when the other has read their messages. It isn't an IRC standard; other clients ignore it.
 - **Backups** made by HexDroid can be restored in Heidrun.
 

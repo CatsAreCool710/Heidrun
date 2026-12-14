@@ -76,7 +76,7 @@ soju can tell your phone about mentions and private messages while Heidrun isn't
 2. Turn on **Push notifications** in Settings, Connection, and choose your push app if you have more than one.
 3. Connect to soju. Heidrun gives soju this phone's push address each time it connects.
 
-soju encrypts each push, so your push app's server can't read it. Heidrun shows it as a notification and doesn't add it to the buffer: the message itself arrives when Heidrun next connects. An encrypted message, such as +AGE, shows as "Encrypted message". Pushes follow Heidrun's Do not disturb. Turning Push notifications off tells every server you're connected to to stop.
+soju encrypts each push, so your push app's server can't read it. Heidrun shows it as a notification and doesn't add it to the buffer: the message itself arrives when Heidrun next connects. An encrypted message, with FiSH or Off-the-Record, shows as "Encrypted message". Pushes follow Heidrun's Do not disturb. Turning Push notifications off tells every server you're connected to to stop.
 
 ## Logging in with this phone's certificate
 

@@ -8,19 +8,19 @@ An accessible, overengineered IRC client for Android, built first for screen rea
 
 ## Layout
 
-- `app/src/main/java/fail/terrible/dev/heidrun/`: the app. The package and the application id are both `fail.terrible.dev.heidrun`. Protocol labels named for HexDroid (`hexdroid/+AGE/...`, `hexdroid.org/read`) stay as they are, so Heidrun stays compatible with HexDroid (+AGE, +OK and read receipts) and the plugins.
+- `app/src/main/java/fail/terrible/dev/heidrun/`: the app. The package and the application id are both `fail.terrible.dev.heidrun`. Protocol labels named for HexDroid, such as `hexdroid.org/read`, stay as they are, so Heidrun stays compatible with HexDroid (+OK and read receipts).
   - `IrcCore.kt`, `IrcSession.kt`, `IrcMessages.kt`, `IrcMessageHandler.kt`: the IRC protocol
   - `IrcViewModel*.kt`: app state and behaviour, split by area as extension functions
   - `ui/`: Jetpack Compose screens; `ui/Settings*.kt` are the settings categories, and `ui/NetworkEdit*.kt` the network editor, one function per section
   - `ui/kit/`: the accessibility kit, the parts every screen is built from: buttons, dialogs, fields, rows, focus and announcements. See `dev-docs/accessibility-kit.md`
-  - `crypto/`: +AGE, +AGM, FiSH and OTR
+  - `crypto/`: FiSH and OTR
   - `script/`: the `.hex` scripting engine
   - `NotificationHelper.kt`, `push/`: notifications and UnifiedPush
   - `InputSafety.kt`: checks for text from outside
 - `app/src/main/res/values*/strings.xml`: strings, in 16 languages
 - `app/src/test/`: unit tests; `TestIrcServer.kt` is a fake server for client tests
 - `docs/`: the user guides, published as the website by `tools/site/build.py`
-- `dev-docs/`: for developers: the accessibility kit, releasing, and the +AGE and +AGM protocols
+- `dev-docs/`: for developers: the accessibility kit and releasing
 - `CHANGELOG.md`: user-visible changes, newest under `## [<next version>] Unreleased` on `dev`
 
 ## Build and test
@@ -53,7 +53,7 @@ Never handle signing keys, keystore passwords or other secrets.
 - Make it work for sighted users too.
 - Keep it safe across threads and within limits: UI state changes through `_state.update`; shared maps are concurrent; lines sent to a server stay within its limits.
 - Text from outside, such as servers, other people, links, other apps, files and scripts, must never become a command or an extra line to the server. Use or extend `InputSafety.kt`, and add a test.
-- Don't change protocol labels like `hexdroid/+AGE/...` or the wire formats in `dev-docs`. HexDroid users need the +AGE ones unchanged.
+- Don't change protocol labels like `hexdroid.org/read`. HexDroid users need them unchanged.
 - Don't copy code from other clients. Learn from how they behave, then write it here.
 
 ### Accessibility checklist

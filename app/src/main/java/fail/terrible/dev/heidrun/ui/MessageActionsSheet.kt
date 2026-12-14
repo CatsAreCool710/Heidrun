@@ -213,13 +213,7 @@ internal fun MessageActionsSheet(
                         },
                         modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
                             // "//" keeps a line that starts with "/" from running as a command.
-                            onSend(
-                                when {
-                                    ctxMsg.isAction -> "/me ${ctxMsg.text}"
-                                    ctxMsg.text.startsWith("/") -> "/${ctxMsg.text}"
-                                    else -> ctxMsg.text
-                                }
-                            )
+                            onSend(fail.terrible.dev.heidrun.sendAgainLine(ctxMsg.text, ctxMsg.isAction))
                             onLongPressedMessageChange(null)
                         }
                     )

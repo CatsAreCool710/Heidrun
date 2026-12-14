@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun
 
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -80,5 +81,29 @@ class VmUndeliveredTest : VmTest() {
         h.hear("@label=${label(h.sent { it.endsWith(":fine") })} :srv ACK")
         assertTrue(h.failed().isEmpty())
         assertFalse(h.buffer("#c")!!.messages.none { it.text == "fine" })
+    }
+
+    @Test
+    fun sendAgainSendsALineThatStartsWithASlashAsText() {
+        // Sent bold as "//quit is how you leave", it went as text; Send again mustn't run it.
+        val h = app(caps = "echo-message labeled-response batch", echoes = false)
+        h.join("#c", "bob")
+        h.look("#c")
+        val again = java.util.concurrent.CopyOnWriteArrayList<String>()
+        val listening = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined).launch {
+            h.vm.undelivered.collect { again += it.third }
+        }
+        h.say("\u0002//quit is how you leave")
+        val sent = h.sent { it.endsWith("PRIVMSG #c :\u0002/quit is how you leave") }
+        h.hear("@label=${label(sent)} :srv 404 me #c :Cannot send to channel")
+        h.waitFor { again.isNotEmpty() }
+        listening.cancel()
+        assertEquals(listOf("\u0002//quit is how you leave"), again)
+        // And as the message's own Send again builds it.
+        assertEquals("\u0002//quit is how you leave", sendAgainLine("\u0002/quit is how you leave", isAction = false))
+        assertEquals("/me /waves", sendAgainLine("/waves", isAction = true))
+        h.say(again.single())
+        h.waitFor { h.server.pending().count { it.endsWith("PRIVMSG #c :\u0002/quit is how you leave") } == 2 }
+        assertTrue(h.server.pending().none { it.startsWith("QUIT") })
     }
 }

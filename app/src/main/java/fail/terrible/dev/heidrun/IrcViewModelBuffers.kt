@@ -503,18 +503,20 @@ internal fun IrcViewModel.markOwnLineFailed(netId: String, sent: PendingOwnEcho)
     // chat screen shows it with Send again, which the screen reader reads; it's spoken here when
     // no screen is showing, or when speech goes through text-to-speech rather than the reader.
     if (marked && _state.value.selectedBuffer == sent.bufferKey) {
-        // "//" keeps a line that starts with "/" from running as a command, as Send again does.
-        val again = when {
-            sent.isAction -> "/me ${sent.text}"
-            sent.text.startsWith("/") -> "/${sent.text}"
-            else -> sent.text
-        }
+        val again = sendAgainLine(sent.text, sent.isAction)
         val shown = undelivered.subscriptionCount.value > 0 && undelivered.tryEmit(Triple(sent.bufferKey, sent.text, again))
         if (!shown || _state.value.settings.speechEngine == SpeechEngine.TEXT_TO_SPEECH) {
             speakNow(appContext.getString(R.string.chat_not_delivered) + ": " + sent.text)
         }
     }
 }
+
+/**
+ * What Send again sends for a line of ours, [text] as shown: an action as /me, and a line that would
+ * run as a command, formatting codes before its slash included, with "//" so it goes as text.
+ */
+internal fun sendAgainLine(text: String, isAction: Boolean): String =
+    if (isAction) "/me $text" else SlashInput.escapeIfCommand(text)
 
 /** Releases [sent]'s held log entry, if any, worded as [text] and stamped [serverTs] when given. */
 internal fun IrcViewModel.logOwnLine(sent: PendingOwnEcho, text: String, serverTs: Long?, scope: kotlinx.coroutines.CoroutineScope? = null) {

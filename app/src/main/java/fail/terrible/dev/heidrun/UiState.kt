@@ -134,6 +134,8 @@ data class UiMessage(
     val arrivedMs: Long? = null,
     /** The server's time on the echo of a line we sent, once it comes back. */
     val echoedMs: Long? = null,
+    /** Someone new asked for Off-the-Record here: the line's actions offer to accept it. */
+    val otrRequest: Boolean = false,
 )
 data class UiBuffer(
     val name: String,
@@ -384,6 +386,17 @@ enum class NamesLayout {
     /** On one line that wraps, as WeeChat, HexChat and senpai list them. */
     ONE_LINE,
 }
+
+/**
+ * The encryption choices in Settings, Privacy. Together in one, as [UiSettings] has as many
+ * fields as a JVM constructor takes; each is still saved under its own name.
+ */
+data class EncryptionChoices(
+    /** Read FiSH messages in its older, weaker ECB mode. */
+    val acceptFishEcb: Boolean = false,
+    /** Off-the-Record from someone new: asked about, answered automatically, or not answered. */
+    val otrAnswer: fail.terrible.dev.heidrun.crypto.OtrAnswer = fail.terrible.dev.heidrun.crypto.OtrAnswer.ASK,
+)
 
 data class UiSettings(
     val themeMode: ThemeMode = ThemeMode.DARK,
@@ -806,8 +819,8 @@ data class UiSettings(
      * Off in a new install; settings saved before it started off keep it on (see SettingsJson).
      */
     val scriptsReadEncrypted: Boolean = false,
-    /** Read FiSH messages in its older, weaker ECB mode. */
-    val acceptFishEcb: Boolean = false,
+    /** FiSH's ECB mode and Off-the-Record from someone new. */
+    val encryption: EncryptionChoices = EncryptionChoices(),
     /** Messages in encrypted conversations are written to chat logs, decrypted. */
     val logEncrypted: Boolean = false,
 

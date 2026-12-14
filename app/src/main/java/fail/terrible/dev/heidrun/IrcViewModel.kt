@@ -1079,7 +1079,7 @@ class IrcViewModel(
                 // Once the saved settings are in: a Do not disturb left on picks up its timer.
                 if (!st.settingsLoaded) launch { resumeDnd() }
                 NotificationHelper.importantNicks = s.dndAllowNicks.toSet()
-                fail.terrible.dev.heidrun.crypto.E2eCodec.acceptEcb = s.acceptFishEcb
+                fail.terrible.dev.heidrun.crypto.E2eCodec.acceptEcb = s.encryption.acceptFishEcb
                 val applyDefaults = st.settings == UiSettings()
                 // When the user re-picks the log folder (even to the same URI), give
                 // LogWriter's "unreadable" cache for that URI a fresh shot - re-picking

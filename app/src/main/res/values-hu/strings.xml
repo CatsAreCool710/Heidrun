@@ -2059,6 +2059,11 @@
     <string name="setting_confirm_irc_links">Kérdezzen IRC-hivatkozások megnyitása előtt</string>
     <string name="setting_accept_fish_ecb">FiSH-üzenetek olvasása a régi ECB módban</string>
     <string name="setting_accept_fish_ecb_desc">Alapból ki. Az ECB elárulja, ha egy üzenet részei ismétlődnek, és nem veszi észre a felcserélt blokkokat, ezért az ilyen üzenetek elutasítottként jelennek meg. A Heidrun mindig a biztonságosabb CBC módban küld. Csak olyan miatt kapcsold be, akinek a kliense nem tud CBC-t küldeni.</string>
+    <string name="setting_otr_answer">Off-the-Record új személytől</string>
+    <string name="setting_otr_answer_desc">Amikor valaki, akinek az ujjlenyomatát nem nézted meg és nem ellenőrizted, Off-the-Record beszélgetést kér. A válasz elárulja, hogy Off-the-Recordot használsz, és megkapja a kulcsodat. Akit ellenőriztél, az mindig választ kap.</string>
+    <string name="otr_answer_ask">Rákérdezés</string>
+    <string name="otr_answer_auto">Automatikus válasz</string>
+    <string name="otr_answer_never">Nincs válasz</string>
     <string name="setting_confirm_irc_links_desc">Egy weboldalról vagy más appból érkező irc:// vagy ircs:// hivatkozás rákérdez, mielőtt mentett hálózathoz csatlakozna vagy csatornába lépne.</string>
     <string name="share_confirm_text">A hálózat fájltárhelyére kerülnek, a hivatkozásuk pedig az üzenetedbe, amelyet te küldesz el.</string>
     <string name="share_confirm_upload">Feltöltés</string>
@@ -2683,6 +2688,8 @@
     <string name="vm_otr_smp_failed">%1$s ellenőrzése nem sikerült: a válaszok nem egyeztek.</string>
     <string name="vm_otr_smp_aborted">%1$s ellenőrzése leállt.</string>
     <string name="vm_otr_starting">Off-the-Record beszélgetés kérése tőle: %1$s.</string>
+    <string name="vm_otr_requested">%1$s Off-the-Record beszélgetést kér. Semmi nem ment vissza. Az elfogadáshoz válaszd az Off-the-Record elfogadása lehetőséget a sor műveletei közül, vagy írd be: /otr init.</string>
+    <string name="chat_otr_accept">Off-the-Record elfogadása</string>
     <string name="vm_otr_smp_sent">Ellenőrzés kérve tőle: %1$s. Várakozás a válaszra.</string>
     <string name="vm_otr_private_only">Az Off-the-Record csak privát beszélgetésekhez való.</string>
     <string name="vm_otr_info">Off-the-Record vele: %1$s: %2$s. Az ő ujjlenyomata: %3$s. A tiéd: %4$s.</string>

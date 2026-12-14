@@ -2059,6 +2059,11 @@
     <string name="setting_confirm_irc_links">Pytaj przed otwarciem linków IRC</string>
     <string name="setting_accept_fish_ecb">Czytaj wiadomości FiSH w starym trybie ECB</string>
     <string name="setting_accept_fish_ecb_desc">Domyślnie wyłączone. ECB zdradza, gdy części wiadomości się powtarzają, i nie wykrywa zamienionych bloków, więc takie wiadomości są pokazywane jako odrzucone. Heidrun zawsze wysyła w bezpieczniejszym trybie CBC. Włącz tylko dla kogoś, czyj klient nie umie wysyłać CBC.</string>
+    <string name="setting_otr_answer">Off-the-Record od nowej osoby</string>
+    <string name="setting_otr_answer_desc">Gdy ktoś, czyjego odcisku nie sprawdzono ani nie zweryfikowano, prosi o rozmowę Off-the-Record. Odpowiedź zdradza, że używasz Off-the-Record, i przekazuje twój klucz. Osobom zweryfikowanym zawsze się odpowiada.</string>
+    <string name="otr_answer_ask">Pytaj</string>
+    <string name="otr_answer_auto">Odpowiadaj automatycznie</string>
+    <string name="otr_answer_never">Nie odpowiadaj</string>
     <string name="setting_confirm_irc_links_desc">Link irc:// lub ircs:// ze strony lub innej aplikacji pyta, zanim połączy z zapisaną siecią lub dołączy do kanału.</string>
     <string name="share_confirm_text">Trafią na serwer plików tej sieci, a ich linki do Twojej wiadomości, którą wyślesz sam.</string>
     <string name="share_confirm_upload">Prześlij</string>
@@ -2683,6 +2688,8 @@
     <string name="vm_otr_smp_failed">Weryfikacja %1$s nie powiodła się: odpowiedzi się nie zgadzały.</string>
     <string name="vm_otr_smp_aborted">Weryfikację %1$s przerwano.</string>
     <string name="vm_otr_starting">Prośba do %1$s o rozmowę Off-the-Record.</string>
+    <string name="vm_otr_requested">%1$s prosi o rozmowę Off-the-Record. Nic nie zostało odesłane. Aby przyjąć, wybierz Przyjmij Off-the-Record w działaniach tego wiersza lub wpisz /otr init.</string>
+    <string name="chat_otr_accept">Przyjmij Off-the-Record</string>
     <string name="vm_otr_smp_sent">Poproszono %1$s o weryfikację. Czekam na odpowiedź.</string>
     <string name="vm_otr_private_only">Off-the-Record działa tylko w prywatnych rozmowach.</string>
     <string name="vm_otr_info">Off-the-Record z %1$s: %2$s. Odcisk tej osoby: %3$s. Twój: %4$s.</string>

@@ -39,12 +39,26 @@ interface OtrKeyStore {
     fun keyPair(): KeyPair
     fun isTrusted(networkId: String, nick: String, fingerprint: String): Boolean
     fun setTrusted(networkId: String, nick: String, fingerprint: String, trusted: Boolean)
+    /** Whether any fingerprint is trusted for [nick] on [networkId]: someone known, not someone new. */
+    fun knows(networkId: String, nick: String): Boolean
+}
+
+/** What Off-the-Record does when someone new asks for it: someone with no fingerprint trusted. */
+enum class OtrAnswer {
+    /** Nothing goes back; the conversation says they asked, and accepting starts it. */
+    ASK,
+    /** Answered at once, showing them the key. */
+    AUTO,
+    /** Nothing goes back, and their words are shown as sent. */
+    NEVER,
 }
 
 /**
  * Off-the-Record (OTR versions 2 and 3) for one network's private conversations, through otr4j.
- * Heidrun never starts OTR by itself, but answers when someone asks for it, as most OTR clients
- * do. A session is kept per nick for as long as the network is, so it survives reconnecting.
+ * Heidrun never starts OTR by itself. It answers someone who asks for it when they're known, when
+ * the user started or accepted it with them, or when [answer] says to answer everyone; anyone
+ * else's request, whitespace tag or key exchange never reaches otr4j, which would answer it.
+ * A session is kept per nick for as long as the network is, so it survives reconnecting.
  *
  * otr4j isn't thread-safe and its callbacks run inside the call that caused them, so every
  * entry point is synchronized. Lines OTR sends of its own accord, such as the key exchange, go
@@ -53,6 +67,8 @@ interface OtrKeyStore {
 class OtrBridge(
     private val networkId: String,
     private val keys: OtrKeyStore,
+    /** Whether someone new is answered, read as each of their lines comes. */
+    private val answer: () -> OtrAnswer = { OtrAnswer.ASK },
     private val events: (OtrEvent) -> Unit,
     private val inject: (nick: String, line: String) -> Unit,
 ) {
@@ -78,6 +94,8 @@ class OtrBridge(
         /** Our answer to a question they chose was right: that verifies us to them, not them to us. */
         data class SmpAnswered(override val nick: String) : OtrEvent
         data class SmpAborted(override val nick: String) : OtrEvent
+        /** Someone new asked for OTR, and nothing was sent back: [start] accepts. Said once until then. */
+        data class Requested(override val nick: String) : OtrEvent
     }
 
     /** What [receive] made of a line. */
@@ -90,6 +108,10 @@ class OtrBridge(
     private val lastState = HashMap<String, State>()
     /** A verification they asked for, awaiting our answer, by nick. */
     private val pendingSmp = HashMap<String, String?>()
+    /** Nicks answered without asking: OTR was started, accepted or on with them. */
+    private val accepted = HashSet<String>()
+    /** Nicks whose request for OTR waits for the user, each said once. */
+    private val requests = HashSet<String>()
     /**
      * Characters per fragment, set for the server's line length before each send. The default
      * fits a 512-byte line once the server adds a long nick, user@host and target to relay it.
@@ -138,6 +160,7 @@ class OtrBridge(
         val otrish = text.startsWith("?OTR") || text.contains(WHITESPACE_TAG)
         val isKnown = nick.lowercase(Locale.ROOT) in known
         if (!otrish && !isKnown) return Received(text, encrypted = false)
+        if (otrish && !answers(nick)) return unanswered(nick, text)
         val s = session(nick)
         if (!otrish && text.contains("?OTR")) return plainFrom(nick, s, text)
         val whole = if (text.startsWith("?OTR|") || text.startsWith("?OTR,")) {
@@ -155,6 +178,45 @@ class OtrBridge(
         } ?: return null
         // An action travels as "/me ..." only inside OTR. A plain line that starts so is shown as sent.
         return Received(if (encrypted) fromOtrText(plain) else plain, encrypted)
+    }
+
+    /** Whether OTR lines from [nick] go to otr4j, which answers them. */
+    private fun answers(nick: String): Boolean =
+        nick.lowercase(Locale.ROOT) in accepted || answer() == OtrAnswer.AUTO || keys.knows(networkId, nick)
+
+    /**
+     * An OTR line from someone new, not to be answered yet. None of it reaches otr4j, which
+     * answers a request or a key exchange with our key, an error with a request, and a message it
+     * can't read with an error, each telling them we use OTR. A request or key exchange is said
+     * once, when the user is to be asked; words someone typed are shown as they sent them.
+     */
+    private fun unanswered(nick: String, text: String): Received? {
+        if (!text.startsWith("?OTR")) {
+            // Their words, carrying the whitespace tag that offers OTR: shown without the tag.
+            requested(nick)
+            return Received(withoutWhitespaceTag(text), encrypted = false)
+        }
+        val whole = if (text.startsWith("?OTR|") || text.startsWith("?OTR,")) {
+            assemble(nick, text, Integer.toUnsignedLong(session(nick).senderInstanceTag.value)) ?: return null
+        } else text
+        if (whole.startsWith("?OTR:")) {
+            when (encodedType(whole)) {
+                TYPE_DH_COMMIT -> requested(nick)
+                TYPE_DATA -> events(OtrEvent.Unreadable(nick))
+            }
+            return null
+        }
+        val versions = queryVersions(whole) ?: return Received(text, encrypted = false)
+        if ('2' !in versions && '3' !in versions) return null
+        if (answer() == OtrAnswer.NEVER) return Received(text, encrypted = false)
+        requested(nick)
+        return null
+    }
+
+    /** [nick] offered OTR: asked about once, while the user is to be asked. */
+    private fun requested(nick: String) {
+        if (answer() != OtrAnswer.ASK) return
+        if (requests.add(nick.lowercase(Locale.ROOT))) events(OtrEvent.Requested(nick))
     }
 
     /** [text] as [nick] sent it, unencrypted, said to be so when a conversation is on, as otr4j says it. */
@@ -229,9 +291,28 @@ class OtrBridge(
         }
     }
 
-    /** Asks [nick] for an OTR conversation. */
+    /** Asks [nick] for an OTR conversation, which also accepts one they asked for. */
     @Synchronized
-    fun start(nick: String) = guard(nick) { session(nick).startSession() }
+    fun start(nick: String) = guard(nick) {
+        val key = nick.lowercase(Locale.ROOT)
+        accepted += key
+        requests -= key
+        session(nick).startSession()
+    }
+
+    /** Requests waiting for the user are forgotten, as when the connection drops. */
+    @Synchronized
+    fun clearRequests() = requests.clear()
+
+    /** [oldNick] is now [newNick]: what was accepted, or waits to be, is theirs under the new nick. */
+    @Synchronized
+    fun onNickChange(oldNick: String, newNick: String) {
+        val a = oldNick.lowercase(Locale.ROOT)
+        val b = newNick.lowercase(Locale.ROOT)
+        if (a == b) return
+        if (requests.remove(a)) requests += b
+        if (accepted.remove(a)) accepted += b
+    }
 
     /** Ends the conversation with [nick], telling them. */
     @Synchronized
@@ -307,6 +388,8 @@ class OtrBridge(
         val before = lastState.put(nick, now) ?: State.PLAINTEXT
         when {
             now == State.ENCRYPTED -> {
+                accepted += nick
+                requests -= nick
                 val fp = theirFingerprint(nick) ?: ""
                 events(OtrEvent.Started(nick, fp, fp.isNotEmpty() && keys.isTrusted(networkId, nick, fp)))
             }
@@ -379,6 +462,32 @@ class OtrBridge(
         private const val MAX_ASSEMBLED_CHARS = 64 * 1024
         /** The start of OTR's whitespace tag, which offers OTR inside an ordinary message. */
         private const val WHITESPACE_TAG = " \t  \t\t\t\t \t \t \t  "
+        /** The whitespace tag: its start, then 8 spaces and tabs for each version offered, 1, 2 or 3. */
+        private val WHITESPACE_TAGS = Regex(
+            Regex.escape(WHITESPACE_TAG) + "(?:" + listOf(" \t \t  \t ", "  \t\t  \t ", "  \t\t  \t\t").joinToString("|") { Regex.escape(it) } + ")*"
+        )
+        /** A query, "?OTR?" for version 1 and "?OTRv23?" for versions 2 and 3, or both together. */
+        private val QUERY = Regex("""^\?OTR(\?)?(?:v([^?]*)\?)?""")
+        /** The message types of OTR's encoded messages that matter before answering. */
+        private const val TYPE_DH_COMMIT = 0x02
+        private const val TYPE_DATA = 0x03
+
+        /** [text] without OTR's whitespace tags, which a client adds and nobody types. */
+        internal fun withoutWhitespaceTag(text: String): String = text.replace(WHITESPACE_TAGS, "")
+
+        /** The versions a query offers, as digits; null when [text] isn't a query. */
+        internal fun queryVersions(text: String): Set<Char>? {
+            val m = QUERY.find(text) ?: return null
+            val v1 = m.groupValues[1].isNotEmpty()
+            val listed = m.groups[2]?.value
+            if (!v1 && listed == null) return null
+            return listed.orEmpty().toSet() + if (v1) setOf('1') else emptySet()
+        }
+
+        /** An encoded message's type, from its first bytes: version (2), then type (1). */
+        private fun encodedType(text: String): Int? = runCatching {
+            java.util.Base64.getDecoder().decode(text.substring(5, 9))[2].toInt() and 0xff
+        }.getOrNull()
 
         /** A fingerprint in five groups of eight, as other OTR clients show it. */
         fun format(fp: String): String =

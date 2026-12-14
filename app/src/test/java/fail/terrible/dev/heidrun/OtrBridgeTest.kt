@@ -20,6 +20,7 @@
 
 package fail.terrible.dev.heidrun
 
+import fail.terrible.dev.heidrun.crypto.OtrAnswer
 import fail.terrible.dev.heidrun.crypto.OtrBridge
 import fail.terrible.dev.heidrun.crypto.OtrBridge.OtrEvent
 import fail.terrible.dev.heidrun.crypto.OtrBridge.State
@@ -43,6 +44,7 @@ class OtrBridgeTest {
         override fun setTrusted(networkId: String, nick: String, fingerprint: String, trusted: Boolean) {
             if (trusted) this.trusted += "$nick $fingerprint" else this.trusted -= "$nick $fingerprint"
         }
+        override fun knows(networkId: String, nick: String) = trusted.any { it.startsWith("$nick ") }
     }
 
     /** A line on the wire: who sent it, to whom, and what. */
@@ -51,8 +53,12 @@ class OtrBridgeTest {
     private val wire = ArrayDeque<Wire>()
     private val aliceEvents = mutableListOf<OtrEvent>()
     private val bobEvents = mutableListOf<OtrEvent>()
-    private val alice = OtrBridge("net", MemoryKeys(), { aliceEvents += it }) { to, line -> wire += Wire("alice", to, line) }
-    private val bob = OtrBridge("net", MemoryKeys(), { bobEvents += it }) { to, line -> wire += Wire("bob", to, line) }
+    /** Whether each answers someone new: as most OTR clients do, until a test says otherwise. */
+    private var aliceAnswers = OtrAnswer.AUTO
+    private var bobAnswers = OtrAnswer.AUTO
+    private val bobKeys = MemoryKeys()
+    private val alice = OtrBridge("net", MemoryKeys(), answer = { aliceAnswers }, events = { aliceEvents += it }) { to, line -> wire += Wire("alice", to, line) }
+    private val bob = OtrBridge("net", bobKeys, answer = { bobAnswers }, events = { bobEvents += it }) { to, line -> wire += Wire("bob", to, line) }
     /** What each side was shown, in order. */
     private val shownToBob = mutableListOf<OtrBridge.Received>()
     private val shownToAlice = mutableListOf<OtrBridge.Received>()
@@ -232,5 +238,182 @@ class OtrBridgeTest {
         bob.end("alice")
         assertEquals(State.PLAINTEXT, bob.state("alice"))
         assertNull(bob.encrypt("alice", "plain again", 380))
+    }
+
+    // Someone new asking for Off-the-Record: nothing of ours goes back until the user says so,
+    // as answering shows them we use OTR and gives them our key.
+
+    /** OTR's whitespace tag, offering versions 2 and 3, as a client adds it to ordinary words. */
+    private val tag = " \t  \t\t\t\t \t \t \t  " + "  \t\t  \t " + "  \t\t  \t\t"
+
+    /** Alice asks bob, and what bob answers is left on the wire. */
+    private fun aliceAsks() {
+        alice.start("bob")
+        val ask = wire.removeFirst()
+        assertEquals("bob", ask.to)
+        bob.receive("alice", ask.line)?.let { shownToBob += it }
+    }
+
+    @Test
+    fun askingIsTheDefault() {
+        val keys = MemoryKeys()
+        val events = mutableListOf<OtrEvent>()
+        val carol = OtrBridge("net", keys, events = { events += it }) { to, line -> wire += Wire("carol", to, line) }
+        assertNull(carol.receive("alice", "?OTRv23? alice is asking for an Off-the-Record conversation."))
+        assertTrue(wire.toString(), wire.isEmpty())
+        assertEquals(listOf<OtrEvent>(OtrEvent.Requested("alice")), events)
+    }
+
+    @Test
+    fun aRequestFromSomeoneNewIsAskedAboutAndNotAnswered() {
+        bobAnswers = OtrAnswer.ASK
+        aliceAsks()
+        assertTrue(wire.toString(), wire.isEmpty())
+        assertEquals(listOf<OtrEvent>(OtrEvent.Requested("alice")), bobEvents)
+        assertEquals(State.PLAINTEXT, bob.state("alice"))
+        assertTrue(shownToBob.isEmpty())
+    }
+
+    @Test
+    fun askingAgainIsntSaidAgain() {
+        bobAnswers = OtrAnswer.ASK
+        aliceAsks()
+        aliceAsks()
+        assertTrue(wire.toString(), wire.isEmpty())
+        assertEquals(1, bobEvents.count { it is OtrEvent.Requested })
+    }
+
+    @Test
+    fun acceptingStartsTheConversation() {
+        bobAnswers = OtrAnswer.ASK
+        aliceAsks()
+        // Accepting is starting it, as if bob had begun.
+        bob.start("alice")
+        pump()
+        assertEquals(State.ENCRYPTED, bob.state("alice"))
+        assertEquals(State.ENCRYPTED, alice.state("bob"))
+        // And what they say then is read.
+        sendAliceToBob("now private")
+        assertEquals(OtrBridge.Received("now private", encrypted = true), shownToBob.last())
+    }
+
+    @Test
+    fun askingBothWaysStillStarts() {
+        // Both ask about someone new: the one who starts it is answered by the one who accepts.
+        aliceAnswers = OtrAnswer.ASK
+        bobAnswers = OtrAnswer.ASK
+        aliceAsks()
+        bob.start("alice")
+        pump()
+        assertEquals(State.ENCRYPTED, bob.state("alice"))
+        assertEquals(State.ENCRYPTED, alice.state("bob"))
+        assertTrue(aliceEvents.none { it is OtrEvent.Requested })
+    }
+
+    @Test
+    fun answeringAutomaticallyAnswersSomeoneNew() {
+        bobAnswers = OtrAnswer.AUTO
+        alice.start("bob")
+        pump()
+        assertEquals(State.ENCRYPTED, bob.state("alice"))
+        assertTrue(bobEvents.none { it is OtrEvent.Requested })
+    }
+
+    @Test
+    fun notAnsweringShowsTheRequestAsSentAndSaysNothing() {
+        bobAnswers = OtrAnswer.NEVER
+        val ask = "?OTRv23? alice is asking for an Off-the-Record conversation."
+        assertEquals(OtrBridge.Received(ask, encrypted = false), bob.receive("alice", ask))
+        assertTrue(wire.toString(), wire.isEmpty())
+        assertTrue(bobEvents.toString(), bobEvents.isEmpty())
+        // Starting it yourself still works.
+        bob.start("alice")
+        pump()
+        assertEquals(State.ENCRYPTED, bob.state("alice"))
+    }
+
+    @Test
+    fun someoneWhoseKeyIsTrustedIsAnsweredWithoutAsking() {
+        bobAnswers = OtrAnswer.ASK
+        bobKeys.trusted += "alice ${alice.ourFingerprint()}"
+        alice.start("bob")
+        pump()
+        assertEquals(State.ENCRYPTED, bob.state("alice"))
+        assertTrue(bobEvents.none { it is OtrEvent.Requested })
+    }
+
+    @Test
+    fun theWhitespaceTagFromSomeoneNewIsAskedAboutAndTheWordsShown() {
+        bobAnswers = OtrAnswer.ASK
+        assertEquals(OtrBridge.Received("hello there", encrypted = false), bob.receive("alice", "hello$tag there"))
+        assertTrue(wire.toString(), wire.isEmpty())
+        assertEquals(listOf<OtrEvent>(OtrEvent.Requested("alice")), bobEvents)
+
+        bobEvents.clear()
+        bobAnswers = OtrAnswer.NEVER
+        assertEquals(OtrBridge.Received("  spaced  out ", encrypted = false), bob.receive("carol", "  spaced  out $tag"))
+        assertTrue(wire.toString(), wire.isEmpty())
+        assertTrue(bobEvents.toString(), bobEvents.isEmpty())
+        // Spaces typed after the tag are kept: only the tag goes.
+        assertEquals(OtrBridge.Received("a        b", encrypted = false), bob.receive("dave", "a$tag        b"))
+    }
+
+    @Test
+    fun aKeyExchangeFromSomeoneNewIsAskedAboutAndAcceptingCompletesIt() {
+        bobAnswers = OtrAnswer.ASK
+        // Alice's client starts the key exchange itself, as it does when asked: here by a
+        // request that looks like bob's, which bob never sent.
+        alice.receive("bob", "?OTRv3?")
+        val commit = wire.removeFirst()
+        assertTrue(commit.line, commit.line.startsWith("?OTR:AAMC"))
+        assertNull(bob.receive("alice", commit.line))
+        assertTrue(wire.toString(), wire.isEmpty())
+        assertEquals(listOf<OtrEvent>(OtrEvent.Requested("alice")), bobEvents)
+
+        bob.start("alice")
+        pump()
+        assertEquals(State.ENCRYPTED, bob.state("alice"))
+        assertEquals(State.ENCRYPTED, alice.state("bob"))
+    }
+
+    @Test
+    fun anOtrErrorFromSomeoneNewIsShownAndNotAnswered() {
+        bobAnswers = OtrAnswer.ASK
+        val error = "?OTR Error: You sent an encrypted message, but I can't read it."
+        assertEquals(OtrBridge.Received(error, encrypted = false), bob.receive("alice", error))
+        assertTrue(wire.toString(), wire.isEmpty())
+        assertTrue(bobEvents.toString(), bobEvents.isEmpty())
+    }
+
+    @Test
+    fun anEncryptedMessageFromSomeoneNewIsUnreadableAndNotAnswered() {
+        startEncrypted()
+        // Bob as a new install would be: nobody accepted yet.
+        val carolEvents = mutableListOf<OtrEvent>()
+        val carol = OtrBridge("net", MemoryKeys(), answer = { OtrAnswer.ASK }, events = { carolEvents += it }) { to, line -> wire += Wire("carol", to, line) }
+        val parts = alice.encrypt("bob", "for bob only", 380)!!
+        assertNull(carol.receive("alice", parts.single()))
+        assertTrue(wire.toString(), wire.isEmpty())
+        assertEquals(listOf<OtrEvent>(OtrEvent.Unreadable("alice")), carolEvents)
+    }
+
+    @Test
+    fun aRequestFollowsANickChange() {
+        bobAnswers = OtrAnswer.ASK
+        aliceAsks()
+        bob.onNickChange("alice", "alicia")
+        assertNull(bob.receive("alicia", "?OTRv23?"))
+        assertEquals(1, bobEvents.count { it is OtrEvent.Requested })
+        assertTrue(wire.toString(), wire.isEmpty())
+    }
+
+    @Test
+    fun aRequestAfterReconnectingIsSaidAgain() {
+        bobAnswers = OtrAnswer.ASK
+        aliceAsks()
+        bob.clearRequests()
+        aliceAsks()
+        assertEquals(2, bobEvents.count { it is OtrEvent.Requested })
+        assertTrue(wire.toString(), wire.isEmpty())
     }
 }

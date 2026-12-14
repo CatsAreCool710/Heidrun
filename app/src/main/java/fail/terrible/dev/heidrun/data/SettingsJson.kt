@@ -389,7 +389,12 @@ internal object SettingsJson {
                 // install in use keeps what it had. A new install has no settings saved, so it
                 // gets UiSettings' own default, off; every save writes it from then on.
                 scriptsReadEncrypted = o.optBoolean("scriptsReadEncrypted", true),
-                acceptFishEcb = o.optBoolean("acceptFishEcb", false),
+                encryption = fail.terrible.dev.heidrun.EncryptionChoices(
+                    acceptFishEcb = o.optBoolean("acceptFishEcb", false),
+                    // Asking for everyone, settings saved before it included: answering shows your key.
+                    otrAnswer = runCatching { fail.terrible.dev.heidrun.crypto.OtrAnswer.valueOf(o.optString("otrAnswer", "ASK")) }
+                        .getOrDefault(fail.terrible.dev.heidrun.crypto.OtrAnswer.ASK),
+                ),
                 logEncrypted = o.optBoolean("logEncrypted", false),
                 colorizeNicks = o.optBoolean("colorizeNicks", true),
                 showNickIcons = o.optBoolean("showNickIcons", true),
@@ -671,7 +676,8 @@ internal object SettingsJson {
         o.put("nowPlayingEnabled", s.nowPlayingEnabled)
         o.put("nowPlayingFormat", s.nowPlayingFormat)
         o.put("scriptsReadEncrypted", s.scriptsReadEncrypted)
-        o.put("acceptFishEcb", s.acceptFishEcb)
+        o.put("acceptFishEcb", s.encryption.acceptFishEcb)
+        o.put("otrAnswer", s.encryption.otrAnswer.name)
         o.put("logEncrypted", s.logEncrypted)
         o.put("colorizeNicks", s.colorizeNicks)
         o.put("showNickIcons", s.showNickIcons)

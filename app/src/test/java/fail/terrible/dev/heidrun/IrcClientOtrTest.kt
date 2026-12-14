@@ -21,6 +21,7 @@
 package fail.terrible.dev.heidrun
 
 import fail.terrible.dev.heidrun.crypto.E2eScheme
+import fail.terrible.dev.heidrun.crypto.OtrAnswer
 import fail.terrible.dev.heidrun.crypto.OtrBridge
 import fail.terrible.dev.heidrun.crypto.OtrKeyStore
 import kotlinx.coroutines.CoroutineScope
@@ -42,18 +43,21 @@ class IrcClientOtrTest {
         override fun keyPair() = kp
         override fun isTrusted(networkId: String, nick: String, fingerprint: String) = false
         override fun setTrusted(networkId: String, nick: String, fingerprint: String, trusted: Boolean) {}
+        override fun knows(networkId: String, nick: String) = false
     }
 
     private val h = IrcTestHarness("echo-message message-tags server-time")
     private val sender = Executors.newSingleThreadExecutor()
     private val events = mutableListOf<OtrBridge.OtrEvent>()
-    private val me = OtrBridge("net", MemoryKeys(), { synchronized(events) { events += it } }) { nick, line ->
+    /** Whether we answer someone new: at once, as other OTR clients do, until a test says otherwise. */
+    @Volatile private var answer = OtrAnswer.AUTO
+    private val me = OtrBridge("net", MemoryKeys(), answer = { answer }, events = { synchronized(events) { events += it } }) { nick, line ->
         // As the ViewModel does: OTR's own lines go out in order through the client.
         CoroutineScope(sender.asCoroutineDispatcher()).launch { h.client.sendRaw("PRIVMSG $nick :$line") }
     }
     /** Lines bob's client sends, to be delivered to us. */
     private val toMe = ArrayDeque<String>()
-    private val bob = OtrBridge("net", MemoryKeys(), {}) { _, line -> toMe += line }
+    private val bob = OtrBridge("net", MemoryKeys(), answer = { OtrAnswer.AUTO }, events = {}) { _, line -> toMe += line }
     private val bobSaw = mutableListOf<OtrBridge.Received>()
 
     init { h.client.otr = me }
@@ -142,5 +146,31 @@ class IrcClientOtrTest {
         assertEquals(OtrBridge.State.PLAINTEXT, bob.state("me"))
         // Their OTR lines aren't shown as messages either.
         assertFalse(h.events.any { it is IrcEvent.ChatMessage && it.text.contains("?OTR") })
+    }
+
+    @Test
+    fun someoneNewIsAskedAboutAndGetsNoKeyExchange() {
+        answer = OtrAnswer.ASK
+        bob.start("me")
+        exchange(4)
+        // Nothing of ours went back, so bob has no key of ours; the request waits for us.
+        assertEquals(OtrBridge.State.PLAINTEXT, me.state("bob"))
+        assertEquals(OtrBridge.State.PLAINTEXT, bob.state("me"))
+        assertEquals(listOf<OtrBridge.OtrEvent>(OtrBridge.OtrEvent.Requested("bob")), synchronized(events) { events.toList() })
+        assertFalse(h.events.any { it is IrcEvent.ChatMessage && it.text.contains("?OTR") })
+
+        // Accepting it starts the conversation.
+        me.start("bob")
+        exchangeUntil { me.state("bob") == OtrBridge.State.ENCRYPTED && bob.state("me") == OtrBridge.State.ENCRYPTED }
+    }
+
+    @Test
+    fun someoneIgnoredIsntAskedAbout() {
+        answer = OtrAnswer.ASK
+        h.client.otrIgnored = { nick, _ -> nick == "bob" }
+        bob.start("me")
+        exchange(4)
+        assertEquals(OtrBridge.State.PLAINTEXT, bob.state("me"))
+        assertTrue(synchronized(events) { events.none { it is OtrBridge.OtrEvent.Requested } })
     }
 }

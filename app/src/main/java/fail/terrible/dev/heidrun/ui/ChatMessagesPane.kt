@@ -126,6 +126,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import fail.terrible.dev.heidrun.loadMessageContext
+import fail.terrible.dev.heidrun.otrAcceptRequest
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.SpeechExtra
 import fail.terrible.dev.heidrun.UiMessage
@@ -729,6 +730,7 @@ internal fun ChatMessagesPane(
                             announceCopied()
                         },
                         onDelete = m.msgId?.let { id -> onDeleteMessage?.let { delete -> { delete(id) } } },
+                        onAcceptOtr = if (m.otrRequest) viewModel?.let { vm -> { vm.otrAcceptRequest(selected) } } else null,
                         // draft/metadata-2: shown after the nick, never instead of it.
                         // Suppressed when it merely repeats the nick.
                         displayName = m.from

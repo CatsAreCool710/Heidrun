@@ -2059,6 +2059,11 @@
     <string name="setting_confirm_irc_links">Vor dem Öffnen von IRC-Links fragen</string>
     <string name="setting_accept_fish_ecb">FiSH-Nachrichten im alten ECB-Modus lesen</string>
     <string name="setting_accept_fish_ecb_desc">Standardmäßig aus. ECB zeigt, wenn sich Teile einer Nachricht wiederholen, und erkennt vertauschte Blöcke nicht, daher werden solche Nachrichten als abgelehnt angezeigt. Heidrun sendet immer im sichereren CBC-Modus. Nur einschalten für jemanden, dessen Client kein CBC senden kann.</string>
+    <string name="setting_otr_answer">Off-the-Record von neuen Personen</string>
+    <string name="setting_otr_answer_desc">Wenn jemand, dessen Fingerabdruck du nicht geprüft oder verifiziert hast, um ein Off-the-Record-Gespräch bittet. Eine Antwort verrät, dass du Off-the-Record nutzt, und gibt ihm deinen Schlüssel. Wer verifiziert ist, bekommt immer eine Antwort.</string>
+    <string name="otr_answer_ask">Nachfragen</string>
+    <string name="otr_answer_auto">Automatisch antworten</string>
+    <string name="otr_answer_never">Nicht antworten</string>
     <string name="setting_confirm_irc_links_desc">Ein irc://- oder ircs://-Link von einer Webseite oder App fragt, bevor er mit einem gespeicherten Netzwerk verbindet oder einen Kanal betritt.</string>
     <string name="share_confirm_text">Sie werden zum Dateihost dieses Netzwerks hochgeladen, und ihre Links kommen in deine Nachricht, die du selbst sendest.</string>
     <string name="share_confirm_upload">Hochladen</string>
@@ -2683,6 +2688,8 @@
     <string name="vm_otr_smp_failed">Überprüfung von %1$s fehlgeschlagen: die Antworten passten nicht.</string>
     <string name="vm_otr_smp_aborted">Überprüfung von %1$s wurde abgebrochen.</string>
     <string name="vm_otr_starting">%1$s wird um ein Off-the-Record-Gespräch gebeten.</string>
+    <string name="vm_otr_requested">%1$s bittet um ein Off-the-Record-Gespräch. Es wurde nichts zurückgeschickt. Zum Annehmen wähle „Off-the-Record annehmen“ in den Aktionen dieser Zeile oder tippe /otr init.</string>
+    <string name="chat_otr_accept">Off-the-Record annehmen</string>
     <string name="vm_otr_smp_sent">%1$s wurde um Überprüfung gebeten. Warte auf die Antwort.</string>
     <string name="vm_otr_private_only">Off-the-Record gibt es nur in privaten Gesprächen.</string>
     <string name="vm_otr_info">Off-the-Record mit %1$s: %2$s. Fingerabdruck der anderen Person: %3$s. Deiner: %4$s.</string>

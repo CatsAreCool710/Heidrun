@@ -2059,6 +2059,11 @@
     <string name="setting_confirm_irc_links">打开 IRC 链接前询问</string>
     <string name="setting_accept_fish_ecb">读取旧 ECB 模式的 FiSH 消息</string>
     <string name="setting_accept_fish_ecb_desc">默认关闭。ECB 会暴露消息中重复的部分，也察觉不到被调换的分组，因此这类消息显示为已拒绝。Heidrun 始终用更安全的 CBC 模式发送。只有在对方客户端无法发送 CBC 时才打开。</string>
+    <string name="setting_otr_answer">来自新联系人的 Off-the-Record</string>
+    <string name="setting_otr_answer_desc">当你未核对或验证过指纹的人请求 Off-the-Record 对话时。回应会让对方知道你在使用 Off-the-Record，并给出你的密钥。你已验证的人总会得到回应。</string>
+    <string name="otr_answer_ask">询问</string>
+    <string name="otr_answer_auto">自动回应</string>
+    <string name="otr_answer_never">不回应</string>
     <string name="setting_confirm_irc_links_desc">来自网页或其他应用的 irc:// 或 ircs:// 链接，在连接到已保存的网络或加入频道前会先询问。</string>
     <string name="share_confirm_text">文件会上传到此网络的文件托管服务，链接会添加到你的消息中，由你自己发送。</string>
     <string name="share_confirm_upload">上传</string>
@@ -2683,6 +2688,8 @@
     <string name="vm_otr_smp_failed">验证 %1$s 失败：答案不一致。</string>
     <string name="vm_otr_smp_aborted">已停止验证 %1$s。</string>
     <string name="vm_otr_starting">正在请求与 %1$s 进行 Off-the-Record 对话。</string>
+    <string name="vm_otr_requested">%1$s 请求开始 Off-the-Record 对话。尚未回复任何内容。要接受，请在此行的操作中选择“接受 Off-the-Record”，或输入 /otr init。</string>
+    <string name="chat_otr_accept">接受 Off-the-Record</string>
     <string name="vm_otr_smp_sent">已请求 %1$s 验证，正在等待回答。</string>
     <string name="vm_otr_private_only">Off-the-Record 仅用于私聊。</string>
     <string name="vm_otr_info">与 %1$s 的 Off-the-Record：%2$s。对方指纹：%3$s。你的：%4$s。</string>

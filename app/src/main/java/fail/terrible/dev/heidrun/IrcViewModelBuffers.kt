@@ -1358,6 +1358,8 @@ internal fun IrcViewModel.append(
     logged: Boolean = true,
     /** Drawn smaller, as /names's columns may be (see UiMessage.shrunk). */
     shrunk: Boolean = false,
+    /** Someone new asked for Off-the-Record (see UiMessage.otrRequest). */
+    otrRequest: Boolean = false,
 ) {
     // A channel closed here, its part still on its way: a line for it would make the buffer
     // again, with nobody in it.
@@ -1416,6 +1418,7 @@ internal fun IrcViewModel.append(
                 readAloud = readAloud,
                 logged = logged,
                 shrunk = shrunk,
+                otrRequest = otrRequest,
             )
         }
     ) return
@@ -1452,6 +1455,7 @@ internal fun IrcViewModel.append(
         presence = presence,
         unencrypted = unencrypted,
         isMention = effectiveHighlight && from != null,
+        otrRequest = otrRequest,
     )
 
     val origin = if (isHistory) MessageOrigin.REPLAY else MessageOrigin.LIVE

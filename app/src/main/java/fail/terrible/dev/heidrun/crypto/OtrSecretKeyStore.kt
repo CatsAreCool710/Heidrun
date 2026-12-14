@@ -72,6 +72,12 @@ class OtrSecretKeyStore(
         entry(networkId, nick, fingerprint) in trustSet()
 
     @Synchronized
+    override fun knows(networkId: String, nick: String): Boolean {
+        val prefix = networkId + "\t" + nick.lowercase(Locale.ROOT) + "\t"
+        return trustSet().any { it.startsWith(prefix) }
+    }
+
+    @Synchronized
     override fun setTrusted(networkId: String, nick: String, fingerprint: String, trusted: Boolean) {
         val set = trustSet()
         val changed = if (trusted) set.add(entry(networkId, nick, fingerprint)) else set.remove(entry(networkId, nick, fingerprint))

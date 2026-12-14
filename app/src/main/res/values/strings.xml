@@ -2044,6 +2044,11 @@
     <string name="setting_confirm_irc_links">Ask before opening IRC links</string>
     <string name="setting_accept_fish_ecb">Read FiSH messages in the older ECB mode</string>
     <string name="setting_accept_fish_ecb_desc">Off by default. ECB shows when parts of a message repeat and can\'t tell if blocks were swapped, so such messages are shown as refused. Heidrun always sends the safer CBC mode. Turn on only for someone whose client can\'t send CBC.</string>
+    <string name="setting_otr_answer">Off-the-Record from someone new</string>
+    <string name="setting_otr_answer_desc">When someone whose fingerprint you haven\'t checked or verified asks for an Off-the-Record conversation. Answering tells them you use Off-the-Record and gives them your key. Anyone you\'ve verified is always answered.</string>
+    <string name="otr_answer_ask">Ask</string>
+    <string name="otr_answer_auto">Answer automatically</string>
+    <string name="otr_answer_never">Don\'t answer</string>
     <string name="setting_confirm_irc_links_desc">An irc:// or ircs:// link from a web page or another app asks before it connects to a saved network or joins a channel.</string>
     <string name="share_confirm_text">They go to this network\'s file host, and their links are added to your message, which you send yourself.</string>
     <string name="share_confirm_upload">Upload</string>
@@ -2671,6 +2676,8 @@
     <string name="vm_otr_smp_failed">Verifying %1$s failed: the answers didn\'t match.</string>
     <string name="vm_otr_smp_aborted">Verifying %1$s was stopped.</string>
     <string name="vm_otr_starting">Asking %1$s for an Off-the-Record conversation.</string>
+    <string name="vm_otr_requested">%1$s asks to start an Off-the-Record conversation. Nothing has been sent back. To accept, choose Accept Off-the-Record in this line\'s actions, or type /otr init.</string>
+    <string name="chat_otr_accept">Accept Off-the-Record</string>
     <string name="vm_otr_smp_sent">Asked %1$s to verify. Waiting for their answer.</string>
     <string name="vm_otr_private_only">Off-the-Record is only for queries.</string>
     <string name="vm_otr_info">Off-the-Record with %1$s: %2$s. Their fingerprint: %3$s. Yours: %4$s.</string>

@@ -2059,6 +2059,11 @@
     <string name="setting_confirm_irc_links">IRC リンクを開く前に確認</string>
     <string name="setting_accept_fish_ecb">古い ECB モードの FiSH メッセージを読む</string>
     <string name="setting_accept_fish_ecb_desc">既定はオフ。ECB はメッセージの一部が繰り返すと分かってしまい、ブロックの入れ替えも見抜けないため、そうしたメッセージは拒否として表示します。Heidrun は常により安全な CBC モードで送ります。CBC を送れないクライアントの相手のときだけオンにしてください。</string>
+    <string name="setting_otr_answer">新しい相手からの Off-the-Record</string>
+    <string name="setting_otr_answer_desc">フィンガープリントを確認も検証もしていない相手が Off-the-Record の会話を求めたときの動作です。応答すると、Off-the-Record を使っていることが相手に分かり、あなたの鍵が渡ります。検証済みの相手にはいつも応答します。</string>
+    <string name="otr_answer_ask">確認する</string>
+    <string name="otr_answer_auto">自動で応答</string>
+    <string name="otr_answer_never">応答しない</string>
     <string name="setting_confirm_irc_links_desc">ウェブページや他のアプリからの irc:// / ircs:// リンクは、保存済みネットワークへの接続やチャンネル参加の前に確認します。</string>
     <string name="share_confirm_text">このネットワークのファイルホストにアップロードされ、リンクがメッセージに追加されます。送信はご自身で行います。</string>
     <string name="share_confirm_upload">アップロード</string>
@@ -2683,6 +2688,8 @@
     <string name="vm_otr_smp_failed">%1$s の確認に失敗しました: 答えが一致しませんでした。</string>
     <string name="vm_otr_smp_aborted">%1$s の確認が中止されました。</string>
     <string name="vm_otr_starting">%1$s に Off-the-Record の会話を求めています。</string>
+    <string name="vm_otr_requested">%1$s が Off-the-Record の会話を求めています。まだ何も返していません。受け入れるには、この行の操作で「Off-the-Record を受け入れる」を選ぶか、/otr init と入力してください。</string>
+    <string name="chat_otr_accept">Off-the-Record を受け入れる</string>
     <string name="vm_otr_smp_sent">%1$s に確認を求めました。返答を待っています。</string>
     <string name="vm_otr_private_only">Off-the-Record は個人の会話でのみ使えます。</string>
     <string name="vm_otr_info">%1$s との Off-the-Record: %2$s。相手のフィンガープリント: %3$s。あなたの: %4$s。</string>

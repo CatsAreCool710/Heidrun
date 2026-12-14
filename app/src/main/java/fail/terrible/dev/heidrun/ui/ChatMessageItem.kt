@@ -215,6 +215,8 @@ internal fun SingleMessageItem(
     onCopy: (() -> Unit)? = null,
     /** Ask to delete this message (message-redaction), or null where the server can't. */
     onDelete: (() -> Unit)? = null,
+    /** Accept the Off-the-Record request this line says came, or null on any other line. */
+    onAcceptOtr: (() -> Unit)? = null,
     /** True briefly after a jump lands here, to move the screen reader's focus to this message. */
     a11yFocus: Boolean = false,
     /** A reply quote's jump finished at the message with this msgid. */
@@ -237,6 +239,7 @@ internal fun SingleMessageItem(
     val copyLabel = stringResource(R.string.copy)
     val reactLabel = stringResource(R.string.chat_react_custom)
     val deleteLabel = stringResource(R.string.chat_delete_message)
+    val acceptOtrLabel = stringResource(R.string.chat_otr_accept)
     // React and delete name the message by its server msgid, so only messages with one offer them.
     val reactId = m.msgId?.takeIf { fromNick != null && !m.isMotd && onAddReaction != null }
     val canDelete = onDelete != null && m.msgId != null && fromNick != null && !m.isMotd
@@ -544,6 +547,8 @@ internal fun SingleMessageItem(
                         // Reply, copy, react and delete, the sheet's usual actions, then each link
                         // in the message, as actions alongside the screen reader's own Links menu.
                         val ownActions = listOfNotNull(
+                            // First, as it's what the line is about; the actions sheet has it too.
+                            onAcceptOtr?.let { accept -> CustomAccessibilityAction(acceptOtrLabel) { accept(); true } },
                             if (canSwipeReply && replyLabel != null)
                                 CustomAccessibilityAction(replyLabel) { onSwipeReply(); true }
                             else null,

@@ -20,6 +20,7 @@ package fail.terrible.dev.heidrun
 
 import fail.terrible.dev.heidrun.crypto.OtrBridge
 import fail.terrible.dev.heidrun.crypto.OtrBridge.State
+import fail.terrible.dev.heidrun.crypto.OtrAnswer
 import fail.terrible.dev.heidrun.crypto.OtrKeyStore
 import fail.terrible.dev.heidrun.data.AutoJoinChannel
 import org.junit.Assert.assertEquals
@@ -37,6 +38,7 @@ class VmOtrEndedTest : VmTest() {
         override fun keyPair() = kp
         override fun isTrusted(networkId: String, nick: String, fingerprint: String) = false
         override fun setTrusted(networkId: String, nick: String, fingerprint: String, trusted: Boolean) {}
+        override fun knows(networkId: String, nick: String) = false
     }
 
     /** In a private conversation with bob, who has started OTR with us and then ended it. */
@@ -57,7 +59,7 @@ class VmOtrEndedTest : VmTest() {
 
         // Bob's side, his lines passed to the app as the server would and the app's to him.
         val toApp = ArrayDeque<String>()
-        val bob = OtrBridge("theirs", Keys(), events = {}) { _, line -> toApp += line }
+        val bob = OtrBridge("theirs", Keys(), answer = { OtrAnswer.AUTO }, events = {}) { _, line -> toApp += line }
         var relayed = 0
         fun pump(until: () -> Boolean) = h.waitFor {
             val fromApp = h.server.pending().filter { it.startsWith("PRIVMSG bob :") }

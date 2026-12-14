@@ -2059,6 +2059,11 @@
     <string name="setting_confirm_irc_links">السؤال قبل فتح روابط IRC</string>
     <string name="setting_accept_fish_ecb">قراءة رسائل FiSH بنمط ECB القديم</string>
     <string name="setting_accept_fish_ecb_desc">متوقف افتراضيًا. يكشف ECB تكرار أجزاء الرسالة ولا يكشف تبديل الكتل، لذا تُعرض هذه الرسائل مرفوضة. يرسل Heidrun دائمًا بنمط CBC الأكثر أمانًا. شغّله فقط لمن لا يستطيع عميله إرسال CBC.</string>
+    <string name="setting_otr_answer">Off-the-Record من شخص جديد</string>
+    <string name="setting_otr_answer_desc">عندما يطلب محادثة Off-the-Record شخصٌ لم تتحقق من بصمته. الرد يخبره بأنك تستخدم Off-the-Record ويعطيه مفتاحك. من تحققت منهم يُرد عليهم دائمًا.</string>
+    <string name="otr_answer_ask">اسألني</string>
+    <string name="otr_answer_auto">الرد تلقائيًا</string>
+    <string name="otr_answer_never">عدم الرد</string>
     <string name="setting_confirm_irc_links_desc">يسأل رابط irc:// أو ircs:// من صفحة ويب أو تطبيق آخر قبل الاتصال بشبكة محفوظة أو الانضمام إلى قناة.</string>
     <string name="share_confirm_text">تُرفع إلى مضيف الملفات في هذه الشبكة، وتُضاف روابطها إلى رسالتك التي ترسلها بنفسك.</string>
     <string name="share_confirm_upload">رفع</string>
@@ -2683,6 +2688,8 @@
     <string name="vm_otr_smp_failed">فشل التحقق من %1$s: الإجابتان غير متطابقتين.</string>
     <string name="vm_otr_smp_aborted">توقّف التحقق من %1$s.</string>
     <string name="vm_otr_starting">جارٍ طلب محادثة Off-the-Record من %1$s.</string>
+    <string name="vm_otr_requested">يطلب %1$s بدء محادثة Off-the-Record. لم يُرسَل أي رد. للقبول، اختر «قبول Off-the-Record» من إجراءات هذا السطر، أو اكتب /otr init.</string>
+    <string name="chat_otr_accept">قبول Off-the-Record</string>
     <string name="vm_otr_smp_sent">طُلب من %1$s التحقق. بانتظار إجابته.</string>
     <string name="vm_otr_private_only">Off-the-Record للمحادثات الخاصة فقط.</string>
     <string name="vm_otr_info">Off-the-Record مع %1$s: %2$s. بصمته: %3$s. بصمتك: %4$s.</string>

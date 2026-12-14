@@ -2059,6 +2059,11 @@
     <string name="setting_confirm_irc_links">Питати перед відкриттям посилань IRC</string>
     <string name="setting_accept_fish_ecb">Читати повідомлення FiSH у старому режимі ECB</string>
     <string name="setting_accept_fish_ecb_desc">Типово вимкнено. ECB видає повтори частин повідомлення і не помічає переставлених блоків, тож такі повідомлення показано як відхилені. Heidrun завжди надсилає в безпечнішому режимі CBC. Вмикайте лише для того, чий клієнт не вміє надсилати CBC.</string>
+    <string name="setting_otr_answer">Off-the-Record від нового співрозмовника</string>
+    <string name="setting_otr_answer_desc">Коли розмову Off-the-Record просить той, чий відбиток ви не звірили й не перевірили. Відповідь показує, що ви користуєтеся Off-the-Record, і передає ваш ключ. Тим, кого ви перевірили, відповідь іде завжди.</string>
+    <string name="otr_answer_ask">Питати</string>
+    <string name="otr_answer_auto">Відповідати автоматично</string>
+    <string name="otr_answer_never">Не відповідати</string>
     <string name="setting_confirm_irc_links_desc">Посилання irc:// або ircs:// з вебсторінки чи іншого застосунку питає, перш ніж підключитися до збереженої мережі або увійти в канал.</string>
     <string name="share_confirm_text">Їх буде завантажено на файловий хостинг цієї мережі, а посилання додано до вашого повідомлення, яке ви надішлете самі.</string>
     <string name="share_confirm_upload">Завантажити</string>
@@ -2683,6 +2688,8 @@
     <string name="vm_otr_smp_failed">Перевірка %1$s не вдалася: відповіді не збіглися.</string>
     <string name="vm_otr_smp_aborted">Перевірку %1$s зупинено.</string>
     <string name="vm_otr_starting">Запит розмови Off-the-Record у %1$s.</string>
+    <string name="vm_otr_requested">%1$s просить почати розмову Off-the-Record. У відповідь нічого не надіслано. Щоб прийняти, виберіть «Прийняти Off-the-Record» у діях цього рядка або введіть /otr init.</string>
+    <string name="chat_otr_accept">Прийняти Off-the-Record</string>
     <string name="vm_otr_smp_sent">%1$s попросили пройти перевірку. Чекаємо на відповідь.</string>
     <string name="vm_otr_private_only">Off-the-Record працює лише в особистих розмовах.</string>
     <string name="vm_otr_info">Off-the-Record з %1$s: %2$s. Відбиток співрозмовника: %3$s. Ваш: %4$s.</string>

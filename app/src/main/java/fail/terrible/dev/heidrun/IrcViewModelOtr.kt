@@ -47,6 +47,7 @@ data class OtrUiInfo(
 internal fun IrcViewModel.otrBridgeFor(netId: String): OtrBridge = otrBridges.getOrPut(netId) {
     OtrBridge(
         netId, otrKeys,
+        answer = { _state.value.settings.encryption.otrAnswer },
         events = { ev -> viewModelScope.launch { onOtrEvent(netId, ev) } },
         inject = { nick, line -> viewModelScope.launch { runtimes[netId]?.client?.sendRaw("PRIVMSG $nick :$line") } },
     )
@@ -112,6 +113,17 @@ internal fun IrcViewModel.otrStart(netId: String, nick: String) {
     viewModelScope.launch(Dispatchers.Default) { br.start(nick) }
 }
 
+/**
+ * Accepts the Off-the-Record request in the private conversation [bufferKey]: starts it, as the
+ * user would, with whoever it's with now, so a nick change since doesn't matter.
+ */
+internal fun IrcViewModel.otrAcceptRequest(bufferKey: String) {
+    val (netId, nick) = splitKey(bufferKey)
+    if (nick == "*server*" || isPseudoBuffer(nick) || isChannelOnNet(netId, nick)) return
+    otrPrepare(netId)
+    otrStart(netId, nick)
+}
+
 internal fun IrcViewModel.otrEnd(netId: String, nick: String) {
     otrBridges[netId]?.end(nick)
     bumpE2eKeyVersion()
@@ -139,11 +151,14 @@ internal fun IrcViewModel.otrAnswer(netId: String, nick: String, secret: String)
     return ok
 }
 
-/** A line in the conversation with [nick]. */
-private fun IrcViewModel.otrSay(netId: String, nick: String, text: String) {
+/**
+ * A line in the conversation with [nick]. A [request] from them counts as unread, as what they
+ * send does, and carries the action that accepts it.
+ */
+private fun IrcViewModel.otrSay(netId: String, nick: String, text: String, request: Boolean = false) {
     val key = resolveIncomingBufferKey(netId, nick)
     ensureBuffer(key)
-    append(key, from = null, text = "*** $text", isLocal = true, doNotify = false)
+    append(key, from = null, text = "*** $text", isLocal = !request, doNotify = false, otrRequest = request)
 }
 
 private fun IrcViewModel.onOtrEvent(netId: String, ev: OtrEvent) {
@@ -162,8 +177,9 @@ private fun IrcViewModel.onOtrEvent(netId: String, ev: OtrEvent) {
         is OtrEvent.SmpResult -> s.getString(if (ev.success) R.string.vm_otr_smp_ok else R.string.vm_otr_smp_failed, n)
         is OtrEvent.SmpAnswered -> s.getString(R.string.vm_otr_smp_answered, n)
         is OtrEvent.SmpAborted -> s.getString(R.string.vm_otr_smp_aborted, n)
+        is OtrEvent.Requested -> s.getString(R.string.vm_otr_requested, n)
     }
-    otrSay(netId, n, text)
+    otrSay(netId, n, text, request = ev is OtrEvent.Requested)
     when (ev) {
         is OtrEvent.Started -> playAppSound(AppSound.ENCRYPTED, n)
         is OtrEvent.Ended, is OtrEvent.EndedByPeer -> playAppSound(AppSound.UNENCRYPTED, n)

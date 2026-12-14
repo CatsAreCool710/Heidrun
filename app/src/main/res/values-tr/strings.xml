@@ -2059,6 +2059,11 @@
     <string name="setting_confirm_irc_links">IRC bağlantılarını açmadan önce sor</string>
     <string name="setting_accept_fish_ecb">Eski ECB modundaki FiSH mesajlarını oku</string>
     <string name="setting_accept_fish_ecb_desc">Varsayılan olarak kapalı. ECB bir mesajın parçaları tekrarlandığında bunu belli eder ve yer değiştirmiş blokları fark etmez, bu yüzden bu tür mesajlar reddedilmiş olarak gösterilir. Heidrun her zaman daha güvenli CBC modunda gönderir. Yalnızca istemcisi CBC gönderemeyen biri için aç.</string>
+    <string name="setting_otr_answer">Yeni birinden Off-the-Record</string>
+    <string name="setting_otr_answer_desc">Parmak izini kontrol etmediğin ya da doğrulamadığın biri Off-the-Record konuşması istediğinde. Yanıt vermek Off-the-Record kullandığını gösterir ve anahtarını verir. Doğruladığın kişilere her zaman yanıt verilir.</string>
+    <string name="otr_answer_ask">Sor</string>
+    <string name="otr_answer_auto">Otomatik yanıtla</string>
+    <string name="otr_answer_never">Yanıtlama</string>
     <string name="setting_confirm_irc_links_desc">Bir web sayfasından veya başka bir uygulamadan gelen irc:// ya da ircs:// bağlantısı, kayıtlı bir ağa bağlanmadan veya kanala katılmadan önce sorar.</string>
     <string name="share_confirm_text">Bu ağın dosya barındırıcısına yüklenir ve bağlantıları, kendiniz göndereceğiniz mesaja eklenir.</string>
     <string name="share_confirm_upload">Yükle</string>
@@ -2683,6 +2688,8 @@
     <string name="vm_otr_smp_failed">%1$s doğrulanamadı: yanıtlar eşleşmedi.</string>
     <string name="vm_otr_smp_aborted">%1$s doğrulaması durduruldu.</string>
     <string name="vm_otr_starting">%1$s kişisinden Off-the-Record konuşması isteniyor.</string>
+    <string name="vm_otr_requested">%1$s bir Off-the-Record konuşması başlatmak istiyor. Geri hiçbir şey gönderilmedi. Kabul etmek için bu satırın işlemlerinden Off-the-Record\'u kabul et seçeneğini seç ya da /otr init yaz.</string>
+    <string name="chat_otr_accept">Off-the-Record\'u kabul et</string>
     <string name="vm_otr_smp_sent">%1$s kişisinden doğrulama istendi. Yanıt bekleniyor.</string>
     <string name="vm_otr_private_only">Off-the-Record yalnızca özel konuşmalar içindir.</string>
     <string name="vm_otr_info">%1$s ile Off-the-Record: %2$s. Onun parmak izi: %3$s. Sizinki: %4$s.</string>

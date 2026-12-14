@@ -108,7 +108,7 @@ class VmBlowfishTest : VmTest() {
         val h = app(
             network = { channel("#c", "bob") },
             profile = { copy(autoJoin = listOf(fail.terrible.dev.heidrun.data.AutoJoinChannel("#c"))) },
-            settings = { copy(acceptFishEcb = true) },
+            settings = { copy(encryption = encryption.copy(acceptFishEcb = true)) },
         )
         h.waitFor { h.buffer("#c") != null }
         h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "sekrit key")

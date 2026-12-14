@@ -43,6 +43,8 @@ import fail.terrible.dev.heidrun.CTCP_VERSION_REPLY_MAX
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.UiState
+import fail.terrible.dev.heidrun.crypto.OtrAnswer
+import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.KitField
 
@@ -89,8 +91,23 @@ item(key = "confirm_irc_links") {
     }
 }
 item(key = "accept_fish_ecb") {
-    SettingToggle(stringResource(R.string.setting_accept_fish_ecb), s.acceptFishEcb, description = stringResource(R.string.setting_accept_fish_ecb_desc)) {
-        onUpdate { copy(acceptFishEcb = !acceptFishEcb) }
+    SettingToggle(stringResource(R.string.setting_accept_fish_ecb), s.encryption.acceptFishEcb, description = stringResource(R.string.setting_accept_fish_ecb_desc)) {
+        onUpdate { copy(encryption = encryption.copy(acceptFishEcb = !encryption.acceptFishEcb)) }
+    }
+}
+// Beside the other encryption choice: what Off-the-Record does when someone new asks for it.
+item(key = "otr_answer") {
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_otr_answer),
+            choices = listOf(
+                OtrAnswer.ASK to stringResource(R.string.otr_answer_ask),
+                OtrAnswer.AUTO to stringResource(R.string.otr_answer_auto),
+                OtrAnswer.NEVER to stringResource(R.string.otr_answer_never),
+            ),
+            current = s.encryption.otrAnswer,
+        ) { v -> onUpdate { copy(encryption = encryption.copy(otrAnswer = v)) } }
+        Text(stringResource(R.string.setting_otr_answer_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 

@@ -66,6 +66,8 @@ class SettingsRoundTripTest {
         Set::class.java.isAssignableFrom(type) -> (v as Set<*>) + "x"
         List::class.java.isAssignableFrom(type) -> (v as List<*>) + "x"
         Map::class.java.isAssignableFrom(type) -> (v as Map<*, *>) + ("k" to "v")
+        // Each of its own fields is varied in everyEncryptionChoiceIsKept.
+        type == EncryptionChoices::class.java -> (v as EncryptionChoices).copy(acceptFishEcb = !v.acceptFishEcb)
         else -> null
     }
 
@@ -135,6 +137,31 @@ class SettingsRoundTripTest {
             if (f.get(back.caps) != next) lost += "${f.name}: ${next} came back as ${f.get(back.caps)}"
         }
         assertEquals("Capability choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
+    fun everyEncryptionChoiceIsKept() {
+        val ef = EncryptionChoices::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }
+            .onEach { it.isAccessible = true }
+        val ector = EncryptionChoices::class.java.declaredConstructors.first { it.parameterCount == ef.size }
+        val base = EncryptionChoices()
+        val values = ef.map { it.get(base) }
+        val lost = mutableListOf<String>()
+        for ((i, f) in ef.withIndex()) {
+            val next = changed(f.type, values[i]) ?: run { lost += "${f.name}: not varied"; null } ?: continue
+            val e = ector.newInstance(*values.toTypedArray().also { it[i] = next }) as EncryptionChoices
+            val back = SettingsJson.parseSettings(SettingsJson.toSettingsJson(UiSettings(encryption = e)).toString())
+            if (f.get(back.encryption) != next) lost += "${f.name}: ${next} came back as ${f.get(back.encryption)}"
+        }
+        assertEquals("Encryption choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
+    fun offTheRecordAsksAboutSomeoneNewInSettingsSavedBeforeTheChoice() {
+        // Saved before there was a choice, Off-the-Record answered everyone: now it asks.
+        val old = SettingsJson.parseSettings("""{"acceptFishEcb":true}""")
+        assertEquals(fail.terrible.dev.heidrun.crypto.OtrAnswer.ASK, old.encryption.otrAnswer)
+        assertEquals(true, old.encryption.acceptFishEcb)
     }
 
     @Test

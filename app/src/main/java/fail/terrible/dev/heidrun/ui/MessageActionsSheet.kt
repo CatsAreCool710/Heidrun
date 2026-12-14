@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.EmojiEmotions
 import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -68,7 +69,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.filled.Flag
+import fail.terrible.dev.heidrun.bufferKey
 import fail.terrible.dev.heidrun.openReport
+import fail.terrible.dev.heidrun.otrAcceptRequest
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiMessage
 import fail.terrible.dev.heidrun.UiState
@@ -188,6 +191,19 @@ internal fun MessageActionsSheet(
                     }
                 }
                 HorizontalDivider()
+                // Someone new asked for Off-the-Record: accepting starts it with them.
+                if (ctxMsg.otrRequest && viewModel != null) {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.chat_otr_accept)) },
+                        leadingContent = {
+                            Icon(Icons.Filled.Lock, contentDescription = null)
+                        },
+                        modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
+                            viewModel.otrAcceptRequest(bufferKey(selNetId, selBufName))
+                            onLongPressedMessageChange(null)
+                        }
+                    )
+                }
                 // Send again, for one of ours the server refused.
                 if (ctxMsg.failed) {
                     ListItem(

@@ -106,7 +106,12 @@ fun KitField(
     val fullLabel = if (required) stringResource(R.string.kit_required, label) else label
     OutlinedTextField(
         value = value,
-        onValueChange = { onValueChange(if (maxLength != null) it.take(maxLength) else it) },
+        // A one-line field keeps a pasted line break out: it would make a second line to the
+        // server, such as a message or a command after a kick reason.
+        onValueChange = { v ->
+            val line = if (singleLine || secret) fail.terrible.dev.heidrun.oneLine(v) else v
+            onValueChange(if (maxLength != null) line.take(maxLength) else line)
+        },
         // Dense: a small label, for a field in a tight space such as the floating window.
         label = { Text(fullLabel, style = if (dense) MaterialTheme.typography.labelSmall else androidx.compose.material3.LocalTextStyle.current) },
         // An example of what to type, shown while empty; the label still names the field.

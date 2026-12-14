@@ -55,16 +55,16 @@ class ScriptCatalogueScreenTest {
     private fun str(id: Int, vararg args: Any) = ctx.getString(id, *args)
     private val repo = ScriptRepo("https://example.org/index.json", "Heidrun scripts", official = true)
 
-    private fun script(name: String, vararg cats: String, help: Map<String, String> = emptyMap()) = CatalogueScript(
+    private fun script(name: String, vararg cats: String, help: Map<String, String> = emptyMap(), uses: List<String> = emptyList()) = CatalogueScript(
         repo = repo, name = name, version = "1.0.0", summary = "Do $name", description = "Does $name things.", authors = listOf("A"),
-        license = "MIT", commands = listOf(name), uses = emptyList(), categories = cats.toList(), help = help,
+        license = "MIT", commands = listOf(name), uses = uses, categories = cats.toList(), help = help,
         url = "https://example.org/$name.hex", sha256 = "a".repeat(64), size = 10,
     )
 
     private val scripts = listOf(
         script("dice", "fun", "games", help = mapOf("dice" to "Rolls dice")),
         script("rainbow", "text"),
-        script("translate", "tools"),
+        script("translate", "tools", uses = listOf("http", "age")),
     )
 
     /** Scrolls the list until a row with [text] is built and on screen. */
@@ -109,6 +109,16 @@ class ScriptCatalogueScreenTest {
         // Back: the list again.
         rule.onNodeWithText(str(R.string.back)).performClick()
         listTo(str(R.string.script_cat_text)); rule.onNodeWithText(str(R.string.script_cat_text)).assertIsDisplayed()
+    }
+
+    @Test
+    fun aScriptThatUsesWhatHeidrunNoLongerHasStillHasItsPage() {
+        // +AGE's "age", removed in 1.9.9, isn't a kind Heidrun names any more: it's shown as written.
+        show()
+        listTo("translate"); rule.onNodeWithText("translate").performClick()
+        rule.onNodeWithText(str(R.string.catalogue_uses, str(R.string.catalogue_uses_http) + ", age")).performScrollTo().assertIsDisplayed()
+        rule.onNodeWithContentDescription(str(R.string.catalogue_install_named, "translate")).performScrollTo().performClick()
+        assertEquals(listOf("translate"), installs)
     }
 
     @Test

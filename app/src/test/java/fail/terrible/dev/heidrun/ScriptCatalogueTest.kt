@@ -32,9 +32,9 @@ class ScriptCatalogueTest : VmTest() {
     private fun index(scripts: String, removed: String = "[]", format: Int = 1) =
         """{"format":$format,"scripts":[$scripts],"removed":$removed}"""
 
-    private fun script(name: String, path: String = "scripts/$name.hex", hash: String = sha) =
+    private fun script(name: String, path: String = "scripts/$name.hex", hash: String = sha, uses: String = "\"http\"") =
         """{"name":"$name","version":"1.2.0","summary":"Do $name","description":"Does $name.","authors":["A","B"],"license":"MIT",
-            "commands":["$name"],"uses":["http"],"categories":["Tools","fun"],"help":{"$name":"Says $name","other":""},"path":"$path","sha256":"$hash","size":10}"""
+            "commands":["$name"],"uses":[$uses],"categories":["Tools","fun"],"help":{"$name":"Says $name","other":""},"path":"$path","sha256":"$hash","size":10}"""
 
     @Test
     fun scriptsAreReadWithTheirAddressMadeWhole() {
@@ -60,6 +60,13 @@ class ScriptCatalogueTest : VmTest() {
             script("fine"),
         ).joinToString(",")), repo)!!
         assertEquals(listOf("fine"), scripts.map { it.name })
+    }
+
+    @Test
+    fun aScriptThatUsesWhatHeidrunNoLongerHasIsStillListed() {
+        // +AGE's "age", removed in 1.9.9, is no longer a kind Heidrun knows; nor is one yet to come.
+        val (scripts, _) = parseCatalogue(index(script("poker", uses = "\"age\",\"http\",\"later\"")), repo)!!
+        assertEquals(listOf("age", "http", "later"), scripts.single().uses)
     }
 
     @Test

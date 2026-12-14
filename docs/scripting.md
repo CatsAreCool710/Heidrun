@@ -881,9 +881,7 @@ callbacks.
 
 ## 14. `age.*`, removed
 
-The `age.*` commands and functions, and the `SIGNAL:AGE_*` events, were removed with +AGE in
-Heidrun 1.9.9. A script that still uses them, such as `poker.hex`, can no longer play
-with other people over them.
+The `age.*` commands and functions and the `SIGNAL:AGE_*` events were removed in Heidrun 1.9.9.
 
 ---
 

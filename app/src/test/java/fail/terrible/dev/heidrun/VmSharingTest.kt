@@ -72,6 +72,19 @@ class VmSharingTest : VmTest() {
     }
 
     @Test
+    fun sharedTextThatLooksLikeACommandIsSentAsText() {
+        // Another app's text is never a command: sent, each line goes to the channel as written.
+        val h = inC()
+        h.vm.deliverShare(h.c(), PendingShare(text = "/quit\n/msg NickServ drop me"))
+        val boxed = h.vm.draftStore.get(h.c()).text
+        assertEquals("//quit\n/msg NickServ drop me", boxed)
+        h.vm.sendInput(boxed, h.c())
+        h.sent { it == "PRIVMSG #c :/msg NickServ drop me" }
+        assertTrue(h.server.pending().toString(), "PRIVMSG #c :/quit" in h.server.pending())
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("QUIT") || it.startsWith("PRIVMSG NickServ") })
+    }
+
+    @Test
     fun aConversationShortcutTakesTextStraightThere() {
         val h = inC()
         h.vm.handleShareIntent(textShare("direct", NotificationHelper.conversationShortcutId(h.netId, "#c")))

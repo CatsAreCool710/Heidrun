@@ -140,7 +140,9 @@ fun IrcViewModel.deliverShare(targetKey: String, share: PendingShare) {
         val add = (listOfNotNull(share.text) + extra).joinToString(" ").trim()
         if (add.isEmpty()) return
         val existing = draftStore.get(targetKey).text
-        val merged = if (existing.isBlank()) add else existing.trimEnd() + " " + add
+        // Another app's text is never a command: at the start of the box, "/quit" goes as "//quit",
+        // so it and every line after it are sent as text.
+        val merged = if (existing.isBlank()) SlashInput.escapeIfCommand(add) else existing.trimEnd() + " " + add
         draftStore.put(targetKey, merged, merged.length)
         if (_state.value.selectedBuffer == targetKey) {
             _state.update { it.copy(pendingShareText = merged, pendingShareTarget = targetKey) }

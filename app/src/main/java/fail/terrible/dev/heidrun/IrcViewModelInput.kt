@@ -451,9 +451,10 @@ private suspend fun IrcViewModel.runSingleInput(
             }
 
             "say" -> {
-                // /say <text>: send text as typed, even when it starts with a slash.
-                val text = cmdLine.substringAfter(' ', "").trim()
-                if (text.isEmpty()) {
+                // /say <text>: send text as typed, even when it starts with a slash. One space ends
+                // the command's name; any more are the text's own, an indent as typed text keeps.
+                val text = cmdLine.substringAfter(' ', "")
+                if (text.isBlank()) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_say_usage), isLocal = true, doNotify = false)
                     return
                 }
@@ -943,7 +944,8 @@ private suspend fun IrcViewModel.runSingleInput(
             }
 
             "me" -> {
-                val msg = cmdLine.drop(2).trim()
+                // One space ends the command's name; any more are the action's own, as typed.
+                val msg = cmdLine.drop(2).removePrefix(" ")
                 if (msg.isBlank()) return
 
                 // DCC CHAT buffer: send over the DCC socket instead of IRC.

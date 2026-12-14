@@ -213,6 +213,17 @@ class VmTypingTest : VmTest() {
     }
 
     @Test
+    fun sayAndMeKeepSpacesAtTheStartOfTheirText() {
+        val h = app()
+        h.join("#c", "me", "bob")
+        // One space ends the command's name; any more are the text's own, as typed.
+        h.typeInBox("/say    indented")
+        h.sent { it == "PRIVMSG #c :   indented" }
+        h.typeInBox("/me  waves")
+        h.sent { it == "PRIVMSG #c :\u0001ACTION  waves\u0001" }
+    }
+
+    @Test
     fun blankLinesBeforeACommandDontStopIt() {
         val h = app()
         h.join("#c", "me", "bob")

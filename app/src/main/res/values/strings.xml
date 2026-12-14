@@ -1317,6 +1317,11 @@
     <string name="network_nickserv_host_hint">Only NickServ from this user@host or host is answered, such as NickServ@services.libera.chat. Blank to trust the NickServ that first speaks after connecting.</string>
     <string name="network_nickserv_name_label">NickServ\'s name</string>
     <string name="network_nickserv_name_hint">The nick of the network\'s account service, where it isn\'t NickServ, for its sounds and identifying again. Blank for NickServ.</string>
+    <string name="network_otr_new_key">Make a new Off-the-Record key for this network</string>
+    <string name="network_otr_new_key_desc">Gives you a new Off-the-Record fingerprint on this network, one no other network shares.</string>
+    <string name="network_otr_new_key_title">Make a new Off-the-Record key?</string>
+    <string name="network_otr_new_key_body">People who verified your key on this network will need to verify it again. Off-the-Record conversations open on this network end now.</string>
+    <string name="network_otr_new_key_confirm">Make new key</string>
     <string name="network_commands_hint">One command per line. Add ;wait N to pause N seconds after that line, such as /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">Variables such as $model are filled in, except in lines that log in.</string>
     <string name="network_no_network_selected">No network selected</string>
@@ -2677,6 +2682,7 @@
     <string name="vm_otr_smp_aborted">Verifying %1$s was stopped.</string>
     <string name="vm_otr_starting">Asking %1$s for an Off-the-Record conversation.</string>
     <string name="vm_otr_requested">%1$s asks to start an Off-the-Record conversation. Nothing has been sent back. To accept, choose Accept Off-the-Record in this line\'s actions, or type /otr init.</string>
+    <string name="vm_otr_new_key">New Off-the-Record key made for %1$s. Your fingerprint there is now %2$s.</string>
     <string name="chat_otr_accept">Accept Off-the-Record</string>
     <string name="vm_otr_smp_sent">Asked %1$s to verify. Waiting for their answer.</string>
     <string name="vm_otr_private_only">Off-the-Record is only for queries.</string>

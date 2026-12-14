@@ -1330,6 +1330,11 @@
     <string name="network_nickserv_host_hint">Si risponde solo a NickServ da questo user@host o host, come NickServ@services.libera.chat. Vuoto per fidarsi del NickServ che parla per primo dopo la connessione.</string>
     <string name="network_nickserv_name_label">Nome di NickServ</string>
     <string name="network_nickserv_name_hint">Il nick del servizio account della rete, se non è NickServ, per i suoi suoni e per identificarsi di nuovo. Vuoto per NickServ.</string>
+    <string name="network_otr_new_key">Crea una nuova chiave Off-the-Record per questa rete</string>
+    <string name="network_otr_new_key_desc">Ti dà una nuova impronta Off-the-Record su questa rete, che nessun\'altra rete condivide.</string>
+    <string name="network_otr_new_key_title">Creare una nuova chiave Off-the-Record?</string>
+    <string name="network_otr_new_key_body">Chi ha verificato la tua chiave su questa rete dovrà verificarla di nuovo. Le conversazioni Off-the-Record aperte su questa rete terminano ora.</string>
+    <string name="network_otr_new_key_confirm">Crea nuova chiave</string>
     <string name="network_commands_hint">Un comando per riga. Aggiungi ;wait N per attendere N secondi, es. /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">Le variabili come $model vengono riempite, tranne nelle righe che effettuano l’accesso.</string>
     <string name="network_no_network_selected">Nessuna rete selezionata</string>
@@ -2689,6 +2694,7 @@
     <string name="vm_otr_smp_aborted">La verifica di %1$s è stata interrotta.</string>
     <string name="vm_otr_starting">Richiesta di una conversazione Off-the-Record a %1$s.</string>
     <string name="vm_otr_requested">%1$s chiede di avviare una conversazione Off-the-Record. Non è stato inviato nulla in risposta. Per accettare, scegli Accetta Off-the-Record nelle azioni di questa riga, o scrivi /otr init.</string>
+    <string name="vm_otr_new_key">Nuova chiave Off-the-Record creata per %1$s. La tua impronta lì è ora %2$s.</string>
     <string name="chat_otr_accept">Accetta Off-the-Record</string>
     <string name="vm_otr_smp_sent">Chiesto a %1$s di verificare. In attesa della risposta.</string>
     <string name="vm_otr_private_only">Off-the-Record è solo per le conversazioni private.</string>

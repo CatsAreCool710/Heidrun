@@ -903,6 +903,8 @@ internal object SettingsJson {
                         // Absent key means the profile predates the hostname check, so it gets the
                         // grace. The field is always written back, so this only ever fires once.
                         tlsHostnameGrace = o.optBoolean("tlsHostnameGrace", true),
+                        // Absent: saved before keys were per network, so it keeps the one it shared.
+                        otrOwnKey = o.optBoolean("otrOwnKey", false),
                         tlsTofuFingerprints = run {
                             val arr = o.optJSONArray("tlsTofuFingerprints") ?: return@run emptySet()
                             val s = LinkedHashSet<String>(arr.length())
@@ -1035,6 +1037,7 @@ internal object SettingsJson {
             if (n.tlsTofuFingerprint != null) o.put("tlsTofuFingerprint", n.tlsTofuFingerprint)
             if (n.hasConnected) o.put("hasConnected", true)
             o.put("tlsHostnameGrace", n.tlsHostnameGrace)
+            o.put("otrOwnKey", n.otrOwnKey)
             if (n.tlsAcceptedIdentities.isNotEmpty()) {
                 val arr = org.json.JSONArray()
                 for (id in n.tlsAcceptedIdentities) arr.put(id)
@@ -1057,6 +1060,11 @@ internal object SettingsJson {
         return arr
     }
 
+    /**
+     * The networks a list that was never saved starts with. Each counts as from before Off-the-Record
+     * keys were per network, as an older install that never saved its list has them too: there, one
+     * using the key all networks shared keeps it; on a new install, with no shared key, each gets its own.
+     */
     internal fun defaultNetworks(): List<NetworkProfile> = listOf(
         // Heidrun's support channel.
         NetworkProfile(
@@ -1219,7 +1227,7 @@ internal object SettingsJson {
             showInSidebar = false
         )
     // In the order listed, so Stormux, Heidrun's support network, comes first.
-    ).mapIndexed { i, n -> n.copy(sortOrder = i) }
+    ).mapIndexed { i, n -> n.copy(sortOrder = i, otrOwnKey = false) }
 
     private fun parseAutoJoinLine(line: String): AutoJoinChannel? {
         val t = line.trim()

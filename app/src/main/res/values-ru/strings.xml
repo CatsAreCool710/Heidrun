@@ -1330,6 +1330,11 @@
     <string name="network_nickserv_host_hint">Отвечать только NickServ с этого user@host или хоста, например NickServ@services.libera.chat. Пусто — доверять NickServ, который первым заговорит после подключения.</string>
     <string name="network_nickserv_name_label">Имя NickServ</string>
     <string name="network_nickserv_name_hint">Ник службы учётных записей сети, если это не NickServ, — для её звуков и повторной идентификации. Пусто — NickServ.</string>
+    <string name="network_otr_new_key">Создать новый ключ Off-the-Record для этой сети</string>
+    <string name="network_otr_new_key_desc">Даёт вам в этой сети новый отпечаток Off-the-Record, которого нет ни в одной другой сети.</string>
+    <string name="network_otr_new_key_title">Создать новый ключ Off-the-Record?</string>
+    <string name="network_otr_new_key_body">Тем, кто проверил ваш ключ в этой сети, придётся проверить его заново. Открытые разговоры Off-the-Record в этой сети сейчас завершатся.</string>
+    <string name="network_otr_new_key_confirm">Создать новый ключ</string>
     <string name="network_commands_hint">Одна команда на строку. Добавьте ;wait N для паузы N секунд, напр. /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">Переменные вроде $model подставляются, кроме строк входа.</string>
     <string name="network_no_network_selected">Сеть не выбрана</string>
@@ -2689,6 +2694,7 @@
     <string name="vm_otr_smp_aborted">Проверка %1$s остановлена.</string>
     <string name="vm_otr_starting">Запрос разговора Off-the-Record у %1$s.</string>
     <string name="vm_otr_requested">%1$s просит начать разговор Off-the-Record. В ответ ничего не отправлено. Чтобы принять, выберите «Принять Off-the-Record» в действиях этой строки или введите /otr init.</string>
+    <string name="vm_otr_new_key">Создан новый ключ Off-the-Record для %1$s. Ваш отпечаток там теперь %2$s.</string>
     <string name="chat_otr_accept">Принять Off-the-Record</string>
     <string name="vm_otr_smp_sent">%1$s попросили пройти проверку. Ждём ответа.</string>
     <string name="vm_otr_private_only">Off-the-Record работает только в личных разговорах.</string>

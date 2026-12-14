@@ -300,6 +300,19 @@ class OtrBridge(
         session(nick).startSession()
     }
 
+    /** Ends every conversation that's on or that they ended, telling them, as when our key changes. */
+    @Synchronized
+    fun endAll() {
+        for (key in known.toList()) {
+            val s = manager.getSession(idFor(key))
+            if (stateOf(s) == State.PLAINTEXT) continue
+            guard(key) {
+                pendingSmp.remove(key)
+                s.endSession()
+            }
+        }
+    }
+
     /** Requests waiting for the user are forgotten, as when the connection drops. */
     @Synchronized
     fun clearRequests() = requests.clear()

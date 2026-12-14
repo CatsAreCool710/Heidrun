@@ -1330,6 +1330,11 @@
     <string name="network_nickserv_host_hint">Yalnızca bu user@host ya da sunucudan gelen NickServ\'e yanıt verilir, örneğin NickServ@services.libera.chat. Boşsa bağlandıktan sonra ilk konuşan NickServ\'e güvenilir.</string>
     <string name="network_nickserv_name_label">NickServ\'in adı</string>
     <string name="network_nickserv_name_hint">Ağın hesap servisinin adı NickServ değilse onun takma adı; sesleri ve yeniden kimlik doğrulama için. Boşsa NickServ.</string>
+    <string name="network_otr_new_key">Bu ağ için yeni bir Off-the-Record anahtarı oluştur</string>
+    <string name="network_otr_new_key_desc">Bu ağda sana başka hiçbir ağın paylaşmadığı yeni bir Off-the-Record parmak izi verir.</string>
+    <string name="network_otr_new_key_title">Yeni bir Off-the-Record anahtarı oluşturulsun mu?</string>
+    <string name="network_otr_new_key_body">Bu ağda anahtarını doğrulayanların onu yeniden doğrulaması gerekecek. Bu ağda açık Off-the-Record konuşmaları şimdi sona erer.</string>
+    <string name="network_otr_new_key_confirm">Yeni anahtar oluştur</string>
     <string name="network_commands_hint">Satır başına bir komut. N saniye beklemek için ;wait N ekleyin, örn. /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">$model gibi değişkenler doldurulur, oturum açan satırlar hariç.</string>
     <string name="network_no_network_selected">Ağ seçilmedi</string>
@@ -2689,6 +2694,7 @@
     <string name="vm_otr_smp_aborted">%1$s doğrulaması durduruldu.</string>
     <string name="vm_otr_starting">%1$s kişisinden Off-the-Record konuşması isteniyor.</string>
     <string name="vm_otr_requested">%1$s bir Off-the-Record konuşması başlatmak istiyor. Geri hiçbir şey gönderilmedi. Kabul etmek için bu satırın işlemlerinden Off-the-Record\'u kabul et seçeneğini seç ya da /otr init yaz.</string>
+    <string name="vm_otr_new_key">%1$s için yeni bir Off-the-Record anahtarı oluşturuldu. Oradaki parmak izin artık %2$s.</string>
     <string name="chat_otr_accept">Off-the-Record\'u kabul et</string>
     <string name="vm_otr_smp_sent">%1$s kişisinden doğrulama istendi. Yanıt bekleniyor.</string>
     <string name="vm_otr_private_only">Off-the-Record yalnızca özel konuşmalar içindir.</string>

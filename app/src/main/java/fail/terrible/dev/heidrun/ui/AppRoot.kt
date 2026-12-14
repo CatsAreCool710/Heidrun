@@ -111,6 +111,7 @@ import fail.terrible.dev.heidrun.loadScriptCatalogue
 import fail.terrible.dev.heidrun.openIgnoreList
 import fail.terrible.dev.heidrun.openLinkSource
 import fail.terrible.dev.heidrun.openUrl
+import fail.terrible.dev.heidrun.otrNewKey
 import fail.terrible.dev.heidrun.readScript
 import fail.terrible.dev.heidrun.rejectDcc
 import fail.terrible.dev.heidrun.rejectDccChat
@@ -591,6 +592,7 @@ fun AppRoot(
                     },
                     onPinSojuCert = vm::pinSojuClientCert,
                     onSojuCertCommand = vm::sojuClientCertCommand,
+                    onNewOtrKey = { id -> vm.otrNewKey(id) },
                 )
 
                 AppScreen.LIST -> ListScreen(

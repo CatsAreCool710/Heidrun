@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -45,6 +46,7 @@ import fail.terrible.dev.heidrun.R
 import androidx.activity.compose.ManagedActivityResultLauncher
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
+import fail.terrible.dev.heidrun.ui.kit.ConfirmDialog
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.KitField
@@ -62,6 +64,8 @@ internal fun ColumnScope.IdentitySection(
     f: NetworkEditForm,
     visible: Boolean,
     state: UiState,
+    /** Makes the network a new Off-the-Record key; null for one not saved yet. */
+    onNewOtrKey: (() -> Unit)? = null,
 ) {
     var name by f::name
     val isBouncer by f::isBouncer
@@ -144,6 +148,25 @@ internal fun ColumnScope.IdentitySection(
             hint = stringResource(R.string.network_nickserv_name_hint),
             imeAction = ImeAction.Next,
         )
+        // Who you are in Off-the-Record on this network: a key that no other network shares.
+        if (onNewOtrKey != null) {
+            var asking by rememberSaveable { mutableStateOf(false) }
+            KitButton(
+                label = stringResource(R.string.network_otr_new_key),
+                onClick = { asking = true },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text(stringResource(R.string.network_otr_new_key_desc), style = MaterialTheme.typography.bodySmall)
+            if (asking) {
+                ConfirmDialog(
+                    title = stringResource(R.string.network_otr_new_key_title),
+                    body = stringResource(R.string.network_otr_new_key_body),
+                    confirmLabel = stringResource(R.string.network_otr_new_key_confirm),
+                    onConfirm = { asking = false; onNewOtrKey() },
+                    onDismiss = { asking = false },
+                )
+            }
+        }
     }
 }
 

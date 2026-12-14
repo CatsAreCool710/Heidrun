@@ -119,6 +119,8 @@ fun NetworkEditScreen(
     onPinSojuCert: (networkId: String) -> Unit = {},
     /** /clientcert's argument for this network: list, or delete for this phone's. */
     onSojuCertCommand: (networkId: String, arg: String) -> Unit = { _, _ -> },
+    /** A new Off-the-Record key for this network, ending its conversations. */
+    onNewOtrKey: (networkId: String) -> Unit = {},
 ) {
     val n0 = state.editingNetwork ?: run {
         Text(stringResource(R.string.network_no_network_selected))
@@ -409,7 +411,13 @@ fun NetworkEditScreen(
                 n0 = n0,
                 portFocus = portFocus,
             )
-            IdentitySection(f, visible = shown(NetEditSection.IDENTITY), state = state)
+            IdentitySection(
+                f,
+                visible = shown(NetEditSection.IDENTITY),
+                state = state,
+                // Only for a saved network: one being added gets its own key when it's first used.
+                onNewOtrKey = if (state.networks.any { it.id == n0.id }) { { onNewOtrKey(n0.id) } } else null,
+            )
             AutoconnectSection(f, visible = shown(NetEditSection.AUTOCONNECT))
             SaslSection(f, visible = shown(NetEditSection.SASL), n0 = n0)
             TlsCertSection(

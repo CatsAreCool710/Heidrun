@@ -438,6 +438,8 @@ private suspend fun IrcViewModel.cloneUpstream(
     val clone = parent.copy(
         id = newId,
         name = "${parent.name} – $targetName",
+        // A network made now, so an Off-the-Record key of its own.
+        otrOwnKey = true,
         isBouncer = true,
         bouncerNetworkName = targetName,
         bouncerNetworkId = upstreamId?.takeIf { parent.bouncerKind == BouncerKind.SOJU },

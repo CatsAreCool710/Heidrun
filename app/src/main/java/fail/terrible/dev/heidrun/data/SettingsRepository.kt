@@ -991,6 +991,14 @@ data class NetworkProfile(
     val tlsHostnameGrace: Boolean = false,
 
     /**
+     * The network has an Off-the-Record key of its own, so its fingerprint can't link you to
+     * another network. Profiles written before keys were per network default to false on load,
+     * and keep the key they shared, unless none was ever made; profiles created since default to
+     * true. See [fail.terrible.dev.heidrun.crypto.OtrSecretKeyStore.keyPair].
+     */
+    val otrOwnKey: Boolean = true,
+
+    /**
      * SOCKS proxy for this network; NONE connects directly. SOCKS5 and SOCKS4A resolve the
      * destination at the proxy (needed for .onion, and it keeps the hostname out of local DNS).
      * Credentials are SOCKS5 user/pass; SOCKS4A sends the username as USERID.

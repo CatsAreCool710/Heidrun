@@ -1330,6 +1330,11 @@
     <string name="network_nickserv_host_hint">この user@host またはホストからの NickServ にだけ応答します（例: NickServ@services.libera.chat）。空欄なら接続後に最初に話した NickServ を信頼します。</string>
     <string name="network_nickserv_name_label">NickServ の名前</string>
     <string name="network_nickserv_name_hint">ネットワークのアカウントサービスが NickServ でない場合のニック。サウンドと再認証に使います。空欄なら NickServ。</string>
+    <string name="network_otr_new_key">このネットワーク用に新しい Off-the-Record の鍵を作る</string>
+    <string name="network_otr_new_key_desc">このネットワークで新しい Off-the-Record のフィンガープリントを使います。ほかのネットワークとは共有しません。</string>
+    <string name="network_otr_new_key_title">新しい Off-the-Record の鍵を作りますか？</string>
+    <string name="network_otr_new_key_body">このネットワークであなたの鍵を検証した人は、もう一度検証する必要があります。このネットワークで開いている Off-the-Record の会話は今終了します。</string>
+    <string name="network_otr_new_key_confirm">新しい鍵を作る</string>
     <string name="network_commands_hint">1行に1コマンド。;wait N を末尾に付けるとN秒待機します。例: /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">$model などの変数は埋め込まれます。ログインする行は除きます。</string>
     <string name="network_no_network_selected">ネットワークが選択されていません</string>
@@ -2689,6 +2694,7 @@
     <string name="vm_otr_smp_aborted">%1$s の確認が中止されました。</string>
     <string name="vm_otr_starting">%1$s に Off-the-Record の会話を求めています。</string>
     <string name="vm_otr_requested">%1$s が Off-the-Record の会話を求めています。まだ何も返していません。受け入れるには、この行の操作で「Off-the-Record を受け入れる」を選ぶか、/otr init と入力してください。</string>
+    <string name="vm_otr_new_key">%1$s 用の新しい Off-the-Record の鍵を作りました。そこでのあなたのフィンガープリントは %2$s です。</string>
     <string name="chat_otr_accept">Off-the-Record を受け入れる</string>
     <string name="vm_otr_smp_sent">%1$s に確認を求めました。返答を待っています。</string>
     <string name="vm_otr_private_only">Off-the-Record は個人の会話でのみ使えます。</string>

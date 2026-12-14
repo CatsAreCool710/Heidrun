@@ -1330,6 +1330,11 @@
     <string name="network_nickserv_host_hint">Odpowiedź dostaje tylko NickServ z tego user@host lub hosta, np. NickServ@services.libera.chat. Puste, by ufać NickServ, który odezwie się pierwszy po połączeniu.</string>
     <string name="network_nickserv_name_label">Nazwa NickServ</string>
     <string name="network_nickserv_name_hint">Nick usługi kont sieci, jeśli to nie NickServ, dla jej dźwięków i ponownej identyfikacji. Puste dla NickServ.</string>
+    <string name="network_otr_new_key">Utwórz nowy klucz Off-the-Record dla tej sieci</string>
+    <string name="network_otr_new_key_desc">Daje ci nowy odcisk Off-the-Record w tej sieci, którego nie dzieli żadna inna sieć.</string>
+    <string name="network_otr_new_key_title">Utworzyć nowy klucz Off-the-Record?</string>
+    <string name="network_otr_new_key_body">Osoby, które zweryfikowały twój klucz w tej sieci, będą musiały zweryfikować go ponownie. Otwarte rozmowy Off-the-Record w tej sieci kończą się teraz.</string>
+    <string name="network_otr_new_key_confirm">Utwórz nowy klucz</string>
     <string name="network_commands_hint">Jedna komenda na linię. Dodaj ;wait N, aby poczekać N sekund, np. /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">Zmienne, takie jak $model, są wypełniane, z wyjątkiem wierszy logowania.</string>
     <string name="network_no_network_selected">Nie wybrano sieci</string>
@@ -2689,6 +2694,7 @@
     <string name="vm_otr_smp_aborted">Weryfikację %1$s przerwano.</string>
     <string name="vm_otr_starting">Prośba do %1$s o rozmowę Off-the-Record.</string>
     <string name="vm_otr_requested">%1$s prosi o rozmowę Off-the-Record. Nic nie zostało odesłane. Aby przyjąć, wybierz Przyjmij Off-the-Record w działaniach tego wiersza lub wpisz /otr init.</string>
+    <string name="vm_otr_new_key">Utworzono nowy klucz Off-the-Record dla %1$s. Twój odcisk tam to teraz %2$s.</string>
     <string name="chat_otr_accept">Przyjmij Off-the-Record</string>
     <string name="vm_otr_smp_sent">Poproszono %1$s o weryfikację. Czekam na odpowiedź.</string>
     <string name="vm_otr_private_only">Off-the-Record działa tylko w prywatnych rozmowach.</string>

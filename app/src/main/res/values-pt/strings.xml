@@ -1330,6 +1330,11 @@
     <string name="network_nickserv_host_hint">Só se responde ao NickServ deste user@host ou host, como NickServ@services.libera.chat. Vazio para confiar no NickServ que fala primeiro após ligar.</string>
     <string name="network_nickserv_name_label">Nome do NickServ</string>
     <string name="network_nickserv_name_hint">O nick do serviço de contas da rede, se não for NickServ, para os seus sons e para identificar de novo. Vazio para NickServ.</string>
+    <string name="network_otr_new_key">Criar uma chave Off-the-Record nova para esta rede</string>
+    <string name="network_otr_new_key_desc">Dá a você uma impressão digital Off-the-Record nova nesta rede, que nenhuma outra rede compartilha.</string>
+    <string name="network_otr_new_key_title">Criar uma chave Off-the-Record nova?</string>
+    <string name="network_otr_new_key_body">Quem verificou sua chave nesta rede vai precisar verificá-la de novo. As conversas Off-the-Record abertas nesta rede terminam agora.</string>
+    <string name="network_otr_new_key_confirm">Criar chave nova</string>
     <string name="network_commands_hint">Um comando por linha. Adicione ;wait N para aguardar N segundos, ex. /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">Variáveis como $model são preenchidas, exceto nas linhas que fazem login.</string>
     <string name="network_no_network_selected">Nenhuma rede selecionada</string>
@@ -2689,6 +2694,7 @@
     <string name="vm_otr_smp_aborted">A verificação de %1$s foi interrompida.</string>
     <string name="vm_otr_starting">Pedindo a %1$s uma conversa Off-the-Record.</string>
     <string name="vm_otr_requested">%1$s pede para iniciar uma conversa Off-the-Record. Nada foi enviado de volta. Para aceitar, escolha Aceitar Off-the-Record nas ações desta linha, ou digite /otr init.</string>
+    <string name="vm_otr_new_key">Chave Off-the-Record nova criada para %1$s. Sua impressão digital lá agora é %2$s.</string>
     <string name="chat_otr_accept">Aceitar Off-the-Record</string>
     <string name="vm_otr_smp_sent">Pedido de verificação enviado a %1$s. Aguardando a resposta.</string>
     <string name="vm_otr_private_only">Off-the-Record é só para conversas privadas.</string>

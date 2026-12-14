@@ -2218,8 +2218,8 @@ class IrcViewModel(
     }
     /** Each network's Off-the-Record conversations, kept across reconnects. */
     internal val otrBridges = java.util.concurrent.ConcurrentHashMap<String, fail.terrible.dev.heidrun.crypto.OtrBridge>()
-    /** This device's OTR fingerprint, once the key exists. */
-    @Volatile internal var otrOurFingerprint: String? = null
+    /** Each network's OTR fingerprint of ours, once its key exists. */
+    internal val otrOurFingerprints = java.util.concurrent.ConcurrentHashMap<String, String>()
     /** When each buffer on a ZNC network last had a line, for playback. */
     internal val zncLastSeen by lazy { fail.terrible.dev.heidrun.data.ZncLastSeenStore(appContext, viewModelScope) }
     internal val ageEnabledPrefs by lazy {

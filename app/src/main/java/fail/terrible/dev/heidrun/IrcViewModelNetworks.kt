@@ -1015,6 +1015,10 @@ fun IrcViewModel.deleteNetwork(id: String) {
         // the same network slug is later re-created).
         runCatching { repo.secretStore.clearAllE2eKeysForNetwork(id) }
         e2eKeyStore.forgetNetwork(id)
+        // Its own Off-the-Record key goes with it.
+        runCatching { otrKeys.removeKey(id) }
+        otrBridges.remove(id)
+        otrOurFingerprints.remove(id)
         runCatching { repo.removeChannelPrefsForNetwork(id) }
         withContext(Dispatchers.IO) {
             NetworkCertificates.delete(NetworkCertificates.aliasFor(id))

@@ -662,6 +662,13 @@ class SecretStore(private val ctx: Context) {
         prefs.edit().putString("otr:$name", encryptToB64(blob)).apply()
     }
 
+    /** Whether a blob is stored under [name], whether or not it can still be read. */
+    fun hasOtrBlob(name: String): Boolean = prefs.contains("otr:$name")
+
+    fun removeOtrBlob(name: String) {
+        prefs.edit().remove("otr:$name").apply()
+    }
+
     // ── +AGE held-PM outbox ──
     // PMs held until the peer's handshake completes, persisted (encrypted, like the identity) so an
     // app kill doesn't lose them. One blob per network; the bridge serialises it.

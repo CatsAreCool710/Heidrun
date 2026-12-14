@@ -1330,6 +1330,11 @@
     <string name="network_nickserv_host_hint">Csak az erről a user@host címről vagy hosztról érkező NickServ kap választ, például NickServ@services.libera.chat. Üresen a csatlakozás után elsőként megszólaló NickServ a megbízható.</string>
     <string name="network_nickserv_name_label">A NickServ neve</string>
     <string name="network_nickserv_name_hint">A hálózat fiókszolgáltatásának beceneve, ha nem NickServ, a hangjaihoz és az újraazonosításhoz. Üresen NickServ.</string>
+    <string name="network_otr_new_key">Új Off-the-Record kulcs ehhez a hálózathoz</string>
+    <string name="network_otr_new_key_desc">Új Off-the-Record ujjlenyomatot ad ezen a hálózaton, amelyen egyetlen más hálózat sem osztozik.</string>
+    <string name="network_otr_new_key_title">Új Off-the-Record kulcsot készítesz?</string>
+    <string name="network_otr_new_key_body">Akik ezen a hálózaton ellenőrizték a kulcsodat, azoknak újra ellenőrizniük kell. Az ezen a hálózaton nyitott Off-the-Record beszélgetések most véget érnek.</string>
+    <string name="network_otr_new_key_confirm">Új kulcs készítése</string>
     <string name="network_commands_hint">Soronként egy parancs. Majd fűzd hozzá a sorhoz: ;wait N egy N másodperces szünethez, pl. /msg NickServ identify jelszó ;wait 3</string>
     <string name="network_commands_vars">A változók, például a $model, kitöltődnek, kivéve a bejelentkező sorokban.</string>
     <string name="network_no_network_selected">Nincs választott hálózat</string>
@@ -2689,6 +2694,7 @@
     <string name="vm_otr_smp_aborted">%1$s ellenőrzése leállt.</string>
     <string name="vm_otr_starting">Off-the-Record beszélgetés kérése tőle: %1$s.</string>
     <string name="vm_otr_requested">%1$s Off-the-Record beszélgetést kér. Semmi nem ment vissza. Az elfogadáshoz válaszd az Off-the-Record elfogadása lehetőséget a sor műveletei közül, vagy írd be: /otr init.</string>
+    <string name="vm_otr_new_key">Új Off-the-Record kulcs készült ehhez: %1$s. Az ujjlenyomatod ott most: %2$s.</string>
     <string name="chat_otr_accept">Off-the-Record elfogadása</string>
     <string name="vm_otr_smp_sent">Ellenőrzés kérve tőle: %1$s. Várakozás a válaszra.</string>
     <string name="vm_otr_private_only">Az Off-the-Record csak privát beszélgetésekhez való.</string>

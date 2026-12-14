@@ -26,6 +26,7 @@ import fail.terrible.dev.heidrun.crypto.OtrBridge
 import fail.terrible.dev.heidrun.crypto.OtrBridge.OtrEvent
 import fail.terrible.dev.heidrun.crypto.OtrBridge.State
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 // Off-the-Record in private conversations: one bridge per network, kept across reconnects, its
@@ -46,20 +47,42 @@ data class OtrUiInfo(
 /** The network's OTR bridge, made the first time it's needed. */
 internal fun IrcViewModel.otrBridgeFor(netId: String): OtrBridge = otrBridges.getOrPut(netId) {
     OtrBridge(
-        netId, otrKeys,
+        // Whether the network was added since each had a key of its own; see OtrSecretKeyStore.
+        netId, otrKeys.forNetwork(netId) { _state.value.networks.firstOrNull { it.id == netId }?.otrOwnKey ?: false },
         answer = { _state.value.settings.encryption.otrAnswer },
         events = { ev -> viewModelScope.launch { onOtrEvent(netId, ev) } },
         inject = { nick, line -> viewModelScope.launch { runtimes[netId]?.client?.sendRaw("PRIVMSG $nick :$line") } },
     )
 }
 
-/** Makes this device's OTR key in the background, the first time, and notes its fingerprint. */
+/** Makes the network's OTR key in the background, the first time, and notes its fingerprint. */
 internal fun IrcViewModel.otrPrepare(netId: String) {
     val br = otrBridgeFor(netId)
-    if (otrOurFingerprint != null) return
+    if (otrOurFingerprints[netId] != null) return
     viewModelScope.launch(Dispatchers.Default) {
-        otrOurFingerprint = runCatching { br.ourFingerprint() }.getOrNull()
+        runCatching { br.ourFingerprint() }.getOrNull()?.let { otrOurFingerprints[netId] = it }
         launch(Dispatchers.Main) { bumpE2eKeyVersion() }
+    }
+}
+
+/**
+ * Gives [netId] a new OTR key of its own: its fingerprint then matches no other network's. Its
+ * conversations end first, telling the other side, as they were under the old key.
+ */
+internal fun IrcViewModel.otrNewKey(netId: String) {
+    val br = otrBridgeFor(netId)
+    viewModelScope.launch(Dispatchers.Default) {
+        br.endAll()
+        otrKeys.newKey(netId)
+        val fp = br.ourFingerprint()
+        otrOurFingerprints[netId] = fp
+        // Kept on the network too, so a backup restored elsewhere gives it a key of its own again.
+        runCatching { repo.updateNetworkProfile(netId) { it.copy(otrOwnKey = true) } }
+        launch(Dispatchers.Main) {
+            _state.update { st -> st.copy(editingNetwork = st.editingNetwork?.let { if (it.id == netId) it.copy(otrOwnKey = true) else it }) }
+            feedback(appContext.getString(R.string.vm_otr_new_key, networkDisplayName(netId), fp), Feedback.RESULT, netId)
+            bumpE2eKeyVersion()
+        }
     }
 }
 
@@ -101,9 +124,9 @@ internal fun arrivedUnencrypted(
 
 internal fun IrcViewModel.otrUiInfo(netId: String, nick: String): OtrUiInfo {
     val br = otrBridges[netId]
-        ?: return OtrUiInfo(State.PLAINTEXT, false, null, otrOurFingerprint, false, null)
+        ?: return OtrUiInfo(State.PLAINTEXT, false, null, otrOurFingerprints[netId], false, null)
     val (asked, question) = br.pendingQuestion(nick)
-    return OtrUiInfo(br.state(nick), br.isVerified(nick), br.theirFingerprint(nick), otrOurFingerprint, asked, question)
+    return OtrUiInfo(br.state(nick), br.isVerified(nick), br.theirFingerprint(nick), otrOurFingerprints[netId], asked, question)
 }
 
 internal fun IrcViewModel.otrStart(netId: String, nick: String) {
@@ -217,7 +240,7 @@ internal fun IrcViewModel.otrCommand(netId: String, bufferName: String, currentK
         "finish", "end" -> otrEnd(netId, nick)
         "info", "status", "" -> {
             val info = otrUiInfo(netId, nick)
-            val ours = info.ourFingerprint ?: br.ourFingerprint().also { otrOurFingerprint = it }
+            val ours = info.ourFingerprint ?: br.ourFingerprint().also { otrOurFingerprints[netId] = it }
             say(if (info.theirFingerprint != null) s.getString(R.string.vm_otr_info, nick, otrStateWords(info), info.theirFingerprint, ours)
                 else s.getString(R.string.vm_otr_info_none, nick, ours))
         }

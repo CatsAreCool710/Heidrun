@@ -66,6 +66,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Every Load preview button read the same to a screen reader. Each says which link it's for.
 - Wrap long lines, in the script editor's menu, didn't say whether it was on.
 - Some text was in English in every language: the SASL failure messages, the name of a detected encoding, "topic cleared", the time in a ban list and "passive" on a file offer. A ban's date and time are written as your language writes them.
+- Setting a topic with a line break in it, from Channel tools or by long-pressing the topic, set only the first line, and said the rest in the channel, or ran it as a command if it started with a slash. The whole topic is set now, on one line.
 ### Security
 - Disconnect if the login fails, in a network's SASL settings, also quits when the login can't be made: the server doesn't offer SASL or the mechanism chosen, no SASL password is saved, PLAIN would go without TLS, or the exchange stops part way. It acted only when the server refused the login, so in those cases Heidrun finished connecting and joined channels without your account or its hidden host.
 - A notification for a notice someone sent you was posted for the buffer the notice was shown in, so Reply on it went to that channel, or to whoever's conversation was open, not to the sender. The notification is now the sender's own conversation, and Reply answers them.

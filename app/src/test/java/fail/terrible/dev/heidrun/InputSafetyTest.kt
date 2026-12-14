@@ -51,6 +51,14 @@ class InputSafetyTest {
     }
 
     @Test
+    fun aFieldForOneLineKeepsItOne() {
+        assertEquals("line one /quit now", oneLine("line one\n/quit now"))
+        assertEquals("a b c", oneLine("\r\na\r\nb\rc\n"))
+        // Spaces are kept as typed.
+        assertEquals(" two  spaces ", oneLine(" two  spaces "))
+    }
+
+    @Test
     fun pastedLinksMustBeOneWebAddress() {
         assertEquals("https://paste.example/abc", pastedLink(" https://paste.example/abc\n"))
         assertNull(pastedLink("/quit"))

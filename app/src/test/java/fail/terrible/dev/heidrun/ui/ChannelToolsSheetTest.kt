@@ -22,6 +22,7 @@ import android.content.Context
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
@@ -45,12 +46,12 @@ class ChannelToolsSheetTest {
     private val ctx = ApplicationProvider.getApplicationContext<Context>()
     private val sent = mutableListOf<String>()
 
-    private fun show(isOp: Boolean, isHalfOp: Boolean, registeredOnlyMode: Char?) = rule.setContent {
+    private fun show(isOp: Boolean, isHalfOp: Boolean, registeredOnlyMode: Char?, opsTopic: String = "") = rule.setContent {
         ChannelToolsSheet(
             canBan = maySetMode('b', isOp, isHalfOp), canKick = isHalfOp, canMode = isHalfOp, canTopic = isHalfOp,
             chanListTab = 0, onChanListTabChange = {}, currentModeString = "+nt", isChannel = true,
             onRefreshChannelModes = {}, onSend = { sent += it }, opsBanType = "host", onOpsBanTypeChange = {},
-            opsNick = "", onOpsNickChange = {}, opsReason = "", onOpsReasonChange = {}, opsTopic = "",
+            opsNick = "", onOpsNickChange = {}, opsReason = "", onOpsReasonChange = {}, opsTopic = opsTopic,
             onOpsTopicChange = {}, selBufName = "#c", selNetName = "net", showChanListSheet = false,
             onShowChanListSheetChange = {}, showChanOps = true, onShowChanOpsChange = {}, topic = null,
             registeredOnlyMode = registeredOnlyMode, maySet = { maySetMode(it, isOp, isHalfOp) },
@@ -79,5 +80,14 @@ class ChannelToolsSheetTest {
         assertEquals(1, count(R.string.chat_mode_secret))
         assertEquals(1, count(R.string.chat_mode_no_colour))
         assertEquals(0, count(R.string.chat_mode_registered))
+    }
+
+    @Test
+    fun aTopicWithALineBreakIsSetAsOneLine() {
+        // A second line would go to the channel as a message, or run as a command.
+        show(isOp = true, isHalfOp = true, registeredOnlyMode = null, opsTopic = "line one\n/quit now")
+        rule.onAllNodesWithText(ctx.getString(R.string.set)).onFirst()
+            .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf("/topic #c line one /quit now"), sent)
     }
 }

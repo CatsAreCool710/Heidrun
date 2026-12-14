@@ -2416,7 +2416,8 @@ fun ChatScreen(
             title = stringResource(R.string.topic_edit_title),
             onDismiss = { showTopicQuickEdit = false },
             confirm = DialogAction(stringResource(R.string.topic_set)) {
-                val t = editTopicText.trim()
+                // One line: what follows a line break would be said in the channel.
+                val t = fail.terrible.dev.heidrun.oneLine(editTopicText).trim()
                 onSend("/topic $selBufName $t")
                 showTopicQuickEdit = false
             },

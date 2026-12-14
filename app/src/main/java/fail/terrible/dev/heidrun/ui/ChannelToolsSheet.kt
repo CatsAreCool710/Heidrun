@@ -193,7 +193,8 @@ internal fun ChannelToolsSheet(
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         KitButton(label = stringResource(R.string.set), onClick = {
-                            val t = opsTopic.trim()
+                            // One line: what follows a line break would be said in the channel.
+                            val t = fail.terrible.dev.heidrun.oneLine(opsTopic).trim()
                             onSend(if (t.isBlank()) "/topic $selBufName" else "/topic $selBufName $t")
                             onShowChanOpsChange(false)
                         }, style = ButtonStyle.FILLED)

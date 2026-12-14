@@ -44,6 +44,14 @@ internal fun isLinkKey(s: String): Boolean =
 internal fun scriptCommandLine(line: String): String =
     line.replace("\r\n", " ").replace('\r', ' ').replace('\n', ' ').trim()
 
+/**
+ * [text] from a field that makes one line to the server, such as a topic, a kick reason or a
+ * channel key: a line break at either end goes and one inside is a space, so what follows it,
+ * typed or pasted, can't become a second line: a message, or a command.
+ */
+internal fun oneLine(text: String): String =
+    text.replace("\r\n", "\n").replace('\r', '\n').trim('\n').replace('\n', ' ')
+
 /** The link a paste service answered with, if it is one http(s) address, or null. */
 internal fun pastedLink(url: String): String? {
     val t = url.trim()

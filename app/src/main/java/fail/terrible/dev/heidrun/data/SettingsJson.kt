@@ -385,6 +385,9 @@ internal object SettingsJson {
                     .getOrDefault(fail.terrible.dev.heidrun.SysinfoSeparator.COMMAS),
                 nowPlayingEnabled = o.optBoolean("nowPlayingEnabled", false),
                 nowPlayingFormat = o.optString("nowPlayingFormat", ""),
+                // On in settings saved before it was there: it started on until 1.9.9, and an
+                // install in use keeps what it had. A new install has no settings saved, so it
+                // gets UiSettings' own default, off; every save writes it from then on.
                 scriptsReadEncrypted = o.optBoolean("scriptsReadEncrypted", true),
                 acceptFishEcb = o.optBoolean("acceptFishEcb", false),
                 logEncrypted = o.optBoolean("logEncrypted", false),

@@ -78,7 +78,7 @@ On the Encryption screen, choose Clear to remove the key, Turn off +AGE, or End 
 
 ## Scripts and encrypted buffers
 
-Scripts see encrypted channels and queries as you do, so a script such as translate works there too. To keep them out, turn off **Scripts can read encrypted messages** in Settings, Extras, under Scripts. Scripts then see none of the messages you send or receive in a channel or query with a key, +AGE or Off-the-Record, so none can copy them anywhere. Commands you type there still reach scripts.
+Scripts are kept out of encrypted channels and queries to start with: they see none of the messages you send or receive in a channel or query with a key, +AGE or Off-the-Record, so none can copy them anywhere. Commands you type there still reach scripts. For a script such as translate to work there too, turn on **Scripts can read encrypted messages** in Settings, Extras, under Scripts; scripts then see them as you do. Heidrun installed before version 1.9.9 keeps it as it was, which is on unless you turned it off.
 
 ## Chat logs and encrypted buffers
 

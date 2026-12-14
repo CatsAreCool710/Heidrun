@@ -61,4 +61,29 @@ class PrivacyDefaultsTest {
         val read = fail.terrible.dev.heidrun.data.SettingsJson.parseSettings("{}")
         assertEquals(emptyList<String>(), revealing(read).filterValues { it }.keys.toList())
     }
+
+    /**
+     * Scripts reading encrypted messages is off in a new install, and stays as it was in one
+     * already in use. A new install has no settings saved, as the welcome screen goes by; every
+     * save writes the switch, so settings saved by an install in use have it, as it was then.
+     */
+    @Test
+    fun scriptsReadingEncryptedIsOffInANewInstall() {
+        val json = fail.terrible.dev.heidrun.data.SettingsJson
+        assertEquals(false, UiSettings().scriptsReadEncrypted)
+        assertEquals(false, json.parseSettings(null).scriptsReadEncrypted)
+        // The first save, as finishing the welcome screen makes, keeps it off.
+        val firstSave = json.toSettingsJson(json.parseSettings(null).copy(welcomeCompleted = true)).toString()
+        assertEquals(false, json.parseSettings(firstSave).scriptsReadEncrypted)
+    }
+
+    @Test
+    fun scriptsReadingEncryptedStaysAsItWasInAnInstallInUse() {
+        val json = fail.terrible.dev.heidrun.data.SettingsJson
+        // Saved before the switch was there: scripts read them, as they did then.
+        assertEquals(true, json.parseSettings("""{"welcomeCompleted":true}""").scriptsReadEncrypted)
+        // Saved with it left on, as it was to start with until now, or turned off.
+        assertEquals(true, json.parseSettings("""{"welcomeCompleted":true,"scriptsReadEncrypted":true}""").scriptsReadEncrypted)
+        assertEquals(false, json.parseSettings("""{"welcomeCompleted":true,"scriptsReadEncrypted":false}""").scriptsReadEncrypted)
+    }
 }

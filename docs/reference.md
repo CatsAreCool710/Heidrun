@@ -248,7 +248,7 @@ What Heidrun does beyond chatting.
 - **Scripts**: loads and manages `.hex` scripts. See [Scripting](scripting.md).
 - **Let scripts load images**: off by default. Lets scripts show pictures from the internet, such as playing cards, so the sites they come from see your IP address. Not from an address on your phone or home network, and none while a network that uses a proxy is connected.
 - **Scripts can speak**: on by default. A script's `speak` is said through your screen reader or Heidrun's voice, for a spoken cue such as "your turn", a few lines at a time at most, while Heidrun is open and Do not disturb is off. See [Accessible scripts](scripting-for-screen-readers.md).
-- **Scripts can read encrypted messages**: on by default. Scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off, they see none of the messages you send or receive there, so none can copy them elsewhere. Commands still reach scripts. See [Encryption](encryption.md#scripts-and-encrypted-buffers).
+- **Scripts can read encrypted messages**: off by default; Heidrun installed before version 1.9.9 keeps it as it was, which is on unless you turned it off. On, scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off, they see none of the messages you send or receive there, so none can copy them elsewhere. Commands still reach scripts. See [Encryption](encryption.md#scripts-and-encrypted-buffers).
 
 ### Troubleshooting
 

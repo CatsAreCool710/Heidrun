@@ -462,21 +462,33 @@ private data class LineFormat(
     }
 }
 
-/** Split [text] into pieces of at most [maxBytes] UTF-8 bytes, never mid-codepoint. */
+/**
+ * Split [text] into pieces of at most [maxBytes] UTF-8 bytes, cut only between whole characters
+ * as people see them: never inside a code point, nor an emoji of several, such as a flag.
+ */
 internal fun splitByUtf8Bytes(text: String, maxBytes: Int): List<String> {
-    val bytes = text.toByteArray(Charsets.UTF_8)
-    if (bytes.size <= maxBytes) return listOf(text)
+    if (utf8Size(text, 0, text.length) <= maxBytes) return listOf(text)
+    val cuts = graphemeBounds(text)
     val out = mutableListOf<String>()
-    var off = 0
-    while (off < bytes.size) {
-        var len = minOf(maxBytes, bytes.size - off)
-        // Back off to a codepoint boundary: continuation bytes are 10xxxxxx.
-        fun continues(at: Int) = at < bytes.size && (bytes[at].toInt() and 0xC0) == 0x80
-        while (len > 0 && continues(off + len)) len--
+    var start = 0
+    while (start < text.length) {
+        var end = start
+        var used = 0
+        var i = start
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            used += utf8Size(cp)
+            if (used > maxBytes) break
+            i += Character.charCount(cp)
+            if (cuts[i]) end = i
+        }
         // One character longer than [maxBytes] goes whole rather than cut into nonsense.
-        if (len == 0) { len = 1; while (continues(off + len)) len++ }
-        out += String(bytes, off, len, Charsets.UTF_8)
-        off += len
+        if (end == start) {
+            end = start + 1
+            while (end < text.length && !cuts[end]) end++
+        }
+        out += text.substring(start, end)
+        start = end
     }
     return out
 }

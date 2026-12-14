@@ -127,6 +127,22 @@ class WireMultilineTest {
     }
 
     @Test
+    fun anEmojiOfSeveralCharactersIsNeverSplit() {
+        // A family joined by zero-width joiners, a flag, and a letter with an accent of its own.
+        for (g in listOf("\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67", "\uD83C\uDDF3\uD83C\uDDFF", "e\u0301")) {
+            val text = g.repeat(20)
+            for (max in 20..40) {
+                val pieces = splitByUtf8Bytes(text, max)
+                assertEquals(text, pieces.joinToString(""))
+                for (p in pieces) {
+                    assertTrue("$max: $p", p.toByteArray(Charsets.UTF_8).size <= max)
+                    assertEquals("$max: $p", 0, p.length % g.length)
+                }
+            }
+        }
+    }
+
+    @Test
     fun bouncerNetworkAttributesRoundTrip() {
         val attrs = linkedMapOf("name" to "Libera Chat", "host" to "irc.libera.chat", "realname" to "a;b\\c")
         val encoded = encodeBouncerNetworkAttrs(attrs)

@@ -37,11 +37,13 @@ internal fun IrcViewModel.holdForPasteGuard(
     batched: Boolean,
     reply: PasteReply? = null,
 ) {
-    val (netId, _) = splitKey(bufferKey)
-    val canUpload = pasteUploadAvailable(netId)
+    val (netId, bufferName) = splitKey(bufferKey)
+    // A paste site would get the text unencrypted, so it isn't offered in an encrypted conversation.
+    val encrypted = isEncryptedConversation(netId, bufferName)
+    val canUpload = !encrypted && pasteUploadAvailable(netId)
     val st = _state.value
     val proxied = st.networks.firstOrNull { it.id == netId }?.proxyType != fail.terrible.dev.heidrun.connection.ProxyType.NONE
-    val suggest = !canUpload && !proxied && !PasteService.isUsable(st.settings.pasteServiceUrl)
+    val suggest = !canUpload && !encrypted && !proxied && !PasteService.isUsable(st.settings.pasteServiceUrl)
     _state.update {
         it.copy(pasteGuard = PasteGuardRequest(bufferKey, text, lines, waitMs, batched, canUpload = canUpload,
             suggestPasteService = suggest, reply = reply))
@@ -127,8 +129,13 @@ fun IrcViewModel.resolvePasteGuard(choice: PasteChoice) {
             restoreComposerText(req.bufferKey, req.text)
         }
         PasteChoice.UPLOAD -> {
+            val (netId, bufferName) = splitKey(req.bufferKey)
+            // Encrypted since the question was asked: the choice is taken away, not acted on.
+            if (isEncryptedConversation(netId, bufferName)) {
+                _state.update { it.copy(pasteGuard = req.copy(canUpload = false, suggestPasteService = false)) }
+                return
+            }
             _state.update { it.copy(pasteGuard = req.copy(uploading = true)) }
-            val (netId, _) = splitKey(req.bufferKey)
             // No title: the conversation's name is not shared with the paste site.
             uploadPaste(netId, req.text, title = "") { url, error ->
                 _state.update { it.copy(pasteGuard = null) }

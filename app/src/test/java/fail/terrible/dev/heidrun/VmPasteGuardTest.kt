@@ -79,6 +79,28 @@ class VmPasteGuardTest : VmTest() {
     }
 
     @Test
+    fun anEncryptedConversationIsNeverUploaded() {
+        // A paste site would get the text unencrypted, so it isn't offered, nor suggested.
+        val h = inC(service = "https://paste.example/api")
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "sekrit key")
+        h.pasteHeld()
+        assertFalse(h.held()!!.canUpload)
+        assertFalse(h.held()!!.suggestPasteService)
+        h.vm.resolvePasteGuard(PasteChoice.CANCEL)
+
+        // Encrypted once the dialog is open: Upload, chosen then, is taken away, not done.
+        h.vm.clearE2eKeyForTarget(h.netId, "#c")
+        h.pasteHeld()
+        assertTrue(h.held()!!.canUpload)
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "sekrit key")
+        h.vm.resolvePasteGuard(PasteChoice.UPLOAD)
+        assertFalse(h.held()!!.canUpload)
+        assertFalse(h.held()!!.uploading)
+        h.vm.resolvePasteGuard(PasteChoice.CANCEL)
+        assertEquals(paste, h.vm.draftStore.get(h.c()).text)
+    }
+
+    @Test
     fun throughAProxyNothingIsUploaded() {
         val h = inC(service = "https://paste.example/api")
         h.suspending {

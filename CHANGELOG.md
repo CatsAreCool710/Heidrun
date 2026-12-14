@@ -80,6 +80,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A password typed to NickServ or another service as an ordinary message in its conversation, such as "IDENTIFY" and the password, was shown, read aloud and logged in full. It's hidden there now, as it is for `/msg`.
 - A command with a tab after it in place of a space, as pasted or shared text can have, skipped Heidrun's own handling: `/me`, a tab and text was sent unencrypted in a conversation with a FiSH key or Off-the-Record on, and others, such as `/quit` and `/ignore`, skipped what Heidrun does for them. A tab after a command is read as a space now.
 - Text shared from another app that started with a slash, such as "/quit", was run as a command when you sent it, and so was each line after it that started with one. Shared text is sent as text now, every line of it, as written.
+- When a long paste was held in a channel with a FiSH key, or a private conversation with Off-the-Record on, Upload as a paste was offered, and sent the text unencrypted to the paste service, where anyone with the link could read it. It isn't offered in an encrypted conversation now.
 
 ## [1.9.8] 2026-12-10
 ### Added

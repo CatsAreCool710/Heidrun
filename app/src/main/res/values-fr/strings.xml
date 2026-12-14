@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">Établissement du chiffrement +AGE avec %1$s…</string>
     <string name="vm_age_established">Chiffrement +AGE établi avec %1$s. Les messages sont chiffrés de bout en bout.</string>
     <string name="vm_age_failed">Le chiffrement +AGE avec %1$s a échoué : %2$s. Les messages ne sont PAS chiffrés.</string>
+    <string name="vm_age_unreadable">Un message +AGE de %1$s n\'a pas pu être déchiffré : la conversation chiffrée avec cette personne a été perdue de ce côté, comme lors d\'un redémarrage de Heidrun, ou ne correspond plus à la sienne. Elle est en cours de rétablissement. Demandez-lui de le renvoyer une fois le chiffrement établi.</string>
+    <string name="vm_age_renewed">Le chiffrement +AGE avec %1$s a été rétabli, car son côté l\'avait perdu. Les messages que vous lui avez envoyés juste avant ne lui sont peut-être pas parvenus.</string>
     <string name="vm_age_unavailable">+AGE n\'est pas disponible sur ce réseau.</string>
     <string name="vm_age_none_pending">+AGE : aucune identité en attente de décision.</string>
     <string name="vm_age_pending_list">+AGE en attente d\'une décision :</string>

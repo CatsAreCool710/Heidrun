@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">Creazione della crittografia +AGE con %1$s…</string>
     <string name="vm_age_established">Crittografia +AGE stabilita con %1$s. I messaggi sono cifrati end-to-end.</string>
     <string name="vm_age_failed">Crittografia +AGE con %1$s non riuscita: %2$s. I messaggi NON sono cifrati.</string>
+    <string name="vm_age_unreadable">Non è stato possibile decifrare un messaggio +AGE di %1$s: la conversazione cifrata con questa persona è andata persa da questo lato, come quando Heidrun si riavvia, o non corrisponde più alla sua. È in corso di ristabilimento. Chiedi di inviarlo di nuovo quando è stabilita.</string>
+    <string name="vm_age_renewed">La crittografia +AGE con %1$s è stata ristabilita, perché dal suo lato era andata persa. I messaggi inviati subito prima potrebbero non essere arrivati.</string>
     <string name="vm_age_unavailable">+AGE non è disponibile su questa rete.</string>
     <string name="vm_age_none_pending">+AGE: nessuna identità in attesa di una decisione.</string>
     <string name="vm_age_pending_list">+AGE in attesa di una decisione:</string>

@@ -181,9 +181,12 @@ fun IrcViewModel.scriptAgeSha(s: String): String {
 fun IrcViewModel.scriptHostTable(channel: String, members: List<Pair<String, String>>) =
     ageBridge?.hostTable(channel, members) ?: Unit
 
-/** Inbound tap: route an `AGE …` wire line to [netId]'s bridge; returns true if consumed. */
-fun IrcViewModel.onAgeWireLine(netId: String?, channel: String, from: String, line: String): Boolean =
-    ageBridgeFor(netId)?.onAgeLine(channel, from, line) ?: false
+/**
+ * Inbound tap: route an `AGE …` wire line to [netId]'s bridge; returns true if consumed. [live]
+ * is false for a line played back from history, which never starts or answers a handshake.
+ */
+fun IrcViewModel.onAgeWireLine(netId: String?, channel: String, from: String, line: String, live: Boolean = true): Boolean =
+    ageBridgeFor(netId)?.onAgeLine(channel, from, line, live) ?: false
 
 internal fun IrcViewModel.raiseAgeMsg(from: String, tokens: List<String>, chan: String = "") =
     dispatchAge(
@@ -282,6 +285,8 @@ internal fun IrcViewModel.ageBridgeFor(netId: String?): fail.terrible.dev.heidru
                         "NEGOTIATING" -> "*** " + appContext.getString(R.string.vm_age_negotiating, peer)
                         "ESTABLISHED" -> "*** " + appContext.getString(R.string.vm_age_established, peer)
                         "FAILED"      -> "*** " + appContext.getString(R.string.vm_age_failed, peer, detail)
+                        "UNREADABLE"  -> "*** " + appContext.getString(R.string.vm_age_unreadable, peer)
+                        "RENEWED"     -> "*** " + appContext.getString(R.string.vm_age_renewed, peer)
                         else          -> "*** +AGE with $peer: $state"
                     }
                     append(bufKey(net, peer), from = null, text = line, isLocal = true, doNotify = false)

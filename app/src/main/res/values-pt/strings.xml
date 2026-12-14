@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">A estabelecer a cifragem +AGE com %1$s…</string>
     <string name="vm_age_established">Cifragem +AGE estabelecida com %1$s. As mensagens são cifradas ponto a ponto.</string>
     <string name="vm_age_failed">A cifragem +AGE com %1$s falhou: %2$s. As mensagens NÃO estão cifradas.</string>
+    <string name="vm_age_unreadable">Não foi possível descriptografar uma mensagem +AGE de %1$s: a conversa cifrada com essa pessoa perdeu-se deste lado, como quando o Heidrun reinicia, ou já não corresponde à dela. Está a ser estabelecida de novo. Peça-lhe que a envie outra vez quando estiver estabelecida.</string>
+    <string name="vm_age_renewed">A cifragem +AGE com %1$s foi estabelecida de novo, porque o lado dela a tinha perdido. As mensagens que enviou pouco antes podem não ter chegado.</string>
     <string name="vm_age_unavailable">O +AGE não está disponível nesta rede.</string>
     <string name="vm_age_none_pending">+AGE: não há identidades a aguardar decisão.</string>
     <string name="vm_age_pending_list">+AGE a aguardar decisão:</string>

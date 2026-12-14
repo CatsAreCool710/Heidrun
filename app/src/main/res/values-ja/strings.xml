@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">%1$s と +AGE 暗号化を確立しています…</string>
     <string name="vm_age_established">%1$s と +AGE 暗号化を確立しました。メッセージはエンドツーエンドで暗号化されます。</string>
     <string name="vm_age_failed">%1$s との +AGE 暗号化に失敗しました: %2$s。メッセージは暗号化されていません。</string>
+    <string name="vm_age_unreadable">%1$s からの +AGE メッセージを復号できませんでした。こちら側で暗号化された会話が失われたか（Heidrun の再起動時など）、相手側と一致しなくなっています。再確立しています。確立したら、もう一度送ってもらってください。</string>
+    <string name="vm_age_renewed">相手側で失われていたため、%1$s との +AGE 暗号化を再確立しました。直前に送ったメッセージは届いていない可能性があります。</string>
     <string name="vm_age_unavailable">このネットワークでは +AGE を利用できません。</string>
     <string name="vm_age_none_pending">+AGE: 判断待ちの識別情報はありません。</string>
     <string name="vm_age_pending_list">+AGE の判断待ち:</string>

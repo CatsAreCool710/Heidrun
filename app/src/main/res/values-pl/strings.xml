@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">Nawiązywanie szyfrowania +AGE z %1$s…</string>
     <string name="vm_age_established">Nawiązano szyfrowanie +AGE z %1$s. Wiadomości są szyfrowane end-to-end.</string>
     <string name="vm_age_failed">Szyfrowanie +AGE z %1$s nie powiodło się: %2$s. Wiadomości NIE są szyfrowane.</string>
+    <string name="vm_age_unreadable">Nie udało się odszyfrować wiadomości +AGE od %1$s: zaszyfrowana rozmowa z tą osobą została utracona po tej stronie, na przykład przy ponownym uruchomieniu Heidrun, albo nie pasuje już do jej rozmowy. Jest nawiązywana od nowa. Poproś o ponowne wysłanie, gdy zostanie nawiązana.</string>
+    <string name="vm_age_renewed">Szyfrowanie +AGE z %1$s nawiązano od nowa, bo po jej stronie zostało utracone. Wiadomości wysłane tuż przed tym mogły do niej nie dotrzeć.</string>
     <string name="vm_age_unavailable">+AGE nie jest dostępne w tej sieci.</string>
     <string name="vm_age_none_pending">+AGE: brak tożsamości oczekujących na decyzję.</string>
     <string name="vm_age_pending_list">+AGE oczekuje na decyzję:</string>

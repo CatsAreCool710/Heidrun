@@ -2648,6 +2648,8 @@
     <string name="vm_age_negotiating">Establishing +AGE encryption with %1$s…</string>
     <string name="vm_age_established">+AGE encryption established with %1$s. Messages are end-to-end encrypted.</string>
     <string name="vm_age_failed">+AGE encryption with %1$s failed: %2$s. Messages are NOT encrypted.</string>
+    <string name="vm_age_unreadable">A +AGE message from %1$s couldn\'t be decrypted: the encrypted conversation with them was lost on this side, as when Heidrun restarts, or no longer matches theirs. It\'s being set up again. Ask them to send it again once it\'s established.</string>
+    <string name="vm_age_renewed">+AGE encryption with %1$s was set up again, as their side had lost it. Messages you sent them just before may not have reached them.</string>
     <string name="vm_age_unavailable">+AGE is not available on this network.</string>
     <string name="vm_age_none_pending">+AGE: no identities awaiting a decision.</string>
     <string name="vm_age_pending_list">+AGE awaiting a decision:</string>

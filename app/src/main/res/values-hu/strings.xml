@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">+AGE titkosítás létrehozása vele: %1$s…</string>
     <string name="vm_age_established">A +AGE titkosítás létrejött vele: %1$s. Az üzenetek végponttól végpontig titkosítottak.</string>
     <string name="vm_age_failed">A +AGE titkosítás nem sikerült vele: %1$s: %2$s. Az üzenetek NEM titkosítottak.</string>
+    <string name="vm_age_unreadable">Egy +AGE üzenetet tőle: %1$s nem sikerült visszafejteni: a vele folytatott titkosított beszélgetés elveszett ezen az oldalon, például a Heidrun újraindulásakor, vagy már nem egyezik az övével. Újra létrejön. Kérd meg, hogy küldje el újra, ha létrejött.</string>
+    <string name="vm_age_renewed">A +AGE titkosítás vele: %1$s újra létrejött, mert az ő oldalán elveszett. Lehet, hogy a közvetlenül előtte küldött üzeneteid nem értek el hozzá.</string>
     <string name="vm_age_unavailable">A +AGE nem érhető el ezen a hálózaton.</string>
     <string name="vm_age_none_pending">+AGE: nincs döntésre váró identitás.</string>
     <string name="vm_age_pending_list">+AGE döntésre vár:</string>

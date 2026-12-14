@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">%1$s ile +AGE şifrelemesi kuruluyor…</string>
     <string name="vm_age_established">%1$s ile +AGE şifrelemesi kuruldu. Mesajlar uçtan uca şifreli.</string>
     <string name="vm_age_failed">%1$s ile +AGE şifrelemesi başarısız: %2$s. Mesajlar şifreli DEĞİL.</string>
+    <string name="vm_age_unreadable">%1$s tarafından gelen bir +AGE mesajının şifresi çözülemedi: onunla şifreli konuşma bu tarafta kayboldu (Heidrun yeniden başladığında olduğu gibi) ya da artık onunkiyle eşleşmiyor. Yeniden kuruluyor. Kurulunca mesajı tekrar göndermesini iste.</string>
+    <string name="vm_age_renewed">%1$s ile +AGE şifrelemesi, onun tarafında kaybolduğu için yeniden kuruldu. Hemen önce gönderdiğin mesajlar ona ulaşmamış olabilir.</string>
     <string name="vm_age_unavailable">+AGE bu ağda kullanılamıyor.</string>
     <string name="vm_age_none_pending">+AGE: karar bekleyen kimlik yok.</string>
     <string name="vm_age_pending_list">+AGE karar bekliyor:</string>

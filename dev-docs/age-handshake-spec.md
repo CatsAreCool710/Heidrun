@@ -223,7 +223,52 @@ initiator can send immediately. The responder can send first too: it runs the op
 ratchet against `EK_A` when it has no sending chain yet.
 
 If no ACK arrives, the initiator re-sends the same HELLO (same `EK_A`). A responder that
-already answered re-sends the same ACK and keeps its ratchet.
+already answered re-sends the same ACK and keeps its ratchet: a HELLO counts as the same one
+when its `EK_A` is the one the responder's session was made from.
+
+### When one side loses its session
+
+Sessions are kept in memory, so a side whose app restarts has none while the other still
+has one. Nothing on the wire changes for this; the rules for when a HELLO is sent and taken
+do:
+
+- **A live IDENT is answered while a session is up.** A side with a session that receives
+  the peer's IDENT live sends its own IDENT back, at most once every 30 seconds per peer, so a
+  peer that lost its session learns it is there. Two sides that both have one exchange one
+  IDENT each and stop.
+- **Either side may send a HELLO when it has no session.** The lower fingerprint still sends
+  first when both start fresh. A side with no session that has the peer's live IDENT and has
+  had no HELLO by its first retry sends its own HELLO, as the peer may hold a session it lost
+  and won't start one.
+- **An `AGE PM` that can't be read starts a new handshake.** A live `AGE PM` from a peer we
+  have no session with, or one our session doesn't decrypt, means the two sessions no longer
+  match: the receiver says so to the user and sends a new HELLO to the key pinned for the
+  nick, unless one of its HELLOs is already out. Its session stays until the ACK comes, and
+  what is typed meanwhile is held, then flushed through the new session.
+- **A new HELLO makes the session again.** A responder that receives a HELLO whose `EK_A` it
+  has not answered before, while it has a session, makes a new responder session from it,
+  answers with a new ACK and drops any HELLO of its own; it tells the user that messages sent
+  just before may not have arrived. A HELLO whose `EK_A` it answered for an earlier session
+  is ignored.
+- **Glare.** When both sides have a HELLO out at once, the HELLO from the lower fingerprint
+  goes ahead: the lower side ignores the peer's HELLO, the higher side answers it and drops
+  its own.
+- **History is never a handshake.** HELLO and ACK lines played back from history
+  (a bouncer's playback or CHATHISTORY) are ignored, as their ephemerals may be long gone; an
+  IDENT from history is pinned but does not count as live; an `AGE PM` from history that can't
+  be read is skipped without starting anything.
+- **A late ACK is not a failure.** An ACK that verifies against the pinned key but echoes an
+  `EK_A` other than the HELLO now out is for an earlier HELLO, and is ignored.
+
+Messages the peer sent while this side had no session were encrypted under a session that is
+gone, and cannot be read. The user is told a message couldn't be decrypted, and the peer is
+told the session was made again.
+
+A peer that does not follow these rules (HexDroid, and Heidrun before 1.9.9) still completes a
+fresh handshake with one that does. If such a peer is the responder and keeps its session, it
+answers a restarted initiator's new HELLO with its old ACK ephemeral, and the two sessions
+don't match: messages each way fail to decrypt, and the side that follows these rules says so
+each time, until both turn +AGE off and on again for the conversation.
 
 ### Double Ratchet
 
@@ -329,7 +374,8 @@ so `+AGE` **holds** the outbound text until the ratchet is up:
   forward secrecy. This is the case that lets a message the user typed before the handshake
   finished still reach a `+AGE` peer, under a key they actually hold.
 - **Ratchet not up yet**: the client re-drives the handshake. It re-announces `AGE IDENT`
-  and, as initiator, re-sends the same HELLO. It waits `AGE_PM_GRACE_MS` (3 seconds) before
+  and re-sends the same HELLO if one is out, or sends one if it has the peer's live IDENT
+  (section 6, "When one side loses its session"). It waits `AGE_PM_GRACE_MS` (3 seconds) before
   the first retry and doubles the wait each time, capped at `AGE_PM_RETRY_CAP_MS`
   (24 seconds), for at most `AGE_PM_MAX_RETRIES` (5) retries. Retries stop early once the
   ratchet is up, `+AGE` is turned off for the peer, or the handshake fails verification.

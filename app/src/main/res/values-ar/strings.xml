@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">جارٍ إنشاء تشفير +AGE مع %1$s…</string>
     <string name="vm_age_established">تم إنشاء تشفير +AGE مع %1$s. الرسائل مشفّرة من الطرف إلى الطرف.</string>
     <string name="vm_age_failed">فشل تشفير +AGE مع %1$s: %2$s. الرسائل غير مشفّرة.</string>
+    <string name="vm_age_unreadable">تعذّر فك تشفير رسالة +AGE من %1$s: فُقدت المحادثة المشفّرة معهم على هذا الجانب، كما يحدث عند إعادة تشغيل Heidrun، أو لم تعد تطابق محادثتهم. يجري إنشاؤها من جديد. اطلب منهم إرسالها مرة أخرى بعد إنشائها.</string>
+    <string name="vm_age_renewed">أُعيد إنشاء تشفير +AGE مع %1$s، لأن جانبهم فقده. قد لا تكون الرسائل التي أرسلتها إليهم قبل ذلك مباشرةً قد وصلت.</string>
     <string name="vm_age_unavailable">‏+AGE غير متاح على هذه الشبكة.</string>
     <string name="vm_age_none_pending">‏+AGE: لا توجد هويات تنتظر قراراً.</string>
     <string name="vm_age_pending_list">‏+AGE بانتظار قرار:</string>

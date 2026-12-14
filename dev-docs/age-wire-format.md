@@ -329,7 +329,9 @@ that `A.sigPub` matches the pin. A checks the ACK signature against B's pinned s
 and that the echoed `A.sigPub`, `A.dhPub`, `EK_A_pub` and `B.sigPub` match. The signing
 labels are `v2`; a peer that still signs with the older `hello-sign/v1` and `ack-sign/v1`
 (which signed a shorter body) cannot complete a handshake. The initiator is the side with
-the lower fingerprint (lowercase hex).
+the lower fingerprint (lowercase hex) when both start fresh; a side that lost its session
+sends a HELLO whichever side it is (see the handshake spec, section 6, "When one side loses
+its session"). These lines are the same either way.
 
 Shared secret from three DHs (the same three on both sides, in this order):
 

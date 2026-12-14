@@ -84,9 +84,11 @@ class AgeScriptBridgeTest {
         }
     }
 
-    private inner class Person(net: Net, var nick: String) {
+    private inner class Person(private val net: Net, var nick: String) {
         val id = AgeIdentity.generate(p)
         val store = AgeStore(p)
+        /** The private conversation's states as said to them, as "peer STATE". */
+        val states = mutableListOf<String>()
         /** What they were shown, as "where from: text". */
         val heard = mutableListOf<String>()
         val flushed = mutableListOf<String>()
@@ -94,16 +96,30 @@ class AgeScriptBridgeTest {
         val conflicts = mutableListOf<String>()
         /** For each conflict, the nick the announced key is pinned for, or "" for a key not seen before. */
         val knownAs = mutableListOf<String>()
-        val bridge = AgeScriptBridge(
+        var bridge = newBridge()
+            private set
+
+        private fun newBridge() = AgeScriptBridge(
             p, id, store,
             sendPrivmsg = { target, line -> net.send(nick, target, line) },
             raiseSignal = { _, _, _ -> },
             myNick = { nick },
             deliverChat = { where, from, text -> heard += "$where $from: $text" },
             onPmFlushed = { flushed += it },
+            onPmState = { peer, state, _ -> states += "$peer $state" },
             onPmInterest = { interest += it },
             onIdentConflict = { _, who, _, _, pinnedFor -> conflicts += who; knownAs += pinnedFor },
         )
+
+        /**
+         * Heidrun restarted: a new bridge, with nothing it had in memory. Their identity and the
+         * identities they pinned are kept, as the phone keeps them, and +AGE stays on for
+         * [peers], as the app turns it on again.
+         */
+        fun restart(vararg peers: String) {
+            bridge = newBridge()
+            peers.forEach { bridge.enablePm(it) }
+        }
     }
 
     // ---- private messages ----
@@ -200,6 +216,110 @@ class AgeScriptBridgeTest {
         assertFalse(alice.bridge.retryPmHandshake("bob"))
         // Never turned on for carol.
         assertFalse(alice.bridge.retryPmHandshake("carol"))
+    }
+
+    // ---- after one side restarts ----
+
+    /** alice and bob in a private conversation with +AGE on both sides and its session up. */
+    private fun talking(): Triple<Net, Person, Person> {
+        val net = Net(); val alice = net.person("alice"); val bob = net.person("bob")
+        alice.bridge.enablePm("bob"); bob.bridge.enablePm("alice"); net.pump()
+        assertTrue(alice.bridge.pmReady("bob") && bob.bridge.pmReady("alice"))
+        return Triple(net, alice, bob)
+    }
+
+    /**
+     * Of alice and bob, the one who sends the first handshake line when both start fresh (the
+     * lower fingerprint) and then the other when [starterFirst], or the other way round.
+     */
+    private fun roles(alice: Person, bob: Person, starterFirst: Boolean): Pair<Person, Person> {
+        val aliceStarts = alice.bridge.myFp.lowercase() < bob.bridge.myFp.lowercase()
+        return if (aliceStarts == starterFirst) alice to bob else bob to alice
+    }
+
+    /** Retries on both sides while either isn't ready, as the host's timer does, a few times at most. */
+    private fun Net.retry(a: Person, b: Person) = repeat(3) {
+        if (!a.bridge.pmReady(b.nick)) { a.bridge.retryPmHandshake(b.nick); pump() }
+        if (!b.bridge.pmReady(a.nick)) { b.bridge.retryPmHandshake(a.nick); pump() }
+    }
+
+    /** Each writes to the other, and each reads it. */
+    private fun Net.bothWays(a: Person, b: Person, tag: String) {
+        a.bridge.sendOrHoldPm(b.nick, "$tag from ${a.nick}"); pump()
+        b.bridge.sendOrHoldPm(a.nick, "$tag from ${b.nick}"); pump()
+        assertTrue(b.heard.toString(), "${a.nick} ${a.nick}: $tag from ${a.nick}" in b.heard)
+        assertTrue(a.heard.toString(), "${b.nick} ${b.nick}: $tag from ${b.nick}" in a.heard)
+        assertTrue(wire.none { tag in it })
+    }
+
+    @Test
+    fun aConversationComesBackWhenEitherSideRestarts() {
+        for (starterRestarts in listOf(true, false)) {
+            val (net, alice, bob) = talking()
+            val (gone, stayed) = roles(alice, bob, starterRestarts)
+            gone.restart(stayed.nick); net.pump()
+            net.retry(gone, stayed)
+            assertTrue("starter restarted: $starterRestarts", gone.bridge.pmReady(stayed.nick) && stayed.bridge.pmReady(gone.nick))
+            net.bothWays(gone, stayed, "after the restart")
+        }
+    }
+
+    @Test
+    fun aMessageThatCameWhileTheSessionWasLostIsSaidToBeUnreadable() {
+        for (starterRestarts in listOf(true, false)) {
+            val (net, alice, bob) = talking()
+            val (gone, stayed) = roles(alice, bob, starterRestarts)
+            // Restarted, and its announce lost, so the other side doesn't know yet.
+            gone.restart(stayed.nick); net.lose()
+            stayed.bridge.sendOrHoldPm(gone.nick, "lost on the way"); net.pump()
+            assertTrue(gone.heard.isEmpty())
+            assertTrue(gone.states.toString(), "${stayed.nick} UNREADABLE" in gone.states)
+            net.retry(gone, stayed)
+            assertTrue(gone.bridge.pmReady(stayed.nick) && stayed.bridge.pmReady(gone.nick))
+            // The other side is told the conversation was made again, as what it sent may not have arrived.
+            assertTrue(stayed.states.toString(), "${gone.nick} RENEWED" in stayed.states)
+            net.bothWays(gone, stayed, "once it's back")
+        }
+    }
+
+    @Test
+    fun anOldHandshakePlayedBackFromHistoryIsntTaken() {
+        val (net, alice, bob) = talking()
+        val (starter, other) = roles(alice, bob, starterFirst = true)
+        val oldHello = net.wire.first { it.startsWith("AGE HELLO ") }
+        // The one it was sent to restarts, and a bouncer plays the old handshake back to them.
+        other.restart(starter.nick); net.lose()
+        other.bridge.onAgeLine(starter.nick, starter.nick, oldHello, live = false); net.pump()
+        assertFalse(other.bridge.pmReady(starter.nick))
+        net.retry(other, starter)
+        net.bothWays(other, starter, "after the replay")
+    }
+
+    @Test
+    fun anOldHandshakeSentAgainDoesntUndoTheSession() {
+        val (net, alice, bob) = talking()
+        val (starter, other) = roles(alice, bob, starterFirst = true)
+        val oldHello = net.wire.first { it.startsWith("AGE HELLO ") }
+        net.bothWays(starter, other, "before")
+        net.send(starter.nick, other.nick, oldHello); net.pump()
+        net.bothWays(starter, other, "after")
+    }
+
+    @Test
+    fun aSessionThatNoLongerMatchesIsMadeAgain() {
+        val (net, alice, bob) = talking()
+        val (starter, other) = roles(alice, bob, starterFirst = true)
+        val oldHello = net.wire.first { it.startsWith("AGE HELLO ") }
+        // The other side restarts and the session comes back; then the first session's handshake
+        // comes again, live, as a server could send it, and the other side takes it.
+        other.restart(starter.nick); net.pump(); net.retry(other, starter)
+        net.bothWays(starter, other, "second session")
+        net.send(starter.nick, other.nick, oldHello); net.pump()
+        // What doesn't decrypt is said, and the session is made again.
+        starter.bridge.sendOrHoldPm(other.nick, "unreadable"); net.pump()
+        net.retry(starter, other)
+        net.bothWays(starter, other, "made again")
+        assertTrue(net.wire.none { "unreadable" in it })
     }
 
     @Test

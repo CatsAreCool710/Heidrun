@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">+AGE-versleuteling opzetten met %1$s…</string>
     <string name="vm_age_established">+AGE-versleuteling opgezet met %1$s. Berichten zijn end-to-end versleuteld.</string>
     <string name="vm_age_failed">+AGE-versleuteling met %1$s mislukt: %2$s. Berichten zijn NIET versleuteld.</string>
+    <string name="vm_age_unreadable">Een +AGE-bericht van %1$s kon niet worden ontsleuteld: het versleutelde gesprek met hen is aan deze kant verloren gegaan, zoals wanneer Heidrun opnieuw start, of past niet meer bij dat van hen. Het wordt opnieuw opgezet. Vraag hen het opnieuw te sturen zodra het is opgezet.</string>
+    <string name="vm_age_renewed">+AGE-versleuteling met %1$s is opnieuw opgezet, omdat hun kant die kwijt was. Berichten die je hen vlak daarvoor stuurde, zijn misschien niet aangekomen.</string>
     <string name="vm_age_unavailable">+AGE is niet beschikbaar op dit netwerk.</string>
     <string name="vm_age_none_pending">+AGE: geen identiteiten die op een beslissing wachten.</string>
     <string name="vm_age_pending_list">+AGE wacht op een beslissing:</string>

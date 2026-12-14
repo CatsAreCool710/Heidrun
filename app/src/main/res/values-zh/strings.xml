@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">正在与 %1$s 建立 +AGE 加密…</string>
     <string name="vm_age_established">已与 %1$s 建立 +AGE 加密。消息将端到端加密。</string>
     <string name="vm_age_failed">与 %1$s 的 +AGE 加密失败：%2$s。消息未加密。</string>
+    <string name="vm_age_unreadable">无法解密来自 %1$s 的一条 +AGE 消息：与对方的加密对话在这一端丢失了（例如 Heidrun 重新启动时），或已与对方的不一致。正在重新建立。建立后请对方再发一次。</string>
+    <string name="vm_age_renewed">由于对方那一端丢失了加密，已与 %1$s 重新建立 +AGE 加密。之前刚发出的消息可能没有送达。</string>
     <string name="vm_age_unavailable">此网络不支持 +AGE。</string>
     <string name="vm_age_none_pending">+AGE：没有等待处理的身份。</string>
     <string name="vm_age_pending_list">+AGE 等待处理：</string>

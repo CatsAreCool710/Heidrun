@@ -2660,6 +2660,8 @@
     <string name="vm_age_negotiating">+AGE-Verschlüsselung mit %1$s wird aufgebaut…</string>
     <string name="vm_age_established">+AGE-Verschlüsselung mit %1$s aufgebaut. Nachrichten sind Ende-zu-Ende-verschlüsselt.</string>
     <string name="vm_age_failed">+AGE-Verschlüsselung mit %1$s fehlgeschlagen: %2$s. Nachrichten sind NICHT verschlüsselt.</string>
+    <string name="vm_age_unreadable">Eine +AGE-Nachricht von %1$s konnte nicht entschlüsselt werden: Die verschlüsselte Unterhaltung mit ihnen ging auf dieser Seite verloren, etwa durch einen Neustart von Heidrun, oder passt nicht mehr zu ihrer. Sie wird neu aufgebaut. Bitte sie, die Nachricht erneut zu senden, sobald sie aufgebaut ist.</string>
+    <string name="vm_age_renewed">+AGE-Verschlüsselung mit %1$s wurde neu aufgebaut, da sie auf ihrer Seite verloren gegangen war. Nachrichten, die du ihnen kurz davor gesendet hast, sind möglicherweise nicht angekommen.</string>
     <string name="vm_age_unavailable">+AGE ist in diesem Netzwerk nicht verfügbar.</string>
     <string name="vm_age_none_pending">+AGE: keine Identitäten warten auf eine Entscheidung.</string>
     <string name="vm_age_pending_list">+AGE wartet auf eine Entscheidung:</string>

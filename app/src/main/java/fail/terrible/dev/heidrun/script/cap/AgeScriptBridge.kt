@@ -70,8 +70,11 @@ class AgeScriptBridge(
     private val debug: (String) -> Unit = {},
     /**
      * PM handshake state changes for the UI to surface (fail-loud instead of a silent stall).
-     * [state] is one of "NEGOTIATING", "ESTABLISHED", "FAILED"; [detail] is a short human reason for
-     * FAILED. Fired only on an actual change, so callers can print one status line per transition.
+     * [state] is one of "NEGOTIATING", "ESTABLISHED", "FAILED"; "UNREADABLE" when a message from
+     * them couldn't be read, as our session was lost or no longer matches theirs, and it's being
+     * made again; "RENEWED" when they made it again, so what we sent just before may not have
+     * reached them. [detail] is a short human reason for FAILED. Fired only on an actual change,
+     * so callers can print one status line per transition.
      */
     private val onPmState: (peerNick: String, state: String, detail: String) -> Unit = { _, _, _ -> },
     /**
@@ -249,13 +252,21 @@ class AgeScriptBridge(
     // ---- 1:1 PM sessions (X3DH handshake + double ratchet) ---------------------
     // A +AGE private conversation keeps a per-peer ratchet established by a 2-message handshake
     // (HELLO/ACK). The deterministic initiator (lower fingerprint) sends HELLO once both sides have
-    // exchanged identities. Sessions are in-memory: a restart re-handshakes on the next enable.
+    // exchanged identities. Sessions are in-memory, so a side that restarts has none while the other
+    // still has one. It gets the other's identity again (a live announce is answered while a session
+    // is up), or a message it can't read, and then sends a HELLO of its own, whichever side it is; a
+    // HELLO with an ephemeral not seen before makes the session again. See age-handshake-spec.md 6.
     private class PmSession(val peerNick: String, val peerFp: String) {
-        var ekSelf: AgeHandshake.Ephemeral? = null   // our HELLO ephemeral (initiator side)
+        var ekSelf: AgeHandshake.Ephemeral? = null   // our HELLO ephemeral, while our HELLO waits for its ACK
         var ackEk: AgeHandshake.Ephemeral? = null    // our ACK ephemeral (responder side), kept so a
                                                      // retried HELLO can be re-ACKed without a rebuild
+        var peerEkA: ByteArray? = null               // the HELLO ephemeral our responder session was made from
+        /** HELLO ephemerals already answered, so the same HELLO sent again never makes a session anew. */
+        val seenEkA = LinkedHashSet<String>()
         var ratchet: AgeRatchet? = null
         var helloSent = false
+        /** When we last answered their announce with ours, so two sides with sessions don't trade them forever. */
+        var identAnsweredMs = 0L
     }
     private val pmPeers = HashSet<String>()
     // Peers whose +AGE IDENT we have received LIVE on the wire this session, mapped to the exact
@@ -280,7 +291,7 @@ class AgeScriptBridge(
     private fun pmState(peerNick: String, state: String, detail: String = "") {
         when (state) {
             "FAILED" -> pmVerifyFailed.add(peerNick)        // deterministic: stop the retry loop
-            "ESTABLISHED" -> pmVerifyFailed.remove(peerNick) // recovered (e.g. peer fixed its identity)
+            "ESTABLISHED", "RENEWED" -> pmVerifyFailed.remove(peerNick) // recovered (e.g. peer fixed its identity)
         }
         if (pmLastState[peerNick] == state) return
         pmLastState[peerNick] = state
@@ -366,8 +377,12 @@ class AgeScriptBridge(
         pmByNick.remove(peerNick)?.let { pmByFp.remove(it.peerFp) }
     }
 
-    /** True once the ratchet with [peerNick] is established (handshake complete). */
-    fun pmReady(peerNick: String): Boolean = pmByNick[peerNick]?.ratchet != null
+    /**
+     * True once the ratchet with [peerNick] is established (handshake complete), and no new
+     * handshake is under way: while one is, what's typed waits for it, as the ratchet it would
+     * go by is the one being replaced.
+     */
+    fun pmReady(peerNick: String): Boolean = pmByNick[peerNick]?.let { it.ratchet != null && it.ekSelf == null } == true
 
     /**
      * Re-drive an incomplete PM handshake; the host calls this on a timer while it returns true.
@@ -389,9 +404,9 @@ class AgeScriptBridge(
                 val hello = if (pub != null) runCatching { AgeHandshake.buildHello(p, me, s.ekSelf!!, pub.dhPub) }.getOrNull() else null
                 if (hello != null) { emit(peerNick, "AGE HELLO ${AgeCodec.b64(hello)}"); debug("retry $peerNick re-sent HELLO") }
             }
-            // We have the peer's live key but haven't emitted HELLO yet (initiator that hadn't fired, or
-            // a session not built): drive it. onPmIdent is a no-op for the responder side.
-            liveFp != null -> { debug("retry $peerNick drive from liveFp"); onPmIdent(peerNick, liveFp) }
+            // We have the peer's live key but no session and no HELLO out: drive it. By now the initiator's
+            // HELLO would have come, so they may hold a session we lost: send ours, whichever side we are.
+            liveFp != null -> { debug("retry $peerNick drive from liveFp"); onPmIdent(peerNick, liveFp, anyRole = true) }
             else -> debug("retry $peerNick awaiting peer IDENT")
         }
         return true
@@ -409,7 +424,7 @@ class AgeScriptBridge(
      * handshake completes.
      */
     fun sendOrHoldPm(peerNick: String, text: String): PmSend {
-        if (pmByNick[peerNick]?.ratchet != null)
+        if (pmReady(peerNick))
             return if (sendPm(peerNick, text)) PmSend.SENT else PmSend.FAILED
         synchronized(outboxLock) {
             pmOutbox.getOrPut(peerNick) { mutableListOf() }.add(Held(System.currentTimeMillis(), text))
@@ -449,8 +464,11 @@ class AgeScriptBridge(
     private fun pmSessionFor(peerNick: String, peerFp: String): PmSession =
         pmByFp[peerFp] ?: PmSession(peerNick, peerFp).also { pmByFp[peerFp] = it; pmByNick[peerNick] = it }
 
-    /** On a PM peer's IDENT: if we are the deterministic initiator, send HELLO. */
-    private fun onPmIdent(peerNick: String, peerFp: String) {
+    /**
+     * On a PM peer's IDENT: if we are the deterministic initiator, send HELLO. With [anyRole], send
+     * it whichever side we are: the peer may hold a session we lost, and won't start one.
+     */
+    private fun onPmIdent(peerNick: String, peerFp: String, anyRole: Boolean = false) {
         if (peerNick !in pmPeers) return
         // Only with the key pinned for this nick: one announced here earlier may since have been
         // pinned for another nick, or belong to someone who changed nick onto this one.
@@ -458,20 +476,42 @@ class AgeScriptBridge(
         val s = pmSessionFor(peerNick, peerFp)
         if (s.ratchet != null || s.helloSent) return
         val initiator = myFp.lowercase() < peerFp.lowercase()
-        debug("onPmIdent $peerNick fp=${peerFp.take(8)} initiator=$initiator")
-        if (initiator) {
-            val pub = store.lookupByFingerprint(peerFp) ?: run { debug("onPmIdent $peerNick NO PIN for fp"); return }
-            val ek = AgeHandshake.newEphemeral(p)
-            s.ekSelf = ek; s.helloSent = true
-            val hello = runCatching { AgeHandshake.buildHello(p, me, ek, pub.dhPub) }.getOrNull()
-                ?: run { debug("onPmIdent $peerNick buildHello FAILED"); return }
-            emit(peerNick, "AGE HELLO ${AgeCodec.b64(hello)}")
-            debug("onPmIdent $peerNick HELLO sent")
-        }
+        debug("onPmIdent $peerNick fp=${peerFp.take(8)} initiator=$initiator anyRole=$anyRole")
+        if (initiator || anyRole) sendNewHello(peerNick, s)
     }
 
-    private fun onPmHello(peerNick: String, line: String) {
+    /** Start a handshake with [s]'s peer: a HELLO with a new ephemeral, kept until its ACK comes. */
+    private fun sendNewHello(peerNick: String, s: PmSession) {
+        val pub = store.lookupByFingerprint(s.peerFp) ?: run { debug("hello $peerNick NO PIN for fp"); return }
+        val ek = AgeHandshake.newEphemeral(p)
+        val hello = runCatching { AgeHandshake.buildHello(p, me, ek, pub.dhPub) }.getOrNull()
+            ?: run { debug("hello $peerNick buildHello FAILED"); return }
+        s.ekSelf = ek; s.helloSent = true
+        emit(peerNick, "AGE HELLO ${AgeCodec.b64(hello)}")
+        debug("hello $peerNick HELLO sent")
+    }
+
+    /**
+     * Something from [peerNick] came live that our session with them can't read: an `AGE PM`
+     * while we have none, as after Heidrun restarted, or one our session doesn't decrypt. Say so
+     * once, and make the session again with the key pinned for them, unless a HELLO of ours is
+     * already out. It doesn't take our session away: only their ACK replaces it.
+     */
+    private fun pmSessionLost(peerNick: String) {
+        if (peerNick !in pmPeers || peerNick in pmVerifyFailed) return
+        val fp = store.fingerprintForNick(peerNick)?.takeIf { pinnedFor(peerNick, it) }
+            ?: run { debug("lost $peerNick no pinned key"); return }
+        pmState(peerNick, "UNREADABLE")
+        val s = pmSessionFor(peerNick, fp)
+        if (s.ekSelf == null) sendNewHello(peerNick, s)
+    }
+
+    private fun onPmHello(peerNick: String, line: String, live: Boolean) {
         if (peerNick !in pmPeers) { debug("onPmHello $peerNick IGNORED not-pm-enabled"); return }
+        // A handshake played back from history is one the peer made earlier, whose ephemeral they
+        // may no longer have: answering it would make a session they don't share. A live one is
+        // sent again by them until it's answered.
+        if (!live) { debug("onPmHello $peerNick IGNORED history"); return }
         val blob = runCatching { AgeCodec.unb64(line.split(' ').getOrNull(2).orEmpty()) }.getOrNull()
             ?: run { debug("onPmHello $peerNick bad blob"); pmState(peerNick, "FAILED", "malformed HELLO"); return }
         // If we already pinned this peer (via their IDENT), require the HELLO to carry that same identity,
@@ -486,49 +526,80 @@ class AgeScriptBridge(
         val peerFp = AgeFingerprint.hex(AgeFingerprint.of(p, peerId))
         if (heldForUser(peerNick, peerNick, peerId)) return
         val s = pmSessionFor(peerNick, peerFp)
-        // Retry path: we already established this responder session but the initiator is HELLOing again,
-        // which means our ACK never reached them. Re-send the SAME ACK (same stored ephemeral) so they
-        // can finish; do NOT rebuild the ratchet, which would desync our established session.
+        // Retry path: the HELLO our responder session was made from, sent again, which means our ACK
+        // never reached them. Re-send the SAME ACK (same stored ephemeral) so they can finish; do NOT
+        // rebuild the ratchet, which would desync our established session.
         val existingEk = s.ackEk
-        if (s.ratchet != null && existingEk != null) {
+        if (s.ratchet != null && existingEk != null && s.peerEkA?.let { p.constantTimeEquals(it, opened.ekAPub) } == true) {
             val ack = runCatching { AgeHandshake.buildAck(p, me, existingEk, peerId, opened.ekAPub) }.getOrNull()
                 ?: run { debug("onPmHello $peerNick re-buildAck FAILED"); return }
             emit(peerNick, "AGE ACK ${AgeCodec.b64(ack)}")
             debug("onPmHello $peerNick duplicate HELLO, re-sent ACK")
             return
         }
+        // A HELLO answered before, for a session since made again: a copy of an old one.
+        val ekAHex = AgeCodec.b64(opened.ekAPub)
+        if (ekAHex in s.seenEkA) { debug("onPmHello $peerNick IGNORED old HELLO"); return }
+        // Both sent a HELLO at once: the lower fingerprint's goes ahead, so the other side lets
+        // its own go and answers. Ours is answered by them.
+        if (s.ekSelf != null && myFp.lowercase() < peerFp.lowercase()) { debug("onPmHello $peerNick IGNORED, ours goes ahead"); return }
+        // A new HELLO while we have a session: they lost theirs, as when Heidrun restarts, and are
+        // making it again. Ours is replaced, as what it would send they can no longer read.
+        val renewed = s.ratchet != null
         val ek = AgeHandshake.newEphemeral(p)
-        s.ackEk = ek
-        s.ratchet = runCatching { AgeHandshake.responderSession(p, me, ek, peerId.dhPub, opened.ekAPub) }.getOrNull()
+        val ratchet = runCatching { AgeHandshake.responderSession(p, me, ek, peerId.dhPub, opened.ekAPub) }.getOrNull()
             ?: run { debug("onPmHello $peerNick responderSession FAILED"); pmState(peerNick, "FAILED", "key agreement failed"); return }
         val ack = runCatching { AgeHandshake.buildAck(p, me, ek, peerId, opened.ekAPub) }.getOrNull()
             ?: run { debug("onPmHello $peerNick buildAck FAILED"); pmState(peerNick, "FAILED", "key agreement failed"); return }
+        s.ackEk = ek
+        s.peerEkA = opened.ekAPub
+        s.seenEkA.add(ekAHex)
+        if (s.seenEkA.size > 32) s.seenEkA.remove(s.seenEkA.first())
+        s.ratchet = ratchet
+        // Any HELLO of ours is let go: this is the session now.
+        s.ekSelf = null; s.helloSent = false
         emit(peerNick, "AGE ACK ${AgeCodec.b64(ack)}")
         debug("onPmHello $peerNick ratchet up, ACK sent")
-        pmState(peerNick, "ESTABLISHED")
+        pmState(peerNick, if (renewed) "RENEWED" else "ESTABLISHED")
         flushPmOutboxRatchet(peerNick)   // ratchet is up: deliver anything we held during the handshake
     }
 
-    private fun onPmAck(peerNick: String, line: String) {
+    private fun onPmAck(peerNick: String, line: String, live: Boolean) {
+        // As for HELLO: an ACK from history is for a handshake of before, never the one now.
+        if (!live) { debug("onPmAck $peerNick IGNORED history"); return }
         val s = pmByNick[peerNick] ?: run { debug("onPmAck $peerNick no session"); return }
         val ek = s.ekSelf ?: run { debug("onPmAck $peerNick no ekSelf (not our HELLO / already acked)"); return }
         val pub = store.lookupByFingerprint(s.peerFp)
             ?: run { debug("onPmAck $peerNick no pin for peerFp"); pmState(peerNick, "FAILED", "peer identity unknown"); return }
         val blob = runCatching { AgeCodec.unb64(line.split(' ').getOrNull(2).orEmpty()) }.getOrNull()
             ?: run { debug("onPmAck $peerNick bad blob"); pmState(peerNick, "FAILED", "malformed ACK"); return }
-        val ekBPub = runCatching { AgeHandshake.openAck(p, me, blob, pub.sigPub, ek.pub) }.getOrNull()
-            ?: run { debug("onPmAck $peerNick openAck FAILED"); pmState(peerNick, "FAILED", "couldn't verify peer identity"); return }
+        val opened = runCatching { AgeHandshake.openAck(p, me, blob, pub.sigPub, ek.pub) }
+        val ekBPub = opened.getOrNull() ?: run {
+            // Signed by them, for a HELLO of ours before this one: a late copy, not a failure.
+            if ((opened.exceptionOrNull() as? fail.terrible.dev.heidrun.crypto.AgeException)?.message == "ack: transcript mismatch") {
+                debug("onPmAck $peerNick IGNORED ACK for an earlier HELLO"); return
+            }
+            debug("onPmAck $peerNick openAck FAILED"); pmState(peerNick, "FAILED", "couldn't verify peer identity"); return
+        }
         s.ratchet = runCatching { AgeHandshake.initiatorSession(p, me, ek, pub.dhPub, ekBPub) }.getOrNull()
             ?: run { debug("onPmAck $peerNick initiatorSession FAILED"); pmState(peerNick, "FAILED", "key agreement failed"); return }
         s.ekSelf = null
+        s.ackEk = null; s.peerEkA = null
         debug("onPmAck $peerNick ratchet up")
         pmState(peerNick, "ESTABLISHED")
         flushPmOutboxRatchet(peerNick)   // ratchet is up: deliver anything we held during the handshake
     }
 
-    private fun onPmMessage(peerNick: String, line: String) {
-        val s = pmByNick[peerNick] ?: run { debug("onPmMessage $peerNick no session"); return }
+    private fun onPmMessage(peerNick: String, line: String, live: Boolean) {
+        val s = pmByNick[peerNick] ?: run {
+            // They have a session with us and we don't: ours was lost, as when Heidrun restarts. Played
+            // back from history, it's from a session of before, and is skipped.
+            debug("onPmMessage $peerNick no session")
+            if (live) pmSessionLost(peerNick)
+            return
+        }
         val r = s.ratchet ?: run {
+            if (!live) { debug("onPmMessage $peerNick DROPPED history, ratchet-not-up"); return }
             // The peer sent us an encrypted PM, so THEIR ratchet is up - they got our HELLO and sent an
             // ACK we never completed (lost, or it lost a race). Re-send our SAME HELLO to prompt a fresh
             // ACK so we can catch up. Reusing ekSelf keeps the handshake keys identical, so the peer's
@@ -540,10 +611,13 @@ class AgeScriptBridge(
                 if (hello != null) {
                     emit(peerNick, "AGE HELLO ${AgeCodec.b64(hello)}")
                     debug("onPmMessage $peerNick ratchet-not-up: re-sent HELLO to recover")
+                    // This message was sent by a session we don't have yet, and is gone: say so.
+                    pmState(peerNick, "UNREADABLE")
                     return
                 }
             }
             debug("onPmMessage $peerNick DROPPED ratchet-not-up")
+            pmSessionLost(peerNick)
             return
         }
         val t = line.split(' ')   // AGE PM <b64 headerDhPub> <pn> <n> <b64 ct>
@@ -555,7 +629,13 @@ class AgeScriptBridge(
             runCatching { AgeCodec.unb64(t[5]) }.getOrNull() ?: return,
         )
         val pt = runCatching { r.decrypt(msg, pmAd(s.peerFp)) }.getOrNull()
-            ?: run { debug("onPmMessage $peerNick decrypt FAILED"); return }
+            ?: run {
+                // Live, from a session that doesn't match ours, as when the other side took an old
+                // handshake for a new one: the session is made again. A copy played back is skipped.
+                debug("onPmMessage $peerNick decrypt FAILED")
+                if (live) pmSessionLost(peerNick)
+                return
+            }
         debug("onPmMessage $peerNick delivered")
         deliverChat(peerNick, peerNick, pt.decodeToString())
     }
@@ -779,7 +859,7 @@ class AgeScriptBridge(
      * [channel] the IRC target. Returns true if the line was an +AGE wire line we consumed (so the
      * caller can suppress it from the chat view).
      */
-    fun onAgeLine(channel: String, from: String, line: String): Boolean {
+    fun onAgeLine(channel: String, from: String, line: String, live: Boolean = true): Boolean {
         val sub = line.substringAfter("AGE ", "").substringBefore(' ')
         when (sub) {
             "FRAG" -> onFragChunk(channel, from, line)   // reassemble, then re-dispatch the whole line
@@ -791,16 +871,16 @@ class AgeScriptBridge(
                 if (!senderFp.equals(myFp, ignoreCase = true)) caps.onWireMessage(channel, line)
             }
             "DEAL" -> caps.onWireDeal(line)
-            "HELLO" -> { activeChannel = channel; onPmHello(channel, line) }
-            "ACK" -> { activeChannel = channel; onPmAck(channel, line) }
-            "PM" -> { activeChannel = channel; onPmMessage(channel, line) }
+            "HELLO" -> { activeChannel = channel; onPmHello(channel, line, live) }
+            "ACK" -> { activeChannel = channel; onPmAck(channel, line, live) }
+            "PM" -> { activeChannel = channel; onPmMessage(channel, line, live) }
             "CHAT" -> {
                 activeChannel = channel
                 caps.decryptChat(channel, line)?.let { (fp, text) ->
                     if (!fp.equals(myFp, ignoreCase = true)) deliverChat(channel, roster[channel]?.get(fp) ?: from, text)
                 }
             }
-            "IDENT" -> AgeIdent.parse(p, line)?.let { parsed -> onIdent(channel, from, parsed.identity) }
+            "IDENT" -> AgeIdent.parse(p, line)?.let { parsed -> onIdent(channel, from, parsed.identity, live) }
             "INVITE" -> onInviteChunk(line)
             "REKEY" -> { /* epoch bump handled inside AgeChannel on next decrypt; no-op here */ }
             else -> return false   // "AGE " prefix but not one of ours — leave it for the chat view
@@ -809,7 +889,7 @@ class AgeScriptBridge(
     }
 
     /** [from] announced [identity] on [channel]: taken, or held for the user to decide. */
-    private fun onIdent(channel: String, from: String, identity: AgePublicIdentity) {
+    private fun onIdent(channel: String, from: String, identity: AgePublicIdentity, live: Boolean = true) {
         // A conflicting key is NOT pinned; hold it and ask the user. Everything in takeIdent is
         // skipped for this announce, so an unaccepted key never enters the roster and never
         // gets sealed to or verified against.
@@ -817,11 +897,14 @@ class AgeScriptBridge(
         // announce after we change nick, or someone sending it back to us, is nothing to decide.
         val ours = AgeFingerprint.hex(AgeFingerprint.of(p, identity)).equals(myFp, ignoreCase = true)
         if (!ours && heldForUser(channel, from, identity)) return
-        takeIdent(channel, from, identity)
+        takeIdent(channel, from, identity, live)
     }
 
-    /** [identity] is pinned for [from], who announced it on [channel]: use it there. */
-    private fun takeIdent(channel: String, from: String, identity: AgePublicIdentity) {
+    /**
+     * [identity] is pinned for [from], who announced it on [channel]: use it there. Played back
+     * from history ([live] false), it's pinned, but says nothing of whether they're here now.
+     */
+    private fun takeIdent(channel: String, from: String, identity: AgePublicIdentity, live: Boolean = true) {
         if (activeChannel.isEmpty()) activeChannel = channel        // first contact sets the game channel
         val fp = AgeFingerprint.hex(AgeFingerprint.of(p, identity))
         caps.addMember(channel, fp)                                 // key off the ARRIVAL channel, not a stale one
@@ -839,7 +922,7 @@ class AgeScriptBridge(
                 announceIdent(channel)
             }
             onChatPeer(channel, fp, from)
-            liveIdentFp[channel] = fp   // a live IDENT: peer is online now with this exact key
+            if (live) liveIdentFp[channel] = fp   // a live IDENT: peer is online now with this exact key
             debug("recv IDENT from=$from chan=$channel fp=${fp.take(8)} pmEnabled=${channel in pmPeers}")
             if (!isPmName(channel)) {
                 // A +AGE peer announced on a channel. Nudge scripts (e.g. poker) so they can
@@ -857,7 +940,18 @@ class AgeScriptBridge(
                 }
             }
             if (channel in pmPeers) {
-                onPmIdent(channel, fp)
+                if (live) {
+                    // With a session up, answer with ours: they may have lost theirs, as when Heidrun
+                    // restarts, and need to know we're here to make it again. Not more than once in
+                    // 30 seconds, so two sides that both have one don't answer each other for ever.
+                    val s = pmByNick[channel]
+                    val now = System.currentTimeMillis()
+                    if (s?.ratchet != null && s.peerFp.equals(fp, ignoreCase = true) && now - s.identAnsweredMs >= IDENT_ANSWER_MS) {
+                        s.identAnsweredMs = now
+                        announceIdent(channel)
+                    }
+                    onPmIdent(channel, fp)
+                }
             } else if (isPmName(channel) && channel !in chatChannels && pmInterestNotified.add(channel)) {
                 // The peer wants +AGE with us but we haven't turned it on. Prompt once so the
                 // user can enable it, instead of silently swallowing their identity.
@@ -991,5 +1085,7 @@ class AgeScriptBridge(
 
     private companion object {
         const val INVITE_TTL_MS = 6L * 60 * 60 * 1000   // 6h
+        /** How soon a private conversation's announce is answered again with ours. */
+        const val IDENT_ANSWER_MS = 30_000L
     }
 }

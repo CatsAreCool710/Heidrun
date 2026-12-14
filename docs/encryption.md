@@ -28,7 +28,9 @@ If someone's identity changes later, Heidrun doesn't accept it silently. It tell
 
 The same happens when an identity Heidrun remembers for one nick is announced by another nick. It may be that person with a new nick, or that person using someone else's nick, so Heidrun says whose identity it is and waits for you to decide. When you see someone change nick, in a channel you share or in your query with them, their identity goes to the new nick with them and nothing is asked, unless Heidrun remembers a different identity for the new nick.
 
-+AGE works between Heidrun and HexDroid.
+In a private conversation, +AGE's keys are kept while Heidrun is running. When Heidrun restarts on either side, +AGE sets itself up again as soon as either of you writes. A message sent to you while your side had lost it can't be read: Heidrun says so, and you can ask them to send it again. The other side is told +AGE was set up again, as what they sent just before may not have reached you.
+
++AGE works between Heidrun and HexDroid. With HexDroid, or Heidrun before version 1.9.9, on the other side, +AGE doesn't set itself up again after a restart: turn it off and on again on both sides.
 
 ## +AGM: a shared key, for channels
 

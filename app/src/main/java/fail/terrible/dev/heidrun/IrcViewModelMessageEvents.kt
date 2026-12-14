@@ -271,7 +271,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 else ageBridgeFor(netId)?.enablePm(ageConv)
             }
             if (ev.text.startsWith("AGE ")) {
-                if (!ageIgnored) onAgeWireLine(netId, ageConv, ev.from, ev.text)
+                if (!ageIgnored) onAgeWireLine(netId, ageConv, ev.from, ev.text, live = !ev.isHistory)
                 // Never render raw +AGE protocol in the buffer, even if the bridge was momentarily
                 // unavailable when the line arrived (it retries, so key agreement recovers). Only
                 // what has a protocol line's shape: text that starts "AGE PM" is someone's message.

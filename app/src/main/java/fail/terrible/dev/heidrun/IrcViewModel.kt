@@ -1569,8 +1569,6 @@ class IrcViewModel(
             val hasReplyTagCap = client.hasCap("message-tags")
             val isChannel      = buffer.isNotEmpty() && buffer[0] in LIKELY_CHANNEL_PREFIXES
 
-            if (encryptionRemovedHoldsBack(networkId, buffer)) return@launch
-
             // The local echo mirrors the wire: one line per PRIVMSG, so each matches its echo and
             // any later replay of it.
             val sentChunks = mutableListOf<String>()

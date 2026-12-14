@@ -1068,9 +1068,6 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     client.e2eCodec = fail.terrible.dev.heidrun.crypto.E2eCodec(netId, e2eKeyStore)
     client.otr = otrBridgeFor(netId)
     client.otrIgnored = { nick, userHost -> isIgnoredSender(netId, nick, IgnoreType.PRIVATE, userHost) }
-    // Where +AGE or +AGM was on before both were removed: the first message is held back, and why said.
-    client.encryptionRemovedFor = { tgt -> removedEncryption.pending(netId, tgt) != null && localEncryption(netId, tgt) == null }
-    client.encryptionRemovedRefused = { tgt -> sayEncryptionRemoved(netId, tgt, notSent = true) }
     val thisClient = client
     val rt = NetRuntime(netId = netId, client = client, myNick = cfg.nick, suppressMotd = _state.value.settings.hideMotdOnConnect)
     rt.boundNetwork = chosenNetwork

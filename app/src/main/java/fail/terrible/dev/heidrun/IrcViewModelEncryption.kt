@@ -93,23 +93,13 @@ fun IrcViewModel.setE2eBlowfishPassphrase(networkId: String, target: String, pas
 /**
  * Says once, in [target]'s conversation and out loud, that +AGE or +AGM was on there, that both
  * were removed and that its messages are no longer encrypted. Not said where FiSH or
- * Off-the-Record encrypts it now. [notSent] when it's said instead of sending a message. True
- * when it was said now.
+ * Off-the-Record encrypts it now.
  */
-internal fun IrcViewModel.sayEncryptionRemoved(netId: String, target: String, notSent: Boolean): Boolean {
-    val scheme = removedEncryption.pending(netId, target) ?: return false
+internal fun IrcViewModel.sayEncryptionRemoved(netId: String, target: String) {
+    val scheme = removedEncryption.pending(netId, target) ?: return
     removedEncryption.said(netId, target)
-    if (localEncryption(netId, target) != null) return false
-    val text = appContext.getString(
-        if (notSent) R.string.vm_encryption_removed_not_sent else R.string.vm_encryption_removed, scheme, target)
+    if (localEncryption(netId, target) != null) return
+    val text = appContext.getString(R.string.vm_encryption_removed, scheme, target)
     append(resolveBufferKey(netId, target), from = null, text = "*** $text", isLocal = true, doNotify = false)
     if (AppVisibility.isForeground) android.os.Handler(android.os.Looper.getMainLooper()).post { feedback(text, Feedback.ERROR) }
-    return true
 }
-
-/**
- * True, having said why, when a message to [target] isn't sent as +AGE or +AGM was on there
- * before both were removed: once, so it isn't sent unencrypted unawares. Sent again, it goes.
- */
-internal fun IrcViewModel.encryptionRemovedHoldsBack(netId: String, target: String): Boolean =
-    sayEncryptionRemoved(netId, target, notSent = true)

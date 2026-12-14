@@ -2628,7 +2628,6 @@
     <string name="vm_otr_unencrypted">Наступне повідомлення від %1$s надійшло незашифрованим.</string>
     <string name="vm_nick_change_encryption_off">%1$s тепер %2$s. Шифрування з %2$s не ввімкнено: те, що ви надсилаєте, не шифрується, доки ви не ввімкнете його знову.</string>
     <string name="vm_encryption_removed">Шифрування %1$s вилучено з Heidrun. Повідомлення для %2$s більше не шифруються.</string>
-    <string name="vm_encryption_removed_not_sent">Не надіслано: шифрування %1$s вилучено з Heidrun, і повідомлення для %2$s більше не шифруються. Надішліть його ще раз, щоб надіслати без шифрування.</string>
     <string name="vm_otr_smp_asked">%1$s хоче перевірити вас і питає: %2$s Відповідайте у «Шифруванні» або командою /otr auth з відповіддю.</string>
     <string name="vm_otr_smp_asked_secret">%1$s хоче перевірити вас спільним секретом. Відповідайте у «Шифруванні» або командою /otr auth із секретом.</string>
     <string name="vm_otr_smp_ok">%1$s перевірено.</string>

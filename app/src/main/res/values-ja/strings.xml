@@ -2628,7 +2628,6 @@
     <string name="vm_otr_unencrypted">%1$s からの次のメッセージは暗号化されずに届きました。</string>
     <string name="vm_nick_change_encryption_off">%1$s は %2$s になりました。%2$s との暗号化はオンになっていません。もう一度オンにするまで、送信する内容は暗号化されません。</string>
     <string name="vm_encryption_removed">%1$s 暗号化は Heidrun から削除されました。%2$s へのメッセージは暗号化されなくなりました。</string>
-    <string name="vm_encryption_removed_not_sent">送信されませんでした: %1$s 暗号化は Heidrun から削除され、%2$s へのメッセージは暗号化されなくなりました。暗号化せずに送るには、もう一度送信してください。</string>
     <string name="vm_otr_smp_asked">%1$s があなたを確認したいと、こう尋ねています: %2$s 暗号化画面か、/otr auth と答えで答えてください。</string>
     <string name="vm_otr_smp_asked_secret">%1$s が共有の秘密であなたを確認したがっています。暗号化画面か、/otr auth と秘密で答えてください。</string>
     <string name="vm_otr_smp_ok">%1$s は確認済みです。</string>

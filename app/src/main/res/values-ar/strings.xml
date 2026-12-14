@@ -2628,7 +2628,6 @@
     <string name="vm_otr_unencrypted">وصلت الرسالة التالية من %1$s بلا تشفير.</string>
     <string name="vm_nick_change_encryption_off">%1$s هو الآن %2$s. التشفير غير مفعّل مع %2$s: ما ترسله غير مشفّر إلى أن تفعّله من جديد.</string>
     <string name="vm_encryption_removed">أُزيل تشفير %1$s من Heidrun. لم تعد الرسائل إلى %2$s مشفّرة.</string>
-    <string name="vm_encryption_removed_not_sent">لم تُرسَل: أُزيل تشفير %1$s من Heidrun، ولم تعد الرسائل إلى %2$s مشفّرة. أرسلها مرة أخرى لإرسالها دون تشفير.</string>
     <string name="vm_otr_smp_asked">يريد %1$s التحقق منك، ويسأل: %2$s أجب في «التشفير» أو بالأمر /otr auth ثم الإجابة.</string>
     <string name="vm_otr_smp_asked_secret">يريد %1$s التحقق منك بسرّ مشترك بينكما. أجب في «التشفير» أو بالأمر /otr auth ثم السر.</string>
     <string name="vm_otr_smp_ok">تم التحقق من %1$s.</string>

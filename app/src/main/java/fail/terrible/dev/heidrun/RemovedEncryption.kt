@@ -26,7 +26,7 @@ import java.util.Locale
  * +AGE and +AGM were removed in 1.9.9. On the first start after the update, what they kept is
  * deleted: +AGE's identity, pinned keys, held messages and counters, the conversations it was on
  * in, and every +AGM key. Each conversation that had either on is remembered, so that it can say
- * once, when it's next shown or sent to, that its messages are no longer encrypted. It's done
+ * once, when it's next shown, that its messages are no longer encrypted. It's done
  * once and recorded; when storage fails, nothing is lost and it's tried again next start.
  */
 internal class RemovedEncryption(private val ctx: Context, private val secrets: SecretStore) {

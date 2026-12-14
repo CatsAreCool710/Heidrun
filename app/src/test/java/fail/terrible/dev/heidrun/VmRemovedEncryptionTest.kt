@@ -33,8 +33,8 @@ import java.io.File
 
 /**
  * +AGE and +AGM removed: on the first start after the update what they kept is deleted, and each
- * conversation that had one on says once that it's no longer encrypted before anything goes there
- * unencrypted.
+ * conversation that had one on says once, when it's shown, that it's no longer encrypted. Nothing
+ * sent there is held back.
  */
 class VmRemovedEncryptionTest : VmTest() {
     private val ctx: Context get() = ApplicationProvider.getApplicationContext()
@@ -59,7 +59,6 @@ class VmRemovedEncryptionTest : VmTest() {
     }
 
     private fun VmHarness.removed(scheme: String, target: String) = ctx.getString(R.string.vm_encryption_removed, scheme, target)
-    private fun VmHarness.notSent(scheme: String, target: String) = ctx.getString(R.string.vm_encryption_removed_not_sent, scheme, target)
     private fun VmHarness.count(name: String, text: String) = lines(name).count { text in it }
 
     @Test
@@ -96,16 +95,20 @@ class VmRemovedEncryptionTest : VmTest() {
     }
 
     @Test
-    fun theFirstMessageSentThereIsntSentAndSaysWhy() {
+    fun aMessageSentThereFromElsewhereGoesOut() {
         keptFromBefore()
         val h = app()
         h.vm.sendInput("/msg bob the secret", serverKey(h.netId))
-        h.waitFor { h.count("bob", h.notSent("+AGE", "bob")) == 1 }
-        // Sent again, it goes, and it's said no more.
-        h.vm.sendInput("/msg bob the secret", serverKey(h.netId))
         h.sent { it == "PRIVMSG bob :the secret" }
+        h.vm.sendInput("/notice #old a notice", serverKey(h.netId))
+        h.sent { it == "NOTICE #old :a notice" }
+        h.vm.scriptSendMessage(h.netId, "#agm", "from a script")
+        h.sent { it == "PRIVMSG #agm :from a script" }
         assertEquals(1, h.server.pending().count { "the secret" in it })
-        assertEquals(1, h.count("bob", h.notSent("+AGE", "bob")))
+        // Each still says so once, when it's shown.
+        assertEquals("+AGE", h.vm.removedEncryption.pending(h.netId, "bob"))
+        assertEquals("+AGE", h.vm.removedEncryption.pending(h.netId, "#old"))
+        assertEquals("+AGM", h.vm.removedEncryption.pending(h.netId, "#agm"))
     }
 
     @Test

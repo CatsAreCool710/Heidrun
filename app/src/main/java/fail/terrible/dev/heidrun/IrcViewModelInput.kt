@@ -650,7 +650,6 @@ private suspend fun IrcViewModel.runSingleInput(
                 if (isDccChatBufferName(bufferName)) {
                     sendDccChatLine(currentKey, line, isAction = false)
                 } else if (!isPseudoBuffer(bufferName) && c != null && connected) {
-                    if (encryptionRemovedHoldsBack(netId, bufferName)) return
                     if (otrHoldsBack(netId, currentKey, bufferName)) return
                     val enc = localEncryption(netId, bufferName)
                     for (chunk in outgoingChunks(netId, bufferName, line)) {
@@ -812,7 +811,6 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
-                if (encryptionRemovedHoldsBack(netId, bufferName)) return
                 if (otrHoldsBack(netId, currentKey, bufferName)) return
                 val myNick = _state.value.connections[netId]?.myNick ?: _state.value.myNick
                 val enc = localEncryption(netId, bufferName)
@@ -964,7 +962,6 @@ private suspend fun IrcViewModel.runSingleInput(
                     return
                 }
                 val target = bufferName
-                if (encryptionRemovedHoldsBack(netId, target)) return
                 if (otrHoldsBack(netId, currentKey, target)) return
                 // Route through ctcp() so privmsg()'s E2E hook gets to encrypt
                 // the ACTION body when a per-target key is configured. Direct
@@ -1398,7 +1395,6 @@ private suspend fun IrcViewModel.runSingleInput(
         append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
         return
     }
-    if (encryptionRemovedHoldsBack(netId, bufferName)) return
     if (otrHoldsBack(netId, currentKey, bufferName)) return
 
     val myNick = st.connections[netId]?.myNick ?: st.myNick

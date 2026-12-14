@@ -10,7 +10,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - With more than one network connected, their keep-alive pings go out together, and so do the notify list's checks on servers without MONITOR or WATCH, so the phone's radio wakes once for them rather than once for each network.
 - Scripts can read encrypted messages, in Settings, Extras, is off in a new install, so no script sees what you send or receive in an encrypted channel or private conversation until you turn it on. Heidrun already in use keeps what it had: on, unless you turned it off.
 ### Removed
-- +AGE and +AGM encryption are removed. OTR and FiSH remain. On the first start after the update, the keys and identities +AGE and +AGM kept are deleted. A channel or private conversation that used one is no longer encrypted, and says so once, the first time it's shown; a message sent there before that isn't sent, and says why. Messages from people still using +AGE or +AGM are shown as they were sent.
+- +AGE and +AGM encryption are removed. OTR and FiSH remain. On the first start after the update, the keys and identities +AGE and +AGM kept are deleted. A channel or private conversation that used one is no longer encrypted, and says so once, the first time it's shown. Messages from people still using +AGE or +AGM are shown as they were sent.
 - Scripts' `age.*` commands and functions, and their `SIGNAL:AGE_*` events, are removed with +AGE.
 ### Fixed
 - A message naming about thirty channels or links, such as a line of `#a #b #c`, closed Heidrun for anyone using a screen reader, and again each time that conversation was opened. The message offers as many of them as actions as there is room for, and its actions sheet lists them all, where it listed five of each.

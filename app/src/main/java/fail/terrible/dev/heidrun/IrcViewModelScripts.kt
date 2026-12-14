@@ -460,7 +460,6 @@ fun IrcViewModel.scriptSendMessage(network: String?, buffer: String, text: Strin
             // With echo-message the server's copy shows the line; without it, it is shown here.
             val showLocally = !rt.client.hasCap("echo-message")
             val key = resolveBufferKey(net, buffer)
-            if (encryptionRemovedHoldsBack(net, buffer)) return@runCatching
             if (otrHoldsBack(net, key, buffer)) return@runCatching
             val myNick = _state.value.connections[net]?.myNick ?: _state.value.myNick
             val enc = localEncryption(net, buffer)

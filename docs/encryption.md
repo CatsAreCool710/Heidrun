@@ -12,7 +12,7 @@ A notice sent with `/notice` is encrypted with a FiSH key, as a message is. Off-
 
 ## +AGE and +AGM were removed
 
-Heidrun no longer has +AGE or +AGM, from version 1.9.9. When you update, the keys and identities they kept are deleted. A channel or query that used one isn't encrypted any more, and the first time you open it, a line there says so. If something would be sent there before you've opened it, such as with `/msg`, that first message isn't sent, and the line says why; send it again to send it unencrypted. To encrypt it again, use FiSH, or Off-the-Record in a query.
+Heidrun no longer has +AGE or +AGM, from version 1.9.9. When you update, the keys and identities they kept are deleted. A channel or query that used one isn't encrypted any more, and the first time you open it, a line there says so. To encrypt it again, use FiSH, or Off-the-Record in a query.
 
 A message from someone still using +AGE or +AGM is shown as they sent it.
 

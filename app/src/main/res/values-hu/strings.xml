@@ -2628,7 +2628,6 @@
     <string name="vm_otr_unencrypted">A következő üzenet tőle: %1$s titkosítás nélkül érkezett.</string>
     <string name="vm_nick_change_encryption_off">%1$s új neve %2$s. A titkosítás nincs bekapcsolva vele (%2$s): amit küldesz, nem titkosított, amíg újra be nem kapcsolod.</string>
     <string name="vm_encryption_removed">A(z) %1$s titkosítás kikerült a Heidrunból. A(z) %2$s felé küldött üzenetek már nem titkosítottak.</string>
-    <string name="vm_encryption_removed_not_sent">Nem ment el: a(z) %1$s titkosítás kikerült a Heidrunból, és a(z) %2$s felé küldött üzenetek már nem titkosítottak. Küldd el újra, hogy titkosítás nélkül menjen el.</string>
     <string name="vm_otr_smp_asked">%1$s ellenőrizni szeretne, és ezt kérdezi: %2$s Válaszolj a Titkosításban, vagy a /otr auth paranccsal és a válasszal.</string>
     <string name="vm_otr_smp_asked_secret">%1$s egy közös titokkal szeretne ellenőrizni. Válaszolj a Titkosításban, vagy a /otr auth paranccsal és a titokkal.</string>
     <string name="vm_otr_smp_ok">%1$s ellenőrizve.</string>

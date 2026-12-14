@@ -87,18 +87,19 @@ class VmBlowfishTest : VmTest() {
     }
 
     @Test
-    fun aNoticeIsShownAsSentPlain() {
-        // /notice goes as typed, as in other clients, so its line isn't marked encrypted; /msg is.
+    fun aNoticeIsSentEncryptedAsAMessageIs() {
+        // A key encrypts /notice as it does /msg, and both lines are marked encrypted.
         val h = app(network = { channel("#c", "bob") }, profile = { copy(autoJoin = listOf(fail.terrible.dev.heidrun.data.AutoJoinChannel("#c"))) })
         h.waitFor { h.buffer("#c") != null }
         h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "sekrit key")
         val key = h.vm.bufKey(h.netId, "#c")
-        h.vm.sendInput("/notice #c plain words", key)
+        h.vm.sendInput("/notice #c hidden notice", key)
         h.vm.sendInput("/msg #c hidden words", key)
-        h.sent { it.startsWith("NOTICE #c :plain words") }
+        h.sent { it.startsWith("NOTICE #c :+OK ") }
+        assertTrue(h.server.pending().toString(), h.server.pending().none { "hidden" in it })
         h.waitFor { h.buffer("#c")!!.messages.count { it.text.startsWith("* >#c<") } == 2 }
         val echoes = h.buffer("#c")!!.messages.filter { it.text.startsWith("* >#c<") }.associate { it.text to it.encryption }
-        assertEquals(null, echoes["* >#c< plain words"])
+        assertTrue(echoes.toString(), echoes["* >#c< hidden notice"] != null)
         assertTrue(echoes.toString(), echoes["* >#c< hidden words"] != null)
     }
 

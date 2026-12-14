@@ -177,4 +177,18 @@ class VmOtrEndedTest : VmTest() {
         val said = h.ctx.getString(R.string.vm_nick_change_encryption_off, "bob", "robert")
         h.waitFor { h.lines("robert").any { said in it } }
     }
+
+    @Test
+    fun aReplyIsntShownAsSent() {
+        // Reply on one of bob's messages, or from a notification, once he's ended it.
+        val h = endedByBob()
+        val before = h.lines("bob").size
+        val toBob = { h.server.pending().count { it.startsWith("PRIVMSG bob ") } }
+        val sentBefore = toBob()
+        h.vm.sendToBuffer(h.netId, "bob", "still there?", from = "bob", originalText = "hi")
+        h.hear(":srv NOTICE me :settled")
+        assertTrue(h.lines("bob").drop(before).toString(), h.lines("bob").none { "still there?" in it })
+        h.waitFor { h.lines("bob").drop(before).any { it.startsWith("*** Not sent:") } }
+        assertEquals(sentBefore, toBob())
+    }
 }

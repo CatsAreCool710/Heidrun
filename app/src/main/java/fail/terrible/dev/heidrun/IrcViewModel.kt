@@ -1557,10 +1557,21 @@ class IrcViewModel(
                 sendDccChatLine(findDccChatKey(networkId, buffer.removePrefix("DCCCHAT:")), text, isAction = false)
                 return@launch
             }
-            val rt = runtimes[networkId] ?: return@launch
-            val client = rt.client
-            val myNick = _state.value.connections[networkId]?.myNick ?: _state.value.myNick
             val key = resolveBufferKey(networkId, buffer)
+            // Not connected, as after a drop: nothing is shown as sent, and the text goes back in
+            // the message box, as it does for a notification's reply.
+            val client = runtimes[networkId]?.client
+            val connected = client != null && (client.isConnectedNow() || _state.value.connections[networkId]?.connected == true)
+            if (client == null || !connected) {
+                if (_state.value.buffers.containsKey(key)) {
+                    append(key, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                }
+                keepFailedReply(networkId, buffer, typed)
+                return@launch
+            }
+            // Off-the-Record ended by the other side: nothing goes, and it says why, as for typing.
+            if (otrHoldsBack(networkId, key, buffer)) return@launch
+            val myNick = _state.value.connections[networkId]?.myNick ?: _state.value.myNick
 
             // draft/reply is a client-only tag ("+draft/reply")
             // It's permitted whenever message-tags is negotiated. Some servers also

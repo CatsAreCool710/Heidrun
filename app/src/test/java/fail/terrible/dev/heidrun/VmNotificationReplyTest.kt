@@ -130,4 +130,18 @@ class VmNotificationReplyTest : VmTest() {
         assertTrue(NotificationReplyReceiver.termsBlockReply(settingsLoaded = true, termsAccepted = false))
         assertFalse(NotificationReplyReceiver.termsBlockReply(settingsLoaded = true, termsAccepted = true))
     }
+
+    @Test
+    fun aReplyAfterTheConnectionDropsIsntShownAsSentAndGoesBackInTheBox() {
+        val h = app { copy(autoReconnectEnabled = false) }
+        h.join("#c", "bob")
+        h.server.drop()
+        h.waitFor { h.vm.state.value.connections[h.netId]?.connected != true }
+        h.reply("#c", "are you there?")
+        val notConnected = "*** " + h.ctx.getString(R.string.vm_not_connected)
+        h.waitFor { h.lines("#c").contains(notConnected) || h.lines("#c").any { "are you there?" in it } }
+        assertTrue(h.lines("#c").toString(), h.lines("#c").none { "are you there?" in it })
+        h.waitFor { h.lines("#c").contains(notConnected) }
+        assertEquals("are you there?", h.vm.draftStore.get(h.vm.bufKey(h.netId, "#c")).text)
+    }
 }

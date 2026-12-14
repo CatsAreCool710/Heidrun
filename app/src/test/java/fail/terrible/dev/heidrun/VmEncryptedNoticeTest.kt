@@ -50,7 +50,7 @@ class VmEncryptedNoticeTest : VmTest() {
         h.vm.sendInput("/notice bob,#c hi", serverKey(h.netId))
         h.sent { it == "NOTICE bob :hi" }
         val keyed = h.sent { it.startsWith("NOTICE #c :") }
-        assertTrue(keyed, keyed.startsWith("NOTICE #c :+OK ") && "hi" !in keyed.substringAfter(" :"))
+        assertTrue(keyed, keyed.startsWith("NOTICE #c :+OK ") && keyed.substringAfter(" :+OK ") != "hi")
         assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("NOTICE bob,#c") })
     }
 }

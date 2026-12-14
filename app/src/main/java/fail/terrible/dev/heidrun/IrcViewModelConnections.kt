@@ -1072,6 +1072,9 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     // Fail-closed predicate for the +AGE manual path: tells IrcCore.privmsg to refuse plaintext
     // on any buffer where the user has turned on +AGE (typed +AGE messaging isn't wired yet).
     client.ageEnabledForTarget = { tgt -> ageEnabledPrefs.getBoolean(ageKey(netId, tgt), false) }
+    // Where +AGE or +AGM was on before both were removed: the first message is held back, and why said.
+    client.encryptionRemovedFor = { tgt -> removedEncryption.pending(netId, tgt) != null && localEncryption(netId, tgt) == null }
+    client.encryptionRemovedRefused = { tgt -> sayEncryptionRemoved(netId, tgt, notSent = true) }
     val thisClient = client
     val rt = NetRuntime(netId = netId, client = client, myNick = cfg.nick, suppressMotd = _state.value.settings.hideMotdOnConnect)
     rt.boundNetwork = chosenNetwork

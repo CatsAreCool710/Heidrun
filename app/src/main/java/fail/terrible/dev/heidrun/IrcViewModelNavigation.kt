@@ -410,6 +410,8 @@ internal fun IrcViewModel.openBuffer(key: String, switchToChat: Boolean) {
     }
     // The read marker for the opening buffer is stamped when the user reaches the bottom, not here.
     resumeHistoryGap(key)
+    // Where +AGE or +AGM was on, it's said once that messages here are no longer encrypted.
+    if (switchToChat) sayEncryptionRemoved(netId, bufName, notSent = false)
 }
 
 /**

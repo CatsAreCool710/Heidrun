@@ -621,6 +621,31 @@ class SecretStore(private val ctx: Context) {
         ed.apply()
     }
 
+    /** The (network, target) of each +AGM key stored, from before +AGM was removed. */
+    fun agmKeyTargets(): List<Pair<String, String>> =
+        agmSchemeNames(prefs.all).mapNotNull { k ->
+            // e2e:<netId>:<target>:scheme. A target has no ':' in it, so it's after the last.
+            val mid = k.removePrefix("e2e:").removeSuffix(":scheme")
+            val net = mid.substringBeforeLast(':', "")
+            val target = mid.substringAfterLast(':')
+            if (net.isEmpty() || target.isEmpty()) null else net to target
+        }
+
+    /**
+     * Deletes what +AGE and +AGM kept here, as both were removed: +AGE's identity, pinned keys
+     * and held messages, and every +AGM key. False when it couldn't be written, to be tried again.
+     */
+    fun removeAgeAndAgm(): Boolean {
+        val all = prefs.all
+        val ed = prefs.edit()
+        for (k in all.keys) if (k.startsWith("age:")) ed.remove(k)
+        for (k in agmSchemeNames(all)) ed.remove(k).remove(k.removeSuffix(":scheme") + ":key")
+        return ed.commit()
+    }
+
+    private fun agmSchemeNames(all: Map<String, *>): List<String> =
+        all.filter { (k, v) -> k.startsWith("e2e:") && k.endsWith(":scheme") && v == "AGM" }.keys.toList()
+
     // ---- +AGE identity & TOFU pins (same Keystore-AES-GCM envelope as everything else) ----
 
     /** Serialized +AGE device identity (private seeds), or null if none stored yet. */

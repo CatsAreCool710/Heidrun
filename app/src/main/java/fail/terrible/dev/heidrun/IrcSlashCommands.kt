@@ -517,8 +517,11 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             // which carry no notice, is refused and says so here; one with a key goes on its
             // own, encrypted for it; the plain ones still go together.
             val targets = target.split(',').filter { it.isNotBlank() }
-            val refused = targets.filter { noticeRefused(it) }
-            for (t in refused) {
+            // Where +AGE or +AGM was on before both were removed, it's said, once, instead.
+            val removed = targets.filter { encryptionRemovedFor?.invoke(it) == true }
+            for (t in removed) encryptionRemovedRefused?.invoke(t)
+            val refused = targets.filter { it in removed || noticeRefused(it) }
+            for (t in refused - removed.toSet()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
                     text = tr(R.string.core_notice_not_encrypted, t), isPrivate = true))
             }

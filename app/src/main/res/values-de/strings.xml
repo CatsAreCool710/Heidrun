@@ -2686,6 +2686,8 @@
     <string name="vm_otr_error">Off-the-Record-Fehler mit %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">Die nächste Nachricht von %1$s kam unverschlüsselt an.</string>
     <string name="vm_nick_change_encryption_off">%1$s heißt jetzt %2$s. Mit %2$s ist die Verschlüsselung nicht an: Was du sendest, ist nicht verschlüsselt, bis du sie wieder einschaltest.</string>
+    <string name="vm_encryption_removed">Die %1$s-Verschlüsselung wurde aus Heidrun entfernt. Nachrichten an %2$s sind nicht mehr verschlüsselt.</string>
+    <string name="vm_encryption_removed_not_sent">Nicht gesendet: Die %1$s-Verschlüsselung wurde aus Heidrun entfernt, Nachrichten an %2$s sind nicht mehr verschlüsselt. Sende sie noch einmal, um sie unverschlüsselt zu senden.</string>
     <string name="vm_otr_smp_asked">%1$s möchte dich überprüfen und fragt: %2$s Antworte unter Verschlüsselung oder mit /otr auth und der Antwort.</string>
     <string name="vm_otr_smp_asked_secret">%1$s möchte dich mit einem gemeinsamen Geheimnis überprüfen. Antworte unter Verschlüsselung oder mit /otr auth und dem Geheimnis.</string>
     <string name="vm_otr_smp_ok">%1$s ist überprüft.</string>

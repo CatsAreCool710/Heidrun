@@ -391,12 +391,22 @@ class IrcClient(val config: IrcConfig) {
      * an OTR conversation with it has ended. Each says so itself; nothing is shown as sent.
      */
     internal fun sendRefused(target: String): Boolean =
-        ageEnabledForTarget?.invoke(target) == true ||
+        ageEnabledForTarget?.invoke(target) == true || encryptionRemovedFor?.invoke(target) == true ||
             (!isChannelName(target) && otr?.state(target) == fail.terrible.dev.heidrun.crypto.OtrBridge.State.FINISHED)
 
     /** Set by the VM: returns true when the user has manually turned on +AGE for [target].
      *  Used by [privmsg] to fail closed so a +AGE buffer never ships plaintext (see guard there). */
     @Volatile var ageEnabledForTarget: ((target: String) -> Boolean)? = null
+
+    /**
+     * Set by the VM: true while [target] had +AGE or +AGM, both removed, and hasn't yet said that
+     * it's no longer encrypted. The first message to it is then not sent, and
+     * [encryptionRemovedRefused] says why, so nothing goes unencrypted unawares.
+     */
+    @Volatile var encryptionRemovedFor: ((target: String) -> Boolean)? = null
+
+    /** Set by the VM: says in [target]'s conversation that a message wasn't sent, and why. */
+    @Volatile var encryptionRemovedRefused: ((target: String) -> Unit)? = null
 
     companion object {
         /** Pre-allocated CRLF terminator reused on every line send to avoid a ByteArray allocation per write. */
@@ -2361,6 +2371,11 @@ class IrcClient(val config: IrcConfig) {
         if (ageEnabledForTarget?.invoke(target) == true) {
             commandEvents.send(IrcEvent.Error(
                 tr(R.string.core_age_plaintext_refused, target)))
+            return null
+        }
+        // Once, where +AGE or +AGM was on before both were removed: said, and not sent.
+        if (encryptionRemovedFor?.invoke(target) == true) {
+            encryptionRemovedRefused?.invoke(target)
             return null
         }
         val track = newSendTrack(notice = false, target = target, text = payload, label = label, suppress = suppressEcho)

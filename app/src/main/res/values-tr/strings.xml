@@ -2686,6 +2686,8 @@
     <string name="vm_otr_error">%1$s ile Off-the-Record hatası: %2$s</string>
     <string name="vm_otr_unencrypted">%1$s tarafından gelen sonraki mesaj şifresiz geldi.</string>
     <string name="vm_nick_change_encryption_off">%1$s artık %2$s. %2$s ile şifreleme açık değil: yeniden açana kadar gönderdikleriniz şifrelenmez.</string>
+    <string name="vm_encryption_removed">%1$s şifrelemesi Heidrun\'dan kaldırıldı. %2$s için mesajlar artık şifrelenmiyor.</string>
+    <string name="vm_encryption_removed_not_sent">Gönderilmedi: %1$s şifrelemesi Heidrun\'dan kaldırıldı ve %2$s için mesajlar artık şifrelenmiyor. Şifrelemeden göndermek için yeniden gönderin.</string>
     <string name="vm_otr_smp_asked">%1$s sizi doğrulamak istiyor ve soruyor: %2$s Şifreleme\'de ya da /otr auth ve yanıtla cevap verin.</string>
     <string name="vm_otr_smp_asked_secret">%1$s sizi ortak bir sırla doğrulamak istiyor. Şifreleme\'de ya da /otr auth ve sırla cevap verin.</string>
     <string name="vm_otr_smp_ok">%1$s doğrulandı.</string>

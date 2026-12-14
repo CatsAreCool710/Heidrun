@@ -856,6 +856,11 @@ class IrcViewModel(
      * pay zero startup cost.
      */
     val e2eKeyStore = fail.terrible.dev.heidrun.crypto.E2eKeyStore(repo.secretStore)
+    /**
+     * The conversations that had +AGE or +AGM, both removed, and haven't yet said so. What the two
+     * kept is deleted here, the first time, before any connection or key is read.
+     */
+    internal val removedEncryption = RemovedEncryption(appContext, repo.secretStore).also { it.migrate() }
     // Secure DCC certificates are pinned per person from the first one each sends.
     internal val dcc = DccManager(appContext).also { DccTls.pins = dccPins() }
     internal val dccPartials = DccResumeStore(appContext)
@@ -1569,6 +1574,7 @@ class IrcViewModel(
                 sendAgeText(networkId, key, buffer, if (isChannel && from.isNotBlank()) "$from: $text" else text)
                 return@launch
             }
+            if (encryptionRemovedHoldsBack(networkId, buffer)) return@launch
 
             // The local echo mirrors the wire: one line per PRIVMSG, so each matches its echo and
             // any later replay of it.

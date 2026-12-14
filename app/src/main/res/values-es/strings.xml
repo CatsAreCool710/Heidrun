@@ -2686,6 +2686,8 @@
     <string name="vm_otr_error">Error de Off-the-Record con %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">El siguiente mensaje de %1$s llegó sin cifrar.</string>
     <string name="vm_nick_change_encryption_off">%1$s es ahora %2$s. El cifrado no está activado con %2$s: lo que envíes no irá cifrado hasta que lo actives de nuevo.</string>
+    <string name="vm_encryption_removed">El cifrado %1$s se ha quitado de Heidrun. Los mensajes a %2$s ya no van cifrados.</string>
+    <string name="vm_encryption_removed_not_sent">No enviado: el cifrado %1$s se ha quitado de Heidrun y los mensajes a %2$s ya no van cifrados. Envíalo de nuevo para enviarlo sin cifrar.</string>
     <string name="vm_otr_smp_asked">%1$s quiere verificarte y pregunta: %2$s Responde en Cifrado o con /otr auth y la respuesta.</string>
     <string name="vm_otr_smp_asked_secret">%1$s quiere verificarte con un secreto que compartís. Responde en Cifrado o con /otr auth y el secreto.</string>
     <string name="vm_otr_smp_ok">%1$s está verificado.</string>

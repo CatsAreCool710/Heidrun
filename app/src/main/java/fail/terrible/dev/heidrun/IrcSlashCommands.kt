@@ -220,9 +220,10 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 return
             }
             for (chan in joinedChannelCases.values.toList()) {
+                val refused = sendRefused(chan)
                 ctcp(chan, "ACTION $msg")
-                // Echo locally only if the server won't reflect it back via echo-message.
-                if (!hasCap("echo-message")) {
+                // Echo locally only if the server won't reflect it back via echo-message, and it went.
+                if (!hasCap("echo-message") && !refused) {
                     commandEvents.send(
                         IrcEvent.ChatMessage(
                             from = currentNick,

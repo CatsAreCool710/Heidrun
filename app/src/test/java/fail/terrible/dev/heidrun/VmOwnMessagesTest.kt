@@ -133,4 +133,20 @@ class VmOwnMessagesTest : VmTest() {
         h.waitFor { h.lines("NickServ").any { it.startsWith("IDENTIFY") } }
         assertTrue(h.lines("NickServ").toString(), h.lines("NickServ").none { "hunter2" in it })
     }
+
+    @Test
+    fun aPasswordToNickServInSeveralLinesOrAsAReplyIsHiddenToo() {
+        val h = app(caps = "echo-message batch draft/multiline=max-bytes=4096,max-lines=24", echoes = false)
+        h.hear(":NickServ!NickServ@services. PRIVMSG me :This nickname is registered.")
+        h.waitFor { h.buffer("NickServ") != null }
+        // Two lines, which go as one multi-line message.
+        h.vm.sendInput("IDENTIFY hunter2\nthanks", h.vm.bufKey(h.netId, "NickServ"))
+        h.sent { it.endsWith("PRIVMSG NickServ :thanks") }
+        assertTrue(h.server.pending().toString(), h.server.pending().any { it.endsWith("PRIVMSG NickServ :IDENTIFY hunter2") })
+        // A reply, as Reply on NickServ's message sends it.
+        h.vm.sendToBuffer(h.netId, "NickServ", "IDENTIFY swordfish")
+        h.sent { it.endsWith("PRIVMSG NickServ :IDENTIFY swordfish") }
+        h.waitFor { h.lines("NickServ").count { it.startsWith("IDENTIFY") } == 2 }
+        assertTrue(h.lines("NickServ").toString(), h.lines("NickServ").none { "hunter2" in it || "swordfish" in it })
+    }
 }

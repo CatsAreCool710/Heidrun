@@ -1437,7 +1437,9 @@ private suspend fun IrcViewModel.runSingleInput(
         if (batchIds != null) {
             val joined = messageLines.joinToString("\n")
             recordLocalSend(netId, currentKey, joined, isAction = false, sendIds = batchIds)
-            append(currentKey, from = myNick, text = joined, isLocal = true, encryption = sendEncryption, multiline = true)
+            // A password typed to a service is hidden where it's shown, line by line, as below.
+            val shown = messageLines.joinToString("\n") { redactServiceText(bufferName, it) }
+            append(currentKey, from = myNick, text = shown, isLocal = true, encryption = sendEncryption, multiline = true)
             return
         }
     }

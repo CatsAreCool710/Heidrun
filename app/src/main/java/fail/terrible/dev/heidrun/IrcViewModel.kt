@@ -1641,7 +1641,8 @@ class IrcViewModel(
             // line as cleartext.
             val localEncryption = this@IrcViewModel.localEncryption(networkId, buffer)
             sentChunks.forEachIndexed { idx, chunk ->
-                append(key, from = myNick, text = chunk, isLocal = true,
+                // A password in a reply to a service is hidden where it's shown, as a typed one is.
+                append(key, from = myNick, text = redactServiceText(buffer, chunk), isLocal = true,
                     replyToMsgId = if (idx == 0 && hasReplyTagCap && msgId != null) msgId else null,
                     encryption = localEncryption)
             }

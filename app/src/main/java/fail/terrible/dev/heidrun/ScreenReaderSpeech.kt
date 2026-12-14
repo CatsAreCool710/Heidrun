@@ -21,7 +21,6 @@ package fail.terrible.dev.heidrun
 
 /** The words for an encrypted message's badge, also spoken before it when read aloud. */
 internal fun encryptionPrefixRes(scheme: fail.terrible.dev.heidrun.crypto.E2eScheme): Int = when (scheme) {
-    fail.terrible.dev.heidrun.crypto.E2eScheme.AGM -> R.string.chat_enc_agm_prefix
     fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH -> R.string.chat_enc_fish_prefix
     fail.terrible.dev.heidrun.crypto.E2eScheme.OTR -> R.string.chat_enc_otr_prefix
 }

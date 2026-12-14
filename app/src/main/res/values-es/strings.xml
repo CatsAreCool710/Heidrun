@@ -1953,7 +1953,6 @@
     <string name="share">Compartir</string>
     <string name="paste">Pegar</string>
     <string name="confirm">Confirmar</string>
-    <string name="action_import">Importar</string>
     <string name="clear">Borrar</string>
     <string name="enc_title">Cifrado</string>
     <string name="enc_for_target">para %1$s</string>
@@ -1964,8 +1963,7 @@
     <string name="enc_safety_number">Número de seguridad</string>
     <string name="enc_verify_match">Comprueba que coincide con lo que ve la otra parte.</string>
     <string name="enc_cipher">Cifrado</string>
-    <string name="enc_agm_desc">Authenticated Group Messaging, compartido con HexDroid. Una clave aleatoria de 256 bits, con cada mensaje autenticado y cifrado. Tú compartes la clave.</string>
-    <string name="enc_fish_desc">Usa FiSH solo cuando la otra parte no sepa hablar +AGM.</string>
+    <string name="enc_fish_desc">Cifrado débil. En una conversación privada, usa Off-the-Record si la otra parte puede.</string>
     <string name="enc_otr_desc">Off-the-Record funciona con irssi-otr, Pidgin y otros clientes OTR. Cada conversación usa claves nuevas, así que sigue siendo privada aunque más adelante se robe tu clave. No hay nada que preparar: empiézala y su cliente responde.</string>
     <string name="enc_otr_dormant_key">Off-the-Record está activado y cifra los mensajes aquí. Tu clave %1$s guardada se conserva, pero no se usa hasta que termine.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1981,15 +1979,7 @@
     <string name="enc_otr_verify_heading">Verificar con una pregunta</string>
     <string name="enc_otr_question">Pregunta (opcional)</string>
     <string name="enc_otr_ask">Preguntar</string>
-    <string name="enc_regen">Regenerar</string>
-    <string name="enc_regen_confirm">¿Generar una clave nueva? La clave actual deja de funcionar de inmediato y la otra parte tendrá que importar la nueva.</string>
     <string name="enc_clear_confirm">¿Quitar el cifrado de este %1$s? Los mensajes se enviarán y recibirán en texto claro.</string>
-    <string name="enc_generate_key">Generar una clave</string>
-    <string name="enc_reveal_key">Mostrar la clave para compartirla</string>
-    <string name="enc_key_bytes">Clave (32 bytes, base64)</string>
-    <string name="enc_key_leak_warn">Cualquiera que tenga esta cadena puede descifrar los mensajes de este destino.</string>
-    <string name="enc_paste_key">Pegar una clave de otro usuario</string>
-    <string name="enc_key_placeholder">Clave de 32 bytes codificada en base64</string>
     <string name="enc_reveal_passphrase">Mostrar la frase de contraseña</string>
     <string name="show_secret">Mostrar lo escrito</string>
     <string name="enc_passphrase">Frase de contraseña</string>
@@ -2167,21 +2157,6 @@
     <string name="vm_sts_secure">STS: %1$s exige TLS - conectando de forma segura por el puerto %2$s</string>
     <string name="vm_turn_on_data">Activa el Wi-Fi o los datos móviles para reconectar automáticamente.</string>
     <string name="vm_conn_error">Error de conexión: %1$s (traza en logcat)</string>
-    <string name="vm_agmkey_usage">/agm-key gen [destino] | set &lt;destino&gt; &lt;b64&gt; | clear &lt;destino&gt; | info [destino]</string>
-    <string name="vm_agmkey_gen_needs_target">/agm-key gen necesita un destino (o ejecútalo dentro de un canal o privado)</string>
-    <string name="vm_agmkey_generated">Clave AGM generada para %1$s. Huella: %2$s</string>
-    <string name="vm_agmkey_run_other">En el otro dispositivo, ejecuta:   /agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">(Comprueba que la huella coincide en ambos lados antes de enviar nada sensible.)</string>
-    <string name="vm_agmkey_set_usage">Uso: /agm-key set &lt;destino&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">/agm-key set: base64 no válido en el argumento de la clave</string>
-    <string name="vm_agmkey_bad_len">/agm-key set: se esperaba una clave de 32 bytes (se obtuvieron %1$s bytes tras decodificar base64)</string>
-    <string name="vm_agmkey_installed">Clave AGM instalada para %1$s. Huella: %2$s</string>
-    <string name="vm_agmkey_store_fail">No se pudo guardar la clave: %1$s</string>
-    <string name="vm_agmkey_clear_needs_target">/agm-key clear necesita un destino (o ejecútalo dentro de un canal o privado)</string>
-    <string name="vm_agmkey_cleared">Clave AGM borrada para %1$s. Los mensajes se enviarán ahora en texto claro.</string>
-    <string name="vm_agmkey_info_needs_target">/agm-key info necesita un destino (o ejecútalo dentro de un canal o privado)</string>
-    <string name="vm_agmkey_none">No hay ninguna clave de cifrado configurada para %1$s</string>
-    <string name="vm_agmkey_info">%1$s: esquema=%2$s  huella=%3$s</string>
     <string name="vm_react_usage">Uso: /%1$s &lt;emoji&gt; [n]   - n es cuántos mensajes hacia atrás, 1 por defecto</string>
     <string name="vm_react_needs_target">/%1$s necesita un canal o privado activo</string>
     <string name="vm_react_no_msgid">/%1$s no encontró %2$s con un msgId del servidor: puede que el servidor no admita message-tags</string>
@@ -2679,9 +2654,6 @@
     <string name="otr_state_plain">sin cifrar</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">La clave está vacía</string>
-    <string name="vm_key_not_base64">No es una cadena base64 válida</string>
-    <string name="vm_key_wrong_length">Se esperaban 32 bytes tras decodificar base64, se obtuvieron %1$d</string>
     <string name="vm_key_store_failed">No se pudo guardar la clave: %1$s</string>
     <string name="vm_pass_empty">La frase de contraseña está vacía</string>
     <string name="vm_pass_too_short">La frase de contraseña debe tener al menos 4 bytes</string>
@@ -2936,7 +2908,6 @@
     <string name="chat_font_preview">El veloz murciélago hindú comía feliz cardillo y kiwi</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
-    <string name="chat_enc_agm_prefix">[cifrado]</string>
     <string name="chat_enc_fish_prefix">[cifrado débil]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[sin cifrar]</string>
@@ -3223,7 +3194,6 @@
     <string name="cmd_unpin">Dejar de fijar esta conversación</string>
     <string name="cmd_pin_not_here">Solo se pueden fijar canales y consultas; el búfer del servidor siempre va primero.</string>
     <string name="cmd_clientcert">Listar los certificados con que soju te identifica, o quitar uno (soju.im/client-cert)</string>
-    <string name="cmd_agm_key">Crear, poner, quitar o ver una clave de cifrado +AGM</string>
     <string name="cmd_flip">Volcar una mesa</string>
     <string name="cmd_markread">Marca un búfer como leído (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Vigila cuándo se conectan ciertos nicks (IRCv3 MONITOR)</string>

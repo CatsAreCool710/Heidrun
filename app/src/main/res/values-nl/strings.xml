@@ -1953,7 +1953,6 @@
     <string name="share">Delen</string>
     <string name="paste">Plakken</string>
     <string name="confirm">Bevestigen</string>
-    <string name="action_import">Importeren</string>
     <string name="clear">Wissen</string>
     <string name="enc_title">Versleuteling</string>
     <string name="enc_for_target">voor %1$s</string>
@@ -1964,8 +1963,7 @@
     <string name="enc_safety_number">Veiligheidsnummer</string>
     <string name="enc_verify_match">Controleer of dit overeenkomt met wat de andere partij ziet.</string>
     <string name="enc_cipher">Cijfer</string>
-    <string name="enc_agm_desc">Authenticated Group Messaging, gedeeld met HexDroid. Eén willekeurige 256-bitssleutel, elk bericht geauthenticeerd versleuteld. Jij deelt de sleutel.</string>
-    <string name="enc_fish_desc">Gebruik FiSH alleen als de andere kant geen +AGM ondersteunt.</string>
+    <string name="enc_fish_desc">Zwakke versleuteling. Gebruik in een privégesprek Off-the-Record als de andere kant dat ondersteunt.</string>
     <string name="enc_otr_desc">Off-the-Record werkt met irssi-otr, Pidgin en andere OTR-clients. Elk gesprek krijgt nieuwe sleutels, dus het blijft privé ook als je sleutel later wordt buitgemaakt. Vooraf niets in te stellen: begin het, en hun client antwoordt.</string>
     <string name="enc_otr_dormant_key">Off-the-Record staat aan en versleutelt hier de berichten. Je opgeslagen %1$s-sleutel blijft bewaard, maar wordt pas na afloop weer gebruikt.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1981,15 +1979,7 @@
     <string name="enc_otr_verify_heading">Verifiëren met een vraag</string>
     <string name="enc_otr_question">Vraag (optioneel)</string>
     <string name="enc_otr_ask">Vragen</string>
-    <string name="enc_regen">Opnieuw genereren</string>
-    <string name="enc_regen_confirm">Een nieuwe sleutel genereren? De huidige sleutel werkt onmiddellijk niet meer en de andere partij moet de nieuwe importeren.</string>
     <string name="enc_clear_confirm">Versleuteling voor dit %1$s verwijderen? Berichten worden dan onversleuteld verzonden en ontvangen.</string>
-    <string name="enc_generate_key">Sleutel genereren</string>
-    <string name="enc_reveal_key">Sleutel tonen om te delen</string>
-    <string name="enc_key_bytes">Sleutel (32 bytes, base64)</string>
-    <string name="enc_key_leak_warn">Iedereen met deze tekenreeks kan berichten voor dit doel ontsleutelen.</string>
-    <string name="enc_paste_key">Een sleutel van een andere gebruiker plakken</string>
-    <string name="enc_key_placeholder">Base64-gecodeerde sleutel van 32 bytes</string>
     <string name="enc_reveal_passphrase">Wachtwoordzin tonen</string>
     <string name="show_secret">Getypte tekst tonen</string>
     <string name="enc_passphrase">Wachtwoordzin</string>
@@ -2167,21 +2157,6 @@
     <string name="vm_sts_secure">STS: %1$s vereist TLS - beveiligd verbinden op poort %2$s</string>
     <string name="vm_turn_on_data">Schakel wifi of mobiele data in om automatisch opnieuw te verbinden.</string>
     <string name="vm_conn_error">Verbindingsfout: %1$s (stacktrace in logcat)</string>
-    <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
-    <string name="vm_agmkey_gen_needs_target">/agm-key gen heeft een doel nodig (of voer het uit in een kanaal of privégesprek)</string>
-    <string name="vm_agmkey_generated">AGM-sleutel gegenereerd voor %1$s. Vingerafdruk: %2$s</string>
-    <string name="vm_agmkey_run_other">Voer op het andere apparaat uit:   /agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">(Controleer dat de vingerafdruk aan beide kanten overeenkomt voordat je iets gevoeligs verstuurt.)</string>
-    <string name="vm_agmkey_set_usage">Gebruik: /agm-key set &lt;target&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">/agm-key set: ongeldige base64 in het sleutelargument</string>
-    <string name="vm_agmkey_bad_len">/agm-key set: sleutel van 32 bytes verwacht (%1$s bytes ontvangen na base64-decodering)</string>
-    <string name="vm_agmkey_installed">AGM-sleutel geïnstalleerd voor %1$s. Vingerafdruk: %2$s</string>
-    <string name="vm_agmkey_store_fail">Kon de sleutel niet opslaan: %1$s</string>
-    <string name="vm_agmkey_clear_needs_target">/agm-key clear heeft een doel nodig (of voer het uit in een kanaal of privégesprek)</string>
-    <string name="vm_agmkey_cleared">AGM-sleutel gewist voor %1$s. Berichten worden nu onversleuteld verstuurd.</string>
-    <string name="vm_agmkey_info_needs_target">/agm-key info heeft een doel nodig (of voer het uit in een kanaal of privégesprek)</string>
-    <string name="vm_agmkey_none">Geen versleutelingssleutel ingesteld voor %1$s</string>
-    <string name="vm_agmkey_info">%1$s: schema=%2$s  vingerafdruk=%3$s</string>
     <string name="vm_react_usage">Gebruik: /%1$s &lt;emoji&gt; [n]   - n geeft aan hoeveel berichten terug, standaard 1</string>
     <string name="vm_react_needs_target">/%1$s vereist een actief kanaal of privégesprek</string>
     <string name="vm_react_no_msgid">/%1$s kon %2$s met een server-msgId niet vinden - mogelijk ondersteunt de server message-tags niet</string>
@@ -2679,9 +2654,6 @@
     <string name="otr_state_plain">niet versleuteld</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">De sleutel is leeg</string>
-    <string name="vm_key_not_base64">Geen geldige base64-tekenreeks</string>
-    <string name="vm_key_wrong_length">32 bytes verwacht na base64-decodering, %1$d ontvangen</string>
     <string name="vm_key_store_failed">Kon de sleutel niet opslaan: %1$s</string>
     <string name="vm_pass_empty">De wachtwoordzin is leeg</string>
     <string name="vm_pass_too_short">De wachtwoordzin moet minstens 4 bytes zijn</string>
@@ -2936,7 +2908,6 @@
     <string name="chat_font_preview">Pa\'s wijze lynx bezag vroom het fikse aquaduct</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
-    <string name="chat_enc_agm_prefix">[versleuteld]</string>
     <string name="chat_enc_fish_prefix">[zwakke versleuteling]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[onversleuteld]</string>
@@ -3223,7 +3194,6 @@
     <string name="cmd_unpin">Dit gesprek losmaken</string>
     <string name="cmd_pin_not_here">Alleen kanalen en query\'s kunnen worden vastgemaakt; de serverbuffer staat altijd bovenaan.</string>
     <string name="cmd_clientcert">De certificaten waarmee soju je aanmeldt tonen, of er een verwijderen (soju.im/client-cert)</string>
-    <string name="cmd_agm_key">Een +AGM-sleutel maken, instellen, wissen of tonen</string>
     <string name="cmd_flip">Een tafel omgooien</string>
     <string name="cmd_markread">Markeert een buffer als gelezen (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Houdt bij wanneer nicks online komen (IRCv3 MONITOR)</string>

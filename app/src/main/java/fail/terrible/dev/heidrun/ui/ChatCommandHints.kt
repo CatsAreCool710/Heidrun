@@ -261,7 +261,6 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("znc", "/znc <command>", R.string.cmd_znc),
     IrcCommand("bitlbee", "/bitlbee <command>", R.string.cmd_bitlbee),
     IrcCommand("otr", "/otr <command>", R.string.cmd_otr),
-    IrcCommand("agm-key", "/agm-key gen | set | clear | info [target]", R.string.cmd_agm_key),
     IrcCommand("accept", "/accept <nick> | -<nick> | *", R.string.cmd_accept),
     IrcCommand("silence", "/silence [+mask | -mask]", R.string.cmd_silence),
     IrcCommand("sasl", "/sasl", R.string.cmd_sasl),

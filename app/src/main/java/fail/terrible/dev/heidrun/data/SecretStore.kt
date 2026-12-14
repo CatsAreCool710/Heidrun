@@ -556,7 +556,7 @@ class SecretStore(private val ctx: Context) {
     data class StoredClientCert(val certId: String, val label: String?)
 
     // ── End-to-end encryption keys ──
-    // Per-(networkId, target) keys for +AGM and +OK, in the same Keystore-wrapped envelope as
+    // Per-(networkId, target) FiSH (+OK) keys, in the same Keystore-wrapped envelope as
     // passwords, under an "e2e:" prefix: e2e:<netId>:<target>:scheme and e2e:<netId>:<target>:key.
     // Targets are lowercased by the caller. Invalidated keys read as "no key". Not included in
     // backups.

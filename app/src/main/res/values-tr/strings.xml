@@ -1953,7 +1953,6 @@
     <string name="share">Paylaş</string>
     <string name="paste">Yapıştır</string>
     <string name="confirm">Onayla</string>
-    <string name="action_import">İçe aktar</string>
     <string name="clear">Temizle</string>
     <string name="enc_title">Şifreleme</string>
     <string name="enc_for_target">%1$s için</string>
@@ -1964,8 +1963,7 @@
     <string name="enc_safety_number">Güvenlik numarası</string>
     <string name="enc_verify_match">Bunun karşı tarafın gördüğüyle eşleştiğini doğrulayın.</string>
     <string name="enc_cipher">Şifre algoritması</string>
-    <string name="enc_agm_desc">HexDroid ile ortak Authenticated Group Messaging. Rastgele tek bir 256 bit anahtar; her ileti doğrulanıp şifrelenir. Anahtarı siz paylaşırsınız.</string>
-    <string name="enc_fish_desc">FiSH kullanımını yalnızca karşı taraf +AGM desteklemiyorsa tercih edin.</string>
+    <string name="enc_fish_desc">Zayıf şifreleme. Özel sohbette, karşı taraf destekliyorsa Off-the-Record kullanın.</string>
     <string name="enc_otr_desc">Off-the-Record; irssi-otr, Pidgin ve diğer OTR istemcileriyle çalışır. Her konuşma yeni anahtarlar alır, bu yüzden anahtarınız sonradan ele geçirilse bile gizli kalır. Önceden ayarlanacak bir şey yok: başlatın, onun istemcisi yanıt verir.</string>
     <string name="enc_otr_dormant_key">Off-the-Record açık ve buradaki mesajları şifreliyor. Kayıtlı %1$s anahtarınız saklanır ama bitene kadar kullanılmaz.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1981,15 +1979,7 @@
     <string name="enc_otr_verify_heading">Soruyla doğrula</string>
     <string name="enc_otr_question">Soru (isteğe bağlı)</string>
     <string name="enc_otr_ask">Sor</string>
-    <string name="enc_regen">Yeniden üret</string>
-    <string name="enc_regen_confirm">Yeni bir anahtar üretilsin mi? Geçerli anahtar hemen çalışmayı bırakır ve karşı tarafın yenisini içe aktarması gerekir.</string>
     <string name="enc_clear_confirm">Bu %1$s için şifreleme kaldırılsın mı? Mesajlar düz metin olarak gönderilip alınacak.</string>
-    <string name="enc_generate_key">Anahtar üret</string>
-    <string name="enc_reveal_key">Paylaşmak için anahtarı göster</string>
-    <string name="enc_key_bytes">Anahtar (32 bayt, base64)</string>
-    <string name="enc_key_leak_warn">Bu dizeye sahip olan herkes bu hedefe ait mesajların şifresini çözebilir.</string>
-    <string name="enc_paste_key">Başka bir kullanıcıdan anahtar yapıştır</string>
-    <string name="enc_key_placeholder">Base64 kodlu 32 baytlık anahtar</string>
     <string name="enc_reveal_passphrase">Parola cümlesini göster</string>
     <string name="show_secret">Yazılanı göster</string>
     <string name="enc_passphrase">Parola cümlesi</string>
@@ -2167,21 +2157,6 @@
     <string name="vm_sts_secure">STS: %1$s TLS gerektiriyor - %2$s numaralı bağlantı noktasından güvenli bağlanılıyor</string>
     <string name="vm_turn_on_data">Otomatik yeniden bağlanma için lütfen Wi-Fi veya mobil veriyi açın.</string>
     <string name="vm_conn_error">Bağlantı hatası: %1$s (yığın izi logcat içinde)</string>
-    <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
-    <string name="vm_agmkey_gen_needs_target">/agm-key gen bir hedef gerektirir (ya da bir kanal veya özel sohbet içinde çalıştırın)</string>
-    <string name="vm_agmkey_generated">%1$s için AGM anahtarı üretildi. Parmak izi: %2$s</string>
-    <string name="vm_agmkey_run_other">Diğer cihazda şunu çalıştırın:   /agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">(Hassas bir şey göndermeden önce parmak izinin iki tarafta da eşleştiğini doğrulayın.)</string>
-    <string name="vm_agmkey_set_usage">Kullanım: /agm-key set &lt;target&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">/agm-key set: anahtar bağımsız değişkeninde geçersiz base64</string>
-    <string name="vm_agmkey_bad_len">/agm-key set: 32 baytlık anahtar bekleniyordu (base64 çözümlemesinden sonra %1$s bayt alındı)</string>
-    <string name="vm_agmkey_installed">%1$s için AGM anahtarı kuruldu. Parmak izi: %2$s</string>
-    <string name="vm_agmkey_store_fail">Anahtar saklanamadı: %1$s</string>
-    <string name="vm_agmkey_clear_needs_target">/agm-key clear bir hedef gerektirir (ya da bir kanal veya özel sohbet içinde çalıştırın)</string>
-    <string name="vm_agmkey_cleared">%1$s için AGM anahtarı temizlendi. Mesajlar artık düz metin olarak gönderilecek.</string>
-    <string name="vm_agmkey_info_needs_target">/agm-key info bir hedef gerektirir (ya da bir kanal veya özel sohbet içinde çalıştırın)</string>
-    <string name="vm_agmkey_none">%1$s için yapılandırılmış şifreleme anahtarı yok</string>
-    <string name="vm_agmkey_info">%1$s: şema=%2$s  parmak izi=%3$s</string>
     <string name="vm_react_usage">Kullanım: /%1$s &lt;emoji&gt; [n]   - n kaç mesaj geriye gidileceğini belirtir, varsayılan 1</string>
     <string name="vm_react_needs_target">/%1$s etkin bir kanal veya özel sohbet gerektirir</string>
     <string name="vm_react_no_msgid">/%1$s, sunucu msgId değerine sahip %2$s öğesini bulamadı - sunucu message-tags desteklemiyor olabilir</string>
@@ -2679,9 +2654,6 @@
     <string name="otr_state_plain">şifresiz</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">Anahtar boş</string>
-    <string name="vm_key_not_base64">Geçerli bir base64 dizesi değil</string>
-    <string name="vm_key_wrong_length">base64 çözümlemesinden sonra 32 bayt bekleniyordu, %1$d alındı</string>
     <string name="vm_key_store_failed">Anahtar saklanamadı: %1$s</string>
     <string name="vm_pass_empty">Parola cümlesi boş</string>
     <string name="vm_pass_too_short">Parola cümlesi en az 4 bayt olmalıdır</string>
@@ -2936,7 +2908,6 @@
     <string name="chat_font_preview">Pijamalı hasta yağız şoföre çabucak güvendi</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
-    <string name="chat_enc_agm_prefix">[şifreli]</string>
     <string name="chat_enc_fish_prefix">[zayıf şifreleme]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[şifresiz]</string>
@@ -3223,7 +3194,6 @@
     <string name="cmd_unpin">Bu konuşmanın sabitlemesini kaldır</string>
     <string name="cmd_pin_not_here">Yalnızca kanallar ve özel konuşmalar sabitlenebilir; sunucu arabelleği her zaman ilk sıradadır.</string>
     <string name="cmd_clientcert">soju\'nun sizi giriş yaptırdığı sertifikaları listeleyin ya da birini kaldırın (soju.im/client-cert)</string>
-    <string name="cmd_agm_key">+AGM şifreleme anahtarı oluştur, ayarla, temizle veya göster</string>
     <string name="cmd_flip">Masayı devir</string>
     <string name="cmd_markread">Bir arabelleği okundu olarak işaretler (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Nicklerin çevrimiçi olmasını izler (IRCv3 MONITOR)</string>

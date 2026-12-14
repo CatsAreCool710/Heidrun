@@ -23,7 +23,7 @@ import fail.terrible.dev.heidrun.IrcViewModel.E2eImportResult
 import fail.terrible.dev.heidrun.IrcViewModel.E2eKeyInfo
 
 /**
- * Encryption a conversation uses, as the encryption dialog shows and changes it: keys of the keyed schemes (AGM, Blowfish).
+ * Encryption a conversation uses, as the encryption dialog shows and changes it: FiSH keys.
  */
 
 fun IrcViewModel.getE2eKeyInfo(networkId: String, target: String): E2eKeyInfo? {
@@ -55,48 +55,6 @@ internal fun IrcViewModel.followEncryption(netId: String, oldNick: String, newNi
     if (_state.value.buffers.containsKey(key)) append(key, from = null, text = "*** $text", isLocal = true, doNotify = false)
     playAppSound(AppSound.UNENCRYPTED, newNick)
     if (_state.value.selectedBuffer == key) feedback(text, Feedback.ERROR)
-}
-
-/**
- * Generate a fresh 256-bit AES-GCM key for [target] on [networkId] and store it.
- * Returns the key info so the dialog can display the fingerprint and copyable
- * base64 immediately. Overwrites any existing key (the dialog confirms first).
- */
-fun IrcViewModel.generateE2eKey(networkId: String, target: String): E2eKeyInfo {
-    val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
-    e2eKeyStore.set(networkId, target, fail.terrible.dev.heidrun.crypto.E2eKeyStore.Entry(
-        fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, key))
-    bumpE2eKeyVersion()
-    return E2eKeyInfo(
-        fail.terrible.dev.heidrun.crypto.E2eScheme.AGM,
-        fail.terrible.dev.heidrun.crypto.E2eFingerprint.compute(fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, key),
-        android.util.Base64.encodeToString(key, android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING),
-    )
-}
-
-fun IrcViewModel.importE2eKey(networkId: String, target: String, b64: String): E2eImportResult {
-    val cleaned = b64.trim().replace(Regex("\\s+"), "")
-    if (cleaned.isEmpty()) return E2eImportResult.Failure(appContext.getString(R.string.vm_key_empty))
-    val keyBytes = try {
-        android.util.Base64.decode(cleaned, android.util.Base64.DEFAULT)
-    } catch (_: IllegalArgumentException) {
-        return E2eImportResult.Failure(appContext.getString(R.string.vm_key_not_base64))
-    }
-    if (keyBytes.size != 32) {
-        return E2eImportResult.Failure(appContext.getString(R.string.vm_key_wrong_length, keyBytes.size))
-    }
-    return try {
-        e2eKeyStore.set(networkId, target, fail.terrible.dev.heidrun.crypto.E2eKeyStore.Entry(
-            fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, keyBytes))
-        bumpE2eKeyVersion()
-        val fp = fail.terrible.dev.heidrun.crypto.E2eFingerprint.compute(fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, keyBytes)
-        E2eImportResult.Success(E2eKeyInfo(
-            fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, fp,
-            android.util.Base64.encodeToString(keyBytes, android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING),
-        ))
-    } catch (t: Throwable) {
-        E2eImportResult.Failure(appContext.getString(R.string.vm_key_store_failed, t.message ?: t::class.java.simpleName))
-    }
 }
 
 fun IrcViewModel.clearE2eKeyForTarget(networkId: String, target: String) {

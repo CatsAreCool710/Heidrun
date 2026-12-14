@@ -272,8 +272,8 @@ internal fun SingleMessageItem(
     // Encryption badge: a Material icon at the start of the line, as an InlineTextContent
     // placeholder so the line stays one Text node and selection, copy and link offsets are
     // unaffected.
-    //   AGM  -> filled Lock    (AES-256-GCM, PSK)                primary tint
     //   +OK  -> outlined Lock  (Blowfish/FiSH, legacy)           amber tint
+    //   OTR  -> filled Lock    (Off-the-Record)                  primary tint
     val encScheme = m.encryption
     // The badge's alternate text is what the screen reader says for it, in words, telling
     // the strong schemes from weak FiSH. Copying uses the plain message, not this.
@@ -322,8 +322,6 @@ internal fun SingleMessageItem(
                 )
             ) {
                 val (icon, tint) = when (scheme) {
-                    fail.terrible.dev.heidrun.crypto.E2eScheme.AGM      ->
-                        Icons.Filled.Lock to MaterialTheme.colorScheme.primary
                     fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH ->
                         Icons.Outlined.Lock to markerColour()
                     fail.terrible.dev.heidrun.crypto.E2eScheme.OTR      ->

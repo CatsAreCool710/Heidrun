@@ -1953,7 +1953,6 @@
     <string name="share">Teilen</string>
     <string name="paste">Einfügen</string>
     <string name="confirm">Bestätigen</string>
-    <string name="action_import">Importieren</string>
     <string name="clear">Löschen</string>
     <string name="enc_title">Verschlüsselung</string>
     <string name="enc_for_target">für %1$s</string>
@@ -1964,8 +1963,7 @@
     <string name="enc_safety_number">Sicherheitsnummer</string>
     <string name="enc_verify_match">Prüfe, ob dies mit dem übereinstimmt, was die Gegenseite sieht.</string>
     <string name="enc_cipher">Verfahren</string>
-    <string name="enc_agm_desc">Authenticated Group Messaging, gemeinsam mit HexDroid. Ein zufälliger 256-Bit-Schlüssel, jede Nachricht authentifiziert verschlüsselt. Du teilst den Schlüssel.</string>
-    <string name="enc_fish_desc">Nutze FiSH nur, wenn die Gegenseite +AGM nicht beherrscht.</string>
+    <string name="enc_fish_desc">Schwache Verschlüsselung. Nutze in einem privaten Chat Off-the-Record, wenn die Gegenseite es kann.</string>
     <string name="enc_otr_desc">Off-the-Record funktioniert mit irssi-otr, Pidgin und anderen OTR-Clients. Jedes Gespräch bekommt neue Schlüssel und bleibt privat, auch wenn dein Schlüssel später in fremde Hände gerät. Nichts vorher einzurichten: starte es, und der andere Client antwortet.</string>
     <string name="enc_otr_dormant_key">Off-the-Record ist an und verschlüsselt hier die Nachrichten. Dein gespeicherter %1$s-Schlüssel bleibt erhalten, wird aber erst nach dem Ende wieder benutzt.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1981,15 +1979,7 @@
     <string name="enc_otr_verify_heading">Mit einer Frage überprüfen</string>
     <string name="enc_otr_question">Frage (optional)</string>
     <string name="enc_otr_ask">Fragen</string>
-    <string name="enc_regen">Neu erzeugen</string>
-    <string name="enc_regen_confirm">Neuen Schlüssel erzeugen? Der aktuelle Schlüssel funktioniert sofort nicht mehr und die Gegenseite muss den neuen importieren.</string>
     <string name="enc_clear_confirm">Verschlüsselung für diesen %1$s entfernen? Nachrichten werden dann im Klartext gesendet und empfangen.</string>
-    <string name="enc_generate_key">Schlüssel erzeugen</string>
-    <string name="enc_reveal_key">Schlüssel zum Teilen anzeigen</string>
-    <string name="enc_key_bytes">Schlüssel (32 Byte, Base64)</string>
-    <string name="enc_key_leak_warn">Wer diese Zeichenkette hat, kann Nachrichten für dieses Ziel entschlüsseln.</string>
-    <string name="enc_paste_key">Schlüssel eines anderen Benutzers einfügen</string>
-    <string name="enc_key_placeholder">32-Byte-Schlüssel in Base64</string>
     <string name="enc_reveal_passphrase">Passphrase anzeigen</string>
     <string name="show_secret">Eingabe zeigen</string>
     <string name="enc_passphrase">Passphrase</string>
@@ -2167,21 +2157,6 @@
     <string name="vm_sts_secure">STS: %1$s erfordert TLS - sichere Verbindung über Port %2$s</string>
     <string name="vm_turn_on_data">Bitte aktiviere WLAN oder mobile Daten, damit automatisch neu verbunden werden kann.</string>
     <string name="vm_conn_error">Verbindungsfehler: %1$s (Stacktrace im Logcat)</string>
-    <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
-    <string name="vm_agmkey_gen_needs_target">/agm-key gen benötigt ein Ziel (oder führe es in einem Kanal/privaten Chat aus)</string>
-    <string name="vm_agmkey_generated">AGM-Schlüssel für %1$s erzeugt. Fingerabdruck: %2$s</string>
-    <string name="vm_agmkey_run_other">Führe auf dem anderen Gerät aus:   /agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">(Prüfe vor dem Senden sensibler Inhalte, ob der Fingerabdruck auf beiden Seiten übereinstimmt.)</string>
-    <string name="vm_agmkey_set_usage">Verwendung: /agm-key set &lt;target&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">/agm-key set: ungültiges Base64 im Schlüsselargument</string>
-    <string name="vm_agmkey_bad_len">/agm-key set: 32-Byte-Schlüssel erwartet (nach der Base64-Dekodierung %1$s Byte erhalten)</string>
-    <string name="vm_agmkey_installed">AGM-Schlüssel für %1$s installiert. Fingerabdruck: %2$s</string>
-    <string name="vm_agmkey_store_fail">Schlüssel konnte nicht gespeichert werden: %1$s</string>
-    <string name="vm_agmkey_clear_needs_target">/agm-key clear benötigt ein Ziel (oder führe es in einem Kanal/privaten Chat aus)</string>
-    <string name="vm_agmkey_cleared">AGM-Schlüssel für %1$s gelöscht. Nachrichten werden nun im Klartext gesendet.</string>
-    <string name="vm_agmkey_info_needs_target">/agm-key info benötigt ein Ziel (oder führe es in einem Kanal/privaten Chat aus)</string>
-    <string name="vm_agmkey_none">Kein Verschlüsselungsschlüssel für %1$s eingerichtet</string>
-    <string name="vm_agmkey_info">%1$s: Verfahren=%2$s  Fingerabdruck=%3$s</string>
     <string name="vm_react_usage">Verwendung: /%1$s &lt;emoji&gt; [n]   - n ist die Anzahl der Nachrichten zurück, Standard 1</string>
     <string name="vm_react_needs_target">/%1$s erfordert einen aktiven Kanal oder privaten Chat</string>
     <string name="vm_react_no_msgid">/%1$s konnte %2$s mit einer Server-msgId nicht finden - der Server unterstützt message-tags möglicherweise nicht</string>
@@ -2679,9 +2654,6 @@
     <string name="otr_state_plain">nicht verschlüsselt</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">Der Schlüssel ist leer</string>
-    <string name="vm_key_not_base64">Keine gültige Base64-Zeichenkette</string>
-    <string name="vm_key_wrong_length">Nach der Base64-Dekodierung wurden 32 Byte erwartet, erhalten: %1$d</string>
     <string name="vm_key_store_failed">Schlüssel konnte nicht gespeichert werden: %1$s</string>
     <string name="vm_pass_empty">Die Passphrase ist leer</string>
     <string name="vm_pass_too_short">Die Passphrase muss mindestens 4 Byte lang sein</string>
@@ -2936,7 +2908,6 @@
     <string name="chat_font_preview">Franz jagt im komplett verwahrlosten Taxi quer durch Bayern</string>
     <string name="chat_bot_prefix">"[Bot] "</string>
     <string name="chat_oper_prefix">"[Oper] "</string>
-    <string name="chat_enc_agm_prefix">[verschlüsselt]</string>
     <string name="chat_enc_fish_prefix">[schwache Verschlüsselung]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[unverschlüsselt]</string>
@@ -3223,7 +3194,6 @@
     <string name="cmd_unpin">Diese Unterhaltung lösen</string>
     <string name="cmd_pin_not_here">Nur Kanäle und Queries lassen sich anheften; der Server-Puffer steht immer zuerst.</string>
     <string name="cmd_clientcert">Die Zertifikate auflisten, mit denen soju dich anmeldet, oder eines entfernen (soju.im/client-cert)</string>
-    <string name="cmd_agm_key">+AGM-Schlüssel erzeugen, setzen, entfernen oder anzeigen</string>
     <string name="cmd_flip">Einen Tisch umwerfen</string>
     <string name="cmd_markread">Markiert einen Puffer als gelesen (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Überwacht, wann Nicks online kommen (IRCv3 MONITOR)</string>

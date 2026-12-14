@@ -41,7 +41,7 @@ import java.util.Locale
  * never run, so it is refused. Kept to the `when (cmd)` there by CommandHintsTest.
  */
 internal val OWN_COMMANDS = setOf(
-    "agm-key", "alias", "allchan", "allserv", "banlist", "beep", "buffer", "cap", "chanset",
+    "alias", "allchan", "allserv", "banlist", "beep", "buffer", "cap", "chanset",
     "charset", "clear", "close", "closekey", "dcc", "dehilight", "detach", "disconnect", "dnd", "echo",
     "exceptlist", "filter", "find", "flip", "gfind", "grep", "gsearch", "help", "hexeval", "hilight",
     "ignore", "invexlist", "knockout", "lagcheck", "lastlog", "list", "log", "markread", "me",
@@ -408,110 +408,6 @@ private suspend fun IrcViewModel.runSingleInput(
                     .trim()
                     .takeIf { it.isNotBlank() }
                 disconnectNetwork(netId, reasonOverride = reason)
-                return
-            }
-            "agm-key" -> {
-                // Per-target AES-256-GCM keys:
-                //   /agm-key gen [target]        generate, store and print a 32-byte key
-                //   /agm-key set <target> <b64>  install a base64 key (padding optional)
-                //   /agm-key clear <target>      remove the key
-                //   /agm-key info [target]       show scheme and fingerprint
-                // The target defaults to the current buffer.
-                val parts = cmdLine.split(Regex("\\s+"), limit = 4)
-                val sub = parts.getOrNull(1)?.lowercase() ?: ""
-                fun usage() {
-                    append(currentKey, from = null, isLocal = true, doNotify = false,
-                        text = "*** " + appContext.getString(R.string.vm_agmkey_usage))
-                }
-                val defaultTarget = if (bufferName == "*server*") null else bufferName
-                when (sub) {
-                    "gen" -> {
-                        val target = parts.getOrNull(2)?.takeIf { it.isNotBlank() } ?: defaultTarget
-                        if (target == null) {
-                            append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_gen_needs_target))
-                            return
-                        }
-                        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
-                        e2eKeyStore.set(netId, target, fail.terrible.dev.heidrun.crypto.E2eKeyStore.Entry(
-                            fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, key))
-                        bumpE2eKeyVersion()
-                        val b64 = android.util.Base64.encodeToString(key, android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING)
-                        val fp = fail.terrible.dev.heidrun.crypto.E2eFingerprint.compute(fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, key)
-                        append(currentKey, from = null, isLocal = true, doNotify = false,
-                            text = "*** " + appContext.getString(R.string.vm_agmkey_generated, target, fp))
-                        append(currentKey, from = null, isLocal = true, doNotify = false,
-                            text = "*** " + appContext.getString(R.string.vm_agmkey_run_other, target, b64))
-                        append(currentKey, from = null, isLocal = true, doNotify = false,
-                            text = "*** " + appContext.getString(R.string.vm_agmkey_verify))
-                        return
-                    }
-                    "set" -> {
-                        val target = parts.getOrNull(2)?.takeIf { it.isNotBlank() }
-                        val b64 = parts.getOrNull(3)?.trim()
-                        if (target == null || b64.isNullOrBlank()) {
-                            append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_set_usage))
-                            return
-                        }
-                        val keyBytes = try {
-                            android.util.Base64.decode(b64, android.util.Base64.DEFAULT)
-                        } catch (_: IllegalArgumentException) {
-                            append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_bad_base64))
-                            return
-                        }
-                        if (keyBytes.size != 32) {
-                            append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_bad_len, keyBytes.size.toString()))
-                            return
-                        }
-                        try {
-                            e2eKeyStore.set(netId, target, fail.terrible.dev.heidrun.crypto.E2eKeyStore.Entry(
-                                fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, keyBytes))
-                            bumpE2eKeyVersion()
-                            val fp = fail.terrible.dev.heidrun.crypto.E2eFingerprint.compute(fail.terrible.dev.heidrun.crypto.E2eScheme.AGM, keyBytes)
-                            append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_installed, target, fp))
-                        } catch (t: Throwable) {
-                            append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_store_fail, t.message ?: t.javaClass.simpleName))
-                        }
-                        return
-                    }
-                    "clear" -> {
-                        val target = parts.getOrNull(2)?.takeIf { it.isNotBlank() } ?: defaultTarget
-                        if (target == null) {
-                            append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_clear_needs_target))
-                            return
-                        }
-                        e2eKeyStore.clear(netId, target)
-                        bumpE2eKeyVersion()
-                        append(currentKey, from = null, isLocal = true, doNotify = false,
-                            text = "*** " + appContext.getString(R.string.vm_agmkey_cleared, target))
-                        return
-                    }
-                    "info" -> {
-                        val target = parts.getOrNull(2)?.takeIf { it.isNotBlank() } ?: defaultTarget
-                        if (target == null) {
-                            append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_info_needs_target))
-                            return
-                        }
-                        val entry = e2eKeyStore.get(netId, target)
-                        if (entry == null) {
-                            append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_none, target))
-                        } else {
-                            val fp = fail.terrible.dev.heidrun.crypto.E2eFingerprint.compute(entry.scheme, entry.key)
-                            append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_info, target, entry.scheme.displayName, fp))
-                        }
-                        return
-                    }
-                    else -> usage()
-                }
                 return
             }
             "list" -> {
@@ -1579,8 +1475,6 @@ internal fun IrcViewModel.outgoingByteBudget(netId: String, bufferName: String):
     val overhead = 1 + nick.length + 1 + 10 + 1 + 63 + " PRIVMSG ".length + bufferName.toByteArray(Charsets.UTF_8).size + 2 + 2
     val baseBudget = (serverLimit - overhead).coerceIn(200, serverLimit - 10)
     return when (e2eKeyStore.get(netId, bufferName)?.scheme) {
-        fail.terrible.dev.heidrun.crypto.E2eScheme.AGM ->
-            ((baseBudget - 5) * 3 / 4) - 29 - 2          // "+AGM " + base64(1+12+P+16)
         fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH ->
             ((baseBudget - 5) * 3 / 4) - 15 - 2          // "+OK *" + base64(8 IV + P + <=7 pad)
         // OTR splits its own ciphertext into fragments that fit a line.

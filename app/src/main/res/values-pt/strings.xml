@@ -1953,7 +1953,6 @@
     <string name="share">Partilhar</string>
     <string name="paste">Colar</string>
     <string name="confirm">Confirmar</string>
-    <string name="action_import">Importar</string>
     <string name="clear">Limpar</string>
     <string name="enc_title">Cifragem</string>
     <string name="enc_for_target">para %1$s</string>
@@ -1964,8 +1963,7 @@
     <string name="enc_safety_number">Número de segurança</string>
     <string name="enc_verify_match">Verifique que corresponde ao que a outra parte vê.</string>
     <string name="enc_cipher">Cifra</string>
-    <string name="enc_agm_desc">Authenticated Group Messaging, partilhado com o HexDroid. Uma chave aleatória de 256 bits, com cada mensagem autenticada e criptografada. Você compartilha a chave.</string>
-    <string name="enc_fish_desc">Use o FiSH apenas quando a outra parte não suportar +AGM.</string>
+    <string name="enc_fish_desc">Criptografia fraca. Em um diálogo privado, use o Off-the-Record se a outra parte suportar.</string>
     <string name="enc_otr_desc">Off-the-Record funciona com irssi-otr, Pidgin e outros clientes OTR. Cada conversa recebe chaves novas, então continua privada mesmo que sua chave seja roubada depois. Nada a configurar antes: comece, e o cliente da outra pessoa responde.</string>
     <string name="enc_otr_dormant_key">Off-the-Record está ligado e criptografa as mensagens aqui. Sua chave %1$s salva é mantida, mas fica sem uso até ele terminar.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1981,15 +1979,7 @@
     <string name="enc_otr_verify_heading">Verificar com uma pergunta</string>
     <string name="enc_otr_question">Pergunta (opcional)</string>
     <string name="enc_otr_ask">Perguntar</string>
-    <string name="enc_regen">Gerar de novo</string>
-    <string name="enc_regen_confirm">Gerar uma nova chave? A chave atual deixa de funcionar imediatamente e a outra parte tem de importar a nova.</string>
     <string name="enc_clear_confirm">Remover a cifragem deste %1$s? As mensagens passarão a ser enviadas e recebidas em texto simples.</string>
-    <string name="enc_generate_key">Gerar chave</string>
-    <string name="enc_reveal_key">Mostrar a chave para partilhar</string>
-    <string name="enc_key_bytes">Chave (32 bytes, base64)</string>
-    <string name="enc_key_leak_warn">Qualquer pessoa com esta cadeia consegue decifrar as mensagens deste destinatário.</string>
-    <string name="enc_paste_key">Colar uma chave de outro utilizador</string>
-    <string name="enc_key_placeholder">Chave de 32 bytes codificada em base64</string>
     <string name="enc_reveal_passphrase">Mostrar a frase-passe</string>
     <string name="show_secret">Mostrar o que foi digitado</string>
     <string name="enc_passphrase">Frase-passe</string>
@@ -2167,21 +2157,6 @@
     <string name="vm_sts_secure">STS: %1$s exige TLS - a ligar em segurança na porta %2$s</string>
     <string name="vm_turn_on_data">Ative o Wi-Fi ou os dados móveis para religar automaticamente.</string>
     <string name="vm_conn_error">Erro de ligação: %1$s (rasto da pilha no logcat)</string>
-    <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
-    <string name="vm_agmkey_gen_needs_target">/agm-key gen precisa de um destino (ou execute-o dentro de um canal ou diálogo privado)</string>
-    <string name="vm_agmkey_generated">Chave AGM gerada para %1$s. Impressão digital: %2$s</string>
-    <string name="vm_agmkey_run_other">No outro dispositivo, execute:   /agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">(Verifique que a impressão digital coincide em ambos os lados antes de enviar algo sensível.)</string>
-    <string name="vm_agmkey_set_usage">Utilização: /agm-key set &lt;target&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">/agm-key set: base64 inválido no argumento da chave</string>
-    <string name="vm_agmkey_bad_len">/agm-key set: era esperada uma chave de 32 bytes (obtidos %1$s bytes após a descodificação base64)</string>
-    <string name="vm_agmkey_installed">Chave AGM instalada para %1$s. Impressão digital: %2$s</string>
-    <string name="vm_agmkey_store_fail">Não foi possível guardar a chave: %1$s</string>
-    <string name="vm_agmkey_clear_needs_target">/agm-key clear precisa de um destino (ou execute-o dentro de um canal ou diálogo privado)</string>
-    <string name="vm_agmkey_cleared">Chave AGM removida para %1$s. As mensagens passarão a ser enviadas em texto simples.</string>
-    <string name="vm_agmkey_info_needs_target">/agm-key info precisa de um destino (ou execute-o dentro de um canal ou diálogo privado)</string>
-    <string name="vm_agmkey_none">Não há chave de cifragem configurada para %1$s</string>
-    <string name="vm_agmkey_info">%1$s: esquema=%2$s  impressão digital=%3$s</string>
     <string name="vm_react_usage">Utilização: /%1$s &lt;emoji&gt; [n]   - n indica quantas mensagens atrás, predefinição 1</string>
     <string name="vm_react_needs_target">/%1$s precisa de um canal ou diálogo privado ativo</string>
     <string name="vm_react_no_msgid">/%1$s não encontrou %2$s com um msgId do servidor - o servidor pode não suportar message-tags</string>
@@ -2679,9 +2654,6 @@
     <string name="otr_state_plain">sem criptografia</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">A chave está vazia</string>
-    <string name="vm_key_not_base64">Não é uma cadeia base64 válida</string>
-    <string name="vm_key_wrong_length">Eram esperados 32 bytes após a descodificação base64, obtidos %1$d</string>
     <string name="vm_key_store_failed">Não foi possível guardar a chave: %1$s</string>
     <string name="vm_pass_empty">A frase-passe está vazia</string>
     <string name="vm_pass_too_short">A frase-passe tem de ter pelo menos 4 bytes</string>
@@ -2936,7 +2908,6 @@
     <string name="chat_font_preview">Um pequeno jabuti xereta viu dez cegonhas felizes</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
-    <string name="chat_enc_agm_prefix">[criptografada]</string>
     <string name="chat_enc_fish_prefix">[criptografia fraca]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[não criptografada]</string>
@@ -3223,7 +3194,6 @@
     <string name="cmd_unpin">Desafixar esta conversa</string>
     <string name="cmd_pin_not_here">Só canais e consultas podem ser fixados; o buffer do servidor vem sempre primeiro.</string>
     <string name="cmd_clientcert">Listar os certificados com que o soju faz seu login, ou remover um (soju.im/client-cert)</string>
-    <string name="cmd_agm_key">Criar, definir, remover ou ver uma chave de cifra +AGM</string>
     <string name="cmd_flip">Virar uma mesa</string>
     <string name="cmd_markread">Marca um buffer como lido (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Vigia quando certos nicks ficam online (IRCv3 MONITOR)</string>

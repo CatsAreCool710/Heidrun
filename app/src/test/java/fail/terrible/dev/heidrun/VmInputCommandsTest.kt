@@ -19,59 +19,16 @@
 package fail.terrible.dev.heidrun
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The app's own commands: /agm-key, /gsearch, /window, /detach, the mode lists, /motd and /unalias. */
+/** The app's own commands: /gsearch, /window, /detach, the mode lists, /motd and /unalias. */
 class VmInputCommandsTest : VmTest() {
     private fun VmHarness.type(line: String, where: String = "#c") = vm.sendInput(line, vm.bufKey(netId, where))
     private fun VmHarness.said(text: String, where: String = "#c") = lines(where).any { text in it }
 
     /** In #c with bob. */
     private fun inChannel() = app().also { it.join("#c", "bob") }
-
-    private fun key(bytes: Int) = java.util.Base64.getEncoder().encodeToString(ByteArray(bytes) { it.toByte() })
-
-    @Test
-    fun anAgmKeySharedWithYouEncryptsWhatYouSend() {
-        val h = inChannel()
-        h.type("/agm-key set #c not*base64!")
-        h.waitFor { h.said("invalid base64") }
-        h.type("/agm-key set #c ${key(16)}")
-        h.waitFor { h.said("expected 32-byte key (got 16 bytes") }
-        h.type("/agm-key set #c")
-        h.waitFor { h.said("Usage: /agm-key set") }
-        assertNull(h.vm.e2eKeyStore.get(h.netId, "#c"))
-
-        h.type("/agm-key set #c ${key(32)}")
-        h.waitFor { h.said("AGM key installed for #c") }
-        h.type("hello there")
-        val sent = h.sent { it.startsWith("PRIVMSG #c :") }
-        assertTrue(sent, sent.startsWith("PRIVMSG #c :+AGM ") && "hello" !in sent)
-
-        h.type("/agm-key info")
-        h.waitFor { h.said("#c: scheme=") }
-        h.type("/agm-key clear")
-        h.waitFor { h.said("AGM key cleared for #c") }
-        assertNull(h.vm.e2eKeyStore.get(h.netId, "#c"))
-        h.type("/agm-key info")
-        h.waitFor { h.said("No encryption key configured for #c") }
-        h.type("/agm-key nonsense")
-        h.waitFor { h.said("/agm-key gen [target]") }
-    }
-
-    @Test
-    fun aGeneratedAgmKeyIsShownToShare() {
-        val h = inChannel()
-        h.type("/agm-key gen", "*server*")
-        h.waitFor { h.said("/agm-key gen needs a target", "*server*") }
-        h.type("/agm-key gen")
-        h.waitFor { h.said("AGM key generated for #c") }
-        val shared = h.lines("#c").first { "/agm-key set #c " in it }.substringAfter("/agm-key set #c ").trim()
-        assertEquals(32, java.util.Base64.getDecoder().decode(shared.padEnd((shared.length + 3) / 4 * 4, '=')).size)
-        assertTrue(h.vm.e2eKeyStore.get(h.netId, "#c") != null)
-    }
 
     @Test
     fun gsearchFindsAcrossConversations() {

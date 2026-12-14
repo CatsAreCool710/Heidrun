@@ -1938,7 +1938,6 @@
     <string name="share">Share</string>
     <string name="paste">Paste</string>
     <string name="confirm">Confirm</string>
-    <string name="action_import">Import</string>
     <string name="clear">Clear</string>
     <string name="enc_title">Encryption</string>
     <string name="enc_for_target">for %1$s</string>
@@ -1949,8 +1948,7 @@
     <string name="enc_safety_number">Safety number</string>
     <string name="enc_verify_match">Verify this matches what the other party sees.</string>
     <string name="enc_cipher">Cipher</string>
-    <string name="enc_agm_desc">Authenticated Group Messaging, shared with HexDroid. One random 256-bit key, with each message authenticated and encrypted. You share the key.</string>
-    <string name="enc_fish_desc">Only use FiSH when the other side can\'t speak +AGM.</string>
+    <string name="enc_fish_desc">Weak encryption. In a private conversation, use Off-the-Record if the other side can.</string>
     <string name="enc_otr_desc">Off-the-Record works with irssi-otr, Pidgin and other OTR clients. Each conversation gets fresh keys, so it stays private even if your key is taken later. Nothing to set up first: start it, and their client answers.</string>
     <string name="enc_otr_dormant_key">Off-the-Record is on and encrypts messages here. Your saved %1$s key is kept but stays unused until it ends.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1966,15 +1964,7 @@
     <string name="enc_otr_verify_heading">Verify with a question</string>
     <string name="enc_otr_question">Question (optional)</string>
     <string name="enc_otr_ask">Ask</string>
-    <string name="enc_regen">New key</string>
-    <string name="enc_regen_confirm">Generate a new key? The current key stops working immediately and the other party must import the new one.</string>
     <string name="enc_clear_confirm">Remove encryption for this %1$s? Messages will be sent and received unencrypted.</string>
-    <string name="enc_generate_key">Generate key</string>
-    <string name="enc_reveal_key">Reveal key to share</string>
-    <string name="enc_key_bytes">Key (32 bytes, base64)</string>
-    <string name="enc_key_leak_warn">Anyone with this string can decrypt messages for this target.</string>
-    <string name="enc_paste_key">Paste a key from another user</string>
-    <string name="enc_key_placeholder">32-byte key, in base64</string>
     <string name="enc_reveal_passphrase">Reveal passphrase</string>
     <string name="show_secret">Show what\'s typed</string>
     <string name="enc_passphrase">Passphrase</string>
@@ -2155,21 +2145,6 @@
     <string name="vm_sts_secure">STS: %1$s requires TLS - connecting securely on port %2$s</string>
     <string name="vm_turn_on_data">Turn on Wi-Fi or mobile data to reconnect automatically.</string>
     <string name="vm_conn_error">Connection error: %1$s</string>
-    <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
-    <string name="vm_agmkey_gen_needs_target">/agm-key gen needs a target (or run it inside a channel/query)</string>
-    <string name="vm_agmkey_generated">AGM key generated for %1$s. Fingerprint: %2$s</string>
-    <string name="vm_agmkey_run_other">On the other device, run:   /agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">(Verify the fingerprint matches on both sides before sending anything sensitive.)</string>
-    <string name="vm_agmkey_set_usage">Usage: /agm-key set &lt;target&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">/agm-key set: invalid base64 in key argument</string>
-    <string name="vm_agmkey_bad_len">/agm-key set: expected 32-byte key (got %1$s bytes after base64 decode)</string>
-    <string name="vm_agmkey_installed">AGM key installed for %1$s. Fingerprint: %2$s</string>
-    <string name="vm_agmkey_store_fail">Failed to store key: %1$s</string>
-    <string name="vm_agmkey_clear_needs_target">/agm-key clear needs a target (or run it inside a channel/query)</string>
-    <string name="vm_agmkey_cleared">AGM key cleared for %1$s. Messages will now be sent unencrypted.</string>
-    <string name="vm_agmkey_info_needs_target">/agm-key info needs a target (or run it inside a channel/query)</string>
-    <string name="vm_agmkey_none">No encryption key configured for %1$s</string>
-    <string name="vm_agmkey_info">%1$s: scheme=%2$s  fingerprint=%3$s</string>
     <string name="vm_react_usage">Usage: /%1$s &lt;emoji&gt; [n]   - n is how many messages back, default 1</string>
     <string name="vm_react_needs_target">/%1$s requires an active channel or query</string>
     <string name="vm_react_no_msgid">/%1$s couldn\'t find %2$s with a server msgId - the server may not support message-tags</string>
@@ -2667,9 +2642,6 @@
     <string name="otr_state_plain">not encrypted</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">Key is empty</string>
-    <string name="vm_key_not_base64">Not a valid base64 string</string>
-    <string name="vm_key_wrong_length">Expected 32 bytes after base64 decode, got %1$d</string>
     <string name="vm_key_store_failed">Failed to store key: %1$s</string>
     <string name="vm_pass_empty">Passphrase is empty</string>
     <string name="vm_pass_too_short">Passphrase must be at least 4 bytes</string>
@@ -2928,7 +2900,6 @@
     <string name="chat_font_preview">The quick brown fox jumps over the lazy dog</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
-    <string name="chat_enc_agm_prefix">[encrypted]</string>
     <string name="chat_enc_fish_prefix">[weak encryption]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[not encrypted]</string>
@@ -3215,7 +3186,6 @@
     <string name="cmd_unpin">Unpin this conversation</string>
     <string name="cmd_pin_not_here">Only channels and queries can be pinned; the server buffer is always first.</string>
     <string name="cmd_clientcert">List the certificates soju logs you in by, or unpin one (soju.im/client-cert)</string>
-    <string name="cmd_agm_key">Make, set, clear or show a +AGM encryption key</string>
     <string name="cmd_flip">Flip a table</string>
     <string name="cmd_markread">Mark a buffer as read (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Watch for nicks coming online (IRCv3 MONITOR)</string>

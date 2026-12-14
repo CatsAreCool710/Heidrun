@@ -97,7 +97,7 @@ class VmNetworkSaveDeleteTest : VmTest() {
         val c = h.vm.bufKey(h.netId, "#c")
         h.repo.secretStore.setSaslPassword(h.netId, "sasl-pw")
         h.repo.secretStore.setServerPassword(h.netId, "server-pw")
-        h.vm.generateE2eKey(h.netId, "#c")
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "a fish key")
         h.vm.setChannelPrefs(c, h.vm.channelPrefsFor(c).copy(muted = true))
         h.vm.draftStore.put(c, "half typed", 10)
 

@@ -1953,7 +1953,6 @@
     <string name="share">Megosztás</string>
     <string name="paste">Beillesztés</string>
     <string name="confirm">Megerősítés</string>
-    <string name="action_import">Importálás</string>
     <string name="clear">Törlés</string>
     <string name="enc_title">Titkosítás</string>
     <string name="enc_for_target">ehhez: %1$s</string>
@@ -1964,8 +1963,7 @@
     <string name="enc_safety_number">Biztonsági szám</string>
     <string name="enc_verify_match">Ellenőrizd, hogy megegyezik azzal, amit a másik fél lát.</string>
     <string name="enc_cipher">Rejtjel</string>
-    <string name="enc_agm_desc">Authenticated Group Messaging, a HexDroiddal közösen. Egy véletlen 256 bites kulcs, minden üzenet hitelesítve és titkosítva. A kulcsot te osztod meg.</string>
-    <string name="enc_fish_desc">A FiSH-t csak akkor használd, ha a másik fél nem ismeri a +AGM megoldást.</string>
+    <string name="enc_fish_desc">Gyenge titkosítás. Privát beszélgetésben használd az Off-the-Recordot, ha a másik fél ismeri.</string>
     <string name="enc_otr_desc">Az Off-the-Record működik az irssi-otr, a Pidgin és más OTR-kliensekkel. Minden beszélgetés új kulcsokat kap, így privát marad akkor is, ha a kulcsodat később ellopják. Előtte nincs teendő: indítsd el, és az ő kliense válaszol.</string>
     <string name="enc_otr_dormant_key">Az Off-the-Record be van kapcsolva, és ez titkosítja itt az üzeneteket. A mentett %1$s kulcsod megmarad, de a végéig nincs használatban.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1981,15 +1979,7 @@
     <string name="enc_otr_verify_heading">Ellenőrzés kérdéssel</string>
     <string name="enc_otr_question">Kérdés (nem kötelező)</string>
     <string name="enc_otr_ask">Kérdezés</string>
-    <string name="enc_regen">Újragenerálás</string>
-    <string name="enc_regen_confirm">Generálsz új kulcsot? A jelenlegi kulcs azonnal használhatatlanná válik, és a másik félnek importálnia kell az újat.</string>
     <string name="enc_clear_confirm">Eltávolítod a titkosítást? Ez a %1$s ezután titkosítatlanul küldi és fogadja az üzeneteket.</string>
-    <string name="enc_generate_key">Kulcs generálása</string>
-    <string name="enc_reveal_key">Kulcs megjelenítése megosztáshoz</string>
-    <string name="enc_key_bytes">Kulcs (32 bájt, base64)</string>
-    <string name="enc_key_leak_warn">Aki ismeri ezt a karakterláncot, vissza tudja fejteni az ehhez a címzetthez tartozó üzeneteket.</string>
-    <string name="enc_paste_key">Kulcs beillesztése másik felhasználótól</string>
-    <string name="enc_key_placeholder">Base64 kódolású 32 bájtos kulcs</string>
     <string name="enc_reveal_passphrase">Jelmondat megjelenítése</string>
     <string name="show_secret">Beírt szöveg mutatása</string>
     <string name="enc_passphrase">Jelmondat</string>
@@ -2167,21 +2157,6 @@
     <string name="vm_sts_secure">STS: %1$s TLS-t igényel - biztonságos kapcsolódás a(z) %2$s porton</string>
     <string name="vm_turn_on_data">Kapcsold be a Wi-Fit vagy a mobiladatot az automatikus újracsatlakozáshoz.</string>
     <string name="vm_conn_error">Kapcsolódási hiba: %1$s (veremkiíratás a logcatben)</string>
-    <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
-    <string name="vm_agmkey_gen_needs_target">Az /agm-key gen célt igényel (vagy futtasd csatornában vagy privát beszélgetésben)</string>
-    <string name="vm_agmkey_generated">AGM kulcs generálva ehhez: %1$s. Ujjlenyomat: %2$s</string>
-    <string name="vm_agmkey_run_other">A másik eszközön futtasd:   /agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">(Mielőtt bármi érzékenyet küldenél, ellenőrizd, hogy az ujjlenyomat mindkét oldalon egyezik.)</string>
-    <string name="vm_agmkey_set_usage">Használat: /agm-key set &lt;target&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">/agm-key set: érvénytelen base64 a kulcs argumentumában</string>
-    <string name="vm_agmkey_bad_len">/agm-key set: 32 bájtos kulcs várt (base64 dekódolás után %1$s bájt érkezett)</string>
-    <string name="vm_agmkey_installed">AGM kulcs telepítve ehhez: %1$s. Ujjlenyomat: %2$s</string>
-    <string name="vm_agmkey_store_fail">A kulcs tárolása nem sikerült: %1$s</string>
-    <string name="vm_agmkey_clear_needs_target">Az /agm-key clear célt igényel (vagy futtasd csatornában vagy privát beszélgetésben)</string>
-    <string name="vm_agmkey_cleared">AGM kulcs törölve ehhez: %1$s. Az üzenetek mostantól titkosítatlanul mennek.</string>
-    <string name="vm_agmkey_info_needs_target">Az /agm-key info célt igényel (vagy futtasd csatornában vagy privát beszélgetésben)</string>
-    <string name="vm_agmkey_none">Nincs titkosítási kulcs beállítva ehhez: %1$s</string>
-    <string name="vm_agmkey_info">%1$s: séma=%2$s  ujjlenyomat=%3$s</string>
     <string name="vm_react_usage">Használat: /%1$s &lt;emoji&gt; [n]   - az n azt adja meg, hány üzenettel korábbi, alapértelmezés 1</string>
     <string name="vm_react_needs_target">A /%1$s aktív csatornát vagy privát beszélgetést igényel</string>
     <string name="vm_react_no_msgid">A /%1$s nem találta meg ezt: %2$s kiszolgálói msgId értékkel - lehet, hogy a kiszolgáló nem támogatja a message-tags képességet</string>
@@ -2679,9 +2654,6 @@
     <string name="otr_state_plain">nincs titkosítva</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">A kulcs üres</string>
-    <string name="vm_key_not_base64">Nem érvényes base64 karakterlánc</string>
-    <string name="vm_key_wrong_length">base64 dekódolás után 32 bájt volt a várt, %1$d érkezett</string>
     <string name="vm_key_store_failed">A kulcs tárolása nem sikerült: %1$s</string>
     <string name="vm_pass_empty">A jelmondat üres</string>
     <string name="vm_pass_too_short">A jelmondatnak legalább 4 bájtosnak kell lennie</string>
@@ -2936,7 +2908,6 @@
     <string name="chat_font_preview">Árvíztűrő tükörfúrógép jó nyugodt fixen</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
-    <string name="chat_enc_agm_prefix">[titkosított]</string>
     <string name="chat_enc_fish_prefix">[gyenge titkosítás]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[titkosítatlan]</string>
@@ -3223,7 +3194,6 @@
     <string name="cmd_unpin">A beszélgetés rögzítésének feloldása</string>
     <string name="cmd_pin_not_here">Csak csatornák és privát beszélgetések rögzíthetők; a szerver puffere mindig az első.</string>
     <string name="cmd_clientcert">A soju által a belépéshez használt tanúsítványok listája, vagy egy eltávolítása (soju.im/client-cert)</string>
-    <string name="cmd_agm_key">+AGM titkosítási kulcs létrehozása, beállítása, törlése vagy megjelenítése</string>
     <string name="cmd_flip">Felborít egy asztalt</string>
     <string name="cmd_markread">Puffer megjelölése olvasottként (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Becenevek online állapotának figyelése (IRCv3 MONITOR)</string>

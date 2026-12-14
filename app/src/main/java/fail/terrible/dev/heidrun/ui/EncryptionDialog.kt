@@ -22,7 +22,6 @@ package fail.terrible.dev.heidrun.ui
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -35,7 +34,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -45,9 +43,7 @@ import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -82,9 +78,7 @@ import fail.terrible.dev.heidrun.clearE2eKeyForTarget
 import fail.terrible.dev.heidrun.crypto.E2eScheme
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.crypto.OtrBridge
-import fail.terrible.dev.heidrun.generateE2eKey
 import fail.terrible.dev.heidrun.getE2eKeyInfo
-import fail.terrible.dev.heidrun.importE2eKey
 import fail.terrible.dev.heidrun.otrAnswer
 import fail.terrible.dev.heidrun.otrEnd
 import fail.terrible.dev.heidrun.otrPrepare
@@ -95,7 +89,6 @@ import fail.terrible.dev.heidrun.otrUiInfo
 import fail.terrible.dev.heidrun.otrVerify
 import fail.terrible.dev.heidrun.setE2eBlowfishPassphrase
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
-import fail.terrible.dev.heidrun.ui.kit.DialogAction
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
@@ -107,8 +100,8 @@ import fail.terrible.dev.heidrun.ui.kit.copyText
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /**
- * Per-target encryption settings dialog: +AGM (AES-256-GCM, a shared key exchanged out of band),
- * Blowfish (FiSH, for fishlim interop) and, in a private conversation, Off-the-Record.
+ * Per-target encryption settings dialog: Blowfish (FiSH, for fishlim interop) and, in a private
+ * conversation, Off-the-Record.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -131,9 +124,10 @@ fun EncryptionDialog(
     val otrOn = otrInfo.state != OtrBridge.State.PLAINTEXT
 
     // Scheme the user has selected for the next action. Defaults to whatever is actually active for
-    // sending: Off-the-Record while it's on, otherwise the configured keyed scheme, otherwise AGM.
+    // sending: Off-the-Record while it's on, otherwise the saved key's scheme; with neither, the
+    // stronger Off-the-Record in a private conversation, and FiSH in a channel.
     var pickedScheme by remember(networkId, target) {
-        mutableStateOf(if (otrOn) E2eScheme.OTR else current?.scheme ?: E2eScheme.AGM)
+        mutableStateOf(if (otrOn) E2eScheme.OTR else current?.scheme ?: if (isPrivate) E2eScheme.OTR else E2eScheme.BLOWFISH)
     }
     // The OTR key is made the first time OTR is looked at, in the background.
     LaunchedEffect(networkId, pickedScheme) {
@@ -141,20 +135,16 @@ fun EncryptionDialog(
     }
 
     var revealKey by remember(networkId, target) { mutableStateOf(false) }
-    var importText by remember(networkId, target) { mutableStateOf("") }
     var importError by remember(networkId, target) { mutableStateOf<String?>(null) }
     var blowfishPassphrase by remember(networkId, target) { mutableStateOf("") }
     var pendingClear by remember(networkId, target) { mutableStateOf(false) }
-    var pendingRegen by remember(networkId, target) { mutableStateOf(false) }
 
     fun resync() {
         current = viewModel.getE2eKeyInfo(networkId, target)
         revealKey = false
-        importText = ""
         importError = null
         blowfishPassphrase = ""
         pendingClear = false
-        pendingRegen = false
     }
 
     // What is actually used for sending right now, for the title + header line. Off-the-Record
@@ -162,23 +152,16 @@ fun EncryptionDialog(
     val activeLabel: String? = if (otrOn) E2eScheme.OTR.displayName else current?.scheme?.displayName
     val anythingActive = activeLabel != null
 
-    val generateKey = current == null && pickedScheme == E2eScheme.AGM
     // The lock, closed while something encrypts, says the state in its shape; the content says it in words.
     KitDialog(
         title = stringResource(R.string.enc_title),
         icon = if (anythingActive) Icons.Default.Lock else Icons.Default.LockOpen,
         onDismiss = {
             pendingClear = false
-            pendingRegen = false
             onDismiss()
         },
         dismissLabel = stringResource(R.string.close),
-        // Only AGM's first key lives in the button row.
-        confirm = if (generateKey) DialogAction(stringResource(R.string.enc_generate_key)) {
-            val info = viewModel.generateE2eKey(networkId, target)
-            current = info
-            revealKey = true
-        } else null,
+        confirm = null,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.enc_for_target, target), style = MaterialTheme.typography.labelMedium)
@@ -231,15 +214,6 @@ fun EncryptionDialog(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             FilterChip(
                 modifier = Modifier.focusHighlight(),
-                selected = pickedScheme == E2eScheme.AGM,
-                onClick = { pickedScheme = E2eScheme.AGM; importError = null },
-                label = { Text("AES-GCM") },
-                       leadingIcon = if (pickedScheme == E2eScheme.AGM) {
-                           { Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
-                       } else null,
-            )
-            FilterChip(
-                modifier = Modifier.focusHighlight(),
                 selected = pickedScheme == E2eScheme.BLOWFISH,
                 onClick = { pickedScheme = E2eScheme.BLOWFISH; importError = null },
                 label = { Text("FiSH") },
@@ -254,11 +228,6 @@ fun EncryptionDialog(
             }
         }
         when (pickedScheme) {
-            E2eScheme.AGM -> Text(
-                stringResource(R.string.enc_agm_desc),
-                 style = MaterialTheme.typography.bodySmall,
-                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
             E2eScheme.BLOWFISH -> Text(
                 stringResource(R.string.enc_fish_desc),
                  style = MaterialTheme.typography.bodySmall,
@@ -275,29 +244,6 @@ fun EncryptionDialog(
 
         // ── Per-scheme controls ───────────────────────────────────────────
         when (pickedScheme) {
-            E2eScheme.AGM -> AgmControls(
-                ctx = ctx,
-                cur = if (cur?.scheme == E2eScheme.AGM) cur else null,
-                                         revealKey = revealKey,
-                                         onRevealKey = { revealKey = true },
-                                         importText = importText,
-                                         onImportTextChange = { importText = it; importError = null },
-                                         importError = importError,
-                                         onPasteFromClipboard = {
-                                             val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                             val pasted = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString().orEmpty()
-                                             if (pasted.isNotBlank()) {
-                                                 importText = pasted
-                                                 importError = null
-                                             }
-                                         },
-                                         onImport = {
-                                             when (val r = viewModel.importE2eKey(networkId, target, importText)) {
-                                                 is IrcViewModel.E2eImportResult.Success -> resync()
-                                                 is IrcViewModel.E2eImportResult.Failure -> { importError = r.reason }
-                                             }
-                                         },
-            )
             E2eScheme.BLOWFISH -> BlowfishControls(
                 ctx = ctx,
                 cur = if (cur?.scheme == E2eScheme.BLOWFISH) cur else null,
@@ -333,39 +279,17 @@ fun EncryptionDialog(
             )
         }
 
-        // ── Manage existing keyed scheme (regenerate / clear) ─────────────
+        // ── Manage the saved key (clear) ──────────────────────────────────
         val curManage = current
-        if (curManage != null && !pendingClear && !pendingRegen) {
+        if (curManage != null && !pendingClear) {
             HorizontalDivider()
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                if (curManage.scheme == E2eScheme.AGM) {
-                    KitButton(label = stringResource(R.string.enc_regen), onClick = { pendingRegen = true }, modifier = Modifier.weight(1f))
-                }
                 KitButton(
                     label = stringResource(R.string.clear),
                     onClick = { pendingClear = true },
                     modifier = Modifier.weight(1f),
                     destructive = true,
                 )
-            }
-        }
-        if (pendingRegen) {
-            HorizontalDivider()
-            val regenText = stringResource(R.string.enc_regen_confirm)
-            Text(
-                regenText,
-                 style = MaterialTheme.typography.bodySmall,
-                 color = MaterialTheme.colorScheme.error,
-                 modifier = Modifier.announced(regenText),
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                KitButton(label = stringResource(R.string.cancel), onClick = { pendingRegen = false }, modifier = Modifier.weight(1f))
-                KitButton(label = stringResource(R.string.confirm), onClick = {
-                        val info = viewModel.generateE2eKey(networkId, target)
-                        current = info
-                        revealKey = true
-                        pendingRegen = false
-                    }, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
             }
         }
         if (pendingClear) {
@@ -460,64 +384,6 @@ private fun OtrControls(
 }
 
 @Composable
-private fun AgmControls(
-    ctx: Context,
-    cur: IrcViewModel.E2eKeyInfo?,
-    revealKey: Boolean,
-    onRevealKey: () -> Unit,
-                        importText: String,
-                        onImportTextChange: (String) -> Unit,
-                        importError: String?,
-                        onPasteFromClipboard: () -> Unit,
-                        onImport: () -> Unit,
-) {
-    if (cur != null) {
-        if (!revealKey) {
-            KitButton(label = stringResource(R.string.enc_reveal_key), onClick = onRevealKey, modifier = Modifier.fillMaxWidth())
-        } else {
-            Text(stringResource(R.string.enc_key_bytes), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(6.dp),
-                    modifier = Modifier.fillMaxWidth(),
-            ) {
-                SelectionContainer {
-                    Text(
-                        cur.keyB64,
-                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                         modifier = Modifier.padding(8.dp),
-                    )
-                }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                KitButton(label = stringResource(R.string.copy), onClick = { copyText(ctx, cur.keyB64, "Heidrun encryption key", sensitive = true) }, modifier = Modifier.weight(1f))
-                KitButton(label = stringResource(R.string.share), onClick = { shareAgmKey(ctx, cur.keyB64, cur.fingerprint) }, modifier = Modifier.weight(1f))
-            }
-            Text(
-                stringResource(R.string.enc_key_leak_warn),
-                 style = MaterialTheme.typography.bodySmall,
-                 color = MaterialTheme.colorScheme.error,
-            )
-        }
-        HorizontalDivider()
-    }
-
-    KitField(
-        value = importText,
-        onValueChange = onImportTextChange,
-        label = stringResource(R.string.enc_paste_key),
-        placeholder = stringResource(R.string.enc_key_placeholder),
-        error = importError,
-        announceError = true,
-        singleLine = false,
-    )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        KitButton(label = stringResource(R.string.paste), onClick = onPasteFromClipboard, modifier = Modifier.weight(1f))
-        KitButton(label = stringResource(R.string.action_import), onClick = onImport, modifier = Modifier.weight(1f), enabled = importText.isNotBlank(), style = ButtonStyle.FILLED)
-    }
-}
-
-@Composable
 private fun BlowfishControls(
     ctx: Context,
     cur: IrcViewModel.E2eKeyInfo?,
@@ -594,24 +460,3 @@ private fun targetKind(target: String): String =
 /** Returns "channel" or "query" based on whether [target] looks like a channel name. */
 private fun targetTypeLabel(target: String): String =
     if (target.firstOrNull() in setOf('#', '&', '+', '!')) "channel" else "query"
-
-private fun shareAgmKey(ctx: Context, keyB64: String, fingerprint: String) {
-    val body = buildString {
-        appendLine("Heidrun end-to-end encryption key")
-        appendLine()
-        appendLine("Scheme: AES-256-GCM (+AGM)")
-        appendLine("Safety number: $fingerprint")
-        appendLine()
-        appendLine("Key (base64):")
-        appendLine(keyB64)
-    }
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "text/plain"
-        putExtra(Intent.EXTRA_TEXT, body)
-        putExtra(Intent.EXTRA_SUBJECT, "Heidrun encryption key")
-        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    }
-    ctx.startActivity(Intent.createChooser(intent, "Share encryption key").apply {
-        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    })
-}

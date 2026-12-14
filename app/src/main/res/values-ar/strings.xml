@@ -1953,7 +1953,6 @@
     <string name="share">مشاركة</string>
     <string name="paste">لصق</string>
     <string name="confirm">تأكيد</string>
-    <string name="action_import">استيراد</string>
     <string name="clear">مسح</string>
     <string name="enc_title">التشفير</string>
     <string name="enc_for_target">لـ %1$s</string>
@@ -1964,8 +1963,7 @@
     <string name="enc_safety_number">رقم الأمان</string>
     <string name="enc_verify_match">تحقّق من أنه يطابق ما يراه الطرف الآخر.</string>
     <string name="enc_cipher">الشيفرة</string>
-    <string name="enc_agm_desc">المراسلة الجماعية الموثّقة، المشتركة مع HexDroid. مفتاح عشوائي واحد بطول 256 بت، وكل رسالة موثّقة ومشفّرة. أنت من يشارك المفتاح.</string>
-    <string name="enc_fish_desc">استخدم FiSH فقط عندما لا يدعم الطرف الآخر +AGM.</string>
+    <string name="enc_fish_desc">تشفير ضعيف. في المحادثة الخاصة، استخدم Off-the-Record إن كان الطرف الآخر يدعمه.</string>
     <string name="enc_otr_desc">يعمل Off-the-Record مع irssi-otr وPidgin وعملاء OTR الآخرين. كل محادثة تحصل على مفاتيح جديدة، فتبقى خاصة حتى لو أُخذ مفتاحك لاحقًا. لا شيء تجهّزه أولًا: ابدأها ويجيب عميله.</string>
     <string name="enc_otr_dormant_key">Off-the-Record مفعّل ويشفّر الرسائل هنا. مفتاح %1$s المحفوظ باقٍ لكنه لا يُستخدم حتى تنتهي.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1981,15 +1979,7 @@
     <string name="enc_otr_verify_heading">التحقق بسؤال</string>
     <string name="enc_otr_question">السؤال (اختياري)</string>
     <string name="enc_otr_ask">اسأل</string>
-    <string name="enc_regen">إعادة التوليد</string>
-    <string name="enc_regen_confirm">توليد مفتاح جديد؟ يتوقف المفتاح الحالي عن العمل فوراً وعلى الطرف الآخر استيراد الجديد.</string>
     <string name="enc_clear_confirm">إزالة التشفير لهذه %1$s؟ سترسل الرسائل وتُستقبل كنص واضح.</string>
-    <string name="enc_generate_key">توليد مفتاح</string>
-    <string name="enc_reveal_key">إظهار المفتاح للمشاركة</string>
-    <string name="enc_key_bytes">المفتاح (32 بايت، base64)</string>
-    <string name="enc_key_leak_warn">أي شخص يمتلك هذه السلسلة يمكنه فك تشفير الرسائل الموجهة إلى هذا الهدف.</string>
-    <string name="enc_paste_key">لصق مفتاح من مستخدم آخر</string>
-    <string name="enc_key_placeholder">مفتاح 32 بايت بترميز base64</string>
     <string name="enc_reveal_passphrase">إظهار عبارة المرور</string>
     <string name="show_secret">إظهار ما كُتب</string>
     <string name="enc_passphrase">عبارة المرور</string>
@@ -2167,21 +2157,6 @@
     <string name="vm_sts_secure">‏STS: يتطلب %1$s استخدام TLS - جارٍ الاتصال بأمان على المنفذ %2$s</string>
     <string name="vm_turn_on_data">فعّل Wi-Fi أو بيانات الجوال لإعادة الاتصال تلقائياً.</string>
     <string name="vm_conn_error">خطأ في الاتصال: %1$s (تتبع المكدس في logcat)</string>
-    <string name="vm_agmkey_usage">‏/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
-    <string name="vm_agmkey_gen_needs_target">يحتاج ‎/agm-key gen إلى هدف (أو نفّذه داخل قناة أو محادثة خاصة)</string>
-    <string name="vm_agmkey_generated">تم توليد مفتاح AGM لـ %1$s. البصمة: %2$s</string>
-    <string name="vm_agmkey_run_other">على الجهاز الآخر، نفّذ:   ‎/agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">(تحقّق من تطابق البصمة على الجانبين قبل إرسال أي شيء حساس.)</string>
-    <string name="vm_agmkey_set_usage">الاستخدام: ‎/agm-key set &lt;target&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">‏/agm-key set: ترميز base64 غير صالح في مُعامل المفتاح</string>
-    <string name="vm_agmkey_bad_len">‏/agm-key set: كان المتوقع مفتاحاً بطول 32 بايت (تم الحصول على %1$s بايت بعد فك ترميز base64)</string>
-    <string name="vm_agmkey_installed">تم تثبيت مفتاح AGM لـ %1$s. البصمة: %2$s</string>
-    <string name="vm_agmkey_store_fail">تعذّر تخزين المفتاح: %1$s</string>
-    <string name="vm_agmkey_clear_needs_target">يحتاج ‎/agm-key clear إلى هدف (أو نفّذه داخل قناة أو محادثة خاصة)</string>
-    <string name="vm_agmkey_cleared">تم مسح مفتاح AGM لـ %1$s. سترسل الرسائل الآن كنص واضح.</string>
-    <string name="vm_agmkey_info_needs_target">يحتاج ‎/agm-key info إلى هدف (أو نفّذه داخل قناة أو محادثة خاصة)</string>
-    <string name="vm_agmkey_none">لا يوجد مفتاح تشفير مُهيّأ لـ %1$s</string>
-    <string name="vm_agmkey_info">‏%1$s: المخطط=%2$s  البصمة=%3$s</string>
     <string name="vm_react_usage">الاستخدام: ‎/%1$s &lt;emoji&gt; [n]   - القيمة n تحدد عدد الرسائل للخلف، والافتراضي 1</string>
     <string name="vm_react_needs_target">يتطلب ‎/%1$s قناة أو محادثة خاصة نشطة</string>
     <string name="vm_react_no_msgid">لم يجد ‎/%1$s الرسالة %2$s ذات msgId من الخادم - قد لا يدعم الخادم message-tags</string>
@@ -2679,9 +2654,6 @@
     <string name="otr_state_plain">غير مشفّرة</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">المفتاح فارغ</string>
-    <string name="vm_key_not_base64">ليست سلسلة base64 صالحة</string>
-    <string name="vm_key_wrong_length">كان المتوقع 32 بايت بعد فك ترميز base64، وتم الحصول على %1$d</string>
     <string name="vm_key_store_failed">فشل تخزين المفتاح: %1$s</string>
     <string name="vm_pass_empty">عبارة المرور فارغة</string>
     <string name="vm_pass_too_short">يجب ألا تقل عبارة المرور عن 4 بايت</string>
@@ -2936,7 +2908,6 @@
     <string name="chat_font_preview">نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق</string>
     <string name="chat_bot_prefix">"[بوت] "</string>
     <string name="chat_oper_prefix">"[مشغّل] "</string>
-    <string name="chat_enc_agm_prefix">[مشفّرة]</string>
     <string name="chat_enc_fish_prefix">[تشفير ضعيف]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[غير مشفّرة]</string>
@@ -3223,7 +3194,6 @@
     <string name="cmd_unpin">ألغِ تثبيت هذه المحادثة</string>
     <string name="cmd_pin_not_here">لا تُثبَّت إلا القنوات والمحادثات الخاصة؛ مخزن الخادم يظهر أولًا دائمًا.</string>
     <string name="cmd_clientcert">اعرض الشهادات التي يسجّل soju دخولك بها، أو ألغِ تثبيت إحداها (soju.im/client-cert)</string>
-    <string name="cmd_agm_key">إنشاء مفتاح تشفير +AGM أو ضبطه أو مسحه أو عرضه</string>
     <string name="cmd_flip">اقلب الطاولة</string>
     <string name="cmd_markread">يعلّم مخزناً مؤقتاً كمقروء (IRCv3 read-marker)</string>
     <string name="cmd_monitor">يراقب اتصال النيكات بالشبكة (IRCv3 MONITOR)</string>

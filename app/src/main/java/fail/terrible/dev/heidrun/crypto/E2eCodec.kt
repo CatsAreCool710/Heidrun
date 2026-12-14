@@ -40,7 +40,6 @@ class E2eCodec(
     private fun cipherFor(entry: E2eKeyStore.Entry): E2eCipher =
         cipherCache.computeIfAbsent(entry) { e ->
             when (e.scheme) {
-                E2eScheme.AGM      -> AesGcmCipher(e.key)
                 E2eScheme.BLOWFISH -> BlowfishCipher(e.key)
                 E2eScheme.OTR      -> error("OTR is carried by OtrBridge, not the 1:1 E2eCodec")
             }

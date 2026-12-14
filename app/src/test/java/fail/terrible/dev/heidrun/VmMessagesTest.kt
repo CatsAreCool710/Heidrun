@@ -107,6 +107,18 @@ class VmMessagesTest : VmTest() {
     }
 
     @Test
+    fun aLineInAgmsFormIsShownAsSent() {
+        // +AGM was removed: a line from someone still using it is ordinary text, unbadged.
+        val h = app()
+        h.join("#c", "alice")
+        val sealed = "+AGM " + java.util.Base64.getEncoder().encodeToString(ByteArray(48) { it.toByte() })
+        h.hear(":alice!a@h PRIVMSG #c :$sealed")
+        h.hear(":alice!a@h PRIVMSG me :$sealed")
+        h.waitFor { h.lines("#c").contains(sealed) && h.lines("alice").contains(sealed) }
+        assertTrue(h.buffer("#c")!!.messages.none { it.encryption != null })
+    }
+
+    @Test
     fun yourNoticeFromAnotherOfYourClientsSaysWhoItWasTo() {
         val h = app()
         h.join("#c", "alice")

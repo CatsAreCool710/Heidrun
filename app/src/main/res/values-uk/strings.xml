@@ -1953,7 +1953,6 @@
     <string name="share">Поділитися</string>
     <string name="paste">Вставити</string>
     <string name="confirm">Підтвердити</string>
-    <string name="action_import">Імпортувати</string>
     <string name="clear">Очистити</string>
     <string name="enc_title">Шифрування</string>
     <string name="enc_for_target">для %1$s</string>
@@ -1964,8 +1963,7 @@
     <string name="enc_safety_number">Код безпеки</string>
     <string name="enc_verify_match">Переконайтеся, що він збігається з тим, який бачить інша сторона.</string>
     <string name="enc_cipher">Шифр</string>
-    <string name="enc_agm_desc">Authenticated Group Messaging, спільний із HexDroid. Один випадковий 256-бітний ключ, кожне повідомлення автентифіковане й зашифроване. Ключем ділитеся ви.</string>
-    <string name="enc_fish_desc">Використовуйте FiSH лише тоді, коли інша сторона не підтримує +AGM.</string>
+    <string name="enc_fish_desc">Слабке шифрування. У приватному чаті використовуйте Off-the-Record, якщо інша сторона його підтримує.</string>
     <string name="enc_otr_desc">Off-the-Record працює з irssi-otr, Pidgin та іншими клієнтами OTR. Кожна розмова отримує нові ключі, тож лишається приватною, навіть якщо ваш ключ згодом викрадуть. Наперед нічого налаштовувати не треба: почніть, і клієнт співрозмовника відповість.</string>
     <string name="enc_otr_dormant_key">Off-the-Record увімкнено, і він шифрує тут повідомлення. Збережений ключ %1$s лишається, але не використовується, доки розмова не завершиться.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1981,15 +1979,7 @@
     <string name="enc_otr_verify_heading">Перевірити запитанням</string>
     <string name="enc_otr_question">Запитання (необов\'язково)</string>
     <string name="enc_otr_ask">Запитати</string>
-    <string name="enc_regen">Створити заново</string>
-    <string name="enc_regen_confirm">Створити новий ключ? Поточний ключ одразу перестане працювати, і інша сторона має імпортувати новий.</string>
     <string name="enc_clear_confirm">Вилучити шифрування для цього %1$s? Повідомлення надсилатимуться й отримуватимуться у відкритому вигляді.</string>
-    <string name="enc_generate_key">Створити ключ</string>
-    <string name="enc_reveal_key">Показати ключ для передавання</string>
-    <string name="enc_key_bytes">Ключ (32 байти, base64)</string>
-    <string name="enc_key_leak_warn">Будь-хто, у кого є цей рядок, зможе розшифрувати повідомлення для цієї цілі.</string>
-    <string name="enc_paste_key">Вставити ключ від іншого користувача</string>
-    <string name="enc_key_placeholder">32-байтовий ключ у base64</string>
     <string name="enc_reveal_passphrase">Показати парольну фразу</string>
     <string name="show_secret">Показати введене</string>
     <string name="enc_passphrase">Парольна фраза</string>
@@ -2167,21 +2157,6 @@
     <string name="vm_sts_secure">STS: %1$s вимагає TLS - захищене підключення через порт %2$s</string>
     <string name="vm_turn_on_data">Увімкніть Wi-Fi або мобільні дані для автоматичного перепідключення.</string>
     <string name="vm_conn_error">Помилка з\'єднання: %1$s (трасування стека в logcat)</string>
-    <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
-    <string name="vm_agmkey_gen_needs_target">для /agm-key gen потрібна ціль (або виконайте команду в каналі чи приватному чаті)</string>
-    <string name="vm_agmkey_generated">Ключ AGM створено для %1$s. Відпечаток: %2$s</string>
-    <string name="vm_agmkey_run_other">На іншому пристрої виконайте:   /agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">(Переконайтеся, що відпечаток збігається з обох сторін, перш ніж надсилати щось важливе.)</string>
-    <string name="vm_agmkey_set_usage">Використання: /agm-key set &lt;target&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">/agm-key set: некоректний base64 в аргументі ключа</string>
-    <string name="vm_agmkey_bad_len">/agm-key set: очікувався 32-байтовий ключ (після декодування base64 отримано %1$s байтів)</string>
-    <string name="vm_agmkey_installed">Ключ AGM встановлено для %1$s. Відпечаток: %2$s</string>
-    <string name="vm_agmkey_store_fail">Не вдалося зберегти ключ: %1$s</string>
-    <string name="vm_agmkey_clear_needs_target">для /agm-key clear потрібна ціль (або виконайте команду в каналі чи приватному чаті)</string>
-    <string name="vm_agmkey_cleared">Ключ AGM для %1$s вилучено. Повідомлення тепер надсилатимуться у відкритому вигляді.</string>
-    <string name="vm_agmkey_info_needs_target">для /agm-key info потрібна ціль (або виконайте команду в каналі чи приватному чаті)</string>
-    <string name="vm_agmkey_none">Для %1$s не налаштовано ключ шифрування</string>
-    <string name="vm_agmkey_info">%1$s: схема=%2$s  відпечаток=%3$s</string>
     <string name="vm_react_usage">Використання: /%1$s &lt;emoji&gt; [n]   - n задає, на скільки повідомлень назад, типово 1</string>
     <string name="vm_react_needs_target">для /%1$s потрібен активний канал або приватний чат</string>
     <string name="vm_react_no_msgid">/%1$s не вдалося знайти %2$s із серверним msgId - можливо, сервер не підтримує message-tags</string>
@@ -2679,9 +2654,6 @@
     <string name="otr_state_plain">не зашифровано</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">Ключ порожній</string>
-    <string name="vm_key_not_base64">Некоректний рядок base64</string>
-    <string name="vm_key_wrong_length">Після декодування base64 очікувалося 32 байти, отримано %1$d</string>
     <string name="vm_key_store_failed">Не вдалося зберегти ключ: %1$s</string>
     <string name="vm_pass_empty">Парольна фраза порожня</string>
     <string name="vm_pass_too_short">Парольна фраза має бути не коротшою за 4 байти</string>
@@ -2936,7 +2908,6 @@
     <string name="chat_font_preview">Чуєш їх, доцю, га? Кумедна ж ти, прощайся без ґольфів!</string>
     <string name="chat_bot_prefix">"[бот] "</string>
     <string name="chat_oper_prefix">"[оператор] "</string>
-    <string name="chat_enc_agm_prefix">[зашифровано]</string>
     <string name="chat_enc_fish_prefix">[слабке шифрування]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[без шифрування]</string>
@@ -3223,7 +3194,6 @@
     <string name="cmd_unpin">Відкріпити цю розмову</string>
     <string name="cmd_pin_not_here">Закріпити можна лише канали й особисті; буфер сервера завжди перший.</string>
     <string name="cmd_clientcert">Показати сертифікати, за якими soju виконує вхід, або видалити один (soju.im/client-cert)</string>
-    <string name="cmd_agm_key">Створити, задати, видалити або показати ключ шифрування +AGM</string>
     <string name="cmd_flip">Перекинути стіл</string>
     <string name="cmd_markread">Позначає буфер прочитаним (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Стежить за появою ніків у мережі (IRCv3 MONITOR)</string>

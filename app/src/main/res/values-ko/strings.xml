@@ -1953,7 +1953,6 @@
     <string name="share">공유</string>
     <string name="paste">붙여넣기</string>
     <string name="confirm">확인</string>
-    <string name="action_import">가져오기</string>
     <string name="clear">지우기</string>
     <string name="enc_title">암호화</string>
     <string name="enc_for_target">%1$s 대상</string>
@@ -1964,8 +1963,7 @@
     <string name="enc_safety_number">보안 번호</string>
     <string name="enc_verify_match">상대방에게 보이는 값과 일치하는지 확인하세요.</string>
     <string name="enc_cipher">암호 방식</string>
-    <string name="enc_agm_desc">HexDroid와 함께 쓰는 Authenticated Group Messaging입니다. 무작위 256비트 키 하나로 메시지마다 인증 암호화합니다. 키는 직접 공유합니다.</string>
-    <string name="enc_fish_desc">상대가 +AGM을 지원하지 않을 때만 FiSH를 사용하세요.</string>
+    <string name="enc_fish_desc">약한 암호화입니다. 개인 대화에서는 상대가 지원하면 Off-the-Record를 사용하세요.</string>
     <string name="enc_otr_desc">Off-the-Record는 irssi-otr, Pidgin 등 OTR 클라이언트와 함께 쓸 수 있습니다. 대화마다 새 키를 쓰므로 나중에 키를 빼앗겨도 대화는 비공개로 남습니다. 미리 설정할 것은 없습니다. 시작하면 상대 클라이언트가 응답합니다.</string>
     <string name="enc_otr_dormant_key">Off-the-Record가 켜져 있어 여기 메시지를 암호화합니다. 저장된 %1$s 키는 남아 있지만 끝날 때까지 쓰이지 않습니다.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1981,15 +1979,7 @@
     <string name="enc_otr_verify_heading">질문으로 확인</string>
     <string name="enc_otr_question">질문(선택)</string>
     <string name="enc_otr_ask">묻기</string>
-    <string name="enc_regen">다시 생성</string>
-    <string name="enc_regen_confirm">새 키를 생성할까요? 현재 키는 즉시 사용할 수 없게 되며 상대방이 새 키를 가져와야 합니다.</string>
     <string name="enc_clear_confirm">이 %1$s의 암호화를 해제할까요? 메시지를 평문으로 주고받게 됩니다.</string>
-    <string name="enc_generate_key">키 생성</string>
-    <string name="enc_reveal_key">공유할 키 표시</string>
-    <string name="enc_key_bytes">키 (32바이트, base64)</string>
-    <string name="enc_key_leak_warn">이 문자열을 가진 사람은 누구나 이 대상의 메시지를 복호화할 수 있습니다.</string>
-    <string name="enc_paste_key">다른 사용자의 키 붙여넣기</string>
-    <string name="enc_key_placeholder">base64로 인코딩된 32바이트 키</string>
     <string name="enc_reveal_passphrase">암호문 표시</string>
     <string name="show_secret">입력 내용 표시</string>
     <string name="enc_passphrase">암호문</string>
@@ -2167,21 +2157,6 @@
     <string name="vm_sts_secure">STS: %1$s이(가) TLS를 요구합니다 - %2$s 포트로 보안 연결합니다</string>
     <string name="vm_turn_on_data">자동으로 재연결하려면 Wi-Fi나 모바일 데이터를 켜세요.</string>
     <string name="vm_conn_error">연결 오류: %1$s (스택 추적은 logcat에)</string>
-    <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
-    <string name="vm_agmkey_gen_needs_target">/agm-key gen에는 대상이 필요합니다 (또는 채널이나 개인 대화 안에서 실행하세요)</string>
-    <string name="vm_agmkey_generated">%1$s용 AGM 키를 생성했습니다. 지문: %2$s</string>
-    <string name="vm_agmkey_run_other">다른 기기에서 실행하세요:   /agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">(민감한 내용을 보내기 전에 양쪽의 지문이 일치하는지 확인하세요.)</string>
-    <string name="vm_agmkey_set_usage">사용법: /agm-key set &lt;target&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">/agm-key set: 키 인자의 base64가 올바르지 않습니다</string>
-    <string name="vm_agmkey_bad_len">/agm-key set: 32바이트 키가 필요합니다 (base64 디코딩 결과 %1$s바이트)</string>
-    <string name="vm_agmkey_installed">%1$s용 AGM 키를 설치했습니다. 지문: %2$s</string>
-    <string name="vm_agmkey_store_fail">키를 저장하지 못했습니다: %1$s</string>
-    <string name="vm_agmkey_clear_needs_target">/agm-key clear에는 대상이 필요합니다 (또는 채널이나 개인 대화 안에서 실행하세요)</string>
-    <string name="vm_agmkey_cleared">%1$s용 AGM 키를 지웠습니다. 이제 메시지는 평문으로 전송됩니다.</string>
-    <string name="vm_agmkey_info_needs_target">/agm-key info에는 대상이 필요합니다 (또는 채널이나 개인 대화 안에서 실행하세요)</string>
-    <string name="vm_agmkey_none">%1$s에 설정된 암호화 키가 없습니다</string>
-    <string name="vm_agmkey_info">%1$s: 방식=%2$s  지문=%3$s</string>
     <string name="vm_react_usage">사용법: /%1$s &lt;emoji&gt; [n]   - n은 몇 개 이전 메시지인지를 뜻하며 기본값은 1입니다</string>
     <string name="vm_react_needs_target">/%1$s에는 활성 채널이나 개인 대화가 필요합니다</string>
     <string name="vm_react_no_msgid">/%1$s이(가) 서버 msgId를 가진 %2$s을(를) 찾지 못했습니다 - 서버가 message-tags를 지원하지 않을 수 있습니다</string>
@@ -2679,9 +2654,6 @@
     <string name="otr_state_plain">암호화 안 됨</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">키가 비어 있습니다</string>
-    <string name="vm_key_not_base64">올바른 base64 문자열이 아닙니다</string>
-    <string name="vm_key_wrong_length">base64 디코딩 후 32바이트를 예상했지만 %1$d바이트를 받았습니다</string>
     <string name="vm_key_store_failed">키를 저장하지 못했습니다: %1$s</string>
     <string name="vm_pass_empty">암호문이 비어 있습니다</string>
     <string name="vm_pass_too_short">암호문은 최소 4바이트여야 합니다</string>
@@ -2936,7 +2908,6 @@
     <string name="chat_font_preview">다람쥐 헌 쳇바퀴에 타고파</string>
     <string name="chat_bot_prefix">"[봇] "</string>
     <string name="chat_oper_prefix">"[운영자] "</string>
-    <string name="chat_enc_agm_prefix">[암호화됨]</string>
     <string name="chat_enc_fish_prefix">[약한 암호화]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[암호화 안 됨]</string>
@@ -3223,7 +3194,6 @@
     <string name="cmd_unpin">이 대화 고정 해제</string>
     <string name="cmd_pin_not_here">채널과 쿼리만 고정할 수 있습니다. 서버 버퍼는 항상 처음입니다.</string>
     <string name="cmd_clientcert">soju 로그인에 쓰는 인증서 목록 보기 또는 등록 해제(soju.im/client-cert)</string>
-    <string name="cmd_agm_key">+AGM 암호화 키 만들기, 설정, 지우기, 보기</string>
     <string name="cmd_flip">테이블 뒤엎기</string>
     <string name="cmd_markread">버퍼를 읽음으로 표시합니다 (IRCv3 read-marker)</string>
     <string name="cmd_monitor">닉이 접속하는 시점을 지켜봅니다 (IRCv3 MONITOR)</string>

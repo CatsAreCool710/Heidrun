@@ -1379,7 +1379,7 @@ class IrcClient(val config: IrcConfig) {
     internal fun noticeRefused(target: String): Boolean = otrActive(target)
 
     /**
-     * Send a notice the user typed to [target], encrypted when it has a key: +AGM and FiSH carry
+     * Send a notice the user typed to [target], encrypted when it has a key: FiSH carries
      * a notice, and one that comes is decrypted as a message is. Its echo is dropped, since the
      * caller printed it. [noticeRefused] is checked first.
      */

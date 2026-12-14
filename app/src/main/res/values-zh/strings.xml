@@ -1953,7 +1953,6 @@
     <string name="share">分享</string>
     <string name="paste">粘贴</string>
     <string name="confirm">确认</string>
-    <string name="action_import">导入</string>
     <string name="clear">清除</string>
     <string name="enc_title">加密</string>
     <string name="enc_for_target">用于 %1$s</string>
@@ -1964,8 +1963,7 @@
     <string name="enc_safety_number">安全码</string>
     <string name="enc_verify_match">请确认它与对方看到的一致。</string>
     <string name="enc_cipher">加密方式</string>
-    <string name="enc_agm_desc">与 HexDroid 通用的 Authenticated Group Messaging。一个随机 256 位密钥，每条消息都经过认证加密。密钥由你分享。</string>
-    <string name="enc_fish_desc">只有当对方不支持 +AGM 时才使用 FiSH。</string>
+    <string name="enc_fish_desc">弱加密。在私聊中，如果对方支持，请使用 Off-the-Record。</string>
     <string name="enc_otr_desc">Off-the-Record 可与 irssi-otr、Pidgin 等 OTR 客户端配合使用。每次对话都使用新密钥，因此即使你的密钥日后被盗，对话也仍是私密的。无需事先设置：开始后，对方的客户端会响应。</string>
     <string name="enc_otr_dormant_key">Off-the-Record 已开启，正在加密这里的消息。你保存的 %1$s 密钥会保留，但在其结束前不会使用。</string>
     <string name="enc_otr_state_label">Off-the-Record：%1$s</string>
@@ -1981,15 +1979,7 @@
     <string name="enc_otr_verify_heading">用问题验证</string>
     <string name="enc_otr_question">问题（可选）</string>
     <string name="enc_otr_ask">提问</string>
-    <string name="enc_regen">重新生成</string>
-    <string name="enc_regen_confirm">要生成新密钥吗？当前密钥会立即失效，对方需要导入新的密钥。</string>
     <string name="enc_clear_confirm">要移除此%1$s的加密吗？消息将以明文收发。</string>
-    <string name="enc_generate_key">生成密钥</string>
-    <string name="enc_reveal_key">显示密钥以便分享</string>
-    <string name="enc_key_bytes">密钥（32 字节，base64）</string>
-    <string name="enc_key_leak_warn">任何拿到此字符串的人都能解密发往该对象的消息。</string>
-    <string name="enc_paste_key">粘贴其他用户的密钥</string>
-    <string name="enc_key_placeholder">base64 编码的 32 字节密钥</string>
     <string name="enc_reveal_passphrase">显示口令</string>
     <string name="show_secret">显示输入内容</string>
     <string name="enc_passphrase">口令</string>
@@ -2167,21 +2157,6 @@
     <string name="vm_sts_secure">STS：%1$s 要求使用 TLS - 正在通过端口 %2$s 安全连接</string>
     <string name="vm_turn_on_data">请开启 Wi-Fi 或移动数据以便自动重连。</string>
     <string name="vm_conn_error">连接错误：%1$s（堆栈跟踪见 logcat）</string>
-    <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
-    <string name="vm_agmkey_gen_needs_target">/agm-key gen 需要指定对象（或在频道或私聊中运行）</string>
-    <string name="vm_agmkey_generated">已为 %1$s 生成 AGM 密钥。指纹：%2$s</string>
-    <string name="vm_agmkey_run_other">请在另一台设备上运行：   /agm-key set %1$s %2$s</string>
-    <string name="vm_agmkey_verify">（发送敏感内容前，请确认双方的指纹一致。）</string>
-    <string name="vm_agmkey_set_usage">用法：/agm-key set &lt;target&gt; &lt;base64&gt;</string>
-    <string name="vm_agmkey_bad_base64">/agm-key set：密钥参数中的 base64 无效</string>
-    <string name="vm_agmkey_bad_len">/agm-key set：需要 32 字节的密钥（base64 解码后为 %1$s 字节）</string>
-    <string name="vm_agmkey_installed">已为 %1$s 安装 AGM 密钥。指纹：%2$s</string>
-    <string name="vm_agmkey_store_fail">无法保存密钥：%1$s</string>
-    <string name="vm_agmkey_clear_needs_target">/agm-key clear 需要指定对象（或在频道或私聊中运行）</string>
-    <string name="vm_agmkey_cleared">已清除 %1$s 的 AGM 密钥。消息此后将以明文发送。</string>
-    <string name="vm_agmkey_info_needs_target">/agm-key info 需要指定对象（或在频道或私聊中运行）</string>
-    <string name="vm_agmkey_none">尚未为 %1$s 配置加密密钥</string>
-    <string name="vm_agmkey_info">%1$s：方案=%2$s  指纹=%3$s</string>
     <string name="vm_react_usage">用法：/%1$s &lt;emoji&gt; [n]   - n 表示往前第几条消息，默认为 1</string>
     <string name="vm_react_needs_target">/%1$s 需要处于活动的频道或私聊中</string>
     <string name="vm_react_no_msgid">/%1$s 未能找到带服务器 msgId 的 %2$s - 服务器可能不支持 message-tags</string>
@@ -2679,9 +2654,6 @@
     <string name="otr_state_plain">未加密</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
-    <string name="vm_key_empty">密钥为空</string>
-    <string name="vm_key_not_base64">不是有效的 base64 字符串</string>
-    <string name="vm_key_wrong_length">base64 解码后应为 32 字节，实际为 %1$d 字节</string>
     <string name="vm_key_store_failed">无法保存密钥：%1$s</string>
     <string name="vm_pass_empty">口令为空</string>
     <string name="vm_pass_too_short">口令至少需要 4 字节</string>
@@ -2936,7 +2908,6 @@
     <string name="chat_font_preview">天地玄黄 宇宙洪荒 日月盈昃 辰宿列张</string>
     <string name="chat_bot_prefix">"[机器人] "</string>
     <string name="chat_oper_prefix">"[操作员] "</string>
-    <string name="chat_enc_agm_prefix">[已加密]</string>
     <string name="chat_enc_fish_prefix">[弱加密]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[未加密]</string>
@@ -3223,7 +3194,6 @@
     <string name="cmd_unpin">取消置顶此会话</string>
     <string name="cmd_pin_not_here">只能置顶频道和私聊；服务器缓冲区始终在最前。</string>
     <string name="cmd_clientcert">列出 soju 用于登录的证书，或取消固定其中一个（soju.im/client-cert）</string>
-    <string name="cmd_agm_key">生成、设置、清除或查看 +AGM 加密密钥</string>
     <string name="cmd_flip">掀桌子</string>
     <string name="cmd_markread">将缓冲区标记为已读（IRCv3 read-marker）</string>
     <string name="cmd_monitor">监视昵称何时上线（IRCv3 MONITOR）</string>

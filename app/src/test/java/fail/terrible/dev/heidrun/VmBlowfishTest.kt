@@ -126,21 +126,6 @@ class VmBlowfishTest : VmTest() {
     }
 
     @Test
-    fun anAesKeyRoundTripsAndBadImportsAreRefused() {
-        val h = app()
-        val made = h.vm.generateE2eKey(h.netId, "#c")
-        assertEquals(made.fingerprint, h.vm.getE2eKeyInfo(h.netId, "#c")?.fingerprint)
-        val again = h.vm.importE2eKey(h.netId, "#d", made.keyB64)
-        assertTrue(again is IrcViewModel.E2eImportResult.Success)
-        assertEquals(made.fingerprint, (again as IrcViewModel.E2eImportResult.Success).info.fingerprint)
-        assertTrue(h.vm.importE2eKey(h.netId, "#d", "") is IrcViewModel.E2eImportResult.Failure)
-        assertTrue(h.vm.importE2eKey(h.netId, "#d", "not base64!!") is IrcViewModel.E2eImportResult.Failure)
-        assertTrue(h.vm.importE2eKey(h.netId, "#d", "AAAA") is IrcViewModel.E2eImportResult.Failure)
-        h.vm.clearE2eKeyForTarget(h.netId, "#c")
-        assertEquals(null, h.vm.getE2eKeyInfo(h.netId, "#c"))
-    }
-
-    @Test
     fun aKeyFollowsSomeoneWhoChangesNick() {
         val h = app()
         h.hear(":bob!b@h PRIVMSG me :hi")

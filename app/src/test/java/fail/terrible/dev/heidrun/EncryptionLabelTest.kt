@@ -29,7 +29,6 @@ class EncryptionLabelTest : VmTest() {
     @Test
     fun eachSchemeHasItsOwnLabel() {
         // FiSH is called weak, so it's never taken for the strong ones.
-        assertEquals(R.string.chat_enc_agm_prefix, encryptionPrefixRes(E2eScheme.AGM))
         assertEquals(R.string.chat_enc_fish_prefix, encryptionPrefixRes(E2eScheme.BLOWFISH))
         assertEquals(R.string.chat_enc_otr_prefix, encryptionPrefixRes(E2eScheme.OTR))
     }

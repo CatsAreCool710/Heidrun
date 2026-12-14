@@ -18,7 +18,7 @@
 
 package fail.terrible.dev.heidrun
 
-import fail.terrible.dev.heidrun.crypto.AesGcmCipher
+import fail.terrible.dev.heidrun.crypto.BlowfishCipher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -28,19 +28,16 @@ import org.junit.Test
  * carries a notice, otherwise refused, and said so where it was typed.
  */
 class VmEncryptedNoticeTest : VmTest() {
-    private val keyBytes = ByteArray(32) { it.toByte() }
-
     @Test
-    fun aNoticeToAnAgmChannelGoesEncrypted() {
+    fun aNoticeToAFishChannelGoesEncrypted() {
         val h = app()
         h.join("#c", "bob")
-        h.vm.sendInput("/agm-key set #c " + java.util.Base64.getEncoder().encodeToString(keyBytes), h.vm.bufKey(h.netId, "#c"))
-        h.waitFor { h.lines("#c").any { "AGM key installed for #c" in it } }
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "a long enough passphrase")
         h.vm.sendInput("/notice #c the secret", h.vm.bufKey(h.netId, "#c"))
         val line = h.sent { it.startsWith("NOTICE #c :") }
         val wire = line.substringAfter(" :")
-        assertTrue(line, wire.startsWith("+AGM "))
-        assertEquals("the secret", AesGcmCipher(keyBytes).decrypt(wire, "#c", allowRepeat = false, sender = "me", claimedAtMs = null))
+        assertTrue(line, wire.startsWith("+OK "))
+        assertEquals("the secret", BlowfishCipher("a long enough passphrase".toByteArray()).decrypt(wire, "#c", allowRepeat = false, sender = "me", claimedAtMs = null))
         // Shown as sent, and as encrypted.
         h.waitFor { h.buffer("#c")?.messages?.any { ">#c< the secret" in it.text && it.encryption != null } == true }
     }

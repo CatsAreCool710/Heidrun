@@ -120,6 +120,13 @@ class HexPushServiceTest {
     }
 
     @Test
+    fun aLineInAgmsFormIsShownAsSent() {
+        // +AGM was removed: a line from someone still using it is ordinary text.
+        push(":bob!b@host PRIVMSG me :+AGM c2VjcmV0c2VjcmV0")
+        assertShows("+AGM c2VjcmV0c2VjcmV0")
+    }
+
+    @Test
     fun anOtrMessageSaysItIsOneAndItsProtocolLinesMakeNothing() {
         // Each form OTR's protocol (version 3) gives a line: a message, its pieces, a query, an error.
         push(":bob!b@host PRIVMSG me :?OTR:AAMDc2VjcmV0.")

@@ -27,7 +27,6 @@ class E2eFingerprintTagTest {
     /** Fingerprints people compare depend on these never changing. */
     @Test
     fun fingerprintTagsAreFixed() {
-        assertEquals(0.toByte(), E2eScheme.AGM.fingerprintTag)
         assertEquals(1.toByte(), E2eScheme.BLOWFISH.fingerprintTag)
         assertEquals(3.toByte(), E2eScheme.OTR.fingerprintTag)
     }

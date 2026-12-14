@@ -22,7 +22,6 @@ package fail.terrible.dev.heidrun.crypto
 /**
  * End-to-end schemes, dispatched by wire prefix so several can coexist:
  *   +OK  <base64>  FiSH Blowfish (legacy)
- *   +AGM <base64>  AES-256-GCM with a shared key
  *   ?OTR           Off-the-Record, for private conversations; carried by OtrBridge, not E2eCodec.
  */
 enum class E2eScheme(
@@ -35,7 +34,6 @@ enum class E2eScheme(
      */
     val fingerprintTag: Byte,
 ) {
-    AGM("+AGM", "AES-256-GCM", 0),
     BLOWFISH("+OK", "FiSH", 1),
     OTR("?OTR", "Off-the-Record", 3);
 
@@ -44,7 +42,6 @@ enum class E2eScheme(
         fun detect(text: String): E2eScheme? = entries.firstOrNull { text.startsWith("${it.wirePrefix} ") }
 
         fun fromName(name: String?): E2eScheme? = when (name?.uppercase()) {
-            "AGM"      -> AGM
             "BLOWFISH",
             "FISH",
             "OK"       -> BLOWFISH

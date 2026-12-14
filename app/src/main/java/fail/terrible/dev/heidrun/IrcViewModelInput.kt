@@ -1393,6 +1393,9 @@ private suspend fun IrcViewModel.runSingleInput(
     }
     if (c == null || !connected) {
         append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+        // What was typed goes back in the message box, which was cleared to send it, rather than
+        // being lost, as a reply's does.
+        if (fromUser) restoreComposerText(currentKey, trimmed)
         return
     }
     if (otrHoldsBack(netId, currentKey, bufferName)) return

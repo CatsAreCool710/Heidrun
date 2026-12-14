@@ -105,4 +105,18 @@ class VmSendPathTest : VmTest() {
         h.hear(":srv NOTICE me :settled")
         assertTrue(h.newSpeech().none { "Caps Lock" in it })
     }
+
+    @Test
+    fun aMessageTypedAfterTheConnectionDropsGoesBackInTheBox() {
+        val h = app { copy(autoReconnectEnabled = false) }
+        h.join("#c", "bob")
+        h.server.drop()
+        h.waitFor { h.vm.state.value.connections[h.netId]?.connected != true }
+        h.vm.openBuffer(h.vm.bufKey(h.netId, "#c"))
+        h.vm.sendUserInput("a long thought, typed once", h.vm.bufKey(h.netId, "#c"))
+        h.waitFor { h.lines("#c").contains("*** " + h.ctx.getString(R.string.vm_not_connected)) }
+        // Not lost: it's back in the message box, to send once connected.
+        assertEquals("a long thought, typed once", h.vm.draftStore.get(h.vm.bufKey(h.netId, "#c")).text)
+        assertEquals("a long thought, typed once", h.vm.state.value.pendingShareText)
+    }
 }

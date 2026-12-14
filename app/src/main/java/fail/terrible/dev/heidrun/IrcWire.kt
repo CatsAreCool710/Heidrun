@@ -294,45 +294,172 @@ internal fun lineTextBudget(linelen: Int, nick: String, target: String, scheme: 
 }
 
 /**
- * Split a message into chunks that don't exceed [maxLen] bytes (UTF-8).
+ * Split a message into chunks that don't exceed [maxLen] bytes (UTF-8), each sent as a line of
+ * its own.
  *
- * Uses a single-pass byte-slice strategy instead of repeated toByteArray() calls,
- * keeping allocations O(n) regardless of how many chunks the message produces.
- * Tries to split on a word boundary (space) when one falls in the back half of a chunk.
+ * A cut falls only between whole characters as people see them, so an emoji made of several
+ * code points, such as a flag, a skin tone or a family, or a letter with an accent of its own,
+ * is never split in two; and never inside a colour code, whose digits would show as text in the
+ * next piece. Bold, a colour and the rest that are on where a piece ends are turned on again at
+ * the start of the next, as each line starts plain. Tries to split on a word boundary (space)
+ * when one falls in the back half of a chunk.
  */
 internal fun splitMessageText(text: String, maxLen: Int): List<String> {
-    val bytes = text.toByteArray(Charsets.UTF_8)
-    if (bytes.size <= maxLen) return listOf(text)
+    if (utf8Size(text, 0, text.length) <= maxLen) return listOf(text)
 
+    val cuts = graphemeBounds(text)
     val chunks = mutableListOf<String>()
-    var byteOffset = 0
+    var format = LineFormat()
+    var start = 0
 
-    while (byteOffset < bytes.size) {
-        val remaining = bytes.size - byteOffset
-        if (remaining <= maxLen) {
-            chunks.add(String(bytes, byteOffset, remaining, Charsets.UTF_8))
-            break
+    while (start < text.length) {
+        val reopen = format.codes()
+        val budget = (maxLen - utf8Size(reopen, 0, reopen.length)).coerceAtLeast(1)
+
+        // The furthest cut that fits; a character longer than the budget goes whole.
+        var end = start
+        var used = 0
+        var i = start
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            used += utf8Size(cp)
+            if (used > budget) break
+            i += Character.charCount(cp)
+            if (cuts[i]) end = i
         }
-
-        // End candidate: maxLen bytes from current offset.
-        var end = byteOffset + maxLen
-
-        // Walk back to a UTF-8 character boundary (continuation bytes start with 10xxxxxx).
-        while (end > byteOffset && (bytes[end].toInt() and 0xC0) == 0x80) end--
+        if (end == start) {
+            end = start + 1
+            while (end < text.length && !cuts[end]) end++
+        }
+        if (end < text.length) end = outsideFormatCode(text, start, end)
 
         // Decode the candidate slice to find a word-boundary split point.
-        val slice = String(bytes, byteOffset, end - byteOffset, Charsets.UTF_8)
+        val slice = text.substring(start, end)
         val lastSpace = slice.lastIndexOf(' ')
-        val chunk = if (lastSpace > slice.length / 2) slice.substring(0, lastSpace) else slice
+        val cut = if (end < text.length && lastSpace > slice.length / 2) start + lastSpace else end
 
-        chunks.add(chunk.trimEnd())
-        // Advance byte offset by the exact byte count of the chunk we actually kept.
-        byteOffset += chunk.toByteArray(Charsets.UTF_8).size
+        val chunk = text.substring(start, cut).trimEnd()
+        if (chunk.isNotEmpty()) chunks.add(reopen + chunk)
+        format = format.after(text, start, cut)
+        start = cut
         // Skip any leading whitespace at the new offset to avoid empty chunks.
-        while (byteOffset < bytes.size && bytes[byteOffset] == ' '.code.toByte()) byteOffset++
+        while (start < text.length && text[start] == ' ') start++
     }
 
     return chunks.filter { it.isNotEmpty() }
+}
+
+/** UTF-8 bytes of the code point [cp]. */
+private fun utf8Size(cp: Int): Int = when {
+    cp < 0x80 -> 1
+    cp < 0x800 -> 2
+    cp < 0x10000 -> 3
+    else -> 4
+}
+
+/** UTF-8 bytes of [text] from [from] to [to]. */
+private fun utf8Size(text: String, from: Int, to: Int): Int {
+    var n = 0
+    var i = from
+    while (i < to) {
+        val cp = text.codePointAt(i)
+        n += utf8Size(cp)
+        i += Character.charCount(cp)
+    }
+    return n
+}
+
+/**
+ * For each index of [text], and its end, whether a line may be cut there: between whole
+ * characters as people see them (grapheme clusters).
+ */
+internal fun graphemeBounds(text: String): BooleanArray {
+    val cuts = BooleanArray(text.length + 1)
+    val it = java.text.BreakIterator.getCharacterInstance(Locale.ROOT)
+    it.setText(text)
+    var b = it.first()
+    while (b != java.text.BreakIterator.DONE) {
+        cuts[b] = true
+        b = it.next()
+    }
+    return cuts
+}
+
+/** Where the colour code at [at], a \u0003 or \u0004, ends: past its digits. */
+private fun formatCodeEnd(text: String, at: Int): Int {
+    val hex = text[at] == '\u0004'
+    val most = if (hex) 6 else 2
+    fun digit(c: Char) = if (hex) c.isAsciiHexDigit() else c.isAsciiDigit()
+    var i = at + 1
+    var n = 0
+    while (i < text.length && n < most && digit(text[i])) { i++; n++ }
+    if (n > 0 && i + 1 < text.length && text[i] == ',' && digit(text[i + 1])) {
+        i++
+        n = 0
+        while (i < text.length && n < most && digit(text[i])) { i++; n++ }
+    }
+    return i
+}
+
+/**
+ * [end], or the start of a colour code that [end] would cut through, so its digits stay with
+ * it. Not before [start]: a code that alone fills a piece goes whole.
+ */
+private fun outsideFormatCode(text: String, start: Int, end: Int): Int {
+    var j = end - 1
+    while (j >= start && j >= end - 14) {
+        val c = text[j]
+        if (c == '\u0003' || c == '\u0004') {
+            if (formatCodeEnd(text, j) <= end) return end
+            return if (j > start) j else formatCodeEnd(text, j)
+        }
+        j--
+    }
+    return end
+}
+
+/** The formatting on at a point in a line, to turn on again at the start of the next one. */
+private data class LineFormat(
+    val toggles: String = "",
+    val colour: String? = null,
+    val hexColour: String? = null,
+) {
+    /** The codes that turn this formatting on, in a line that starts plain. */
+    fun codes(): String = toggles + (colour?.let { "\u0003$it" } ?: "") + (hexColour?.let { "\u0004$it" } ?: "")
+
+    /** This formatting after the codes in [text] from [from] to [to]. */
+    fun after(text: String, from: Int, to: Int): LineFormat {
+        var t = toggles
+        var col = colour
+        var hex = hexColour
+        var i = from
+        while (i < to) {
+            when (val c = text[i]) {
+                '\u0002', '\u001D', '\u001F', '\u001E', '\u0011', '\u0016' ->
+                    t = if (c in t) t.replace(c.toString(), "") else t + c
+                '\u000F' -> { t = ""; col = null; hex = null }
+                '\u0003', '\u0004' -> {
+                    val e = formatCodeEnd(text, i)
+                    val digits = text.substring(i + 1, e)
+                    val was = if (c == '\u0003') col else hex
+                    // Two digits each, so a digit the next piece starts with isn't read as part of it.
+                    fun norm(d: String) = if (c == '\u0003') d.padStart(2, '0') else d
+                    // A colour without a background keeps the one it had.
+                    val value = if (digits.isEmpty()) null else {
+                        val fg = norm(digits.substringBefore(','))
+                        val bg = digits.substringAfter(',', "").takeIf { it.isNotEmpty() }?.let { norm(it) }
+                            ?: was?.substringAfter(',', "")?.takeIf { it.isNotEmpty() }
+                        if (bg == null) fg else "$fg,$bg"
+                    }
+                    if (c == '\u0003') col = value else hex = value
+                    i = e
+                    continue
+                }
+            }
+            i++
+        }
+        return LineFormat(t, col, hex)
+    }
 }
 
 /** Split [text] into pieces of at most [maxBytes] UTF-8 bytes, never mid-codepoint. */

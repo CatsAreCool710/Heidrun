@@ -98,7 +98,7 @@ fun IrcViewModel.canReportToOps(t: ReportTarget): Boolean {
 fun IrcViewModel.reportQuotesToOps(t: ReportTarget): Boolean {
     if (t.encrypted) return false
     val channel = t.buffer ?: return true
-    return !ageOn(t.netId, channel) && runCatching { e2eKeyStore.get(t.netId, channel) }.getOrNull() == null
+    return runCatching { e2eKeyStore.get(t.netId, channel) }.getOrNull() == null
 }
 
 /**

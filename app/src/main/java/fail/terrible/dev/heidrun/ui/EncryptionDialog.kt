@@ -67,7 +67,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -83,13 +82,9 @@ import fail.terrible.dev.heidrun.clearE2eKeyForTarget
 import fail.terrible.dev.heidrun.crypto.E2eScheme
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.crypto.OtrBridge
-import fail.terrible.dev.heidrun.disableAge
-import fail.terrible.dev.heidrun.enableAge
 import fail.terrible.dev.heidrun.generateE2eKey
-import fail.terrible.dev.heidrun.getAgeUiInfo
 import fail.terrible.dev.heidrun.getE2eKeyInfo
 import fail.terrible.dev.heidrun.importE2eKey
-import fail.terrible.dev.heidrun.markAgeContactVerified
 import fail.terrible.dev.heidrun.otrAnswer
 import fail.terrible.dev.heidrun.otrEnd
 import fail.terrible.dev.heidrun.otrPrepare
@@ -112,10 +107,8 @@ import fail.terrible.dev.heidrun.ui.kit.copyText
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /**
- * Per-target encryption settings dialog for three schemes: +AGM (AES-256-GCM, a shared key
- * exchanged out of band), +AGE (per-device identities, TOFU-pinned and verified by safety number,
- * no key to paste) and Blowfish (FiSH, for fishlim interop). +AGE's panel shows the safety number,
- * the contact's pin status and an enable toggle instead of a key field.
+ * Per-target encryption settings dialog: +AGM (AES-256-GCM, a shared key exchanged out of band),
+ * Blowfish (FiSH, for fishlim interop) and, in a private conversation, Off-the-Record.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -130,7 +123,6 @@ fun EncryptionDialog(
     // All dialog state is keyed to (networkId, target) so reopening the dialog for a different
     // conversation always starts from that conversation's real state instead of a stale snapshot.
     var current by remember(networkId, target) { mutableStateOf(viewModel.getE2eKeyInfo(networkId, target)) }
-    var ageInfo by remember(networkId, target) { mutableStateOf(viewModel.getAgeUiInfo(networkId, target)) }
     // Off-the-Record, for private conversations: refreshed as it changes, since the other side's
     // client answers in its own time.
     val isPrivate = targetTypeLabel(target) == "query"
@@ -139,11 +131,9 @@ fun EncryptionDialog(
     val otrOn = otrInfo.state != OtrBridge.State.PLAINTEXT
 
     // Scheme the user has selected for the next action. Defaults to whatever is actually active for
-    // sending: +AGE wins when it is on (the send path checks it first), otherwise the configured keyed
-    // scheme, otherwise AGM. Landing on the active scheme's panel avoids the dialog opening on AGM while
-    // +AGE is the thing really encrypting the conversation.
+    // sending: Off-the-Record while it's on, otherwise the configured keyed scheme, otherwise AGM.
     var pickedScheme by remember(networkId, target) {
-        mutableStateOf(if (ageInfo.enabled) E2eScheme.AGE else if (otrOn) E2eScheme.OTR else current?.scheme ?: E2eScheme.AGM)
+        mutableStateOf(if (otrOn) E2eScheme.OTR else current?.scheme ?: E2eScheme.AGM)
     }
     // The OTR key is made the first time OTR is looked at, in the background.
     LaunchedEffect(networkId, pickedScheme) {
@@ -159,7 +149,6 @@ fun EncryptionDialog(
 
     fun resync() {
         current = viewModel.getE2eKeyInfo(networkId, target)
-        ageInfo = viewModel.getAgeUiInfo(networkId, target)
         revealKey = false
         importText = ""
         importError = null
@@ -168,12 +157,9 @@ fun EncryptionDialog(
         pendingRegen = false
     }
 
-    // What is actually used for sending right now, for the title + header line. +AGE takes precedence
-    // over a keyed scheme because the send path checks +AGE first, so report it first too rather than
-    // letting a leftover AGM/Blowfish key claim to be active while +AGE is really doing the work.
-    // Off-the-Record comes next: while it's on, it encrypts instead of a saved key.
-    val activeLabel: String? = if (ageInfo.enabled) E2eScheme.AGE.displayName
-        else if (otrOn) E2eScheme.OTR.displayName else current?.scheme?.displayName
+    // What is actually used for sending right now, for the title + header line. Off-the-Record
+    // comes first: while it's on, it encrypts instead of a saved key.
+    val activeLabel: String? = if (otrOn) E2eScheme.OTR.displayName else current?.scheme?.displayName
     val anythingActive = activeLabel != null
 
     val generateKey = current == null && pickedScheme == E2eScheme.AGM
@@ -214,21 +200,13 @@ fun EncryptionDialog(
                 )
             }
             when {
-                // Both configured: +AGE is what the send path uses, so the keyed scheme's key is
-                // dormant. Say so plainly instead of showing that key's safety number as if it were
-                // the active one (the +AGE safety number lives in the +AGE panel below).
-                ageInfo.enabled && cur != null -> Text(
-                    stringResource(R.string.enc_age_dormant_key, cur.scheme.displayName),
-                     style = MaterialTheme.typography.bodySmall,
-                     color = MaterialTheme.colorScheme.tertiary,
-                )
                 // OTR encrypts instead of the saved key until it ends; its fingerprints are in its panel.
                 otrOn && cur != null -> Text(
                     stringResource(R.string.enc_otr_dormant_key, cur.scheme.displayName),
                      style = MaterialTheme.typography.bodySmall,
                      color = MaterialTheme.colorScheme.tertiary,
                 )
-                // A keyed scheme is active (no +AGE): show its safety number to compare out of band.
+                // A keyed scheme is active: show its safety number to compare out of band.
                 cur != null -> {
                     Text(stringResource(R.string.enc_safety_number), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     SelectionContainer {
@@ -262,15 +240,6 @@ fun EncryptionDialog(
             )
             FilterChip(
                 modifier = Modifier.focusHighlight(),
-                selected = pickedScheme == E2eScheme.AGE,
-                onClick = { pickedScheme = E2eScheme.AGE; importError = null },
-                label = { Text("+AGE") },
-                       leadingIcon = if (pickedScheme == E2eScheme.AGE) {
-                           { Text("🛡", Modifier.clearAndSetSemantics {}) }
-                       } else null,
-            )
-            FilterChip(
-                modifier = Modifier.focusHighlight(),
                 selected = pickedScheme == E2eScheme.BLOWFISH,
                 onClick = { pickedScheme = E2eScheme.BLOWFISH; importError = null },
                 label = { Text("FiSH") },
@@ -287,11 +256,6 @@ fun EncryptionDialog(
         when (pickedScheme) {
             E2eScheme.AGM -> Text(
                 stringResource(R.string.enc_agm_desc),
-                 style = MaterialTheme.typography.bodySmall,
-                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            E2eScheme.AGE -> Text(
-                stringResource(R.string.enc_age_desc),
                  style = MaterialTheme.typography.bodySmall,
                  color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -333,14 +297,6 @@ fun EncryptionDialog(
                                                  is IrcViewModel.E2eImportResult.Failure -> { importError = r.reason }
                                              }
                                          },
-            )
-            E2eScheme.AGE -> AgeControls(
-                ctx = ctx,
-                target = target,
-                info = ageInfo,
-                onEnable = { viewModel.enableAge(networkId, target); resync() },
-                onDisable = { viewModel.disableAge(networkId, target); resync() },
-                onVerify = { viewModel.markAgeContactVerified(networkId, target); resync() },
             )
             E2eScheme.BLOWFISH -> BlowfishControls(
                 ctx = ctx,
@@ -431,123 +387,6 @@ fun EncryptionDialog(
         }
     
         }
-    }
-}
-
-@Composable
-internal fun AgeControls(
-    ctx: Context,
-    target: String,
-    info: IrcViewModel.AgeUiInfo,
-    onEnable: () -> Unit,
-    onDisable: () -> Unit,
-    onVerify: () -> Unit,
-) {
-    if (!info.available) {
-        Text(
-            stringResource(R.string.enc_age_unavailable),
-             style = MaterialTheme.typography.bodyMedium,
-             color = MaterialTheme.colorScheme.error,
-        )
-        return
-    }
-
-    // Your identity safety number.
-    Text(stringResource(R.string.enc_age_safety_number), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        shape = RoundedCornerShape(6.dp),
-            modifier = Modifier.fillMaxWidth(),
-    ) {
-        SelectionContainer {
-            Text(
-                info.myFingerprint,
-                 style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Monospace),
-                 modifier = Modifier.padding(8.dp),
-            )
-        }
-    }
-    KitButton(label = stringResource(R.string.enc_copy_safety_number), onClick = { copyText(ctx, info.myFingerprint, "+AGE safety number") }, modifier = Modifier.fillMaxWidth())
-    Text(
-        stringResource(R.string.enc_share_safety_desc),
-         style = MaterialTheme.typography.bodySmall,
-         color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-
-    HorizontalDivider()
-
-    if (info.isChannel) {
-        Text(stringResource(R.string.enc_this_channel), style = MaterialTheme.typography.labelMedium)
-        Text(
-            stringResource(R.string.enc_age_channel_how),
-             style = MaterialTheme.typography.bodySmall,
-             color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    } else {
-        Text(stringResource(R.string.enc_this_contact), style = MaterialTheme.typography.labelMedium)
-        Text(
-            stringResource(R.string.enc_age_query_how),
-             style = MaterialTheme.typography.bodySmall,
-             color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (!info.peerKnown || info.peerFingerprint == null) {
-            Text(
-                stringResource(R.string.enc_no_identity, target),
-                 style = MaterialTheme.typography.bodySmall,
-                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        } else {
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(6.dp),
-                    modifier = Modifier.fillMaxWidth(),
-            ) {
-                SelectionContainer {
-                    Text(
-                        info.peerFingerprint,
-                         style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-                         modifier = Modifier.padding(8.dp),
-                    )
-                }
-            }
-            if (info.peerVerified) {
-                Text(
-                    stringResource(R.string.enc_verified),
-                     style = MaterialTheme.typography.bodySmall,
-                     color = MaterialTheme.colorScheme.primary,
-                )
-            } else {
-                Text(
-                    stringResource(R.string.enc_pinned_unverified, target),
-                     style = MaterialTheme.typography.bodySmall,
-                     color = MaterialTheme.colorScheme.tertiary,
-                )
-                KitButton(label = stringResource(R.string.enc_mark_verified), onClick = onVerify, modifier = Modifier.fillMaxWidth())
-            }
-        }
-    }
-
-    HorizontalDivider()
-
-    if (info.enabled) {
-        Text(
-            stringResource(if (info.isChannel) R.string.enc_age_on_channel else R.string.enc_age_on_query),
-             style = MaterialTheme.typography.bodyMedium,
-             color = MaterialTheme.colorScheme.primary,
-        )
-        KitButton(
-            label = stringResource(R.string.enc_turn_off_age),
-            onClick = onDisable,
-            modifier = Modifier.fillMaxWidth(),
-            destructive = true,
-        )
-    } else {
-        Text(
-            stringResource(R.string.enc_age_enable_desc),
-             style = MaterialTheme.typography.bodySmall,
-             color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        KitButton(label = stringResource(R.string.enc_turn_on_age), onClick = onEnable, modifier = Modifier.fillMaxWidth(), style = ButtonStyle.FILLED)
     }
 }
 

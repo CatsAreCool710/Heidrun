@@ -462,7 +462,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.setting_retention_days, SettingsCategory.LOGGING,
         descRes = R.string.setting_retention_days_hint, keywords = "retention purge delete days"),
     SettingsSearchEntry(R.string.setting_log_encrypted, SettingsCategory.LOGGING,
-        descRes = R.string.setting_log_encrypted_desc, keywords = "logs encryption encrypted agm age otr fish"),
+        descRes = R.string.setting_log_encrypted_desc, keywords = "logs encryption encrypted agm otr fish"),
     SettingsSearchEntry(R.string.setting_max_scrollback, SettingsCategory.LOGGING,
         keywords = "scrollback lines memory"),
 
@@ -476,7 +476,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.setting_ctcp_replies, SettingsCategory.PRIVACY,
         descRes = R.string.setting_ctcp_replies_desc, keywords = "ctcp version time ping finger clientinfo source"),
     SettingsSearchEntry(R.string.setting_scripts_read_encrypted, SettingsCategory.EXTRAS,
-        descRes = R.string.setting_scripts_read_encrypted_desc, keywords = "scripts encryption encrypted agm age otr fish"),
+        descRes = R.string.setting_scripts_read_encrypted_desc, keywords = "scripts encryption encrypted agm otr fish"),
 
     // Server-side history
     SettingsSearchEntry(R.string.setting_history_limit, SettingsCategory.LOGGING,

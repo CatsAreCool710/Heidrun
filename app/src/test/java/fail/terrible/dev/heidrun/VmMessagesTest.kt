@@ -94,13 +94,16 @@ class VmMessagesTest : VmTest() {
     }
 
     @Test
-    fun aRealAgeProtocolLineIsntShownAsChat() {
+    fun aLineInAgesFormIsShownAsSent() {
+        // +AGE was removed: a line from someone still using it is ordinary text.
         val h = app()
         h.join("#c", "alice")
         val sealed = java.util.Base64.getEncoder().encodeToString(ByteArray(48) { it.toByte() })
-        h.hear(":alice!a@h PRIVMSG #c :AGE HELLO $sealed")
-        h.hear(":alice!a@h PRIVMSG #c :AGE CHAT #c 0a1b2c3d 0 7 $sealed")
-        assertTrue(h.lines("#c").toString(), h.lines("#c").none { it.startsWith("AGE ") })
+        val inChannel = listOf("AGE HELLO $sealed", "AGE CHAT #c 0a1b2c3d 0 7 $sealed")
+        for (line in inChannel) h.hear(":alice!a@h PRIVMSG #c :$line")
+        h.hear(":alice!a@h PRIVMSG me :AGE PM $sealed")
+        h.waitFor { h.lines("#c").containsAll(inChannel) }
+        h.waitFor { h.lines("alice").contains("AGE PM $sealed") }
     }
 
     @Test

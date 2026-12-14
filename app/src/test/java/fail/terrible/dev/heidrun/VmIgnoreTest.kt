@@ -18,12 +18,6 @@
 
 package fail.terrible.dev.heidrun
 
-import fail.terrible.dev.heidrun.crypto.AgeIdent
-import fail.terrible.dev.heidrun.crypto.AgeIdentity
-import fail.terrible.dev.heidrun.crypto.BouncyCastleAgePrimitives
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -148,52 +142,6 @@ class VmIgnoreTest : VmTest() {
         assertTrue(seen.distinct().toString(), seen.all { it.isEmpty() })
         h.hear(":troll!t@bad.example PRIVMSG #c :heard now")
         assertTrue("ignored=${h.ignored()}", h.shows("heard now"))
-    }
-
-    private val ageP = BouncyCastleAgePrimitives()
-    /** A +AGE announce of an identity made for it, as a line someone sends. */
-    private fun announce() = AgeIdent.announce(ageP, AgeIdentity.generate(ageP), System.currentTimeMillis())
-
-    @Test
-    fun someoneIgnoredInPrivateHasNoAgeIdentityKept() {
-        val h = ignoring("troll")
-        h.hear(":troll!t@h PRIVMSG me :${announce()}")
-        // Nothing of theirs is remembered, and no conversation opens to ask about +AGE with them.
-        assertNull(h.vm.ageStore!!.fingerprintForNick("troll"))
-        assertNull(h.buffer("troll"))
-        // Someone not ignored is remembered and asked about, as before.
-        h.hear(":bob!b@h PRIVMSG me :${announce()}")
-        assertNotNull(h.vm.ageStore!!.fingerprintForNick("bob"))
-        assertNotNull(h.buffer("bob"))
-    }
-
-    @Test
-    fun someoneIgnoredInAChannelSetsOffNoKeyWarning() {
-        val h = app()
-        h.join("#c", "me", "troll")
-        h.hear(":troll!t@h PRIVMSG #c :${announce()}")
-        assertNotNull(h.vm.ageStore!!.fingerprintForNick("troll"))
-        h.type("/ignore troll")
-        h.waitFor { h.ignored().isNotEmpty() }
-        h.background()
-        val before = h.lines("#c")
-        // Another key under their nick. It's held for a decision, as anyone's is, and nothing says so.
-        h.hear(":troll!t@h PRIVMSG #c :${announce()}")
-        assertEquals(listOf("troll"), h.vm.ageBridgeFor(h.netId)!!.pendingIdentNicks())
-        assertEquals(before, h.lines("#c"))
-        assertTrue(h.notifications().toString(), h.notifications().none { "troll" in it })
-    }
-
-    @Test
-    fun anEncryptedMessageFromSomeoneIgnoredIsntShown() {
-        val h = ignoring("troll")
-        // As +AGE hands over a message it has decrypted.
-        h.vm.appendIncomingAgeChat("#c", "troll", "you can read this", h.netId)
-        h.vm.appendIncomingAgeChat("#c", "bob", "and this", h.netId)
-        h.vm.appendIncomingAgeChat("troll", "troll", "or this", h.netId)
-        assertTrue(h.shows("and this"))
-        assertFalse(h.shows("you can read this"))
-        assertNull(h.buffer("troll"))
     }
 
     @Test

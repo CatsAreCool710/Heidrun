@@ -28,27 +28,13 @@ class VmMsgTargetsTest : VmTest() {
     fun anEncryptedTargetAmongSeveralGetsNoPlaintext() {
         val h = app()
         h.join("#c", "alice")
-        h.vm.enableAge(h.netId, "#c")
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "a long enough passphrase")
         h.vm.sendInput("/msg bob,#c hi", serverKey(h.netId))
-        // The plain one still gets it; the +AGE one gets it encrypted or not at all.
+        // The plain one still gets it; the keyed one gets it encrypted.
         h.sent { it == "PRIVMSG bob :hi" }
+        h.sent { it.startsWith("PRIVMSG #c :+OK ") }
         val sent = h.server.pending()
         assertTrue(sent.toString(), sent.none { it.startsWith("PRIVMSG bob,#c") || it.startsWith("PRIVMSG #c,bob") || it == "PRIVMSG #c :hi" })
-    }
-
-    @Test
-    fun textThatStartsWithAgesNameIsntSentPlainToAnAgeTarget() {
-        val h = app()
-        h.join("#c", "alice")
-        h.vm.enableAge(h.netId, "#c")
-        // +AGE's own lines start "AGE " and never go this way, so nothing sent this way is one.
-        h.vm.sendInput("/msg #c +AGE is on here, so this is private", serverKey(h.netId))
-        h.vm.sendInput("/msg bob after", serverKey(h.netId))
-        h.sent { it == "PRIVMSG bob :after" }
-        val sent = h.server.pending()
-        assertTrue(sent.toString(), sent.none { "this is private" in it })
-        val refused = h.ctx.getString(R.string.core_age_plaintext_refused, "#c")
-        h.waitFor { h.vm.state.value.buffers.values.any { b -> b.messages.any { refused in it.text } } }
     }
 
     @Test

@@ -41,7 +41,7 @@ import java.util.Locale
  * never run, so it is refused. Kept to the `when (cmd)` there by CommandHintsTest.
  */
 internal val OWN_COMMANDS = setOf(
-    "age", "agm-key", "alias", "allchan", "allserv", "banlist", "beep", "buffer", "cap", "chanset",
+    "agm-key", "alias", "allchan", "allserv", "banlist", "beep", "buffer", "cap", "chanset",
     "charset", "clear", "close", "closekey", "dcc", "dehilight", "detach", "disconnect", "dnd", "echo",
     "exceptlist", "filter", "find", "flip", "gfind", "grep", "gsearch", "help", "hexeval", "hilight",
     "ignore", "invexlist", "knockout", "lagcheck", "lastlog", "list", "log", "markread", "me",
@@ -331,37 +331,6 @@ private suspend fun IrcViewModel.runSingleInput(
         }
 
         when (cmd) {
-            "age" -> {
-                // /age trust <nick> | /age reject <nick> | /age pending
-                // Resolves an identity conflict that onIdentConflict parked. Deliberately a
-                // typed command: accepting a new key for a known nick is a trust decision, so
-                // it should be deliberate rather than a tap someone can fire off reflexively.
-                val rest = cmdLine.substringAfter(' ', "").trim()
-                val sub = rest.substringBefore(' ').lowercase()
-                val who = rest.substringAfter(' ', "").trim()
-                val br = ageBridgeFor(netId)
-                val say = { t: String -> append(currentKey, from = null, text = t, isLocal = true, doNotify = false) }
-                when {
-                    br == null -> say("*** " + appContext.getString(R.string.vm_age_unavailable))
-                    sub == "pending" -> {
-                        val ps = br.pendingIdentNicks()
-                        say(if (ps.isEmpty()) "*** " + appContext.getString(R.string.vm_age_none_pending)
-                            else "*** " + appContext.getString(R.string.vm_age_pending_list) + " " +
-                                ps.joinToString(", ") { n -> "$n (${br.pendingIdentFp(n)?.take(16)})" })
-                    }
-                    who.isEmpty() -> say("*** " + appContext.getString(R.string.vm_age_usage))
-                    sub == "trust" -> say(
-                        if (br.trustPendingIdent(who)) "*** " + appContext.getString(R.string.vm_age_trusted, who)
-                        else "*** " + appContext.getString(R.string.vm_age_nothing_pending, who)
-                    )
-                    sub == "reject" -> say(
-                        if (br.rejectPendingIdent(who)) "*** " + appContext.getString(R.string.vm_age_rejected, who)
-                        else "*** " + appContext.getString(R.string.vm_age_nothing_pending, who)
-                    )
-                    else -> say("*** " + appContext.getString(R.string.vm_age_usage))
-                }
-                return
-            }
             "otr" -> {
                 otrCommand(netId, bufferName, currentKey, cmdLine.substringAfter(' ', "").trim())
                 return
@@ -777,9 +746,6 @@ private suspend fun IrcViewModel.runSingleInput(
                 // If we're in a channel/query and connected, send it as a normal message.
                 if (isDccChatBufferName(bufferName)) {
                     sendDccChatLine(currentKey, line, isAction = false)
-                } else if (ageOn(netId, bufferName)) {
-                    if (c != null && connected) sendAgeText(netId, currentKey, bufferName, line)
-                    else append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                 } else if (!isPseudoBuffer(bufferName) && c != null && connected) {
                     if (encryptionRemovedHoldsBack(netId, bufferName)) return
                     if (otrHoldsBack(netId, currentKey, bufferName)) return
@@ -943,13 +909,6 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
-                if (ageOn(netId, bufferName)) {
-                    frames.forEachIndexed { i, f ->
-                        if (i > 0) delay(800L)
-                        sendAgeText(netId, currentKey, bufferName, f)
-                    }
-                    return
-                }
                 if (encryptionRemovedHoldsBack(netId, bufferName)) return
                 if (otrHoldsBack(netId, currentKey, bufferName)) return
                 val myNick = _state.value.connections[netId]?.myNick ?: _state.value.myNick
@@ -1102,11 +1061,6 @@ private suspend fun IrcViewModel.runSingleInput(
                     return
                 }
                 val target = bufferName
-                if (ageOn(netId, target)) {
-                    append(currentKey, from = null, doNotify = false,
-                        text = "*** " + appContext.getString(R.string.vm_age_no_action, target))
-                    return
-                }
                 if (encryptionRemovedHoldsBack(netId, target)) return
                 if (otrHoldsBack(netId, currentKey, target)) return
                 // Route through ctcp() so privmsg()'s E2E hook gets to encrypt
@@ -1478,8 +1432,8 @@ private suspend fun IrcViewModel.runSingleInput(
                         return
                     }
                 }
-                // A notice to a conversation with +AGE or Off-the-Record would go in the clear, as
-                // neither carries one: it's left out, and said here. The rest go on as typed.
+                // A notice to a conversation with Off-the-Record would go in the clear, as it
+                // carries none: it's left out, and said here. The rest go on as typed.
                 if (cmd == "notice") {
                     val args = cmdLine.substringAfter(' ', "").trimStart()
                     val targets = args.substringBefore(' ').split(',').filter { it.isNotBlank() }
@@ -1515,7 +1469,7 @@ private suspend fun IrcViewModel.runSingleInput(
     val textBody = if (SlashInput.isEscaped(strippedForCommandCheck)) SlashInput.unescape(trimmed) else trimmed
 
     // Keep the user's line structure: the send path below sends one PRIVMSG per line, or
-    // one multiline BATCH where the server supports it. DCC CHAT and +AGE still use the
+    // one multiline BATCH where the server supports it. DCC CHAT still uses the
     // flattened form: one line, each of its lines as typed, spaces and all.
     val messageLines = textBody
         .replace("\r\n", "\n")
@@ -1539,10 +1493,6 @@ private suspend fun IrcViewModel.runSingleInput(
     }
     if (c == null || !connected) {
         append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
-        return
-    }
-    if (ageOn(netId, bufferName)) {
-        sendAgeText(netId, currentKey, bufferName, fullMessage)
         return
     }
     if (encryptionRemovedHoldsBack(netId, bufferName)) return
@@ -1633,10 +1583,6 @@ internal fun IrcViewModel.outgoingByteBudget(netId: String, bufferName: String):
             ((baseBudget - 5) * 3 / 4) - 29 - 2          // "+AGM " + base64(1+12+P+16)
         fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH ->
             ((baseBudget - 5) * 3 / 4) - 15 - 2          // "+OK *" + base64(8 IV + P + <=7 pad)
-        fail.terrible.dev.heidrun.crypto.E2eScheme.AGE ->
-            ((baseBudget - 5) * 3 / 4) - 29 - 2          // +AGE is framed by AgeChannel and never
-                                                         // reaches this path; mirrors AGM as a
-                                                         // conservative fallback
         // OTR splits its own ciphertext into fragments that fit a line.
         fail.terrible.dev.heidrun.crypto.E2eScheme.OTR, null -> baseBudget
     }.coerceAtLeast(64)
@@ -1650,10 +1596,6 @@ internal fun IrcViewModel.outgoingByteBudget(netId: String, bufferName: String):
 internal fun IrcViewModel.outgoingChunks(netId: String, bufferName: String, text: String): List<String> =
     splitMessageByLength(text, outgoingByteBudget(netId, bufferName))
 
-/** True when +AGE is switched on for [target] on [netId]. */
-internal fun IrcViewModel.ageOn(netId: String, target: String): Boolean =
-    ageEnabledPrefs.getBoolean(ageKey(netId, target), false)
-
 /**
  * True, having said so in [currentKey], when [target] ended the Off-the-Record conversation:
  * nothing goes out until it's ended or restarted here, so nothing is shown as sent either.
@@ -1662,62 +1604,6 @@ internal fun IrcViewModel.otrHoldsBack(netId: String, currentKey: String, target
     if (otrState(netId, target) != fail.terrible.dev.heidrun.crypto.OtrBridge.State.FINISHED) return false
     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_otr_not_sent, target), doNotify = false)
     return true
-}
-
-/**
- * Send [text] to [bufferName] over +AGE and echo it into [currentKey]: the channel group key
- * when keyed, or the PM ratchet (sent, or held until the handshake completes). Never puts
- * plaintext on the wire. If the secure session isn't running, key agreement is (re)started.
- */
-internal fun IrcViewModel.sendAgeText(netId: String, currentKey: String, bufferName: String, text: String) {
-    val bridge = ageBridgeFor(netId)
-    if (bridge?.isActive(bufferName) != true) {
-        if (isChannelTarget(bufferName)) bridge?.enableChat(bufferName) else bridge?.enablePm(bufferName)
-    }
-    val myNickNow = _state.value.connections[netId]?.myNick ?: _state.value.myNick
-    if (isChannelTarget(bufferName) && bridge?.chatReady(bufferName) == true) {
-        for (chunk in splitMessageByLength(text, 120)) {
-            if (chunk.isEmpty()) continue
-            if (bridge.sendChat(bufferName, chunk)) {
-                append(currentKey, from = myNickNow, text = chunk, isLocal = true,
-                       encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.AGE)
-            } else append(currentKey, from = null, doNotify = false,
-                       text = "*** " + appContext.getString(R.string.vm_age_send_failed))
-        }
-    } else if (!isChannelTarget(bufferName)) {
-        // PM. sendOrHoldPm sends now over the ratchet if it's up, otherwise HOLDs the message.
-        // Held messages are flushed through the ratchet the moment the handshake completes (so
-        // a +AGE peer decrypts them properly); the grace timer below re-drives the handshake
-        // until then. We echo locally either way,
-        // since it's our own text. Fail-closed throughout: nothing plaintext hits the wire.
-        var anyHeldOrSent = false
-        for (chunk in splitMessageByLength(text, 120)) {
-            if (chunk.isEmpty()) continue
-            when (bridge?.sendOrHoldPm(bufferName, chunk)) {
-                fail.terrible.dev.heidrun.script.cap.AgeScriptBridge.PmSend.SENT -> {
-                    anyHeldOrSent = true
-                    append(currentKey, from = myNickNow, text = chunk, isLocal = true,
-                           encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.AGE)
-                }
-                fail.terrible.dev.heidrun.script.cap.AgeScriptBridge.PmSend.HELD -> {
-                    anyHeldOrSent = true
-                    // Echo now, but marked pending: it's queued behind the handshake, not yet
-                    // on the wire. onPmFlushed -> markAgePmDelivered clears it once it ships.
-                    append(currentKey, from = myNickNow, text = chunk, isLocal = true,
-                           encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.AGE, pending = true)
-                }
-                else -> append(currentKey, from = null, doNotify = false,
-                           text = "*** " + appContext.getString(R.string.vm_age_send_failed))
-            }
-        }
-        if (anyHeldOrSent) scheduleAgePmGrace(netId, bufferName, bridge)
-    } else {
-        // Channel that isn't keyed for us yet. With owner self-keying this only happens to a
-        // non-owner during the brief window before the owner's invite arrives; it resolves on
-        // its own, so keep the message short and transient rather than a hard failure.
-        append(currentKey, from = null, doNotify = false, text =
-            "*** " + appContext.getString(R.string.vm_age_still_keying, bufferName))
-    }
 }
 
 /**

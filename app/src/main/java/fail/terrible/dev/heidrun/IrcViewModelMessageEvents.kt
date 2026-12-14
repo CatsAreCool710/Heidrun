@@ -250,33 +250,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 val line = ownAnswer.line
                 logOwnLine(line, if (line.batches == 1) ev.text else line.text, ev.timeMs)
             }
-            // +AGE transport tap: AGE MSG/DEAL/IDENT/INVITE/REKEY lines are protocol, not chat.
-            // Hand them to the bridge (which raises age_msg/age_deal into scripts) and, if it
-            // consumed the line, suppress it from the buffer. Cheap prefix guard first.
-            val ageConv = if (isChannelTarget(ev.target)) ev.target else ev.from
             val my = _state.value.connections[netId]?.myNick ?: runtimes[netId]?.myNick ?: _state.value.myNick
             val fromMe = sameNick(netId, ev.from, my)
-            // Someone whose private messages are ignored: their +AGE lines go with the rest of
-            // what they say, so no identity of theirs is kept and nothing is answered. In a
-            // channel their lines are still read, as its key is agreed among everyone there;
-            // what they say with it isn't shown, and a warning about their key isn't given.
-            val ageIgnored = ev.isPrivate && !fromMe && ev.text.startsWith("AGE ") &&
-                isIgnoredSender(netId, ev.from, IgnoreType.PRIVATE)
-            // Self-heal after a restart: the +AGE pref persists but the bridge is recreated
-            // empty. An inbound AGE line for a target we have +AGE on, but no live session for, must (re)start key agreement.
-            if (ev.text.startsWith("AGE ") && !ageIgnored &&
-                ageEnabledPrefs.getBoolean(ageKey(netId, ageConv), false) &&
-                ageBridgeFor(netId)?.isActive(ageConv) != true) {
-                if (isChannelTarget(ev.target)) ageBridgeFor(netId)?.enableChat(ageConv)
-                else ageBridgeFor(netId)?.enablePm(ageConv)
-            }
-            if (ev.text.startsWith("AGE ")) {
-                if (!ageIgnored) onAgeWireLine(netId, ageConv, ev.from, ev.text, live = !ev.isHistory)
-                // Never render raw +AGE protocol in the buffer, even if the bridge was momentarily
-                // unavailable when the line arrived (it retries, so key agreement recovers). Only
-                // what has a protocol line's shape: text that starts "AGE PM" is someone's message.
-                if (fail.terrible.dev.heidrun.crypto.AgeWire.isWireLine(ev.text)) return
-            }
             // Drop PRIVMSGs with a literally empty body (a stripped CTCP wrapper, `PRIVMSG
             // #chan :`), which would render as a bare "<nick> " line. Text that only looks
             // blank because of a wrong encoding is kept, so the problem stays visible.
@@ -360,8 +335,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 isHistory = ev.isHistory,
                 isChathistoryContext = ev.isChathistoryContext,
                 encryption = ev.encryption,
-                // Someone else's live line that wasn't decrypted, in a conversation with a key,
-                // +AGE or OTR on: plain, or a line that failed to decrypt.
+                // Someone else's live line that wasn't decrypted, in a conversation with a key
+                // or OTR on: plain, or a line that failed to decrypt.
                 unencrypted = arrivedUnencrypted(fromMe, ev.isHistory, ev.encryption, ev.text) {
                     isEncryptedConversation(netId, splitKey(targetKey).second)
                 },

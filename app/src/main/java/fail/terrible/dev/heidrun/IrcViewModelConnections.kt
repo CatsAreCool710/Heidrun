@@ -556,7 +556,7 @@ internal fun IrcViewModel.maybeAutoConnect() {
  */
 /**
  * The tidying the Disconnected handler does, for the places that end a connection by cancelling
- * its job, which drops that event: scripts' DISCONNECT, the replay tally, +AGE's state, and the
+ * its job, which drops that event: scripts' DISCONNECT, the replay tally, and the
  * per-network maps (nicklists, sends awaiting their echo, typing timers). DISCONNECT only while
  * [netId] is still marked connected, so it isn't run twice when the handler got there first.
  */
@@ -565,7 +565,6 @@ internal fun IrcViewModel.tidyAfterConnection(netId: String, reason: String) {
         scriptEvent("DISCONNECT", netId, "*server*", text = reason, isMe = true)
     }
     replayTallies.remove(netId)?.job?.cancel()
-    ageBridges[netId]?.onConnectionLost()
     cleanupNetworkMaps(netId)
 }
 
@@ -1069,9 +1068,6 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     client.e2eCodec = fail.terrible.dev.heidrun.crypto.E2eCodec(netId, e2eKeyStore)
     client.otr = otrBridgeFor(netId)
     client.otrIgnored = { nick, userHost -> isIgnoredSender(netId, nick, IgnoreType.PRIVATE, userHost) }
-    // Fail-closed predicate for the +AGE manual path: tells IrcCore.privmsg to refuse plaintext
-    // on any buffer where the user has turned on +AGE (typed +AGE messaging isn't wired yet).
-    client.ageEnabledForTarget = { tgt -> ageEnabledPrefs.getBoolean(ageKey(netId, tgt), false) }
     // Where +AGE or +AGM was on before both were removed: the first message is held back, and why said.
     client.encryptionRemovedFor = { tgt -> removedEncryption.pending(netId, tgt) != null && localEncryption(netId, tgt) == null }
     client.encryptionRemovedRefused = { tgt -> sayEncryptionRemoved(netId, tgt, notSent = true) }

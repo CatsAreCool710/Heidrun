@@ -155,16 +155,4 @@ class VmBlowfishTest : VmTest() {
         // The nick they left has no key: whoever takes it isn't them.
         assertEquals(null, h.vm.e2eKeyStore.get(h.netId, "bob"))
     }
-
-    @Test
-    fun ageStaysOnForSomeoneWhoChangesNick() {
-        val h = app()
-        h.hear(":bob!b@h PRIVMSG me :hi")
-        h.waitFor { h.buffer("bob") != null }
-        h.vm.enableAge(h.netId, "bob")
-        h.hear(":bob!b@h NICK robert")
-        h.waitFor { h.buffer("robert") != null }
-        assertTrue(h.vm.isEncryptedConversation(h.netId, "robert"))
-        assertFalse(h.vm.isEncryptedConversation(h.netId, "bob"))
-    }
 }

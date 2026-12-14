@@ -100,7 +100,6 @@ class HexPushServiceTest {
     @Test
     fun otherCtcpAndProtocolLinesMakeNothing() {
         push(":bob!b@host PRIVMSG me :\u0001VERSION\u0001")
-        push(":bob!b@host PRIVMSG me :AGE INVITE x")
         push(":bob!b@host NOTICE me :from a service")
         push(":bob!b@host PRIVMSG me :")
         assertNothing()
@@ -108,9 +107,16 @@ class HexPushServiceTest {
 
     @Test
     fun anEncryptedMessageSaysItIsOneAndShowsNoCiphertext() {
-        push(":bob!b@host PRIVMSG me :AGE PM c2VjcmV0")
+        push(":bob!b@host PRIVMSG me :+OK *c2VjcmV0c2VjcmV0")
         val all = shown().joinToString()
         assertTrue(all, shown().isNotEmpty() && "c2VjcmV0" !in all)
+    }
+
+    @Test
+    fun aLineInAgesFormIsShownAsSent() {
+        // +AGE was removed: a line from someone still using it is ordinary text.
+        push(":bob!b@host PRIVMSG me :AGE PM c2VjcmV0")
+        assertShows("AGE PM c2VjcmV0")
     }
 
     @Test

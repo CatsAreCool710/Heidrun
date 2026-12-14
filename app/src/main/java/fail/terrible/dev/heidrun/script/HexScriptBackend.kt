@@ -290,7 +290,7 @@ class HexScriptBackend : ScriptBackend {
             "media.pick" -> doMediaPick(raw, env)
             "media.upload" -> doMediaUpload(raw, env)
             else -> when {
-                verb.startsWith("age.") || verb.startsWith("media.") ->
+                verb.startsWith("media.") ->
                     cb.capability(verb, expand(raw, env).trim().split(' ').filter { it.isNotEmpty() })
                 aliases.containsKey(verb) -> return runAliasCommand(verb, raw, env)
                 verb in PASSTHROUGH_COMMANDS -> cb.appCommand("${c.verb} ${expand(raw, env)}".trim())
@@ -653,7 +653,7 @@ class HexScriptBackend : ScriptBackend {
             val argExprs = if (inner.isBlank()) emptyList() else splitTop(inner, ",").map { it.trim() }
             return callIdVal(name, argExprs, env).asStr() to close + 1
         }
-        if (name.startsWith("age.") || name.startsWith("media.") || name.startsWith("screen.")) return cb.capability(name, emptyList()) to after
+        if (name.startsWith("media.") || name.startsWith("screen.")) return cb.capability(name, emptyList()) to after
         if (name in IRC_BARE && name !in env.fields) return callIdVal(name, emptyList(), env).asStr() to after
         if (name == "0") return env.args.size.toString() to after
         clockValue(name)?.let { return it to after }
@@ -1124,7 +1124,7 @@ class HexScriptBackend : ScriptBackend {
     private fun callIdVal(name: String, argExprs: List<String>, env: Env): HexVal {
         fun v(i: Int) = if (i < argExprs.size) evalVal(argExprs[i], env) else HexVal.EMPTY
         fun str(i: Int, def: String = "") = if (i < argExprs.size) expandArg(argExprs[i], env) else def
-        if (name.startsWith("age.") || name.startsWith("media.") || name.startsWith("screen."))
+        if (name.startsWith("media.") || name.startsWith("screen."))
             return HexVal.Str(cb.capability(name, argExprs.map { expandArg(it, env) }))
         return when (name) {
             "list" -> HexValues.list(argExprs.map { evalVal(it, env) })

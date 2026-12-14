@@ -57,7 +57,6 @@ import androidx.compose.material.icons.automirrored.filled.Reply
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DoneAll
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -168,8 +167,6 @@ internal fun SingleMessageItem(
     onToggleExpanded: () -> Unit,
     copyRangeMode: Boolean,
     selBufName: String,
-    /** Whether the buffer is a channel, where +AGE isn't forward secret. */
-    inChannel: Boolean = false,
     messages: List<UiMessage>,
     reversedMessages: List<UiMessage>,
     listState: LazyListState,
@@ -243,7 +240,6 @@ internal fun SingleMessageItem(
     // React and delete name the message by its server msgid, so only messages with one offer them.
     val reactId = m.msgId?.takeIf { fromNick != null && !m.isMotd && onAddReaction != null }
     val canDelete = onDelete != null && m.msgId != null && fromNick != null && !m.isMotd
-    val sendingLabel = stringResource(R.string.chat_sending)
     val notDeliveredLabel = stringResource(R.string.chat_not_delivered)
     val mentionLabel = stringResource(R.string.chat_mentions_you)
     val mentionColor = MaterialTheme.colorScheme.tertiary
@@ -277,14 +273,13 @@ internal fun SingleMessageItem(
     // placeholder so the line stays one Text node and selection, copy and link offsets are
     // unaffected.
     //   AGM  -> filled Lock    (AES-256-GCM, PSK)                primary tint
-    //   AGE  -> filled Shield  (double ratchet in a query, group key in a channel) primary tint
     //   +OK  -> outlined Lock  (Blowfish/FiSH, legacy)           amber tint
     val encScheme = m.encryption
     // The badge's alternate text is what the screen reader says for it, in words, telling
     // the strong schemes from weak FiSH. Copying uses the plain message, not this.
     val encAlt = when (encScheme) {
         null -> ""
-        else -> stringResource(encryptionPrefixRes(encScheme, inChannel))
+        else -> stringResource(encryptionPrefixRes(encScheme))
     }
     // An open padlock marks a line someone sent unencrypted into an encrypted conversation.
     val plainAlt = if (m.unencrypted) stringResource(R.string.chat_not_encrypted_prefix) else ""
@@ -329,8 +324,6 @@ internal fun SingleMessageItem(
                 val (icon, tint) = when (scheme) {
                     fail.terrible.dev.heidrun.crypto.E2eScheme.AGM      ->
                         Icons.Filled.Lock to MaterialTheme.colorScheme.primary
-                    fail.terrible.dev.heidrun.crypto.E2eScheme.AGE      ->
-                        Icons.Filled.Shield to MaterialTheme.colorScheme.primary
                     fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH ->
                         Icons.Outlined.Lock to markerColour()
                     fail.terrible.dev.heidrun.crypto.E2eScheme.OTR      ->
@@ -397,15 +390,13 @@ internal fun SingleMessageItem(
     }
 
     androidx.compose.foundation.layout.Column(
-        // Held +AGE echoes are dimmed until the bridge flushes them to the wire (m.pending), so an
-        // optimistic echo reads clearly as "not yet delivered" rather than as a sent message.
-        // m.failed is the same idea after the fact: the server rejected the send.
+        // A send the server rejected (m.failed) is dimmed, so it reads as not delivered.
         modifier = Modifier
             .fillMaxWidth()
             // Chat line spacing. MOTD lines opt out: the server banner is a character
             // grid, and spacing its rows apart shears the art.
             .padding(top = if (m.isMotd) 0.dp else itemGap)
-            .alpha(if ((m.pending || m.failed) && !LocalFullStrengthText.current) 0.5f else 1f)
+            .alpha(if (m.failed && !LocalFullStrengthText.current) 0.5f else 1f)
     ) {
         if (m.failed) {
             // Read as the message's state instead, so it isn't a stop of its own.
@@ -570,12 +561,10 @@ internal fun SingleMessageItem(
                             CustomAccessibilityAction(label) { onAnnotationClick(ANN_CHAN, chan); true }
                         } + nickAction
                     }
-                    // A held message is only dimmed on screen; say it is still sending.
                     // "37 of 400": where this message is in the backlog.
                     listPosition?.let { collectionItemInfo = CollectionItemInfo(it.row, 1, 0, 1) }
                     if (spokenText != null && !copyRangeMode) contentDescription = saidAround(saidBefore, spokenText, saidAfter) + (reactionsSaid?.let { ". $it" } ?: "")
-                    if (m.pending) stateDescription = sendingLabel
-                    else if (m.failed) stateDescription = notDeliveredLabel
+                    if (m.failed) stateDescription = notDeliveredLabel
                     else if (isFindCurrent) stateDescription = findCurrentLabel
                     else if (m.isMention) stateDescription = mentionLabel
                     // After a jump lands here, move the screen reader's focus to this message

@@ -147,20 +147,14 @@ class HexPushService : PushService() {
 
     /**
      * What a pushed message body should show, or null when it isn't something to notify about.
-     * A `/me` reads `* nick text`; other CTCP requests and +AGE protocol lines are skipped; an
-     * encrypted message, which can't be decrypted here, shows as one.
+     * A `/me` reads `* nick text`; other CTCP requests are skipped; an encrypted message, which
+     * can't be decrypted here, shows as one.
      */
     private fun displayText(from: String, body: String): String? {
         if (body.startsWith("\u0001")) {
             val ctcp = body.trim('\u0001')
             if (!ctcp.startsWith("ACTION ")) return null
             return "* $from " + stripIrcFormatting(ctcp.removePrefix("ACTION "))
-        }
-        if (body.startsWith("AGE ")) {
-            return when (body.substringAfter("AGE ").substringBefore(' ')) {
-                "CHAT", "PM" -> getString(fail.terrible.dev.heidrun.R.string.push_encrypted)
-                else -> null
-            }
         }
         if (body.startsWith("?OTR")) {
             // Off-the-Record: a message, whole or its first piece, shows as encrypted. Its key

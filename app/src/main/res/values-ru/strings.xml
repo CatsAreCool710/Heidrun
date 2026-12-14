@@ -1133,7 +1133,6 @@
     <string name="chat_show_less">Показать меньше</string>
     <string name="chat_not_delivered">Не доставлено</string>
     <string name="chat_mentions_you">Упоминает вас</string>
-    <string name="chat_sending">Отправка</string>
     <string name="chat_status_read">Прочитано</string>
     <string name="vm_multiline_rejected">Сервер отклонил сообщение (%1$s): %2$s</string>
     <string name="network_edit_cap_also">также запрашивает %1$s</string>
@@ -1426,7 +1425,6 @@
     <string name="chat_replying_to">Ответ на %1$s</string>
     <string name="chat_cd_encryption_configured">Шифрование настроено (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
-    <string name="chat_cd_age_on">Шифрование включено (+AGE)</string>
     <string name="chat_cd_upload_file">Загрузить файл на сервер</string>
     <string name="chat_reply_to">Ответить %1$s</string>
     <string name="chat_delete_message">Удалить сообщение</string>
@@ -1963,13 +1961,11 @@
     <string name="enc_kind_query">личного чата</string>
     <string name="enc_cleartext_desc">Сообщения этого %1$s отправляются и принимаются в открытом виде.</string>
     <string name="enc_active">Активно: </string>
-    <string name="enc_age_dormant_key">+AGE включён и шифрует сообщения здесь. Ваш сохранённый ключ %1$s остаётся, но не используется, пока +AGE включён.</string>
     <string name="enc_safety_number">Код безопасности</string>
     <string name="enc_verify_match">Убедитесь, что он совпадает с тем, что видит другая сторона.</string>
     <string name="enc_cipher">Шифр</string>
     <string name="enc_agm_desc">Authenticated Group Messaging, общий с HexDroid. Один случайный 256-битный ключ, каждое сообщение аутентифицировано и зашифровано. Ключом делитесь вы.</string>
-    <string name="enc_age_desc">Authenticated Group Exchange.  Ключи согласуются автоматически и обновляются вперёд. Прямая секретность для личных сообщений.</string>
-    <string name="enc_fish_desc">Используйте FiSH только если другая сторона не поддерживает +AGM или +AGE.</string>
+    <string name="enc_fish_desc">Используйте FiSH только если другая сторона не поддерживает +AGM.</string>
     <string name="enc_otr_desc">Off-the-Record работает с irssi-otr, Pidgin и другими клиентами OTR. Каждый разговор получает новые ключи, поэтому остаётся тайным, даже если ваш ключ позже украдут. Заранее ничего настраивать не нужно: начните, и клиент собеседника ответит.</string>
     <string name="enc_otr_dormant_key">Off-the-Record включён и шифрует здесь сообщения. Сохранённый ключ %1$s остаётся, но не используется, пока разговор не закончится.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1989,23 +1985,6 @@
     <string name="enc_regen_confirm">Создать новый ключ? Текущий ключ сразу перестанет работать, и другой стороне нужно будет импортировать новый.</string>
     <string name="enc_clear_confirm">Отключить шифрование для этого %1$s? Сообщения будут отправляться и приниматься в открытом виде.</string>
     <string name="enc_generate_key">Создать ключ</string>
-    <string name="enc_age_safety_number">Ваш код безопасности +AGE</string>
-    <string name="enc_copy_safety_number">Копировать код безопасности</string>
-    <string name="enc_share_safety_desc">Поделитесь им, чтобы контакты могли убедиться, что говорят именно с вами.</string>
-    <string name="enc_this_channel">Этот канал</string>
-    <string name="enc_age_channel_how">+AGE шифрует групповым ключом этого канала, который каждый участник получает по приглашению. Сообщения каждого участника подписаны его собственной личностью, а ключ меняется, когда кто-то уходит.</string>
-    <string name="enc_age_query_how">+AGE проводит короткое рукопожатие, а затем запечатывает каждое сообщение своим ключом (двойной храповик), поэтому прежние сообщения остаются защищены, даже если более поздний ключ раскрыт.</string>
-    <string name="enc_age_on_channel">+AGE включено для этого канала.</string>
-    <string name="enc_age_on_query">+AGE включено для этой личной беседы.</string>
-    <string name="enc_this_contact">Этот контакт</string>
-    <string name="enc_no_identity">Для %1$s ещё не видели личность +AGE. Она закрепляется автоматически при первом объявлении (доверие при первом использовании); после этого её можно проверить здесь.</string>
-    <string name="enc_verified">Проверено.</string>
-    <string name="enc_pinned_unverified">Закреплено, но не проверено. Сравните это с тем, что зачитает %1$s, затем подтвердите.</string>
-    <string name="enc_mark_verified">Отметить как проверенное</string>
-    <string name="enc_turn_off_age">Выключить +AGE</string>
-    <string name="enc_age_enable_desc">Включить здесь шифрование на основе личности (Ed25519) с прямой секретностью (X25519/X3DH). Ключи обмениваются автоматически, как только обе стороны объявят +AGE.</string>
-    <string name="enc_turn_on_age">Включить +AGE</string>
-    <string name="enc_age_unavailable">+AGE недоступен на этом устройстве.</string>
     <string name="enc_reveal_key">Показать ключ для передачи</string>
     <string name="enc_key_bytes">Ключ (32 байта, base64)</string>
     <string name="enc_key_leak_warn">Любой, у кого есть эта строка, сможет расшифровать сообщения для этого получателя.</string>
@@ -2185,7 +2164,6 @@
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">Нет совпадений для \"%1$s\"</string>
-    <string name="vm_age_offer">%1$s хочет общаться со сквозным шифрованием +AGE. Включите его в меню замка, чтобы зашифровать эту беседу.</string>
     <string name="vm_sts_secure">STS: %1$s требует TLS - защищённое подключение на порт %2$s</string>
     <string name="vm_turn_on_data">Включите Wi-Fi или мобильные данные для автоматического переподключения.</string>
     <string name="vm_conn_error">Ошибка подключения: %1$s (трассировка стека в logcat)</string>
@@ -2240,8 +2218,6 @@
     <string name="vm_reconnect_halted_auth">Автоподключение остановлено: ошибка аутентификации. Исправьте учётные данные, затем переподключитесь вручную.</string>
     <string name="vm_status_auth_halted">Ошибка аутентификации — переподключение остановлено</string>
     <string name="vm_sasl_keystore_invalid">Учётные данные SASL недоступны. Ключ в Android Keystore стал недействительным (это может произойти после изменения биометрии или блокировки экрана). Пожалуйста, введите пароль SASL заново в настройках сети, чтобы восстановить аутентификацию в сервисах.</string>
-    <string name="vm_age_key_warning">ПРЕДУПРЕЖДЕНИЕ +AGE: %1$s объявил ключ (%2$s), отличный от закреплённого за этим ником (%3$s). Это нормально после переустановки или на втором устройстве, но так же выглядит и захват ника. Сообщения +AGE от него игнорируются, пока вы не примете решение. Проверьте отпечаток по другому каналу связи, затем: /age trust %1$s  или  /age reject %1$s</string>
-    <string name="vm_age_key_other_nick">ПРЕДУПРЕЖДЕНИЕ +AGE: %1$s объявил ключ (%2$s), закреплённый за другим ником: %3$s. Это нормально, если %3$s сменил ник, но так же выглядит и использование чужого ника пользователем %3$s. Сообщения +AGE от него игнорируются, пока вы не примете решение. Проверьте отпечаток по другому каналу связи, затем: /age trust %1$s  или  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Использование: /banlist #channel</string>
@@ -2252,7 +2228,6 @@
     <string name="vm_dcc_cert_changed">Сертификат защищённого DCC у %1$s не тот, что раньше, поэтому соединение отклонено: возможно, подключился кто-то другой. Если человек переустановил приложение или сменил устройство, введите /dcc forget %1$s и повторите.</string>
     <string name="vm_dcc_cert_forgot">Сертификат защищённого DCC у %1$s забыт. Следующий будет сохранён.</string>
     <string name="vm_dcc_cert_none">Для %1$s сертификат защищённого DCC не сохранён.</string>
-    <string name="vm_age_send_failed">Не удалось отправить через +AGE; сообщение не отправлено.</string>
     <string name="vm_ignoring">%1$s игнорируется</string>
     <string name="vm_unignored">%1$s больше не игнорируется</string>
     <string name="vm_notif_muted">Уведомления для %1$s отключены</string>
@@ -2561,7 +2536,6 @@
     <string name="core_reg_hint_invalid_code">(проверьте код из сообщения с подтверждением)</string>
     <string name="core_reg_hint_not_connected">(дождитесь полного подключения и попробуйте снова)</string>
     <string name="core_reg_hint_temp_unavailable">(попробуйте позже)</string>
-    <string name="core_age_plaintext_refused">+AGE включён для %1$s, но это сообщение не было зашифровано, поэтому оно НЕ отправлено (Heidrun не передаёт его в открытом виде). Выключите +AGE здесь, чтобы общаться обычным образом.</string>
     <string name="core_notice_not_encrypted">Уведомление нельзя отправить в %1$s зашифрованным, поэтому ничего не отправлено. Отправьте его сообщением.</string>
     <string name="core_oversize_line_dropped">Отброшена слишком большая входящая строка IRC (&gt;32 КиБ). Подключение сохранено; дальнейшие отбрасывания будут без уведомлений.</string>
     <string name="core_sasl_handler_error">Ошибка обработчика SASL: %1$s</string>
@@ -2666,16 +2640,7 @@
     <string name="vm_bouncer_verb_discovered">обнаружена</string>
     <string name="vm_bouncer_verb_state_changed">изменила состояние</string>
 
-    <!-- IrcViewModel: +AGE encryption status and the /age command -->
-    <string name="vm_age_negotiating">Установление шифрования +AGE с %1$s…</string>
-    <string name="vm_age_established">Шифрование +AGE с %1$s установлено. Сообщения защищены сквозным шифрованием.</string>
-    <string name="vm_age_failed">Не удалось установить шифрование +AGE с %1$s: %2$s. Сообщения НЕ зашифрованы.</string>
-    <string name="vm_age_unreadable">Не удалось расшифровать сообщение +AGE от %1$s: зашифрованный разговор с собеседником потерян на этой стороне, например при перезапуске Heidrun, или больше не совпадает с его разговором. Он устанавливается заново. Попросите отправить сообщение ещё раз, когда шифрование будет установлено.</string>
-    <string name="vm_age_renewed">Шифрование +AGE с %1$s установлено заново, так как на его стороне оно было потеряно. Сообщения, отправленные незадолго до этого, могли не дойти.</string>
-    <string name="vm_age_unavailable">+AGE недоступен в этой сети.</string>
-    <string name="vm_age_none_pending">+AGE: нет личностей, ожидающих решения.</string>
-    <string name="vm_age_pending_list">+AGE ожидает решения:</string>
-    <string name="vm_age_usage">Использование: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
+    <!-- IrcViewModel: Off-the-Record status -->
     <string name="vm_otr_started">Разговор Off-the-Record с %1$s начат, ещё не проверен. Сравните отпечатки или задайте вопрос, ответ на который знает только собеседник, в «Шифровании» или командой /otr authq.</string>
     <string name="vm_otr_started_verified">Разговор Off-the-Record с %1$s начат, проверен.</string>
     <string name="vm_otr_key_replaced">Ваш ключ Off-the-Record не удалось прочитать, поэтому создан новый. Все собеседники увидят новый отпечаток: предупредите их и проверьте заново.</string>
@@ -2712,10 +2677,6 @@
     <string name="otr_state_verified">зашифрован и проверен</string>
     <string name="otr_state_finished">завершён собеседником</string>
     <string name="otr_state_plain">не зашифрован</string>
-    <string name="vm_age_trusted">+AGE: новый ключ %1$s закреплён. Его сообщения снова будут проверяться.</string>
-    <string name="vm_age_rejected">+AGE: новый ключ %1$s отброшен; ранее закреплённый ключ остаётся действующим.</string>
-    <string name="vm_age_nothing_pending">+AGE: для %1$s нет ожидающих решений.</string>
-    <string name="vm_age_still_keying">+AGE для %1$s всё ещё обменивается ключами с остальными участниками +AGE. Ваше сообщение НЕ отправлено. Повторите через мгновение.</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
     <string name="vm_key_empty">Ключ пуст</string>
@@ -2858,7 +2819,6 @@
     <string name="catalogue_uses_files">выбранный вами файл</string>
     <string name="catalogue_uses_notify">уведомления</string>
     <string name="catalogue_uses_raw">сырые строки IRC</string>
-    <string name="catalogue_uses_age">зашифрованные игровые сообщения</string>
     <string name="catalogue_repos">Репозитории</string>
     <string name="catalogue_remove_repo">Удалить репозиторий %1$s</string>
     <string name="catalogue_repo_url">Адрес index.json репозитория</string>
@@ -2977,7 +2937,6 @@
     <string name="chat_bot_prefix">"[бот] "</string>
     <string name="chat_oper_prefix">"[оператор] "</string>
     <string name="chat_enc_agm_prefix">[зашифровано]</string>
-    <string name="chat_enc_age_prefix">[зашифровано, прямая секретность]</string>
     <string name="chat_enc_fish_prefix">[слабое шифрование]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[без шифрования]</string>
@@ -3264,7 +3223,6 @@
     <string name="cmd_unpin">Открепить эту беседу</string>
     <string name="cmd_pin_not_here">Закрепить можно только каналы и приваты; буфер сервера всегда первый.</string>
     <string name="cmd_clientcert">Показать сертификаты, по которым soju выполняет вход, или удалить один (soju.im/client-cert)</string>
-    <string name="cmd_age">Проверить изменившиеся личности +AGE: pending, trust или reject</string>
     <string name="cmd_agm_key">Создать, задать, удалить или показать ключ шифрования +AGM</string>
     <string name="cmd_flip">Перевернуть стол</string>
     <string name="cmd_markread">Отмечает буфер прочитанным (IRCv3 read-marker)</string>
@@ -3468,7 +3426,6 @@
     <string name="setting_webpush_no_distributor">Push-распространитель не установлен. Установите его (например, ntfy), чтобы использовать эту функцию.</string>
     <string name="setting_webpush_distributor_current">%1$s (используется)</string>
     <string name="vm_webpush_failed">Push-уведомления: сервер отклонил подписку (%1$s: %2$s).</string>
-    <string name="vm_age_no_action">Действия (/me) нельзя отправлять, пока для %1$s включён +AGE, поэтому ничего не отправлено.</string>
     <string name="notif_reply">Ответить</string>
     <string name="notif_reply_hint">Ответить…</string>
     <string name="notif_quit">Отключиться</string>

@@ -108,18 +108,6 @@ class VmSoundsTest : VmTest() {
     }
 
     @Test
-    fun aChannelsAgeOnAndOffSound() {
-        val h = app { copy(appSoundsEnabled = true, appSoundsOff = emptySet()) }
-        h.join("#c", "alice")
-        h.vm.disableAge(h.netId, "#c")
-        assertFalse("wasn't on", h.played(AppSound.UNENCRYPTED))
-        h.vm.enableAge(h.netId, "#c")
-        assertTrue(h.played(AppSound.ENCRYPTED))
-        h.vm.disableAge(h.netId, "#c")
-        assertTrue(h.played(AppSound.UNENCRYPTED))
-    }
-
-    @Test
     fun lagSoundsAsItGoesHighAndAsItsNormalAgain() {
         val h = app { copy(appSoundsEnabled = true, appSoundsOff = emptySet()) }
         fun lag(ms: Long) {

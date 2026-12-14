@@ -45,7 +45,7 @@ class CommandHintsTest {
     @Test
     fun everyHandledCommandHasAHint() {
         // Short forms such as /j are default aliases, which show in the hints as aliases.
-        val handled = branches("IrcViewModelInput.kt", "        when (cmd) {\n            \"age\"", 12) +
+        val handled = branches("IrcViewModelInput.kt", "        when (cmd) {\n            \"otr\"", 12) +
             branches("IrcSlashCommands.kt", "    when (cmd) {", 8)
         assertTrue(handled.size > 100)
         val hinted = IRC_COMMANDS.map { it.name }.toSet()
@@ -89,7 +89,7 @@ class CommandHintsTest {
     @Test
     fun everyCommandsBranchEndsInReturn() {
         // A branch that doesn't return goes on to the send path, which sends the command line to
-        // the conversation as a message: /age trust once told the person you trusted it.
+        // the conversation as a message, so a command's own words would go to the person.
         val lines = File(src, "IrcViewModelInput.kt").readText().replace("\r\n", "\n").lines()
         val from = lines.indexOfFirst { it == "        when (cmd) {" }.also { assertTrue(it >= 0) }
         val head = Regex("^ {12}\\S.*->\\s*\\{\\s*$")
@@ -110,14 +110,14 @@ class CommandHintsTest {
     @Test
     fun theOwnCommandsAreTheOnesHandled() {
         // The names an alias can't take: those handled before aliases are looked up.
-        assertEquals(branches("IrcViewModelInput.kt", "        when (cmd) {\n            \"age\"", 12), OWN_COMMANDS)
+        assertEquals(branches("IrcViewModelInput.kt", "        when (cmd) {\n            \"otr\"", 12), OWN_COMMANDS)
     }
 
     @Test
     fun noCommandIsHandledTwice() {
         // A command in a set handled first, such as the speech commands, never reaches a branch
         // of its own further down: /lag's report of every network once never ran that way.
-        val handled = branches("IrcViewModelInput.kt", "        when (cmd) {\n            \"age\"", 12)
+        val handled = branches("IrcViewModelInput.kt", "        when (cmd) {\n            \"otr\"", 12)
         assertEquals(emptyList<String>(), (SPEECH_COMMANDS + LINK_COMMANDS).filter { it in handled }.sorted())
     }
 }

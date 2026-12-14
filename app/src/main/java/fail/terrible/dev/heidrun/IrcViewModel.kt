@@ -1569,11 +1569,6 @@ class IrcViewModel(
             val hasReplyTagCap = client.hasCap("message-tags")
             val isChannel      = buffer.isNotEmpty() && buffer[0] in LIKELY_CHANNEL_PREFIXES
 
-            // +AGE: sent over the encrypted session, which carries no reply tag.
-            if (ageOn(networkId, buffer)) {
-                sendAgeText(networkId, key, buffer, if (isChannel && from.isNotBlank()) "$from: $text" else text)
-                return@launch
-            }
             if (encryptionRemovedHoldsBack(networkId, buffer)) return@launch
 
             // The local echo mirrors the wire: one line per PRIVMSG, so each matches its echo and
@@ -2183,36 +2178,9 @@ class IrcViewModel(
         val keyB64: String,
     )
 
-    // ── +AGE encryption dialog ──
-    // No pasted key: +AGE uses a per-device identity, TOFU-pinned peers and a forward-secret
-    // ratchet. Backs the dialog's safety number, pin/verify status and per-target enable flag.
-    // Failures degrade to "unavailable".
-
-    internal val ageP: fail.terrible.dev.heidrun.crypto.AgePrimitives? by lazy {
-        // Backend: BouncyCastle (native Ed25519 + X25519, audited). runCatching guards
-        // class-init (missing provider class etc.) so a backend problem degrades +AGE to
-        // unavailable rather than crashing the VM.
-        runCatching { fail.terrible.dev.heidrun.crypto.BouncyCastleAgePrimitives() }.getOrNull()
-    }
-    /** +AGE channels' seq reservations, so a restart never repeats a nonce. Counters, not secrets. */
     /** /lagcheck and /mylag waiting on a lag measurement, by network: where to say it, and whether to the channel. */
     internal val lagChecks = java.util.concurrent.ConcurrentHashMap<String, Pair<String, Boolean>>()
 
-    internal val ageSeqPrefs by lazy { appContext.getSharedPreferences("age_seq", android.content.Context.MODE_PRIVATE) }
-
-    internal val ageIdentityStore by lazy {
-        fail.terrible.dev.heidrun.crypto.AgeIdentityStore(repo.secretStore)
-    }
-    internal val ageStore: fail.terrible.dev.heidrun.crypto.AgeStore? by lazy {
-        val p = ageP ?: return@lazy null
-        runCatching {
-            fail.terrible.dev.heidrun.crypto.AgeStore(
-                p,
-                restore = { ageIdentityStore.restorePins() },
-                persist = { ageIdentityStore.persistPins(it) },
-            )
-        }.getOrNull()
-    }
     /** The Off-the-Record key and trusted fingerprints. */
     internal val otrKeys by lazy {
         fail.terrible.dev.heidrun.crypto.OtrSecretKeyStore(repo.secretStore) {
@@ -2228,19 +2196,6 @@ class IrcViewModel(
     internal val otrOurFingerprints = java.util.concurrent.ConcurrentHashMap<String, String>()
     /** When each buffer on a ZNC network last had a line, for playback. */
     internal val zncLastSeen by lazy { fail.terrible.dev.heidrun.data.ZncLastSeenStore(appContext, viewModelScope) }
-    internal val ageEnabledPrefs by lazy {
-        appContext.getSharedPreferences("heidrun_age_enabled", Context.MODE_PRIVATE)
-    }
-    /** Everything the Encryption dialog needs to render the +AGE panel for a target. */
-    data class AgeUiInfo(
-        val available: Boolean,         // false if curve/keystore init failed on this device
-        val myFingerprint: String,      // our +AGE safety number (Crockford quads), or ""
-        val isChannel: Boolean,
-        val peerKnown: Boolean,         // (queries) have we pinned this contact's key?
-        val peerFingerprint: String?,   // their safety number, if known
-        val peerVerified: Boolean,
-        val enabled: Boolean,           // is +AGE turned on for this target?
-    )
 
     // ──────────────────────────────────────────────────────────────────────────
     //  Script runtime owns the engine/manager and the bridge HeidrunScriptHost
@@ -2323,22 +2278,6 @@ class IrcViewModel(
 
     /** Whether the app was last reported in front, so APPACTIVE fires only on a change. */
     internal var appActiveForScripts: Boolean? = null
-
-    internal val ageBridges =
-        java.util.concurrent.ConcurrentHashMap<String, fail.terrible.dev.heidrun.script.cap.AgeScriptBridge>()
-    /** The active network's bridge, for script capabilities and user actions that run on the current buffer. */
-    internal val ageBridge: fail.terrible.dev.heidrun.script.cap.AgeScriptBridge?
-        get() = ageBridgeFor(_state.value.activeNetworkId)
-
-    // Conversations ("netId\u0000peer") with a running +AGE PM grace timer, so we schedule exactly one.
-    internal val agePmGracePending = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
-    internal val AGE_PM_GRACE_MS = 3000L
-    // How many times the reliability layer re-drives an unestablished PM handshake before giving up
-    // (about AGE_PM_GRACE_MS apart). Held messages still flush the instant the ratchet comes up, even
-    // if that is after the cap; this only bounds the active retransmit nudging.
-    internal val AGE_PM_MAX_RETRIES = 5
-    // Ceiling for the exponential handshake-retry backoff, so the interval never grows unbounded.
-    internal val AGE_PM_RETRY_CAP_MS = 24000L
 
     /** Result of attempting to install a key entered by the user. */
     sealed class E2eImportResult {

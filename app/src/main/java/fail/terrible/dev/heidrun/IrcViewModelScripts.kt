@@ -25,13 +25,10 @@ import fail.terrible.dev.heidrun.IrcViewModel.ScriptFilePick
 import fail.terrible.dev.heidrun.IrcViewModel.ScriptLauncher
 import fail.terrible.dev.heidrun.IrcViewModel.ScriptMediaGrant
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-internal fun IrcViewModel.ageKey(networkId: String, target: String) = "$networkId\u0000${target.lowercase()}"
 
 internal fun IrcViewModel.isChannelTarget(target: String) = target.firstOrNull() in setOf('#', '&', '+', '!')
 
@@ -131,215 +128,6 @@ fun IrcViewModel.onAppActiveChanged(active: Boolean) {
     appActiveForScripts = active
     onAutoAwayAppActive(active)
     scriptEvent("APPACTIVE", _state.value.activeNetworkId.orEmpty(), "", fields = mapOf("appactive" to active.toString()))
-}
-
-// ---- script `age.*` transport (loopback) -------------------------------------------------
-// Makes scripted games actually play: a script's own `age.send`/`age.seal` are
-// delivered back into the script as `age_msg` / `age_deal` events, so the local client's moves
-// take effect immediately. `age.local <from> ..` injects an event as another seat (practice bots).
-// Real encrypted multiplayer routes the same events through AgeScriptCapabilities + IRC instead
-internal fun IrcViewModel.scriptMe(): String {
-    val p = ageP
-    if (p != null) {
-        val me = runCatching { ageIdentityStore.loadOrCreate(p) }.getOrNull()
-        if (me != null) return runCatching {
-            fail.terrible.dev.heidrun.crypto.AgeFingerprint.hex(
-                fail.terrible.dev.heidrun.crypto.AgeFingerprint.of(p, me.publicBundle()))
-        }.getOrDefault(_state.value.myNick)
-    }
-    return _state.value.myNick
-}
-
-fun IrcViewModel.scriptAgeMe(): String = scriptMe()
-
-/**
- * True if [channel] is a channel buffer the user is actually in on some network. This is the
- * gate for the +AGE bridge: real (joined) channels transmit over IRC; the practice loopback
- * channel (e.g. #practice, never joined) is skipped so the local game still runs via age.local.
- */
-internal fun IrcViewModel.scriptInChannel(channel: String): Boolean {
-    if (channel.isBlank()) return false
-    return _state.value.buffers.keys.any { k ->
-        val (net, name) = splitKey(k)
-        name.equals(channel, ignoreCase = true) && isChannelOnNet(net, name)
-    }
-}
-
-fun IrcViewModel.scriptAgeRand(n: Int): String {
-    val bytes = ageP?.randomBytes(n)
-        ?: ByteArray(n).also { java.security.SecureRandom().nextBytes(it) }
-    return bytes.joinToString("") { "%02x".format(it) }
-}
-
-fun IrcViewModel.scriptAgeSha(s: String): String {
-    val d = ageP?.sha256(s.encodeToByteArray())
-        ?: java.security.MessageDigest.getInstance("SHA-256").digest(s.encodeToByteArray())
-    return d.joinToString("") { "%02x".format(it) }
-}
-
-/** Host a real encrypted table for [members] = (nick, fpHex) on [channel] (mints + shares K_G). */
-fun IrcViewModel.scriptHostTable(channel: String, members: List<Pair<String, String>>) =
-    ageBridge?.hostTable(channel, members) ?: Unit
-
-/**
- * Inbound tap: route an `AGE …` wire line to [netId]'s bridge; returns true if consumed. [live]
- * is false for a line played back from history, which never starts or answers a handshake.
- */
-fun IrcViewModel.onAgeWireLine(netId: String?, channel: String, from: String, line: String, live: Boolean = true): Boolean =
-    ageBridgeFor(netId)?.onAgeLine(channel, from, line, live) ?: false
-
-internal fun IrcViewModel.raiseAgeMsg(from: String, tokens: List<String>, chan: String = "") =
-    dispatchAge(
-        "SIGNAL:AGE_MSG",
-        if (chan.isNotEmpty()) mapOf("from" to from, "chan" to chan) else mapOf("from" to from),
-        tokens,
-    )
-
-internal fun IrcViewModel.raiseAgeDeal(from: String, data: String) =
-    dispatchAge("SIGNAL:AGE_DEAL", mapOf("from" to from, "data" to data), emptyList())
-
-internal fun IrcViewModel.dispatchAge(event: String, fields: Map<String, String>, args: List<String>, netId: String? = null) {
-    runCatching {
-        scriptEngine.dispatch(
-            event,
-            fail.terrible.dev.heidrun.script.EventData(
-                network = netId ?: _state.value.activeNetworkId ?: "",
-                buffer = _state.value.selectedBuffer,
-                fields = fields, args = args,
-            ),
-        )
-    }
-}
-
-/** Whether [nick]'s messages in [target], a channel or a private conversation, are ignored. */
-internal fun IrcViewModel.ageSenderIgnored(netId: String, target: String, nick: String): Boolean =
-    isIgnoredSender(
-        netId, nick,
-        if (isChannelTarget(target)) fail.terrible.dev.heidrun.data.IgnoreType.CHANNEL else fail.terrible.dev.heidrun.data.IgnoreType.PRIVATE,
-    )
-
-/** Deliver a decrypted inbound +AGE channel message into the chat buffer (shown with a padlock). */
-internal fun IrcViewModel.appendIncomingAgeChat(channel: String, fromNick: String, text: String, netId: String? = null) {
-    val net = netId ?: _state.value.activeNetworkId ?: return
-    // Decrypted here, after the ignore list was applied to the line it came in, so it's applied again.
-    if (ageSenderIgnored(net, channel, fromNick)) return
-    append(bufKey(net, channel), from = fromNick, text = text,
-           encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.AGE)
-}
-
-/**
- * The bridge has flushed [peer]'s held PM queue to the wire, so any local echoes we drew as
- * pending are now genuinely sent: clear their pending flag. Keyed to [netId]'s PM buffer, since
- * each bridge is per-network. Mirrors the in-place message-edit pattern used elsewhere.
- */
-internal fun IrcViewModel.markAgePmDelivered(netId: String, peer: String) {
-    val key = bufKey(netId, peer)
-    _state.update { st ->
-        val buf = st.buffers[key] ?: return@update st
-        if (buf.messages.none { it.pending }) return@update st
-        val newLog = buf.log.mapMessages { if (it.pending) it.copy(pending = false) else it }
-        st.copy(buffers = st.buffers + (key to buf.copy(log = newLog)))
-    }
-}
-
-/**
- * Per-network +AGE bridges: one [AgeScriptBridge] per netId, sending, delivering, dispatching
- * and reading our nick on that network. A failed build isn't cached: if the identity isn't
- * ready yet (an inbound AGE line during startup or a CHATHISTORY replay), this returns null and
- * the next access retries.
- */
-internal fun IrcViewModel.ageBridgeFor(netId: String?): fail.terrible.dev.heidrun.script.cap.AgeScriptBridge? {
-    val net = netId ?: _state.value.activeNetworkId ?: return null
-    ageBridges[net]?.let { return it }
-    return synchronized(ageBridges) {
-        ageBridges[net] ?: run build@{
-            // Each guard must bail out of THIS builder run (return@build), not the inner elvis-RHS
-            // run. Without the label, return@run targets the nearest enclosing run (the little
-            // logging block), so the elvis just yields null and p/store/me come out nullable.
-            val p = ageP ?: run { android.util.Log.w("AGEDBG", "ageBridgeFor($net) NULL: ageP null"); return@build null }
-            val store = ageStore ?: run { android.util.Log.w("AGEDBG", "ageBridgeFor($net) NULL: ageStore null"); return@build null }
-            val me = runCatching { ageIdentityStore.loadOrCreate(p) }.getOrNull() ?: run { android.util.Log.w("AGEDBG", "ageBridgeFor($net) NULL: identity load failed"); return@build null }
-            fail.terrible.dev.heidrun.script.cap.AgeScriptBridge(
-                p = p,
-                me = me,
-                store = store,
-                sendPrivmsg = { chan, line -> scriptSendRaw(net, "PRIVMSG $chan :$line") },
-                raiseSignal = { ev, fields, args -> dispatchAge(ev, fields, args, net) },
-                myNick = { scriptNick(net) ?: _state.value.myNick },
-                deliverChat = { chan, nick, text -> appendIncomingAgeChat(chan, nick, text, net) },
-                onPmFlushed = { peer -> markAgePmDelivered(net, peer) },
-                saveOutbox = { blob -> runCatching { repo.secretStore.setAgePmOutbox(net, blob.toByteArray(Charsets.UTF_8)) } },
-                loadOutbox = { runCatching { repo.secretStore.getAgePmOutbox(net)?.toString(Charsets.UTF_8) }.getOrNull() },
-                // Saved at once (commit), as nothing under a reservation is sent before it's kept.
-                savedSeq = { slot -> ageSeqPrefs.getInt("$net|$slot", 0) },
-                saveSeq = { slot, through -> ageSeqPrefs.edit().putInt("$net|$slot", through).commit() },
-                // What each sender was last read at, so a restart doesn't read it again.
-                savedSeen = { slot ->
-                    val prefix = "$net|$slot|seen|"
-                    ageSeqPrefs.all.mapNotNull { (k, v) -> if (k.startsWith(prefix) && v is Int) k.removePrefix(prefix) to v else null }.toMap()
-                },
-                saveSeen = { slot, fp, seq -> ageSeqPrefs.edit().putInt("$net|$slot|seen|$fp", seq).apply() },
-                debug = { },
-                onPmState = { peer, state, detail ->
-                    val line = when (state) {
-                        "NEGOTIATING" -> "*** " + appContext.getString(R.string.vm_age_negotiating, peer)
-                        "ESTABLISHED" -> "*** " + appContext.getString(R.string.vm_age_established, peer)
-                        "FAILED"      -> "*** " + appContext.getString(R.string.vm_age_failed, peer, detail)
-                        "UNREADABLE"  -> "*** " + appContext.getString(R.string.vm_age_unreadable, peer)
-                        "RENEWED"     -> "*** " + appContext.getString(R.string.vm_age_renewed, peer)
-                        else          -> "*** +AGE with $peer: $state"
-                    }
-                    append(bufKey(net, peer), from = null, text = line, isLocal = true, doNotify = false)
-                    if (state == "ESTABLISHED") playAppSound(AppSound.ENCRYPTED, peer)
-                },
-                onPmInterest = { peer ->
-                    append(
-                        bufKey(net, peer), from = null,
-                        text = "*** " + appContext.getString(R.string.vm_age_offer, peer),
-                        isLocal = true, doNotify = false,
-                    )
-                },
-                onIdentConflict = { target, nick, newFp, pinnedFp, pinnedNick ->
-                    // The key was not pinned and waits for the user. Say so in the buffer
-                    // they're looking at, and notify, so a changed key can't pass unnoticed.
-                    // A key known as someone else's is said to be theirs. Not for someone
-                    // ignored there: the key is held all the same, and /age pending lists it.
-                    if (!ageSenderIgnored(net, target, nick)) append(
-                        bufKey(net, target), from = null,
-                        text = "*** " + if (pinnedNick.isNotEmpty()) appContext.getString(R.string.vm_age_key_other_nick, nick, newFp.take(16), pinnedNick)
-                            else appContext.getString(R.string.vm_age_key_warning, nick, newFp.take(16), pinnedFp.take(16)),
-                        isLocal = true, doNotify = true,
-                    )
-                },
-            ).also { ageBridges[net] = it }
-        }
-    }
-}
-
-/**
- * Re-drive the handshake for +AGE PMs held for [peer]: once the ratchet comes up the bridge
- * has flushed them; until then they stay pending. [bridge] is captured so a network switch
- * retries the right one.
- */
-internal fun IrcViewModel.scheduleAgePmGrace(netId: String, peer: String, bridge: fail.terrible.dev.heidrun.script.cap.AgeScriptBridge?) {
-    bridge ?: return
-    val key = "$netId\u0000$peer"
-    if (!agePmGracePending.add(key)) return
-    viewModelScope.launch {
-        try {
-            // Re-drive the handshake with exponential backoff until the ratchet is up or the
-            // attempt cap is reached. A 1:1 PM is never self-keyed on timeout, since the peer
-            // couldn't decrypt a key only we hold; the message stays pending until both ends
-            // are ready.
-            repeat(AGE_PM_MAX_RETRIES) { attempt ->
-                delay((AGE_PM_GRACE_MS shl attempt).coerceAtMost(AGE_PM_RETRY_CAP_MS))
-                if (bridge.pmReady(peer)) return@launch          // ratchet up: outbox already flushed
-                if (!bridge.retryPmHandshake(peer)) return@launch // no longer pending (disabled / failed)
-            }
-        } finally {
-            agePmGracePending.remove(key)
-        }
-    }
 }
 
 internal fun IrcViewModel.scriptNetworkAllowed(url: String, resolve: Boolean): Boolean {
@@ -641,49 +429,6 @@ fun IrcViewModel.scriptScreenInfo(key: String): String {
     }
 }
 
-/**
- * Single entry point for every script `age.*` call (the host delegates here)
- * encrypts and transmits to peers through [ageBridge]. Solo practice needs no bridge at all.
- */
-fun IrcViewModel.scriptAgeCapability(name: String, args: List<String>): String = when (name) {
-    "age.me"   -> scriptAgeMe()
-    "age.rand" -> scriptAgeRand(args.getOrNull(0)?.toIntOrNull() ?: 16)
-    "age.sha"  -> scriptAgeSha(args.getOrNull(0) ?: "")
-    "age.join" -> { if (scriptInChannel(args.getOrNull(0) ?: "")) ageBridge?.let { it.announceIdent(args.getOrNull(0) ?: ""); it.call("age.join", args) }; "" }
-    "age.host" -> { if (scriptInChannel(args.getOrNull(0) ?: "")) ageBridge?.hostTable(args.getOrNull(0) ?: ""); "" }
-    "age.send" -> {                                                          // [chan, tokens…]
-        // local echo of my own move lands now, tagged with the channel it belongs to so a script
-        // (or a game framework) can route it by $chan exactly like an inbound peer message.
-        raiseAgeMsg(scriptMe(), args.drop(1), args.getOrNull(0) ?: "")
-        if (scriptInChannel(args.getOrNull(0) ?: "")) ageBridge?.call("age.send", args)  // + peers (fail-closed until keyed)
-        ""
-    }
-    "age.close" -> { args.getOrNull(0)?.takeIf { it.isNotEmpty() }?.let { ageBridge?.closeGame(it) }; "" }  // drop keys/roster for a closed table
-    "age.purge" -> {                                                        // [chan] drop queued flood for a closed table
-        val chan = args.getOrNull(0)?.takeIf { it.isNotEmpty() }
-        val net = _state.value.activeNetworkId
-        if (chan != null && net != null) {
-            // Match by PRIVMSG target, not the AGE payload: FRAG hides its gameId inside a base64
-            // wrapper, but the outbound line is `PRIVMSG <chan> :AGE (MSG|FRAG) …`, so the target
-            // scopes the purge to this channel and never touches another game's / chat's fragments.
-            val prefix = "PRIVMSG $chan :AGE "
-            runtimes[net]?.client?.purgeOutbound { line ->
-                line.startsWith(prefix) &&
-                    line.substring(prefix.length).substringBefore(' ').let { it == "MSG" || it == "FRAG" }
-            }
-        }
-        ""
-    }
-    "age.local" -> { args.firstOrNull()?.let { raiseAgeMsg(it, args.drop(1)) }; "" }  // practice bots (local only)
-    "age.seal" -> {                                                         // [fp, c1, c2]
-        val fp = args.firstOrNull()
-        if (fp == scriptMe()) raiseAgeDeal(fp, args.drop(1).joinToString(" "))         // my hole, locally
-        else ageBridge?.takeIf { it.ready(it.activeChannel()) }?.call("age.seal", args) // seal to a peer
-        ""
-    }
-    else -> ageBridge?.call(name, args) ?: ""
-}
-
 fun IrcViewModel.scriptEcho(network: String?, buffer: String?, from: String?, text: String) {
     val net = network ?: _state.value.activeNetworkId ?: return
     val buf = buffer ?: _state.value.selectedBuffer.takeIf { it.isNotBlank() } ?: return
@@ -713,8 +458,7 @@ fun IrcViewModel.scriptSendMessage(network: String?, buffer: String, text: Strin
     viewModelScope.launch(IrcClient.AutomaticSend()) {
         runCatching {
             // With echo-message the server's copy shows the line; without it, it is shown here.
-            // An +AGE target refuses plain sends, so nothing is shown for one.
-            val showLocally = !rt.client.hasCap("echo-message") && !ageOn(net, buffer)
+            val showLocally = !rt.client.hasCap("echo-message")
             val key = resolveBufferKey(net, buffer)
             if (encryptionRemovedHoldsBack(net, buffer)) return@runCatching
             if (otrHoldsBack(net, key, buffer)) return@runCatching

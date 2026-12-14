@@ -256,9 +256,10 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer-hls:1.10.0")
     implementation("androidx.media3:media3-ui:1.10.0")
     implementation("com.squareup.okhttp3:okhttp:5.3.0")
-    // +AGE crypto backend: BouncyCastle lightweight API (native Ed25519 + X25519). We use the
-    // low-level org.bouncycastle.crypto.* classes directly (no JCA provider registration), so it
-    // never collides with Android's platform-repackaged com.android.org.bouncycastle.
+    // BouncyCastle's lightweight API: Secure DCC's self-signed certificates, Argon2 for backup
+    // passphrases, and reading imported login keys. We use the low-level org.bouncycastle.*
+    // classes directly (no JCA provider registration), so it never collides with Android's
+    // platform-repackaged com.android.org.bouncycastle.
     implementation("org.bouncycastle:bcprov-jdk18on:1.78.1")
     // Scripts' regexes: RE2/J matches in time linear in the text, so no pattern can hang the app
     // as a backtracking one can.

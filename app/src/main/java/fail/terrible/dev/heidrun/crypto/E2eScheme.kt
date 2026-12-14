@@ -23,8 +23,6 @@ package fail.terrible.dev.heidrun.crypto
  * End-to-end schemes, dispatched by wire prefix so several can coexist:
  *   +OK  <base64>  FiSH Blowfish (legacy)
  *   +AGM <base64>  AES-256-GCM with a shared key
- *   +AGE           identity-based, forward-secret; declared last so the other ordinals don't shift.
- *     Its messages go through AgeChannel/AgeWire, not E2eCodec (see cipherFor).
  *   ?OTR           Off-the-Record, for private conversations; carried by OtrBridge, not E2eCodec.
  */
 enum class E2eScheme(
@@ -39,7 +37,6 @@ enum class E2eScheme(
 ) {
     AGM("+AGM", "AES-256-GCM", 0),
     BLOWFISH("+OK", "FiSH", 1),
-    AGE("+AGE", "Authenticated Group Exchange", 2),
     OTR("?OTR", "Off-the-Record", 3);
 
     companion object {
@@ -51,7 +48,6 @@ enum class E2eScheme(
             "BLOWFISH",
             "FISH",
             "OK"       -> BLOWFISH
-            "AGE"      -> AGE
             else       -> null
         }
     }

@@ -107,7 +107,7 @@ class MessageRowAccessibilityTest {
 
     private fun msg(text: String, from: String? = "bob", msgId: String? = "m1", vararg flags: String) = UiMessage(
         id = 1, timeMs = 0, from = from, text = text, msgId = msgId,
-        isMention = "mention" in flags, pending = "pending" in flags, failed = "failed" in flags,
+        isMention = "mention" in flags, failed = "failed" in flags,
         fromOper = "oper" in flags, fromBot = "bot" in flags,
     )
 
@@ -214,13 +214,6 @@ class MessageRowAccessibilityTest {
         show(msg("me: look", "bob", "m1", "mention"))
         rule.onNodeWithContentDescription("bob me: look")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, str(R.string.chat_mentions_you)))
-    }
-
-    @Test
-    fun aMessageStillSendingSaysSo() {
-        show(msg("on its way", "me", null, "pending"))
-        rule.onNodeWithContentDescription("me on its way")
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, str(R.string.chat_sending)))
     }
 
     @Test

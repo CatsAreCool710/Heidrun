@@ -646,36 +646,6 @@ class SecretStore(private val ctx: Context) {
     private fun agmSchemeNames(all: Map<String, *>): List<String> =
         all.filter { (k, v) -> k.startsWith("e2e:") && k.endsWith(":scheme") && v == "AGM" }.keys.toList()
 
-    // ---- +AGE identity & TOFU pins (same Keystore-AES-GCM envelope as everything else) ----
-
-    /** Serialized +AGE device identity (private seeds), or null if none stored yet. */
-    fun getAgeIdentity(): ByteArray? {
-        val enc = prefs.getString("age:identity", null) ?: return null
-        return decryptFromB64(enc)
-    }
-
-    fun setAgeIdentity(blob: ByteArray) {
-        prefs.edit().putString("age:identity", encryptToB64(blob)).apply()
-    }
-
-    fun clearAgeIdentity() {
-        prefs.edit().remove("age:identity").apply()
-    }
-
-    /** Serialized +AGE TOFU pin table, or null if none stored yet. */
-    fun getAgePins(): ByteArray? {
-        val enc = prefs.getString("age:pins", null) ?: return null
-        return decryptFromB64(enc)
-    }
-
-    fun setAgePins(blob: ByteArray) {
-        prefs.edit().putString("age:pins", encryptToB64(blob)).apply()
-    }
-
-    fun clearAgePins() {
-        prefs.edit().remove("age:pins").apply()
-    }
-
     // ── Off-the-Record: the DSA key and trusted fingerprints, as opaque blobs ──
 
     fun getOtrBlob(name: String): ByteArray? {
@@ -692,22 +662,5 @@ class SecretStore(private val ctx: Context) {
 
     fun removeOtrBlob(name: String) {
         prefs.edit().remove("otr:$name").apply()
-    }
-
-    // ── +AGE held-PM outbox ──
-    // PMs held until the peer's handshake completes, persisted (encrypted, like the identity) so an
-    // app kill doesn't lose them. One blob per network; the bridge serialises it.
-
-    fun getAgePmOutbox(networkId: String): ByteArray? {
-        val enc = prefs.getString("age:pmoutbox:$networkId", null) ?: return null
-        return decryptFromB64(enc) ?: run { clearAgePmOutbox(networkId); null }
-    }
-
-    fun setAgePmOutbox(networkId: String, blob: ByteArray) {
-        prefs.edit().putString("age:pmoutbox:$networkId", encryptToB64(blob)).apply()
-    }
-
-    fun clearAgePmOutbox(networkId: String) {
-        prefs.edit().remove("age:pmoutbox:$networkId").apply()
     }
 }

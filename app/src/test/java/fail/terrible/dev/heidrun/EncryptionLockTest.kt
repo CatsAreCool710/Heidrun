@@ -35,13 +35,13 @@ import fail.terrible.dev.heidrun.ui.ConversationUiState
 import org.junit.Rule
 import org.junit.Test
 
-/** The message field's lock shows whenever the conversation is encrypted, +AGE included. */
+/** The message field's lock shows whenever the conversation is encrypted. */
 class EncryptionLockTest : VmTest() {
     @get:Rule
     val rule = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun theLockShowsForAge() {
+    fun theLockShowsForAKey() {
         val h = app()
         h.join("#c")
         val input = mutableStateOf(TextFieldValue(""))
@@ -63,12 +63,14 @@ class EncryptionLockTest : VmTest() {
                 sendNow = {}, inputState = input, conversationUi = remember { ConversationUiState() }, ui = remember { ChatScreenState() },
             )
         }
-        val lock = h.ctx.getString(R.string.chat_cd_age_on)
+        // Its fingerprint follows, which is slow to work out, so only the start is matched.
+        val lock = h.ctx.getString(R.string.chat_cd_encryption_configured, "FiSH", "").substringBefore(',')
+        fun locks() = rule.onAllNodesWithContentDescription(lock, substring = true).fetchSemanticsNodes()
         rule.waitForIdle()
-        check(rule.onAllNodesWithContentDescription(lock).fetchSemanticsNodes().isEmpty()) { "a lock before +AGE is on" }
-        h.vm.enableAge(h.netId, "#c")
-        rule.waitUntil(5_000) { rule.onAllNodesWithContentDescription(lock).fetchSemanticsNodes().isNotEmpty() }
-        h.vm.disableAge(h.netId, "#c")
-        rule.waitUntil(5_000) { rule.onAllNodesWithContentDescription(lock).fetchSemanticsNodes().isEmpty() }
+        check(locks().isEmpty()) { "a lock before there's a key" }
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "a long enough passphrase")
+        rule.waitUntil(10_000) { locks().isNotEmpty() }
+        h.vm.clearE2eKeyForTarget(h.netId, "#c")
+        rule.waitUntil(10_000) { locks().isEmpty() }
     }
 }

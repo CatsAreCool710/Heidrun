@@ -29,7 +29,7 @@ class E2eFingerprintTagTest {
     fun fingerprintTagsAreFixed() {
         assertEquals(0.toByte(), E2eScheme.AGM.fingerprintTag)
         assertEquals(1.toByte(), E2eScheme.BLOWFISH.fingerprintTag)
-        assertEquals(2.toByte(), E2eScheme.AGE.fingerprintTag)
+        assertEquals(3.toByte(), E2eScheme.OTR.fingerprintTag)
     }
 
     /** A FiSH passphrase's fingerprint is slow to work out, the same each time, and differs per passphrase. */

@@ -25,7 +25,6 @@ import android.util.Log
 import fail.terrible.dev.heidrun.IrcViewModel
 import fail.terrible.dev.heidrun.scriptActiveBuffer
 import fail.terrible.dev.heidrun.scriptActiveNetwork
-import fail.terrible.dev.heidrun.scriptAgeCapability
 import fail.terrible.dev.heidrun.scriptAppCommand
 import fail.terrible.dev.heidrun.scriptDnd
 import fail.terrible.dev.heidrun.scriptEcho
@@ -282,10 +281,8 @@ class HeidrunScriptHost(
     }
 
     // ── Capabilities ──────────────────────────────────────────────────────────────
-    // age.* is handled by the VM: local loopback always (so solo/practice works), plus the real
-    // encrypted +AGE transport when the channel is keyed. Everything else is unhandled (-> "").
+    // Anything not handled here is unhandled (-> "").
     override fun capability(name: String, args: List<String>): String = when {
-        name.startsWith("age.") -> vm.scriptAgeCapability(name, args)
         // Read-only display metrics so scripts can pick a layout: $screen.landscape,
         // $screen.width / $screen.height (dp), $screen.tv. Values are read at call time,
         // so a re-render after rotation (see SIGNAL:screenchange) always sees fresh ones.

@@ -132,7 +132,6 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         }
                         replayTallies.remove(netId)?.job?.cancel()
                         rescheduleStsOnClose(netId)
-                        ageBridges[netId]?.onConnectionLost()
                         // Off-the-Record requests are asked about again if they come again.
                         otrBridges[netId]?.clearRequests()
                         // A disconnect cancels the stability timer so a short-lived session
@@ -1145,7 +1144,6 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
                         val my = st0.connections[netId]?.myNick ?: runtimes[netId]?.myNick ?: st0.myNick
                         val isMe = casefoldText(netId, ev.oldNick) == casefoldText(netId, my)
-                        if (!ev.isHistory && !isMe) ageBridges[netId]?.onNickChange(ev.oldNick, ev.newNick)
                         // An Off-the-Record request, or one accepted, is theirs under the new nick.
                         if (!ev.isHistory && !isMe) otrBridges[netId]?.onNickChange(ev.oldNick, ev.newNick)
 

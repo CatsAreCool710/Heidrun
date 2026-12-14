@@ -134,8 +134,8 @@ class VmTermsReportTest : VmTest() {
         val t = ReportTarget(h.netId, "#c", "bob", "secret words", null, encrypted = true)
         assertTrue(h.vm.sendReportToOps(t, "spam"))
         assertEquals("NOTICE @#c :Report about bob in #c, Test. Why: spam", h.server.expect { it.startsWith("NOTICE @#c :") })
-        // Nor from a channel with +AGE on.
-        h.vm.enableAge(h.netId, "#c")
+        // Nor from a channel with a key.
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "a long enough passphrase")
         assertTrue(h.vm.sendReportToOps(t.copy(encrypted = false), "spam"))
         assertFalse(h.server.expect { it.startsWith("NOTICE @#c :") }.contains("secret words"))
         // Copied, you choose where it goes, so it's quoted.

@@ -82,13 +82,6 @@ data class UiMessage(
      * sent in clear and merely *intended* to be encrypted).
      */
     val encryption: fail.terrible.dev.heidrun.crypto.E2eScheme? = null,
-    /**
-     * True while this is a locally-echoed +AGE message being HELD pending key agreement (the peer's
-     * handshake hasn't completed, so it hasn't gone on the wire yet). Cleared to false once the bridge
-     * flushes the held queue. The UI dims such lines and shows a small clock so an optimistic echo is
-     * never mistaken for a delivered message, the exact "looks sent but wasn't" trap this guards against.
-     */
-    val pending: Boolean = false,
     /** Sent unencrypted by someone else into a conversation that has encryption on. */
     val unencrypted: Boolean = false,
     /**

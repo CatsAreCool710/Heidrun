@@ -127,19 +127,17 @@ class VmSpeechCommandsTest : VmTest() {
 
     @Test
     fun lastReadsAnotherBuffersEncryptionAsThatBuffers() {
-        // A channel's +AGE is its group key, a private conversation's is forward secret: the
-        // label is the line's buffer's, not the one on screen.
+        // The label is the line's own, not the one on screen's.
         val h = inChannel("echo-message", "alice")
         h.join("#d", "bob")
-        h.vm.append(h.vm.bufKey(h.netId, "#d"), "bob", "sealed", encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.AGE)
+        h.vm.append(h.vm.bufKey(h.netId, "#d"), "bob", "sealed", encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH)
         h.hear(":alice!a@h PRIVMSG me :hi")
         h.look("alice")
         h.newSpeech()
         h.type("/last #d", "alice")
         val heard = h.reads("sealed")
-        val channel = h.ctx.getString(R.string.chat_enc_agm_prefix)
-        val private = h.ctx.getString(R.string.chat_enc_age_prefix)
-        assertTrue(heard.toString(), heard.any { channel in it && private !in it })
+        val weak = h.ctx.getString(R.string.chat_enc_fish_prefix)
+        assertTrue(heard.toString(), heard.any { weak in it })
     }
 
     @Test

@@ -247,22 +247,7 @@ class IrcClient(val config: IrcConfig) {
         val who: WhoRequest? = null,
         /** Messages these lines send that the server will echo, recorded as they are written. */
         val sends: List<SendTrack> = emptyList(),
-        /** Its place in the order units were queued, for [purgeOutbound]. */
-        val seq: Long = 0,
     )
-
-    private val queuedSeq = java.util.concurrent.atomic.AtomicLong()
-
-    /** A [purgeOutbound]: what it drops, of the units queued before [before]. */
-    private class Purge(val before: Long, val pred: (String) -> Boolean)
-
-    /** The latest purges, which the writer checks each unit against before and after its pace. */
-    private val purges = java.util.concurrent.ConcurrentLinkedDeque<Purge>()
-
-    // A unit goes only if every line in it matches: a batch is all-or-nothing, since a
-    // half-dropped batch is exactly the corruption this queue prevents.
-    private fun purged(unit: OutboundUnit) =
-        purges.any { unit.seq < it.before && unit.lines.all(it.pred) }
 
     /** Writes a line at once, ahead of the queue, while connected; for the QUIT. See [disconnect]. */
     @Volatile private var writeNow: (suspend (String) -> Unit)? = null
@@ -278,16 +263,6 @@ class IrcClient(val config: IrcConfig) {
 
     /** Outbound queue for automatic queries; drained only when the other two are empty. */
     private val outboundBackground = Channel<OutboundUnit>(capacity = 300)
-
-    /**
-     * Drop the outbound lines queued so far that match [pred], e.g. a closed game's flood backlog.
-     * The writer skips them as it comes to them, without waiting out their pace, so the rest keep
-     * their order; taking them off the queue here would race the writer for it.
-     */
-    fun purgeOutbound(pred: (String) -> Boolean) {
-        purges.addLast(Purge(queuedSeq.get() + 1, pred))
-        while (purges.size > 64) purges.pollFirst()
-    }
 
     /**
      * The writer's flood pacing, replayed as typed lines are queued, so a send can tell when it goes
@@ -387,16 +362,12 @@ class IrcClient(val config: IrcConfig) {
         !isChannelName(target) &&
             (otr?.state(target) ?: fail.terrible.dev.heidrun.crypto.OtrBridge.State.PLAINTEXT) != fail.terrible.dev.heidrun.crypto.OtrBridge.State.PLAINTEXT
     /**
-     * True when a plain send to [target] is refused, as [privmsg] refuses it: +AGE is on for it, or
-     * an OTR conversation with it has ended. Each says so itself; nothing is shown as sent.
+     * True when a plain send to [target] is refused, as [privmsg] refuses it: an OTR conversation
+     * with it has ended, or it had +AGE or +AGM. Each says so itself; nothing is shown as sent.
      */
     internal fun sendRefused(target: String): Boolean =
-        ageEnabledForTarget?.invoke(target) == true || encryptionRemovedFor?.invoke(target) == true ||
+        encryptionRemovedFor?.invoke(target) == true ||
             (!isChannelName(target) && otr?.state(target) == fail.terrible.dev.heidrun.crypto.OtrBridge.State.FINISHED)
-
-    /** Set by the VM: returns true when the user has manually turned on +AGE for [target].
-     *  Used by [privmsg] to fail closed so a +AGE buffer never ships plaintext (see guard there). */
-    @Volatile var ageEnabledForTarget: ((target: String) -> Boolean)? = null
 
     /**
      * Set by the VM: true while [target] had +AGE or +AGM, both removed, and hasn't yet said that
@@ -1402,11 +1373,10 @@ class IrcClient(val config: IrcConfig) {
     }
 
     /**
-     * True when a notice the user typed to [target] can't be sent: +AGE or Off-the-Record is on
-     * for it, and each carries only messages, so a notice would go in the clear there.
+     * True when a notice the user typed to [target] can't be sent: Off-the-Record is on for it,
+     * and it carries only messages, so a notice would go in the clear there.
      */
-    internal fun noticeRefused(target: String): Boolean =
-        ageEnabledForTarget?.invoke(target) == true || otrActive(target)
+    internal fun noticeRefused(target: String): Boolean = otrActive(target)
 
     /**
      * Send a notice the user typed to [target], encrypted when it has a key: +AGM and FiSH carry
@@ -2078,8 +2048,7 @@ class IrcClient(val config: IrcConfig) {
 
     private suspend fun enqueue(queued: OutboundUnit) {
         // Sent under [AutomaticSend], as by a script: it waits for what the user types.
-        val unit = (if (!queued.background && currentCoroutineContext()[AutomaticSend] != null) queued.copy(automatic = true) else queued)
-            .copy(seq = queuedSeq.incrementAndGet())
+        val unit = if (!queued.background && currentCoroutineContext()[AutomaticSend] != null) queued.copy(automatic = true) else queued
         noteQueued(unit)
         val lane = when {
             unit.background -> outboundBackground
@@ -2364,15 +2333,6 @@ class IrcClient(val config: IrcConfig) {
             }
         }
         val tag = if (tagPairs.isEmpty()) "" else tagPairs.joinToString(";", prefix = "@", postfix = " ")
-        // +AGE fail-closed backstop. Manual and scripted +AGE both send their "AGE ..." lines
-        // raw, never through here, so anything reaching here for an +AGE-enabled target is
-        // plaintext about to go on the wire while the UI shows a padlock, whatever it starts
-        // with. Refuse.
-        if (ageEnabledForTarget?.invoke(target) == true) {
-            commandEvents.send(IrcEvent.Error(
-                tr(R.string.core_age_plaintext_refused, target)))
-            return null
-        }
         // Once, where +AGE or +AGM was on before both were removed: said, and not sent.
         if (encryptionRemovedFor?.invoke(target) == true) {
             encryptionRemovedRefused?.invoke(target)
@@ -2396,9 +2356,8 @@ class IrcClient(val config: IrcConfig) {
         return !encrypts(target)
     }
 
-    /** True when what's sent to [target] is encrypted: +AGE, Off-the-Record or a key for it. */
+    /** True when what's sent to [target] is encrypted: Off-the-Record or a key for it. */
     internal fun encrypts(target: String): Boolean {
-        if (ageEnabledForTarget?.invoke(target) == true) return true
         if (otrActive(target)) return true
         val codec = e2eCodec ?: return false
         // encryptOutgoing returns the argument identity-unchanged when no key is set.
@@ -2916,7 +2875,6 @@ class IrcClient(val config: IrcConfig) {
                         outboundBackground.onReceiveCatching { it.getOrNull() }
                     }
                     ?: break
-                if (purged(unit)) continue
                 if (registered && !unpaced) {
                     val now = monotonicMs()
                     if (floodClock < now) floodClock = now
@@ -2944,8 +2902,6 @@ class IrcClient(val config: IrcConfig) {
                     }
                     floodClock += cost
                 }
-                // Purged while it waited its turn.
-                if (purged(unit)) continue
                 // Recorded before writing, so a reply can never arrive ahead of its record.
                 unit.who?.let { trackWho(it) }
                 noteSendsWritten(unit.sends)

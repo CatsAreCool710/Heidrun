@@ -93,9 +93,9 @@ internal fun IrcViewModel.otrState(netId: String, nick: String): State =
 internal fun IrcViewModel.localEncryption(netId: String, target: String): E2eScheme? =
     if (otrState(netId, target) == State.ENCRYPTED) E2eScheme.OTR else e2eKeyStore.get(netId, target)?.scheme
 
-/** Whether [target] is an encrypted conversation: it has a key, OTR is on, or +AGE is on. */
+/** Whether [target] is an encrypted conversation: it has a key, or OTR is on. */
 internal fun IrcViewModel.isEncryptedConversation(netId: String, target: String): Boolean =
-    localEncryption(netId, target) != null || ageEnabledPrefs.getBoolean(ageKey(netId, target), false)
+    localEncryption(netId, target) != null
 
 /** Whether a line may go to scripts or the log: a plain one always, a decrypted one when [allowed]. */
 internal fun mayShareDecrypted(encryption: E2eScheme?, allowed: Boolean): Boolean = encryption == null || allowed

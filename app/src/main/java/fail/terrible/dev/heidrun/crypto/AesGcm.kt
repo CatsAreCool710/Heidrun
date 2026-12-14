@@ -20,11 +20,8 @@
 package fail.terrible.dev.heidrun.crypto
 
 /**
- * The one raw AES-256-GCM seal/open used by every scheme. [AesGcmCipher] (the +AGM 1:1
- * wire cipher) and [fail.terrible.dev.heidrun.crypto.JcaAgePrimitives] (the +AGE
- * group/identity layer) both route their GCM through here, so there is exactly one copy
- * of the AEAD call, caller supplies key, 12-byte nonce, and AAD; nonce derivation and
- * wire framing live in the callers.
+ * The raw AES-256-GCM seal/open behind [AesGcmCipher] (the +AGM 1:1 wire cipher): the caller
+ * supplies key, 12-byte nonce, and AAD; nonce derivation and wire framing live in the caller.
  */
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec

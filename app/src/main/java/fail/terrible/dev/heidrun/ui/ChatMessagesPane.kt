@@ -650,7 +650,7 @@ internal fun ChatMessagesPane(
                         (findOverlay.bufferKey == selected || findOverlay.bufferKey.startsWith("GLOBAL:")) &&
                         findOverlay.matchIds.contains(m.id)
                     val readByPeer = peerReadAtMs != null && !isChannel && m.timeMs <= peerReadAtMs &&
-                        !m.failed && !m.pending && m.from != null && m.from.equals(myNick, ignoreCase = true)
+                        !m.failed && m.from != null && m.from.equals(myNick, ignoreCase = true)
                     SingleMessageItem(
                         m = m,
                         a11yFocus = a11yFocusKey != null &&
@@ -677,7 +677,6 @@ internal fun ChatMessagesPane(
                         },
                         copyRangeMode = copyRangeMode,
                         selBufName = selBufName,
-                        inChannel = isChannel,
                         messages = messages,
                         reversedMessages = reversedMessages,
                         listState = listState,

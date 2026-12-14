@@ -209,19 +209,6 @@ class VmChannelOpsCommandsTest : VmTest() {
     }
 
     @Test
-    fun ameIsntShownAsSentWhereAgeRefusedIt() {
-        // Without echo-message, where it's shown as it's sent.
-        val h = inC(caps = "")
-        h.vm.enableAge(h.netId, "#c")
-        h.type("/ame waves", "#d")
-        h.sent { it == "PRIVMSG #d :\u0001ACTION waves\u0001" }
-        h.waitFor { h.buffer("#d")?.messages?.any { it.isAction && it.text == "waves" } == true }
-        h.settled()
-        assertTrue(h.server.pending().toString(), h.server.pending().none { "waves" in it && it.startsWith("PRIVMSG #c ") })
-        assertTrue(h.lines("#c").toString(), h.buffer("#c")!!.messages.none { it.isAction && "waves" in it.text })
-    }
-
-    @Test
     fun servicesShorthands() {
         val h = inC()
         h.type("/ns info bob")

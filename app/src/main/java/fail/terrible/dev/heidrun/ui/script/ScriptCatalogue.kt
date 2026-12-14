@@ -366,7 +366,6 @@ private fun usesText(uses: List<String>): String {
             "files" -> stringResource(R.string.catalogue_uses_files)
             "notify" -> stringResource(R.string.catalogue_uses_notify)
             "raw" -> stringResource(R.string.catalogue_uses_raw)
-            "age" -> stringResource(R.string.catalogue_uses_age)
             else -> u
         }
     }

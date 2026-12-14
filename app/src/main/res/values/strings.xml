@@ -1120,7 +1120,6 @@
     <string name="chat_show_less">Show less</string>
     <string name="chat_not_delivered">Not delivered</string>
     <string name="chat_mentions_you">Mentions you</string>
-    <string name="chat_sending">Sending</string>
     <string name="chat_status_read">Read</string>
     <string name="vm_multiline_rejected">The server rejected the message (%1$s): %2$s</string>
     <string name="network_edit_cap_also">also requests %1$s</string>
@@ -1413,7 +1412,6 @@
     <string name="chat_replying_to">Replying to %1$s</string>
     <string name="chat_cd_encryption_configured">Encryption configured (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
-    <string name="chat_cd_age_on">Encryption on (+AGE)</string>
     <string name="chat_cd_upload_file">Upload file to server</string>
     <string name="chat_reply_to">Reply to %1$s</string>
     <string name="chat_delete_message">Delete message</string>
@@ -1948,13 +1946,11 @@
     <string name="enc_kind_query">query</string>
     <string name="enc_cleartext_desc">Messages in this %1$s are sent and received unencrypted.</string>
     <string name="enc_active">Active: </string>
-    <string name="enc_age_dormant_key">+AGE is on and encrypts messages here. Your saved %1$s key is kept but stays unused until you turn +AGE off.</string>
     <string name="enc_safety_number">Safety number</string>
     <string name="enc_verify_match">Verify this matches what the other party sees.</string>
     <string name="enc_cipher">Cipher</string>
     <string name="enc_agm_desc">Authenticated Group Messaging, shared with HexDroid. One random 256-bit key, with each message authenticated and encrypted. You share the key.</string>
-    <string name="enc_age_desc">Authenticated Group Exchange. Keys are negotiated automatically and rotate forward, with forward secrecy for queries.</string>
-    <string name="enc_fish_desc">Only use FiSH when the other side can\'t speak +AGM or +AGE.</string>
+    <string name="enc_fish_desc">Only use FiSH when the other side can\'t speak +AGM.</string>
     <string name="enc_otr_desc">Off-the-Record works with irssi-otr, Pidgin and other OTR clients. Each conversation gets fresh keys, so it stays private even if your key is taken later. Nothing to set up first: start it, and their client answers.</string>
     <string name="enc_otr_dormant_key">Off-the-Record is on and encrypts messages here. Your saved %1$s key is kept but stays unused until it ends.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1974,23 +1970,6 @@
     <string name="enc_regen_confirm">Generate a new key? The current key stops working immediately and the other party must import the new one.</string>
     <string name="enc_clear_confirm">Remove encryption for this %1$s? Messages will be sent and received unencrypted.</string>
     <string name="enc_generate_key">Generate key</string>
-    <string name="enc_age_safety_number">Your +AGE safety number</string>
-    <string name="enc_copy_safety_number">Copy safety number</string>
-    <string name="enc_share_safety_desc">Share this so contacts can confirm they\'re really talking to you.</string>
-    <string name="enc_this_channel">This channel</string>
-    <string name="enc_age_channel_how">+AGE encrypts to a group key for this channel, shared with each member by invite. Every member\'s messages are signed with their own identity, and the key changes when a member leaves.</string>
-    <string name="enc_age_query_how">+AGE runs a short handshake, then seals each message with its own key (a double ratchet), so earlier messages stay protected even if a later key is exposed.</string>
-    <string name="enc_age_on_channel">+AGE is on for this channel.</string>
-    <string name="enc_age_on_query">+AGE is on for this query.</string>
-    <string name="enc_this_contact">This contact</string>
-    <string name="enc_no_identity">No +AGE identity seen for %1$s yet. It pins automatically the first time they advertise one (trust-on-first-use); then you can verify it here.</string>
-    <string name="enc_verified">Verified.</string>
-    <string name="enc_pinned_unverified">Pinned but not verified. Compare this with what %1$s reads out, then confirm.</string>
-    <string name="enc_mark_verified">Mark verified</string>
-    <string name="enc_turn_off_age">Turn off +AGE</string>
-    <string name="enc_age_enable_desc">Turn on identity-based (Ed25519) forward-secret (X25519/X3DH) encryption here. Keys are exchanged automatically once both sides advertise +AGE.</string>
-    <string name="enc_turn_on_age">Turn on +AGE</string>
-    <string name="enc_age_unavailable">+AGE isn\'t available on this device.</string>
     <string name="enc_reveal_key">Reveal key to share</string>
     <string name="enc_key_bytes">Key (32 bytes, base64)</string>
     <string name="enc_key_leak_warn">Anyone with this string can decrypt messages for this target.</string>
@@ -2173,7 +2152,6 @@
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">No matches for \"%1$s\"</string>
-    <string name="vm_age_offer">%1$s wants to talk with +AGE end-to-end encryption. Turn it on from the lock menu to encrypt this query.</string>
     <string name="vm_sts_secure">STS: %1$s requires TLS - connecting securely on port %2$s</string>
     <string name="vm_turn_on_data">Turn on Wi-Fi or mobile data to reconnect automatically.</string>
     <string name="vm_conn_error">Connection error: %1$s</string>
@@ -2228,8 +2206,6 @@
     <string name="vm_reconnect_halted_auth">Auto-reconnect halted: authentication failed. Fix credentials, then reconnect manually.</string>
     <string name="vm_status_auth_halted">Auth failed — reconnect halted</string>
     <string name="vm_sasl_keystore_invalid">SASL login details unavailable. The Android Keystore key was invalidated, which can happen after a biometric or screen lock change. Enter your SASL password again in the network\'s settings to log in to services.</string>
-    <string name="vm_age_key_warning">+AGE WARNING: %1$s announced a different key (%2$s) to the one pinned for that nick (%3$s). Normal after a reinstall or on a second device, and also what a nick takeover looks like. Their +AGE messages are ignored until you decide. Verify the fingerprint out of band, then: /age trust %1$s  or  /age reject %1$s</string>
-    <string name="vm_age_key_other_nick">+AGE WARNING: %1$s announced a key (%2$s) that is pinned for another nick, %3$s. Normal when %3$s has changed nick, and also what %3$s using someone else\'s nick looks like. Their +AGE messages are ignored until you decide. Verify the fingerprint out of band, then: /age trust %1$s  or  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Usage: /banlist #channel</string>
@@ -2240,7 +2216,6 @@
     <string name="vm_dcc_cert_changed">%1$s\'s secure DCC certificate isn\'t the one they used before, so the connection was refused: someone else may have connected. If they\'ve reinstalled or changed device, type /dcc forget %1$s and try again.</string>
     <string name="vm_dcc_cert_forgot">Forgot %1$s\'s secure DCC certificate. The next one they use is kept.</string>
     <string name="vm_dcc_cert_none">No secure DCC certificate is kept for %1$s.</string>
-    <string name="vm_age_send_failed">+AGE send failed; message not sent.</string>
     <string name="vm_ignoring">Ignoring %1$s</string>
     <string name="vm_unignored">Unignored %1$s</string>
     <string name="vm_notif_muted">Notifications muted for %1$s</string>
@@ -2549,7 +2524,6 @@
     <string name="core_reg_hint_invalid_code">(re-check the code from the verification message)</string>
     <string name="core_reg_hint_not_connected">(wait until fully connected, then try again)</string>
     <string name="core_reg_hint_temp_unavailable">(try again later)</string>
-    <string name="core_age_plaintext_refused">+AGE is on for %1$s but this message wasn\'t encrypted, so it was NOT sent (Heidrun will not put it on the wire in the clear). Turn off +AGE here to chat normally.</string>
     <string name="core_notice_not_encrypted">A notice can\'t be sent encrypted to %1$s, so nothing was sent. Send it as a message instead.</string>
     <string name="core_oversize_line_dropped">Dropped an oversize inbound IRC line (&gt;32 KiB). Connection kept alive; further drops will be silent.</string>
     <string name="core_sasl_handler_error">SASL handler error: %1$s</string>
@@ -2654,16 +2628,7 @@
     <string name="vm_bouncer_verb_discovered">discovered</string>
     <string name="vm_bouncer_verb_state_changed">state changed</string>
 
-    <!-- IrcViewModel: +AGE encryption status and the /age command -->
-    <string name="vm_age_negotiating">Establishing +AGE encryption with %1$s…</string>
-    <string name="vm_age_established">+AGE encryption established with %1$s. Messages are end-to-end encrypted.</string>
-    <string name="vm_age_failed">+AGE encryption with %1$s failed: %2$s. Messages are NOT encrypted.</string>
-    <string name="vm_age_unreadable">A +AGE message from %1$s couldn\'t be decrypted: the encrypted conversation with them was lost on this side, as when Heidrun restarts, or no longer matches theirs. It\'s being set up again. Ask them to send it again once it\'s established.</string>
-    <string name="vm_age_renewed">+AGE encryption with %1$s was set up again, as their side had lost it. Messages you sent them just before may not have reached them.</string>
-    <string name="vm_age_unavailable">+AGE is not available on this network.</string>
-    <string name="vm_age_none_pending">+AGE: no identities awaiting a decision.</string>
-    <string name="vm_age_pending_list">+AGE awaiting a decision:</string>
-    <string name="vm_age_usage">Usage: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
+    <!-- IrcViewModel: Off-the-Record status -->
     <string name="vm_otr_started">Off-the-Record conversation with %1$s started, not yet verified. Compare fingerprints, or ask something only they know, in Encryption or with /otr authq.</string>
     <string name="vm_otr_started_verified">Off-the-Record conversation with %1$s started, verified.</string>
     <string name="vm_otr_key_replaced">Your Off-the-Record key couldn\'t be read, so a new one was made. Everyone you talk to will see a new fingerprint: tell them, and verify again.</string>
@@ -2700,10 +2665,6 @@
     <string name="otr_state_verified">encrypted and verified</string>
     <string name="otr_state_finished">ended by them</string>
     <string name="otr_state_plain">not encrypted</string>
-    <string name="vm_age_trusted">+AGE: pinned %1$s\'s new key. Their messages will verify again.</string>
-    <string name="vm_age_rejected">+AGE: discarded %1$s\'s new key; the previously pinned key stays authoritative.</string>
-    <string name="vm_age_nothing_pending">+AGE: nothing pending for %1$s.</string>
-    <string name="vm_age_still_keying">+AGE for %1$s is still keying with the other +AGE members. Your message was NOT sent. Try again in a moment.</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
     <string name="vm_key_empty">Key is empty</string>
@@ -2846,7 +2807,6 @@
     <string name="catalogue_uses_files">a file you pick</string>
     <string name="catalogue_uses_notify">notifications</string>
     <string name="catalogue_uses_raw">raw IRC lines</string>
-    <string name="catalogue_uses_age">encrypted game messages</string>
     <string name="catalogue_repos">Repositories</string>
     <string name="catalogue_remove_repo">Remove the repository %1$s</string>
     <string name="catalogue_repo_url">Address of a repository\'s index.json</string>
@@ -2969,7 +2929,6 @@
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
     <string name="chat_enc_agm_prefix">[encrypted]</string>
-    <string name="chat_enc_age_prefix">[encrypted, forward secret]</string>
     <string name="chat_enc_fish_prefix">[weak encryption]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[not encrypted]</string>
@@ -3256,7 +3215,6 @@
     <string name="cmd_unpin">Unpin this conversation</string>
     <string name="cmd_pin_not_here">Only channels and queries can be pinned; the server buffer is always first.</string>
     <string name="cmd_clientcert">List the certificates soju logs you in by, or unpin one (soju.im/client-cert)</string>
-    <string name="cmd_age">Review +AGE identities that changed: pending, trust or reject</string>
     <string name="cmd_agm_key">Make, set, clear or show a +AGM encryption key</string>
     <string name="cmd_flip">Flip a table</string>
     <string name="cmd_markread">Mark a buffer as read (IRCv3 read-marker)</string>
@@ -3451,7 +3409,6 @@
     <string name="vm_status_waiting_wifi">Waiting for Wi-Fi…</string>
     <string name="vm_waiting_for_wifi">Waiting for Wi-Fi before connecting.</string>
     <string name="vm_webpush_failed">Push notifications: the server rejected the subscription (%1$s: %2$s).</string>
-    <string name="vm_age_no_action">Actions (/me) can\'t be sent while +AGE is on for %1$s, so nothing was sent.</string>
     <string name="notif_reply">Reply</string>
     <string name="notif_reply_hint">Reply…</string>
     <string name="notif_quit">Quit</string>

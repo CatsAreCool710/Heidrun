@@ -1133,7 +1133,6 @@
     <string name="chat_show_less">收起</string>
     <string name="chat_not_delivered">未送达</string>
     <string name="chat_mentions_you">提及了你</string>
-    <string name="chat_sending">正在发送</string>
     <string name="chat_status_read">已读</string>
     <string name="vm_multiline_rejected">服务器拒绝了该消息（%1$s）：%2$s</string>
     <string name="network_edit_cap_also">同时请求 %1$s</string>
@@ -1426,7 +1425,6 @@
     <string name="chat_replying_to">回复 %1$s</string>
     <string name="chat_cd_encryption_configured">已配置加密（%1$s、%2$s）</string>
     <string name="chat_cd_otr">Off-the-Record，%1$s</string>
-    <string name="chat_cd_age_on">已开启加密 (+AGE)</string>
     <string name="chat_cd_upload_file">上传文件到服务器</string>
     <string name="chat_reply_to">回复 %1$s</string>
     <string name="chat_delete_message">删除消息</string>
@@ -1963,13 +1961,11 @@
     <string name="enc_kind_query">私聊</string>
     <string name="enc_cleartext_desc">此%1$s中的消息以明文收发。</string>
     <string name="enc_active">已启用：</string>
-    <string name="enc_age_dormant_key">+AGE 已启用，正在此处加密消息。已保存的 %1$s 密钥会保留，但在关闭 +AGE 之前不会使用。</string>
     <string name="enc_safety_number">安全码</string>
     <string name="enc_verify_match">请确认它与对方看到的一致。</string>
     <string name="enc_cipher">加密方式</string>
     <string name="enc_agm_desc">与 HexDroid 通用的 Authenticated Group Messaging。一个随机 256 位密钥，每条消息都经过认证加密。密钥由你分享。</string>
-    <string name="enc_age_desc">Authenticated Group Exchange。  密钥自动协商并向前轮换，为私聊消息提供前向保密。</string>
-    <string name="enc_fish_desc">只有当对方不支持 +AGM 或 +AGE 时才使用 FiSH。</string>
+    <string name="enc_fish_desc">只有当对方不支持 +AGM 时才使用 FiSH。</string>
     <string name="enc_otr_desc">Off-the-Record 可与 irssi-otr、Pidgin 等 OTR 客户端配合使用。每次对话都使用新密钥，因此即使你的密钥日后被盗，对话也仍是私密的。无需事先设置：开始后，对方的客户端会响应。</string>
     <string name="enc_otr_dormant_key">Off-the-Record 已开启，正在加密这里的消息。你保存的 %1$s 密钥会保留，但在其结束前不会使用。</string>
     <string name="enc_otr_state_label">Off-the-Record：%1$s</string>
@@ -1989,23 +1985,6 @@
     <string name="enc_regen_confirm">要生成新密钥吗？当前密钥会立即失效，对方需要导入新的密钥。</string>
     <string name="enc_clear_confirm">要移除此%1$s的加密吗？消息将以明文收发。</string>
     <string name="enc_generate_key">生成密钥</string>
-    <string name="enc_age_safety_number">你的 +AGE 安全码</string>
-    <string name="enc_copy_safety_number">复制安全码</string>
-    <string name="enc_share_safety_desc">分享它，让联系人确认自己确实是在与你对话。</string>
-    <string name="enc_this_channel">此频道</string>
-    <string name="enc_age_channel_how">+AGE 使用此频道的群组密钥加密，该密钥通过邀请分享给每位成员。每位成员的消息都用其自己的身份签名，有成员离开时密钥会更换。</string>
-    <string name="enc_age_query_how">+AGE 先进行简短的握手，然后用各自的密钥封装每条消息(双棘轮)，因此即使之后的密钥泄露，之前的消息仍受保护。</string>
-    <string name="enc_age_on_channel">此频道已开启 +AGE。</string>
-    <string name="enc_age_on_query">此私聊已开启 +AGE。</string>
-    <string name="enc_this_contact">此联系人</string>
-    <string name="enc_no_identity">尚未见到 %1$s 的 +AGE 身份。对方首次公布时会自动固定（首次使用即信任），之后你可以在这里核对。</string>
-    <string name="enc_verified">已核对。</string>
-    <string name="enc_pinned_unverified">已固定但尚未核对。请与 %1$s 念出的内容比对后再确认。</string>
-    <string name="enc_mark_verified">标记为已核对</string>
-    <string name="enc_turn_off_age">关闭 +AGE</string>
-    <string name="enc_age_enable_desc">在此启用基于身份（Ed25519）且具备前向保密（X25519/X3DH）的加密。双方都公布 +AGE 后，密钥会自动交换。</string>
-    <string name="enc_turn_on_age">开启 +AGE</string>
-    <string name="enc_age_unavailable">此设备不支持 +AGE。</string>
     <string name="enc_reveal_key">显示密钥以便分享</string>
     <string name="enc_key_bytes">密钥（32 字节，base64）</string>
     <string name="enc_key_leak_warn">任何拿到此字符串的人都能解密发往该对象的消息。</string>
@@ -2185,7 +2164,6 @@
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">没有与「%1$s」匹配的结果</string>
-    <string name="vm_age_offer">%1$s 希望使用 +AGE 端到端加密进行对话。在锁形菜单中开启即可加密此对话。</string>
     <string name="vm_sts_secure">STS：%1$s 要求使用 TLS - 正在通过端口 %2$s 安全连接</string>
     <string name="vm_turn_on_data">请开启 Wi-Fi 或移动数据以便自动重连。</string>
     <string name="vm_conn_error">连接错误：%1$s（堆栈跟踪见 logcat）</string>
@@ -2240,8 +2218,6 @@
     <string name="vm_reconnect_halted_auth">自动重连已停止：认证失败。请更正凭据后手动重连。</string>
     <string name="vm_status_auth_halted">认证失败 — 重连已停止</string>
     <string name="vm_sasl_keystore_invalid">SASL 凭据不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入 SASL 密码，以恢复 services 认证。</string>
-    <string name="vm_age_key_warning">+AGE 警告：%1$s 公布的密钥（%2$s）与为该昵称固定的密钥（%3$s）不同。重装后或在第二台设备上属于正常现象，但昵称被冒用时也是同样的表现。在你做出判断之前，将忽略此人的 +AGE 消息。请通过其他途径核对指纹，然后：/age trust %1$s  或  /age reject %1$s</string>
-    <string name="vm_age_key_other_nick">+AGE 警告：%1$s 公布的密钥（%2$s）是为另一个昵称 %3$s 固定的。%3$s 更改昵称后属于正常现象，但 %3$s 使用他人昵称时也是同样的表现。在你做出判断之前，将忽略此人的 +AGE 消息。请通过其他途径核对指纹，然后：/age trust %1$s  或  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">用法：/banlist #channel</string>
@@ -2252,7 +2228,6 @@
     <string name="vm_dcc_cert_changed">%1$s 的安全 DCC 证书与之前不同，因此拒绝了连接：可能有别人连了进来。如果对方重装或换了设备，请输入 /dcc forget %1$s 再试。</string>
     <string name="vm_dcc_cert_forgot">已清除 %1$s 的安全 DCC 证书。下次使用的证书会被记住。</string>
     <string name="vm_dcc_cert_none">没有为 %1$s 保存安全 DCC 证书。</string>
-    <string name="vm_age_send_failed">+AGE 发送失败；消息未发出。</string>
     <string name="vm_ignoring">正在忽略 %1$s</string>
     <string name="vm_unignored">已取消忽略 %1$s</string>
     <string name="vm_notif_muted">已屏蔽 %1$s 的通知</string>
@@ -2561,7 +2536,6 @@
     <string name="core_reg_hint_invalid_code">（请再次核对验证消息中的验证码）</string>
     <string name="core_reg_hint_not_connected">（请等待完全连接后重试）</string>
     <string name="core_reg_hint_temp_unavailable">（请稍后重试）</string>
-    <string name="core_age_plaintext_refused">%1$s 已启用 +AGE，但这条消息未加密，因此没有发送（Heidrun 不会以明文发出）。若要正常聊天，请在此关闭 +AGE。</string>
     <string name="core_notice_not_encrypted">无法向 %1$s 发送加密的通知，因此未发送任何内容。请改为以消息发送。</string>
     <string name="core_oversize_line_dropped">已丢弃过大的传入 IRC 行（超过 32 KiB）。连接保持不变；后续丢弃不再提示。</string>
     <string name="core_sasl_handler_error">SASL 处理出错：%1$s</string>
@@ -2666,16 +2640,7 @@
     <string name="vm_bouncer_verb_discovered">已发现</string>
     <string name="vm_bouncer_verb_state_changed">状态已变化</string>
 
-    <!-- IrcViewModel: +AGE encryption status and the /age command -->
-    <string name="vm_age_negotiating">正在与 %1$s 建立 +AGE 加密…</string>
-    <string name="vm_age_established">已与 %1$s 建立 +AGE 加密。消息将端到端加密。</string>
-    <string name="vm_age_failed">与 %1$s 的 +AGE 加密失败：%2$s。消息未加密。</string>
-    <string name="vm_age_unreadable">无法解密来自 %1$s 的一条 +AGE 消息：与对方的加密对话在这一端丢失了（例如 Heidrun 重新启动时），或已与对方的不一致。正在重新建立。建立后请对方再发一次。</string>
-    <string name="vm_age_renewed">由于对方那一端丢失了加密，已与 %1$s 重新建立 +AGE 加密。之前刚发出的消息可能没有送达。</string>
-    <string name="vm_age_unavailable">此网络不支持 +AGE。</string>
-    <string name="vm_age_none_pending">+AGE：没有等待处理的身份。</string>
-    <string name="vm_age_pending_list">+AGE 等待处理：</string>
-    <string name="vm_age_usage">用法：/age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
+    <!-- IrcViewModel: Off-the-Record status -->
     <string name="vm_otr_started">已开始与 %1$s 的 Off-the-Record 对话，尚未验证。请在“加密”中或用 /otr authq 比对指纹，或提一个只有对方知道答案的问题。</string>
     <string name="vm_otr_started_verified">已开始与 %1$s 的 Off-the-Record 对话，已验证。</string>
     <string name="vm_otr_key_replaced">无法读取你的 Off-the-Record 密钥，因此已创建新密钥。与你交谈的人都会看到新的指纹：请告诉他们并重新验证。</string>
@@ -2712,10 +2677,6 @@
     <string name="otr_state_verified">已加密并验证</string>
     <string name="otr_state_finished">对方已结束</string>
     <string name="otr_state_plain">未加密</string>
-    <string name="vm_age_trusted">+AGE：已固定 %1$s 的新密钥。此人的消息将重新通过校验。</string>
-    <string name="vm_age_rejected">+AGE：已丢弃 %1$s 的新密钥；先前固定的密钥继续有效。</string>
-    <string name="vm_age_nothing_pending">+AGE：%1$s 没有待处理的项目。</string>
-    <string name="vm_age_still_keying">%1$s 的 +AGE 仍在与其他 +AGE 成员交换密钥。你的消息未发送。请稍后重试。</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
     <string name="vm_key_empty">密钥为空</string>
@@ -2858,7 +2819,6 @@
     <string name="catalogue_uses_files">你选择的文件</string>
     <string name="catalogue_uses_notify">通知</string>
     <string name="catalogue_uses_raw">原始 IRC 行</string>
-    <string name="catalogue_uses_age">加密游戏消息</string>
     <string name="catalogue_repos">仓库</string>
     <string name="catalogue_remove_repo">移除仓库 %1$s</string>
     <string name="catalogue_repo_url">仓库 index.json 的地址</string>
@@ -2977,7 +2937,6 @@
     <string name="chat_bot_prefix">"[机器人] "</string>
     <string name="chat_oper_prefix">"[操作员] "</string>
     <string name="chat_enc_agm_prefix">[已加密]</string>
-    <string name="chat_enc_age_prefix">[已加密，前向保密]</string>
     <string name="chat_enc_fish_prefix">[弱加密]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[未加密]</string>
@@ -3264,7 +3223,6 @@
     <string name="cmd_unpin">取消置顶此会话</string>
     <string name="cmd_pin_not_here">只能置顶频道和私聊；服务器缓冲区始终在最前。</string>
     <string name="cmd_clientcert">列出 soju 用于登录的证书，或取消固定其中一个（soju.im/client-cert）</string>
-    <string name="cmd_age">查看已更改的 +AGE 身份：pending、trust 或 reject</string>
     <string name="cmd_agm_key">生成、设置、清除或查看 +AGM 加密密钥</string>
     <string name="cmd_flip">掀桌子</string>
     <string name="cmd_markread">将缓冲区标记为已读（IRCv3 read-marker）</string>
@@ -3468,7 +3426,6 @@
     <string name="setting_webpush_no_distributor">未安装推送分发器。请安装一个（例如 ntfy）后使用。</string>
     <string name="setting_webpush_distributor_current">%1$s（使用中）</string>
     <string name="vm_webpush_failed">推送通知：服务器拒绝了订阅（%1$s: %2$s）。</string>
-    <string name="vm_age_no_action">%1$s 开启了 +AGE 时无法发送动作（/me），因此未发送任何内容。</string>
     <string name="notif_reply">回复</string>
     <string name="notif_reply_hint">回复…</string>
     <string name="notif_quit">断开连接</string>

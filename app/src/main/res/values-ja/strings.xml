@@ -1133,7 +1133,6 @@
     <string name="chat_show_less">折りたたむ</string>
     <string name="chat_not_delivered">未配信</string>
     <string name="chat_mentions_you">あなたへのメンション</string>
-    <string name="chat_sending">送信中</string>
     <string name="chat_status_read">既読</string>
     <string name="vm_multiline_rejected">サーバーがメッセージを拒否しました (%1$s): %2$s</string>
     <string name="network_edit_cap_also">%1$s も要求します</string>
@@ -1426,7 +1425,6 @@
     <string name="chat_replying_to">%1$s への返信</string>
     <string name="chat_cd_encryption_configured">暗号化を設定済み (%1$s、%2$s)</string>
     <string name="chat_cd_otr">Off-the-Record、%1$s</string>
-    <string name="chat_cd_age_on">暗号化オン (+AGE)</string>
     <string name="chat_cd_upload_file">サーバーにファイルをアップロード</string>
     <string name="chat_reply_to">%1$s に返信</string>
     <string name="chat_delete_message">メッセージを削除</string>
@@ -1963,13 +1961,11 @@
     <string name="enc_kind_query">個人チャット</string>
     <string name="enc_cleartext_desc">この%1$sのメッセージは平文で送受信されます。</string>
     <string name="enc_active">有効: </string>
-    <string name="enc_age_dormant_key">+AGE が有効で、ここではメッセージを暗号化します。保存済みの %1$s 鍵は残りますが、+AGE をオフにするまで使われません。</string>
     <string name="enc_safety_number">安全番号</string>
     <string name="enc_verify_match">相手に表示されている値と一致するか確認してください。</string>
     <string name="enc_cipher">暗号方式</string>
     <string name="enc_agm_desc">HexDroid と共通の Authenticated Group Messaging。ランダムな 256 ビット鍵 1 つで、各メッセージを認証付きで暗号化します。鍵はあなたが共有します。</string>
-    <string name="enc_age_desc">Authenticated Group Exchange。  鍵は自動的に交渉され、前方向に更新されます。個人メッセージに前方秘匿性をもたらします。</string>
-    <string name="enc_fish_desc">相手が +AGM も +AGE も使えない場合にのみ FiSH を使ってください。</string>
+    <string name="enc_fish_desc">相手が +AGM を使えない場合にのみ FiSH を使ってください。</string>
     <string name="enc_otr_desc">Off-the-Record は irssi-otr、Pidgin などの OTR クライアントと使えます。会話ごとに新しい鍵を使うので、後で鍵を奪われても会話は守られます。事前の準備は不要です。始めれば相手のクライアントが応じます。</string>
     <string name="enc_otr_dormant_key">Off-the-Record がオンで、ここでのメッセージを暗号化しています。保存した %1$s の鍵は残りますが、終了するまで使われません。</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1989,23 +1985,6 @@
     <string name="enc_regen_confirm">新しい鍵を生成しますか？現在の鍵はただちに使えなくなり、相手は新しい鍵をインポートする必要があります。</string>
     <string name="enc_clear_confirm">この%1$sの暗号化を解除しますか？メッセージは平文で送受信されるようになります。</string>
     <string name="enc_generate_key">鍵を生成</string>
-    <string name="enc_age_safety_number">自分の +AGE 安全番号</string>
-    <string name="enc_copy_safety_number">安全番号をコピー</string>
-    <string name="enc_share_safety_desc">これを共有すると、相手が本当にあなたと話しているか確認できます。</string>
-    <string name="enc_this_channel">このチャンネル</string>
-    <string name="enc_age_channel_how">+AGE はこのチャンネル用のグループ鍵で暗号化し、その鍵は招待によって各メンバーと共有されます。各メンバーのメッセージは本人の ID で署名され、メンバーが抜けると鍵が変わります。</string>
-    <string name="enc_age_query_how">+AGE は短いハンドシェイクのあと、メッセージごとに別の鍵で封をします(ダブルラチェット)。そのため、後の鍵が漏れても以前のメッセージは守られます。</string>
-    <string name="enc_age_on_channel">このチャンネルでは +AGE がオンです。</string>
-    <string name="enc_age_on_query">このプライベートな会話では +AGE がオンです。</string>
-    <string name="enc_this_contact">この相手</string>
-    <string name="enc_no_identity">%1$s の +AGE 識別情報はまだ確認されていません。相手が最初に通知した時点で自動的に固定され (初回使用時の信頼)、その後ここで検証できます。</string>
-    <string name="enc_verified">検証済み。</string>
-    <string name="enc_pinned_unverified">固定済みですが未検証です。%1$s が読み上げる値と見比べてから確認してください。</string>
-    <string name="enc_mark_verified">検証済みにする</string>
-    <string name="enc_turn_off_age">+AGE をオフ</string>
-    <string name="enc_age_enable_desc">ここで識別情報ベース (Ed25519) かつ前方秘匿 (X25519/X3DH) の暗号化を有効にします。両者が +AGE を通知すると鍵は自動的に交換されます。</string>
-    <string name="enc_turn_on_age">+AGE をオン</string>
-    <string name="enc_age_unavailable">このデバイスでは +AGE を利用できません。</string>
     <string name="enc_reveal_key">共有用に鍵を表示</string>
     <string name="enc_key_bytes">鍵 (32バイト、base64)</string>
     <string name="enc_key_leak_warn">この文字列を知っている人は誰でも、この相手宛てのメッセージを復号できます。</string>
@@ -2185,7 +2164,6 @@
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">「%1$s」に一致する結果はありません</string>
-    <string name="vm_age_offer">%1$s が +AGE のエンドツーエンド暗号化での会話を求めています。鍵メニューから有効にすると、この会話が暗号化されます。</string>
     <string name="vm_sts_secure">STS: %1$s は TLS を要求しています - ポート %2$s で安全に接続します</string>
     <string name="vm_turn_on_data">自動的に再接続するには Wi-Fi かモバイルデータをオンにしてください。</string>
     <string name="vm_conn_error">接続エラー: %1$s (スタックトレースは logcat に出力)</string>
@@ -2240,8 +2218,6 @@
     <string name="vm_reconnect_halted_auth">自動再接続を停止しました: 認証に失敗しました。認証情報を修正してから手動で再接続してください。</string>
     <string name="vm_status_auth_halted">認証に失敗 — 再接続を停止</string>
     <string name="vm_sasl_keystore_invalid">SASL の認証情報を利用できません。Android キーストアの鍵が無効になりました (生体認証や画面ロックの変更後に起こることがあります)。services 認証を復旧するには、ネットワーク設定で SASL パスワードを入力し直してください。</string>
-    <string name="vm_age_key_warning">+AGE 警告: %1$s が、そのニックに固定された鍵 (%3$s) とは異なる鍵 (%2$s) を通知しました。再インストール後や2台目の端末では正常ですが、ニックの乗っ取りも同じように見えます。判断されるまで、この相手の +AGE メッセージは無視されます。別の手段でフィンガープリントを確認してから: /age trust %1$s  または  /age reject %1$s</string>
-    <string name="vm_age_key_other_nick">+AGE 警告: %1$s が、別のニック %3$s に固定された鍵 (%2$s) を通知しました。%3$s がニックを変更した場合は正常ですが、%3$s が他人のニックを使っている場合も同じように見えます。判断されるまで、この相手の +AGE メッセージは無視されます。別の手段でフィンガープリントを確認してから: /age trust %1$s  または  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">使い方: /banlist #channel</string>
@@ -2252,7 +2228,6 @@
     <string name="vm_dcc_cert_changed">%1$s のセキュア DCC 証明書が以前のものと違うため、接続を拒否しました。別の誰かが接続したのかもしれません。再インストールや機種変更をしたのなら、/dcc forget %1$s と入力してやり直してください。</string>
     <string name="vm_dcc_cert_forgot">%1$s のセキュア DCC 証明書を消しました。次に使われるものを記憶します。</string>
     <string name="vm_dcc_cert_none">%1$s のセキュア DCC 証明書は記憶されていません。</string>
-    <string name="vm_age_send_failed">+AGE での送信に失敗しました。メッセージは送信されていません。</string>
     <string name="vm_ignoring">%1$s を無視します</string>
     <string name="vm_unignored">%1$s の無視を解除しました</string>
     <string name="vm_notif_muted">%1$s の通知をミュートしました</string>
@@ -2561,7 +2536,6 @@
     <string name="core_reg_hint_invalid_code">(確認メッセージに記載のコードをもう一度確かめてください)</string>
     <string name="core_reg_hint_not_connected">(接続が完了するまで待ってからもう一度お試しください)</string>
     <string name="core_reg_hint_temp_unavailable">(しばらくしてからもう一度お試しください)</string>
-    <string name="core_age_plaintext_refused">%1$s では +AGE が有効ですが、このメッセージは暗号化されていなかったため送信しませんでした (Heidrun は平文で流しません)。通常どおり会話するには、ここで +AGE をオフにしてください。</string>
     <string name="core_notice_not_encrypted">%1$s には NOTICE を暗号化して送れないため、何も送信していません。代わりにメッセージとして送ってください。</string>
     <string name="core_oversize_line_dropped">大きすぎる受信 IRC 行を破棄しました (32KiB 超)。接続は維持されます。以降の破棄は通知しません。</string>
     <string name="core_sasl_handler_error">SASL 処理のエラー: %1$s</string>
@@ -2666,16 +2640,7 @@
     <string name="vm_bouncer_verb_discovered">検出</string>
     <string name="vm_bouncer_verb_state_changed">状態変更</string>
 
-    <!-- IrcViewModel: +AGE encryption status and the /age command -->
-    <string name="vm_age_negotiating">%1$s と +AGE 暗号化を確立しています…</string>
-    <string name="vm_age_established">%1$s と +AGE 暗号化を確立しました。メッセージはエンドツーエンドで暗号化されます。</string>
-    <string name="vm_age_failed">%1$s との +AGE 暗号化に失敗しました: %2$s。メッセージは暗号化されていません。</string>
-    <string name="vm_age_unreadable">%1$s からの +AGE メッセージを復号できませんでした。こちら側で暗号化された会話が失われたか（Heidrun の再起動時など）、相手側と一致しなくなっています。再確立しています。確立したら、もう一度送ってもらってください。</string>
-    <string name="vm_age_renewed">相手側で失われていたため、%1$s との +AGE 暗号化を再確立しました。直前に送ったメッセージは届いていない可能性があります。</string>
-    <string name="vm_age_unavailable">このネットワークでは +AGE を利用できません。</string>
-    <string name="vm_age_none_pending">+AGE: 判断待ちの識別情報はありません。</string>
-    <string name="vm_age_pending_list">+AGE の判断待ち:</string>
-    <string name="vm_age_usage">使い方: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
+    <!-- IrcViewModel: Off-the-Record status -->
     <string name="vm_otr_started">%1$s との Off-the-Record の会話を開始しました。まだ確認されていません。暗号化画面か /otr authq で、フィンガープリントを比べるか、相手だけが知ることを尋ねてください。</string>
     <string name="vm_otr_started_verified">%1$s との Off-the-Record の会話を開始しました。確認済みです。</string>
     <string name="vm_otr_key_replaced">Off-the-Record の鍵を読み込めなかったため、新しい鍵を作りました。話す相手には新しいフィンガープリントが見えます。相手に伝えて、もう一度検証してください。</string>
@@ -2712,10 +2677,6 @@
     <string name="otr_state_verified">暗号化済み、確認済み</string>
     <string name="otr_state_finished">相手が終了</string>
     <string name="otr_state_plain">暗号化されていません</string>
-    <string name="vm_age_trusted">+AGE: %1$s の新しい鍵を固定しました。この相手のメッセージは再び検証されます。</string>
-    <string name="vm_age_rejected">+AGE: %1$s の新しい鍵を破棄しました。以前に固定した鍵が引き続き有効です。</string>
-    <string name="vm_age_nothing_pending">+AGE: %1$s について保留中の項目はありません。</string>
-    <string name="vm_age_still_keying">%1$s の +AGE は他の +AGE 参加者と鍵を交換中です。メッセージは送信されていません。少ししてからもう一度お試しください。</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
     <string name="vm_key_empty">鍵が空です</string>
@@ -2858,7 +2819,6 @@
     <string name="catalogue_uses_files">選んだファイル</string>
     <string name="catalogue_uses_notify">通知</string>
     <string name="catalogue_uses_raw">生の IRC 行</string>
-    <string name="catalogue_uses_age">暗号化されたゲームメッセージ</string>
     <string name="catalogue_repos">リポジトリ</string>
     <string name="catalogue_remove_repo">リポジトリ %1$s を削除</string>
     <string name="catalogue_repo_url">リポジトリの index.json のアドレス</string>
@@ -2977,7 +2937,6 @@
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[オペレーター] "</string>
     <string name="chat_enc_agm_prefix">[暗号化]</string>
-    <string name="chat_enc_age_prefix">[暗号化、前方秘匿]</string>
     <string name="chat_enc_fish_prefix">[弱い暗号化]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[暗号化なし]</string>
@@ -3264,7 +3223,6 @@
     <string name="cmd_unpin">この会話のピン留めを外す</string>
     <string name="cmd_pin_not_here">ピン留めできるのはチャンネルとクエリだけです。サーバーバッファーは常に先頭です。</string>
     <string name="cmd_clientcert">soju のログインに使う証明書を一覧表示、または登録を解除 (soju.im/client-cert)</string>
-    <string name="cmd_age">変更された +AGE の身元を確認: pending、trust、reject</string>
     <string name="cmd_agm_key">+AGM 暗号鍵の作成・設定・削除・表示</string>
     <string name="cmd_flip">ちゃぶ台返し</string>
     <string name="cmd_markread">バッファを既読にします (IRCv3 read-marker)</string>
@@ -3468,7 +3426,6 @@
     <string name="setting_webpush_no_distributor">プッシュディストリビューターがインストールされていません。利用するには ntfy などをインストールしてください。</string>
     <string name="setting_webpush_distributor_current">%1$s（使用中）</string>
     <string name="vm_webpush_failed">プッシュ通知: サーバーが購読を拒否しました (%1$s: %2$s)。</string>
-    <string name="vm_age_no_action">%1$s で +AGE が有効な間はアクション（/me）を送信できないため、何も送信していません。</string>
     <string name="notif_reply">返信</string>
     <string name="notif_reply_hint">返信…</string>
     <string name="notif_quit">切断</string>

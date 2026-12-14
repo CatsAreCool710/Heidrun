@@ -31,21 +31,6 @@ class VmEncryptedNoticeTest : VmTest() {
     private val keyBytes = ByteArray(32) { it.toByte() }
 
     @Test
-    fun aNoticeToAnAgeChannelIsRefusedAndSaid() {
-        val h = app()
-        h.join("#c", "alice")
-        h.vm.enableAge(h.netId, "#c")
-        h.vm.sendInput("/notice #c the secret", serverKey(h.netId))
-        h.vm.sendInput("/msg bob after", serverKey(h.netId))
-        h.sent { it == "PRIVMSG bob :after" }
-        assertTrue(h.server.pending().toString(), h.server.pending().none { "the secret" in it })
-        val refused = h.ctx.getString(R.string.core_notice_not_encrypted, "#c")
-        h.waitFor { h.lines("*server*").any { refused in it } }
-        // Not shown as sent.
-        assertTrue(h.lines("*server*").toString(), h.lines("*server*").none { ">#c< the secret" in it })
-    }
-
-    @Test
     fun aNoticeToAnAgmChannelGoesEncrypted() {
         val h = app()
         h.join("#c", "bob")
@@ -64,11 +49,11 @@ class VmEncryptedNoticeTest : VmTest() {
     fun aNoticeToSeveralGoesPlainOnlyToThePlainOnes() {
         val h = app()
         h.join("#c", "alice")
-        h.vm.enableAge(h.netId, "#c")
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "a long enough passphrase")
         h.vm.sendInput("/notice bob,#c hi", serverKey(h.netId))
         h.sent { it == "NOTICE bob :hi" }
-        val refused = h.ctx.getString(R.string.core_notice_not_encrypted, "#c")
-        h.waitFor { h.lines("*server*").any { refused in it } }
-        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("NOTICE bob,#c") || it.startsWith("NOTICE #c") })
+        val keyed = h.sent { it.startsWith("NOTICE #c :") }
+        assertTrue(keyed, keyed.startsWith("NOTICE #c :+OK ") && "hi" !in keyed.substringAfter(" :"))
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("NOTICE bob,#c") })
     }
 }

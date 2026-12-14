@@ -27,22 +27,19 @@ import org.junit.Test
 /** What an encrypted message is called, on screen and read aloud: no more than it is. */
 class EncryptionLabelTest : VmTest() {
     @Test
-    fun ageIsForwardSecretOnlyInAQuery() {
-        // A channel's +AGE shares one group key until someone leaves, so a stolen key reads
-        // the channel's messages back to then.
-        assertEquals(R.string.chat_enc_age_prefix, encryptionPrefixRes(E2eScheme.AGE, inChannel = false))
-        assertEquals(R.string.chat_enc_agm_prefix, encryptionPrefixRes(E2eScheme.AGE, inChannel = true))
-        assertEquals(R.string.chat_enc_fish_prefix, encryptionPrefixRes(E2eScheme.BLOWFISH, inChannel = true))
+    fun eachSchemeHasItsOwnLabel() {
+        // FiSH is called weak, so it's never taken for the strong ones.
+        assertEquals(R.string.chat_enc_agm_prefix, encryptionPrefixRes(E2eScheme.AGM))
+        assertEquals(R.string.chat_enc_fish_prefix, encryptionPrefixRes(E2eScheme.BLOWFISH))
+        assertEquals(R.string.chat_enc_otr_prefix, encryptionPrefixRes(E2eScheme.OTR))
     }
 
     @Test
-    fun aChannelsAgeMessageIsntReadAsForwardSecret() {
+    fun aFishMessageIsReadAsWeak() {
         val h = app()
-        val forwardSecret = h.ctx.getString(R.string.chat_enc_age_prefix)
-        val encrypted = h.ctx.getString(R.string.chat_enc_agm_prefix)
-        fun said(inChannel: Boolean) = h.vm.speechFor("bob", "hi", false, 0L, E2eScheme.AGE, inChannel = inChannel)
-        assertTrue(said(false), forwardSecret in said(false))
-        assertTrue(said(true), encrypted in said(true))
-        assertFalse(said(true), forwardSecret in said(true))
+        val weak = h.ctx.getString(R.string.chat_enc_fish_prefix)
+        val said = h.vm.speechFor("bob", "hi", false, 0L, E2eScheme.BLOWFISH)
+        assertTrue(said, said.startsWith(weak))
+        assertFalse(said, h.ctx.getString(R.string.chat_enc_otr_prefix) in said)
     }
 }

@@ -1304,7 +1304,7 @@ fun ChatScreen(
     }
 
     // How a message is read when focused, the same words read-aloud uses.
-    val messageSpeech: ((UiMessage) -> String)? = viewModel?.let { vm -> { m: UiMessage -> vm.spokenMessage(m, isChannel) } }
+    val messageSpeech: ((UiMessage) -> String)? = viewModel?.let { vm -> { m: UiMessage -> vm.spokenMessage(m) } }
 
     // The review cursor: read recent messages without leaving the message field, as the keys
     // and actions below do. It's a place in [messages], oldest first; -1 before the first use.

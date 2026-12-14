@@ -1325,8 +1325,6 @@ internal fun IrcViewModel.append(
      * case for system lines, server numerics, etc.).
      */
     encryption: fail.terrible.dev.heidrun.crypto.E2eScheme? = null,
-    /** True for a locally-echoed +AGE message still being held pending key agreement (see UiMessage.pending). */
-    pending: Boolean = false,
     /** Sent unencrypted into a conversation that has encryption on (see UiMessage.unencrypted). */
     unencrypted: Boolean = false,
     /** draft/oper-tag: sender is an IRC operator (see UiMessage.fromOper). */
@@ -1406,7 +1404,6 @@ internal fun IrcViewModel.append(
                 isHistory = isHistory,
                 isChathistoryContext = isChathistoryContext,
                 encryption = encryption,
-                pending = pending,
                 unencrypted = unencrypted,
                 fromOper = fromOper,
                 fromBot = fromBot,
@@ -1448,7 +1445,6 @@ internal fun IrcViewModel.append(
         msgId = msgId,
         replyToMsgId = replyToMsgId,
         encryption = encryption,
-        pending = pending,
         fromOper = fromOper,
         fromBot = fromBot,
         relayedBy = relayedBy,
@@ -1590,8 +1586,8 @@ internal fun IrcViewModel.append(
     }
 
     // Kept history: what was shown, live or replayed, but not our own notes such as command
-    // results, nor a line still waiting to go out.
-    if (logged && !pending && keepsHistory(bufferKey) && !(isLocal && from == null && presence == null && speechKind == null) &&
+    // results.
+    if (logged && keepsHistory(bufferKey) && !(isLocal && from == null && presence == null && speechKind == null) &&
         !isPseudoBuffer(splitKey(bufferKey).second) && mayShareDecrypted(encryption, st.settings.logEncrypted)
     ) {
         // One typed here, which has neither the server's time nor its id yet, is a new line
@@ -1893,8 +1889,7 @@ private fun IrcViewModel.readAloudWords(
 ): String {
     val s = _state.value.settings
     val line = speechFor(from, text, isAction, msg.shownTimeMs(s.showServerTime), encryption, unencrypted,
-        encryptionLabel = !s.readAloudExtras || SpeechExtra.ENCRYPTION in s.speechExtras,
-        inChannel = splitKey(bufferKey).let { (net, name) -> isChannelOnNet(net, name) })
+        encryptionLabel = !s.readAloudExtras || SpeechExtra.ENCRYPTION in s.speechExtras)
     return if (s.readAloudExtras) withSpeechExtras(splitKey(bufferKey).first, msg, line, reactions = false) else line
 }
 
@@ -1918,8 +1913,6 @@ internal fun IrcViewModel.speechFor(
     unencrypted: Boolean = false,
     /** Whether an encrypted line's label is said; a line sent unencrypted is always said so. */
     encryptionLabel: Boolean = true,
-    /** Whether it's in a channel, where +AGE isn't forward secret. */
-    inChannel: Boolean = false,
 ): String {
     val s = _state.value.settings
     // The time is read only while the chat shows it, where Read the time says.
@@ -1929,7 +1922,7 @@ internal fun IrcViewModel.speechFor(
     } else {
         ""
     }
-    val encPrefix = encryption?.takeIf { encryptionLabel }?.let { appContext.getString(encryptionPrefixRes(it, inChannel)) + " " }
+    val encPrefix = encryption?.takeIf { encryptionLabel }?.let { appContext.getString(encryptionPrefixRes(it)) + " " }
         ?: if (unencrypted) appContext.getString(R.string.chat_not_encrypted_prefix) + " " else ""
     // Brief wording leaves the user@host out of joins, parts and quits: "alice has joined #rust".
     val plain = stripIrcFormatting(text).let { t ->
@@ -1952,9 +1945,9 @@ internal fun IrcViewModel.speechFor(
 private val BRIEF_USERHOST = Regex("\\s*\\([^()\\s]*@[^()\\s]*\\)")
 
 /** The words read for [m], as [speechFor], with its encryption label as Also read with each message says. */
-fun IrcViewModel.spokenMessage(m: UiMessage, inChannel: Boolean): String =
+fun IrcViewModel.spokenMessage(m: UiMessage): String =
     speechFor(m.from, m.text, m.isAction, m.shownTimeMs(_state.value.settings.showServerTime), m.encryption, m.unencrypted,
-        encryptionLabel = SpeechExtra.ENCRYPTION in _state.value.settings.speechExtras, inChannel = inChannel)
+        encryptionLabel = SpeechExtra.ENCRYPTION in _state.value.settings.speechExtras)
 
 /**
  * [line], the words read for [m], with what's said around it as Also read with each message
@@ -1984,7 +1977,7 @@ internal fun IrcViewModel.withSpeechExtras(netId: String, m: UiMessage, line: St
 
 /** What the review keys read for [m]: its words with what's said around it, as the list says it. */
 fun IrcViewModel.reviewSpeech(m: UiMessage, key: String = _state.value.selectedBuffer): String =
-    splitKey(key).let { (netId, name) -> withSpeechExtras(netId, m, spokenMessage(m, isChannelOnNet(netId, name))) }
+    withSpeechExtras(splitKey(key).first, m, spokenMessage(m))
 
 /** Says [text] now through the chosen speech engine, as for reviewing messages. */
 fun IrcViewModel.speakNow(text: String) = announceForScreenReader(text)
@@ -2132,7 +2125,6 @@ internal fun IrcViewModel.holdOwnLogLine(
     localTs: Long,
     encryption: fail.terrible.dev.heidrun.crypto.E2eScheme?,
 ): Boolean {
-    if (encryption == fail.terrible.dev.heidrun.crypto.E2eScheme.AGE) return false
     val dq = pendingOwnEchoes[splitKey(bufferKey).first] ?: return false
     synchronized(dq) {
         val sent = dq.firstOrNull {

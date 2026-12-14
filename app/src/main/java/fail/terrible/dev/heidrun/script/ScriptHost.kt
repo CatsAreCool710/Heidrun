@@ -99,7 +99,7 @@ interface ScriptHost {
     /** Put a script-built [ScriptView] tree into _state so ScriptSurface renders it. */
     fun mountView(view: ScriptView)
 
-    /** Implement host capabilities (age.*, media.*, …). The VM maps names to native code. */
+    /** Implement host capabilities (media.*, screen.*, …). The VM maps names to native code. */
     fun capability(name: String, args: List<String>): String
 
     /**

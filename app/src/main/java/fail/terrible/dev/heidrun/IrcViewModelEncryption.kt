@@ -19,12 +19,11 @@
 
 package fail.terrible.dev.heidrun
 
-import fail.terrible.dev.heidrun.IrcViewModel.AgeUiInfo
 import fail.terrible.dev.heidrun.IrcViewModel.E2eImportResult
 import fail.terrible.dev.heidrun.IrcViewModel.E2eKeyInfo
 
 /**
- * Encryption a conversation uses, as the encryption dialog shows and changes it: keys of the keyed schemes (AGM, Blowfish), and +AGE.
+ * Encryption a conversation uses, as the encryption dialog shows and changes it: keys of the keyed schemes (AGM, Blowfish).
  */
 
 fun IrcViewModel.getE2eKeyInfo(networkId: String, target: String): E2eKeyInfo? {
@@ -34,61 +33,9 @@ fun IrcViewModel.getE2eKeyInfo(networkId: String, target: String): E2eKeyInfo? {
     return E2eKeyInfo(entry.scheme, fp, b64)
 }
 
-fun IrcViewModel.getAgeUiInfo(networkId: String, target: String): AgeUiInfo {
-    val p = ageP
-    val store = ageStore
-    val isChan = isChannelTarget(target)
-    if (p == null || store == null) return AgeUiInfo(false, "", isChan, false, null, false, false)
-
-    val me = runCatching { ageIdentityStore.loadOrCreate(p) }.getOrNull()
-    val myFp = me?.let {
-        fail.terrible.dev.heidrun.crypto.AgeFingerprint.display(
-            fail.terrible.dev.heidrun.crypto.AgeFingerprint.of(p, it.publicBundle()))
-    } ?: ""
-
-    var peerKnown = false; var peerFp: String? = null; var peerVerified = false
-    if (!isChan) {
-        val pin = runCatching { store.lookupByNick(target) }.getOrNull()
-        if (pin != null) {
-            peerKnown = true
-            val fpBytes = fail.terrible.dev.heidrun.crypto.AgeFingerprint.of(p, pin)
-            peerFp = fail.terrible.dev.heidrun.crypto.AgeFingerprint.display(fpBytes)
-            peerVerified = store.isVerified(fail.terrible.dev.heidrun.crypto.AgeFingerprint.hex(fpBytes))
-        }
-    }
-    val enabled = ageEnabledPrefs.getBoolean(ageKey(networkId, target), false)
-    return AgeUiInfo(myFp.isNotEmpty(), myFp, isChan, peerKnown, peerFp, peerVerified, enabled)
-}
-
-fun IrcViewModel.enableAge(networkId: String, target: String) {
-    ageEnabledPrefs.edit().putBoolean(ageKey(networkId, target), true).apply()
-    ageP?.let { runCatching { ageIdentityStore.loadOrCreate(it) } }   // ensure we have an identity to announce
-    val bridge = ageBridgeFor(networkId)
-    if (isChannelTarget(target)) bridge?.enableChat(target)  // channels: announce + hostless key agreement
-    else {
-        bridge?.enablePm(target)                             // 1:1 PM: announce + X3DH handshake
-        // Start the reliability retry loop now, so the handshake completes (and shows Established)
-        // even if the user enables without sending a message. No-op once the ratchet is up.
-        if (bridge != null && !bridge.pmReady(target)) scheduleAgePmGrace(networkId, target, bridge)
-    }
-    // The message field's lock shows it.
-    bumpE2eKeyVersion()
-    // A channel's is on at once; a private conversation's once its handshake is done.
-    if (isChannelTarget(target)) playAppSound(AppSound.ENCRYPTED, target)
-}
-
-fun IrcViewModel.disableAge(networkId: String, target: String) {
-    val wasOn = ageEnabledPrefs.getBoolean(ageKey(networkId, target), false)
-    ageEnabledPrefs.edit().remove(ageKey(networkId, target)).apply()
-    if (wasOn) playAppSound(AppSound.UNENCRYPTED, target)
-    ageBridgeFor(networkId)?.disableChat(target)
-    ageBridgeFor(networkId)?.disablePm(target)
-    bumpE2eKeyVersion()
-}
-
 /**
  * [oldNick] is now [newNick]. Encryption is kept by nick, and they're still the same person, so
- * it follows them: their key, and +AGE's switch, move to the new nick, and what's typed next
+ * it follows them: their key moves to the new nick, and what's typed next
  * isn't sent in the clear. An Off-the-Record conversation can't move; that it's no longer on is
  * said in the conversation.
  */
@@ -101,15 +48,6 @@ internal fun IrcViewModel.followEncryption(netId: String, oldNick: String, newNi
         // Whoever takes the nick they left isn't them.
         e2eKeyStore.clear(netId, oldNick)
     }
-    if (ageEnabledPrefs.getBoolean(ageKey(netId, oldNick), false)) {
-        ageEnabledPrefs.edit().remove(ageKey(netId, oldNick)).putBoolean(ageKey(netId, newNick), true).apply()
-        // Its session was made with the old nick, so it's agreed again; what's typed until then is held.
-        ageBridgeFor(netId)?.let { bridge ->
-            bridge.disablePm(oldNick)
-            bridge.enablePm(newNick)
-            if (!bridge.pmReady(newNick)) scheduleAgePmGrace(netId, newNick, bridge)
-        }
-    }
     bumpE2eKeyVersion()
     if (isEncryptedConversation(netId, newNick)) return
     val text = appContext.getString(R.string.vm_nick_change_encryption_off, oldNick, newNick)
@@ -117,14 +55,6 @@ internal fun IrcViewModel.followEncryption(netId: String, oldNick: String, newNi
     if (_state.value.buffers.containsKey(key)) append(key, from = null, text = "*** $text", isLocal = true, doNotify = false)
     playAppSound(AppSound.UNENCRYPTED, newNick)
     if (_state.value.selectedBuffer == key) feedback(text, Feedback.ERROR)
-}
-
-fun IrcViewModel.markAgeContactVerified(networkId: String, target: String) {
-    val p = ageP ?: return
-    val store = ageStore ?: return
-    val pin = runCatching { store.lookupByNick(target) }.getOrNull() ?: return
-    store.markVerified(fail.terrible.dev.heidrun.crypto.AgeFingerprint.hex(
-        fail.terrible.dev.heidrun.crypto.AgeFingerprint.of(p, pin)))
 }
 
 /**

@@ -183,22 +183,11 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             val myNickNow = st0.connections[netId]?.myNick ?: st0.myNick
             val isMeNow = casefoldText(netId, ev.nick) == casefoldText(netId, myNickNow)
 
-            // +AGE: tell the bridge a peer joined, so it knows they missed any IDENT we already
-            // sent on this channel and re-announces for them (and ONLY for them, so two clients
-            // that were both already present don't each answer an IDENT the other already has).
-            // Deliberately not gated on the chat +AGE pref: a scripted game channel keys itself
-            // through age.join without that pref ever being set. The bridge no-ops for channels
-            // we have never announced on, so this is cheap for every other JOIN.
-            if (!isMeNow) ageBridgeFor(netId)?.onMemberJoined(ev.channel, ev.nick)
-
             // Track our own join times for the notice-routing recently-joined-channel
             // fallback. Stamps the per-buffer key when WE join (not when other users
             // join), and only for live joins (history replays don't represent a "we
             // just walked into this channel" moment that bots would greet on).
             if (isMeNow && !ev.isHistory) {
-                // Resume +AGE key agreement after a (re)join: the pref persists across restarts but
-                // the bridge is recreated empty, so re-announce our identity to the channel here.
-                if (ageEnabledPrefs.getBoolean(ageKey(netId, ev.channel), false)) ageBridgeFor(netId)?.enableChat(ev.channel)
                 val now = System.currentTimeMillis()
                 recentJoinAtMs[chanKey] = now
                 // Cap map size: we only ever read entries within a 5 s window in the

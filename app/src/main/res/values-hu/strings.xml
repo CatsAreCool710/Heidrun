@@ -1133,7 +1133,6 @@
     <string name="chat_show_less">Kevesebb megjelenítése</string>
     <string name="chat_not_delivered">Nem kézbesítve</string>
     <string name="chat_mentions_you">Említ téged</string>
-    <string name="chat_sending">Küldés</string>
     <string name="chat_status_read">Olvasva</string>
     <string name="vm_multiline_rejected">A kiszolgáló elutasította az üzenetet (%1$s): %2$s</string>
     <string name="network_edit_cap_also">emellett kéri: %1$s</string>
@@ -1426,7 +1425,6 @@
     <string name="chat_replying_to">Válasz erre: %1$s</string>
     <string name="chat_cd_encryption_configured">Titkosítás beállítva (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
-    <string name="chat_cd_age_on">Titkosítás bekapcsolva (+AGE)</string>
     <string name="chat_cd_upload_file">Fájl feltöltése a kiszolgálóra</string>
     <string name="chat_reply_to">Válasz neki: %1$s</string>
     <string name="chat_delete_message">Üzenet törlése</string>
@@ -1963,13 +1961,11 @@
     <string name="enc_kind_query">privát beszélgetés</string>
     <string name="enc_cleartext_desc">Ez a %1$s titkosítatlanul küldi és fogadja az üzeneteket.</string>
     <string name="enc_active">Aktív: </string>
-    <string name="enc_age_dormant_key">A +AGE be van kapcsolva, és itt titkosítja az üzeneteket. A mentett %1$s kulcsod megmarad, de nem használatos, amíg ki nem kapcsolod a +AGE-t.</string>
     <string name="enc_safety_number">Biztonsági szám</string>
     <string name="enc_verify_match">Ellenőrizd, hogy megegyezik azzal, amit a másik fél lát.</string>
     <string name="enc_cipher">Rejtjel</string>
     <string name="enc_agm_desc">Authenticated Group Messaging, a HexDroiddal közösen. Egy véletlen 256 bites kulcs, minden üzenet hitelesítve és titkosítva. A kulcsot te osztod meg.</string>
-    <string name="enc_age_desc">Authenticated Group Exchange.  A kulcsok automatikusan egyeztetődnek és előrefelé forognak. Előretitkosítás a privát üzenetekhez.</string>
-    <string name="enc_fish_desc">A FiSH-t csak akkor használd, ha a másik fél nem ismeri a +AGM vagy +AGE megoldást.</string>
+    <string name="enc_fish_desc">A FiSH-t csak akkor használd, ha a másik fél nem ismeri a +AGM megoldást.</string>
     <string name="enc_otr_desc">Az Off-the-Record működik az irssi-otr, a Pidgin és más OTR-kliensekkel. Minden beszélgetés új kulcsokat kap, így privát marad akkor is, ha a kulcsodat később ellopják. Előtte nincs teendő: indítsd el, és az ő kliense válaszol.</string>
     <string name="enc_otr_dormant_key">Az Off-the-Record be van kapcsolva, és ez titkosítja itt az üzeneteket. A mentett %1$s kulcsod megmarad, de a végéig nincs használatban.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1989,23 +1985,6 @@
     <string name="enc_regen_confirm">Generálsz új kulcsot? A jelenlegi kulcs azonnal használhatatlanná válik, és a másik félnek importálnia kell az újat.</string>
     <string name="enc_clear_confirm">Eltávolítod a titkosítást? Ez a %1$s ezután titkosítatlanul küldi és fogadja az üzeneteket.</string>
     <string name="enc_generate_key">Kulcs generálása</string>
-    <string name="enc_age_safety_number">A +AGE biztonsági számod</string>
-    <string name="enc_copy_safety_number">Biztonsági szám másolása</string>
-    <string name="enc_share_safety_desc">Oszd meg, hogy az ismerőseid meggyőződhessenek róla, tényleg veled beszélnek.</string>
-    <string name="enc_this_channel">Ez a csatorna</string>
-    <string name="enc_age_channel_how">A +AGE ennek a csatornának a csoportkulcsával titkosít, amelyet minden tag meghívással kap meg. Minden tag üzenetét a saját identitása írja alá, és a kulcs megváltozik, amikor egy tag kilép.</string>
-    <string name="enc_age_query_how">A +AGE rövid kézfogást végez, majd minden üzenetet saját kulccsal zár le (dupla racsni), így a korábbi üzenetek akkor is védve maradnak, ha egy későbbi kulcs kiderül.</string>
-    <string name="enc_age_on_channel">A +AGE be van kapcsolva ezen a csatornán.</string>
-    <string name="enc_age_on_query">A +AGE be van kapcsolva ebben a privát beszélgetésben.</string>
-    <string name="enc_this_contact">Ez az ismerős</string>
-    <string name="enc_no_identity">Még nem láttunk +AGE identitást ehhez: %1$s. Az első meghirdetéskor automatikusan rögzül (bizalom az első használatkor); utána itt ellenőrizheted.</string>
-    <string name="enc_verified">Ellenőrizve.</string>
-    <string name="enc_pinned_unverified">Rögzítve, de nem ellenőrizve. Vesd össze azzal, amit %1$s felolvas, majd erősítsd meg.</string>
-    <string name="enc_mark_verified">Megjelölés ellenőrzöttként</string>
-    <string name="enc_turn_off_age">+AGE kikapcsolása</string>
-    <string name="enc_age_enable_desc">Kapcsold be itt az identitásalapú (Ed25519), előretitkosított (X25519/X3DH) titkosítást. A kulcsok automatikusan cserélődnek, amint mindkét fél meghirdeti a +AGE-t.</string>
-    <string name="enc_turn_on_age">+AGE bekapcsolása</string>
-    <string name="enc_age_unavailable">A +AGE nem érhető el ezen az eszközön.</string>
     <string name="enc_reveal_key">Kulcs megjelenítése megosztáshoz</string>
     <string name="enc_key_bytes">Kulcs (32 bájt, base64)</string>
     <string name="enc_key_leak_warn">Aki ismeri ezt a karakterláncot, vissza tudja fejteni az ehhez a címzetthez tartozó üzeneteket.</string>
@@ -2185,7 +2164,6 @@
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">Nincs találat erre: \"%1$s\"</string>
-    <string name="vm_age_offer">%1$s +AGE végponttól végpontig titkosítással szeretne beszélni. Kapcsold be a lakat menüből a beszélgetés titkosításához.</string>
     <string name="vm_sts_secure">STS: %1$s TLS-t igényel - biztonságos kapcsolódás a(z) %2$s porton</string>
     <string name="vm_turn_on_data">Kapcsold be a Wi-Fit vagy a mobiladatot az automatikus újracsatlakozáshoz.</string>
     <string name="vm_conn_error">Kapcsolódási hiba: %1$s (veremkiíratás a logcatben)</string>
@@ -2240,8 +2218,6 @@
     <string name="vm_reconnect_halted_auth">Az automatikus újracsatlakozás leállt: a hitelesítés nem sikerült. Javítsd a hitelesítő adatokat, majd csatlakozz újra kézzel.</string>
     <string name="vm_status_auth_halted">Sikertelen hitelesítés — az újracsatlakozás leállt</string>
     <string name="vm_sasl_keystore_invalid">A SASL hitelesítő adatok nem érhetők el. Az Android Keystore kulcsa érvénytelenné vált (ez biometrikus vagy képernyőzár-módosítás után fordulhat elő). Add meg újra a SASL jelszavad a Hálózati beállításokban a services hitelesítés helyreállításához.</string>
-    <string name="vm_age_key_warning">+AGE FIGYELMEZTETÉS: %1$s a becenévhez rögzítettől (%3$s) eltérő kulcsot (%2$s) hirdetett meg. Újratelepítés után vagy második eszközön ez normális, de a becenév eltérítése is így néz ki. A tőle érkező +AGE üzenetek figyelmen kívül maradnak, amíg nem döntesz. Ellenőrizd az ujjlenyomatot más csatornán, majd: /age trust %1$s  vagy  /age reject %1$s</string>
-    <string name="vm_age_key_other_nick">+AGE FIGYELMEZTETÉS: %1$s olyan kulcsot (%2$s) hirdetett meg, amely egy másik becenévhez van rögzítve: %3$s. Ha %3$s becenevet váltott, ez normális, de az is így néz ki, ha %3$s valaki más becenevét használja. A tőle érkező +AGE üzenetek figyelmen kívül maradnak, amíg nem döntesz. Ellenőrizd az ujjlenyomatot más csatornán, majd: /age trust %1$s  vagy  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Használat: /banlist #channel</string>
@@ -2252,7 +2228,6 @@
     <string name="vm_dcc_cert_changed">%1$s biztonságos DCC-tanúsítványa nem az eddigi, ezért a kapcsolatot elutasította: lehet, hogy valaki más csatlakozott. Ha újratelepített vagy eszközt váltott, írd be: /dcc forget %1$s, majd próbáld újra.</string>
     <string name="vm_dcc_cert_forgot">%1$s biztonságos DCC-tanúsítványa elfelejtve. A következőt megjegyzi.</string>
     <string name="vm_dcc_cert_none">%1$s számára nincs megőrzött biztonságos DCC-tanúsítvány.</string>
-    <string name="vm_age_send_failed">A +AGE küldés nem sikerült; az üzenet nem lett elküldve.</string>
     <string name="vm_ignoring">Figyelmen kívül hagyva: %1$s</string>
     <string name="vm_unignored">Már nincs figyelmen kívül hagyva: %1$s</string>
     <string name="vm_notif_muted">Értesítések némítva ehhez: %1$s</string>
@@ -2561,7 +2536,6 @@
     <string name="core_reg_hint_invalid_code">(ellenőrizd újra az ellenőrző üzenetben kapott kódot)</string>
     <string name="core_reg_hint_not_connected">(várd meg a teljes kapcsolódást, majd próbáld újra)</string>
     <string name="core_reg_hint_temp_unavailable">(próbáld újra később)</string>
-    <string name="core_age_plaintext_refused">A +AGE be van kapcsolva ehhez: %1$s, de ez az üzenet nem volt titkosítva, ezért NEM lett elküldve (a Heidrun nem küldi ki titkosítatlanul). A normál csevegéshez kapcsold ki itt a +AGE-t.</string>
     <string name="core_notice_not_encrypted">Notice nem küldhető titkosítva ide: %1$s, így semmi sem lett elküldve. Küldd inkább üzenetként.</string>
     <string name="core_oversize_line_dropped">Egy túl nagy bejövő IRC sor eldobva (&gt;32 KiB). A kapcsolat megmarad; a további eldobások csendben történnek.</string>
     <string name="core_sasl_handler_error">SASL kezelési hiba: %1$s</string>
@@ -2666,16 +2640,7 @@
     <string name="vm_bouncer_verb_discovered">felderítve</string>
     <string name="vm_bouncer_verb_state_changed">állapota megváltozott</string>
 
-    <!-- IrcViewModel: +AGE encryption status and the /age command -->
-    <string name="vm_age_negotiating">+AGE titkosítás létrehozása vele: %1$s…</string>
-    <string name="vm_age_established">A +AGE titkosítás létrejött vele: %1$s. Az üzenetek végponttól végpontig titkosítottak.</string>
-    <string name="vm_age_failed">A +AGE titkosítás nem sikerült vele: %1$s: %2$s. Az üzenetek NEM titkosítottak.</string>
-    <string name="vm_age_unreadable">Egy +AGE üzenetet tőle: %1$s nem sikerült visszafejteni: a vele folytatott titkosított beszélgetés elveszett ezen az oldalon, például a Heidrun újraindulásakor, vagy már nem egyezik az övével. Újra létrejön. Kérd meg, hogy küldje el újra, ha létrejött.</string>
-    <string name="vm_age_renewed">A +AGE titkosítás vele: %1$s újra létrejött, mert az ő oldalán elveszett. Lehet, hogy a közvetlenül előtte küldött üzeneteid nem értek el hozzá.</string>
-    <string name="vm_age_unavailable">A +AGE nem érhető el ezen a hálózaton.</string>
-    <string name="vm_age_none_pending">+AGE: nincs döntésre váró identitás.</string>
-    <string name="vm_age_pending_list">+AGE döntésre vár:</string>
-    <string name="vm_age_usage">Használat: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
+    <!-- IrcViewModel: Off-the-Record status -->
     <string name="vm_otr_started">Off-the-Record beszélgetés indult vele: %1$s, még nincs ellenőrizve. Hasonlítsd össze az ujjlenyomatokat, vagy kérdezz olyat, amit csak ő tud, a Titkosításban vagy a /otr authq paranccsal.</string>
     <string name="vm_otr_started_verified">Off-the-Record beszélgetés indult vele: %1$s, ellenőrizve.</string>
     <string name="vm_otr_key_replaced">Az Off-the-Record kulcsodat nem sikerült beolvasni, ezért új készült. Mindenki, akivel beszélsz, új ujjlenyomatot lát: szólj nekik, és ellenőrizd újra.</string>
@@ -2712,10 +2677,6 @@
     <string name="otr_state_verified">titkosítva és ellenőrizve</string>
     <string name="otr_state_finished">a másik fél befejezte</string>
     <string name="otr_state_plain">nincs titkosítva</string>
-    <string name="vm_age_trusted">+AGE: rögzítve %1$s új kulcsa. Az üzenetei újra ellenőrizhetők lesznek.</string>
-    <string name="vm_age_rejected">+AGE: %1$s új kulcsa elvetve; a korábban rögzített kulcs marad érvényben.</string>
-    <string name="vm_age_nothing_pending">+AGE: nincs függőben lévő elem ehhez: %1$s.</string>
-    <string name="vm_age_still_keying">A +AGE ehhez: %1$s még kulcsot cserél a többi +AGE taggal. Az üzeneted NEM lett elküldve. Próbáld újra egy pillanat múlva.</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
     <string name="vm_key_empty">A kulcs üres</string>
@@ -2858,7 +2819,6 @@
     <string name="catalogue_uses_files">egy általad választott fájlt</string>
     <string name="catalogue_uses_notify">értesítéseket</string>
     <string name="catalogue_uses_raw">nyers IRC-sorokat</string>
-    <string name="catalogue_uses_age">titkosított játéküzeneteket</string>
     <string name="catalogue_repos">Tárolók</string>
     <string name="catalogue_remove_repo">A(z) %1$s tároló eltávolítása</string>
     <string name="catalogue_repo_url">Egy tároló index.json fájljának címe</string>
@@ -2977,7 +2937,6 @@
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
     <string name="chat_enc_agm_prefix">[titkosított]</string>
-    <string name="chat_enc_age_prefix">[titkosított, előre titkos]</string>
     <string name="chat_enc_fish_prefix">[gyenge titkosítás]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[titkosítatlan]</string>
@@ -3264,7 +3223,6 @@
     <string name="cmd_unpin">A beszélgetés rögzítésének feloldása</string>
     <string name="cmd_pin_not_here">Csak csatornák és privát beszélgetések rögzíthetők; a szerver puffere mindig az első.</string>
     <string name="cmd_clientcert">A soju által a belépéshez használt tanúsítványok listája, vagy egy eltávolítása (soju.im/client-cert)</string>
-    <string name="cmd_age">Megváltozott +AGE-azonosítók áttekintése: pending, trust vagy reject</string>
     <string name="cmd_agm_key">+AGM titkosítási kulcs létrehozása, beállítása, törlése vagy megjelenítése</string>
     <string name="cmd_flip">Felborít egy asztalt</string>
     <string name="cmd_markread">Puffer megjelölése olvasottként (IRCv3 read-marker)</string>
@@ -3468,7 +3426,6 @@
     <string name="setting_webpush_no_distributor">Nincs telepítve push-elosztó. Telepíts egyet (például ntfy), hogy használhasd.</string>
     <string name="setting_webpush_distributor_current">%1$s (használatban)</string>
     <string name="vm_webpush_failed">Push-értesítések: a kiszolgáló elutasította a feliratkozást (%1$s: %2$s).</string>
-    <string name="vm_age_no_action">Amíg a +AGE be van kapcsolva itt: %1$s, műveletek (/me) nem küldhetők, így semmi sem lett elküldve.</string>
     <string name="notif_reply">Válasz</string>
     <string name="notif_reply_hint">Válasz…</string>
     <string name="notif_quit">Kapcsolat bontása</string>

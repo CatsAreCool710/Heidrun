@@ -1133,7 +1133,6 @@
     <string name="chat_show_less">Daha az göster</string>
     <string name="chat_not_delivered">İletilmedi</string>
     <string name="chat_mentions_you">Sizden bahsediyor</string>
-    <string name="chat_sending">Gönderiliyor</string>
     <string name="chat_status_read">Okundu</string>
     <string name="vm_multiline_rejected">Sunucu mesajı reddetti (%1$s): %2$s</string>
     <string name="network_edit_cap_also">ayrıca %1$s ister</string>
@@ -1426,7 +1425,6 @@
     <string name="chat_replying_to">%1$s yanıtlanıyor</string>
     <string name="chat_cd_encryption_configured">Şifreleme yapılandırıldı (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
-    <string name="chat_cd_age_on">Şifreleme açık (+AGE)</string>
     <string name="chat_cd_upload_file">Sunucuya dosya yükle</string>
     <string name="chat_reply_to">Yanıtla: %1$s</string>
     <string name="chat_delete_message">Mesajı sil</string>
@@ -1963,13 +1961,11 @@
     <string name="enc_kind_query">özel sohbet</string>
     <string name="enc_cleartext_desc">Bu %1$s içindeki mesajlar düz metin olarak gönderilir ve alınır.</string>
     <string name="enc_active">Etkin: </string>
-    <string name="enc_age_dormant_key">+AGE etkin ve burada mesajları şifreliyor. Kayıtlı %1$s anahtarınız saklanır ancak +AGE kapatılana kadar kullanılmaz.</string>
     <string name="enc_safety_number">Güvenlik numarası</string>
     <string name="enc_verify_match">Bunun karşı tarafın gördüğüyle eşleştiğini doğrulayın.</string>
     <string name="enc_cipher">Şifre algoritması</string>
     <string name="enc_agm_desc">HexDroid ile ortak Authenticated Group Messaging. Rastgele tek bir 256 bit anahtar; her ileti doğrulanıp şifrelenir. Anahtarı siz paylaşırsınız.</string>
-    <string name="enc_age_desc">Authenticated Group Exchange.  Anahtarlar otomatik olarak anlaşılır ve ileriye doğru döner. Özel mesajlar için ileri gizlilik.</string>
-    <string name="enc_fish_desc">FiSH kullanımını yalnızca karşı taraf +AGM veya +AGE desteklemiyorsa tercih edin.</string>
+    <string name="enc_fish_desc">FiSH kullanımını yalnızca karşı taraf +AGM desteklemiyorsa tercih edin.</string>
     <string name="enc_otr_desc">Off-the-Record; irssi-otr, Pidgin ve diğer OTR istemcileriyle çalışır. Her konuşma yeni anahtarlar alır, bu yüzden anahtarınız sonradan ele geçirilse bile gizli kalır. Önceden ayarlanacak bir şey yok: başlatın, onun istemcisi yanıt verir.</string>
     <string name="enc_otr_dormant_key">Off-the-Record açık ve buradaki mesajları şifreliyor. Kayıtlı %1$s anahtarınız saklanır ama bitene kadar kullanılmaz.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1989,23 +1985,6 @@
     <string name="enc_regen_confirm">Yeni bir anahtar üretilsin mi? Geçerli anahtar hemen çalışmayı bırakır ve karşı tarafın yenisini içe aktarması gerekir.</string>
     <string name="enc_clear_confirm">Bu %1$s için şifreleme kaldırılsın mı? Mesajlar düz metin olarak gönderilip alınacak.</string>
     <string name="enc_generate_key">Anahtar üret</string>
-    <string name="enc_age_safety_number">+AGE güvenlik numaranız</string>
-    <string name="enc_copy_safety_number">Güvenlik numarasını kopyala</string>
-    <string name="enc_share_safety_desc">Bunu paylaşın ki kişileriniz gerçekten sizinle konuştuklarını doğrulayabilsin.</string>
-    <string name="enc_this_channel">Bu kanal</string>
-    <string name="enc_age_channel_how">+AGE, bu kanal için davetle her üyeyle paylaşılan bir grup anahtarıyla şifreler. Her üyenin mesajları kendi kimliğiyle imzalanır ve bir üye ayrıldığında anahtar değişir.</string>
-    <string name="enc_age_query_how">+AGE kısa bir el sıkışma yapar, ardından her mesajı kendi anahtarıyla mühürler (çift mandal), böylece sonraki bir anahtar açığa çıksa bile önceki mesajlar korunur.</string>
-    <string name="enc_age_on_channel">+AGE bu kanal için açık.</string>
-    <string name="enc_age_on_query">+AGE bu özel konuşma için açık.</string>
-    <string name="enc_this_contact">Bu kişi</string>
-    <string name="enc_no_identity">%1$s için henüz bir +AGE kimliği görülmedi. Karşı taraf ilk kez bir kimlik duyurduğunda otomatik olarak sabitlenir (ilk kullanımda güven); sonrasında burada doğrulayabilirsiniz.</string>
-    <string name="enc_verified">Doğrulandı.</string>
-    <string name="enc_pinned_unverified">Sabitlendi ancak doğrulanmadı. Bunu %1$s tarafından okunanla karşılaştırın, sonra onaylayın.</string>
-    <string name="enc_mark_verified">Doğrulandı olarak işaretle</string>
-    <string name="enc_turn_off_age">+AGE kapat</string>
-    <string name="enc_age_enable_desc">Burada kimlik tabanlı (Ed25519), ileri gizlilikli (X25519/X3DH) şifrelemeyi açın. İki taraf da +AGE duyurduğunda anahtarlar otomatik olarak değişilir.</string>
-    <string name="enc_turn_on_age">+AGE aç</string>
-    <string name="enc_age_unavailable">+AGE bu cihazda kullanılamıyor.</string>
     <string name="enc_reveal_key">Paylaşmak için anahtarı göster</string>
     <string name="enc_key_bytes">Anahtar (32 bayt, base64)</string>
     <string name="enc_key_leak_warn">Bu dizeye sahip olan herkes bu hedefe ait mesajların şifresini çözebilir.</string>
@@ -2185,7 +2164,6 @@
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">\"%1$s\" için eşleşme yok</string>
-    <string name="vm_age_offer">%1$s, +AGE uçtan uca şifrelemeyle konuşmak istiyor. Bu görüşmeyi şifrelemek için kilit menüsünden açın.</string>
     <string name="vm_sts_secure">STS: %1$s TLS gerektiriyor - %2$s numaralı bağlantı noktasından güvenli bağlanılıyor</string>
     <string name="vm_turn_on_data">Otomatik yeniden bağlanma için lütfen Wi-Fi veya mobil veriyi açın.</string>
     <string name="vm_conn_error">Bağlantı hatası: %1$s (yığın izi logcat içinde)</string>
@@ -2240,8 +2218,6 @@
     <string name="vm_reconnect_halted_auth">Otomatik yeniden bağlanma durduruldu: kimlik doğrulama başarısız. Kimlik bilgilerini düzeltip elle yeniden bağlanın.</string>
     <string name="vm_status_auth_halted">Kimlik doğrulama başarısız — yeniden bağlanma durduruldu</string>
     <string name="vm_sasl_keystore_invalid">SASL kimlik bilgileri kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Services kimlik doğrulamasını geri kazanmak için lütfen SASL parolanızı Ağ Ayarları bölümünde yeniden girin.</string>
-    <string name="vm_age_key_warning">+AGE UYARISI: %1$s, o nick için sabitlenmiş anahtardan (%3$s) farklı bir anahtar (%2$s) duyurdu. Yeniden kurulumdan sonra veya ikinci bir cihazda bu normaldir, ancak nick ele geçirilmesi de böyle görünür. Siz karar verene kadar bu kişinin +AGE mesajları yok sayılır. Parmak izini başka bir kanaldan doğrulayın, sonra: /age trust %1$s  ya da  /age reject %1$s</string>
-    <string name="vm_age_key_other_nick">+AGE UYARISI: %1$s, başka bir nick için, %3$s için sabitlenmiş bir anahtar (%2$s) duyurdu. %3$s nick değiştirdiyse bu normaldir, ancak %3$s başkasının nickini kullanıyorsa da böyle görünür. Siz karar verene kadar bu kişinin +AGE mesajları yok sayılır. Parmak izini başka bir kanaldan doğrulayın, sonra: /age trust %1$s  ya da  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Kullanım: /banlist #channel</string>
@@ -2252,7 +2228,6 @@
     <string name="vm_dcc_cert_changed">%1$s kişisinin güvenli DCC sertifikası öncekiyle aynı değil, bu yüzden bağlantı reddedildi: başka biri bağlanmış olabilir. Yeniden kurduysa veya cihaz değiştirdiyse /dcc forget %1$s yazıp tekrar dene.</string>
     <string name="vm_dcc_cert_forgot">%1$s kişisinin güvenli DCC sertifikası unutuldu. Kullandığı bir sonraki saklanacak.</string>
     <string name="vm_dcc_cert_none">%1$s için saklanan güvenli DCC sertifikası yok.</string>
-    <string name="vm_age_send_failed">+AGE gönderimi başarısız; mesaj gönderilmedi.</string>
     <string name="vm_ignoring">%1$s yok sayılıyor</string>
     <string name="vm_unignored">%1$s artık yok sayılmıyor</string>
     <string name="vm_notif_muted">Bildirimler susturuldu: %1$s</string>
@@ -2561,7 +2536,6 @@
     <string name="core_reg_hint_invalid_code">(doğrulama mesajındaki kodu yeniden denetleyin)</string>
     <string name="core_reg_hint_not_connected">(tam olarak bağlanmayı bekleyip yeniden deneyin)</string>
     <string name="core_reg_hint_temp_unavailable">(daha sonra yeniden deneyin)</string>
-    <string name="core_age_plaintext_refused">%1$s için +AGE açık ancak bu mesaj şifrelenmemişti, bu yüzden gönderilmedi (Heidrun onu ağa açık biçimde koymaz). Normal sohbet için +AGE özelliğini burada kapatın.</string>
     <string name="core_notice_not_encrypted">%1$s hedefine şifreli bildirim gönderilemez, bu yüzden hiçbir şey gönderilmedi. Bunun yerine mesaj olarak gönder.</string>
     <string name="core_oversize_line_dropped">Aşırı büyük bir gelen IRC satırı atıldı (&gt;32 KiB). Bağlantı korundu; sonraki atmalar sessiz olacak.</string>
     <string name="core_sasl_handler_error">SASL işleyici hatası: %1$s</string>
@@ -2666,16 +2640,7 @@
     <string name="vm_bouncer_verb_discovered">bulundu</string>
     <string name="vm_bouncer_verb_state_changed">durumu değişti</string>
 
-    <!-- IrcViewModel: +AGE encryption status and the /age command -->
-    <string name="vm_age_negotiating">%1$s ile +AGE şifrelemesi kuruluyor…</string>
-    <string name="vm_age_established">%1$s ile +AGE şifrelemesi kuruldu. Mesajlar uçtan uca şifreli.</string>
-    <string name="vm_age_failed">%1$s ile +AGE şifrelemesi başarısız: %2$s. Mesajlar şifreli DEĞİL.</string>
-    <string name="vm_age_unreadable">%1$s tarafından gelen bir +AGE mesajının şifresi çözülemedi: onunla şifreli konuşma bu tarafta kayboldu (Heidrun yeniden başladığında olduğu gibi) ya da artık onunkiyle eşleşmiyor. Yeniden kuruluyor. Kurulunca mesajı tekrar göndermesini iste.</string>
-    <string name="vm_age_renewed">%1$s ile +AGE şifrelemesi, onun tarafında kaybolduğu için yeniden kuruldu. Hemen önce gönderdiğin mesajlar ona ulaşmamış olabilir.</string>
-    <string name="vm_age_unavailable">+AGE bu ağda kullanılamıyor.</string>
-    <string name="vm_age_none_pending">+AGE: karar bekleyen kimlik yok.</string>
-    <string name="vm_age_pending_list">+AGE karar bekliyor:</string>
-    <string name="vm_age_usage">Kullanım: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
+    <!-- IrcViewModel: Off-the-Record status -->
     <string name="vm_otr_started">%1$s ile Off-the-Record konuşması başladı, henüz doğrulanmadı. Şifreleme\'de ya da /otr authq ile parmak izlerini karşılaştırın veya yalnızca onun bildiği bir şey sorun.</string>
     <string name="vm_otr_started_verified">%1$s ile Off-the-Record konuşması başladı, doğrulandı.</string>
     <string name="vm_otr_key_replaced">Off-the-Record anahtarın okunamadı, bu yüzden yeni bir anahtar oluşturuldu. Konuştuğun herkes yeni bir parmak izi görecek: onlara söyle ve yeniden doğrula.</string>
@@ -2712,10 +2677,6 @@
     <string name="otr_state_verified">şifreli ve doğrulandı</string>
     <string name="otr_state_finished">karşı taraf bitirdi</string>
     <string name="otr_state_plain">şifresiz</string>
-    <string name="vm_age_trusted">+AGE: %1$s kullanıcısının yeni anahtarı sabitlendi. Mesajları yeniden doğrulanacak.</string>
-    <string name="vm_age_rejected">+AGE: %1$s kullanıcısının yeni anahtarı atıldı; önceden sabitlenen anahtar geçerli kalır.</string>
-    <string name="vm_age_nothing_pending">+AGE: %1$s için bekleyen bir şey yok.</string>
-    <string name="vm_age_still_keying">%1$s için +AGE hâlâ diğer +AGE üyeleriyle anahtar değişimi yapıyor. Mesajınız gönderilmedi. Birazdan yeniden deneyin.</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
     <string name="vm_key_empty">Anahtar boş</string>
@@ -2858,7 +2819,6 @@
     <string name="catalogue_uses_files">seçtiğiniz bir dosyayı</string>
     <string name="catalogue_uses_notify">bildirimleri</string>
     <string name="catalogue_uses_raw">ham IRC satırlarını</string>
-    <string name="catalogue_uses_age">şifreli oyun iletilerini</string>
     <string name="catalogue_repos">Depolar</string>
     <string name="catalogue_remove_repo">%1$s deposunu kaldır</string>
     <string name="catalogue_repo_url">Bir deponun index.json adresi</string>
@@ -2977,7 +2937,6 @@
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
     <string name="chat_enc_agm_prefix">[şifreli]</string>
-    <string name="chat_enc_age_prefix">[şifreli, ileri gizlilik]</string>
     <string name="chat_enc_fish_prefix">[zayıf şifreleme]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[şifresiz]</string>
@@ -3264,7 +3223,6 @@
     <string name="cmd_unpin">Bu konuşmanın sabitlemesini kaldır</string>
     <string name="cmd_pin_not_here">Yalnızca kanallar ve özel konuşmalar sabitlenebilir; sunucu arabelleği her zaman ilk sıradadır.</string>
     <string name="cmd_clientcert">soju\'nun sizi giriş yaptırdığı sertifikaları listeleyin ya da birini kaldırın (soju.im/client-cert)</string>
-    <string name="cmd_age">Değişen +AGE kimliklerini incele: pending, trust veya reject</string>
     <string name="cmd_agm_key">+AGM şifreleme anahtarı oluştur, ayarla, temizle veya göster</string>
     <string name="cmd_flip">Masayı devir</string>
     <string name="cmd_markread">Bir arabelleği okundu olarak işaretler (IRCv3 read-marker)</string>
@@ -3468,7 +3426,6 @@
     <string name="setting_webpush_no_distributor">Kurulu bir anlık bildirim dağıtıcısı yok. Bunu kullanmak için bir tane kur (örneğin ntfy).</string>
     <string name="setting_webpush_distributor_current">%1$s (kullanımda)</string>
     <string name="vm_webpush_failed">Anlık bildirimler: sunucu aboneliği reddetti (%1$s: %2$s).</string>
-    <string name="vm_age_no_action">%1$s için +AGE açıkken eylem (/me) gönderilemez, bu yüzden hiçbir şey gönderilmedi.</string>
     <string name="notif_reply">Yanıtla</string>
     <string name="notif_reply_hint">Yanıtla…</string>
     <string name="notif_quit">Bağlantıyı kes</string>

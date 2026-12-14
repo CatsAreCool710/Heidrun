@@ -1133,7 +1133,6 @@
     <string name="chat_show_less">Weniger anzeigen</string>
     <string name="chat_not_delivered">Nicht zugestellt</string>
     <string name="chat_mentions_you">Erwähnt dich</string>
-    <string name="chat_sending">Wird gesendet</string>
     <string name="chat_status_read">Gelesen</string>
     <string name="vm_multiline_rejected">Der Server hat die Nachricht abgelehnt (%1$s): %2$s</string>
     <string name="network_edit_cap_also">fordert außerdem %1$s an</string>
@@ -1426,7 +1425,6 @@
     <string name="chat_replying_to">Antwort auf %1$s</string>
     <string name="chat_cd_encryption_configured">Verschlüsselung eingerichtet (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
-    <string name="chat_cd_age_on">Verschlüsselung an (+AGE)</string>
     <string name="chat_cd_upload_file">Datei auf den Server hochladen</string>
     <string name="chat_reply_to">Auf %1$s antworten</string>
     <string name="chat_delete_message">Nachricht löschen</string>
@@ -1963,13 +1961,11 @@
     <string name="enc_kind_query">privaten Chat</string>
     <string name="enc_cleartext_desc">Nachrichten in diesem %1$s werden im Klartext gesendet und empfangen.</string>
     <string name="enc_active">Aktiv: </string>
-    <string name="enc_age_dormant_key">+AGE ist aktiv und verschlüsselt hier die Nachrichten. Dein gespeicherter %1$s-Schlüssel bleibt erhalten, wird aber nicht genutzt, solange +AGE eingeschaltet ist.</string>
     <string name="enc_safety_number">Sicherheitsnummer</string>
     <string name="enc_verify_match">Prüfe, ob dies mit dem übereinstimmt, was die Gegenseite sieht.</string>
     <string name="enc_cipher">Verfahren</string>
     <string name="enc_agm_desc">Authenticated Group Messaging, gemeinsam mit HexDroid. Ein zufälliger 256-Bit-Schlüssel, jede Nachricht authentifiziert verschlüsselt. Du teilst den Schlüssel.</string>
-    <string name="enc_age_desc">Authenticated Group Exchange.  Schlüssel werden automatisch ausgehandelt und rotieren vorwärts. Forward Secrecy für private Nachrichten.</string>
-    <string name="enc_fish_desc">Nutze FiSH nur, wenn die Gegenseite weder +AGM noch +AGE beherrscht.</string>
+    <string name="enc_fish_desc">Nutze FiSH nur, wenn die Gegenseite +AGM nicht beherrscht.</string>
     <string name="enc_otr_desc">Off-the-Record funktioniert mit irssi-otr, Pidgin und anderen OTR-Clients. Jedes Gespräch bekommt neue Schlüssel und bleibt privat, auch wenn dein Schlüssel später in fremde Hände gerät. Nichts vorher einzurichten: starte es, und der andere Client antwortet.</string>
     <string name="enc_otr_dormant_key">Off-the-Record ist an und verschlüsselt hier die Nachrichten. Dein gespeicherter %1$s-Schlüssel bleibt erhalten, wird aber erst nach dem Ende wieder benutzt.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1989,23 +1985,6 @@
     <string name="enc_regen_confirm">Neuen Schlüssel erzeugen? Der aktuelle Schlüssel funktioniert sofort nicht mehr und die Gegenseite muss den neuen importieren.</string>
     <string name="enc_clear_confirm">Verschlüsselung für diesen %1$s entfernen? Nachrichten werden dann im Klartext gesendet und empfangen.</string>
     <string name="enc_generate_key">Schlüssel erzeugen</string>
-    <string name="enc_age_safety_number">Deine +AGE-Sicherheitsnummer</string>
-    <string name="enc_copy_safety_number">Sicherheitsnummer kopieren</string>
-    <string name="enc_share_safety_desc">Teile diese, damit Kontakte bestätigen können, dass sie wirklich mit dir sprechen.</string>
-    <string name="enc_this_channel">Dieser Kanal</string>
-    <string name="enc_age_channel_how">+AGE verschlüsselt mit einem Gruppenschlüssel für diesen Kanal, den jedes Mitglied per Einladung erhält. Die Nachrichten jedes Mitglieds sind mit seiner eigenen Identität signiert, und der Schlüssel wechselt, wenn ein Mitglied geht.</string>
-    <string name="enc_age_query_how">+AGE führt einen kurzen Handshake aus und versiegelt dann jede Nachricht mit einem eigenen Schlüssel (Double Ratchet), sodass frühere Nachrichten geschützt bleiben, auch wenn ein späterer Schlüssel bekannt wird.</string>
-    <string name="enc_age_on_channel">+AGE ist für diesen Kanal an.</string>
-    <string name="enc_age_on_query">+AGE ist für dieses Privatgespräch an.</string>
-    <string name="enc_this_contact">Dieser Kontakt</string>
-    <string name="enc_no_identity">Für %1$s wurde noch keine +AGE-Identität gesehen. Sie wird automatisch angeheftet, sobald sie zum ersten Mal angekündigt wird (Trust on First Use); danach kannst du sie hier prüfen.</string>
-    <string name="enc_verified">Bestätigt.</string>
-    <string name="enc_pinned_unverified">Angeheftet, aber nicht bestätigt. Vergleiche dies mit dem, was %1$s vorliest, und bestätige dann.</string>
-    <string name="enc_mark_verified">Als bestätigt markieren</string>
-    <string name="enc_turn_off_age">+AGE ausschalten</string>
-    <string name="enc_age_enable_desc">Schalte hier identitätsbasierte (Ed25519), forward-secret (X25519/X3DH) Verschlüsselung ein. Schlüssel werden automatisch getauscht, sobald beide Seiten +AGE ankündigen.</string>
-    <string name="enc_turn_on_age">+AGE einschalten</string>
-    <string name="enc_age_unavailable">+AGE ist auf diesem Gerät nicht verfügbar.</string>
     <string name="enc_reveal_key">Schlüssel zum Teilen anzeigen</string>
     <string name="enc_key_bytes">Schlüssel (32 Byte, Base64)</string>
     <string name="enc_key_leak_warn">Wer diese Zeichenkette hat, kann Nachrichten für dieses Ziel entschlüsseln.</string>
@@ -2185,7 +2164,6 @@
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">Keine Treffer für \"%1$s\"</string>
-    <string name="vm_age_offer">%1$s möchte mit +AGE-Ende-zu-Ende-Verschlüsselung sprechen. Schalte sie im Schloss-Menü ein, um diese Unterhaltung zu verschlüsseln.</string>
     <string name="vm_sts_secure">STS: %1$s erfordert TLS - sichere Verbindung über Port %2$s</string>
     <string name="vm_turn_on_data">Bitte aktiviere WLAN oder mobile Daten, damit automatisch neu verbunden werden kann.</string>
     <string name="vm_conn_error">Verbindungsfehler: %1$s (Stacktrace im Logcat)</string>
@@ -2240,8 +2218,6 @@
     <string name="vm_reconnect_halted_auth">Automatische Wiederverbindung gestoppt: Authentifizierung fehlgeschlagen. Korrigiere die Zugangsdaten und verbinde dann manuell neu.</string>
     <string name="vm_status_auth_halted">Authentifizierung fehlgeschlagen — Wiederverbindung gestoppt</string>
     <string name="vm_sasl_keystore_invalid">SASL-Zugangsdaten nicht verfügbar. Der Schlüssel im Android-Keystore wurde ungültig (das kann nach einer Änderung von Biometrie oder Displaysperre passieren). Bitte gib dein SASL-Passwort in den Netzwerkeinstellungen erneut ein, um die Services-Authentifizierung wiederherzustellen.</string>
-    <string name="vm_age_key_warning">+AGE-WARNUNG: %1$s hat einen anderen Schlüssel (%2$s) angekündigt als den für diesen Nick angehefteten (%3$s). Nach einer Neuinstallation oder auf einem zweiten Gerät ist das normal, so sieht aber auch eine Nick-Übernahme aus. Die +AGE-Nachrichten werden ignoriert, bis du entscheidest. Prüfe den Fingerabdruck über einen anderen Weg und dann: /age trust %1$s  oder  /age reject %1$s</string>
-    <string name="vm_age_key_other_nick">+AGE-WARNUNG: %1$s hat einen Schlüssel (%2$s) angekündigt, der für einen anderen Nick angeheftet ist: %3$s. Wenn %3$s den Nick gewechselt hat, ist das normal, so sieht es aber auch aus, wenn %3$s den Nick von jemand anderem benutzt. Die +AGE-Nachrichten werden ignoriert, bis du entscheidest. Prüfe den Fingerabdruck über einen anderen Weg und dann: /age trust %1$s  oder  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Verwendung: /banlist #channel</string>
@@ -2252,7 +2228,6 @@
     <string name="vm_dcc_cert_changed">Das Secure-DCC-Zertifikat von %1$s ist nicht das bisherige, daher wurde die Verbindung abgelehnt: Vielleicht hat sich jemand anderes verbunden. Hat die Person neu installiert oder das Gerät gewechselt, tippe /dcc forget %1$s und versuche es erneut.</string>
     <string name="vm_dcc_cert_forgot">Secure-DCC-Zertifikat von %1$s vergessen. Das nächste wird behalten.</string>
     <string name="vm_dcc_cert_none">Für %1$s ist kein Secure-DCC-Zertifikat gespeichert.</string>
-    <string name="vm_age_send_failed">+AGE-Senden fehlgeschlagen; Nachricht nicht gesendet.</string>
     <string name="vm_ignoring">%1$s wird ignoriert</string>
     <string name="vm_unignored">%1$s wird nicht mehr ignoriert</string>
     <string name="vm_notif_muted">Benachrichtigungen für %1$s stummgeschaltet</string>
@@ -2561,7 +2536,6 @@
     <string name="core_reg_hint_invalid_code">(prüfe den Code aus der Bestätigungsnachricht noch einmal)</string>
     <string name="core_reg_hint_not_connected">(warte, bis die Verbindung vollständig steht, und versuche es dann erneut)</string>
     <string name="core_reg_hint_temp_unavailable">(versuche es später erneut)</string>
-    <string name="core_age_plaintext_refused">+AGE ist für %1$s aktiv, aber diese Nachricht war nicht verschlüsselt, daher wurde sie NICHT gesendet (Heidrun überträgt sie nicht im Klartext). Schalte +AGE hier aus, um normal zu chatten.</string>
     <string name="core_notice_not_encrypted">Eine Notice kann nicht verschlüsselt an %1$s gesendet werden; es wurde nichts gesendet. Sende sie stattdessen als Nachricht.</string>
     <string name="core_oversize_line_dropped">Eine übergroße eingehende IRC-Zeile (&gt;32 KiB) wurde verworfen. Die Verbindung bleibt bestehen; weitere Verwerfungen erfolgen stillschweigend.</string>
     <string name="core_sasl_handler_error">Fehler im SASL-Handler: %1$s</string>
@@ -2666,16 +2640,7 @@
     <string name="vm_bouncer_verb_discovered">erkannt</string>
     <string name="vm_bouncer_verb_state_changed">Status geändert</string>
 
-    <!-- IrcViewModel: +AGE encryption status and the /age command -->
-    <string name="vm_age_negotiating">+AGE-Verschlüsselung mit %1$s wird aufgebaut…</string>
-    <string name="vm_age_established">+AGE-Verschlüsselung mit %1$s aufgebaut. Nachrichten sind Ende-zu-Ende-verschlüsselt.</string>
-    <string name="vm_age_failed">+AGE-Verschlüsselung mit %1$s fehlgeschlagen: %2$s. Nachrichten sind NICHT verschlüsselt.</string>
-    <string name="vm_age_unreadable">Eine +AGE-Nachricht von %1$s konnte nicht entschlüsselt werden: Die verschlüsselte Unterhaltung mit ihnen ging auf dieser Seite verloren, etwa durch einen Neustart von Heidrun, oder passt nicht mehr zu ihrer. Sie wird neu aufgebaut. Bitte sie, die Nachricht erneut zu senden, sobald sie aufgebaut ist.</string>
-    <string name="vm_age_renewed">+AGE-Verschlüsselung mit %1$s wurde neu aufgebaut, da sie auf ihrer Seite verloren gegangen war. Nachrichten, die du ihnen kurz davor gesendet hast, sind möglicherweise nicht angekommen.</string>
-    <string name="vm_age_unavailable">+AGE ist in diesem Netzwerk nicht verfügbar.</string>
-    <string name="vm_age_none_pending">+AGE: keine Identitäten warten auf eine Entscheidung.</string>
-    <string name="vm_age_pending_list">+AGE wartet auf eine Entscheidung:</string>
-    <string name="vm_age_usage">Verwendung: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
+    <!-- IrcViewModel: Off-the-Record status -->
     <string name="vm_otr_started">Off-the-Record-Gespräch mit %1$s begonnen, noch nicht überprüft. Vergleiche die Fingerabdrücke oder stelle eine Frage, die nur die andere Person beantworten kann, unter Verschlüsselung oder mit /otr authq.</string>
     <string name="vm_otr_started_verified">Off-the-Record-Gespräch mit %1$s begonnen, überprüft.</string>
     <string name="vm_otr_key_replaced">Dein Off-the-Record-Schlüssel ließ sich nicht lesen, daher wurde ein neuer erstellt. Alle, mit denen du sprichst, sehen einen neuen Fingerabdruck: Sag es ihnen und verifiziere erneut.</string>
@@ -2712,10 +2677,6 @@
     <string name="otr_state_verified">verschlüsselt und überprüft</string>
     <string name="otr_state_finished">von der anderen Seite beendet</string>
     <string name="otr_state_plain">nicht verschlüsselt</string>
-    <string name="vm_age_trusted">+AGE: Der neue Schlüssel von %1$s wurde angeheftet. Die Nachrichten dieses Nicks werden wieder verifiziert.</string>
-    <string name="vm_age_rejected">+AGE: Der neue Schlüssel von %1$s wurde verworfen; der zuvor angeheftete Schlüssel bleibt maßgeblich.</string>
-    <string name="vm_age_nothing_pending">+AGE: nichts ausstehend für %1$s.</string>
-    <string name="vm_age_still_keying">+AGE für %1$s tauscht noch Schlüssel mit den anderen +AGE-Mitgliedern aus. Deine Nachricht wurde NICHT gesendet. Versuche es gleich erneut.</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
     <string name="vm_key_empty">Der Schlüssel ist leer</string>
@@ -2858,7 +2819,6 @@
     <string name="catalogue_uses_files">eine Datei, die du wählst</string>
     <string name="catalogue_uses_notify">Benachrichtigungen</string>
     <string name="catalogue_uses_raw">rohe IRC-Zeilen</string>
-    <string name="catalogue_uses_age">verschlüsselte Spielnachrichten</string>
     <string name="catalogue_repos">Repositorys</string>
     <string name="catalogue_remove_repo">Repository %1$s entfernen</string>
     <string name="catalogue_repo_url">Adresse der index.json eines Repositorys</string>
@@ -2977,7 +2937,6 @@
     <string name="chat_bot_prefix">"[Bot] "</string>
     <string name="chat_oper_prefix">"[Oper] "</string>
     <string name="chat_enc_agm_prefix">[verschlüsselt]</string>
-    <string name="chat_enc_age_prefix">[verschlüsselt, Forward Secrecy]</string>
     <string name="chat_enc_fish_prefix">[schwache Verschlüsselung]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[unverschlüsselt]</string>
@@ -3264,7 +3223,6 @@
     <string name="cmd_unpin">Diese Unterhaltung lösen</string>
     <string name="cmd_pin_not_here">Nur Kanäle und Queries lassen sich anheften; der Server-Puffer steht immer zuerst.</string>
     <string name="cmd_clientcert">Die Zertifikate auflisten, mit denen soju dich anmeldet, oder eines entfernen (soju.im/client-cert)</string>
-    <string name="cmd_age">Geänderte +AGE-Identitäten prüfen: pending, trust oder reject</string>
     <string name="cmd_agm_key">+AGM-Schlüssel erzeugen, setzen, entfernen oder anzeigen</string>
     <string name="cmd_flip">Einen Tisch umwerfen</string>
     <string name="cmd_markread">Markiert einen Puffer als gelesen (IRCv3 read-marker)</string>
@@ -3468,7 +3426,6 @@
     <string name="setting_webpush_no_distributor">Kein Push-Verteiler installiert. Installiere einen (zum Beispiel ntfy), um dies zu nutzen.</string>
     <string name="setting_webpush_distributor_current">%1$s (in Verwendung)</string>
     <string name="vm_webpush_failed">Push-Benachrichtigungen: Der Server hat das Abonnement abgelehnt (%1$s: %2$s).</string>
-    <string name="vm_age_no_action">Aktionen (/me) können nicht gesendet werden, solange +AGE für %1$s aktiv ist; es wurde nichts gesendet.</string>
     <string name="notif_reply">Antworten</string>
     <string name="notif_reply_hint">Antworten…</string>
     <string name="notif_quit">Trennen</string>

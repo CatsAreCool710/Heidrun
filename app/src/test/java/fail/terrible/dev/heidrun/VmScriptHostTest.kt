@@ -289,15 +289,8 @@ class VmScriptHostTest : VmTest() {
     }
 
     @Test
-    fun ageProtocolLinesAndTheAppsLanguage() {
+    fun theAppsLanguageButNoPassword() {
         val h = app()
-        val wire = fail.terrible.dev.heidrun.crypto.AgeWire
-        assertTrue(wire.isWireLine("AGE MSG #c 0a1b2c3d 0 7 QUJDREVGR0hJSktMTU5PUA=="))
-        assertTrue(wire.isWireLine("AGE FRAG f1 1/2 QUJD"))
-        // The verb alone doesn't make it one: this is someone's text.
-        assertFalse(wire.isWireLine("AGE MSG abc"))
-        assertFalse(wire.isWireLine("AGE of empires"))
-        assertFalse(wire.isWireLine("hello"))
         assertTrue(h.vm.scriptSetting("lang")!!.isNotEmpty())
         assertNull(h.vm.scriptSetting("password"))
     }

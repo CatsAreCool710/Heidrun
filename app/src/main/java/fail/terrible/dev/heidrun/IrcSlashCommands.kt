@@ -513,8 +513,8 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 return
             }
             val origin = currentBuffer
-            // Never in the clear to an encrypted conversation: one with +AGE or Off-the-Record,
-            // which carry no notice, is refused and says so here; one with a key goes on its
+            // Never in the clear to an encrypted conversation: one with Off-the-Record, which
+            // carries no notice, is refused and says so here; one with a key goes on its
             // own, encrypted for it; the plain ones still go together.
             val targets = target.split(',').filter { it.isNotBlank() }
             // Where +AGE or +AGM was on before both were removed, it's said, once, instead.

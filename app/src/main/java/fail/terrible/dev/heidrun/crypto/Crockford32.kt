@@ -20,9 +20,8 @@
 package fail.terrible.dev.heidrun.crypto
 
 /**
- * Crockford base32 for safety numbers, shared by the per-key fingerprints ([E2eFingerprint]) and
- * +AGE identities ([AgeFingerprint]). No 0/1/I/O, so it reads aloud unambiguously; emitted
- * MSB-first.
+ * Crockford base32 for safety numbers, used by the per-key fingerprints ([E2eFingerprint]).
+ * No 0/1/I/O, so it reads aloud unambiguously; emitted MSB-first.
  */
 object Crockford32 {
 

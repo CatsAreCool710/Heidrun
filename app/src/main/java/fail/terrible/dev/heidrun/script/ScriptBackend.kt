@@ -165,7 +165,7 @@ interface EngineCallbacks {
     /** Mount a script-built view tree onto the active surface (rendered by ScriptSurface). */
     fun mountView(view: ScriptView)
 
-    /** Call a host capability namespace (e.g. `age.*`, `media.*`). Sync, returns a string
+    /** Call a host capability namespace (e.g. `media.*`, `screen.*`). Sync, returns a string
      *  (lists come back space-joined). Async results arrive back as SIGNAL events. */
     fun capability(name: String, args: List<String>): String
 }

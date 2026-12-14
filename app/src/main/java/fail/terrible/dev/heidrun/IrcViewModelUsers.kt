@@ -383,9 +383,6 @@ internal fun IrcViewModel.removeNickFromChannel(netId: String, chanKey: String, 
     chanNickStatus[chanKey]?.remove(fold)
     if (chanNickCase[chanKey]?.isEmpty() == true) chanNickCase.remove(chanKey)
     if (chanNickStatus[chanKey]?.isEmpty() == true) chanNickStatus.remove(chanKey)
-    // +AGE: tell the bridge, which reports it to scripts and rekeys an encrypted chat channel.
-    // Unconditional, as for joins: a scripted game channel never sets the chat +AGE pref.
-    ageBridges[netId]?.onMemberLeft(chanKey.removePrefix("$netId::"), nick)
 }
 
 internal fun IrcViewModel.setNicklistState(netId: String, chanKey: String) {

@@ -1133,7 +1133,6 @@
     <string name="chat_show_less">간략히 보기</string>
     <string name="chat_not_delivered">전달되지 않음</string>
     <string name="chat_mentions_you">나를 멘션함</string>
-    <string name="chat_sending">보내는 중</string>
     <string name="chat_status_read">읽음</string>
     <string name="vm_multiline_rejected">서버가 메시지를 거부했습니다 (%1$s): %2$s</string>
     <string name="network_edit_cap_also">%1$s도 함께 요청함</string>
@@ -1426,7 +1425,6 @@
     <string name="chat_replying_to">%1$s에 답장</string>
     <string name="chat_cd_encryption_configured">암호화 설정됨 (%1$s, %2$s)</string>
     <string name="chat_cd_otr">Off-the-Record, %1$s</string>
-    <string name="chat_cd_age_on">암호화 켜짐 (+AGE)</string>
     <string name="chat_cd_upload_file">서버에 파일 업로드</string>
     <string name="chat_reply_to">%1$s에게 답장</string>
     <string name="chat_delete_message">메시지 삭제</string>
@@ -1963,13 +1961,11 @@
     <string name="enc_kind_query">개인 대화</string>
     <string name="enc_cleartext_desc">이 %1$s의 메시지는 평문으로 주고받습니다.</string>
     <string name="enc_active">활성: </string>
-    <string name="enc_age_dormant_key">+AGE가 켜져 있어 여기 메시지를 암호화합니다. 저장된 %1$s 키는 유지되지만 +AGE를 끌 때까지 사용되지 않습니다.</string>
     <string name="enc_safety_number">보안 번호</string>
     <string name="enc_verify_match">상대방에게 보이는 값과 일치하는지 확인하세요.</string>
     <string name="enc_cipher">암호 방식</string>
     <string name="enc_agm_desc">HexDroid와 함께 쓰는 Authenticated Group Messaging입니다. 무작위 256비트 키 하나로 메시지마다 인증 암호화합니다. 키는 직접 공유합니다.</string>
-    <string name="enc_age_desc">Authenticated Group Exchange.  키가 자동으로 협상되고 앞으로 교체됩니다. 개인 메시지에 순방향 비밀성을 제공합니다.</string>
-    <string name="enc_fish_desc">상대가 +AGM이나 +AGE를 지원하지 않을 때만 FiSH를 사용하세요.</string>
+    <string name="enc_fish_desc">상대가 +AGM을 지원하지 않을 때만 FiSH를 사용하세요.</string>
     <string name="enc_otr_desc">Off-the-Record는 irssi-otr, Pidgin 등 OTR 클라이언트와 함께 쓸 수 있습니다. 대화마다 새 키를 쓰므로 나중에 키를 빼앗겨도 대화는 비공개로 남습니다. 미리 설정할 것은 없습니다. 시작하면 상대 클라이언트가 응답합니다.</string>
     <string name="enc_otr_dormant_key">Off-the-Record가 켜져 있어 여기 메시지를 암호화합니다. 저장된 %1$s 키는 남아 있지만 끝날 때까지 쓰이지 않습니다.</string>
     <string name="enc_otr_state_label">Off-the-Record: %1$s</string>
@@ -1989,23 +1985,6 @@
     <string name="enc_regen_confirm">새 키를 생성할까요? 현재 키는 즉시 사용할 수 없게 되며 상대방이 새 키를 가져와야 합니다.</string>
     <string name="enc_clear_confirm">이 %1$s의 암호화를 해제할까요? 메시지를 평문으로 주고받게 됩니다.</string>
     <string name="enc_generate_key">키 생성</string>
-    <string name="enc_age_safety_number">내 +AGE 보안 번호</string>
-    <string name="enc_copy_safety_number">보안 번호 복사</string>
-    <string name="enc_share_safety_desc">연락처가 실제로 나와 대화 중인지 확인할 수 있도록 이 값을 공유하세요.</string>
-    <string name="enc_this_channel">이 채널</string>
-    <string name="enc_age_channel_how">+AGE는 이 채널의 그룹 키로 암호화하며, 그 키는 초대를 통해 각 멤버와 공유됩니다. 각 멤버의 메시지는 자신의 신원으로 서명되며, 멤버가 나가면 키가 바뀝니다.</string>
-    <string name="enc_age_query_how">+AGE는 짧은 핸드셰이크 후 메시지마다 고유한 키로 봉인합니다(더블 래칫). 그래서 나중 키가 노출되어도 이전 메시지는 보호됩니다.</string>
-    <string name="enc_age_on_channel">이 채널에서 +AGE가 켜져 있습니다.</string>
-    <string name="enc_age_on_query">이 개인 대화에서 +AGE가 켜져 있습니다.</string>
-    <string name="enc_this_contact">이 연락처</string>
-    <string name="enc_no_identity">%1$s의 +AGE 신원이 아직 확인되지 않았습니다. 상대가 처음 알릴 때 자동으로 고정되며(첫 사용 시 신뢰), 그 뒤에 여기서 확인할 수 있습니다.</string>
-    <string name="enc_verified">확인됨.</string>
-    <string name="enc_pinned_unverified">고정되었지만 확인되지 않았습니다. %1$s이(가) 읽어 주는 값과 비교한 뒤 확인하세요.</string>
-    <string name="enc_mark_verified">확인됨으로 표시</string>
-    <string name="enc_turn_off_age">+AGE 끄기</string>
-    <string name="enc_age_enable_desc">여기서 신원 기반(Ed25519), 순방향 비밀성(X25519/X3DH) 암호화를 켭니다. 양쪽이 +AGE를 알리면 키가 자동으로 교환됩니다.</string>
-    <string name="enc_turn_on_age">+AGE 켜기</string>
-    <string name="enc_age_unavailable">이 기기에서는 +AGE를 사용할 수 없습니다.</string>
     <string name="enc_reveal_key">공유할 키 표시</string>
     <string name="enc_key_bytes">키 (32바이트, base64)</string>
     <string name="enc_key_leak_warn">이 문자열을 가진 사람은 누구나 이 대상의 메시지를 복호화할 수 있습니다.</string>
@@ -2185,7 +2164,6 @@
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">\"%1$s\"에 대한 결과가 없습니다</string>
-    <string name="vm_age_offer">%1$s이(가) +AGE 종단 간 암호화로 대화하려 합니다. 자물쇠 메뉴에서 켜면 이 대화가 암호화됩니다.</string>
     <string name="vm_sts_secure">STS: %1$s이(가) TLS를 요구합니다 - %2$s 포트로 보안 연결합니다</string>
     <string name="vm_turn_on_data">자동으로 재연결하려면 Wi-Fi나 모바일 데이터를 켜세요.</string>
     <string name="vm_conn_error">연결 오류: %1$s (스택 추적은 logcat에)</string>
@@ -2240,8 +2218,6 @@
     <string name="vm_reconnect_halted_auth">자동 재연결이 중단되었습니다: 인증에 실패했습니다. 인증 정보를 수정한 뒤 수동으로 재연결하세요.</string>
     <string name="vm_status_auth_halted">인증 실패 — 재연결 중단</string>
     <string name="vm_sasl_keystore_invalid">SASL 인증 정보를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). services 인증을 복구하려면 네트워크 설정에서 SASL 비밀번호를 다시 입력하세요.</string>
-    <string name="vm_age_key_warning">+AGE 경고: %1$s이(가) 해당 닉에 고정된 키(%3$s)와 다른 키(%2$s)를 알렸습니다. 재설치 후나 두 번째 기기에서는 정상이지만, 닉 탈취도 이와 똑같이 보입니다. 결정하실 때까지 이 사용자의 +AGE 메시지는 무시됩니다. 다른 경로로 지문을 확인한 뒤: /age trust %1$s  또는  /age reject %1$s</string>
-    <string name="vm_age_key_other_nick">+AGE 경고: %1$s이(가) 다른 닉 %3$s에 고정된 키(%2$s)를 알렸습니다. %3$s이(가) 닉을 바꾼 경우에는 정상이지만, %3$s이(가) 다른 사람의 닉을 쓰는 경우도 이와 똑같이 보입니다. 결정하실 때까지 이 사용자의 +AGE 메시지는 무시됩니다. 다른 경로로 지문을 확인한 뒤: /age trust %1$s  또는  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">사용법: /banlist #channel</string>
@@ -2252,7 +2228,6 @@
     <string name="vm_dcc_cert_changed">%1$s의 보안 DCC 인증서가 이전 것과 달라 연결을 거부했습니다. 다른 사람이 연결했을 수 있습니다. 다시 설치했거나 기기를 바꿨다면 /dcc forget %1$s를 입력하고 다시 시도하세요.</string>
     <string name="vm_dcc_cert_forgot">%1$s의 보안 DCC 인증서를 지웠습니다. 다음에 쓰는 것을 기억합니다.</string>
     <string name="vm_dcc_cert_none">%1$s의 보안 DCC 인증서는 저장되어 있지 않습니다.</string>
-    <string name="vm_age_send_failed">+AGE 전송에 실패했습니다. 메시지를 보내지 않았습니다.</string>
     <string name="vm_ignoring">%1$s을(를) 무시합니다</string>
     <string name="vm_unignored">%1$s 무시를 해제했습니다</string>
     <string name="vm_notif_muted">%1$s의 알림을 음소거했습니다</string>
@@ -2561,7 +2536,6 @@
     <string name="core_reg_hint_invalid_code">(인증 메시지에 있는 코드를 다시 확인하세요)</string>
     <string name="core_reg_hint_not_connected">(완전히 연결될 때까지 기다렸다가 다시 시도하세요)</string>
     <string name="core_reg_hint_temp_unavailable">(나중에 다시 시도하세요)</string>
-    <string name="core_age_plaintext_refused">%1$s에 +AGE가 켜져 있지만 이 메시지는 암호화되지 않아 전송하지 않았습니다 (Heidrun는 평문으로 내보내지 않습니다). 평소처럼 대화하려면 여기서 +AGE를 끄세요.</string>
     <string name="core_notice_not_encrypted">%1$s에는 알림을 암호화해 보낼 수 없어 아무것도 보내지 않았습니다. 대신 메시지로 보내세요.</string>
     <string name="core_oversize_line_dropped">너무 큰 수신 IRC 줄을 버렸습니다 (32KiB 초과). 연결은 유지되며, 이후 폐기는 알리지 않습니다.</string>
     <string name="core_sasl_handler_error">SASL 처리 오류: %1$s</string>
@@ -2666,16 +2640,7 @@
     <string name="vm_bouncer_verb_discovered">검색됨</string>
     <string name="vm_bouncer_verb_state_changed">상태 변경됨</string>
 
-    <!-- IrcViewModel: +AGE encryption status and the /age command -->
-    <string name="vm_age_negotiating">%1$s과(와) +AGE 암호화를 설정하는 중…</string>
-    <string name="vm_age_established">%1$s과(와) +AGE 암호화를 설정했습니다. 메시지가 종단 간 암호화됩니다.</string>
-    <string name="vm_age_failed">%1$s과(와)의 +AGE 암호화에 실패했습니다: %2$s. 메시지가 암호화되지 않았습니다.</string>
-    <string name="vm_age_unreadable">%1$s 님의 +AGE 메시지를 해독하지 못했습니다. 이쪽에서 암호화된 대화가 사라졌거나(Heidrun이 다시 시작될 때 등) 상대의 것과 더 이상 맞지 않습니다. 다시 설정하는 중입니다. 설정되면 다시 보내 달라고 요청하세요.</string>
-    <string name="vm_age_renewed">상대 쪽에서 사라져 %1$s과(와) +AGE 암호화를 다시 설정했습니다. 직전에 보낸 메시지는 전달되지 않았을 수 있습니다.</string>
-    <string name="vm_age_unavailable">이 네트워크에서는 +AGE를 사용할 수 없습니다.</string>
-    <string name="vm_age_none_pending">+AGE: 결정을 기다리는 신원이 없습니다.</string>
-    <string name="vm_age_pending_list">+AGE 결정 대기 중:</string>
-    <string name="vm_age_usage">사용법: /age trust &lt;nick&gt; | /age reject &lt;nick&gt; | /age pending</string>
+    <!-- IrcViewModel: Off-the-Record status -->
     <string name="vm_otr_started">%1$s 님과 Off-the-Record 대화를 시작했습니다. 아직 확인되지 않았습니다. 암호화 화면이나 /otr authq로 지문을 비교하거나 상대만 아는 것을 물어보세요.</string>
     <string name="vm_otr_started_verified">%1$s 님과 Off-the-Record 대화를 시작했습니다. 확인되었습니다.</string>
     <string name="vm_otr_key_replaced">Off-the-Record 키를 읽지 못해 새 키를 만들었습니다. 대화 상대에게 새 지문이 보입니다. 알리고 다시 확인하세요.</string>
@@ -2712,10 +2677,6 @@
     <string name="otr_state_verified">암호화되고 확인됨</string>
     <string name="otr_state_finished">상대가 끝냄</string>
     <string name="otr_state_plain">암호화 안 됨</string>
-    <string name="vm_age_trusted">+AGE: %1$s의 새 키를 고정했습니다. 이 사용자의 메시지가 다시 검증됩니다.</string>
-    <string name="vm_age_rejected">+AGE: %1$s의 새 키를 버렸습니다. 이전에 고정한 키가 계속 유효합니다.</string>
-    <string name="vm_age_nothing_pending">+AGE: %1$s에 대해 대기 중인 항목이 없습니다.</string>
-    <string name="vm_age_still_keying">%1$s의 +AGE가 아직 다른 +AGE 참여자와 키를 교환하는 중입니다. 메시지를 보내지 않았습니다. 잠시 후 다시 시도하세요.</string>
 
     <!-- IrcViewModel: encryption key and passphrase import -->
     <string name="vm_key_empty">키가 비어 있습니다</string>
@@ -2858,7 +2819,6 @@
     <string name="catalogue_uses_files">내가 고른 파일</string>
     <string name="catalogue_uses_notify">알림</string>
     <string name="catalogue_uses_raw">원시 IRC 줄</string>
-    <string name="catalogue_uses_age">암호화된 게임 메시지</string>
     <string name="catalogue_repos">저장소</string>
     <string name="catalogue_remove_repo">저장소 %1$s 제거</string>
     <string name="catalogue_repo_url">저장소 index.json의 주소</string>
@@ -2977,7 +2937,6 @@
     <string name="chat_bot_prefix">"[봇] "</string>
     <string name="chat_oper_prefix">"[운영자] "</string>
     <string name="chat_enc_agm_prefix">[암호화됨]</string>
-    <string name="chat_enc_age_prefix">[암호화됨, 전방 보안]</string>
     <string name="chat_enc_fish_prefix">[약한 암호화]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
     <string name="chat_not_encrypted_prefix">[암호화 안 됨]</string>
@@ -3264,7 +3223,6 @@
     <string name="cmd_unpin">이 대화 고정 해제</string>
     <string name="cmd_pin_not_here">채널과 쿼리만 고정할 수 있습니다. 서버 버퍼는 항상 처음입니다.</string>
     <string name="cmd_clientcert">soju 로그인에 쓰는 인증서 목록 보기 또는 등록 해제(soju.im/client-cert)</string>
-    <string name="cmd_age">변경된 +AGE 신원 검토: pending, trust, reject</string>
     <string name="cmd_agm_key">+AGM 암호화 키 만들기, 설정, 지우기, 보기</string>
     <string name="cmd_flip">테이블 뒤엎기</string>
     <string name="cmd_markread">버퍼를 읽음으로 표시합니다 (IRCv3 read-marker)</string>
@@ -3468,7 +3426,6 @@
     <string name="setting_webpush_no_distributor">설치된 푸시 배포자가 없습니다. 사용하려면 ntfy 같은 앱을 설치하세요.</string>
     <string name="setting_webpush_distributor_current">%1$s(사용 중)</string>
     <string name="vm_webpush_failed">푸시 알림: 서버가 구독을 거부했습니다 (%1$s: %2$s).</string>
-    <string name="vm_age_no_action">%1$s에서 +AGE가 켜져 있는 동안에는 액션(/me)을 보낼 수 없어 아무것도 보내지 않았습니다.</string>
     <string name="notif_reply">답장</string>
     <string name="notif_reply_hint">답장…</string>
     <string name="notif_quit">연결 끊기</string>

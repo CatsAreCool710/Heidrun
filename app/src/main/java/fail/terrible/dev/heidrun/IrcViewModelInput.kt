@@ -316,7 +316,7 @@ private suspend fun IrcViewModel.runSingleInput(
             onRest(restLines, currentKey)
             return
         }
-        val cmdLine = strippedForCommandCheck.drop(1).trim()
+        val cmdLine = SlashInput.spaceAfterVerb(strippedForCommandCheck.drop(1).trim())
         val cmd = cmdLine.substringBefore(' ').lowercase()
 
         // Records a typed /join so the JOIN handler switches to the channel even during

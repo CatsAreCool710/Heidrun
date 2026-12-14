@@ -183,7 +183,8 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         "me" -> {
             val msg = parts.drop(1).joinToString(" ")
             val target = if (currentBuffer == "*server*") return else currentBuffer
-            sendRaw("PRIVMSG $target :\u0001ACTION $msg\u0001")
+            // Through ctcp(), so a key or Off-the-Record encrypts it, as for a message.
+            ctcp(target, "ACTION $msg")
         }
         "amsg" -> {
             val msg = typedFrom(1).trim()

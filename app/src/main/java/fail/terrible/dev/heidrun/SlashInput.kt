@@ -56,6 +56,15 @@ internal object SlashInput {
         return VERB.matches(verb)
     }
 
+    /**
+     * [cmdLine], a command without its slash, with a tab after the verb made a space: [isCommand]
+     * ends the verb at a tab too, so "/me", a tab and text is /me, not a verb no handler knows.
+     */
+    fun spaceAfterVerb(cmdLine: String): String {
+        val end = cmdLine.indexOfFirst { it == ' ' || it == '\t' }
+        return if (end >= 0 && cmdLine[end] == '\t') cmdLine.replaceRange(end, end + 1, " ") else cmdLine
+    }
+
     /** [raw] with the first slash removed, for the "//" escape. Formatting codes before it are kept. */
     fun unescape(raw: String): String {
         val idx = raw.indexOf('/')

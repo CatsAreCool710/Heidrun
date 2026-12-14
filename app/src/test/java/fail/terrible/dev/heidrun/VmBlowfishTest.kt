@@ -104,6 +104,28 @@ class VmBlowfishTest : VmTest() {
     }
 
     @Test
+    fun anActionWithATabAfterTheCommandIsEncrypted() {
+        // A tab after /me, as a paste or an input method may put there, is still /me, so the
+        // key encrypts it, and the same holds for the core's own /me.
+        val h = app(network = { channel("#c", "bob") }, profile = { copy(autoJoin = listOf(fail.terrible.dev.heidrun.data.AutoJoinChannel("#c"))) })
+        h.waitFor { h.buffer("#c") != null }
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "sekrit key")
+        h.vm.sendInput("/me\tsecret plan", h.vm.bufKey(h.netId, "#c"))
+        // An action goes as fishlim sends one: the encrypted text inside the CTCP framing.
+        val line = h.sent { it.startsWith("PRIVMSG #c :") }
+        assertTrue(line, line.startsWith("PRIVMSG #c :\u0001ACTION +OK *"))
+        assertTrue(h.server.pending().toString(), h.server.pending().none { "secret" in it })
+        h.waitFor { h.buffer("#c")!!.messages.any { it.isAction && it.text == "secret plan" } }
+
+        val client = h.vm.runtimes[h.netId]!!.client
+        h.suspending { client.handleSlashCommand("me other plan", "#c") }
+        h.waitFor { h.server.pending().count { it.startsWith("PRIVMSG #c :") } == 2 }
+        val sent = h.server.pending().filter { it.startsWith("PRIVMSG #c :") }
+        assertTrue(sent.toString(), sent.all { it.startsWith("PRIVMSG #c :\u0001ACTION +OK *") })
+        assertTrue(h.server.pending().toString(), h.server.pending().none { "plan" in it })
+    }
+
+    @Test
     fun ecbIsReadOnceChosen() {
         val h = app(
             network = { channel("#c", "bob") },

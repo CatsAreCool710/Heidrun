@@ -103,6 +103,9 @@ class E2eCodec(
         return Result(pt, detected, Outcome.DECRYPTED)
     }
 
+    /** The scheme of [target]'s key, or null when it has none. */
+    fun schemeFor(target: String): E2eScheme? = keyStore.get(networkId, target)?.scheme
+
     /** Used by the management UI for displaying the channel's safety number. */
     fun fingerprintFor(target: String): String? {
         val entry = keyStore.get(networkId, target) ?: return null

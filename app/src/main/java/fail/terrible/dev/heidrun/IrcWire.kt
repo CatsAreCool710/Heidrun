@@ -273,6 +273,68 @@ internal fun ctcpActionBody(text: String): String? {
  */
 internal fun monotonicMs(): Long = System.nanoTime() / 1_000_000L
 
+/**
+ * Payload budget in UTF-8 bytes for one PRIVMSG to [target] on a server whose lines are [linelen]
+ * long, sent as [nick]: the line less an estimate of the prefix and CRLF. For a FiSH key
+ * ([scheme]) the budget is solved for the plaintext, since splitting on the ciphertext would
+ * break decryption.
+ */
+internal fun lineTextBudget(linelen: Int, nick: String, target: String, scheme: fail.terrible.dev.heidrun.crypto.E2eScheme?): Int {
+    // What the server adds around the text when it passes it on:
+    // ":nick!user@host PRIVMSG <target> :" and CRLF. The host is unknown here, so a cloak's
+    // usual 63, and a user's 10; a long nick or channel name leaves less room.
+    val overhead = 1 + nick.length + 1 + 10 + 1 + 63 + " PRIVMSG ".length + target.toByteArray(Charsets.UTF_8).size + 2 + 2
+    val baseBudget = (linelen - overhead).coerceIn(200, linelen - 10)
+    return when (scheme) {
+        fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH ->
+            ((baseBudget - 5) * 3 / 4) - 15 - 2          // "+OK *" + base64(8 IV + P + <=7 pad)
+        // OTR splits its own ciphertext into fragments that fit a line.
+        fail.terrible.dev.heidrun.crypto.E2eScheme.OTR, null -> baseBudget
+    }.coerceAtLeast(64)
+}
+
+/**
+ * Split a message into chunks that don't exceed [maxLen] bytes (UTF-8).
+ *
+ * Uses a single-pass byte-slice strategy instead of repeated toByteArray() calls,
+ * keeping allocations O(n) regardless of how many chunks the message produces.
+ * Tries to split on a word boundary (space) when one falls in the back half of a chunk.
+ */
+internal fun splitMessageText(text: String, maxLen: Int): List<String> {
+    val bytes = text.toByteArray(Charsets.UTF_8)
+    if (bytes.size <= maxLen) return listOf(text)
+
+    val chunks = mutableListOf<String>()
+    var byteOffset = 0
+
+    while (byteOffset < bytes.size) {
+        val remaining = bytes.size - byteOffset
+        if (remaining <= maxLen) {
+            chunks.add(String(bytes, byteOffset, remaining, Charsets.UTF_8))
+            break
+        }
+
+        // End candidate: maxLen bytes from current offset.
+        var end = byteOffset + maxLen
+
+        // Walk back to a UTF-8 character boundary (continuation bytes start with 10xxxxxx).
+        while (end > byteOffset && (bytes[end].toInt() and 0xC0) == 0x80) end--
+
+        // Decode the candidate slice to find a word-boundary split point.
+        val slice = String(bytes, byteOffset, end - byteOffset, Charsets.UTF_8)
+        val lastSpace = slice.lastIndexOf(' ')
+        val chunk = if (lastSpace > slice.length / 2) slice.substring(0, lastSpace) else slice
+
+        chunks.add(chunk.trimEnd())
+        // Advance byte offset by the exact byte count of the chunk we actually kept.
+        byteOffset += chunk.toByteArray(Charsets.UTF_8).size
+        // Skip any leading whitespace at the new offset to avoid empty chunks.
+        while (byteOffset < bytes.size && bytes[byteOffset] == ' '.code.toByte()) byteOffset++
+    }
+
+    return chunks.filter { it.isNotEmpty() }
+}
+
 /** Split [text] into pieces of at most [maxBytes] UTF-8 bytes, never mid-codepoint. */
 internal fun splitByUtf8Bytes(text: String, maxBytes: Int): List<String> {
     val bytes = text.toByteArray(Charsets.UTF_8)

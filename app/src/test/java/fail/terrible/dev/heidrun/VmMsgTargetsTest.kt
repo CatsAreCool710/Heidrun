@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -42,5 +43,60 @@ class VmMsgTargetsTest : VmTest() {
         val h = app()
         h.vm.sendInput("/msg bob,carol hi", serverKey(h.netId))
         h.sent { it == "PRIVMSG bob,carol :hi" }
+    }
+
+    private val longText = (1..150).joinToString(" ") { "word$it" }
+
+    /** The texts sent with [prefix], once they add up to as much as [longText]. */
+    private fun VmHarness.pieces(prefix: String): List<String> {
+        fun all() = server.pending().filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }
+        waitFor { all().joinToString(" ").length >= longText.length }
+        return all()
+    }
+
+    private fun VmHarness.checkPieces(prefix: String, target: String) {
+        val parts = pieces(prefix)
+        assertTrue("${parts.size} parts", parts.size >= 2)
+        for (p in parts) assertTrue("${p.toByteArray().size} bytes", p.toByteArray(Charsets.UTF_8).size <= vm.outgoingByteBudget(netId, target))
+        assertEquals(longText, parts.joinToString(" "))
+    }
+
+    @Test
+    fun aLongMsgIsSplitToFitALine() {
+        val h = app(profile = { copy(sendPace = SendPace.OFF) })
+        h.vm.sendInput("/msg bob $longText", serverKey(h.netId))
+        h.checkPieces("PRIVMSG bob :", "bob")
+    }
+
+    @Test
+    fun aLongNoticeIsSplitToFitALine() {
+        val h = app(profile = { copy(sendPace = SendPace.OFF) })
+        h.vm.sendInput("/notice bob $longText", serverKey(h.netId))
+        h.checkPieces("NOTICE bob :", "bob")
+    }
+
+    @Test
+    fun aLongAmsgIsSplitToFitALine() {
+        val h = app(profile = { copy(sendPace = SendPace.OFF) })
+        h.join("#c", "alice")
+        h.vm.sendInput("/amsg $longText", serverKey(h.netId))
+        h.checkPieces("PRIVMSG #c :", "#c")
+    }
+
+    @Test
+    fun aLongMsgWithAKeyIsSplitSoEachPieceStillFits() {
+        val h = app(profile = { copy(sendPace = SendPace.OFF) })
+        h.join("#c", "alice")
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "a long enough passphrase")
+        h.vm.sendInput("/msg #c $longText", serverKey(h.netId))
+        // Each piece encrypted on its own, and short enough that the server, adding our prefix,
+        // passes it on whole: a cut ciphertext doesn't decrypt at all.
+        h.waitFor { h.server.pending().count { it.startsWith("PRIVMSG #c :+OK ") } >= 2 }
+        val nick = h.vm.state.value.connections[h.netId]?.myNick.orEmpty()
+        val prefix = 1 + nick.length + 1 + 10 + 1 + 63 + 1
+        for (line in h.server.pending().filter { it.startsWith("PRIVMSG #c :") }) {
+            assertTrue(line, line.startsWith("PRIVMSG #c :+OK "))
+            assertTrue("${line.length} long", prefix + line.toByteArray(Charsets.UTF_8).size + 2 <= 512)
+        }
     }
 }

@@ -368,6 +368,13 @@ class IrcClient(val config: IrcConfig) {
     internal fun sendRefused(target: String): Boolean =
         !isChannelName(target) && otr?.state(target) == fail.terrible.dev.heidrun.crypto.OtrBridge.State.FINISHED
 
+    /**
+     * Bytes of text one PRIVMSG or NOTICE to [target] can carry and still reach it whole, once
+     * the server adds our prefix: for a key, before it's encrypted. See [lineTextBudget].
+     */
+    internal fun textByteBudget(target: String): Int =
+        lineTextBudget(serverLinelen ?: 512, currentNick, target, e2eCodec?.schemeFor(target))
+
     companion object {
         /** Pre-allocated CRLF terminator reused on every line send to avoid a ByteArray allocation per write. */
         private val CRLF = "\r\n".toByteArray(Charsets.US_ASCII)

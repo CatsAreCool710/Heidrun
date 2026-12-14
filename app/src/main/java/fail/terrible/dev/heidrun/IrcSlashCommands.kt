@@ -97,13 +97,18 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val targets = target.split(',').filter { it.isNotBlank() }
             // Shown only for those it goes to: one refused says so, and isn't shown as sent.
             val sentTo = targets.filterNot { sendRefused(it) }
-            if (targets.size > privmsgTargetMax) {
-                for (group in targets.chunked(privmsgTargetMax)) privmsg(group.joinToString(","), msg, suppressEcho = true)
-            } else {
-                privmsg(target, msg, suppressEcho = true)
-            }
-            if (sentTo.isNotEmpty()) {
-                commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = sentTo.joinToString(","), text = msg))
+            // In pieces that fit a line to every target, so the server doesn't cut it, and a
+            // key's ciphertext isn't cut where it can't be read at all.
+            val budget = targets.minOfOrNull { textByteBudget(it) } ?: textByteBudget(target)
+            for (piece in splitMessageText(msg, budget)) {
+                if (targets.size > privmsgTargetMax) {
+                    for (group in targets.chunked(privmsgTargetMax)) privmsg(group.joinToString(","), piece, suppressEcho = true)
+                } else {
+                    privmsg(target, piece, suppressEcho = true)
+                }
+                if (sentTo.isNotEmpty()) {
+                    commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = sentTo.joinToString(","), text = piece))
+                }
             }
         }
         // /query <nick> [message] - open a PM buffer with a user (buffer switching handled in ViewModel)
@@ -116,7 +121,8 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 return
             }
             val msg = typedFrom(2).trim()
-            if (msg.isNotBlank()) privmsg(target, msg)
+            // In pieces that each fit a line, as typed text goes.
+            if (msg.isNotBlank()) for (piece in splitMessageText(msg, textByteBudget(target))) privmsg(target, piece)
             // Signal the ViewModel to open/focus the query buffer via a fake incoming event.
             commandEvents.trySend(IrcEvent.OpenQueryBuffer(target))
         }
@@ -199,18 +205,21 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             }
             for (chan in joinedChannelCases.values.toList()) {
                 val refused = sendRefused(chan)
-                privmsg(chan, msg)
-                // Echo locally only if the server won't reflect it back via echo-message, and it went.
-                if (!hasCap("echo-message") && !refused) {
-                    commandEvents.send(
-                        IrcEvent.ChatMessage(
-                            from = currentNick,
-                            target = chan,
-                            text = msg,
-                            isPrivate = false,
-                            timeMs = System.currentTimeMillis()
+                // In pieces that each fit a line in that channel, as typed text goes.
+                for (piece in splitMessageText(msg, textByteBudget(chan))) {
+                    privmsg(chan, piece)
+                    // Echo locally only if the server won't reflect it back via echo-message, and it went.
+                    if (!hasCap("echo-message") && !refused) {
+                        commandEvents.send(
+                            IrcEvent.ChatMessage(
+                                from = currentNick,
+                                target = chan,
+                                text = piece,
+                                isPrivate = false,
+                                timeMs = System.currentTimeMillis()
+                            )
                         )
-                    )
+                    }
                 }
             }
         }
@@ -222,19 +231,22 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             }
             for (chan in joinedChannelCases.values.toList()) {
                 val refused = sendRefused(chan)
-                ctcp(chan, "ACTION $msg")
-                // Echo locally only if the server won't reflect it back via echo-message, and it went.
-                if (!hasCap("echo-message") && !refused) {
-                    commandEvents.send(
-                        IrcEvent.ChatMessage(
-                            from = currentNick,
-                            target = chan,
-                            text = msg,
-                            isPrivate = false,
-                            isAction = true,
-                            timeMs = System.currentTimeMillis()
+                // "ACTION " and the CTCP framing ride inside the payload.
+                for (piece in splitMessageText(msg, (textByteBudget(chan) - 9).coerceAtLeast(64))) {
+                    ctcp(chan, "ACTION $piece")
+                    // Echo locally only if the server won't reflect it back via echo-message, and it went.
+                    if (!hasCap("echo-message") && !refused) {
+                        commandEvents.send(
+                            IrcEvent.ChatMessage(
+                                from = currentNick,
+                                target = chan,
+                                text = piece,
+                                isPrivate = false,
+                                isAction = true,
+                                timeMs = System.currentTimeMillis()
+                            )
                         )
-                    )
+                    }
                 }
             }
         }
@@ -526,9 +538,12 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val sentTo = targets - refused.toSet()
             if (sentTo.isEmpty()) return
             val (keyed, plain) = sentTo.partition { encrypts(it) }
-            if (plain.isNotEmpty()) sendTypedNotice(plain.joinToString(","), msg)
-            for (t in keyed) sendTypedNotice(t, msg)
-            commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = sentTo.joinToString(","), text = msg, notice = true))
+            // In pieces that fit a line to every target, as /msg goes.
+            for (piece in splitMessageText(msg, sentTo.minOf { textByteBudget(it) })) {
+                if (plain.isNotEmpty()) sendTypedNotice(plain.joinToString(","), piece)
+                for (t in keyed) sendTypedNotice(t, piece)
+                commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = sentTo.joinToString(","), text = piece, notice = true))
+            }
         }
         "invite" -> {
             val nick = parts.getOrNull(1)

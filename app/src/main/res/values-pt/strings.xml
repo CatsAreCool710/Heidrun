@@ -2622,6 +2622,7 @@
     <string name="vm_otr_ended">Conversa Off-the-Record com %1$s encerrada. As mensagens agora vão como antes.</string>
     <string name="vm_otr_ended_by_peer">%1$s encerrou a conversa Off-the-Record. Nada do que você digitar é enviado até você também encerrá-la com /otr finish ou recomeçar com /otr init.</string>
     <string name="vm_otr_not_sent">Não enviada: %1$s encerrou a conversa Off-the-Record. Encerre também com /otr finish ou recomece com /otr init.</string>
+    <string name="vm_conversation_gone_not_sent">Não enviada: a conversa a que se destinava já não está aberta.</string>
     <string name="vm_otr_unreadable">Não foi possível descriptografar uma mensagem de %1$s. Recomeçar com /otr init pode ajudar.</string>
     <string name="vm_otr_error">Erro de Off-the-Record com %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">A próxima mensagem de %1$s chegou sem criptografia.</string>

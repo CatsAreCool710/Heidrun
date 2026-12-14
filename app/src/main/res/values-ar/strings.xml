@@ -2622,6 +2622,7 @@
     <string name="vm_otr_ended">انتهت محادثة Off-the-Record مع %1$s. تُرسَل الرسائل الآن كما كانت قبلها.</string>
     <string name="vm_otr_ended_by_peer">أنهى %1$s محادثة Off-the-Record. لن يُرسَل شيء تكتبه حتى تنهيها أنت أيضًا بالأمر /otr finish، أو تبدأها من جديد بالأمر /otr init.</string>
     <string name="vm_otr_not_sent">لم تُرسَل: أنهى %1$s محادثة Off-the-Record. أنهها أنت أيضًا بالأمر /otr finish، أو ابدأ من جديد بالأمر /otr init.</string>
+    <string name="vm_conversation_gone_not_sent">لم تُرسَل: المحادثة التي كانت لها لم تعد مفتوحة.</string>
     <string name="vm_otr_unreadable">تعذّر فك تشفير رسالة من %1$s. قد يفيد البدء من جديد بالأمر /otr init.</string>
     <string name="vm_otr_error">خطأ في Off-the-Record مع %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">وصلت الرسالة التالية من %1$s بلا تشفير.</string>

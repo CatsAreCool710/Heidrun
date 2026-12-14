@@ -2622,6 +2622,7 @@
     <string name="vm_otr_ended">Az Off-the-Record beszélgetés véget ért vele: %1$s. Az üzenetek most úgy mennek, mint előtte.</string>
     <string name="vm_otr_ended_by_peer">%1$s befejezte az Off-the-Record beszélgetést. Amit írsz, nem megy el, amíg te is be nem fejezed (/otr finish), vagy újra nem indítod (/otr init).</string>
     <string name="vm_otr_not_sent">Nem ment el: %1$s befejezte az Off-the-Record beszélgetést. Fejezd be te is (/otr finish), vagy indítsd újra (/otr init).</string>
+    <string name="vm_conversation_gone_not_sent">Nem ment el: a beszélgetés, amelynek szólt, már nincs megnyitva.</string>
     <string name="vm_otr_unreadable">Egy üzenetet tőle: %1$s nem sikerült visszafejteni. Segíthet újraindítani: /otr init.</string>
     <string name="vm_otr_error">Off-the-Record hiba vele: %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">A következő üzenet tőle: %1$s titkosítás nélkül érkezett.</string>

@@ -2622,6 +2622,7 @@
     <string name="vm_otr_ended">Conversation Off-the-Record avec %1$s terminée. Les messages partent maintenant comme avant.</string>
     <string name="vm_otr_ended_by_peer">%1$s a terminé la conversation Off-the-Record. Rien de ce que vous tapez n\'est envoyé tant que vous ne la terminez pas aussi avec /otr finish, ou ne la relancez avec /otr init.</string>
     <string name="vm_otr_not_sent">Non envoyé : %1$s a terminé la conversation Off-the-Record. Terminez-la aussi avec /otr finish, ou relancez-la avec /otr init.</string>
+    <string name="vm_conversation_gone_not_sent">Non envoyé : la conversation à laquelle il était destiné n\'est plus ouverte.</string>
     <string name="vm_otr_unreadable">Un message de %1$s n\'a pas pu être déchiffré. Relancer avec /otr init peut aider.</string>
     <string name="vm_otr_error">Erreur Off-the-Record avec %1$s : %2$s</string>
     <string name="vm_otr_unencrypted">Le message suivant de %1$s est arrivé non chiffré.</string>

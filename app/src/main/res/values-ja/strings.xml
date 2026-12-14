@@ -2622,6 +2622,7 @@
     <string name="vm_otr_ended">%1$s との Off-the-Record の会話を終了しました。メッセージは以前と同じように送られます。</string>
     <string name="vm_otr_ended_by_peer">%1$s が Off-the-Record の会話を終了しました。/otr finish で自分も終了するか /otr init で再開するまで、入力したものは送られません。</string>
     <string name="vm_otr_not_sent">送信されませんでした: %1$s が Off-the-Record の会話を終了しました。/otr finish で終了するか /otr init で再開してください。</string>
+    <string name="vm_conversation_gone_not_sent">送信されませんでした: 送信先の会話はもう開いていません。</string>
     <string name="vm_otr_unreadable">%1$s からのメッセージを復号できませんでした。/otr init で再開すると直ることがあります。</string>
     <string name="vm_otr_error">%1$s との Off-the-Record エラー: %2$s</string>
     <string name="vm_otr_unencrypted">%1$s からの次のメッセージは暗号化されずに届きました。</string>

@@ -114,7 +114,8 @@ fun BubbleChat(
                 val t = text.trimEnd()
                 if (t.isNotBlank()) {
                     vm.sendUserInput(t, bufferKey, pasteGuard = false)
-                    text = ""
+                    // Kept when the conversation is gone, as after a nick change, so it isn't lost.
+                    if (vm.state.value.buffers.containsKey(bufferKey)) text = ""
                 }
             }
             Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -2594,8 +2594,15 @@ class IrcViewModel(
     fun sendUserInput(raw: String, targetKey: String? = null, pasteGuard: Boolean = true) {
         onAutoAwayInteraction()
         val st = _state.value
-        val key = targetKey?.takeIf { it.isNotBlank() && st.buffers.containsKey(it) } ?: st.selectedBuffer
-        if (key.isBlank() || raw.isBlank()) return
+        if (raw.isBlank()) return
+        // Typed for a conversation that's gone, as a bubble's is once the other person changes
+        // nick: not sent, and never to the conversation on screen instead.
+        if (!targetKey.isNullOrBlank() && !st.buffers.containsKey(targetKey)) {
+            feedback(appContext.getString(R.string.vm_conversation_gone_not_sent), Feedback.ERROR)
+            return
+        }
+        val key = targetKey?.takeIf { it.isNotBlank() } ?: st.selectedBuffer
+        if (key.isBlank()) return
         // Nothing you type is sent before you've agreed to the terms of use; it's held till then.
         if (!st.settings.termsAccepted) return askTerms(PendingInput(raw, targetKey, pasteGuard))
         val (netId, bufferName) = splitKey(key)

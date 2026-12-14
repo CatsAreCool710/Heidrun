@@ -273,7 +273,14 @@ private suspend fun IrcViewModel.runSingleInput(
     onRest: (String, String) -> Unit,
 ) {
     val st = _state.value
-    val currentKey = targetKey?.takeIf { it.isNotBlank() && st.buffers.containsKey(it) } ?: st.selectedBuffer
+    // For a conversation that's gone, as one closed before a late /mylag answer or a paste's
+    // link, or a bubble's after the other person changed nick: sent nowhere, never to the one
+    // on screen, which can be a public channel or another network.
+    if (!targetKey.isNullOrBlank() && !st.buffers.containsKey(targetKey)) {
+        if (fromUser) feedback(appContext.getString(R.string.vm_conversation_gone_not_sent), Feedback.ERROR)
+        return
+    }
+    val currentKey = targetKey?.takeIf { it.isNotBlank() } ?: st.selectedBuffer
     if (currentKey.isBlank()) return
     val (netId, bufferName) = splitKey(currentKey)
     // Some commands (/SYSINFO) should work even when disconnected.

@@ -2622,6 +2622,7 @@
     <string name="vm_otr_ended">%1$s 님과의 Off-the-Record 대화를 끝냈습니다. 이제 메시지는 이전처럼 보내집니다.</string>
     <string name="vm_otr_ended_by_peer">%1$s 님이 Off-the-Record 대화를 끝냈습니다. /otr finish로 나도 끝내거나 /otr init으로 다시 시작할 때까지 입력한 내용은 보내지지 않습니다.</string>
     <string name="vm_otr_not_sent">보내지 않음: %1$s 님이 Off-the-Record 대화를 끝냈습니다. /otr finish로 끝내거나 /otr init으로 다시 시작하세요.</string>
+    <string name="vm_conversation_gone_not_sent">보내지 않음: 보낼 대화가 더 이상 열려 있지 않습니다.</string>
     <string name="vm_otr_unreadable">%1$s 님의 메시지를 해독하지 못했습니다. /otr init으로 다시 시작하면 도움이 될 수 있습니다.</string>
     <string name="vm_otr_error">%1$s 님과의 Off-the-Record 오류: %2$s</string>
     <string name="vm_otr_unencrypted">%1$s 님의 다음 메시지는 암호화되지 않은 채 도착했습니다.</string>

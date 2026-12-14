@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun
 
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -49,6 +50,32 @@ class VmSendPathTest : VmTest() {
         h.sent { it == "PRIVMSG #c :second" }
         assertEquals(listOf("PRIVMSG #c :first", "PRIVMSG #c :second"), h.server.pending().filter { "PRIVMSG #c" in it })
         assertTrue(h.server.pending().none { it.startsWith("BATCH") })
+    }
+
+    @Test
+    fun aConversationNoLongerOpenGetsNothingAndNeitherDoesTheOneOnScreen() {
+        // A bubble still open for bob after he became robert, and a /mylag answer due in bob's
+        // conversation: neither goes to #c, the conversation on screen. What you typed says why.
+        val h = app()
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG me :hi")
+        h.waitFor { h.buffer("bob") != null }
+        val bobKey = h.vm.bufKey(h.netId, "bob")
+        h.look("#c")
+        h.hear(":bob!b@h NICK robert")
+        h.waitFor { h.buffer("robert") != null && h.buffer("bob") == null }
+        val said = java.util.concurrent.CopyOnWriteArrayList<String>()
+        val listening = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined).launch {
+            h.vm.feedbackMessages.collect { said += it }
+        }
+        h.vm.sendUserInput("private words", bobKey, pasteGuard = false)
+        h.vm.sendInput("/say Lag to net: 5 ms", bobKey)
+        h.hear(":srv NOTICE me :settled")
+        val pending = h.server.pending()
+        assertTrue(pending.toString(), pending.none { "private words" in it || "Lag to" in it })
+        h.waitFor { h.ctx.getString(R.string.vm_conversation_gone_not_sent) in said }
+        assertEquals(1, said.count { it == h.ctx.getString(R.string.vm_conversation_gone_not_sent) })
+        listening.cancel()
     }
 
     @Test

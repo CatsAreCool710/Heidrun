@@ -2622,6 +2622,7 @@
     <string name="vm_otr_ended">Off-the-Record-gesprek met %1$s beëindigd. Berichten gaan nu weer zoals daarvoor.</string>
     <string name="vm_otr_ended_by_peer">%1$s heeft het Off-the-Record-gesprek beëindigd. Niets wat je typt wordt verzonden tot je het ook beëindigt met /otr finish, of opnieuw begint met /otr init.</string>
     <string name="vm_otr_not_sent">Niet verzonden: %1$s heeft het Off-the-Record-gesprek beëindigd. Beëindig het ook met /otr finish, of begin opnieuw met /otr init.</string>
+    <string name="vm_conversation_gone_not_sent">Niet verzonden: het gesprek waarvoor het bedoeld was, is niet meer open.</string>
     <string name="vm_otr_unreadable">Een bericht van %1$s kon niet worden ontsleuteld. Opnieuw beginnen met /otr init kan helpen.</string>
     <string name="vm_otr_error">Off-the-Record-fout met %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">Het volgende bericht van %1$s kwam onversleuteld binnen.</string>

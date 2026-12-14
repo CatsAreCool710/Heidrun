@@ -2610,6 +2610,7 @@
     <string name="vm_otr_ended">Off-the-Record conversation with %1$s ended. Messages now go as they did before it.</string>
     <string name="vm_otr_ended_by_peer">%1$s ended the Off-the-Record conversation. Nothing you type is sent until you end it too, with /otr finish, or start again with /otr init.</string>
     <string name="vm_otr_not_sent">Not sent: %1$s ended the Off-the-Record conversation. End it too with /otr finish, or start again with /otr init.</string>
+    <string name="vm_conversation_gone_not_sent">Not sent: the conversation it was for is no longer open.</string>
     <string name="vm_otr_unreadable">A message from %1$s couldn\'t be decrypted. Starting again with /otr init may help.</string>
     <string name="vm_otr_error">Off-the-Record error with %1$s: %2$s</string>
     <string name="vm_otr_unencrypted">The next message from %1$s arrived unencrypted.</string>

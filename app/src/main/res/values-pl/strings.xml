@@ -2552,6 +2552,7 @@
     <string name="core_reg_hint_not_connected">(poczekaj na pełne połączenie i spróbuj ponownie)</string>
     <string name="core_reg_hint_temp_unavailable">(spróbuj później)</string>
     <string name="core_age_plaintext_refused">+AGE jest włączone dla %1$s, ale ta wiadomość nie była zaszyfrowana, więc NIE została wysłana (Heidrun nie wyśle jej otwartym tekstem). Wyłącz tutaj +AGE, aby rozmawiać normalnie.</string>
+    <string name="core_notice_not_encrypted">Nie można wysłać zaszyfrowanego powiadomienia do %1$s, więc nic nie zostało wysłane. Wyślij to jako wiadomość.</string>
     <string name="core_oversize_line_dropped">Odrzucono zbyt duży przychodzący wiersz IRC (&gt;32 KiB). Połączenie utrzymane; kolejne odrzucenia będą ciche.</string>
     <string name="core_sasl_handler_error">Błąd obsługi SASL: %1$s</string>
     <string name="core_monitor_list_full_rejected">Lista MONITOR jest pełna (limit: %1$s). Nie udało się dodać: %2$s</string>

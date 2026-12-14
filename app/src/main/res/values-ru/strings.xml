@@ -2552,6 +2552,7 @@
     <string name="core_reg_hint_not_connected">(дождитесь полного подключения и попробуйте снова)</string>
     <string name="core_reg_hint_temp_unavailable">(попробуйте позже)</string>
     <string name="core_age_plaintext_refused">+AGE включён для %1$s, но это сообщение не было зашифровано, поэтому оно НЕ отправлено (Heidrun не передаёт его в открытом виде). Выключите +AGE здесь, чтобы общаться обычным образом.</string>
+    <string name="core_notice_not_encrypted">Уведомление нельзя отправить в %1$s зашифрованным, поэтому ничего не отправлено. Отправьте его сообщением.</string>
     <string name="core_oversize_line_dropped">Отброшена слишком большая входящая строка IRC (&gt;32 КиБ). Подключение сохранено; дальнейшие отбрасывания будут без уведомлений.</string>
     <string name="core_sasl_handler_error">Ошибка обработчика SASL: %1$s</string>
     <string name="core_monitor_list_full_rejected">Список MONITOR заполнен (ограничение: %1$s). Не удалось добавить: %2$s</string>

@@ -2552,6 +2552,7 @@
     <string name="core_reg_hint_not_connected">(wacht tot de verbinding volledig tot stand is gekomen en probeer het opnieuw)</string>
     <string name="core_reg_hint_temp_unavailable">(probeer het later opnieuw)</string>
     <string name="core_age_plaintext_refused">+AGE staat aan voor %1$s, maar dit bericht was niet versleuteld en is daarom NIET verstuurd (Heidrun zet het niet onversleuteld op de lijn). Schakel +AGE hier uit om normaal te chatten.</string>
+    <string name="core_notice_not_encrypted">Een notice kan niet versleuteld naar %1$s worden verstuurd, dus er is niets verstuurd. Stuur het in plaats daarvan als bericht.</string>
     <string name="core_oversize_line_dropped">Een te grote binnenkomende IRC-regel is genegeerd (&gt;32 KiB). De verbinding blijft in stand; volgende gevallen worden stil afgehandeld.</string>
     <string name="core_sasl_handler_error">Fout in de SASL-afhandeling: %1$s</string>
     <string name="core_monitor_list_full_rejected">De MONITOR-lijst is vol (limiet: %1$s). Kon niet toevoegen: %2$s</string>

@@ -2540,6 +2540,7 @@
     <string name="core_reg_hint_not_connected">(wait until fully connected, then try again)</string>
     <string name="core_reg_hint_temp_unavailable">(try again later)</string>
     <string name="core_age_plaintext_refused">+AGE is on for %1$s but this message wasn\'t encrypted, so it was NOT sent (Heidrun will not put it on the wire in the clear). Turn off +AGE here to chat normally.</string>
+    <string name="core_notice_not_encrypted">A notice can\'t be sent encrypted to %1$s, so nothing was sent. Send it as a message instead.</string>
     <string name="core_oversize_line_dropped">Dropped an oversize inbound IRC line (&gt;32 KiB). Connection kept alive; further drops will be silent.</string>
     <string name="core_sasl_handler_error">SASL handler error: %1$s</string>
     <string name="core_monitor_list_full_rejected">MONITOR list is full (limit: %1$s). Could not add: %2$s</string>

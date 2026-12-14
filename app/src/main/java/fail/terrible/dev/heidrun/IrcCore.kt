@@ -1391,6 +1391,23 @@ class IrcClient(val config: IrcConfig) {
         sendNotice(target, "\u0001$payload\u0001", suppressEcho = true)
     }
 
+    /**
+     * True when a notice the user typed to [target] can't be sent: +AGE or Off-the-Record is on
+     * for it, and each carries only messages, so a notice would go in the clear there.
+     */
+    internal fun noticeRefused(target: String): Boolean =
+        ageEnabledForTarget?.invoke(target) == true || otrActive(target)
+
+    /**
+     * Send a notice the user typed to [target], encrypted when it has a key: +AGM and FiSH carry
+     * a notice, and one that comes is decrypted as a message is. Its echo is dropped, since the
+     * caller printed it. [noticeRefused] is checked first.
+     */
+    internal suspend fun sendTypedNotice(target: String, text: String) {
+        val payload = e2eCodec?.encryptOutgoing(target, text, currentNick) ?: text
+        sendNotice(target, payload, suppressEcho = true)
+    }
+
     /** Send a NOTICE. With [suppressEcho], its echo is dropped, since the caller printed it. */
     internal suspend fun sendNotice(target: String, text: String, suppressEcho: Boolean) {
         val line = "NOTICE $target :$text"

@@ -2552,6 +2552,7 @@
     <string name="core_reg_hint_not_connected">(tam olarak bağlanmayı bekleyip yeniden deneyin)</string>
     <string name="core_reg_hint_temp_unavailable">(daha sonra yeniden deneyin)</string>
     <string name="core_age_plaintext_refused">%1$s için +AGE açık ancak bu mesaj şifrelenmemişti, bu yüzden gönderilmedi (Heidrun onu ağa açık biçimde koymaz). Normal sohbet için +AGE özelliğini burada kapatın.</string>
+    <string name="core_notice_not_encrypted">%1$s hedefine şifreli bildirim gönderilemez, bu yüzden hiçbir şey gönderilmedi. Bunun yerine mesaj olarak gönder.</string>
     <string name="core_oversize_line_dropped">Aşırı büyük bir gelen IRC satırı atıldı (&gt;32 KiB). Bağlantı korundu; sonraki atmalar sessiz olacak.</string>
     <string name="core_sasl_handler_error">SASL işleyici hatası: %1$s</string>
     <string name="core_monitor_list_full_rejected">MONITOR listesi dolu (sınır: %1$s). Eklenemedi: %2$s</string>

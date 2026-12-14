@@ -2552,6 +2552,7 @@
     <string name="core_reg_hint_not_connected">(완전히 연결될 때까지 기다렸다가 다시 시도하세요)</string>
     <string name="core_reg_hint_temp_unavailable">(나중에 다시 시도하세요)</string>
     <string name="core_age_plaintext_refused">%1$s에 +AGE가 켜져 있지만 이 메시지는 암호화되지 않아 전송하지 않았습니다 (Heidrun는 평문으로 내보내지 않습니다). 평소처럼 대화하려면 여기서 +AGE를 끄세요.</string>
+    <string name="core_notice_not_encrypted">%1$s에는 알림을 암호화해 보낼 수 없어 아무것도 보내지 않았습니다. 대신 메시지로 보내세요.</string>
     <string name="core_oversize_line_dropped">너무 큰 수신 IRC 줄을 버렸습니다 (32KiB 초과). 연결은 유지되며, 이후 폐기는 알리지 않습니다.</string>
     <string name="core_sasl_handler_error">SASL 처리 오류: %1$s</string>
     <string name="core_monitor_list_full_rejected">MONITOR 목록이 가득 찼습니다 (제한: %1$s). 추가하지 못했습니다: %2$s</string>

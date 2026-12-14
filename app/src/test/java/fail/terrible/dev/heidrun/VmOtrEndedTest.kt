@@ -149,6 +149,23 @@ class VmOtrEndedTest : VmTest() {
         assertTrue(h.lines("bob").drop(before).toString(), h.lines("bob").none { "from a script" in it })
     }
 
+    /** Typing /notice to bob: OTR carries no notice, so nothing goes, and it says so here. */
+    private fun VmHarness.noticeRefused() {
+        look("bob")
+        type("/notice bob the secret")
+        val refused = ctx.getString(R.string.core_notice_not_encrypted, "bob")
+        waitFor { lines("bob").any { refused in it } }
+        hear(":srv NOTICE me :settled")
+        assertTrue(server.pending().toString(), server.pending().none { it.startsWith("NOTICE bob") })
+        assertTrue(lines("bob").toString(), lines("bob").none { ">bob< the secret" in it })
+    }
+
+    @Test
+    fun aNoticeIsntSentPlainDuringOffTheRecord() = endedByBob(end = false).noticeRefused()
+
+    @Test
+    fun aNoticeIsntSentOnceEnded() = endedByBob().noticeRefused()
+
     @Test
     fun aNickChangeThatEndsOffTheRecordIsSaid() {
         val h = endedByBob(end = false)

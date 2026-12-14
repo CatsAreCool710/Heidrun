@@ -8,6 +8,8 @@ Heidrun supports four kinds of encryption. +AGE and +AGM are Heidrun's own; FiSH
 
 Only one encrypts a channel or query at a time. +AGE comes first when it's on, then Off-the-Record while one is running, then a saved +AGM or FiSH key. A saved key is kept while +AGE or Off-the-Record is in use, and used again once they're off.
 
+A notice sent with `/notice` is encrypted with a +AGM or FiSH key, as a message is. +AGE and Off-the-Record carry only messages, so a notice to a channel or person with either on isn't sent, and Heidrun says so where you typed it.
+
 ## +AGE: automatic, for queries and channels
 
 +AGE needs no shared key. Each person has an identity, and keys are exchanged automatically once both sides have +AGE turned on. In a query, keys keep changing as you talk, so a key stolen later can't decrypt earlier messages (forward secrecy). In a channel, +AGE shares one group key with each member by invite, signs each member's messages with their own identity, and changes the key when someone leaves; anyone who gets the group key can read the channel's messages until it next changes.

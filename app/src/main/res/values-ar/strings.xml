@@ -2552,6 +2552,7 @@
     <string name="core_reg_hint_not_connected">(انتظر حتى يكتمل الاتصال، ثم حاول مرة أخرى)</string>
     <string name="core_reg_hint_temp_unavailable">(حاول مرة أخرى لاحقاً)</string>
     <string name="core_age_plaintext_refused">‏+AGE مفعّل لـ %1$s لكن هذه الرسالة لم تكن مشفّرة، لذا لم تُرسل (لن يضعها Heidrun على الشبكة كنص واضح). عطّل +AGE هنا للدردشة بشكل طبيعي.</string>
+    <string name="core_notice_not_encrypted">لا يمكن إرسال إشعار مشفّر إلى %1$s، لذا لم يُرسل شيء. أرسله رسالةً بدلًا من ذلك.</string>
     <string name="core_oversize_line_dropped">أُسقط سطر IRC وارد كبير جداً (&gt;32 كيبيبايت). تم إبقاء الاتصال؛ وستكون عمليات الإسقاط اللاحقة صامتة.</string>
     <string name="core_sasl_handler_error">خطأ في معالج SASL: %1$s</string>
     <string name="core_monitor_list_full_rejected">قائمة MONITOR ممتلئة (الحد: %1$s). تعذّرت الإضافة: %2$s</string>

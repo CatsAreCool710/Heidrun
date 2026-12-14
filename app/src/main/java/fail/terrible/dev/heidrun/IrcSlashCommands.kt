@@ -512,8 +512,21 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 return
             }
             val origin = currentBuffer
-            sendNotice(target, msg, suppressEcho = true)
-            commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = target, text = msg, notice = true))
+            // Never in the clear to an encrypted conversation: one with +AGE or Off-the-Record,
+            // which carry no notice, is refused and says so here; one with a key goes on its
+            // own, encrypted for it; the plain ones still go together.
+            val targets = target.split(',').filter { it.isNotBlank() }
+            val refused = targets.filter { noticeRefused(it) }
+            for (t in refused) {
+                commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
+                    text = tr(R.string.core_notice_not_encrypted, t), isPrivate = true))
+            }
+            val sentTo = targets - refused.toSet()
+            if (sentTo.isEmpty()) return
+            val (keyed, plain) = sentTo.partition { encrypts(it) }
+            if (plain.isNotEmpty()) sendTypedNotice(plain.joinToString(","), msg)
+            for (t in keyed) sendTypedNotice(t, msg)
+            commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = sentTo.joinToString(","), text = msg, notice = true))
         }
         "invite" -> {
             val nick = parts.getOrNull(1)

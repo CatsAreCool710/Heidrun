@@ -2552,6 +2552,7 @@
     <string name="core_reg_hint_not_connected">(várd meg a teljes kapcsolódást, majd próbáld újra)</string>
     <string name="core_reg_hint_temp_unavailable">(próbáld újra később)</string>
     <string name="core_age_plaintext_refused">A +AGE be van kapcsolva ehhez: %1$s, de ez az üzenet nem volt titkosítva, ezért NEM lett elküldve (a Heidrun nem küldi ki titkosítatlanul). A normál csevegéshez kapcsold ki itt a +AGE-t.</string>
+    <string name="core_notice_not_encrypted">Notice nem küldhető titkosítva ide: %1$s, így semmi sem lett elküldve. Küldd inkább üzenetként.</string>
     <string name="core_oversize_line_dropped">Egy túl nagy bejövő IRC sor eldobva (&gt;32 KiB). A kapcsolat megmarad; a további eldobások csendben történnek.</string>
     <string name="core_sasl_handler_error">SASL kezelési hiba: %1$s</string>
     <string name="core_monitor_list_full_rejected">A MONITOR lista megtelt (korlát: %1$s). Nem sikerült hozzáadni: %2$s</string>

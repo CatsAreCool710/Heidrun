@@ -2552,6 +2552,7 @@
     <string name="core_reg_hint_not_connected">(接続が完了するまで待ってからもう一度お試しください)</string>
     <string name="core_reg_hint_temp_unavailable">(しばらくしてからもう一度お試しください)</string>
     <string name="core_age_plaintext_refused">%1$s では +AGE が有効ですが、このメッセージは暗号化されていなかったため送信しませんでした (Heidrun は平文で流しません)。通常どおり会話するには、ここで +AGE をオフにしてください。</string>
+    <string name="core_notice_not_encrypted">%1$s には NOTICE を暗号化して送れないため、何も送信していません。代わりにメッセージとして送ってください。</string>
     <string name="core_oversize_line_dropped">大きすぎる受信 IRC 行を破棄しました (32KiB 超)。接続は維持されます。以降の破棄は通知しません。</string>
     <string name="core_sasl_handler_error">SASL 処理のエラー: %1$s</string>
     <string name="core_monitor_list_full_rejected">MONITOR リストがいっぱいです (上限: %1$s)。追加できませんでした: %2$s</string>

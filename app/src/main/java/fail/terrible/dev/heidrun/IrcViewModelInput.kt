@@ -1475,6 +1475,21 @@ private suspend fun IrcViewModel.runSingleInput(
                         return
                     }
                 }
+                // A notice to a conversation with +AGE or Off-the-Record would go in the clear, as
+                // neither carries one: it's left out, and said here. The rest go on as typed.
+                if (cmd == "notice") {
+                    val args = cmdLine.substringAfter(' ', "").trimStart()
+                    val targets = args.substringBefore(' ').split(',').filter { it.isNotBlank() }
+                    val refused = targets.filter { c.noticeRefused(it) }
+                    for (t in refused) {
+                        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.core_notice_not_encrypted, t), isLocal = true, doNotify = false)
+                    }
+                    if (refused.isNotEmpty()) {
+                        val rest = targets - refused.toSet()
+                        if (rest.isNotEmpty()) c.handleSlashCommand("notice ${rest.joinToString(",")} ${args.substringAfter(' ', "")}", bufferName)
+                        return
+                    }
+                }
                 // A part of your own, so Close the buffer when you part closes it when it's done.
                 if (cmd == "part") {
                     val arg1 = cmdLine.substringAfter(' ', "").trim().substringBefore(' ').takeIf { it.isNotBlank() }

@@ -2552,6 +2552,7 @@
     <string name="core_reg_hint_not_connected">(aguarde até estar totalmente ligado e tente novamente)</string>
     <string name="core_reg_hint_temp_unavailable">(tente novamente mais tarde)</string>
     <string name="core_age_plaintext_refused">O +AGE está ativado para %1$s, mas esta mensagem não estava cifrada, por isso NÃO foi enviada (o Heidrun não a coloca na rede em claro). Desative aqui o +AGE para conversar normalmente.</string>
+    <string name="core_notice_not_encrypted">Não é possível enviar um aviso cifrado para %1$s, por isso nada foi enviado. Envie-o como mensagem.</string>
     <string name="core_oversize_line_dropped">Foi descartada uma linha IRC recebida demasiado grande (&gt;32 KiB). A ligação foi mantida; as descartas seguintes serão silenciosas.</string>
     <string name="core_sasl_handler_error">Erro no tratamento do SASL: %1$s</string>
     <string name="core_monitor_list_full_rejected">A lista MONITOR está cheia (limite: %1$s). Não foi possível adicionar: %2$s</string>

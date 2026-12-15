@@ -337,7 +337,7 @@ fun AppRoot(
     val scaledDensity = if (fontScale == 1f) baseDensity
         else Density(density = baseDensity.density, fontScale = baseDensity.fontScale * fontScale)
 
-    RebuiltOnLookChange(state.settings, inSetup = showLook || showSounds) {
+    RebuiltOnLookChange(state.settings, inSetup = showLook || showSounds || state.screen == AppScreen.SETTINGS) {
         HeidrunTheme(
             themeMode = themeMode,
             themeColor = state.settings.themeColor,
@@ -931,10 +931,15 @@ fun AppRoot(
 }
 
 /**
- * [content], built anew when the theme or font changes. On a setup screen, where they're chosen,
- * it isn't, so the screen keeps its place and the screen reader's; the theme follows them anyway.
+ * [content], built anew when the theme or font changes. On a setup screen or in Settings, where
+ * they're chosen, it isn't, so the screen keeps its place and the screen reader's; the theme
+ * follows them anyway. A change made there rebuilds it once you leave.
  */
 @Composable
 internal fun RebuiltOnLookChange(s: fail.terrible.dev.heidrun.UiSettings, inSetup: Boolean, content: @Composable () -> Unit) {
-    key(if (inSetup) null else Triple(s.themeMode, s.fontChoice, s.customFontPath)) { content() }
+    val look = Triple(s.themeMode, s.fontChoice, s.customFontPath)
+    // The look the content was last built for; not state, so changing it rebuilds nothing itself.
+    val builtFor = remember { arrayOf(look) }
+    if (!inSetup) builtFor[0] = look
+    key(builtFor[0]) { content() }
 }

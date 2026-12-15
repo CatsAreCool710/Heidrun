@@ -67,4 +67,29 @@ class LookChangeRebuildTest {
         val (before, after) = rememberedAcrossAThemeChange(inSetup = false)
         assertNotSame(before, after)
     }
+
+    /**
+     * Settings, where a theme or font is chosen too: opening it and choosing there keep your place,
+     * and the app is built anew once you leave it.
+     */
+    @Test
+    fun settingsKeepsItsPlaceAndTheAppIsRebuiltOnLeaving() {
+        var s by mutableStateOf(UiSettings(themeMode = ThemeMode.DARK))
+        var inSettings by mutableStateOf(false)
+        val seen = mutableListOf<Any>()
+        rule.setContent {
+            RebuiltOnLookChange(s, inSettings) { seen += remember { Any() } }
+        }
+        rule.waitForIdle()
+        val first = seen.last()
+        inSettings = true
+        rule.waitForIdle()
+        assertSame(first, seen.last())
+        s = s.copy(themeMode = ThemeMode.LIGHT)
+        rule.waitForIdle()
+        assertSame(first, seen.last())
+        inSettings = false
+        rule.waitForIdle()
+        assertNotSame(first, seen.last())
+    }
 }

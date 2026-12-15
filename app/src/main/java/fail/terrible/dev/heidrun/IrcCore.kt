@@ -269,7 +269,9 @@ class IrcClient(val config: IrcConfig) {
 
     /**
      * The writer's flood pacing, replayed as typed lines are queued, so a send can tell when it goes
-     * out. Background units are left out: they wait for typed lines, not the other way round.
+     * out. Background units are left out: they wait for typed lines, not the other way round. On
+     * the writer's clock, which only goes forward: by the phone's own, setting it back held off
+     * typing notifications and overstated a paste's time until it caught up.
      */
     private val queuedPaceLock = Any()
     private var queuedFloodClock = 0L
@@ -277,7 +279,7 @@ class IrcClient(val config: IrcConfig) {
 
     private fun noteQueued(unit: OutboundUnit) {
         if (unit.background || unit.automatic) return
-        val now = System.currentTimeMillis()
+        val now = monotonicMs()
         synchronized(queuedPaceLock) {
             if (!registered || unpaced) {
                 queuedDueAtMs = maxOf(queuedDueAtMs, now)
@@ -298,7 +300,7 @@ class IrcClient(val config: IrcConfig) {
      * How long until the last queued typed line is written, as flood pacing holds it back. A line
      * queued just before this call goes out about this far from now.
      */
-    fun sendBacklogMs(): Long = (queuedDueAtMs - System.currentTimeMillis()).coerceAtLeast(0L)
+    fun sendBacklogMs(): Long = (queuedDueAtMs - monotonicMs()).coerceAtLeast(0L)
 
     /**
      * How long typed lines of [lineLengths] characters would take to go out from now under flood
@@ -306,7 +308,7 @@ class IrcClient(val config: IrcConfig) {
      */
     fun pacedSendEstimateMs(lineLengths: List<Int>): Long {
         if (!registered || unpaced) return 0L
-        val now = System.currentTimeMillis()
+        val now = monotonicMs()
         synchronized(queuedPaceLock) {
             var clock = maxOf(queuedFloodClock, now)
             for (len in lineLengths) clock += floodPenaltyMs + len * floodPerCharMs

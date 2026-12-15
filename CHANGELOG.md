@@ -75,7 +75,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A long report to a channel's operators was cut off by the server, with nothing to say so. It's sent in as many notices as it takes.
 - Each connect and reconnect kept the phone awake for a full minute, however quickly it connected. It's kept awake only until the server has welcomed you.
 - Setting the phone's clock forward by more than three minutes, by hand or by a correction from the network, dropped every connection with Ping timeout.
-- After the phone's clock was set back, what you typed was held back until the clock caught up.
+- After the phone's clock was set back, what you typed was held back, typing notifications weren't sent, and the time a long paste would take to send was overstated, until the clock caught up.
 - After the phone's clock was set back, a sound could stay silent, and a busy buffer's lines stay uncounted, until the clock caught up.
 - After a connection dropped and no reconnect followed, its background work went on: the notify list was still asked after each minute, and on a fallback nick Heidrun kept trying to take your nick back on a connection that had gone.
 - ZNC push stopped arriving, with nothing to say so, when the push app gave this phone a new address while that network wasn't connected, and after Push notifications was turned off and on again. The network is told the address when it next connects, and turning Push notifications on asks for ZNC's address again.

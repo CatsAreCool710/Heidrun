@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">Formulation brève</string>
     <string name="setting_speech_brief_desc">Arrivées, départs et déconnexions plus courts pour les plages braille et la parole : sans user@host. L\'écran l\'affiche toujours.</string>
     <string name="setting_speech_extras">Lire aussi avec chaque message</string>
-    <string name="setting_speech_extras_desc">Ce qu\'un message dit dans la liste, sur une plage braille et avec les touches de relecture, en plus de son heure, de son pseudo et de son texte. L\'écran affiche toujours tout. Qui a relayé un message, Non chiffré, Mention, Envoi en cours et Non distribué sont toujours dits.</string>
+    <string name="setting_speech_extras_desc">Ce qu\'un message dit dans la liste, sur une plage braille et avec les touches de relecture, en plus de son heure, de son pseudo et de son texte. L\'écran affiche toujours tout. Qui a relayé un message, Non chiffré, Mention et Non distribué sont toujours dits.</string>
     <string name="speech_extra_oper">Opérateur</string>
     <string name="speech_extra_oper_desc">[oper] avant un message d\'un opérateur IRC.</string>
     <string name="speech_extra_bot">Bot</string>

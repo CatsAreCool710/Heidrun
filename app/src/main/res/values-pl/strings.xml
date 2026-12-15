@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">Zwięzłe sformułowania</string>
     <string name="setting_speech_brief_desc">Krótsze wejścia, wyjścia i rozłączenia dla monitorów brajlowskich i mowy: bez user@host. Ekran nadal go pokazuje.</string>
     <string name="setting_speech_extras">Czytaj też z każdą wiadomością</string>
-    <string name="setting_speech_extras_desc">Co wiadomość mówi na liście, na monitorze brajlowskim i klawiszami przeglądania oprócz godziny, nicka i treści. Ekran nadal pokazuje wszystko. Kto przekazał wiadomość, Niezaszyfrowana, Wzmianka, Wysyłanie i Niedostarczona są zawsze mówione.</string>
+    <string name="setting_speech_extras_desc">Co wiadomość mówi na liście, na monitorze brajlowskim i klawiszami przeglądania oprócz godziny, nicka i treści. Ekran nadal pokazuje wszystko. Kto przekazał wiadomość, Niezaszyfrowana, Wzmianka i Niedostarczona są zawsze mówione.</string>
     <string name="speech_extra_oper">Operator</string>
     <string name="speech_extra_oper_desc">[oper] przed wiadomością od operatora IRC.</string>
     <string name="speech_extra_bot">Bot</string>

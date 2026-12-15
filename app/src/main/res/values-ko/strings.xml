@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">간결한 표현</string>
     <string name="setting_speech_brief_desc">점자 디스플레이와 음성을 위해 입장·퇴장·종료를 짧게 합니다. user@host를 뺍니다. 화면에는 계속 보입니다.</string>
     <string name="setting_speech_extras">각 메시지와 함께 읽기</string>
-    <string name="setting_speech_extras_desc">목록의 메시지, 점자 디스플레이, 검토 키가 시간·닉·본문 외에 읽는 것. 화면에는 모두 계속 보입니다. 메시지를 중계한 쪽, 암호화되지 않음, 멘션, 보내는 중, 전달되지 않음은 항상 읽습니다.</string>
+    <string name="setting_speech_extras_desc">목록의 메시지, 점자 디스플레이, 검토 키가 시간·닉·본문 외에 읽는 것. 화면에는 모두 계속 보입니다. 메시지를 중계한 쪽, 암호화되지 않음, 멘션, 전달되지 않음은 항상 읽습니다.</string>
     <string name="speech_extra_oper">오퍼레이터</string>
     <string name="speech_extra_oper_desc">IRC 오퍼레이터의 메시지 앞에 [운영자].</string>
     <string name="speech_extra_bot">봇</string>

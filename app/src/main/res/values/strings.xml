@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">Brief wording</string>
     <string name="setting_speech_brief_desc">Shorter joins, parts and quits for braille displays and speech: no user@host. The screen still shows it.</string>
     <string name="setting_speech_extras">Also read with each message</string>
-    <string name="setting_speech_extras_desc">What a message in the list, a braille display and the review keys say besides its time, nick and text. The screen still shows them all. Who relayed a message, Not encrypted, Mention, Sending and Not delivered are always said.</string>
+    <string name="setting_speech_extras_desc">What a message in the list, a braille display and the review keys say besides its time, nick and text. The screen still shows them all. Who relayed a message, Not encrypted, Mention and Not delivered are always said.</string>
     <string name="speech_extra_oper">Operator</string>
     <string name="speech_extra_oper_desc">[oper] before a message from an IRC operator.</string>
     <string name="speech_extra_bot">Bot</string>

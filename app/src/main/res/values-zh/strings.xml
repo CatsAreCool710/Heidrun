@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">简洁措辞</string>
     <string name="setting_speech_brief_desc">为盲文显示器和语音缩短加入、离开和退出：不含 user@host。屏幕上仍会显示。</string>
     <string name="setting_speech_extras">随每条消息一并朗读</string>
-    <string name="setting_speech_extras_desc">列表中的消息、盲文显示器和浏览键在时间、昵称和正文之外所读的内容。屏幕上仍显示全部。消息由谁转发、未加密、提及、正在发送和未送达始终会读。</string>
+    <string name="setting_speech_extras_desc">列表中的消息、盲文显示器和浏览键在时间、昵称和正文之外所读的内容。屏幕上仍显示全部。消息由谁转发、未加密、提及和未送达始终会读。</string>
     <string name="speech_extra_oper">管理员</string>
     <string name="speech_extra_oper_desc">IRC 操作员的消息前读 [操作员]。</string>
     <string name="speech_extra_bot">机器人</string>

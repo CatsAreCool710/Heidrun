@@ -34,7 +34,7 @@ A message with a great many links and channels has as many of them in this menu 
 
 Links are real links, so they also appear in TalkBack's Links menu.
 
-A message you've sent that is still on its way says "Sending". One the server refused says "Not delivered", and a notice at the bottom of the screen says so too, with **Send again**.
+A message you've sent that the server refused says "Not delivered", and a notice at the bottom of the screen says so too, with **Send again**.
 
 ## Reviewing messages from the message field
 
@@ -163,7 +163,7 @@ These change what you hear when you swipe to a message, what a braille display s
   - **Reactions**: who reacted with what, after the message.
   - **Place in the list, such as 37 of 400**: where the message is in the conversation.
 
-  The screen still shows them all. Who relayed a message ("via" a bridge), "[not encrypted]" where a conversation is otherwise encrypted, Mentions you, Sending and Not delivered are always said. Anyone who had Brief wording on before keeps it, with Place in the list off.
+  The screen still shows them all. Who relayed a message ("via" a bridge), "[not encrypted]" where a conversation is otherwise encrypted, Mentions you and Not delivered are always said. Anyone who had Brief wording on before keeps it, with Place in the list off.
 - **Read aloud says these too**: off by default, so a new message is read aloud as its line, with how it was encrypted. On, it also says what's chosen under Also read with each message, such as "[bot]" first, except reactions and the place in the list.
 - **Read units in full**: off by default. File transfer sizes, speeds and times are read as the screen shows them, such as "823 KB/s" and "4m 30s"; many speech engines say these in full already. If yours spells them out letter by letter, turn this on to hear "823 kilobytes per second" and "4 minutes, 30 seconds", and "avg" as "average".
 - **Emoji in messages**: as the screen reader reads them, by default, which is every one. **Count repeats** reads a run of the same emoji once, with how many, such as "3 face with tears of joy", still named by your screen reader in your language; **Leave them out** skips them.

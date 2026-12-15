@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">Tömör megfogalmazás</string>
     <string name="setting_speech_brief_desc">Rövidebb belépések, kilépések és kilépési üzenetek Braille-kijelzőhöz és beszédhez: user@host nélkül. A képernyő továbbra is mutatja.</string>
     <string name="setting_speech_extras">Minden üzenettel felolvasva még</string>
-    <string name="setting_speech_extras_desc">Amit egy üzenet a listában, Braille-kijelzőn és az áttekintő billentyűkkel mond az ideje, beceneve és szövege mellett. A képernyő továbbra is mindent mutat. Azt, hogy ki továbbította az üzenetet, valamint a Nem titkosított, Említés, Küldés és Nem kézbesített jelzést mindig kimondja.</string>
+    <string name="setting_speech_extras_desc">Amit egy üzenet a listában, Braille-kijelzőn és az áttekintő billentyűkkel mond az ideje, beceneve és szövege mellett. A képernyő továbbra is mindent mutat. Azt, hogy ki továbbította az üzenetet, valamint a Nem titkosított, Említés és Nem kézbesített jelzést mindig kimondja.</string>
     <string name="speech_extra_oper">Operátor</string>
     <string name="speech_extra_oper_desc">[oper] egy IRC-operátor üzenete előtt.</string>
     <string name="speech_extra_bot">Bot</string>

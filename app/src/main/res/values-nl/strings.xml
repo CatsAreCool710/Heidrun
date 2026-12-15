@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">Beknopte bewoording</string>
     <string name="setting_speech_brief_desc">Kortere joins, parts en quits voor brailleleesregels en spraak: geen user@host. Het scherm toont het nog.</string>
     <string name="setting_speech_extras">Ook voorlezen bij elk bericht</string>
-    <string name="setting_speech_extras_desc">Wat een bericht in de lijst, op een brailleleesregel en met de leestoetsen zegt naast tijd, nick en tekst. Het scherm toont alles nog. Wie een bericht doorstuurde, Niet versleuteld, Vermelding, Bezig met verzenden en Niet afgeleverd worden altijd gezegd.</string>
+    <string name="setting_speech_extras_desc">Wat een bericht in de lijst, op een brailleleesregel en met de leestoetsen zegt naast tijd, nick en tekst. Het scherm toont alles nog. Wie een bericht doorstuurde, Niet versleuteld, Vermelding en Niet afgeleverd worden altijd gezegd.</string>
     <string name="speech_extra_oper">Operator</string>
     <string name="speech_extra_oper_desc">[oper] voor een bericht van een IRC-operator.</string>
     <string name="speech_extra_bot">Bot</string>

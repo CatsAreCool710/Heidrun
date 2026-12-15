@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">簡潔な表現</string>
     <string name="setting_speech_brief_desc">点字ディスプレイと音声向けに参加・退出・切断を短くします。user@host を省きます。画面には表示されたままです。</string>
     <string name="setting_speech_extras">各メッセージと一緒に読むもの</string>
-    <string name="setting_speech_extras_desc">一覧のメッセージ、点字ディスプレイ、レビューキーが、時刻・ニック・本文のほかに読むもの。画面にはすべて表示されたままです。メッセージを中継した相手、暗号化なし、メンション、送信中、未配信は常に読みます。</string>
+    <string name="setting_speech_extras_desc">一覧のメッセージ、点字ディスプレイ、レビューキーが、時刻・ニック・本文のほかに読むもの。画面にはすべて表示されたままです。メッセージを中継した相手、暗号化なし、メンション、未配信は常に読みます。</string>
     <string name="speech_extra_oper">オペレーター</string>
     <string name="speech_extra_oper_desc">IRC オペレーターのメッセージの前に [オペレーター]。</string>
     <string name="speech_extra_bot">ボット</string>

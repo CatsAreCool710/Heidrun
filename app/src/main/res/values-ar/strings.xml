@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">صياغة موجزة</string>
     <string name="setting_speech_brief_desc">انضمام ومغادرة وخروج أقصر لأسطر برايل والكلام: بلا user@host. تبقى ظاهرة على الشاشة.</string>
     <string name="setting_speech_extras">يُقرأ أيضًا مع كل رسالة</string>
-    <string name="setting_speech_extras_desc">ما تقوله الرسالة في القائمة وعلى سطر برايل ومفاتيح المراجعة غير وقتها ونيكها ونصها. تبقى كلها ظاهرة على الشاشة. يُقال دائمًا من نقل الرسالة، و«غير مشفّرة»، والإشارة، و«يُرسَل»، و«لم تُسلَّم».</string>
+    <string name="setting_speech_extras_desc">ما تقوله الرسالة في القائمة وعلى سطر برايل ومفاتيح المراجعة غير وقتها ونيكها ونصها. تبقى كلها ظاهرة على الشاشة. يُقال دائمًا من نقل الرسالة، و«غير مشفّرة»، والإشارة، و«لم تُسلَّم».</string>
     <string name="speech_extra_oper">مشرف IRC</string>
     <string name="speech_extra_oper_desc">[مشغّل] قبل رسالة من مشرف IRC.</string>
     <string name="speech_extra_bot">بوت</string>

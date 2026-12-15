@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">Kurze Formulierung</string>
     <string name="setting_speech_brief_desc">Kürzere Beitritte, Austritte und Quits für Braillezeilen und Sprache: kein user@host. Der Bildschirm zeigt ihn weiterhin.</string>
     <string name="setting_speech_extras">Bei jeder Nachricht auch vorlesen</string>
-    <string name="setting_speech_extras_desc">Was eine Nachricht in der Liste, auf der Braillezeile und mit den Lesetasten außer Zeit, Nick und Text sagt. Der Bildschirm zeigt weiterhin alles. Wer eine Nachricht weitergeleitet hat, Nicht verschlüsselt, Erwähnung, Wird gesendet und Nicht zugestellt werden immer gesagt.</string>
+    <string name="setting_speech_extras_desc">Was eine Nachricht in der Liste, auf der Braillezeile und mit den Lesetasten außer Zeit, Nick und Text sagt. Der Bildschirm zeigt weiterhin alles. Wer eine Nachricht weitergeleitet hat, Nicht verschlüsselt, Erwähnung und Nicht zugestellt werden immer gesagt.</string>
     <string name="speech_extra_oper">Operator</string>
     <string name="speech_extra_oper_desc">[Oper] vor einer Nachricht von einem IRC-Operator.</string>
     <string name="speech_extra_bot">Bot</string>

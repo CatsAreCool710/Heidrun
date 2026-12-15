@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">Redacción breve</string>
     <string name="setting_speech_brief_desc">Entradas, salidas y desconexiones más cortas para líneas braille y voz: sin user@host. La pantalla lo sigue mostrando.</string>
     <string name="setting_speech_extras">Leer también con cada mensaje</string>
-    <string name="setting_speech_extras_desc">Lo que dice un mensaje en la lista, en una línea braille y con las teclas de repaso además de su hora, nick y texto. La pantalla lo sigue mostrando todo. Siempre se dice quién reenvió un mensaje, No cifrado, Mención, Enviando y No entregado.</string>
+    <string name="setting_speech_extras_desc">Lo que dice un mensaje en la lista, en una línea braille y con las teclas de repaso además de su hora, nick y texto. La pantalla lo sigue mostrando todo. Siempre se dice quién reenvió un mensaje, No cifrado, Mención y No entregado.</string>
     <string name="speech_extra_oper">Operador</string>
     <string name="speech_extra_oper_desc">[oper] antes de un mensaje de un operador de IRC.</string>
     <string name="speech_extra_bot">Bot</string>

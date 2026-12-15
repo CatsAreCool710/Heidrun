@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">Kısa ifade</string>
     <string name="setting_speech_brief_desc">Braille ekranlar ve konuşma için daha kısa katılma, ayrılma ve çıkışlar: user@host yok. Ekran yine gösterir.</string>
     <string name="setting_speech_extras">Her mesajla ayrıca okunanlar</string>
-    <string name="setting_speech_extras_desc">Listedeki bir mesajın, braille ekranın ve gözden geçirme tuşlarının saat, takma ad ve metin dışında söyledikleri. Ekran hepsini göstermeye devam eder. Mesajı kimin aktardığı, Şifrelenmemiş, Bahsetme, Gönderiliyor ve Teslim edilmedi her zaman söylenir.</string>
+    <string name="setting_speech_extras_desc">Listedeki bir mesajın, braille ekranın ve gözden geçirme tuşlarının saat, takma ad ve metin dışında söyledikleri. Ekran hepsini göstermeye devam eder. Mesajı kimin aktardığı, Şifrelenmemiş, Bahsetme ve Teslim edilmedi her zaman söylenir.</string>
     <string name="speech_extra_oper">Operatör</string>
     <string name="speech_extra_oper_desc">Bir IRC operatörünün mesajından önce [oper].</string>
     <string name="speech_extra_bot">Bot</string>

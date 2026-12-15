@@ -221,7 +221,7 @@
     <string name="setting_speech_brief">Краткие формулировки</string>
     <string name="setting_speech_brief_desc">Короче входы, выходы и отключения для брайлевских дисплеев и речи: без user@host. На экране он остаётся.</string>
     <string name="setting_speech_extras">Читать также с каждым сообщением</string>
-    <string name="setting_speech_extras_desc">Что сообщение говорит в списке, на брайлевском дисплее и клавишами просмотра, кроме времени, ника и текста. На экране остаётся всё. Кто переслал сообщение, «Не зашифровано», упоминание, «Отправляется» и «Не доставлено» говорятся всегда.</string>
+    <string name="setting_speech_extras_desc">Что сообщение говорит в списке, на брайлевском дисплее и клавишами просмотра, кроме времени, ника и текста. На экране остаётся всё. Кто переслал сообщение, «Не зашифровано», упоминание и «Не доставлено» говорятся всегда.</string>
     <string name="speech_extra_oper">Оператор</string>
     <string name="speech_extra_oper_desc">[оператор] перед сообщением IRC-оператора.</string>
     <string name="speech_extra_bot">Бот</string>

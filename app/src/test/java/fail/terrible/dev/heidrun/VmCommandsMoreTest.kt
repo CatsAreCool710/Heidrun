@@ -136,6 +136,22 @@ class VmCommandsMoreTest : VmTest() {
         h.waitFor { h.lines("#c").any { it == sent.substringAfter("PRIVMSG #c :") } }
     }
 
+    @Test
+    fun sysinfoNotSentIsntShownAsSent() {
+        val h = inAChannel(settings = { copy(sysinfoEnabled = true, autoReconnectEnabled = false) })
+        val app = h.vm.sysInfoPart("app")!!
+        // The server window isn't a conversation: shown there, as -show shows it, not as yours.
+        h.type("/sysinfo app", buffer = "*server*")
+        h.waitFor { h.lines("*server*").any { app in it } }
+        assertTrue(h.buffer("*server*")!!.messages.none { it.from == "me" })
+        // Not connected: said so, and nothing shown as sent.
+        h.server.drop()
+        h.waitFor { h.vm.state.value.connections[h.netId]?.connected != true }
+        h.type("/sysinfo app")
+        h.shows(R.string.vm_not_connected)
+        assertTrue(h.buffer("#c")!!.messages.none { it.from == "me" })
+    }
+
     // Reactions.
 
     @Test

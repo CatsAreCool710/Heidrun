@@ -650,7 +650,12 @@ private suspend fun IrcViewModel.runSingleInput(
                 // If we're in a channel/query and connected, send it as a normal message.
                 if (isDccChatBufferName(bufferName)) {
                     sendDccChatLine(currentKey, line, isAction = false)
-                } else if (!isPseudoBuffer(bufferName) && c != null && connected) {
+                } else if (isPseudoBuffer(bufferName)) {
+                    // The server window isn't a conversation: shown here, as -show shows it, not as sent.
+                    append(currentKey, from = null, text = "*** $line", isLocal = true, doNotify = false)
+                } else if (c == null || !connected) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
+                } else {
                     if (otrHoldsBack(netId, currentKey, bufferName)) return
                     val enc = localEncryption(netId, bufferName)
                     for (chunk in outgoingChunks(netId, bufferName, line)) {
@@ -658,8 +663,6 @@ private suspend fun IrcViewModel.runSingleInput(
                         recordLocalSend(netId, currentKey, chunk, isAction = false, sendIds = listOf(siId))
                         append(currentKey, from = fromNick, text = chunk, isLocal = true, encryption = enc)
                     }
-                } else {
-                    append(currentKey, from = fromNick, text = line, isLocal = true)
                 }
                 return
             }

@@ -143,12 +143,15 @@ class VmChatHistoryTest : VmTest() {
         val t = System.currentTimeMillis() - 60_000
         reply(h, "#c", listOf(t to "one", t + 1000 to "two"))
         val key = h.vm.bufKey(h.netId, "#c")
+        // The page is in before scrolling back, or there's nothing to page from yet.
+        h.waitFor { h.lines("#c").containsAll(listOf("one", "two")) }
 
         h.vm.loadOlderHistory(key)
         val before = request(h, "#c", 1)
         // Before the oldest line shown, by its id or its time.
         assertTrue(before, before.startsWith("CHATHISTORY BEFORE #c ") && anchoredOn(before, "b1-0", t))
         reply(h, "#c", listOf(t - 2000 to "older a", t - 1000 to "older b"))
+        h.waitFor { h.lines("#c").containsAll(listOf("older a", "older b")) }
         val shown = h.lines("#c").filter { it.startsWith("older") || it == "one" || it == "two" }
         assertEquals(listOf("older a", "older b", "one", "two"), shown)
 

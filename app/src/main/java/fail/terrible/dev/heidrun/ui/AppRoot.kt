@@ -338,7 +338,7 @@ fun AppRoot(
         HeidrunTheme(
             themeMode = themeMode,
             themeColor = state.settings.themeColor,
-            themeColorCustomInt = state.settings.themeColorCustomInt,
+            themeColorCustomInt = state.settings.appearance.themeColorCustomInt,
             fontChoice = state.settings.fontChoice,
             customFontPath = state.settings.customFontPath,
             fullStrengthText = state.settings.fullStrengthText,
@@ -959,7 +959,7 @@ internal fun SecondWindowLook(s: fail.terrible.dev.heidrun.UiSettings, content: 
     HeidrunTheme(
         themeMode = s.themeMode,
         themeColor = s.themeColor,
-        themeColorCustomInt = s.themeColorCustomInt,
+        themeColorCustomInt = s.appearance.themeColorCustomInt,
         fontChoice = s.fontChoice,
         customFontPath = s.customFontPath,
         fullStrengthText = s.fullStrengthText,

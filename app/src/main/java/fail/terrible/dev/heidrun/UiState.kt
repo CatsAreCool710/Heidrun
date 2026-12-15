@@ -356,7 +356,7 @@ enum class KeepScreenOn { OFF, WHILE_READING, WHILE_OPEN }
 
 /**
  * Accent colour for the Light, Dark and System themes. [DYNAMIC] follows the wallpaper on
- * Android 12 and later; [CUSTOM] uses [UiSettings.themeColorCustomInt]. Matrix and Terminal keep
+ * Android 12 and later; [CUSTOM] uses [AppearanceChoices.themeColorCustomInt]. Matrix and Terminal keep
  * their own palettes.
  */
 enum class ThemeColor(val seed: Long?) {
@@ -401,12 +401,27 @@ data class EncryptionChoices(
     val notifyEncryptedText: Boolean = false,
 )
 
-data class UiSettings(
-    val themeMode: ThemeMode = ThemeMode.DARK,
-    /** Accent colour for the Light, Dark and System themes. */
-    val themeColor: ThemeColor = ThemeColor.DEFAULT,
+/**
+ * Appearance choices kept together in one, as [UiSettings] has as many fields as a JVM
+ * constructor takes; each is still saved under its own name. New appearance settings go here.
+ */
+data class AppearanceChoices(
     /** ARGB seed for [ThemeColor.CUSTOM]. */
     val themeColorCustomInt: Int? = null,
+    /** The theme before Accessibility's High contrast was turned on, put back when it's turned off. */
+    val themeBeforeHighContrast: ThemeMode? = null,
+    /** The app's font before Easier-to-read font was turned on, put back when it's turned off. */
+    val fontBeforeReadable: FontChoice? = null,
+    /** The chat's font before Easier-to-read font was turned on, put back when it's turned off. */
+    val chatFontBeforeReadable: FontChoice? = null,
+)
+
+data class UiSettings(
+    val themeMode: ThemeMode = ThemeMode.DARK,
+    /** The custom accent colour, and what High contrast and Easier-to-read font put back when turned off. */
+    val appearance: AppearanceChoices = AppearanceChoices(),
+    /** Accent colour for the Light, Dark and System themes. */
+    val themeColor: ThemeColor = ThemeColor.DEFAULT,
     val compactMode: Boolean = false,
     // Buffer-drawer navigation. networkTabs replaces the vertical network tree with a
     // horizontal tab strip (one tab per network, showing that network's buffers below).

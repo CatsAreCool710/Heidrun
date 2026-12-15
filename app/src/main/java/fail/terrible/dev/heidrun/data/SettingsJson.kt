@@ -68,7 +68,6 @@ internal object SettingsJson {
                     ?.let { raw -> runCatching { fail.terrible.dev.heidrun.ThemeColor.valueOf(raw) }.getOrNull() }
                     ?: if (themeMode == ThemeMode.SYSTEM) fail.terrible.dev.heidrun.ThemeColor.DYNAMIC
                        else fail.terrible.dev.heidrun.ThemeColor.DEFAULT,
-                themeColorCustomInt = o.opt("themeColorCustomInt")?.let { (it as? Int) ?: (it as? Long)?.toInt() },
                 compactMode = o.optBoolean("compactMode", false),
                 networkTabs = o.optBoolean("networkTabs", false),
                 networkTabsAtBottom = o.optBoolean("networkTabsAtBottom", false),
@@ -94,6 +93,15 @@ internal object SettingsJson {
                 fontChoice = parseFontChoice(o.optString("fontChoice", fail.terrible.dev.heidrun.FontChoice.OPEN_SANS.name), fail.terrible.dev.heidrun.FontChoice.OPEN_SANS),
 
                 chatFontChoice = parseFontChoice(o.optString("chatFontChoice", fail.terrible.dev.heidrun.FontChoice.MONOSPACE.name), fail.terrible.dev.heidrun.FontChoice.MONOSPACE),
+                appearance = fail.terrible.dev.heidrun.AppearanceChoices(
+                    themeColorCustomInt = o.opt("themeColorCustomInt")?.let { (it as? Int) ?: (it as? Long)?.toInt() },
+                    themeBeforeHighContrast = o.optString("themeBeforeHighContrast", "").takeIf { it.isNotEmpty() }
+                        ?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() },
+                    fontBeforeReadable = o.optString("fontBeforeReadable", "").takeIf { it.isNotEmpty() }
+                        ?.let { parseFontChoice(it, fail.terrible.dev.heidrun.FontChoice.OPEN_SANS) },
+                    chatFontBeforeReadable = o.optString("chatFontBeforeReadable", "").takeIf { it.isNotEmpty() }
+                        ?.let { parseFontChoice(it, fail.terrible.dev.heidrun.FontChoice.MONOSPACE) },
+                ),
 
                 chatFontStyle = runCatching {
                     ChatFontStyle.valueOf(o.optString("chatFontStyle", ChatFontStyle.REGULAR.name))
@@ -481,7 +489,7 @@ internal object SettingsJson {
         val o = JSONObject()
         o.put("themeMode", s.themeMode.name)
         o.put("themeColor", s.themeColor.name)
-        if (s.themeColorCustomInt != null) o.put("themeColorCustomInt", s.themeColorCustomInt) else o.remove("themeColorCustomInt")
+        if (s.appearance.themeColorCustomInt != null) o.put("themeColorCustomInt", s.appearance.themeColorCustomInt) else o.remove("themeColorCustomInt")
         o.put("compactMode", s.compactMode)
         o.put("networkTabs", s.networkTabs)
         o.put("networkTabsAtBottom", s.networkTabsAtBottom)
@@ -496,6 +504,9 @@ internal object SettingsJson {
         o.put("fontScale", s.fontScale.toDouble())
         o.put("fontChoice", s.fontChoice.name)
         o.put("chatFontChoice", s.chatFontChoice.name)
+        s.appearance.themeBeforeHighContrast?.let { o.put("themeBeforeHighContrast", it.name) }
+        s.appearance.fontBeforeReadable?.let { o.put("fontBeforeReadable", it.name) }
+        s.appearance.chatFontBeforeReadable?.let { o.put("chatFontBeforeReadable", it.name) }
         o.put("chatFontStyle", s.chatFontStyle.name)
         o.put("chatLineSpacing", s.chatLineSpacing.toDouble())
         o.put("chatFontLineHeight", s.chatFontLineHeight.toDouble())

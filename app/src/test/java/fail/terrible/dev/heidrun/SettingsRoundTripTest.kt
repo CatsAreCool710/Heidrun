@@ -68,6 +68,8 @@ class SettingsRoundTripTest {
         Map::class.java.isAssignableFrom(type) -> (v as Map<*, *>) + ("k" to "v")
         // Each of its own fields is varied in everyEncryptionChoiceIsKept.
         type == EncryptionChoices::class.java -> (v as EncryptionChoices).copy(acceptFishEcb = !v.acceptFishEcb)
+        // Likewise in everyAppearanceChoiceIsKept.
+        type == AppearanceChoices::class.java -> (v as AppearanceChoices).copy(themeBeforeHighContrast = fail.terrible.dev.heidrun.data.ThemeMode.SYSTEM)
         else -> null
     }
 
@@ -154,6 +156,23 @@ class SettingsRoundTripTest {
             if (f.get(back.encryption) != next) lost += "${f.name}: ${next} came back as ${f.get(back.encryption)}"
         }
         assertEquals("Encryption choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
+    fun everyAppearanceChoiceIsKept() {
+        val af = AppearanceChoices::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }
+            .onEach { it.isAccessible = true }
+        val actor = AppearanceChoices::class.java.declaredConstructors.first { it.parameterCount == af.size }
+        val base = AppearanceChoices()
+        val values = af.map { it.get(base) }
+        val lost = mutableListOf<String>()
+        for ((i, f) in af.withIndex()) {
+            val next = changed(f.type, values[i]) ?: run { lost += "${f.name}: not varied"; null } ?: continue
+            val a = actor.newInstance(*values.toTypedArray().also { it[i] = next }) as AppearanceChoices
+            val back = SettingsJson.parseSettings(SettingsJson.toSettingsJson(UiSettings(appearance = a)).toString())
+            if (f.get(back.appearance) != next) lost += "${f.name}: ${next} came back as ${f.get(back.appearance)}"
+        }
+        assertEquals("Appearance choices not kept", emptyList<String>(), lost)
     }
 
     @Test

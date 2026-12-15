@@ -180,8 +180,8 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 
 ### Vision
 
-- **High contrast**: switches to the high-contrast version of your light or dark theme, with full-strength text on pure black or white; every pairing is at least 7:1.
-- **Easier-to-read font**: Atkinson Hyperlegible for the app and the chat, drawn so letters like I, l and 1 look different.
+- **High contrast**: switches to the high-contrast version of your light or dark theme, with full-strength text on pure black or white; every pairing is at least 7:1. Turned off, it puts back the theme you had, such as System default or Matrix.
+- **Easier-to-read font**: Atkinson Hyperlegible for the app and the chat, drawn so letters like I, l and 1 look different. Turned off, it puts back the fonts you had.
 - **Bold chat text**.
 - **Don't dim text**: descriptions, timestamps and unsent messages in the main text colour rather than a fainter one.
 - **Shapes before nicks**: a shape such as ● or ▲ before each nick, the same for a nick every time, so people can be told apart without relying on colour. Screen readers don't read it.

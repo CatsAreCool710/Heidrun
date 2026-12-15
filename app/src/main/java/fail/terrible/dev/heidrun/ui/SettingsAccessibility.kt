@@ -308,13 +308,20 @@ item(key = "a11y_high_contrast") {
                 ThemeMode.SYSTEM -> systemDark
                 else -> true
             }
+            // Off puts back the theme it was turned on from, such as System default or Matrix.
             onUpdate {
-                copy(themeMode = when {
-                    on && dark -> ThemeMode.DARK
-                    on -> ThemeMode.LIGHT
-                    dark -> ThemeMode.HIGH_CONTRAST_DARK
-                    else -> ThemeMode.HIGH_CONTRAST_LIGHT
-                })
+                val before = appearance.themeBeforeHighContrast
+                    ?.takeIf { it != ThemeMode.HIGH_CONTRAST_DARK && it != ThemeMode.HIGH_CONTRAST_LIGHT }
+                copy(
+                    themeMode = when {
+                        on && before != null -> before
+                        on && dark -> ThemeMode.DARK
+                        on -> ThemeMode.LIGHT
+                        dark -> ThemeMode.HIGH_CONTRAST_DARK
+                        else -> ThemeMode.HIGH_CONTRAST_LIGHT
+                    },
+                    appearance = appearance.copy(themeBeforeHighContrast = if (on) null else themeMode),
+                )
             }
         }
     }
@@ -323,9 +330,18 @@ item(key = "a11y_readable_font") {
     val on = s.fontChoice == FontChoice.ATKINSON_HYPERLEGIBLE && s.chatFontChoice == FontChoice.ATKINSON_HYPERLEGIBLE
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_a11y_readable_font), on, description = stringResource(R.string.setting_a11y_readable_font_desc)) {
+            // Off puts back the fonts it was turned on from.
             onUpdate {
-                if (on) copy(fontChoice = FontChoice.OPEN_SANS, chatFontChoice = FontChoice.MONOSPACE)
-                else copy(fontChoice = FontChoice.ATKINSON_HYPERLEGIBLE, chatFontChoice = FontChoice.ATKINSON_HYPERLEGIBLE)
+                if (on) copy(
+                    fontChoice = appearance.fontBeforeReadable ?: FontChoice.OPEN_SANS,
+                    chatFontChoice = appearance.chatFontBeforeReadable ?: FontChoice.MONOSPACE,
+                    appearance = appearance.copy(fontBeforeReadable = null, chatFontBeforeReadable = null),
+                )
+                else copy(
+                    fontChoice = FontChoice.ATKINSON_HYPERLEGIBLE,
+                    chatFontChoice = FontChoice.ATKINSON_HYPERLEGIBLE,
+                    appearance = appearance.copy(fontBeforeReadable = fontChoice, chatFontBeforeReadable = chatFontChoice),
+                )
             }
         }
     }

@@ -213,18 +213,18 @@ internal fun AccentColourSetting(s: UiSettings, onUpdate: (UiSettings.() -> UiSe
     var showCustom by remember { mutableStateOf(false) }
     if (showCustom) {
         NickColourPickerDialog(
-            initial = s.themeColorCustomInt?.let { Color(it) } ?: Color(0xFF2563EB.toInt()),
+            initial = s.appearance.themeColorCustomInt?.let { Color(it) } ?: Color(0xFF2563EB.toInt()),
             title = stringResource(R.string.setting_theme_colour),
             onDismiss = { showCustom = false },
             onConfirm = { picked ->
-                onUpdate { copy(themeColor = ThemeColor.CUSTOM, themeColorCustomInt = picked.toArgb()) }
+                onUpdate { copy(themeColor = ThemeColor.CUSTOM, appearance = appearance.copy(themeColorCustomInt = picked.toArgb())) }
                 showCustom = false
             },
         )
     }
     ThemeColorPicker(
         current = s.themeColor,
-        customInt = s.themeColorCustomInt,
+        customInt = s.appearance.themeColorCustomInt,
         onPick = { c -> onUpdate { copy(themeColor = c) } },
         onCustom = { showCustom = true },
     )

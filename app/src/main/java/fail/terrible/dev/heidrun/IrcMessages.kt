@@ -268,6 +268,21 @@ internal suspend fun IrcClient.onPrivmsg(
 
         // Handle CTCP requests
         val trimmedText = textRaw.trim()
+        // Our own request, not /me nor DCC, echoed back or sent from another of our clients
+        // through a bouncer: no message. Ours from here was said as it went; another client's
+        // is said now, as /ctcp says it, and a replayed one is old news.
+        if (trimmedText.startsWith("\u0001") && nickEquals(from, currentNick)) {
+            val request = trimmedText.removePrefix("\u0001").removeSuffix("\u0001").trim()
+            val cmd = request.substringBefore(' ').uppercase(Locale.ROOT)
+            if (cmd.isNotEmpty() && cmd != "ACTION" && cmd != "DCC") {
+                if (ownSend != null) {
+                    if (!ownSend.suppress) send(IrcEvent.SendResolved(listOf(ownSend.id), failed = false))
+                } else if (cmd != "TYPING" && !playbackHistory && !isHeuristicHistory(buf, serverTimeMs, nowMs)) {
+                    send(IrcEvent.Status(tr(R.string.core_ctcp_sent, request, rawTarget)))
+                }
+                return
+            }
+        }
         if (trimmedText.startsWith("\u0001") && !nickEquals(from, currentNick)) {
             // Strip leading \x01 and optional trailing \x01
             val ctcpContent = trimmedText.removePrefix("\u0001").removeSuffix("\u0001").trim()

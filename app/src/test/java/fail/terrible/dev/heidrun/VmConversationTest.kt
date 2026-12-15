@@ -77,6 +77,24 @@ class VmConversationTest : VmTest() {
     }
 
     @Test
+    fun yourOwnCtcpRequestComingBackIsNoMessage() {
+        // With echo-message, /ctcp's request comes back from the server.
+        val h = app(caps = "echo-message")
+        h.join("#c", "me", "bob")
+        h.type("/ctcp bob version", "#c")
+        h.sent { it == "PRIVMSG bob :\u0001VERSION\u0001" }
+        h.type("/ctcp #c version", "#c")
+        h.sent { it == "PRIVMSG #c :\u0001VERSION\u0001" }
+        h.hear(":srv NOTICE me :echoes back")
+        // One sent from another of your clients, through a bouncer, says what it was.
+        h.hear(":me!u@h PRIVMSG alice :\u0001VERSION\u0001")
+        h.waitFor { h.lines("*server*").any { "CTCP VERSION" in it && "alice" in it } }
+        assertEquals(null, h.buffer("bob"))
+        assertEquals(null, h.buffer("alice"))
+        assertTrue(h.vm.state.value.buffers.values.none { b -> b.messages.any { "\u0001" in it.text } })
+    }
+
+    @Test
     fun aCtcpReplyIsShown() {
         val h = app()
         h.type("/ctcp bob version")

@@ -56,17 +56,26 @@ class LogFilesTest {
             newestLogFilesFirst(listOf("#r.txt", "#r.2026-11-02.txt", "#r.2026-11-30.txt")) { it })
     }
 
+    /** [lines] as a log trimmed to [cutoff] keeps them. */
+    private fun linesSince(lines: List<String>, cutoff: Long): List<String> {
+        val out = java.io.StringWriter()
+        val trimmed = copyLogLinesSince(java.io.StringReader(lines.joinToString("\n", postfix = "\n")), out, cutoff)
+        return if (trimmed) out.toString().lines().dropLast(1) else lines
+    }
+
     @Test
     fun oldLinesAreTrimmedNotTheWholeFile() {
         val lines = listOf("2026-11-01 10:00:00\t<a> old", "2026-11-20 10:00:00\t<a> new", "a stray line", "2026-11-21 10:00:00\t<a> newer")
         val cutoff = java.time.LocalDateTime.parse("2026-11-10T00:00:00").atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
-        assertEquals(lines.drop(1), logLinesSince(lines, cutoff))
+        assertEquals(lines.drop(1), linesSince(lines, cutoff))
+        // All of it, when every line is older.
+        assertEquals(emptyList<String>(), linesSince(lines.take(1), cutoff))
     }
 
     @Test
     fun aFileWithNothingDatedIsLeftAlone() {
         val lines = listOf("no date here", "nor here")
-        assertEquals(lines, logLinesSince(lines, Long.MAX_VALUE))
+        assertEquals(lines, linesSince(lines, Long.MAX_VALUE))
     }
 
     @Test

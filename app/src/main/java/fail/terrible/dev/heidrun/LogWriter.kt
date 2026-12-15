@@ -135,14 +135,35 @@ internal fun logLineTimeMs(line: String, zone: java.time.ZoneId = java.time.Zone
     }.getOrNull()
 
 /**
- * [lines] without those older than [cutoffMs]: from the first line at or after it. Lines
- * without a time of their own go with the line before them.
+ * Writes to [out] the lines of [input] from the first at or after [cutoffMs], dropping those
+ * older; lines without a time of their own go with the line before them. A line at a time, so a
+ * log of any size is trimmed without holding it in memory. False when nothing would go, [out]
+ * then left unfinished: the first line is recent enough, or nothing is dated to go by, which
+ * leaves the file as it is rather than emptied.
  */
-internal fun logLinesSince(lines: List<String>, cutoffMs: Long): List<String> {
-    // Nothing dated to go by: left as it is, rather than emptied.
-    if (lines.none { logLineTimeMs(it) != null }) return lines
-    val first = lines.indexOfFirst { l -> logLineTimeMs(l)?.let { it >= cutoffMs } == true }
-    return if (first < 0) emptyList() else lines.subList(first, lines.size)
+internal fun copyLogLinesSince(input: java.io.Reader, out: java.io.Writer, cutoffMs: Long): Boolean {
+    val lines = java.io.BufferedReader(input)
+    var dated = false
+    var first = true
+    while (true) {
+        val line = lines.readLine() ?: break
+        val t = logLineTimeMs(line)
+        if (t != null) dated = true
+        if (t != null && t >= cutoffMs) {
+            if (first) return false
+            out.write(line)
+            out.write("\n")
+            while (true) {
+                val rest = lines.readLine() ?: break
+                out.write(rest)
+                out.write("\n")
+            }
+            return true
+        }
+        first = false
+    }
+    // Every dated line is older: all of it goes.
+    return dated
 }
 
 /**
@@ -598,14 +619,9 @@ class LogWriter(private val ctx: Context) {
                         f.lastModified() < cutoff -> { closeWriter(absPath); runCatching { f.delete() } }
                         else -> runCatching {
                             closeWriter(absPath)
-                            val lines = f.readLines()
-                            val kept = logLinesSince(lines, cutoff)
-                            if (kept.size < lines.size) {
-                                closeWriter(absPath)
-                                val tmp = File(f.parentFile, f.name + ".tmp")
-                                tmp.writeText(if (kept.isEmpty()) "" else kept.joinToString("\n", postfix = "\n"))
-                                if (!tmp.renameTo(f)) tmp.delete()
-                            }
+                            val tmp = File(f.parentFile, f.name + ".tmp")
+                            val trimmed = f.bufferedReader().use { r -> tmp.bufferedWriter().use { w -> copyLogLinesSince(r, w, cutoff) } }
+                            if (!trimmed || !tmp.renameTo(f)) tmp.delete()
                         }
                     }
                 }
@@ -671,11 +687,16 @@ class LogWriter(private val ctx: Context) {
         // The lock its lines are written under, and its open stream closed first, so none is lost.
         synchronized(writeLockFor(cacheKey)) {
             safWriters.take(cacheKey)?.runCatching { close() }
-            val lines = resolver.openInputStream(fileUri)?.bufferedReader()?.use { it.readLines() } ?: return
-            val kept = logLinesSince(lines, cutoffMs)
-            if (kept.size == lines.size) return
-            resolver.openOutputStream(fileUri, "wt")?.use { out ->
-                out.write((if (kept.isEmpty()) "" else kept.joinToString("\n", postfix = "\n")).toByteArray(Charsets.UTF_8))
+            // What's kept goes through a file in the cache, so the log isn't held in memory.
+            val tmp = File.createTempFile("trim", ".txt", ctx.cacheDir)
+            try {
+                val trimmed = resolver.openInputStream(fileUri)?.bufferedReader()?.use { r ->
+                    tmp.bufferedWriter().use { w -> copyLogLinesSince(r, w, cutoffMs) }
+                } ?: return
+                if (!trimmed) return
+                resolver.openOutputStream(fileUri, "wt")?.use { out -> tmp.inputStream().use { it.copyTo(out) } }
+            } finally {
+                tmp.delete()
             }
         }
     }

@@ -24,12 +24,14 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -41,12 +43,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -75,6 +82,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.takeOrElse
 import fail.terrible.dev.heidrun.R
 import kotlinx.coroutines.flow.first
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
@@ -166,6 +174,10 @@ internal fun ColumnScope.TextFormattingPanel(
         val italicName = stringResource(R.string.format_italic)
         val underlineName = stringResource(R.string.format_underline)
         val reverseName = stringResource(R.string.format_reverse)
+        // A tick on a style that's on, so it isn't told by the chip's fill alone.
+        val onMark: @Composable () -> Unit = {
+            Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize))
+        }
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -173,6 +185,7 @@ internal fun ColumnScope.TextFormattingPanel(
             FilterChip(
                 selected = boldActive,
                 onClick = { onBoldActiveChange(!boldActive) },
+                leadingIcon = if (boldActive) onMark else null,
                 // The letter alone reads as "B"; say what it does.
                 modifier = Modifier.semantics { contentDescription = boldName },
                 label = { Text(stringResource(R.string.chat_fmt_bold), fontWeight = FontWeight.Bold) }
@@ -180,18 +193,21 @@ internal fun ColumnScope.TextFormattingPanel(
             FilterChip(
                 selected = italicActive,
                 onClick = { onItalicActiveChange(!italicActive) },
+                leadingIcon = if (italicActive) onMark else null,
                 modifier = Modifier.semantics { contentDescription = italicName },
                 label = { Text(stringResource(R.string.chat_fmt_italic), fontStyle = FontStyle.Italic) }
             )
             FilterChip(
                 selected = underlineActive,
                 onClick = { onUnderlineActiveChange(!underlineActive) },
+                leadingIcon = if (underlineActive) onMark else null,
                 modifier = Modifier.semantics { contentDescription = underlineName },
                 label = { Text(stringResource(R.string.chat_fmt_underline), textDecoration = TextDecoration.Underline) }
             )
             FilterChip(
                 selected = reverseActive,
                 onClick = { onReverseActiveChange(!reverseActive) },
+                leadingIcon = if (reverseActive) onMark else null,
                 modifier = Modifier.semantics { contentDescription = reverseName },
                 label = { Text(stringResource(R.string.chat_fmt_reverse)) }
             )
@@ -245,6 +261,8 @@ internal fun ColumnScope.TextFormattingPanel(
                 shape = RoundedCornerShape(8.dp),
                 color = if (colorMode == 0) MaterialTheme.colorScheme.primaryContainer
                         else MaterialTheme.colorScheme.surfaceVariant,
+                // The chosen tab is outlined and its name bold, not told by its fill alone.
+                border = if (colorMode == 0) androidx.compose.foundation.BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
                 modifier = Modifier
                     .weight(1f)
                     .focusHighlight(RoundedCornerShape(8.dp))
@@ -266,6 +284,7 @@ internal fun ColumnScope.TextFormattingPanel(
                     )
                     Text(stringResource(R.string.chat_text_colour),
                         style = MaterialTheme.typography.labelMedium,
+                        fontWeight = if (colorMode == 0) FontWeight.Bold else null,
                         color = if (colorMode == 0) MaterialTheme.colorScheme.onPrimaryContainer
                                 else MaterialTheme.colorScheme.onSurfaceVariant)
                     if (selectedFgColor != null) {
@@ -281,6 +300,8 @@ internal fun ColumnScope.TextFormattingPanel(
                 shape = RoundedCornerShape(8.dp),
                 color = if (colorMode == 1) MaterialTheme.colorScheme.primaryContainer
                         else MaterialTheme.colorScheme.surfaceVariant,
+                // The chosen tab is outlined and its name bold, not told by its fill alone.
+                border = if (colorMode == 1) androidx.compose.foundation.BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
                 modifier = Modifier
                     .weight(1f)
                     .focusHighlight(RoundedCornerShape(8.dp))
@@ -302,6 +323,7 @@ internal fun ColumnScope.TextFormattingPanel(
                     )
                     Text(stringResource(R.string.chat_bg_colour),
                         style = MaterialTheme.typography.labelMedium,
+                        fontWeight = if (colorMode == 1) FontWeight.Bold else null,
                         color = if (colorMode == 1) MaterialTheme.colorScheme.onPrimaryContainer
                                 else MaterialTheme.colorScheme.onSurfaceVariant)
                     if (selectedBgColor != null) {
@@ -315,8 +337,13 @@ internal fun ColumnScope.TextFormattingPanel(
         }
 
         // ── The colours, which scroll ──
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+        // As many colours to a row as fit at the smallest touch target, which is larger with
+        // Larger touch targets on; a phone has room for six.
+        val target = LocalMinimumInteractiveComponentSize.current.takeOrElse { 48.dp }
+        val fit = (maxWidth / target).toInt().coerceAtLeast(1)
         Column(
-            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             // ── Colour grid ──
@@ -374,55 +401,38 @@ internal fun ColumnScope.TextFormattingPanel(
                 }
             }
 
-            // Rows 0 and 1: the 16 standard colours, eight to a row so each is a fair
-            // target (one row of 16 made them about 21dp on a phone).
-            for (half in 0 until 2) {
-                Row(Modifier.fillMaxWidth()) {
-                    for (code in half * 8 until half * 8 + 8) {
-                        ColorSwatch(
-                            code = code,
-                            modifier = Modifier
-                                .weight(1f)
-                                .aspectRatio(1f)
-                        )
+            // [codes] in rows of [cols], each the same size; a short last row keeps its
+            // colours in their columns.
+            @Composable
+            fun SwatchRows(codes: List<Int>, cols: Int, aspect: Float) {
+                for (row in codes.chunked(cols)) {
+                    Row(Modifier.fillMaxWidth()) {
+                        for (code in row) {
+                            ColorSwatch(code = code, modifier = Modifier.weight(1f).aspectRatio(aspect))
+                        }
+                        repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }
 
+            // The 16 standard colours, eight to a row where they fit.
+            SwatchRows((0 until 16).toList(), minOf(8, fit), 1f)
+
             Spacer(Modifier.height(2.dp))
 
-            // Rows 1–6: extended colour spectrum, 12 columns × 6 rows (codes 16–87).
-            // The column axis maps to hue; the row axis maps to lightness (dark->light).
-            // This creates the gradient grid that looks like a mini HTML colour picker.
-            val spectrumCols = 12
-            for (row in 0 until 6) {
-                Row(Modifier.fillMaxWidth()) {
-                    for (col in 0 until spectrumCols) {
-                        val code = 16 + row * spectrumCols + col
-                        ColorSwatch(
-                            code = code,
-                            modifier = Modifier
-                                .weight(1f)
-                                .aspectRatio(0.85f) // slightly taller than wide - better touch target
-                        )
-                    }
-                }
+            // The extended spectrum, codes 16–87: 12 hues by 6 shades (dark to light), like a
+            // mini HTML colour picker. Where 12 don't fit, each shade's hues go over two or
+            // more rows of equal length, so every hue stays in its column.
+            val spectrumCols = listOf(12, 6, 4, 3, 2, 1).first { it <= fit }
+            for (shade in 0 until 6) {
+                // Slightly taller than wide: a better touch target.
+                SwatchRows((16 + shade * 12 until 16 + shade * 12 + 12).toList(), spectrumCols, 0.85f)
             }
 
             Spacer(Modifier.height(2.dp))
 
-            // Greyscale ramp: codes 88–98 (11 swatches - black to silver), sharing the row so
-            // each is about as big as a spectrum swatch.
-            Row(Modifier.fillMaxWidth()) {
-                for (code in 88 until MIRC_COLOR_COUNT) {
-                    ColorSwatch(
-                        code = code,
-                        modifier = Modifier
-                            .weight(1f)
-                            .aspectRatio(1f)
-                    )
-                }
-            }
+            // Greyscale ramp: codes 88–98 (11 swatches, black to silver).
+            SwatchRows((88 until MIRC_COLOR_COUNT).toList(), minOf(11, fit), 1f)
 
             // ── Hex label for hovered/selected colour ─────────────────────
             val labelCode = activeSel
@@ -444,6 +454,7 @@ internal fun ColumnScope.TextFormattingPanel(
                 }
             }
         }
+        } // end BoxWithConstraints
     }
 }
 

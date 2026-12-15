@@ -469,6 +469,8 @@ class IrcViewModel(
     internal var lastNotifViaService = false
     /** Pending keep-alive notification update: a burst of status changes posts only the last. */
     internal var keepAliveUpdateJob: Job? = null
+    /** Waiting for the keep-alive service to be gone, to show the plain notification in its place. */
+    internal var keepAliveStopWait: Job? = null
     internal val KEEPALIVE_UPDATE_COALESCE_MS = 300L
     /** The pending reconnect for connectivity coming back; see reconnectDesiredDisconnected. Main thread only. */
     internal var reconnectDesiredJob: Job? = null
@@ -1700,6 +1702,12 @@ class IrcViewModel(
         val next = st.settings.update()
         _state.update { st -> st.copy(settings = next) }
         if (next.dndUntilMs != st.settings.dndUntilMs || next.dndAwayNow != st.settings.dndAwayNow) onDndChanged(st.settings, next)
+        // The connection notification and the keep-alive service follow these at once, not at
+        // the next change of a connection.
+        if (next.keepAliveInBackground != st.settings.keepAliveInBackground ||
+            next.showConnectionStatusNotification != st.settings.showConnectionStatusNotification ||
+            next.autoReconnectEnabled != st.settings.autoReconnectEnabled
+        ) refreshConnectionNotification()
         // Now playing back on: buffers set to announce say what's playing again.
         if (next.nowPlayingEnabled && !st.settings.nowPlayingEnabled) NowPlayingChanges.poke()
 

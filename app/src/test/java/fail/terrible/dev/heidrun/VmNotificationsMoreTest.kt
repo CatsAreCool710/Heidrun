@@ -269,6 +269,23 @@ class VmNotificationsMoreTest : VmTest() {
         assertEquals(KeepAliveService.ACTION_UPDATE, last?.action)
     }
 
+    @Test
+    fun turningKeepAliveOffStopsTheServiceAndKeepsTheStatus() {
+        val h = app(settings = { copy(keepAliveInBackground = true, showConnectionStatusNotification = true) })
+        KeepAliveService.isRunning = true
+        try {
+            assertEquals(KeepAliveService.ACTION_UPDATE, h.lastServiceRequest()?.action)
+            h.vm.updateSettings { copy(keepAliveInBackground = false) }
+            assertEquals(KeepAliveService.ACTION_STOP, h.lastServiceRequest()?.action)
+            // The service is gone, and its notification with it: the plain one takes its place.
+            KeepAliveService.isRunning = false
+            val label = "Test, 127.0.0.1:${h.server.port}"
+            h.waitFor { h.notifications().any { it.trim() == label + " " + h.ctx.getString(R.string.vm_status_connected) } }
+        } finally {
+            KeepAliveService.isRunning = false
+        }
+    }
+
     // Which network and conversation a pushed message is about.
 
     @Test

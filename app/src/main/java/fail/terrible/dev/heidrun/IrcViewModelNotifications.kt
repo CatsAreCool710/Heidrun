@@ -68,6 +68,9 @@ internal fun IrcViewModel.stopKeepAliveService() {
     }
 }
 
+/** How long the plain connection notification waits for the keep-alive service to go. */
+internal const val KEEPALIVE_STOP_WAIT_MS = 5_000L
+
 /** How long between repeated alerts, as Signal waits. */
 internal const val REPEAT_ALERT_INTERVAL_MS = 2 * 60_000L
 
@@ -289,6 +292,20 @@ internal fun IrcViewModel.refreshConnectionNotification(statusOverride: String? 
     }
 
     if (st.settings.showConnectionStatusNotification) {
+        // Keep the connection alive was turned off while the service ran: it stops now, not when
+        // every network is down. It takes its notification with it as it goes, so the plain one
+        // is posted once it has gone.
+        if (KeepAliveService.isRunning || KeepAliveService.startRequested) {
+            stopKeepAliveService()
+            keepAliveStopWait?.cancel()
+            keepAliveStopWait = viewModelScope.launch {
+                val gone = kotlinx.coroutines.withTimeoutOrNull(KEEPALIVE_STOP_WAIT_MS) {
+                    while (KeepAliveService.isRunning || KeepAliveService.startRequested) delay(50)
+                }
+                if (gone != null) refreshConnectionNotification()
+            }
+            return
+        }
         // Same rule without the service: repost only when the text changes.
         if (!lastNotifViaService && label == lastNotifLabel && status == lastNotifStatus) return
         lastNotifLabel = label

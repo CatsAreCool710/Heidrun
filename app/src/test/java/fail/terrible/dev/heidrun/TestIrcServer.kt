@@ -62,6 +62,11 @@ internal class FakeIrcServer(
      * [state]. Off for a test that sends every answer itself.
      */
     private val simulate: Boolean = true,
+    /**
+     * Capabilities per line of the CAP LS answer, as a large network sends them over several
+     * lines, each but the last marked "*"; 0 for one line.
+     */
+    private val capsPerLine: Int = 0,
 ) {
     private val socket = ServerSocket(0)
     val port: Int get() = socket.localPort
@@ -91,7 +96,27 @@ internal class FakeIrcServer(
 
     /** Capabilities the client has, as acknowledged. One connection's; a reconnect asks again. */
     private val acked = java.util.Collections.synchronizedSet(mutableSetOf<String>())
-    private val offered: Set<String> = caps.split(' ').filter { it.isNotBlank() }.map { it.substringBefore('=') }.toSet()
+    private val offered: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet<String>().apply {
+        addAll(caps.split(' ').filter { it.isNotBlank() }.map { it.substringBefore('=') })
+    }
+    /** Every CAP REQ the client has sent, in order. */
+    val capRequests = CopyOnWriteArrayList<String>()
+
+    /** Capabilities the client has now, as acknowledged and not since withdrawn. */
+    fun acknowledged(): Set<String> = synchronized(acked) { acked.toSet() }
+
+    /** Offers [cap] (a name, maybe with "=value") on the live connection, as CAP NEW does. */
+    fun offer(cap: String) {
+        offered += cap.substringBefore('=')
+        send(":srv CAP ${state.nick} NEW :$cap")
+    }
+
+    /** Withdraws [cap] on the live connection, as CAP DEL does: it's no longer offered or had. */
+    fun withdraw(cap: String) {
+        offered -= cap
+        acked -= cap
+        send(":srv CAP ${state.nick} DEL :$cap")
+    }
     /** The network: its people and channels, and the client's nick, as the welcome gives it. */
     val state = FakeIrcState(welcome.firstOrNull { " 001 " in it }?.split(' ')?.getOrNull(2) ?: "me")
     /** CLIENTTAGDENY from the welcome's ISUPPORT: client-only tags dropped, as a server drops them. */
@@ -129,8 +154,17 @@ internal class FakeIrcServer(
         if (mute) return
         val cmd = line.split(' ').dropWhile { it.startsWith("@") }.firstOrNull()
         when {
-            line.startsWith("CAP LS") -> { acked.clear(); send(":srv CAP * LS :$caps") }
+            line.startsWith("CAP LS") -> {
+                acked.clear()
+                val all = caps.split(' ').filter { it.isNotBlank() }
+                val lines = if (capsPerLine > 0 && all.isNotEmpty()) all.chunked(capsPerLine) else listOf(all)
+                lines.forEachIndexed { i, chunk ->
+                    val more = if (i < lines.lastIndex) "* " else ""
+                    send(":srv CAP * LS $more:${chunk.joinToString(" ")}")
+                }
+            }
             line.startsWith("CAP REQ") -> {
+                capRequests += line
                 // All or none, as the spec has it: one not offered and the whole request is refused.
                 val asked = line.substringAfter(':').split(' ').filter { it.isNotBlank() }
                 if (asked.all { it.removePrefix("-") in offered }) {
@@ -215,8 +249,10 @@ internal class IrcTestHarness(
     simulate: Boolean = true,
     /** Settings of the client's own, made before it connects. */
     setup: (IrcClient) -> Unit = {},
+    /** Capabilities per line of the server's CAP LS; 0 for one line. */
+    capsPerLine: Int = 0,
 ) {
-    val server = FakeIrcServer(caps, welcome, echoes, simulate)
+    val server = FakeIrcServer(caps, welcome, echoes, simulate, capsPerLine)
     val client = IrcClient(
         IrcConfig(
             host = "127.0.0.1", port = server.port, useTls = false, allowInvalidCerts = false,

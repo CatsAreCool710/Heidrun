@@ -2805,9 +2805,23 @@ class IrcClient(val config: IrcConfig) {
      * for and one Disconnected, and gives null.
      */
     private suspend fun ProducerScope<IrcEvent>.openSocketOrReport(): Socket? {
+        // Opening can't be interrupted. A socket that opens after the connection was closed, or
+        // its job cancelled, as on a change of network, is closed at once: [forceClose] couldn't
+        // reach it, and there must never be two live sockets.
+        var opened: Socket? = null
         return try {
-            withContext(Dispatchers.IO) { openSocket() }
+            val s = withContext(Dispatchers.IO) { openSocket().also { opened = it } }
+            if (userClosing) {
+                runCatching { s.close() }
+                sendDisconnectedOnce(lastQuitReason ?: tr(R.string.core_disconnected), lastQuitCode)
+                return null
+            }
+            s
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) {
+                runCatching { opened?.close() }
+                throw t
+            }
             // TOFU pin mismatch gets its own structured event so the UI can show the
             // stored-vs-actual fingerprints and the user can make an informed choice
             // (legitimate cert renewal vs. suspected MITM).

@@ -19,6 +19,8 @@
 
 package fail.terrible.dev.heidrun
 
+import fail.terrible.dev.heidrun.connection.ProxyConfig
+import fail.terrible.dev.heidrun.connection.ProxyType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -27,7 +29,13 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.DataInputStream
+import java.net.ServerSocket
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
+import kotlin.concurrent.thread
 
 /**
  * When a connection is given up: a server that never finishes registering after 60 seconds, as
@@ -77,6 +85,52 @@ class IrcClientTimeoutsTest {
         } finally {
             scope.cancel()
             server.close()
+        }
+    }
+
+    @Test
+    fun aSocketStillOpeningWhenTheConnectionIsClosedIsClosedOnceOpen() {
+        // A SOCKS proxy that holds its answer until the connection has been closed and its job
+        // cancelled, as a change of network does, then lets the socket open.
+        val proxy = ServerSocket(0)
+        val asked = CountDownLatch(1)
+        val answer = CountDownLatch(1)
+        val afterOpen = LinkedBlockingQueue<Int>()
+        thread(isDaemon = true) {
+            runCatching {
+                proxy.accept().use { s ->
+                    val input = DataInputStream(s.getInputStream())
+                    val out = s.getOutputStream()
+                    repeat(3) { input.readUnsignedByte() }
+                    asked.countDown()
+                    answer.await()
+                    out.write(byteArrayOf(5, 0)); out.flush()
+                    repeat(5 + "irc.test".length + 2) { input.readUnsignedByte() }
+                    out.write(byteArrayOf(5, 0, 0, 1, 0, 0, 0, 0, 0, 0)); out.flush()
+                    // End of stream once the client closes it; a timeout while it's left open.
+                    s.soTimeout = 3_000
+                    afterOpen.add(runCatching { input.read() }.getOrDefault(-2))
+                }
+            }
+        }
+        val client = IrcClient(IrcConfig(
+            host = "irc.test", port = 6667, useTls = false, allowInvalidCerts = false,
+            nick = "me", altNick = null, username = "u", realname = "r", isBouncer = true,
+            proxy = ProxyConfig(ProxyType.SOCKS5, "127.0.0.1", proxy.localPort),
+        ))
+        client.strings = { id, _ -> "s$id" }
+        client.plurals = { id, q, _ -> "p$id/$q" }
+        val scope = CoroutineScope(Dispatchers.IO)
+        scope.launch { client.events().collect { } }
+        try {
+            assertTrue(asked.await(TEST_TIMEOUT_MS, TimeUnit.MILLISECONDS))
+            client.forceClose()
+            scope.cancel()
+            answer.countDown()
+            assertEquals(-1, afterOpen.poll(TEST_TIMEOUT_MS, TimeUnit.MILLISECONDS))
+        } finally {
+            scope.cancel()
+            proxy.close()
         }
     }
 

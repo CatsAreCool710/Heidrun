@@ -35,10 +35,17 @@ import org.robolectric.annotation.Config
 class RemoteBitmapsTest {
     @Test
     fun aLocalAddressIsNeverReached() = localWebServer { port, reached ->
-        for (host in listOf("127.0.0.1", "localhost")) {
-            assertNull(runBlocking { RemoteBitmaps.fetch("http://$host:$port/me.png") })
+        // No server of yours here: a view model left by another test may have named its own.
+        val before = RemoteBitmaps.ownHosts
+        RemoteBitmaps.ownHosts = { emptySet() }
+        try {
+            for (host in listOf("127.0.0.1", "localhost")) {
+                assertNull(runBlocking { RemoteBitmaps.fetch("http://$host:$port/me.png") })
+            }
+            assertEquals(0, reached.size)
+        } finally {
+            RemoteBitmaps.ownHosts = before
         }
-        assertEquals(0, reached.size)
     }
 
     @Test

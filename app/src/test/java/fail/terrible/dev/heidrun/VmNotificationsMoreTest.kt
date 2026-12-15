@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 import android.app.Notification
 import android.app.NotificationManager
 import android.os.Looper
+import kotlinx.coroutines.flow.update
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -274,6 +275,17 @@ class VmNotificationsMoreTest : VmTest() {
             server.send("ERROR :Closing Link: me (K-Lined: You are banned from this server)")
             server.drop()
             waitFor { netId in vm.authBlockedReconnect }
+        }
+        assertEquals(KeepAliveService.ACTION_STOP, last?.action)
+    }
+
+    @Test
+    fun disconnectingTheLastNetworkStopsTheServiceWhicheverNetworkIsOnScreen() {
+        // Another network on screen, as when this one is disconnected from the Networks screen,
+        // or with the notification's Quit, which disconnects them all.
+        val last = keepAliveAfterADrop {
+            vm._state.update { it.copy(activeNetworkId = null) }
+            vm.disconnectNetwork(netId)
         }
         assertEquals(KeepAliveService.ACTION_STOP, last?.action)
     }

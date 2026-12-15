@@ -2488,7 +2488,9 @@ class IrcViewModel(
                 val prev = st.connections[netId] ?: NetConnState()
                 syncActiveNetworkSummary(st.copy(connections = st.connections + (netId to prev.copy(connected = false, connecting = false, status = status))))
             }
-            if (_state.value.activeNetworkId == netId) clearConnectionNotification()
+            // Whichever network is on screen: the last one disconnected takes the service and
+            // its notification with it, as Quit on the notification disconnects them all.
+            clearConnectionNotification()
             // Still connected above, the Disconnected event was dropped with the cancelled job, as when
             // the server's goodbye takes longer than QUIT's wait: said here, as that handler would.
             // After the state is written, so the line isn't overwritten by an older copy.

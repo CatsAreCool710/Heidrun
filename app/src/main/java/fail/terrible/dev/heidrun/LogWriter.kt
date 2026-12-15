@@ -553,6 +553,10 @@ class LogWriter(private val ctx: Context) {
     private companion object {
         /** Size of each block [readTailFromChannel] reads. */
         const val TAIL_BLOCK_BYTES = 64 * 1024
+        /** Added to a log's name for its trimmed copy in a chosen folder while it's written (see trimSafFile). */
+        const val TRIMMING = ".trimming"
+        /** Added to a log's name for its trimmed copy once it's whole. */
+        const val TRIMMED = ".trimmed"
     }
 
     /**
@@ -640,6 +644,7 @@ class LogWriter(private val ctx: Context) {
         val netDirs = queryChildren(resolver, treeUri, rootDocId)
         for ((netDocId, netName, netMime) in netDirs) {
             if (netMime != Document.MIME_TYPE_DIR) continue
+            runCatching { finishSafTrims(resolver, treeUri, netDocId, netName.trim()) }
             // Only what Heidrun writes there: .txt files, as the search reads. The folder is one
             // someone picked, and may hold their own files and folders beside the logs.
             val files = queryChildren(resolver, treeUri, netDocId)
@@ -661,7 +666,7 @@ class LogWriter(private val ctx: Context) {
                     val end = datedLogFileEndMs(name)
                     // A conversation's one file, still written to: only its old lines go.
                     if (end == null && modMs != null && modMs >= cutoffMs) {
-                        trimSafFile(resolver, fileUri, cutoffMs, "$treeUri|${netName.trim()}|$name")
+                        trimSafFile(resolver, treeUri, netDocId, fileUri, name, cutoffMs, "$treeUri|${netName.trim()}|$name")
                         return@runCatching
                     }
                     if ((end != null && end <= cutoffMs) || (end == null && modMs != null && modMs < cutoffMs)) {
@@ -682,8 +687,21 @@ class LogWriter(private val ctx: Context) {
         }
     }
 
-    /** Rewrites a SAF log [fileUri] without its lines older than [cutoffMs], when it has any. */
-    private fun trimSafFile(resolver: ContentResolver, fileUri: Uri, cutoffMs: Long, cacheKey: String) {
+    /**
+     * Rewrites a SAF log [fileUri], [name] in [parentDocId], without its lines older than
+     * [cutoffMs], when it has any. Never in place, where Heidrun ended part way, or a write that
+     * failed, would leave it cut short: see [replaceSafFile]. A provider that can't do that keeps
+     * the log whole, to be tried again at the next sweep.
+     */
+    private fun trimSafFile(
+        resolver: ContentResolver,
+        treeUri: Uri,
+        parentDocId: String,
+        fileUri: Uri,
+        name: String,
+        cutoffMs: Long,
+        cacheKey: String,
+    ) {
         // The lock its lines are written under, and its open stream closed first, so none is lost.
         synchronized(writeLockFor(cacheKey)) {
             safWriters.take(cacheKey)?.runCatching { close() }
@@ -694,9 +712,92 @@ class LogWriter(private val ctx: Context) {
                     tmp.bufferedWriter().use { w -> copyLogLinesSince(r, w, cutoffMs) }
                 } ?: return
                 if (!trimmed) return
-                resolver.openOutputStream(fileUri, "wt")?.use { out -> tmp.inputStream().use { it.copyTo(out) } }
+                // The log's address may change, so the next line looks it up again.
+                safFileCache.remove(cacheKey)
+                safFileCache.entries.removeIf { it.value == fileUri }
+                replaceSafFile(resolver, treeUri, parentDocId, fileUri, name, tmp)
             } finally {
                 tmp.delete()
+            }
+        }
+    }
+
+    /**
+     * Puts [copy] in place of the log [fileUri], [name] in [parentDocId], by way of a document
+     * beside it: written and closed as [name] with [TRIMMING] added, renamed with [TRIMMED] once
+     * it's whole, and only then the log removed and the copy given its name. Wherever Heidrun is
+     * ended, the log is whole, or its whole copy is waiting for the name, which it's given before
+     * the next line is written there or at the next sweep (see [finishSafTrims]). False, with the
+     * log as it was, when the provider can't make, write, rename or remove a document.
+     */
+    private fun replaceSafFile(resolver: ContentResolver, treeUri: Uri, parentDocId: String, fileUri: Uri, name: String, copy: File): Boolean {
+        val parentUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, parentDocId)
+        var copyUri: Uri? = null
+        var removing = false
+        val ready = runCatching {
+            // Not text, so no provider adds .txt to its name, and neither the sweep nor search
+            // takes it for a log.
+            val made = DocumentsContract.createDocument(resolver, parentUri, "application/octet-stream", name + TRIMMING)
+                ?: return@runCatching false
+            copyUri = made
+            val written = resolver.openOutputStream(made, "w")?.use { out -> copy.inputStream().use { it.copyTo(out) } }
+            if (written != copy.length()) return@runCatching false
+            val whole = DocumentsContract.renameDocument(resolver, made, name + TRIMMED) ?: return@runCatching false
+            copyUri = whole
+            // A name the provider made unique wouldn't be found again if Heidrun were ended now.
+            if (displayNameOf(resolver, whole) != name + TRIMMED) return@runCatching false
+            // The copy is whole and closed: only now does the log go.
+            removing = true
+            DocumentsContract.deleteDocument(resolver, fileUri)
+        }.getOrDefault(false)
+        val made = copyUri
+        if (!ready) {
+            // The copy goes while the log is still there, whole; one that went anyway is replaced.
+            if (made != null) runCatching {
+                if (removing && !safDocumentExists(resolver, fileUri)) DocumentsContract.renameDocument(resolver, made, name)
+                else DocumentsContract.deleteDocument(resolver, made)
+            }
+            return false
+        }
+        // Should this fail, the copy takes the name before the next line is written, or at the
+        // next sweep.
+        runCatching { DocumentsContract.renameDocument(resolver, made!!, name) }
+        return true
+    }
+
+    private fun displayNameOf(resolver: ContentResolver, uri: Uri): String? = runCatching {
+        resolver.query(uri, arrayOf(Document.COLUMN_DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        }
+    }.getOrNull()
+
+    /**
+     * Finishes the trims of logs in [parentDocId], the folder [netDirName], that Heidrun was ended
+     * part way through (see [replaceSafFile]): a copy still being written goes, as its log is
+     * whole; a whole copy goes where its log is still there, and takes the log's name where it isn't.
+     */
+    private fun finishSafTrims(resolver: ContentResolver, treeUri: Uri, parentDocId: String, netDirName: String) {
+        for ((_, childName, mime) in queryChildren(resolver, treeUri, parentDocId)) {
+            if (mime == Document.MIME_TYPE_DIR) continue
+            val n = childName.trim()
+            // Only a copy of one of Heidrun's logs: the folder may hold someone's own files.
+            val log = when {
+                n.endsWith(".txt$TRIMMING") -> n.removeSuffix(TRIMMING)
+                n.endsWith(".txt$TRIMMED") -> n.removeSuffix(TRIMMED)
+                else -> continue
+            }
+            // Under the log's lock, and looked at again, so a trim under way isn't taken for one
+            // that was ended.
+            synchronized(writeLockFor("$treeUri|$netDirName|$log")) {
+                runCatching {
+                    val copy = findChild(resolver, treeUri, parentDocId, n) ?: return@runCatching
+                    val uri = DocumentsContract.buildDocumentUriUsingTree(treeUri, copy.first)
+                    if (n.endsWith(TRIMMING) || findChild(resolver, treeUri, parentDocId, log) != null) {
+                        DocumentsContract.deleteDocument(resolver, uri)
+                    } else {
+                        DocumentsContract.renameDocument(resolver, uri, log)
+                    }
+                }
             }
         }
     }
@@ -841,6 +942,11 @@ class LogWriter(private val ctx: Context) {
         if (isTreeUriUnreadable(treeUri)) return null
         findChild(resolver, treeUri, parentDocId, displayName)?.let { (docId, _) ->
             return DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+        }
+        // A trimmed copy whose log went as Heidrun was ended (see replaceSafFile) is the log.
+        findChild(resolver, treeUri, parentDocId, displayName + TRIMMED)?.let { (docId, _) ->
+            val copy = DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+            runCatching { DocumentsContract.renameDocument(resolver, copy, displayName) }.getOrNull()?.let { return it }
         }
         return try {
             DocumentsContract.createDocument(resolver, parentDocUri, "text/plain", displayName)

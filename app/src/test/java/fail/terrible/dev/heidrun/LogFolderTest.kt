@@ -128,6 +128,59 @@ class LogFolderTest {
         // A line written after the trim still lands.
         log("#q", "later")
         assertEquals(listOf("recent", "later"), logs.readTail("Libera", "#q", 10, tree).map { it.substringAfterLast(' ') })
+        assertTrue("nothing is left of the trim", names().none { it.endsWith(".trimming") || it.endsWith(".trimmed") })
+    }
+
+    @Test
+    fun aTrimThatFailsPartWayLeavesTheLogWhole() {
+        val now = System.currentTimeMillis()
+        log("#q", "ancient", now - 40 * day)
+        log("#q", "recent", now)
+        logs.flushAll()
+        FolderProvider.failWrites = true
+        logs.purgeOlderThan(30, tree)
+        FolderProvider.failWrites = false
+        assertEquals(listOf("ancient", "recent"), logs.readTail("Libera", "#q", 10, tree).map { it.substringAfterLast(' ') })
+        assertEquals(listOf("#q.txt"), names())
+    }
+
+    /** As Heidrun leaves the folder when it's ended part way through trimming a log. */
+    private fun endedWhileTrimming(log: String, copy: String, logGone: Boolean) {
+        logs.closeAll()
+        val file = File(folder, "Libera/$log")
+        File(folder, "Libera/$log.$copy").writeText(file.readText())
+        if (logGone) assertTrue(file.delete())
+    }
+
+    @Test
+    fun aTrimEndedOnceTheLogWentIsFinishedByTheNextLine() {
+        val now = System.currentTimeMillis()
+        log("#q", "recent", now)
+        // The copy was whole, and the log removed, but the copy wasn't yet given its name.
+        endedWhileTrimming("#q.txt", "trimmed", logGone = true)
+        val next = LogWriter(ctx)
+        try {
+            assertNull(next.append("Libera", "#q", "${stamp(now)} later", tree, now))
+            next.flushAll()
+            assertEquals(listOf("recent", "later"), next.readTail("Libera", "#q", 10, tree).map { it.substringAfterLast(' ') })
+            assertEquals(listOf("#q.txt"), names())
+        } finally {
+            next.closeAll()
+        }
+    }
+
+    @Test
+    fun aTrimEndedPartWayIsTidiedByTheSweep() {
+        val now = System.currentTimeMillis()
+        log("#q", "whole", now)
+        log("#c", "copied", now)
+        // A copy still being written beside a log that's whole, and a whole copy whose log went.
+        endedWhileTrimming("#q.txt", "trimming", logGone = false)
+        endedWhileTrimming("#c.txt", "trimmed", logGone = true)
+        logs.purgeOlderThan(30, tree)
+        assertEquals(listOf("#c.txt", "#q.txt"), names())
+        assertEquals(listOf("whole"), logs.readTail("Libera", "#q", 10, tree).map { it.substringAfterLast(' ') })
+        assertEquals(listOf("copied"), logs.readTail("Libera", "#c", 10, tree).map { it.substringAfterLast(' ') })
     }
 
     @Test

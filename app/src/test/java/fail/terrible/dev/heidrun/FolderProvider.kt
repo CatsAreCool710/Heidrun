@@ -41,11 +41,17 @@ class FolderProvider : DocumentsProvider() {
         @JvmStatic lateinit var dir: File
         /** When set, every request is refused as one without permission would be. */
         @JvmStatic @Volatile var refuse = false
+        /**
+         * When set, opening a document to write to it fails, as a full disk would. One opened to
+         * be written over is emptied first, as Android empties it on opening.
+         */
+        @JvmStatic @Volatile var failWrites = false
 
         /** Registers the provider over [folder]; the tree address to pick. */
         fun install(folder: File): Uri {
             dir = folder.apply { mkdirs() }
             refuse = false
+            failWrites = false
             val info = ProviderInfo().apply {
                 authority = AUTHORITY
                 exported = true
@@ -123,7 +129,12 @@ class FolderProvider : DocumentsProvider() {
 
     override fun openDocument(documentId: String, mode: String, signal: CancellationSignal?): ParcelFileDescriptor {
         guard()
-        return ParcelFileDescriptor.open(fileOf(documentId), ParcelFileDescriptor.parseMode(mode))
+        val flags = ParcelFileDescriptor.parseMode(mode)
+        if (failWrites && 'w' in mode) {
+            if (flags and ParcelFileDescriptor.MODE_TRUNCATE != 0) java.io.FileOutputStream(fileOf(documentId)).close()
+            throw java.io.FileNotFoundException("no space left")
+        }
+        return ParcelFileDescriptor.open(fileOf(documentId), flags)
     }
 
     override fun createDocument(parentDocumentId: String, mimeType: String, displayName: String): String {

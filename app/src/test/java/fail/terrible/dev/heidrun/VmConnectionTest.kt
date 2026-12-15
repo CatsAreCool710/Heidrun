@@ -98,6 +98,17 @@ class VmConnectionTest : VmTest() {
         h.backFor(2)
     }
 
+    /** Networks dropped together, as when a bouncer restarts, are dialled apart. */
+    @Test
+    fun retriesAtTheSameMomentAreSpacedOut() {
+        val spacing = DialSpacing(500)
+        assertEquals(0L, spacing.waitMs(10_000))
+        assertEquals(500L, spacing.waitMs(10_000))
+        assertEquals(800L, spacing.waitMs(10_200))
+        // Later than the last one's turn: at once.
+        assertEquals(0L, spacing.waitMs(20_000))
+    }
+
     @Test
     fun withAutoReconnectOffItStaysDown() {
         val h = app { copy(autoReconnectEnabled = false) }

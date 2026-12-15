@@ -1389,6 +1389,22 @@ internal fun IrcViewModel.autoReconnectAllowed(netId: String): Boolean {
     return st.networks.firstOrNull { it.id == netId }?.autoReconnect != false
 }
 
+/**
+ * Turns [gapMs] apart for dials asked for at about the same time, so networks dropped together,
+ * as when a bouncer restarts, aren't all dialled in one instant: bouncers rate-limit bursts.
+ */
+internal class DialSpacing(private val gapMs: Long) {
+    private val nextTurn = java.util.concurrent.atomic.AtomicLong(Long.MIN_VALUE)
+
+    /** How long a dial asked for at [nowMs] waits for its turn; its turn is taken. */
+    fun waitMs(nowMs: Long): Long {
+        val turn = nextTurn.updateAndGet { last ->
+            if (last == Long.MIN_VALUE) nowMs else maxOf(last + gapMs, nowMs)
+        }
+        return turn - nowMs
+    }
+}
+
 // Auto-reconnect
 internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
     if (!autoReconnectAllowed(netId)) return
@@ -1430,7 +1446,8 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
             )
             if (attempt > 0 && attempt != countdownDoneForAttempt) {
                 countdownDoneForAttempt = attempt
-                val exp = attempt.coerceAtMost(ConnectionConstants.RECONNECT_MAX_EXPONENT)
+                // The first wait is the interval as set, then twice the one before.
+                val exp = (attempt - 1).coerceAtMost(ConnectionConstants.RECONNECT_MAX_EXPONENT)
                 // Up to 3 minutes, or the interval you set if it's longer: it's yours to lengthen.
                 val ceiling = maxOf(ConnectionConstants.RECONNECT_MAX_DELAY_SEC, baseDelaySec.toLong())
                 val planned = (baseDelaySec.toLong() * (1L shl exp)).coerceAtMost(ceiling)
@@ -1567,6 +1584,15 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
             }
             setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_retrying)) }
             if (st.activeNetworkId == netId) updateConnectionNotification(appContext.getString(R.string.vm_status_retrying))
+
+            // Networks dropped together, the first retry of each at once, are dialled apart, as
+            // at start. What changed meanwhile is looked at again.
+            val turnMs = reconnectDialSpacing.waitMs(android.os.SystemClock.elapsedRealtime())
+            if (turnMs > 0) {
+                delay(turnMs)
+                val now = _state.value.connections[netId]
+                if (now?.connected == true || now?.connecting == true || !desiredConnected.contains(netId)) continue
+            }
 
             // Force a clean reconnect (drops stale runtimes if present).
             withNetLock(netId) { KeepAliveService.withWakeLock(appContext) { connectNetworkInternal(netId, force = true) } }

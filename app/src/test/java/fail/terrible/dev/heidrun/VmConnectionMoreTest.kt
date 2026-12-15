@@ -238,8 +238,8 @@ class VmConnectionMoreTest : VmTest() {
         val wait = Regex("""\*\*\* Reconnecting in (\d+)s \(attempt 2\)…""")
         h.waitFor { h.lines("*server*").any { wait.matches(it) } }
         val secs = h.lines("*server*").firstNotNullOf { wait.matchEntire(it) }.groupValues[1].toInt()
-        // Twice the delay you set, give or take a tenth.
-        assertTrue("$secs", secs in 9..11)
+        // The delay you set, give or take a tenth.
+        assertTrue("$secs", secs in 4..6)
         assertTrue(h.status()!!, h.status()!!.startsWith("Reconnecting in"))
         // A server you were on is only down for now, so it's tried again rather than given up on.
         assertFalse(h.netId in h.vm.authBlockedReconnect)
@@ -253,7 +253,7 @@ class VmConnectionMoreTest : VmTest() {
         val wait = Regex("""\*\*\* Reconnecting in (\d+)s \(attempt 2\)…""")
         h.waitFor { h.lines("*server*").any { wait.matches(it) } }
         val secs = h.lines("*server*").firstNotNullOf { wait.matchEntire(it) }.groupValues[1].toInt()
-        // Twice it would be 10 minutes; the interval itself is the most it waits, give or take a tenth.
+        // More than 3 minutes, as it's the interval you set, give or take a tenth.
         assertTrue("$secs", secs in 270..330)
     }
 

@@ -452,6 +452,8 @@ class IrcViewModel(
     internal var desiredNetworkIdsApplied = false
     internal val autoReconnectJobs: MutableMap<String, Job> = java.util.concurrent.ConcurrentHashMap()
     internal val reconnectAttempts: MutableMap<String, Int> = java.util.concurrent.ConcurrentHashMap()
+    /** Spaces the reconnect loops' dials, across networks. */
+    internal val reconnectDialSpacing = DialSpacing(CONNECT_FAN_OUT_DELAY_MS)
     /**
      * Per-network jobs that fire after STABLE_CONNECTION_MS of uptime to reset the
      * reconnect backoff counter. Cancelled on disconnect so a short-lived connection

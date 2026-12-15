@@ -24,6 +24,8 @@ import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.VibrateIntensity
 import fail.terrible.dev.heidrun.data.ChannelPrefs
 import fail.terrible.dev.heidrun.data.ChannelPrefsCodec
+import fail.terrible.dev.heidrun.data.IgnoreRules
+import fail.terrible.dev.heidrun.data.IgnoreType
 import fail.terrible.dev.heidrun.data.NetworkProfile
 import fail.terrible.dev.heidrun.data.NotifyMasks
 import org.json.JSONArray
@@ -50,6 +52,7 @@ object PushNotifyPolicy {
     private const val KEY_ZNC_TEXT = "znc_text"
     private const val KEY_DND_PRIVATE = "dnd_private"
     private const val KEY_DND_NICKS = "dnd_nicks"
+    private const val KEY_IGNORES = "ignores"
 
     /**
      * The gate a pushed message passes through, with the highlight-ignore masks of every
@@ -73,7 +76,21 @@ object PushNotifyPolicy {
         val dndAllowNicks: Set<String> = emptySet(),
         /** Show a ZNC push's message text, when it carries one; see UiSettings.zncPushText. */
         val zncPushText: Boolean = false,
+        /** Each network's ignore list, by network id: each entry with what it drops. */
+        val ignores: Map<String, Map<String, Set<IgnoreType>>> = emptyMap(),
     ) {
+        /**
+         * True when [nick] is on [netId]'s ignore list for [type], as the connection drops what
+         * they send. A push carries no host, so a host mask matches only as `nick!*@*` would.
+         * An empty [netId] applies every network's list.
+         */
+        fun ignores(netId: String, nick: String?, type: IgnoreType): Boolean {
+            val lists = if (netId.isBlank()) ignores.values else listOfNotNull(ignores[netId])
+            return lists.any { list ->
+                IgnoreRules.ignores(list.keys.toList(), list, nick, null, type) { it.lowercase(java.util.Locale.ROOT) }
+            }
+        }
+
         /** Whether Do not disturb keeps a message from [from] quiet: posted, without sound or vibration. */
         fun dndHolds(from: String?, isPrivate: Boolean, nowMs: Long = System.currentTimeMillis()): Boolean =
             fail.terrible.dev.heidrun.dndOn(dndUntilMs, nowMs) &&
@@ -113,9 +130,16 @@ object PushNotifyPolicy {
         channelPrefs: Map<String, ChannelPrefs> = emptyMap(),
     ) {
         val masks = JSONObject()
+        val ignores = JSONObject()
         for (net in networks) {
             val list = net.highlightIgnoreMasks.filter { it.isNotBlank() }
             if (list.isNotEmpty()) masks.put(net.id, JSONArray(list))
+            // Each entry with its types, as the connection reads them.
+            val ignored = JSONObject()
+            for (m in net.ignoredNicks.filter { it.isNotBlank() }) {
+                ignored.put(m, JSONArray(IgnoreRules.typesFor(net.ignoreLevels, m).map { it.name }))
+            }
+            if (ignored.length() > 0) ignores.put(net.id, ignored)
         }
         prefs(ctx).edit()
             .putBoolean(KEY_ENABLED, settings.notificationsEnabled)
@@ -137,6 +161,7 @@ object PushNotifyPolicy {
             .putStringSet(KEY_DND_NICKS, settings.dndAllowNicks.toSet())
             .putString(KEY_INTENSITY, settings.vibrateIntensity.name)
             .putString(KEY_MASKS, masks.toString())
+            .putString(KEY_IGNORES, ignores.toString())
             .putStringSet(KEY_MUTED_BUFFERS, channelPrefs.filterValues { it.muted }.keys.toSet())
             .putString(KEY_MUTED_UNTIL, encodeMutedUntil(
                 channelPrefs.filterValues { it.mutedUntilMs > System.currentTimeMillis() }.mapValues { it.value.mutedUntilMs }
@@ -163,6 +188,24 @@ object PushNotifyPolicy {
         map[ChannelPrefsCodec.keyFor(bufferKey)] = untilMs
         p.edit().putString(KEY_MUTED_UNTIL, encodeMutedUntil(map)).apply()
     }
+
+    private fun decodeIgnores(json: String?): Map<String, Map<String, Set<IgnoreType>>> = runCatching {
+        val obj = JSONObject(json.orEmpty().ifBlank { "{}" })
+        buildMap {
+            for (netId in obj.keys()) {
+                val net = obj.optJSONObject(netId) ?: continue
+                put(netId, buildMap {
+                    for (mask in net.keys()) {
+                        // Keyed as the connection keys an entry's types.
+                        val arr = net.optJSONArray(mask) ?: continue
+                        put(IgnoreRules.key(mask), (0 until arr.length()).mapNotNull { i ->
+                            runCatching { IgnoreType.valueOf(arr.optString(i)) }.getOrNull()
+                        }.toSet())
+                    }
+                })
+            }
+        }
+    }.getOrDefault(emptyMap())
 
     private fun encodeMutedUntil(map: Map<String, Long>): String =
         JSONObject().apply { for ((k, v) in map) put(k, v) }.toString()
@@ -205,6 +248,7 @@ object PushNotifyPolicy {
             zncPushText = p.getBoolean(KEY_ZNC_TEXT, false),
             dndAllowPrivate = p.getBoolean(KEY_DND_PRIVATE, false),
             dndAllowNicks = runCatching { p.getStringSet(KEY_DND_NICKS, null)?.toSet() }.getOrNull().orEmpty(),
+            ignores = decodeIgnores(p.getString(KEY_IGNORES, null)),
         )
     }
 }

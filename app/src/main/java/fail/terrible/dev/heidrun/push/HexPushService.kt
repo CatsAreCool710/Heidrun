@@ -29,6 +29,7 @@ import fail.terrible.dev.heidrun.onPushEndpointChanged
 import fail.terrible.dev.heidrun.stripIrcFormatting
 import fail.terrible.dev.heidrun.vibrateForHighlight
 import fail.terrible.dev.heidrun.zncPushNetwork
+import fail.terrible.dev.heidrun.data.IgnoreType
 import org.unifiedpush.android.connector.FailedReason
 import org.unifiedpush.android.connector.PushService
 import org.unifiedpush.android.connector.data.PushEndpoint
@@ -107,6 +108,8 @@ class HexPushService : PushService() {
             // server wrote it with a colon, and RFC 2812 does not.
             "INVITE" -> {
                 val channel = msg.allParams.getOrNull(1)?.takeIf { it.isNotBlank() } ?: return
+                // An invite from someone whose invites are ignored isn't shown over the connection.
+                if (policy.ignores("", from, IgnoreType.INVITES)) return
                 notifyInvite(from, channel, anchor)
             }
             else -> Unit
@@ -191,6 +194,8 @@ class HexPushService : PushService() {
         // The user is looking at this conversation, so the message is already on screen.
         if (isBufferOnScreen(buffer, netId)) return
 
+        // Someone ignored: the connection drops what they send, so there's nothing to alert for.
+        if (policy.ignores(netId, from, if (isChannel) IgnoreType.CHANNEL else IgnoreType.PRIVATE)) return
         // Sender on the highlight-ignore list: the message still reaches the buffer over
         // the connection, it just raises no alert.
         if (policy.mutesNick(netId, from)) return

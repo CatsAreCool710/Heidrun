@@ -265,4 +265,30 @@ class HexPushServiceTest {
         push("@msgid=v2 :bob!b@host PRIVMSG #chan :me: look")
         assertEquals(listOf(true, false), asPrivate)
     }
+
+    /** Ignoring [masks] on the network, with their types as /ignore would keep them. */
+    private fun ignoring(vararg masks: String, levels: Map<String, Set<fail.terrible.dev.heidrun.data.IgnoreType>> = emptyMap()) =
+        PushNotifyPolicy.store(ctx, UiSettings(), listOf(SettingsJson.defaultNetworks().first().copy(
+            id = "", ignoredNicks = masks.toList(), ignoreLevels = levels,
+        )))
+
+    @Test
+    fun someoneIgnoredMakesNoNotification() {
+        ignoring("bob", "*!*@spam.example")
+        push("@msgid=i1 :bob!b@host PRIVMSG me :hello there")
+        push("@msgid=i2 :bob!b@host PRIVMSG #chan :me: look")
+        push(":bob!b@host INVITE me #secret")
+        val key = WebPushManager.zncSecret(ctx)
+        znc("hxk=$key&n=bob&c=bob&m=hi")
+        assertNothing()
+    }
+
+    @Test
+    fun ignoringOnlySomeoneInvitesLeavesTheirMessages() {
+        ignoring("bob", levels = mapOf("bob" to setOf(fail.terrible.dev.heidrun.data.IgnoreType.INVITES)))
+        push(":bob!b@host INVITE me #secret")
+        assertNothing()
+        push("@msgid=i3 :bob!b@host PRIVMSG me :hello there")
+        assertShows("hello there")
+    }
 }

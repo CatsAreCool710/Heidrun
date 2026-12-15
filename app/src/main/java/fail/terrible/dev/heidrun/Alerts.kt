@@ -69,7 +69,8 @@ internal enum class AlertEvent(
  * the notification back; [join] adds a Join button for that channel. [inAppSound] false leaves
  * the sound to the caller, where it sounds for more than this alert; [sounded] says the caller's
  * has just played, so the notification is silent. [notify] false posts no notification, as one
- * was posted for it already, by a push.
+ * was posted for it already, by a push. Returns whether it was said aloud, so its line in a
+ * buffer isn't read too.
  */
 internal fun IrcViewModel.alert(
     event: AlertEvent,
@@ -83,7 +84,8 @@ internal fun IrcViewModel.alert(
     inAppSound: Boolean = true,
     sounded: Boolean = false,
     notify: Boolean = true,
-) {
+): Boolean {
+    var said = false
     if (AppVisibility.isForeground) {
         if (inAppSound) event.sound?.let { playAppSound(it, detail) }
         // The sound alone doesn't say who or where. With Announce mentions from other buffers on,
@@ -94,6 +96,7 @@ internal fun IrcViewModel.alert(
             (event == AlertEvent.KICKED || buffer == null || !isBufferInView(bufKey(netId, buffer)))
         ) {
             speakNow(if (text.isBlank()) title else "$title. $text")
+            said = true
         }
         // An invite while Heidrun is open has nothing to show it but a line in the server buffer
         // and a sound that's off by default, so it notifies as mentions do with While you're
@@ -104,15 +107,16 @@ internal fun IrcViewModel.alert(
             val played = sounded || inAppSound && s.appSoundsEnabled && event.sound?.let { it.toggle !in s.appSoundsOff } == true
             runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = played) }
         }
-        return
+        return said
     }
-    if (!_state.value.settings.notificationsEnabled) return
-    if (buffer != null && isBufferMuted(bufKey(netId, buffer))) return
+    if (!_state.value.settings.notificationsEnabled) return false
+    if (buffer != null && isBufferMuted(bufKey(netId, buffer))) return false
     // With Play sounds in the background on, the in-app sound, as you've set it, rather than the category's.
     val ownSound = inAppSound && event.sound != null && backgroundSoundsOn()
     if (ownSound) event.sound?.let { playAppSound(it, detail) }
     // Silent for Heidrun's sound, but vibrating as Android would have for it.
     if (notify) runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = ownSound || sounded, vibrate = ownSound || sounded) }
+    return false
 }
 
 /** Alerts that notify while Heidrun is open too, with While you're using Heidrun on. */

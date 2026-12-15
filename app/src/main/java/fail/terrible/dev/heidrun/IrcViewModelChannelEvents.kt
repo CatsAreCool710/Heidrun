@@ -408,8 +408,10 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     return@run
                 }
                 // Someone else's kick, and yours, have sounds of their own in the buffer, as
-                // parts do; being kicked yourself has its own, wherever you are in the app.
-                if (!ev.isHistory && kickedMe) alert(
+                // parts do; being kicked yourself has its own, wherever you are in the app. Said
+                // aloud by the alert, its line isn't read too.
+                val alerting = !ev.isHistory && kickedMe
+                val said = alerting && alert(
                     AlertEvent.KICKED, netId,
                     title = appContext.getString(R.string.alert_kicked_title, ev.channel),
                     text = ev.reason?.takeIf { it.isNotBlank() }
@@ -419,7 +421,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     detail = listOfNotNull(ev.channel, ev.byNick).joinToString(", "),
                     buffer = ev.channel,
                 )
-                else if (!ev.isHistory && bufferSoundsFor(chanKey)) {
+                if (!alerting && !ev.isHistory && bufferSoundsFor(chanKey)) {
                     val byMe = ev.byNick?.let { sameNick(netId, it, myNick) } == true
                     playAppSound(if (byMe) AppSound.OWN_KICK else AppSound.KICK, ev.victim)
                 }
@@ -439,7 +441,8 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     isLocal = suppressUnread,
                     timeMs = ev.timeMs,
                     isHistory = ev.isHistory,
-                    doNotify = false
+                    doNotify = false,
+                    readAloud = !said,
                 )
             }
 

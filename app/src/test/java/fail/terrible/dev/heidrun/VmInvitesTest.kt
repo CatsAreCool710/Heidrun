@@ -147,4 +147,14 @@ class VmInvitesTest : VmTest() {
         h.sent { "ISON marker" in it }
         assertTrue(h.server.pending().toString(), h.server.pending().none { "JOIN #secret" in it })
     }
+
+    @Test
+    fun withAnnounceMentionsOnAnInviteIsSaidOnce() {
+        val h = inD { copy(announceOtherConversations = true) }
+        h.newSpeech()
+        h.hear(invite)
+        // Its line in #d, or the alert, not both.
+        val said = h.newSpeech().filter { "#secret" in it }
+        assertEquals(said.toString(), 1, said.size)
+    }
 }

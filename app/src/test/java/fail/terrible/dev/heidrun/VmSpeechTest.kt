@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -141,5 +142,16 @@ class VmSpeechTest : VmTest() {
         val said = h.newSpeech()
         assertTrue(said.toString(), said.none { "psst" in it })
         assertFalse(h.played(AppSound.PRIVATE))
+    }
+
+    @Test
+    fun beingKickedIsSaidOnceWithKicksReadAndAnnounceMentionsOn() {
+        val h = app { copy(announceOtherConversations = true, speechLevels = speechLevels + SpeechLevel.KICKS) }
+        h.join("#c", "op")
+        h.look("#c")
+        h.newSpeech()
+        h.hear(":op!o@h KICK #c me :out you go")
+        val said = h.newSpeech().filter { "out you go" in it }
+        assertEquals(said.toString(), 1, said.size)
     }
 }

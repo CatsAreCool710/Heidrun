@@ -106,10 +106,11 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 return
             }
             scriptEvent("INVITE", netId, "", ev.from, fields = mapOf("chan" to ev.channel))
-            append(serverKey, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false, isHighlight = true)
             // A push of the same invite may have notified already, or comes after: one notification.
             val firstNotice = fail.terrible.dev.heidrun.data.NotifiedMessages.claim(appContext, ev.msgId?.let { "msgid:$it" })
-            alert(
+            // Said once: by the alert, with Announce mentions from other buffers on, or else as
+            // its line where you are.
+            val said = alert(
                 AlertEvent.INVITED, netId,
                 title = appContext.getString(R.string.alert_invited_title, ev.from, ev.channel),
                 text = appContext.getString(R.string.alert_on_network, networkDisplayName(netId)),
@@ -118,10 +119,11 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 join = ev.channel,
                 notify = firstNotice,
             )
+            append(serverKey, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false, isHighlight = true, readAloud = !said)
             // Also surface in the channel buffer if it already exists (e.g. we were kicked)
             val chanKey = resolveBufferKey(netId, ev.channel)
             if (_state.value.buffers.containsKey(chanKey)) {
-                append(chanKey, from = null, text = "* " + appContext.getString(R.string.vm_invited_here, ev.from), speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false)
+                append(chanKey, from = null, text = "* " + appContext.getString(R.string.vm_invited_here, ev.from), speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false, readAloud = !said)
             }
             // And as Where invites show says: in the buffer on screen, so you see an invite
             // where you are, or in every buffer; read once, in the one on screen.
@@ -129,7 +131,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             for (key in alsoShownIn(netId, st.settings.invitesShown)) {
                 if (key == chanKey) continue
                 append(key, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = true,
-                    readAloud = key == st.selectedBuffer, logged = false)
+                    readAloud = key == st.selectedBuffer && !said, logged = false)
             }
             // Joined at once, or asked about while Heidrun is open, for an invite just sent rather
             // than one played back.

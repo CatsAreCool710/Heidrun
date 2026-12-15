@@ -76,8 +76,10 @@ class KeepAliveService : Service() {
             val pm = context.getSystemService(POWER_SERVICE) as PowerManager
             val lock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Heidrun:ConnectBurst:$netId")
             lock.acquire(60_000L) // 60 s safety timeout
-            // Release any stale lock for this netId before storing the new one.
-            scopedWakeLocks.put(netId, lock)?.let { old -> if (old.isHeld) old.release() }
+            // Release any stale lock for this netId before storing the new one. Its connection,
+            // ending on another thread, may release it between the check and the release, and
+            // a second release throws, so it's let go of as releaseScopedWakeLock does.
+            scopedWakeLocks.put(netId, lock)?.let { old -> runCatching { if (old.isHeld) old.release() } }
             return lock
         }
 
@@ -110,7 +112,8 @@ class KeepAliveService : Service() {
             return try {
                 block()
             } finally {
-                if (lock.isHeld) lock.release()
+                // The timeout can release it on another thread between the check and the release.
+                runCatching { if (lock.isHeld) lock.release() }
             }
         }
     }

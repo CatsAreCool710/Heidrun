@@ -1498,8 +1498,11 @@ internal fun IrcViewModel.append(
             origin = origin,
             cap = cap,
             knownDuplicate = isSelfEchoReplayDuplicate,
-            // Lines are stamped by the server, so how old one is goes by the server's clock.
-            nowMs = serverNowMs,
+            // How old a line is goes by the clock it was stamped with: the server's for one it
+            // stamped, the phone's for one stamped here, as your own and Heidrun's own lines are.
+            // Judged by the server's, one stamped here looked old with the server's clock ahead,
+            // and a line said again was taken for a replayed copy and dropped.
+            nowMs = if (timeMs == null) nowMs else serverNowMs,
             floorMs = floorMs,
             skewSeconds = if (ownForDedup) BufferLog.OWN_SIGNATURE_SKEW_SECONDS else BufferLog.SIGNATURE_SKEW_SECONDS,
         )

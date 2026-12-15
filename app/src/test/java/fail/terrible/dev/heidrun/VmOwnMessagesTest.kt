@@ -63,6 +63,20 @@ class VmOwnMessagesTest : VmTest() {
     }
 
     @Test
+    fun aLineTypedTwiceIsShownTwiceWithTheServersClockAhead() {
+        // A server without msgids, its clock 20 seconds ahead of the phone's.
+        val h = app()
+        h.join("#c", "me", "bob")
+        h.vm.runtimes[h.netId]!!.client.serverClockOffsetMs = 20_000L
+        h.type("ok")
+        h.waitFor { h.mine("#c", "ok").size == 1 }
+        h.type("ok")
+        h.waitFor { h.server.pending().count { it == "PRIVMSG #c :ok" } == 2 }
+        h.hear(":srv NOTICE me :settled")
+        assertEquals(2, h.mine("#c", "ok").size)
+    }
+
+    @Test
     fun anActionIsShownOnce() {
         val h = echoing()
         h.type("/me waves")

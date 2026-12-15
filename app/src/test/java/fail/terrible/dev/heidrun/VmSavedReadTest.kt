@@ -93,6 +93,30 @@ class VmSavedReadTest {
     private fun started() = waitFor { vm.state.value.settingsLoaded }
 
     @Test
+    fun heidrunStartsWhenItsSettingsCantBeReadAndWereAlreadyTried() {
+        // Something read the settings first, as the keep-alive service can, and that read failed;
+        // then the app's view model is made. Its first write is refused at once and the defaults
+        // come at once, so it reads them while it's still being made.
+        failing = true
+        val tried = java.util.concurrent.CountDownLatch(1)
+        scope.launch { repo.settingsFlow.collect { tried.countDown() } }
+        assertTrue(tried.await(10, java.util.concurrent.TimeUnit.SECONDS))
+        // On a phone an error escaping on the main thread ends Heidrun; here it's caught to see.
+        val escaped = java.util.concurrent.atomic.AtomicReference<Throwable>()
+        val main = Thread.currentThread()
+        val before = main.uncaughtExceptionHandler
+        main.setUncaughtExceptionHandler { _, e -> escaped.compareAndSet(null, e) }
+        try {
+            val made = IrcViewModel(repo, ctx).also { vmStore.put("vm", it) }
+            waitFor { made.state.value.settingsLoaded }
+            shadowOf(Looper.getMainLooper()).idle()
+        } finally {
+            main.uncaughtExceptionHandler = before
+        }
+        assertEquals(null, escaped.get())
+    }
+
+    @Test
     fun stsPoliciesThatCantBeReadArentWrittenOver() {
         val far = System.currentTimeMillis() + 3_600_000
         runBlocking { repo.writeStsPolicies(mapOf("irc.example.org" to StsPolicyEntry(6697, far, 3600))) }

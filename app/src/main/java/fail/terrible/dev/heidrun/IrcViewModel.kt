@@ -850,6 +850,11 @@ class IrcViewModel(
     internal val history by lazy { HistoryStore(appContext) }
     /** One at a time, in order: a line is kept before the next is looked up. */
     internal val historyLane = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
+    /**
+     * Log writes run here one at a time, so lines reach each file in the order they arrived.
+     * Declared before the init blocks: what they start can run while the view model is made.
+     */
+    internal val logLane = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
     /** Buffers whose kept history has been paged back to its start, so older lines come from the server. */
     internal val keptHistoryDone: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Lines kept since the history's limits were last applied; touched on [historyLane] only. */
@@ -2870,8 +2875,6 @@ class IrcViewModel(
     /** Channels whose join catch-up waits for their saved log, with the page size to use. */
     internal val pendingJoinCatchups: MutableMap<String, Int> = java.util.concurrent.ConcurrentHashMap()
 
-    /** Log writes run here one at a time, so lines reach each file in the order they arrived. */
-    internal val logLane = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
     /** The day the logs were last swept of lines past their days. */
     @Volatile internal var lastLogSweepDay: java.time.LocalDate? = null
     /** The day each conversation's log was last written on, for its "Day changed" line; on [logLane]. */

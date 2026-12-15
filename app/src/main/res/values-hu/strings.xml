@@ -2086,8 +2086,8 @@
     <string name="session_cap_ack">CAP ACK: %1$s</string>
     <string name="session_starting_sasl">SASL indítása…</string>
     <string name="session_sasl_failed">A SASL-hitelesítés sikertelen</string>
-    <string name="session_sasl_mech_unsupported">SASL: a szerver nem támogatja ezt a mechanizmust</string>
-    <string name="session_sasl_mech_unsupported_list">SASL: a szerver nem támogatja ezt a mechanizmust. Ezeket támogatja: %1$s</string>
+    <string name="session_sasl_mech_unsupported">SASL: a kiszolgáló nem támogatja ezt a mechanizmust</string>
+    <string name="session_sasl_mech_unsupported_list">SASL: a kiszolgáló nem támogatja ezt a mechanizmust. Ezeket támogatja: %1$s</string>
     <string name="session_cap_nak">CAP NAK: %1$s</string>
     <string name="session_sasl_success">A SASL hitelesítés sikerült</string>
     <string name="session_sasl_not_offered">SASL: ez a kiszolgáló nem kínál SASL-bejelentkezést.</string>

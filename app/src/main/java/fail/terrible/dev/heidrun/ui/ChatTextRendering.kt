@@ -44,6 +44,7 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -210,6 +211,10 @@ internal data class MircStyleState(
     var italic: Boolean = false,
     var underline: Boolean = false,
     var reverse: Boolean = false,
+    /** \u001E: struck out, as when someone takes a word back. */
+    var strikethrough: Boolean = false,
+    /** \u0011: in a fixed-width font, as code. */
+    var monospace: Boolean = false,
 ) {
     fun reset() {
         fg = null
@@ -220,6 +225,8 @@ internal data class MircStyleState(
         italic = false
         underline = false
         reverse = false
+        strikethrough = false
+        monospace = false
     }
 
     /** Set the palette foreground, dropping any 24-bit one it replaces. */
@@ -235,11 +242,11 @@ internal data class MircStyleState(
     fun applyBgHex(argb: Int?) { bgHex = argb; bg = null }
 
     fun snapshot(): MircStyleState =
-        MircStyleState(fg, bg, fgHex, bgHex, bold, italic, underline, reverse)
+        MircStyleState(fg, bg, fgHex, bgHex, bold, italic, underline, reverse, strikethrough, monospace)
 
     fun hasAnyStyle(): Boolean =
         fg != null || bg != null || fgHex != null || bgHex != null ||
-            bold || italic || underline || reverse
+            bold || italic || underline || reverse || strikethrough || monospace
 }
 
 private data class MircRun(val text: String, val style: MircStyleState)
@@ -378,7 +385,13 @@ internal fun MircStyleState.toSpanStyle(): SpanStyle {
         background = bgColor,
         fontWeight = if (bold) FontWeight.Bold else null,
         fontStyle = if (italic) FontStyle.Italic else null,
-        textDecoration = if (underline) TextDecoration.Underline else null,
+        textDecoration = when {
+            underline && strikethrough -> TextDecoration.combine(listOf(TextDecoration.Underline, TextDecoration.LineThrough))
+            underline -> TextDecoration.Underline
+            strikethrough -> TextDecoration.LineThrough
+            else -> null
+        },
+        fontFamily = if (monospace) FontFamily.Monospace else null,
     )
 }
 
@@ -490,6 +503,14 @@ private fun parseMircRuns(input: String): List<MircRun> {
                 flush(); st.reverse = !st.reverse; i++
             }
 
+            '\u001E' -> { // strikethrough
+                flush(); st.strikethrough = !st.strikethrough; i++
+            }
+
+            '\u0011' -> { // monospace
+                flush(); st.monospace = !st.monospace; i++
+            }
+
             else -> {
                 // Drop other C0 controls (except common whitespace).
                 if (c.code < 0x20 && c != '\n' && c != '\t' && c != '\r') {
@@ -539,7 +560,8 @@ internal fun AnnotatedString.Builder.appendIrcStyledLinkified(
     val hasAnsi = ansiColorsEnabled && text.contains('\u001b')
     val hasMirc = mircColorsEnabled && !hasAnsi &&
         (text.contains('\u0003') || text.contains('\u0004') || text.contains('\u0002') ||
-         text.contains('\u001D') || text.contains('\u001F') || text.contains('\u0016'))
+         text.contains('\u001D') || text.contains('\u001F') || text.contains('\u0016') ||
+         text.contains('\u001E') || text.contains('\u0011'))
 
     when {
         hasAnsi -> {

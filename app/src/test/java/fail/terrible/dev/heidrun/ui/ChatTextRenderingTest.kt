@@ -90,6 +90,18 @@ class ChatTextRenderingTest {
     }
 
     @Test
+    fun struckOutAndMonospaceTextIsDrawnSo() {
+        val s = buildAnnotatedString {
+            appendIrcStyledLinkified("\u001ETuesday\u001E Wednesday, run \u0011ls -l\u0011", link, mircColorsEnabled = true)
+        }
+        assertEquals("Tuesday Wednesday, run ls -l", s.text)
+        val struck = s.spanStyles.single { it.item.textDecoration == androidx.compose.ui.text.style.TextDecoration.LineThrough }
+        assertEquals("Tuesday", s.text.substring(struck.start, struck.end))
+        val mono = s.spanStyles.single { it.item.fontFamily == androidx.compose.ui.text.font.FontFamily.Monospace }
+        assertEquals("ls -l", s.text.substring(mono.start, mono.end))
+    }
+
+    @Test
     fun aHexColourOfFewerThanSixDigitsTakesNoneOfTheText() {
         val s = buildAnnotatedString {
             appendIrcStyledLinkified("\u0004ff0000[\u0004bad\u0004ff0000]", link, mircColorsEnabled = true)

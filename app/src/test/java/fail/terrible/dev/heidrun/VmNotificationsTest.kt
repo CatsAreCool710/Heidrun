@@ -36,6 +36,14 @@ class VmNotificationsTest : VmTest() {
     }
 
     @Test
+    fun aPrivateMessageAboutAChannelSaysWhichInItsNotification() {
+        val h = app(caps = "message-tags")
+        h.background()
+        h.hear("@+draft/channel-context=#c :alice!a@h PRIVMSG me :about that")
+        assertTrue(h.notifications().toString(), h.notified("[#c] about that"))
+    }
+
+    @Test
     fun aMentionNotifiesAndAnOrdinaryLineDoesnt() {
         val h = app()
         h.join("#c", "alice")

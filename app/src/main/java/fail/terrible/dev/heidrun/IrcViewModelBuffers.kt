@@ -1779,7 +1779,8 @@ internal fun IrcViewModel.append(
     if (mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
         (st.settings.notifyWhileOpen || !AppVisibility.isForeground)) {
         val (netId, bufferName) = splitKey(bufferKey)
-        val cleanText = stripIrcFormatting(text)
+        // The channel a private message is about goes before it, as the conversation shows it.
+        val cleanText = msg.channelContext?.let { "[$it] " }.orEmpty() + stripIrcFormatting(text)
         val preview = when {
             from == null -> cleanText
             isAction -> "* $from $cleanText"

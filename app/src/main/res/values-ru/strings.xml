@@ -3790,4 +3790,5 @@
     <string name="report_said_at">В %1$s написал(а): \"%2$s\"</string>
     <string name="report_said">Написал(а): \"%1$s\"</string>
     <string name="report_why">Причина: %1$s</string>
+    <string name="vm_not_saved">Не удалось сохранить изменение. Попробуйте снова через минуту.</string>
 </resources>

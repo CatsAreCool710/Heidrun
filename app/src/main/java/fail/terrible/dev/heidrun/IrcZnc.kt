@@ -182,7 +182,7 @@ fun IrcViewModel.answerIdentify(password: String?, save: Boolean) {
     viewModelScope.launch {
         if (sasl) {
             repo.secretStore.setSaslPassword(p.netId, password)
-            repo.updateNetworkProfile(p.netId) { it.copy(saslEnabled = true, saslMechanism = SaslMechanism.PLAIN, saslAuthcid = p.nick) }
+            savedOrSaid { repo.updateNetworkProfile(p.netId) { it.copy(saslEnabled = true, saslMechanism = SaslMechanism.PLAIN, saslAuthcid = p.nick) } }
         } else {
             repo.secretStore.setNickServPassword(p.netId, password)
         }

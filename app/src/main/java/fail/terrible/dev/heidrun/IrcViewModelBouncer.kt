@@ -365,7 +365,12 @@ internal fun IrcViewModel.cloneBouncerNetworkImpl(parentNetId: String, bouncerNe
             return@launch
         }
         val sortOrder = (st.networks.maxOfOrNull { it.sortOrder } ?: -1) + 1
-        bouncerMessage(cloneUpstream(parent, targetName, upstream.id.takeIf { it.isNotEmpty() }, sortOrder))
+        // Not saved: said where the person is, as the outcome is.
+        bouncerMessage(try {
+            cloneUpstream(parent, targetName, upstream.id.takeIf { it.isNotEmpty() }, sortOrder)
+        } catch (_: java.io.IOException) {
+            appContext.getString(R.string.vm_not_saved)
+        })
     }
 }
 
@@ -385,7 +390,12 @@ internal fun IrcViewModel.importAllBouncerNetworksImpl(parentNetId: String) {
         }
         // One at a time, numbering as we go: the profile list updates only after each write lands.
         var sortOrder = (st.networks.maxOfOrNull { it.sortOrder } ?: -1) + 1
-        for (u in pending) cloneUpstream(parent, u.name.orEmpty(), u.id, sortOrder++)
+        try {
+            for (u in pending) cloneUpstream(parent, u.name.orEmpty(), u.id, sortOrder++)
+        } catch (_: java.io.IOException) {
+            bouncerMessage(appContext.getString(R.string.vm_not_saved))
+            return@launch
+        }
         bouncerMessage(appContext.getString(R.string.vm_bouncer_import_all, pending.size))
     }
 }

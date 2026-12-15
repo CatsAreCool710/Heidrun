@@ -3790,4 +3790,5 @@
     <string name="report_said_at">À %1$s, cette personne a dit : \"%2$s\"</string>
     <string name="report_said">Cette personne a dit : \"%1$s\"</string>
     <string name="report_why">Pourquoi : %1$s</string>
+    <string name="vm_not_saved">Impossible d’enregistrer la modification. Réessayez dans un instant.</string>
 </resources>

@@ -3790,4 +3790,5 @@
     <string name="report_said_at">Om %1$s zei die persoon: \"%2$s\"</string>
     <string name="report_said">Die persoon zei: \"%1$s\"</string>
     <string name="report_why">Waarom: %1$s</string>
+    <string name="vm_not_saved">Kon de wijziging niet opslaan. Probeer het zo opnieuw.</string>
 </resources>

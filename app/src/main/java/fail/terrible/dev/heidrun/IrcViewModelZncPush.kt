@@ -232,7 +232,7 @@ private fun IrcViewModel.recordZncPushMode(netId: String, mode: ZncPushMode) {
                 else -> n
             }
         }
-        if (updated != nets) repo.saveNetworks(updated)
+        if (updated != nets) savedOrSaid { repo.saveNetworks(updated) }
     }
 }
 
@@ -247,7 +247,7 @@ internal fun IrcViewModel.checkZncPushCoverage(netId: String) {
     if (here.zncPushMode != ZncPushMode.NONE) return
     val group = nets.filter { it.id != netId && it.sameZncAccountAs(here) }
     when {
-        group.any { it.zncPushMode == ZncPushMode.USER } -> viewModelScope.launch {
+        group.any { it.zncPushMode == ZncPushMode.USER } -> launchLogged("noting push covers a network") {
             val now = _state.value.networks
             repo.saveNetworks(now.map { if (it.id == netId) it.copy(zncPushMode = ZncPushMode.USER) else it })
         }
@@ -341,7 +341,7 @@ private fun IrcViewModel.setZncPushMode(netId: String, mode: ZncPushMode) {
                 else -> n
             }
         }
-        if (updated != nets) repo.saveNetworks(updated)
+        if (updated != nets) savedOrSaid { repo.saveNetworks(updated) }
     }
 }
 

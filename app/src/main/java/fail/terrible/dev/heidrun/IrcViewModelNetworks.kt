@@ -57,14 +57,17 @@ fun IrcViewModel.updateAllDefaultNetworkNicks(nick: String) {
     viewModelScope.launch {
         val st = _state.value
         val defaultNicks = setOf("HeidrunUser", "Heidrun", "HeidrunUser_")
-        for (net in st.networks) {
-            if (net.nick in defaultNicks) {
-                val updated = net.copy(
-                    nick = nick,
-                    altNick = "${nick}_",
-                    username = nick.lowercase()
-                )
-                repo.upsertNetwork(updated)
+        // Said once if they can't be saved, not once a network.
+        savedOrSaid {
+            for (net in st.networks) {
+                if (net.nick in defaultNicks) {
+                    val updated = net.copy(
+                        nick = nick,
+                        altNick = "${nick}_",
+                        username = nick.lowercase()
+                    )
+                    repo.upsertNetwork(updated)
+                }
             }
         }
     }
@@ -846,7 +849,7 @@ internal fun fmtDuration(ms: Long, style: SysinfoUptime): String {
 
 fun IrcViewModel.setNetworkAutoConnect(netId: String, enabled: Boolean) {
     val n = _state.value.networks.firstOrNull { it.id == netId } ?: return
-    viewModelScope.launch { repo.upsertNetwork(n.copy(autoConnect = enabled)) }
+    viewModelScope.launch { savedOrSaid { repo.upsertNetwork(n.copy(autoConnect = enabled)) } }
 
     // Turning autoConnect off also clears pending auto-reconnect state, so the network is
     // neither restored on the next process start nor retried by a running backoff. A current
@@ -970,8 +973,19 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
             )
         }
 
-        repo.upsertNetwork(updated)
-        repo.setLastNetworkId(updated.id)
+        try {
+            repo.upsertNetwork(updated)
+        } catch (e: java.io.IOException) {
+            // Not saved: the editor stays open with what was typed, and says so.
+            android.util.Log.w("IrcViewModel", "Couldn't save a network", e)
+            _state.update { st -> st.copy(
+                screen = AppScreen.NETWORK_EDIT,
+                editingNetwork = profile,
+                networkEditError = appContext.getString(R.string.vm_not_saved)
+            ) }
+            return@launch
+        }
+        runCatching { repo.setLastNetworkId(updated.id) }
         // Sharing mutes or pins with soju switched: take effect on this connection now.
         if (stored != null) applySojuSharing(updated.id, stored, updated)
         // Logs and notification channels are kept by network name; follow a rename.
@@ -1035,7 +1049,11 @@ fun IrcViewModel.deleteNetwork(id: String) {
             fail.terrible.dev.heidrun.push.WebPushManager.subscription(appContext, c.webPushVapidKey())
                 ?.let { sub -> runCatching { c.webPushUnregister(sub.endpoint) } }
         }
-        repo.deleteNetwork(id)
+        // Not deleted: it stays on the list, with its passwords and keys, and the person is told.
+        if (!savedOrSaid { repo.deleteNetwork(id) }) {
+            deletedNetworkIds.remove(id)
+            return@launch
+        }
         forgetNetworkSecrets(id, certId)
         // Drop self-send replay-dedup signatures for this network's buffers.
         val pfx = "$id::"

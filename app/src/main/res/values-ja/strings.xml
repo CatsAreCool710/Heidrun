@@ -3790,4 +3790,5 @@
     <string name="report_said_at">%1$s の発言: \"%2$s\"</string>
     <string name="report_said">発言: \"%1$s\"</string>
     <string name="report_why">理由: %1$s</string>
+    <string name="vm_not_saved">変更を保存できませんでした。少し待ってからもう一度お試しください。</string>
 </resources>

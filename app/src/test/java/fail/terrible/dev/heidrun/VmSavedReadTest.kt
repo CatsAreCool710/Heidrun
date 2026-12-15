@@ -33,9 +33,11 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -123,5 +125,41 @@ class VmSavedReadTest {
             mapOf("n1" to mapOf("avatar" to "https://example.org/a.png"), "n2" to mapOf("pronouns" to "they", "color" to "blue")),
             runBlocking { repo.readOwnMetadata() },
         )
+    }
+
+    @Test
+    fun aChangeThatCantBeSavedIsSaidNotACrash() {
+        // What reaches the main thread uncaught, which would close Heidrun.
+        val crashes = java.util.concurrent.CopyOnWriteArrayList<Throwable>()
+        val main = Looper.getMainLooper().thread
+        val was = main.uncaughtExceptionHandler
+        main.uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { _, e -> crashes += e }
+        val wasForeground = AppVisibility.isForeground
+        AppVisibility.isForeground = true
+        // Nothing can be read from the start, so every write is refused.
+        failing = true
+        val said = java.util.concurrent.CopyOnWriteArrayList<String>()
+        try {
+            waitFor { (vm.state.value.settingsLoaded && vm.state.value.networks.size >= 2) || crashes.isNotEmpty() }
+            assertEquals(emptyList<Throwable>(), crashes.toList())
+            val listening = CoroutineScope(Dispatchers.Unconfined).launch { vm.feedbackMessages.collect { said += it } }
+            val notSaved = ctx.getString(R.string.vm_not_saved)
+            // Moving a network in the list.
+            vm.reorderNetworks(0, 1)
+            waitFor { notSaved in said || crashes.isNotEmpty() }
+            assertEquals(emptyList<Throwable>(), crashes.toList())
+            // Finishing the welcome screen, which puts the nick chosen on each network too.
+            said.clear()
+            vm.completeWelcome(null, "alice")
+            waitFor { said.count { it == notSaved } >= 2 || crashes.isNotEmpty() }
+            assertEquals(emptyList<Throwable>(), crashes.toList())
+            // What was chosen stays on screen.
+            assertTrue(vm.state.value.settings.welcomeCompleted)
+            listening.cancel()
+        } finally {
+            failing = false
+            main.uncaughtExceptionHandler = was
+            AppVisibility.isForeground = wasForeground
+        }
     }
 }

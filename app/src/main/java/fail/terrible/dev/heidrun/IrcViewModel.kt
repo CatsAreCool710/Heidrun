@@ -1083,8 +1083,13 @@ class IrcViewModel(
             }
         }
         viewModelScope.launch {
-            repo.migrateLegacySecretsIfNeeded()
-            moveLanguageToPhoneOnce()
+            // Refused while what's saved can't be read: done at a later start, not a crash now.
+            try {
+                repo.migrateLegacySecretsIfNeeded()
+                moveLanguageToPhoneOnce()
+            } catch (e: java.io.IOException) {
+                android.util.Log.w("IrcViewModel", "Couldn't move saved settings on", e)
+            }
             var prevLogFolderUri: String? = null
             var lastPurgeKey: Triple<Boolean, Int, String?>? = null
             var lastHistoryPolicy: HistoryPolicy? = null
@@ -1692,7 +1697,9 @@ class IrcViewModel(
         settingsWritesPending.incrementAndGet()
         viewModelScope.launch {
             try {
+                // Not saved: it stays on screen, and the person is told.
                 runCatching { repo.updateSettings { it.update() } }
+                    .onFailure { if (it is java.io.IOException) notSaved() }
             } finally {
                 settingsWriteDone()
             }
@@ -1904,7 +1911,8 @@ class IrcViewModel(
             val st = _state.value
             val n = st.networks.firstOrNull { it.id == netId } ?: return@launch
             val updated = n.copy(allowInsecurePlaintext = true)
-            repo.upsertNetwork(updated)
+            // Not saved: the question stays, and nothing connects in plain text.
+            if (!savedOrSaid { repo.upsertNetwork(updated) }) return@launch
             _state.update { st -> st.copy(
                 networks = st.networks.map { if (it.id == netId) updated else it },
                 plaintextWarningNetworkId = null
@@ -2128,7 +2136,7 @@ class IrcViewModel(
             sorted.add(toIndex, item)
             val updated = sorted.mapIndexed { i, n -> n.copy(sortOrder = i) }
             // One write to avoid race conditions when upsertNetwork() is called in a loop.
-            repo.saveNetworks(updated)
+            savedOrSaid { repo.saveNetworks(updated) }
         }
     }
 
@@ -2136,7 +2144,7 @@ class IrcViewModel(
     fun toggleFavourite(netId: String) {
         viewModelScope.launch {
             val profile = _state.value.networks.firstOrNull { it.id == netId } ?: return@launch
-            repo.upsertNetwork(profile.copy(isFavourite = !profile.isFavourite))
+            savedOrSaid { repo.upsertNetwork(profile.copy(isFavourite = !profile.isFavourite)) }
         }
     }
 
@@ -2145,7 +2153,7 @@ class IrcViewModel(
         viewModelScope.launch {
             val profile = _state.value.networks.firstOrNull { it.id == netId } ?: return@launch
             if (profile.showInSidebar == show) return@launch
-            repo.upsertNetwork(profile.copy(showInSidebar = show))
+            savedOrSaid { repo.upsertNetwork(profile.copy(showInSidebar = show)) }
         }
     }
 

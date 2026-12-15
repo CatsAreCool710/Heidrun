@@ -3790,4 +3790,5 @@
     <string name="report_said_at">في %1$s كتب: \"%2$s\"</string>
     <string name="report_said">كتب: \"%1$s\"</string>
     <string name="report_why">السبب: %1$s</string>
+    <string name="vm_not_saved">تعذّر حفظ التغيير. حاول مرة أخرى بعد قليل.</string>
 </resources>

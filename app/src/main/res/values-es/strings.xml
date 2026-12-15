@@ -3790,4 +3790,5 @@
     <string name="report_said_at">A las %1$s dijo: \"%2$s\"</string>
     <string name="report_said">Dijo: \"%1$s\"</string>
     <string name="report_why">Motivo: %1$s</string>
+    <string name="vm_not_saved">No se pudo guardar el cambio. Inténtalo de nuevo en un momento.</string>
 </resources>

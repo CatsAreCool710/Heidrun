@@ -3790,4 +3790,5 @@
     <string name="report_said_at">%1$s에 이렇게 말함: \"%2$s\"</string>
     <string name="report_said">이렇게 말함: \"%1$s\"</string>
     <string name="report_why">이유: %1$s</string>
+    <string name="vm_not_saved">변경 사항을 저장하지 못했습니다. 잠시 후 다시 시도하세요.</string>
 </resources>

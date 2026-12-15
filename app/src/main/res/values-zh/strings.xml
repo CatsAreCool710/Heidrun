@@ -3790,4 +3790,5 @@
     <string name="report_said_at">在 %1$s 说：\"%2$s\"</string>
     <string name="report_said">说：\"%1$s\"</string>
     <string name="report_why">原因：%1$s</string>
+    <string name="vm_not_saved">无法保存更改。请稍后重试。</string>
 </resources>

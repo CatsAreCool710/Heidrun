@@ -3790,4 +3790,5 @@
     <string name="report_said_at">O %1$s ta osoba napisała: \"%2$s\"</string>
     <string name="report_said">Ta osoba napisała: \"%1$s\"</string>
     <string name="report_why">Powód: %1$s</string>
+    <string name="vm_not_saved">Nie udało się zapisać zmiany. Spróbuj ponownie za chwilę.</string>
 </resources>

@@ -32,3 +32,20 @@ internal fun IrcViewModel.launchLogged(what: String = "background work", block: 
     viewModelScope.launch {
         runCatching { block() }.onFailure { android.util.Log.w("Heidrun", "Failed: $what", it) }
     }
+
+/**
+ * Saves with [block], as the person asked. When storage refuses the write, as it does while what's
+ * saved can't be read, they're told it couldn't be saved, rather than Heidrun closing. True when
+ * it was saved.
+ */
+internal suspend fun IrcViewModel.savedOrSaid(block: suspend () -> Unit): Boolean = try {
+    block()
+    true
+} catch (e: java.io.IOException) {
+    android.util.Log.w("Heidrun", "Couldn't save", e)
+    notSaved()
+    false
+}
+
+/** Tells the person a change of theirs couldn't be saved. */
+internal fun IrcViewModel.notSaved() = feedback(appContext.getString(R.string.vm_not_saved), Feedback.ERROR)

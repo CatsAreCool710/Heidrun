@@ -3790,4 +3790,5 @@
     <string name="report_said_at">%1$s-kor ezt írta: \"%2$s\"</string>
     <string name="report_said">Ezt írta: \"%1$s\"</string>
     <string name="report_why">Ok: %1$s</string>
+    <string name="vm_not_saved">A módosítás mentése nem sikerült. Próbáld újra egy kicsit később.</string>
 </resources>

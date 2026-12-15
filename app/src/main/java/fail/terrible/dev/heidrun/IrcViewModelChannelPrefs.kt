@@ -54,7 +54,7 @@ fun IrcViewModel.setChannelPrefs(bufferKey: String, prefs: ChannelPrefs) {
         before.pinned -> before.pinOrder
         else -> nextPinOrder(bufferKey)
     }
-    storeChannelPrefs(bufferKey, prefs.copy(syncedMute = before.syncedMute, syncedPin = before.syncedPin, pinOrder = order))
+    storeChannelPrefs(bufferKey, prefs.copy(syncedMute = before.syncedMute, syncedPin = before.syncedPin, pinOrder = order), asked = true)
     if (prefs.muted != before.muted) shareSojuFlag(bufferKey, SojuFlag.MUTED, prefs.muted)
     if (prefs.pinned != before.pinned) shareSojuFlag(bufferKey, SojuFlag.PINNED, prefs.pinned)
     // Set to announce what's playing: the track playing now is announced too, once it's played a while.
@@ -111,8 +111,8 @@ internal fun IrcViewModel.channelPrefsRead(saved: Map<String, ChannelPrefs>) {
     if (first) _state.value.buffers.keys.forEach { ensureBuffer(it) }
 }
 
-/** [setChannelPrefs] without telling the bouncer. */
-internal fun IrcViewModel.storeChannelPrefs(bufferKey: String, prefs: ChannelPrefs) {
+/** [setChannelPrefs] without telling the bouncer. [asked]: by the person, who's told if it couldn't be saved. */
+internal fun IrcViewModel.storeChannelPrefs(bufferKey: String, prefs: ChannelPrefs, asked: Boolean = false) {
     val key = ChannelPrefsCodec.keyFor(bufferKey)
     val cleaned = prefs.copy(highlightWords = prefs.highlightWords.map { it.trim() }.filter { it.isNotEmpty() }.distinct())
     _state.update { st ->
@@ -124,7 +124,10 @@ internal fun IrcViewModel.storeChannelPrefs(bufferKey: String, prefs: ChannelPre
     viewModelScope.launch {
         try {
             runCatching { repo.setChannelPrefs(bufferKey, cleaned) }
-                .onFailure { android.util.Log.w("IrcViewModel", "Couldn't save a conversation's settings", it) }
+                .onFailure {
+                    android.util.Log.w("IrcViewModel", "Couldn't save a conversation's settings", it)
+                    if (asked && it is java.io.IOException) notSaved()
+                }
         } finally {
             if (channelPrefsWritesPending.decrementAndGet() == 0) {
                 val saved = runCatching { repo.channelPrefsFlow.first() }.getOrNull()

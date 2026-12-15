@@ -1145,6 +1145,7 @@
     <string name="transfers_dcc_send_mode">DCC küldési mód</string>
     <string name="transfers_target_nick">Címzett becenév</string>
     <string name="transfers_pick_file">Válassz küldendő fájlt</string>
+    <string name="transfers_no_network">Egy hálózat sincs kapcsolódva.</string>
     <string name="transfers_start_dcc_chat">DCC CHAT indítás</string>
     <string name="transfers_no_offers">Még nincs fájlfogadási kérelem.</string>
     <string name="transfers_accept">Elfogad</string>

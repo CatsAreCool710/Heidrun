@@ -717,9 +717,10 @@ fun TransfersScreen(
     onReject: (DccOffer) -> Unit,
     onAcceptChat: (DccChatOffer) -> Unit,
     onRejectChat: (DccChatOffer) -> Unit,
-    onStartChat: (String) -> Unit,
-    /** Pick a file and offer it to the given nick. */
-    onSendFile: (String) -> Unit,
+    /** Offer a DCC chat to the nick, on the network with the id given. */
+    onStartChat: (nick: String, netId: String) -> Unit,
+    /** Pick a file and offer it to the nick, on the network with the id given. */
+    onSendFile: (nick: String, netId: String) -> Unit,
     onShareFile: (String) -> Unit,
     onSetDccEnabled: (Boolean) -> Unit,
     onSetDccSendMode: (DccSendMode) -> Unit,
@@ -737,6 +738,13 @@ fun TransfersScreen(
 ) {
     var target by remember { mutableStateOf("") }
     var chatTarget by remember { mutableStateOf("") }
+    // The network a file or chat goes on: one chosen on the Send page, else the one open, else the
+    // first connected. Only a connected one can be used.
+    var sendNetPicked by rememberSaveable { mutableStateOf<String?>(null) }
+    val connectedNets = state.networks.filter { state.connections[it.id]?.connected == true }
+    val sendNet = connectedNets.firstOrNull { it.id == sendNetPicked }
+        ?: connectedNets.firstOrNull { it.id == state.activeNetworkId }
+        ?: connectedNets.firstOrNull()
 
     val dccEnabled = state.settings.dccEnabled
     val running = state.dccTransfers.filter { it.isRunning() }
@@ -900,6 +908,38 @@ fun TransfersScreen(
                             item { DccOffBanner(onEnable = { onSetDccEnabled(true) }) }
                         }
                         item {
+                            if (sendNet == null) {
+                                Text(stringResource(R.string.transfers_no_network))
+                            } else {
+                                var netMenu by remember { mutableStateOf(false) }
+                                val netLabel = stringResource(R.string.ignore_network_label)
+                                Row(
+                                    Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(netLabel)
+                                    Box {
+                                        // Read as a drop-down list named Network, showing the one used.
+                                        KitButton(
+                                            label = sendNet.name,
+                                            onClick = { netMenu = true },
+                                            modifier = Modifier.dropdownSemantics(netLabel, sendNet.name, netMenu) { netMenu = !netMenu },
+                                        )
+                                        DropdownMenu(expanded = netMenu, onDismissRequest = { netMenu = false }) {
+                                            for (n in connectedNets) {
+                                                ChoiceMenuItem(
+                                                    text = { Text(n.name) },
+                                                    selected = n.id == sendNet.id,
+                                                    onClick = { netMenu = false; sendNetPicked = n.id },
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        item {
                             Heading(stringResource(R.string.transfers_send_file_section), style = MaterialTheme.typography.titleMedium, fontWeight = null)
                         }
                         item {
@@ -910,7 +950,7 @@ fun TransfersScreen(
                             )
                         }
                         item {
-                            KitButton(label = stringResource(R.string.transfers_pick_file), onClick = { onSendFile(target.trim()) }, enabled = dccEnabled && target.trim().isNotBlank(), style = ButtonStyle.FILLED)
+                            KitButton(label = stringResource(R.string.transfers_pick_file), onClick = { sendNet?.let { onSendFile(target.trim(), it.id) } }, enabled = dccEnabled && sendNet != null && target.trim().isNotBlank(), style = ButtonStyle.FILLED)
                         }
 
                         item { HorizontalDivider(Modifier.padding(vertical = 4.dp)) }
@@ -926,7 +966,7 @@ fun TransfersScreen(
                             )
                         }
                         item {
-                            KitButton(label = stringResource(R.string.transfers_start_dcc_chat), onClick = { onStartChat(chatTarget.trim()) }, enabled = dccEnabled && chatTarget.trim().isNotBlank(), style = ButtonStyle.FILLED)
+                            KitButton(label = stringResource(R.string.transfers_start_dcc_chat), onClick = { sendNet?.let { onStartChat(chatTarget.trim(), it.id) } }, enabled = dccEnabled && sendNet != null && chatTarget.trim().isNotBlank(), style = ButtonStyle.FILLED)
                         }
                     }
 

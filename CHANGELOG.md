@@ -17,6 +17,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A network's Auto-connect switch on the Networks screen is called Connect on app start, as in the network's settings, and says what it decides: whether the network connects when Heidrun starts. Turning it off doesn't end a connection you have, which still comes back after a drop. Connect when Heidrun starts, in Settings, says that with it off, networks that were connected when Android closed Heidrun still come back.
 - Remove, for a script on the Scripts screen or its page in Browse scripts, asks first, as it deletes the script and what it saved.
 - Import file, on the Scripts screen, asks before a file replaces a script of the same name, and Paste refuses a name you already have, as New script does, instead of either replacing that script and your changes to it.
+- The Send page of File transfers says which network a file or DCC chat goes on, in a Network drop-down list of the connected networks, where it used whichever network was open without saying so.
 ### Removed
 - +AGE and +AGM encryption are removed. OTR and FiSH remain. On the first start after the update, the keys and identities +AGE and +AGM kept are deleted. A channel or private conversation that used one is no longer encrypted, and says so once, the first time it's shown. Messages from people still using +AGE or +AGM are shown as they were sent.
 - Scripts' `age.*` commands and functions, and their `SIGNAL:AGE_*` events, are removed with +AGE.

@@ -1145,6 +1145,7 @@
     <string name="transfers_dcc_send_mode">DCC 发送模式</string>
     <string name="transfers_target_nick">目标昵称</string>
     <string name="transfers_pick_file">选择文件</string>
+    <string name="transfers_no_network">没有已连接的网络。</string>
     <string name="transfers_start_dcc_chat">开始 DCC CHAT</string>
     <string name="transfers_no_offers">暂无提议。</string>
     <string name="transfers_accept">接受</string>

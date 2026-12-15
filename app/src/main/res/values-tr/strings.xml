@@ -1145,6 +1145,7 @@
     <string name="transfers_dcc_send_mode">DCC gönderme modu</string>
     <string name="transfers_target_nick">Hedef nick</string>
     <string name="transfers_pick_file">Dosya seç</string>
+    <string name="transfers_no_network">Bağlı ağ yok.</string>
     <string name="transfers_start_dcc_chat">DCC CHAT başlat</string>
     <string name="transfers_no_offers">Teklif yok.</string>
     <string name="transfers_accept">Kabul et</string>

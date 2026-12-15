@@ -1145,6 +1145,7 @@
     <string name="transfers_dcc_send_mode">Modo de envío DCC</string>
     <string name="transfers_target_nick">Nick de destino</string>
     <string name="transfers_pick_file">Seleccionar archivo</string>
+    <string name="transfers_no_network">Ninguna red está conectada.</string>
     <string name="transfers_start_dcc_chat">Iniciar DCC CHAT</string>
     <string name="transfers_no_offers">Sin ofertas.</string>
     <string name="transfers_accept">Aceptar</string>

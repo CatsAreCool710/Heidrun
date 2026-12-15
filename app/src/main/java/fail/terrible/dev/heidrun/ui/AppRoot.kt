@@ -157,6 +157,7 @@ import fail.terrible.dev.heidrun.showZncPushCommands
 import fail.terrible.dev.heidrun.sojuClientCertCommand
 import fail.terrible.dev.heidrun.splitBufferKey
 import fail.terrible.dev.heidrun.startDccChat
+import fail.terrible.dev.heidrun.startDccChatFlow
 import fail.terrible.dev.heidrun.sysinfoPreview
 import fail.terrible.dev.heidrun.testZncPush
 import fail.terrible.dev.heidrun.trustFirstCertificate
@@ -688,8 +689,8 @@ fun AppRoot(
                     onReject = vm::rejectDcc,
                     onAcceptChat = vm::acceptDccChat,
                     onRejectChat = vm::rejectDccChat,
-                    onSendFile = { nick -> vm.requestDccSendPick(nick) },
-                    onStartChat = vm::startDccChat,
+                    onSendFile = { nick, netId -> vm.requestDccSendPick(nick, netId) },
+                    onStartChat = { nick, netId -> vm.startDccChatFlow(nick, netIdArg = netId) },
                     onShareFile = vm::shareFile,
                     onSetDccEnabled = vm::setDccEnabled,
                     onSetDccSendMode = vm::setDccSendMode,

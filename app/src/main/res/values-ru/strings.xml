@@ -1145,6 +1145,7 @@
     <string name="transfers_dcc_send_mode">Режим отправки DCC</string>
     <string name="transfers_target_nick">Ник получателя</string>
     <string name="transfers_pick_file">Выбрать файл</string>
+    <string name="transfers_no_network">Ни одна сеть не подключена.</string>
     <string name="transfers_start_dcc_chat">Начать DCC CHAT</string>
     <string name="transfers_no_offers">Нет предложений.</string>
     <string name="transfers_accept">Принять</string>

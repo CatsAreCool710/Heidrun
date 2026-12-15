@@ -1145,6 +1145,7 @@
     <string name="transfers_dcc_send_mode">DCC 전송 모드</string>
     <string name="transfers_target_nick">대상 닉</string>
     <string name="transfers_pick_file">파일 선택</string>
+    <string name="transfers_no_network">연결된 네트워크가 없습니다.</string>
     <string name="transfers_start_dcc_chat">DCC CHAT 시작</string>
     <string name="transfers_no_offers">제안 없음.</string>
     <string name="transfers_accept">수락</string>

@@ -1145,6 +1145,7 @@
     <string name="transfers_dcc_send_mode">وضع إرسال DCC</string>
     <string name="transfers_target_nick">النيك المستهدف</string>
     <string name="transfers_pick_file">اختيار ملف</string>
+    <string name="transfers_no_network">لا توجد شبكة متصلة.</string>
     <string name="transfers_start_dcc_chat">بدء DCC CHAT</string>
     <string name="transfers_no_offers">لا توجد عروض.</string>
     <string name="transfers_accept">قبول</string>

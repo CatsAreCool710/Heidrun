@@ -292,6 +292,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
   - **Download folder**: Downloads by default, or a folder you choose, with Reset to go back.
   - **Lowest incoming port** and **Highest incoming port**: 5000 and 5010 by default. The ports Heidrun listens on for transfers.
 - **Trusted senders**, on the File transfers screen: nicks whose file offers are accepted without asking, so transfers can finish while you're away. The list is per network and ignores case. You can also choose **Auto-accept files** on a person in the nicklist, or by tapping their name in chat, and **Stop auto-accepting** to undo it. Only trust people you know. A nick isn't an identity, so an offer is accepted without asking only when its sender is logged in to services as that nick, which the server says when it supports account tags; otherwise it waits for you, with a note saying why. Only files that state a size of up to 1 GB are accepted unattended; larger ones, and ones with no size, wait for you. A sender can have three offers waiting at once, and there can be twenty in all; more are ignored, with a note in the server buffer.
+- **Send**, on the File transfers screen: send a file or start a DCC chat with a nick you type. **Network** says which network it goes on: the one you have open, or another connected one you choose. With no network connected, it says so, and nothing can be sent.
 
 ## History and logs
 

@@ -1145,6 +1145,7 @@
     <string name="transfers_dcc_send_mode">Режим надсилання DCC</string>
     <string name="transfers_target_nick">Нік отримувача</string>
     <string name="transfers_pick_file">Виберіть файл для надсилання</string>
+    <string name="transfers_no_network">Жодна мережа не під’єднана.</string>
     <string name="transfers_start_dcc_chat">Почати DCC CHAT</string>
     <string name="transfers_no_offers">Пропозицій файлів ще немає.</string>
     <string name="transfers_accept">Прийняти</string>

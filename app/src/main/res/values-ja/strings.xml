@@ -1145,6 +1145,7 @@
     <string name="transfers_dcc_send_mode">DCC送信モード</string>
     <string name="transfers_target_nick">送信先ニック</string>
     <string name="transfers_pick_file">ファイルを選択</string>
+    <string name="transfers_no_network">接続中のネットワークはありません。</string>
     <string name="transfers_start_dcc_chat">DCC CHATを開始</string>
     <string name="transfers_no_offers">提案なし。</string>
     <string name="transfers_accept">承認</string>

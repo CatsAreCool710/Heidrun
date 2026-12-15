@@ -1145,6 +1145,7 @@
     <string name="transfers_dcc_send_mode">DCC-verzendmodus</string>
     <string name="transfers_target_nick">Doel-nick</string>
     <string name="transfers_pick_file">Bestand kiezen</string>
+    <string name="transfers_no_network">Er is geen netwerk verbonden.</string>
     <string name="transfers_start_dcc_chat">DCC CHAT starten</string>
     <string name="transfers_no_offers">Geen aanbiedingen.</string>
     <string name="transfers_accept">Accepteren</string>

@@ -58,6 +58,23 @@ class VmAuthTest : VmTest() {
         }
     }
 
+    /**
+     * A SASL password whose Keystore key is gone, as after a screen lock change, is said in the
+     * server buffer as the network connects, and removed, so it isn't said again.
+     */
+    @Test
+    fun aSaslPasswordWhoseKeyIsGoneIsSaidAndRemoved() {
+        val h = sasl(SaslMechanism.SCRAM_SHA_256, "hunter2")
+        h.waitFor { h.account() == "me" }
+        h.suspending { h.vm.disconnectNetwork(h.netId).join() }
+        h.waitFor { h.vm.state.value.connections[h.netId]?.connected != true }
+        java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry("heidrun_secrets_aesgcm_v1")
+        val said = h.ctx.getString(R.string.vm_sasl_keystore_invalid)
+        h.vm.connectNetwork(h.netId)
+        h.waitFor { h.lines("*server*").any { said in it } }
+        assertEquals(fail.terrible.dev.heidrun.data.SecretStore.SecretResult.NotSet, h.repo.secretStore.getSaslPasswordResult(h.netId))
+    }
+
     @Test
     fun plainIsRefusedWithoutTlsAndThePasswordNeverSent() {
         val h = sasl(SaslMechanism.PLAIN, "hunter2")

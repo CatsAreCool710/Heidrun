@@ -215,8 +215,12 @@ internal fun IrcViewModel.refreshConnectionNotification(statusOverride: String? 
     if (displayIds.isEmpty()) {
         // If keep-alive is enabled and the user still wants networks connected (auto-reconnect),
         // keep the foreground service alive so the process + reconnect loop can keep running.
-        if (st.settings.keepAliveInBackground && desiredConnected.isNotEmpty()) {
-            val wanted = desiredConnected.toList()
+        // Only for those that will come back by themselves: not with reconnecting off, nor
+        // halted for a refused login or certificate, which wait for you to connect them.
+        val wanted = desiredConnected.filter {
+            it !in authBlockedReconnect && (it in deferredConnects || autoReconnectAllowed(it))
+        }
+        if (st.settings.keepAliveInBackground && wanted.isNotEmpty()) {
             val namesWanted = wanted.mapNotNull { id -> st.networks.firstOrNull { it.id == id }?.name }.ifEmpty { wanted }
             val labelWanted = if (wanted.size > 1) {
                 appContext.getString(R.string.vm_notif_networks, wanted.size, namesWanted.joinToString(", "))

@@ -45,6 +45,9 @@ class VmNotificationsMoreTest : VmTest() {
 
     private val anHourFromNow get() = System.currentTimeMillis() + 3_600_000L
 
+    /** Longer than the keep-alive service's updates wait to coalesce. */
+    private val KEEPALIVE_SETTLE_MS = 800L
+
     // Repeat alerts.
 
     /** A private message from alice in the background, with Repeat alerts at [times]. */
@@ -215,6 +218,55 @@ class VmNotificationsMoreTest : VmTest() {
         h.waitFor { !h.vm.state.value.settings.showConnectionStatusNotification }
         h.vm.refreshConnectionNotification()
         h.waitFor { h.notifications().none { label in it } }
+    }
+
+    /** What the app last asked of the keep-alive service, once it has waited to coalesce. */
+    private fun VmHarness.lastServiceRequest(): android.content.Intent? {
+        idleFor(KEEPALIVE_SETTLE_MS)
+        val app = shadowOf(ctx)
+        var last: android.content.Intent? = null
+        while (true) last = app.nextStartedService ?: return last
+    }
+
+    private fun VmHarness.idleFor(ms: Long) {
+        val until = System.currentTimeMillis() + ms
+        waitFor(ms + TEST_TIMEOUT_MS) { System.currentTimeMillis() >= until }
+    }
+
+    /** What the keep-alive service, up, is last asked after [drop] ends the connection. */
+    private fun keepAliveAfterADrop(settings: UiSettings.() -> UiSettings = { this }, drop: VmHarness.() -> Unit): android.content.Intent? {
+        val h = app(settings = { copy(keepAliveInBackground = true).settings() })
+        KeepAliveService.isRunning = true
+        try {
+            h.lastServiceRequest()
+            h.drop()
+            h.waitFor { h.vm.state.value.connections[h.netId]?.connected == false }
+            return h.lastServiceRequest()
+        } finally {
+            KeepAliveService.isRunning = false
+        }
+    }
+
+    @Test
+    fun theServiceStopsWhenReconnectingIsOff() {
+        val last = keepAliveAfterADrop({ copy(autoReconnectEnabled = false) }) { server.drop() }
+        assertEquals(KeepAliveService.ACTION_STOP, last?.action)
+    }
+
+    @Test
+    fun theServiceStopsWhenReconnectingIsHalted() {
+        val last = keepAliveAfterADrop {
+            server.send("ERROR :Closing Link: me (K-Lined: You are banned from this server)")
+            server.drop()
+            waitFor { netId in vm.authBlockedReconnect }
+        }
+        assertEquals(KeepAliveService.ACTION_STOP, last?.action)
+    }
+
+    @Test
+    fun theServiceSaysReconnectingWhileItWill() {
+        val last = keepAliveAfterADrop { server.drop() }
+        assertEquals(KeepAliveService.ACTION_UPDATE, last?.action)
     }
 
     // Which network and conversation a pushed message is about.

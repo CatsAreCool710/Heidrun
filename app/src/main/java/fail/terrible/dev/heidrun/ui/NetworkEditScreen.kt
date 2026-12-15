@@ -362,9 +362,9 @@ fun NetworkEditScreen(
                 .consumeWindowInsets(padding)
                 .imePadding()
         ) {
-            // Passwords typed before Android ended Heidrun weren't kept: said once, and shown
-            // until each is typed again.
-            val toTypeAgain = f.passwordsToTypeAgain()
+            // Passwords, channel keys and commands typed before Android ended Heidrun weren't
+            // kept: said once, and shown until each is typed again.
+            val toTypeAgain = f.passwordsToTypeAgain(n0, stored)
             if (toTypeAgain.isNotEmpty()) {
                 val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
                 val names = toTypeAgain.map { stringResource(it.titleRes) }

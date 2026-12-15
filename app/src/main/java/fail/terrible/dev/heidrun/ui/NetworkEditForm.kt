@@ -172,7 +172,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
     var nickServHost by mutableStateOf(n0.nickServHost)
     var autoCommandsText by mutableStateOf(n0.autoCommandsText)
 
-    /** Passwords typed here that weren't kept when Android ended Heidrun, by field name (see kept). */
+    /** Passwords, channel keys and commands typed here that weren't kept when Android ended Heidrun, by field name (see kept). */
     var passwordsLost by mutableStateOf<List<String>>(emptyList())
     /** That they weren't kept has been said. */
     var passwordsLostSaid by mutableStateOf(false)
@@ -312,8 +312,8 @@ internal fun NetworkProfile.overChangesSince(opened: NetworkProfile, now: Networ
 }
 
 // Kept in the activity's saved state, so the editor comes back as it was left when Android ends
-// Heidrun with it open, such as while a certificate file is being chosen. Passwords aren't: saved
-// state is kept by Android, outside Heidrun.
+// Heidrun with it open, such as while a certificate file is being chosen. Passwords, and the channel
+// keys and commands that can hold one, aren't: saved state is kept by Android, outside Heidrun.
 
 /** One of the form's fields, kept in saved state under its name. */
 private class KeptField<T>(
@@ -345,7 +345,7 @@ private inline fun <reified E : Enum<E>> choice(p: KMutableProperty1<NetworkEdit
 private inline fun <reified E : Enum<E>> maybeChoice(p: KMutableProperty1<NetworkEditForm, E?>) =
     KeptField(p, { k, v -> putString(k, v?.name) }, { k -> getString(k)?.let { n -> enumValues<E>().firstOrNull { it.name == n } } })
 
-/** Every field of the form but the passwords. */
+/** Every field of the form but the passwords, channel keys and commands. */
 private val keptFields: List<KeptField<*>> = listOf(
     text(NetworkEditForm::name), text(NetworkEditForm::host), text(NetworkEditForm::port),
     switch(NetworkEditForm::portError), switch(NetworkEditForm::tls),
@@ -387,28 +387,49 @@ private val keptFields: List<KeptField<*>> = listOf(
     switch(NetworkEditForm::capExtendedIsupport), switch(NetworkEditForm::capMetadata2),
     switch(NetworkEditForm::capFilehostUploads), switch(NetworkEditForm::capWebPush),
     switch(NetworkEditForm::capSojuRead), switch(NetworkEditForm::capSojuNoImplicitNames),
-    text(NetworkEditForm::autoJoinText), text(NetworkEditForm::connectModes), text(NetworkEditForm::postDelayText),
-    text(NetworkEditForm::serviceAuthCommand), maybeSwitch(NetworkEditForm::identifyAgain),
-    text(NetworkEditForm::nickServName), text(NetworkEditForm::nickServHost), text(NetworkEditForm::autoCommandsText),
+    text(NetworkEditForm::connectModes), text(NetworkEditForm::postDelayText),
+    maybeSwitch(NetworkEditForm::identifyAgain),
+    text(NetworkEditForm::nickServName), text(NetworkEditForm::nickServHost),
     texts(NetworkEditForm::passwordsLost), switch(NetworkEditForm::passwordsLostSaid),
 )
 
-/** The passwords, with the section each is typed in: never kept in saved state. */
+/**
+ * The passwords, and the text that can hold one: channel keys and commands, such as a login. Each
+ * with the section it's typed in: never kept in saved state.
+ */
 internal val networkEditPasswords: List<Pair<KMutableProperty1<NetworkEditForm, String>, NetEditSection>> = listOf(
     NetworkEditForm::serverPassword to NetEditSection.CONNECTION,
     NetworkEditForm::nickServPassword to NetEditSection.IDENTITY,
     NetworkEditForm::saslPassword to NetEditSection.SASL,
     NetworkEditForm::pendingKeyPassword to NetEditSection.TLS_CERT,
+    NetworkEditForm::autoJoinText to NetEditSection.AUTOJOIN,
+    NetworkEditForm::serviceAuthCommand to NetEditSection.POSTCMDS,
+    NetworkEditForm::autoCommandsText to NetEditSection.POSTCMDS,
     NetworkEditForm::proxyPassword to NetEditSection.PROXY,
 )
 
+/**
+ * Of [networkEditPasswords], those that come back as stored when what was typed in them isn't
+ * kept, rather than empty: the channels and commands, which hold much that isn't secret, so what
+ * was saved there isn't lost with what was typed.
+ */
+private val comeBackAsStored = setOf(
+    NetworkEditForm::autoJoinText.name, NetworkEditForm::serviceAuthCommand.name, NetworkEditForm::autoCommandsText.name,
+)
+
+/** What [p], typed here and not kept, comes back as: as stored for a [stored] network, or empty. */
+private fun cameBackAs(p: KMutableProperty1<NetworkEditForm, String>, n0: NetworkProfile, stored: Boolean): String =
+    if (stored && p.name in comeBackAsStored) p.get(NetworkEditForm(n0)) else ""
+
 private const val KEPT_FOR = "keptFor"
+private const val KEPT_STORED = "keptStored"
 private const val KEPT_EMPTIED = "passwordsEmptied"
 
 /**
  * This form for [n0], a network [stored] or one being added, as saved state: every field but the
- * passwords. For each password, only whether it was as stored, emptied, or typed: one stored comes
- * back from the saved network, and one typed can't, so it's noted to be typed again.
+ * passwords, channel keys and commands. For each of those, only whether it was as stored, emptied,
+ * or typed: one stored comes back from the saved network, and one typed can't, so it's noted to be
+ * typed again. A typed password comes back empty; typed channels and commands come back as stored.
  */
 internal fun NetworkEditForm.kept(n0: NetworkProfile, stored: Boolean): Bundle {
     val asStored = if (stored) NetworkEditForm(n0) else null
@@ -419,7 +440,7 @@ internal fun NetworkEditForm.kept(n0: NetworkProfile, stored: Boolean): Bundle {
         val was = asStored?.let { p.get(it) }.orEmpty()
         when {
             // One lost before and not typed again yet is still to be typed.
-            now.isEmpty() && p.name in passwordsLost -> lost += p.name
+            p.name in passwordsLost && now == cameBackAs(p, n0, stored) -> lost += p.name
             now == was -> Unit
             now.isEmpty() -> emptied += p.name
             else -> lost += p.name
@@ -427,6 +448,7 @@ internal fun NetworkEditForm.kept(n0: NetworkProfile, stored: Boolean): Bundle {
     }
     return Bundle().also { b ->
         b.putString(KEPT_FOR, n0.id)
+        b.putBoolean(KEPT_STORED, stored)
         for (k in keptFields) k.save(b, this)
         b.putStringArrayList(NetworkEditForm::passwordsLost.name, lost)
         b.putStringArrayList(KEPT_EMPTIED, emptied)
@@ -439,7 +461,11 @@ internal fun networkEditFormFrom(kept: Bundle, n0: NetworkProfile): NetworkEditF
     val f = NetworkEditForm(n0)
     for (k in keptFields) k.restore(kept, f)
     val emptied = kept.getStringArrayList(KEPT_EMPTIED).orEmpty()
-    for ((p, _) in networkEditPasswords) if (p.name in f.passwordsLost || p.name in emptied) p.set(f, "")
+    val stored = kept.getBoolean(KEPT_STORED)
+    for ((p, _) in networkEditPasswords) when (p.name) {
+        in emptied -> p.set(f, "")
+        in f.passwordsLost -> p.set(f, cameBackAs(p, n0, stored))
+    }
     return f
 }
 
@@ -449,7 +475,10 @@ internal fun networkEditFormSaver(n0: NetworkProfile, stored: Boolean) = Saver<N
     restore = { networkEditFormFrom(it, n0) },
 )
 
-/** The sections with a password that wasn't kept and is still to be typed again, in the editor's order. */
-internal fun NetworkEditForm.passwordsToTypeAgain(): List<NetEditSection> =
-    networkEditPasswords.filter { (p, _) -> p.name in passwordsLost && p.get(this).isEmpty() }
+/**
+ * The sections with a password, channel key or command that wasn't kept and is still to be typed
+ * again, as it came back for [n0], [stored] or not, in the editor's order.
+ */
+internal fun NetworkEditForm.passwordsToTypeAgain(n0: NetworkProfile, stored: Boolean): List<NetEditSection> =
+    networkEditPasswords.filter { (p, _) -> p.name in passwordsLost && p.get(this) == cameBackAs(p, n0, stored) }
         .map { it.second }.distinct().sorted()

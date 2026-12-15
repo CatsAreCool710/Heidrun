@@ -1317,7 +1317,7 @@
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">Mot de passe de clé (si chiffré)</string>
-    <string name="network_passwords_not_kept">Les mots de passe que vous avez saisis n\'ont pas été conservés quand Android a fermé Heidrun. Saisissez-les à nouveau dans %1$s.</string>
+    <string name="network_passwords_not_kept">Les mots de passe, clés de salon et commandes que vous avez saisis n\'ont pas été conservés quand Android a fermé Heidrun. Saisissez-les à nouveau dans %1$s.</string>
     <string name="network_encoding_label">Encodage</string>
     <string name="network_send_pace">Rythme d’envoi</string>
     <string name="network_send_pace_usual">Comme l’attendent la plupart des serveurs</string>

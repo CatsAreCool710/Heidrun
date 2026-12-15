@@ -1317,7 +1317,7 @@
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">كلمة مرور المفتاح (إن كان مشفراً)</string>
-    <string name="network_passwords_not_kept">لم تُحفظ كلمات المرور التي كتبتها حين أغلق Android تطبيق Heidrun. اكتبها من جديد في %1$s.</string>
+    <string name="network_passwords_not_kept">لم تُحفظ كلمات المرور ومفاتيح القنوات والأوامر التي كتبتها حين أغلق Android تطبيق Heidrun. اكتبها من جديد في %1$s.</string>
     <string name="network_encoding_label">الترميز</string>
     <string name="network_send_pace">سرعة الإرسال</string>
     <string name="network_send_pace_usual">كما تتوقع معظم الخوادم</string>

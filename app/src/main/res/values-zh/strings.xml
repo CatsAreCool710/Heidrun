@@ -1317,7 +1317,7 @@
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">密钥密码（如已加密）</string>
-    <string name="network_passwords_not_kept">Android 关闭 Heidrun 时，你输入的密码没有保留。请在 %1$s 中重新输入。</string>
+    <string name="network_passwords_not_kept">Android 关闭 Heidrun 时，你输入的密码、频道密钥和命令没有保留。请在 %1$s 中重新输入。</string>
     <string name="network_encoding_label">编码</string>
     <string name="network_send_pace">发送节奏</string>
     <string name="network_send_pace_usual">按大多数服务器的预期</string>

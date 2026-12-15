@@ -1317,7 +1317,7 @@
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>
     <string name="network_cert_format_p12">PKCS#12 (.p12/.pfx)</string>
     <string name="network_key_password_label">키 비밀번호 (암호화된 경우)</string>
-    <string name="network_passwords_not_kept">Android가 Heidrun을 종료해서 입력한 비밀번호가 유지되지 않았습니다. %1$s에서 다시 입력하세요.</string>
+    <string name="network_passwords_not_kept">Android가 Heidrun을 종료해서 입력한 비밀번호, 채널 키, 명령이 유지되지 않았습니다. %1$s에서 다시 입력하세요.</string>
     <string name="network_encoding_label">인코딩</string>
     <string name="network_send_pace">보내기 속도</string>
     <string name="network_send_pace_usual">대부분의 서버에 맞게</string>

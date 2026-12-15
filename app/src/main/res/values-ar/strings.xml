@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">يُرسل كل سطر كرسالة منفصلة.</string>
     <string name="paste_guard_batched">سيُرسل هذا كرسالة واحدة متعددة الأسطر. العملاء الذين لا يدعمون الرسائل متعددة الأسطر يعرضون كل سطر على حدة.</string>
     <string name="paste_upload">رفع كـ paste وإرسال الرابط</string>
+    <string name="paste_upload_to">رفع كـ paste إلى %1$s وإرسال الرابط</string>
     <string name="paste_one_line">الدمج في سطر واحد</string>
     <string name="paste_uploading">جارٍ الرفع…</string>
     <string name="paste_upload_failed">فشل الرفع: %1$s</string>

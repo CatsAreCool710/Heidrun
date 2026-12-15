@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">각 줄이 별도의 메시지로 전송됩니다.</string>
     <string name="paste_guard_batched">하나의 여러 줄 메시지로 전송됩니다. 여러 줄을 지원하지 않는 클라이언트에서는 각 줄이 따로 표시됩니다.</string>
     <string name="paste_upload">붙여넣기로 업로드하고 링크 보내기</string>
+    <string name="paste_upload_to">%1$s에 붙여넣기로 업로드하고 링크 보내기</string>
     <string name="paste_one_line">한 줄로 합치기</string>
     <string name="paste_uploading">업로드 중…</string>
     <string name="paste_upload_failed">업로드 실패: %1$s</string>

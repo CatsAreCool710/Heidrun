@@ -1124,6 +1124,8 @@ data class PasteGuardRequest(
     val batched: Boolean,
     /** An upload service is available for this network. */
     val canUpload: Boolean,
+    /** Where Upload would send the text, by its host name, such as pastebin.cloud; null when it can't. */
+    val uploadSite: String? = null,
     /** Setting a paste service would make uploading possible: none is set and the network is not proxied. */
     val suggestPasteService: Boolean = false,
     /** An upload is running. */

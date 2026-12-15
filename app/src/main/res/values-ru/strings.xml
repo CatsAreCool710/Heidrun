@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">Каждая строка отправится отдельным сообщением.</string>
     <string name="paste_guard_batched">Это отправится одним многострочным сообщением. Клиенты без поддержки многострочных сообщений покажут каждую строку отдельно.</string>
     <string name="paste_upload">Загрузить как paste и отправить ссылку</string>
+    <string name="paste_upload_to">Загрузить как paste на %1$s и отправить ссылку</string>
     <string name="paste_one_line">Объединить в одну строку</string>
     <string name="paste_uploading">Загрузка…</string>
     <string name="paste_upload_failed">Не удалось загрузить: %1$s</string>

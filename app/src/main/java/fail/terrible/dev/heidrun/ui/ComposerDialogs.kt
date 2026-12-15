@@ -76,7 +76,10 @@ fun PasteGuardDialog(req: PasteGuardRequest, onChoice: (PasteChoice) -> Unit) {
         title = pluralStringResource(R.plurals.paste_guard_title, req.lines, req.lines),
         onDismiss = { onChoice(PasteChoice.CANCEL) },
         choices = listOfNotNull(
-            if (req.canUpload) DialogAction(stringResource(R.string.paste_upload)) { onChoice(PasteChoice.UPLOAD) } else null,
+            // Named, where it's known, so it's clear where the text goes.
+            if (req.canUpload) DialogAction(
+                req.uploadSite?.let { stringResource(R.string.paste_upload_to, it) } ?: stringResource(R.string.paste_upload)
+            ) { onChoice(PasteChoice.UPLOAD) } else null,
             DialogAction(pluralStringResource(R.plurals.paste_send_lines, req.lines, req.lines)) { onChoice(PasteChoice.SEND_LINES) },
             DialogAction(stringResource(R.string.paste_one_line)) { onChoice(PasteChoice.ONE_LINE) },
         ),

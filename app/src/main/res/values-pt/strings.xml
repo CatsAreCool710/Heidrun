@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">Cada linha é enviada como uma mensagem separada.</string>
     <string name="paste_guard_batched">Isto é enviado como uma única mensagem de várias linhas. Clientes sem suporte para várias linhas mostram cada linha em separado.</string>
     <string name="paste_upload">Carregar como paste e enviar a ligação</string>
+    <string name="paste_upload_to">Carregar como paste em %1$s e enviar a ligação</string>
     <string name="paste_one_line">Juntar numa só linha</string>
     <string name="paste_uploading">A carregar…</string>
     <string name="paste_upload_failed">Falha ao carregar: %1$s</string>

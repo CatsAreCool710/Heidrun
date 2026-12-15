@@ -173,7 +173,7 @@ What the server tells everyone, as opposed to the server notices for IRC operato
 
 ### Long pastes
 
-- **Ask before sending long pastes**: on by default. Asks what to do when a message would go out as many lines: send them, join them into one line, or upload them as a paste. A paste that starts with a command, such as /quit, is held too, before the command runs, and Send lines sends that line as text.
+- **Ask before sending long pastes**: on by default. Asks what to do when a message would go out as many lines: send them, join them into one line, or upload them as a paste, to the site the choice names, such as pastebin.cloud. A paste that starts with a command, such as /quit, is held too, before the command runs, and Send lines sends that line as text.
 - **Ask above this many lines**: 5 by default, from 1 to 50. Greyed out while the setting above is off.
 - **Paste service**: where pastes are uploaded. The default is pastebin.cloud. It must be an https:// address. Left blank, pastes go to the network's own upload service, where it has one, and never on a network that uses a proxy.
 

@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">Кожен рядок буде надіслано окремим повідомленням.</string>
     <string name="paste_guard_batched">Це буде надіслано одним багаторядковим повідомленням. Клієнти без підтримки багаторядкових повідомлень покажуть кожен рядок окремо.</string>
     <string name="paste_upload">Завантажити як paste і надіслати посилання</string>
+    <string name="paste_upload_to">Завантажити як paste на %1$s і надіслати посилання</string>
     <string name="paste_one_line">Об’єднати в один рядок</string>
     <string name="paste_uploading">Завантаження…</string>
     <string name="paste_upload_failed">Не вдалося завантажити: %1$s</string>

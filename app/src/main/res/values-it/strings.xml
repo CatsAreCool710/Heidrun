@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">Ogni riga viene inviata come messaggio a sé.</string>
     <string name="paste_guard_batched">Viene inviato come un unico messaggio su più righe. I client senza supporto multiriga mostrano ogni riga separatamente.</string>
     <string name="paste_upload">Carica come paste e invia il link</string>
+    <string name="paste_upload_to">Carica come paste su %1$s e invia il link</string>
     <string name="paste_one_line">Unisci in una sola riga</string>
     <string name="paste_uploading">Caricamento…</string>
     <string name="paste_upload_failed">Caricamento non riuscito: %1$s</string>

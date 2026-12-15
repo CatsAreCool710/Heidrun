@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">Każda linia zostanie wysłana jako osobna wiadomość.</string>
     <string name="paste_guard_batched">Zostanie to wysłane jako jedna wiadomość wielowierszowa. Klienty bez obsługi wielu wierszy pokażą każdą linię osobno.</string>
     <string name="paste_upload">Prześlij jako paste i wyślij link</string>
+    <string name="paste_upload_to">Prześlij jako paste do %1$s i wyślij link</string>
     <string name="paste_one_line">Połącz w jedną linię</string>
     <string name="paste_uploading">Przesyłanie…</string>
     <string name="paste_upload_failed">Przesyłanie nie powiodło się: %1$s</string>

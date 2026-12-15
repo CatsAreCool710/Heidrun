@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">Elke regel gaat als apart bericht.</string>
     <string name="paste_guard_batched">Dit gaat als één bericht van meerdere regels. Clients zonder ondersteuning hiervoor tonen elke regel apart.</string>
     <string name="paste_upload">Uploaden als paste en de link versturen</string>
+    <string name="paste_upload_to">Uploaden als paste naar %1$s en de link versturen</string>
     <string name="paste_one_line">Samenvoegen tot één regel</string>
     <string name="paste_uploading">Uploaden…</string>
     <string name="paste_upload_failed">Uploaden mislukt: %1$s</string>

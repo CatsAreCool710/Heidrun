@@ -79,6 +79,15 @@ class VmPasteGuardTest : VmTest() {
     }
 
     @Test
+    fun theSiteItWouldGoToIsNamed() {
+        // Said in the dialog, so the text isn't sent somewhere unknown.
+        val h = inC(service = "https://paste.example/api")
+        h.pasteHeld()
+        assertEquals("paste.example", h.held()!!.uploadSite)
+        h.vm.resolvePasteGuard(PasteChoice.CANCEL)
+    }
+
+    @Test
     fun anEncryptedConversationIsNeverUploaded() {
         // A paste site would get the text unencrypted, so it isn't offered, nor suggested.
         val h = inC(service = "https://paste.example/api")

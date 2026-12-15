@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">Minden sor külön üzenetként megy el.</string>
     <string name="paste_guard_batched">Ez egyetlen többsoros üzenetként megy el. A többsoros üzeneteket nem támogató kliensek minden sort külön mutatnak.</string>
     <string name="paste_upload">Feltöltés pasteként és a hivatkozás elküldése</string>
+    <string name="paste_upload_to">Feltöltés pasteként ide: %1$s, és a hivatkozás elküldése</string>
     <string name="paste_one_line">Összevonás egy sorba</string>
     <string name="paste_uploading">Feltöltés…</string>
     <string name="paste_upload_failed">A feltöltés sikertelen: %1$s</string>

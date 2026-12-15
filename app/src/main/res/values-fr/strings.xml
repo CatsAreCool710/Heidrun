@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">Chaque ligne part comme un message distinct.</string>
     <string name="paste_guard_batched">Ceci part comme un seul message multiligne. Les clients sans prise en charge du multiligne affichent chaque ligne séparément.</string>
     <string name="paste_upload">Téléverser comme paste et envoyer le lien</string>
+    <string name="paste_upload_to">Téléverser comme paste sur %1$s et envoyer le lien</string>
     <string name="paste_one_line">Réunir en une seule ligne</string>
     <string name="paste_uploading">Téléversement…</string>
     <string name="paste_upload_failed">Échec du téléversement : %1$s</string>

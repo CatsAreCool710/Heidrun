@@ -46,6 +46,7 @@ internal fun IrcViewModel.holdForPasteGuard(
     val suggest = !canUpload && !encrypted && !proxied && !PasteService.isUsable(st.settings.pasteServiceUrl)
     _state.update {
         it.copy(pasteGuard = PasteGuardRequest(bufferKey, text, lines, waitMs, batched, canUpload = canUpload,
+            uploadSite = if (canUpload) pasteUploadSite(netId) else null,
             suggestPasteService = suggest, reply = reply))
     }
 }
@@ -87,6 +88,16 @@ fun IrcViewModel.pasteUploadAvailable(netId: String): Boolean {
     val proxied = st.networks.firstOrNull { it.id == netId }?.proxyType != fail.terrible.dev.heidrun.connection.ProxyType.NONE
     if (proxied) return false
     return filehostUsable(netId) || PasteService.isUsable(st.settings.pasteServiceUrl)
+}
+
+/**
+ * The host name of the site [uploadPaste] would send text from [netId] to, such as pastebin.cloud,
+ * as it chooses: the paste service in Settings, else the network's FILEHOST service.
+ */
+internal fun IrcViewModel.pasteUploadSite(netId: String): String? {
+    val service = _state.value.settings.pasteServiceUrl
+    val url = if (PasteService.isUsable(service)) service else _state.value.connections[netId]?.filehostUrl
+    return url?.let { runCatching { java.net.URI(it.trim()).host }.getOrNull() }?.takeIf { it.isNotBlank() }
 }
 
 /** True when [netId] can upload through its FILEHOST service: offered, enabled and not proxied. */

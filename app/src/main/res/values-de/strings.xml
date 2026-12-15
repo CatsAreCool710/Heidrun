@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">Jede Zeile wird als eigene Nachricht gesendet.</string>
     <string name="paste_guard_batched">Dies wird als eine mehrzeilige Nachricht gesendet. Clients ohne Mehrzeilen-Unterstützung zeigen jede Zeile einzeln.</string>
     <string name="paste_upload">Als Paste hochladen und den Link senden</string>
+    <string name="paste_upload_to">Als Paste auf %1$s hochladen und den Link senden</string>
     <string name="paste_one_line">Zu einer Zeile zusammenfügen</string>
     <string name="paste_uploading">Wird hochgeladen…</string>
     <string name="paste_upload_failed">Hochladen fehlgeschlagen: %1$s</string>

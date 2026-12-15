@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">各行が別々のメッセージとして送信されます。</string>
     <string name="paste_guard_batched">1 つの複数行メッセージとして送信されます。複数行に対応していないクライアントでは各行が別々に表示されます。</string>
     <string name="paste_upload">ペーストとしてアップロードしてリンクを送信</string>
+    <string name="paste_upload_to">%1$s にペーストとしてアップロードしてリンクを送信</string>
     <string name="paste_one_line">1 行にまとめる</string>
     <string name="paste_uploading">アップロード中…</string>
     <string name="paste_upload_failed">アップロードに失敗しました: %1$s</string>

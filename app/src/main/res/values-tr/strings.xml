@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">Her satır ayrı bir mesaj olarak gönderilir.</string>
     <string name="paste_guard_batched">Bu, tek bir çok satırlı mesaj olarak gönderilir. Çok satır desteği olmayan istemciler her satırı ayrı gösterir.</string>
     <string name="paste_upload">Paste olarak yükle ve bağlantıyı gönder</string>
+    <string name="paste_upload_to">%1$s sitesine paste olarak yükle ve bağlantıyı gönder</string>
     <string name="paste_one_line">Tek satırda birleştir</string>
     <string name="paste_uploading">Yükleniyor…</string>
     <string name="paste_upload_failed">Yükleme başarısız: %1$s</string>

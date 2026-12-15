@@ -3660,6 +3660,7 @@
     <string name="paste_guard_body">每一行都会作为单独的消息发送。</string>
     <string name="paste_guard_batched">这将作为一条多行消息发送。不支持多行消息的客户端会分别显示每一行。</string>
     <string name="paste_upload">上传为粘贴并发送链接</string>
+    <string name="paste_upload_to">上传为粘贴到 %1$s 并发送链接</string>
     <string name="paste_one_line">合并为一行</string>
     <string name="paste_uploading">正在上传…</string>
     <string name="paste_upload_failed">上传失败：%1$s</string>

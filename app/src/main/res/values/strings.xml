@@ -3648,6 +3648,7 @@
     <string name="paste_guard_body">Each line goes out as a separate message.</string>
     <string name="paste_guard_batched">This goes out as one multi-line message. Clients without multi-line support show every line separately.</string>
     <string name="paste_upload">Upload as a paste and send the link</string>
+    <string name="paste_upload_to">Upload as a paste to %1$s and send the link</string>
     <string name="paste_one_line">Join into one line</string>
     <string name="paste_uploading">Uploading…</string>
     <string name="paste_upload_failed">Upload failed: %1$s</string>

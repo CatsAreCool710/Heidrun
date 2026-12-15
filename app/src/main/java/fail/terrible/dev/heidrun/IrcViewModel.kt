@@ -1071,6 +1071,7 @@ class IrcViewModel(
         launchExpandedNetworkIdsSync()
         launchNotificationAvatarSync()
         launchConnectionSounds()
+        launchSpeechFollowsBuffer()
         launchSoundLoading()
         startAwayPolling()
         // Hydrate flap-paused state from DataStore before any connections start.

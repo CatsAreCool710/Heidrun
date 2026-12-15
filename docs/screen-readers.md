@@ -88,7 +88,7 @@ Settings, Accessibility has eight groups, each a heading, so heading navigation 
 
 ### Voice
 
-- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. It reads lines in order; when a line comes from another conversation, or more than 50 are waiting, the ones not yet read are skipped, and it says how many first: "Lines skipped: 3." Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech. `/tts voice` and `/tts reader` change it too.
+- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. It reads lines in order. When you move to another conversation, it stops reading the one you left; when more than 50 lines are waiting, the ones not yet read are skipped, and it says how many first: "Lines skipped: 3." What you ask to hear, such as a review key, `/last`, `/speak` or the unread summary, is said at once, in place of what it was reading. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech. `/tts voice` and `/tts reader` change it too.
 - **Voice speed** and **Voice pitch**: shown only with Speak with set to Text-to-speech. Sliders for Heidrun's own voice, from 0.5 to 3 for speed and 0.5 to 2 for pitch, where 1 is the voice's normal; `/ttsrate` and `/ttspitch` set them by typing. Your screen reader keeps its own speed and pitch.
 
 ### Read aloud

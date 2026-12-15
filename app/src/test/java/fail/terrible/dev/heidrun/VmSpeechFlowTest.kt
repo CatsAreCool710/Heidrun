@@ -20,6 +20,7 @@ package fail.terrible.dev.heidrun
 
 import android.speech.tts.TextToSpeech
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.Shadows.shadowOf
 
@@ -55,5 +56,40 @@ class VmSpeechFlowTest : VmTest() {
         // And no later than twenty seconds after counting began, however busy it stays.
         assertEquals(1_000L, busySummaryDelayMs(19_000))
         assertEquals(0L, busySummaryDelayMs(30_000))
+    }
+    /** In #a with the voice engine on, two of its lines handed to the engine and not yet said. */
+    private fun busyInA(): Pair<VmHarness, TextToSpeech> {
+        val h = app { copy(readMessagesAloud = true, speechEngine = SpeechEngine.TEXT_TO_SPEECH) }
+        var engine: TextToSpeech? = null
+        h.vm.ttsSpeaker.newEngine = { c, l -> TextToSpeech(c, l).also { engine = it } }
+        h.join("#a", "alice")
+        h.join("#b", "bob")
+        h.look("#a")
+        h.vm.ttsSpeaker.shutdown()
+        h.hear(":alice!a@h PRIVMSG #a :first")
+        h.waitFor { engine != null }
+        shadowOf(engine).onInitListener.onInit(TextToSpeech.SUCCESS)
+        h.hear(":alice!a@h PRIVMSG #a :second")
+        h.waitFor { shadowOf(engine).spokenTextList.any { "second" in it } }
+        return h to engine!!
+    }
+
+    @Test
+    fun leavingABufferStopsReadingIt() {
+        val (h, engine) = busyInA()
+        h.look("#b")
+        h.hear(":srv NOTICE me :settled")
+        // What #a's lines were being read stops, and what waited goes.
+        assertTrue(shadowOf(engine).isStopped)
+    }
+
+    @Test
+    fun whatYouAskToHearIsSaidAtOnce() {
+        val (h, engine) = busyInA()
+        val before = shadowOf(engine).spokenTextList.size
+        h.vm.sendInput("/last", h.vm.bufKey(h.netId, "#a"))
+        h.waitFor { shadowOf(engine).spokenTextList.size > before }
+        // In place of what waited, not after it.
+        assertEquals(TextToSpeech.QUEUE_FLUSH, shadowOf(engine).queueMode)
     }
 }

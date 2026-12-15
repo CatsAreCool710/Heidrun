@@ -1999,8 +1999,11 @@ internal fun IrcViewModel.withSpeechExtras(netId: String, m: UiMessage, line: St
 fun IrcViewModel.reviewSpeech(m: UiMessage, key: String = _state.value.selectedBuffer): String =
     withSpeechExtras(splitKey(key).first, m, spokenMessage(m))
 
-/** Says [text] now through the chosen speech engine, as for reviewing messages. */
-fun IrcViewModel.speakNow(text: String) = announceForScreenReader(text)
+/**
+ * Says [text] now through the chosen speech engine, as for reviewing messages. [interrupt], for
+ * what you asked to hear, has the text-to-speech engine say it in place of what it was reading.
+ */
+fun IrcViewModel.speakNow(text: String, interrupt: Boolean = false) = announceForScreenReader(text, interrupt = interrupt)
 
 /**
  * True the first time [key] is offered in a few seconds. A connection alert is copied into
@@ -2018,7 +2021,7 @@ private fun IrcViewModel.firstConnAlert(key: String): Boolean {
  * which in a busy channel loses lines. Does nothing while no accessibility service is on.
  */
 @Suppress("DEPRECATION") // TYPE_ANNOUNCEMENT and obtain(): deprecated, still read by TalkBack.
-private fun IrcViewModel.announceForScreenReader(text: String, key: String? = null) {
+private fun IrcViewModel.announceForScreenReader(text: String, key: String? = null, interrupt: Boolean = false) {
     if (text.isBlank()) return
     // Text-to-speech, unless its engine can't be used right now: then the screen reader.
     val ss = _state.value.settings
@@ -2026,10 +2029,10 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
     ttsSpeaker.rate = ss.speechRate
     ttsSpeaker.pitch = ss.speechPitch
     // The engine starts afresh when you change buffer, dropping the old one's backlog. That's
-    // the buffer on screen: a line read from another buffer waits its turn, and doesn't cut
-    // off the one being read.
-    val reading = if (key != null) _state.value.selectedBuffer else null
-    if (ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, reading)) { noteSpeech("voice", text); return }
+    // the buffer on screen, whatever is said: a line read from another buffer waits its turn,
+    // and doesn't cut off the one being read.
+    val reading = _state.value.selectedBuffer.takeIf { it.isNotBlank() } ?: key
+    if (ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, reading, interrupt)) { noteSpeech("voice", text); return }
     val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return
     if (!manager.isEnabled) { noteSpeech("not read, no screen reader on", text); return }
     noteSpeech("screen reader", text)

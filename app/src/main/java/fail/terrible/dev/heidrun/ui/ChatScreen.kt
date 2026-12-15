@@ -1192,7 +1192,7 @@ fun ChatScreen(
             // A line's key holds its id: "S:<id>", and a block's its first line's, "A:<id>:<n>".
             val id = (item.key as? String)?.split(':')?.getOrNull(1)?.toLongOrNull() ?: continue
             val m = messages.firstOrNull { it.id == id } ?: continue
-            viewModel?.let { it.speakNow(it.reviewSpeech(m)) }
+            viewModel?.let { it.speakNow(it.reviewSpeech(m), interrupt = true) }
             return
         }
     }
@@ -1315,11 +1315,11 @@ fun ChatScreen(
     fun reviewSay(i: Int) {
         val m = messages.getOrNull(i) ?: return
         reviewPos = i
-        viewModel?.let { it.speakNow(it.reviewSpeech(m)) }
+        viewModel?.let { it.speakNow(it.reviewSpeech(m), interrupt = true) }
     }
     /** Reads the [n]th newest message. */
     fun reviewLast(n: Int = 1) {
-        if (messages.isEmpty()) { viewModel?.speakNow(noMessagesText); return }
+        if (messages.isEmpty()) { viewModel?.speakNow(noMessagesText, interrupt = true); return }
         reviewSay((messages.size - n).coerceAtLeast(0))
     }
     /** Reads the reviewed message again, or the newest when none is yet. */
@@ -1330,20 +1330,20 @@ fun ChatScreen(
     /** Copies the reviewed message, or the newest, as "<nick> text", and says so. */
     fun reviewCopy() {
         val m = messages.getOrNull(if (reviewPos in messages.indices) reviewPos else messages.size - 1) ?: run {
-            viewModel?.speakNow(noMessagesText); return
+            viewModel?.speakNow(noMessagesText, interrupt = true); return
         }
         // With the chat's own nick brackets.
         val style = state.settings.nickStyle
         val text = (m.from?.let { "${style.open}$it${style.close} " } ?: "") + stripIrcFormatting(m.text)
         copyText(reviewClipboard, text, confirmation = null)
-        viewModel?.speakNow(copiedText)
+        viewModel?.speakNow(copiedText, interrupt = true)
     }
     fun reviewPrevious() {
         val from = if (reviewPos < 0) messages.size else reviewPos
-        if (from - 1 < 0) viewModel?.speakNow(noOlderText) else reviewSay(from - 1)
+        if (from - 1 < 0) viewModel?.speakNow(noOlderText, interrupt = true) else reviewSay(from - 1)
     }
     fun reviewNext() {
-        if (reviewPos < 0 || reviewPos + 1 >= messages.size) viewModel?.speakNow(newestText) else reviewSay(reviewPos + 1)
+        if (reviewPos < 0 || reviewPos + 1 >= messages.size) viewModel?.speakNow(newestText, interrupt = true) else reviewSay(reviewPos + 1)
     }
 
     // With Open conversations at the first unread message on, switching to a conversation with

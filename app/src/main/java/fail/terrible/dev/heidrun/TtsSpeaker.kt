@@ -52,19 +52,21 @@ internal class TtsSpeaker(private val context: Context) {
     internal var newEngine: (Context, TextToSpeech.OnInitListener) -> TextToSpeech = { c, l -> TextToSpeech(c, l) }
 
     /**
-     * Speaks [text], from the conversation [key]. Returns false when the engine can't be used
-     * right now, so the caller can fall back to the screen reader.
+     * Speaks [text], from the conversation [key]. [interrupt], for what you asked to hear, says
+     * it at once, in place of what's being read and waiting. Returns false when the engine can't
+     * be used right now, so the caller can fall back to the screen reader.
      */
     @Synchronized
-    fun speak(text: String, key: String? = null): Boolean {
+    fun speak(text: String, key: String? = null, interrupt: Boolean = false): Boolean {
         if (text.isBlank()) return true
         if (failedAtMs != 0L && monotonicMs() - failedAtMs < RETRY_AFTER_MS) return false
         // A new conversation starts afresh rather than after the old one's backlog.
         val flush = key != null && lastKey != null && key != lastKey
         lastKey = key ?: lastKey
         if (ready) {
-            val cut = if (flush || pending.get() >= MAX_BACKLOG) pending.get() else 0
-            if (say(skippedFirst(cut, text), flush || pending.get() >= MAX_BACKLOG)) return true
+            val full = pending.get() >= MAX_BACKLOG
+            val cut = if (flush || full) pending.get() else 0
+            if (say(skippedFirst(cut, text), flush || full || interrupt)) return true
             // The engine refused the line (its service died or restarted): drop it so the next
             // line starts a new one, and let the caller use the screen reader for this one.
             runCatching { tts?.shutdown() }
@@ -74,6 +76,7 @@ internal class TtsSpeaker(private val context: Context) {
         }
         var cut = 0
         if (flush) { cut += waiting.size; waiting.clear() }
+        else if (interrupt) { dropped += waiting.size; waiting.clear() }
         if (waiting.size >= MAX_BACKLOG) { waiting.removeAt(0); cut++ }
         dropped += cut
         waiting.add(skippedFirst(cut, text))
@@ -101,6 +104,19 @@ internal class TtsSpeaker(private val context: Context) {
 
     /** The voice engine's package, once it has started. */
     fun engineName(): String? = runCatching { tts?.defaultEngine }.getOrNull()
+
+    /**
+     * The conversation on screen is now [key]: the one before it stops being read, and what of
+     * it was waiting goes, rather than being read in this one.
+     */
+    @Synchronized
+    fun bufferChanged(key: String) {
+        if (lastKey != null && key != lastKey) {
+            dropped += queued
+            stop()
+        }
+        lastKey = key
+    }
 
     @Synchronized
     fun stop() {

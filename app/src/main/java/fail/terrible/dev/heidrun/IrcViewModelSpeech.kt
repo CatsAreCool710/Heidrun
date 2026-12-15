@@ -19,13 +19,29 @@
 
 package fail.terrible.dev.heidrun
 
+import androidx.lifecycle.viewModelScope
 import fail.terrible.dev.heidrun.data.ChannelSpeech
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import java.util.Locale
 
 /*
  * Speech commands, for using Heidrun by ear:
  * turning reading aloud on and off, speaking, stopping, reading back, and quick facts read out.
  */
+
+/**
+ * The text-to-speech engine stops reading a buffer when you leave it, whether or not anything is
+ * said in the next one, so the old one isn't read on in its place.
+ */
+internal fun IrcViewModel.launchSpeechFollowsBuffer() {
+    viewModelScope.launch {
+        _state.map { it.selectedBuffer }.distinctUntilChanged().collect { key ->
+            if (key.isNotBlank()) ttsSpeaker.bufferChanged(key)
+        }
+    }
+}
 
 /** The commands handled here. */
 internal val SPEECH_COMMANDS = setOf(
@@ -93,14 +109,14 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
             updateSettings { copy(speechPitch = v) }
             str(R.string.speech_pitch_set, v.toString())
         } ?: str(R.string.speech_pitch_usage)
-        "speak" -> if (a.isEmpty()) str(R.string.speech_speak_usage) else { speakNow(a); null }
+        "speak" -> if (a.isEmpty()) str(R.string.speech_speak_usage) else { speakNow(a, interrupt = true); null }
         "stfu" -> { stopSpeaking(); null }
         "last" -> {
             val (target, n) = parseLastArgs(a)
             val key = target?.let { resolveBufferKey(netId, it) } ?: currentKey
             val lines = st.buffers[key]?.messages.orEmpty().filter { it.text.isNotBlank() }
             val m = lines.getOrNull(lines.size - n) ?: return str(R.string.speech_nothing)
-            speakNow(reviewSpeech(m, key))
+            speakNow(reviewSpeech(m, key), interrupt = true)
             null
         }
         "catchup" -> {
@@ -112,7 +128,8 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
             if (from < 0) return str(R.string.speech_no_unread)
             val lines = buf.messages.drop(from).filter { it.text.isNotBlank() }.take(n)
             if (lines.isEmpty()) return str(R.string.speech_no_unread)
-            for (m in lines) speakNow(reviewSpeech(m, currentKey))
+            // The first in place of what was being read; the rest after it.
+            lines.forEachIndexed { i, m -> speakNow(reviewSpeech(m, currentKey), interrupt = i == 0) }
             null
         }
         "unread" -> { speakUnreadSummary(); null }
@@ -142,7 +159,7 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
                 val me = st.connections[netId]?.myNick ?: st.myNick
                 st.buffers[currentKey]?.messages?.lastOrNull { it.from != null && !it.from.equals(me, ignoreCase = true) }?.from.orEmpty()
             }
-            if (word.isEmpty()) str(R.string.speech_nothing) else { speakNow(spellOut(word)); null }
+            if (word.isEmpty()) str(R.string.speech_nothing) else { speakNow(spellOut(word), interrupt = true); null }
         }
         else -> null
     }

@@ -40,15 +40,16 @@ object EncodingHelper {
     
     /**
      * Encodings tried during auto-detection. Earlier entries win ties; windows-1251 comes before
-     * windows-1256 because their Cyrillic and Arabic ranges overlap.
+     * windows-1256 because their Cyrillic and Arabic ranges overlap, and windows-1252 before the
+     * other Latin ones, which read Western European letters alike and hold fewer of them.
      */
     val COMMON_ENCODINGS = listOf(
         "UTF-8",
         "windows-1251",   // Cyrillic (Russian, Bulgarian, Serbian, Ukrainian, etc.) - most common legacy IRC encoding
+        "windows-1252",   // Western European (Latin)
         "windows-1256",   // Arabic
         "ISO-8859-9",     // Turkish (Latin-5)
         "windows-1254",   // Turkish (Windows)
-        "windows-1252",   // Western European (Latin)
         "ISO-8859-1",     // Latin-1
         "ISO-8859-15",    // Latin-9 (Latin-1 with Euro sign)
         "ISO-8859-2",     // Central European (Polish, Czech, etc.)
@@ -252,18 +253,37 @@ object EncodingHelper {
         }
         score -= caseBreaks * 8
 
-        // Latin Extended penalty: U+00C0–U+00FF (À–ÿ) decoded densely is a strong signal
-        // that the encoding is Latin-based (ISO-8859-1/9/15, windows-1252/1254).  On a
-        // Cyrillic server those same bytes (0xC0–0xFF) decode to Cyrillic А–я under
-        // windows-1251 and score +4 each.  Penalising dense Latin Extended output widens
-        // the gap so windows-1251 beats ISO-8859-9 on any corpus with Cyrillic content.
-        // We only apply this when Latin Extended is the *dominant* non-ASCII script
-        // (≥ 60% of non-ASCII chars), to avoid penalising legitimate Western European text.
+        // A letter of another script touching an ASCII letter, as in "schцn", is a Latin word
+        // read with the wrong code page: Western European text in Latin-1 or windows-1252 gives
+        // a Cyrillic, Greek, Arabic or Hebrew letter in each word, where real text in those
+        // scripts keeps its words apart from Latin ones. A CJK code page swallows the ASCII
+        // letter after a high byte into one ideograph, which then sits against the word's start.
+        var mixedScript = 0
+        for (k in text.indices) {
+            if (!isOtherScriptLetter(text[k])) continue
+            if (k > 0 && isAsciiLetter(text[k - 1])) mixedScript++
+            if (k + 1 < text.length && isAsciiLetter(text[k + 1])) mixedScript++
+        }
+        score -= mixedScript * 8
+
+        // Latin Extended penalty: on a Cyrillic server the bytes 0xC0–0xFF are Cyrillic А–я in
+        // windows-1251, and the same bytes read as Latin give words made only of accented letters,
+        // "Ïðèâåò". Those accented letters, with no ASCII letter on either side, are penalised when
+        // they are most (60% or more) of the non-ASCII characters, so windows-1251 beats ISO-8859-9
+        // on Cyrillic. Accented letters inside a Latin word, as in "schön", are real Western
+        // European text and aren't counted.
         val nonAsciiChars = text.filter { it.code > 0x7F && !it.isISOControl() }
         if (nonAsciiChars.isNotEmpty()) {
-            val latinExtCount = nonAsciiChars.count { it.code in 0x00C0..0x00FF }
-            if (latinExtCount.toFloat() / nonAsciiChars.length >= 0.60f) {
-                score -= latinExtCount * 2
+            var loneLatinExt = 0
+            for (k in text.indices) {
+                val ch = text[k]
+                if (ch.code !in 0x00C0..0x00FF || ch == '\u00D7' || ch == '\u00F7') continue
+                if (k > 0 && isAsciiLetter(text[k - 1])) continue
+                if (k + 1 < text.length && isAsciiLetter(text[k + 1])) continue
+                loneLatinExt++
+            }
+            if (loneLatinExt.toFloat() / nonAsciiChars.length >= 0.60f) {
+                score -= loneLatinExt * 2
             }
         }
         
@@ -293,6 +313,22 @@ object EncodingHelper {
         }
         
         return score
+    }
+
+    private fun isAsciiLetter(ch: Char): Boolean = ch in 'A'..'Z' || ch in 'a'..'z'
+
+    /** A letter of a script other than Latin that a legacy code page decodes to. */
+    private fun isOtherScriptLetter(ch: Char): Boolean = when (ch.code) {
+        in 0x0370..0x03FF,    // Greek
+        in 0x0400..0x04FF,    // Cyrillic
+        in 0x0590..0x05FF,    // Hebrew
+        in 0x0600..0x06FF,    // Arabic
+        in 0x0750..0x077F,    // Arabic supplement
+        in 0x0E00..0x0E7F,    // Thai
+        in 0x3040..0x30FF,    // Hiragana and Katakana
+        in 0x4E00..0x9FFF,    // CJK Unified Ideographs
+        in 0xAC00..0xD7AF -> true  // Hangul
+        else -> false
     }
 
     /**

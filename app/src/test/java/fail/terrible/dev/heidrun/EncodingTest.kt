@@ -62,6 +62,25 @@ class EncodingTest {
     }
 
     @Test
+    fun westernEuropeanTextInLatin1IsReadAsLatinNotCyrillic() {
+        // Each accented letter of Latin-1 is a Cyrillic letter in windows-1251, "schцn".
+        for (text in listOf("schön", "café au lait", "señor, ¿qué tal?", "Ich muß größer werden, schöne Grüße")) {
+            val line = ":alice!a@host PRIVMSG #chan :$text"
+            assertEquals(line, EncodingHelper.decode(line.toByteArray(Charsets.ISO_8859_1), "auto").first)
+        }
+    }
+
+    @Test
+    fun aConnectionInLatin1LocksOntoALatinEncoding() {
+        val lines = listOf("schön", "café", "señor", "Grüße", "à bientôt").map { ":alice!a@host PRIVMSG #chan :$it" }
+        val reader = EncodingLineReader(stream(lines.map { it.toByteArray(Charsets.ISO_8859_1) }))
+        assertEquals(lines, List(lines.size) { reader.readLine() })
+        assertEquals("windows-1252", reader.encoding)
+        // What you send then keeps its accents, where windows-1251 had sent "sch?n".
+        assertEquals("schön", String(EncodingHelper.encode("schön", reader.encoding), Charsets.ISO_8859_1))
+    }
+
+    @Test
     fun aConnectionInCyrillicLocksOntoIt() {
         val cp1251 = charset("windows-1251")
         val reader = EncodingLineReader(stream(listOf("PING :ascii".toByteArray()) + russian.map { it.toByteArray(cp1251) }))

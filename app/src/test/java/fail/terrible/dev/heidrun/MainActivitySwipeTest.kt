@@ -61,7 +61,11 @@ class MainActivitySwipeTest {
         if (inRecentsStill) {
             val task = ShadowAppTask.newInstance()
             Shadow.extract<ShadowAppTask>(task).setTaskInfo(
-                ActivityManager.RecentTaskInfo().apply { taskId = window.get().taskId }
+                ActivityManager.RecentTaskInfo().apply {
+                    // TaskInfo.taskId is Android 10's; before it the task's number is id.
+                    if (android.os.Build.VERSION.SDK_INT >= 29) taskId = window.get().taskId
+                    else @Suppress("DEPRECATION") run { id = window.get().taskId }
+                }
             )
             val am = ApplicationProvider.getApplicationContext<HeidrunApp>().getSystemService(ActivityManager::class.java)
             shadowOf(am).setAppTasks(listOf(task))
@@ -88,6 +92,15 @@ class MainActivitySwipeTest {
     @Test
     fun closedWithBackHeidrunIsLeftAsItIs() {
         // Back on Android 11 and older finishes the window too, but the task stays in Recents.
+        val vm = appWith(keepAlive = false)
+        finishWindow(inRecentsStill = true)
+        assertFalse(vm.exiting.get())
+    }
+
+    @Test
+    @Config(sdk = [28])
+    fun closedWithBackOnAndroid9HeidrunIsLeftAsItIs() {
+        // Android 9 has no TaskInfo.taskId, so the task in Recents is found by its id.
         val vm = appWith(keepAlive = false)
         finishWindow(inRecentsStill = true)
         assertFalse(vm.exiting.get())

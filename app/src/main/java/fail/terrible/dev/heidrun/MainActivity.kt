@@ -171,8 +171,13 @@ class MainActivity : ComponentActivity() {
     /** Whether this window's task is still in Recents; when it can't be told, taken as so. */
     private fun taskInRecents(): Boolean = runCatching {
         val am = getSystemService(android.app.ActivityManager::class.java)
-        am.appTasks.any { task -> runCatching { task.taskInfo?.taskId == taskId }.getOrDefault(false) }
+        am.appTasks.any { task -> runCatching { task.taskInfo?.let(::idOf) == taskId }.getOrDefault(false) }
     }.getOrDefault(true)
+
+    /** A task's number: TaskInfo.taskId from Android 10, and before it the same number as id. */
+    private fun idOf(info: android.app.ActivityManager.RecentTaskInfo): Int =
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) info.taskId
+        else @Suppress("DEPRECATION") info.id
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)

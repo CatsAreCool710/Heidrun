@@ -2000,6 +2000,7 @@
     <string name="img_open_tweet_video">트윗 동영상 열기</string>
     <string name="img_dismiss_preview">미리보기 닫기</string>
     <string name="img_failed_load">미리보기를 불러오지 못했습니다</string>
+    <string name="img_try_again_link">다시 시도, %1$s</string>
     <string name="img_loading">미리보기 불러오는 중</string>
     <string name="a11y_loading">불러오는 중</string>
     <string name="core_persistence_push_hint">이 서버는 연결을 유지하는 동안에만 푸시 알림을 보냅니다. 켜려면 /persistence on 을 입력하세요.</string>

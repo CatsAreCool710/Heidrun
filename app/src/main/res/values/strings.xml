@@ -1985,6 +1985,7 @@
     <string name="img_open_tweet_video">Open tweet video</string>
     <string name="img_dismiss_preview">Dismiss preview</string>
     <string name="img_failed_load">Failed to load preview</string>
+    <string name="img_try_again_link">Try again, %1$s</string>
     <string name="img_loading">Loading preview</string>
     <string name="a11y_loading">Loading</string>
     <string name="core_persistence_push_hint">This server sends push notifications only while it keeps you connected. Type /persistence on to turn that on.</string>

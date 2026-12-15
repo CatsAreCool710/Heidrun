@@ -2000,6 +2000,7 @@
     <string name="img_open_tweet_video">Tweet videosunu aç</string>
     <string name="img_dismiss_preview">Önizlemeyi kapat</string>
     <string name="img_failed_load">Önizleme yüklenemedi</string>
+    <string name="img_try_again_link">Yeniden dene, %1$s</string>
     <string name="img_loading">Önizleme yükleniyor</string>
     <string name="a11y_loading">Yükleniyor</string>
     <string name="core_persistence_push_hint">Bu sunucu yalnızca sizi bağlı tuttuğu sürece anlık bildirim gönderir. Açmak için /persistence on yazın.</string>

@@ -2000,6 +2000,7 @@
     <string name="img_open_tweet_video">Tweet videójának megnyitása</string>
     <string name="img_dismiss_preview">Előnézet elvetése</string>
     <string name="img_failed_load">Nem sikerült betölteni az előnézetet</string>
+    <string name="img_try_again_link">Újrapróbálás, %1$s</string>
     <string name="img_loading">Előnézet betöltése</string>
     <string name="a11y_loading">Betöltés</string>
     <string name="core_persistence_push_hint">Ez a kiszolgáló csak akkor küld push-értesítést, ha kapcsolódva tart. Írd be: /persistence on a bekapcsoláshoz.</string>

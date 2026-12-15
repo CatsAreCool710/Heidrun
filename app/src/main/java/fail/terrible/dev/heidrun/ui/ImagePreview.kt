@@ -66,7 +66,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -78,6 +77,7 @@ import okhttp3.Request
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.TimeUnit
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 import fail.terrible.dev.heidrun.ui.kit.tvInitialFocus
 
@@ -655,31 +655,21 @@ fun InlinePreview(
 
     when (val s = state) {
         is PreviewState.Idle, is PreviewState.Failed -> {
-            // Named with its link: every message's button reads the same otherwise.
-            val loadLabel = stringResource(R.string.img_load_preview) + ", " + url.substringAfter("://")
-            androidx.compose.material3.OutlinedButton(
+            // Named with its link: every message's button reads the same otherwise. After a failure
+            // it shows why, and says too that pressing it tries that link again.
+            val link = url.substringAfter("://")
+            val shown = if (s is PreviewState.Failed) s.message else stringResource(R.string.img_load_preview)
+            val said = if (s is PreviewState.Failed) s.message + ". " + stringResource(R.string.img_try_again_link, link)
+                else "$shown, $link"
+            KitButton(
+                label = shown,
                 onClick = { loadTries++ },
-                modifier = Modifier.padding(top = 2.dp).focusHighlight(RoundedCornerShape(6.dp))
-                    .then(if (s is PreviewState.Idle) Modifier.semantics { contentDescription = loadLabel } else Modifier),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                shape = RoundedCornerShape(6.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Default.PlayCircleOutline,
-                    contentDescription = null,
-                    modifier = Modifier.size(14.dp),
-                )
-                androidx.compose.foundation.layout.Spacer(Modifier.size(4.dp))
-                androidx.compose.material3.Text(
-                    text = when {
-                        s is PreviewState.Failed -> s.message
-                        else -> stringResource(R.string.img_load_preview)
-                    },
-                    style = MaterialTheme.typography.labelSmall,
-                    // Read from the button's name above, not twice.
-                    modifier = if (s is PreviewState.Idle) Modifier.clearAndSetSemantics {} else Modifier,
-                )
-            }
+                modifier = Modifier.padding(top = 2.dp),
+                description = said,
+                icon = Icons.Default.PlayCircleOutline,
+                compact = true,
+                textStyle = MaterialTheme.typography.labelSmall,
+            )
         }
 
         is PreviewState.Loading -> {

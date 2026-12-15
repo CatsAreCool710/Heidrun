@@ -2000,6 +2000,7 @@
     <string name="img_open_tweet_video">Tweetvideo openen</string>
     <string name="img_dismiss_preview">Voorbeeld sluiten</string>
     <string name="img_failed_load">Kon het voorbeeld niet laden</string>
+    <string name="img_try_again_link">Opnieuw proberen, %1$s</string>
     <string name="img_loading">Voorbeeld laden</string>
     <string name="a11y_loading">Laden</string>
     <string name="core_persistence_push_hint">Deze server stuurt pushmeldingen alleen zolang hij je verbonden houdt. Typ /persistence on om dat aan te zetten.</string>

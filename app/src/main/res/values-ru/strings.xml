@@ -2000,6 +2000,7 @@
     <string name="img_open_tweet_video">Открыть видео из твита</string>
     <string name="img_dismiss_preview">Скрыть превью</string>
     <string name="img_failed_load">Не удалось загрузить превью</string>
+    <string name="img_try_again_link">Повторить, %1$s</string>
     <string name="img_loading">Загрузка превью</string>
     <string name="a11y_loading">Загрузка</string>
     <string name="core_persistence_push_hint">Этот сервер присылает push-уведомления, только пока держит вас на связи. Введите /persistence on, чтобы включить.</string>

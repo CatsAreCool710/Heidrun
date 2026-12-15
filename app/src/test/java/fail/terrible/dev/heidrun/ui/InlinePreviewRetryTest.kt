@@ -23,9 +23,8 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.R
@@ -59,11 +58,22 @@ class InlinePreviewRetryTest {
         rule.setContent { InlinePreview("https://example.invalid/a.png", previewsEnabled = true, wifiOnly = true) }
         rule.onNodeWithContentDescription(ctx.getString(R.string.img_load_preview), substring = true).performClick()
         val wifiOnly = ctx.getString(R.string.img_wifi_only)
-        rule.onNodeWithText(wifiOnly).assertExists()
+        rule.onNodeWithContentDescription(wifiOnly, substring = true).assertExists()
         // On Wi-Fi now, so another try gets past that.
         onTransport(NetworkCapabilities.TRANSPORT_WIFI)
-        rule.onNodeWithText(wifiOnly).performClick()
+        rule.onNodeWithContentDescription(wifiOnly, substring = true).performClick()
         rule.waitForIdle()
-        rule.onAllNodesWithText(wifiOnly).assertCountEquals(0)
+        rule.onAllNodesWithContentDescription(wifiOnly, substring = true).assertCountEquals(0)
+    }
+
+    /** After a failure the button says why, which link, and that pressing it tries again. */
+    @Test
+    fun aFailedPreviewsButtonSaysItTriesTheLinkAgain() {
+        onTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+        rule.setContent { InlinePreview("https://example.invalid/a.png", previewsEnabled = true, wifiOnly = true) }
+        rule.onNodeWithContentDescription(ctx.getString(R.string.img_load_preview), substring = true).performClick()
+        rule.onNodeWithContentDescription(
+            ctx.getString(R.string.img_wifi_only) + ". " + ctx.getString(R.string.img_try_again_link, "example.invalid/a.png")
+        ).assertExists()
     }
 }

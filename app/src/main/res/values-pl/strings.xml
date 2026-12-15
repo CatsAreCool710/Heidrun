@@ -2000,6 +2000,7 @@
     <string name="img_open_tweet_video">Otwórz film z tweeta</string>
     <string name="img_dismiss_preview">Zamknij podgląd</string>
     <string name="img_failed_load">Nie udało się wczytać podglądu</string>
+    <string name="img_try_again_link">Spróbuj ponownie, %1$s</string>
     <string name="img_loading">Wczytywanie podglądu</string>
     <string name="a11y_loading">Wczytywanie</string>
     <string name="core_persistence_push_hint">Ten serwer wysyła powiadomienia push tylko, gdy utrzymuje Twoje połączenie. Wpisz /persistence on, aby to włączyć.</string>

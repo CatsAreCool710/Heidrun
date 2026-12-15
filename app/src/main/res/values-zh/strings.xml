@@ -2000,6 +2000,7 @@
     <string name="img_open_tweet_video">打开推文视频</string>
     <string name="img_dismiss_preview">关闭预览</string>
     <string name="img_failed_load">预览加载失败</string>
+    <string name="img_try_again_link">重试，%1$s</string>
     <string name="img_loading">正在加载预览</string>
     <string name="a11y_loading">正在加载</string>
     <string name="core_persistence_push_hint">此服务器只在保持你连接时发送推送通知。输入 /persistence on 开启。</string>

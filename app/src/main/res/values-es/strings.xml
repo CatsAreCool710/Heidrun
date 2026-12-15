@@ -2000,6 +2000,7 @@
     <string name="img_open_tweet_video">Abrir el vídeo del tweet</string>
     <string name="img_dismiss_preview">Descartar la vista previa</string>
     <string name="img_failed_load">No se pudo cargar la vista previa</string>
+    <string name="img_try_again_link">Reintentar, %1$s</string>
     <string name="img_loading">Cargando vista previa</string>
     <string name="a11y_loading">Cargando</string>
     <string name="core_persistence_push_hint">Este servidor solo envía notificaciones push mientras te mantiene conectado. Escribe /persistence on para activarlo.</string>

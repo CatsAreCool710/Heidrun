@@ -20,7 +20,6 @@ package fail.terrible.dev.heidrun.ui
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.R
@@ -48,7 +47,7 @@ class InlinePreviewTest {
         // Named with its link, so two previews in a row don't read the same.
         rule.onNodeWithContentDescription(s(R.string.img_load_preview) + ", " + url.substringAfter("://")).performClick()
         rule.waitForIdle()
-        rule.onNodeWithText(s(R.string.img_wifi_only)).assertExists()
+        rule.onNodeWithContentDescription(s(R.string.img_wifi_only), substring = true).assertExists()
     }
 
     @Test

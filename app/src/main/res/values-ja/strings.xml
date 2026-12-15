@@ -2000,6 +2000,7 @@
     <string name="img_open_tweet_video">ツイートの動画を開く</string>
     <string name="img_dismiss_preview">プレビューを閉じる</string>
     <string name="img_failed_load">プレビューを読み込めませんでした</string>
+    <string name="img_try_again_link">再試行、%1$s</string>
     <string name="img_loading">プレビューを読み込み中</string>
     <string name="a11y_loading">読み込み中</string>
     <string name="core_persistence_push_hint">このサーバーは接続を維持している間だけプッシュ通知を送ります。有効にするには /persistence on と入力してください。</string>

@@ -2000,6 +2000,7 @@
     <string name="img_open_tweet_video">Відкрити відео з твіту</string>
     <string name="img_dismiss_preview">Закрити перегляд</string>
     <string name="img_failed_load">Не вдалося завантажити перегляд</string>
+    <string name="img_try_again_link">Повторити, %1$s</string>
     <string name="img_loading">Завантаження попереднього перегляду</string>
     <string name="a11y_loading">Завантаження</string>
     <string name="core_persistence_push_hint">Цей сервер надсилає push-сповіщення, лише поки тримає вас на зв’язку. Введіть /persistence on, щоб увімкнути.</string>

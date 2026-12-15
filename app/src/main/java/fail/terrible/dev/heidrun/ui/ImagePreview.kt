@@ -71,6 +71,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -182,8 +184,11 @@ fun isPreviewableImageUrl(url: String): Boolean {
     return path.endsWith(".jpg") || path.endsWith(".jpeg") ||
            path.endsWith(".png") || path.endsWith(".gif") ||
            path.endsWith(".webp") || path.endsWith(".bmp") ||
-           path.endsWith(".avif")
+           (path.endsWith(".avif") && avifDecodes())
 }
+
+/** Android decodes AVIF from 12 on; before, such a preview could only fail. */
+private fun avifDecodes() = android.os.Build.VERSION.SDK_INT >= 31
 
 /** True when [InlinePreview] shows something for [url]: an image, a YouTube video or a post on X. */
 internal fun hasInlineMediaPreview(url: String): Boolean =
@@ -219,6 +224,10 @@ fun isOnWifi(context: Context): Boolean {
 private val allowedMimeTypes = setOf(
     "image/jpeg", "image/png", "image/gif", "image/webp", "image/bmp"
 )
+
+/** Whether a picture of type [mime] is shown as a preview. */
+internal fun isPreviewableImageType(mime: String): Boolean =
+    mime in allowedMimeTypes || (mime == "image/avif" && avifDecodes())
 
 private sealed interface FetchResult {
     data class Success(val bitmap: Bitmap?, val rawBytes: ByteArray? = null, val isGif: Boolean = false) : FetchResult
@@ -266,59 +275,67 @@ private suspend fun fetchBitmap(url: String, ctx: Context): FetchResult = withCo
             .header("User-Agent", "Heidrun IRC")
             .build()
 
-        httpClient(ctx).newCall(request).execute().use { response ->
-            if (!response.isSuccessful) return@runCatching FetchResult.Error
+        val call = httpClient(ctx).newCall(request)
+        // The call blocks, so the preview going away, scrolled off or dismissed, wouldn't end it
+        // before its timeout: this cancels it then. Once it's done, cancelling does nothing.
+        val stopper = launch { try { awaitCancellation() } finally { call.cancel() } }
+        try {
+            call.execute().use { response ->
+                if (!response.isSuccessful) return@runCatching FetchResult.Error
 
-            val mime = response.body.contentType()?.let { "${it.type}/${it.subtype}" }
-            if (mime == null || mime !in allowedMimeTypes) return@runCatching FetchResult.Error
+                val mime = response.body.contentType()?.let { "${it.type}/${it.subtype}" }
+                if (mime == null || !isPreviewableImageType(mime)) return@runCatching FetchResult.Error
 
-            val cap = 5 * 1024 * 1024L
-            val contentLength = response.header("Content-Length")?.toLongOrNull() ?: 0L
-            if (contentLength > cap) return@runCatching FetchResult.TooLarge
+                val cap = 5 * 1024 * 1024L
+                val contentLength = response.header("Content-Length")?.toLongOrNull() ?: 0L
+                if (contentLength > cap) return@runCatching FetchResult.TooLarge
 
-            // Secure hard-capped read
-            response.body.byteStream().use { input ->
-                val output = ByteArrayOutputStream(8192)
-                val buffer = ByteArray(8192)
-                var total = 0L
-                var bytesRead: Int
+                // Secure hard-capped read
+                response.body.byteStream().use { input ->
+                    val output = ByteArrayOutputStream(8192)
+                    val buffer = ByteArray(8192)
+                    var total = 0L
+                    var bytesRead: Int
 
-                while (input.read(buffer).also { bytesRead = it } != -1) {
-                    total += bytesRead
-                    if (total > cap) return@runCatching FetchResult.TooLarge // reject
-                    output.write(buffer, 0, bytesRead)
+                    while (input.read(buffer).also { bytesRead = it } != -1) {
+                        total += bytesRead
+                        if (total > cap) return@runCatching FetchResult.TooLarge // reject
+                        output.write(buffer, 0, bytesRead)
+                    }
+
+                    val bytes = output.toByteArray()
+                    val isGif = mime == "image/gif"
+
+                    // Animated GIFs are rendered from rawBytes via ImageDecoder/Movie in
+                    // AnimatedGif; Skip the decode entirely and carry
+                    // only the raw bytes. bitmap is null for GIFs.
+                    if (isGif) return@runCatching FetchResult.Success(
+                        bitmap = null, rawBytes = bytes, isGif = true
+                    )
+
+                    // Decode as software ARGB_8888 with premultiplied alpha: a hardware bitmap or a
+                    // non-premultiplied one throws when Compose draws it.
+
+                    // Downsample to roughly the on-screen size
+                    var inSample = 1
+                    BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { probe ->
+                        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, probe)
+                        inSample = previewSampleSize(probe.outWidth, probe.outHeight)
+                    }
+
+                        val decodeOpts = BitmapFactory.Options().apply {
+                        inPreferredConfig = Bitmap.Config.ARGB_8888
+                        inPremultiplied = true
+                        inMutable = false
+                        inSampleSize = inSample
+                    }
+                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)?.let {
+                        FetchResult.Success(it, rawBytes = null, isGif = false)
+                    } ?: FetchResult.Error
                 }
-
-                val bytes = output.toByteArray()
-                val isGif = mime == "image/gif"
-
-                // Animated GIFs are rendered from rawBytes via ImageDecoder/Movie in
-                // AnimatedGif; Skip the decode entirely and carry
-                // only the raw bytes. bitmap is null for GIFs.
-                if (isGif) return@runCatching FetchResult.Success(
-                    bitmap = null, rawBytes = bytes, isGif = true
-                )
-
-                // Decode as software ARGB_8888 with premultiplied alpha: a hardware bitmap or a
-                // non-premultiplied one throws when Compose draws it.
-
-                // Downsample to roughly the on-screen size
-                var inSample = 1
-                BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { probe ->
-                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, probe)
-                    inSample = previewSampleSize(probe.outWidth, probe.outHeight)
-                }
-
-                    val decodeOpts = BitmapFactory.Options().apply {
-                    inPreferredConfig = Bitmap.Config.ARGB_8888
-                    inPremultiplied = true
-                    inMutable = false
-                    inSampleSize = inSample
-                }
-                BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)?.let {
-                    FetchResult.Success(it, rawBytes = null, isGif = false)
-                } ?: FetchResult.Error
             }
+        } finally {
+            stopper.cancel()
         }
     }.getOrDefault(FetchResult.Error)
 }
@@ -353,8 +370,9 @@ private val previewStateSaver = Saver<PreviewState, String>(
         is PreviewState.Ready   -> "ready" // bitmap can't cross process boundary; re-fetch
     }},
     restore = { saved -> when (saved) {
-        "ready"  -> PreviewState.Loading // trigger a re-fetch; loadTries will be above 0
-        "failed" -> PreviewState.Failed("Failed to load preview")  // transient; re-fetch overwrites it
+        // Fetched again, from the cache where the server allows, as it was asked for and shown.
+        "ready", "loading" -> PreviewState.Loading
+        // A failure isn't tried again until the button is pressed again.
         else     -> PreviewState.Idle
     }}
 )
@@ -601,9 +619,11 @@ fun InlinePreview(
     // Not rememberSaveable: playing state must reset when scrolled away.
     var isPlaying     by remember(url) { mutableStateOf(false) }
 
+    // Only a press, or a preview shown before coming back into view, loads: one that failed or
+    // was never asked for waits for the button.
     LaunchedEffect(url, loadTries) {
         if (loadTries == 0) return@LaunchedEffect
-        if (state is PreviewState.Ready) return@LaunchedEffect
+        if (state !is PreviewState.Loading) return@LaunchedEffect
         if (wifiOnly && !isOnWifi(context)) {
             state = PreviewState.Failed(res.getString(R.string.img_wifi_only))
             return@LaunchedEffect
@@ -663,7 +683,7 @@ fun InlinePreview(
                 else "$shown, $link"
             KitButton(
                 label = shown,
-                onClick = { loadTries++ },
+                onClick = { state = PreviewState.Loading; loadTries++ },
                 modifier = Modifier.padding(top = 2.dp),
                 description = said,
                 icon = Icons.Default.PlayCircleOutline,

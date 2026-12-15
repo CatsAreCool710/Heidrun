@@ -28,6 +28,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.R
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -64,6 +66,39 @@ class InlinePreviewRetryTest {
         rule.onNodeWithContentDescription(wifiOnly, substring = true).performClick()
         rule.waitForIdle()
         rule.onAllNodesWithContentDescription(wifiOnly, substring = true).assertCountEquals(0)
+    }
+
+    /**
+     * A preview that failed, scrolled away and back, doesn't load again by itself: only a press
+     * does. Its saved state comes back as before it was pressed.
+     */
+    @Test
+    fun aFailedPreviewDoesntLoadAgainByItselfWhenItComesBack() {
+        onTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+        val again = androidx.compose.ui.test.junit4.StateRestorationTester(rule)
+        again.setContent { InlinePreview("https://example.invalid/a.png", previewsEnabled = true, wifiOnly = true) }
+        val load = ctx.getString(R.string.img_load_preview) + ", example.invalid/a.png"
+        rule.onNodeWithContentDescription(load).performClick()
+        rule.onNodeWithContentDescription(ctx.getString(R.string.img_wifi_only), substring = true).assertExists()
+        again.emulateSavedInstanceStateRestore()
+        rule.waitForIdle()
+        rule.onNodeWithContentDescription(load).assertExists()
+    }
+
+    /** Pictures Android can't decode aren't offered: AVIF only from Android 12. */
+    @Test
+    @Config(sdk = [30])
+    fun anAvifLinkIsntOfferedBeforeAndroid12() {
+        assertFalse(isPreviewableImageUrl("https://example.org/cat.avif"))
+        assertFalse(isPreviewableImageType("image/avif"))
+    }
+
+    @Test
+    fun anAvifLinkIsOfferedAndLoadedFromAndroid12() {
+        assertTrue(isPreviewableImageUrl("https://example.org/cat.avif"))
+        assertTrue(isPreviewableImageType("image/avif"))
+        assertTrue(isPreviewableImageType("image/png"))
+        assertFalse(isPreviewableImageType("image/svg+xml"))
     }
 
     /** After a failure the button says why, which link, and that pressing it tries again. */

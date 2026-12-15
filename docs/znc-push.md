@@ -124,3 +124,5 @@ A notification saying "test" should arrive from ntfy, or, set up the quick way, 
 ## Turning it off
 
 **Turn off ZNC push**, in the network's settings, or by hand `/msg *status unloadmod push`, or `unloadmod --type=user push` if you loaded it for your account.
+
+Turning off **Push notifications** in Settings, Connection, turns ZNC push off too where Heidrun set it up, on each network that's connected, and on the others when they next connect, as ZNC would otherwise go on posting to an address your phone no longer has. A push module you set up yourself, pointed elsewhere, is left alone. Turn Push notifications on again and choose **Set up push notifications** to have it back.

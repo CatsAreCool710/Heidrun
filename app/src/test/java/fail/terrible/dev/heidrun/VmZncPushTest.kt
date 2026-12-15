@@ -130,4 +130,35 @@ class VmZncPushTest : VmTest() {
         assertTrue(h.prompts().isEmpty())
         assertTrue(h.server.pending().none { it.startsWith("ZNC *status LoadMod") })
     }
+
+    @Test
+    fun turningPushOffStopsZncPostingToTheOldAddress() {
+        val h = app(profile = { copy(isBouncer = true, zncPushMode = ZncPushMode.NETWORK) }, settings = { copy(webPushEnabled = true) })
+        // Set up by Heidrun, pointed at this phone's address.
+        fail.terrible.dev.heidrun.push.WebPushManager.rememberZncUri(h.ctx, h.netId, "https://push.example/up1")
+        h.vm.applyWebPushSetting(false)
+        h.sent { it == "ZNC *status UnloadMod --type=network push" }
+        h.waitFor { h.mode() == ZncPushMode.NONE }
+    }
+
+    @Test
+    fun turningPushOffLeavesAZncPushHeidrunDidntSetUp() {
+        // Loaded and pointed elsewhere by you, such as at Pushover.
+        val h = app(profile = { copy(isBouncer = true, zncPushMode = ZncPushMode.NETWORK) }, settings = { copy(webPushEnabled = true) })
+        h.vm.applyWebPushSetting(false)
+        h.hear(":srv NOTICE me :settled")
+        assertTrue(h.server.pending().none { it.startsWith("ZNC *status UnloadMod") })
+        assertEquals(ZncPushMode.NETWORK, h.mode())
+    }
+
+    @Test
+    fun aZncConnectingWithPushOffHasItsPushTurnedOff() {
+        // Pointed at this phone by Heidrun, and push turned off while it wasn't connected.
+        val ctx = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        fail.terrible.dev.heidrun.push.WebPushManager.rememberZncUri(ctx, "test", "https://push.example/up1")
+        val h = app(profile = { copy(isBouncer = true, bouncerKind = BouncerKind.ZNC, zncPushMode = ZncPushMode.NETWORK) })
+        assertEquals("test", h.netId)
+        h.sent { it == "ZNC *status UnloadMod --type=network push" }
+        h.waitFor { h.mode() == ZncPushMode.NONE }
+    }
 }

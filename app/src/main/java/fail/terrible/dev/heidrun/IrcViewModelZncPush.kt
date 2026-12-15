@@ -353,11 +353,37 @@ fun IrcViewModel.testZncPush(netId: String) {
     zncPushSay(netId, appContext.getString(R.string.push_znc_test_sent))
 }
 
+/**
+ * Push turned off: ZNC's push module, where Heidrun pointed it at this phone, would go on posting
+ * who mentioned you and where, readable by the push server, to an address that's gone. It's
+ * unloaded as it was loaded, on [only] or each connected network; one not connected, when it
+ * next connects. One you set up yourself, pointed elsewhere, is left alone.
+ */
+internal fun IrcViewModel.stopZncPush(only: String? = null) {
+    val pm = fail.terrible.dev.heidrun.push.WebPushManager
+    val done = ArrayList<fail.terrible.dev.heidrun.data.NetworkProfile>()
+    for (n in _state.value.networks) {
+        if (only != null && n.id != only) continue
+        if (n.zncPushMode == ZncPushMode.NONE || pm.zncUriSent(appContext, n.id) == null || !hasLiveConnection(n.id)) continue
+        // The account's copy once, however many of its networks are connected.
+        if (n.zncPushMode == ZncPushMode.USER && done.any { it.zncPushMode == ZncPushMode.USER && it.sameZncAccountAs(n) }) continue
+        done += n
+        turnOffZncPush(n.id)
+    }
+}
+
 /** Unload ZNC's push module the way it was loaded for [netId], and record that it's off. */
 fun IrcViewModel.turnOffZncPush(netId: String) {
     val c = runtimes[netId]?.client ?: run { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return }
-    val forAccount = _state.value.networks.firstOrNull { it.id == netId }?.zncPushMode == ZncPushMode.USER
+    val here = _state.value.networks.firstOrNull { it.id == netId }
+    val forAccount = here?.zncPushMode == ZncPushMode.USER
     launchLogged { c.zncCommand("*status", "UnloadMod --type=${if (forAccount) "user" else "network"} push") }
+    // Not Heidrun's to unload again, should you load it yourself later.
+    val pm = fail.terrible.dev.heidrun.push.WebPushManager
+    pm.forgetZncUri(appContext, netId)
+    if (forAccount && here != null) {
+        for (n in _state.value.networks) if (n.sameZncAccountAs(here)) pm.forgetZncUri(appContext, n.id)
+    }
     zncPushSay(netId, appContext.getString(if (forAccount) R.string.push_znc_off_user else R.string.push_znc_off))
     setZncPushMode(netId, ZncPushMode.NONE)
 }

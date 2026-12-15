@@ -932,8 +932,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             if (c.effectiveBouncer == BouncerKind.ZNC) {
                                 checkZncPushCoverage(netId)
                                 // The push app may have given this phone a new address while
-                                // this network wasn't connected.
+                                // this network wasn't connected, or push was turned off.
                                 if (_state.value.settings.webPushEnabled) repointZncPush(only = netId)
+                                else stopZncPush(only = netId)
                             }
                             if (c.hasCap("draft/persistence")) {
                                 c.persistenceQuiet = true

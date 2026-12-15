@@ -191,6 +191,11 @@ object WebPushManager {
         prefs(ctx).edit().putString(KEY_ZNC_URI + netId, uri).apply()
     }
 
+    /** ZNC push on [netId] is off, so it posts nowhere Heidrun told it. */
+    fun forgetZncUri(ctx: Context, netId: String) {
+        prefs(ctx).edit().remove(KEY_ZNC_URI + netId).apply()
+    }
+
     private fun remember(ctx: Context, instance: String, vapid: String?) {
         val p = prefs(ctx)
         val e = p.edit().putString(KEY_VAPID + suffix(instance), vapid)

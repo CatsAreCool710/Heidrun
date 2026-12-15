@@ -2913,6 +2913,8 @@ class IrcViewModel(
             return
         }
 
+        // ZNC's push, which can't be told to forget an address as a server's can, is unloaded.
+        stopZncPush()
         val targets = runtimes.entries.toList().filter { (_, rt) -> rt.client.hasWebPushCap() }
         for ((netId, _) in targets) webPushFailureNotice.remove(netId)
 

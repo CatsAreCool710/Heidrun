@@ -205,7 +205,10 @@ fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
         names.server(net.proxyHost)
         names.nick(net.nick)
         net.altNick?.let { names.nick(it) }
+        names.user(net.username)
         runtimes[net.id]?.myNick?.let { names.nick(it) }
+        // The name of the server connected to, on the report's Server line.
+        runtimes[net.id]?.client?.serverVersion?.substringBefore(' ')?.let { names.server(it) }
         val chantypes = chanTypesFor(net.id)
         for (key in st.buffers.keys.filter { it.startsWith("${net.id}::") }) {
             val name = splitKey(key).second

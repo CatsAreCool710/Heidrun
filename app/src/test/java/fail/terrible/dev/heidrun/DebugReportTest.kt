@@ -83,6 +83,23 @@ class DebugReportTest {
     }
 
     @Test
+    fun theLoginLineTheServersNameAndTheNetworksAreHidden() {
+        val names = DebugNames()
+        val report = """
+              12:00:01 >> USER seauser 0 * :Sea Shell
+              12:00:02 << :tungsten.libera.chat 004 me tungsten.libera.chat solanum-1.0 DGIMQ
+              12:00:03 << :tungsten.libera.chat 005 me CHANTYPES=# NETWORK=Libera.Chat :are supported by this server
+              12:00:04 << :tungsten.libera.chat NOTICE me :Welcome to Libera.Chat, me
+        """.trimIndent()
+        val hidden = names.hide(report)
+        for (name in listOf("seauser", "Sea", "Shell", "tungsten", "Libera")) {
+            assertFalse("$name still in:\n$hidden", Regex("(?i)(?<![\\w#])" + Regex.escape(name) + "(?![\\w])").containsMatchIn(hidden))
+        }
+        assertTrue(hidden, ">> USER user1 0 * :Real Name" in hidden)
+        assertTrue(hidden, " 004 nick1 server1.example solanum-1.0 " in hidden && " NETWORK=network1 " in hidden)
+    }
+
+    @Test
     fun changedSettingsLeaveOutSecretsAndLists() {
         val s = UiSettings().copy(
             hideHostnames = !UiSettings().hideHostnames,

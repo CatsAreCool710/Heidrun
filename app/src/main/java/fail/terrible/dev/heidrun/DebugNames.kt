@@ -36,6 +36,8 @@ internal class DebugNames {
     fun server(host: String) { if (host.isNotBlank()) standIn(host, "server") { "server$it.example" } }
     fun nick(nick: String) { if (nick.isNotBlank()) standIn(nick, "nick") { "nick$it" } }
     fun channel(name: String) { if (name.length > 1) standIn(name, "channel") { "#chan$it" } }
+    /** The username sent at login, which can be your own name. */
+    fun user(name: String) { if (name.length > 1) standIn(name, "user") { "user$it" } }
 
     /** [report] with every name known, and those found in raw lines, replaced. */
     fun hide(report: String): String {
@@ -85,6 +87,10 @@ internal class DebugNames {
             "JOIN" -> if (params.size >= 3) { named(p(1), ::nick); realName = true }
             "CHGHOST" -> p(1)?.let { server(it) }
             "SETNAME" -> realName = true
+            "USER" -> { p(0)?.let { user(it) }; realName = true }
+            // The server's own name, and the network's as the server gives it.
+            "004" -> p(1)?.let { server(it) }
+            "005" -> params.forEach { if (it.startsWith("NETWORK=")) network(it.substringAfter('=')) }
             "353" -> trailing?.split(' ')?.forEach { named(it.trimStart('~', '&', '@', '%', '+'), ::nick) }
             "303", "730", "731" -> trailing?.split(' ', ',')?.forEach { named(it, ::nick) }
             "311", "314" -> { named(p(1), ::nick); p(3)?.let { server(it) }; realName = true }

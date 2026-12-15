@@ -84,6 +84,17 @@ class VmDebugReportTest : VmTest() {
     }
 
     @Test
+    fun theServersOwnNameAndTheNetworksAreHiddenToo() {
+        val h = app()
+        h.hear(":irc.real.example 004 me irc.real.example solanum-1.0 DGIMQ")
+        h.hear(":irc.real.example 005 me NETWORK=RealNet :are supported")
+        h.waitFor { h.vm.runtimes[h.netId]?.client?.serverVersion != null }
+        val r = h.vm.buildDebugInfo(DebugParts(rawLines = 50))
+        assertTrue(r, "  Server: server" in r)
+        assertFalse(r, "real.example" in r || "RealNet" in r)
+    }
+
+    @Test
     fun recentErrorsAreListedByNetwork() {
         val h = app()
         h.vm.noteDebugError(h.netId, "Auth failed (SASL): bad password")

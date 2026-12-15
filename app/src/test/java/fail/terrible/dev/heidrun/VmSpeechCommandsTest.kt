@@ -47,6 +47,50 @@ class VmSpeechCommandsTest : VmTest() {
         return h
     }
 
+    /** In #c with bob, with the app's Read aloud on or off as [app] says, and the network's choice [network]. */
+    private fun withNetworkSpeech(network: ChannelSpeech?, app: Boolean): VmHarness {
+        val h = app(profile = { copy(speech = network) }, settings = { copy(readMessagesAloud = app) })
+        h.join("#c", "me", "bob")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.look("#c")
+        h.newSpeech()
+        return h
+    }
+
+    /** Sets #c's own Read aloud choice; null follows the network's. */
+    private fun VmHarness.here(speech: ChannelSpeech?) {
+        val key = vm.bufKey(netId, "#c")
+        vm.setChannelPrefs(key, vm.channelPrefsFor(key).copy(speech = speech))
+        waitFor { vm.channelPrefsFor(key).speech == speech }
+    }
+
+    /** Read aloud for a conversation: its own choice, else its network's, else the app's. */
+    @Test
+    fun aConversationsReadAloudBeatsItsNetworksWhichBeatsTheApps() {
+        // The app's is off, the network's All: read.
+        val h = withNetworkSpeech(ChannelSpeech.ALL, app = false)
+        h.hear(":bob!b@h PRIVMSG #c :read for the network")
+        h.reads("read for the network")
+        // The conversation's Off wins over the network's All.
+        h.here(ChannelSpeech.OFF)
+        h.hear(":bob!b@h PRIVMSG #c :kept quiet here")
+        h.here(null)
+        h.hear(":bob!b@h PRIVMSG #c :the network's again")
+        assertTrue(h.reads("the network's again").none { "kept quiet here" in it })
+
+        // The app's is on, the network's Off: not read, until the conversation's All.
+        val q = withNetworkSpeech(ChannelSpeech.OFF, app = true)
+        q.hear(":bob!b@h PRIVMSG #c :quiet for the network")
+        q.here(ChannelSpeech.ALL)
+        q.hear(":bob!b@h PRIVMSG #c :read for the conversation")
+        assertTrue(q.reads("read for the conversation").none { "quiet for the network" in it })
+
+        // With neither choosing, the app's on reads it.
+        val a = withNetworkSpeech(null, app = true)
+        a.hear(":bob!b@h PRIVMSG #c :read for the app")
+        a.reads("read for the app")
+    }
+
     @Test
     fun fttsTurnsReadingAloudOnAndOffAndForOneBuffer() {
         val h = inChannel()

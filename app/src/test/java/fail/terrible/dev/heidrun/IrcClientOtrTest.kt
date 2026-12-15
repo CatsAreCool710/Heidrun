@@ -131,7 +131,7 @@ class IrcClientOtrTest {
         exchange()
         assertEquals(OtrBridge.State.ENCRYPTED, me.state("bob"))
         // A CTCP other than ACTION is for bob's client, not for bob to read.
-        val offer = "DCC SEND file.txt 2130706433 5000 12"
+        val offer = "\u0001DCC SEND file.txt 2130706433 5000 12\u0001"
         h.run { h.client.privmsg("bob", offer) }
         h.server.expect { it == "PRIVMSG bob :$offer" }
     }

@@ -116,7 +116,7 @@ private fun looksLikeArt(text: String): Boolean {
     var i = 0
     while (i < text.length) {
         when (text[i]) {
-            '' -> {
+            '\u001B' -> {
                 if (i + 1 < text.length && text[i + 1] == '[') {
                     var j = i + 2
                     while (j < text.length && (text[j].isAsciiDigit() || text[j] == ';' || text[j] == ':')) j++
@@ -124,7 +124,7 @@ private fun looksLikeArt(text: String): Boolean {
                     i = j + 1
                 } else i++
             }
-            '' -> { mircCount++; i++ }
+            '\u0003' -> { mircCount++; i++ }
             else -> i++
         }
     }

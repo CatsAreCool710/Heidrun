@@ -24,7 +24,7 @@ package fail.terrible.dev.heidrun
 
 /** Unicode's invisible direction marks, which can make "exe.pdf" read as "fdp.exe". */
 internal fun isBidiControl(c: Char): Boolean =
-    c == '‎' || c == '‏' || c == '؜' || c in '‪'..'‮' || c in '⁦'..'⁩'
+    c == '\u200E' || c == '\u200F' || c == '\u061C' || c in '\u202A'..'\u202E' || c in '\u2066'..'\u2069'
 
 /** A character no IRC name or parameter word may hold: a space, a control or direction character. */
 private fun isUnsafeInWord(c: Char): Boolean = c.isWhitespace() || c.isISOControl() || isBidiControl(c)

@@ -33,7 +33,7 @@ class InputSafetyTest {
     @Test
     fun ircNamesAreOneWord() {
         for (ok in listOf("#rust", "&local", "alice", "*server*", "DCCCHAT:bob", "[m]x")) assertTrue(ok, isIrcName(ok))
-        val bad = listOf("", "#a b", "#a\n/quit", "#a\r\nQUIT", "#a,0", ":x", "a\tb", "a\u0000b", "a‮b", "#" + "x".repeat(200))
+        val bad = listOf("", "#a b", "#a\n/quit", "#a\r\nQUIT", "#a,0", ":x", "a\tb", "a\u0000b", "a\u202Eb", "#" + "x".repeat(200))
         for (b in bad) assertFalse(b, isIrcName(b))
     }
 
@@ -69,17 +69,17 @@ class InputSafetyTest {
 
     @Test
     fun offeredFileNamesLoseDisguises() {
-        // U+202E would show "photo‮gpj.exe" as "photoexe.jpg".
-        assertEquals("photogpj.exe", cleanOfferedFileName("photo‮gpj.exe"))
+        // U+202E would show "photo\u202Egpj.exe" as "photoexe.jpg".
+        assertEquals("photogpj.exe", cleanOfferedFileName("photo\u202Egpj.exe"))
         assertEquals("ab.txt", cleanOfferedFileName("a\u0007b.txt"))
-        assertEquals("", cleanOfferedFileName("‎‏"))
+        assertEquals("", cleanOfferedFileName("\u200E\u200F"))
     }
 
     @Test
     fun dccOffersAreCleaned() {
-        val o = parseDccSend("\u0001DCC SEND \"photo‮gpj.exe\" 3232235777 5000 1234\u0001")!!
+        val o = parseDccSend("\u0001DCC SEND \"photo\u202Egpj.exe\" 3232235777 5000 1234\u0001")!!
         assertEquals("photogpj.exe", o.filename)
-        assertNull(parseDccSend("\u0001DCC SEND \"‮\" 3232235777 5000 1234\u0001"))
+        assertNull(parseDccSend("\u0001DCC SEND \"\u202E\" 3232235777 5000 1234\u0001"))
     }
 
     @Test

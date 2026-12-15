@@ -52,7 +52,7 @@ class VmServerNoticesTest : VmTest() {
         h.look("*server*")
         h.clearSounds()
         val behind = java.time.Instant.ofEpochMilli(System.currentTimeMillis() - 104_000L).toString()
-        h.hear("@time=$behind :yggdrasil.stormux.org NOTICE me :14connect.LOCAL_CLIENT_CONNECT 03[info] Client connecting: Miss_Goat_ (Miss_Goat@208-107-83-91-dynamic.midco.net) [208.107.83.91]")
+        h.hear("@time=$behind :yggdrasil.stormux.org NOTICE me :\u000314connect.LOCAL_CLIENT_CONNECT\u000F \u000303[info]\u000F Client connecting: Miss_Goat_ (Miss_Goat@208-107-83-91-dynamic.midco.net) [208.107.83.91]")
         assertTrue("connect sound", h.played(AppSound.SNOTE_CONNECT))
     }
 

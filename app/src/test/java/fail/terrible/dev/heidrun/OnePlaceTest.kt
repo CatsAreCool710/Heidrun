@@ -52,6 +52,21 @@ class OnePlaceTest {
         )
     }
 
+    /**
+     * Control and direction characters are written as escapes, as AGENTS.md asks: raw, they can't
+     * be seen or heard, a direction one can make the code read as something it isn't, and an
+     * editor or a script may drop them. In the tests too.
+     */
+    @Test
+    fun noRawControlOrDirectionCharacters() {
+        val raw = Regex("[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\u061C\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069]")
+        val found = listOf(src, File("src/test/java/fail/terrible/dev/heidrun")).flatMap { dir ->
+            dir.walkTopDown().filter { it.isFile && it.extension == "kt" }
+                .filter { raw.containsMatchIn(it.readText()) }.map { it.relativeTo(dir).invariantSeparatorsPath }
+        }
+        assertEquals(emptyList<String>(), found)
+    }
+
     @Test
     fun backgroundWorkIsLaunchedLogged() {
         assertEquals(emptyMap<String, Int>(), count(Regex("""viewModelScope\.launch \{ runCatching \{[^\n]*\} \}\s*$""", RegexOption.MULTILINE)))

@@ -123,7 +123,7 @@ class VmBufferCommandsTest : VmTest() {
     fun theServerBufferIsntPinned() {
         val h = app()
         h.type("/pin", "*server*")
-        h.said("Only channels and queries can be pinned", "*server*")
+        h.said("Only channels and private conversations can be pinned", "*server*")
         assertFalse(h.vm.channelPrefsFor(h.vm.bufKey(h.netId, "*server*")).pinned)
     }
 

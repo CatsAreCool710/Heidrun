@@ -639,8 +639,8 @@
     <string name="notif_play_pm">Звук особистого повідомлення</string>
     <string name="notif_play_word">Відтворити звук слова підсвічування</string>
     <string name="notif_preview_quiet">Ви цього не почуєте: беззвучний режим або «Не турбувати» глушить гучність сповіщень. Щоб усе ж чути Heidrun, виберіть гучність спецможливостей або будильника.</string>
-    <string name="vibrate_preview_mention">Перегляд: згадка</string>
-    <string name="vibrate_preview_pm">Перегляд: особисте повідомлення</string>
+    <string name="vibrate_preview_mention">Спробувати: згадка</string>
+    <string name="vibrate_preview_pm">Спробувати: особисте повідомлення</string>
     <string name="setting_mention_in_view">Звук у відкритій розмові</string>
     <string name="setting_mention_in_view_desc">Згадки та особисті повідомлення в розмові на екрані не дають сповіщень. Усе одно відтворювати їхній звук і вібрувати, якщо це ввімкнено, навіть коли звуки в застосунку вимкнено.</string>
     <string name="setting_notify_while_open">Під час роботи з Heidrun</string>

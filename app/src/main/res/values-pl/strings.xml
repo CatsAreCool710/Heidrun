@@ -639,8 +639,8 @@
     <string name="notif_play_pm">Odtwórz dźwięk wiadomości prywatnej</string>
     <string name="notif_play_word">Odtwórz dźwięk słowa wyróżniającego</string>
     <string name="notif_preview_quiet">Nie usłyszysz tego: tryb cichy lub Nie przeszkadzać wycisza głośność powiadomień. Aby mimo to słyszeć Heidrun, wybierz głośność ułatwień dostępu lub alarmu.</string>
-    <string name="vibrate_preview_mention">Podgląd wzmianki</string>
-    <string name="vibrate_preview_pm">Podgląd wiadomości prywatnej</string>
+    <string name="vibrate_preview_mention">Wypróbuj: wzmianka</string>
+    <string name="vibrate_preview_pm">Wypróbuj: wiadomość prywatna</string>
     <string name="setting_mention_in_view">Dźwięk w otwartej rozmowie</string>
     <string name="setting_mention_in_view_desc">Wzmianki i prywatne wiadomości w rozmowie na ekranie nie dają powiadomienia. Mimo to odtwarzaj ich dźwięk i wibruj, jeśli to włączone, nawet gdy dźwięki w aplikacji są wyłączone.</string>
     <string name="setting_notify_while_open">Podczas korzystania z Heidrun</string>

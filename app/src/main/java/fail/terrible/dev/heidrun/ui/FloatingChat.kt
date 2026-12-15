@@ -52,6 +52,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -84,6 +85,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.takeOrElse
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fail.terrible.dev.heidrun.IrcViewModel
@@ -243,7 +245,7 @@ private fun FloatingHeader(
 
 /** Tabs, tappable here because the window takes touches. */
 @Composable
-private fun FloatingTabs(
+internal fun FloatingTabs(
     buffers: List<String>,
     selected: String,
     labelOf: (String) -> String,
@@ -263,8 +265,8 @@ private fun FloatingTabs(
             val unreadText = unreadDescription(unread, 0)
             Box(
                 modifier = Modifier
-                    // 32 dp tall: the window is small, but a tab still takes a fingertip.
-                    .heightIn(min = 32.dp)
+                    // A full touch target tall, 48 dp or 56 dp with Larger touch targets.
+                    .heightIn(min = LocalMinimumInteractiveComponentSize.current.takeOrElse { 48.dp })
                     .clip(RoundedCornerShape(6.dp))
                     .background(
                         if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
@@ -290,16 +292,14 @@ private fun FloatingTabs(
     }
 }
 
-/** One message, nick and text on a line. */
+/** One message, nick and text on a line, shown whole, as it was sent. */
 @Composable
-private fun FloatingLine(m: UiMessage) {
+internal fun FloatingLine(m: UiMessage) {
     val line = remember(m.text, m.from, m.isAction) { oneLine(m, star = true) }
     Text(
         text = line,
         // The body style, as messages have in the main window; the label style is smaller still.
         style = MaterialTheme.typography.bodySmall,
-        maxLines = 3,
-        overflow = TextOverflow.Ellipsis,
         color = if (m.from == null) MaterialTheme.colorScheme.onSurfaceVariant
         else MaterialTheme.colorScheme.onSurface,
     )
@@ -379,9 +379,9 @@ internal fun FloatingComposer(
     val smallerLabel = stringResource(R.string.setting_size_smaller)
     val largerLabel = stringResource(R.string.setting_size_larger)
     val stepPx = with(LocalDensity.current) { 48.dp.toPx() }
+    // A full touch target; the arrow in it is small.
     Box(
         modifier = Modifier
-            .size(20.dp)
             .clearAndSetSemantics {
                 contentDescription = resizeLabel
                 customActions = listOf(
@@ -394,7 +394,8 @@ internal fun FloatingComposer(
                     change.consume()
                     onResize(drag.x, drag.y)
                 }
-            },
+            }
+            .minimumInteractiveComponentSize(),
         contentAlignment = Alignment.Center,
     ) {
         Text(

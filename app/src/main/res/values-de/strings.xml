@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">Vor dem Öffnen von IRC-Links fragen</string>
     <string name="setting_accept_fish_ecb">FiSH-Nachrichten im alten ECB-Modus lesen</string>
     <string name="setting_accept_fish_ecb_desc">Standardmäßig aus. ECB zeigt, wenn sich Teile einer Nachricht wiederholen, und erkennt vertauschte Blöcke nicht, daher werden solche Nachrichten als abgelehnt angezeigt. Heidrun sendet immer im sichereren CBC-Modus. Nur einschalten für jemanden, dessen Client kein CBC senden kann.</string>
+    <string name="setting_notify_encrypted_text">Verschlüsselte Nachrichten in Benachrichtigungen</string>
+    <string name="setting_notify_encrypted_text_desc">An: Eine Benachrichtigung für eine FiSH- oder Off-the-Record-Nachricht zeigt ihren Text, wie bei jeder anderen Nachricht. Aus: Sie zeigt nur „Verschlüsselte Nachricht“, damit der Text nicht auf dem Sperrbildschirm, auf einer Uhr oder in Apps erscheint, die Benachrichtigungen lesen dürfen.</string>
     <string name="setting_otr_answer">Off-the-Record von neuen Personen</string>
     <string name="setting_otr_answer_desc">Wenn jemand, dessen Fingerabdruck du nicht geprüft oder verifiziert hast, um ein Off-the-Record-Gespräch bittet. Eine Antwort verrät, dass du Off-the-Record nutzt, und gibt ihm deinen Schlüssel. Wer verifiziert ist, bekommt immer eine Antwort.</string>
     <string name="otr_answer_ask">Nachfragen</string>

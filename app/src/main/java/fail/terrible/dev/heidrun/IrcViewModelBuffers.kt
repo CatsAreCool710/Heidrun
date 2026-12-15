@@ -1779,10 +1779,14 @@ internal fun IrcViewModel.append(
     if (mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
         (st.settings.notifyWhileOpen || !AppVisibility.isForeground)) {
         val (netId, bufferName) = splitKey(bufferKey)
+        // An encrypted message's text stays out of its notification, unless asked for: Android
+        // shows notifications on the lock screen, a watch and to apps that may read them.
+        val hideText = encryption != null && !st.settings.encryption.notifyEncryptedText
         // The channel a private message is about goes before it, as the conversation shows it.
-        val cleanText = msg.channelContext?.let { "[$it] " }.orEmpty() + stripIrcFormatting(text)
+        val cleanText = if (hideText) appContext.getString(R.string.push_encrypted)
+            else msg.channelContext?.let { "[$it] " }.orEmpty() + stripIrcFormatting(text)
         val preview = when {
-            from == null -> cleanText
+            from == null || hideText -> cleanText
             isAction -> "* $from $cleanText"
             else -> "<$from> $cleanText"
         }
@@ -1801,16 +1805,18 @@ internal fun IrcViewModel.append(
         val bufferForNotif = noticeSender ?: bufferName  // otherwise the real buffer key segment
         val notifKey = if (noticeSender != null) resolveBufferKey(netId, noticeSender) else bufferKey
         // Snippet for quote-fallback when server lacks +reply cap.
-        val originalSnippet = stripIrcFormatting(text).take(100)
+        val originalSnippet = if (hideText) "" else stripIrcFormatting(text).take(100)
         val senderNick = from ?: noticeSender ?: ""
         // The message as the conversation view shows it, under the sender's name.
-        val notifBody = if (isAction && from != null) "* $from $cleanText" else cleanText
+        val notifBody = if (isAction && from != null && !hideText) "* $from $cleanText" else cleanText
         val selfNick = st.connections[netId]?.myNick
         // Build a stable cross-session anchor for notification → scroll.
         // Prefer the server-assigned IRC msgid (survives process restarts).
         // Fall back to epoch-seconds|nick|textPrefix which survives chathistory reload.
         val msgAnchor = when {
             msgId != null -> "msgid:$msgId"
+            // Not with the text in it, which goes with the notification's tap.
+            hideText -> "uiid:${msg.id}"
             else -> "ts:${ts / 1000}|${(from ?: "")}|${stripIrcFormatting(text).take(80)}"
         }
         val net = st.networks.firstOrNull { it.id == netId }

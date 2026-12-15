@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">Vragen voor het openen van IRC-links</string>
     <string name="setting_accept_fish_ecb">FiSH-berichten in de oude ECB-modus lezen</string>
     <string name="setting_accept_fish_ecb_desc">Standaard uit. ECB laat zien wanneer delen van een bericht zich herhalen en merkt verwisselde blokken niet op, dus zulke berichten worden als geweigerd getoond. Heidrun verstuurt altijd in de veiligere CBC-modus. Zet dit alleen aan voor iemand wiens client geen CBC kan versturen.</string>
+    <string name="setting_notify_encrypted_text">Versleutelde berichten in meldingen</string>
+    <string name="setting_notify_encrypted_text_desc">Aan: een melding voor een FiSH- of Off-the-Record-bericht toont de tekst, zoals bij elk ander bericht. Uit: ze zegt alleen Versleuteld bericht, zodat de tekst niet op het vergrendelscherm, op een horloge of bij apps die meldingen kunnen lezen verschijnt.</string>
     <string name="setting_otr_answer">Off-the-Record van iemand nieuw</string>
     <string name="setting_otr_answer_desc">Wanneer iemand van wie je de vingerafdruk niet hebt gecontroleerd of geverifieerd om een Off-the-Record-gesprek vraagt. Antwoorden laat zien dat je Off-the-Record gebruikt en geeft diegene je sleutel. Wie je hebt geverifieerd, krijgt altijd antwoord.</string>
     <string name="otr_answer_ask">Vragen</string>

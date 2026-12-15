@@ -2018,6 +2018,8 @@
     <string name="setting_confirm_irc_links">Ask before opening IRC links</string>
     <string name="setting_accept_fish_ecb">Read FiSH messages in the older ECB mode</string>
     <string name="setting_accept_fish_ecb_desc">Off by default. ECB shows when parts of a message repeat and can\'t tell if blocks were swapped, so such messages are shown as refused. Heidrun always sends the safer CBC mode. Turn on only for someone whose client can\'t send CBC.</string>
+    <string name="setting_notify_encrypted_text">Encrypted messages in notifications</string>
+    <string name="setting_notify_encrypted_text_desc">On: a notification for a FiSH or Off-the-Record message shows its text, as for any other message. Off: it says Encrypted message, so the text isn\'t shown on the lock screen, on a watch or to apps that can read notifications.</string>
     <string name="setting_otr_answer">Off-the-Record from someone new</string>
     <string name="setting_otr_answer_desc">When someone whose fingerprint you haven\'t checked or verified asks for an Off-the-Record conversation. Answering tells them you use Off-the-Record and gives them your key. Anyone you\'ve verified is always answered.</string>
     <string name="otr_answer_ask">Ask</string>

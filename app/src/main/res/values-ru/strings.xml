@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">Спрашивать перед открытием ссылок IRC</string>
     <string name="setting_accept_fish_ecb">Читать сообщения FiSH в старом режиме ECB</string>
     <string name="setting_accept_fish_ecb_desc">По умолчанию выключено. ECB выдаёт повторы частей сообщения и не замечает переставленных блоков, поэтому такие сообщения показываются как отклонённые. Heidrun всегда отправляет в более надёжном режиме CBC. Включайте только для того, чей клиент не умеет отправлять CBC.</string>
+    <string name="setting_notify_encrypted_text">Зашифрованные сообщения в уведомлениях</string>
+    <string name="setting_notify_encrypted_text_desc">Вкл.: уведомление о сообщении FiSH или Off-the-Record показывает его текст, как у любого другого сообщения. Выкл.: в нём только «Зашифрованное сообщение», чтобы текст не появлялся на экране блокировки, на часах и в приложениях, которые могут читать уведомления.</string>
     <string name="setting_otr_answer">Off-the-Record от нового собеседника</string>
     <string name="setting_otr_answer_desc">Когда разговор Off-the-Record просит тот, чей отпечаток вы не сверили и не проверили. Ответ показывает, что вы пользуетесь Off-the-Record, и передаёт ваш ключ. Тем, кого вы проверили, ответ идёт всегда.</string>
     <string name="otr_answer_ask">Спрашивать</string>

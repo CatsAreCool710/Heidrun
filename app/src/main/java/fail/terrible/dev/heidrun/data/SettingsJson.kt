@@ -394,6 +394,9 @@ internal object SettingsJson {
                     // Asking for everyone, settings saved before it included: answering shows your key.
                     otrAnswer = runCatching { fail.terrible.dev.heidrun.crypto.OtrAnswer.valueOf(o.optString("otrAnswer", "ASK")) }
                         .getOrDefault(fail.terrible.dev.heidrun.crypto.OtrAnswer.ASK),
+                    // On in settings saved before it was there, as notifications showed the text
+                    // until 1.9.9; a new install gets EncryptionChoices' own default, off.
+                    notifyEncryptedText = o.optBoolean("notifyEncryptedText", true),
                 ),
                 logEncrypted = o.optBoolean("logEncrypted", false),
                 colorizeNicks = o.optBoolean("colorizeNicks", true),
@@ -681,6 +684,7 @@ internal object SettingsJson {
         o.put("scriptsReadEncrypted", s.scriptsReadEncrypted)
         o.put("acceptFishEcb", s.encryption.acceptFishEcb)
         o.put("otrAnswer", s.encryption.otrAnswer.name)
+        o.put("notifyEncryptedText", s.encryption.notifyEncryptedText)
         o.put("logEncrypted", s.logEncrypted)
         o.put("colorizeNicks", s.colorizeNicks)
         o.put("showNickIcons", s.showNickIcons)

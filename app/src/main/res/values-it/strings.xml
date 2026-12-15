@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">Chiedi prima di aprire i link IRC</string>
     <string name="setting_accept_fish_ecb">Leggi i messaggi FiSH nella vecchia modalità ECB</string>
     <string name="setting_accept_fish_ecb_desc">Disattivato per impostazione predefinita. ECB rivela quando parti di un messaggio si ripetono e non rileva blocchi scambiati, quindi questi messaggi sono mostrati come rifiutati. Heidrun invia sempre nella più sicura modalità CBC. Attivalo solo per chi ha un client che non sa inviare CBC.</string>
+    <string name="setting_notify_encrypted_text">Messaggi cifrati nelle notifiche</string>
+    <string name="setting_notify_encrypted_text_desc">Attivo: la notifica di un messaggio FiSH o Off-the-Record ne mostra il testo, come per ogni altro messaggio. Disattivo: dice solo Messaggio cifrato, così il testo non compare nella schermata di blocco, su un orologio o nelle app che possono leggere le notifiche.</string>
     <string name="setting_otr_answer">Off-the-Record da qualcuno di nuovo</string>
     <string name="setting_otr_answer_desc">Quando qualcuno di cui non hai controllato né verificato l\'impronta chiede una conversazione Off-the-Record. Rispondere gli dice che usi Off-the-Record e gli dà la tua chiave. A chi hai verificato si risponde sempre.</string>
     <string name="otr_answer_ask">Chiedi</string>

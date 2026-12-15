@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">打开 IRC 链接前询问</string>
     <string name="setting_accept_fish_ecb">读取旧 ECB 模式的 FiSH 消息</string>
     <string name="setting_accept_fish_ecb_desc">默认关闭。ECB 会暴露消息中重复的部分，也察觉不到被调换的分组，因此这类消息显示为已拒绝。Heidrun 始终用更安全的 CBC 模式发送。只有在对方客户端无法发送 CBC 时才打开。</string>
+    <string name="setting_notify_encrypted_text">通知中的加密消息</string>
+    <string name="setting_notify_encrypted_text_desc">开：FiSH 或 Off-the-Record 消息的通知像其他消息一样显示内容。关：只显示“加密消息”，内容不会出现在锁屏、手表或可读取通知的应用中。</string>
     <string name="setting_otr_answer">来自新联系人的 Off-the-Record</string>
     <string name="setting_otr_answer_desc">当你未核对或验证过指纹的人请求 Off-the-Record 对话时。回应会让对方知道你在使用 Off-the-Record，并给出你的密钥。你已验证的人总会得到回应。</string>
     <string name="otr_answer_ask">询问</string>

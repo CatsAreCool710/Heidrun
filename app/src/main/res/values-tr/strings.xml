@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">IRC bağlantılarını açmadan önce sor</string>
     <string name="setting_accept_fish_ecb">Eski ECB modundaki FiSH mesajlarını oku</string>
     <string name="setting_accept_fish_ecb_desc">Varsayılan olarak kapalı. ECB bir mesajın parçaları tekrarlandığında bunu belli eder ve yer değiştirmiş blokları fark etmez, bu yüzden bu tür mesajlar reddedilmiş olarak gösterilir. Heidrun her zaman daha güvenli CBC modunda gönderir. Yalnızca istemcisi CBC gönderemeyen biri için aç.</string>
+    <string name="setting_notify_encrypted_text">Bildirimlerde şifreli mesajlar</string>
+    <string name="setting_notify_encrypted_text_desc">Açık: FiSH veya Off-the-Record mesajının bildirimi, diğer mesajlarda olduğu gibi metnini gösterir. Kapalı: yalnızca Şifreli mesaj der; böylece metin kilit ekranında, saatte ya da bildirimleri okuyabilen uygulamalarda görünmez.</string>
     <string name="setting_otr_answer">Yeni birinden Off-the-Record</string>
     <string name="setting_otr_answer_desc">Parmak izini kontrol etmediğin ya da doğrulamadığın biri Off-the-Record konuşması istediğinde. Yanıt vermek Off-the-Record kullandığını gösterir ve anahtarını verir. Doğruladığın kişilere her zaman yanıt verilir.</string>
     <string name="otr_answer_ask">Sor</string>

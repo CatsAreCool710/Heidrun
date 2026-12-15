@@ -394,6 +394,11 @@ data class EncryptionChoices(
     val acceptFishEcb: Boolean = false,
     /** Off-the-Record from someone new: asked about, answered automatically, or not answered. */
     val otrAnswer: fail.terrible.dev.heidrun.crypto.OtrAnswer = fail.terrible.dev.heidrun.crypto.OtrAnswer.ASK,
+    /**
+     * A FiSH or Off-the-Record message's text in its notification. Off, it says "Encrypted
+     * message", so the text isn't on the lock screen, a watch or other apps that read notifications.
+     */
+    val notifyEncryptedText: Boolean = false,
 )
 
 data class UiSettings(

@@ -145,6 +145,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - When reading the stored strict transport security policies failed for a moment, they were taken for none, and the next one learned was saved in place of them all, so a server held to TLS could be connected to without it again. Your own metadata, such as an avatar, was lost the same way. What couldn't be read is now read again before anything is saved over it.
 - When your saved Off-the-Record key couldn't be read, as after Android's keystore loses its key, a new one was made without a word, and the people you had verified were forgotten the same way. Both are said now, at once and in each network's server buffer, so you know to tell people and verify them again.
 - A saved server, proxy or NickServ password that couldn't be read again, as after Android's keystore loses its key, was removed without a word, and connecting went on without it; only a SASL password was said. Each is said now, at once and in the network's server buffer, so you know to enter it again.
+- A notification for a FiSH or Off-the-Record message showed its text, where Android shows it on the lock screen, on a watch and to apps that can read notifications, though logs and push hold encrypted messages back. It says Encrypted message now, unless **Encrypted messages in notifications**, in Settings, Privacy, is on; it's on for Heidrun installed before this version, which keeps showing the text as it did.
 
 ## [1.9.8] 2026-12-10
 ### Added

@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">Pytaj przed otwarciem linków IRC</string>
     <string name="setting_accept_fish_ecb">Czytaj wiadomości FiSH w starym trybie ECB</string>
     <string name="setting_accept_fish_ecb_desc">Domyślnie wyłączone. ECB zdradza, gdy części wiadomości się powtarzają, i nie wykrywa zamienionych bloków, więc takie wiadomości są pokazywane jako odrzucone. Heidrun zawsze wysyła w bezpieczniejszym trybie CBC. Włącz tylko dla kogoś, czyj klient nie umie wysyłać CBC.</string>
+    <string name="setting_notify_encrypted_text">Zaszyfrowane wiadomości w powiadomieniach</string>
+    <string name="setting_notify_encrypted_text_desc">Wł.: powiadomienie o wiadomości FiSH lub Off-the-Record pokazuje jej treść, jak przy każdej innej wiadomości. Wył.: mówi tylko Zaszyfrowana wiadomość, więc treść nie pojawia się na ekranie blokady, na zegarku ani w aplikacjach, które mogą czytać powiadomienia.</string>
     <string name="setting_otr_answer">Off-the-Record od nowej osoby</string>
     <string name="setting_otr_answer_desc">Gdy ktoś, czyjego odcisku nie sprawdzono ani nie zweryfikowano, prosi o rozmowę Off-the-Record. Odpowiedź zdradza, że używasz Off-the-Record, i przekazuje twój klucz. Osobom zweryfikowanym zawsze się odpowiada.</string>
     <string name="otr_answer_ask">Pytaj</string>

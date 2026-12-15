@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">IRC 링크를 열기 전에 묻기</string>
     <string name="setting_accept_fish_ecb">이전 ECB 방식의 FiSH 메시지 읽기</string>
     <string name="setting_accept_fish_ecb_desc">기본은 꺼짐. ECB는 메시지 일부가 반복되면 드러나고 블록이 바뀐 것도 알아채지 못해, 그런 메시지는 거부됨으로 표시됩니다. Heidrun은 항상 더 안전한 CBC 방식으로 보냅니다. 상대 클라이언트가 CBC를 못 보낼 때만 켜세요.</string>
+    <string name="setting_notify_encrypted_text">알림의 암호화된 메시지</string>
+    <string name="setting_notify_encrypted_text_desc">켜짐: FiSH 또는 Off-the-Record 메시지의 알림에 다른 메시지처럼 내용을 표시합니다. 꺼짐: ‘암호화된 메시지’라고만 표시하여 내용이 잠금 화면, 시계, 알림을 읽을 수 있는 앱에 나타나지 않습니다.</string>
     <string name="setting_otr_answer">새 상대의 Off-the-Record</string>
     <string name="setting_otr_answer_desc">지문을 확인하거나 검증하지 않은 상대가 Off-the-Record 대화를 요청할 때입니다. 응답하면 Off-the-Record를 쓴다는 사실이 알려지고 내 키가 전달됩니다. 검증한 상대에게는 항상 응답합니다.</string>
     <string name="otr_answer_ask">묻기</string>

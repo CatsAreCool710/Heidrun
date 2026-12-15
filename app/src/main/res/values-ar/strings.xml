@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">السؤال قبل فتح روابط IRC</string>
     <string name="setting_accept_fish_ecb">قراءة رسائل FiSH بنمط ECB القديم</string>
     <string name="setting_accept_fish_ecb_desc">متوقف افتراضيًا. يكشف ECB تكرار أجزاء الرسالة ولا يكشف تبديل الكتل، لذا تُعرض هذه الرسائل مرفوضة. يرسل Heidrun دائمًا بنمط CBC الأكثر أمانًا. شغّله فقط لمن لا يستطيع عميله إرسال CBC.</string>
+    <string name="setting_notify_encrypted_text">الرسائل المشفرة في الإشعارات</string>
+    <string name="setting_notify_encrypted_text_desc">مفعّل: يعرض إشعار رسالة FiSH أو Off-the-Record نصها مثل أي رسالة أخرى. متوقف: يقول «رسالة مشفّرة» فقط، فلا يظهر النص على شاشة القفل أو على ساعة أو للتطبيقات التي يمكنها قراءة الإشعارات.</string>
     <string name="setting_otr_answer">Off-the-Record من شخص جديد</string>
     <string name="setting_otr_answer_desc">عندما يطلب محادثة Off-the-Record شخصٌ لم تتحقق من بصمته. الرد يخبره بأنك تستخدم Off-the-Record ويعطيه مفتاحك. من تحققت منهم يُرد عليهم دائمًا.</string>
     <string name="otr_answer_ask">اسألني</string>

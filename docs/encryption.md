@@ -56,6 +56,10 @@ Scripts are kept out of encrypted channels and queries to start with: they see n
 
 Messages in encrypted channels and queries are kept out of the kept history and the chat logs to start with, so they won't be there when you scroll back after reopening Heidrun, though a server or bouncer that keeps history can still send them again. To keep them, turn on **Keep encrypted messages** in Settings, History and logs; they're then kept as readable text, like any other, and anyone who gets hold of your history or logs can read them.
 
+## Notifications and encrypted buffers
+
+A notification for a message in an encrypted channel or query says Encrypted message to start with, in place of its text, so what was said isn't shown on the lock screen, on a watch, or to apps that can read your notifications. To see the text there, turn on **Encrypted messages in notifications** in Settings, Privacy. Heidrun installed before version 1.9.9 keeps showing the text, as it did, until you turn it off.
+
 ## How it works
 
 Off-the-Record is described in the [OTR version 3 protocol](https://otr.cypherpunks.ca/Protocol-v3-4.1.1.html), for anyone who wants to check it.

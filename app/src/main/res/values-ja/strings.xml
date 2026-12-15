@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">IRC リンクを開く前に確認</string>
     <string name="setting_accept_fish_ecb">古い ECB モードの FiSH メッセージを読む</string>
     <string name="setting_accept_fish_ecb_desc">既定はオフ。ECB はメッセージの一部が繰り返すと分かってしまい、ブロックの入れ替えも見抜けないため、そうしたメッセージは拒否として表示します。Heidrun は常により安全な CBC モードで送ります。CBC を送れないクライアントの相手のときだけオンにしてください。</string>
+    <string name="setting_notify_encrypted_text">通知内の暗号化メッセージ</string>
+    <string name="setting_notify_encrypted_text_desc">オン: FiSH や Off-the-Record のメッセージの通知に、他のメッセージと同じく本文を表示します。オフ: 「暗号化されたメッセージ」とだけ表示し、本文がロック画面、腕時計、通知を読めるアプリに表示されないようにします。</string>
     <string name="setting_otr_answer">新しい相手からの Off-the-Record</string>
     <string name="setting_otr_answer_desc">フィンガープリントを確認も検証もしていない相手が Off-the-Record の会話を求めたときの動作です。応答すると、Off-the-Record を使っていることが相手に分かり、あなたの鍵が渡ります。検証済みの相手にはいつも応答します。</string>
     <string name="otr_answer_ask">確認する</string>

@@ -133,4 +133,28 @@ class VmNotificationsTest : VmTest() {
         h.hear(":alice!a@h PRIVMSG #c :me: over here")
         assertTrue(h.notifications().toString(), h.notified("over here"))
     }
+    /** alice's private message, in FiSH under a key you share, with Heidrun in the background. */
+    private fun anEncryptedPrivateMessage(settings: UiSettings.() -> UiSettings = { this }): VmHarness {
+        val h = app(settings = settings)
+        h.vm.setE2eBlowfishPassphrase(h.netId, "alice", "sekrit key")
+        h.background()
+        val line = fail.terrible.dev.heidrun.crypto.BlowfishCipher("sekrit key".toByteArray()).encrypt("meet at noon", "alice", "alice")
+        h.hear(":alice!a@h PRIVMSG me :$line")
+        // Read and shown in the conversation.
+        assertTrue(h.lines("alice").toString(), h.lines("alice").any { "meet at noon" in it })
+        return h
+    }
+
+    @Test
+    fun anEncryptedMessagesTextIsntInItsNotification() {
+        val h = anEncryptedPrivateMessage()
+        assertTrue(h.notifications().toString(), h.notified(h.ctx.getString(R.string.push_encrypted)))
+        assertFalse(h.notifications().toString(), h.notified("meet at noon"))
+    }
+
+    @Test
+    fun anEncryptedMessagesTextIsInItsNotificationWhenAskedFor() {
+        val h = anEncryptedPrivateMessage { copy(encryption = encryption.copy(notifyEncryptedText = true)) }
+        assertTrue(h.notifications().toString(), h.notified("meet at noon"))
+    }
 }

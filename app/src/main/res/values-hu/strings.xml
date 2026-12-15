@@ -2033,6 +2033,8 @@
     <string name="setting_confirm_irc_links">Kérdezzen IRC-hivatkozások megnyitása előtt</string>
     <string name="setting_accept_fish_ecb">FiSH-üzenetek olvasása a régi ECB módban</string>
     <string name="setting_accept_fish_ecb_desc">Alapból ki. Az ECB elárulja, ha egy üzenet részei ismétlődnek, és nem veszi észre a felcserélt blokkokat, ezért az ilyen üzenetek elutasítottként jelennek meg. A Heidrun mindig a biztonságosabb CBC módban küld. Csak olyan miatt kapcsold be, akinek a kliense nem tud CBC-t küldeni.</string>
+    <string name="setting_notify_encrypted_text">Titkosított üzenetek az értesítésekben</string>
+    <string name="setting_notify_encrypted_text_desc">Be: egy FiSH- vagy Off-the-Record-üzenet értesítése megmutatja a szövegét, mint bármely más üzeneté. Ki: csak annyit ír, hogy Titkosított üzenet, így a szöveg nem jelenik meg a lezárási képernyőn, az órán vagy az értesítéseket olvasó alkalmazásokban.</string>
     <string name="setting_otr_answer">Off-the-Record új személytől</string>
     <string name="setting_otr_answer_desc">Amikor valaki, akinek az ujjlenyomatát nem nézted meg és nem ellenőrizted, Off-the-Record beszélgetést kér. A válasz elárulja, hogy Off-the-Recordot használsz, és megkapja a kulcsodat. Akit ellenőriztél, az mindig választ kap.</string>
     <string name="otr_answer_ask">Rákérdezés</string>

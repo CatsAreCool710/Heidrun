@@ -95,6 +95,11 @@ item(key = "accept_fish_ecb") {
         onUpdate { copy(encryption = encryption.copy(acceptFishEcb = !encryption.acceptFishEcb)) }
     }
 }
+item(key = "notify_encrypted_text") {
+    SettingToggle(stringResource(R.string.setting_notify_encrypted_text), s.encryption.notifyEncryptedText, description = stringResource(R.string.setting_notify_encrypted_text_desc)) {
+        onUpdate { copy(encryption = encryption.copy(notifyEncryptedText = !encryption.notifyEncryptedText)) }
+    }
+}
 // Beside the other encryption choice: what Off-the-Record does when someone new asks for it.
 item(key = "otr_answer") {
     Column(Modifier.fillMaxWidth()) {

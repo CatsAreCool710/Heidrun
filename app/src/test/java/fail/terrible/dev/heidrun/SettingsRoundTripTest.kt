@@ -165,6 +165,13 @@ class SettingsRoundTripTest {
     }
 
     @Test
+    fun encryptedTextStaysInNotificationsInSettingsSavedBeforeTheChoice() {
+        // Notifications showed it until there was a choice: an install in use keeps that.
+        assertEquals(true, SettingsJson.parseSettings("""{"acceptFishEcb":false}""").encryption.notifyEncryptedText)
+        assertEquals(false, UiSettings().encryption.notifyEncryptedText)
+    }
+
+    @Test
     fun defaultsReadBackAsDefaults() {
         val d = UiSettings()
         assertEquals(d, SettingsJson.parseSettings(SettingsJson.toSettingsJson(d).toString()))

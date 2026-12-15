@@ -903,7 +903,8 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
             )
             null
         }
-        is fail.terrible.dev.heidrun.data.SecretStore.SecretResult.NotSet -> null
+        is fail.terrible.dev.heidrun.data.SecretStore.SecretResult.NotSet,
+        is fail.terrible.dev.heidrun.data.SecretStore.SecretResult.Unavailable -> null
     }
     val serverPassword = secrets.server
     val proxyPassword = secrets.proxy

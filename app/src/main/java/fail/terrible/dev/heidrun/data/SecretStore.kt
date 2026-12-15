@@ -92,11 +92,15 @@ class SecretStore(private val ctx: Context) {
         return false
     }
 
+    /** One at a time, so two first secrets can't each make a key, the second over the first. */
+    @Synchronized
     private fun getOrCreateKey(): SecretKey {
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        val existing = runCatching { ks.getKey(keyAlias, null) }.getOrNull()
-        if (existing is SecretKey) return existing
-        return createKey()
+        // Made only when there's none. A key that's there but can't be had this time, as a busy
+        // Keystore can fail, would otherwise be replaced for good, and every secret with it.
+        if (!ks.containsAlias(keyAlias)) return createKey()
+        return ks.getKey(keyAlias, null) as? SecretKey
+            ?: throw java.security.KeyStoreException("The key for secrets couldn't be read")
     }
 
     private fun encryptToB64(plain: ByteArray): String {
@@ -124,25 +128,55 @@ class SecretStore(private val ctx: Context) {
         throw IllegalStateException("Unable to encrypt secret")
     }
 
-    private fun decryptFromB64(enc: String): ByteArray? {
+    /** What reading a secret gave: its bytes, nothing ever again, or nothing this time. */
+    private sealed class Read {
+        class Ok(val bytes: ByteArray) : Read()
+        /** Its key is gone, or it's damaged: it can never be read. */
+        data object Lost : Read()
+        /** The Keystore failed this time, and may not next time. */
+        data object Failed : Read()
+    }
+
+    private fun read(enc: String): Read {
         val parts = enc.split(":", limit = 2)
-        if (parts.size != 2) return null
-        val iv = runCatching { Base64.decode(parts[0], Base64.NO_WRAP) }.getOrNull() ?: return null
-        val ct = runCatching { Base64.decode(parts[1], Base64.NO_WRAP) }.getOrNull() ?: return null
+        if (parts.size != 2) return Read.Lost
+        val iv = runCatching { Base64.decode(parts[0], Base64.NO_WRAP) }.getOrNull() ?: return Read.Lost
+        val ct = runCatching { Base64.decode(parts[1], Base64.NO_WRAP) }.getOrNull() ?: return Read.Lost
 
         return try {
             val key = getOrCreateKey()
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
             val spec = GCMParameterSpec(128, iv)
             cipher.init(Cipher.DECRYPT_MODE, key, spec)
-            cipher.doFinal(ct)
+            Read.Ok(cipher.doFinal(ct))
         } catch (t: Throwable) {
-            // If the key was invalidated, drop it so subsequent stores regenerate cleanly.
-            if (t is InvalidKeyException || isKeyPermanentlyInvalidated(t)) {
-                deleteKey()
+            when {
+                // If the key was invalidated, drop it so subsequent stores regenerate cleanly.
+                t is InvalidKeyException || isKeyPermanentlyInvalidated(t) -> {
+                    deleteKey()
+                    Read.Lost
+                }
+                // Encrypted with a key that has since been replaced, or damaged.
+                t is javax.crypto.AEADBadTagException -> Read.Lost
+                else -> Read.Failed
             }
+        }
+    }
+
+    private fun decryptFromB64(enc: String): ByteArray? = (read(enc) as? Read.Ok)?.bytes
+
+    /**
+     * The secret [enc], or null: with [drop] called when it can never be read, as ciphertext
+     * without a usable key (restores / invalidation) would otherwise fail forever. One the Keystore
+     * failed to read this time is kept, to be read next time.
+     */
+    private inline fun readOrDrop(enc: String, drop: () -> Unit): ByteArray? = when (val r = read(enc)) {
+        is Read.Ok -> r.bytes
+        Read.Lost -> {
+            drop()
             null
         }
+        Read.Failed -> null
     }
 
     /**
@@ -158,24 +192,25 @@ class SecretStore(private val ctx: Context) {
          * Network Settings.
          */
         data object KeystoreInvalidated : SecretResult()
+        /** It's saved, but the Keystore couldn't be used just now. Kept, to be tried again. */
+        data object Unavailable : SecretResult()
     }
 
     fun getSaslPasswordResult(networkId: String): SecretResult {
         val enc = prefs.getString("sasl:$networkId", null) ?: return SecretResult.NotSet
-        val bytes = decryptFromB64(enc) ?: run {
-            clearSaslPassword(networkId)
-            return SecretResult.KeystoreInvalidated
+        return when (val r = read(enc)) {
+            is Read.Ok -> SecretResult.Value(r.bytes.toString(Charsets.UTF_8))
+            Read.Lost -> {
+                clearSaslPassword(networkId)
+                SecretResult.KeystoreInvalidated
+            }
+            Read.Failed -> SecretResult.Unavailable
         }
-        return SecretResult.Value(bytes.toString(Charsets.UTF_8))
     }
 
     fun getSaslPassword(networkId: String): String? {
         val enc = prefs.getString("sasl:$networkId", null) ?: return null
-        val bytes = decryptFromB64(enc) ?: run {
-            // Ciphertext without a usable key (restores / invalidation) would otherwise fail forever.
-            clearSaslPassword(networkId)
-            return null
-        }
+        val bytes = readOrDrop(enc) { clearSaslPassword(networkId) } ?: return null
         return bytes.toString(Charsets.UTF_8)
     }
 
@@ -189,10 +224,7 @@ class SecretStore(private val ctx: Context) {
 
     fun getServerPassword(networkId: String): String? {
         val enc = prefs.getString("pass:$networkId", null) ?: return null
-        val bytes = decryptFromB64(enc) ?: run {
-            clearServerPassword(networkId)
-            return null
-        }
+        val bytes = readOrDrop(enc) { clearServerPassword(networkId) } ?: return null
         return bytes.toString(Charsets.UTF_8)
     }
 
@@ -210,10 +242,7 @@ class SecretStore(private val ctx: Context) {
      */
     fun getProxyPassword(networkId: String): String? {
         val enc = prefs.getString("proxypass:$networkId", null) ?: return null
-        val bytes = decryptFromB64(enc) ?: run {
-            clearProxyPassword(networkId)
-            return null
-        }
+        val bytes = readOrDrop(enc) { clearProxyPassword(networkId) } ?: return null
         return bytes.toString(Charsets.UTF_8)
     }
 
@@ -228,10 +257,7 @@ class SecretStore(private val ctx: Context) {
     /** The NickServ password, sent as IDENTIFY on connecting; stored encrypted like the others. */
     fun getNickServPassword(networkId: String): String? {
         val enc = prefs.getString("nickservpass:$networkId", null) ?: return null
-        val bytes = decryptFromB64(enc) ?: run {
-            clearNickServPassword(networkId)
-            return null
-        }
+        val bytes = readOrDrop(enc) { clearNickServPassword(networkId) } ?: return null
         return bytes.toString(Charsets.UTF_8)
     }
 

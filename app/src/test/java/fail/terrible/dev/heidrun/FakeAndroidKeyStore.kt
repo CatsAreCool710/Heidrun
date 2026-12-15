@@ -43,8 +43,17 @@ import javax.crypto.spec.SecretKeySpec
 internal object FakeAndroidKeyStore {
     private val keys = ConcurrentHashMap<String, Key>()
 
+    /** How many of the next key reads fail, as a busy keystore's can, the key still there. */
+    @Volatile var failingReads = 0
+
     class Store : KeyStoreSpi() {
-        override fun engineGetKey(alias: String, password: CharArray?): Key? = keys[alias]
+        override fun engineGetKey(alias: String, password: CharArray?): Key? {
+            if (failingReads > 0) {
+                failingReads--
+                throw java.security.UnrecoverableKeyException("Keystore busy")
+            }
+            return keys[alias]
+        }
         override fun engineGetCertificateChain(alias: String): Array<Certificate>? = null
         override fun engineGetCertificate(alias: String): Certificate? = null
         override fun engineGetCreationDate(alias: String): Date? = if (keys.containsKey(alias)) Date() else null

@@ -501,13 +501,24 @@ private fun NetworkDetailPane(
 
         HorizontalDivider()
 
+        // Deleting takes its passwords, keys and certificate too, for good, so it's asked first.
+        var deleting by remember(profile.id) { mutableStateOf(false) }
         KitButton(
             label = stringResource(R.string.delete),
-            onClick = { onDelete(profile.id); onActionTaken() },
+            onClick = { deleting = true },
             modifier = Modifier.fillMaxWidth(),
             destructive = true,
             icon = Icons.Default.Delete,
         )
+        if (deleting) {
+            ConfirmDialog(
+                title = stringResource(R.string.network_delete_title, profile.name),
+                body = stringResource(R.string.network_delete_body),
+                confirmLabel = stringResource(R.string.delete),
+                onConfirm = { deleting = false; onDelete(profile.id); onActionTaken() },
+                onDismiss = { deleting = false },
+            )
+        }
 
         Spacer(Modifier.height(24.dp))
     }

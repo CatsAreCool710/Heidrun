@@ -3793,4 +3793,6 @@
     <string name="vm_not_saved">Your change couldn\'t be saved. Try again in a moment.</string>
     <string name="vm_network_name_taken">Another network is already called %1$s. Give this one a name of its own.</string>
     <string name="vm_networks_renamed">Renamed, as another network already had the name: %1$s</string>
+    <string name="network_delete_title">Delete %1$s?</string>
+    <string name="network_delete_body">The network, with its saved passwords, encryption keys and client certificate, is deleted from this phone. Its logs and kept history stay. This can\'t be undone.</string>
 </resources>

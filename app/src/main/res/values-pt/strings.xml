@@ -3805,4 +3805,6 @@
     <string name="vm_not_saved">Não foi possível guardar a alteração. Tente novamente daqui a pouco.</string>
     <string name="vm_network_name_taken">Já existe outra rede chamada %1$s. Dê a esta um nome próprio.</string>
     <string name="vm_networks_renamed">Mudou de nome, pois outra rede já tinha esse nome: %1$s</string>
+    <string name="network_delete_title">Excluir %1$s?</string>
+    <string name="network_delete_body">A rede é excluída deste telefone, com as senhas salvas, as chaves de criptografia e o certificado de cliente. Os registros e o histórico guardado ficam. Não pode ser desfeito.</string>
 </resources>

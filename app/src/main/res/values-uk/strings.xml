@@ -3805,4 +3805,6 @@
     <string name="vm_not_saved">Не вдалося зберегти зміну. Спробуйте ще раз за хвилину.</string>
     <string name="vm_network_name_taken">Інша мережа вже називається %1$s. Дайте цій мережі власну назву.</string>
     <string name="vm_networks_renamed">Перейменовано, бо інша мережа вже має цю назву: %1$s</string>
+    <string name="network_delete_title">Видалити %1$s?</string>
+    <string name="network_delete_body">Мережу буде видалено з цього телефона разом зі збереженими паролями, ключами шифрування та клієнтським сертифікатом. Її журнали та збережена історія залишаться. Це не можна скасувати.</string>
 </resources>

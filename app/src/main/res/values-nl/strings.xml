@@ -3805,4 +3805,6 @@
     <string name="vm_not_saved">Kon de wijziging niet opslaan. Probeer het zo opnieuw.</string>
     <string name="vm_network_name_taken">Een ander netwerk heet al %1$s. Geef dit netwerk een eigen naam.</string>
     <string name="vm_networks_renamed">Hernoemd, omdat een ander netwerk al zo heet: %1$s</string>
+    <string name="network_delete_title">%1$s verwijderen?</string>
+    <string name="network_delete_body">Het netwerk wordt van deze telefoon verwijderd, met zijn opgeslagen wachtwoorden, versleutelingssleutels en clientcertificaat. Zijn logs en bewaarde geschiedenis blijven. Dit kan niet ongedaan worden.</string>
 </resources>

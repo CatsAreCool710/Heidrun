@@ -3805,4 +3805,6 @@
     <string name="vm_not_saved">変更を保存できませんでした。少し待ってからもう一度お試しください。</string>
     <string name="vm_network_name_taken">%1$s という名前のネットワークがすでにあります。このネットワークには別の名前を付けてください。</string>
     <string name="vm_networks_renamed">同じ名前のネットワークがすでにあるため、名前を変更しました: %1$s</string>
+    <string name="network_delete_title">%1$s を削除しますか?</string>
+    <string name="network_delete_body">ネットワークが、保存したパスワード、暗号鍵、クライアント証明書とともにこのスマートフォンから削除されます。ログと保存した履歴は残ります。元に戻せません。</string>
 </resources>

@@ -3805,4 +3805,6 @@
     <string name="vm_not_saved">تعذّر حفظ التغيير. حاول مرة أخرى بعد قليل.</string>
     <string name="vm_network_name_taken">توجد شبكة أخرى باسم %1$s. اختر لهذه الشبكة اسمًا خاصًا بها.</string>
     <string name="vm_networks_renamed">أُعيدت التسمية، إذ توجد شبكة أخرى بالاسم نفسه: %1$s</string>
+    <string name="network_delete_title">حذف %1$s؟</string>
+    <string name="network_delete_body">تُحذف الشبكة من هذا الهاتف، مع كلمات المرور المحفوظة ومفاتيح التشفير وشهادة العميل. تبقى سجلاتها والتاريخ المحفوظ. لا يمكن التراجع عن ذلك.</string>
 </resources>

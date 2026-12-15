@@ -3805,4 +3805,6 @@
     <string name="vm_not_saved">Impossible d’enregistrer la modification. Réessayez dans un instant.</string>
     <string name="vm_network_name_taken">Un autre réseau s\'appelle déjà %1$s. Donnez à celui-ci un nom qui lui est propre.</string>
     <string name="vm_networks_renamed">Renommé, car un autre réseau porte déjà ce nom : %1$s</string>
+    <string name="network_delete_title">Supprimer %1$s ?</string>
+    <string name="network_delete_body">Le réseau est supprimé de ce téléphone, avec ses mots de passe enregistrés, ses clés de chiffrement et son certificat client. Ses journaux et l’historique conservé restent. C’est irréversible.</string>
 </resources>

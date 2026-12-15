@@ -1271,6 +1271,9 @@ fun IrcViewModel.exitApp(afterwards: (() -> Unit)? = null) {
     if (afterwards != null) {
         appScope.launch {
             withTimeoutOrNull(2_000L) { quitting.forEach { it.join() } }
+            // Log lines waiting to be written, after those still queued on the log's own lane,
+            // go to disk before the process ends: they're written out every few seconds.
+            withTimeoutOrNull(2_000L) { withContext(logLane) { runCatching { logs.flushAll() } } }
             withContext(Dispatchers.Main) { runCatching { afterwards() } }
         }
     }

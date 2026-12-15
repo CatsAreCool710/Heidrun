@@ -375,6 +375,22 @@ class VmConnectionMoreTest : VmTest() {
     }
 
     @Test
+    fun exitWritesOutTheLogsFirst() {
+        val h = app { copy(loggingEnabled = true) }
+        h.join("#c", "bob")
+        // Lines in quick succession wait in memory to be written out together.
+        h.hear(":bob!b@h PRIVMSG #c :first")
+        h.hear(":bob!b@h PRIVMSG #c :second")
+        h.waitFor { "second" in h.lines("#c") }
+        val log = java.io.File(java.io.File(java.io.File(h.ctx.filesDir, "logs"), h.vm.logs.networkDirName("Test")), "#c.txt")
+        var atExit: String? = null
+        // What comes after, as ending the process does, finds them written.
+        h.vm.exitApp { atExit = if (log.exists()) log.readText() else "" }
+        h.waitFor { atExit != null }
+        assertTrue(atExit, "second" in atExit!!)
+    }
+
+    @Test
     fun whatCountsAsTheLocalNetwork() {
         val h = app()
         for (lan in listOf("192.168.1.5", "10.0.0.1", "172.16.4.4", "[fe80::1%wlan0]", "fd00::1", "printer.local", "printer.local."))

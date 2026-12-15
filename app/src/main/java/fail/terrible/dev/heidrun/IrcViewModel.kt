@@ -973,7 +973,7 @@ class IrcViewModel(
         java.util.concurrent.ConcurrentHashMap()
 
     /**
-     * Pending DCC RESUME requests *we* sent, keyed by `peer.lowercase()|baseName|size`.
+     * Pending DCC RESUME requests *we* sent, keyed by `netId|peer.lowercase()|baseName|size`.
      * Completes when the peer replies with DCC ACCEPT confirming the offset.
      */
     internal val pendingResumeRequests: MutableMap<String, CompletableDeferred<DccAccept>> =

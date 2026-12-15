@@ -110,6 +110,21 @@ class VmDccResumeTest : VmTest() {
     }
 
     @Test
+    fun anAcceptFromTheSameNickOnAnotherNetworkIsntTaken() {
+        val h = dcc()
+        val kept = h.keptPart(4)
+        h.ctcp("DCC SEND notes.bin 2130706433 0 10 77")
+        h.vm.acceptDccResume(h.vm.state.value.dccOffers.single())
+        h.sent { it == "PRIVMSG bob :\u0001DCC RESUME notes.bin 0 4 77\u0001" }
+        // Someone else called bob, on another network, answers first with an offset of his own.
+        h.vm.handleMessageEvent("elsewhere", IrcEvent.DccAcceptResponse("bob", DccAccept("notes.bin", 0, 2, 77)))
+        h.ctcp("DCC ACCEPT notes.bin 0 4 77")
+        h.bobSends(whole.copyOfRange(4, 10))
+        assertEquals(4L, h.incoming().resumeOffset)
+        assertArrayEquals(whole, kept.readBytes())
+    }
+
+    @Test
     fun withNothingKeptItsAFreshTransfer() {
         val h = dcc()
         h.ctcp("DCC SEND notes.bin 2130706433 0 10 77")

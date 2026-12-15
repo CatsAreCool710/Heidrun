@@ -163,12 +163,12 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val a = ev.accept
             val baseName = a.filename.substringAfterLast('/').substringAfterLast('\\')
             if (isIgnoredSender(netId, ev.from, IgnoreType.DCC)) return
-            // The pending map is keyed by (peer, basename, size). We don't have `size`
-            // in the ACCEPT payload, so we have to look up by (peer, basename) and
-            // tolerate at most one match per peer/basename at a time. Realistically
+            // The pending map is keyed by (network, peer, basename, size). We don't have
+            // `size` in the ACCEPT payload, so we have to look up by (network, peer, basename)
+            // and tolerate at most one match per peer/basename at a time. Realistically
             // a user never has two distinct in-flight RESUME requests for the same
-            // basename from the same peer.
-            val prefix = "${ev.from.lowercase()}|$baseName|"
+            // basename from the same peer. The network, as the same nick elsewhere is someone else.
+            val prefix = "$netId|${ev.from.lowercase()}|$baseName|"
             val key = pendingResumeRequests.keys.firstOrNull { it.startsWith(prefix) }
             if (key != null) {
                 pendingResumeRequests[key]?.complete(a)

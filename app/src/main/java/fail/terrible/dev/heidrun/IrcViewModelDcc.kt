@@ -286,7 +286,7 @@ internal suspend fun IrcViewModel.negotiateResumeOrZero(
     timeoutMs: Long = 10_000L,
 ): Long {
     val baseName = offer.filename.substringAfterLast('/').substringAfterLast('\\')
-    val key = "${offer.from.lowercase()}|$baseName|${offer.size}"
+    val key = "$netId|${offer.from.lowercase()}|$baseName|${offer.size}"
     val def = CompletableDeferred<DccAccept>()
     pendingResumeRequests[key] = def
 

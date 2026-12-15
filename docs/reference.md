@@ -257,7 +257,7 @@ What Heidrun does beyond chatting.
 
 ## Aliases
 
-Its own page in Settings. **Add an alias**, at the top, opens a page with the alias's name and the command it runs, and **Save**. Each alias is a button, read as its name and command, that opens its page, where it can be changed, or taken away with **Remove**, last.
+Its own page in Settings. **Add an alias**, at the top, opens a page with the alias's name and the command it runs, and **Save**, which says what's missing if either isn't filled in, or if the name isn't one word. Each alias is a button, read as its name and command, that opens its page, where it can be changed, or taken away with **Remove**, last.
 
 Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`. The command can use `$1` to `$9` for the words after it, `$2-` for the second word on, `$*` for all of them and `$$` for a dollar sign, `$chan` or `$channel` for the buffer you're in, `$net` or `$network` for the network, `$server` for the server's address, `$nick` or `$me` for your nick, and the [variables](#variables), such as `$model`. A command that uses none of the words gets what you typed added after it. Heidrun starts with some aliases of its own; see [Default aliases](commands.md#default-aliases).
 

@@ -2406,6 +2406,7 @@
     <string name="settings_cat_aliases_desc">ほかのコマンドの代わりになる自分のコマンド</string>
     <string name="settings_alias_new">新しいエイリアス</string>
     <string name="settings_alias_taken">/%1$s はすでにあります。</string>
+    <string name="settings_alias_one_word">エイリアス名は 1 語で、空白や「/」は使えません。</string>
     <string name="settings_alias_help">コマンドでは、$channel は今いるバッファー、$network か $server はネットワーク、$1 から $9 は後に入力した語、$* はそのすべて、$me は自分のニックです。例えば bl を msg *backlog $channel $1 にすると /bl 50 と入力できます。</string>
     <string name="settings_scripts">スクリプト</string>
     <string name="settings_scripts_desc">.hex スクリプトの読み込みと管理 (ゲーム、ツール、カスタムコマンド)。</string>

@@ -2406,6 +2406,7 @@
     <string name="settings_cat_aliases_desc">Tus propios comandos, cada uno en lugar de otros</string>
     <string name="settings_alias_new">Alias nuevo</string>
     <string name="settings_alias_taken">Ya tienes un /%1$s.</string>
+    <string name="settings_alias_one_word">El nombre de un alias es una sola palabra, sin espacios ni “/”.</string>
     <string name="settings_alias_help">En el comando, $channel es el búfer en el que estás, $network o $server la red, $1 a $9 las palabras escritas después, $* todas ellas, y $me tu nick. Por ejemplo, bl con msg *backlog $channel $1 te permite escribir /bl 50.</string>
     <string name="settings_scripts">Scripts</string>
     <string name="settings_scripts_desc">Cargar y gestionar scripts .hex (juegos, herramientas, comandos personalizados).</string>

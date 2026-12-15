@@ -2406,6 +2406,7 @@
     <string name="settings_cat_aliases_desc">Własne polecenia zastępujące inne</string>
     <string name="settings_alias_new">Nowy alias</string>
     <string name="settings_alias_taken">Masz już /%1$s.</string>
+    <string name="settings_alias_one_word">Nazwa aliasu to jedno słowo, bez spacji i “/”.</string>
     <string name="settings_alias_help">W poleceniu $channel to bufor, w którym jesteś, $network lub $server to sieć, $1 do $9 to słowa wpisane po nim, $* wszystkie z nich, a $me to twój nick. Na przykład bl z msg *backlog $channel $1 pozwala wpisać /bl 50.</string>
     <string name="settings_scripts">Skrypty</string>
     <string name="settings_scripts_desc">Wczytywanie skryptów .hex i zarządzanie nimi (gry, narzędzia, własne polecenia).</string>

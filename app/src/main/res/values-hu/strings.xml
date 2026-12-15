@@ -2406,6 +2406,7 @@
     <string name="settings_cat_aliases_desc">Saját parancsaid, mindegyik másokat helyettesít</string>
     <string name="settings_alias_new">Új alias</string>
     <string name="settings_alias_taken">Már van /%1$s.</string>
+    <string name="settings_alias_one_word">Az alias neve egyetlen szó, szóközök és “/” nélkül.</string>
     <string name="settings_alias_help">A parancsban a $channel az a puffer, amelyben vagy, a $network vagy $server a hálózat, a $1–$9 az utána gépelt szavak, a $* mindegyik, a $me pedig a neved. Például a bl és msg *backlog $channel $1 párossal beírhatod: /bl 50.</string>
     <string name="settings_scripts">Szkriptek</string>
     <string name="settings_scripts_desc">.hex szkriptek betöltése és kezelése (játékok, eszközök, egyéni parancsok).</string>

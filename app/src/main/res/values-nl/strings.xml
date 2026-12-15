@@ -2406,6 +2406,7 @@
     <string name="settings_cat_aliases_desc">Je eigen opdrachten, elk voor andere</string>
     <string name="settings_alias_new">Nieuwe alias</string>
     <string name="settings_alias_taken">Je hebt al een /%1$s.</string>
+    <string name="settings_alias_one_word">Een aliasnaam is één woord, zonder spaties of “/”.</string>
     <string name="settings_alias_help">In de opdracht is $channel de buffer waarin je bent, $network of $server het netwerk, $1 tot $9 de woorden die je erna typt, $* ze allemaal, en $me je nick. Bijvoorbeeld bl met msg *backlog $channel $1 laat je /bl 50 typen.</string>
     <string name="settings_scripts">Scripts</string>
     <string name="settings_scripts_desc">.hex-scripts laden en beheren (spellen, hulpmiddelen, eigen commando\'s).</string>

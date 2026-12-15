@@ -2406,6 +2406,7 @@
     <string name="settings_cat_aliases_desc">Свои команды, заменяющие другие</string>
     <string name="settings_alias_new">Новый алиас</string>
     <string name="settings_alias_taken">У вас уже есть /%1$s.</string>
+    <string name="settings_alias_one_word">Имя алиаса — одно слово, без пробелов и “/”.</string>
     <string name="settings_alias_help">В команде $channel — буфер, в котором вы, $network или $server — сеть, $1–$9 — слова, набранные после неё, $* — все они, $me — ваш ник. Например, bl с msg *backlog $channel $1 позволяет набрать /bl 50.</string>
     <string name="settings_scripts">Скрипты</string>
     <string name="settings_scripts_desc">Загрузка и управление скриптами .hex (игры, инструменты, свои команды).</string>

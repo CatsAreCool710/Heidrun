@@ -2406,6 +2406,7 @@
     <string name="settings_cat_aliases_desc">你自己的命令，每个代表其他命令</string>
     <string name="settings_alias_new">新别名</string>
     <string name="settings_alias_taken">你已有 /%1$s。</string>
+    <string name="settings_alias_one_word">别名是一个词，不含空格或“/”。</string>
     <string name="settings_alias_help">在命令中，$channel 是你所在的缓冲区，$network 或 $server 是网络，$1 到 $9 是其后输入的词，$* 是全部，$me 是你的昵称。例如，bl 对应 msg *backlog $channel $1，即可输入 /bl 50。</string>
     <string name="settings_scripts">脚本</string>
     <string name="settings_scripts_desc">加载和管理 .hex 脚本（游戏、工具、自定义命令）。</string>

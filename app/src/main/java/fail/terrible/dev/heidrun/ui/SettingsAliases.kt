@@ -46,6 +46,7 @@ import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.KitField
+import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
 
 /**
  * Aliases: a button for each, under Add an alias, as the scripts are listed; each opens a page
@@ -135,26 +136,46 @@ private fun AliasEditor(
     var newName by rememberSaveable(name) { mutableStateOf(name) }
     var newExpansion by rememberSaveable(name) { mutableStateOf(expansion) }
     val cleanName = newName.trim().removePrefix("/").lowercase()
-    val nameOk = cleanName.isNotBlank() && cleanName.none { it.isWhitespace() || it == '/' }
     val clash = cleanName in taken
+    val nameLabel = stringResource(R.string.settings_alias_name)
+    val expansionLabel = stringResource(R.string.settings_alias_expansion)
+    // What's missing or wrong, said on Save, rather than Save greyed with no reason; each shown
+    // at its field once Save was tried, and a name in use at once, as before.
+    val nameProblem = when {
+        cleanName.isBlank() -> stringResource(R.string.kit_needed, nameLabel)
+        cleanName.any { it.isWhitespace() || it == '/' } -> stringResource(R.string.settings_alias_one_word)
+        clash -> stringResource(R.string.settings_alias_taken, cleanName)
+        else -> null
+    }
+    val expansionProblem = if (newExpansion.isBlank()) stringResource(R.string.kit_needed, expansionLabel) else null
+    var tried by rememberSaveable(name) { mutableStateOf(false) }
+    val feedback = LocalFeedback.current
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Heading(if (name.isEmpty()) stringResource(R.string.settings_alias_new) else "/$name")
         KitField(
             value = newName,
             onValueChange = { newName = it },
-            label = stringResource(R.string.settings_alias_name),
-            hint = if (clash) stringResource(R.string.settings_alias_taken, cleanName) else null,
+            label = nameLabel,
+            required = true,
+            error = nameProblem?.takeIf { tried || clash },
         )
         KitField(
             value = newExpansion,
             onValueChange = { newExpansion = it },
-            label = stringResource(R.string.settings_alias_expansion),
+            label = expansionLabel,
+            required = true,
+            error = expansionProblem?.takeIf { tried },
             hint = stringResource(R.string.settings_alias_help),
         )
         KitButton(
             label = stringResource(R.string.save),
-            onClick = { onSave(cleanName, newExpansion.trim()) },
-            enabled = nameOk && !clash && newExpansion.isNotBlank(),
+            onClick = {
+                val problem = nameProblem ?: expansionProblem
+                if (problem != null) {
+                    tried = true
+                    feedback(problem)
+                } else onSave(cleanName, newExpansion.trim())
+            },
             style = ButtonStyle.FILLED,
         )
         if (name.isNotEmpty()) {

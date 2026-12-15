@@ -66,6 +66,25 @@ class VmInvitesTest : VmTest() {
     }
 
     @Test
+    fun aReplayedInviteIsntANewOne() {
+        // A server that keeps invites in history plays an old one back.
+        val h = app(caps = "echo-message batch server-time message-tags draft/chathistory") { copy(askInvites = true) }
+        h.join("#d", "bob")
+        h.look("#d")
+        val highlights = h.buffer("*server*")!!.highlights
+        h.background()
+        h.server.send(":srv BATCH +old chathistory alice")
+        h.server.send("@batch=old;time=2026-11-01T10:00:00.000Z $invite")
+        h.hear(":srv BATCH -old")
+        // Kept where it was, as an old line.
+        assertTrue(h.lines("*server*").toString(), h.invited("*server*"))
+        assertEquals(highlights, h.buffer("*server*")!!.highlights)
+        assertTrue(h.notifications().toString(), h.notifications().none { "#secret" in it })
+        assertTrue(h.lines("#d").toString(), !h.invited("#d"))
+        assertTrue(h.vm.state.value.invitePrompts.isEmpty())
+    }
+
+    @Test
     fun withoutAskToJoinNothingAsks() {
         val h = inD()
         h.hear(invite)

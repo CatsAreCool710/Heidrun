@@ -96,9 +96,16 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         // Incoming channel invite.
         is IrcEvent.InviteReceived -> {
             if (isIgnoredSender(netId, ev.from, IgnoreType.INVITES)) return
-            scriptEvent("INVITE", netId, "", ev.from, fields = mapOf("chan" to ev.channel))
             val serverKey = serverKey(netId)
             val line = "* " + appContext.getString(R.string.vm_ev_invited_you, ev.from, ev.channel)
+            // One played back from history is an old invite: kept in the server buffer at its
+            // time, without the highlight, alert, script event or join of a new one.
+            if (ev.isHistory) {
+                append(serverKey, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false,
+                    isLocal = !_state.value.settings.ircHistoryCountsAsUnread, isHistory = true)
+                return
+            }
+            scriptEvent("INVITE", netId, "", ev.from, fields = mapOf("chan" to ev.channel))
             append(serverKey, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false, isHighlight = true)
             alert(
                 AlertEvent.INVITED, netId,

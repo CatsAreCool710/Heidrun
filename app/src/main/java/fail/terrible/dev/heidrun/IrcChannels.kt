@@ -392,7 +392,7 @@ internal suspend fun IrcClient.onInvite(
         val channel = msg.trailing ?: msg.params.getOrNull(1) ?: return
         if (nickEquals(targetNick, currentNick)) {
             // This invite is for us.
-            send(IrcEvent.InviteReceived(from, channel, timeMs = serverTimeMs))
+            send(IrcEvent.InviteReceived(from, channel, timeMs = serverTimeMs, isHistory = isReplayedLine(msg.tags)))
         } else if (irc.hasCap("invite-notify")) {
             // IRCv3 invite-notify: server broadcasts invites to others in shared channels.
             // Surface as a status line in the channel buffer (and server buffer as fallback).

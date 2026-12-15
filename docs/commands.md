@@ -289,7 +289,7 @@ What Heidrun itself does with each is in [ZNC](znc.md), [soju](soju.md) and [Erg
 | `/persistence [on\|off\|default]` | On Ergo, show whether the server keeps you connected while no app is (always-on), or set it. `default` follows the server's own setting. See [Ergo](ergo.md) |
 | `/markread [target] [timestamp]` | Mark a buffer as read (IRCv3 read-marker) |
 | `/monitor +nick \| -nick \| C \| L \| S` | Watch for nicks coming online (IRCv3 MONITOR). Where the server has none, it says whether `/notify` works there by WATCH or by ISON |
-| `/notify [nick]` | Show the notify list, or add a nick to it; `-nick` takes it off, as `/unnotify` does |
+| `/notify [nick]` | Show the notify list, or add a nick to it; `-nick` takes it off, as `/unnotify` does. Several nicks between commas, such as `alice,bob`, are each added, and `-alice,bob` takes each off |
 | `/unnotify <nick>` | Remove a nick from the notify list |
 | `/accept <nick> \| -<nick> \| *` | With user mode +g, which blocks private messages from people you haven't accepted, let this nick message you. `/accept -nick` removes them, `/accept *` lists everyone accepted |
 | `/mentions` | Open the list of messages that mention you |

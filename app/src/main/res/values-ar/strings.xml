@@ -2372,6 +2372,8 @@
     <string name="remove">إزالة</string>
     <string name="edit_named">تعديل %1$s</string>
     <string name="remove_named">إزالة %1$s</string>
+    <string name="script_remove_title">إزالة %1$s؟</string>
+    <string name="script_remove_body">يُحذف النص البرمجي وما حفظه من هذا الهاتف. لا يمكن التراجع عن ذلك.</string>
     <string name="clear_named">مسح %1$s</string>
     <string name="cancel_named">إلغاء %1$s</string>
     <string name="add">إضافة</string>

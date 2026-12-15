@@ -2372,6 +2372,8 @@
     <string name="remove">Usuń</string>
     <string name="edit_named">Edytuj %1$s</string>
     <string name="remove_named">Usuń %1$s</string>
+    <string name="script_remove_title">Usunąć %1$s?</string>
+    <string name="script_remove_body">Skrypt i to, co zapisał, zostaną usunięte z tego telefonu. Nie można tego cofnąć.</string>
     <string name="clear_named">Wyczyść %1$s</string>
     <string name="cancel_named">Anuluj %1$s</string>
     <string name="add">Dodaj</string>

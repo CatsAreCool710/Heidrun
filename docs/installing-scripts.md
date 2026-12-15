@@ -19,6 +19,9 @@ page or on the Scripts screen, shows its source, and **Turn on**, or its switch 
 turns it on. A script that offers options of its
 own shows them under it, as switches or fields, once it's on.
 
+**Remove**, on its page or on the Scripts screen, asks first, then deletes the script and what it
+saved from your phone.
+
 When a newer version is in the catalogue, Browse scripts offers **Update**. If you've edited the
 script since you installed it, the button says the update replaces your edits. A script is updated
 only from the repository it came from: another repository listing a script of the same name says yours

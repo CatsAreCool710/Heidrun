@@ -55,6 +55,7 @@ class ScriptsScreenTest {
     private fun str(id: Int, vararg a: Any) = ctx.getString(id, *a)
 
     private val saved = mutableListOf<Pair<String, String>>()
+    private val removed = mutableListOf<String>()
 
     private val greet = CatalogueScript(
         repo = ScriptRepo("https://example.org/index.json", "Example", official = true), name = "greet", version = "1.0",
@@ -68,7 +69,7 @@ class ScriptsScreenTest {
         rule.setContent {
             MaterialTheme {
                 ScriptsScreen(
-                    state = ScriptsUiState(installed, "hex"), onBack = {}, onToggle = { _, _ -> }, onRemove = {},
+                    state = ScriptsUiState(installed, "hex"), onBack = {}, onToggle = { _, _ -> }, onRemove = { removed += it },
                     onReloadAll = {}, onImportFile = {}, onPaste = { n, s -> saved += n to s },
                     onRead = { if (it == "greet.hex") "on(\"x\")" else null },
                     catalogue = ScriptCatalogueState(scripts = listOf(greet)),
@@ -104,6 +105,25 @@ class ScriptsScreenTest {
         // Still the dialog, saying why.
         assertTrue(rule.onAllNodesWithText(str(R.string.scripts_new_exists, "greet.hex"), substring = true).fetchSemanticsNodes().isNotEmpty())
         assertEquals(0, rule.onAllNodesWithText(str(R.string.editor_tools)).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun removingAScriptAsksFirst() {
+        show()
+        rule.onNodeWithContentDescription(str(R.string.remove_named, "greet.hex")).performScrollTo().performClick()
+        // Asked, not yet gone; Cancel keeps it.
+        rule.onNodeWithText(str(R.string.script_remove_title, "greet.hex")).assertExists()
+        assertEquals(emptyList<String>(), removed)
+        rule.onNodeWithText(str(R.string.cancel)).performClick()
+        assertEquals(emptyList<String>(), removed)
+        // From its Browse page too, and Remove there removes it.
+        rule.onNodeWithText(str(R.string.scripts_browse)).performClick()
+        rule.onAllNodesWithText("greet", substring = true)[0].performClick()
+        rule.onNodeWithContentDescription(str(R.string.remove_named, "greet")).performScrollTo().performClick()
+        assertEquals(emptyList<String>(), removed)
+        rule.onNodeWithText(str(R.string.script_remove_body)).assertExists()
+        rule.onNodeWithText(str(R.string.remove)).performClick()
+        assertEquals(listOf("greet.hex"), removed)
     }
 
     @Test

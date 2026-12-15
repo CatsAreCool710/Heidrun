@@ -2372,6 +2372,8 @@
     <string name="remove">Remover</string>
     <string name="edit_named">Editar %1$s</string>
     <string name="remove_named">Remover %1$s</string>
+    <string name="script_remove_title">Remover %1$s?</string>
+    <string name="script_remove_body">O script e o que ele guardou são apagados deste telefone. Não pode ser desfeito.</string>
     <string name="clear_named">Limpar %1$s</string>
     <string name="cancel_named">Cancelar %1$s</string>
     <string name="add">Adicionar</string>

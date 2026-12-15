@@ -2372,6 +2372,8 @@
     <string name="remove">Вилучити</string>
     <string name="edit_named">Змінити %1$s</string>
     <string name="remove_named">Вилучити %1$s</string>
+    <string name="script_remove_title">Видалити %1$s?</string>
+    <string name="script_remove_body">Скрипт і все, що він зберіг, буде видалено з цього телефона. Це не можна скасувати.</string>
     <string name="clear_named">Прибрати %1$s</string>
     <string name="cancel_named">Скасувати %1$s</string>
     <string name="add">Додати</string>

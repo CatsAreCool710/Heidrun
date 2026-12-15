@@ -78,6 +78,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
+import fail.terrible.dev.heidrun.ui.kit.ConfirmDialog
 import fail.terrible.dev.heidrun.ui.kit.DialogAction
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.Heading
@@ -125,6 +126,18 @@ fun ScriptsScreen(
     var naming by remember { mutableStateOf(false) }
     var browsing by remember { mutableStateOf(false) }
     var editingName by remember { mutableStateOf<String?>(null) }
+    // Removing deletes the file and what the script saved, so it's asked first, from the list
+    // and from Browse scripts alike.
+    var removing by remember { mutableStateOf<String?>(null) }
+    removing?.let { name ->
+        ConfirmDialog(
+            title = stringResource(R.string.script_remove_title, name),
+            body = stringResource(R.string.script_remove_body),
+            confirmLabel = stringResource(R.string.remove),
+            onConfirm = { removing = null; onRemove(name) },
+            onDismiss = { removing = null },
+        )
+    }
     // Browse scripts keeps its page while a script from it is edited, so Back returns there.
     val pages = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     // With scripts from a catalogue installed, its list is read once on opening, so a script it
@@ -162,7 +175,7 @@ fun ScriptsScreen(
             onAddRepo = onAddRepo,
             onRemoveRepo = onRemoveRepo,
             onToggle = onToggle,
-            onRemove = onRemove,
+            onRemove = { removing = it },
             onUpdateAll = onUpdateAllFromCatalogue,
             onEdit = { editingName = it },
         )
@@ -196,7 +209,7 @@ fun ScriptsScreen(
                 } else {
                     items(state.scripts, key = { it.name }) { s ->
                         Box(Modifier.padding(horizontal = 12.dp)) {
-                            ScriptRow(s, onToggle, onRemove, onEdit = { editingName = it }, onOption = onOption, onOptionValue = onOptionValue,
+                            ScriptRow(s, onToggle, onRemove = { removing = it }, onEdit = { editingName = it }, onOption = onOption, onOptionValue = onOptionValue,
                                 takenOut = catalogue.removed.firstOrNull { r -> s.catalogueVersion != null && "${r.name}.hex" == s.name })
                         }
                     }

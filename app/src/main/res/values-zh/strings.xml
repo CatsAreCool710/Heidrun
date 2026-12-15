@@ -2372,6 +2372,8 @@
     <string name="remove">移除</string>
     <string name="edit_named">编辑 %1$s</string>
     <string name="remove_named">移除 %1$s</string>
+    <string name="script_remove_title">移除 %1$s？</string>
+    <string name="script_remove_body">该脚本及其保存的内容将从此手机中删除，无法撤销。</string>
     <string name="clear_named">清除 %1$s</string>
     <string name="cancel_named">取消 %1$s</string>
     <string name="add">添加</string>

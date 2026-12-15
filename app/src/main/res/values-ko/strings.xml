@@ -2372,6 +2372,8 @@
     <string name="remove">제거</string>
     <string name="edit_named">%1$s 편집</string>
     <string name="remove_named">%1$s 제거</string>
+    <string name="script_remove_title">%1$s을(를) 제거할까요?</string>
+    <string name="script_remove_body">스크립트와 스크립트가 저장한 내용이 이 휴대전화에서 삭제됩니다. 되돌릴 수 없습니다.</string>
     <string name="clear_named">%1$s 지우기</string>
     <string name="cancel_named">%1$s 취소</string>
     <string name="add">추가</string>

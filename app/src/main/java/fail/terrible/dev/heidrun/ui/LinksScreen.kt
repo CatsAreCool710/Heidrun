@@ -49,12 +49,15 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -62,6 +65,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -186,14 +190,35 @@ fun LinksScreen(
                 }
                 return@Column
             }
+            // Removing a link removes the screen reader's focus with it; it moves to the next link
+            // (or the one before, after the last), as in Mentions. Cleared a moment later, as
+            // accessibility events are batched.
+            fun entryKey(e: LinkEntry) = "${e.bufferKey}|${e.url}|${e.timeMs}"
+            var focusKey by remember { mutableStateOf<String?>(null) }
+            LaunchedEffect(focusKey) {
+                if (focusKey != null) {
+                    kotlinx.coroutines.delay(1000)
+                    focusKey = null
+                }
+            }
+            fun remove(e: LinkEntry) {
+                val i = entries.indexOf(e)
+                val next = entries.getOrNull(i + 1) ?: entries.getOrNull(i - 1)
+                onDismiss(e)
+                focusKey = next?.let { entryKey(it) }
+            }
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 4.dp)) {
-                items(entries, key = { "${it.bufferKey}|${it.url}|${it.timeMs}" }) { e ->
+                items(entries, key = { entryKey(it) }) { e ->
                     val buffer = e.bufferKey.substringAfter("::")
                     val net = netNames[e.netId] ?: e.netId
                     val time = if (e.timeMs >= startOfToday) timeFmt.format(Date(e.timeMs))
                         else dateFmt.format(Date(e.timeMs)) + " " + timeFmt.format(Date(e.timeMs))
                     // One line for a screen reader: the link, who, where, when.
                     val spoken = stringResource(R.string.links_row, e.url, e.from, buffer, net, time)
+                    val wantsFocus = focusKey == entryKey(e)
+                    // A FocusRequester for keyboards, with the focused property for screen readers.
+                    val rowFocus = remember { FocusRequester() }
+                    LaunchedEffect(wantsFocus) { if (wantsFocus) runCatching { rowFocus.requestFocus() } }
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -202,14 +227,16 @@ fun LinksScreen(
                             Modifier
                                 .weight(1f)
                                 .focusHighlight()
+                                .focusRequester(rowFocus)
                                 .clickable(role = Role.Button, onClickLabel = openLabel) { onOpenLink(e) }
                                 .clearAndSetSemantics {
                                     contentDescription = spoken
+                                    if (wantsFocus) focused = true
                                     customActions = listOf(
                                         CustomAccessibilityAction(copyLabel) { onCopy(e); true },
                                         CustomAccessibilityAction(shareLabel) { share(e); true },
                                         CustomAccessibilityAction(goLabel) { onGoToMessage(e); true },
-                                        CustomAccessibilityAction(removeLabel) { onDismiss(e); true },
+                                        CustomAccessibilityAction(removeLabel) { remove(e); true },
                                     )
                                 }
                                 .padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
@@ -231,12 +258,12 @@ fun LinksScreen(
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
-                        // The same actions for touch, behind one button.
-                        ActionsMenuButton(moreLabel) { close ->
+                        // The same actions for touch, behind one button, named for its link.
+                        ActionsMenuButton("$moreLabel, ${e.url}") { close ->
                                 DropdownMenuItem(text = { Text(copyLabel) }, onClick = { close(); onCopy(e) })
                                 DropdownMenuItem(text = { Text(shareLabel) }, onClick = { close(); share(e) })
                                 DropdownMenuItem(text = { Text(goLabel) }, onClick = { close(); onGoToMessage(e) })
-                                DropdownMenuItem(text = { Text(removeLabel) }, onClick = { close(); onDismiss(e) })
+                                DropdownMenuItem(text = { Text(removeLabel) }, onClick = { close(); remove(e) })
                             }
                     }
                     HorizontalDivider(Modifier.padding(start = 16.dp), thickness = 0.5.dp)

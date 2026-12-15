@@ -1175,6 +1175,8 @@
     <string name="transfers_unknown_size">unbekannte Größe</string>
     <string name="transfers_passive_port">passiv: Heidrun wartet auf die Verbindung, wenn du annimmst</string>
     <string name="transfers_passive">passiv</string>
+    <string name="transfers_turbo">Turbo</string>
+    <string name="transfers_encrypted">verschlüsselt</string>
     <string name="transfers_error">Fehler: %1$s</string>
     <string name="transfers_direction_in">Eingehend</string>
     <string name="transfers_direction_out">Ausgehend</string>
@@ -1491,6 +1493,7 @@
     <string name="about_bloom_said">Eine rote Rose erblüht zwischen lila und rosa Blumen, während ein blauer Morphofalter vorbeiflattert</string>
     <string name="about_credits_development">Entwicklung</string>
     <string name="about_credits_thanks">Besonderer Dank</string>
+    <string name="about_credit_sounds">Klänge von Jeremiah Ticket und Storm Dragon</string>
     <string name="about_open_website">Website öffnen</string>
 
     <!-- DCC mode options -->
@@ -3810,4 +3813,6 @@
     <string name="vm_networks_renamed">Umbenannt, da ein anderes Netzwerk bereits so heißt: %1$s</string>
     <string name="network_delete_title">%1$s löschen?</string>
     <string name="network_delete_body">Das Netzwerk wird mit seinen gespeicherten Passwörtern, Verschlüsselungsschlüsseln und dem Client-Zertifikat von diesem Telefon gelöscht. Seine Protokolle und der gespeicherte Verlauf bleiben. Das lässt sich nicht rückgängig machen.</string>
+    <string name="network_tls_on">TLS an</string>
+    <string name="network_tls_off">TLS aus</string>
 </resources>

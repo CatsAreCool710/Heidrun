@@ -1175,6 +1175,8 @@
     <string name="transfers_unknown_size">حجم غير معروف</string>
     <string name="transfers_passive_port">سلبي: يستمع Heidrun عند القبول</string>
     <string name="transfers_passive">سلبي</string>
+    <string name="transfers_turbo">توربو</string>
+    <string name="transfers_encrypted">مشفّر</string>
     <string name="transfers_error">خطأ: %1$s</string>
     <string name="transfers_direction_in">وارد</string>
     <string name="transfers_direction_out">صادر</string>
@@ -1491,6 +1493,7 @@
     <string name="about_bloom_said">تتفتح وردة حمراء بين أزهار بنفسجية ووردية بينما ترفرف فراشة مورفو زرقاء</string>
     <string name="about_credits_development">التطوير</string>
     <string name="about_credits_thanks">شكر خاص</string>
+    <string name="about_credit_sounds">الأصوات، من Jeremiah Ticket وStorm Dragon</string>
     <string name="about_open_website">فتح الموقع</string>
 
     <!-- DCC mode options -->
@@ -3810,4 +3813,6 @@
     <string name="vm_networks_renamed">أُعيدت التسمية، إذ توجد شبكة أخرى بالاسم نفسه: %1$s</string>
     <string name="network_delete_title">حذف %1$s؟</string>
     <string name="network_delete_body">تُحذف الشبكة من هذا الهاتف، مع كلمات المرور المحفوظة ومفاتيح التشفير وشهادة العميل. تبقى سجلاتها والتاريخ المحفوظ. لا يمكن التراجع عن ذلك.</string>
+    <string name="network_tls_on">TLS مفعّل</string>
+    <string name="network_tls_off">TLS معطّل</string>
 </resources>

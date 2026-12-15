@@ -1175,6 +1175,8 @@
     <string name="transfers_unknown_size">невідомий розмір</string>
     <string name="transfers_passive_port">пасивний: Heidrun чекає на з\'єднання, коли ви приймете</string>
     <string name="transfers_passive">пасивний</string>
+    <string name="transfers_turbo">турбо</string>
+    <string name="transfers_encrypted">зашифровано</string>
     <string name="transfers_error">Помилка: %1$s</string>
     <string name="transfers_direction_in">Вхідний</string>
     <string name="transfers_direction_out">Вихідний</string>
@@ -1491,6 +1493,7 @@
     <string name="about_bloom_said">Серед фіолетових і рожевих квітів розквітає червона троянда, повз пурхає блакитна морфо</string>
     <string name="about_credits_development">Розробка</string>
     <string name="about_credits_thanks">Особлива подяка</string>
+    <string name="about_credit_sounds">Звуки: Jeremiah Ticket і Storm Dragon</string>
     <string name="about_open_website">Відкрити вебсайт</string>
 
     <!-- DCC mode options -->
@@ -3810,4 +3813,6 @@
     <string name="vm_networks_renamed">Перейменовано, бо інша мережа вже має цю назву: %1$s</string>
     <string name="network_delete_title">Видалити %1$s?</string>
     <string name="network_delete_body">Мережу буде видалено з цього телефона разом зі збереженими паролями, ключами шифрування та клієнтським сертифікатом. Її журнали та збережена історія залишаться. Це не можна скасувати.</string>
+    <string name="network_tls_on">TLS увімкнено</string>
+    <string name="network_tls_off">TLS вимкнено</string>
 </resources>

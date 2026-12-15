@@ -507,8 +507,8 @@ internal fun FileOfferCard(
             if (unitsInFull && offer.size > 0) spokenBytes(offer.size) else sizeShown,
             addressShown,
             stringResource(R.string.transfers_passive).takeIf { offer.isPassive },
-            "turbo".takeIf { offer.turbo },
-            "tls".takeIf { offer.secure },
+            stringResource(R.string.transfers_turbo).takeIf { offer.turbo },
+            stringResource(R.string.transfers_encrypted).takeIf { offer.secure },
             partialSaid,
         ).joinToString(", ")
         // One item for a screen reader, as a list item reads: what, who, size and progress
@@ -574,14 +574,14 @@ internal fun FileOfferCard(
                     }
                     if (offer.turbo) {
                         InfoChip(
-                            text = "turbo",
+                            text = stringResource(R.string.transfers_turbo),
                             container = MaterialTheme.colorScheme.tertiaryContainer,
                             content = MaterialTheme.colorScheme.onTertiaryContainer,
                         )
                     }
                     if (offer.secure) {
                         InfoChip(
-                            text = "tls",
+                            text = stringResource(R.string.transfers_encrypted),
                             container = MaterialTheme.colorScheme.tertiaryContainer,
                             content = MaterialTheme.colorScheme.onTertiaryContainer,
                         )
@@ -631,7 +631,7 @@ internal fun ChatOfferCard(
             stringResource(R.string.transfers_dcc_chat_from, offer.from),
             offer.protocol.takeIf { it != "chat" },
             addressShown,
-            "tls".takeIf { offer.secure },
+            stringResource(R.string.transfers_encrypted).takeIf { offer.secure },
         ).joinToString(", ")
         // One item for a screen reader, as a list item reads: what, who, size and progress
         // together, as its own words, so it reads by character and word too. Its buttons stay
@@ -668,7 +668,7 @@ internal fun ChatOfferCard(
                     )
                     if (offer.secure) {
                         InfoChip(
-                            text = "tls",
+                            text = stringResource(R.string.transfers_encrypted),
                             container = MaterialTheme.colorScheme.tertiaryContainer,
                             content = MaterialTheme.colorScheme.onTertiaryContainer,
                         )

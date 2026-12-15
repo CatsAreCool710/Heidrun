@@ -401,7 +401,7 @@ private fun NetworkDetailPane(
         }
 
         Text(
-            "${profile.host}:${profile.port}, TLS ${if (profile.useTls) "on" else "off"}, " +
+            "${profile.host}:${profile.port}, ${stringResource(if (profile.useTls) R.string.network_tls_on else R.string.network_tls_off)}, " +
                 "${profile.nick}${profile.altNick?.let { " / $it" } ?: ""}",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

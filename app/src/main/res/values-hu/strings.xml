@@ -1175,6 +1175,8 @@
     <string name="transfers_unknown_size">ismeretlen méret</string>
     <string name="transfers_passive_port">passzív: a Heidrun figyel, ha elfogadod</string>
     <string name="transfers_passive">passzív</string>
+    <string name="transfers_turbo">turbó</string>
+    <string name="transfers_encrypted">titkosított</string>
     <string name="transfers_error">Hiba: %1$s</string>
     <string name="transfers_direction_in">Bejövő</string>
     <string name="transfers_direction_out">Kimenő</string>
@@ -1491,6 +1493,7 @@
     <string name="about_bloom_said">Vörös rózsa nyílik lila és rózsaszín virágok között, miközben kék morpholepke libben el</string>
     <string name="about_credits_development">Fejlesztés</string>
     <string name="about_credits_thanks">Külön köszönet</string>
+    <string name="about_credit_sounds">Hangok: Jeremiah Ticket és Storm Dragon</string>
     <string name="about_open_website">Weblap Megnyitás</string>
 
     <!-- DCC mode options -->
@@ -3810,4 +3813,6 @@
     <string name="vm_networks_renamed">Átnevezve, mert egy másik hálózatnak már ez a neve: %1$s</string>
     <string name="network_delete_title">Törlöd: %1$s?</string>
     <string name="network_delete_body">A hálózat törlődik erről a telefonról a mentett jelszavaival, titkosítási kulcsaival és kliens-tanúsítványával együtt. A naplói és a megőrzött előzmények megmaradnak. Nem vonható vissza.</string>
+    <string name="network_tls_on">TLS be</string>
+    <string name="network_tls_off">TLS ki</string>
 </resources>

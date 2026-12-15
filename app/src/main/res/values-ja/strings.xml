@@ -1175,6 +1175,8 @@
     <string name="transfers_unknown_size">サイズ不明</string>
     <string name="transfers_passive_port">パッシブ: 承諾すると Heidrun が接続を待ちます</string>
     <string name="transfers_passive">パッシブ</string>
+    <string name="transfers_turbo">ターボ</string>
+    <string name="transfers_encrypted">暗号化</string>
     <string name="transfers_error">エラー: %1$s</string>
     <string name="transfers_direction_in">受信</string>
     <string name="transfers_direction_out">送信</string>
@@ -1491,6 +1493,7 @@
     <string name="about_bloom_said">紫とピンクの花の中で赤いバラが咲き、青いモルフォ蝶がひらひらと舞っていきます</string>
     <string name="about_credits_development">開発</string>
     <string name="about_credits_thanks">スペシャルサンクス</string>
+    <string name="about_credit_sounds">サウンド：Jeremiah Ticket、Storm Dragon</string>
     <string name="about_open_website">ウェブサイトを開く</string>
 
     <!-- DCC mode options -->
@@ -3810,4 +3813,6 @@
     <string name="vm_networks_renamed">同じ名前のネットワークがすでにあるため、名前を変更しました: %1$s</string>
     <string name="network_delete_title">%1$s を削除しますか?</string>
     <string name="network_delete_body">ネットワークが、保存したパスワード、暗号鍵、クライアント証明書とともにこのスマートフォンから削除されます。ログと保存した履歴は残ります。元に戻せません。</string>
+    <string name="network_tls_on">TLS オン</string>
+    <string name="network_tls_off">TLS オフ</string>
 </resources>

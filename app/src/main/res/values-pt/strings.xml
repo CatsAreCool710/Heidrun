@@ -1175,6 +1175,8 @@
     <string name="transfers_unknown_size">tamanho desconhecido</string>
     <string name="transfers_passive_port">passivo: o Heidrun escuta quando você aceita</string>
     <string name="transfers_passive">passivo</string>
+    <string name="transfers_turbo">turbo</string>
+    <string name="transfers_encrypted">criptografado</string>
     <string name="transfers_error">Erro: %1$s</string>
     <string name="transfers_direction_in">Recebido</string>
     <string name="transfers_direction_out">Enviado</string>
@@ -1491,6 +1493,7 @@
     <string name="about_bloom_said">Uma rosa vermelha floresce entre flores roxas e rosas enquanto uma borboleta morfo azul passa voando</string>
     <string name="about_credits_development">Desenvolvimento</string>
     <string name="about_credits_thanks">Agradecimentos especiais</string>
+    <string name="about_credit_sounds">Sons, por Jeremiah Ticket e Storm Dragon</string>
     <string name="about_open_website">Abrir site</string>
 
     <!-- DCC mode options -->
@@ -3810,4 +3813,6 @@
     <string name="vm_networks_renamed">Mudou de nome, pois outra rede já tinha esse nome: %1$s</string>
     <string name="network_delete_title">Excluir %1$s?</string>
     <string name="network_delete_body">A rede é excluída deste telefone, com as senhas salvas, as chaves de criptografia e o certificado de cliente. Os registros e o histórico guardado ficam. Não pode ser desfeito.</string>
+    <string name="network_tls_on">TLS ativado</string>
+    <string name="network_tls_off">TLS desativado</string>
 </resources>

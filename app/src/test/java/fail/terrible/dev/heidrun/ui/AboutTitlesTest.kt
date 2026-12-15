@@ -47,4 +47,10 @@ class AboutTitlesTest {
         assertTrue(title, 'İ' in title)
         rule.onNodeWithText(title).assertExists()
     }
+
+    @Test
+    fun theCreditsAreInTheAppsLanguage() {
+        rule.setContent { AboutScreen(onBack = {}) }
+        rule.onNodeWithText(ctx.getString(R.string.about_credit_sounds), substring = true).assertExists()
+    }
 }

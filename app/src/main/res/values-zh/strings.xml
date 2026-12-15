@@ -1175,6 +1175,8 @@
     <string name="transfers_unknown_size">大小未知</string>
     <string name="transfers_passive_port">被动：接受后由 Heidrun 等待连接</string>
     <string name="transfers_passive">被动</string>
+    <string name="transfers_turbo">加速</string>
+    <string name="transfers_encrypted">已加密</string>
     <string name="transfers_error">错误: %1$s</string>
     <string name="transfers_direction_in">传入</string>
     <string name="transfers_direction_out">传出</string>
@@ -1491,6 +1493,7 @@
     <string name="about_bloom_said">一朵红玫瑰在紫色和粉色花丛中绽放，一只蓝闪蝶翩翩飞过</string>
     <string name="about_credits_development">开发</string>
     <string name="about_credits_thanks">特别感谢</string>
+    <string name="about_credit_sounds">声音：Jeremiah Ticket 和 Storm Dragon</string>
     <string name="about_open_website">打开网站</string>
 
     <!-- DCC mode options -->
@@ -3810,4 +3813,6 @@
     <string name="vm_networks_renamed">已有另一个网络使用此名称，已重命名：%1$s</string>
     <string name="network_delete_title">删除 %1$s？</string>
     <string name="network_delete_body">该网络及其保存的密码、加密密钥和客户端证书将从此手机中删除。其日志和保留的历史记录会保留。无法撤销。</string>
+    <string name="network_tls_on">TLS 已开启</string>
+    <string name="network_tls_off">TLS 已关闭</string>
 </resources>

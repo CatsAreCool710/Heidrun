@@ -107,7 +107,7 @@ private const val HEXDROID_URL = "https://hexdroid.org"
 /*
  *  CONTRIBUTORS
  */
-private data class Credit(val name: String, val detail: String? = null, val url: String? = null)
+private data class Credit(val name: String, @androidx.annotation.StringRes val detail: Int? = null, val url: String? = null)
 private data class CreditGroup(@androidx.annotation.StringRes val title: Int, val members: List<Credit>)
 
 // Heidrun's own people. HexDroid's, whose work this builds on, are credited by the
@@ -122,7 +122,7 @@ private val CREDITS: List<CreditGroup> = listOf(
     CreditGroup(
         R.string.about_credits_thanks,
         listOf(
-            Credit("irssi-sound", "Sounds, by Jeremiah Ticket and Storm Dragon", "https://git.stormux.org/storm/irssi-sound"),
+            Credit("irssi-sound", R.string.about_credit_sounds, "https://git.stormux.org/storm/irssi-sound"),
         ),
     ),
 )
@@ -607,9 +607,9 @@ private fun CreditChip(ctx: Context, credit: Credit, accent: Color) {
             fontWeight = FontWeight.Medium,
             color = Color.White.copy(alpha = 0.92f)
         )
-        if (!credit.detail.isNullOrBlank()) {
+        if (credit.detail != null) {
             Text(
-                " · ${credit.detail}",
+                " · ${stringResource(credit.detail)}",
                 style = MaterialTheme.typography.labelMedium,
                 color = Color.White.copy(alpha = 0.72f)
             )

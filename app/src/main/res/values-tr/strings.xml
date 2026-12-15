@@ -1175,6 +1175,8 @@
     <string name="transfers_unknown_size">bilinmeyen boyut</string>
     <string name="transfers_passive_port">pasif: kabul ettiğinizde Heidrun dinler</string>
     <string name="transfers_passive">pasif</string>
+    <string name="transfers_turbo">turbo</string>
+    <string name="transfers_encrypted">şifreli</string>
     <string name="transfers_error">Hata: %1$s</string>
     <string name="transfers_direction_in">Gelen</string>
     <string name="transfers_direction_out">Giden</string>
@@ -1491,6 +1493,7 @@
     <string name="about_bloom_said">Mor ve pembe çiçekler arasında kırmızı bir gül açarken mavi bir morfo kelebeği uçup geçiyor</string>
     <string name="about_credits_development">Geliştirme</string>
     <string name="about_credits_thanks">Özel teşekkürler</string>
+    <string name="about_credit_sounds">Sesler: Jeremiah Ticket ve Storm Dragon</string>
     <string name="about_open_website">Web sitesini aç</string>
 
     <!-- DCC mode options -->
@@ -3810,4 +3813,6 @@
     <string name="vm_networks_renamed">Başka bir ağ bu adı zaten taşıdığı için yeniden adlandırıldı: %1$s</string>
     <string name="network_delete_title">%1$s silinsin mi?</string>
     <string name="network_delete_body">Ağ, kayıtlı parolaları, şifreleme anahtarları ve istemci sertifikasıyla birlikte bu telefondan silinir. Günlükleri ve saklanan geçmişi kalır. Geri alınamaz.</string>
+    <string name="network_tls_on">TLS açık</string>
+    <string name="network_tls_off">TLS kapalı</string>
 </resources>

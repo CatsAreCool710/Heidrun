@@ -1175,6 +1175,8 @@
     <string name="transfers_unknown_size">onbekende grootte</string>
     <string name="transfers_passive_port">passief: Heidrun luistert als je accepteert</string>
     <string name="transfers_passive">passief</string>
+    <string name="transfers_turbo">turbo</string>
+    <string name="transfers_encrypted">versleuteld</string>
     <string name="transfers_error">Fout: %1$s</string>
     <string name="transfers_direction_in">Inkomend</string>
     <string name="transfers_direction_out">Uitgaand</string>
@@ -1491,6 +1493,7 @@
     <string name="about_bloom_said">Een rode roos bloeit tussen paarse en roze bloemen terwijl een blauwe morphovlinder voorbij fladdert</string>
     <string name="about_credits_development">Ontwikkeling</string>
     <string name="about_credits_thanks">Speciale dank</string>
+    <string name="about_credit_sounds">Geluiden, door Jeremiah Ticket en Storm Dragon</string>
     <string name="about_open_website">Website openen</string>
 
     <!-- DCC mode options -->
@@ -3810,4 +3813,6 @@
     <string name="vm_networks_renamed">Hernoemd, omdat een ander netwerk al zo heet: %1$s</string>
     <string name="network_delete_title">%1$s verwijderen?</string>
     <string name="network_delete_body">Het netwerk wordt van deze telefoon verwijderd, met zijn opgeslagen wachtwoorden, versleutelingssleutels en clientcertificaat. Zijn logs en bewaarde geschiedenis blijven. Dit kan niet ongedaan worden.</string>
+    <string name="network_tls_on">TLS aan</string>
+    <string name="network_tls_off">TLS uit</string>
 </resources>

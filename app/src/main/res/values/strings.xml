@@ -1162,6 +1162,8 @@
     <string name="transfers_unknown_size">unknown size</string>
     <string name="transfers_passive_port">passive: Heidrun listens when you accept</string>
     <string name="transfers_passive">passive</string>
+    <string name="transfers_turbo">turbo</string>
+    <string name="transfers_encrypted">encrypted</string>
     <string name="transfers_error">Error: %1$s</string>
     <string name="transfers_direction_in">Incoming</string>
     <string name="transfers_direction_out">Outgoing</string>
@@ -1478,6 +1480,7 @@
     <string name="about_bloom_said">A red rose blooms among purple and pink flowers as a blue morpho butterfly flutters by</string>
     <string name="about_credits_development">Development</string>
     <string name="about_credits_thanks">Special thanks</string>
+    <string name="about_credit_sounds">Sounds, by Jeremiah Ticket and Storm Dragon</string>
     <string name="about_open_website">Open website</string>
 
     <!-- DCC mode options -->
@@ -3798,4 +3801,6 @@
     <string name="vm_networks_renamed">Renamed, as another network already had the name: %1$s</string>
     <string name="network_delete_title">Delete %1$s?</string>
     <string name="network_delete_body">The network, with its saved passwords, encryption keys and client certificate, is deleted from this phone. Its logs and kept history stay. This can\'t be undone.</string>
+    <string name="network_tls_on">TLS on</string>
+    <string name="network_tls_off">TLS off</string>
 </resources>

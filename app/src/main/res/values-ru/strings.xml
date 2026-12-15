@@ -1175,6 +1175,8 @@
     <string name="transfers_unknown_size">неизвестный размер</string>
     <string name="transfers_passive_port">пассивный: Heidrun ждёт подключения, когда вы примете</string>
     <string name="transfers_passive">пассивный</string>
+    <string name="transfers_turbo">турбо</string>
+    <string name="transfers_encrypted">зашифровано</string>
     <string name="transfers_error">Ошибка: %1$s</string>
     <string name="transfers_direction_in">Входящий</string>
     <string name="transfers_direction_out">Исходящий</string>
@@ -1491,6 +1493,7 @@
     <string name="about_bloom_said">Среди фиолетовых и розовых цветов распускается красная роза, мимо порхает голубая морфо</string>
     <string name="about_credits_development">Разработка</string>
     <string name="about_credits_thanks">Особая благодарность</string>
+    <string name="about_credit_sounds">Звуки: Jeremiah Ticket и Storm Dragon</string>
     <string name="about_open_website">Открыть сайт</string>
 
     <!-- DCC mode options -->
@@ -3810,4 +3813,6 @@
     <string name="vm_networks_renamed">Переименовано, так как другая сеть уже так называется: %1$s</string>
     <string name="network_delete_title">Удалить %1$s?</string>
     <string name="network_delete_body">Сеть будет удалена с этого телефона вместе с сохранёнными паролями, ключами шифрования и клиентским сертификатом. Её журналы и сохранённая история останутся. Это нельзя отменить.</string>
+    <string name="network_tls_on">TLS включён</string>
+    <string name="network_tls_off">TLS выключен</string>
 </resources>

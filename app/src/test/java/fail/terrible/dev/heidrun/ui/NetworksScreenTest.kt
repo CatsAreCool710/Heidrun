@@ -67,6 +67,15 @@ class NetworksScreenTest {
     private val inDialog = hasAnyAncestor(isDialog())
 
     @Test
+    @Config(qualifiers = "de-w900dp-h800dp")
+    fun theDetailsSayTlsInTheAppsLanguage() {
+        show()
+        // In German, as the app is.
+        rule.onNodeWithText(str(R.string.network_tls_on), substring = true).assertExists()
+        assertEquals("TLS an", str(R.string.network_tls_on))
+    }
+
+    @Test
     fun deletingANetworkAsksFirst() {
         show()
         val delete = hasText(str(R.string.delete)) and hasClickAction()

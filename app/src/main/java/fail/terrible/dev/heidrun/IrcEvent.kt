@@ -412,7 +412,11 @@ data class Notice(
     data class Names(val channel: String, val names: List<String>) : IrcEvent()
     data class NamesEnd(val channel: String) : IrcEvent()
 
-    data class Topic(val channel: String, val topic: String?, val setter: String? = null, val timeMs: Long? = null, val isHistory: Boolean = false) : IrcEvent()
+    /**
+     * A TOPIC change. [replayed] when it came inside a history or playback batch: a change from
+     * then, not the topic the channel has now.
+     */
+    data class Topic(val channel: String, val topic: String?, val setter: String? = null, val timeMs: Long? = null, val isHistory: Boolean = false, val replayed: Boolean = false) : IrcEvent()
 
     // Topic text reurned by server (RPL_TOPIC / 332) sent after JOIN or /TOPIC.
     data class TopicReply(val channel: String, val topic: String?, val timeMs: Long? = null, val isHistory: Boolean = false) : IrcEvent()

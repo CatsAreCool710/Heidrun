@@ -276,7 +276,8 @@ internal suspend fun IrcClient.onTopic(
         val chan = msg.params.firstOrNull() ?: return
         val topic = msg.trailing ?: msg.params.getOrNull(1)
         val setter = msg.prefixNick()
-        send(IrcEvent.Topic(chan, topic, setter = setter, timeMs = serverTimeMs, isHistory = (playbackHistory || isHeuristicHistory(chan, serverTimeMs, nowMs))))
+        send(IrcEvent.Topic(chan, topic, setter = setter, timeMs = serverTimeMs, isHistory = (playbackHistory || isHeuristicHistory(chan, serverTimeMs, nowMs)),
+            replayed = isReplayedLine(msg.tags)))
     }
 }
 

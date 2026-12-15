@@ -663,9 +663,10 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             if (!ev.isHistory) scriptEvent("TOPIC", netId, ev.channel, ev.setter, ev.topic.orEmpty(), isMyNick(netId, ev.setter))
             val chanKey = resolveBufferKey(netId, ev.channel)
             ensureBuffer(chanKey)
-            // Always update the topic bar; isHistory only gates the chat line below, since a
-            // live TOPIC can carry a server time well in the past.
-            setTopic(chanKey, ev.topic)
+            // The topic bar follows a live change; isHistory only gates the chat line below, since
+            // a live TOPIC can carry a server time well in the past. One from a history page is
+            // from then: the topic now came with the join.
+            if (!ev.replayed) setTopic(chanKey, ev.topic)
             if (ev.setter != null && !isMyNick(netId, ev.setter)) noteChannelSpeaker(netId, chanKey, ev.setter, ev.timeMs)
             if (!ev.isHistory && showsEvent(chanKey, ChannelEventKind.TOPIC)) {
                 if (bufferSoundsFor(chanKey) && (ev.setter == null || !isMyNick(netId, ev.setter))) playAppSound(AppSound.TOPIC, ev.setter)

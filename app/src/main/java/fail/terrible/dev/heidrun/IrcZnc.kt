@@ -311,7 +311,7 @@ internal fun zncBuffextrasEvent(
         return IrcEvent.NickChanged(nick(m.groupValues[1]), m.groupValues[2], timeMs = timeMs, isHistory = true, historyChannel = channel)
     }
     BUFFEXTRAS_TOPIC.find(text)?.let { m ->
-        return IrcEvent.Topic(channel, m.groupValues[2], setter = nick(m.groupValues[1]), timeMs = timeMs, isHistory = true)
+        return IrcEvent.Topic(channel, m.groupValues[2], setter = nick(m.groupValues[1]), timeMs = timeMs, isHistory = true, replayed = true)
     }
     BUFFEXTRAS_MODE.find(text)?.let { m ->
         return IrcEvent.ChannelModeLine(channel, modeLine(nick(m.groupValues[1]), m.groupValues[2].trimEnd()), timeMs = timeMs, isHistory = true)

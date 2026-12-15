@@ -196,7 +196,7 @@ class IrcClientZncTest {
         h.await<IrcEvent.Quit> { it.nick == "carol" && it.reason == "Ping timeout" && it.historyChannel == "#chan" && it.isHistory }
         h.await<IrcEvent.Kicked> { it.victim == "dave" && it.byNick == "op" && it.reason == "spam" && it.isHistory }
         h.await<IrcEvent.NickChanged> { it.oldNick == "erin" && it.newNick == "erin_" && it.isHistory }
-        h.await<IrcEvent.Topic> { it.topic == "Rust and things" && it.setter == "op" && it.isHistory }
+        h.await<IrcEvent.Topic> { it.topic == "Rust and things" && it.setter == "op" && it.isHistory && it.replayed }
         h.await<IrcEvent.ChannelModeLine> { it.channel == "#chan" && it.isHistory }
         // Another language's wording is shown as it came.
         h.await<IrcEvent.ChatMessage> { it.from == "*buffextras" && it.text == "zoe!z@host est entré" }

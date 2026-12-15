@@ -40,6 +40,24 @@ class VmChannelTest : VmTest() {
     }
 
     @Test
+    fun aTopicChangeFromHistoryLeavesTheTopicItHasNow() {
+        // Load older, on a server that replays events, brings last week's change with it.
+        val h = app(caps = "echo-message batch server-time message-tags draft/chathistory draft/event-playback")
+        h.join("#c", "me", "bob")
+        h.hear(":srv 332 me #c :The topic now")
+        h.waitFor { h.buffer("#c")?.topic == "The topic now" }
+        h.server.send(":srv BATCH +old chathistory #c")
+        h.server.send("@batch=old;time=2026-11-01T10:00:00.000Z :bob!b@h TOPIC #c :Last week's topic")
+        h.server.send("@batch=old;time=2026-11-01T10:00:01.000Z :bob!b@h PRIVMSG #c :said last week")
+        h.hear(":srv BATCH -old")
+        h.waitFor { h.said("said last week", "#c") }
+        assertTrue(h.buffer("#c")?.topic.toString(), h.buffer("#c")?.topic == "The topic now")
+        // A live change, even one the server stamps long ago, still replaces it.
+        h.hear("@time=2026-11-01T10:00:02.000Z :bob!b@h TOPIC #c :Changed now")
+        h.waitFor { h.buffer("#c")?.topic == "Changed now" }
+    }
+
+    @Test
     fun hiddenEventsStayOutOfTheChannel() {
         val h = app { copy(hideJoins = true, hideParts = true, hideQuits = true, hideNickChanges = true) }
         h.join("#c", "me", "bob", "carol")

@@ -219,6 +219,8 @@ class VmNetworkSaveDeleteTest : VmTest() {
         val certId = h.profile().tlsClientCertId
         h.vm.saveEditingNetwork(h.profile(), null, true)
         h.waitFor { h.profile().tlsClientCertId == null && h.profile().tlsClientCertLabel == null }
+        // Removed once the network is saved without it.
+        h.waitFor { !java.io.File(h.ctx.filesDir, "client_certs/$certId.bin").exists() }
         assertNull(secrets(h).loadTlsClientCert(h.netId, certId))
     }
 

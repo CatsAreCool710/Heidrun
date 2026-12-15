@@ -964,20 +964,20 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
             updated = updated.copy(bouncerNetworkId = null)
         }
 
+        // A certificate given up goes only once the network is saved without it: one that
+        // can't be saved still uses it.
+        var certGone: String? = null
         if (removeClientCert) {
-            withContext(Dispatchers.IO) { repo.secretStore.removeClientCert(profile.id, profile.tlsClientCertId) }
+            certGone = profile.tlsClientCertId
             updated = updated.copy(tlsClientCertId = null, tlsClientCertLabel = null)
         }
 
+        var certNew: String? = null
         if (clientCertDraft != null) {
             val oldCertId = updated.tlsClientCertId
             val stored = try {
-                withContext(Dispatchers.IO) {
-                    // The old one goes only once the new one is in: a file that won't import
-                    // leaves the network with the certificate it had, not none.
-                    repo.secretStore.importClientCert(profile.id, clientCertDraft)
-                        .also { repo.secretStore.removeClientCert(profile.id, oldCertId) }
-                }
+                // A file that won't import leaves the network with the certificate it had, not none.
+                withContext(Dispatchers.IO) { repo.secretStore.importClientCert(profile.id, clientCertDraft) }
             } catch (t: Throwable) {
                 _state.update { st -> st.copy(
                     screen = AppScreen.NETWORK_EDIT,
@@ -990,13 +990,17 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
                 tlsClientCertId = stored.certId,
                 tlsClientCertLabel = stored.label
             )
+            certGone = oldCertId ?: certGone
+            certNew = stored.certId
         }
 
         try {
             repo.upsertNetwork(updated)
         } catch (e: java.io.IOException) {
-            // Not saved: the editor stays open with what was typed, and says so.
+            // Not saved: the editor stays open with what was typed, and says so. The network
+            // keeps its certificate, and one just imported for it isn't left unused.
             android.util.Log.w("IrcViewModel", "Couldn't save a network", e)
+            withContext(Dispatchers.IO) { runCatching { repo.secretStore.removeClientCert(profile.id, certNew) } }
             _state.update { st -> st.copy(
                 screen = AppScreen.NETWORK_EDIT,
                 editingNetwork = profile,
@@ -1004,6 +1008,7 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
             ) }
             return@launch
         }
+        withContext(Dispatchers.IO) { runCatching { repo.secretStore.removeClientCert(profile.id, certGone) } }
         runCatching { repo.setLastNetworkId(updated.id) }
         // Sharing mutes or pins with soju switched: take effect on this connection now.
         if (stored != null) applySojuSharing(updated.id, stored, updated)

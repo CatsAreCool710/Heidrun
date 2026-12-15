@@ -198,4 +198,40 @@ class VmSavedReadTest {
             AppVisibility.isForeground = wasForeground
         }
     }
+    /** A client certificate file from test resources, as the picker gives it. */
+    private fun certFile(vararg names: String): android.net.Uri {
+        val out = File(ctx.cacheDir, names.joinToString("+")).apply { delete() }
+        for (n in names) out.appendBytes(javaClass.getResourceAsStream("/client_certs/$n")!!.readBytes())
+        return android.net.Uri.fromFile(out)
+    }
+
+    @Test
+    fun aCertificateIsKeptWhenTheNetworkCantBeSaved() {
+        // Nothing can be read from the start, so every write is refused.
+        failing = true
+        try {
+            waitFor { vm.state.value.settingsLoaded && vm.state.value.networks.isNotEmpty() }
+            val net = vm.state.value.networks.first()
+            val draft = ClientCertDraft(ClientCertFormat.PEM_BUNDLE, certFile("rsa.crt", "rsa.key"))
+            val old = repo.secretStore.importClientCert(net.id, draft)
+            val profile = net.copy(tlsClientCertId = old.certId, tlsClientCertLabel = old.label)
+            val notSaved = ctx.getString(R.string.vm_not_saved)
+            val certs = File(ctx.filesDir, "client_certs")
+
+            // Removing it, when the network then can't be saved, leaves the one it still uses.
+            vm.saveEditingNetwork(profile, null, true)
+            waitFor { vm.state.value.networkEditError == notSaved }
+            assertTrue(repo.secretStore.loadTlsClientCert(net.id, old.certId) != null)
+
+            // Replacing it, likewise; and the new one isn't left behind unused.
+            vm.cancelEditNetwork()
+            val before = certs.list().orEmpty().toSet()
+            vm.saveEditingNetwork(profile, draft, false)
+            waitFor { vm.state.value.networkEditError == notSaved }
+            assertTrue(repo.secretStore.loadTlsClientCert(net.id, old.certId) != null)
+            assertEquals(before, certs.list().orEmpty().toSet())
+        } finally {
+            failing = false
+        }
+    }
 }

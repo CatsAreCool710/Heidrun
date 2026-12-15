@@ -2208,7 +2208,7 @@
     <string name="vm_reconnect_halted">自动重连已停止：%1$s（需要手动重连）</string>
     <string name="vm_reconnect_halted_auth">自动重连已停止：认证失败。请更正凭据后手动重连。</string>
     <string name="vm_status_auth_halted">认证失败 — 重连已停止</string>
-    <string name="vm_sasl_keystore_invalid">SASL 凭据不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入 SASL 密码，以恢复 services 认证。</string>
+    <string name="vm_sasl_keystore_invalid">SASL 凭据不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入 SASL 密码，以恢复服务认证。</string>
     <string name="vm_server_password_lost">服务器密码不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入。</string>
     <string name="vm_proxy_password_lost">代理密码不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入。</string>
     <string name="vm_nickserv_password_lost">NickServ 密码不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入。</string>
@@ -2507,7 +2507,7 @@
     <string name="core_dns_ipv6_note">（可能存在 IPv6 记录，但此设备没有 IPv6 连接）</string>
 
     <!-- IrcCore: ban helper -->
-    <string name="core_ban_no_account">%1$s 未登录 services</string>
+    <string name="core_ban_no_account">%1$s 未登录服务</string>
     <string name="core_ban_no_host">无法解析 %1$s 的主机</string>
     <string name="core_ban_fallback">按%1$s封禁失败：%2$s。改用昵称掩码。</string>
     <string name="core_no_mute">此服务器无法禁言。可改用 /ban 将其拒之门外。</string>

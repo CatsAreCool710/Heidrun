@@ -2208,7 +2208,7 @@
     <string name="vm_reconnect_halted">Riconnessione automatica interrotta: %1$s (serve una riconnessione manuale)</string>
     <string name="vm_reconnect_halted_auth">Riconnessione automatica interrotta: autenticazione non riuscita. Correggi le credenziali, poi riconnettiti manualmente.</string>
     <string name="vm_status_auth_halted">Autenticazione non riuscita — riconnessione interrotta</string>
-    <string name="vm_sasl_keystore_invalid">Credenziali SASL non disponibili. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinserisci la password SASL nelle impostazioni di rete per ripristinare l\'autenticazione sui services.</string>
+    <string name="vm_sasl_keystore_invalid">Credenziali SASL non disponibili. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinserisci la password SASL nelle impostazioni di rete per ripristinare l\'autenticazione con i servizi.</string>
     <string name="vm_server_password_lost">Password del server non disponibile. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinseriscila nelle impostazioni di rete.</string>
     <string name="vm_proxy_password_lost">Password del proxy non disponibile. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinseriscila nelle impostazioni di rete.</string>
     <string name="vm_nickserv_password_lost">Password NickServ non disponibile. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinseriscila nelle impostazioni di rete.</string>
@@ -2507,7 +2507,7 @@
     <string name="core_dns_ipv6_note">(Potrebbero esistere record IPv6, ma questo dispositivo non ha connettività IPv6)</string>
 
     <!-- IrcCore: ban helper -->
-    <string name="core_ban_no_account">%1$s non ha effettuato l\'accesso ai services</string>
+    <string name="core_ban_no_account">%1$s non ha effettuato l\'accesso ai servizi</string>
     <string name="core_ban_no_host">Impossibile risolvere l\'host di %1$s</string>
     <string name="core_ban_fallback">Ban tramite %1$s non riuscito: %2$s. Si ripiega sulla maschera del nick.</string>
     <string name="core_no_mute">Questo server non ha modo di silenziare. /ban lo tiene fuori invece.</string>

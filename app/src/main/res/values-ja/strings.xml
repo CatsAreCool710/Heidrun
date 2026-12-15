@@ -2208,7 +2208,7 @@
     <string name="vm_reconnect_halted">自動再接続を停止しました: %1$s (手動で再接続してください)</string>
     <string name="vm_reconnect_halted_auth">自動再接続を停止しました: 認証に失敗しました。認証情報を修正してから手動で再接続してください。</string>
     <string name="vm_status_auth_halted">認証に失敗 — 再接続を停止</string>
-    <string name="vm_sasl_keystore_invalid">SASL の認証情報を利用できません。Android キーストアの鍵が無効になりました (生体認証や画面ロックの変更後に起こることがあります)。services 認証を復旧するには、ネットワーク設定で SASL パスワードを入力し直してください。</string>
+    <string name="vm_sasl_keystore_invalid">SASL の認証情報を利用できません。Android キーストアの鍵が無効になりました (生体認証や画面ロックの変更後に起こることがあります)。サービスへの認証を復旧するには、ネットワーク設定で SASL パスワードを入力し直してください。</string>
     <string name="vm_server_password_lost">サーバーパスワードを利用できません。Android キーストアの鍵が無効になりました (生体認証や画面ロックの変更後に起こることがあります)。ネットワーク設定で入力し直してください。</string>
     <string name="vm_proxy_password_lost">プロキシのパスワードを利用できません。Android キーストアの鍵が無効になりました (生体認証や画面ロックの変更後に起こることがあります)。ネットワーク設定で入力し直してください。</string>
     <string name="vm_nickserv_password_lost">NickServ パスワードを利用できません。Android キーストアの鍵が無効になりました (生体認証や画面ロックの変更後に起こることがあります)。ネットワーク設定で入力し直してください。</string>
@@ -2507,7 +2507,7 @@
     <string name="core_dns_ipv6_note">(IPv6 のレコードが存在する可能性はありますが、この端末に IPv6 接続はありません)</string>
 
     <!-- IrcCore: ban helper -->
-    <string name="core_ban_no_account">%1$s は services にログインしていません</string>
+    <string name="core_ban_no_account">%1$s はサービスにログインしていません</string>
     <string name="core_ban_no_host">%1$s のホストを解決できませんでした</string>
     <string name="core_ban_fallback">%1$s によるバンに失敗しました: %2$s。ニックのマスクに切り替えます。</string>
     <string name="core_no_mute">このサーバーには発言を禁止する方法がありません。代わりに /ban で締め出せます。</string>

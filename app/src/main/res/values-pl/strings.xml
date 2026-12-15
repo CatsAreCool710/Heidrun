@@ -2208,7 +2208,7 @@
     <string name="vm_reconnect_halted">Automatyczne łączenie zatrzymane: %1$s (wymagane ręczne połączenie)</string>
     <string name="vm_reconnect_halted_auth">Automatyczne łączenie zatrzymane: uwierzytelnianie nie powiodło się. Popraw dane logowania, a następnie połącz się ręcznie.</string>
     <string name="vm_status_auth_halted">Uwierzytelnianie nie powiodło się — łączenie zatrzymane</string>
-    <string name="vm_sasl_keystore_invalid">Dane logowania SASL są niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz ponownie hasło SASL w ustawieniach sieci, aby przywrócić uwierzytelnianie w services.</string>
+    <string name="vm_sasl_keystore_invalid">Dane logowania SASL są niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz ponownie hasło SASL w ustawieniach sieci, aby przywrócić uwierzytelnianie w usługach.</string>
     <string name="vm_server_password_lost">Hasło serwera jest niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz je ponownie w ustawieniach sieci.</string>
     <string name="vm_proxy_password_lost">Hasło proxy jest niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz je ponownie w ustawieniach sieci.</string>
     <string name="vm_nickserv_password_lost">Hasło NickServ jest niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz je ponownie w ustawieniach sieci.</string>
@@ -2507,7 +2507,7 @@
     <string name="core_dns_ipv6_note">(Rekordy IPv6 mogą istnieć, ale to urządzenie nie ma łączności IPv6)</string>
 
     <!-- IrcCore: ban helper -->
-    <string name="core_ban_no_account">%1$s nie jest zalogowany w services</string>
+    <string name="core_ban_no_account">%1$s nie jest zalogowany w usługach</string>
     <string name="core_ban_no_host">Nie udało się rozwiązać hosta dla %1$s</string>
     <string name="core_ban_fallback">Ban przez %1$s nie powiódł się: %2$s. Powrót do maski nicka.</string>
     <string name="core_no_mute">Ten serwer nie umożliwia wyciszania. Zamiast tego /ban nie wpuści tej osoby.</string>

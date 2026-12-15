@@ -182,6 +182,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - In Turkish, the titles on the About screen were put in capitals with I for i, where Turkish writes İ. They're in capitals as the app's language writes them now.
 - On the Encryption screen, what's on ran straight on from Active: with no space, such as "Active:FiSH", in English and most languages. There's a space between them now.
 - In Dutch, the welcome screen and a few other places spoke to you formally, as "u", where the rest of the app says "je"; in French, My nick colour said "ton" where the rest says "vous". Each now speaks to you as the rest of its language does.
+- In Arabic, Chinese, Hungarian, Italian, Japanese, Korean, Polish, Portuguese and Turkish, "services" was left in English in the message about SASL login details made unusable by a screen lock change, and in saying someone isn't logged in to services. It's in each language's own word now.
 ### Security
 - In a script's view, a message, nick or other text from someone else that the script showed in quotes could end the quote and add buttons and pictures of its own: a button that ran any script's command with what they chose, a picture fetched from their own address. It's shown as text now, as it was sent.
 - A DCC offer you accepted, or one accepted for you from someone on your trusted list, was connected to at whatever port the sender named, such as port 80 of your router's web page. An offer naming a port below 1024, where no DCC client listens, is refused now.

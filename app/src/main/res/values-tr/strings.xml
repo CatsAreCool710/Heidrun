@@ -2208,7 +2208,7 @@
     <string name="vm_reconnect_halted">Otomatik yeniden bağlanma durduruldu: %1$s (elle yeniden bağlanmak gerekir)</string>
     <string name="vm_reconnect_halted_auth">Otomatik yeniden bağlanma durduruldu: kimlik doğrulama başarısız. Kimlik bilgilerini düzeltip elle yeniden bağlanın.</string>
     <string name="vm_status_auth_halted">Kimlik doğrulama başarısız — yeniden bağlanma durduruldu</string>
-    <string name="vm_sasl_keystore_invalid">SASL kimlik bilgileri kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Services kimlik doğrulamasını geri kazanmak için lütfen SASL parolanızı Ağ Ayarları bölümünde yeniden girin.</string>
+    <string name="vm_sasl_keystore_invalid">SASL kimlik bilgileri kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Servislerde kimlik doğrulamasını geri kazanmak için lütfen SASL parolanızı Ağ Ayarları bölümünde yeniden girin.</string>
     <string name="vm_server_password_lost">Sunucu şifresi kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Lütfen Ağ Ayarları bölümünde yeniden girin.</string>
     <string name="vm_proxy_password_lost">Proxy şifresi kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Lütfen Ağ Ayarları bölümünde yeniden girin.</string>
     <string name="vm_nickserv_password_lost">NickServ şifresi kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Lütfen Ağ Ayarları bölümünde yeniden girin.</string>
@@ -2507,7 +2507,7 @@
     <string name="core_dns_ipv6_note">(IPv6 kayıtları olabilir ancak bu cihazın IPv6 bağlantısı yok)</string>
 
     <!-- IrcCore: ban helper -->
-    <string name="core_ban_no_account">%1$s services oturumu açmamış</string>
+    <string name="core_ban_no_account">%1$s servislerde oturum açmamış</string>
     <string name="core_ban_no_host">%1$s için ana makine çözümlenemedi</string>
     <string name="core_ban_fallback">%1$s ile yasaklama başarısız: %2$s. Nick maskesine geri dönülüyor.</string>
     <string name="core_no_mute">Bu sunucuda susturma yolu yok. Bunun yerine /ban kişiyi dışarıda tutar.</string>

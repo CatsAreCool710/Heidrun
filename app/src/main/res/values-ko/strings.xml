@@ -2208,7 +2208,7 @@
     <string name="vm_reconnect_halted">자동 재연결이 중단되었습니다: %1$s (수동으로 재연결해야 합니다)</string>
     <string name="vm_reconnect_halted_auth">자동 재연결이 중단되었습니다: 인증에 실패했습니다. 인증 정보를 수정한 뒤 수동으로 재연결하세요.</string>
     <string name="vm_status_auth_halted">인증 실패 — 재연결 중단</string>
-    <string name="vm_sasl_keystore_invalid">SASL 인증 정보를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). services 인증을 복구하려면 네트워크 설정에서 SASL 비밀번호를 다시 입력하세요.</string>
+    <string name="vm_sasl_keystore_invalid">SASL 인증 정보를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). 서비스 인증을 복구하려면 네트워크 설정에서 SASL 비밀번호를 다시 입력하세요.</string>
     <string name="vm_server_password_lost">서버 비밀번호를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). 네트워크 설정에서 다시 입력하세요.</string>
     <string name="vm_proxy_password_lost">프록시 비밀번호를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). 네트워크 설정에서 다시 입력하세요.</string>
     <string name="vm_nickserv_password_lost">NickServ 비밀번호를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). 네트워크 설정에서 다시 입력하세요.</string>
@@ -2507,7 +2507,7 @@
     <string name="core_dns_ipv6_note">(IPv6 레코드가 있을 수 있지만 이 기기에는 IPv6 연결이 없습니다)</string>
 
     <!-- IrcCore: ban helper -->
-    <string name="core_ban_no_account">%1$s은(는) services에 로그인되어 있지 않습니다</string>
+    <string name="core_ban_no_account">%1$s은(는) 서비스에 로그인되어 있지 않습니다</string>
     <string name="core_ban_no_host">%1$s의 호스트를 조회하지 못했습니다</string>
     <string name="core_ban_fallback">%1$s 기준 밴에 실패했습니다: %2$s. 닉 마스크로 대체합니다.</string>
     <string name="core_no_mute">이 서버에는 음소거 방법이 없습니다. 대신 /ban으로 내보낼 수 있습니다.</string>

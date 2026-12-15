@@ -2208,7 +2208,7 @@
     <string name="vm_reconnect_halted">أُوقفت إعادة الاتصال التلقائية: %1$s (يلزم إعادة الاتصال يدوياً)</string>
     <string name="vm_reconnect_halted_auth">أُوقفت إعادة الاتصال التلقائية: فشلت المصادقة. صحّح بيانات الاعتماد، ثم أعد الاتصال يدوياً.</string>
     <string name="vm_status_auth_halted">فشلت المصادقة — أُوقفت إعادة الاتصال</string>
-    <string name="vm_sasl_keystore_invalid">بيانات اعتماد SASL غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). الرجاء إعادة إدخال كلمة مرور SASL في إعدادات الشبكة لاستعادة المصادقة على الـ services.</string>
+    <string name="vm_sasl_keystore_invalid">بيانات اعتماد SASL غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). الرجاء إعادة إدخال كلمة مرور SASL في إعدادات الشبكة لاستعادة المصادقة لدى الخدمات.</string>
     <string name="vm_server_password_lost">كلمة مرور الخادم غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). أدخلها مجددًا في إعدادات الشبكة.</string>
     <string name="vm_proxy_password_lost">كلمة مرور الوكيل غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). أدخلها مجددًا في إعدادات الشبكة.</string>
     <string name="vm_nickserv_password_lost">كلمة مرور NickServ غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). أدخلها مجددًا في إعدادات الشبكة.</string>
@@ -2507,7 +2507,7 @@
     <string name="core_dns_ipv6_note">(قد توجد سجلات IPv6 لكن هذا الجهاز لا يملك اتصال IPv6)</string>
 
     <!-- IrcCore: ban helper -->
-    <string name="core_ban_no_account">‏%1$s غير مسجّل الدخول إلى الـ services</string>
+    <string name="core_ban_no_account">‏%1$s غير مسجّل الدخول إلى الخدمات</string>
     <string name="core_ban_no_host">تعذّر تحليل المضيف الخاص بـ %1$s</string>
     <string name="core_ban_fallback">فشل الحظر عبر %1$s: %2$s. سيتم الرجوع إلى قناع النيك.</string>
     <string name="core_no_mute">لا يوفّر هذا الخادم طريقة للكتم. يمكن لـ /ban إبعادهم بدلاً من ذلك.</string>

@@ -2208,7 +2208,7 @@
     <string name="vm_reconnect_halted">Religação automática interrompida: %1$s (é necessário religar manualmente)</string>
     <string name="vm_reconnect_halted_auth">Religação automática interrompida: a autenticação falhou. Corrija as credenciais e depois religue manualmente.</string>
     <string name="vm_status_auth_halted">Autenticação falhou — religação interrompida</string>
-    <string name="vm_sasl_keystore_invalid">Credenciais SASL indisponíveis. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). Introduza novamente a sua palavra-passe SASL nas definições de rede para restaurar a autenticação nos services.</string>
+    <string name="vm_sasl_keystore_invalid">Credenciais SASL indisponíveis. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). Introduza novamente a sua palavra-passe SASL nas definições de rede para restaurar a autenticação nos serviços.</string>
     <string name="vm_server_password_lost">Palavra-passe do servidor indisponível. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). Introduza-a novamente nas definições de rede.</string>
     <string name="vm_proxy_password_lost">Palavra-passe do proxy indisponível. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). Introduza-a novamente nas definições de rede.</string>
     <string name="vm_nickserv_password_lost">Palavra-passe do NickServ indisponível. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). Introduza-a novamente nas definições de rede.</string>
@@ -2507,7 +2507,7 @@
     <string name="core_dns_ipv6_note">(Podem existir registos IPv6, mas este dispositivo não tem ligação IPv6)</string>
 
     <!-- IrcCore: ban helper -->
-    <string name="core_ban_no_account">%1$s não tem sessão iniciada nos services</string>
+    <string name="core_ban_no_account">%1$s não tem sessão iniciada nos serviços</string>
     <string name="core_ban_no_host">Não foi possível resolver o servidor de %1$s</string>
     <string name="core_ban_fallback">O ban por %1$s falhou: %2$s. A recorrer à máscara do nick.</string>
     <string name="core_no_mute">Este servidor não tem forma de silenciar. Em vez disso, /ban impede a entrada.</string>

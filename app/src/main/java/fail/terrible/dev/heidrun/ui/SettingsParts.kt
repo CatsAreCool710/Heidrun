@@ -795,6 +795,7 @@ internal object SettingTargets {
     val keepHistory = SettingTarget(SettingsCategory.KEPT_HISTORY, "keep_history")
     val logging = SettingTarget(SettingsCategory.LOGGING, "set_74")
     val sysinfo = SettingTarget(SettingsCategory.SYSINFO, "sysinfo_enabled")
+    val nowPlaying = SettingTarget(SettingsCategory.EXTRAS, "np_enabled")
 }
 
 /**

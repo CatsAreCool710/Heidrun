@@ -47,6 +47,23 @@ class SettingsSearchTest {
         assertEquals(emptyList<String>(), missing)
     }
 
+    /** Settings that aren't switches, such as choices, fields and buttons, can be found too. */
+    @Test
+    fun theseSettingsCanBeSearched() {
+        val indexed = SETTINGS_SEARCH_INDEX.map { it.titleRes }.toSet()
+        val wanted = mapOf(
+            "Voice speed" to R.string.setting_voice_rate,
+            "Review permissions" to R.string.setting_review_permissions,
+            "Number keys go to buffers 1 to 20 with" to R.string.key_buffer_numbers,
+            "Message length in ZNC push" to R.string.setting_znc_push_text_length,
+            "Vibration type" to R.string.setting_haptic_type,
+            "Notification sounds in the background" to R.string.setting_bg_sound,
+            "VERSION reply" to R.string.setting_ctcp_version_reply,
+            "Now playing format" to R.string.setting_np_format,
+        )
+        assertEquals(emptyList<String>(), wanted.filterValues { it !in indexed }.keys.toList())
+    }
+
     @Test
     fun aSoundGroupsResultAsksForSoundsOrVibrationFirst() {
         // Its page shows nothing with both off, as they are to start with.

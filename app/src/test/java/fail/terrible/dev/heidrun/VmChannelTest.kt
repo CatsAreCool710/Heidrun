@@ -109,4 +109,29 @@ class VmChannelTest : VmTest() {
         h.waitFor { h.said("you this time", "#c") }
         assertTrue(h.lines("#c").toString(), h.lines("#c").none { "not you" in it })
     }
+
+    @Test
+    fun aJoinRightAfterAnIrcuLoginIsAJoin() {
+        val h = app(welcome = listOf(
+            ":srv 001 me :Welcome",
+            ":srv 005 me CHANTYPES=# PREFIX=(ov)@+ WALLCHOPS :are supported",
+            ":srv 376 me :End of MOTD",
+        ))
+        fun members(chan: String) = h.vm.state.value.nicklists[h.vm.bufKey(h.netId, chan)].orEmpty()
+        for ((chan, who) in listOf("#a" to "alice", "#b" to "alice", "#c" to null)) {
+            h.join(chan, *listOfNotNull("me", who).toTypedArray())
+            h.hear(":srv 366 me $chan :End of /NAMES list.")
+        }
+        h.waitFor { "alice" in members("#a") && "alice" in members("#b") }
+        // alice logs in, which ircu shows as a quit and her rejoin to #a and #b, then her client joins #c.
+        h.hear(":alice!a@198.51.100.7 QUIT :Registered")
+        h.hear(":alice!a@alice.users.undernet.org JOIN #a")
+        h.hear(":alice!a@alice.users.undernet.org JOIN #b")
+        h.hear(":alice!a@alice.users.undernet.org JOIN #c")
+        h.waitFor { "alice" in members("#c") }
+        assertTrue(members("#a").toString(), "alice" in members("#a") && "alice" in members("#b"))
+        // The rejoin is shown as her new address, not as a join; the join to #c is one.
+        assertTrue(h.lines("#b").toString(), h.lines("#b").count { "alice" in it } == 1)
+        assertTrue(h.lines("#b").toString(), h.lines("#b").any { "alice is now a@alice.users.undernet.org" in it })
+    }
 }

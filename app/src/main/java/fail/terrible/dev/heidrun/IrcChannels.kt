@@ -46,7 +46,7 @@ internal suspend fun IrcClient.onJoin(
         if (inJoin) netsplitBuffer.getOrPut(batchId!!) { mutableListOf() }.add(msg)
 
         // JOIN may include a comma-separated list (JOIN #a,#b). Emit one event per channel.
-        val chans = chanRaw
+        var chans = chanRaw
             .split(',')
             .map { it.trim() }
             .filter { isChannelName(it) }
@@ -69,7 +69,12 @@ internal suspend fun IrcClient.onJoin(
                 }
                 return
             }
-            if (rejoinedAfterRegistered(nick)) return
+            // The rest of the rejoin goes to each other channel they were in. One they weren't
+            // in, as a script joins after logging in, is a join.
+            if (rejoinedAfterRegistered(nick)) {
+                chans = chans.filterNot { wasOnChannel(nick, it) }
+                if (chans.isEmpty()) return
+            }
         }
 
         // IRCv3 extended-join: params[1] = services account ("*" = not logged in),

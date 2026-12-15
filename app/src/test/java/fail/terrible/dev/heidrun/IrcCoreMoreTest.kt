@@ -150,9 +150,16 @@ class IrcCoreMoreTest {
 
     // ircu's login: a quit and rejoin standing for a new address.
 
+    /** ircu and the servers from it say WALLCHOPS. */
+    private val IRCU_WELCOME = listOf(
+        ":srv 001 me :Welcome",
+        ":srv 005 me CHANTYPES=# PREFIX=(ov)@+ WALLCHOPS :are supported",
+        ":srv 376 me :End of MOTD",
+    )
+
     @Test
     fun ircusRegisteredQuitAndRejoinAreOneAddressChange() {
-        val h = harness()
+        val h = harness(welcome = IRCU_WELCOME)
         // As hide_hostmask sends it without CHGHOST: the quit, a join to each channel, ops back.
         h.server.send(":alice!a@198.51.100.7 QUIT :Registered")
         h.server.send(":alice!a@alice.users.undernet.org JOIN #a")
@@ -169,12 +176,23 @@ class IrcCoreMoreTest {
 
     @Test
     fun aRegisteredQuitWithNoRejoinIsShownAfterAll() {
-        val h = harness()
+        val h = harness(welcome = IRCU_WELCOME)
         h.server.send(":alice!a@198.51.100.7 QUIT :Registered")
         h.await<IrcEvent.Quit> { it.nick == "alice" && it.reason == "Registered" }
         // A user's own quit says "Quit: " first on ircu, and goes straight through.
         h.server.send(":bob!b@host QUIT :Quit: Registered")
         h.await<IrcEvent.Quit> { it.nick == "bob" }
+    }
+
+    @Test
+    fun aQuitSayingRegisteredIsAQuitOnServersOtherThanIrcu() {
+        // Where a user's own quit message has no "Quit: " before it, anyone can say Registered.
+        val h = harness()
+        h.server.send(":alice!a@198.51.100.7 QUIT :Registered")
+        h.server.send(":alice!a@198.51.100.7 JOIN #a")
+        h.await<IrcEvent.Quit> { it.nick == "alice" && it.reason == "Registered" }
+        h.await<IrcEvent.Joined> { it.nick == "alice" && it.channel == "#a" }
+        assertFalse(h.events.any { it is IrcEvent.Chghost })
     }
 
     // Bridges.

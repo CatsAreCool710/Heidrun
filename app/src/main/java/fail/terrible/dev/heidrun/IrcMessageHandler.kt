@@ -75,7 +75,8 @@ internal suspend fun IrcClient.handleMessageCommand(
                 val quit = IrcEvent.Quit(nick = nick, userHost = userHost, reason = reason, timeMs = serverTimeMs, isHistory = playbackHistory, historyChannel = playbackChannelFor(msg.tags), netsplit = inSplit)
                 // ircu's login quit, which only the server sends (it puts "Quit: " before a
                 // user's own): held for the rejoin that follows, and shown only if none does.
-                if (reason == "Registered" && !playbackHistory && !inSplit && userHost != null) {
+                // Elsewhere a user's own quit message can be the word alone, so it's ircu's only.
+                if (reason == "Registered" && wallchops && !playbackHistory && !inSplit && userHost != null) {
                     val fold = casefold(nick)
                     val at = System.currentTimeMillis()
                     registeredQuits[fold] = at

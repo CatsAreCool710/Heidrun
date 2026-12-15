@@ -1059,6 +1059,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     client.rawLogEnabled = _state.value.settings.rawLog
     client.nickRegainEnabled = _state.value.settings.nickRegainEnabled
     client.ctcpIgnored = { nick, userHost -> isIgnoredSender(netId, nick, IgnoreType.CTCP, userHost) }
+    client.isOnChannel = { nick, channel -> isListedOn(netId, nick, channel) }
     client.onLiveServerTime = { noteLiveLine(netId, it) }
     client.onLiveSecond = { sec, keys -> zncLastSeen.noteLiveSecond(netId, sec, keys) }
     client.onPlaybackDone = { markZncPlayed(netId) }

@@ -365,6 +365,18 @@ internal fun IrcViewModel.rebuildNicklist(netId: String, chanKey: String): List<
     })
 }
 
+/** Whether [nick] is in [channel]'s member list as last shown; safe from any thread. */
+internal fun IrcViewModel.isListedOn(netId: String, nick: String, channel: String): Boolean {
+    val fold = casefoldText(netId, channel)
+    val list = _state.value.nicklists.entries.firstOrNull { (k, _) ->
+        val (nid, name) = splitKey(k)
+        nid == netId && casefoldText(netId, name) == fold
+    }?.value ?: return false
+    val ps = prefixSymbols(netId).toCharArray()
+    val who = casefoldText(netId, nick)
+    return list.any { casefoldText(netId, it.trimStart(*ps)) == who }
+}
+
 internal fun IrcViewModel.upsertNickInChannel(netId: String, chanKey: String, baseNick: String, modes: Set<Char>? = null) {
     val fold = casefoldText(netId, baseNick)
     val baseMap = chanNickCase.getOrPut(chanKey) { mutableMapOf() }

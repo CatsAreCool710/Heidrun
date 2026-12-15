@@ -1482,6 +1482,15 @@ class IrcClient(val config: IrcConfig) {
         registeredRejoins[casefold(nick)]?.let { System.currentTimeMillis() - it < REGISTERED_REJOIN_MS } == true
 
     /**
+     * Whether [nick] is in [channel]'s member list as the app has it, so a JOIN there is part of
+     * a "Registered" rejoin. Asked on the read loop; taken as true when the app doesn't say.
+     */
+    @Volatile var isOnChannel: ((nick: String, channel: String) -> Boolean)? = null
+
+    internal fun wasOnChannel(nick: String, channel: String): Boolean =
+        runCatching { isOnChannel?.invoke(nick, channel) }.getOrNull() ?: true
+
+    /**
      * An open multiline batch: its target, the BATCH command's tags (authoritative for the merged
      * message), and the accumulated lines as (text, concat) pairs, where concat means no newline
      * before that line.

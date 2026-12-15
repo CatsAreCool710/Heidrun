@@ -334,7 +334,7 @@ fun AppRoot(
 
     val scaledDensity = textSizeDensity(LocalDensity.current, state.settings.fontScale)
 
-    RebuiltOnLookChange(state.settings, inSetup = showLook || showSounds || state.screen == AppScreen.SETTINGS) {
+    RebuiltOnLookChange(state.settings, inSetup = showLook || showSounds || state.screen == AppScreen.SETTINGS, loaded = state.settingsLoaded) {
         HeidrunTheme(
             themeMode = themeMode,
             themeColor = state.settings.themeColor,
@@ -478,10 +478,13 @@ fun AppRoot(
             // Preserve each screen's rememberSaveable state across navigation.
             val screenStateHolder = rememberSaveableStateHolder()
             // Once an edit ends, saved or left, the network editor opens afresh next time: at
-            // its list of sections, not the page last open. A trip away mid-edit keeps it.
+            // its list of sections, not the page last open. A trip away mid-edit keeps it, and so
+            // does an editor being reopened after Android ended Heidrun, not open yet at first.
             val editingNetwork = state.editingNetwork != null
+            var wasEditing by remember { mutableStateOf(editingNetwork) }
             LaunchedEffect(editingNetwork) {
-                if (!editingNetwork) screenStateHolder.removeState(AppScreen.NETWORK_EDIT)
+                if (wasEditing && !editingNetwork) screenStateHolder.removeState(AppScreen.NETWORK_EDIT)
+                wasEditing = editingNetwork
             }
             Box(Modifier.fillMaxSize()) {
             screenStateHolder.SaveableStateProvider(state.screen) {
@@ -931,16 +934,32 @@ fun AppRoot(
 /**
  * [content], built anew when the theme or font changes. On a setup screen or in Settings, where
  * they're chosen, it isn't, so the screen keeps its place and the screen reader's; the theme
- * follows them anyway. A change made there rebuilds it once you leave.
+ * follows them anyway. A change made there rebuilds it once you leave. Until the saved settings
+ * are [loaded], the look is only the usual one, so the one read is built for even there: what a
+ * screen saved before Android ended Heidrun is found under it.
  */
 @Composable
-internal fun RebuiltOnLookChange(s: fail.terrible.dev.heidrun.UiSettings, inSetup: Boolean, content: @Composable () -> Unit) {
-    val look = Triple(s.themeMode, s.fontChoice, s.customFontPath)
-    // The look the content was last built for; not state, so changing it rebuilds nothing itself.
+internal fun RebuiltOnLookChange(s: fail.terrible.dev.heidrun.UiSettings, inSetup: Boolean, loaded: Boolean = true, content: @Composable () -> Unit) {
+    val look = lookKey(s)
+    // The look the content was last built for, and whether it was the one saved; not state, so
+    // changing them rebuilds nothing itself.
     val builtFor = remember { arrayOf(look) }
-    if (!inSetup) builtFor[0] = look
+    val builtLoaded = remember { booleanArrayOf(loaded) }
+    if (!inSetup || !builtLoaded[0]) {
+        builtFor[0] = look
+        builtLoaded[0] = loaded
+    }
     key(builtFor[0]) { content() }
 }
+
+/**
+ * The look, as [RebuiltOnLookChange] keys the app by it: by names, not the choices themselves.
+ * Compose finds what a screen saved under a hash of the keys above it, and an enum's hash differs
+ * each time Heidrun starts, so a key holding one would never find what was saved before Android
+ * ended Heidrun.
+ */
+internal fun lookKey(s: fail.terrible.dev.heidrun.UiSettings): String =
+    "${s.themeMode.name} ${s.fontChoice.name} ${s.customFontPath}"
 
 /** [base] with the app's own Text size, [fontScale], on top of the phone's. */
 internal fun textSizeDensity(base: Density, fontScale: Float): Density {

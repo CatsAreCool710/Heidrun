@@ -73,6 +73,8 @@ class MainActivity : ComponentActivity() {
         // A recreated activity still carries the intent it was first started with; acting on it
         // again would repeat a notification action such as Quit.
         if (savedInstanceState == null) processIntent(intent)
+        // Brought back after Android ended Heidrun: the screen it was on, before anything is shown.
+        savedInstanceState?.getBundle(KEPT_SCREEN_STATE)?.let { vm.reopenScreen(it) }
 
         // Keep the screen on, as the setting has it.
         lifecycleScope.launch {
@@ -179,8 +181,18 @@ class MainActivity : ComponentActivity() {
     }
 
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (::vm.isInitialized) outState.putBundle(KEPT_SCREEN_STATE, vm.keptScreen())
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         processIntent(intent)
+    }
+
+    companion object {
+        /** The screen Heidrun is on, in the saved state (see keptScreen). */
+        internal const val KEPT_SCREEN_STATE = "fail.terrible.dev.heidrun.screen"
     }
 }

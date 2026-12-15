@@ -81,6 +81,9 @@ class IrcViewModel(
     /** Whether the saved networks have been read: until then, what opened Heidrun waits for them. */
     internal val networksRead = MutableStateFlow(false)
 
+    /** The network editor is being reopened, after Android ended Heidrun with it open (see reopenScreen). */
+    @Volatile internal var reopeningEditor = false
+
     /** Recent errors, oldest first, for the debug report. Guarded by itself. */
     internal val recentErrors = ArrayDeque<DebugError>()
     /** What was read aloud lately and how, oldest first, for the debug report. Guarded by itself. */
@@ -1206,7 +1209,11 @@ class IrcViewModel(
                 val active = chosen
                 active?.let { ensureServerBuffer(it) }
                 if (st.selectedBuffer.isBlank() && active != null) {
-                    _state.update { st -> st.copy(selectedBuffer = serverKey(active), screen = AppScreen.NETWORKS) }
+                    // Networks is the first screen, unless one Heidrun was on before Android ended it is reopening.
+                    _state.update { st -> st.copy(
+                        selectedBuffer = serverKey(active),
+                        screen = if (st.screen == AppScreen.CHAT && !reopeningEditor) AppScreen.NETWORKS else st.screen,
+                    ) }
                 }
                 networksRead.value = true
                 syncPushNotifyPolicy()
@@ -1832,10 +1839,16 @@ class IrcViewModel(
     }
 
     fun startAddNetwork() {
-        val n = NetworkProfile(
-            // Use UUID instead of currentTimeMillis() to avoid ID collisions when two
-            // networks are created within the same millisecond (e.g. from a backup restore).
-            id = "net_" + java.util.UUID.randomUUID().toString().replace("-", ""),
+        // Use UUID instead of currentTimeMillis() to avoid ID collisions when two
+        // networks are created within the same millisecond (e.g. from a backup restore).
+        val n = newNetworkProfile("net_" + java.util.UUID.randomUUID().toString().replace("-", ""))
+        _state.update { st -> st.copy(screen = AppScreen.NETWORK_EDIT, editingNetwork = n, networkEditError = null) }
+    }
+
+    /** A network not yet saved, as Add network starts it, with [id]. */
+    internal fun newNetworkProfile(id: String) =
+        NetworkProfile(
+            id = id,
             name = "New network",
             host = "irc.example.org",
             port = 6697,
@@ -1850,38 +1863,44 @@ class IrcViewModel(
             caps = CapPrefs(),
             autoJoin = emptyList()
         )
-        _state.update { st -> st.copy(screen = AppScreen.NETWORK_EDIT, editingNetwork = n, networkEditError = null) }
-    }
 
     fun startEditNetwork(id: String) {
-        viewModelScope.launch {
-            val st0 = _state.value
-            val n = st0.networks.firstOrNull { it.id == id } ?: return@launch
+        viewModelScope.launch { openNetworkEditor(id) }
+    }
 
-            // Passwords/secrets are stored in SecretStore (Android Keystore). Load them for the edit
-            // form only, off the main thread since Keystore operations can be slow.
-            val (serverPass, saslPass, proxyPass) = withContext(Dispatchers.IO) {
-                Triple(
-                    repo.secretStore.getServerPassword(id),
-                    repo.secretStore.getSaslPassword(id),
-                    repo.secretStore.getProxyPassword(id),
-                )
-            }
-            val nickServPass = withContext(Dispatchers.IO) { repo.secretStore.getNickServPassword(id) }
+    /**
+     * Opens the network editor on saved network [id], with its passwords, if it's [stillWanted] once
+     * they're read; false when there's no such network.
+     */
+    internal suspend fun openNetworkEditor(id: String, stillWanted: () -> Boolean = { true }): Boolean {
+        val st0 = _state.value
+        val n = st0.networks.firstOrNull { it.id == id } ?: return false
 
-            val withSecrets = n.copy(
-                serverPassword = serverPass,
-                saslPassword = saslPass,
-                proxyPassword = proxyPass,
-                nickServPassword = nickServPass,
+        // Passwords/secrets are stored in SecretStore (Android Keystore). Load them for the edit
+        // form only, off the main thread since Keystore operations can be slow.
+        val (serverPass, saslPass, proxyPass) = withContext(Dispatchers.IO) {
+            Triple(
+                repo.secretStore.getServerPassword(id),
+                repo.secretStore.getSaslPassword(id),
+                repo.secretStore.getProxyPassword(id),
             )
-
-            _state.update { st1 -> st1.copy(
-                screen = AppScreen.NETWORK_EDIT,
-                editingNetwork = withSecrets,
-                networkEditError = null
-            ) }
         }
+        val nickServPass = withContext(Dispatchers.IO) { repo.secretStore.getNickServPassword(id) }
+
+        val withSecrets = n.copy(
+            serverPassword = serverPass,
+            saslPassword = saslPass,
+            proxyPassword = proxyPass,
+            nickServPassword = nickServPass,
+        )
+
+        if (!stillWanted()) return true
+        _state.update { st1 -> st1.copy(
+            screen = AppScreen.NETWORK_EDIT,
+            editingNetwork = withSecrets,
+            networkEditError = null
+        ) }
+        return true
     }
 
     fun cancelEditNetwork() { _state.update { st -> st.copy(screen = AppScreen.NETWORKS, editingNetwork = null, networkEditError = null) } }

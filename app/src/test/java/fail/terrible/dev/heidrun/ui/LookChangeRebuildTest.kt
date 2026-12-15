@@ -21,10 +21,14 @@ package fail.terrible.dev.heidrun.ui
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
+import fail.terrible.dev.heidrun.FontChoice
 import fail.terrible.dev.heidrun.data.ThemeMode
 import fail.terrible.dev.heidrun.UiSettings
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertSame
 import org.junit.Rule
@@ -91,5 +95,47 @@ class LookChangeRebuildTest {
         inSettings = false
         rule.waitForIdle()
         assertNotSame(first, seen.last())
+    }
+
+    /**
+     * Compose finds what a screen saved under a hash of the keys above it. An enum's hash differs
+     * each time Heidrun starts, so a key holding one would never find again what was saved before
+     * Android ended Heidrun: the look is keyed by its names, whose hash is the same in every run.
+     */
+    @Test
+    fun theLookIsKeyedTheSameInEveryRun() {
+        val s = UiSettings(themeMode = ThemeMode.LIGHT, fontChoice = FontChoice.INTER, customFontPath = "/fonts/a.ttf")
+        assertEquals("LIGHT INTER /fonts/a.ttf".hashCode(), lookKey(s).hashCode())
+    }
+
+    /**
+     * Heidrun reopened in Settings after Android ended it: built first with the usual look, as the
+     * saved settings are still being read, then with the one read, under which Settings saved its
+     * page, so the page comes back, though Settings doesn't rebuild for a look chosen there.
+     */
+    @Test
+    fun settingsFindsItsPageOnceTheSavedLookIsRead() {
+        var s by mutableStateOf(UiSettings(themeMode = ThemeMode.LIGHT))
+        var loaded by mutableStateOf(true)
+        // The page Settings opens at when it has none saved.
+        var opensAt = "Notifications"
+        var page: String? = null
+        val tester = StateRestorationTester(rule)
+        tester.setContent {
+            RebuiltOnLookChange(s, inSetup = true, loaded = loaded) {
+                page = rememberSaveable { mutableStateOf(opensAt) }.value
+            }
+        }
+        rule.waitForIdle()
+        // Ended and started again: the settings not yet read, so the look is the usual one.
+        opensAt = "the list of pages"
+        s = UiSettings()
+        loaded = false
+        tester.emulateSavedInstanceStateRestore()
+        rule.waitForIdle()
+        s = UiSettings(themeMode = ThemeMode.LIGHT)
+        loaded = true
+        rule.waitForIdle()
+        assertEquals("Notifications", page)
     }
 }

@@ -222,6 +222,9 @@ private const val NETWORKS_READ_WAIT_MS = 5_000L
 
 /** [handleIntent], once the saved networks are known. */
 private fun IrcViewModel.handleIntentWithNetworks(intent: Intent) {
+    // Somewhere to go, such as a notification's conversation, rather than the editor Heidrun was reopening.
+    if (intent.hasExtra(NotificationHelper.EXTRA_NETWORK_ID) || intent.hasExtra(NotificationHelper.EXTRA_BUFFER) ||
+        intent.hasExtra(NotificationHelper.EXTRA_ACTION) || intent.action == Intent.ACTION_VIEW) reopeningEditor = false
     // Handle irc:// and ircs:// deep links before any notification extras.
     if (intent.action == Intent.ACTION_VIEW) {
         val uriString = intent.dataString
@@ -559,5 +562,66 @@ internal fun IrcViewModel.syncPushNotifyPolicy() {
     val st = _state.value
     runCatching {
         fail.terrible.dev.heidrun.push.PushNotifyPolicy.store(appContext, st.settings, st.networks, st.channelPrefs)
+    }
+}
+
+/** Which run of Heidrun this is: a screen kept by [keptScreen] is reopened only in a later one. */
+private val thisRun: String = java.util.UUID.randomUUID().toString()
+
+internal const val KEPT_RUN = "run"
+internal const val KEPT_SCREEN = "screen"
+internal const val KEPT_NETWORK = "network"
+internal const val KEPT_NEW_NETWORK = "newNetwork"
+internal const val KEPT_LINKS_FILTER = "linksFilter"
+
+/**
+ * What's on screen, for the activity's saved state, so it can be reopened when Android has ended
+ * Heidrun meanwhile: the screen, and the network being edited. What's typed on a screen is kept by
+ * the screen itself.
+ */
+fun IrcViewModel.keptScreen(): android.os.Bundle {
+    val st = _state.value
+    return android.os.Bundle().apply {
+        putString(KEPT_RUN, thisRun)
+        putString(KEPT_SCREEN, st.screen.name)
+        if (st.screen == AppScreen.NETWORK_EDIT) st.editingNetwork?.let { n ->
+            putString(KEPT_NETWORK, n.id)
+            putBoolean(KEPT_NEW_NETWORK, st.networks.none { it.id == n.id })
+        }
+        if (st.screen == AppScreen.LINKS) putString(KEPT_LINKS_FILTER, st.linksFilter)
+    }
+}
+
+/**
+ * Reopens the screen [kept] by [keptScreen] in an earlier run, as Android brings Heidrun back after
+ * ending it. Within one run, what's on screen is still there, so nothing changes. The channel list
+ * isn't reopened: it's the server's answer, which went with the connection.
+ */
+fun IrcViewModel.reopenScreen(kept: android.os.Bundle) {
+    if (kept.getString(KEPT_RUN) == thisRun) return
+    val screen = AppScreen.entries.firstOrNull { it.name == kept.getString(KEPT_SCREEN) } ?: return
+    when (screen) {
+        AppScreen.CHAT, AppScreen.LIST -> Unit
+        AppScreen.NETWORK_EDIT -> {
+            val id = kept.getString(KEPT_NETWORK) ?: return
+            if (kept.getBoolean(KEPT_NEW_NETWORK)) {
+                _state.update { it.copy(screen = AppScreen.NETWORK_EDIT, editingNetwork = newNetworkProfile(id), networkEditError = null) }
+                return
+            }
+            // A saved network is opened once the networks are read, with its passwords. Until
+            // then the first screen waits, rather than showing Networks for a moment.
+            reopeningEditor = true
+            viewModelScope.launch {
+                try {
+                    networksRead.first { it }
+                    // Opening a conversation from a notification meanwhile comes first.
+                    if (!openNetworkEditor(id) { reopeningEditor }) _state.update { st -> st.copy(screen = if (st.screen == AppScreen.CHAT) AppScreen.NETWORKS else st.screen) }
+                } finally {
+                    reopeningEditor = false
+                }
+            }
+        }
+        AppScreen.LINKS -> openLinks(kept.getString(KEPT_LINKS_FILTER).orEmpty())
+        else -> _state.update { it.copy(screen = screen) }
     }
 }

@@ -11,6 +11,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Scripts can read encrypted messages, in Settings, Extras, is off in a new install, so no script sees what you send or receive in an encrypted channel or private conversation until you turn it on. Heidrun already in use keeps what it had: on, unless you turned it off.
 - A topic longer than the server allows, set with `/topic` or in Channel tools, is still cut to fit, and Heidrun now says that its end was cut off.
 - Upload as a paste, in the dialog for a long paste, names the site the text goes to, such as pastebin.cloud or the network's upload service, before you choose it.
+- A reason typed after `/quit` is sent as typed, as one after `/part` or `/away` is. Variables such as `$N` for your nick are filled in only in the default quit and part messages from Settings.
 ### Removed
 - +AGE and +AGM encryption are removed. OTR and FiSH remain. On the first start after the update, the keys and identities +AGE and +AGM kept are deleted. A channel or private conversation that used one is no longer encrypted, and says so once, the first time it's shown. Messages from people still using +AGE or +AGM are shown as they were sent.
 - Scripts' `age.*` commands and functions, and their `SIGNAL:AGE_*` events, are removed with +AGE.

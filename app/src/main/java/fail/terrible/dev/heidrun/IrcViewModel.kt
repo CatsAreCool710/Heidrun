@@ -2407,8 +2407,9 @@ class IrcViewModel(
      * back in an hour" on the wire instead of the user's default quit message.
      */
     fun disconnectNetwork(netId: String, reasonOverride: String? = null): kotlinx.coroutines.Job {
-        val quitMsg = reasonOverride?.trim()?.takeIf { it.isNotBlank() }
-            ?: _state.value.settings.quitMessage.ifBlank { "Client disconnect" }
+        val typed = reasonOverride?.trim()?.takeIf { it.isNotBlank() }
+        // A reason typed goes as typed; the default quit message has its variables filled in.
+        val quitMsg = typed ?: _state.value.settings.quitMessage.ifBlank { "Client disconnect" }
         return viewModelScope.launch {
             withNetLock(netId) {
             rescheduleStsOnClose(netId)
@@ -2424,7 +2425,7 @@ class IrcViewModel(
             cleanupNetworkMaps(netId, resetReconnectState = true)
 
             val oldRt = runtimes.remove(netId)
-            runCatching { oldRt?.client?.disconnect(quitMsg) }
+            runCatching { oldRt?.client?.disconnect(quitMsg, expandVars = typed == null) }
             // Ensure we hard-close even if QUIT can't be delivered (e.g., during network handover).
             runCatching { oldRt?.client?.forceClose() }
             runCatching { oldRt?.job?.cancel() }

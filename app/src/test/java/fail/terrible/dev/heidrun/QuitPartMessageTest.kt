@@ -63,10 +63,10 @@ class QuitPartMessageTest {
     }
 
     @Test
-    fun aQuitTypedWithAReasonSendsIt() {
+    fun aQuitTypedWithAReasonSendsItAsTyped() {
         val h = harness()
         h.run { h.client.handleSlashCommand("quit off to bed, \$N", "*server*") }
-        assertEquals("QUIT :off to bed, me", h.server.expect { it.startsWith("QUIT") })
+        assertEquals("QUIT :off to bed, \$N", h.server.expect { it.startsWith("QUIT") })
     }
 
     @Test

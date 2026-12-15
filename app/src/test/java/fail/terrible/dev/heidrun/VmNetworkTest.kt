@@ -167,6 +167,22 @@ class VmNetworkTest : VmTest() {
     }
 
     @Test
+    fun aReasonTypedAfterQuitIsSentAsTyped() {
+        val h = app(settings = { copy(quitMessage = "bye from \$N") })
+        h.type("/quit off to bed, \$N")
+        h.sent { it.startsWith("QUIT") }
+        assertTrue(h.server.pending().toString(), "QUIT :off to bed, \$N" in h.server.pending())
+    }
+
+    @Test
+    fun theDefaultQuitMessageHasItsVariablesFilledIn() {
+        val h = app(settings = { copy(quitMessage = "bye from \$N") })
+        h.type("/quit")
+        h.sent { it.startsWith("QUIT") }
+        assertTrue(h.server.pending().toString(), "QUIT :bye from me" in h.server.pending())
+    }
+
+    @Test
     fun whoSaysWhosAway() {
         val h = app()
         h.server.state.user("alice", away = "lunch")

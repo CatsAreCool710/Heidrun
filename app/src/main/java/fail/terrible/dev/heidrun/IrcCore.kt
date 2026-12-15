@@ -1929,13 +1929,17 @@ class IrcClient(val config: IrcConfig) {
 		}
 	}
 
-	suspend fun disconnect(reason: String) {
+	/**
+	 * Sends QUIT with [reason] and closes. [expandVars]: a default quit message from Settings has
+	 * its variables, such as `$J` or `$model`, filled in; one typed after /quit goes as typed.
+	 */
+	suspend fun disconnect(reason: String, expandVars: Boolean = true) {
 		userClosing = true
 		lastQuitReason = reason.ifBlank { tr(R.string.core_disconnected) }
 		lastQuitCode = DisconnectCode.USER_QUIT
 
-		// The quit message's variables, such as $J or $model, filled in as it goes.
-		val why = expandClientVars(reason) { clientVar(it) }.replace(Regex("[\r\n\u0000]"), " ").trim()
+		val why = (if (expandVars) expandClientVars(reason) { clientVar(it) } else reason)
+			.replace(Regex("[\r\n\u0000]"), " ").trim()
 		val quit = if (why.isBlank()) "QUIT" else "QUIT :${clampLen(why, "QUITLEN")}"
 		// Written at once rather than queued, so it isn't held behind lines waiting out their pace,
 		// and the socket closes as soon as it's out. For a while at most: a write stuck on a dead

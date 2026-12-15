@@ -424,14 +424,18 @@ private fun cameBackAs(p: KMutableProperty1<NetworkEditForm, String>, n0: Networ
 private const val KEPT_FOR = "keptFor"
 private const val KEPT_STORED = "keptStored"
 private const val KEPT_EMPTIED = "passwordsEmptied"
+/** The token [NetworkEditSecrets] holds what's typed under; never what's typed. */
+private const val KEPT_HELD = "held"
 
 /**
  * This form for [n0], a network [stored] or one being added, as saved state: every field but the
  * passwords, channel keys and commands. For each of those, only whether it was as stored, emptied,
  * or typed: one stored comes back from the saved network, and one typed can't, so it's noted to be
  * typed again. A typed password comes back empty; typed channels and commands come back as stored.
+ * As they are, they're put in [held], in memory, and only a token to find them by is kept, so
+ * within this run they come back as typed.
  */
-internal fun NetworkEditForm.kept(n0: NetworkProfile, stored: Boolean): Bundle {
+internal fun NetworkEditForm.kept(n0: NetworkProfile, stored: Boolean, held: NetworkEditSecrets? = null): Bundle {
     val asStored = if (stored) NetworkEditForm(n0) else null
     val lost = ArrayList<String>()
     val emptied = ArrayList<String>()
@@ -452,14 +456,19 @@ internal fun NetworkEditForm.kept(n0: NetworkProfile, stored: Boolean): Bundle {
         for (k in keptFields) k.save(b, this)
         b.putStringArrayList(NetworkEditForm::passwordsLost.name, lost)
         b.putStringArrayList(KEPT_EMPTIED, emptied)
+        if (held != null) b.putString(KEPT_HELD, held.hold(n0.id, this))
     }
 }
 
-/** The form for [n0] that [kept] holds; null when it was kept for another network. */
-internal fun networkEditFormFrom(kept: Bundle, n0: NetworkProfile): NetworkEditForm? {
+/**
+ * The form for [n0] that [kept] holds; null when it was kept for another network. Its passwords,
+ * channel keys and commands are as typed when [held] still has them, within the same run.
+ */
+internal fun networkEditFormFrom(kept: Bundle, n0: NetworkProfile, held: NetworkEditSecrets? = null): NetworkEditForm? {
     if (kept.getString(KEPT_FOR) != n0.id) return null
     val f = NetworkEditForm(n0)
     for (k in keptFields) k.restore(kept, f)
+    if (held?.restore(kept.getString(KEPT_HELD), n0.id, f) == true) return f
     val emptied = kept.getStringArrayList(KEPT_EMPTIED).orEmpty()
     val stored = kept.getBoolean(KEPT_STORED)
     for ((p, _) in networkEditPasswords) when (p.name) {
@@ -469,11 +478,55 @@ internal fun networkEditFormFrom(kept: Bundle, n0: NetworkProfile): NetworkEditF
     return f
 }
 
-/** Saves the form as [kept] does, for rememberSaveable. */
-internal fun networkEditFormSaver(n0: NetworkProfile, stored: Boolean) = Saver<NetworkEditForm, Bundle>(
-    save = { it.kept(n0, stored) },
-    restore = { networkEditFormFrom(it, n0) },
+/** Saves the form as [kept] does, for rememberSaveable, with what's typed [held] in memory. */
+internal fun networkEditFormSaver(n0: NetworkProfile, stored: Boolean, held: NetworkEditSecrets) = Saver<NetworkEditForm, Bundle>(
+    save = { it.kept(n0, stored, held) },
+    restore = { networkEditFormFrom(it, n0, held) },
 )
+
+/**
+ * The passwords, channel keys and commands typed in the network editor ([networkEditPasswords]),
+ * held in memory while an edit lasts, never in saved state. So the editor made again within one
+ * run, as for a change of font size or language while it's open, or on coming back to it from
+ * another screen, has them as typed, and says nothing. When Android ends Heidrun they go
+ * with it, and the editor says where to type them again. One edit's at a time; the view model lets
+ * go of them when the edit ends.
+ */
+class NetworkEditSecrets {
+    private class Held(val token: String, val networkId: String, val values: Map<String, String>, val lost: List<String>)
+
+    private val held = java.util.concurrent.atomic.AtomicReference<Held?>(null)
+
+    /** Holds [form]'s, for [networkId], in place of any held before; the token to find them by. */
+    internal fun hold(networkId: String, form: NetworkEditForm): String {
+        val token = java.util.UUID.randomUUID().toString()
+        held.set(Held(token, networkId, networkEditPasswords.associate { (p, _) -> p.name to p.get(form) }, form.passwordsLost))
+        return token
+    }
+
+    /**
+     * Puts those held under [token] for [networkId] back in [form], with those still to be typed
+     * again from an earlier run; false when none are, as in a new run.
+     */
+    internal fun restore(token: String?, networkId: String, form: NetworkEditForm): Boolean {
+        val h = held.get()?.takeIf { it.token == token && it.networkId == networkId } ?: return false
+        for ((p, _) in networkEditPasswords) h.values[p.name]?.let { p.set(form, it) }
+        form.passwordsLost = h.lost
+        return true
+    }
+
+    /** Whether any are held, for [networkId] when one's given. */
+    fun isHolding(networkId: String? = null): Boolean =
+        held.get()?.let { networkId == null || it.networkId == networkId } == true
+
+    /** Lets go of those held, unless they're for [networkId], the network still being edited. */
+    fun dropUnlessFor(networkId: String?) {
+        held.updateAndGet { h -> h?.takeIf { networkId != null && it.networkId == networkId } }
+    }
+
+    /** Lets go of those held. */
+    fun drop() = held.set(null)
+}
 
 /**
  * The sections with a password, channel key or command that wasn't kept and is still to be typed

@@ -165,6 +165,9 @@ class MainActivity : ComponentActivity() {
         if (isFinishing && !isChangingConfigurations && ::vm.isInitialized && !taskInRecents()) {
             vm.onSwipedAway()
         }
+        // This window's editor goes with it, so what's typed in its passwords is let go of; made
+        // again for a change of font size or language, it's kept for the new one.
+        if (isFinishing && ::vm.isInitialized) vm.networkEditSecrets.drop()
         super.onDestroy()
     }
 

@@ -123,15 +123,18 @@ fun NetworkEditScreen(
     onSojuCertCommand: (networkId: String, arg: String) -> Unit = { _, _ -> },
     /** A new Off-the-Record key for this network, ending its conversations. */
     onNewOtrKey: (networkId: String) -> Unit = {},
+    /** Where passwords, channel keys and commands typed here are held in memory: the view model's. */
+    heldSecrets: NetworkEditSecrets = remember { NetworkEditSecrets() },
 ) {
     val n0 = state.editingNetwork ?: run {
         Text(stringResource(R.string.network_no_network_selected))
         return
     }
 
-    // Kept when Android ends Heidrun with the editor open, all but the passwords (see kept).
+    // Kept when Android ends Heidrun with the editor open, all but the passwords (see kept), which
+    // are held in memory, so the editor made again within the run has them too.
     val stored = state.networks.any { it.id == n0.id }
-    val f = rememberSaveable(n0.id, saver = networkEditFormSaver(n0, stored)) { NetworkEditForm(n0) }
+    val f = rememberSaveable(n0.id, saver = networkEditFormSaver(n0, stored, heldSecrets)) { NetworkEditForm(n0) }
     // The network as the form was made from it, to tell what was changed here from what changed
     // elsewhere meanwhile.
     val opened = remember(n0.id) { n0 }

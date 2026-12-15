@@ -1289,6 +1289,8 @@ fun IrcViewModel.exitApp(reason: String? = null, end: () -> Unit = { endHeidrun(
 
     // Stop the foreground service + cancel notifications immediately.
     takeDownForExit()
+    // Passwords typed in the network editor go now, not with the process.
+    networkEditSecrets.drop()
 
     // Then disconnect everything.
     val quitting = disconnectAll(reason)

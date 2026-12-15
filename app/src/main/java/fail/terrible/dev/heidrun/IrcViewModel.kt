@@ -84,6 +84,12 @@ class IrcViewModel(
     /** The network editor is being reopened, after Android ended Heidrun with it open (see reopenScreen). */
     @Volatile internal var reopeningEditor = false
 
+    /**
+     * Passwords, channel keys and commands typed in the network editor, held in memory only while
+     * that edit lasts, so the editor made again within this run has them (see NetworkEditSecrets).
+     */
+    val networkEditSecrets = fail.terrible.dev.heidrun.ui.NetworkEditSecrets()
+
     /** Recent errors, oldest first, for the debug report. Guarded by itself. */
     internal val recentErrors = ArrayDeque<DebugError>()
     /** What was read aloud lately and how, oldest first, for the debug report. Guarded by itself. */
@@ -1078,6 +1084,11 @@ class IrcViewModel(
         repo.secretStore.onLost = passwordLostHook
         launchExpandedNetworkIdsSync()
         launchNotificationAvatarSync()
+        // What's typed in the network editor's passwords is let go of as the edit ends, saved or
+        // cancelled, or another network's begins. A trip to another screen mid-edit keeps it.
+        viewModelScope.launch {
+            _state.collect { st -> networkEditSecrets.dropUnlessFor(st.editingNetwork?.id) }
+        }
         launchConnectionSounds()
         launchSpeechFollowsBuffer()
         launchSoundLoading()

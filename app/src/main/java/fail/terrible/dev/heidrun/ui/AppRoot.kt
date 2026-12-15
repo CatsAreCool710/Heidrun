@@ -483,10 +483,14 @@ fun AppRoot(
             // Once an edit ends, saved or left, the network editor opens afresh next time: at
             // its list of sections, not the page last open. A trip away mid-edit keeps it, and so
             // does an editor being reopened after Android ended Heidrun, not open yet at first.
+            // What's typed in its passwords goes too, held again as the editor left the screen.
             val editingNetwork = state.editingNetwork != null
             var wasEditing by remember { mutableStateOf(editingNetwork) }
             LaunchedEffect(editingNetwork) {
-                if (wasEditing && !editingNetwork) screenStateHolder.removeState(AppScreen.NETWORK_EDIT)
+                if (wasEditing && !editingNetwork) {
+                    screenStateHolder.removeState(AppScreen.NETWORK_EDIT)
+                    vm.networkEditSecrets.drop()
+                }
                 wasEditing = editingNetwork
             }
             Box(Modifier.fillMaxSize()) {
@@ -598,6 +602,7 @@ fun AppRoot(
                     onPinSojuCert = vm::pinSojuClientCert,
                     onSojuCertCommand = vm::sojuClientCertCommand,
                     onNewOtrKey = { id -> vm.otrNewKey(id) },
+                    heldSecrets = vm.networkEditSecrets,
                 )
 
                 AppScreen.LIST -> ListScreen(

@@ -336,10 +336,11 @@ internal suspend fun IrcClient.handleMessageCommand(
             "FAIL", "WARN", "NOTE" -> {
                 val srCmd = msg.params.getOrNull(0) ?: "?"
                 val srCode = msg.params.getOrNull(1) ?: "?"
-                // Context tokens are params[2..n-1] when trailing carries the description;
-                // when there is no trailing, the last param IS the description (no context).
-                val contextTokens = if (msg.trailing != null) msg.params.drop(2) else emptyList()
-                val srDesc = msg.trailing ?: msg.params.lastOrNull() ?: "?"
+                // <command> <code> [<context>...] <description>: the description is the last
+                // parameter, with its colon or, when it's one word, without; context is between.
+                val ap = msg.allParams
+                val contextTokens = if (ap.size > 3) ap.subList(2, ap.size - 1) else emptyList()
+                val srDesc = ap.drop(2).lastOrNull() ?: "?"
                 if (msg.command == "FAIL" && handleSojuFail(out, msg, srCmd, srCode, contextTokens, srDesc)) return
                 // soju.im/webpush echoes the push endpoint back as a context token.
                 if (srCmd.equals("WEBPUSH", true)) {
@@ -392,7 +393,7 @@ internal suspend fun IrcClient.handleMessageCommand(
                 if (msg.command == "FAIL" && srCmd.equals("CHATHISTORY", true)) {
                     val code = srCode.uppercase(Locale.ROOT)
                     // FAIL <command> <code> <the_given_command> [<the_given_target>] :<desc>
-                    val target = if (code == "INVALID_PARAMS") null else msg.params.getOrNull(3)
+                    val target = if (code == "INVALID_PARAMS") null else contextTokens.getOrNull(1)
                     // The server does not take the reference type we used, so record it and
                     // let the next request fall through to the other one.
                     if (code == "INVALID_MSGREFTYPE") {

@@ -185,6 +185,21 @@ class IrcCoreMoreTest {
     }
 
     @Test
+    fun aStandardReplyWithAOneWordDescriptionKeepsItsContext() {
+        // FAIL, WARN and NOTE end with the description, colon or not; what's between is context.
+        val h = harness()
+        h.server.send(":srv WARN REHASH CERTS_EXPIRED cert.pem Expired")
+        h.await<IrcEvent.ServerText> { it.text == "WARN REHASH CERTS_EXPIRED [cert.pem]: Expired" }
+        h.server.send(":srv NOTE REHASH CERTS_EXPIRED cert.pem :Has expired")
+        h.await<IrcEvent.ServerText> { it.text == "NOTE REHASH CERTS_EXPIRED [cert.pem]: Has expired" }
+        // A refused history request names no target when it has none, not its description.
+        h.server.send(":srv FAIL CHATHISTORY MESSAGE_ERROR LATEST Failed")
+        h.await<IrcEvent.HistoryRequestFailed> { it.code == "MESSAGE_ERROR" && it.target == null && it.description == "Failed" }
+        h.server.send(":srv FAIL CHATHISTORY INVALID_TARGET LATEST #c Invalid")
+        h.await<IrcEvent.HistoryRequestFailed> { it.code == "INVALID_TARGET" && it.target == "#c" }
+    }
+
+    @Test
     fun aOneWordRealNameOnAJoinWithoutItsColonIsKept() {
         // extended-join, as soju passes it on: no colon before a real name of one word.
         val h = harness(caps = "echo-message extended-join")

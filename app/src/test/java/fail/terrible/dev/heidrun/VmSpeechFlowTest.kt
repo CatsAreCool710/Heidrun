@@ -108,4 +108,22 @@ class VmSpeechFlowTest : VmTest() {
         val count = h.ctx.resources.getQuantityString(R.plurals.busy_summary, 4, 4, "#c")
         h.waitFor { h.newSpeech().any { it == count } }
     }
+
+    @Test
+    fun theVoiceEngineIsLetGoAMinuteAfterHeidrunIsLeft() {
+        val h = app { copy(readMessagesAloud = true, speechEngine = SpeechEngine.TEXT_TO_SPEECH) }
+        var engine: TextToSpeech? = null
+        h.vm.ttsSpeaker.newEngine = { c, l -> TextToSpeech(c, l).also { engine = it } }
+        h.join("#a", "alice")
+        h.look("#a")
+        h.vm.ttsSpeaker.shutdown()
+        h.hear(":alice!a@h PRIVMSG #a :hello")
+        h.waitFor { engine != null }
+        shadowOf(engine).onInitListener.onInit(TextToSpeech.SUCCESS)
+        h.waitFor { shadowOf(engine).spokenTextList.isNotEmpty() }
+        h.background()
+        h.vm.stopReadingOnLeaving()
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(61))
+        h.waitFor { shadowOf(engine).isShutdown }
+    }
 }

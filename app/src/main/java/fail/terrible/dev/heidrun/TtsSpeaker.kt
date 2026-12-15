@@ -34,7 +34,8 @@ import java.util.concurrent.atomic.AtomicInteger
  * false, so the caller can use the screen reader instead, and the engine is tried again a
  * minute later. A busy channel can't build an endless backlog: past [MAX_BACKLOG] lines
  * waiting, the old ones are dropped, as they are when the conversation changes or the app
- * goes to the background ([stop]).
+ * goes to the background ([stop]). Once Heidrun is left, the engine is let go after a minute
+ * without speech ([releaseWhenIdle]), and starts again when next needed.
  */
 internal class TtsSpeaker(private val context: Context) {
     private var tts: TextToSpeech? = null
@@ -48,6 +49,20 @@ internal class TtsSpeaker(private val context: Context) {
     @Volatile var pitch: Float = 1f
     /** Lines handed to the engine and not yet finished. */
     private val pending = AtomicInteger()
+    /** When a line was last given to speak, on the clock that counts sleep. */
+    @Volatile private var lastUsedMs = 0L
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val release = object : Runnable {
+        override fun run() {
+            synchronized(this@TtsSpeaker) {
+                // Back in Heidrun: kept, until it's left again.
+                if (tts == null || AppVisibility.isForeground) return
+                val idleMs = android.os.SystemClock.elapsedRealtime() - lastUsedMs
+                if (queued == 0 && idleMs >= RELEASE_AFTER_MS) shutdown()
+                else handler.postDelayed(this, RELEASE_AFTER_MS)
+            }
+        }
+    }
     /** Starts an engine; a test's may fail as it starts. */
     internal var newEngine: (Context, TextToSpeech.OnInitListener) -> TextToSpeech = { c, l -> TextToSpeech(c, l) }
 
@@ -60,6 +75,7 @@ internal class TtsSpeaker(private val context: Context) {
     fun speak(text: String, key: String? = null, interrupt: Boolean = false): Boolean {
         if (text.isBlank()) return true
         if (failedAtMs != 0L && monotonicMs() - failedAtMs < RETRY_AFTER_MS) return false
+        lastUsedMs = android.os.SystemClock.elapsedRealtime()
         // A new conversation starts afresh rather than after the old one's backlog.
         val flush = key != null && lastKey != null && key != lastKey
         lastKey = key ?: lastKey
@@ -116,6 +132,15 @@ internal class TtsSpeaker(private val context: Context) {
             stop()
         }
         lastKey = key
+    }
+
+    /**
+     * Lets the engine go once Heidrun has been left and a minute has passed without speech, such
+     * as from a conversation open as a bubble, so its service isn't kept running for days.
+     */
+    fun releaseWhenIdle() {
+        handler.removeCallbacks(release)
+        handler.postDelayed(release, RELEASE_AFTER_MS)
     }
 
     @Synchronized
@@ -183,5 +208,7 @@ internal class TtsSpeaker(private val context: Context) {
         const val MAX_BACKLOG = 50
         /** How long after the engine failed to start before trying it again. */
         const val RETRY_AFTER_MS = 60_000L
+        /** How long without speech, once Heidrun is left, before the engine is let go. */
+        const val RELEASE_AFTER_MS = 60_000L
     }
 }

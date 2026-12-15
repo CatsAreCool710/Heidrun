@@ -3072,6 +3072,7 @@ class IrcViewModel(
      */
     fun stopReadingOnLeaving() {
         ttsSpeaker.stop()
+        ttsSpeaker.releaseWhenIdle()
     }
 
     override fun onCleared() {

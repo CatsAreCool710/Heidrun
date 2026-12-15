@@ -334,6 +334,27 @@ class DccTransferTest {
     }
 
     @Test
+    fun aPortBelow1024IsNeverConnectedTo() {
+        // Not this machine, so only the port is wrong; refused before any connection is tried.
+        val offer = DccOffer(from = "bob", filename = "x.bin", ip = "192.0.2.1", port = 80, size = 10)
+        val attempts = listOf<suspend () -> Unit>(
+            { dcc.receive(offer = offer, customFolderUri = null) { _, _ -> } },
+            { dcc.sendFileConnect(file = tempFile(bytes(10)), host = "192.0.2.1", port = 23) { _, _ -> } },
+            { dcc.connectChat(DccChatOffer(from = "bob", ip = "192.0.2.2", port = 443)) },
+        )
+        for (a in attempts) {
+            val started = System.currentTimeMillis()
+            try {
+                runBlocking { a() }
+                fail("connected to a port below 1024")
+            } catch (e: IllegalArgumentException) {
+                assertTrue(e.message, "below 1024" in e.message!!)
+            }
+            assertTrue(System.currentTimeMillis() - started < 2_000)
+        }
+    }
+
+    @Test
     fun aChatListensAndHandsOverTheConnection() {
         runBlocking {
             val sock = withTimeout(20_000) {

@@ -260,10 +260,13 @@ class DccManager(ctx: Context) {
     }
 
     /**
-     * Rejects IPs that cannot be a DCC target: loopback, link-local, wildcard and multicast.
-     * Private (RFC 1918) addresses are allowed for LAN DCC.
+     * Rejects what can't be a DCC peer: a loopback, wildcard or multicast address, and a port
+     * below 1024, where a DCC client doesn't listen but other services, such as a router's
+     * web page, do. Private (RFC 1918) and link-local addresses are allowed, for DCC on the same
+     * network; see [resolveConnectTarget] for link-local.
      */
-    private fun validateRemoteIp(ip: String) {
+    private fun validateRemoteIp(ip: String, port: Int) {
+        if (port in 1..1023) throw IllegalArgumentException("DCC: refusing connection to port $port, below 1024, where no DCC client listens")
         val addr = try {
             java.net.InetAddress.getByName(ip)
         } catch (_: Throwable) {
@@ -630,7 +633,7 @@ class DccManager(ctx: Context) {
         // creates a real on-disk file (or SAF document); if validateRemoteIp threw after
         // it, the file was leaked as zero bytes. Open the socket here too for the same
         // reason — if the connect fails, no file gets created.
-        validateRemoteIp(offer.ip)
+        validateRemoteIp(offer.ip, offer.port)
         val rawSock = openOutbound(offer.ip, offer.port, proxy)
         val sock = if (offer.secure) DccTls.wrap(rawSock, server = false, peer = peer) else rawSock
 
@@ -917,7 +920,7 @@ class DccManager(ctx: Context) {
     ): Unit = withContext(Dispatchers.IO) {
         val size = file.length()
         require(startOffset in 0L..size) { "DCC SEND: startOffset ($startOffset) out of range for $size-byte file" }
-        validateRemoteIp(host)
+        validateRemoteIp(host, port)
         val rawSock = openOutbound(host, port, proxy)
         val sock = if (secure) DccTls.wrap(rawSock, server = false, peer = peer) else rawSock
         val cancelHandle = coroutineContext[kotlinx.coroutines.Job]?.invokeOnCompletion(onCancelling = true) { runCatching { sock.close() } }
@@ -981,7 +984,7 @@ class DccManager(ctx: Context) {
     suspend fun connectChat(offer: DccChatOffer, proxy: ProxyConfig = ProxyConfig(), peer: String? = null): Socket {
         val caller = currentCoroutineContext()[Job]
         return withContext(Dispatchers.IO) {
-            validateRemoteIp(offer.ip)
+            validateRemoteIp(offer.ip, offer.port)
             val rawSock = openOutbound(offer.ip, offer.port, proxy)
             closeIfAbandoned(caller, rawSock)
             try {

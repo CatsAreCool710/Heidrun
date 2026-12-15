@@ -89,6 +89,9 @@ class SmartFilter {
         }
     }
 
+    /** Carries activity and held lines over a nick change in [bufferKey] alone. */
+    fun renamedIn(bufferKey: String, oldFold: String, newFold: String) = renamed("$bufferKey\u0000", oldFold, newFold)
+
     /** Forgets everything about [bufferKey], when it is closed. */
     fun forgetBuffer(bufferKey: String) {
         val prefix = "$bufferKey\u0000"

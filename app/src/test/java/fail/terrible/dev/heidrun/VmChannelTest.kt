@@ -118,6 +118,37 @@ class VmChannelTest : VmTest() {
         h.waitFor { h.said("off now", "#c") }
     }
 
+    /** #a, which alice isn't in now, and #b, where she is; then her nick change in #a two days ago, replayed. */
+    private fun replayedNickChangeIn(h: VmHarness) {
+        h.server.send(":srv BATCH +old chathistory #a")
+        h.server.send("@batch=old;time=2026-11-01T10:00:00.000Z :alice!a@h NICK :al")
+        h.hear(":srv BATCH -old")
+    }
+
+    @Test
+    fun aNickChangeFromHistoryGoesToTheChannelItWasIn() {
+        val h = app(caps = "echo-message batch server-time message-tags draft/chathistory")
+        h.join("#a", "me")
+        h.join("#b", "me", "alice")
+        h.hear(":srv 366 me #b :End of /NAMES list.")
+        replayedNickChangeIn(h)
+        assertTrue(h.lines("#a").toString(), h.said("alice is now known as al", "#a"))
+        assertTrue(h.lines("#b").toString(), !h.said("alice is now known as al", "#b"))
+    }
+
+    @Test
+    fun aNickChangeFromHistoryLeavesWhoIsTalkingNow() {
+        val h = app(caps = "echo-message batch server-time message-tags draft/chathistory") { copy(smartFilter = true) }
+        h.join("#a", "me")
+        h.join("#b", "me", "alice")
+        h.hear(":srv 366 me #b :End of /NAMES list.")
+        h.hear(":alice!a@h PRIVMSG #b :hi all")
+        replayedNickChangeIn(h)
+        // She's still the alice who just spoke in #b, so her leaving it is shown.
+        h.hear(":alice!a@h PART #b :off now")
+        assertTrue(h.lines("#b").toString(), h.said("off now", "#b"))
+    }
+
     @Test
     fun beingKickedShowsEvenWithKicksHidden() {
         val h = app { copy(hideKicks = true) }

@@ -1173,10 +1173,10 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             }
 
                         val targets = when {
-                            affectedChannels.isNotEmpty() -> affectedChannels
                             // Member lists describe where they are now, not where they were, so a
                             // replay uses the channel its batch named and nothing else.
                             ev.historyChannel != null -> listOf(resolveBufferKey(netId, ev.historyChannel))
+                            affectedChannels.isNotEmpty() -> affectedChannels
                             ev.isHistory -> emptyList()
                             allChannelTargets.isNotEmpty() -> allChannelTargets
                             else -> emptyList()
@@ -1202,7 +1202,10 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             }
                             shown
                         }
-                        smartFilter.renamed("$netId::", oldNickFold, casefoldText(netId, ev.newNick))
+                        // A replayed one renames them only where it's shown: elsewhere, who has
+                        // spoken and what's held are about now.
+                        if (ev.isHistory) for (k in targets) smartFilter.renamedIn(k, oldNickFold, casefoldText(netId, ev.newNick))
+                        else smartFilter.renamed("$netId::", oldNickFold, casefoldText(netId, ev.newNick))
                         for (k in shownTargets) {
                             append(
                                 k,

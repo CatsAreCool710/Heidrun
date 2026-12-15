@@ -26,7 +26,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fail.terrible.dev.heidrun.ui.BubbleChat
-import fail.terrible.dev.heidrun.ui.theme.HeidrunTheme
+import fail.terrible.dev.heidrun.ui.SecondWindowLook
 
 /**
  * One conversation shown in a notification bubble. It shares the app's ViewModel, so the
@@ -46,13 +46,7 @@ class BubbleActivity : ComponentActivity() {
         val bufferKey = vm.bufferKeyFor(netId, buffer)
         setContent {
             val state by vm.state.collectAsStateWithLifecycle()
-            HeidrunTheme(
-                themeMode = state.settings.themeMode,
-                themeColor = state.settings.themeColor,
-                themeColorCustomInt = state.settings.themeColorCustomInt,
-                fontChoice = state.settings.fontChoice,
-                customFontPath = state.settings.customFontPath,
-            ) {
+            SecondWindowLook(state.settings) {
                 BubbleChat(
                     vm = vm,
                     state = state,

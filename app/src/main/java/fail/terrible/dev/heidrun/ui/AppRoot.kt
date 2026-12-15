@@ -331,11 +331,7 @@ fun AppRoot(
         onDispose { }
     }
 
-    val baseDensity = LocalDensity.current
-    val fontScale = state.settings.fontScale.coerceIn(0.60f, 2.00f)
-    // Replacing the density drops Android 14's non-linear font scaling, so only when needed.
-    val scaledDensity = if (fontScale == 1f) baseDensity
-        else Density(density = baseDensity.density, fontScale = baseDensity.fontScale * fontScale)
+    val scaledDensity = textSizeDensity(LocalDensity.current, state.settings.fontScale)
 
     RebuiltOnLookChange(state.settings, inSetup = showLook || showSounds || state.screen == AppScreen.SETTINGS) {
         HeidrunTheme(
@@ -942,4 +938,37 @@ internal fun RebuiltOnLookChange(s: fail.terrible.dev.heidrun.UiSettings, inSetu
     val builtFor = remember { arrayOf(look) }
     if (!inSetup) builtFor[0] = look
     key(builtFor[0]) { content() }
+}
+
+/** [base] with the app's own Text size, [fontScale], on top of the phone's. */
+internal fun textSizeDensity(base: Density, fontScale: Float): Density {
+    val scale = fontScale.coerceIn(0.60f, 2.00f)
+    // Replacing the density drops Android 14's non-linear font scaling, so only when needed.
+    return if (scale == 1f) base else Density(density = base.density, fontScale = base.fontScale * scale)
+}
+
+/**
+ * The app's look for a window of its own outside the main one, the floating window and a
+ * conversation's bubble: its theme, and the Text size, Don't dim text, Thicker focus outline and
+ * Larger touch targets the main window has.
+ */
+@Composable
+internal fun SecondWindowLook(s: fail.terrible.dev.heidrun.UiSettings, content: @Composable () -> Unit) {
+    HeidrunTheme(
+        themeMode = s.themeMode,
+        themeColor = s.themeColor,
+        themeColorCustomInt = s.themeColorCustomInt,
+        fontChoice = s.fontChoice,
+        customFontPath = s.customFontPath,
+        fullStrengthText = s.fullStrengthText,
+    ) {
+        CompositionLocalProvider(
+            LocalDensity provides textSizeDensity(LocalDensity.current, s.fontScale),
+            LocalFullStrengthText provides s.fullStrengthText,
+            LocalThickFocus provides s.thickFocus,
+            androidx.compose.material3.LocalMinimumInteractiveComponentSize provides
+                (if (s.largerTargets) 56.dp else 48.dp),
+            content = content,
+        )
+    }
 }

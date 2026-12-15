@@ -296,7 +296,8 @@ private fun FloatingLine(m: UiMessage) {
     val line = remember(m.text, m.from, m.isAction) { oneLine(m, star = true) }
     Text(
         text = line,
-        style = MaterialTheme.typography.labelSmall,
+        // The body style, as messages have in the main window; the label style is smaller still.
+        style = MaterialTheme.typography.bodySmall,
         maxLines = 3,
         overflow = TextOverflow.Ellipsis,
         color = if (m.from == null) MaterialTheme.colorScheme.onSurfaceVariant

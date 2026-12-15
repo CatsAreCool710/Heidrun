@@ -41,7 +41,6 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import fail.terrible.dev.heidrun.ui.theme.HeidrunTheme
 import fail.terrible.dev.heidrun.IrcViewModel
 import kotlin.math.roundToInt
 
@@ -127,13 +126,7 @@ object FloatingWindow {
                 // Wrapped in the app's theme: a ComposeView added to the window manager inherits
                 // none of it.
                 val ui by vm.state.collectAsStateWithLifecycle()
-                HeidrunTheme(
-                    themeMode = ui.settings.themeMode,
-                    themeColor = ui.settings.themeColor,
-                    themeColorCustomInt = ui.settings.themeColorCustomInt,
-                    fontChoice = ui.settings.fontChoice,
-                    customFontPath = ui.settings.customFontPath,
-                ) {
+                SecondWindowLook(ui.settings) {
                     FloatingChat(
                         vm = vm,
                         onDrag = { dx, dy -> moveBy(app, wm, dx, dy) },

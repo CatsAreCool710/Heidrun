@@ -37,7 +37,10 @@ internal fun IrcViewModel.feedback(text: String, kind: Feedback, netId: String? 
     if (text.isBlank()) return
     netId?.let { append(serverKey(it), from = null, text = "*** $text", isLocal = true, doNotify = false) }
     if (AppVisibility.isForeground && feedbackMessages.tryEmit(text)) return
-    toastText(text)
+    // Shown here, once: toastText comes back to this function, so it would post it forever.
+    android.os.Handler(android.os.Looper.getMainLooper()).post {
+        runCatching { fail.terrible.dev.heidrun.ui.kit.showToast(appContext, text) }
+    }
 }
 
 /**

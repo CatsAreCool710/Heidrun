@@ -18,6 +18,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 | `readsAsBesideButtons()`, `saidByItsRow()` | The same for a row with buttons of its own inside, which stay stops of their own | `ui/kit/ScreenReader.kt` |
 | `feedbackAbove()` | Keeping the feedback snackbar above controls at a screen's foot, such as the message field or a floating button | `ui/kit/KitFeedback.kt` |
 | `copyText()` | Copying, with keys and passwords marked sensitive | `ui/kit/KitFeedback.kt` |
+| `showToast()` | A toast, for feedback while Heidrun is in the background; `feedback` calls it, so screens don't | `ui/kit/KitFeedback.kt` |
 | `bufferKey`, `splitBufferKey`, `NetConnState.fold`, `sameName` | Buffer keys, and comparing names by the server's CASEMAPPING | `UiState.kt`, `IrcViewModelUsers.kt` |
 | `launchLogged` | Background sends and saves, failures logged rather than lost | `IrcViewModelLaunch.kt` |
 | `focusHighlight`, `tvInitialFocus`, `Refocus`, `Modifier.announced`, `tellScreenReader` | Focus, where it starts and where it goes back to, text read as it appears, and saying what a tap did where nothing focused changes | `ui/kit/KitFocus.kt`, `ui/kit/KitAnnounce.kt` |

@@ -43,7 +43,7 @@ class OnePlaceTest {
         assertEquals(mapOf("ui/kit/KitFeedback.kt" to 1), count(Regex("""setPrimaryClip|setClipEntry""")))
     }
 
-    /** copyText's confirmation before Android 13, a launch with no app to open, and the floating window refused. */
+    /** Feedback in the background and copyText's confirmation before Android 13, a launch with no app to open, and the floating window refused. */
     @Test
     fun toastsOnlyWhereNoScreenCanSpeak() {
         assertEquals(

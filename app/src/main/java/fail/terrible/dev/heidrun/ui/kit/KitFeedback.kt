@@ -80,8 +80,15 @@ fun copyText(
         }
     }
     if (runCatching { cm.setPrimaryClip(clip) }.isFailure) return false
-    if (confirmation != null && android.os.Build.VERSION.SDK_INT < 33) {
-        android.widget.Toast.makeText(ctx, confirmation, android.widget.Toast.LENGTH_SHORT).show()
-    }
+    if (confirmation != null && android.os.Build.VERSION.SDK_INT < 33) showToast(ctx, confirmation, long = false)
     return true
+}
+
+/**
+ * Shows [text] as a toast, which screen readers read too: for feedback while Heidrun is in the
+ * background, where no screen of its own can say it, and [copyText]'s confirmation. From the
+ * main thread; [ctx] may be the application's.
+ */
+fun showToast(ctx: android.content.Context, text: String, long: Boolean = true) {
+    android.widget.Toast.makeText(ctx, text, if (long) android.widget.Toast.LENGTH_LONG else android.widget.Toast.LENGTH_SHORT).show()
 }

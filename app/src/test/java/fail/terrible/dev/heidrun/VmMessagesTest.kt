@@ -133,4 +133,16 @@ class VmMessagesTest : VmTest() {
         h.waitFor { h.lines("*server*").any { it == "* >carol< hello" } }
         assertTrue(h.lines("#c").toString(), h.lines("#c").none { "hello" in it })
     }
+
+    @Test
+    fun aMessageDeletedInAPrivateConversationGoesFromIt() {
+        // The server relays the deletion as it was sent: to us, by our own nick.
+        val h = app(caps = "message-tags draft/message-redaction")
+        h.hear("@msgid=p1 :bob!b@h PRIVMSG me :sent to the wrong person")
+        h.waitFor { h.lines("bob").contains("sent to the wrong person") }
+        h.hear(":bob!b@h REDACT me p1")
+        h.waitFor { h.lines("bob").contains("(message deleted by bob)") }
+        assertTrue(h.lines("bob").toString(), h.lines("bob").none { "wrong person" in it })
+        assertEquals(null, h.buffer("me"))
+    }
 }

@@ -220,11 +220,22 @@ internal suspend fun IrcClient.handleMessageCommand(
             // Format: :nick!u@h REDACT <target> <msgid> [:reason]
             "REDACT" -> {
                 val ap = msg.allParams
-                val target = ap.getOrNull(0) ?: return
+                val rawTarget = ap.getOrNull(0) ?: return
                 val redactId = ap.getOrNull(1) ?: return
                 val reason = ap.getOrNull(2)?.takeIf { it.isNotBlank() }
+                val fromNick = msg.prefixNick() ?: (msg.prefix ?: "?")
+                // As with PRIVMSG and TAGMSG, one in a private conversation names whoever
+                // received it: someone else's deletion is addressed to us, so report the
+                // conversation with them, or the message stays and a buffer for our nick opens.
+                val convo = normalizeMsgTarget(rawTarget)
+                val target = when {
+                    isChannelName(convo) -> convo
+                    nickEquals(fromNick, currentNick) -> convo
+                    msg.prefixNick() == null -> convo
+                    else -> fromNick
+                }
                 send(IrcEvent.MessageRedacted(
-                    fromNick = msg.prefixNick() ?: (msg.prefix ?: "?"),
+                    fromNick = fromNick,
                     target = target,
                     msgId = redactId,
                     reason = reason,

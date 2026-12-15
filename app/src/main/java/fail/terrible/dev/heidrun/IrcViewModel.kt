@@ -2331,12 +2331,6 @@ class IrcViewModel(
     val scriptCatalogue: kotlinx.coroutines.flow.StateFlow<ScriptCatalogueState> = _scriptCatalogue
     internal var scriptsStarted = false
 
-    // Posted rather than run inline, so it starts once construction has finished.
-    init { viewModelScope.launch(Dispatchers.Main) { initScripts() } }
-
-    // Says what's playing in buffers set to; idle unless one is.
-    init { startNowPlayingAnnouncer() }
-
     // ---- script-contributed launchers (a menu that appears when scripts register entries) ----
     data class ScriptLauncher(val id: String, val label: String, val command: String)
     internal val _scriptLaunchers = kotlinx.coroutines.flow.MutableStateFlow<List<ScriptLauncher>>(emptyList())
@@ -3143,6 +3137,14 @@ class IrcViewModel(
         // BufferedWriter cache are not lost when the ViewModel is destroyed.
         logs.closeAll()
     }
+
+    // Last in the class, below every property: what these start reads fields such as
+    // _scriptLaunchers and the script fields, which must be made first however it's run.
+    // Posted rather than run inline, so it starts once construction has finished.
+    init { viewModelScope.launch(Dispatchers.Main) { initScripts() } }
+
+    // Says what's playing in buffers set to; idle unless one is.
+    init { startNowPlayingAnnouncer() }
 }
 
 /**

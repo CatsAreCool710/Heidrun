@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun
 
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -104,5 +105,35 @@ class VmSpeechTest : VmTest() {
         on.look("#c")
         on.hear(":alice!a@h PRIVMSG #c :a long line to read")
         assertTrue(on.vm.readingUntilMs.value > System.currentTimeMillis())
+    }
+    @Test
+    fun aMutedChannelsMentionIsntAnnouncedFromAnother() {
+        val h = app { copy(announceOtherConversations = true, appSoundsEnabled = true, appSoundsOff = emptySet()) }
+        h.join("#busy", "alice")
+        h.join("#d", "alice")
+        h.vm.muteBufferUntil(h.vm.bufKey(h.netId, "#busy"), System.currentTimeMillis() + 3_600_000L)
+        h.look("#d")
+        h.newSpeech()
+        h.clearSounds()
+        h.hear(":alice!a@h PRIVMSG #busy :me: look")
+        val said = h.newSpeech()
+        assertTrue(said.toString(), said.none { "look" in it })
+        assertFalse(h.played(AppSound.MENTION))
+    }
+
+    @Test
+    fun aPrivateMessageFromSomeoneMutedIsntAnnouncedFromAnother() {
+        // Mute highlights from: their messages never highlight or notify.
+        val h = app(profile = { copy(highlightIgnoreMasks = listOf("bob")) }) {
+            copy(readOtherPrivate = true, appSoundsEnabled = true, appSoundsOff = emptySet())
+        }
+        h.join("#d", "alice")
+        h.look("#d")
+        h.newSpeech()
+        h.clearSounds()
+        h.hear(":bob!b@h PRIVMSG me :psst")
+        val said = h.newSpeech()
+        assertTrue(said.toString(), said.none { "psst" in it })
+        assertFalse(h.played(AppSound.PRIVATE))
     }
 }

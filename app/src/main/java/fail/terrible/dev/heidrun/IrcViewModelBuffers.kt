@@ -1677,8 +1677,10 @@ internal fun IrcViewModel.append(
     // first of a burst is read.
     val announceFrom = from ?: noticeFrom
     val serviceNotice = noticeFrom != null && !isPrivate
+    // A muted conversation, or someone in Mute highlights from, alerts in no way, this included.
+    val mutedHere = senderNotifyIgnored || isBufferMuted(bufferKey)
     // Not when Read aloud from has read it already.
-    val readsFromOther = !(speechHere && speaks) &&
+    val readsFromOther = !(speechHere && speaks) && !mutedHere &&
         !dndQuiet && !speechLeftOut && !isActivelyVisible && AppVisibility.isForeground &&
         !isHistory && !staleLive && announceFrom != null && !isFromMe &&
         speechChoiceFor(bufferKey) != fail.terrible.dev.heidrun.data.ChannelSpeech.OFF &&
@@ -1701,7 +1703,7 @@ internal fun IrcViewModel.append(
     }
     // A private buffer opening where you aren't looking is said, such as "New query with
     // NickServ", whoever's line opened it, unless that line was just read.
-    if (isNewBuffer && !readsFromOther && !dndQuiet && !speechLeftOut && !isActivelyVisible &&
+    if (isNewBuffer && !readsFromOther && !mutedHere && !dndQuiet && !speechLeftOut && !isActivelyVisible &&
         AppVisibility.isForeground && !isHistory && !staleLive &&
         !bufferName.startsWith("*") && !isPseudoBuffer(bufferName) && !isDccChatBufferName(bufferName) &&
         !isChannelOnNet(splitKey(bufferKey).first, bufferName) &&

@@ -135,6 +135,36 @@ class IrcClientTimeoutsTest {
     }
 
     @Test
+    fun lagMeasuredNowLeavesOutTheWaitForItsTurn() {
+        // Paced, as a network is, with lines already waiting their turn ahead of the check.
+        val h = IrcTestHarness("echo-message", configure = { it.copy(isBouncer = false, sendPace = SendPace.QUICK) }, setup = {
+            it.pingIntervalForTestMs = 600_000
+        }).also { harnesses += it }
+        h.run { repeat(7) { h.client.sendRaw("PRIVMSG #c :line $it") } }
+        h.run { h.client.checkLagNow() }
+        // The server answers at once: the lag is that, not the seconds the PING waited to go.
+        val lag = h.await<IrcEvent.LagUpdated> { true }.lagMs!!
+        assertTrue("lag $lag", lag < 1_000)
+    }
+
+    @Test
+    fun lagMeasuredNowIsntLostToTheRegularPing() {
+        val h = IrcTestHarness("echo-message", setup = { it.pingIntervalForTestMs = 300 }).also { harnesses += it }
+        h.client.rawLogEnabled = true
+        fun pingsSent() = h.events.filterIsInstance<IrcEvent.RawLine>().filter { it.outgoing && it.line.startsWith("PING :") }
+        // The server holds its answers while a lag check and then a regular ping go out.
+        h.server.mute = true
+        h.run { h.client.checkLagNow() }
+        h.waitFor { pingsSent().any { "heidrunlag-" in it.line } }
+        val checked = pingsSent().first { "heidrunlag-" in it.line }
+        h.waitFor { pingsSent().dropWhile { it !== checked }.any { "hexlag-" in it.line } }
+        val before = h.events.count { it is IrcEvent.LagUpdated }
+        // The check's answer comes last, and still gives the lag.
+        h.server.send(":srv PONG srv :${checked.line.substringAfter(':')}")
+        h.waitFor { h.events.count { it is IrcEvent.LagUpdated } > before }
+    }
+
+    @Test
     fun sendingAfterTheConnectionEndsDoesntWait() {
         val h = IrcTestHarness("echo-message").also { harnesses += it }
         // The server goes, without the client being closed.

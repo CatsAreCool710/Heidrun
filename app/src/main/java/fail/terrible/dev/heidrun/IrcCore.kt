@@ -250,6 +250,8 @@ class IrcClient(val config: IrcConfig) {
         val who: WhoRequest? = null,
         /** Messages these lines send that the server will echo, recorded as they are written. */
         val sends: List<SendTrack> = emptyList(),
+        /** Called just before the lines are written, after any wait for their turn. */
+        val onWrite: (() -> Unit)? = null,
     )
 
     /** Writes a line at once, ahead of the queue, while connected; for the QUIT. See [disconnect]. */
@@ -460,9 +462,12 @@ class IrcClient(val config: IrcConfig) {
 
     @Volatile internal var currentNick: String = config.nick
 
-    // Lag measurement (client PING -> server PONG RTT)
-    @Volatile private var pendingLagPingToken: String? = null
-    @Volatile private var pendingLagPingSentAtMs: Long? = null
+    // Lag measurement (client PING -> server PONG RTT), on a clock that only goes forward, so
+    // setting the phone's clock isn't taken for lag. The regular ping and one asked for now each
+    // keep their own, so neither's answer is lost to the other.
+    private class LagPing(val token: String, val sentAtMs: Long)
+    @Volatile private var regularLagPing: LagPing? = null
+    @Volatile private var askedLagPing: LagPing? = null
     @Volatile private var lastLagMs: Long? = null
 
     // Time of the last line received from the server, of ANY kind.
@@ -1990,14 +1995,12 @@ class IrcClient(val config: IrcConfig) {
 
     /**
      * Measures the lag now rather than at the next regular check: a PING with its own token, whose
-     * PONG gives a fresh [IrcEvent.LagUpdated]. It goes by the usual send path, prompt when idle.
+     * PONG gives a fresh [IrcEvent.LagUpdated]. It goes by the usual send path, prompt when idle,
+     * and is timed from when it's written, so a wait for its turn isn't counted as lag.
      */
     suspend fun checkLagNow() {
-        val now = System.currentTimeMillis()
-        val token = "heidrunlag-$now"
-        pendingLagPingToken = token
-        pendingLagPingSentAtMs = now
-        sendRaw("PING :$token")
+        val token = "heidrunlag-${System.currentTimeMillis()}"
+        enqueue(OutboundUnit(listOf("PING :$token"), onWrite = { askedLagPing = LagPing(token, monotonicMs()) }))
     }
 
     suspend fun sendRaw(line: String) = sendLine(line)
@@ -2936,6 +2939,7 @@ class IrcClient(val config: IrcConfig) {
                 // Recorded before writing, so a reply can never arrive ahead of its record.
                 unit.who?.let { trackWho(it) }
                 noteSendsWritten(unit.sends)
+                unit.onWrite?.invoke()
                 // Whose each ISON is, in the order they go: the notify poll's wait in the
                 // background lane, so one typed meanwhile can go ahead of them.
                 for (line in unit.lines) if (line.startsWith("ISON ", ignoreCase = true)) {
@@ -3004,11 +3008,10 @@ class IrcClient(val config: IrcConfig) {
             }
 
             val token = "hexlag-$now"
-            pendingLagPingToken = token
-            // Capture send time after writeLine so RTT is pure network latency,
-            // not including coroutine scheduling jitter from delay().
+            // Timed after the wait, so its jitter isn't counted, and before the write, so the
+            // PONG can never come back before it's set.
+            regularLagPing = LagPing(token, monotonicMs())
             val writeResult = runCatching { writeLine("PING :$token") }
-            pendingLagPingSentAtMs = System.currentTimeMillis()
             if (writeResult.isFailure && !userClosing) runCatching { s.close() }
         }
     }
@@ -3209,13 +3212,12 @@ class IrcClient(val config: IrcConfig) {
 				onPlaybackDone?.invoke()
 				return
 			}
-			val tok = pendingLagPingToken
-			val sentAt = pendingLagPingSentAtMs
-			if (tok != null && sentAt != null && payload == tok) {
-				val lag = (System.currentTimeMillis() - sentAt).coerceAtLeast(0L)
+			val regular = regularLagPing?.takeIf { it.token == payload }
+			val ping = regular ?: askedLagPing?.takeIf { it.token == payload }
+			if (ping != null) {
+				if (regular != null) regularLagPing = null else askedLagPing = null
+				val lag = (monotonicMs() - ping.sentAtMs).coerceAtLeast(0L)
 				lastLagMs = lag
-				pendingLagPingToken = null
-				pendingLagPingSentAtMs = null
 				send(IrcEvent.LagUpdated(lag))
 			}
 			return

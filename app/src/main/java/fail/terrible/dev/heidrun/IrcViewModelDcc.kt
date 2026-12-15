@@ -543,6 +543,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
 
     val job = viewModelScope.launch {
         var offerNameForState: String? = null
+        var outgoingId: Long? = null
         var stagedFile: File? = null
         // Buffer to show DCC status messages in: the one the send was typed in, else the
         // target's query buffer if open, otherwise the server buffer.
@@ -557,9 +558,6 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
             stagedFile = file
             val offerName = prepared.offerName
             offerNameForState = offerName
-            val jobKey = "$target/$offerName"
-            // coroutineContext[Job] is always non-null inside a launch block.
-            outgoingSendJobs[jobKey] = checkNotNull(coroutineContext[kotlinx.coroutines.Job]) { "No Job in coroutine context" }
             val st = _state.value
             val minP = st.settings.dccIncomingPortMin
             val maxP = st.settings.dccIncomingPortMax
@@ -575,13 +573,19 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
             // transfers can't race over it.
             val sendProxy = withContext(Dispatchers.IO) { proxyForNetwork(netId) }
 
+            // Each send is its own: the same file to the same person again, once the first has
+            // ended, goes by the same name, and is told from it by its id.
             val outgoing = DccTransferState.Outgoing(target = target, filename = offerName, fileSize = fileSize)
+            outgoingId = outgoing.id
+            val jobKey = outgoing.id.toString()
+            // coroutineContext[Job] is always non-null inside a launch block.
+            outgoingSendJobs[jobKey] = checkNotNull(coroutineContext[kotlinx.coroutines.Job]) { "No Job in coroutine context" }
             _state.update { it.copy(dccTransfers = it.dccTransfers + outgoing) }
 
             fun updateOutgoing(sent: Long) {
                 _state.update { st2 ->
                     st2.copy(dccTransfers = st2.dccTransfers.map {
-                        if (it is DccTransferState.Outgoing && it.target == target && it.filename == offerName) it.copy(bytesSent = sent) else it
+                        if (it is DccTransferState.Outgoing && it.id == outgoing.id) it.copy(bytesSent = sent) else it
                     })
                 }
             }
@@ -631,7 +635,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                         if (offset > 0L) {
                             _state.update { st4 ->
                                 st4.copy(dccTransfers = st4.dccTransfers.map {
-                                    if (it is DccTransferState.Outgoing && it.target == target && it.filename == offerName)
+                                    if (it is DccTransferState.Outgoing && it.id == outgoing.id)
                                         it.copy(resumeOffset = offset, bytesSent = offset)
                                     else it
                                 })
@@ -692,7 +696,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                     if (startOffset > 0L) {
                         _state.update { st4 ->
                             st4.copy(dccTransfers = st4.dccTransfers.map {
-                                if (it is DccTransferState.Outgoing && it.target == target && it.filename == offerName)
+                                if (it is DccTransferState.Outgoing && it.id == outgoing.id)
                                     it.copy(resumeOffset = startOffset, bytesSent = startOffset)
                                 else it
                             })
@@ -752,7 +756,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
             // An atomic update: this runs off the main thread, and a copy written back whole would
             // undo whatever changed meanwhile, such as a message arriving.
             _state.update { st3 -> st3.copy(dccTransfers = st3.dccTransfers.map {
-                if (it is DccTransferState.Outgoing && it.target == target && it.filename == offerName) it.copy(done = true, endTimeMs = System.currentTimeMillis()) else it
+                if (it is DccTransferState.Outgoing && it.id == outgoing.id) it.copy(done = true, endTimeMs = System.currentTimeMillis()) else it
             }) }
             outgoingSendJobs.remove(jobKey)
             append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_send_complete, offerName, target), doNotify = false)
@@ -768,9 +772,9 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
             val cancelled = !isActive || t is kotlinx.coroutines.CancellationException
             val msg = if (cancelled) appContext.getString(R.string.dcc_cancelled) else dccErrorText(t).trim()
             offerNameForState?.let { fn ->
-                outgoingSendJobs.remove("$target/$fn")
+                outgoingId?.let { outgoingSendJobs.remove(it.toString()) }
                 _state.update { stErr -> stErr.copy(dccTransfers = stErr.dccTransfers.map {
-                    if (it is DccTransferState.Outgoing && it.target == target && it.filename == fn)
+                    if (it is DccTransferState.Outgoing && it.id == outgoingId)
                         it.copy(done = true, error = msg, endTimeMs = System.currentTimeMillis())
                     else it
                 }) }
@@ -1068,9 +1072,7 @@ fun IrcViewModel.clearDccTransfer(transfer: DccTransferState) {
                 t is DccTransferState.Incoming && transfer is DccTransferState.Incoming ->
                     t.offer == transfer.offer
                 t is DccTransferState.Outgoing && transfer is DccTransferState.Outgoing ->
-                    t.target == transfer.target &&
-                    t.filename == transfer.filename &&
-                    t.startTimeMs == transfer.startTimeMs
+                    t.id == transfer.id
                 else -> false
             }
         })
@@ -1153,12 +1155,9 @@ fun IrcViewModel.dccSendPickUnavailable() {
     append(serverKey(pick.netId), from = "DCC", text = appContext.getString(R.string.no_file_picker), isHighlight = true)
 }
 
-/**
- * Cancel an in-progress outgoing DCC send.
- * [target] and [filename] must match the values in [DccTransferState.Outgoing].
- */
-fun IrcViewModel.cancelOutgoingDcc(target: String, filename: String) {
-    val jobKey = "$target/$filename"
+/** Cancel an in-progress outgoing DCC send, [transfer], and no other. */
+fun IrcViewModel.cancelOutgoingDcc(transfer: DccTransferState.Outgoing) {
+    val jobKey = transfer.id.toString()
     outgoingSendJobs[jobKey]?.cancel()
     outgoingSendJobs.remove(jobKey)
     // We deliberately don't remove the transfer from dccTransfers here. The send

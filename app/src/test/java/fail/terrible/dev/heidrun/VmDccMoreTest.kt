@@ -269,7 +269,7 @@ class VmDccMoreTest : VmTest() {
         val name = offer.substringAfter("DCC SEND ").substringBefore(' ')
         val out = { h.vm.state.value.dccTransfers.filterIsInstance<DccTransferState.Outgoing>().single() }
         h.waitFor { out().filename == name }
-        h.vm.cancelOutgoingDcc("bob", name)
+        h.vm.cancelOutgoingDcc(out())
         h.waitFor { out().error != null }
         assertEquals(h.ctx.getString(R.string.dcc_cancelled), out().error)
         h.waitFor { h.lines("*server*").any { "DCC send cancelled" in it } }

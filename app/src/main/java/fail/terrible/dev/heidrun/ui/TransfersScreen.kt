@@ -136,7 +136,7 @@ private fun DccTransferState.isRunning(): Boolean = when (this) {
 /** Stable identity for a transfer, so the list keeps its place as bytes tick up. */
 private fun DccTransferState.listKey(): String = when (this) {
     is DccTransferState.Incoming -> "in:${offer.from}:${offer.filename}:$startTimeMs"
-    is DccTransferState.Outgoing -> "out:$target:$filename:$startTimeMs"
+    is DccTransferState.Outgoing -> "out:$id"
 }
 
 /**
@@ -438,7 +438,7 @@ private fun TransferCard(
 private fun TransferEntry(
     transfer: DccTransferState,
     onCancelIncoming: (DccOffer) -> Unit,
-    onCancelOutgoing: (target: String, filename: String) -> Unit,
+    onCancelOutgoing: (DccTransferState.Outgoing) -> Unit,
     onClearTransfer: (DccTransferState) -> Unit,
     onShareFile: (String) -> Unit,
     unitsInFull: Boolean,
@@ -472,7 +472,7 @@ private fun TransferEntry(
             startTimeMs = transfer.startTimeMs,
             endTimeMs = transfer.endTimeMs,
             resumeOffset = transfer.resumeOffset,
-            onCancel = { onCancelOutgoing(transfer.target, transfer.filename) },
+            onCancel = { onCancelOutgoing(transfer) },
             onClear = { onClearTransfer(transfer) },
             onShare = null,
             unitsInFull = unitsInFull,
@@ -723,7 +723,7 @@ fun TransfersScreen(
     onShareFile: (String) -> Unit,
     onSetDccEnabled: (Boolean) -> Unit,
     onSetDccSendMode: (DccSendMode) -> Unit,
-    onCancelOutgoing: (target: String, filename: String) -> Unit = { _, _ -> },
+    onCancelOutgoing: (DccTransferState.Outgoing) -> Unit = {},
     onCancelIncoming: (DccOffer) -> Unit = {},
     onClearTransfer: (DccTransferState) -> Unit = {},
     /** Accept an incoming offer with DCC RESUME, picking up from a stored partial. */

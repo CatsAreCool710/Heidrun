@@ -937,7 +937,7 @@ class IrcViewModel(
         java.util.concurrent.ConcurrentHashMap()
 
     /**
-     * Jobs for in-progress outgoing DCC sends, keyed by "$target/$filename".
+     * Jobs for in-progress outgoing DCC sends, keyed by [DccTransferState.Outgoing.id].
      * Stored so the user can cancel a send from the Transfers screen.
      */
     internal val outgoingSendJobs: MutableMap<String, kotlinx.coroutines.Job> =

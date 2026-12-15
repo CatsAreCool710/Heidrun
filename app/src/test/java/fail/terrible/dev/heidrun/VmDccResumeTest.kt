@@ -164,6 +164,26 @@ class VmDccResumeTest : VmTest() {
     }
 
     @Test
+    fun aFileSentAgainIsANewTransferAndTheFirstStaysAsItEnded() {
+        val h = dcc(DccSendMode.ACTIVE)
+        val file = File(h.ctx.cacheDir, "notes.bin").apply { writeBytes(whole) }
+        val outs = { h.vm.state.value.dccTransfers.filterIsInstance<DccTransferState.Outgoing>() }
+        receive(h.offerActively(file), 0, 10)
+        h.waitFor { outs().single().done }
+        // Its copy for sending gone, the same file to bob again goes by the same name.
+        h.waitFor { !File(h.ctx.cacheDir, "dcc_out/notes.bin").exists() }
+        h.vm.sendDccFile(android.net.Uri.fromFile(file), "bob", h.netId)
+        h.waitFor { outs().size == 2 }
+        assertEquals(outs()[0].filename, outs()[1].filename)
+        // Cancelling the second ends the second; the first, sent whole, is as it was.
+        h.vm.cancelOutgoingDcc(outs()[1])
+        h.waitFor { outs()[1].error != null }
+        h.waitFor { h.lines("*server*").any { "DCC send cancelled" in it } }
+        assertEquals(null, outs()[0].error)
+        assertEquals(10L, outs()[0].bytesSent)
+    }
+
+    @Test
     fun whenBobAsksASendCarriesOnWhereHeStopped() {
         val h = dcc(DccSendMode.ACTIVE)
         val file = File(h.ctx.cacheDir, "notes.bin").apply { writeBytes(whole) }

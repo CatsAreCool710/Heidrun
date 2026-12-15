@@ -158,10 +158,15 @@ sealed class DccTransferState {
         /** Epoch ms when the transfer finished; null while in progress. See [Incoming.endTimeMs]. */
         val endTimeMs: Long? = null,
         /** Byte offset this send started at. Non-zero when the receiver requested DCC RESUME. */
-        val resumeOffset: Long = 0L
+        val resumeOffset: Long = 0L,
+        /** This send, told from another of the same file to the same person. */
+        val id: Long = outgoingIds.incrementAndGet(),
     ) : DccTransferState()
 
 }
+
+/** Numbers each [DccTransferState.Outgoing]. */
+private val outgoingIds = java.util.concurrent.atomic.AtomicLong()
 
 /**
  * DCC file send/receive and DCC CHAT socket lifecycle. Passive offers must have port 0 and a token.

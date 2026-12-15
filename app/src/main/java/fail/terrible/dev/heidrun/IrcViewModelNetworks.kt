@@ -854,8 +854,12 @@ fun IrcViewModel.setNetworkAutoConnect(netId: String, enabled: Boolean) {
     // Turning autoConnect off also clears pending auto-reconnect state, so the network is
     // neither restored on the next process start nor retried by a running backoff. A current
     // connection is left up: the user is asking not to bring it back automatically, not to drop
-    // it now.
-    if (!enabled) {
+    // it now. It stays wanted, so Auto-reconnect still decides whether it comes back when it
+    // drops; a restart doesn't restore it, as maybeRestoreDesiredConnections restores only
+    // networks with autoConnect on.
+    val conn = _state.value.connections[netId]
+    val live = conn?.connected == true || conn?.connecting == true
+    if (!enabled && !live) {
         val removed = desiredConnected.remove(netId)
         if (removed) persistDesiredNetworkIds()
         // Cancel any backoff coroutine waiting to retry. If it's currently sleeping,

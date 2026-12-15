@@ -80,6 +80,24 @@ class VmConnectionTest : VmTest() {
         assertEquals(0, h.joinsSent("#b"))
     }
 
+    /** Connect automatically is about connecting at start: Auto-reconnect still brings it back. */
+    @Test
+    fun aConnectionStillComesBackWithConnectAutomaticallyTurnedOff() {
+        val h = app()
+        h.vm.setNetworkAutoConnect(h.netId, false)
+        h.server.drop()
+        h.backFor(2)
+    }
+
+    @Test
+    fun aConnectionStillComesBackWithConnectAutomaticallyTurnedOffAndOn() {
+        val h = app()
+        h.vm.setNetworkAutoConnect(h.netId, false)
+        h.vm.setNetworkAutoConnect(h.netId, true)
+        h.server.drop()
+        h.backFor(2)
+    }
+
     @Test
     fun withAutoReconnectOffItStaysDown() {
         val h = app { copy(autoReconnectEnabled = false) }

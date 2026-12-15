@@ -61,6 +61,7 @@ import fail.terrible.dev.heidrun.ui.kit.ChoiceDialog
 import fail.terrible.dev.heidrun.ui.kit.DialogAction
 import fail.terrible.dev.heidrun.ui.kit.InfoDialog
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
+import fail.terrible.dev.heidrun.ui.kit.takeWhole
 
 /**
  * Asks how to send text that would go out as many lines: as they are, joined into one, uploaded
@@ -68,8 +69,13 @@ import fail.terrible.dev.heidrun.ui.kit.focusHighlight
  */
 @Composable
 fun PasteGuardDialog(req: PasteGuardRequest, onChoice: (PasteChoice) -> Unit) {
+    // The first lines, each cut at 120 characters with an ellipsis where it goes on, so a cut
+    // line isn't taken for the whole of it.
     val preview = remember(req.text) {
-        req.text.lines().filter { it.isNotBlank() }.take(4).joinToString("\n") { stripIrcFormatting(it).take(120) }
+        req.text.lines().filter { it.isNotBlank() }.take(4).joinToString("\n") {
+            val line = stripIrcFormatting(it)
+            if (line.length > 120) takeWhole(line, 120) + "\u2026" else line
+        }
     }
     val seconds = ((req.waitMs + 999) / 1000).toInt()
     ChoiceDialog(

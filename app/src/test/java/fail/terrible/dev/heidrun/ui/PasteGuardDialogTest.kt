@@ -46,4 +46,12 @@ class PasteGuardDialogTest {
         rule.setContent { PasteGuardDialog(req) {} }
         rule.onNodeWithText(ctx.getString(R.string.paste_upload_to, "pastebin.cloud")).assertExists()
     }
+
+    @Test
+    fun aLineCutInThePreviewIsMarked() {
+        val long = (1..40).joinToString(" ") { "w$it" }
+        val req = PasteGuardRequest("net::#c", "$long\nb\nc", lines = 3, waitMs = 0, batched = false, canUpload = false)
+        rule.setContent { PasteGuardDialog(req) {} }
+        rule.onNodeWithText(long.take(120) + "\u2026", substring = true).assertExists()
+    }
 }

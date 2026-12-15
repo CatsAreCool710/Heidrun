@@ -773,9 +773,11 @@ fun NetworksScreen(
                                     val moveDownLabel = stringResource(R.string.networks_move_down)
                                     val moveTopLabel = stringResource(R.string.networks_move_top)
                                     val moveBottomLabel = stringResource(R.string.networks_move_bottom)
+                                    // 48 dp, Android's least for a touch target: it has no click
+                                    // of its own, so Compose doesn't make its touch area bigger.
                                     Box(
                                         modifier = Modifier
-                                            .size(40.dp)
+                                            .size(48.dp)
                                             .semantics {
                                                 customActions = listOfNotNull(
                                                     stepsToEdge(n.id, true)?.let { by -> CustomAccessibilityAction(moveTopLabel) {

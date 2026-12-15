@@ -195,7 +195,8 @@ internal fun ChannelToolsSheet(
                         KitButton(label = stringResource(R.string.set), onClick = {
                             // One line: what follows a line break would be said in the channel.
                             val t = fail.terrible.dev.heidrun.oneLine(opsTopic).trim()
-                            onSend(if (t.isBlank()) "/topic $selBufName" else "/topic $selBufName $t")
+                            // Emptied, it clears the topic: /topic with no text only asks for it.
+                            onSend(if (t.isBlank()) "/quote TOPIC $selBufName :" else "/topic $selBufName $t")
                             onShowChanOpsChange(false)
                         }, style = ButtonStyle.FILLED)
                         KitButton(label = stringResource(R.string.reset), onClick = { onOpsTopicChange(topic ?: "") })

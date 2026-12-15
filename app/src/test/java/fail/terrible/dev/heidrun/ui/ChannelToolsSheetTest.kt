@@ -90,4 +90,13 @@ class ChannelToolsSheetTest {
             .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("/topic #c line one /quit now"), sent)
     }
+
+    @Test
+    fun setWithTheTopicEmptiedClearsIt() {
+        // Asking for the topic instead, as /topic alone does, left no way to clear it here.
+        show(isOp = true, isHalfOp = true, registeredOnlyMode = null, opsTopic = "  ")
+        rule.onAllNodesWithText(ctx.getString(R.string.set)).onFirst()
+            .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf("/quote TOPIC #c :"), sent)
+    }
 }

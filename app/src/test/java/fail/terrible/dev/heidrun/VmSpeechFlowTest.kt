@@ -93,4 +93,19 @@ class VmSpeechFlowTest : VmTest() {
         // In place of what waited, not after it.
         assertEquals(TextToSpeech.QUEUE_FLUSH, shadowOf(engine).queueMode)
     }
+
+    @Test
+    fun aBusyBufferOpenAsABubbleIsSummedUp() {
+        val h = app { copy(speechBusySummary = true) }
+        h.join("#c", "alice")
+        // #c open as a bubble, over another app.
+        h.vm.bubblesShowing.add(h.vm.bufKey(h.netId, "#c"))
+        h.background()
+        h.newSpeech()
+        for (i in 1..8) h.hear(":alice!a@h PRIVMSG #c :line $i")
+        // Read the first few, then counted; the count is read once it's quiet.
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(25))
+        val count = h.ctx.resources.getQuantityString(R.plurals.busy_summary, 4, 4, "#c")
+        h.waitFor { h.newSpeech().any { it == count } }
+    }
 }

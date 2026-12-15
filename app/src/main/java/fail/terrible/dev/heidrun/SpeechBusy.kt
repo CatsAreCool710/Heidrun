@@ -74,8 +74,9 @@ internal fun IrcViewModel.speechBusy(bufferKey: String): Boolean {
         b.summary = viewModelScope.launch {
             delay(busySummaryDelayMs(now - b.countingSince))
             val n = synchronized(b) { b.counted.also { b.counted = 0; b.spokenAt.clear() } }
-            // Not once Heidrun has been left, or Do not disturb has come on, since the lines came.
-            if (n > 0 && AppVisibility.isForeground && !dndOn(_state.value.settings.dndUntilMs)) {
+            // Not once Heidrun has been left, or Do not disturb has come on, since the lines came;
+            // a conversation open as a bubble is in view, though Heidrun isn't in front.
+            if (n > 0 && (AppVisibility.isForeground || bufferKey in bubblesShowing) && !dndOn(_state.value.settings.dndUntilMs)) {
                 val name = splitKey(bufferKey).second
                 speakNow(appContext.resources.getQuantityString(R.plurals.busy_summary, n, n, name))
             }

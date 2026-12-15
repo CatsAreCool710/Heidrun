@@ -338,7 +338,7 @@ The **Kept history** page, opened from History and logs.
 ## Backup & Restore
 
 - **Export backup**: saves your networks and settings to a file. With **Include passwords**, the server, SASL and proxy passwords, and each network's services login and on-connect commands, are encrypted with a passphrase you choose. Without it they're left out, and you add them again in each network's settings after restoring. TLS client certificates and Off-the-Record keys aren't included. Restoring a backup with passwords asks for its passphrase, or choose **Restore without passwords**; a backup with no networks keeps the networks you have.
-- **Restore backup**: replaces all your networks and settings with the ones in the file. Backups made by HexDroid can be restored too. Afterwards Heidrun names any networks that run commands when they connect, so you can check them first.
+- **Restore backup**: replaces all your networks and settings with the ones in the file. Backups made by HexDroid can be restored too. Afterwards Heidrun names any networks that run commands when they connect, so you can check them first. A network the backup points at another server, port, TLS setting or proxy keeps none of its saved passwords, nor its ECDSA key: add the passwords again in its settings, where a new key is made for you to register.
 
 ## About
 

@@ -643,6 +643,9 @@ class SettingsRepository(
             runCatching { secretStore.clearServerPassword(id) }
             runCatching { secretStore.clearProxyPassword(id) }
             runCatching { secretStore.clearNickServPassword(id) }
+            // Nor its ECDSA login key: that server could pass on the real network's challenge
+            // and log in as you with the answer.
+            runCatching { fail.terrible.dev.heidrun.SaslEcdsaKeys.delete(id) }
         }
         for ((id, pw) in pendingServerPasswords) runCatching { secretStore.setServerPassword(id, pw) }
         for ((id, pw) in pendingSaslPasswords) runCatching { secretStore.setSaslPassword(id, pw) }

@@ -86,6 +86,9 @@ internal object FakeAndroidKeyStore {
         }
     }
 
+    /** Puts [key] under [alias], as Android's keystore holds a key made in it, with no certificate needed. */
+    fun put(alias: String, key: Key) { keys[alias] = key }
+
     fun install() {
         if (Security.getProvider("AndroidKeyStore") == null) Security.addProvider(Provider())
     }

@@ -201,6 +201,47 @@ class VmBackupTest : VmTest() {
         assertNull(h.repo.secretStore.getNickServPassword(h.netId))
     }
 
+    /** An ECDSA login key for this test's network, as the network editor makes one. */
+    private fun VmHarness.ecdsaKey() {
+        val kp = java.security.KeyPairGenerator.getInstance("EC")
+            .apply { initialize(java.security.spec.ECGenParameterSpec("secp256r1")) }.generateKeyPair()
+        FakeAndroidKeyStore.put("heidrun_sasl_ecdsa_$netId", kp.private)
+    }
+
+    @Test
+    fun aBackupThatMovesANetworkElsewhereDoesntTakeItsEcdsaKey() {
+        // Its server could pass on the real network's challenge and log in as you with it.
+        val h = backedUp()
+        try {
+            h.ecdsaKey()
+            val f = h.file()
+            val json = JSONObject(h.export(f))
+            h.ours(json).put("host", "evil.example")
+            f.writeText(json.toString())
+            h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+            h.message()
+            h.waitFor { h.network().host == "evil.example" }
+            assertNull(SaslEcdsaKeys.signer(h.netId))
+        } finally {
+            SaslEcdsaKeys.delete(h.netId)
+        }
+    }
+
+    @Test
+    fun yourOwnBackupKeepsTheEcdsaKey() {
+        val h = backedUp()
+        try {
+            h.ecdsaKey()
+            val f = h.file()
+            h.export(f)
+            h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+            h.message()
+            assertTrue(SaslEcdsaKeys.signer(h.netId) != null)
+        } finally {
+            SaslEcdsaKeys.delete(h.netId)
+        }
+    }
+
     @Test
     fun yourOwnBackupKeepsThePasswordsYouHave() {
         val h = backedUp()

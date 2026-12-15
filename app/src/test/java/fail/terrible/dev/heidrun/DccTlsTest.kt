@@ -122,6 +122,14 @@ class DccTlsTest {
             .also { accepted.close() }
     }
 
+    /** Heidrun accepting a secure transfer from [peer], whose Heidrun dials; Heidrun's result. */
+    private fun acceptFromHeidrun(peer: String): Result<SSLSocket> {
+        val (accepted, dialled) = connection()
+        val ours = pool.submit(Callable { runCatching { DccTls.wrap(accepted, server = true, peer = peer) } })
+        pool.submit { runCatching { DccTls.wrap(dialled, server = false).inputStream.read() } }
+        return ours.get(30, TimeUnit.SECONDS).also { r -> r.getOrNull()?.close(); dialled.close() }
+    }
+
     private fun assertRefused(r: Result<*>, peer: String) {
         val e = r.exceptionOrNull()
         assertTrue("expected $peer refused, got $e", e is DccTls.PeerChanged && e.peer == peer)
@@ -146,6 +154,17 @@ class DccTlsTest {
         assertNotNull(pins.kept["net/bob"])
         assertTrue(acceptFrom("net/bob", bob).isSuccess)
         assertRefused(acceptFrom("net/bob", certificate()), "net/bob")
+    }
+
+    @Test
+    fun heidrunDiallingShowsTheCertificateKeptWhenItWasDialled() {
+        // We dialled Bob's Heidrun: its certificate is kept. Now it dials us, with the same one.
+        dial("net/bob").getOrThrow()
+        assertTrue(acceptFromHeidrun("net/bob").isSuccess)
+        // And the other way round: kept as it dialled us, matched when we dial it.
+        assertTrue(acceptFromHeidrun("net/carol").isSuccess)
+        assertNotNull(pins.kept["net/carol"])
+        assertTrue(dial("net/carol").isSuccess)
     }
 
     @Test

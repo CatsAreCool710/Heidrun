@@ -54,8 +54,9 @@ import javax.net.ssl.X509TrustManager
 
 /**
  * TLS for Secure DCC (SSEND and SCHAT). The side that accepted the TCP connection is the TLS
- * server and the side that dialled is the client. Any peer certificate is accepted;
- * the server certificate's SHA-256 fingerprint is shown for comparison.
+ * server and the side that dialled is the client. Heidrun presents the same certificate either
+ * way, so the one kept for someone matches whichever of you dials. Any peer certificate is
+ * accepted; the server certificate's SHA-256 fingerprint is shown for comparison.
  */
 object DccTls {
     private const val KEY_ALIAS = "heidrun_dcc_tls"
@@ -170,7 +171,9 @@ object DccTls {
 
     private fun clientContext(): SSLContext = clientCtx ?: synchronized(this) {
         clientCtx ?: SSLContext.getInstance("TLS").apply {
-            init(null, arrayOf(AnyCertTrustManager), SecureRandom())
+            // The same certificate as when accepting: the other side keeps one for us whichever
+            // way the connection went, and a dialler without one would be refused there.
+            init(arrayOf(IdentityKeyManager(identity())), arrayOf(AnyCertTrustManager), SecureRandom())
         }.also { clientCtx = it }
     }
 
@@ -222,10 +225,13 @@ object DccTls {
         return Identity(kp.private, cert)
     }
 
-    /** Presents [id] as the TLS server certificate; never offers a client certificate. */
+    /** Presents [id] as the TLS certificate, as the server and, when the server asks, as the client. */
     private class IdentityKeyManager(private val id: Identity) : X509ExtendedKeyManager() {
         private fun pick(keyType: String?): String? =
             if (keyType == null || keyType.startsWith("EC", ignoreCase = true)) KEY_ALIAS else null
+
+        private fun pick(keyTypes: Array<out String>?): String? =
+            if (keyTypes == null) KEY_ALIAS else keyTypes.firstNotNullOfOrNull { pick(it) }
 
         override fun chooseServerAlias(keyType: String?, issuers: Array<out Principal>?, socket: Socket?): String? =
             pick(keyType)
@@ -236,9 +242,14 @@ object DccTls {
         override fun getServerAliases(keyType: String?, issuers: Array<out Principal>?): Array<String>? =
             pick(keyType)?.let { arrayOf(it) }
 
-        override fun chooseClientAlias(keyType: Array<out String>?, issuers: Array<out Principal>?, socket: Socket?): String? = null
+        override fun chooseClientAlias(keyType: Array<out String>?, issuers: Array<out Principal>?, socket: Socket?): String? =
+            pick(keyType)
 
-        override fun getClientAliases(keyType: String?, issuers: Array<out Principal>?): Array<String>? = null
+        override fun chooseEngineClientAlias(keyType: Array<out String>?, issuers: Array<out Principal>?, engine: SSLEngine?): String? =
+            pick(keyType)
+
+        override fun getClientAliases(keyType: String?, issuers: Array<out Principal>?): Array<String>? =
+            pick(keyType)?.let { arrayOf(it) }
 
         override fun getCertificateChain(alias: String?): Array<X509Certificate> = arrayOf(id.cert)
 

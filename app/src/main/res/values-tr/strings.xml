@@ -425,6 +425,10 @@
     <string name="alert_snote_title">%2$s: %1$s</string>
     <string name="sysinfo_intro">/sysinfo, telefonunun bilgilerini konuşmaya gönderir: burada açık olan parçaları bu sırayla. /sysinfo battery gibi bir parçanın adıyla, açık olsun ya da olmasın yalnızca onu gönderir; /sysinfo -show satırı göndermeden sana gösterir. Hiçbiri izin gerektirmez. Her biri $battery gibi bir değişkendir de.</string>
     <string name="sysinfo_usual">Olağan parçalara dön</string>
+    <string name="snote_usual_ask">Heidrun\'ın her sunucu bildirimi türüyle yaptığı şey başlangıçtaki hâline döner: ne sesli okunur, gizlenir, sesle çalınır, bildirilir ve burada ya da her yerde gösterilir. “%1$s” olduğu gibi kalır.</string>
+    <string name="snote_usual_done">Sunucu bildirimleri olağana döndü.</string>
+    <string name="sysinfo_usual_ask">/sysinfo\'nun gönderdiği parçalar olağan parçalara döner. Nasıl yazıldıkları olduğu gibi kalır.</string>
+    <string name="sysinfo_usual_done">/sysinfo olağan parçalara döndü.</string>
     <string name="sysinfo_parts_all_on">Tüm bölümler açık</string>
     <string name="sysinfo_parts_all_off">Tüm bölümler kapalı</string>
     <string name="sysinfo_revealing_all_on">Tüm açığa vuran bölümler açık</string>

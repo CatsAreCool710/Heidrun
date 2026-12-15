@@ -217,6 +217,27 @@ internal fun getCustomFontName(path: String?): String? {
 }
 
 /**
+ * A button that puts a page's choices back as Heidrun starts with them: [label] on the button and
+ * the question's title, [ask] says what goes back and what stays, Reset does [onReset], and
+ * [done] says it's done, as nothing focused changes.
+ */
+@Composable
+internal fun BackToUsualButton(label: String, ask: String, done: String, onReset: () -> Unit) {
+    var asking by remember { mutableStateOf(false) }
+    val feedback = fail.terrible.dev.heidrun.ui.kit.LocalFeedback.current
+    KitButton(label = label, onClick = { asking = true })
+    if (asking) {
+        fail.terrible.dev.heidrun.ui.kit.ConfirmDialog(
+            title = label,
+            body = ask,
+            confirmLabel = stringResource(R.string.reset),
+            onConfirm = { asking = false; onReset(); feedback(done) },
+            onDismiss = { asking = false },
+        )
+    }
+}
+
+/**
  * A full-colour HSV wheel + value (lightness) slider for picking a custom nick colour.
  * Shows a preview swatch next to the current colour. Confirm saves, dismiss cancels.
  */

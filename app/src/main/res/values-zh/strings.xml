@@ -425,6 +425,10 @@
     <string name="alert_snote_title">%2$s：%1$s</string>
     <string name="sysinfo_intro">/sysinfo 会把手机信息发送到对话中，即这里开启的部分，按此顺序。/sysinfo 加部分名称（例如 /sysinfo battery）只发送该部分，无论是否开启；/sysinfo -show 只显示给你看而不发送。这些都不需要权限。每一部分也是一个变量，例如 $battery。</string>
     <string name="sysinfo_usual">恢复为常用部分</string>
+    <string name="snote_usual_ask">Heidrun 对每类服务器通知的处理会恢复为初始状态：哪些朗读、隐藏、播放声音、发送通知，以及在此处或所有位置显示。“%1$s”保持不变。</string>
+    <string name="snote_usual_done">服务器通知已恢复默认。</string>
+    <string name="sysinfo_usual_ask">/sysinfo 发送的部分会恢复为常用部分。书写方式保持不变。</string>
+    <string name="sysinfo_usual_done">/sysinfo 已恢复为常用部分。</string>
     <string name="sysinfo_parts_all_on">全部开启</string>
     <string name="sysinfo_parts_all_off">全部关闭</string>
     <string name="sysinfo_revealing_all_on">透露更多的部分全部开启</string>

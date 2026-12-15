@@ -425,6 +425,10 @@
     <string name="alert_snote_title">%1$s w %2$s</string>
     <string name="sysinfo_intro">/sysinfo wysyła dane telefonu do rozmowy: części włączone tutaj, w tej kolejności. /sysinfo z nazwą części, np. /sysinfo battery, wysyła tylko ją, włączoną lub nie, a /sysinfo -show pokazuje ci wiersz bez wysyłania. Żadna nie wymaga uprawnień. Każda jest też zmienną, np. $battery.</string>
     <string name="sysinfo_usual">Wróć do zwykłych części</string>
+    <string name="snote_usual_ask">To, co Heidrun robi z każdym rodzajem powiadomienia serwera, wraca do stanu początkowego: co jest czytane na głos, ukryte, odtwarzane z dźwiękiem, powiadamiane i pokazywane tutaj lub wszędzie. „%1$s” zostaje bez zmian.</string>
+    <string name="snote_usual_done">Przywrócono zwykłe ustawienia powiadomień serwera.</string>
+    <string name="sysinfo_usual_ask">Części wysyłane przez /sysinfo wracają do zwykłych. Sposób zapisu zostaje bez zmian.</string>
+    <string name="sysinfo_usual_done">/sysinfo wysyła znów zwykłe części.</string>
     <string name="sysinfo_parts_all_on">Wszystkie części wł.</string>
     <string name="sysinfo_parts_all_off">Wszystkie części wył.</string>
     <string name="sysinfo_revealing_all_on">Wszystkie części ujawniające wł.</string>

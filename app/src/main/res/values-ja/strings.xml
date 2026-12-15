@@ -425,6 +425,10 @@
     <string name="alert_snote_title">%2$s: %1$s</string>
     <string name="sysinfo_intro">/sysinfo は、ここでオンにした項目をこの順番で、スマートフォンの情報として会話に送ります。/sysinfo battery のように項目名を付けると、オンかオフかに関係なくその項目だけを送り、/sysinfo -show なら送らずに自分にだけ表示します。どれも権限は不要です。各項目は $battery のような変数としても使えます。</string>
     <string name="sysinfo_usual">いつもの項目に戻す</string>
+    <string name="snote_usual_ask">サーバー通知の種類ごとの扱い（読み上げ、非表示、サウンド、通知、ここまたはすべての場所での表示）が最初の状態に戻ります。「%1$s」はそのままです。</string>
+    <string name="snote_usual_done">サーバー通知をいつもの設定に戻しました。</string>
+    <string name="sysinfo_usual_ask">/sysinfo が送る項目がいつもの項目に戻ります。書き方はそのままです。</string>
+    <string name="sysinfo_usual_done">/sysinfo をいつもの項目に戻しました。</string>
     <string name="sysinfo_parts_all_on">すべての項目をオン</string>
     <string name="sysinfo_parts_all_off">すべての項目をオフ</string>
     <string name="sysinfo_revealing_all_on">詳しく明かす項目をすべてオン</string>

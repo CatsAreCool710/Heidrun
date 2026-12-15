@@ -33,7 +33,6 @@ import fail.terrible.dev.heidrun.ShownWhere
 import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.labelRes
 import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
-import fail.terrible.dev.heidrun.ui.kit.KitButton
 
 /** How a kind of server notice is shown. */
 private enum class SnoteShown { READ, SHOW, HIDE }
@@ -65,9 +64,13 @@ internal fun LazyListScope.serverNoticeSettings(
         }
     }
     item(key = "snote_usual") {
-        KitButton(label = stringResource(R.string.snote_usual), onClick = {
+        BackToUsualButton(
+            label = stringResource(R.string.snote_usual),
+            ask = stringResource(R.string.snote_usual_ask, stringResource(R.string.snote_short)),
+            done = stringResource(R.string.snote_usual_done),
+        ) {
             onUpdate { copy(snoteRead = SNOTE_USUAL_READ, snoteHidden = emptySet(), snoteSound = SNOTE_USUAL_SOUND, snoteNotify = emptySet(), snoteHere = emptySet(), snoteEverywhere = emptySet()) }
-        })
+        }
     }
     item(key = "snote_short") {
         SettingToggle(stringResource(R.string.snote_short), s.snoteShort, description = stringResource(R.string.snote_short_desc)) {

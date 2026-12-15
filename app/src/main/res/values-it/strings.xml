@@ -425,6 +425,10 @@
     <string name="alert_snote_title">%1$s su %2$s</string>
     <string name="sysinfo_intro">/sysinfo pubblica i dettagli del telefono nella conversazione, le parti attivate qui, in quest\'ordine. /sysinfo con il nome di una parte, come /sysinfo battery, invia solo quella, attiva o no, e /sysinfo -show ti mostra la riga senza inviarla. Nessuna richiede permessi. Ognuna è anche una variabile, come $battery.</string>
     <string name="sysinfo_usual">Torna alle parti consuete</string>
+    <string name="snote_usual_ask">Ciò che Heidrun fa con ogni tipo di avviso del server torna come all\'inizio: cosa viene letto ad alta voce, nascosto, suonato, notificato e mostrato qui o ovunque. “%1$s” resta com\'è.</string>
+    <string name="snote_usual_done">Gli avvisi del server sono tornati alle impostazioni abituali.</string>
+    <string name="sysinfo_usual_ask">Le parti inviate da /sysinfo tornano a quelle consuete. Come sono scritte resta com\'è.</string>
+    <string name="sysinfo_usual_done">/sysinfo è tornato alle parti consuete.</string>
     <string name="sysinfo_parts_all_on">Tutte le parti attive</string>
     <string name="sysinfo_parts_all_off">Tutte le parti disattivate</string>
     <string name="sysinfo_revealing_all_on">Tutte le parti rivelatrici attive</string>

@@ -425,6 +425,10 @@
     <string name="alert_snote_title">%1$s у %2$s</string>
     <string name="sysinfo_intro">/sysinfo надсилає відомості про телефон у розмову — увімкнені тут частини в цьому порядку. /sysinfo з назвою частини, наприклад /sysinfo battery, надсилає лише її, увімкнена вона чи ні, а /sysinfo -show показує рядок вам, не надсилаючи. Жодна не потребує дозволів. Кожна — також змінна, наприклад $battery.</string>
     <string name="sysinfo_usual">Повернути звичайні частини</string>
+    <string name="snote_usual_ask">Те, що Heidrun робить із кожним видом серверних сповіщень, повернеться до початкового: що читається вголос, приховується, звучить, надсилає сповіщення й показується тут або всюди. «%1$s» залишиться як є.</string>
+    <string name="snote_usual_done">Серверні сповіщення повернуто до звичайних.</string>
+    <string name="sysinfo_usual_ask">Частини, які надсилає /sysinfo, повернуться до звичайних. Їхній запис залишиться як є.</string>
+    <string name="sysinfo_usual_done">/sysinfo знову надсилає звичайні частини.</string>
     <string name="sysinfo_parts_all_on">Усі частини увімк.</string>
     <string name="sysinfo_parts_all_off">Усі частини вимк.</string>
     <string name="sysinfo_revealing_all_on">Усі розкривні частини увімк.</string>

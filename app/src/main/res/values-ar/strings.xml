@@ -425,6 +425,10 @@
     <string name="alert_snote_title">%1$s على %2$s</string>
     <string name="sysinfo_intro">يرسل /sysinfo تفاصيل هاتفك في المحادثة، الأجزاء المفعّلة هنا بهذا الترتيب. /sysinfo مع اسم جزء، مثل /sysinfo battery، يرسله وحده سواء كان مفعّلًا أم لا، و/sysinfo -show يعرض السطر لك دون إرساله. لا يحتاج أي منها إلى إذن. كل منها متغير أيضًا، مثل $battery.</string>
     <string name="sysinfo_usual">العودة إلى الأجزاء المعتادة</string>
+    <string name="snote_usual_ask">يعود ما يفعله Heidrun بكل نوع من إشعارات الخادم إلى ما كان عليه في البداية: ما يُقرأ بصوت عالٍ، وما يُخفى، وما يُشغَّل له صوت، وما يُرسَل له إشعار، وما يُعرض هنا أو في كل مكان. يبقى “%1$s” كما هو.</string>
+    <string name="snote_usual_done">عادت إشعارات الخادم إلى المعتاد.</string>
+    <string name="sysinfo_usual_ask">تعود الأجزاء التي يرسلها /sysinfo إلى الأجزاء المعتادة. تبقى طريقة كتابتها كما هي.</string>
+    <string name="sysinfo_usual_done">عاد /sysinfo إلى الأجزاء المعتادة.</string>
     <string name="sysinfo_parts_all_on">تشغيل كل الأجزاء</string>
     <string name="sysinfo_parts_all_off">إيقاف كل الأجزاء</string>
     <string name="sysinfo_revealing_all_on">تشغيل كل الأجزاء الكاشفة</string>

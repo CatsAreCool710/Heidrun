@@ -29,7 +29,6 @@ import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.SYSINFO_PART_LIST
 import fail.terrible.dev.heidrun.SYSINFO_USUAL
 import fail.terrible.dev.heidrun.UiSettings
-import fail.terrible.dev.heidrun.ui.kit.KitButton
 
 /**
  * System info, opened from Extras: a switch for the whole of it, then one for each part /sysinfo
@@ -58,7 +57,11 @@ internal fun LazyListScope.sysinfoSettings(
         }
     }
     item(key = "sysinfo_usual") {
-        KitButton(label = stringResource(R.string.sysinfo_usual), onClick = { onUpdate { copy(sysinfoParts = SYSINFO_USUAL) } })
+        BackToUsualButton(
+            label = stringResource(R.string.sysinfo_usual),
+            ask = stringResource(R.string.sysinfo_usual_ask),
+            done = stringResource(R.string.sysinfo_usual_done),
+        ) { onUpdate { copy(sysinfoParts = SYSINFO_USUAL) } }
     }
     item(key = "sysinfo_hdr_format") { SettingsSubheading(stringResource(R.string.sysinfo_group_format)) }
     item(key = "sysinfo_format") { FormatPickers(s, onUpdate) }

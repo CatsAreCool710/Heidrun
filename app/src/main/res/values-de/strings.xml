@@ -425,6 +425,10 @@
     <string name="alert_snote_title">%1$s auf %2$s</string>
     <string name="sysinfo_intro">/sysinfo postet die Angaben zu deinem Telefon in die Unterhaltung, die hier eingeschalteten Teile in dieser Reihenfolge. /sysinfo mit dem Namen eines Teils, etwa /sysinfo battery, sendet nur diesen, ob an oder aus, und /sysinfo -show zeigt dir die Zeile, ohne sie zu senden. Keiner braucht eine Berechtigung. Jeder ist auch eine Variable, etwa $battery.</string>
     <string name="sysinfo_usual">Zurück zu den üblichen Teilen</string>
+    <string name="snote_usual_ask">Was Heidrun mit jeder Art Servermeldung macht, wird wie am Anfang: was vorgelesen, ausgeblendet, mit Klang gespielt, benachrichtigt und hier oder überall gezeigt wird. „%1$s“ bleibt, wie es ist.</string>
+    <string name="snote_usual_done">Servermeldungen sind wieder wie üblich.</string>
+    <string name="sysinfo_usual_ask">Die Teile, die /sysinfo sendet, werden wieder die üblichen. Wie sie geschrieben werden, bleibt, wie es ist.</string>
+    <string name="sysinfo_usual_done">/sysinfo sendet wieder die üblichen Teile.</string>
     <string name="sysinfo_parts_all_on">Alle Teile an</string>
     <string name="sysinfo_parts_all_off">Alle Teile aus</string>
     <string name="sysinfo_revealing_all_on">Alle aufschlussreichen Teile an</string>

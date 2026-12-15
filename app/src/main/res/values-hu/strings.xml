@@ -425,6 +425,10 @@
     <string name="alert_snote_title">%1$s itt: %2$s</string>
     <string name="sysinfo_intro">A /sysinfo elküldi a telefonod adatait a beszélgetésbe, az itt bekapcsolt részeket, ebben a sorrendben. A /sysinfo egy rész nevével, például /sysinfo battery, csak azt küldi, akár be van kapcsolva, akár nem, a /sysinfo -show pedig küldés nélkül megmutatja a sort. Egyikhez sem kell engedély. Mindegyik változó is, például $battery.</string>
     <string name="sysinfo_usual">Vissza a szokásos részekhez</string>
+    <string name="snote_usual_ask">Amit a Heidrun az egyes szerverértesítés-fajtákkal tesz, visszaáll a kezdetire: mi hangzik el felolvasva, mi rejtett, mi szól hanggal, mi küld értesítést, és mi jelenik meg itt vagy mindenhol. A(z) „%1$s” beállítás marad.</string>
+    <string name="snote_usual_done">A szerverértesítések visszaálltak a szokásosra.</string>
+    <string name="sysinfo_usual_ask">A /sysinfo által küldött részek visszaállnak a szokásosakra. Az írásmódjuk marad.</string>
+    <string name="sysinfo_usual_done">A /sysinfo visszaállt a szokásos részekre.</string>
     <string name="sysinfo_parts_all_on">Minden rész be</string>
     <string name="sysinfo_parts_all_off">Minden rész ki</string>
     <string name="sysinfo_revealing_all_on">Minden többet eláruló rész be</string>

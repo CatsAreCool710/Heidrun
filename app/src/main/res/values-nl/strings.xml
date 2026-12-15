@@ -425,6 +425,10 @@
     <string name="alert_snote_title">%1$s op %2$s</string>
     <string name="sysinfo_intro">/sysinfo plaatst de gegevens van je telefoon in het gesprek, de hier ingeschakelde delen, in deze volgorde. /sysinfo met de naam van een deel, zoals /sysinfo battery, stuurt alleen dat deel, aan of uit, en /sysinfo -show toont je de regel zonder hem te sturen. Geen enkel deel vraagt een toestemming. Elk deel is ook een variabele, zoals $battery.</string>
     <string name="sysinfo_usual">Terug naar de gewone delen</string>
+    <string name="snote_usual_ask">Wat Heidrun met elke soort servermelding doet, gaat terug naar hoe het begint: wat wordt voorgelezen, verborgen, met een geluid gespeeld, gemeld en hier of overal getoond. “%1$s” blijft zoals het is.</string>
+    <string name="snote_usual_done">Servermeldingen zijn terug naar het gebruikelijke.</string>
+    <string name="sysinfo_usual_ask">De delen die /sysinfo stuurt gaan terug naar de gewone. Hoe ze geschreven worden blijft zoals het is.</string>
+    <string name="sysinfo_usual_done">/sysinfo is terug naar de gewone delen.</string>
     <string name="sysinfo_parts_all_on">Alle onderdelen aan</string>
     <string name="sysinfo_parts_all_off">Alle onderdelen uit</string>
     <string name="sysinfo_revealing_all_on">Alle onthullende onderdelen aan</string>

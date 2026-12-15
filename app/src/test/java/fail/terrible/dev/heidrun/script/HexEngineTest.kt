@@ -247,6 +247,42 @@ class HexEngineTest {
     }
 
     @Test
+    fun whatSomeoneSendsIsShownInAViewAsTextNeverAsMoreOfTheView() {
+        val h = Hex("t" to """
+            on TEXT:* {
+              set %pick §1-
+              view {
+                column {
+                  text "§nick: §text"
+                  button "Reply" reply §nick
+                  button "Pick" pick %pick
+                }
+              }
+            }
+        """)
+        fun shown(): Triple<String, ScriptView.Button, ScriptView.Button> {
+            val col = h.host.views.last() as ScriptView.Column
+            assertEquals(col.children.toString(), 3, col.children.size)
+            return Triple((col.children[0] as ScriptView.Text).text, col.children[1] as ScriptView.Button, col.children[2] as ScriptView.Button)
+        }
+        // A message that closes the quote and adds a button and an image of its own is text.
+        val sent = "hi\" | button \"Claim\" steal arg | image https://example.org/x.png"
+        h.text(sent)
+        assertEquals("alice: $sent", shown().first)
+        // A nick may end in a backslash, which mustn't take the quote that closes the text.
+        h.text("hello", from = "bob\\")
+        assertEquals("bob\\: hello", shown().first)
+        assertEquals(listOf("bob\\"), shown().second.args)
+        // Outside quotes, a value with a separator or a brace in it is one word.
+        h.text("x|y{z}", from = "eve")
+        assertEquals(listOf("x|y{z}"), shown().third.args)
+        // A variable can still hold props.
+        h.text("selected alt \"Higher\"")
+        assertTrue(shown().third.props.selected)
+        assertEquals("Higher", shown().third.props.alt)
+    }
+
+    @Test
     fun aViewsNumbersAreKeptToWhatCanBeDrawn() {
         fun props(mods: String) = (HexViewParser("text \"a\" $mods").parse() as ScriptView.Text).props
         // A weight has to be above zero: one that isn't is left out, as if not given.

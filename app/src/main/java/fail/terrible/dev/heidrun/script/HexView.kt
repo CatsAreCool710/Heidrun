@@ -125,6 +125,28 @@ private fun viewDp(tok: String?): Int? = tok?.toIntOrNull()?.coerceIn(0, MAX_VIE
 private fun viewOffsetDp(tok: String?): Int = (tok?.toIntOrNull() ?: 0).coerceIn(-MAX_VIEW_DP, MAX_VIEW_DP)
 
 /**
+ * [v], a value put into a view's source where the script wrote a `$` or `%`, written so that
+ * [HexViewParser] reads it as the value it is. Inside a quoted string ([inQuote]), its `\` and
+ * `"` are escaped, so text from a message or a nick stays text and can't close the string. Outside
+ * one, a value is left as it is, so a variable can hold props such as `selected alt "Higher"`,
+ * unless it would end inside a quote or holds a `|`, a brace or a line break outside its quotes:
+ * then it's quoted whole, as one word, so it can't add elements or swallow the script's own.
+ */
+internal fun viewValue(v: String, inQuote: Boolean): String {
+    fun quoted() = v.replace("\\", "\\\\").replace("\"", "\\\"")
+    if (inQuote) return quoted()
+    var inStr = false
+    var k = 0
+    while (k < v.length) {
+        val c = v[k]
+        if (inStr) { if (c == '\\') k++ else if (c == '"') inStr = false }
+        else when (c) { '"' -> inStr = true; '|', '{', '}', '\n', '\r' -> return "\"" + quoted() + "\"" }
+        k++
+    }
+    return if (inStr) "\"" + quoted() + "\"" else v
+}
+
+/**
  * Parses a .hex `view { ... }` body (after $/% substitution) into a [ScriptView] tree.
  *   column | row | stack | surface [<mods>] { ... }
  *   text "<string>" [<mods>]
@@ -188,10 +210,18 @@ class HexViewParser(body: String) {
     private fun readArg(): String {
         skipSpaces()
         if (peek() == '"') {
-            i++; val start = i
-            while (i < s.length && s[i] != '"') { if (s[i] == '\\') i++; i++ }
-            val v = s.substring(start, i); if (i < s.length) i++
-            return v.replace("\\\"", "\"")
+            i++
+            // `\"` is a quote and `\\` a backslash in the text; any other `\` is kept as written.
+            val v = StringBuilder()
+            while (i < s.length && s[i] != '"') {
+                if (s[i] == '\\' && i + 1 < s.length) {
+                    val next = s[i + 1]
+                    if (next != '"' && next != '\\') v.append('\\')
+                    v.append(next); i += 2
+                } else { v.append(s[i]); i++ }
+            }
+            if (i < s.length) i++
+            return v.toString()
         }
         return readWord()
     }

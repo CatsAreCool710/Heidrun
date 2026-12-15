@@ -596,9 +596,14 @@ class HexScriptBackend : ScriptBackend {
 
     // ---- substitution -------------------------------------------------------
 
-    /** Expand $... and %... in [s]. */
-    private fun expand(s: String, env: Env): String {
+    /**
+     * Expand $... and %... in [s]. With [view], [s] is a view's source: each value is put in so
+     * that it's read as what it is, never as the view's own quotes, separators or braces (see
+     * [viewValue]).
+     */
+    private fun expand(s: String, env: Env, view: ViewQuoting? = null): String {
         val out = StringBuilder(s.length + 16)
+        fun put(v: String) { out.append(if (view != null) viewValue(v, view.inQuote) else v) }
         var i = 0
         while (i < s.length) {
             val ch = s[i]
@@ -609,13 +614,22 @@ class HexScriptBackend : ScriptBackend {
                 // a bare sigil (before a space, operator, punctuation, or end of string) is a literal.
                 // This keeps "50%" and "cost $5" intact and, crucially, lets `%` mean modulo inside
                 // $calc(...) — e.g. $calc(10 % 3) — instead of being swallowed as an empty %var.
-                ch == '%' && i + 1 < s.length && isSigilNameChar(s[i + 1]) -> { val (name, n) = readIdent(s, i + 1); out.append(varRef(name, env)?.asStr() ?: ""); i = n }
-                ch == '$' && i + 1 < s.length && isSigilNameChar(s[i + 1]) -> { val (val0, n) = readDollar(s, i + 1, env); out.append(val0); i = n }
-                else -> { out.append(ch); i++ }
+                ch == '%' && i + 1 < s.length && isSigilNameChar(s[i + 1]) -> { val (name, n) = readIdent(s, i + 1); put(varRef(name, env)?.asStr() ?: ""); i = n }
+                ch == '$' && i + 1 < s.length && isSigilNameChar(s[i + 1]) -> { val (val0, n) = readDollar(s, i + 1, env); put(val0); i = n }
+                // In a view's quoted text, the script's own \" or \\ stays as written; a backslash
+                // before anything else is written as one, so it can't take the start of a value.
+                view != null && view.inQuote && ch == '\\' -> {
+                    val next = s.getOrNull(i + 1)
+                    if (next == '"' || next == '\\') { out.append(ch).append(next); i += 2 } else { out.append("\\\\"); i++ }
+                }
+                else -> { if (view != null && ch == '"') view.inQuote = !view.inQuote; out.append(ch); i++ }
             }
         }
         return out.toString()
     }
+
+    /** Whether a view's source, where it's being filled in, is inside a quoted string. */
+    private class ViewQuoting { var inQuote = false }
 
     /** A character that may begin a `$`/`%` name (so the sigil is an expression, not a literal). */
     private fun isSigilNameChar(c: Char): Boolean = c.isLetterOrDigit() || c == '_'
@@ -964,16 +978,16 @@ class HexScriptBackend : ScriptBackend {
     /**
      * Render a `view{}` body to text. Expands `foreach %x %coll { ... }`
      * by repetition (so a script can lay out N seats/a data-driven list) and applies
-     * $/% substitution per iteration. Other text is substituted as-is.
+     * $/% substitution per iteration, each value put in as [viewValue] says.
      */
     private fun renderViewBody(s: String, env: Env): String {
         val sb = StringBuilder()
         var i = 0
         while (i < s.length) {
             val ctl = nextControl(s, i)
-            if (ctl == null) { sb.append(expand(s.substring(i), env)); break }
+            if (ctl == null) { sb.append(expand(s.substring(i), env, ViewQuoting())); break }
             val (at, kw) = ctl
-            sb.append(expand(s.substring(i, at), env))
+            sb.append(expand(s.substring(i, at), env, ViewQuoting()))
             i = if (kw == "foreach") renderForeach(s, at, env, sb) else renderIf(s, at, env, sb)
         }
         return sb.toString()

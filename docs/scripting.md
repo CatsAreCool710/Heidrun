@@ -573,7 +573,11 @@ Containers take a `{... }` body of child elements. `foreach %x %coll {... }` wor
 **inside** a view body to lay out data-driven children (N seats, a list,...), and so
 does `if (...) {... } elseif (...) {... } else {... }`, to show a part only sometimes.
 The body is filled in before it's read, so a variable can also hold a prop, such as
-`%off` set to `disabled`; an empty one adds nothing.
+`%off` set to `disabled`; an empty one adds nothing. A value put inside quotes is always
+text, so `text "$nick: $text"` shows what someone sent as they sent it, quotes, bars and
+braces included. Outside quotes, a value that has a `|`, a brace or a line break, or a quote
+it doesn't close, is taken as one word. In quoted text, write `\"` for a quote and `\\` for a
+backslash.
 
 ### Props (after an element, space-separated)
 Flags: `bold`, `fill` (fill width), `wrap` (a `row` flows onto extra lines instead

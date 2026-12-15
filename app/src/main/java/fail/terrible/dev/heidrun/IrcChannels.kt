@@ -100,7 +100,7 @@ internal suspend fun IrcClient.onJoin(
                     else chan.lowercase(java.util.Locale.ROOT).let { saved ->
                         maxOf(zncLastSeen[fold] ?: config.zncLastSeen[saved] ?: zncNewestSeen(), config.caughtUpTo[saved] ?: 0.0)
                     }
-                historyExpectUntil[fold] = nowMs + 15_000L
+                historyExpectUntil[fold] = monotonicMs() + 15_000L
                 zncCommandLine("*playback", "PLAY $chan ${zncTime(from)}")?.let { sendBackground(it) }
             }
             send(
@@ -149,7 +149,7 @@ internal suspend fun IrcClient.onJoin(
                 if (lim > 0) {
                     send(IrcEvent.JoinHistoryWanted(chan, lim))
                     // Long enough to cover the wait for the buffer's saved log.
-                    historyExpectUntil[casefold(chan)] = nowMs + 20_000L
+                    historyExpectUntil[casefold(chan)] = monotonicMs() + 20_000L
                 }
             }
 

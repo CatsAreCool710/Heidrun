@@ -1408,7 +1408,8 @@ class IrcClient(val config: IrcConfig) {
 
     /** Per-buffer "history expected until" timestamp, anything older than this is treated as
      *  history rather than live, so we don't re-notify for already-seen messages.
-     *  Keyed by [casefold] - see [historyRequested] for why lowercase() is not enough. */
+     *  Keyed by [casefold] - see [historyRequested] for why lowercase() is not enough.
+     *  By [monotonicMs], so setting the phone's clock doesn't move the window. */
     internal val historyExpectUntil = mutableMapOf<String, Long>()
 
     /** Server time of our latest live JOIN per channel, keyed by [casefold]. */
@@ -1529,7 +1530,7 @@ class IrcClient(val config: IrcConfig) {
         val key = casefold(target)
         // Expected for this buffer, or for all of them after ZNC's playback was asked for.
         val until = maxOf(historyExpectUntil[key] ?: 0L, historyExpectUntil[ALL_BUFFERS] ?: 0L)
-        if (until < nowMs) return false
+        if (until < monotonicMs()) return false
         // Anything the server stamped before our join is a replay, whatever the device clock says.
         val joinedAt = selfJoinServerMs[key]
         return if (joinedAt != null) timeMs < joinedAt - 1_000L else timeMs < (serverNowMs(nowMs) - 15_000L)

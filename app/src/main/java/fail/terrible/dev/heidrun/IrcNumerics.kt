@@ -162,7 +162,7 @@ internal fun IrcClient.buildNumericHandlers(
             // that ZNC has sent the channels it's in. Lines without a playback batch around them
             // are taken as history for a while (see isHeuristicHistory).
             if (isBouncer && sessionRef?.hasCap("znc.in/playback") == true) {
-                historyExpectUntil[ALL_BUFFERS] = System.currentTimeMillis() + 15_000L
+                historyExpectUntil[ALL_BUFFERS] = monotonicMs() + 15_000L
                 zncPlayAll()
             }
         },

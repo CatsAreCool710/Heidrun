@@ -3066,6 +3066,14 @@ class IrcViewModel(
         if (manager?.isEnabled == true) runCatching { manager.interrupt() }
     }
 
+    /**
+     * As Heidrun is left: the voice engine stops reading. The screen reader isn't asked to stop,
+     * as [stopSpeaking] does, since by now it's reading the app you went to.
+     */
+    fun stopReadingOnLeaving() {
+        ttsSpeaker.stop()
+    }
+
     override fun onCleared() {
         super.onCleared()
         ttsSpeaker.shutdown()

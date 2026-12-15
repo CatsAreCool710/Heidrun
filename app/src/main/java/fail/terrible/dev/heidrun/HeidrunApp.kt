@@ -80,7 +80,7 @@ class HeidrunApp : Application() {
             ircViewModel.cancelTypingOnBackground()
             ircViewModel.onAppActiveChanged(false)
             // Lines read aloud are for the conversation on screen, so stop with it.
-            ircViewModel.stopSpeaking()
+            ircViewModel.stopReadingOnLeaving()
             // Flush log file buffers so lines written since the last periodic flush
             // reach disk before the OS might kill the process.
             ircViewModel.flushLogs()

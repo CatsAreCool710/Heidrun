@@ -81,6 +81,8 @@ internal class VmHarness(
         // notification would wait for that service to go before showing.
         KeepAliveService.isRunning = false
         KeepAliveService.startRequested = false
+        // Alarms go off as the clock is moved on, as on a phone.
+        org.robolectric.shadows.ShadowAlarmManager.setAutoSchedule(true)
         shadowOf(ctx.getSystemService(AccessibilityManager::class.java)).setEnabled(true)
         val net = NetworkProfile(
             id = netId, name = "Test", host = "127.0.0.1", port = server.port,

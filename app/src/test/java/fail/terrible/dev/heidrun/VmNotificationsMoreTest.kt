@@ -74,6 +74,21 @@ class VmNotificationsMoreTest : VmTest() {
     }
 
     @Test
+    fun aRepeatIsDueByTheClockWithThePhoneAsleep() {
+        // A wake-up alarm, as a coroutine's wait counts only the time the phone is awake.
+        val h = aPrivateMessageWithRepeats(2)
+        h.waitFor { h.repeating("alice") }
+        val am = shadowOf(h.ctx.getSystemService(android.app.AlarmManager::class.java))
+        assertTrue(am.scheduledAlarms.toString(), am.scheduledAlarms.any { it.type == android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP && it.onAlarmListener != null })
+        // Ended with the repeats: none left behind.
+        h.nm.cancel(NotificationHelper.notifTagFor(h.netId, "alice"), NotificationHelper.NOTIF_ID_CONVERSATION)
+        h.vm.updateSettings { copy(repeatAlerts = 0) }
+        twoMinutesPass()
+        h.waitFor { !h.repeating("alice") }
+        assertTrue(am.scheduledAlarms.toString(), am.scheduledAlarms.none { it.onAlarmListener != null })
+    }
+
+    @Test
     fun dismissingTheConversationEndsTheRepeats() {
         val h = aPrivateMessageWithRepeats(3)
         h.waitFor { h.repeating("alice") }

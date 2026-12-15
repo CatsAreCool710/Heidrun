@@ -75,6 +75,23 @@ internal const val KEEPALIVE_STOP_WAIT_MS = 5_000L
 internal const val REPEAT_ALERT_INTERVAL_MS = 2 * 60_000L
 
 /**
+ * Waits [ms] by the clock, the time the phone sleeps included, waking it when it's due, as an
+ * alarm does: a coroutine's delay counts only the time the phone is awake. Android may hold the
+ * alarm back a little, or longer in its deepest sleep. Runs on, and resumes on, the main thread.
+ */
+internal suspend fun IrcViewModel.awaitWakeUp(ms: Long, tag: String) {
+    val am = appContext.getSystemService(android.app.AlarmManager::class.java) ?: return delay(ms)
+    kotlinx.coroutines.suspendCancellableCoroutine<Unit> { cont ->
+        val listener = android.app.AlarmManager.OnAlarmListener { if (cont.isActive) cont.resumeWith(Result.success(Unit)) }
+        am.set(
+            android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, android.os.SystemClock.elapsedRealtime() + ms,
+            tag, listener, android.os.Handler(android.os.Looper.getMainLooper()),
+        )
+        cont.invokeOnCancellation { runCatching { am.cancel(listener) } }
+    }
+}
+
+/**
  * Alert again for [bufferKey]'s notification, up to Repeat alerts times, while it's still in the
  * shade and Heidrun isn't on screen. A newer message starts the count again; reading or
  * dismissing the conversation, or muting it, ends it, as does turning Repeat alerts or these
@@ -86,9 +103,10 @@ internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage
     val times = _state.value.settings.repeatAlerts
     if (times <= 0) return
     val (netId, bufferName) = splitKey(bufferKey)
-    val job = appScope.launch(kotlinx.coroutines.Dispatchers.Main) {
+    // Immediate: an alarm's wake lock lasts only while it's handled, so the repeat runs then.
+    val job = appScope.launch(kotlinx.coroutines.Dispatchers.Main.immediate) {
         repeat(times) { done ->
-            delay(REPEAT_ALERT_INTERVAL_MS)
+            awaitWakeUp(REPEAT_ALERT_INTERVAL_MS, "Heidrun:repeat-alert")
             if (AppVisibility.isForeground || isBufferMuted(bufferKey)) return@launch
             // The settings as they are now, not as they were when the message came in.
             val now = _state.value.settings

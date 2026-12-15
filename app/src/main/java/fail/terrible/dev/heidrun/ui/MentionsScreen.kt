@@ -225,7 +225,8 @@ fun MentionsScreen(
                     ) {
                         Icon(
                             Icons.Default.Close,
-                            contentDescription = stringResource(R.string.mentions_dismiss),
+                            // Which mention, as every row has one.
+                            contentDescription = listOf(stringResource(R.string.mentions_dismiss), m.from, buffer, time).joinToString(", "),
                             modifier = Modifier.size(18.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

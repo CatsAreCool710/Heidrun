@@ -1260,18 +1260,21 @@ fun IrcViewModel.rmreconnsCommand(key: String) {
 }
 
 /**
- * User-requested full shutdown ("Exit").
+ * Heidrun's one way of ending: Exit in the menu and on the connection notification.
  *
- * We aggressively suppress auto-reconnect + foreground-service restarts so the user doesn't
- * have to Force Stop the app. [afterwards], such as ending the process, runs once every
- * network has sent its QUIT and closed, or after two seconds, so the quit message gets out.
+ * Nothing reconnects or starts the service again meanwhile. Each network sends its QUIT with the
+ * default quit message, waited for two seconds at most, so a dead connection doesn't hold it up.
+ * Then the networks left disconnected, the log lines and the kept history are written out, the
+ * service and every notification go, and [end] runs, which takes Heidrun out of Recents and ends
+ * the process; a test puts its own. Not on the main thread, so a busy one doesn't hold it up.
+ * Returns false, doing nothing, when an exit is already under way.
  */
-fun IrcViewModel.exitApp(afterwards: (() -> Unit)? = null) {
+fun IrcViewModel.exitApp(end: () -> Unit = { endHeidrun() }): Boolean {
+    if (!exiting.compareAndSet(false, true)) return false
     appExitRequested = true
 
     // Prevent auto-reconnect from bringing things back up while we're exiting.
     desiredConnected.clear()
-    persistDesiredNetworkIds()
     manualDisconnecting.clear()
     reconnectAttempts.clear()
     autoReconnectJobs.values.forEach { it.cancel() }
@@ -1283,22 +1286,47 @@ fun IrcViewModel.exitApp(afterwards: (() -> Unit)? = null) {
     deferredConnects.clear()
 
     // Stop the foreground service + cancel notifications immediately.
+    takeDownForExit()
+
+    // Then disconnect everything.
+    val quitting = disconnectAll()
+    appScope.launch {
+        withTimeoutOrNull(2_000L) { quitting.forEach { it.join() } }
+        // None is wanted connected now, written before the process ends, or the next start would
+        // connect them again.
+        withTimeoutOrNull(2_000L) {
+            desiredPersistLock.withLock { runCatching { repo.setDesiredNetworkIds(emptySet()) } }
+        }
+        // Log lines waiting to be written, after those still queued on the log's own lane,
+        // go to disk before the process ends: they're written out every few seconds.
+        withTimeoutOrNull(2_000L) { withContext(logLane) { runCatching { logs.flushAll() } } }
+        // Lines still queued for the kept history are written in turn on its lane.
+        withTimeoutOrNull(2_000L) { withContext(historyLane) { } }
+        // A message that came in while quitting may have notified meanwhile.
+        takeDownForExit()
+        runCatching { end() }
+    }
+    return true
+}
+
+/** The keep-alive service and every notification Heidrun has up, taken down for Exit. */
+private fun IrcViewModel.takeDownForExit() {
     runCatching { NotificationHelper.cancelAll(appContext) }
     runCatching { appContext.stopService(Intent(appContext, KeepAliveService::class.java)) }
     stopKeepAliveService()
     runCatching { notifier.cancelConnection() }
+}
 
-    // Then disconnect everything.
-    val quitting = disconnectAll()
-    if (afterwards != null) {
-        appScope.launch {
-            withTimeoutOrNull(2_000L) { quitting.forEach { it.join() } }
-            // Log lines waiting to be written, after those still queued on the log's own lane,
-            // go to disk before the process ends: they're written out every few seconds.
-            withTimeoutOrNull(2_000L) { withContext(logLane) { runCatching { logs.flushAll() } } }
-            withContext(Dispatchers.Main) { runCatching { afterwards() } }
-        }
-    }
+/**
+ * Ends Heidrun once [exitApp] is done: its windows close and it leaves Recents, then the process
+ * ends, as some phones keep it otherwise. It needs no window, as when it was swiped away.
+ */
+internal fun IrcViewModel.endHeidrun() {
+    val am = appContext.getSystemService(android.app.ActivityManager::class.java)
+    runCatching { am?.appTasks?.forEach { task -> runCatching { task.finishAndRemoveTask() } } }
+    // A moment for the windows to close before the process goes.
+    runCatching { Thread.sleep(200) }
+    android.os.Process.killProcess(android.os.Process.myPid())
 }
 
 /**

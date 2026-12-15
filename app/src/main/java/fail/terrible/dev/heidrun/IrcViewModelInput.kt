@@ -95,10 +95,11 @@ internal fun IrcViewModel.sendTypingDone(key: String) {
 /**
  * Called from [HeidrunApp.onActivityStarted] on returning to the foreground. Clears unread and
  * highlights on the selected buffer (anchoring lastReadTimestamp so the separator stays put),
- * and clears [appExitRequested] so auto-reconnect works again.
+ * and clears [appExitRequested] so auto-reconnect works again, unless Exit is under way: Exit on
+ * the notification opens Heidrun's window to do it.
  */
 fun IrcViewModel.onAppForegrounded() {
-    appExitRequested = false
+    if (!exiting.get()) appExitRequested = false
 }
 
 fun IrcViewModel.consumeUnreadOnForeground() {

@@ -403,6 +403,87 @@ class VmConnectionMoreTest : VmTest() {
     }
 
     @Test
+    fun exitWritesOutKeptHistoryFirst() {
+        val h = app { copy(keepHistory = true) }
+        h.join("#c", "bob")
+        // The history's lane busy for a moment, as while its limits are applied.
+        val busy = h.vm.appScope.launch(h.vm.historyLane) { Thread.sleep(1_500) }
+        h.hear(":bob!b@h PRIVMSG #c :kept at exit")
+        var atExit: List<String>? = null
+        h.vm.exitApp { atExit = h.vm.history.lines(h.netId, "#c", 50, { 0L }).map { it.text } }
+        h.waitFor { atExit != null }
+        assertTrue(atExit.toString(), "kept at exit" in atExit!!)
+        busy.cancel()
+    }
+
+    @Test
+    fun aSecondExitWhileOneIsUnderWayIsLeftAlone() {
+        val h = app { copy(quitMessage = "bye") }
+        val ends = java.util.concurrent.atomic.AtomicInteger()
+        h.vm.exitApp { ends.incrementAndGet() }
+        h.vm.exitApp { ends.incrementAndGet() }
+        h.server.expect { it == "QUIT :bye" }
+        h.waitFor { ends.get() > 0 }
+        h.idle(500)
+        assertEquals(1, ends.get())
+    }
+
+    @Test
+    fun exitStaysUnderWayWhenHeidrunComesToTheFront() {
+        val h = app()
+        var ended = false
+        h.vm.exitApp { ended = true }
+        // Exit on the notification opens Heidrun's window to do it, which then comes to the front.
+        h.vm.onAppForegrounded()
+        assertTrue(h.vm.appExitRequested)
+        h.waitFor { ended }
+        assertFalse(h.vm.autoReconnectAllowed(h.netId))
+    }
+
+    @Test
+    fun exitTakesDownWhatWasShownWhileItQuit() {
+        val h = app()
+        h.background()
+        // The network's lock held for a moment, as by a connect under way, so its quit waits.
+        val holder = h.vm.appScope.launch { h.vm.withNetLock(h.netId) { kotlinx.coroutines.delay(1_000) } }
+        h.waitFor { holder.isActive }
+        var shown: List<String>? = null
+        h.vm.exitApp { shown = h.notifications() }
+        h.hear(":bob!b@h PRIVMSG me :still there?")
+        h.waitFor { shown != null }
+        assertEquals(emptyList<String>(), shown)
+    }
+
+    @Test
+    fun exitIsntHeldUpByAConnectionThatWontQuit() {
+        val h = app()
+        // The network's lock held for good, as by a connect stuck on a network that has gone.
+        val holder = h.vm.appScope.launch { h.vm.withNetLock(h.netId) { kotlinx.coroutines.awaitCancellation() } }
+        try {
+            var ended = false
+            val started = System.currentTimeMillis()
+            h.vm.exitApp { ended = true }
+            h.waitFor(10_000) { ended }
+            assertTrue(System.currentTimeMillis() - started < 8_000)
+        } finally {
+            holder.cancel()
+        }
+    }
+
+    @Test
+    fun exitEndsHeidrunAndRemovesItFromRecents() {
+        val h = app()
+        org.robolectric.shadows.ShadowProcess.clearKilledProcesses()
+        val task = org.robolectric.shadows.ShadowAppTask.newInstance()
+        shadowOf(h.ctx.getSystemService(android.app.ActivityManager::class.java)).setAppTasks(listOf(task))
+        // Whichever window asked for it, or none, as when Heidrun is swiped away.
+        h.vm.exitApp()
+        h.waitFor { org.robolectric.shadows.ShadowProcess.wasKilled(android.os.Process.myPid()) }
+        assertTrue(org.robolectric.shadow.api.Shadow.extract<org.robolectric.shadows.ShadowAppTask>(task).isFinishedAndRemoved)
+        assertEquals(emptyList<String>(), h.notifications())
+    }
+
+    @Test
     fun whatCountsAsTheLocalNetwork() {
         val h = app()
         for (lan in listOf("192.168.1.5", "10.0.0.1", "172.16.4.4", "[fe80::1%wlan0]", "fd00::1", "printer.local", "printer.local."))

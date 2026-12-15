@@ -808,6 +808,9 @@ class IrcViewModel(
 
     @Volatile internal var appExitRequested: Boolean = false
 
+    /** Set by [exitApp] for good: Heidrun is ending, and a second Exit meanwhile is left alone. */
+    internal val exiting = java.util.concurrent.atomic.AtomicBoolean(false)
+
     // Per-channel nick prefix tracking. Outer key = bufferKey, inner key = case-folded nick.
     // chanNickCase / chanNickStatus / nickAwayState: outer maps are concurrent. Inner
     // maps stay as plain mutableMapOf because they're only mutated under per-channel

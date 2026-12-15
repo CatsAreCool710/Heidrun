@@ -33,34 +33,6 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var vm: IrcViewModel
 
-    private fun stopKeepAliveAndExitHard() {
-        // "Exit" should fully stop background work and remove the app from Recents.
-        val ctx = applicationContext
-
-        // Stop the keep-alive foreground service (both direct stop and an explicit ACTION_STOP intent
-        // for devices/ROMs that may have started it in a different mode).
-        runCatching {
-            ctx.stopService(android.content.Intent(ctx, KeepAliveService::class.java))
-        }
-        runCatching {
-            ctx.startService(android.content.Intent(ctx, KeepAliveService::class.java).apply {
-                action = KeepAliveService.ACTION_STOP
-            })
-        }
-
-        // Remove lingering notifications (connection/highlights/etc.).
-        runCatching { NotificationHelper.cancelAll(ctx) }
-
-        // Finish + remove from Recents.
-        finishAndRemoveTask()
-
-        // Some devices keep the process around even after finishing. For an explicit user-initiated
-        // "Exit", it's reasonable to terminate the process so the user doesn't have to Force Stop.
-        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-            android.os.Process.killProcess(android.os.Process.myPid())
-        }, 200)
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -88,7 +60,7 @@ class MainActivity : ComponentActivity() {
             AppRoot(
                 vm,
                 // Ends once every network has sent its QUIT, so the quit message gets out.
-                onExit = { vm.exitApp { stopKeepAliveAndExitHard() } },
+                onExit = { vm.exitApp() },
             )
         }
     }
@@ -175,7 +147,7 @@ class MainActivity : ComponentActivity() {
                 val chan = intent.getStringExtra(NotificationHelper.EXTRA_JOIN_CHANNEL)
                 if (net != null && chan != null) vm.joinFromNotification(net, chan)
             }
-            NotificationHelper.ACTION_EXIT -> vm.exitApp { stopKeepAliveAndExitHard() }
+            NotificationHelper.ACTION_EXIT -> vm.exitApp()
         }
         vm.handleIntent(intent)
     }

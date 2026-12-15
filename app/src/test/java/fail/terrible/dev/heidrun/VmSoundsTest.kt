@@ -262,6 +262,7 @@ class VmSoundsTest : VmTest() {
         h.hear(":bob!b@h PRIVMSG me :again")
         assertTrue(h.played(AppSound.PRIVATE))
     }
+
     @Test
     fun aMentionElsewhereIsQuietWithItsSoundOffAndNotificationsOffWhileOpen() {
         // Sound for mentions and highlight words off: no sound, as there's none with a notification.

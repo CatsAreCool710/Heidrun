@@ -106,12 +106,18 @@ class VmSpeechTest : VmTest() {
         on.hear(":alice!a@h PRIVMSG #c :a long line to read")
         assertTrue(on.vm.readingUntilMs.value > System.currentTimeMillis())
     }
+
     @Test
     fun aMutedChannelsMentionIsntAnnouncedFromAnother() {
         val h = app { copy(announceOtherConversations = true, appSoundsEnabled = true, appSoundsOff = emptySet()) }
         h.join("#busy", "alice")
         h.join("#d", "alice")
-        h.vm.muteBufferUntil(h.vm.bufKey(h.netId, "#busy"), System.currentTimeMillis() + 3_600_000L)
+        val busy = h.vm.bufKey(h.netId, "#busy")
+        h.vm.muteBufferUntil(busy, System.currentTimeMillis() + 3_600_000L)
+        // Saved, and not undone by the settings read as Heidrun started.
+        h.waitFor { h.vm.isBufferMuted(busy) }
+        h.hear(":srv NOTICE me :settled")
+        h.waitFor { h.vm.isBufferMuted(busy) }
         h.look("#d")
         h.newSpeech()
         h.clearSounds()

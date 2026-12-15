@@ -57,6 +57,7 @@ class VmSpeechFlowTest : VmTest() {
         assertEquals(1_000L, busySummaryDelayMs(19_000))
         assertEquals(0L, busySummaryDelayMs(30_000))
     }
+
     /** In #a with the voice engine on, two of its lines handed to the engine and not yet said. */
     private fun busyInA(): Pair<VmHarness, TextToSpeech> {
         val h = app { copy(readMessagesAloud = true, speechEngine = SpeechEngine.TEXT_TO_SPEECH) }

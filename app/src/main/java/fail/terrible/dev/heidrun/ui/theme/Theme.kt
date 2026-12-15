@@ -279,6 +279,9 @@ private val TerminalAccents = AccentColors(
 /** Accent colours for the current theme. */
 val LocalAccentColors = staticCompositionLocalOf { DefaultAccents }
 
+/** True in the high contrast themes, which hold text, nick colours included, to 7:1. */
+val LocalHighContrast = staticCompositionLocalOf { false }
+
 /** [base] with its accent roles taken from [seed]. Surfaces and error colours are kept. */
 private fun seededScheme(base: ColorScheme, seed: Int, dark: Boolean): Pair<ColorScheme, AccentColors> {
     val r = SeedPalette.roles(seed, dark, base.background.toArgbInt())
@@ -372,7 +375,8 @@ fun HeidrunTheme(
         typographyForFont(effectiveFont, customFontPath)
     }
 
-    CompositionLocalProvider(LocalAccentColors provides seededAccents) {
+    val highContrast = themeMode == ThemeMode.HIGH_CONTRAST_DARK || themeMode == ThemeMode.HIGH_CONTRAST_LIGHT
+    CompositionLocalProvider(LocalAccentColors provides seededAccents, LocalHighContrast provides highContrast) {
         MaterialTheme(
             colorScheme = if (fullStrengthText) colorScheme.copy(
                 onSurfaceVariant = colorScheme.onSurface,

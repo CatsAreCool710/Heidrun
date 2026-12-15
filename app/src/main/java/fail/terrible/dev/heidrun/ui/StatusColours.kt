@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import fail.terrible.dev.heidrun.ui.theme.LocalHighContrast
 
 /*
  * Status dot colours with at least 3:1 contrast on the theme's background (WCAG 1.4.11):
@@ -40,9 +41,22 @@ internal fun connectingDotColour(): Color = if (isLightBackground) Color(0xFFB45
 @Composable
 internal fun onlineDotColour(): Color = if (isLightBackground) Color(0xFF2E7D32) else Color(0xFF5AB77B)
 
-/** The "Bot" label and icon: text, so 4.5:1 or more on the background. */
+/** The contrast text needs in this theme: 4.5:1, or 7:1 in a high contrast theme. */
 @Composable
-internal fun botLabelColour(): Color = if (isLightBackground) Color(0xFF3B5BA9) else Color(0xFF7E9CD8)
+internal fun textContrast(): Float =
+    if (LocalHighContrast.current) NickColors.HIGH_CONTRAST else NickColors.TEXT_CONTRAST
+
+/** The "Bot" label and icon: text, so 4.5:1 or more on the background, 7:1 in high contrast. */
+@Composable
+internal fun botLabelColour(): Color = botLabelColour(isLightBackground, LocalHighContrast.current)
+
+internal fun botLabelColour(light: Boolean, highContrast: Boolean): Color = when {
+    // 8.5:1 on white; the lighter blue is 6.4:1.
+    light && highContrast -> Color(0xFF2F4A8C)
+    light -> Color(0xFF3B5BA9)
+    // 7.6:1 on black.
+    else -> Color(0xFF7E9CD8)
+}
 
 /** The oper star and the encryption lock beside a message: 3:1 or more on the background. */
 @Composable

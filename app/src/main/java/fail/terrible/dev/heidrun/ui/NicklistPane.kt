@@ -136,8 +136,9 @@ internal fun NicklistPane(
         // Declared here (inside NicklistContent) so it captures sortedBaseNicks
         // and bgLum from the outer composable scope without needing to be passed
         // as a parameter. Rebuilds only when the nicklist or theme changes.
-        val nicklistColorMap = remember(sortedBaseNicks, bgLum) {
-            val colors = NickColors.nicklistColors(sortedBaseNicks, bgLum)
+        val minContrast = textContrast()
+        val nicklistColorMap = remember(sortedBaseNicks, bgLum, minContrast) {
+            val colors = NickColors.nicklistColors(sortedBaseNicks, bgLum, minContrast)
             sortedBaseNicks.zip(colors).toMap<String, Color>()
         }
 
@@ -266,7 +267,7 @@ internal fun NicklistPane(
                         color = if (state.settings.colorizeNicks)
                             metadataNickColor(cleaned.lowercase())
                                 ?: nicklistColorMap[cleaned.lowercase()]
-                                ?: NickColors.colorForNick(cleaned.lowercase(), bgLum)
+                                ?: NickColors.colorForNick(cleaned.lowercase(), bgLum, minContrast)
                         else Color.Unspecified,
                         fontSize = nickFontSp.sp,
                         lineHeight = (nickFontSp * 1.15f).sp,

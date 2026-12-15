@@ -183,7 +183,8 @@ private fun SampleChat(s: UiSettings) {
     val font = fontFamilyForChoice(s.chatFontChoice, s.customChatFontPath)
     val faint = if (s.fullStrengthText) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
     val time = if (s.showTimestamps) "${s.timestampStyle.open}12:34${s.timestampStyle.close} " else ""
-    fun nickColour(nick: String) = if (s.colorizeNicks) NickColors.colorForNick(nick, bg.luminance()) else Color.Unspecified
+    val minContrast = textContrast()
+    fun nickColour(nick: String) = if (s.colorizeNicks) NickColors.colorForNick(nick, bg.luminance(), minContrast) else Color.Unspecified
     val join = stringResource(R.string.vm_ev_has_joined_nohost, "dave", "#heidrun")
     val message = stringResource(R.string.setting_chat_format_sample)
     val action = stringResource(R.string.firstrun_sample_action)

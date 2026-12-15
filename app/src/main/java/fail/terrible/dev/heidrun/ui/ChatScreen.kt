@@ -697,6 +697,7 @@ fun ChatScreen(
     val currentModeString = if (isChannel) state.buffers[selected]?.modeString else null
 
     val bgLum = MaterialTheme.colorScheme.background.luminance()
+    val minContrast = textContrast()
 
     // Collect all own nicks across every connected network so the custom colour
     // fires for your nick regardless of which buffer is active.
@@ -724,12 +725,8 @@ fun ChatScreen(
     fun metadataNickColor(base: String): Color? {
         val hex = metadataColors[base] ?: return null
         val c = runCatching { Color("ff$hex".toLong(16)) }.getOrNull() ?: return null
-        val lum = c.luminance()
-        val lighter = maxOf(lum, bgLum)
-        val darker = minOf(lum, bgLum)
-        // WCAG contrast ratio; below 4.5:1, the minimum for text, the hash colour is used.
-        val contrast = (lighter + 0.05f) / (darker + 0.05f)
-        return if (contrast < 4.5f) null else c
+        // Below 4.5:1, the minimum for text, or 7:1 in a high contrast theme, the hash colour is used.
+        return if (NickColors.contrast(c, bgLum) < minContrast) null else c
     }
 
     fun nickColor(nick: String): Color {
@@ -743,7 +740,7 @@ fun ChatScreen(
         // Stable hash-based colour for messages — never changes regardless of who
         // else is in the channel. The nicklist panel uses nicklistColorMap
         // (pre-computed with adjacency nudge) instead.
-        return NickColors.colorForNick(base, bgLum)
+        return NickColors.colorForNick(base, bgLum, minContrast)
     }
 
     var showNickSheet by ui::showNickSheet

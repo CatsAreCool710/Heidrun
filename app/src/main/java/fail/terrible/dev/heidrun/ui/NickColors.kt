@@ -65,6 +65,12 @@ object NickColors {
      */
     private const val CONFLICT_NUDGE_DEG = 167f
 
+    /** The contrast text needs, WCAG's minimum. */
+    const val TEXT_CONTRAST = 4.5f
+
+    /** The contrast the high contrast themes hold every pairing to, WCAG's enhanced level. */
+    const val HIGH_CONTRAST = 7f
+
     private data class Band(val lightness: Float, val saturation: Float)
 
     /** Dark background (near-black): bright vivid colours. */
@@ -92,7 +98,7 @@ object NickColors {
     )
 
     /** Stable colour for [baseNick], depending only on the nick and the background luminance. */
-    fun colorForNick(baseNick: String, bgLum: Float): Color {
+    fun colorForNick(baseNick: String, bgLum: Float, minContrast: Float = TEXT_CONTRAST): Color {
         val bands   = if (bgLum < 0.5f) darkBgBands else lightBgBands
         val h       = mixHash(baseNick.lowercase().hashCode())
         val hueIdx  = positiveMod(h * 0x9e3779b9.toInt(), hueSlots.size)
@@ -105,27 +111,29 @@ object NickColors {
             (hueSlots[hueIdx] + hueJitter + 360f) % 360f,
             (band.saturation + satJitter).coerceIn(0.30f, 0.98f),
             (band.lightness  + lumJitter).coerceIn(0.10f, 0.93f),
-        ), bgLum)
+        ), bgLum, minContrast)
+    }
+
+    /** The WCAG contrast ratio of [c] against a background of luminance [bgLum]. */
+    fun contrast(c: Color, bgLum: Float): Float {
+        val l = c.luminance()
+        return (maxOf(l, bgLum) + 0.05f) / (minOf(l, bgLum) + 0.05f)
     }
 
     /**
-     * [c] stepped lighter (on a dark background) or darker (on a light one) until it has the
-     * 4.5:1 contrast text needs against a background of luminance [bgLum]. Most colours already
-     * have it and come back unchanged.
+     * [c] stepped lighter (on a dark background) or darker (on a light one) until it has
+     * [minContrast] against a background of luminance [bgLum]: the 4.5:1 text needs, or 7:1 in a
+     * high contrast theme. Most colours already have it and come back unchanged.
      */
-    private fun readable(c: Color, bgLum: Float): Color {
-        fun ratio(x: Color): Float {
-            val l = x.luminance()
-            return (maxOf(l, bgLum) + 0.05f) / (minOf(l, bgLum) + 0.05f)
-        }
-        if (ratio(c) >= 4.5f) return c
+    private fun readable(c: Color, bgLum: Float, minContrast: Float): Color {
+        if (contrast(c, bgLum) >= minContrast) return c
         val hsl = FloatArray(3)
         androidx.core.graphics.ColorUtils.colorToHSL(c.toArgb(), hsl)
         val step = if (bgLum < 0.5f) 0.02f else -0.02f
         repeat(50) {
             hsl[2] = (hsl[2] + step).coerceIn(0f, 1f)
             val next = Color(androidx.core.graphics.ColorUtils.HSLToColor(hsl))
-            if (ratio(next) >= 4.5f) return next
+            if (contrast(next, bgLum) >= minContrast) return next
         }
         return if (bgLum < 0.5f) Color.White else Color.Black
     }
@@ -135,7 +143,7 @@ object NickColors {
      * a nick within [MIN_HUE_GAP] of the previous one is rotated by [CONFLICT_NUDGE_DEG]. The
      * result is parallel to [sortedBaseNicks]; unnudged nicks keep their message colour.
      */
-    fun nicklistColors(sortedBaseNicks: List<String>, bgLum: Float): List<Color> {
+    fun nicklistColors(sortedBaseNicks: List<String>, bgLum: Float, minContrast: Float = TEXT_CONTRAST): List<Color> {
         if (sortedBaseNicks.isEmpty()) return emptyList()
 
         val n = sortedBaseNicks.size
@@ -164,7 +172,7 @@ object NickColors {
                 hues[i],
                 (band.saturation + satJitter).coerceIn(0.30f, 0.98f),
                 (band.lightness  + lumJitter).coerceIn(0.10f, 0.93f),
-            ), bgLum)
+            ), bgLum, minContrast)
         }
     }
 

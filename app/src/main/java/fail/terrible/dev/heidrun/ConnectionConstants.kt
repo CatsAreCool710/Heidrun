@@ -103,9 +103,6 @@ object ConnectionConstants {
     /** IRC registration timeout - time to receive 001 RPL_WELCOME (ms). */
     const val REGISTRATION_TIMEOUT_MS = 60_000L
 
-    /** SASL authentication timeout (ms). */
-    const val SASL_TIMEOUT_MS = 30_000L
-
     // --- Socket Options ---
 
     /** TCP keep-alive enable. */

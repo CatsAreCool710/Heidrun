@@ -77,12 +77,20 @@ internal const val REPEAT_ALERT_INTERVAL_MS = 2 * 60_000L
 /**
  * Waits [ms] by the clock, the time the phone sleeps included, waking it when it's due, as an
  * alarm does: a coroutine's delay counts only the time the phone is awake. Android may hold the
- * alarm back a little, or longer in its deepest sleep. Runs on, and resumes on, the main thread.
+ * alarm back a little, or longer in its deepest sleep. Runs on, and resumes on, the main thread,
+ * unless called elsewhere. The alarm keeps the phone awake only while it's handled: [holdAwakeMs]
+ * keeps it awake that long after, at most, for what the caller does next on another thread.
  */
-internal suspend fun IrcViewModel.awaitWakeUp(ms: Long, tag: String) {
+internal suspend fun IrcViewModel.awaitWakeUp(ms: Long, tag: String, holdAwakeMs: Long = 0L) {
     val am = appContext.getSystemService(android.app.AlarmManager::class.java) ?: return delay(ms)
     kotlinx.coroutines.suspendCancellableCoroutine<Unit> { cont ->
-        val listener = android.app.AlarmManager.OnAlarmListener { if (cont.isActive) cont.resumeWith(Result.success(Unit)) }
+        val listener = android.app.AlarmManager.OnAlarmListener {
+            if (holdAwakeMs > 0) runCatching {
+                appContext.getSystemService(android.os.PowerManager::class.java)
+                    ?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, tag)?.acquire(holdAwakeMs)
+            }
+            if (cont.isActive) cont.resumeWith(Result.success(Unit))
+        }
         am.set(
             android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, android.os.SystemClock.elapsedRealtime() + ms,
             tag, listener, android.os.Handler(android.os.Looper.getMainLooper()),

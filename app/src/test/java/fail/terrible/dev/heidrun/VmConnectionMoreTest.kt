@@ -346,6 +346,22 @@ class VmConnectionMoreTest : VmTest() {
     }
 
     @Test
+    fun inTheBackgroundTheWaitToReconnectWakesThePhone() {
+        val h = app()
+        h.background()
+        // The server gone: the first try at once fails, and a wait of seconds follows.
+        h.server.close()
+        h.server.drop()
+        val am = shadowOf(h.ctx.getSystemService(android.app.AlarmManager::class.java))
+        // Counted by the clock, the time asleep included, as an alarm that wakes the phone.
+        h.waitFor { am.scheduledAlarms.any { it.tag == RECONNECT_ALARM_TAG && it.type == android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP } }
+        val retry = "*** " + h.say(R.string.status_retry_connect, "2")
+        assertFalse(retry in h.lines("*server*"))
+        am.fireAlarm(am.scheduledAlarms.first { it.tag == RECONNECT_ALARM_TAG })
+        h.waitFor { retry in h.lines("*server*") }
+    }
+
+    @Test
     fun batterySaverHoldsReconnectingInTheBackground() {
         val h = app()
         h.background()

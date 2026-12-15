@@ -1437,6 +1437,17 @@ internal class DialSpacing(private val gapMs: Long) {
     }
 }
 
+/** The tag of the alarm that ends a wait to reconnect in the background. */
+internal const val RECONNECT_ALARM_TAG = "Heidrun:reconnect"
+
+/**
+ * Waits [ms] to reconnect with Heidrun in the background, by an alarm that wakes the phone when
+ * it's due, then keeps it awake a few seconds, until the connect takes its own wake lock. In
+ * Android's deepest sleep the alarm waits for its next window.
+ */
+private suspend fun IrcViewModel.awaitReconnectWake(ms: Long) =
+    awaitWakeUp(ms, RECONNECT_ALARM_TAG, holdAwakeMs = 10_000L)
+
 // Auto-reconnect
 internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
     if (!autoReconnectAllowed(netId)) return
@@ -1496,10 +1507,12 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
                     broadcast = true,
                 )
                 // While backgrounded, no one's looking at the countdown — skip the tick
-                // loop and just wait the full duration in one delay() call. Avoids waking
+                // loop and just wait the full duration in one wait. Avoids waking
                 // the CPU every 1-5 s purely to update a status string the user can't see.
+                // By an alarm, as a coroutine's delay doesn't count the time the phone sleeps,
+                // so with the screen off the retry would wait for something else to wake it.
                 if (!AppVisibility.isForeground) {
-                    delay(actual * 1000L)
+                    awaitReconnectWake(actual * 1000L)
                 } else {
                     // Show countdown in the server buffer, updating every 5s for long delays.
                     val tickInterval = when {
@@ -1520,7 +1533,7 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
                             // Re-check foreground state on every tick: if the user backgrounds the
                             // app mid-countdown, swallow the rest of the wait without further updates.
                             if (!AppVisibility.isForeground) {
-                                delay(remaining * 1000L)
+                                awaitReconnectWake(remaining * 1000L)
                                 remaining = 0
                             } else {
                                 if (_state.value.connections[netId]?.connected == true) break

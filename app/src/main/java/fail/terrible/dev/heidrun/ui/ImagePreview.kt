@@ -738,7 +738,7 @@ fun InlinePreview(
                                     // Play inline when we have a trusted video URL; otherwise
                                     // fall back to opening the tweet in the browser.
                                     if (s.twitterVideoUrl != null) isPlaying = true
-                                    else runCatching { uriHandler.openUri(s.twitterUrl) }
+                                    else uriHandler.openUriOrToast(context, s.twitterUrl)
                                 }
                                 else -> Modifier
                             }),

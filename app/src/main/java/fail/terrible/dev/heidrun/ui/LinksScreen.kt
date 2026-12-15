@@ -141,11 +141,9 @@ fun LinksScreen(
     val openLabel = stringResource(R.string.links_open)
     val moreLabel = stringResource(R.string.links_more)
     fun share(e: LinkEntry) {
-        runCatching {
-            ctx.startActivity(Intent.createChooser(
-                Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, e.url), null,
-            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }
+        ctx.startActivityOrToast(Intent.createChooser(
+            Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, e.url), null,
+        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     Scaffold(

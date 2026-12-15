@@ -23,6 +23,7 @@ import android.content.Context
 import android.content.Intent
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
+import androidx.compose.ui.platform.UriHandler
 import fail.terrible.dev.heidrun.R
 
 /** Launch a document picker for [input], or say so when the device has none. */
@@ -34,11 +35,23 @@ fun <I> ActivityResultLauncher<I>.launchPicker(ctx: Context, input: I) {
     }
 }
 
-/** Start [intent], or say so when no app on the device handles it. */
+/** Start [intent], or say so when no app on the device handles it, or none it may use. */
 fun Context.startActivityOrToast(intent: Intent) {
     try {
         startActivity(intent)
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(this, R.string.no_app_for_action, Toast.LENGTH_LONG).show()
+        sayNoApp()
+    } catch (_: SecurityException) {
+        sayNoApp()
     }
 }
+
+/**
+ * Open [url] with this handler, or say so when nothing on the device opens it, as on a TV without
+ * a browser: Compose's handler throws then, where a tap that did nothing would say nothing.
+ */
+fun UriHandler.openUriOrToast(ctx: Context, url: String) {
+    if (runCatching { openUri(url) }.isFailure) ctx.sayNoApp()
+}
+
+private fun Context.sayNoApp() = Toast.makeText(this, R.string.no_app_for_action, Toast.LENGTH_LONG).show()

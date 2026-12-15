@@ -1547,6 +1547,7 @@ fun ChatScreen(
     val density = LocalDensity.current
 
     val uriHandler = LocalUriHandler.current
+    val linkCtx = LocalContext.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val (baseWeight, baseStyle) = when (state.settings.chatFontStyle) {
@@ -1605,7 +1606,7 @@ fun ChatScreen(
 
     val onAnnotationClick: (String, String) -> Unit = { tag, value ->
         when (tag) {
-            ANN_URL -> runCatching { uriHandler.openUri(value) }
+            ANN_URL -> uriHandler.openUriOrToast(linkCtx, value)
             ANN_CHAN -> {
                 // Option A: treat #channel as a channel on the currently active network.
                 val netId = selNetId.ifBlank { state.activeNetworkId ?: selNetId }

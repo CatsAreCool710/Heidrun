@@ -110,7 +110,7 @@ import fail.terrible.dev.heidrun.installScriptFromLink
 import fail.terrible.dev.heidrun.loadScriptCatalogue
 import fail.terrible.dev.heidrun.openIgnoreList
 import fail.terrible.dev.heidrun.openLinkSource
-import fail.terrible.dev.heidrun.openUrl
+import fail.terrible.dev.heidrun.openListedLink
 import fail.terrible.dev.heidrun.otrNewKey
 import fail.terrible.dev.heidrun.readScript
 import fail.terrible.dev.heidrun.rejectDcc
@@ -729,7 +729,7 @@ fun AppRoot(
                     state = state,
                     onBack = vm::backToChat,
                     onFilter = { vm.setLinksFilter(it) },
-                    onOpenLink = { vm.openUrl(it.url) },
+                    onOpenLink = { vm.openListedLink(it.url) },
                     onCopy = { vm.copyUrl(it.url); vm.speakNow(ctxCopied) },
                     onGoToMessage = { vm.openLinkSource(it) },
                     onDismiss = { vm.dismissLink(it) },

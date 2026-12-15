@@ -36,6 +36,18 @@ class VmLinksAndPinsTest : VmTest() {
     private fun VmHarness.said(text: String, where: String = "#c") = waitFor { lines(where).any { text in it } }
 
     @Test
+    fun aLinkNothingOpensSaysSo() {
+        val h = inC()
+        // No browser on the phone: starting one fails, as it does on a TV without one.
+        org.robolectric.Shadows.shadowOf(h.ctx).checkActivities(true)
+        h.background()
+        org.robolectric.shadows.ShadowToast.reset()
+        h.vm.openListedLink("https://a.example/x")
+        h.waitFor { org.robolectric.shadows.ShadowToast.shownToastCount() > 0 }
+        assertEquals(h.ctx.getString(R.string.links_cant_open, "https://a.example/x"), org.robolectric.shadows.ShadowToast.getTextOfLatestToast())
+    }
+
+    @Test
     fun linksArentKeptUnlessAskedFor() {
         val h = inC(collect = false)
         h.hear(":bob!b@h PRIVMSG #c :see https://a.example/x")

@@ -20,7 +20,6 @@
 package fail.terrible.dev.heidrun.ui
 
 import android.content.Context
-import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -80,7 +79,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.net.toUri
 import fail.terrible.dev.heidrun.BuildConfig
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.ui.kit.Heading
@@ -429,14 +427,8 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
     MadeBy(ctx, accent, onBloom)
 }
 
-/** ACTION_VIEW in a new task, swallowing the "no activity found" case. */
-private fun openUrl(ctx: Context, url: String) {
-    runCatching {
-        ctx.startActivity(
-            Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
-    }
-}
+/** ACTION_VIEW in a new task, or a toast saying nothing on the phone opens it. */
+private fun openUrl(ctx: Context, url: String) = ctx.openLink(url)
 /**
  * Section container.
  */
@@ -601,12 +593,7 @@ private fun CreditChip(ctx: Context, credit: Credit, accent: Color) {
             )
             .then(
                 if (hasLink) Modifier.focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
-                    runCatching {
-                        ctx.startActivity(
-                            Intent(Intent.ACTION_VIEW, credit.url.toUri())
-                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        )
-                    }
+                    openUrl(ctx, credit.url)
                 } else Modifier
             )
             .padding(horizontal = 12.dp, vertical = 6.dp)

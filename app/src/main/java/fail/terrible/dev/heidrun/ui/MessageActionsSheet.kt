@@ -347,7 +347,7 @@ internal fun MessageActionsSheet(
                         },
                         modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
                             onLongPressedMessageChange(null)
-                            runCatching { uriHandler.openUri(url) }
+                            uriHandler.openUriOrToast(copyCtx, url)
                         }
                     )
                 }

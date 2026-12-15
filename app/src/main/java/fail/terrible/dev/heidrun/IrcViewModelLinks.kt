@@ -92,6 +92,11 @@ internal fun IrcViewModel.openUrl(url: String): Boolean = runCatching {
     appContext.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }.isSuccess
 
+/** Opens [url] from the Links screen, or says there that nothing on the phone opens it. */
+fun IrcViewModel.openListedLink(url: String) {
+    if (!openUrl(url)) feedback(appContext.getString(R.string.links_cant_open, url), Feedback.RESULT)
+}
+
 /** Copies [url]. */
 internal fun IrcViewModel.copyUrl(url: String) {
     // The links screen says it was copied.

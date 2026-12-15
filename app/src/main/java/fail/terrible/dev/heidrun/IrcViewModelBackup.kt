@@ -66,20 +66,9 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
             }
             _state.update { it.copy(restorePassphraseUri = null, restorePassphraseWrong = false) }
             val orphanedIds = imported.orphanedIds
-            // Clear stored secrets for profiles that existed before the restore but aren't in
-            // the backup.
-            for (id in orphanedIds) {
-                runCatching { repo.secretStore.clearSaslPassword(id) }
-                runCatching { repo.secretStore.clearServerPassword(id) }
-                runCatching { repo.secretStore.clearProxyPassword(id) }
-                runCatching { repo.secretStore.clearNickServPassword(id) }
-                runCatching { otrKeys.removeKey(id) }
-                // Client cert lookup requires the certId stored on the (now-deleted) profile;
-                // we no longer have that reference after the import overwrites NETWORKS_JSON,
-                // so cert files under /client_certs/*.bin for deleted profiles may still
-                // remain. They'll never be used (loadTlsClientCert requires both netId and
-                // certId), but a follow-up housekeeping pass could walk the directory.
-            }
+            // A profile that existed before the restore but isn't in the backup loses its stored
+            // secrets, keys, certificates and per-channel settings, as deleting it does.
+            for (id in orphanedIds) runCatching { forgetNetworkSecrets(id, imported.orphanedCertIds[id]) }
             // Disconnect live runtimes for profiles the import deleted, on Main since
             // disconnectNetwork mutates state.
             if (orphanedIds.isNotEmpty()) {

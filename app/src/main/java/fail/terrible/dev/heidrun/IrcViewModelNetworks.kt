@@ -996,8 +996,38 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
     }
 }
 
+/**
+ * Forgets what network [id] kept outside its profile, now the profile is gone: its passwords, its
+ * FiSH and Off-the-Record keys, its certificates and ECDSA login key, and its per-channel
+ * settings. Left behind, a later network given the same id would pick them up. [certId] is its
+ * imported client certificate, read from the profile before it went.
+ */
+internal suspend fun IrcViewModel.forgetNetworkSecrets(id: String, certId: String?) {
+    repo.secretStore.clearSaslPassword(id)
+    repo.secretStore.clearServerPassword(id)
+    repo.secretStore.clearProxyPassword(id)
+    repo.secretStore.clearNickServPassword(id)
+    // Drop every E2E key configured for this network's targets - the profile
+    // is gone, the keys would dangle and leak storage (and confusing UI if
+    // the same network slug is later re-created).
+    runCatching { repo.secretStore.clearAllE2eKeysForNetwork(id) }
+    e2eKeyStore.forgetNetwork(id)
+    // Its own Off-the-Record key goes with it.
+    runCatching { otrKeys.removeKey(id) }
+    otrBridges.remove(id)
+    otrOurFingerprints.remove(id)
+    runCatching { repo.removeChannelPrefsForNetwork(id) }
+    withContext(Dispatchers.IO) {
+        runCatching { repo.secretStore.removeClientCert(id, certId) }
+        NetworkCertificates.delete(NetworkCertificates.aliasFor(id))
+        SaslEcdsaKeys.delete(id)
+    }
+}
+
 fun IrcViewModel.deleteNetwork(id: String) {
     deletedNetworkIds.add(id)
+    // Read before the profile goes: its imported certificate's file goes with it.
+    val certId = _state.value.networks.firstOrNull { it.id == id }?.tlsClientCertId
     viewModelScope.launch {
         // A connected server is told to forget our push endpoint before the network goes,
         // or it keeps pushing to it.
@@ -1006,24 +1036,7 @@ fun IrcViewModel.deleteNetwork(id: String) {
                 ?.let { sub -> runCatching { c.webPushUnregister(sub.endpoint) } }
         }
         repo.deleteNetwork(id)
-        repo.secretStore.clearSaslPassword(id)
-        repo.secretStore.clearServerPassword(id)
-        repo.secretStore.clearProxyPassword(id)
-        repo.secretStore.clearNickServPassword(id)
-        // Drop every E2E key configured for this network's targets - the profile
-        // is gone, the keys would dangle and leak storage (and confusing UI if
-        // the same network slug is later re-created).
-        runCatching { repo.secretStore.clearAllE2eKeysForNetwork(id) }
-        e2eKeyStore.forgetNetwork(id)
-        // Its own Off-the-Record key goes with it.
-        runCatching { otrKeys.removeKey(id) }
-        otrBridges.remove(id)
-        otrOurFingerprints.remove(id)
-        runCatching { repo.removeChannelPrefsForNetwork(id) }
-        withContext(Dispatchers.IO) {
-            NetworkCertificates.delete(NetworkCertificates.aliasFor(id))
-            SaslEcdsaKeys.delete(id)
-        }
+        forgetNetworkSecrets(id, certId)
         // Drop self-send replay-dedup signatures for this network's buffers.
         val pfx = "$id::"
         recentSelfSends.keys.filter { it.startsWith(pfx) }.forEach { recentSelfSends.remove(it) }

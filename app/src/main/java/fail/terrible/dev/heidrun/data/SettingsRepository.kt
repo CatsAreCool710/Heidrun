@@ -382,6 +382,8 @@ class SettingsRepository(
         val orphanedIds: Set<String>,
         val passwordsRestored: Boolean,
         val runCommands: List<String>,
+        /** The imported client certificate of each removed profile that had one, by its id. */
+        val orphanedCertIds: Map<String, String> = emptyMap(),
     )
 
     /** The passwords stored for each of [networks], leaving out networks with none. */
@@ -568,6 +570,7 @@ class SettingsRepository(
         val channelPrefsJson = root.optJSONObject("channelPrefs")
 
         val orphanedIds = mutableSetOf<String>()
+        val orphanedCertIds = mutableMapOf<String, String>()
         // Cleartext passwords that arrived in the backup JSON. These must be moved into
         // SecretStore explicitly because [toNetworksJson] does not persist password fields
         // (passwords live in EncryptedSharedPreferences, not in the DataStore JSON), so a
@@ -653,6 +656,11 @@ class SettingsRepository(
                 val newIds = restoredNetworks.map { it.id }.toSet()
                 restoredNetworkIds = newIds
                 orphanedIds.addAll(oldIds - newIds)
+                // A certificate file a restored profile still names stays.
+                val keptCerts = restoredNetworks.mapNotNull { it.tlsClientCertId }.toSet()
+                for (id in oldIds - newIds) {
+                    oldById[id]?.tlsClientCertId?.takeIf { it !in keptCerts }?.let { orphanedCertIds[id] = it }
+                }
                 prefs[Keys.NETWORKS_JSON] = toNetworksJson(restoredNetworks).toString()
             }
         }
@@ -684,7 +692,7 @@ class SettingsRepository(
         }
 
         val passwordsRestored = restoredSecrets.isNotEmpty() || pendingServerPasswords.isNotEmpty() || pendingSaslPasswords.isNotEmpty()
-        return ImportResult(orphanedIds, passwordsRestored, runCommands)
+        return ImportResult(orphanedIds, passwordsRestored, runCommands, orphanedCertIds)
     }
 
     // Flap detection state: a JSON object mapping netId to the epoch ms when it was paused.

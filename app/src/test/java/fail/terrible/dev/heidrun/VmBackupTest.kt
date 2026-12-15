@@ -393,6 +393,32 @@ class VmBackupTest : VmTest() {
     }
 
     @Test
+    fun aNetworkNotInTheBackupTakesItsKeysAndCertificateWithIt() {
+        val h = backedUp()
+        h.ecdsaKey()
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "a fish key")
+        val file = File(h.ctx.filesDir, "client_certs/p12_test.bin").apply { parentFile!!.mkdirs(); writeText("not read") }
+        h.suspending { h.repo.updateNetworkProfile(h.netId) { it.copy(tlsClientCertId = "p12_test") } }
+        h.waitFor { h.network().tlsClientCertId == "p12_test" }
+        val f = h.file()
+        val json = JSONObject(h.export(f))
+        h.ours(json).put("id", "restored").put("name", "Restored").put("autoConnect", false).remove("tlsClientCertId")
+        f.writeText(json.toString())
+
+        h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+        try {
+            assertFalse(h.message().second)
+            h.waitFor { !file.exists() }
+            h.waitFor { SaslEcdsaKeys.signer(h.netId) == null }
+            assertTrue(h.repo.secretStore.listE2eKeys(h.netId).isEmpty())
+        } finally {
+            SaslEcdsaKeys.delete(h.netId)
+            h.vm.deleteNetwork("restored")
+            h.waitFor { h.vm.state.value.networks.none { it.id == "restored" } }
+        }
+    }
+
+    @Test
     fun anOldBackupsPasswordsInTheClearAreStoredSafely() {
         val h = backedUp()
         val f = h.file()

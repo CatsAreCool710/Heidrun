@@ -188,6 +188,23 @@ class VmNetworkSaveDeleteTest : VmTest() {
     }
 
     @Test
+    fun deletingTheNetworkTakesItsCertificateFile() {
+        val h = app()
+        val good = ClientCertDraft(ClientCertFormat.PEM_BUNDLE, h.certFile("rsa.crt", "rsa.key"))
+        h.vm.saveEditingNetwork(h.profile(), good, false)
+        h.waitFor { h.vm.state.value.screen == AppScreen.NETWORKS && h.profile().tlsClientCertId != null }
+        val file = java.io.File(h.ctx.filesDir, "client_certs/${h.profile().tlsClientCertId}.bin")
+        assertTrue(file.exists())
+
+        h.vm.deleteNetwork(h.netId)
+        h.waitFor { h.vm.state.value.networks.none { it.id == h.netId } }
+        h.waitFor { !file.exists() }
+        // As above: the clean-up's last writes finish before the next test.
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        h.suspending { h.repo.updateNetworkProfile("nothing") { it } }
+    }
+
+    @Test
     fun deletingTheNetworkYouAreOnLeavesIt() {
         val h = app()
         h.look("*server*")

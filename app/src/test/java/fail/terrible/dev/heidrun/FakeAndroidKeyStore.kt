@@ -98,7 +98,15 @@ internal object FakeAndroidKeyStore {
     /** Puts [key] under [alias], as Android's keystore holds a key made in it, with no certificate needed. */
     fun put(alias: String, key: Key) { keys[alias] = key }
 
+    /**
+     * Registers the fake keystore. Security's providers are shared by the whole test run, while
+     * each Android version Robolectric runs has its own copy of these classes, so one registered
+     * under another version is replaced: its classes can't take this version's key specs.
+     */
     fun install() {
-        if (Security.getProvider("AndroidKeyStore") == null) Security.addProvider(Provider())
+        val there = Security.getProvider("AndroidKeyStore")
+        if (there != null && there.javaClass === Provider::class.java) return
+        if (there != null) Security.removeProvider("AndroidKeyStore")
+        Security.addProvider(Provider())
     }
 }

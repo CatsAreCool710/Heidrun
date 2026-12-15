@@ -1037,11 +1037,25 @@ class IrcViewModel(
     /** Your servers' hosts, which avatars and network icons may be fetched from at home. */
     private val ownHostsHook: () -> Set<String> = { _state.value.ownServerHosts() }
 
+    /**
+     * A saved password that can never be read again, as its Keystore key is gone, said where you
+     * are and in its network's server buffer: connecting goes on without it.
+     */
+    private val passwordLostHook: (String, fail.terrible.dev.heidrun.data.SecretStore.Password) -> Unit = { netId, which ->
+        val res = when (which) {
+            fail.terrible.dev.heidrun.data.SecretStore.Password.SERVER -> R.string.vm_server_password_lost
+            fail.terrible.dev.heidrun.data.SecretStore.Password.PROXY -> R.string.vm_proxy_password_lost
+            fail.terrible.dev.heidrun.data.SecretStore.Password.NICKSERV -> R.string.vm_nickserv_password_lost
+        }
+        viewModelScope.launch(Dispatchers.Main) { feedback(appContext.getString(res), Feedback.ERROR, netId) }
+    }
+
     init {
         // Let KeepAliveService request a clean QUIT if the user swipes the app away while
         // background persistence is off (see onTaskRemovedGracefulQuit). Cleared in onCleared.
         KeepAliveService.gracefulQuitOnSwipe = gracefulQuitHook
         RemoteBitmaps.ownHosts = ownHostsHook
+        repo.secretStore.onLost = passwordLostHook
         launchExpandedNetworkIdsSync()
         launchNotificationAvatarSync()
         launchConnectionSounds()
@@ -3034,6 +3048,7 @@ class IrcViewModel(
             KeepAliveService.gracefulQuitOnSwipe = null
         }
         if (RemoteBitmaps.ownHosts === ownHostsHook) RemoteBitmaps.ownHosts = { emptySet() }
+        if (repo.secretStore.onLost === passwordLostHook) repo.secretStore.onLost = { _, _ -> }
         // Stops the script engine's worker threads. Skipped when nothing ever touched
         // scripts, since reading the property would build the engine only to tear it down.
         if (scriptEngineDelegate.isInitialized()) {

@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">أُوقفت إعادة الاتصال التلقائية: فشلت المصادقة. صحّح بيانات الاعتماد، ثم أعد الاتصال يدوياً.</string>
     <string name="vm_status_auth_halted">فشلت المصادقة — أُوقفت إعادة الاتصال</string>
     <string name="vm_sasl_keystore_invalid">بيانات اعتماد SASL غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). الرجاء إعادة إدخال كلمة مرور SASL في إعدادات الشبكة لاستعادة المصادقة على الـ services.</string>
+    <string name="vm_server_password_lost">كلمة مرور الخادم غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). أدخلها مجددًا في إعدادات الشبكة.</string>
+    <string name="vm_proxy_password_lost">كلمة مرور الوكيل غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). أدخلها مجددًا في إعدادات الشبكة.</string>
+    <string name="vm_nickserv_password_lost">كلمة مرور NickServ غير متاحة. أصبح المفتاح في Android Keystore غير صالح (قد يحدث هذا بعد تغيير البصمة الحيوية أو قفل الشاشة). أدخلها مجددًا في إعدادات الشبكة.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">الاستخدام: ‎/banlist ‎#channel</string>

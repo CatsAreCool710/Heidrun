@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">Az automatikus újracsatlakozás leállt: a hitelesítés nem sikerült. Javítsd a hitelesítő adatokat, majd csatlakozz újra kézzel.</string>
     <string name="vm_status_auth_halted">Sikertelen hitelesítés — az újracsatlakozás leállt</string>
     <string name="vm_sasl_keystore_invalid">A SASL hitelesítő adatok nem érhetők el. Az Android Keystore kulcsa érvénytelenné vált (ez biometrikus vagy képernyőzár-módosítás után fordulhat elő). Add meg újra a SASL jelszavad a Hálózati beállításokban a services hitelesítés helyreállításához.</string>
+    <string name="vm_server_password_lost">A szerver jelszó nem érhető el. Az Android Keystore kulcsa érvénytelenné vált (ez biometrikus vagy képernyőzár-módosítás után fordulhat elő). Add meg újra a Hálózati beállításokban.</string>
+    <string name="vm_proxy_password_lost">A proxy jelszó nem érhető el. Az Android Keystore kulcsa érvénytelenné vált (ez biometrikus vagy képernyőzár-módosítás után fordulhat elő). Add meg újra a Hálózati beállításokban.</string>
+    <string name="vm_nickserv_password_lost">A NickServ jelszó nem érhető el. Az Android Keystore kulcsa érvénytelenné vált (ez biometrikus vagy képernyőzár-módosítás után fordulhat elő). Add meg újra a Hálózati beállításokban.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Használat: /banlist #channel</string>

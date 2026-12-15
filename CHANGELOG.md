@@ -98,6 +98,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - On a ZNC bouncer, private messages and notices from someone on the network using the nick BouncerServ were shown in the server buffer as the bouncer's own replies. BouncerServ is taken for the bouncer only on soju; on ZNC their messages open a private conversation as anyone's do.
 - Restoring a backup that points one of your networks at another server, port, TLS setting or proxy kept that network's ECDSA login key, so that server could pass on the real network's login challenge and log in as you with the answer. The key stays behind now, as the passwords do; a new one is made when you open the network's SASL settings, to register again.
 - When your saved Off-the-Record key couldn't be read, as after Android's keystore loses its key, a new one was made without a word, and the people you had verified were forgotten the same way. Both are said now, at once and in each network's server buffer, so you know to tell people and verify them again.
+- A saved server, proxy or NickServ password that couldn't be read again, as after Android's keystore loses its key, was removed without a word, and connecting went on without it; only a SASL password was said. Each is said now, at once and in the network's server buffer, so you know to enter it again.
 
 ## [1.9.8] 2026-12-10
 ### Added

@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">Religação automática interrompida: a autenticação falhou. Corrija as credenciais e depois religue manualmente.</string>
     <string name="vm_status_auth_halted">Autenticação falhou — religação interrompida</string>
     <string name="vm_sasl_keystore_invalid">Credenciais SASL indisponíveis. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). Introduza novamente a sua palavra-passe SASL nas definições de rede para restaurar a autenticação nos services.</string>
+    <string name="vm_server_password_lost">Palavra-passe do servidor indisponível. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). Introduza-a novamente nas definições de rede.</string>
+    <string name="vm_proxy_password_lost">Palavra-passe do proxy indisponível. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). Introduza-a novamente nas definições de rede.</string>
+    <string name="vm_nickserv_password_lost">Palavra-passe do NickServ indisponível. A chave do Android Keystore foi invalidada (isto pode acontecer após uma alteração da biometria ou do bloqueio de ecrã). Introduza-a novamente nas definições de rede.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Utilização: /banlist #channel</string>

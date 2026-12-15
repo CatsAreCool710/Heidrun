@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">Автоперепідключення припинено: помилка автентифікації. Виправте облікові дані, потім перепідключіться вручну.</string>
     <string name="vm_status_auth_halted">Помилка автентифікації — перепідключення припинено</string>
     <string name="vm_sasl_keystore_invalid">Облікові дані SASL недоступні. Ключ у Android Keystore став недійсним (це може статися після зміни біометрії або блокування екрана). Будь ласка, введіть пароль SASL заново в налаштуваннях мережі, щоб відновити автентифікацію в сервісах.</string>
+    <string name="vm_server_password_lost">Пароль сервера недоступний. Ключ у Android Keystore став недійсним (це може статися після зміни біометрії або блокування екрана). Введіть його заново в налаштуваннях мережі.</string>
+    <string name="vm_proxy_password_lost">Пароль проксі недоступний. Ключ у Android Keystore став недійсним (це може статися після зміни біометрії або блокування екрана). Введіть його заново в налаштуваннях мережі.</string>
+    <string name="vm_nickserv_password_lost">Пароль NickServ недоступний. Ключ у Android Keystore став недійсним (це може статися після зміни біометрії або блокування екрана). Введіть його заново в налаштуваннях мережі.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Використання: /banlist #channel</string>

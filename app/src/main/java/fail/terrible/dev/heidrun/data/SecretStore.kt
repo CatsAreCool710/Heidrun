@@ -62,6 +62,16 @@ class SecretStore(private val ctx: Context) {
 
     private val keyAlias = "heidrun_secrets_aesgcm_v1"
 
+    /** A saved password that [onLost] is told of. */
+    enum class Password { SERVER, PROXY, NICKSERV }
+
+    /**
+     * Told when a network's saved password can never be read again and has been removed, as its
+     * Keystore key is gone, so that it's said: connecting goes on without it. A SASL password is
+     * said by its own [SecretResult.KeystoreInvalidated].
+     */
+    @Volatile var onLost: (networkId: String, which: Password) -> Unit = { _, _ -> }
+
     private fun deleteKey() {
         runCatching {
             val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -224,7 +234,10 @@ class SecretStore(private val ctx: Context) {
 
     fun getServerPassword(networkId: String): String? {
         val enc = prefs.getString("pass:$networkId", null) ?: return null
-        val bytes = readOrDrop(enc) { clearServerPassword(networkId) } ?: return null
+        val bytes = readOrDrop(enc) {
+            clearServerPassword(networkId)
+            onLost(networkId, Password.SERVER)
+        } ?: return null
         return bytes.toString(Charsets.UTF_8)
     }
 
@@ -242,7 +255,10 @@ class SecretStore(private val ctx: Context) {
      */
     fun getProxyPassword(networkId: String): String? {
         val enc = prefs.getString("proxypass:$networkId", null) ?: return null
-        val bytes = readOrDrop(enc) { clearProxyPassword(networkId) } ?: return null
+        val bytes = readOrDrop(enc) {
+            clearProxyPassword(networkId)
+            onLost(networkId, Password.PROXY)
+        } ?: return null
         return bytes.toString(Charsets.UTF_8)
     }
 
@@ -257,7 +273,10 @@ class SecretStore(private val ctx: Context) {
     /** The NickServ password, sent as IDENTIFY on connecting; stored encrypted like the others. */
     fun getNickServPassword(networkId: String): String? {
         val enc = prefs.getString("nickservpass:$networkId", null) ?: return null
-        val bytes = readOrDrop(enc) { clearNickServPassword(networkId) } ?: return null
+        val bytes = readOrDrop(enc) {
+            clearNickServPassword(networkId)
+            onLost(networkId, Password.NICKSERV)
+        } ?: return null
         return bytes.toString(Charsets.UTF_8)
     }
 

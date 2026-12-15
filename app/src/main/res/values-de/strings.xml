@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">Automatische Wiederverbindung gestoppt: Authentifizierung fehlgeschlagen. Korrigiere die Zugangsdaten und verbinde dann manuell neu.</string>
     <string name="vm_status_auth_halted">Authentifizierung fehlgeschlagen — Wiederverbindung gestoppt</string>
     <string name="vm_sasl_keystore_invalid">SASL-Zugangsdaten nicht verfügbar. Der Schlüssel im Android-Keystore wurde ungültig (das kann nach einer Änderung von Biometrie oder Displaysperre passieren). Bitte gib dein SASL-Passwort in den Netzwerkeinstellungen erneut ein, um die Services-Authentifizierung wiederherzustellen.</string>
+    <string name="vm_server_password_lost">Serverpasswort nicht verfügbar. Der Schlüssel im Android-Keystore wurde ungültig (das kann nach einer Änderung von Biometrie oder Displaysperre passieren). Gib es in den Netzwerkeinstellungen erneut ein.</string>
+    <string name="vm_proxy_password_lost">Proxy-Passwort nicht verfügbar. Der Schlüssel im Android-Keystore wurde ungültig (das kann nach einer Änderung von Biometrie oder Displaysperre passieren). Gib es in den Netzwerkeinstellungen erneut ein.</string>
+    <string name="vm_nickserv_password_lost">NickServ-Passwort nicht verfügbar. Der Schlüssel im Android-Keystore wurde ungültig (das kann nach einer Änderung von Biometrie oder Displaysperre passieren). Gib es in den Netzwerkeinstellungen erneut ein.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Verwendung: /banlist #channel</string>

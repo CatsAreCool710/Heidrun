@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">Otomatik yeniden bağlanma durduruldu: kimlik doğrulama başarısız. Kimlik bilgilerini düzeltip elle yeniden bağlanın.</string>
     <string name="vm_status_auth_halted">Kimlik doğrulama başarısız — yeniden bağlanma durduruldu</string>
     <string name="vm_sasl_keystore_invalid">SASL kimlik bilgileri kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Services kimlik doğrulamasını geri kazanmak için lütfen SASL parolanızı Ağ Ayarları bölümünde yeniden girin.</string>
+    <string name="vm_server_password_lost">Sunucu şifresi kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Lütfen Ağ Ayarları bölümünde yeniden girin.</string>
+    <string name="vm_proxy_password_lost">Proxy şifresi kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Lütfen Ağ Ayarları bölümünde yeniden girin.</string>
+    <string name="vm_nickserv_password_lost">NickServ şifresi kullanılamıyor. Android Keystore anahtarı geçersiz hale geldi (bu, biyometri veya ekran kilidi değişikliğinden sonra olabilir). Lütfen Ağ Ayarları bölümünde yeniden girin.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Kullanım: /banlist #channel</string>

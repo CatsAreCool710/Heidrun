@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">Reconexión automática detenida: falló la autenticación. Corrige las credenciales y reconecta manualmente.</string>
     <string name="vm_status_auth_halted">Falló la autenticación — reconexión detenida</string>
     <string name="vm_sasl_keystore_invalid">Credenciales SASL no disponibles: la clave del Keystore de Android quedó invalidada (puede ocurrir tras cambiar la biometría o el bloqueo de pantalla). Vuelve a introducir tu contraseña SASL en los ajustes de red para restaurar la autenticación con los servicios.</string>
+    <string name="vm_server_password_lost">Contraseña del servidor no disponible: la clave del Keystore de Android quedó invalidada (puede ocurrir tras cambiar la biometría o el bloqueo de pantalla). Vuelve a introducirla en los ajustes de red.</string>
+    <string name="vm_proxy_password_lost">Contraseña del proxy no disponible: la clave del Keystore de Android quedó invalidada (puede ocurrir tras cambiar la biometría o el bloqueo de pantalla). Vuelve a introducirla en los ajustes de red.</string>
+    <string name="vm_nickserv_password_lost">Contraseña de NickServ no disponible: la clave del Keystore de Android quedó invalidada (puede ocurrir tras cambiar la biometría o el bloqueo de pantalla). Vuelve a introducirla en los ajustes de red.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Uso: /banlist #canal</string>

@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">Riconnessione automatica interrotta: autenticazione non riuscita. Correggi le credenziali, poi riconnettiti manualmente.</string>
     <string name="vm_status_auth_halted">Autenticazione non riuscita — riconnessione interrotta</string>
     <string name="vm_sasl_keystore_invalid">Credenziali SASL non disponibili. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinserisci la password SASL nelle impostazioni di rete per ripristinare l\'autenticazione sui services.</string>
+    <string name="vm_server_password_lost">Password del server non disponibile. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinseriscila nelle impostazioni di rete.</string>
+    <string name="vm_proxy_password_lost">Password del proxy non disponibile. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinseriscila nelle impostazioni di rete.</string>
+    <string name="vm_nickserv_password_lost">Password NickServ non disponibile. La chiave nell\'Android Keystore non è più valida (può succedere dopo una modifica dei dati biometrici o del blocco schermo). Reinseriscila nelle impostazioni di rete.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Uso: /banlist #channel</string>

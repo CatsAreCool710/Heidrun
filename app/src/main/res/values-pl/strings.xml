@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">Automatyczne łączenie zatrzymane: uwierzytelnianie nie powiodło się. Popraw dane logowania, a następnie połącz się ręcznie.</string>
     <string name="vm_status_auth_halted">Uwierzytelnianie nie powiodło się — łączenie zatrzymane</string>
     <string name="vm_sasl_keystore_invalid">Dane logowania SASL są niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz ponownie hasło SASL w ustawieniach sieci, aby przywrócić uwierzytelnianie w services.</string>
+    <string name="vm_server_password_lost">Hasło serwera jest niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz je ponownie w ustawieniach sieci.</string>
+    <string name="vm_proxy_password_lost">Hasło proxy jest niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz je ponownie w ustawieniach sieci.</string>
+    <string name="vm_nickserv_password_lost">Hasło NickServ jest niedostępne. Klucz w Android Keystore stracił ważność (może się to zdarzyć po zmianie biometrii lub blokady ekranu). Wpisz je ponownie w ustawieniach sieci.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Użycie: /banlist #channel</string>

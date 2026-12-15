@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">Automatisch opnieuw verbinden gestopt: authenticatie mislukt. Corrigeer de inloggegevens en verbind daarna handmatig opnieuw.</string>
     <string name="vm_status_auth_halted">Authenticatie mislukt — opnieuw verbinden gestopt</string>
     <string name="vm_sasl_keystore_invalid">SASL-inloggegevens niet beschikbaar. De sleutel in de Android Keystore is ongeldig geworden (dit kan gebeuren na een wijziging van biometrie of schermvergrendeling). Voer je SASL-wachtwoord opnieuw in bij de netwerkinstellingen om de authenticatie bij services te herstellen.</string>
+    <string name="vm_server_password_lost">Serverwachtwoord niet beschikbaar. De sleutel in de Android Keystore is ongeldig geworden (dit kan gebeuren na een wijziging van biometrie of schermvergrendeling). Voer het opnieuw in bij de netwerkinstellingen.</string>
+    <string name="vm_proxy_password_lost">Proxywachtwoord niet beschikbaar. De sleutel in de Android Keystore is ongeldig geworden (dit kan gebeuren na een wijziging van biometrie of schermvergrendeling). Voer het opnieuw in bij de netwerkinstellingen.</string>
+    <string name="vm_nickserv_password_lost">NickServ-wachtwoord niet beschikbaar. De sleutel in de Android Keystore is ongeldig geworden (dit kan gebeuren na een wijziging van biometrie of schermvergrendeling). Voer het opnieuw in bij de netwerkinstellingen.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Gebruik: /banlist #channel</string>

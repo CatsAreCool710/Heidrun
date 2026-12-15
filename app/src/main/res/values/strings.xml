@@ -2182,6 +2182,9 @@
     <string name="vm_reconnect_halted_auth">Auto-reconnect halted: authentication failed. Fix credentials, then reconnect manually.</string>
     <string name="vm_status_auth_halted">Auth failed — reconnect halted</string>
     <string name="vm_sasl_keystore_invalid">SASL login details unavailable. The Android Keystore key was invalidated, which can happen after a biometric or screen lock change. Enter your SASL password again in the network\'s settings to log in to services.</string>
+    <string name="vm_server_password_lost">Server password unavailable. The Android Keystore key was invalidated, which can happen after a biometric or screen lock change. Enter it again in the network\'s settings.</string>
+    <string name="vm_proxy_password_lost">Proxy password unavailable. The Android Keystore key was invalidated, which can happen after a biometric or screen lock change. Enter it again in the network\'s settings.</string>
+    <string name="vm_nickserv_password_lost">NickServ password unavailable. The Android Keystore key was invalidated, which can happen after a biometric or screen lock change. Enter it again in the network\'s settings.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Usage: /banlist #channel</string>

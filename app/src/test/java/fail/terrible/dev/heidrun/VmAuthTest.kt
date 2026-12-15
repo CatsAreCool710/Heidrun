@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 import fail.terrible.dev.heidrun.data.AutoJoinChannel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -38,6 +39,24 @@ class VmAuthTest : VmTest() {
         // A failed login, PLAIN refused without TLS among them, quits before the welcome.
         registers = mechanism != SaslMechanism.PLAIN && password == "hunter2",
     )
+
+    @Test
+    fun aPasswordWhoseKeyIsGoneIsSaid() {
+        // As after a screen lock change can: what the keystore kept can't be read again.
+        val h = app()
+        h.repo.secretStore.setServerPassword(h.netId, "server-pw")
+        h.repo.secretStore.setProxyPassword(h.netId, "proxy-pw")
+        h.repo.secretStore.setNickServPassword(h.netId, "nickserv-pw")
+        java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry("heidrun_secrets_aesgcm_v1")
+        // Read, as connecting reads them: gone, and each said in the network's server buffer.
+        assertNull(h.repo.secretStore.getServerPassword(h.netId))
+        assertNull(h.repo.secretStore.getProxyPassword(h.netId))
+        assertNull(h.repo.secretStore.getNickServPassword(h.netId))
+        for (res in listOf(R.string.vm_server_password_lost, R.string.vm_proxy_password_lost, R.string.vm_nickserv_password_lost)) {
+            val said = h.ctx.getString(res)
+            h.waitFor { h.lines("*server*").any { said in it } }
+        }
+    }
 
     @Test
     fun plainIsRefusedWithoutTlsAndThePasswordNeverSent() {

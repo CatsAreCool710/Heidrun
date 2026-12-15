@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">自动重连已停止：认证失败。请更正凭据后手动重连。</string>
     <string name="vm_status_auth_halted">认证失败 — 重连已停止</string>
     <string name="vm_sasl_keystore_invalid">SASL 凭据不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入 SASL 密码，以恢复 services 认证。</string>
+    <string name="vm_server_password_lost">服务器密码不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入。</string>
+    <string name="vm_proxy_password_lost">代理密码不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入。</string>
+    <string name="vm_nickserv_password_lost">NickServ 密码不可用。Android 密钥库中的密钥已失效（更改生物识别或屏幕锁后可能出现这种情况）。请在网络设置中重新输入。</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">用法：/banlist #channel</string>

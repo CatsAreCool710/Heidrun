@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">Reconnexion automatique interrompue : échec de l\'authentification. Corrigez les identifiants, puis reconnectez-vous manuellement.</string>
     <string name="vm_status_auth_halted">Échec d\'authentification — reconnexion interrompue</string>
     <string name="vm_sasl_keystore_invalid">Identifiants SASL indisponibles : la clé du Keystore Android a été invalidée (cela peut arriver après un changement de biométrie ou de verrouillage d\'écran). Saisissez à nouveau votre mot de passe SASL dans les paramètres du réseau pour rétablir l\'authentification auprès des services.</string>
+    <string name="vm_server_password_lost">Mot de passe serveur indisponible : la clé du Keystore Android a été invalidée (cela peut arriver après un changement de biométrie ou de verrouillage d\'écran). Saisissez-le à nouveau dans les paramètres du réseau.</string>
+    <string name="vm_proxy_password_lost">Mot de passe du proxy indisponible : la clé du Keystore Android a été invalidée (cela peut arriver après un changement de biométrie ou de verrouillage d\'écran). Saisissez-le à nouveau dans les paramètres du réseau.</string>
+    <string name="vm_nickserv_password_lost">Mot de passe NickServ indisponible : la clé du Keystore Android a été invalidée (cela peut arriver après un changement de biométrie ou de verrouillage d\'écran). Saisissez-le à nouveau dans les paramètres du réseau.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">Utilisation : /banlist #canal</string>

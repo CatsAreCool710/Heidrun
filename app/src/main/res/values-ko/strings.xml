@@ -2194,6 +2194,9 @@
     <string name="vm_reconnect_halted_auth">자동 재연결이 중단되었습니다: 인증에 실패했습니다. 인증 정보를 수정한 뒤 수동으로 재연결하세요.</string>
     <string name="vm_status_auth_halted">인증 실패 — 재연결 중단</string>
     <string name="vm_sasl_keystore_invalid">SASL 인증 정보를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). services 인증을 복구하려면 네트워크 설정에서 SASL 비밀번호를 다시 입력하세요.</string>
+    <string name="vm_server_password_lost">서버 비밀번호를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). 네트워크 설정에서 다시 입력하세요.</string>
+    <string name="vm_proxy_password_lost">프록시 비밀번호를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). 네트워크 설정에서 다시 입력하세요.</string>
+    <string name="vm_nickserv_password_lost">NickServ 비밀번호를 사용할 수 없습니다. Android 키스토어의 키가 무효화되었습니다 (생체 인증이나 화면 잠금을 변경한 뒤 발생할 수 있습니다). 네트워크 설정에서 다시 입력하세요.</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->
     <string name="vm_banlist_usage">사용법: /banlist #channel</string>

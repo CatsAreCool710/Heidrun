@@ -108,8 +108,12 @@ class VmAccountRegTest : VmTest() {
         val h = reg()
         h.vm.registerAccount(h.netId, "newacct", "", "hunter22")
         h.waitFor { h.regState().phase == RegPhase.SUCCESS }
+        // With the network's settings open, which then show the password, so saving them keeps it.
+        h.vm.startEditNetwork(h.netId)
+        h.waitFor { h.vm.state.value.editingNetwork?.id == h.netId }
         h.vm.saveSaslCredentialsAfterRegister(h.netId, "newacct", "hunter22")
         h.waitFor { h.vm.state.value.networks.first { it.id == h.netId }.saslEnabled }
+        h.waitFor { h.vm.state.value.editingNetwork?.saslPassword == "hunter22" }
         val p = h.vm.state.value.networks.first { it.id == h.netId }
         assertEquals("newacct", p.saslAuthcid)
         assertEquals(SaslMechanism.PLAIN, p.saslMechanism)

@@ -19,6 +19,8 @@
 package fail.terrible.dev.heidrun.ui
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -206,5 +208,24 @@ class NetworkEditFieldsTest {
         assertFalse(cancelled)
         save()
         assertEquals("Renamed", saved?.name)
+    }
+    @Test
+    fun savingKeepsWhatChangedElsewhereMeanwhile() {
+        var state by androidx.compose.runtime.mutableStateOf(UiState(editingNetwork = net, networks = listOf(net)))
+        rule.setContent {
+            NetworkEditScreen(state, onCancel = { cancelled = true }, onSave = { p, _, _ -> saved = p })
+        }
+        // While the editor is open: someone added to the notify list, and SASL turned on after
+        // registering an account.
+        state = state.copy(networks = listOf(net.copy(notifyList = listOf("bob"), saslEnabled = true, saslAuthcid = "acct")))
+        rule.waitForIdle()
+        open(R.string.network_section_connection)
+        type(R.string.network_name_label, "Renamed")
+        save()
+        val p = saved!!
+        assertEquals("Renamed", p.name)
+        assertEquals(listOf("bob"), p.notifyList)
+        assertTrue(p.saslEnabled)
+        assertEquals("acct", p.saslAuthcid)
     }
 }

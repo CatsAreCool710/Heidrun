@@ -279,3 +279,25 @@ internal class NetworkEditForm(n0: NetworkProfile) {
         )
     }
 }
+
+/**
+ * This profile, made by the form, with each field the form has that can also be changed outside
+ * the editor taking [now]'s value, the network as saved now, where the form left it as it was in
+ * [opened], what the form made before anything was typed. So SASL turned on after registering,
+ * someone's notifications muted, the encoding set with /charset or a bouncer's rename, while the
+ * editor was open, aren't undone by saving; a field changed here is saved as it was typed.
+ */
+internal fun NetworkProfile.overChangesSince(opened: NetworkProfile, now: NetworkProfile?): NetworkProfile {
+    if (now == null) return this
+    fun <T> keep(mine: T, was: T, theirs: T) = if (mine == was) theirs else mine
+    return copy(
+        saslEnabled = keep(saslEnabled, opened.saslEnabled, now.saslEnabled),
+        saslMechanism = keep(saslMechanism, opened.saslMechanism, now.saslMechanism),
+        saslAuthcid = keep(saslAuthcid, opened.saslAuthcid, now.saslAuthcid),
+        highlightIgnoreMasks = keep(highlightIgnoreMasks, opened.highlightIgnoreMasks, now.highlightIgnoreMasks),
+        encoding = keep(encoding, opened.encoding, now.encoding),
+        bouncerNetworkName = keep(bouncerNetworkName, opened.bouncerNetworkName, now.bouncerNetworkName),
+        autoConnect = keep(autoConnect, opened.autoConnect, now.autoConnect),
+        showInSidebar = keep(showInSidebar, opened.showInSidebar, now.showInSidebar),
+    )
+}

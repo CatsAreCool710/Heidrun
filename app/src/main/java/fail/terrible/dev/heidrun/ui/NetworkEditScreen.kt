@@ -130,6 +130,9 @@ fun NetworkEditScreen(
     }
 
     val f = remember(n0.id) { NetworkEditForm(n0) }
+    // The network as the form was made from it, to tell what was changed here from what changed
+    // elsewhere meanwhile.
+    val opened = remember(n0.id) { n0 }
     // These follow the stored value when it changes, such as a password saved after registering.
     LaunchedEffect(f, n0.tlsClientCertId) { f.tlsClientCertLabel = n0.tlsClientCertLabel ?: "" }
     LaunchedEffect(f, n0.serverPassword) { f.serverPassword = n0.serverPassword ?: "" }
@@ -333,8 +336,13 @@ fun NetworkEditScreen(
                             }
                         }
 
+                        // Saved over the network as it's saved now, not as it was when the editor
+                        // opened, so a change made meanwhile, such as someone added to the notify
+                        // list or SASL turned on after registering, isn't undone.
+                        val now = state.networks.firstOrNull { it.id == n0.id }
                         onSave(
-                            f.toProfile(n0, p, res.getString(R.string.network_default_name)),
+                            f.toProfile(now ?: n0, p, defaultName)
+                                .overChangesSince(NetworkEditForm(opened).toProfile(opened, opened.port, defaultName), now),
                             certDraft,
                             removeClientCert
                         )

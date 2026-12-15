@@ -20,6 +20,7 @@
 package fail.terrible.dev.heidrun
 
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 
@@ -112,6 +113,8 @@ fun IrcViewModel.saveSaslCredentialsAfterRegister(netId: String, account: String
                     )
                 }
             }
+            // The network's settings, if open, show the password too, so saving them keeps it.
+            _state.update { st -> st.copy(editingNetwork = st.editingNetwork?.let { if (it.id == netId) it.copy(saslPassword = password) else it }) }
         }
     }
 }

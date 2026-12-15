@@ -91,6 +91,26 @@ class SettingsRoundTripTest {
         assertEquals("Settings this test can't vary", emptyList<String>(), unchecked)
     }
 
+    /**
+     * A settings file from a newer Heidrun is read rather than started afresh: a setting this one
+     * doesn't know is left out, and a choice it has no name for is read as if it weren't saved.
+     */
+    @Test
+    fun aNewerSettingOrChoiceIsReadAroundNotLost() {
+        val s = UiSettings().let { it.copy(readMessagesAloud = !it.readMessagesAloud, quitMessage = "kept") }
+        val json = SettingsJson.toSettingsJson(s)
+        assertEquals(s, SettingsJson.parseSettings(org.json.JSONObject(json.toString()).put("aSettingFromANewerHeidrun", true).toString()))
+        // Each choice saved by its name, given a name this version doesn't have.
+        val choices = json.keys().asSequence().toList().filter { (json.opt(it) as? String)?.matches(Regex("[A-Z][A-Z0-9_]+")) == true }
+        assertTrue(choices.toString(), choices.size >= 10)
+        val wrong = choices.filter { key ->
+            val unknown = SettingsJson.parseSettings(org.json.JSONObject(json.toString()).put(key, "FROM_A_NEWER_HEIDRUN").toString())
+            val missing = SettingsJson.parseSettings(org.json.JSONObject(json.toString()).apply { remove(key) }.toString())
+            unknown != missing || unknown.quitMessage != "kept"
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     @Test
     fun everyNetworkFieldIsKept() {
         val nf = NetworkProfile::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }

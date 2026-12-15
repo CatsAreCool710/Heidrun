@@ -77,6 +77,22 @@ class VmConversationTest : VmTest() {
     }
 
     @Test
+    fun theChannelAPrivateMessageIsAboutIsKeptApartFromItsText() {
+        val h = app(caps = "message-tags")
+        h.hear("@+draft/channel-context=#c :bob!b@h PRIVMSG me :about that")
+        h.waitFor { h.buffer("bob")?.messages?.isNotEmpty() == true }
+        val m = h.buffer("bob")!!.messages.single()
+        assertEquals("about that", m.text)
+        assertEquals("#c", m.channelContext)
+        // A context that is no channel name, with a space in it, is none.
+        h.hear("@+draft/channel-context=#c\\s<alice>\\sfake :bob!b@h PRIVMSG me :more")
+        h.waitFor { h.buffer("bob")?.messages?.size == 2 }
+        val m2 = h.buffer("bob")!!.messages.last()
+        assertEquals("more", m2.text)
+        assertEquals(null, m2.channelContext)
+    }
+
+    @Test
     fun yourOwnCtcpRequestComingBackIsNoMessage() {
         // With echo-message, /ctcp's request comes back from the server.
         val h = app(caps = "echo-message")

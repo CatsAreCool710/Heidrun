@@ -320,10 +320,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             append(
                 targetKey,
                 from = ev.from,
-                // +draft/channel-context: a PM sent from a channel's context carries the
-                // channel name; annotate the line so the recipient sees what it relates
-                // to (Heidrun keeps PMs in their own buffer rather than rerouting them).
-                text = if (ev.isPrivate && ev.channelContext != null) "[${ev.channelContext}] $shownText" else shownText,
+                text = shownText,
                 isAction = ev.isAction,
                 isHighlight = highlight,
                 isPrivate = ev.isPrivate,
@@ -343,6 +340,11 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 fromOper = ev.fromOper,
                 fromBot = ev.fromBot,
                 relayedBy = ev.relayedBy,
+                // +draft/channel-context: a PM sent from a channel's context carries the
+                // channel name, shown with the line so the recipient sees what it relates to
+                // (Heidrun keeps PMs in their own buffer rather than rerouting them). It's
+                // kept apart from the text, which stays as sent.
+                channelContext = ev.channelContext.takeIf { ev.isPrivate },
                 multiline = ev.multiline,
                 fromServer = true,
             )

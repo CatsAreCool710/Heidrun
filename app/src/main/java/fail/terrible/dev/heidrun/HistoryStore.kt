@@ -340,6 +340,7 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
             fromOper = flag("oper"),
             fromBot = flag("bot"),
             relayedBy = text("via"),
+            channelContext = text("ctx"),
             presence = text("presence")?.let { n -> Presence.entries.firstOrNull { it.name == n } },
             isMention = flag("mention"),
             reactions = extra?.optJSONObject("react")?.let { r ->
@@ -364,6 +365,7 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         if (m.fromOper) o.put("oper", true)
         if (m.fromBot) o.put("bot", true)
         m.relayedBy?.let { o.put("via", it) }
+        m.channelContext?.let { o.put("ctx", it) }
         m.presence?.let { o.put("presence", it.name) }
         if (m.isMention) o.put("mention", true)
         if (m.reactions.isNotEmpty()) o.put("react", reactionsJson(m.reactions))

@@ -438,6 +438,7 @@ internal fun SingleMessageItem(
         val saidAfter = listOfNotNull(
             displayName?.takeIf { SpeechExtra.DISPLAY_NAME in extras }?.let { "($it)" },
             m.relayedBy?.let { stringResource(R.string.chat_relayed_via, it) },
+            m.channelContext?.let { "[$it]" },
             readLabel.takeIf { readByPeer && SpeechExtra.READ in extras },
         )
         // Whether the message itself, not a link inside it, has keyboard focus.
@@ -662,7 +663,7 @@ internal fun SingleMessageItem(
                 val viaText = m.relayedBy?.let { stringResource(R.string.chat_relayed_via, it) }
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
                     mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.unencrypted, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
-                    timestampColor, readByPeer, readLabel, m.isMention, markers, viaText) {
+                    timestampColor, readByPeer, readLabel, m.isMention, markers, viaText, m.channelContext) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
                         else if (m.unencrypted) { appendInlineContent(PLAIN_INLINE_ID, plainAlt); append(" ") }
@@ -686,6 +687,8 @@ internal fun SingleMessageItem(
                         // draft/relaymsg: who relayed it, so a bridged nick can't pass as a person here.
                         if (viaText != null) withStyle(SpanStyle(color = Color.Gray)) { append(" "); append(viaText) }
                         append(" ")
+                        // +draft/channel-context: the channel a private message is about.
+                        m.channelContext?.let { c -> withStyle(SpanStyle(color = Color.Gray)) { append("[$c] ") } }
                         appendIrcStyledLinkified(bodyText, linkStyle, mircColorsEnabled, ansiColorsEnabled, chatBackground)
                         if (readByPeer) { append(" "); appendInlineContent(STATUS_INLINE_ID, readLabel) }
                     }
@@ -699,7 +702,7 @@ internal fun SingleMessageItem(
                 val viaText = m.relayedBy?.let { stringResource(R.string.chat_relayed_via, it) }
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
                     mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.unencrypted, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
-                    timestampColor, nickStyle, readByPeer, readLabel, m.isMention, markers, viaText) {
+                    timestampColor, nickStyle, readByPeer, readLabel, m.isMention, markers, viaText, m.channelContext) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
                         else if (m.unencrypted) { appendInlineContent(PLAIN_INLINE_ID, plainAlt); append(" ") }
@@ -723,6 +726,8 @@ internal fun SingleMessageItem(
                         // draft/relaymsg: who relayed it, so a bridged nick can't pass as a person here.
                         if (viaText != null) withStyle(SpanStyle(color = Color.Gray)) { append(" "); append(viaText) }
                         append(nickStyle.close); append(" ")
+                        // +draft/channel-context: the channel a private message is about.
+                        m.channelContext?.let { c -> withStyle(SpanStyle(color = Color.Gray)) { append("[$c] ") } }
                         appendIrcStyledLinkified(bodyText, linkStyle, mircColorsEnabled, ansiColorsEnabled, chatBackground)
                         if (readByPeer) { append(" "); appendInlineContent(STATUS_INLINE_ID, readLabel) }
                     }

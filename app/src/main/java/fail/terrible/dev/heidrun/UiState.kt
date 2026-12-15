@@ -119,6 +119,11 @@ data class UiMessage(
     val fromBot: Boolean = false,
     /** draft/relaymsg: who relayed the message (a bridge); shown after the nick as "(via …)". */
     val relayedBy: String? = null,
+    /**
+     * +draft/channel-context: for a private message, the channel it was sent about; shown before
+     * the text as "[#chan]", and kept apart from the text, which stays as sent.
+     */
+    val channelContext: String? = null,
     /** Set on join, part and quit lines, for Group joins, parts and quits. */
     val presence: Presence? = null,
     /** Someone's message that mentions you, marked in the chat and read as a mention. */

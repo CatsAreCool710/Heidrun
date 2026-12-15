@@ -1335,6 +1335,8 @@ internal fun IrcViewModel.append(
     fromBot: Boolean = false,
     /** draft/relaymsg: who relayed it (see UiMessage.relayedBy). */
     relayedBy: String? = null,
+    /** +draft/channel-context: the channel a private message is about (see UiMessage.channelContext). */
+    channelContext: String? = null,
     /** A message as the server sent it, ours echoed back included; false for one typed here. */
     fromServer: Boolean = false,
     /** A join, part or quit line (see UiMessage.presence). */
@@ -1410,6 +1412,7 @@ internal fun IrcViewModel.append(
                 fromOper = fromOper,
                 fromBot = fromBot,
                 relayedBy = relayedBy,
+                channelContext = channelContext,
                 presence = presence,
                 isConnAlert = isConnAlert,
                 noticeFrom = noticeFrom,
@@ -1450,6 +1453,7 @@ internal fun IrcViewModel.append(
         fromOper = fromOper,
         fromBot = fromBot,
         relayedBy = relayedBy,
+        channelContext = channelContext,
         presence = presence,
         unencrypted = unencrypted,
         isMention = effectiveHighlight && from != null,
@@ -1974,6 +1978,7 @@ internal fun IrcViewModel.withSpeechExtras(netId: String, m: UiMessage, line: St
     val after = listOfNotNull(
         displayName?.let { "($it)" },
         m.relayedBy?.let { appContext.getString(R.string.chat_relayed_via, it) },
+        m.channelContext?.let { "[$it]" },
     )
     val reacted = if (reactions && SpeechExtra.REACTIONS in extras) {
         reactionsInWords(appContext.resources, m.reactions, st.connections[netId]?.myNick)

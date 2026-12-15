@@ -48,7 +48,7 @@ class HistoryStoreTest {
 
     @Test
     fun linesComeBackOldestFirstAsShown() {
-        store.add("n1", "#c", line(1, "alice", "hi", "a1").copy(isAction = true, replyToMsgId = "p", encryption = E2eScheme.entries.first(), fromBot = true, relayedBy = "bridge"))
+        store.add("n1", "#c", line(1, "alice", "hi", "a1").copy(isAction = true, replyToMsgId = "p", encryption = E2eScheme.entries.first(), fromBot = true, relayedBy = "bridge", channelContext = "#d"))
         store.add("n1", "#c", line(2, null, "bob has joined").copy(presence = Presence.JOIN))
         val back = store.lines("n1", "#c", 50, next)
         assertEquals(listOf("hi", "bob has joined"), back.map { it.text })
@@ -60,6 +60,7 @@ class HistoryStoreTest {
         assertEquals("p", first.replyToMsgId)
         assertEquals(E2eScheme.entries.first(), first.encryption)
         assertEquals("bridge", first.relayedBy)
+        assertEquals("#d", first.channelContext)
         assertEquals(Presence.JOIN, back[1].presence)
         assertEquals(null, back[1].from)
     }

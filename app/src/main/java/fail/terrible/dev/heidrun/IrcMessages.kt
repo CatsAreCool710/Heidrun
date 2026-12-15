@@ -527,7 +527,7 @@ internal suspend fun IrcClient.onPrivmsg(
                 relayedBy = (msg.tags["draft/relaymsg"] ?: msg.tags["relaymsg"])?.takeIf { it.isNotBlank() },
                 // +draft/channel-context: for PMs, which channel the message relates to.
                 channelContext = (msg.tags["+draft/channel-context"] ?: msg.tags["+channel-context"])
-                    ?.takeIf { isPrivate && isChannelName(it) },
+                    ?.takeIf { isPrivate && isChannelName(it) && it.none { c -> c == ' ' || c == ',' || c.code < 0x20 } },
                 ownSendId = ownSend?.id,
             )
         )

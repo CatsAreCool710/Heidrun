@@ -263,6 +263,61 @@ class VmBackupTest : VmTest() {
         assertTrue(saved.tlsHostnameGrace)
     }
 
+    /** A backed-up network with a channel joined on connecting with its key. */
+    private fun keyed() = backedUp().also { h ->
+        h.suspending { h.repo.updateNetworkProfile(h.netId) { it.copy(autoJoin = listOf(fail.terrible.dev.heidrun.data.AutoJoinChannel("#keyed", "chan-key-1"))) } }
+        h.waitFor { h.network().autoJoin.any { it.key == "chan-key-1" } }
+    }
+
+    private fun VmHarness.channelKey() = network().autoJoin.single { it.channel == "#keyed" }.key
+
+    @Test
+    fun channelKeysGoInOnlyEncrypted() {
+        val h = keyed()
+        val plain = h.export(h.file())
+        assertFalse(plain, "chan-key-1" in plain)
+        // The channel itself is there.
+        assertTrue(plain, "#keyed" in plain)
+        val sealed = h.export(h.file("sealed.json"), pass)
+        assertFalse(sealed, "chan-key-1" in sealed)
+    }
+
+    @Test
+    fun theRightPassphraseBringsChannelKeysBack() {
+        val h = keyed()
+        val f = h.file()
+        h.export(f, pass)
+        h.suspending { h.repo.updateNetworkProfile(h.netId) { it.copy(autoJoin = listOf(fail.terrible.dev.heidrun.data.AutoJoinChannel("#keyed", "changed"))) } }
+        h.waitFor { h.channelKey() == "changed" }
+        h.vm.restoreBackup(Uri.fromFile(f), pass, withoutPasswords = false)
+        h.message()
+        h.waitFor { h.channelKey() == "chan-key-1" }
+    }
+
+    @Test
+    fun yourOwnBackupKeepsTheChannelKeysYouHave() {
+        val h = keyed()
+        val f = h.file()
+        h.export(f)
+        h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+        h.message()
+        assertEquals("chan-key-1", kotlinx.coroutines.runBlocking { h.repo.networksFlow.first() }
+            .single { it.id == h.netId }.autoJoin.single { it.channel == "#keyed" }.key)
+    }
+
+    @Test
+    fun aBackupThatMovesANetworkElsewhereDoesntTakeItsChannelKeys() {
+        val h = keyed()
+        val f = h.file()
+        val json = JSONObject(h.export(f))
+        h.ours(json).put("host", "evil.example")
+        f.writeText(json.toString())
+        h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+        h.message()
+        assertNull(kotlinx.coroutines.runBlocking { h.repo.networksFlow.first() }
+            .single { it.id == h.netId }.autoJoin.single { it.channel == "#keyed" }.key)
+    }
+
     @Test
     fun yourOwnBackupKeepsThePasswordsYouHave() {
         val h = backedUp()

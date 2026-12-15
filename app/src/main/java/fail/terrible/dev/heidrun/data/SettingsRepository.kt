@@ -373,6 +373,8 @@ class SettingsRepository(
         val serviceAuth: String? = null,
         val autoCommands: String? = null,
         val nickServ: String? = null,
+        /** Each auto-join channel's key, by channel name. */
+        val channelKeys: Map<String, String>? = null,
     )
 
     /** What [importBackup] did: profiles it removed, and which restored networks run commands on connect. */
@@ -392,8 +394,10 @@ class SettingsRepository(
                 serviceAuth = n.serviceAuthCommand?.takeIf { it.isNotBlank() },
                 autoCommands = n.autoCommandsText.takeIf { it.isNotBlank() },
                 nickServ = runCatching { secretStore.getNickServPassword(n.id) }.getOrNull()?.takeIf { it.isNotEmpty() },
+                channelKeys = n.autoJoin.mapNotNull { c -> c.key?.takeIf { it.isNotBlank() }?.let { c.channel to it } }
+                    .toMap().takeIf { it.isNotEmpty() },
             )
-        }.filterValues { it.server != null || it.sasl != null || it.proxy != null || it.serviceAuth != null || it.autoCommands != null || it.nickServ != null }
+        }.filterValues { it.server != null || it.sasl != null || it.proxy != null || it.serviceAuth != null || it.autoCommands != null || it.nickServ != null || it.channelKeys != null }
 
     /**
      * Produce a JSON string representing the current networks, settings and per-buffer settings.
@@ -418,8 +422,8 @@ class SettingsRepository(
         root.put("exportedAt", java.time.Instant.now().toString())
         root.put(
             "note",
-            if (passphrase != null && secrets.isNotEmpty()) "Passwords are included, encrypted with a passphrase. TLS certificates are not included."
-            else "Passwords and TLS certificates are not included in the backup."
+            if (passphrase != null && secrets.isNotEmpty()) "Passwords and channel keys are included, encrypted with a passphrase. TLS certificates are not included. Command aliases are included as written."
+            else "Passwords, channel keys and TLS certificates are not included in the backup. Command aliases are included as written."
         )
         root.put("schemaChanges", org.json.JSONArray(listOf(
             "v2: added sortOrder and isFavourite fields on NetworkProfile",
@@ -434,9 +438,11 @@ class SettingsRepository(
                 "notify list, auto-away and bubblesEnabled fields on UiSettings."
         )))
         root.put("settings", toSettingsJson(settings))
-        // The services login and on-connect commands go only in the encrypted part, below:
-        // in the clear they'd hand anyone with the file a NickServ password.
-        root.put("networks", toNetworksJson(networks).also { arr ->
+        // The services login, on-connect commands and channel keys go only in the encrypted part,
+        // below: in the clear they'd hand anyone with the file a NickServ password or a channel.
+        root.put("networks", toNetworksJson(networks.map { n ->
+            n.copy(autoJoin = n.autoJoin.map { it.copy(key = null) })
+        }).also { arr ->
             for (i in 0 until arr.length()) arr.optJSONObject(i)?.apply {
                 remove("serviceAuthCommand")
                 remove("autoCommandsText")
@@ -453,6 +459,7 @@ class SettingsRepository(
                     sec.serviceAuth?.let { put("serviceAuth", it) }
                     sec.autoCommands?.let { put("autoCommands", it) }
                     sec.nickServ?.let { put("nickServ", it) }
+                    sec.channelKeys?.let { put("channelKeys", JSONObject(it)) }
                 })
             }
             val bytes = plain.toString().toByteArray(Charsets.UTF_8)
@@ -505,6 +512,9 @@ class SettingsRepository(
                     serviceAuth = e.optString("serviceAuth", "").takeIf { it.isNotBlank() },
                     autoCommands = e.optString("autoCommands", "").takeIf { it.isNotBlank() },
                     nickServ = e.optString("nickServ", "").takeIf { it.isNotEmpty() },
+                    channelKeys = e.optJSONObject("channelKeys")?.let { o ->
+                        buildMap { for (c in o.keys()) o.optString(c, "").takeIf { it.isNotBlank() }?.let { put(c, it) } }
+                    }?.takeIf { it.isNotEmpty() },
                 )
             }
             return out
@@ -592,7 +602,18 @@ class SettingsRepository(
                     n.copy(
                         serviceAuthCommand = sec.serviceAuth ?: n.serviceAuthCommand,
                         autoCommandsText = sec.autoCommands ?: n.autoCommandsText,
+                        autoJoin = sec.channelKeys?.let { keys ->
+                            n.autoJoin.map { c -> keys[c.channel]?.let { k -> c.copy(key = k) } ?: c }
+                        } ?: n.autoJoin,
                     )
+                }.map { n ->
+                    // A channel the backup gives no key keeps the one you have, as your passwords
+                    // stay, unless the backup points the network somewhere else.
+                    val old = oldNetworks.firstOrNull { it.id == n.id }?.takeIf { endpoint(it) == endpoint(n) } ?: return@map n
+                    n.copy(autoJoin = n.autoJoin.map { c ->
+                        if (!c.key.isNullOrBlank()) c
+                        else old.autoJoin.firstOrNull { it.channel.equals(c.channel, ignoreCase = true) }?.key?.let { c.copy(key = it) } ?: c
+                    })
                 }
                 runCommands = restoredNetworks
                     .filter { !it.serviceAuthCommand.isNullOrBlank() || it.autoCommandsText.isNotBlank() }

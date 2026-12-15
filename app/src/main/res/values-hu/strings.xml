@@ -975,8 +975,8 @@
     <string name="setting_keep_alive">Kapcsolat fenntartása</string>
     <string name="setting_connect_on_boot">Újracsatlakozás újraindítás után</string>
     <string name="setting_connect_on_start">Csatlakozás a Heidrun indulásakor</string>
-    <string name="setting_connect_on_start_desc">Az automatikus csatlakozásra beállított hálózatok a Heidrun megnyitásakor csatlakoznak. Kikapcsolva magad csatlakoztatod őket.</string>
-    <string name="setting_connect_on_boot_desc">Az eszköz újraindítása után újracsatlakoztatja az automatikus kapcsolódásra jelölt hálózatokat az alkalmazás megnyitása nélkül. Szükséges: \"Kapcsolat fenntartása\".</string>
+    <string name="setting_connect_on_start_desc">Azok a hálózatok, amelyeknél be van kapcsolva a \"Kapcsolódás az alkalmazás indításakor\", a Heidrun megnyitásakor csatlakoznak. Kikapcsolva magad csatlakoztatod őket, kivéve azokat, amelyek csatlakozva voltak, amikor az Android bezárta a Heidrunt: ezek visszatérnek, ha a \"Kapcsolat fenntartása\" be van kapcsolva.</string>
+    <string name="setting_connect_on_boot_desc">Az eszköz újraindítása után az alkalmazás megnyitása nélkül újracsatlakoztatja azokat a hálózatokat, amelyeknél be van kapcsolva a \"Kapcsolódás az alkalmazás indításakor\". Szükséges: \"Kapcsolat fenntartása\".</string>
     <string name="setting_enable_dcc">DCC bekapcsolása</string>
     <string name="setting_ctcp_replies">Válasz a CTCP-kérésekre</string>
     <string name="setting_ctcp_replies_desc">Válaszol a VERSION, TIME, PING és hasonló kérésekre. Kapcsold ki, hogy figyelmen kívül hagyja őket.</string>
@@ -1080,7 +1080,7 @@
     <string name="networks_add">Hálózat hozzáadás</string>
     <string name="networks_empty_title">Még nincs hálózat</string>
     <string name="networks_empty_body">Kezdésként adj hozzá egy hálózatot. A Stormux jó kiindulópont: ott van a #heidrun, a Heidrun támogatási csatornája.</string>
-    <string name="networks_auto_connect">Auto-kapcsolódás</string>
+    <string name="networks_auto_connect">Kapcsolódás az alkalmazás indításakor</string>
     <string name="network_edit_title">Hálózat szerkesztés</string>
     <string name="network_name">Név</string>
     <string name="network_host">Kiszolgáló</string>
@@ -1263,6 +1263,7 @@
     <string name="network_use_tls_label">TLS alkalmazása</string>
     <string name="network_allow_plaintext">Nem biztonságos egyszerű szöveg engedélyezés</string>
     <string name="network_auto_connect_label">Kapcsolódás az alkalmazás indításakor</string>
+    <string name="network_auto_connect_desc">Csatlakoztatja ezt a hálózatot a Heidrun indulásakor. Kikapcsolása nem bontja a meglévő kapcsolatot, amely bontás után visszatér, ha az \"Auto-újrakapcsolódás lecsatlakozáskor\" be van kapcsolva.</string>
     <string name="network_show_in_switcher_label">Megjelenítés a csatornaváltóban</string>
     <string name="network_auto_reconnect_label">Auto-újrakapcsolódás lecsatlakozáskor</string>
     <string name="network_bouncer_network_label">Hálózatnév (elhagyható)</string>

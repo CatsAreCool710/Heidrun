@@ -47,6 +47,7 @@ internal fun ColumnScope.AutoconnectSection(
     CardSection(stringResource(R.string.network_section_autoconnect), visible = visible) {
         SwitchRow(
             label = stringResource(R.string.network_auto_connect_label),
+            description = stringResource(R.string.network_auto_connect_desc),
             checked = autoConnect,
             onCheckedChange = { autoConnect = it },
         )

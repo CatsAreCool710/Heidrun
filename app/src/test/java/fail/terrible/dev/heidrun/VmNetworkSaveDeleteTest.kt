@@ -156,12 +156,14 @@ class VmNetworkSaveDeleteTest : VmTest() {
     }
 
     @Test
-    fun autoConnectOffStopsItComingBack() {
+    fun autoConnectOffLeavesAConnectedNetworkWantedSoItComesBackAfterADrop() {
         val h = app(profile = { copy(autoConnect = true) })
         h.vm.setNetworkAutoConnect(h.netId, false)
         h.waitFor { !h.profile().autoConnect }
-        assertFalse(h.netId in h.vm.desiredConnected)
-        // Still connected: only not brought back by itself.
+        // The switch says only whether it connects when Heidrun starts: the connection stays up,
+        // and stays wanted, so Auto-reconnect brings it back after a drop
+        // (VmConnectionTest.aConnectionStillComesBackWithConnectAutomaticallyTurnedOff drops it).
+        assertTrue(h.netId in h.vm.desiredConnected)
         assertTrue(h.vm.state.value.connections[h.netId]?.connected == true)
     }
 

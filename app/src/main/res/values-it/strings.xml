@@ -975,8 +975,8 @@
     <string name="setting_keep_alive">Mantieni attiva la connessione</string>
     <string name="setting_connect_on_boot">Riconnetti dopo il riavvio del dispositivo</string>
     <string name="setting_connect_on_start">Connetti all’avvio di Heidrun</string>
-    <string name="setting_connect_on_start_desc">Le reti impostate per connettersi automaticamente si connettono quando apri Heidrun. Se disattivato, le connetti tu.</string>
-    <string name="setting_connect_on_boot_desc">Dopo il riavvio del dispositivo, riconnette le reti impostate su connessione automatica senza aprire l\'app. Richiede \"Mantieni attiva la connessione\".</string>
+    <string name="setting_connect_on_start_desc">Le reti con \"Connetti all\'avvio\" attivo si connettono quando apri Heidrun. Se disattivato, le connetti tu, tranne quelle connesse quando Android ha chiuso Heidrun, che tornano se \"Mantieni attiva la connessione\" è attivo.</string>
+    <string name="setting_connect_on_boot_desc">Dopo il riavvio del dispositivo, riconnette le reti con \"Connetti all\'avvio\" attivo senza aprire l\'app. Richiede \"Mantieni attiva la connessione\".</string>
     <string name="setting_enable_dcc">Abilita DCC</string>
     <string name="setting_ctcp_replies">Rispondi alle richieste CTCP</string>
     <string name="setting_ctcp_replies_desc">Risponde a VERSION, TIME, PING e richieste simili. Disattiva per ignorarle.</string>
@@ -1080,7 +1080,7 @@
     <string name="networks_add">Aggiungi rete</string>
     <string name="networks_empty_title">Nessuna rete</string>
     <string name="networks_empty_body">Aggiungi una rete per iniziare. Stormux è un buon punto di partenza: lì c\'è #heidrun, il canale di supporto di Heidrun.</string>
-    <string name="networks_auto_connect">Connessione automatica</string>
+    <string name="networks_auto_connect">Connetti all\'avvio</string>
     <string name="network_edit_title">Modifica rete</string>
     <string name="network_name">Nome</string>
     <string name="network_host">Host</string>
@@ -1263,6 +1263,7 @@
     <string name="network_use_tls_label">Usa TLS</string>
     <string name="network_allow_plaintext">Consenti testo in chiaro</string>
     <string name="network_auto_connect_label">Connetti all\'avvio</string>
+    <string name="network_auto_connect_desc">Connette questa rete all\'avvio di Heidrun. Disattivarlo non chiude una connessione già attiva, che torna dopo una caduta se \"Riconnessione automatica alla disconnessione\" è attivo.</string>
     <string name="network_show_in_switcher_label">Mostra nel selettore dei canali</string>
     <string name="network_auto_reconnect_label">Riconnessione automatica alla disconnessione</string>
     <string name="network_bouncer_network_label">Nome rete (opzionale)</string>

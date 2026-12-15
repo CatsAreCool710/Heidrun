@@ -975,8 +975,8 @@
     <string name="setting_keep_alive">保持连接活跃</string>
     <string name="setting_connect_on_boot">设备重启后重新连接</string>
     <string name="setting_connect_on_start">Heidrun 启动时连接</string>
-    <string name="setting_connect_on_start_desc">设为自动连接的网络会在打开 Heidrun 时连接。关闭时需要你自己连接。</string>
-    <string name="setting_connect_on_boot_desc">设备重启后，无需打开应用即可重新连接标记为自动连接的网络。需要开启\"保持连接活跃\"。</string>
+    <string name="setting_connect_on_start_desc">开启了\"启动时连接\"的网络会在打开 Heidrun 时连接。关闭时需要你自己连接，但 Android 关闭 Heidrun 时已连接的网络，在开启\"保持连接活跃\"时仍会恢复。</string>
+    <string name="setting_connect_on_boot_desc">设备重启后，无需打开应用即可重新连接开启了\"启动时连接\"的网络。需要开启\"保持连接活跃\"。</string>
     <string name="setting_enable_dcc">启用 DCC</string>
     <string name="setting_ctcp_replies">响应 CTCP 请求</string>
     <string name="setting_ctcp_replies_desc">回复 VERSION、TIME、PING 等请求。关闭后将忽略这些请求。</string>
@@ -1080,7 +1080,7 @@
     <string name="networks_add">添加网络</string>
     <string name="networks_empty_title">还没有网络</string>
     <string name="networks_empty_body">添加一个网络即可开始。Stormux 是不错的第一站：Heidrun 的支持频道 #heidrun 就在那里。</string>
-    <string name="networks_auto_connect">自动连接</string>
+    <string name="networks_auto_connect">启动时连接</string>
     <string name="network_edit_title">编辑网络</string>
     <string name="network_name">名称</string>
     <string name="network_host">主机</string>
@@ -1263,6 +1263,7 @@
     <string name="network_use_tls_label">使用 TLS</string>
     <string name="network_allow_plaintext">允许明文</string>
     <string name="network_auto_connect_label">启动时连接</string>
+    <string name="network_auto_connect_desc">Heidrun 启动时连接此网络。关闭它不会断开现有连接；若开启了\"断开后自动重新连接\"，连接断开后仍会恢复。</string>
     <string name="network_show_in_switcher_label">在频道切换器中显示</string>
     <string name="network_auto_reconnect_label">断开后自动重新连接</string>
     <string name="network_bouncer_network_label">网络名称 (可选)</string>

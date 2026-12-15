@@ -131,8 +131,9 @@ private fun DetailSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    description: String? = null,
 ) {
-    SwitchRow(label, checked, onCheckedChange, modifier)
+    SwitchRow(label, checked, onCheckedChange, modifier, description = description)
 }
 
 
@@ -440,6 +441,7 @@ private fun NetworkDetailPane(
         )
         DetailSwitch(
             label = stringResource(R.string.networks_auto_connect),
+            description = stringResource(R.string.network_auto_connect_desc),
             checked = profile.autoConnect,
             onCheckedChange = { onSetAutoConnect(profile.id, it) },
         )

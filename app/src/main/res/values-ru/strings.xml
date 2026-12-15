@@ -975,8 +975,8 @@
     <string name="setting_keep_alive">Поддерживать соединение активным</string>
     <string name="setting_connect_on_boot">Переподключаться после перезагрузки</string>
     <string name="setting_connect_on_start">Подключаться при запуске Heidrun</string>
-    <string name="setting_connect_on_start_desc">Сети с автоматическим подключением подключаются при открытии Heidrun. Если выключено, подключайте их сами.</string>
-    <string name="setting_connect_on_boot_desc">После перезагрузки устройства повторно подключает сети с автоподключением, не открывая приложение. Требуется \"Поддерживать соединение активным\".</string>
+    <string name="setting_connect_on_start_desc">Сети с включённым \"Подключаться при запуске\" подключаются при открытии Heidrun. Если выключено, подключайте их сами, кроме тех, что были подключены, когда Android закрыл Heidrun: они вернутся, если включено \"Поддерживать соединение активным\".</string>
+    <string name="setting_connect_on_boot_desc">После перезагрузки устройства повторно подключает сети с включённым \"Подключаться при запуске\", не открывая приложение. Требуется \"Поддерживать соединение активным\".</string>
     <string name="setting_enable_dcc">Включить DCC</string>
     <string name="setting_ctcp_replies">Отвечать на запросы CTCP</string>
     <string name="setting_ctcp_replies_desc">Отвечает на запросы VERSION, TIME, PING и подобные. Выключите, чтобы их игнорировать.</string>
@@ -1080,7 +1080,7 @@
     <string name="networks_add">Добавить сеть</string>
     <string name="networks_empty_title">Пока нет сетей</string>
     <string name="networks_empty_body">Добавьте сеть, чтобы начать. Stormux — хороший выбор для начала: там есть #heidrun, канал поддержки Heidrun.</string>
-    <string name="networks_auto_connect">Автоподключение</string>
+    <string name="networks_auto_connect">Подключаться при запуске</string>
     <string name="network_edit_title">Редактировать сеть</string>
     <string name="network_name">Имя</string>
     <string name="network_host">Хост</string>
@@ -1263,6 +1263,7 @@
     <string name="network_use_tls_label">Использовать TLS</string>
     <string name="network_allow_plaintext">Разрешить открытый текст</string>
     <string name="network_auto_connect_label">Подключаться при запуске</string>
+    <string name="network_auto_connect_desc">Подключает эту сеть при запуске Heidrun. Выключение не разрывает текущее подключение: после обрыва оно восстановится, если включено \"Автоматически переподключаться при обрыве\".</string>
     <string name="network_show_in_switcher_label">Показывать в переключателе каналов</string>
     <string name="network_auto_reconnect_label">Автоматически переподключаться при обрыве</string>
     <string name="network_bouncer_network_label">Имя сети (необязательно)</string>

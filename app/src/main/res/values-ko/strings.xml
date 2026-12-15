@@ -975,8 +975,8 @@
     <string name="setting_keep_alive">연결 유지</string>
     <string name="setting_connect_on_boot">기기 재시작 후 다시 연결</string>
     <string name="setting_connect_on_start">Heidrun 시작 시 연결</string>
-    <string name="setting_connect_on_start_desc">자동으로 연결하도록 설정한 네트워크는 Heidrun을 열 때 연결됩니다. 끄면 직접 연결해야 합니다.</string>
-    <string name="setting_connect_on_boot_desc">기기가 재부팅된 뒤 앱을 열지 않고도 자동 연결로 표시된 네트워크에 다시 연결합니다. \"연결 유지\"가 필요합니다.</string>
+    <string name="setting_connect_on_start_desc">\"시작 시 연결\"이 켜진 네트워크는 Heidrun을 열 때 연결됩니다. 끄면 직접 연결해야 하지만, Android가 Heidrun을 종료했을 때 연결되어 있던 네트워크는 \"연결 유지\"가 켜져 있으면 다시 연결됩니다.</string>
+    <string name="setting_connect_on_boot_desc">기기가 재부팅된 뒤 앱을 열지 않고도 \"시작 시 연결\"이 켜진 네트워크에 다시 연결합니다. \"연결 유지\"가 필요합니다.</string>
     <string name="setting_enable_dcc">DCC 활성화</string>
     <string name="setting_ctcp_replies">CTCP 요청에 응답</string>
     <string name="setting_ctcp_replies_desc">VERSION, TIME, PING 등의 요청에 응답합니다. 끄면 무시합니다.</string>
@@ -1080,7 +1080,7 @@
     <string name="networks_add">네트워크 추가</string>
     <string name="networks_empty_title">아직 네트워크가 없습니다</string>
     <string name="networks_empty_body">시작하려면 네트워크를 추가하세요. 처음에는 Stormux가 좋습니다. Heidrun 지원 채널 #heidrun이 있습니다.</string>
-    <string name="networks_auto_connect">자동 연결</string>
+    <string name="networks_auto_connect">시작 시 연결</string>
     <string name="network_edit_title">네트워크 편집</string>
     <string name="network_name">이름</string>
     <string name="network_host">호스트</string>
@@ -1263,6 +1263,7 @@
     <string name="network_use_tls_label">TLS 사용</string>
     <string name="network_allow_plaintext">일반 텍스트 허용</string>
     <string name="network_auto_connect_label">시작 시 연결</string>
+    <string name="network_auto_connect_desc">Heidrun이 시작될 때 이 네트워크에 연결합니다. 꺼도 지금 연결은 끊기지 않으며, \"연결이 끊기면 자동 재연결\"이 켜져 있으면 끊긴 뒤 다시 연결됩니다.</string>
     <string name="network_show_in_switcher_label">채널 전환기에 표시</string>
     <string name="network_auto_reconnect_label">연결이 끊기면 자동 재연결</string>
     <string name="network_bouncer_network_label">네트워크 이름 (선택사항)</string>

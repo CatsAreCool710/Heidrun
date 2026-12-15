@@ -16,6 +16,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - +AGE and +AGM encryption are removed. OTR and FiSH remain. On the first start after the update, the keys and identities +AGE and +AGM kept are deleted. A channel or private conversation that used one is no longer encrypted, and says so once, the first time it's shown. Messages from people still using +AGE or +AGM are shown as they were sent.
 - Scripts' `age.*` commands and functions, and their `SIGNAL:AGE_*` events, are removed with +AGE.
 ### Fixed
+- On a server without message ids, scrollback read back from the log, kept history or a bouncer's replay showed a line said again within a few seconds only once, such as two identical lines of pasted code or "lol" twice, and lines that differed only in capitals or spacing. Each is shown now.
 - On a server whose clock was more than 15 seconds ahead of your phone's, and without message ids, a line you sent twice within a minute, such as "ok", was sent both times but shown, read, logged and kept only once: the second was taken for a replayed copy. Both are shown now.
 - Exit, in the menu or the notification, ended Heidrun before the last few seconds of log lines were written to disk, so they were lost. They're written out first now.
 - Keep logs for (days) wasn't applied while Enable logging was off, so logs kept from before stayed for ever, nor to logs left in internal storage once you chose a log folder. Both are cleared after their days now.

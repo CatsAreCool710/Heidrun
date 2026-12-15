@@ -139,7 +139,9 @@ data class BufferLog(
             val sig = signatureOf(m)
             val skew = skewFor(m, isOwn, SIGNATURE_SKEW_SECONDS)
             val knownById = m.msgId != null && ids.contains(m.msgId)
-            val knownBySig = !knownById && matchesKnownSignature(m, sigs, skew) && !isAnotherMessage(m, adopted.messages, skew, fresh)
+            // A copy of what was known before this block. Lines of the block itself are each
+            // their own: without ids, a line said twice within seconds would match itself.
+            val knownBySig = !knownById && matchesKnownSignature(m, seenSigs, skew) && !isAnotherMessage(m, adopted.messages, skew, fresh)
             if (knownBySig) adopted = adopted.adoptingId(m, skew)
             if (m.msgId != null) ids = ids.adding(m.msgId)
             sigs = sigs.adding(sig)
@@ -265,8 +267,9 @@ data class BufferLog(
         val fresh = ArrayList<UiMessage>(incoming.size)
         for (m in incoming) {
             val skew = skewFor(m, isOwn, skewSeconds)
+            // By content, only a copy of what was known before this block, as in [merge].
             val known = (m.msgId != null && ids.contains(m.msgId)) ||
-                (matchesKnownSignature(m, sigs, skew) && !isAnotherMessage(m, messages, skew, fresh))
+                (matchesKnownSignature(m, seenSigs, skew) && !isAnotherMessage(m, messages, skew, fresh))
             if (m.msgId != null) ids = ids.adding(m.msgId)
             sigs = sigs.adding(signatureOf(m))
             if (!known) fresh.add(m)

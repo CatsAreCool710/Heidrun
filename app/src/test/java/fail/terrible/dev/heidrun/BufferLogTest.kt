@@ -61,6 +61,18 @@ class BufferLogTest {
     }
 
     @Test
+    fun saidTwiceInOneBlockReadBackShowsTwice() {
+        // Read back from the log, or replayed in one batch, without ids: "lol" said three times
+        // within two seconds, once in capitals.
+        val block = listOf(line(now, "a", "lol"), line(now + 1_000, "a", "lol"), line(now + 2_000, "a", "LOL"))
+        assertEquals(3, BufferLog().insertBlock(block).added)
+        assertEquals(3, BufferLog().merge(block, 500, 500, growCapacity = false).added)
+        // The same block delivered again, by another route, is still recognised.
+        val shown = BufferLog().insertBlock(block).log
+        assertEquals(0, shown.merge(block.map { it.copy(id = nextId++) }, 500, 500, growCapacity = false).added)
+    }
+
+    @Test
     fun theSameWordsFromSomeoneElseOrLaterAreNew() {
         val log = BufferLog().add(line(now, "a", "hi"))
         assertTrue(log.offer(line(now, "b", "hi"), MessageOrigin.REPLAY) is BufferLog.Insert.Added)

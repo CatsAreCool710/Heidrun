@@ -1189,7 +1189,7 @@ fun ChatScreen(
     fun readTopLine() {
         val shown = listState.layoutInfo.visibleItemsInfo.sortedByDescending { it.index }
         for (item in shown) {
-            // A line's key holds its id: "S:<id>", and a block's its first line's, "A:<id>:<n>".
+            // A line's key holds its id: "S:<id>", and a block's its first line's, "A:<id>".
             val id = (item.key as? String)?.split(':')?.getOrNull(1)?.toLongOrNull() ?: continue
             val m = messages.firstOrNull { it.id == id } ?: continue
             viewModel?.let { it.speakNow(it.reviewSpeech(m), interrupt = true) }

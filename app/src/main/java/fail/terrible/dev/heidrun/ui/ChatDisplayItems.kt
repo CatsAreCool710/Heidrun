@@ -275,7 +275,7 @@ internal sealed class DisplayItem {
     }
     data class Single(val msg: UiMessage) : DisplayItem() {
         // Type-tagged string keys can't collide across types: "S:<id>" for a single message,
-        // "A:<firstId>:<size>" for an art block, whose key changes as the block grows or shrinks.
+        // "A:<firstId>" for an art block.
         override val key: Any = "S:${msg.id}"
     }
     data class Art(
@@ -284,7 +284,9 @@ internal sealed class DisplayItem {
         /** Too wide for the pane even at the minimum size, so the block scrolls sideways. */
         val overflows: Boolean = false,
     ) : DisplayItem() {
-        override val key: Any = "A:${msgs.first().id}:${msgs.size}"
+        // The same key as it grows: a new key is a new row, and a screen reader on the block, as
+        // while its sender is still pasting, would lose its place, and its zoom would go.
+        override val key: Any = "A:${msgs.first().id}"
     }
     /** Joins, parts and quits in a row, folded into one line. Oldest first. */
     data class Presence(val msgs: List<UiMessage>) : DisplayItem() {

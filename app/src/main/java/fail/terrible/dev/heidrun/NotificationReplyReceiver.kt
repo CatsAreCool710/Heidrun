@@ -148,6 +148,12 @@ class NotificationReplyReceiver : BroadcastReceiver() {
             // the reply waits in the conversation's message box.
             runCatching { vm.keepFailedReply(netId, buffer, replyText) }
             runCatching { NotificationHelper(ctx).notifyReplyNotSent(netId, buffer, ctx.getString(R.string.notif_reply_terms_text)) }
+        } else if (hasLiveConnection && vm != null && !buffer.startsWith("DCCCHAT:") &&
+            vm.otrState(netId, buffer) == fail.terrible.dev.heidrun.crypto.OtrBridge.State.FINISHED) {
+            // They ended Off-the-Record: nothing goes. The conversation says why and keeps the
+            // reply in its message box; the notification says it wasn't sent, not shows it as yours.
+            vm.sendToBuffer(netId, buffer, replyText, from = from, originalText = originalText, msgId = replyMsgId)
+            runCatching { NotificationHelper(ctx).notifyReplyNotSent(netId, buffer, ctx.getString(R.string.vm_otr_not_sent, buffer)) }
         } else if (hasLiveConnection && vm != null) {
             vm.sendToBuffer(netId, buffer, replyText, from = from, originalText = originalText, msgId = replyMsgId)
             // The conversation shows the reply, on one line as it's sent; anything else it

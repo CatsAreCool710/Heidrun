@@ -191,4 +191,34 @@ class VmOtrEndedTest : VmTest() {
         h.waitFor { h.lines("bob").drop(before).any { it.startsWith("*** Not sent:") } }
         assertEquals(sentBefore, toBob())
     }
+
+    @Test
+    fun aReplyFromANotificationIsntShownThereAsSent() {
+        val h = endedByBob()
+        // The receiver finds the app's view model through HeidrunApp.
+        HeidrunApp::class.java.getDeclaredField("ircViewModelDelegate").apply { isAccessible = true }
+            .set(h.ctx as HeidrunApp, lazyOf(h.vm))
+        val before = h.lines("bob").size
+        h.background()
+        h.hear(":bob!b@h PRIVMSG me :are you there")
+        val nm = h.ctx.getSystemService(android.app.NotificationManager::class.java)
+        val tag = NotificationHelper.notifTagFor(h.netId, "bob")
+        fun conversation() = nm.activeNotifications
+            .firstOrNull { it.tag == tag && it.id == NotificationHelper.NOTIF_ID_CONVERSATION }?.notification
+        h.waitFor { conversation() != null }
+        val action = conversation()!!.actions.first { it.title.toString() == h.ctx.getString(R.string.notif_reply) }
+        val intent = android.content.Intent(org.robolectric.Shadows.shadowOf(action.actionIntent).savedIntent)
+        androidx.core.app.RemoteInput.addResultsToIntent(
+            arrayOf(androidx.core.app.RemoteInput.Builder(NotificationHelper.EXTRA_REPLY_TEXT).build()), intent,
+            android.os.Bundle().apply { putCharSequence(NotificationHelper.EXTRA_REPLY_TEXT, "still there?") },
+        )
+        NotificationReplyReceiver().onReceive(h.ctx, intent)
+        h.waitFor { h.lines("bob").drop(before).any { it.startsWith("*** Not sent:") } }
+        h.hear(":srv NOTICE me :settled")
+        // Not shown as yours in the notification, which says it wasn't sent.
+        assertTrue(h.notifications().toString(), h.notifications().none { "still there?" in it })
+        assertTrue(h.notifications().toString(), h.notifications().any { h.ctx.getString(R.string.vm_otr_not_sent, "bob") in it })
+        // It waits in the conversation's message box.
+        assertEquals("still there?", h.vm.draftStore.get(h.vm.bufKey(h.netId, "bob")).text)
+    }
 }

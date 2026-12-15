@@ -1602,7 +1602,11 @@ class IrcViewModel(
                 return@launch
             }
             // Off-the-Record ended by the other side: nothing goes, and it says why, as for typing.
-            if (otrHoldsBack(networkId, key, buffer)) return@launch
+            // The reply waits in the message box, as it does when not connected.
+            if (otrHoldsBack(networkId, key, buffer)) {
+                keepFailedReply(networkId, buffer, typed)
+                return@launch
+            }
             val myNick = _state.value.connections[networkId]?.myNick ?: _state.value.myNick
 
             // draft/reply is a client-only tag ("+draft/reply")

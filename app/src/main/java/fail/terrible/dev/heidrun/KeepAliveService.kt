@@ -159,8 +159,13 @@ class KeepAliveService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         // Started again by Android after the app was stopped, with nothing to say: what onCreate
-        // showed stands, not a status of Connected before anything has connected.
-        if (intent == null) return START_STICKY
+        // showed stands, not a status of Connected before anything has connected. The process is
+        // new, so nothing has built the view model that holds the connections: build it, and it
+        // restores the networks that were connected, or stops this service when there are none.
+        if (intent == null) {
+            if (isRunning) runCatching { (application as? HeidrunApp)?.ircViewModel }
+            return START_STICKY
+        }
         val action = intent.action ?: ACTION_UPDATE
         if (action == ACTION_STOP) {
             stopForeground(STOP_FOREGROUND_REMOVE)

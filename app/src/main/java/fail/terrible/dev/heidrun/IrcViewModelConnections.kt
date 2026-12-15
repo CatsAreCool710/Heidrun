@@ -385,7 +385,10 @@ internal fun IrcViewModel.maybeRestoreDesiredConnections() {
         desiredNetworkIdsApplied = true
         val before = desiredConnected.size
         desiredConnected.retainAll { it in runtimes.keys || it in deferredConnects }
-        if (desiredConnected.size != before) persistDesiredNetworkIds()
+        if (desiredConnected.size != before) {
+            persistDesiredNetworkIds()
+            refreshConnectionNotification()
+        }
         return
     }
 
@@ -403,7 +406,11 @@ internal fun IrcViewModel.maybeRestoreDesiredConnections() {
     // (Networks deleted entirely are also pruned here.)
     val before = desiredConnected.size
     desiredConnected.retainAll { existing.contains(it) && autoConnectIds.contains(it) }
-    if (desiredConnected.size != before) persistDesiredNetworkIds()
+    if (desiredConnected.size != before) {
+        persistDesiredNetworkIds()
+        // The status said Reconnecting for these; with none left, it goes.
+        refreshConnectionNotification()
+    }
 
     if (targets.isEmpty()) return
     // Same rationale as maybeAutoConnect: stagger to avoid bouncer rate-limit bounces.

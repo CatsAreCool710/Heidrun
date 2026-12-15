@@ -20,6 +20,8 @@ package fail.terrible.dev.heidrun
 
 import android.app.Service
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -44,5 +46,21 @@ class KeepAliveRestartTest {
         assertEquals(before, shown(service))
         val connected = service.getString(R.string.vm_status_connected)
         assert(connected !in shown(service)) { shown(service) }
+    }
+
+    /**
+     * After Android ended the process, the restarted service is all there is: it starts the app's
+     * connections again, as nothing else will until Heidrun is opened.
+     */
+    @Test
+    fun aRestartPicksUpTheConnections() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<HeidrunApp>()
+        val service = Robolectric.buildService(KeepAliveService::class.java).create().get()
+        assertNull(app.ircViewModelOrNull)
+        service.onStartCommand(null, Service.START_FLAG_RETRY, 1)
+        val vm = app.ircViewModelOrNull
+        assertNotNull(vm)
+        // Its coroutines and connections stop with the test, as an activity's store would stop them.
+        androidx.lifecycle.ViewModelStore().apply { put("vm", vm!!) }.clear()
     }
 }

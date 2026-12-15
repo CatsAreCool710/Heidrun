@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun
 
+import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -380,5 +381,27 @@ class IrcCoreMoreTest {
         assertEquals("#c", m.target)
         assertFalse(m.isPrivate)
         assertEquals("first\nsecond", m.text)
+    }
+
+    // The writer's lanes.
+
+    @Test
+    fun aBackgroundLineHeldForTypedOnesIsntLostWhenAScriptLineIsHeldToo() {
+        // Paced, as a network is, so the background and script lines wait their turn.
+        val h = harness(configure = { it.copy(isBouncer = false, sendPace = SendPace.QUICK) })
+        // Past the burst, so what's queued next waits.
+        h.run { repeat(6) { h.client.sendRaw("PRIVMSG #c :line $it") } }
+        h.run { h.client.sendBackground("NAMES #bg") }
+        h.server.expect { it == "PRIVMSG #c :line 5" }
+        // The background line is waiting: a script's line, then a typed one that goes ahead of it.
+        h.run {
+            withContext(IrcClient.AutomaticSend()) { h.client.sendRaw("PRIVMSG #c :from a script") }
+            h.client.sendRaw("PRIVMSG #c :typed 1")
+        }
+        h.server.expect { it == "PRIVMSG #c :typed 1" }
+        // The script's line is waiting now; another typed line goes ahead of it too.
+        h.run { h.client.sendRaw("PRIVMSG #c :typed 2") }
+        val order = List(3) { h.server.expect { it.startsWith("PRIVMSG") || it.startsWith("NAMES") } }
+        assertEquals(listOf("PRIVMSG #c :typed 2", "PRIVMSG #c :from a script", "NAMES #bg"), order)
     }
 }

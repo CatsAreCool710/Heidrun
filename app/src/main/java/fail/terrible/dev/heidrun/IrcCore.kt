@@ -2859,19 +2859,21 @@ class IrcClient(val config: IrcConfig) {
         // On a clock that only goes forward: by the phone's own, setting it back held typed
         // lines until it caught up.
         var floodClock = monotonicMs()
-        // A typed line that arrived while a background unit waited out its pacing, and that
-        // background unit, put back to go after it.
+        // A typed line that arrived while an automatic or background unit waited out its pacing,
+        // and that unit, put back to go after it. One slot for each lane: a background unit held
+        // back stays held while an automatic one is taken, and that can be held back in turn.
         var jumped: OutboundUnit? = null
-        var heldBack: OutboundUnit? = null
+        var heldAutomatic: OutboundUnit? = null
+        var heldBackground: OutboundUnit? = null
         try {
             while (true) {
                 // What the user typed, then what scripts and announcements say, then the
                 // background queries: a held-back automatic line before another one.
                 val unit = jumped?.also { jumped = null }
                     ?: outbound.tryReceive().getOrNull()
-                    ?: heldBack?.takeIf { !it.background }?.also { heldBack = null }
+                    ?: heldAutomatic?.also { heldAutomatic = null }
                     ?: outboundAutomatic.tryReceive().getOrNull()
-                    ?: heldBack?.also { heldBack = null }
+                    ?: heldBackground?.also { heldBackground = null }
                     ?: select<OutboundUnit?> {
                         // select favours the first clause, so typed lines go first.
                         outbound.onReceiveCatching { it.getOrNull() }
@@ -2897,7 +2899,7 @@ class IrcClient(val config: IrcConfig) {
                             if (typed != null) {
                                 if (typed.isClosed) break
                                 jumped = typed.getOrNull()
-                                heldBack = unit
+                                if (unit.background) heldBackground = unit else heldAutomatic = unit
                                 continue
                             }
                         } else {

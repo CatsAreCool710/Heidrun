@@ -31,6 +31,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 /**
  * The view model's own core: starting up, coming back to the foreground, reading everything,
@@ -291,6 +292,20 @@ class VmCoreTest : VmTest() {
         h.waitFor { h.vm.state.value.settings.keepHistory }
         assertTrue(h.vm.state.value.settings.logEncrypted)
         assertFalse(h.vm.state.value.settings.loggingEnabled)
+    }
+
+    @Test
+    fun oldLogsGoForTheirDaysWithLoggingOffToo() {
+        val h = app()
+        assertFalse(h.vm.state.value.settings.loggingEnabled)
+        // Logs kept from when logging was on, with a line from long ago.
+        val f = File(File(h.ctx.filesDir, "logs"), h.vm.logs.networkDirName("Test")).apply { mkdirs() }.let { File(it, "#c.txt") }
+        val old = java.time.LocalDate.now().minusDays(40)
+        val now = java.time.LocalDate.now()
+        f.writeText("$old 10:00:00\t<a> long ago\n$now 10:00:00\t<a> today\n")
+        h.vm.updateSettings { copy(retentionDays = 7) }
+        h.waitFor { f.readLines().size == 1 }
+        assertEquals(listOf("today"), f.readLines().map { it.substringAfter("> ") })
     }
 
     @Test

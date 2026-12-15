@@ -161,6 +161,17 @@ class LogFolderTest {
     }
 
     @Test
+    fun logsLeftInAppStorageGoForTheirDaysToo() {
+        val now = System.currentTimeMillis()
+        // Written before the folder was chosen.
+        assertNull(logs.append("Libera", "#c", "${stamp(now - 40 * day)} long ago", null, now - 40 * day))
+        assertNull(logs.append("Libera", "#c", "${stamp(now)} today", null, now))
+        logs.flushAll()
+        logs.purgeOlderThan(30, tree)
+        assertEquals(listOf("today"), logs.readTail("Libera", "#c", 10, null).map { it.substringAfterLast(' ') })
+    }
+
+    @Test
     fun onlyLogFilesAreSweptFromThePickedFolder() {
         val old = System.currentTimeMillis() - 40 * day
         log("#c", "recent")

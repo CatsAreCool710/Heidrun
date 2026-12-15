@@ -583,9 +583,10 @@ class LogWriter(private val ctx: Context) {
         // 0 means "keep logs forever"
         if (days <= 0) return
         val cutoff = System.currentTimeMillis() - days.coerceIn(1, 365) * 24L * 60L * 60L * 1000L
-        if (logFolderUri.isNullOrBlank()) {
-            // Internal storage: a day's or month's file goes once all of it is older than the
-            // cutoff; a conversation's one file loses the lines older than it.
+        // Internal storage, with a folder chosen too: logs written before it was, or while it
+        // couldn't be reached, are kept there. A day's or month's file goes once all of it is
+        // older than the cutoff; a conversation's one file loses the lines older than it.
+        run {
             internalRoot().walkTopDown().filter { it.isFile }.toList().forEach { f ->
                 val end = datedLogFileEndMs(f.name)
                 val absPath = f.absolutePath
@@ -609,7 +610,8 @@ class LogWriter(private val ctx: Context) {
                     }
                 }
             }
-        } else {
+        }
+        if (!logFolderUri.isNullOrBlank()) {
             // SAF storage: query children and delete documents older than the cutoff.
             runCatching { purgeOlderThanSaf(Uri.parse(logFolderUri), cutoff) }
         }

@@ -1143,11 +1143,12 @@ class IrcViewModel(
                 ) }
                 // Retention sweep, off the collector's thread since on SAF it is several IPC calls
                 // per file. Only runs when the policy or folder changes, because settings emit on
-                // every preference change.
+                // every preference change. With logging off too: logs kept from before still go
+                // after their days.
                 // Buffers made before Settings were read get their scrollback now.
                 if (firstLoad) _state.value.buffers.keys.forEach { ensureBuffer(it) }
                 val purgeKey = Triple(s.loggingEnabled, s.retentionDays, s.logFolderUri)
-                if (s.loggingEnabled && purgeKey != lastPurgeKey) {
+                if (purgeKey != lastPurgeKey) {
                     lastPurgeKey = purgeKey
                     viewModelScope.launch(logLane) {
                         runCatching { logs.purgeOlderThan(s.retentionDays, s.logFolderUri) }

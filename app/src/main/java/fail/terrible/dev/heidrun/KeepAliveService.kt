@@ -50,10 +50,10 @@ class KeepAliveService : Service() {
         @Volatile var restartedByAndroid: Boolean = false
 
         /**
-         * Hook the app process registers (from IrcViewModel) so the service can request a
-         * graceful QUIT when the user swipes the app away ([onTaskRemoved]).
+         * Hook the app process registers (from IrcViewModel) so the service can end Heidrun
+         * cleanly when the user swipes the app away ([onTaskRemoved]); see onSwipedAway.
          */
-        @Volatile var gracefulQuitOnSwipe: ((onDone: () -> Unit) -> Boolean)? = null
+        @Volatile var gracefulQuitOnSwipe: (() -> Boolean)? = null
 
         const val ACTION_UPDATE = "fail.terrible.dev.heidrun.action.UPDATE"
         const val ACTION_STOP = "fail.terrible.dev.heidrun.action.STOP"
@@ -225,15 +225,9 @@ class KeepAliveService : Service() {
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         // The user swiped the app away from recents. If background persistence is OFF, treat
-        // this as "I'm done": ask the connection layer to send a clean QUIT (TLS close_notify)
-        // so the server sees an orderly disconnect.
-        // The QUIT runs off the main thread; the service stays up until it reports back.
-        runCatching {
-            gracefulQuitOnSwipe?.invoke {
-                runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
-                stopSelf()
-            }
-        }
+        // this as "I'm done": Heidrun ends as Exit does, each network quitting cleanly, and this
+        // service is stopped with it. With it on, nothing changes.
+        runCatching { gracefulQuitOnSwipe?.invoke() }
         super.onTaskRemoved(rootIntent)
     }
 

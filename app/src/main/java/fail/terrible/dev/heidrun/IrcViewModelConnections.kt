@@ -1260,7 +1260,8 @@ fun IrcViewModel.rmreconnsCommand(key: String) {
 }
 
 /**
- * Heidrun's one way of ending: Exit in the menu and on the connection notification.
+ * Heidrun's one way of ending: Exit in the menu and on the connection notification, and swiping
+ * it away with Keep the connection alive off ([onSwipedAway]).
  *
  * Nothing reconnects or starts the service again meanwhile. Each network sends its QUIT with the
  * default quit message, waited for two seconds at most, so a dead connection doesn't hold it up.
@@ -1348,27 +1349,17 @@ internal fun reconnectWaitSec(attempt: Int, baseDelaySec: Int): Long {
 }
 
 /**
- * Orderly shutdown when the app is swiped from recents with background persistence off: send
- * QUIT and close each socket so the server doesn't keep a ghost until ping timeout. Runs on IO.
- * Returns true if QUITs were sent; [onDone] then stops the service.
+ * Heidrun swiped away from Recents, told by its window as it's finished, and by the keep-alive
+ * service where one runs. With Keep the connection alive off nothing is meant to run once it's
+ * gone, so it ends as Exit does: each network quits with the default quit message, and logs and
+ * history are written out, where otherwise Android would end the process with them unsent.
+ * With it on, the connection stays, as its notification shows. Nor while the floating window is
+ * up, which goes on without the task. Returns whether Heidrun is ending.
  */
-fun IrcViewModel.onTaskRemovedGracefulQuit(onDone: () -> Unit): Boolean {
+fun IrcViewModel.onSwipedAway(): Boolean {
     if (_state.value.settings.keepAliveInBackground) return false
-    val clients = runtimes.values.map { it.client }
-    if (clients.isEmpty()) return false
-    // Suppress auto-reconnect for teardown
-    appExitRequested = true
-    val reason = _state.value.settings.quitMessage.ifBlank { "Client disconnect" }
-    appScope.launch {
-        runCatching {
-            withTimeoutOrNull(2_000L) {
-                clients.map { c ->
-                    launch(Dispatchers.IO) { runCatching { c.disconnect(reason) } }
-                }.forEach { it.join() }
-            }
-        }
-        runCatching { onDone() }
-    }
+    if (fail.terrible.dev.heidrun.ui.FloatingWindow.isShowing) return false
+    exitApp()
     return true
 }
 

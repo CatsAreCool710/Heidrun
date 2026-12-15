@@ -158,6 +158,22 @@ class MainActivity : ComponentActivity() {
         if (::vm.isInitialized) outState.putBundle(KEPT_SCREEN_STATE, vm.keptScreen())
     }
 
+    override fun onDestroy() {
+        // Swiped away from Recents: Android finishes this window, and the task has already gone
+        // from Recents. With Keep the connection alive off no service runs to be told, so this is
+        // what's told. Back on Android 11 and older finishes it too, but leaves the task there.
+        if (isFinishing && !isChangingConfigurations && ::vm.isInitialized && !taskInRecents()) {
+            vm.onSwipedAway()
+        }
+        super.onDestroy()
+    }
+
+    /** Whether this window's task is still in Recents; when it can't be told, taken as so. */
+    private fun taskInRecents(): Boolean = runCatching {
+        val am = getSystemService(android.app.ActivityManager::class.java)
+        am.appTasks.any { task -> runCatching { task.taskInfo?.taskId == taskId }.getOrDefault(false) }
+    }.getOrDefault(true)
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         processIntent(intent)

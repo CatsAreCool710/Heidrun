@@ -1052,7 +1052,7 @@ class IrcViewModel(
      * the one it put there. A newer ViewModel may have replaced it in the meantime, and
      * clearing the field blindly would disarm the live one.
      */
-    private val gracefulQuitHook: (onDone: () -> Unit) -> Boolean = ::onTaskRemovedGracefulQuit
+    private val gracefulQuitHook: () -> Boolean = { onSwipedAway() }
 
     /** Your servers' hosts, which avatars and network icons may be fetched from at home. */
     private val ownHostsHook: () -> Set<String> = { _state.value.ownServerHosts() }
@@ -1071,8 +1071,8 @@ class IrcViewModel(
     }
 
     init {
-        // Let KeepAliveService request a clean QUIT if the user swipes the app away while
-        // background persistence is off (see onTaskRemovedGracefulQuit). Cleared in onCleared.
+        // Let KeepAliveService end Heidrun if the user swipes the app away while background
+        // persistence is off (see onSwipedAway). Cleared in onCleared.
         KeepAliveService.gracefulQuitOnSwipe = gracefulQuitHook
         RemoteBitmaps.ownHosts = ownHostsHook
         repo.secretStore.onLost = passwordLostHook

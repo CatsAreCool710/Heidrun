@@ -358,20 +358,38 @@ class VmConnectionMoreTest : VmTest() {
     }
 
     @Test
-    fun swipedAwayWithoutStayingConnectedItQuitsProperly() {
-        val h = app { copy(keepAliveInBackground = false, quitMessage = "off now") }
-        var done = false
-        assertTrue(h.vm.onTaskRemovedGracefulQuit { done = true })
+    fun swipedAwayWithoutStayingConnectedItEndsAsExitDoes() {
+        val h = app { copy(keepAliveInBackground = false, loggingEnabled = true, quitMessage = "off now") }
+        org.robolectric.shadows.ShadowProcess.clearKilledProcesses()
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :last words")
+        h.waitFor { "last words" in h.lines("#c") }
+        val log = java.io.File(java.io.File(java.io.File(h.ctx.filesDir, "logs"), h.vm.logs.networkDirName("Test")), "#c.txt")
+        assertTrue(h.vm.onSwipedAway())
         h.server.expect { it == "QUIT :off now" }
-        h.waitFor { done }
-        assertTrue(h.vm.appExitRequested)
+        // Nothing left running: the process ends, the log written out first.
+        h.waitFor { org.robolectric.shadows.ShadowProcess.wasKilled(android.os.Process.myPid()) }
+        assertTrue("last words" in log.readText())
+        assertTrue(h.vm.desiredConnected.isEmpty())
+        assertEquals(emptyList<String>(), h.notifications())
+    }
+
+    @Test
+    fun swipedAwayWithoutStayingConnectedAndNothingConnectedItStillEnds() {
+        val h = app { copy(keepAliveInBackground = false) }
+        org.robolectric.shadows.ShadowProcess.clearKilledProcesses()
+        h.vm.disconnectNetwork(h.netId)
+        h.waitFor { h.vm.runtimes.isEmpty() }
+        assertTrue(h.vm.onSwipedAway())
+        h.waitFor { org.robolectric.shadows.ShadowProcess.wasKilled(android.os.Process.myPid()) }
     }
 
     @Test
     fun swipedAwayWhileStayingConnectedChangesNothing() {
         val h = app { copy(keepAliveInBackground = true) }
-        assertFalse(h.vm.onTaskRemovedGracefulQuit { error("not to be called") })
+        assertFalse(h.vm.onSwipedAway())
         assertTrue(h.registered())
+        assertFalse(h.vm.exiting.get())
     }
 
     @Test

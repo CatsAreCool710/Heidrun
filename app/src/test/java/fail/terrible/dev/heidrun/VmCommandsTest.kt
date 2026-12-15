@@ -344,7 +344,13 @@ class VmCommandsTest : VmTest() {
     fun uptimeSaysBothInWords() {
         val h = app()
         h.type("/uptime")
-        h.waitFor { h.lines("*server*").any { it.startsWith("***") && ("second" in it || "minute" in it || "hour" in it) } }
+        // The sentence, with Heidrun's time and the phone's each said in words.
+        val parts = h.ctx.getString(R.string.vm_uptime, "\u0000", "\u0000").split('\u0000')
+        val sentence = Regex("\\*\\*\\* " + Regex.escape(parts[0]) + "(.+)" + Regex.escape(parts[1]) + "(.+)" + Regex.escape(parts[2]))
+        val inWords = Regex("""\d+ (second|minute|hour)s?""")
+        h.waitFor { h.lines("*server*").any { sentence.matches(it) } }
+        val m = sentence.matchEntire(h.lines("*server*").first { sentence.matches(it) })!!
+        assertTrue(m.value, inWords.containsMatchIn(m.groupValues[1]) && inWords.containsMatchIn(m.groupValues[2]))
     }
 
     @Test

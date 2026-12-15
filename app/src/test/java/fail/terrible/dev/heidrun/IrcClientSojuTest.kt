@@ -241,7 +241,7 @@ class IrcClientSojuTest {
     }
 
     @Test
-    fun accountRequiredStopsReconnecting() {
+    fun accountRequiredIsAFailedLogin() {
         val h = soju()
         h.server.send(":srv FAIL * ACCOUNT_REQUIRED :Authentication required")
         h.await<IrcEvent.AuthFailed> { it.source == "ACCOUNT_REQUIRED" && it.reason == "Authentication required" }

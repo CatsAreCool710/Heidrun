@@ -47,6 +47,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 class SettingsStoreWritesTest {
     private fun repo() = SettingsRepository(ApplicationProvider.getApplicationContext())
 
+    /** Only sets up the next test, which checks: nothing here to assert. */
     @Test
     fun a_aWriteFromTheMainThreadIsLeftAsTheTestEnds() {
         CoroutineScope(Dispatchers.Main.immediate).launch { repo().setLastNetworkId("left") }

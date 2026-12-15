@@ -145,6 +145,26 @@ class VmConnectionTest : VmTest() {
         h.backFor(2)
     }
 
+    /** A login the server refused, which reconnecting would only repeat: the server's password, or none given where one is needed. */
+    private fun refusedLoginStopsReconnecting(refusal: String) {
+        val h = app()
+        h.server.send(refusal)
+        h.waitFor { h.netId in h.vm.authBlockedReconnect }
+        h.server.drop()
+        h.down()
+        h.idle(1500)
+        assertEquals(1, h.server.connections)
+        // Reconnecting yourself still works.
+        h.type("/reconnect")
+        h.backFor(2)
+    }
+
+    @Test
+    fun aRefusedServerPasswordStopsReconnecting() = refusedLoginStopsReconnecting(":srv 464 me :Password incorrect")
+
+    @Test
+    fun anAccountRequiredStopsReconnecting() = refusedLoginStopsReconnecting(":srv FAIL * ACCOUNT_REQUIRED :Authentication required")
+
     @Test
     fun losingItInTheBackgroundSaysSoOnce() {
         val h = app { copy(autoReconnectEnabled = false) }

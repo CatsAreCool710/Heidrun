@@ -60,11 +60,12 @@ class VmBlowfishTest : VmTest() {
         }
     }
 
+    /** FiSH has no check of its own on the key, so a wrong one reads as garbage: none of the words. */
     @Test
-    fun aWrongKeyReadsNothingUseful() {
+    fun aWrongKeyReadsNoneOfTheMessage() {
         val c = BlowfishCipher("other key".toByteArray())
-        val got = c.decrypt(fishlimEcb("sekrit key", "secret plans"), "#c", allowRepeat = true, sender = "bob")
-        assertTrue(got != "secret plans")
+        val got = c.decrypt(fishlimEcb("sekrit key", "secret plans"), "#c", allowRepeat = true, sender = "bob").orEmpty()
+        assertFalse(got, "secret" in got || "plans" in got)
     }
 
     @Test

@@ -106,7 +106,7 @@ class IrcCoreMoreTest {
     }
 
     @Test
-    fun aRefusedPasswordStopsReconnecting() {
+    fun aRefusedPasswordIsAFailedLogin() {
         val h = harness()
         h.server.send(":srv 464 me :Password incorrect, try again")
         h.await<IrcEvent.AuthFailed> { it.source == "PASS" && it.reason == "Password incorrect, try again" }

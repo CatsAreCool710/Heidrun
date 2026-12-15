@@ -445,8 +445,11 @@ class EncodingLineReader(
     /** How long auto-detection lasts: after it, the reader keeps the encoding it has. */
     private val detectionTimeoutMs: Long = 5L * 60_000L,
 ) {
-    /** The committed encoding used to decode lines. Only changes on lock-commit or [setEncoding]. */
-    private var currentEncoding: String = if (initialEncoding.equals("auto", ignoreCase = true)) {
+    /**
+     * The committed encoding used to decode lines. Only changes on lock-commit or [setEncoding].
+     * Volatile: the read loop sets it and the writer encodes what you send with it.
+     */
+    @Volatile private var currentEncoding: String = if (initialEncoding.equals("auto", ignoreCase = true)) {
         "UTF-8"
     } else {
         initialEncoding

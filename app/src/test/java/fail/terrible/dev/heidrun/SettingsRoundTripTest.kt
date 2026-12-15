@@ -243,6 +243,26 @@ class SettingsRoundTripTest {
     }
 
     @Test
+    fun theOldExitAliasGoesSoExitClosesHeidrun() {
+        // Saved as it came, /exit as /quit: it goes, so /exit is Heidrun's own Exit.
+        val old = SettingsJson.parseSettings(
+            """{"commandAliases":{"exit":"/quit ${'$'}*","bye":"/quit ${'$'}*"},"aliasDefaultsSeen":["bye","exit"]}""")
+        assertTrue(old.commandAliases.toString(), "exit" !in old.commandAliases)
+        assertEquals("/quit \$*", old.commandAliases["bye"])
+        assertTrue(DEFAULT_ALIASES.toString(), "exit" !in DEFAULT_ALIASES)
+        // Made your own since, as the same command, it's kept.
+        val mine = old.copy(commandAliases = old.commandAliases + ("exit" to "/quit \$*"))
+        assertEquals("/quit \$*", SettingsJson.parseSettings(SettingsJson.toSettingsJson(mine).toString()).commandAliases["exit"])
+    }
+
+    @Test
+    fun anExitAliasOfYourOwnStays() {
+        val changed = SettingsJson.parseSettings(
+            """{"commandAliases":{"exit":"/quit Laters"},"aliasDefaultsSeen":["exit"]}""")
+        assertEquals("/quit Laters", changed.commandAliases["exit"])
+    }
+
+    @Test
     fun theOldInviteSwitchCarriesOver() {
         assertEquals(ShownWhere.HERE, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":true}""").invitesShown)
         assertEquals(ShownWhere.SERVER, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":false}""").invitesShown)

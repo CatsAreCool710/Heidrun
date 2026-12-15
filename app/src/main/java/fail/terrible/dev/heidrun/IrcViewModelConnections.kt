@@ -1260,17 +1260,18 @@ fun IrcViewModel.rmreconnsCommand(key: String) {
 }
 
 /**
- * Heidrun's one way of ending: Exit in the menu and on the connection notification, and swiping
- * it away with Keep the connection alive off ([onSwipedAway]).
+ * Heidrun's one way of ending: Exit in the menu and on the connection notification, `/exit`, and
+ * swiping it away with Keep the connection alive off ([onSwipedAway]).
  *
- * Nothing reconnects or starts the service again meanwhile. Each network sends its QUIT with the
- * default quit message, waited for two seconds at most, so a dead connection doesn't hold it up.
+ * Nothing reconnects or starts the service again meanwhile. Each network sends its QUIT with
+ * [reason], as typed after `/exit`, or else the default quit message, waited for two seconds at
+ * most, so a dead connection doesn't hold it up.
  * Then the networks left disconnected, the log lines and the kept history are written out, the
  * service and every notification go, and [end] runs, which takes Heidrun out of Recents and ends
  * the process; a test puts its own. Not on the main thread, so a busy one doesn't hold it up.
  * Returns false, doing nothing, when an exit is already under way.
  */
-fun IrcViewModel.exitApp(end: () -> Unit = { endHeidrun() }): Boolean {
+fun IrcViewModel.exitApp(reason: String? = null, end: () -> Unit = { endHeidrun() }): Boolean {
     if (!exiting.compareAndSet(false, true)) return false
     appExitRequested = true
 
@@ -1290,7 +1291,7 @@ fun IrcViewModel.exitApp(end: () -> Unit = { endHeidrun() }): Boolean {
     takeDownForExit()
 
     // Then disconnect everything.
-    val quitting = disconnectAll()
+    val quitting = disconnectAll(reason)
     appScope.launch {
         withTimeoutOrNull(2_000L) { quitting.forEach { it.join() } }
         // None is wanted connected now, written before the process ends, or the next start would
@@ -1331,11 +1332,12 @@ internal fun IrcViewModel.endHeidrun() {
 }
 
 /**
- * Disconnects every network, each sending its QUIT; the jobs doing it, to wait for. One waiting
- * to reconnect has no connection left to close, and is stopped too, or it would come back.
+ * Disconnects every network, each sending its QUIT, with [reason] or the default quit message; the
+ * jobs doing it, to wait for. One waiting to reconnect has no connection left to close, and is
+ * stopped too, or it would come back.
  */
-fun IrcViewModel.disconnectAll(): List<kotlinx.coroutines.Job> =
-    (runtimes.keys.toSet() + desiredConnected).map { disconnectNetwork(it) }
+fun IrcViewModel.disconnectAll(reason: String? = null): List<kotlinx.coroutines.Job> =
+    (runtimes.keys.toSet() + desiredConnected).map { disconnectNetwork(it, reasonOverride = reason) }
 
 /**
  * Seconds to wait before retry [attempt], 1 being the first, with the Reconnect interval

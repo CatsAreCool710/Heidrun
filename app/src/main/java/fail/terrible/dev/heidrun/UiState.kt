@@ -974,7 +974,6 @@ val DEFAULT_ALIASES: Map<String, String> = linkedMapOf(
     "nicks" to "/names \$*",
     "m" to "/msg \$*",
     "leave" to "/part \$*",
-    "exit" to "/quit \$*",
     "bye" to "/quit \$*",
     "signoff" to "/quit \$*",
     "umode" to "/mode \$me \$*",

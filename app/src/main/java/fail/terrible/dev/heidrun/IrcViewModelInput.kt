@@ -1325,6 +1325,13 @@ private suspend fun IrcViewModel.runSingleInput(
                     scriptEngine.runCommand(cmd, cmdLine.substringAfter(' ', "").trim(), netId, bufferName)
                     return
                 }
+                // /exit closes Heidrun, as Exit in More actions does, quitting every network with
+                // the reason typed, as typed, or the default quit message. Here, after aliases and
+                // script commands, so an /exit of your own runs instead.
+                if (cmd == "exit") {
+                    exitApp(reason = cmdLine.substringAfter(' ', "").trim().takeIf { it.isNotBlank() })
+                    return
+                }
                 if (c == null || !connected) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return

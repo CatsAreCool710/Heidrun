@@ -518,6 +518,42 @@ class VmConnectionMoreTest : VmTest() {
     }
 
     @Test
+    fun typingExitEndsHeidrunAsExitDoes() {
+        val h = app { copy(quitMessage = "bye") }
+        org.robolectric.shadows.ShadowProcess.clearKilledProcesses()
+        val task = org.robolectric.shadows.ShadowAppTask.newInstance()
+        shadowOf(h.ctx.getSystemService(android.app.ActivityManager::class.java)).setAppTasks(listOf(task))
+        h.vm.sendInput("/exit", h.vm.bufKey(h.netId, "*server*"))
+        h.server.expect { it == "QUIT :bye" }
+        h.waitFor { org.robolectric.shadows.ShadowProcess.wasKilled(android.os.Process.myPid()) }
+        assertTrue(org.robolectric.shadow.api.Shadow.extract<org.robolectric.shadows.ShadowAppTask>(task).isFinishedAndRemoved)
+        assertTrue(h.vm.desiredConnected.isEmpty())
+        assertEquals(emptyList<String>(), h.notifications())
+    }
+
+    @Test
+    fun aReasonTypedAfterExitIsTheQuitMessage() {
+        val h = app { copy(quitMessage = "bye") }
+        org.robolectric.shadows.ShadowProcess.clearKilledProcesses()
+        h.vm.sendInput("/exit Back after the \$weekend", h.vm.bufKey(h.netId, "*server*"))
+        // Sent as typed, as /quit sends it.
+        h.server.expect { it == "QUIT :Back after the \$weekend" }
+        h.waitFor { org.robolectric.shadows.ShadowProcess.wasKilled(android.os.Process.myPid()) }
+    }
+
+    @Test
+    fun anExitAliasOfYourOwnRunsInstead() {
+        val h = app { copy(commandAliases = commandAliases + ("exit" to "/echo not yet")) }
+        org.robolectric.shadows.ShadowProcess.clearKilledProcesses()
+        h.vm.sendInput("/exit", h.vm.bufKey(h.netId, "*server*"))
+        h.waitFor { h.lines("*server*").any { "not yet" in it } }
+        h.idle(500)
+        assertFalse(h.vm.exiting.get())
+        assertFalse(org.robolectric.shadows.ShadowProcess.wasKilled(android.os.Process.myPid()))
+        assertTrue(h.registered())
+    }
+
+    @Test
     fun whatCountsAsTheLocalNetwork() {
         val h = app()
         for (lan in listOf("192.168.1.5", "10.0.0.1", "172.16.4.4", "[fe80::1%wlan0]", "fd00::1", "printer.local", "printer.local."))

@@ -53,6 +53,9 @@ internal object SettingsJson {
     private fun aliasesSeen(o: JSONObject): Set<String> =
         o.strings("aliasDefaultsSeen")?.filter { it.isNotBlank() }?.toSet() ?: emptySet()
 
+    /** The default alias /exit had, as /quit, before /exit was Exit. */
+    private const val OLD_EXIT_ALIAS = "/quit \$*"
+
     // Settings JSON
     internal fun parseSettings(json: String?): UiSettings {
         if (json.isNullOrBlank()) return UiSettings()
@@ -475,10 +478,15 @@ internal object SettingsJson {
                         }
                     }
                 } ?: emptyMap()).let { mine ->
+                    // /exit was a default alias for /quit before it was Heidrun's own Exit: still as it
+                    // came, it goes, once, so /exit closes Heidrun. One changed is yours, and stays.
+                    if ("exit" in aliasesSeen(o) && mine["exit"] == OLD_EXIT_ALIAS) mine - "exit" else mine
+                }.let { mine ->
                     // A default alias not offered before is added once; one removed since stays removed.
                     mine + fail.terrible.dev.heidrun.DEFAULT_ALIASES.filterKeys { it !in aliasesSeen(o) && it !in mine }
                 },
-                aliasDefaultsSeen = aliasesSeen(o) + fail.terrible.dev.heidrun.DEFAULT_ALIASES.keys,
+                // Without "exit", which is no longer a default, so an /exit alias made since is kept.
+                aliasDefaultsSeen = aliasesSeen(o) - "exit" + fail.terrible.dev.heidrun.DEFAULT_ALIASES.keys,
             )
         } catch (_: Throwable) {
             UiSettings()

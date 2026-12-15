@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">Deine Änderungen an %1$s sind nicht gespeichert.</string>
     <string name="editor_discard">Verwerfen</string>
     <string name="editor_keep_editing">Weiter bearbeiten</string>
+    <string name="editor_changes_restored">Nicht gespeicherte Änderungen wiederhergestellt</string>
+    <string name="editor_keep_restored">Behalten</string>
     <string name="scripts_paste_title">Skript einfügen</string>
     <string name="scripts_name_hint">Name (.%1$s)</string>
     <string name="scripts_source">Quelltext</string>

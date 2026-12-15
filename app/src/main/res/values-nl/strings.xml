@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">Je wijzigingen in %1$s zijn niet opgeslagen.</string>
     <string name="editor_discard">Weggooien</string>
     <string name="editor_keep_editing">Verder bewerken</string>
+    <string name="editor_changes_restored">Niet-opgeslagen wijzigingen teruggezet</string>
+    <string name="editor_keep_restored">Bewaren</string>
     <string name="scripts_paste_title">Een script plakken</string>
     <string name="scripts_name_hint">Naam (.%1$s)</string>
     <string name="scripts_source">Broncode</string>

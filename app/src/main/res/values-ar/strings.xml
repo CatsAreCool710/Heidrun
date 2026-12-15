@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">لم تُحفظ تغييراتك على %1$s.</string>
     <string name="editor_discard">تجاهل</string>
     <string name="editor_keep_editing">متابعة التعديل</string>
+    <string name="editor_changes_restored">استُعيدت التغييرات غير المحفوظة</string>
+    <string name="editor_keep_restored">إبقاء</string>
     <string name="scripts_paste_title">لصق سكربت</string>
     <string name="scripts_name_hint">الاسم (.%1$s)</string>
     <string name="scripts_source">الكود المصدري</string>

@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">Zmiany w %1$s nie zostały zapisane.</string>
     <string name="editor_discard">Odrzuć</string>
     <string name="editor_keep_editing">Edytuj dalej</string>
+    <string name="editor_changes_restored">Przywrócono niezapisane zmiany</string>
+    <string name="editor_keep_restored">Zachowaj</string>
     <string name="scripts_paste_title">Wklej skrypt</string>
     <string name="scripts_name_hint">Nazwa (.%1$s)</string>
     <string name="scripts_source">Kod źródłowy</string>

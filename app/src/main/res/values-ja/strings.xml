@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">%1$s への変更は保存されていません。</string>
     <string name="editor_discard">破棄</string>
     <string name="editor_keep_editing">編集を続ける</string>
+    <string name="editor_changes_restored">保存されていない変更を復元しました</string>
+    <string name="editor_keep_restored">残す</string>
     <string name="scripts_paste_title">スクリプトを貼り付け</string>
     <string name="scripts_name_hint">名前 (.%1$s)</string>
     <string name="scripts_source">ソース</string>

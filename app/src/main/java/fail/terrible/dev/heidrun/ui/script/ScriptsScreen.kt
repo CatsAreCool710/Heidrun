@@ -74,6 +74,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -125,11 +126,16 @@ fun ScriptsScreen(
     onInstallLink: (String) -> Unit = {},
     onAddRepo: (String) -> Unit = {},
     onRemoveRepo: (String) -> Unit = {},
+    /** A script's unsaved text, kept for when Android ends Heidrun with the editor open; null when none. */
+    draftFor: (name: String) -> String? = { null },
+    onKeepDraft: (name: String, text: String) -> Unit = { _, _ -> },
+    onDropDraft: (name: String) -> Unit = {},
 ) {
     var pasting by remember { mutableStateOf(false) }
     var naming by remember { mutableStateOf(false) }
-    var browsing by remember { mutableStateOf(false) }
-    var editingName by remember { mutableStateOf<String?>(null) }
+    // Kept when Android ends Heidrun, so the editor or Browse scripts opens again on return.
+    var browsing by rememberSaveable { mutableStateOf(false) }
+    var editingName by rememberSaveable { mutableStateOf<String?>(null) }
     // Removing deletes the file and what the script saved, so it's asked first, from the list
     // and from Browse scripts alike.
     var removing by remember { mutableStateOf<String?>(null) }
@@ -179,6 +185,9 @@ fun ScriptsScreen(
             onBack = { editingName = null },
             // Saving keeps the editor open: it says Saved, and shows a load error with its line.
             onSave = { src -> onPaste(editing, src) },
+            draft = remember(editing) { draftFor(editing) },
+            onKeepDraft = { text -> onKeepDraft(editing, text) },
+            onDropDraft = { onDropDraft(editing) },
         )
         return
     }

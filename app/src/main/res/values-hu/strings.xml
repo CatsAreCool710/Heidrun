@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">A(z) %1$s módosításai nincsenek mentve.</string>
     <string name="editor_discard">Elvetés</string>
     <string name="editor_keep_editing">Szerkesztés folytatása</string>
+    <string name="editor_changes_restored">Nem mentett módosítások visszaállítva</string>
+    <string name="editor_keep_restored">Megtartás</string>
     <string name="scripts_paste_title">Szkript beillesztése</string>
     <string name="scripts_name_hint">Név (.%1$s)</string>
     <string name="scripts_source">Forráskód</string>

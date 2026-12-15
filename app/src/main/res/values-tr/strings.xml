@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">%1$s üzerindeki değişiklikleriniz kaydedilmedi.</string>
     <string name="editor_discard">At</string>
     <string name="editor_keep_editing">Düzenlemeye devam et</string>
+    <string name="editor_changes_restored">Kaydedilmemiş değişiklikler geri yüklendi</string>
+    <string name="editor_keep_restored">Koru</string>
     <string name="scripts_paste_title">Betik yapıştır</string>
     <string name="scripts_name_hint">Ad (.%1$s)</string>
     <string name="scripts_source">Kaynak</string>

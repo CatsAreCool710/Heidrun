@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">Изменения в %1$s не сохранены.</string>
     <string name="editor_discard">Отменить</string>
     <string name="editor_keep_editing">Продолжить</string>
+    <string name="editor_changes_restored">Несохранённые изменения восстановлены</string>
+    <string name="editor_keep_restored">Оставить</string>
     <string name="scripts_paste_title">Вставить скрипт</string>
     <string name="scripts_name_hint">Имя (.%1$s)</string>
     <string name="scripts_source">Исходный код</string>

@@ -78,6 +78,23 @@ class ScriptStore(context: Context, private val ext: String = "js") {
 
     fun delete(name: String): Boolean = File(dir, sanitise(name)).delete()
 
+    /**
+     * Unsaved text from the editor, one file per script, in a folder of its own so a draft is
+     * never loaded as a script.
+     */
+    private val drafts: File = File(context.filesDir, "script_drafts")
+
+    fun readDraft(name: String): String? = File(drafts, sanitise(name)).takeIf { it.isFile }?.readText()
+
+    fun writeDraft(name: String, text: String) {
+        drafts.mkdirs()
+        File(drafts, sanitise(name)).writeText(text)
+    }
+
+    fun deleteDraft(name: String) {
+        File(drafts, sanitise(name)).delete()
+    }
+
     /** The name [name] is saved under. */
     fun fileName(name: String): String = sanitise(name)
 
@@ -277,6 +294,7 @@ class ScriptManager(
 
     fun remove(name: String) {
         store.delete(name)
+        store.deleteDraft(name)
         val real = ensureExt(name)
         prefs.edit()
             .putStringSet(KEY_DISABLED, disabledSet().apply { remove(name); remove(real) })
@@ -289,6 +307,13 @@ class ScriptManager(
 
     /** Source for an editor/preview. */
     fun read(name: String): String? = store.read(name)
+
+    /** [name]'s unsaved text from the editor, kept while Android may end Heidrun; null when there's none. */
+    fun readDraft(name: String): String? = store.readDraft(name)
+
+    fun writeDraft(name: String, text: String) = store.writeDraft(name, text)
+
+    fun deleteDraft(name: String) = store.deleteDraft(name)
 
     /** [name] as it's saved, with its extension and cleaned as the store cleans it. */
     private fun ensureExt(name: String): String = store.fileName(name)

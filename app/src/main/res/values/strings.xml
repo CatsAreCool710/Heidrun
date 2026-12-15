@@ -2861,6 +2861,8 @@
     <string name="editor_discard_body">Your changes to %1$s haven\'t been saved.</string>
     <string name="editor_discard">Discard</string>
     <string name="editor_keep_editing">Keep editing</string>
+    <string name="editor_changes_restored">Unsaved changes restored</string>
+    <string name="editor_keep_restored">Keep</string>
     <string name="scripts_paste_title">Paste a script</string>
     <string name="scripts_name_hint">Name (.%1$s)</string>
     <string name="scripts_source">Source</string>

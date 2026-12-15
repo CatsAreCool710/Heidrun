@@ -113,6 +113,9 @@ import fail.terrible.dev.heidrun.openLinkSource
 import fail.terrible.dev.heidrun.openListedLink
 import fail.terrible.dev.heidrun.otrNewKey
 import fail.terrible.dev.heidrun.readScript
+import fail.terrible.dev.heidrun.scriptDraft
+import fail.terrible.dev.heidrun.keepScriptDraft
+import fail.terrible.dev.heidrun.dropScriptDraft
 import fail.terrible.dev.heidrun.rejectDcc
 import fail.terrible.dev.heidrun.rejectDccChat
 import fail.terrible.dev.heidrun.reloadScripts
@@ -679,6 +682,9 @@ fun AppRoot(
                         onInstallLink = { vm.installScriptFromLink(it) },
                         onAddRepo = { vm.addScriptRepo(it) },
                         onRemoveRepo = { vm.removeScriptRepo(it) },
+                        draftFor = vm::scriptDraft,
+                        onKeepDraft = vm::keepScriptDraft,
+                        onDropDraft = vm::dropScriptDraft,
                     )
                 }
 

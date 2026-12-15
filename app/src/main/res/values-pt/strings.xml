@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">Suas alterações em %1$s não foram salvas.</string>
     <string name="editor_discard">Descartar</string>
     <string name="editor_keep_editing">Continuar editando</string>
+    <string name="editor_changes_restored">Alterações não salvas restauradas</string>
+    <string name="editor_keep_restored">Manter</string>
     <string name="scripts_paste_title">Colar um script</string>
     <string name="scripts_name_hint">Nome (.%1$s)</string>
     <string name="scripts_source">Código-fonte</string>

@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">Vos modifications de %1$s n\'ont pas été enregistrées.</string>
     <string name="editor_discard">Abandonner</string>
     <string name="editor_keep_editing">Continuer</string>
+    <string name="editor_changes_restored">Modifications non enregistrées restaurées</string>
+    <string name="editor_keep_restored">Conserver</string>
     <string name="scripts_paste_title">Coller un script</string>
     <string name="scripts_name_hint">Nom (.%1$s)</string>
     <string name="scripts_source">Code source</string>

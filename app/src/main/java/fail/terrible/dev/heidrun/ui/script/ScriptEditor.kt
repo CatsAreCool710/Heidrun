@@ -51,12 +51,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -87,6 +89,9 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.script.ScriptInfo
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
@@ -135,7 +140,9 @@ private fun errorLine(error: String?): Int? =
  * screen readers); a keyboard that doesn't autocorrect code; a status line, read out when it
  * changes, for "Where am I", saving, finding and going to lines; Go to line, Find with next
  * and previous, Undo and Redo, all in the menu and on keyboard shortcuts; a prompt before
- * unsaved changes are lost; and, when the script fails to load, Go to error.
+ * unsaved changes are lost; and, when the script fails to load, Go to error. Unsaved changes are
+ * kept in Heidrun's own storage as it goes to the background, where Android may end it, and
+ * offered back, to keep or discard, when the script is opened again.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -145,10 +152,21 @@ internal fun ScriptEditorScreen(
     info: ScriptInfo?,
     onBack: () -> Unit,
     onSave: (String) -> Unit,
+    /** Unsaved text kept from before, such as when Android ended Heidrun; null when there's none. */
+    draft: String? = null,
+    /** Keep [String], the text not yet saved, for when Android ends Heidrun. */
+    onKeepDraft: (String) -> Unit = {},
+    /** Forget the kept text: it's saved, discarded, or there's nothing unsaved. */
+    onDropDraft: () -> Unit = {},
 ) {
-    var value by remember(name) { mutableStateOf(TextFieldValue(initialSource)) }
+    val restored = draft?.takeIf { it != initialSource }
+    var value by remember(name) { mutableStateOf(TextFieldValue(restored ?: initialSource)) }
     var savedText by remember(name) { mutableStateOf(initialSource) }
     val dirty = value.text != savedText
+    // Changes brought back, until kept or discarded.
+    var offering by remember(name) { mutableStateOf(restored != null) }
+    // Left by choice: what's unsaved is gone, not kept.
+    val left = remember(name) { booleanArrayOf(false) }
     var wrap by remember { mutableStateOf(true) }
     var menu by remember { mutableStateOf(false) }
     var confirmDiscard by remember { mutableStateOf(false) }
@@ -214,9 +232,32 @@ internal fun ScriptEditorScreen(
     fun save() {
         onSave(value.text)
         savedText = value.text
+        offering = false
+        onDropDraft()
         say(savedMsg)
     }
-    fun leave() { if (dirty) confirmDiscard = true else onBack() }
+    fun leaveNow() {
+        left[0] = true
+        onDropDraft()
+        onBack()
+    }
+    fun leave() { if (dirty) confirmDiscard = true else leaveNow() }
+
+    // What isn't saved is kept as Heidrun goes to the background, where Android may end it, and as
+    // the editor goes without being left, such as for a notification's conversation.
+    val keepNow by rememberUpdatedState {
+        // Read from the text itself, which may have changed since the screen was last drawn.
+        if (!left[0]) { if (value.text != savedText) onKeepDraft(value.text) else onDropDraft() }
+    }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle, name) {
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) keepNow() }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            keepNow()
+        }
+    }
 
     BackHandler(enabled = true) { leave() }
 
@@ -256,6 +297,35 @@ internal fun ScriptEditorScreen(
                 .consumeWindowInsets(pad)
                 .imePadding()
         ) {
+            // Changes kept from before, such as when Android ended Heidrun, offered to keep or
+            // discard; said once as the editor opens.
+            if (offering) {
+                val restoredMsg = stringResource(R.string.editor_changes_restored)
+                val feedback = fail.terrible.dev.heidrun.ui.kit.LocalFeedback.current
+                LaunchedEffect(Unit) {
+                    kotlinx.coroutines.delay(400)
+                    feedback(restoredMsg)
+                }
+                Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(restoredMsg, style = MaterialTheme.typography.bodyMedium)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            KitButton(label = stringResource(R.string.editor_keep_restored), onClick = {
+                                offering = false
+                                runCatching { fieldFocus.requestFocus() }
+                            })
+                            KitButton(label = stringResource(R.string.editor_discard), onClick = {
+                                value = TextFieldValue(savedText)
+                                undo.clear()
+                                redo.clear()
+                                offering = false
+                                onDropDraft()
+                                runCatching { fieldFocus.requestFocus() }
+                            })
+                        }
+                    }
+                }
+            }
             // The status line: what the last command found, shown, and said as an announcement a
             // moment later. A live region was talked over: choosing Where am I or Read line closes
             // the menu, and the screen reader reads where focus lands instead.
@@ -421,7 +491,7 @@ internal fun ScriptEditorScreen(
             title = stringResource(R.string.editor_discard_title),
             onDismiss = { confirmDiscard = false },
             dismissLabel = stringResource(R.string.editor_keep_editing),
-            confirm = DialogAction(stringResource(R.string.editor_discard), destructive = true) { confirmDiscard = false; onBack() },
+            confirm = DialogAction(stringResource(R.string.editor_discard), destructive = true) { confirmDiscard = false; leaveNow() },
         ) {
             Text(stringResource(R.string.editor_discard_body, name))
         }

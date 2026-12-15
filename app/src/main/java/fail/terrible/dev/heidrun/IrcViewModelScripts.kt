@@ -692,6 +692,13 @@ fun IrcViewModel.reloadScripts() { beforeScriptReload(); scriptManager.reloadAll
 
 fun IrcViewModel.readScript(name: String): String? = scriptManager.read(name)
 
+/** [name]'s unsaved text from the editor, kept in case Android ends Heidrun; null when there's none. */
+fun IrcViewModel.scriptDraft(name: String): String? = runCatching { scriptManager.readDraft(name) }.getOrNull()
+
+fun IrcViewModel.keepScriptDraft(name: String, text: String) { runCatching { scriptManager.writeDraft(name, text) } }
+
+fun IrcViewModel.dropScriptDraft(name: String) { runCatching { scriptManager.deleteDraft(name) } }
+
 /** Called by the UI once the user has picked a file or declined. */
 fun IrcViewModel.scriptFilePickResult(uri: android.net.Uri?) {
     val cb = scriptPickCallback

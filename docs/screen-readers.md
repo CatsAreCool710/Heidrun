@@ -280,7 +280,7 @@ The script editor opens from **Edit** on a script, on the Scripts screen (Settin
 | Undo, Redo | Ctrl+Z, Ctrl+Y | Undo and redo, a word or a line at a time |
 | Wrap long lines | | On by default, so nothing hides off the edge |
 
-Save, or Ctrl+S, keeps the editor open and says "Saved". If the script then fails to load, the error appears at the top with **Go to error**, which moves to the line it names. Leaving with unsaved changes asks first.
+Save, or Ctrl+S, keeps the editor open and says "Saved". If the script then fails to load, the error appears at the top with **Go to error**, which moves to the line it names. Leaving with unsaved changes asks first. If Android closes Heidrun while there are unsaved changes, as it may in the background, they're kept on the phone, and when the script opens again Heidrun says "Unsaved changes restored", with **Keep** to go on with them and **Discard** to go back to the script as saved.
 
 On the Scripts screen, a script that's a game has a **Game** badge, read as part of its row. To write scripts and screens that work well with a screen reader, see [Accessible scripts](scripting-for-screen-readers.md).
 

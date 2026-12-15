@@ -2873,6 +2873,8 @@
     <string name="editor_discard_body">Tus cambios en %1$s no se han guardado.</string>
     <string name="editor_discard">Descartar</string>
     <string name="editor_keep_editing">Seguir editando</string>
+    <string name="editor_changes_restored">Cambios sin guardar recuperados</string>
+    <string name="editor_keep_restored">Conservar</string>
     <string name="scripts_paste_title">Pegar un script</string>
     <string name="scripts_name_hint">Nombre (.%1$s)</string>
     <string name="scripts_source">Código fuente</string>

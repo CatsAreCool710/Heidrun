@@ -64,7 +64,7 @@ class VmBufferCommandsTest : VmTest() {
     fun anAliasStillRunsInAllchan() {
         val h = app()
         for (c in listOf("#a", "#b")) h.join(c, "me", "bob")
-        h.type("/alias add wave /say hi all")
+        h.type("/alias add wave /say hi all", "#a")
         h.waitFor { "wave" in h.aliases() }
         h.type("/allchan /wave", "#a")
         h.sent { it == "PRIVMSG #a :hi all" }

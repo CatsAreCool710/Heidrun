@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">كلمات مرور الخادم وSASL والوكيل، وأمر تسجيل الدخول إلى الخدمات وأوامر الاتصال، مشفّرة بعبارة مرور. لا يمكن استعادتها إلا بها. وبدون ذلك تُستبعد، فتضيفها من جديد بعد الاستعادة.</string>
     <string name="backup_passphrase">عبارة المرور</string>
     <string name="backup_passphrase_confirm">أعد إدخال عبارة المرور</string>
+    <string name="backup_passphrase_again">أُغلق Heidrun أثناء اختيارك للملف، ولا تُحفظ عبارة المرور. اكتبها مرة أخرى لحفظ النسخة الاحتياطية مع كلمات المرور.</string>
     <string name="backup_passphrase_short">%1$d أحرف على الأقل.</string>
     <string name="backup_passphrase_mismatch">عبارتا المرور غير متطابقتين.</string>
     <string name="backup_export_action">تصدير</string>

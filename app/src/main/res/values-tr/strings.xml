@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">Sunucu, SASL ve proxy parolaları ile servis girişi ve bağlanınca çalışan komutlar, bir parola ifadesiyle şifrelenir. Yalnızca onunla geri yüklenebilirler. Bu olmadan dışarıda kalırlar ve geri yüklemeden sonra yeniden eklenir.</string>
     <string name="backup_passphrase">Parola ifadesi</string>
     <string name="backup_passphrase_confirm">Parola ifadesini tekrarla</string>
+    <string name="backup_passphrase_again">Dosyayı seçerken Heidrun kapandı ve parola ifadesi saklanmaz. Yedeği parolalarıyla kaydetmek için yeniden yazın.</string>
     <string name="backup_passphrase_short">En az %1$d karakter.</string>
     <string name="backup_passphrase_mismatch">Parola ifadeleri eşleşmiyor.</string>
     <string name="backup_export_action">Dışa aktar</string>

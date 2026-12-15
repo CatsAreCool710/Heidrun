@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">Паролі сервера, SASL і проксі, а також вхід у сервіси й команди під час підключення, зашифровані парольною фразою. Відновити їх можна лише з нею. Без цього їх не збережено, і після відновлення їх вводять знову.</string>
     <string name="backup_passphrase">Парольна фраза</string>
     <string name="backup_passphrase_confirm">Повторіть парольну фразу</string>
+    <string name="backup_passphrase_again">Heidrun було закрито, поки ви вибирали файл, і парольна фраза не зберігається. Введіть її знову, щоб зберегти резервну копію з паролями.</string>
     <string name="backup_passphrase_short">Щонайменше %1$d символів.</string>
     <string name="backup_passphrase_mismatch">Парольні фрази не збігаються.</string>
     <string name="backup_export_action">Експортувати</string>

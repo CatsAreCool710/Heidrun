@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">服务器、SASL 和代理密码，以及服务登录和连接时命令，使用口令加密。只能用该口令恢复。不选此项则不包含它们，恢复后需重新添加。</string>
     <string name="backup_passphrase">口令</string>
     <string name="backup_passphrase_confirm">再次输入口令</string>
+    <string name="backup_passphrase_again">选择文件时 Heidrun 被关闭了，口令不会保留。请再次输入，以保存包含密码的备份。</string>
     <string name="backup_passphrase_short">至少 %1$d 个字符。</string>
     <string name="backup_passphrase_mismatch">两次输入的口令不一致。</string>
     <string name="backup_export_action">导出</string>

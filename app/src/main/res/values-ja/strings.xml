@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">サーバー、SASL、プロキシのパスワードと、サービスへのログイン、接続時のコマンドをパスフレーズで暗号化します。復元にはそのパスフレーズが必要です。オフにすると含まれないため、復元後に入力し直します。</string>
     <string name="backup_passphrase">パスフレーズ</string>
     <string name="backup_passphrase_confirm">パスフレーズを再入力</string>
+    <string name="backup_passphrase_again">ファイルを選んでいる間に Heidrun が閉じられたため、パスフレーズは保持されていません。パスワードを含めてバックアップを保存するには、もう一度入力してください。</string>
     <string name="backup_passphrase_short">%1$d 文字以上。</string>
     <string name="backup_passphrase_mismatch">パスフレーズが一致しません。</string>
     <string name="backup_export_action">エクスポート</string>

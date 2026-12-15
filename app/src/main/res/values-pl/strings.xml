@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">Hasła serwera, SASL i proxy oraz logowanie do usług i polecenia po połączeniu, zaszyfrowane hasłem dostępu. Można je przywrócić tylko z nim. Bez tego zostaną pominięte i trzeba je dodać po przywróceniu.</string>
     <string name="backup_passphrase">Hasło dostępu</string>
     <string name="backup_passphrase_confirm">Powtórz hasło dostępu</string>
+    <string name="backup_passphrase_again">Heidrun został zamknięty podczas wybierania pliku, a hasło dostępu nie jest przechowywane. Wpisz je ponownie, aby zapisać kopię zapasową z hasłami.</string>
     <string name="backup_passphrase_short">Co najmniej %1$d znaków.</string>
     <string name="backup_passphrase_mismatch">Hasła dostępu się nie zgadzają.</string>
     <string name="backup_export_action">Eksportuj</string>

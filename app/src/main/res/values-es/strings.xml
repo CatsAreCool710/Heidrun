@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">Contraseñas del servidor, SASL y proxy, y el inicio de sesión en servicios y los comandos al conectar, cifrados con una frase de paso. Solo se pueden restaurar con ella. Sin esto, se omiten y se añaden de nuevo tras restaurar.</string>
     <string name="backup_passphrase">Frase de paso</string>
     <string name="backup_passphrase_confirm">Repetir frase de paso</string>
+    <string name="backup_passphrase_again">Heidrun se cerró mientras elegías el archivo, y la frase de paso no se guarda. Escríbela de nuevo para guardar la copia de seguridad con sus contraseñas.</string>
     <string name="backup_passphrase_short">Al menos %1$d caracteres.</string>
     <string name="backup_passphrase_mismatch">Las frases de paso no coinciden.</string>
     <string name="backup_export_action">Exportar</string>

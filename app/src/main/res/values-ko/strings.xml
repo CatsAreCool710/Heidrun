@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">서버, SASL, 프록시 비밀번호와 서비스 로그인, 연결 시 명령을 암호문구로 암호화합니다. 그 암호문구로만 복원할 수 있습니다. 끄면 빠지므로 복원 후 다시 추가합니다.</string>
     <string name="backup_passphrase">암호문구</string>
     <string name="backup_passphrase_confirm">암호문구 다시 입력</string>
+    <string name="backup_passphrase_again">파일을 선택하는 동안 Heidrun이 닫혀 암호문구가 남아 있지 않습니다. 비밀번호를 포함해 백업을 저장하려면 다시 입력하세요.</string>
     <string name="backup_passphrase_short">%1$d자 이상.</string>
     <string name="backup_passphrase_mismatch">암호문구가 일치하지 않습니다.</string>
     <string name="backup_export_action">내보내기</string>

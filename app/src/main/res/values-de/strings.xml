@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">Server-, SASL- und Proxy-Passwörter sowie Dienst-Anmeldung und Befehle beim Verbinden, mit einer Passphrase verschlüsselt. Sie lassen sich nur mit ihr wiederherstellen. Ohne dies fehlen sie und werden nach dem Wiederherstellen neu eingegeben.</string>
     <string name="backup_passphrase">Passphrase</string>
     <string name="backup_passphrase_confirm">Passphrase wiederholen</string>
+    <string name="backup_passphrase_again">Heidrun wurde geschlossen, während du die Datei ausgewählt hast, und die Passphrase wird nicht aufbewahrt. Gib sie erneut ein, um die Sicherung mit ihren Passwörtern zu speichern.</string>
     <string name="backup_passphrase_short">Mindestens %1$d Zeichen.</string>
     <string name="backup_passphrase_mismatch">Die Passphrasen stimmen nicht überein.</string>
     <string name="backup_export_action">Exportieren</string>

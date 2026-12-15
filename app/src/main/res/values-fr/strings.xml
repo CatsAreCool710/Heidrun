@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">Mots de passe du serveur, SASL et proxy, ainsi que la connexion aux services et les commandes à la connexion, chiffrés avec une phrase secrète. Ils ne peuvent être restaurés qu\'avec elle. Sans cette option, ils sont omis et à ressaisir après la restauration.</string>
     <string name="backup_passphrase">Phrase secrète</string>
     <string name="backup_passphrase_confirm">Répéter la phrase secrète</string>
+    <string name="backup_passphrase_again">Heidrun a été fermé pendant que vous choisissiez le fichier, et la phrase secrète n\'est pas conservée. Saisissez-la de nouveau pour enregistrer la sauvegarde avec ses mots de passe.</string>
     <string name="backup_passphrase_short">Au moins %1$d caractères.</string>
     <string name="backup_passphrase_mismatch">Les phrases secrètes ne correspondent pas.</string>
     <string name="backup_export_action">Exporter</string>

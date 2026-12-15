@@ -161,8 +161,13 @@ fun SettingsScreen(
 
     // Backup / restore state
     var showExportDialog by remember { mutableStateOf(false) }
-    // Held only between the export dialog and the file picker's answer.
+    // Held only between the export dialog and the file picker's answer, and never kept with the
+    // screen's saved state. If Heidrun is closed meanwhile, only that passwords were wanted is
+    // kept, and the passphrase is asked again for the file chosen, rather than the backup being
+    // written without them.
     var pendingExportPassphrase by remember { mutableStateOf<String?>(null) }
+    var exportWantsPasswords by rememberSaveable { mutableStateOf(false) }
+    var askPassphraseFor by rememberSaveable { mutableStateOf<String?>(null) }
     var showRestoreConfirmDialog by remember { mutableStateOf(false) }
     var pendingRestoreUri by remember { mutableStateOf<Uri?>(null) }
     var showBackupResultDialog by remember { mutableStateOf(false) }
@@ -208,8 +213,14 @@ fun SettingsScreen(
     val exportBackupLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json")
     ) { uri: Uri? ->
-        if (uri != null) onExportBackup(uri, pendingExportPassphrase)
+        val pass = pendingExportPassphrase
+        when {
+            uri == null -> {}
+            exportWantsPasswords && pass == null -> askPassphraseFor = uri.toString()
+            else -> onExportBackup(uri, pass)
+        }
         pendingExportPassphrase = null
+        exportWantsPasswords = false
     }
 
     val importBackupLauncher = rememberLauncherForActivityResult(
@@ -705,9 +716,24 @@ fun SettingsScreen(
             onExport = { passphrase ->
                 showExportDialog = false
                 pendingExportPassphrase = passphrase
+                exportWantsPasswords = passphrase != null
                 exportBackupLauncher.launchPicker(ctx, backupFileName)
             },
             onDismiss = { showExportDialog = false },
+        )
+    }
+    askPassphraseFor?.let { target ->
+        ExportBackupDialog(
+            again = true,
+            onExport = { passphrase ->
+                askPassphraseFor = null
+                onExportBackup(Uri.parse(target), passphrase)
+            },
+            // The file the picker made stays empty: it goes, rather than look like a backup.
+            onDismiss = {
+                askPassphraseFor = null
+                runCatching { android.provider.DocumentsContract.deleteDocument(ctx.contentResolver, Uri.parse(target)) }
+            },
         )
     }
 

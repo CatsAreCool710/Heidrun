@@ -54,10 +54,14 @@ import fail.terrible.dev.heidrun.ui.kit.KitDialog
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
 
-/** Asks whether the backup should carry the passwords, and for the passphrase that guards them. */
+/**
+ * Asks whether the backup should carry the passwords, and for the passphrase that guards them.
+ * [again]: the passphrase was asked before the file was chosen, and lost as Heidrun was closed
+ * meanwhile; it says so, with the passwords included to start with.
+ */
 @Composable
-fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () -> Unit) {
-    var include by remember { mutableStateOf(false) }
+fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () -> Unit, again: Boolean = false) {
+    var include by remember { mutableStateOf(again) }
     var pass by remember { mutableStateOf("") }
     var repeat by remember { mutableStateOf("") }
     val tooShort = pass.length < BackupCrypto.MIN_PASSPHRASE_LENGTH
@@ -81,6 +85,7 @@ fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () ->
             },
         ) { onExport(if (include) pass else null) },
     ) {
+        if (again) Text(stringResource(R.string.backup_passphrase_again))
         SwitchRow(
             label = stringResource(R.string.backup_include_passwords),
             checked = include,

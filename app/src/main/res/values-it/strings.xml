@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">Password del server, SASL e proxy, più l\'accesso ai servizi e i comandi alla connessione, cifrati con una passphrase. Si possono ripristinare solo con essa. Senza, vengono esclusi e vanno aggiunti di nuovo dopo il ripristino.</string>
     <string name="backup_passphrase">Passphrase</string>
     <string name="backup_passphrase_confirm">Ripeti la passphrase</string>
+    <string name="backup_passphrase_again">Heidrun è stato chiuso mentre sceglievi il file, e la passphrase non viene conservata. Digitala di nuovo per salvare il backup con le sue password.</string>
     <string name="backup_passphrase_short">Almeno %1$d caratteri.</string>
     <string name="backup_passphrase_mismatch">Le passphrase non coincidono.</string>
     <string name="backup_export_action">Esporta</string>

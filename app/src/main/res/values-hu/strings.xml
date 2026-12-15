@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">Szerver-, SASL- és proxyjelszavak, valamint a szolgáltatás-bejelentkezés és a csatlakozáskori parancsok, jelmondattal titkosítva. Csak azzal állíthatók vissza. Enélkül kimaradnak, és visszaállítás után újra meg kell adni őket.</string>
     <string name="backup_passphrase">Jelmondat</string>
     <string name="backup_passphrase_confirm">Jelmondat ismét</string>
+    <string name="backup_passphrase_again">A Heidrun bezárult, amíg a fájlt választottad, és a jelmondatot nem őrzi meg. Írd be újra, hogy a mentés a jelszavakkal együtt készüljön el.</string>
     <string name="backup_passphrase_short">Legalább %1$d karakter.</string>
     <string name="backup_passphrase_mismatch">A jelmondatok nem egyeznek.</string>
     <string name="backup_export_action">Exportálás</string>

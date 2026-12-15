@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">Server-, SASL- en proxywachtwoorden, en de dienstaanmelding en opdrachten bij verbinden, versleuteld met een wachtwoordzin. Ze kunnen alleen daarmee worden hersteld. Zonder dit blijven ze weg en voeg je ze na het terugzetten opnieuw toe.</string>
     <string name="backup_passphrase">Wachtwoordzin</string>
     <string name="backup_passphrase_confirm">Wachtwoordzin herhalen</string>
+    <string name="backup_passphrase_again">Heidrun werd gesloten terwijl je het bestand koos, en de wachtwoordzin wordt niet bewaard. Typ hem opnieuw om de back-up met de wachtwoorden op te slaan.</string>
     <string name="backup_passphrase_short">Minstens %1$d tekens.</string>
     <string name="backup_passphrase_mismatch">De wachtwoordzinnen komen niet overeen.</string>
     <string name="backup_export_action">Exporteren</string>

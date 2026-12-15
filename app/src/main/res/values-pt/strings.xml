@@ -3562,6 +3562,7 @@
     <string name="backup_include_passwords_desc">Senhas do servidor, SASL e proxy, e o login em serviços e os comandos ao conectar, criptografados com uma frase secreta. Só podem ser restaurados com ela. Sem isso, ficam de fora e são adicionados de novo após restaurar.</string>
     <string name="backup_passphrase">Frase secreta</string>
     <string name="backup_passphrase_confirm">Repetir a frase secreta</string>
+    <string name="backup_passphrase_again">O Heidrun foi fechado enquanto você escolhia o arquivo, e a frase secreta não é guardada. Digite-a de novo para salvar o backup com as senhas.</string>
     <string name="backup_passphrase_short">Pelo menos %1$d caracteres.</string>
     <string name="backup_passphrase_mismatch">As frases secretas não coincidem.</string>
     <string name="backup_export_action">Exportar</string>

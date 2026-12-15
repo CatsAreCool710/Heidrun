@@ -3549,6 +3549,7 @@
     <string name="backup_include_passwords_desc">Server, SASL and proxy passwords, and the services login and on-connect commands, encrypted with a passphrase. They can only be restored with it. Without this, they\'re left out, to be added again after restoring.</string>
     <string name="backup_passphrase">Passphrase</string>
     <string name="backup_passphrase_confirm">Repeat passphrase</string>
+    <string name="backup_passphrase_again">Heidrun was closed while you chose the file, and the passphrase isn\'t kept. Type it again to save the backup with its passwords.</string>
     <string name="backup_passphrase_short" tools:ignore="PluralsCandidate">At least %1$d characters.</string>
     <string name="backup_passphrase_mismatch">The passphrases don\'t match.</string>
     <string name="backup_export_action">Export</string>

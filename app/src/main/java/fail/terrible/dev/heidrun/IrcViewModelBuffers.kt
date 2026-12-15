@@ -1776,7 +1776,8 @@ internal fun IrcViewModel.append(
         !isBufferMuted(bufferKey) && !isHistory && alertFrom != null && !isFromMe &&
         (if (isPrivate) st.settings.notifyOnPrivateMessages else effectiveHighlight && st.settings.notifyOnHighlights)
     ) {
-        playAlertSound(if (isPrivate) AppSound.PRIVATE else mentionSound, alertFrom)
+        // A mention's only with Sound for mentions and highlight words on, as its notification's is.
+        if (isPrivate || st.settings.playSoundOnHighlight) playAlertSound(if (isPrivate) AppSound.PRIVATE else mentionSound, alertFrom)
         // Alerted for, so a push of the same message doesn't notify after.
         msgId?.let { fail.terrible.dev.heidrun.data.NotifiedMessages.claim(appContext, "msgid:$it") }
     }

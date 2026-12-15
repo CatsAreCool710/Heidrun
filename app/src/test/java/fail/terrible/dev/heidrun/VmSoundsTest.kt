@@ -262,4 +262,18 @@ class VmSoundsTest : VmTest() {
         h.hear(":bob!b@h PRIVMSG me :again")
         assertTrue(h.played(AppSound.PRIVATE))
     }
+    @Test
+    fun aMentionElsewhereIsQuietWithItsSoundOffAndNotificationsOffWhileOpen() {
+        // Sound for mentions and highlight words off: no sound, as there's none with a notification.
+        val h = app { copy(appSoundsEnabled = true, notifyWhileOpen = false, playSoundOnHighlight = false) }
+        h.join("#c", "alice")
+        h.join("#d", "alice")
+        h.look("#d")
+        h.clearSounds()
+        h.hear(":alice!a@h PRIVMSG #c :me: look")
+        assertFalse(h.played(AppSound.MENTION))
+        // Private messages have no such switch, and still sound.
+        h.hear(":alice!a@h PRIVMSG me :psst")
+        assertTrue(h.played(AppSound.PRIVATE))
+    }
 }

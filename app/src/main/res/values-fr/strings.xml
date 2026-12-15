@@ -2760,6 +2760,7 @@
     <string name="catalogue_sources">Dépôts et liens</string>
     <string name="catalogue_state_not_installed">non installé</string>
     <string name="catalogue_state_own">vous en avez un à vous de ce nom</string>
+    <string name="catalogue_state_other_repo">installé depuis un autre dépôt</string>
     <string name="catalogue_state_update">mise à jour disponible</string>
     <string name="catalogue_state_on">installé, activé</string>
     <string name="catalogue_state_off">installé, désactivé</string>
@@ -2790,6 +2791,7 @@
     <string name="catalogue_install_named">Installer %1$s</string>
     <string name="catalogue_install_link">Installer le script à cette adresse</string>
     <string name="catalogue_own_same_name">Vous avez votre propre script nommé %1$s, celui-ci ne le remplace donc pas.</string>
+    <string name="catalogue_other_repo">Votre %1$s vient d\'un autre dépôt : il n\'est donc ni mis à jour ni remplacé depuis %2$s.</string>
     <string name="catalogue_update">Mettre à jour vers %1$s</string>
     <string name="catalogue_update_edited">Mettre à jour vers %1$s en remplaçant vos modifications</string>
     <string name="catalogue_update_named">Mettre à jour %1$s vers %2$s</string>

@@ -2760,6 +2760,7 @@
     <string name="catalogue_sources">Tárolók és hivatkozások</string>
     <string name="catalogue_state_not_installed">nincs telepítve</string>
     <string name="catalogue_state_own">van saját ilyen nevű</string>
+    <string name="catalogue_state_other_repo">másik tárolóból telepítve</string>
     <string name="catalogue_state_update">frissítés érhető el</string>
     <string name="catalogue_state_on">telepítve, bekapcsolva</string>
     <string name="catalogue_state_off">telepítve, kikapcsolva</string>
@@ -2790,6 +2791,7 @@
     <string name="catalogue_install_named">%1$s telepítése</string>
     <string name="catalogue_install_link">Az ezen a címen lévő szkript telepítése</string>
     <string name="catalogue_own_same_name">Van saját %1$s nevű szkripted, ezért ez nem írja felül.</string>
+    <string name="catalogue_other_repo">A(z) %1$s nálad egy másik tárolóból származik, ezért a(z) %2$s nem frissíti és nem írja felül.</string>
     <string name="catalogue_update">Frissítés erre: %1$s</string>
     <string name="catalogue_update_edited">Frissítés erre: %1$s, a módosításaid felülírásával</string>
     <string name="catalogue_update_named">%1$s frissítése erre: %2$s</string>

@@ -2760,6 +2760,7 @@
     <string name="catalogue_sources">Repositories en links</string>
     <string name="catalogue_state_not_installed">niet geïnstalleerd</string>
     <string name="catalogue_state_own">je hebt er zelf een met deze naam</string>
+    <string name="catalogue_state_other_repo">geïnstalleerd uit een andere repository</string>
     <string name="catalogue_state_update">update beschikbaar</string>
     <string name="catalogue_state_on">geïnstalleerd, aan</string>
     <string name="catalogue_state_off">geïnstalleerd, uit</string>
@@ -2790,6 +2791,7 @@
     <string name="catalogue_install_named">%1$s installeren</string>
     <string name="catalogue_install_link">Het script op dat adres installeren</string>
     <string name="catalogue_own_same_name">Je hebt een eigen script met de naam %1$s, dus dit wordt er niet overheen geïnstalleerd.</string>
+    <string name="catalogue_other_repo">Jouw %1$s komt uit een andere repository, dus het wordt niet bijgewerkt of vervangen vanuit %2$s.</string>
     <string name="catalogue_update">Bijwerken naar %1$s</string>
     <string name="catalogue_update_edited">Bijwerken naar %1$s, je wijzigingen worden vervangen</string>
     <string name="catalogue_update_named">%1$s bijwerken naar %2$s</string>

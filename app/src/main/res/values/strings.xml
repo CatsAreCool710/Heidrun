@@ -2748,6 +2748,7 @@
     <string name="catalogue_sources">Repositories and links</string>
     <string name="catalogue_state_not_installed">not installed</string>
     <string name="catalogue_state_own">you have your own of this name</string>
+    <string name="catalogue_state_other_repo">installed from another repository</string>
     <string name="catalogue_state_update">update available</string>
     <string name="catalogue_state_on">installed, on</string>
     <string name="catalogue_state_off">installed, off</string>
@@ -2778,6 +2779,7 @@
     <string name="catalogue_install_named">Install %1$s</string>
     <string name="catalogue_install_link">Install the script at that address</string>
     <string name="catalogue_own_same_name">You have a script of your own called %1$s, so this one isn\'t installed over it.</string>
+    <string name="catalogue_other_repo">Your %1$s came from another repository, so it isn\'t updated or replaced from %2$s.</string>
     <string name="catalogue_update">Update to %1$s</string>
     <string name="catalogue_update_edited">Update to %1$s, replacing your edits</string>
     <string name="catalogue_update_named">Update %1$s to %2$s</string>

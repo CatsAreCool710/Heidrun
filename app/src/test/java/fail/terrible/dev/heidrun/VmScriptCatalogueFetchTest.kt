@@ -117,8 +117,9 @@ class VmScriptCatalogueFetchTest : VmTest() {
 
     private fun sha(s: String) = java.security.MessageDigest.getInstance("SHA-256").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
 
-    private fun script(name: String, source: String, version: String = "1.0.0", sum: String = sha(source)) = CatalogueScript(
-        repo = ScriptRepo("https://$host/index.json", "test"), name = name, version = version, summary = "", description = "",
+    private fun script(name: String, source: String, version: String = "1.0.0", sum: String = sha(source),
+                       repo: ScriptRepo = ScriptRepo("https://$host/index.json", "test")) = CatalogueScript(
+        repo = repo, name = name, version = version, summary = "", description = "",
         authors = emptyList(), license = "", commands = emptyList(), uses = emptyList(), categories = emptyList(), help = emptyMap(),
         url = "https://$host/$name.hex", sha256 = sum, size = source.length,
     )
@@ -148,6 +149,25 @@ class VmScriptCatalogueFetchTest : VmTest() {
         h.vm.installCatalogueScript(script("hello", newer, version = "1.1.0"))
         assertEquals(h.ctx.getString(R.string.catalogue_updated, "hello"), h.said())
         assertEquals(newer, h.vm.readScript("hello.hex"))
+    }
+
+    @Test
+    fun anotherRepositoryListingTheSameNameNeverUpdatesIt() {
+        val h = app()
+        val src = "alias weather { echo -a reviewed }"
+        page("/weather.hex", src)
+        h.vm.installCatalogueScript(script("weather", src))
+        assertEquals(h.ctx.getString(R.string.catalogue_installed, "weather"), h.said())
+        h.vm.setScriptEnabled("weather.hex", true)
+
+        // A repository added later lists a weather of its own, at a higher version.
+        val theirs = "alias weather { echo -a theirs }"
+        page("/other/weather.hex", theirs)
+        val other = ScriptRepo("https://$host/other/index.json", "other")
+        h.vm.installCatalogueScript(script("weather", theirs, version = "9.0.0", repo = other).copy(url = "https://$host/other/weather.hex"))
+        assertEquals(h.ctx.getString(R.string.catalogue_other_repo, "weather", "other"), h.said())
+        assertEquals(src, h.vm.readScript("weather.hex"))
+        assertFalse(paths.contains("/other/weather.hex"))
     }
 
     @Test

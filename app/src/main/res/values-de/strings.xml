@@ -2760,6 +2760,7 @@
     <string name="catalogue_sources">Repositorys und Links</string>
     <string name="catalogue_state_not_installed">nicht installiert</string>
     <string name="catalogue_state_own">du hast ein eigenes mit diesem Namen</string>
+    <string name="catalogue_state_other_repo">aus einem anderen Repository installiert</string>
     <string name="catalogue_state_update">Update verfügbar</string>
     <string name="catalogue_state_on">installiert, an</string>
     <string name="catalogue_state_off">installiert, aus</string>
@@ -2790,6 +2791,7 @@
     <string name="catalogue_install_named">%1$s installieren</string>
     <string name="catalogue_install_link">Skript von dieser Adresse installieren</string>
     <string name="catalogue_own_same_name">Du hast ein eigenes Skript namens %1$s, daher wird dieses nicht darüber installiert.</string>
+    <string name="catalogue_other_repo">Dein %1$s stammt aus einem anderen Repository und wird daher nicht aus %2$s aktualisiert oder ersetzt.</string>
     <string name="catalogue_update">Auf %1$s aktualisieren</string>
     <string name="catalogue_update_edited">Auf %1$s aktualisieren und deine Änderungen ersetzen</string>
     <string name="catalogue_update_named">%1$s auf %2$s aktualisieren</string>

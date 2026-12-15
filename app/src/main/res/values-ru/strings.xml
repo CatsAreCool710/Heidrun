@@ -2760,6 +2760,7 @@
     <string name="catalogue_sources">Репозитории и ссылки</string>
     <string name="catalogue_state_not_installed">не установлен</string>
     <string name="catalogue_state_own">у вас есть свой с таким именем</string>
+    <string name="catalogue_state_other_repo">установлен из другого репозитория</string>
     <string name="catalogue_state_update">доступно обновление</string>
     <string name="catalogue_state_on">установлен, включён</string>
     <string name="catalogue_state_off">установлен, выключен</string>
@@ -2790,6 +2791,7 @@
     <string name="catalogue_install_named">Установить %1$s</string>
     <string name="catalogue_install_link">Установить скрипт по этому адресу</string>
     <string name="catalogue_own_same_name">У вас есть свой скрипт %1$s, поэтому этот не устанавливается поверх.</string>
+    <string name="catalogue_other_repo">Ваш %1$s установлен из другого репозитория, поэтому он не обновляется и не заменяется из %2$s.</string>
     <string name="catalogue_update">Обновить до %1$s</string>
     <string name="catalogue_update_edited">Обновить до %1$s, заменив ваши правки</string>
     <string name="catalogue_update_named">Обновить %1$s до %2$s</string>

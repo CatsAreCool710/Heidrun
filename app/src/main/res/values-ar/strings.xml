@@ -2760,6 +2760,7 @@
     <string name="catalogue_sources">المستودعات والروابط</string>
     <string name="catalogue_state_not_installed">غير مثبّت</string>
     <string name="catalogue_state_own">لديك سكربت خاص بهذا الاسم</string>
+    <string name="catalogue_state_other_repo">مثبّت من مستودع آخر</string>
     <string name="catalogue_state_update">يتوفر تحديث</string>
     <string name="catalogue_state_on">مثبّت، مفعّل</string>
     <string name="catalogue_state_off">مثبّت، معطّل</string>
@@ -2790,6 +2791,7 @@
     <string name="catalogue_install_named">تثبيت %1$s</string>
     <string name="catalogue_install_link">ثبّت النص الموجود على ذلك العنوان</string>
     <string name="catalogue_own_same_name">لديك نص برمجي خاص بك باسم %1$s، لذا لن يُثبَّت هذا فوقه.</string>
+    <string name="catalogue_other_repo">جاء %1$s لديك من مستودع آخر، لذا لا يُحدَّث ولا يُستبدَل من %2$s.</string>
     <string name="catalogue_update">حدّث إلى %1$s</string>
     <string name="catalogue_update_edited">حدّث إلى %1$s مع استبدال تعديلاتك</string>
     <string name="catalogue_update_named">حدّث %1$s إلى %2$s</string>

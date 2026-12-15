@@ -25,6 +25,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -139,6 +140,29 @@ class ScriptCatalogueScreenTest {
         assertEquals(0, rule.onAllNodesWithText("translate").fetchSemanticsNodes().size)
         rule.onNodeWithText(str(R.string.catalogue_search)).performTextInput("zzz")
         listTo(str(R.string.catalogue_no_match)); rule.onNodeWithText(str(R.string.catalogue_no_match)).assertIsDisplayed()
+    }
+
+    @Test
+    fun anotherRepositorysScriptOfTheSameNameIsNoUpdate() {
+        val added = ScriptRepo("https://added.example/index.json", "added")
+        val theirs = script("rainbow", "text").copy(repo = added, version = "9.0.0")
+        rule.setContent {
+            ScriptCatalogueScreen(
+                state = ScriptCatalogueState(repos = listOf(repo, added), scripts = scripts + theirs),
+                installed = listOf(ScriptInfo("rainbow.hex", "hex", enabled = true, error = null, catalogueVersion = "1.0.0", catalogueRepo = repo.url)),
+                onBack = {}, onReload = {}, onInstall = { installs += it.name }, onInstallLink = {},
+                onAddRepo = {}, onRemoveRepo = {}, onToggle = { _, _ -> }, onRemove = {},
+                onUpdateAll = { list -> updated += list.map { it.name } },
+            )
+        }
+        assertEquals(0, rule.onAllNodesWithText(str(R.string.catalogue_updates_heading)).fetchSemanticsNodes().size)
+        // Its row says so, and its page, with no Update.
+        val row = hasText(str(R.string.catalogue_state_other_repo) + ", added", substring = true)
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(row)
+        rule.onNode(row).performClick()
+        rule.onNodeWithText(str(R.string.catalogue_other_repo, "rainbow", "added")).performScrollTo().assertIsDisplayed()
+        assertEquals(0, rule.onAllNodesWithContentDescription(str(R.string.catalogue_update_named, "rainbow", "9.0.0")).fetchSemanticsNodes().size)
+        assertEquals(emptyList<String>(), installs)
     }
 
     @Test

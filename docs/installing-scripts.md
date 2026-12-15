@@ -20,7 +20,9 @@ turns it on. A script that offers options of its
 own shows them under it, as switches or fields, once it's on.
 
 When a newer version is in the catalogue, Browse scripts offers **Update**. If you've edited the
-script since you installed it, the button says the update replaces your edits. A script of your own
+script since you installed it, the button says the update replaces your edits. A script is updated
+only from the repository it came from: another repository listing a script of the same name says yours
+came from another repository, and has no Update. A script of your own
 with the same name as one in the catalogue is never replaced. A script taken out of the catalogue says so,
 with the reason, both in Browse scripts and under it on the Scripts screen, so you can decide whether
 to keep it. For that, the Scripts screen reads the catalogue once when it opens, if you have a script from

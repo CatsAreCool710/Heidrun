@@ -2760,6 +2760,7 @@
     <string name="catalogue_sources">Repozytoria i linki</string>
     <string name="catalogue_state_not_installed">nie zainstalowany</string>
     <string name="catalogue_state_own">masz własny o tej nazwie</string>
+    <string name="catalogue_state_other_repo">zainstalowany z innego repozytorium</string>
     <string name="catalogue_state_update">dostępna aktualizacja</string>
     <string name="catalogue_state_on">zainstalowany, włączony</string>
     <string name="catalogue_state_off">zainstalowany, wyłączony</string>
@@ -2790,6 +2791,7 @@
     <string name="catalogue_install_named">Zainstaluj %1$s</string>
     <string name="catalogue_install_link">Zainstaluj skrypt spod tego adresu</string>
     <string name="catalogue_own_same_name">Masz własny skrypt o nazwie %1$s, więc ten go nie zastąpi.</string>
+    <string name="catalogue_other_repo">Twój %1$s pochodzi z innego repozytorium, więc nie jest aktualizowany ani zastępowany z %2$s.</string>
     <string name="catalogue_update">Zaktualizuj do %1$s</string>
     <string name="catalogue_update_edited">Zaktualizuj do %1$s, zastępując twoje zmiany</string>
     <string name="catalogue_update_named">Zaktualizuj %1$s do %2$s</string>

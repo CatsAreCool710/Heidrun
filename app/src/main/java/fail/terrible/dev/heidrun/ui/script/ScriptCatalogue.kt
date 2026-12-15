@@ -57,6 +57,7 @@ import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.announced
 import fail.terrible.dev.heidrun.ui.kit.tvInitialFocus
+import fail.terrible.dev.heidrun.updateSourceOf
 import fail.terrible.dev.heidrun.versionHigher
 
 /** The categories in the order they're listed; a repository's own come after them. */
@@ -185,10 +186,12 @@ private fun ScriptList(
         state.message?.let { m -> item(key = "message") { Text(m, color = MaterialTheme.colorScheme.primary, modifier = Modifier.announced(m)) } }
         if (state.loading) item(key = "loading") { Text(loading, modifier = Modifier.announced(loading)) }
         // Updates, near the top: all at once, but not over someone's edits, which are left to
-        // update one at a time with the warning that they'll be replaced.
+        // update one at a time with the warning that they'll be replaced. Each only from the
+        // repository it came from.
         val updates = state.scripts.mapNotNull { s ->
             installed.firstOrNull { it.name == "${s.name}.hex" }
-                ?.takeIf { it.catalogueVersion != null && versionHigher(s.version, it.catalogueVersion) }?.let { s to it.edited }
+                ?.takeIf { it.catalogueVersion != null && versionHigher(s.version, it.catalogueVersion) }
+                ?.takeIf { updateSourceOf(it, state.scripts) == s.repo.url }?.let { s to it.edited }
         }.distinctBy { it.first.name }
         val updatable = updates.filterNot { it.second }.map { it.first }
         if (updates.isNotEmpty()) {
@@ -249,7 +252,7 @@ private fun ScriptList(
                     val from = if (s.repo.official) null else s.repo.name
                     SectionRow(
                         label = s.name,
-                        summary = listOfNotNull(s.summary.takeIf { it.isNotBlank() }, stateText(s, mine), from).joinToString(", "),
+                        summary = listOfNotNull(s.summary.takeIf { it.isNotBlank() }, stateText(s, mine, state.scripts), from).joinToString(", "),
                         onClick = { onOpen(s) },
                         // The first heading it's under takes focus back, when it's under two.
                         takeFocus = returnTo == s.key() && c == order.first { it in cats(s) },
@@ -270,11 +273,15 @@ private fun ScriptList(
     }
 }
 
-/** Where a catalogue script stands here: not installed, someone's own of that name, an update, or on or off. */
+/**
+ * Where a catalogue script stands here: not installed, someone's own of that name, one of that
+ * name from another repository, an update, or on or off.
+ */
 @Composable
-private fun stateText(s: CatalogueScript, mine: ScriptInfo?): String = when {
+private fun stateText(s: CatalogueScript, mine: ScriptInfo?, listed: List<CatalogueScript>): String = when {
     mine == null -> stringResource(R.string.catalogue_state_not_installed)
     mine.catalogueVersion == null -> stringResource(R.string.catalogue_state_own)
+    updateSourceOf(mine, listed) != s.repo.url -> stringResource(R.string.catalogue_state_other_repo)
     versionHigher(s.version, mine.catalogueVersion) -> stringResource(R.string.catalogue_state_update)
     mine.enabled -> stringResource(R.string.catalogue_state_on)
     else -> stringResource(R.string.catalogue_state_off)
@@ -330,10 +337,12 @@ private fun ScriptPage(
         when {
             mine == null -> KitButton(label = stringResource(R.string.catalogue_install), onClick = { onInstall(s) },
                 description = stringResource(R.string.catalogue_install_named, s.name), loading = busy, enabled = state.installing == null)
-            // Someone's own script of the same name is never replaced from here.
+            // Someone's own script of the same name is never replaced from here, nor one from
+            // another repository.
             mine.catalogueVersion == null -> Text(stringResource(R.string.catalogue_own_same_name, s.name))
+            updateSourceOf(mine, state.scripts) != s.repo.url -> Text(stringResource(R.string.catalogue_other_repo, s.name, s.repo.name))
             else -> {
-                Text(stateText(s, mine))
+                Text(stateText(s, mine, state.scripts))
                 if (versionHigher(s.version, mine.catalogueVersion)) KitButton(
                     label = stringResource(if (mine.edited) R.string.catalogue_update_edited else R.string.catalogue_update, s.version),
                     onClick = { onInstall(s) }, description = stringResource(R.string.catalogue_update_named, s.name, s.version),

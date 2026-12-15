@@ -2760,6 +2760,7 @@
     <string name="catalogue_sources">仓库和链接</string>
     <string name="catalogue_state_not_installed">未安装</string>
     <string name="catalogue_state_own">你有同名的自建脚本</string>
+    <string name="catalogue_state_other_repo">从其他仓库安装</string>
     <string name="catalogue_state_update">有可用更新</string>
     <string name="catalogue_state_on">已安装，已开启</string>
     <string name="catalogue_state_off">已安装，已关闭</string>
@@ -2790,6 +2791,7 @@
     <string name="catalogue_install_named">安装 %1$s</string>
     <string name="catalogue_install_link">安装该地址上的脚本</string>
     <string name="catalogue_own_same_name">你已有名为 %1$s 的自用脚本，因此不会覆盖安装。</string>
+    <string name="catalogue_other_repo">你的 %1$s 来自其他仓库，因此不会从 %2$s 更新或覆盖。</string>
     <string name="catalogue_update">更新到 %1$s</string>
     <string name="catalogue_update_edited">更新到 %1$s，并替换你的修改</string>
     <string name="catalogue_update_named">将 %1$s 更新到 %2$s</string>

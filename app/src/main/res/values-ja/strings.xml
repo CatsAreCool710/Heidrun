@@ -2760,6 +2760,7 @@
     <string name="catalogue_sources">リポジトリとリンク</string>
     <string name="catalogue_state_not_installed">未インストール</string>
     <string name="catalogue_state_own">同じ名前の自作スクリプトがあります</string>
+    <string name="catalogue_state_other_repo">別のリポジトリからインストール済み</string>
     <string name="catalogue_state_update">更新あり</string>
     <string name="catalogue_state_on">インストール済み、オン</string>
     <string name="catalogue_state_off">インストール済み、オフ</string>
@@ -2790,6 +2791,7 @@
     <string name="catalogue_install_named">%1$s をインストール</string>
     <string name="catalogue_install_link">そのアドレスのスクリプトをインストール</string>
     <string name="catalogue_own_same_name">%1$s という自分のスクリプトがあるため、上書きインストールしません。</string>
+    <string name="catalogue_other_repo">インストール済みの %1$s は別のリポジトリから入れたものなので、%2$s から更新や上書きはしません。</string>
     <string name="catalogue_update">%1$s に更新</string>
     <string name="catalogue_update_edited">%1$s に更新（編集内容は置き換えられます）</string>
     <string name="catalogue_update_named">%1$s を %2$s に更新</string>

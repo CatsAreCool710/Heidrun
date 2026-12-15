@@ -19,6 +19,7 @@
 package fail.terrible.dev.heidrun
 
 import androidx.lifecycle.viewModelScope
+import fail.terrible.dev.heidrun.script.ScriptInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -125,6 +126,19 @@ internal fun versionHigher(a: String?, b: String?): Boolean {
     return false
 }
 
+/**
+ * The repository, by its index.json address, that the installed [mine] is updated from: the one it
+ * came from. For one installed before Heidrun kept that, Heidrun's own when it lists the script,
+ * else the only repository in [listed] that does. Null when none can be told, so another
+ * repository listing a script of the same name never replaces it.
+ */
+internal fun updateSourceOf(mine: ScriptInfo, listed: List<CatalogueScript>): String? {
+    mine.catalogueRepo?.let { return it }
+    val name = mine.name.removeSuffix(".hex")
+    val offering = listed.filter { it.name == name }.map { it.repo }.distinctBy { it.url }
+    return (offering.firstOrNull { it.official } ?: offering.singleOrNull())?.url
+}
+
 private fun sha256Hex(bytes: ByteArray): String =
     java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
@@ -221,6 +235,11 @@ fun IrcViewModel.updateCatalogueScripts(scripts: List<CatalogueScript>) {
 
 /** The install itself, saying how it went. */
 private suspend fun IrcViewModel.installFromCatalogue(script: CatalogueScript): String {
+    // A script from a catalogue is updated only from the repository it came from.
+    val mine = scriptManager.list().firstOrNull { it.name == "${script.name}.hex" && it.catalogueVersion != null }
+    if (mine != null && updateSourceOf(mine, _scriptCatalogue.value.scripts + script) != script.repo.url) {
+        return appContext.getString(R.string.catalogue_other_repo, script.name, script.repo.name)
+    }
     val result = withContext(Dispatchers.IO) { runCatching { fetchLimited(script.url, MAX_SCRIPT_BYTES) } }
     return result.fold(
         onSuccess = { bytes ->
@@ -229,7 +248,7 @@ private suspend fun IrcViewModel.installFromCatalogue(script: CatalogueScript): 
             } else {
                 beforeScriptReload()
                 val updating = scriptManager.read("${script.name}.hex") != null
-                scriptManager.installFromCatalogue(script.name, String(bytes, Charsets.UTF_8), script.version)
+                scriptManager.installFromCatalogue(script.name, String(bytes, Charsets.UTF_8), script.version, script.repo.url)
                 refreshScripts()
                 appContext.getString(if (updating) R.string.catalogue_updated else R.string.catalogue_installed, script.name)
             }

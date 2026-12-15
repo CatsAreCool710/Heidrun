@@ -2760,6 +2760,7 @@
     <string name="catalogue_sources">Depolar ve bağlantılar</string>
     <string name="catalogue_state_not_installed">yüklü değil</string>
     <string name="catalogue_state_own">bu adda kendi betiğin var</string>
+    <string name="catalogue_state_other_repo">başka bir depodan yüklendi</string>
     <string name="catalogue_state_update">güncelleme var</string>
     <string name="catalogue_state_on">yüklü, açık</string>
     <string name="catalogue_state_off">yüklü, kapalı</string>
@@ -2790,6 +2791,7 @@
     <string name="catalogue_install_named">%1$s yükle</string>
     <string name="catalogue_install_link">Bu adresteki betiği yükle</string>
     <string name="catalogue_own_same_name">%1$s adlı kendi betiğiniz var, bu yüzden bu onun üzerine yüklenmez.</string>
+    <string name="catalogue_other_repo">Sizdeki %1$s başka bir depodan geldi, bu yüzden %2$s üzerinden güncellenmez veya değiştirilmez.</string>
     <string name="catalogue_update">%1$s sürümüne güncelle</string>
     <string name="catalogue_update_edited">%1$s sürümüne güncelle, düzenlemelerinizin yerine geçer</string>
     <string name="catalogue_update_named">%1$s betiğini %2$s sürümüne güncelle</string>

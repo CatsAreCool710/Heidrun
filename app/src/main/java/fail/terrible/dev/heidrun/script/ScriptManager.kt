@@ -32,6 +32,11 @@ data class ScriptInfo(
     val catalogueVersion: String? = null,
     /** Changed since it came from the catalogue, so an update would replace someone's edits. */
     val edited: Boolean = false,
+    /**
+     * The index.json address of the repository it came from, which alone may update it; null for
+     * one not from a catalogue, or installed before Heidrun kept this.
+     */
+    val catalogueRepo: String? = null,
     /** What it is, from its header's @category lines (see scriptCategories). */
     val categories: List<String> = emptyList(),
     /** The switches its header offers (see scriptOptions), with how each is set now. */
@@ -108,23 +113,27 @@ class ScriptManager(
         prefs.getStringSet(KEY_DISABLED, emptySet())!!.toMutableSet()
 
     /**
-     * What the catalogue installed, per script: the version, and the SHA-256 of the source as it
-     * came, so a copy someone has edited since is told from one they haven't.
+     * What the catalogue installed, per script: the version, the SHA-256 of the source as it
+     * came, so a copy someone has edited since is told from one they haven't, and the repository
+     * it came from, which a record from before it was kept doesn't have.
      */
-    private fun catalogueRecord(name: String): Pair<String, String>? {
+    private fun catalogueRecord(name: String): Triple<String, String, String?>? {
         val v = prefs.getString(KEY_CATALOGUE_PREFIX + name, null) ?: return null
-        return v.substringBefore(' ') to v.substringAfter(' ', "")
+        val rest = v.substringAfter(' ', "")
+        return Triple(v.substringBefore(' '), rest.substringBefore(' '), rest.substringAfter(' ', "").ifEmpty { null })
     }
 
     /**
-     * Install [source] as [name] from the catalogue, at [version]: switched off when it's new, so
-     * it's read and turned on by choice; as it was when it's an update. Then reload.
+     * Install [source] as [name] from the catalogue, at [version], from the repository whose
+     * index.json is at [repo]: switched off when it's new, so it's read and turned on by choice;
+     * as it was when it's an update. Then reload.
      */
-    fun installFromCatalogue(name: String, source: String, version: String) {
+    fun installFromCatalogue(name: String, source: String, version: String, repo: String? = null) {
         val real = ensureExt(name)
         val isNew = store.read(real) == null
         store.write(real, source)
-        val ed = prefs.edit().putString(KEY_CATALOGUE_PREFIX + real, "$version ${sha256(source)}")
+        val record = "$version ${sha256(source)}" + if (repo != null) " $repo" else ""
+        val ed = prefs.edit().putString(KEY_CATALOGUE_PREFIX + real, record)
         if (isNew) ed.putStringSet(KEY_DISABLED, disabledSet().apply { add(real) })
         ed.apply()
         reloadAll()
@@ -177,6 +186,7 @@ class ScriptManager(
             val record = catalogueRecord(name)
             ScriptInfo(name, engine.scriptExtension, enabled = name !in disabled, error = errors[name],
                 catalogueVersion = record?.first, edited = record != null && record.second != sha256(source),
+                catalogueRepo = record?.third,
                 categories = scriptCategories(source), options = scriptOptions(source).map { o ->
                     if (o.kind == ScriptOption.Kind.SWITCH) o.copy(on = optionOn(name, o)) else o.copy(value = savedOption(name, o.name) ?: o.value)
                 })
@@ -286,7 +296,8 @@ class ScriptManager(
     companion object {
         const val PREFS = "heidrun_scripts"
         private const val KEY_DISABLED = "disabled"
-        // Per-script "catalogue:<name>" -> "<version> <sha256>" of what the catalogue installed.
+        // Per-script "catalogue:<name>" -> "<version> <sha256> <repository>" of what the catalogue
+        // installed; one saved before the repository was kept has only the first two.
         private const val KEY_CATALOGUE_PREFIX = "catalogue:"
         // The repositories someone added: a JSON array of {url, name}.
         private const val KEY_REPOS = "repos"

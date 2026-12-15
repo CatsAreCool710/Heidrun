@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun
 
+import fail.terrible.dev.heidrun.script.ScriptInfo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -102,6 +103,29 @@ class ScriptCatalogueTest : VmTest() {
         info = m.list().first { it.name == "mine.hex" }
         assertFalse(info.enabled)
         assertNull(info.catalogueVersion)
+    }
+
+    @Test
+    fun aScriptIsUpdatedOnlyFromTheRepositoryItCameFrom() {
+        val official = ScriptRepo("https://heidrun.example/index.json", "Heidrun scripts", official = true)
+        val added = ScriptRepo("https://added.example/index.json", "added")
+        val third = ScriptRepo("https://third.example/index.json", "third")
+        fun listed(vararg repos: ScriptRepo) = repos.map { r ->
+            parseCatalogue(index(script("weather")), r)!!.first.single()
+        }
+        val h = app()
+        val m = h.vm.scriptManager
+        m.installFromCatalogue("weather", "alias weather { }", "1.0.0", added.url)
+        val mine = m.list().single { it.name == "weather.hex" }
+        assertEquals(added.url, mine.catalogueRepo)
+        assertEquals(added.url, updateSourceOf(mine, listed(official, added)))
+
+        // Installed before the repository was kept: Heidrun's own when it lists it, else the only
+        // one that does, else none.
+        val old = ScriptInfo("weather.hex", "hex", enabled = true, error = null, catalogueVersion = "1.0.0")
+        assertEquals(official.url, updateSourceOf(old, listed(added, official)))
+        assertEquals(added.url, updateSourceOf(old, listed(added)))
+        assertNull(updateSourceOf(old, listed(added, third)))
     }
 
     @Test

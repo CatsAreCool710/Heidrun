@@ -88,7 +88,7 @@ fun MenuButton(
             label = label,
             onClick = { open = true },
             modifier = modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier)
-                .semantics { menuSemantics(open) { open = it } },
+                .opensMenu(open) { open = it },
             style = style,
             description = description,
         )
@@ -103,14 +103,18 @@ fun ActionsMenuButton(description: String, content: @Composable (close: () -> Un
     Box {
         IconButton(
             onClick = { open = true },
-            modifier = Modifier.focusHighlight().semantics { menuSemantics(open) { open = it } },
+            modifier = Modifier.focusHighlight().opensMenu(open) { open = it },
         ) { Icon(Icons.Default.MoreVert, contentDescription = description) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) { content { open = false } }
     }
 }
 
-/** A menu anchor's semantics: a drop-down, expandable or collapsible as it stands. */
-private fun androidx.compose.ui.semantics.SemanticsPropertyReceiver.menuSemantics(open: Boolean, set: (Boolean) -> Unit) {
+/**
+ * A button that opens a menu, read as a drop-down that is expanded or collapsed as [open] says,
+ * for a menu [MenuButton] and [ActionsMenuButton] can't be, such as one in the chat's top bar.
+ * Put it before the button's own click, and close the menu through [set].
+ */
+fun Modifier.opensMenu(open: Boolean, set: (Boolean) -> Unit): Modifier = semantics {
     role = Role.DropdownList
     if (open) collapse { set(false); true } else expand { set(true); true }
 }

@@ -115,6 +115,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.unit.Density
 import fail.terrible.dev.heidrun.ui.kit.SymbolIcon
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
+import fail.terrible.dev.heidrun.ui.kit.opensMenu
 
 /** The chat screen's top bar: the conversation's name, its status, and the actions and menus. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -439,6 +440,9 @@ internal fun ChatTopBar(
                         BarIconButton(
                             size = iconBtnSize,
                             onClick = { openMenu { onLauncherExpandedChange(true) } },
+                            modifier = Modifier.opensMenu(launcherExpanded) { open ->
+                                if (open) openMenu { onLauncherExpandedChange(true) } else onLauncherExpandedChange(false)
+                            },
                             initialFocus = false,
                         ) {
                             Icon(
@@ -466,6 +470,9 @@ internal fun ChatTopBar(
                     BarIconButton(
                         size = iconBtnSize,
                         onClick = { openMenu { onOverflowExpandedChange(true) } },
+                        modifier = Modifier.opensMenu(overflowExpanded) { open ->
+                            if (open) openMenu { onOverflowExpandedChange(true) } else onOverflowExpandedChange(false)
+                        },
                         initialFocus = false,
                     ) { SymbolIcon("⋮", stringResource(R.string.more_actions_button)) }
                     DropdownMenu(

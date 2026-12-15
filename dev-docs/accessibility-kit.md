@@ -12,7 +12,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 | `KitDialog`, `DialogAction`, `ConfirmDialog`, `InfoDialog`, `ChoiceDialog` | Every dialog, asking before what's hard to undo, and showing something with only Close | `ui/kit/KitDialogs.kt` |
 | `KitButton`, `ButtonStyle`, `StepButton`, `ActionRow` | Every button, a − or + that steps a value, and every row that does one thing | `ui/kit/KitButtons.kt` |
 | `KitField`, `KitNumberField`, `FieldKind`, `Modifier.fieldError` | Every text field, a whole number within a range, and the error of one that can't be a `KitField` | `ui/kit/KitFields.kt` |
-| `Heading`, `MenuButton`, `ActionsMenuButton` | Titles and menus | `ui/kit/KitStructure.kt` |
+| `Heading`, `MenuButton`, `ActionsMenuButton`, `opensMenu` | Titles and menus | `ui/kit/KitStructure.kt` |
 | `feedback()`, `LocalFeedback` | Telling the user what happened, from the view model or a screen | `IrcViewModelFeedback.kt`, `ui/kit/KitFeedback.kt` |
 | `readsAs()` | A tappable row's words on the row itself, so a screen reader reads them by character and word | `ui/kit/ScreenReader.kt` |
 | `readsAsBesideButtons()`, `saidByItsRow()` | The same for a row with buttons of its own inside, which stay stops of their own | `ui/kit/ScreenReader.kt` |
@@ -48,7 +48,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 
 **Section titles are headings.** `Heading`, so readers can jump between them. Don't put a heading inside a clickable row.
 
-**Menus say they're menus.** `MenuButton` and `ActionsMenuButton` are drop-downs with expand and collapse actions, read as "collapsed" or "expanded". Name the ⋮ button for its thing ("Actions for libera").
+**Menus say they're menus.** `MenuButton` and `ActionsMenuButton` are drop-downs with expand and collapse actions, read as "collapsed" or "expanded". Name the ⋮ button for its thing ("Actions for libera"). A button of another shape that opens a menu, as in the chat's top bar, takes `opensMenu`.
 
 **Every action can be reached without custom actions.** A row's custom actions (Pin, Close, Move up) are handy, but Jieshuo hides them unless the user turns them on, and not everyone hears "actions available". Each one must also be in a visible menu or screen.
 

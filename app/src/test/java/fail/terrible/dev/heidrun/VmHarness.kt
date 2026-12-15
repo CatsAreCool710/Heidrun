@@ -76,6 +76,11 @@ internal class VmHarness(
         // Heidrun on screen, with a screen reader on, so what it reads is announced.
         AppVisibility.isForeground = true
         AppVisibility.isActivityStarted = true
+        // Robolectric never creates a service it's asked to start, so a keep-alive start an
+        // earlier test in this process asked for would still look pending, and the connection
+        // notification would wait for that service to go before showing.
+        KeepAliveService.isRunning = false
+        KeepAliveService.startRequested = false
         shadowOf(ctx.getSystemService(AccessibilityManager::class.java)).setEnabled(true)
         val net = NetworkProfile(
             id = netId, name = "Test", host = "127.0.0.1", port = server.port,

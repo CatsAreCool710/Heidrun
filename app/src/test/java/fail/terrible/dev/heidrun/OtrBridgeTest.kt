@@ -122,6 +122,52 @@ class OtrBridgeTest {
         assertEquals(1, shownToBob.count { it.encrypted })
     }
 
+    /** Alice's [text] for bob, encrypted in pieces of [max], not yet sent. */
+    private fun piecesFor(text: String, max: Int = 300): List<String> = alice.encrypt("bob", text, max)!!.toList()
+
+    /**
+     * Pieces out of order, missing or malformed are dropped, as OTR says, with nothing shown and
+     * nothing thrown; the conversation carries on, and the message sent again in order is read.
+     */
+    @Test
+    fun fragmentsOutOfOrderOrMalformedAreDropped() {
+        startEncrypted()
+        val long = "word ".repeat(300).trim()
+        val parts = piecesFor(long)
+        assertTrue(parts.size > 2)
+        val shown = shownToBob.size
+        // The first missing, then all backwards.
+        for (p in parts.drop(1)) assertNull(bob.receive("alice", p))
+        for (p in parts.reversed()) assertNull(bob.receive("alice", p))
+        // A piece number of 0 or past the count, no ending comma, not numbers, too many pieces,
+        // a receiver tag that isn't a number, and nothing at all.
+        for (bad in listOf("?OTR,0,2,x,", "?OTR,3,2,x,", "?OTR,1,2,x", "?OTR,a,b,x,", "?OTR,1,99999,x,", "?OTR|zz|qq,1,2,x,", "?OTR|", "?OTR,")) {
+            assertNull(bad, bob.receive("alice", bad))
+        }
+        assertEquals(shown, shownToBob.size)
+        assertEquals(State.ENCRYPTED, bob.state("alice"))
+        // Whole and in order, it's read.
+        for (p in piecesFor(long)) bob.receive("alice", p)?.let { shownToBob += it }
+        assertEquals(OtrBridge.Received(long, encrypted = true), shownToBob.last())
+    }
+
+    /** An encrypted message cut short, or not one at all, shows nothing, says it couldn't be read, and throws nothing. */
+    @Test
+    fun aDamagedEncryptedMessageIsntShown() {
+        startEncrypted()
+        val whole = piecesFor("meet at noon", max = 10_000).single()
+        val shown = shownToBob.size
+        for (bad in listOf(whole.substring(0, whole.length / 2) + ".", "?OTR:AAMD.", "?OTR:!!!!.", "?OTR:")) {
+            assertNull(bad, bob.receive("alice", bad))
+        }
+        assertEquals(shown, shownToBob.size)
+        assertTrue(bobEvents.any { it is OtrEvent.Error })
+        assertEquals(State.ENCRYPTED, bob.state("alice"))
+        // The conversation carries on.
+        sendAliceToBob("still here")
+        assertEquals(OtrBridge.Received("still here", encrypted = true), shownToBob.last())
+    }
+
     @Test
     fun actionsTravelAsSlashMe() {
         startEncrypted()

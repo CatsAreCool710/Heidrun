@@ -60,6 +60,32 @@ class VmBlowfishTest : VmTest() {
         }
     }
 
+    /**
+     * A "+OK" line that isn't one, from anyone: bad base64, an IV with nothing after it, a length
+     * that isn't whole blocks, or characters outside fishlim's alphabet. It reads as nothing and
+     * throws nothing.
+     */
+    @Test
+    fun aDamagedLineReadsAsNothing() {
+        val c = BlowfishCipher("sekrit key".toByteArray())
+        fun b64(n: Int) = java.util.Base64.getEncoder().encodeToString(ByteArray(n) { it.toByte() })
+        val bad = listOf(
+            "+OK *", "+OK *!!!!", "+OK *" + b64(8), "+OK *" + b64(12), "+OK *" + b64(7), "+OK *" + b64(20),
+            "+OK ", "+OK abc", "+OK " + "!".repeat(12), "+OK " + "a".repeat(11), "+OK " + "\u00e9".repeat(12),
+        )
+        for (line in bad) assertEquals(line, null, c.decrypt(line, "#c", allowRepeat = true, sender = "bob"))
+    }
+
+    /** With a key, a damaged line from someone is shown as they sent it, not taken for their words. */
+    @Test
+    fun aDamagedLineWithAKeyIsShownAsSent() {
+        val h = app(network = { channel("#c", "bob") }, profile = { copy(autoJoin = listOf(fail.terrible.dev.heidrun.data.AutoJoinChannel("#c"))) })
+        h.waitFor { h.buffer("#c") != null }
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "sekrit key")
+        h.hear(":bob!b@h PRIVMSG #c :+OK *!!!!")
+        h.waitFor { h.lines("#c").any { it == "+OK *!!!!" } }
+    }
+
     /** FiSH has no check of its own on the key, so a wrong one reads as garbage: none of the words. */
     @Test
     fun aWrongKeyReadsNoneOfTheMessage() {

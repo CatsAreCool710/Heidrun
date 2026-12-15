@@ -21,9 +21,10 @@ package fail.terrible.dev.heidrun.ui
 import android.content.Context
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
@@ -44,7 +45,11 @@ class ChannelSettingsDialogTest {
     val rule = createComposeRule()
 
     private val ctx = ApplicationProvider.getApplicationContext<Context>()
-    private fun choice(id: Int) = rule.onNode(hasText(ctx.getString(id)) and isSelectable())
+    /**
+     * A length, as the kit's RadioGroup has it: a selectable row read as its words. The lengths
+     * are the dialog's first choices; others further down have an Off too.
+     */
+    private fun choice(id: Int) = rule.onAllNodes(hasContentDescription(ctx.getString(id)) and isSelectable()).onFirst()
 
     @Test
     fun aMuteForAWhileIsTheOneChosen() {

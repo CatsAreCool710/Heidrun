@@ -20,38 +20,25 @@
 package fail.terrible.dev.heidrun.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.TypingAlert
 import fail.terrible.dev.heidrun.data.ChannelPrefs
@@ -64,7 +51,6 @@ import fail.terrible.dev.heidrun.ui.kit.KitDialog
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.RadioGroup
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
-import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /**
  * Settings for one channel or query: muting its notifications, extra highlight words, and (for a
@@ -137,13 +123,17 @@ fun ChannelSettingsDialog(
         // The length chosen here is the one selected; a pause from before is said above, as its
         // length isn't kept.
         var length by remember { mutableStateOf<Long?>(null) }
-        Column(Modifier.selectableGroup()) {
-            ChoiceRow(stringResource(R.string.mute_off), selected = !muted && !timed) { muted = false; mutedUntil = 0L; length = null }
-            for ((res, ms) in MUTE_LENGTHS) {
-                ChoiceRow(stringResource(res), selected = timed && length == ms) { muted = false; mutedUntil = System.currentTimeMillis() + ms; length = ms }
+        // Off is 0 and Always -1; a length is its milliseconds. Choosing one starts the pause.
+        val lengths: List<Choice<Long?>> = listOf(Choice<Long?>(0L, stringResource(R.string.mute_off))) +
+            MUTE_LENGTHS.map { (res, ms) -> Choice<Long?>(ms, stringResource(res)) } +
+            Choice<Long?>(-1L, stringResource(R.string.mute_always))
+        RadioGroup(lengths, selected = if (muted) -1L else if (!timed) 0L else length, onSelect = { v ->
+            when (v) {
+                0L -> { muted = false; mutedUntil = 0L; length = null }
+                -1L -> { muted = true; mutedUntil = 0L; length = null }
+                else -> { muted = false; mutedUntil = System.currentTimeMillis() + (v ?: 0L); length = v }
             }
-            ChoiceRow(stringResource(R.string.mute_always), selected = muted) { muted = true; mutedUntil = 0L; length = null }
-        }
+        })
         // A private conversation notifies for every message already.
         if (isChannel) {
             SwitchRow(stringResource(R.string.channel_settings_notify_all), notifyAll, { notifyAll = it },
@@ -242,21 +232,3 @@ private val MUTE_LENGTHS = listOf(
 
 
 
-/**
- * A choice of how long to pause notifications. Choosing a length starts the pause rather than
- * being kept as the choice, so these aren't a [RadioGroup].
- */
-@Composable
-private fun ChoiceRow(label: String, selected: Boolean, onSelect: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .focusHighlight(RoundedCornerShape(8.dp))
-            .selectable(selected = selected, onClick = onSelect, role = Role.RadioButton)
-            .padding(vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = selected, onClick = null, modifier = Modifier.minimumInteractiveComponentSize())
-        Text(label, modifier = Modifier.padding(start = 8.dp))
-    }
-}

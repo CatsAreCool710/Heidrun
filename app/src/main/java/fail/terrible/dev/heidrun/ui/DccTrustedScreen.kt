@@ -41,7 +41,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
@@ -70,14 +69,13 @@ import fail.terrible.dev.heidrun.UiState
 import androidx.compose.ui.res.stringResource
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
-import fail.terrible.dev.heidrun.ui.kit.ChoiceMenuItem
+import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heidrun.ui.kit.ConfirmDialog
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.SymbolIcon
-import fail.terrible.dev.heidrun.ui.kit.dropdownSemantics
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 import fail.terrible.dev.heidrun.ui.kit.tvInitialFocus
 
@@ -94,7 +92,6 @@ fun DccTrustedScreen(
     val nets = state.networks
 
     var selectedNetId by remember { mutableStateOf(state.activeNetworkId ?: nets.firstOrNull()?.id ?: "") }
-    var netMenuExpanded by remember { mutableStateOf(false) }
 
     // Keep selection valid if networks change.
     LaunchedEffect(state.activeNetworkId, nets) {
@@ -151,29 +148,13 @@ fun DccTrustedScreen(
             }
 
             // Network selector
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                val netLabel = stringResource(R.string.ignore_network_label)
-                Text(netLabel, style = MaterialTheme.typography.titleSmall)
-                Spacer(Modifier.weight(1f))
-                // Read as a drop-down list named by its label, showing the network.
-                KitButton(label = selNet?.name ?: selectedNetId, onClick = { netMenuExpanded = true }, modifier = Modifier .dropdownSemantics(netLabel, selNet?.name ?: selectedNetId, netMenuExpanded) { netMenuExpanded = !netMenuExpanded })
-                DropdownMenu(expanded = netMenuExpanded, onDismissRequest = { netMenuExpanded = false }) {
-                    for (n in nets) {
-                        ChoiceMenuItem(
-                            text = { Text(n.name) },
-                            selected = n.id == selectedNetId,
-                            onClick = {
-                                selectedNetId = n.id
-                                netMenuExpanded = false
-                            }
-                        )
-                    }
-                }
-            }
+            ChoicePicker(
+                label = stringResource(R.string.ignore_network_label),
+                choices = nets.map { it.id to it.name },
+                current = selectedNetId,
+                shown = selNet?.name ?: selectedNetId,
+                onPick = { selectedNetId = it },
+            )
 
             HorizontalDivider()
 

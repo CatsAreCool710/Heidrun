@@ -34,7 +34,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -64,7 +63,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -114,13 +112,12 @@ import fail.terrible.dev.heidrun.DccTransferState
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
-import fail.terrible.dev.heidrun.ui.kit.ChoiceMenuItem
+import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
 import fail.terrible.dev.heidrun.ui.kit.SymbolIcon
-import fail.terrible.dev.heidrun.ui.kit.dropdownSemantics
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /** Green used for the completed state, matching the connected dot elsewhere. */
@@ -911,32 +908,12 @@ fun TransfersScreen(
                             if (sendNet == null) {
                                 Text(stringResource(R.string.transfers_no_network))
                             } else {
-                                var netMenu by remember { mutableStateOf(false) }
-                                val netLabel = stringResource(R.string.ignore_network_label)
-                                Row(
-                                    Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Text(netLabel)
-                                    Box {
-                                        // Read as a drop-down list named Network, showing the one used.
-                                        KitButton(
-                                            label = sendNet.name,
-                                            onClick = { netMenu = true },
-                                            modifier = Modifier.dropdownSemantics(netLabel, sendNet.name, netMenu) { netMenu = !netMenu },
-                                        )
-                                        DropdownMenu(expanded = netMenu, onDismissRequest = { netMenu = false }) {
-                                            for (n in connectedNets) {
-                                                ChoiceMenuItem(
-                                                    text = { Text(n.name) },
-                                                    selected = n.id == sendNet.id,
-                                                    onClick = { netMenu = false; sendNetPicked = n.id },
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
+                                ChoicePicker(
+                                    label = stringResource(R.string.ignore_network_label),
+                                    choices = connectedNets.map { it.id to it.name },
+                                    current = sendNet.id,
+                                    onPick = { sendNetPicked = it },
+                                )
                             }
                         }
                         item {
@@ -981,49 +958,17 @@ fun TransfersScreen(
 
                         if (dccEnabled) {
                             item {
-                                var modeMenu by remember { mutableStateOf(false) }
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Row(
-                                        Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        val modeLabel = stringResource(R.string.transfers_dcc_send_mode)
-                                        // The mode's translated name, as in the menu.
-                                        val modeText = stringResource(when (state.settings.dccSendMode) {
-                                            DccSendMode.AUTO -> R.string.transfers_dcc_auto
-                                            DccSendMode.ACTIVE -> R.string.transfers_dcc_active
-                                            DccSendMode.PASSIVE -> R.string.transfers_dcc_passive
-                                        })
-                                        Text(modeLabel)
-                                        Box {
-                                            KitButton(
-                                                label = modeText,
-                                                onClick = { modeMenu = true },
-                                                modifier = Modifier.dropdownSemantics(modeLabel, modeText, modeMenu) { modeMenu = !modeMenu },
-                                            )
-                                            DropdownMenu(
-                                                expanded = modeMenu,
-                                                onDismissRequest = { modeMenu = false },
-                                            ) {
-                                                ChoiceMenuItem(
-                                                    text = { Text(stringResource(R.string.transfers_dcc_auto)) },
-                                                    selected = state.settings.dccSendMode == DccSendMode.AUTO,
-                                                    onClick = { modeMenu = false; onSetDccSendMode(DccSendMode.AUTO) },
-                                                )
-                                                ChoiceMenuItem(
-                                                    text = { Text(stringResource(R.string.transfers_dcc_active)) },
-                                                    selected = state.settings.dccSendMode == DccSendMode.ACTIVE,
-                                                    onClick = { modeMenu = false; onSetDccSendMode(DccSendMode.ACTIVE) },
-                                                )
-                                                ChoiceMenuItem(
-                                                    text = { Text(stringResource(R.string.transfers_dcc_passive)) },
-                                                    selected = state.settings.dccSendMode == DccSendMode.PASSIVE,
-                                                    onClick = { modeMenu = false; onSetDccSendMode(DccSendMode.PASSIVE) },
-                                                )
-                                            }
-                                        }
-                                    }
+                                    ChoicePicker(
+                                        label = stringResource(R.string.transfers_dcc_send_mode),
+                                        choices = listOf(
+                                            DccSendMode.AUTO to stringResource(R.string.transfers_dcc_auto),
+                                            DccSendMode.ACTIVE to stringResource(R.string.transfers_dcc_active),
+                                            DccSendMode.PASSIVE to stringResource(R.string.transfers_dcc_passive),
+                                        ),
+                                        current = state.settings.dccSendMode,
+                                        onPick = { onSetDccSendMode(it) },
+                                    )
                                     Text(
                                         when (state.settings.dccSendMode) {
                                             DccSendMode.AUTO -> stringResource(R.string.transfers_dcc_auto_desc)

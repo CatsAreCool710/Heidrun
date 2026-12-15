@@ -19,6 +19,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Delete, in a network's details on the Networks screen, asks first, as it deletes the network with its saved passwords, encryption keys and client certificate.
 - Import file, on the Scripts screen, asks before a file replaces a script of the same name, and Paste refuses a name you already have, as New script does, instead of either replacing that script and your changes to it.
 - The Send page of File transfers says which network a file or DCC chat goes on, in a Network drop-down list of the connected networks, where it used whichever network was open without saying so.
+- Network, on the Ignore list and Trusted senders screens, and DCC send mode, on File transfers, are drop-down fields like Heidrun's other choices, rather than a button beside their name.
 - A conversation with one person is called a private conversation throughout, not a query: Query settings, in More actions, is Conversation settings, Open query, for a person in the nicklist, is Private message, and one opening is said as "New private conversation with alice".
 - Settings named for turning something on are named for what they are: Enable mIRC colours and Enable ANSI colours are mIRC colours and ANSI colours, Enable image & video previews is Image & video previews, Enable DCC is DCC, Enable logging is Keep text logs, as on the welcome screen, a network's Enable SASL is SASL login, and Set away while on, under Do not disturb, is Away during Do not disturb.
 ### Removed

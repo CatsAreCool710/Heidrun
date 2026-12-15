@@ -40,7 +40,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -78,7 +77,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -92,6 +90,7 @@ import androidx.compose.ui.unit.sp
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.script.ScriptInfo
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
+import fail.terrible.dev.heidrun.ui.kit.CheckMenuItem
 import fail.terrible.dev.heidrun.ui.kit.DialogAction
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.KitButton
@@ -240,11 +239,9 @@ internal fun ScriptEditorScreen(
                             DropdownMenuItem(text = { Text(stringResource(R.string.editor_find)) }, onClick = { close(); finding = true })
                             DropdownMenuItem(text = { Text(stringResource(R.string.editor_undo)) }, onClick = { close(); doUndo() })
                             DropdownMenuItem(text = { Text(stringResource(R.string.editor_redo)) }, onClick = { close(); doRedo() })
-                            DropdownMenuItem(
-                                // Its tick is a picture only: said as ticked or not.
-                                modifier = Modifier.semantics { toggleableState = androidx.compose.ui.state.ToggleableState(wrap) },
+                            CheckMenuItem(
                                 text = { Text(stringResource(R.string.editor_wrap)) },
-                                trailingIcon = { Checkbox(checked = wrap, onCheckedChange = null) },
+                                checked = wrap,
                                 onClick = { close(); wrap = !wrap },
                             )
                         }

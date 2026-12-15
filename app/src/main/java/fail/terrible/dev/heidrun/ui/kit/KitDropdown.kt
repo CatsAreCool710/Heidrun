@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun.ui.kit
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +39,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.text
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 
@@ -95,5 +98,23 @@ fun ChoiceMenuItem(
             }
         },
         modifier = Modifier.semantics { this.selected = selected },
+    )
+}
+
+/**
+ * An entry in a menu that turns something on or off, such as wrapping lines. Its box is a picture
+ * only: the entry is read as ticked or not, and choosing it turns it the other way.
+ */
+@Composable
+fun CheckMenuItem(
+    text: @Composable () -> Unit,
+    checked: Boolean,
+    onClick: () -> Unit,
+) {
+    DropdownMenuItem(
+        text = text,
+        onClick = onClick,
+        trailingIcon = { Checkbox(checked = checked, onCheckedChange = null) },
+        modifier = Modifier.semantics { toggleableState = ToggleableState(checked) },
     )
 }

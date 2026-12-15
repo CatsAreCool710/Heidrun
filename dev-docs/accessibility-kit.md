@@ -25,7 +25,8 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 | `focusHighlight`, `tvInitialFocus`, `Refocus`, `Modifier.announced`, `tellScreenReader` | Focus, where it starts and where it goes back to, text read as it appears, and saying what a tap did where nothing focused changes | `ui/kit/KitFocus.kt`, `ui/kit/KitAnnounce.kt` |
 | `KeyboardPanel`, `KeyboardPanelButton`, `deleteBeforeCursor`, `rememberTellAdded` | Anything shown in the keyboard's place under a field, such as the emoji, and the button by the field that switches between it and the keyboard | `ui/kit/KitKeyboardPanel.kt` |
 | `SymbolIcon` | A symbol drawn as an icon, with its spoken label | `ui/kit/KitSymbolIcon.kt` |
-| `secretTransformation`, `SecretToggle`, `dropdownSemantics`, `ChoiceMenuItem` | Used by the parts above, and by the few drop-downs a `ChoicePicker` can't be | `ui/kit/KitSecretField.kt`, `ui/kit/KitDropdown.kt` |
+| `CheckMenuItem` | An entry in a menu that turns something on or off, such as wrapping lines, read as ticked or not | `ui/kit/KitDropdown.kt` |
+| `secretTransformation`, `SecretToggle`, `dropdownSemantics`, `ChoiceMenuItem` | Used by the parts above | `ui/kit/KitSecretField.kt`, `ui/kit/KitDropdown.kt` |
 
 ## Rules
 
@@ -71,7 +72,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 
 **Compare names as the server does.** Nicks and channels are equal when the server says so: under rfc1459, `[` is `{`'s capital. Use `sameName`, `casefoldText` or `NetConnState.fold`, never `lowercase()` or `ignoreCase`, for a name a user typed or saved.
 
-**No exceptions.** Every dialog, switch row, button, text field, drop-down and chip is now the kit's. `AccessibilityKitTest` allows hand-built ones only in the kit's own files, and fails on any new one elsewhere; if one ever has to be left out, list it there by file, with why.
+**Few exceptions.** Every dialog, switch row, switch, box, radio button, button, text field, drop-down and chip is the kit's, Material's fully qualified names included. `AccessibilityKitTest` allows hand-built ones in the kit's own files and in a few others it lists by file, each with why: the full-screen log search and a script's own screen, which are pages rather than questions to answer; Add network's floating button; the script editor's code; and the chat's top bar's menus. It fails on any new one elsewhere; if one ever has to be left out, list it there, with why.
 
 ## Checking
 

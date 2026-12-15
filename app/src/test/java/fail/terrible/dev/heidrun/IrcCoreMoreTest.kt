@@ -404,4 +404,27 @@ class IrcCoreMoreTest {
         val order = List(3) { h.server.expect { it.startsWith("PRIVMSG") || it.startsWith("NAMES") } }
         assertEquals(listOf("PRIVMSG #c :typed 2", "PRIVMSG #c :from a script", "NAMES #bg"), order)
     }
+
+    @Test
+    fun capabilitiesChangingWhileOtherThreadsReadThemThrowNothing() {
+        // Not set as a bouncer, so whether it is one is read from the capabilities each time.
+        val h = harness(configure = { it.copy(isBouncer = false, sendPace = SendPace.OFF) })
+        // The read loop takes capabilities offered and withdrawn, as a server's CAP NEW and DEL,
+        // while this thread reads them as the writer and senders do.
+        val lines = (0 until 3_000).flatMap { listOf(":srv CAP me NEW :x$it=v", ":srv CAP me DEL :x$it") }
+        Thread { lines.forEach { h.server.send(it) } }.start()
+        var thrown: Throwable? = null
+        val deadline = System.currentTimeMillis() + 3_000
+        while (thrown == null && System.currentTimeMillis() < deadline) {
+            try {
+                h.client.isBouncer
+                h.client.hasCap("echo-message")
+                h.client.capValue("x1")
+                h.client.offeredCaps()
+            } catch (t: Throwable) {
+                thrown = t
+            }
+        }
+        assertNull(thrown)
+    }
 }

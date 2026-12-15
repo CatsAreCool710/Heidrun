@@ -436,7 +436,7 @@ class IrcClient(val config: IrcConfig) {
     // True once 001 (RPL_WELCOME) is received. After registration, 433 during pre-reg
     // IRCd's like Ergo sends the correct nick via 001 after SASL completes, so any
     // queued 433 responses for nicks tried before SASL finished should be ignored.
-    internal var registered = false
+    @Volatile internal var registered = false
 
     // Tracks where a WHOIS was invoked from so we can route the numeric replies back
     // to that buffer (instead of always dumping them in the server buffer). Insertion

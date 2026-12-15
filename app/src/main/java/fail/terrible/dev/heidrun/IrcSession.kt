@@ -113,7 +113,10 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
      */
     private var saslAuthFailedEmitted = false
 
-    private val serverCaps = mutableSetOf<String>()
+    // The capability sets are changed here, under the session's lock, and read without it from
+    // the writer and from whatever thread sends, so they're concurrent: a CAP NEW or DEL while
+    // another thread looks through them must not throw.
+    private val serverCaps: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /**
      * Ergo names a device by "account@device" in the SASL PLAIN login, to track what each one
@@ -121,7 +124,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
      * draft/persistence, which in practice means Ergo: another server would refuse the login.
      */
     private fun withErgoDevice(authcid: String): String = ergoDeviceAuthcid(authcid, config, serverCaps)
-    private val enabledCaps = mutableSetOf<String>()
+    private val enabledCaps: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /**
      * True once EmitSts has been produced from CAP LS for this session, so a multi-line
@@ -132,12 +135,12 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
 
     /**
      * Raw capability values from CAP LS / CAP NEW (name lowercased, value verbatim,
-     * null for valueless caps). Some caps are pure signals whose VALUE carries the
+     * empty for valueless caps, as a concurrent map holds no null). Some caps are pure signals whose VALUE carries the
      * configuration - sts (handled separately), sasl mechanism lists, and
      * draft/account-registration's flags (before-connect, email-required,
      * custom-account-name). Exposed via [capValue] for the command layer.
      */
-    private val capValues = mutableMapOf<String, String?>()
+    private val capValues = java.util.concurrent.ConcurrentHashMap<String, String>()
 
     /** True once the ISUPPORT request for draft/extended-isupport has been sent (ACKs arrive chunked). */
     private var isupportRequested = false
@@ -221,7 +224,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
             .split(',')
             .any { it.trim().substringBefore('=').lowercase() == "before-connect" }
 
-    fun capValue(name: String): String? = capValues[name.lowercase()]
+    fun capValue(name: String): String? = capValues[name.lowercase()]?.ifEmpty { null }
 
     /**
      * True when [name] was negotiated. Folded, because names are folded on the way in from
@@ -283,7 +286,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                 val t = tok.trim()
                 if (t.isEmpty()) continue
                 capValues[t.substringBefore('=').lowercase()] =
-                    if (t.contains('=')) t.substringAfter('=') else null
+                    if (t.contains('=')) t.substringAfter('=') else ""
             }
 
             // IRCv3 STS: `sts` always carries a value and must never be REQ'd - just
@@ -335,7 +338,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                 val t = tok.trim()
                 if (t.isEmpty()) continue
                 capValues[t.substringBefore('=').lowercase()] =
-                    if (t.contains('=')) t.substringAfter('=') else null
+                    if (t.contains('=')) t.substringAfter('=') else ""
             }
             // STS can also arrive via CAP NEW on a live connection (e.g. a secure
             // connection announcing or refreshing its policy after a services sync).

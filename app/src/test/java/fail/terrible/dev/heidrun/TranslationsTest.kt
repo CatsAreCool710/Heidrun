@@ -180,6 +180,61 @@ class TranslationsTest {
         assertEquals(emptyList<String>(), wrong)
     }
 
+    /**
+     * Each plural in a language has the same quantities as that language's others, "other" among
+     * them. Android falls back to "other" for a quantity left out, so one missing "other" throws for
+     * the counts that reach it, and a Russian plural missing "few" says 3 the way it says 5.
+     */
+    @Test
+    fun everyPluralHasItsLanguagesQuantities() {
+        val wrong = mutableListOf<String>()
+        for (dir in listOf(File(res, "values")) + locales) {
+            val byPlural = strings(dir).keys.filter { '#' in it }
+                .groupBy({ it.substringBefore('#') }, { it.substringAfter('#') }).mapValues { it.value.toSet() }
+            if (byPlural.isEmpty()) continue
+            // The quantities most of the language's plurals have.
+            val usual = byPlural.values.groupingBy { it }.eachCount().maxByOrNull { it.value }!!.key
+            for ((name, qs) in byPlural) {
+                if ("other" !in qs) wrong += "${dir.name}: $name has no other"
+                if (qs != usual) wrong += "${dir.name}: $name has ${qs.sorted()}, the language's others ${usual.sorted()}"
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    /**
+     * In a string formatted with arguments, a percent sign is a placeholder or written "%%": a lone
+     * one, as in "50 % de %1$s", throws in that language only.
+     */
+    @Test
+    fun aPercentSignInAFormattedStringIsDoubled() {
+        val wrong = mutableListOf<String>()
+        for (dir in listOf(File(res, "values")) + locales) {
+            for ((name, text) in strings(dir)) {
+                val en = base[name] ?: base[name.substringBefore('#') + "#other"] ?: continue
+                if (args(en).isEmpty()) continue
+                if ('%' in placeholder.replace(text.replace("%%", ""), "")) wrong += "${dir.name}: $name has a lone %"
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    /** A string array has as many items in each language as in English, so none is missing or out of place. */
+    @Test
+    fun stringArraysHaveEveryItem() {
+        fun arrays(dir: File): Map<String, Int> = dir.listFiles { f -> f.extension == "xml" }.orEmpty().flatMap { f ->
+            val root = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(f).documentElement
+            val nodes = root.getElementsByTagName("string-array")
+            (0 until nodes.length).map { i -> (nodes.item(i) as Element).let { it.getAttribute("name") to it.getElementsByTagName("item").length } }
+        }.toMap()
+        val english = arrays(File(res, "values"))
+        val wrong = locales.flatMap { dir ->
+            arrays(dir).filter { (name, n) -> english[name] != null && n != english[name] }
+                .map { (name, n) -> "${dir.name}: $name has $n items, English ${english[name]}" }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     @Test
     fun translationsTakeTheSameArguments() {
         val wrong = mutableListOf<String>()

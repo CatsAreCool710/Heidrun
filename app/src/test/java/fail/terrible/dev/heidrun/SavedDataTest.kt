@@ -30,7 +30,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.junit.After
@@ -159,5 +161,45 @@ class SavedDataTest {
         assertEquals(UiSettings(), read { r.settingsFlow.first() })
         // The networks of a first start, as with nothing saved.
         assertEquals(read { repo.networksFlow.first() }.map { it.id }, read { r.networksFlow.first() }.map { it.id })
+    }
+
+    private fun waitUntil(what: () -> Boolean) {
+        val until = System.currentTimeMillis() + 15_000
+        while (!what()) {
+            check(System.currentTimeMillis() < until) { "timed out waiting" }
+            Thread.sleep(20)
+        }
+    }
+
+    @Test
+    fun aChangeMadeAfterAFailedReadDoesntReplaceWhatsSaved() {
+        read { repo.updateSettings { it.copy(dccEnabled = true) } }
+        // The first read fails, as storage can for a moment; the file's fine after.
+        var failures = 1
+        val flaky = object : androidx.datastore.core.DataStore<androidx.datastore.preferences.core.Preferences> {
+            override val data = kotlinx.coroutines.flow.flow<androidx.datastore.preferences.core.Preferences> {
+                if (failures-- > 0) throw java.io.IOException("busy")
+                emitAll(store.data)
+            }
+            override suspend fun updateData(transform: suspend (androidx.datastore.preferences.core.Preferences) -> androidx.datastore.preferences.core.Preferences) =
+                store.updateData(transform)
+        }
+        val r = SettingsRepository(ctx, flaky)
+        val shown = java.util.concurrent.CopyOnWriteArrayList<UiSettings>()
+        val job = scope.launch { r.settingsFlow.collect { shown += it } }
+        try {
+            waitUntil { shown.isNotEmpty() }
+            // The defaults, as nothing could be read.
+            assertEquals(UiSettings(), shown.first())
+            // A change made from what's shown, as /set makes one, isn't saved over what's there.
+            runCatching { read { r.updateSettings { shown.first().copy(ctcpRepliesEnabled = !shown.first().ctcpRepliesEnabled) } } }
+            assertTrue(read { repo.settingsFlow.first() }.dccEnabled)
+            // What's saved comes through once it can be read, and changes are saved again.
+            waitUntil { shown.last().dccEnabled }
+            read { r.updateSettings { it.copy(dccEnabled = false) } }
+            assertFalse(read { repo.settingsFlow.first() }.dccEnabled)
+        } finally {
+            job.cancel()
+        }
     }
 }

@@ -100,16 +100,19 @@ if (s.nowPlayingEnabled) item(key = "np_announce") {
 }
 item(key = "extras_hdr_scripts") { SettingsSubheading(stringResource(R.string.settings_scripts)) }
 item(key = "set_45") {
+    val scripts = stringResource(R.string.settings_scripts)
+    val manage = stringResource(R.string.manage)
     Card(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.settings_scripts), style = MaterialTheme.typography.titleSmall)
+                Text(scripts, style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.settings_scripts_desc), style = MaterialTheme.typography.bodySmall)
             }
-            KitButton(label = stringResource(R.string.manage), onClick = onOpenScripts)
+            // Said with what it manages, so it isn't only "Manage" when moving from button to button.
+            KitButton(label = manage, onClick = onOpenScripts, description = "$manage, $scripts")
         }
     }
 }

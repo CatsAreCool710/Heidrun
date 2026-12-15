@@ -59,16 +59,19 @@ internal fun LazyListScope.privacySettings(
 ) {
 if (onePage) item(key = "hdr_PRIVACY") { OnePageHeader(SettingsCategory.PRIVACY) }
 item(key = "set_44") {
+    val ignoreList = stringResource(R.string.setting_ignore_list)
+    val manage = stringResource(R.string.manage)
     Card(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.setting_ignore_list), style = MaterialTheme.typography.titleSmall)
+                Text(ignoreList, style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.setting_ignore_list_desc), style = MaterialTheme.typography.bodySmall)
             }
-            KitButton(label = stringResource(R.string.manage), onClick = onOpenIgnoreList)
+            // Said with what it manages, so it isn't only "Manage" when moving from button to button.
+            KitButton(label = manage, onClick = onOpenIgnoreList, description = "$manage, $ignoreList")
         }
     }
 }

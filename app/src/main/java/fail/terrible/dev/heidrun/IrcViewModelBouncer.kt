@@ -536,8 +536,10 @@ internal fun IrcViewModel.deleteBouncerNetworkImpl(parentNetId: String, upstream
     val parent = st.networks.firstOrNull { it.id == parentNetId } ?: return
     val upstream = st.bouncerNetworks[parentNetId]?.get(upstreamId) ?: return
     val client = sojuControl(parentNetId) ?: return
+    // As soju, as the imported copies were made, when the Server type is left on Detect.
+    val asSoju = parent.withDetectedBouncer("soju")
     val profileIds = if (deleteProfiles) {
-        st.networks.filter { it.id != parentNetId && it.importsUpstream(parent, upstream) }.map { it.id }
+        st.networks.filter { it.id != parentNetId && it.importsUpstream(asSoju, upstream) }.map { it.id }
     } else emptyList()
     queueBouncerOp(parentNetId, BouncerOp("DELNETWORK", upstreamId, upstream.name ?: upstreamId, profileIds = profileIds))
     launchLogged { client.bouncerDeleteNetwork(upstreamId) }

@@ -154,6 +154,25 @@ class VmSojuNetworksTest : VmTest() {
     }
 
     @Test
+    fun deletingTakesTheImportedProfileWithTheTypeLeftOnDetect() {
+        // The Server type on Detect, as it starts: soju is found, and the imported copy is saved
+        // as soju.
+        val h = app(caps = "echo-message batch soju.im/bouncer-networks soju.im/bouncer-networks-notify")
+        h.waitFor { h.vm.state.value.connections[h.netId]?.detectedBouncer == "soju" }
+        h.network("1", "name=Libera;host=irc.libera.chat")
+        val parent = h.vm.state.value.networks.first { it.id == h.netId }
+        assertEquals(BouncerKind.NONE, parent.bouncerKind)
+        val imported = parent.copy(id = "imported", name = "Test – Libera", bouncerKind = BouncerKind.SOJU,
+            bouncerNetworkName = "Libera", bouncerNetworkId = "1")
+        h.suspending { h.repo.upsertNetwork(imported) }
+        h.waitFor { h.vm.state.value.networks.any { it.id == "imported" } }
+        h.vm.deleteBouncerNetwork(h.netId, "1", deleteProfiles = true)
+        h.sent { it == "BOUNCER DELNETWORK 1" }
+        h.hear(":srv BOUNCER DELNETWORK 1")
+        h.waitFor { h.vm.state.value.networks.none { it.id == "imported" } }
+    }
+
+    @Test
     fun notThroughSojuNothingIsSent() {
         val h = app()
         h.vm.addBouncerNetwork(h.netId, BouncerNetworkDraft(host = "irc.oftc.net"), importAfter = false)

@@ -42,7 +42,6 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -92,12 +91,12 @@ import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
+import fail.terrible.dev.heidrun.ui.kit.KitChip
 import fail.terrible.dev.heidrun.ui.kit.KitDialog
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
 import fail.terrible.dev.heidrun.ui.kit.announced
 import fail.terrible.dev.heidrun.ui.kit.copyText
-import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /**
  * Per-target encryption settings dialog: Blowfish (FiSH, for fishlim interop) and, in a private
@@ -212,15 +211,13 @@ fun EncryptionDialog(
         // ── Scheme picker ─────────────────────────────────────────────────
         Text(stringResource(R.string.enc_cipher), style = MaterialTheme.typography.labelMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            FilterChip(
-                modifier = Modifier.focusHighlight(),
+            KitChip(
                 selected = pickedScheme == E2eScheme.BLOWFISH,
                 onClick = { pickedScheme = E2eScheme.BLOWFISH; importError = null },
                 label = { Text("FiSH") },
             )
             if (isPrivate) {
-                FilterChip(
-                    modifier = Modifier.focusHighlight(),
+                KitChip(
                     selected = pickedScheme == E2eScheme.OTR,
                     onClick = { pickedScheme = E2eScheme.OTR; importError = null },
                     label = { Text("OTR") },

@@ -62,7 +62,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenuItem
@@ -161,6 +160,7 @@ import fail.terrible.dev.heidrun.ui.kit.DialogAction
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
+import fail.terrible.dev.heidrun.ui.kit.KitChip
 import fail.terrible.dev.heidrun.ui.kit.KitDialog
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.MenuButton
@@ -802,11 +802,10 @@ internal fun ChannelEventsCard(s: UiSettings, showWindow: Boolean, onUpdate: (Ui
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (minutes in SmartFilter.WINDOW_CHOICES) {
-                        FilterChip(
+                        KitChip(
                             selected = s.smartFilterMinutes == minutes,
                             onClick = { onUpdate { copy(smartFilterMinutes = minutes) } },
                             label = { Text(stringResource(R.string.setting_smart_filter_minutes, minutes)) },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
                         )
                     }
                 }

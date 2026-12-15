@@ -26,15 +26,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
@@ -49,8 +42,8 @@ import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.data.EventPrefs
 import fail.terrible.dev.heidrun.ui.kit.KitButton
+import fail.terrible.dev.heidrun.ui.kit.KitChip
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
-import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /** A channel event that can be left out of chat. */
 internal class ChannelEventOption(
@@ -104,14 +97,10 @@ internal fun ChannelEventChips(
         ) {
             for (option in CHANNEL_EVENT_OPTIONS) {
                 val visible = !option.isHidden(prefs)
-                FilterChip(
+                KitChip(
                     selected = visible,
                     onClick = { onChange { p -> option.setHidden(p, !option.isHidden(p)) } },
                     label = { Text(stringResource(option.labelRes)) },
-                    leadingIcon = if (visible) {
-                        { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
-                    } else null,
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
                 )
             }
         }

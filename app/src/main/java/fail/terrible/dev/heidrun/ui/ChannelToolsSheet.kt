@@ -34,12 +34,10 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -79,9 +77,9 @@ import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
+import fail.terrible.dev.heidrun.ui.kit.KitChip
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
-import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 /** A channel's tools (topic, modes, key, limit, kick and ban) as a bottom sheet. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -346,11 +344,10 @@ internal fun ChannelToolsSheet(
                                 "a" to R.string.chat_ban_type_account,
                                 "d" to R.string.chat_ban_type_domain,
                             ).forEach { (kw, label) ->
-                                FilterChip(
+                                KitChip(
                                     selected = opsBanType == kw,
                                     onClick = { onOpsBanTypeChange(kw) },
                                     label = { Text(stringResource(label)) },
-                                    modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
                                 )
                             }
                         }

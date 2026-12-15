@@ -104,6 +104,18 @@ class AccessibilityKitTest {
         assertEquals(mapOf("ui/kit/KitRows.kt" to 1), count(Regex("""ExposedDropdownMenuBox\(""")))
     }
 
+    /**
+     * Every chip to choose is the kit's KitChip, so the chosen one has a tick, not only its fill.
+     * The formatting panel's chips have a mark of their own, and the list's sort chip an arrow.
+     */
+    @Test
+    fun chipsAreTheKits() {
+        assertEquals(
+            mapOf("ui/kit/KitChip.kt" to 1, "ui/TextFormattingPanel.kt" to 4, "ui/ListScreen.kt" to 1),
+            count(Regex("""\bFilterChip\(""")),
+        )
+    }
+
     /** announceForAccessibility is deprecated in Android 16, and some readers ignore it: use LocalFeedback. */
     @Test
     fun noAnnouncements() {

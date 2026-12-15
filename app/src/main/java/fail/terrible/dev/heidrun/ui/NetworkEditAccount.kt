@@ -25,7 +25,6 @@ package fail.terrible.dev.heidrun.ui
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.font.FontFamily
@@ -49,12 +48,12 @@ import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heidrun.ui.kit.ConfirmDialog
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.KitButton
+import fail.terrible.dev.heidrun.ui.kit.KitChip
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
 import fail.terrible.dev.heidrun.ui.kit.announced
 import fail.terrible.dev.heidrun.ui.kit.copyText
-import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
 // The network editor's sections about who the user is: identity, SASL login and client certificate.
 
@@ -333,11 +332,10 @@ internal fun ColumnScope.TlsCertSection(
                         var service by remember(n0.id) { mutableStateOf(accountServiceFor(n0.id)) }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                             listOf("NickServ", "AuthServ").forEach { name ->
-                                FilterChip(
+                                KitChip(
                                     selected = service == name,
                                     onClick = { service = name },
                                     label = { Text(name) },
-                                    modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
                                 )
                             }
                         }

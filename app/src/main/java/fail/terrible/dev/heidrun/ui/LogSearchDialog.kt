@@ -47,7 +47,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -100,6 +99,7 @@ import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
+import fail.terrible.dev.heidrun.ui.kit.KitChip
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.announcedWhenSettled
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
@@ -160,24 +160,21 @@ fun LogSearchDialog(
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (hasBuffer) {
-                            FilterChip(
+                            KitChip(
                                 selected = scope == LogSearchScope.BUFFER,
                                 onClick = { scope = LogSearchScope.BUFFER; if (text.isNotBlank()) run() },
                                 label = { Text(bufferName) },
-                                modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
                             )
-                            FilterChip(
+                            KitChip(
                                 selected = scope == LogSearchScope.NETWORK,
                                 onClick = { scope = LogSearchScope.NETWORK; if (text.isNotBlank()) run() },
                                 label = { Text(stringResource(R.string.log_search_scope_network)) },
-                                modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
                             )
                         }
-                        FilterChip(
+                        KitChip(
                             selected = scope == LogSearchScope.ALL,
                             onClick = { scope = LogSearchScope.ALL; if (text.isNotBlank()) run() },
                             label = { Text(stringResource(R.string.log_search_scope_all)) },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
                         )
                     }
                     Text(

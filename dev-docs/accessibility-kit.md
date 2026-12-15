@@ -10,6 +10,7 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 |---|---|---|
 | `SwitchRow`, `CheckRow`, `RadioGroup`, `ChoicePicker`, `AnnotatedChoicePicker` | Any on/off, yes/no or one-of-a-few choice, shown or in a drop-down | `ui/kit/KitRows.kt` |
 | `KitDialog`, `DialogAction`, `ConfirmDialog`, `InfoDialog`, `ChoiceDialog` | Every dialog, asking before what's hard to undo, and showing something with only Close | `ui/kit/KitDialogs.kt` |
+| `KitChip` | A chip to choose among a few side by side, with a tick on the chosen one so it isn't shown by colour alone | `ui/kit/KitChip.kt` |
 | `KitButton`, `ButtonStyle`, `StepButton`, `ActionRow` | Every button, a − or + that steps a value, and every row that does one thing | `ui/kit/KitButtons.kt` |
 | `KitField`, `KitNumberField`, `FieldKind`, `Modifier.fieldError` | Every text field, a whole number within a range, and the error of one that can't be a `KitField` | `ui/kit/KitFields.kt` |
 | `Heading`, `MenuButton`, `ActionsMenuButton`, `opensMenu` | Titles and menus | `ui/kit/KitStructure.kt` |
@@ -70,11 +71,11 @@ The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heidrun.ui.kit
 
 **Compare names as the server does.** Nicks and channels are equal when the server says so: under rfc1459, `[` is `{`'s capital. Use `sameName`, `casefoldText` or `NetConnState.fold`, never `lowercase()` or `ignoreCase`, for a name a user typed or saved.
 
-**No exceptions.** Every dialog, switch row, button, text field and drop-down is now the kit's. `AccessibilityKitTest` allows hand-built ones only in the kit's own files, and fails on any new one elsewhere; if one ever has to be left out, list it there by file, with why.
+**No exceptions.** Every dialog, switch row, button, text field, drop-down and chip is now the kit's. `AccessibilityKitTest` allows hand-built ones only in the kit's own files, and fails on any new one elsewhere; if one ever has to be left out, list it there by file, with why.
 
 ## Checking
 
-Unit tests guard what the kit can't: `AccessibilityKitTest` (dialogs, rows, buttons and fields are the kit's, field errors are read, no deprecated announcements, keys built in one place), `SettingsSearchTest` (every settings switch can be searched), `CommandHintsTest` (every command Heidrun handles has a hint), `OnePlaceTest` (copying, toasts and background work each in one place), `CaseMappingTest`, `TranslationsTest` (every language has every string, with the same arguments, and every string is used) and `SettingsRoundTripTest` (every setting is saved).
+Unit tests guard what the kit can't: `AccessibilityKitTest` (dialogs, rows, buttons, fields and chips are the kit's, field errors are read, no deprecated announcements, keys built in one place), `SettingsSearchTest` (every settings switch can be searched), `CommandHintsTest` (every command Heidrun handles has a hint), `OnePlaceTest` (copying, toasts and background work each in one place), `CaseMappingTest`, `TranslationsTest` (every language has every string, with the same arguments, and every string is used) and `SettingsRoundTripTest` (every setting is saved).
 
 Test with Google TalkBack, Samsung TalkBack on One UI, SandFly, and Jieshuo with actions in its menu both off and on, with a braille display, and with a keyboard.
 

@@ -60,7 +60,6 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -135,6 +134,7 @@ import fail.terrible.dev.heidrun.saidAround
 import fail.terrible.dev.heidrun.withoutNickPrefix
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import fail.terrible.dev.heidrun.ui.kit.KitChip
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 import fail.terrible.dev.heidrun.ui.kit.isTvDevice
 import fail.terrible.dev.heidrun.ui.kit.tvInitialFocus
@@ -856,16 +856,15 @@ internal fun ReactionDetailsSheet(
                     .padding(horizontal = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                FilterChip(
+                KitChip(
                     selected = selected == null,
                     onClick = { onSelect(null) },
                     label = { Text("${stringResource(R.string.chat_reactions_all)} ${everyone.size}") },
                     modifier = Modifier
-                        .then(if (selected == null) Modifier.tvInitialFocus() else Modifier)
-                        .focusHighlight(RoundedCornerShape(8.dp)),
+                        .then(if (selected == null) Modifier.tvInitialFocus() else Modifier),
                 )
                 for ((text, nicks) in ordered) {
-                    FilterChip(
+                    KitChip(
                         selected = selected == text,
                         onClick = { onSelect(text) },
                         label = {
@@ -880,8 +879,7 @@ internal fun ReactionDetailsSheet(
                             }
                         },
                         modifier = Modifier
-                            .then(if (selected == text) Modifier.tvInitialFocus() else Modifier)
-                            .focusHighlight(RoundedCornerShape(8.dp)),
+                            .then(if (selected == text) Modifier.tvInitialFocus() else Modifier),
                     )
                 }
             }

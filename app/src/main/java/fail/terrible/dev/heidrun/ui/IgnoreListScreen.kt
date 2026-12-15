@@ -35,10 +35,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -77,6 +75,7 @@ import fail.terrible.dev.heidrun.ui.kit.ChoiceMenuItem
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
+import fail.terrible.dev.heidrun.ui.kit.KitChip
 import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.SymbolIcon
 import fail.terrible.dev.heidrun.ui.kit.dropdownSemantics
@@ -275,7 +274,7 @@ fun IgnoreListScreen(
                                         // The last type chosen can't be turned off: say so, where a
                                         // tap would otherwise do nothing without a word.
                                         val isLast = on && types.size == 1
-                                        FilterChip(
+                                        KitChip(
                                             selected = on,
                                             // At least one type stays chosen; removing the entry is the way to drop them all.
                                             onClick = {
@@ -284,7 +283,6 @@ fun IgnoreListScreen(
                                             },
                                             label = { Text(stringResource(label)) },
                                             modifier = Modifier
-                                                .focusHighlight(RoundedCornerShape(8.dp))
                                                 .then(if (isLast) Modifier.semantics { stateDescription = lastOne } else Modifier),
                                         )
                                     }

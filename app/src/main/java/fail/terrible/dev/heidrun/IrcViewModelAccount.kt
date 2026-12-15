@@ -40,7 +40,8 @@ fun IrcViewModel.setOwnMetadata(netId: String, key: String, value: String?) {
                 val map = ownMetadataStore.getOrPut(netId) { java.util.concurrent.ConcurrentHashMap() }
                 val v = value?.trim()
                 if (v.isNullOrEmpty()) map.remove(key) else map[key] = v
-                repo.writeOwnMetadata(ownMetadataStore.mapValues { it.value.toMap() })
+                // Not over a store that couldn't be read: kept here, and saved with it next time.
+                if (ownMetadataLoaded) repo.writeOwnMetadata(ownMetadataStore.mapValues { it.value.toMap() })
             }
         }
     }

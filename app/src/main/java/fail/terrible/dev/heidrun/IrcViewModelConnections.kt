@@ -82,13 +82,14 @@ internal suspend fun IrcViewModel.loadFlapPausedLocked() {
 /**
  * Load our own stored metadata from DataStore once. The loaded flag is set only after the read,
  * under the lock, so a concurrent caller can't save against an empty store. Values already in
- * memory win.
+ * memory win. A read that fails leaves it unloaded, to be tried again, as nothing stored.
  */
 internal suspend fun IrcViewModel.ensureOwnMetadataLoaded() {
     if (ownMetadataLoaded) return
     ownMetadataLock.withLock {
         if (ownMetadataLoaded) return
-        val stored = runCatching { repo.readOwnMetadata() }.getOrDefault(emptyMap())
+        // A read that fails isn't "nothing stored": saving after it would write over what is.
+        val stored = runCatching { repo.readOwnMetadata() }.getOrNull() ?: return
         stored.forEach { (netId, keys) ->
             val target = ownMetadataStore.getOrPut(netId) { java.util.concurrent.ConcurrentHashMap() }
             keys.forEach { (k, v) -> target.putIfAbsent(k, v) }
@@ -118,7 +119,9 @@ internal suspend fun IrcViewModel.ensureStsPoliciesLoaded() {
 
 internal suspend fun IrcViewModel.loadStsPoliciesLocked() {
     val now = System.currentTimeMillis()
-    val stored = runCatching { repo.readStsPolicies() }.getOrDefault(emptyMap())
+    // A read that fails isn't "no policies": saving after it would drop every stored one, and
+    // with them the TLS they hold the host to. Left unloaded, to be read again before a save.
+    val stored = runCatching { repo.readStsPolicies() }.getOrNull() ?: return
     val active = stored.filterValues { it.isActive(now) }
     // Entries learned while the read was running are newer than the stored ones.
     active.forEach { (host, entry) -> stsPolicies.putIfAbsent(host, entry) }
@@ -130,6 +133,9 @@ internal suspend fun IrcViewModel.loadStsPoliciesLocked() {
 /** Writes every policy. Each write takes its copy under the lock, so the last one to run is the current state. */
 internal fun IrcViewModel.persistStsPolicies() {
     viewModelScope.launch(Dispatchers.IO) {
+        // Only over what's stored once it's been read; until it can be, kept in memory.
+        ensureStsPoliciesLoaded()
+        if (!stsPoliciesLoaded) return@launch
         stsPersistLock.withLock {
             runCatching { repo.writeStsPolicies(stsPolicies.toMap()) }
         }

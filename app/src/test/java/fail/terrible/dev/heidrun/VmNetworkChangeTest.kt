@@ -87,6 +87,21 @@ class VmNetworkChangeTest : VmTest() {
         h.waitFor { h.server.pending().count { it == "JOIN #mine" } >= 2 }
     }
 
+    /** Wi-Fi and mobile data coming up together each say so: the network is still dialled once. */
+    @Test
+    fun twoNetworksComingBackTogetherConnectOnce() {
+        val h = app()
+        h.lost()
+        h.waitFor { !h.connected() }
+        h.internet(true)
+        h.callbacks().forEach { it.onAvailable(h.cm.activeNetwork!!) }
+        h.callbacks().forEach { it.onAvailable(h.cm.activeNetwork!!) }
+        h.waitFor { h.server.connections >= 2 && h.registered() }
+        h.idle(2500)
+        assertEquals(2, h.server.connections)
+        assertTrue(h.registered())
+    }
+
     @Test
     fun withAutoReconnectOffItSaysDisconnectedAndStaysDown() {
         val h = app { copy(autoReconnectEnabled = false) }

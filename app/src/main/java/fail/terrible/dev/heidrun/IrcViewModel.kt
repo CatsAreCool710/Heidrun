@@ -470,6 +470,8 @@ class IrcViewModel(
     /** Pending keep-alive notification update: a burst of status changes posts only the last. */
     internal var keepAliveUpdateJob: Job? = null
     internal val KEEPALIVE_UPDATE_COALESCE_MS = 300L
+    /** The pending reconnect for connectivity coming back; see reconnectDesiredDisconnected. Main thread only. */
+    internal var reconnectDesiredJob: Job? = null
 
     internal val manualDisconnecting: MutableSet<String> =
         java.util.concurrent.ConcurrentHashMap.newKeySet()

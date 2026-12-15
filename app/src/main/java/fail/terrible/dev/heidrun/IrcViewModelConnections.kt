@@ -36,6 +36,7 @@ import fail.terrible.dev.heidrun.connection.ConnectionConstants
 import fail.terrible.dev.heidrun.data.IgnoreType
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.update
@@ -508,24 +509,33 @@ internal fun IrcViewModel.registerNetworkCallback() {
  * Recovery when connectivity returns (onAvailable, or the validated edge): for every wanted
  * network that is neither connected nor connecting, clear the backoff countdown and attempt
  * counter and connect.
+ *
+ * Android calls onAvailable once for each network with internet, so Wi-Fi and mobile data say
+ * so together: a pass that starts while one is waiting replaces it, and the connects are
+ * spaced as at start, as bouncers rate-limit bursts.
  */
 internal fun IrcViewModel.reconnectDesiredDisconnected() {
     viewModelScope.launch {
+        // On the main thread, so the replacing is in order; the callbacks come on Android's own.
+        reconnectDesiredJob?.cancel()
+        reconnectDesiredJob = coroutineContext[Job]
         delay(1000) // Brief delay to let the network stabilize
         ensureFlapPausedLoaded()
-        val st = _state.value
         // Snapshot before iterating: connectNetwork() inside the loop body adds
         // to desiredConnected (and the auth-fail path may also remove from it
         // via downstream disconnect handlers), so iterating the live set risks
         // ConcurrentModificationException on any background ramp-up.
         val snapshot = desiredConnected.toList()
+        var started = 0
         for (netId in snapshot) {
             if (netId !in deferredConnects && !autoReconnectAllowed(netId)) continue
             // Paused for being unstable: a network coming back is what an unstable link does all
             // the time, so the pause holds until its time is up or you connect by hand.
             if (netId in flapPaused) continue
-            val conn = st.connections[netId]
+            // As it is now: the spacing below gives the others time to start.
+            val conn = _state.value.connections[netId]
             if (conn?.connected != true && conn?.connecting != true) {
+                if (started++ > 0) delay(CONNECT_FAN_OUT_DELAY_MS)
                 val serverKey = serverKey(netId)
                 if (noNetworkNotice.remove(netId)) {
                     append(serverKey, from = null, text = "*** " + appContext.getString(R.string.status_network_available_reconnect), doNotify = false)
@@ -535,7 +545,9 @@ internal fun IrcViewModel.reconnectDesiredDisconnected() {
                 // way down.
                 autoReconnectJobs.remove(netId)?.cancel()
                 reconnectAttempts.remove(netId)
-                connectNetwork(netId, force = true)
+                // Not forced: a connect started meanwhile, which may still be reading its
+                // passwords and not yet say Connecting, is left to finish, not dialled again.
+                connectNetwork(netId)
             }
         }
     }

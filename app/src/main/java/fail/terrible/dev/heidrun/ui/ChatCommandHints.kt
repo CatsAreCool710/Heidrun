@@ -856,7 +856,8 @@ internal fun NickHints(
                                 MaterialTheme.colorScheme.primaryContainer
                             else
                                 MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier.suggestionItem(i).focusHighlight().clickable(role = Role.Button) {
+                            // A full touch target, as the command and emoji suggestions are.
+                            modifier = Modifier.suggestionItem(i).minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) {
                                 highlighted = nick
                                 onPick(nickCompletion(nick, prefix, inputText))
                             }

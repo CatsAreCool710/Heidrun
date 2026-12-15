@@ -149,6 +149,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - More actions and Launch scripts, at the top of a conversation, were read as plain buttons. They're read as menus now, collapsed or expanded, as the app's other menus are.
 - After a picture's preview failed to load, its button was read only as the failure, such as Failed to load preview, without the link or that pressing it tries again. It says both now.
 - The sections of a person's actions, Direct connection (DCC), Privileges and Moderation, and React in a message's actions, weren't headings, so a screen reader couldn't move between them by heading. They are now.
+- The nicks suggested while you type @ and the start of a nick were smaller to touch than the commands and emoji suggested the same way. Each is at least 48 dp tall now.
 ### Security
 - In a script's view, a message, nick or other text from someone else that the script showed in quotes could end the quote and add buttons and pictures of its own: a button that ran any script's command with what they chose, a picture fetched from their own address. It's shown as text now, as it was sent.
 - A DCC offer you accepted, or one accepted for you from someone on your trusted list, was connected to at whatever port the sender named, such as port 80 of your router's web page. An offer naming a port below 1024, where no DCC client listens, is refused now.

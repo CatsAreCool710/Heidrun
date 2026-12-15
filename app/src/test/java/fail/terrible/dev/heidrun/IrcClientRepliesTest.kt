@@ -302,6 +302,18 @@ class IrcClientRepliesTest {
     }
 
     @Test
+    fun multilineKeepsSpacesAtTheCutsAndLineEnds() {
+        val h = harness()
+        // "ab " over and over: some cut of the long line falls just after a space, whatever the budget.
+        val long = "ab ".repeat(400)
+        h.run { h.client.privmsgMultiline("#c", listOf("code  ", long)) }!!
+        val wire = mutableListOf(h.server.expect { it.contains("BATCH +") })
+        while (!wire.last().startsWith("BATCH -")) wire += h.server.expect { true }
+        assertTrue(wire.size > 4)
+        assertEquals("code  \n$long", multilineBatchTexts(wire).single().second)
+    }
+
+    @Test
     fun sendIdsAreUniqueAcrossConnections() {
         val one = harness()
         val two = harness()

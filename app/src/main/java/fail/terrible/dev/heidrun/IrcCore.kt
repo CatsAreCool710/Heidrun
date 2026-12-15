@@ -1250,9 +1250,14 @@ class IrcClient(val config: IrcConfig) {
     internal fun replyLabel(tags: Map<String, String?>): String? =
         tags["label"]?.takeIf { it.isNotBlank() } ?: tags["batch"]?.let { batchLabels[it] }
 
-    /** True when [echoed] is the server's copy of [sent], which it may have stripped of formatting or trimmed. */
+    /**
+     * True when [echoed] is the server's copy of [sent], which it may have stripped of formatting or
+     * trimmed, a multiline message line by line.
+     */
     private fun echoTextMatches(sent: String, echoed: String): Boolean =
-        sent == echoed || stripIrcFormatting(sent).trim() == stripIrcFormatting(echoed).trim()
+        sent == echoed || trimmedLines(stripIrcFormatting(sent)) == trimmedLines(stripIrcFormatting(echoed))
+
+    private fun trimmedLines(text: String): List<String> = text.trim().split('\n').map { it.trim() }
 
     /**
      * Matches an echo of ours to its send: by label where the reply carries one, otherwise the
@@ -2039,8 +2044,11 @@ class IrcClient(val config: IrcConfig) {
      */
     suspend fun sendRawAtomic(lines: List<String>) = sendAtomic(sanitizeAtomic(lines))
 
+    // Spaces at the end of a final parameter are part of it, as in [sendLine]: a multiline
+    // message's lines keep theirs, and a long line cut just after a space keeps the space.
     private fun sanitizeAtomic(lines: List<String>): List<String> = lines
-        .map { it.replace("\r", "").replace("\n", " ").replace("\u0000", "").trim() }
+        .map { it.replace("\r", "").replace("\n", " ").replace("\u0000", "") }
+        .map { if (it.contains(" :")) it.trimStart() else it.trim() }
         .filter { it.isNotEmpty() }
 
     private suspend fun sendAtomic(sanitized: List<String>, sends: List<SendTrack> = emptyList()) {

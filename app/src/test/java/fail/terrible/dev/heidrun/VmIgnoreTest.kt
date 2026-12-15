@@ -18,6 +18,8 @@
 
 package fail.terrible.dev.heidrun
 
+import kotlinx.coroutines.launch
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -35,6 +37,43 @@ class VmIgnoreTest : VmTest() {
         bouncer.vm.sendInput("/raw ISON marker", serverKey(bouncer.netId))
         bouncer.sent { it == "ISON marker" }
         assertTrue(bouncer.server.pending().none { it.startsWith("SILENCE") })
+    }
+
+    @Test
+    fun aChangeMadeOnTheListsScreensIsSaidThere() {
+        // The ignore list and Trusted senders are screens of their own: a line in a chat buffer
+        // isn't where the person is, so the result is said on the screen too.
+        val h = app()
+        val said = java.util.concurrent.CopyOnWriteArrayList<String>()
+        val listening = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined).launch {
+            h.vm.feedbackMessages.collect { said += it }
+        }
+        h.vm.goTo(AppScreen.IGNORE)
+        h.vm.ignoreNick(h.netId, "troll")
+        h.vm.unignoreNick(h.netId, "troll")
+        h.vm.goTo(AppScreen.DCC_TRUSTED)
+        h.vm.setDccAutoAccept(h.netId, "friend", true)
+        h.vm.setDccAutoAccept(h.netId, "friend", false)
+        listening.cancel()
+        val ctx = h.vm.appContext
+        assertEquals(
+            listOf(
+                ctx.getString(R.string.vm_ignoring, "troll"),
+                ctx.getString(R.string.vm_unignored, "troll"),
+                ctx.getString(R.string.vm_dcc_auto_accept_on, "friend"),
+                ctx.getString(R.string.vm_dcc_auto_accept_off, "friend"),
+            ),
+            said.toList(),
+        )
+        // In chat, the line in the conversation is where the person is, and enough.
+        h.vm.goTo(AppScreen.CHAT)
+        said.clear()
+        val again = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined).launch {
+            h.vm.feedbackMessages.collect { said += it }
+        }
+        h.vm.ignoreNick(h.netId, "troll")
+        again.cancel()
+        assertEquals(emptyList<String>(), said.toList())
     }
 
     private fun VmHarness.type(line: String, where: String = "#c") = vm.sendInput(line, vm.bufKey(netId, where))

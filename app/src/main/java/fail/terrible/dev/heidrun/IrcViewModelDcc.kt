@@ -1016,11 +1016,8 @@ fun IrcViewModel.setDccAutoAccept(netId: String, nick: String, enabled: Boolean)
     }
     val updated = net.copy(dccAutoAcceptNicks = nextList)
     saveNetworkNow(updated)
-    val sel = _state.value.selectedBuffer
-    val (selNet, _) = splitKey(sel)
-    val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
     val msg = if (enabled) R.string.vm_dcc_auto_accept_on else R.string.vm_dcc_auto_accept_off
-    append(dest, from = null, text = "*** " + appContext.getString(msg, base), isLocal = true, doNotify = false)
+    sayListChange(netId, appContext.getString(msg, base))
 }
 
 fun IrcViewModel.acceptDcc(offer: DccOffer) {

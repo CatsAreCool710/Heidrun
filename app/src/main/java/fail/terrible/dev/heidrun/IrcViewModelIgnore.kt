@@ -27,6 +27,19 @@ import fail.terrible.dev.heidrun.data.NetworkProfile
  * Ignoring people: their messages, or only their notifications, kept per network.
  */
 
+/**
+ * Says [text], what a change to a list on [netId] did: as a line in the conversation open on that
+ * network, or its server buffer, as the record; and, on any screen but chat, such as the ignore
+ * list or Trusted senders, as feedback there too, where the person is.
+ */
+internal fun IrcViewModel.sayListChange(netId: String, text: String) {
+    val st = _state.value
+    val sel = st.selectedBuffer
+    val dest = if (sel.isNotBlank() && splitKey(sel).first == netId) sel else serverKey(netId)
+    append(dest, from = null, text = "*** $text", isLocal = true, doNotify = false)
+    if (st.screen != AppScreen.CHAT) feedback(text, Feedback.RESULT)
+}
+
 fun IrcViewModel.ignoreNick(netId: String, nick: String) {
     val base = canonicalIgnoreNick(nick) ?: return
     val st = _state.value
@@ -38,10 +51,7 @@ fun IrcViewModel.ignoreNick(netId: String, nick: String) {
     val updated = net.copy(ignoredNicks = nextList)
     saveNetworkNow(updated)
     syncSilence(netId)
-    val sel = _state.value.selectedBuffer
-    val (selNet, _) = splitKey(sel)
-    val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
-    append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_ignoring, base), isLocal = true, doNotify = false)
+    sayListChange(netId, appContext.getString(R.string.vm_ignoring, base))
 }
 
 /**
@@ -61,9 +71,7 @@ fun IrcViewModel.ignoreInvitesFrom(netId: String, nick: String) {
     if (updated == net) return
     saveNetworkNow(updated)
     syncSilence(netId)
-    val sel = _state.value.selectedBuffer
-    val dest = if (sel.isNotBlank() && splitKey(sel).first == netId) sel else serverKey(netId)
-    append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_ignoring_invites, base), isLocal = true, doNotify = false)
+    sayListChange(netId, appContext.getString(R.string.vm_ignoring_invites, base))
 }
 
 /** Sets what the ignore entry [mask] drops on [netId]. The default set is stored as no entry. */
@@ -87,10 +95,7 @@ fun IrcViewModel.unignoreNick(netId: String, nick: String) {
     val updated = net.copy(ignoredNicks = nextList, ignoreLevels = net.ignoreLevels - IgnoreRules.key(base))
     saveNetworkNow(updated)
     syncSilence(netId)
-    val sel = _state.value.selectedBuffer
-    val (selNet, _) = splitKey(sel)
-    val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
-    append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_unignored, base), isLocal = true, doNotify = false)
+    sayListChange(netId, appContext.getString(R.string.vm_unignored, base))
 }
 
 /**
@@ -109,10 +114,7 @@ fun IrcViewModel.ignoreNotifications(netId: String, nick: String) {
     .distinctBy { it.lowercase() }
     val updated = net.copy(highlightIgnoreMasks = nextList)
     saveNetworkNow(updated)
-    val sel = _state.value.selectedBuffer
-    val (selNet, _) = splitKey(sel)
-    val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
-    append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_notif_muted, base), isLocal = true, doNotify = false)
+    sayListChange(netId, appContext.getString(R.string.vm_notif_muted, base))
 }
 
 /**
@@ -126,10 +128,7 @@ fun IrcViewModel.unignoreNotifications(netId: String, nick: String) {
     val nextList = net.highlightIgnoreMasks.filterNot { it.trim().equals(base, ignoreCase = true) }
     val updated = net.copy(highlightIgnoreMasks = nextList)
     saveNetworkNow(updated)
-    val sel = _state.value.selectedBuffer
-    val (selNet, _) = splitKey(sel)
-    val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
-    append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_notif_unmuted, base), isLocal = true, doNotify = false)
+    sayListChange(netId, appContext.getString(R.string.vm_notif_unmuted, base))
 }
 
 fun IrcViewModel.openIgnoreList() { goTo(AppScreen.IGNORE) }

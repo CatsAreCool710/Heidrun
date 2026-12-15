@@ -256,8 +256,8 @@ private fun IrcViewModel.followBouncerNetwork(netId: String, upstream: BouncerUp
         val old = p.bouncerNetworkName?.takeIf { it.isNotBlank() } ?: continue
         if (!p.sameBouncerAs(reporter)) continue
         if (p.bouncerNetworkId == null && old.equals(name, ignoreCase = true)) {
-            viewModelScope.launch {
-                runCatching { repo.updateNetworkProfile(p.id) { it.copy(bouncerNetworkId = it.bouncerNetworkId ?: upstream.id) } }
+            launchLogged("saving a bouncer network") {
+                repo.updateNetworkProfile(p.id) { it.copy(bouncerNetworkId = it.bouncerNetworkId ?: upstream.id) }
             }
         } else if (p.bouncerNetworkId == upstream.id && old != name) {
             viewModelScope.launch {
@@ -287,8 +287,8 @@ internal fun IrcViewModel.noteBouncerNetId(netId: String, bouncerNetId: String?)
     if (bouncerNetId == null) return
     val p = _state.value.networks.firstOrNull { it.id == netId } ?: return
     if (bouncerOf(netId) != BouncerKind.SOJU || p.bouncerNetworkId == bouncerNetId) return
-    viewModelScope.launch {
-        runCatching { repo.updateNetworkProfile(netId) { it.copy(bouncerNetworkId = bouncerNetId) } }
+    launchLogged("saving a bouncer network") {
+        repo.updateNetworkProfile(netId) { it.copy(bouncerNetworkId = bouncerNetId) }
     }
 }
 
@@ -641,8 +641,8 @@ private fun IrcViewModel.withServerFlag(key: String, p: ChannelPrefs, flag: Soju
 
 private fun IrcViewModel.pushSojuFlag(netId: String, target: String, flag: SojuFlag, on: Boolean) {
     val client = runtimes[netId]?.client ?: return
-    viewModelScope.launch {
-        runCatching { client.sendMetadata(target, "SET", "${flag.key} ${if (on) "1" else "0"}") }
+    launchLogged("sending a bouncer flag") {
+        client.sendMetadata(target, "SET", "${flag.key} ${if (on) "1" else "0"}")
     }
 }
 

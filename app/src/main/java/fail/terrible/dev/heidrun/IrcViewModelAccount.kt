@@ -53,8 +53,8 @@ fun IrcViewModel.setOwnMetadata(netId: String, key: String, value: String?) {
  * 761 RPL_KEYVALUE and flow into NetConnState.ownMetadata, pre-filling the editor.
  */
 fun IrcViewModel.requestOwnMetadata(netId: String) {
-    viewModelScope.launch {
-        runCatching { runtimes[netId]?.client?.sendMetadata("*", "LIST") }
+    launchLogged("asking for metadata") {
+        runtimes[netId]?.client?.sendMetadata("*", "LIST")
     }
 }
 
@@ -82,15 +82,15 @@ fun IrcViewModel.clearRegState(netId: String) {
 
 /** draft/account-registration: send a REGISTER for the guided dialog. */
 fun IrcViewModel.registerAccount(netId: String, account: String, email: String, password: String) {
-    viewModelScope.launch {
-        runCatching { runtimes[netId]?.client?.sendRegister(account, email, password) }
+    launchLogged("registering an account") {
+        runtimes[netId]?.client?.sendRegister(account, email, password)
     }
 }
 
 /** draft/account-registration: send a VERIFY for the guided dialog. */
 fun IrcViewModel.verifyAccount(netId: String, account: String, code: String) {
-    viewModelScope.launch {
-        runCatching { runtimes[netId]?.client?.sendVerify(account, code) }
+    launchLogged("verifying an account") {
+        runtimes[netId]?.client?.sendVerify(account, code)
     }
 }
 

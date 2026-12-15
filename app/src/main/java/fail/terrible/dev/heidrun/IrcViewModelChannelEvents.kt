@@ -305,7 +305,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 val pendingKey = popPendingCloseForChannel(netId, ev.channel)
                 // Closed with its history deleted: what came in before the part went too.
                 if (pendingKey != null && deleteOnPartEcho.remove(pendingKey)) {
-                    viewModelScope.launch(historyLane) { runCatching { history.forget(netId, splitKey(pendingKey).second) } }
+                    launchLogged("forgetting history", historyLane) { history.forget(netId, splitKey(pendingKey).second) }
                 }
                 // User explicitly left - remove from reconnect rejoin list.
                 runtimes[netId]?.let { forgetManualJoin(netId, it, ev.channel) }

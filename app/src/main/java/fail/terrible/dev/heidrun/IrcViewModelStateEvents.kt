@@ -665,7 +665,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             }
             // The kept copy goes too, even with history since turned off.
             val (redactNet, redactBuffer) = splitKey(chanKey)
-            viewModelScope.launch(historyLane) { runCatching { history.replaceText(redactNet, redactBuffer, ev.msgId, tombstone) } }
+            launchLogged("deleting a message from history", historyLane) { history.replaceText(redactNet, redactBuffer, ev.msgId, tombstone) }
             if (!replaced) {
                 append(chanKey, from = null,
                     text = "* " + appContext.getString(R.string.vm_deleted_message, ev.fromNick),

@@ -22,14 +22,21 @@ package fail.terrible.dev.heidrun
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 
 /**
  * Does [block] in the background, such as sending a line or saving a setting, where a failure
  * has nothing to show the user: it's logged, with [what] it was, rather than thrown or lost
  * without a trace. The log names the work, never its contents, so no message or password is kept.
+ * [context] is the lane it runs on, such as the history's or the logs', so writes keep their order.
  */
-internal fun IrcViewModel.launchLogged(what: String = "background work", block: suspend () -> Unit): Job =
-    viewModelScope.launch {
+internal fun IrcViewModel.launchLogged(
+    what: String = "background work",
+    context: CoroutineContext = EmptyCoroutineContext,
+    block: suspend () -> Unit,
+): Job =
+    viewModelScope.launch(context) {
         runCatching { block() }.onFailure { android.util.Log.w("Heidrun", "Failed: $what", it) }
     }
 

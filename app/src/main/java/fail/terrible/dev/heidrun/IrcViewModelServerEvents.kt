@@ -534,8 +534,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             val logLine = serverLogLine(ev.line)?.let { formatLogLine(ts, from = null, text = it, isAction = false) }
                             val logFolderUri = stNow.settings.logFolderUri
                             // Off the main thread, in the same ordered lane as other log writes.
-                            if (logLine != null) viewModelScope.launch(logLane) {
-                                runCatching { logs.append(netName, "*server*", logLine, logFolderUri) }
+                            if (logLine != null) launchLogged("logging a server line", logLane) {
+                                logs.append(netName, "*server*", logLine, logFolderUri)
                             }
                         }
                         // PONG handling and lag measurement are done in IrcCore; LagUpdated events update the UI.
@@ -1009,8 +1009,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         // a channel.
                         val firstRegistrationThisSession = everRegisteredThisSession.add(netId)
                         if (profile != null && !profile.hasConnected) {
-                            viewModelScope.launch {
-                                runCatching { repo.updateNetworkProfile(netId) { it.copy(hasConnected = true) } }
+                            launchLogged("noting a first connection") {
+                                repo.updateNetworkProfile(netId) { it.copy(hasConnected = true) }
                             }
                         }
                         if (!firstRegistrationThisSession) {
@@ -1035,8 +1035,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
                         // Ask which buffers the server has stored history for
                         if (rt.client.supportsChatHistory()) {
-                            viewModelScope.launch {
-                                runCatching { rt.client.requestChatHistoryTargets() }
+                            launchLogged("asking which conversations have history") {
+                                rt.client.requestChatHistoryTargets()
                             }
                         }
 

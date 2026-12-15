@@ -54,7 +54,7 @@ internal val OWN_COMMANDS = setOf(
 /** Called when the app goes to background: flush log buffers to disk. */
 fun IrcViewModel.flushLogs() {
     if (_state.value.settings.loggingEnabled) {
-        viewModelScope.launch(Dispatchers.IO) { runCatching { logs.flushAll() } }
+        launchLogged("writing logs", Dispatchers.IO) { logs.flushAll() }
     }
 }
 

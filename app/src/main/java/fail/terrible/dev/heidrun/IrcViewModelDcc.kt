@@ -342,7 +342,7 @@ internal fun IrcViewModel.dccChatPortLabel(port: Int, secure: Boolean): String =
 internal fun IrcViewModel.closeDccChatSession(bufferKey: String, reason: String? = null) {
     val ses = dccChatSessions.remove(bufferKey) ?: return
     runCatching { ses.readJob.cancel() }
-    viewModelScope.launch(Dispatchers.IO) { runCatching { ses.socket.close() } }
+    launchLogged("closing a DCC socket", Dispatchers.IO) { ses.socket.close() }
     val r = reason?.takeIf { it.isNotBlank() }?.let { " ($it)" } ?: ""
     append(bufferKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_disconnected, r), doNotify = false)
 }

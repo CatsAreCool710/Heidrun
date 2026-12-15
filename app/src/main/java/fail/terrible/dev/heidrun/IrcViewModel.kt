@@ -1165,15 +1165,15 @@ class IrcViewModel(
                 val purgeKey = Triple(s.loggingEnabled, s.retentionDays, s.logFolderUri)
                 if (purgeKey != lastPurgeKey) {
                     lastPurgeKey = purgeKey
-                    viewModelScope.launch(logLane) {
-                        runCatching { logs.purgeOlderThan(s.retentionDays, s.logFolderUri) }
+                    launchLogged("removing old logs", logLane) {
+                        logs.purgeOlderThan(s.retentionDays, s.logFolderUri)
                     }
                 }
                 // Kept history past its days goes too, when they change and once each start.
                 val historyPolicy = s.historyPolicy
                 if (historyPolicy != lastHistoryPolicy) {
                     lastHistoryPolicy = historyPolicy
-                    viewModelScope.launch(historyLane) { runCatching { history.tidy(historyPolicy) } }
+                    launchLogged("tidying history", historyLane) { history.tidy(historyPolicy) }
                 }
                 // Applies live: flipping the switch starts or stops logging on connections
                 // that are already up, which is the point of a debugging toggle.
@@ -1769,7 +1769,7 @@ class IrcViewModel(
         lastNetworkRead = true
         _state.update { s -> syncActiveNetworkSummary(s.copy(activeNetworkId = id)) }
         ensureServerBuffer(id)
-        viewModelScope.launch(Dispatchers.IO) { runCatching { repo.setLastNetworkId(id) } }
+        launchLogged("saving the last network", Dispatchers.IO) { repo.setLastNetworkId(id) }
     }
 
     /**
@@ -3014,8 +3014,8 @@ class IrcViewModel(
      * The buffer is updated when the server relays the REDACT back to us.
      */
     fun redactMessage(netId: String, target: String, msgId: String) {
-        viewModelScope.launch {
-            runCatching { runtimes[netId]?.client?.sendRedact(target, msgId) }
+        launchLogged("deleting a message") {
+            runtimes[netId]?.client?.sendRedact(target, msgId)
         }
     }
 

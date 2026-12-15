@@ -67,8 +67,15 @@ class OnePlaceTest {
         assertEquals(emptyList<String>(), found)
     }
 
+    /**
+     * A launch whose whole body is a bare runCatching, on any dispatcher and on one line or
+     * several, drops a failure without a trace; launchLogged takes the dispatcher too.
+     */
     @Test
     fun backgroundWorkIsLaunchedLogged() {
-        assertEquals(emptyMap<String, Int>(), count(Regex("""viewModelScope\.launch \{ runCatching \{[^\n]*\} \}\s*$""", RegexOption.MULTILINE)))
+        assertEquals(
+            emptyMap<String, Int>(),
+            count(Regex("""viewModelScope\.launch(\([^)\n]*\))? \{\s*runCatching \{(?:(?!\}\.)[^\n])*\}\s*\}(?!\s*\.)""")),
+        )
     }
 }

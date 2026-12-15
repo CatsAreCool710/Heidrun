@@ -137,7 +137,7 @@ internal fun IrcViewModel.applyReaction(bufKey: String, r: PendingReaction): Rea
     if (result == ReactionResult.ATTACHED && keepsHistory(bufKey)) {
         val now = _state.value.buffers[bufKey]?.messages?.lastOrNull { it.msgId == parentId }?.reactions.orEmpty()
         val (netId, name) = splitKey(bufKey)
-        viewModelScope.launch(historyLane) { runCatching { history.setReactions(netId, name, parentId, now) } }
+        launchLogged("saving reactions", historyLane) { history.setReactions(netId, name, parentId, now) }
     }
     return result
 }

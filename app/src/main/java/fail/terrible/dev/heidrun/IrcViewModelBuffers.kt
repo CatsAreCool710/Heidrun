@@ -888,7 +888,7 @@ internal fun IrcViewModel.requestClose(key: String, parted: Boolean = false) {
 fun IrcViewModel.finishClose(key: String, deleteHistory: Boolean, parted: Boolean) {
     nextCloseAsk(key)
     val (netId, name) = splitKey(key)
-    if (deleteHistory) viewModelScope.launch(historyLane) { runCatching { history.forget(netId, name) } }
+    if (deleteHistory) launchLogged("forgetting history", historyLane) { history.forget(netId, name) }
     if (isChannelOnNet(netId, name)) {
         val cli = runtimes[netId]?.client
         // Whether you're still in it now, which may have changed while you were asked.
@@ -985,7 +985,7 @@ internal fun IrcViewModel.removeBuffer(key: String) {
     run {
         val (netId, bufferName) = splitKey(key)
         val netName = _state.value.networks.firstOrNull { it.id == netId }?.name ?: "network"
-        viewModelScope.launch(logLane) { runCatching { logs.releaseBuffer(netName, bufferName) } }
+        launchLogged("closing a log", logLane) { logs.releaseBuffer(netName, bufferName) }
     }
 
     // Use atomic update to prevent race conditions

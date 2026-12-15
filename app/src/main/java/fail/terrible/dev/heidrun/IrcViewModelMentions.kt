@@ -101,8 +101,8 @@ fun IrcViewModel.dismissMention(entry: MentionEntry) {
     _state.update { st -> st.copy(mentions = st.mentions - entry) }
     // Off the kept mentions too, so it doesn't come back after a restart.
     val (netId, name) = splitKey(entry.bufferKey)
-    viewModelScope.launch(historyLane) {
-        runCatching { history.unmarkMentions(netId, name, entry.msgId, entry.from, entry.timeMs, entry.text) }
+    launchLogged("unmarking a mention", historyLane) {
+        history.unmarkMentions(netId, name, entry.msgId, entry.from, entry.timeMs, entry.text)
     }
 }
 
@@ -110,5 +110,5 @@ fun IrcViewModel.dismissMention(entry: MentionEntry) {
 fun IrcViewModel.clearMentions() {
     _state.update { it.copy(mentions = emptyList(), unseenMentions = 0) }
     mentionsCleared++
-    viewModelScope.launch(historyLane) { runCatching { history.unmarkMentions() } }
+    launchLogged("unmarking mentions", historyLane) { history.unmarkMentions() }
 }

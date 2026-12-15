@@ -73,8 +73,8 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
     /**
      * Keeps [m] as a line of [buffer] on [netId], unless it's already kept. A copy without a
      * message id that arrives again with one, as our own line does when the server replays it,
-     * takes the id. A [fresh] line, typed just now, is never a copy, however like the one before
-     * it. Returns true when a line was added.
+     * takes the id. A [fresh] line, said just now and not replayed, is never a copy, however like
+     * the one before it. Returns true when a line was added.
      */
     fun add(netId: String, buffer: String, m: UiMessage, skewMs: Long = SKEW_MS, event: Boolean = false, fresh: Boolean = false): Boolean {
         val key = buffer.lowercase()

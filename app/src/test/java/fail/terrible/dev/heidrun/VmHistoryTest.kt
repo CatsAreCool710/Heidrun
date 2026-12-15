@@ -85,11 +85,16 @@ class VmHistoryTest : VmTest() {
 
     @Test
     fun ourOwnLineIsKeptOnceWithItsEcho() {
-        val h = app { copy(keepHistory = true) }
+        // The echo is the one heard here, not one the test server sends too, which would be a
+        // second line, as from another client.
+        val h = app(echoes = false) { copy(keepHistory = true) }
         h.join("#c", "bob")
         h.vm.sendInput("hi all", h.vm.bufKey(h.netId, "#c"))
         h.sent { it.startsWith("PRIVMSG #c :hi all") }
         h.hear(":me!u@h PRIVMSG #c :hi all")
+        h.hear(":srv NOTICE me :settled")
+        h.waitFor { "hi all" in h.lines("#c") }
+        assertEquals(1, h.lines("#c").count { it == "hi all" })
         assertEquals(1, h.kept("#c").count { it == "hi all" })
     }
 
@@ -162,6 +167,23 @@ class VmHistoryTest : VmTest() {
         val hits = h.vm.logSearch.value.hits
         assertEquals(hits.toString(), 1, hits.size)
         assertTrue(hits[0].line, "Quick brown fox" in hits[0].line)
+    }
+
+    @Test
+    fun aLineSaidTwiceLiveIsKeptTwice() {
+        // A server without msgids: bob says "lol" twice in a second, and so do you from another
+        // client, which the server sends back as yours.
+        val h = app { copy(keepHistory = true) }
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :lol")
+        h.hear(":bob!b@h PRIVMSG #c :lol")
+        h.hear(":me!u@h PRIVMSG #c :yes")
+        h.hear(":me!u@h PRIVMSG #c :yes")
+        h.hear(":srv NOTICE me :settled")
+        // Shown, so on their way to be kept, and read after.
+        h.waitFor { h.lines("#c").count { it == "yes" } == 2 }
+        assertEquals(2, h.kept("#c").count { it == "lol" })
+        assertEquals(2, h.kept("#c").count { it == "yes" })
     }
 
     @Test

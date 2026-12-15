@@ -1595,9 +1595,10 @@ internal fun IrcViewModel.append(
     if (logged && keepsHistory(bufferKey) && !(isLocal && from == null && presence == null && speechKind == null) &&
         !isPseudoBuffer(splitKey(bufferKey).second) && mayShareDecrypted(encryption, st.settings.logEncrypted)
     ) {
-        // One typed here, which has neither the server's time nor its id yet, is a new line
-        // even when it says what the last one did.
-        keepInHistory(bufferKey, msg, isFromMe, event = isEventLine, fresh = isFromMe && isLocal && !fromServer && timeMs == null && msgId == null && !isHistory)
+        // A line said now, shown as new, is a new line even when it says what the last one did,
+        // such as "lol" twice; one typed here has neither the server's time nor its id yet. Only
+        // a replay may be a copy of one kept before.
+        keepInHistory(bufferKey, msg, isFromMe, event = isEventLine, fresh = msgId == null && !isHistory && !suspectReplay)
     }
 
     // notifications

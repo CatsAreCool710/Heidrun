@@ -144,13 +144,16 @@ class LogFolderTest {
     @Test
     fun aFolderThatCantBeReachedIsNoticedAndTriedAgainOnceRepicked() {
         FolderProvider.refuse = true
-        logs.append("Libera", "#c", "lost", tree)
+        log("#c", "kept")
         assertEquals(setOf(tree), logs.unreadableTreeUrisFlow.value)
-        assertEquals(emptyList<String>(), logs.readTail("Libera", "#c", 10, tree))
 
         FolderProvider.refuse = false
-        log("#c", "still skipped")
+        log("#c", "kept too")
         assertFalse(File(folder, "Libera").exists())
+        // Kept in app storage meanwhile, and read back from there.
+        logs.flushAll()
+        assertEquals(listOf("kept", "kept too"), logs.readTail("Libera", "#c", 10, null).map { it.substringAfter(' ').substringAfter(' ') })
+        assertEquals(listOf("kept", "kept too"), logs.readTail("Libera", "#c", 10, tree).map { it.substringAfter(' ').substringAfter(' ') })
         logs.clearUnreadable(tree)
         assertEquals(emptySet<String>(), logs.unreadableTreeUrisFlow.value)
         log("#c", "written")

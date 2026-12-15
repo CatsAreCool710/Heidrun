@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">فُقد الإذن — اضغط \"اختيار مجلد\" لإعادة الاختيار. لا تصمد أذونات SAF أمام إلغاء التثبيت وإعادة التثبيت، لذا فإن المجلد المحفوظ في نسختك الاحتياطية غير متاح لهذا التثبيت. يُتخطى التسجيل والسجل بصمت حتى تعيد الاختيار.</string>
+    <string name="setting_log_permission_lost">فُقد الإذن — اضغط \"اختيار مجلد\" لإعادة الاختيار. لا تصمد أذونات SAF أمام إلغاء التثبيت وإعادة التثبيت، لذا فإن المجلد المحفوظ في نسختك الاحتياطية غير متاح لهذا التثبيت. حتى تعيد الاختيار، تُحفظ السجلات في تخزين التطبيق.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">الاستخدام: ‎/invite &lt;nick&gt; [#channel]</string>

@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Toestemming verloren — tik op \"Map kiezen\" om opnieuw te kiezen. SAF-toestemmingen overleven het verwijderen en opnieuw installeren niet, dus de opgeslagen map uit je back-up is voor deze installatie niet toegankelijk. Loggen en terugbladeren worden stilzwijgend overgeslagen totdat je opnieuw kiest.</string>
+    <string name="setting_log_permission_lost">Toestemming verloren — tik op \"Map kiezen\" om opnieuw te kiezen. SAF-toestemmingen overleven het verwijderen en opnieuw installeren niet, dus de opgeslagen map uit je back-up is voor deze installatie niet toegankelijk. Totdat je opnieuw kiest, worden logs in de app-opslag bewaard.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Gebruik: /invite &lt;nick&gt; [#channel]</string>

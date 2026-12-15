@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Разрешение потеряно — нажмите \"Выбрать папку\", чтобы указать её заново. Разрешения SAF не сохраняются после удаления и переустановки, поэтому папка из вашей резервной копии недоступна этой установке. Ведение журналов и прокрутка будут молча пропускаться, пока вы не выберете папку заново.</string>
+    <string name="setting_log_permission_lost">Разрешение потеряно — нажмите \"Выбрать папку\", чтобы указать её заново. Разрешения SAF не сохраняются после удаления и переустановки, поэтому папка из вашей резервной копии недоступна этой установке. Пока вы не выберете папку заново, журналы сохраняются в памяти приложения.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Использование: /invite &lt;nick&gt; [#channel]</string>

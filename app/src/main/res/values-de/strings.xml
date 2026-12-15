@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Berechtigung verloren — tippe auf \"Ordner wählen\", um ihn erneut auszuwählen. SAF-Freigaben überstehen keine Deinstallation und Neuinstallation, daher ist der gespeicherte Ordner aus deinem Backup für diese Installation nicht zugänglich. Protokollierung und Verlauf werden stillschweigend übersprungen, bis du den Ordner neu wählst.</string>
+    <string name="setting_log_permission_lost">Berechtigung verloren — tippe auf \"Ordner wählen\", um ihn erneut auszuwählen. SAF-Freigaben überstehen keine Deinstallation und Neuinstallation, daher ist der gespeicherte Ordner aus deinem Backup für diese Installation nicht zugänglich. Bis du den Ordner neu wählst, werden Protokolle im App-Speicher gespeichert.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Verwendung: /invite &lt;nick&gt; [#channel]</string>

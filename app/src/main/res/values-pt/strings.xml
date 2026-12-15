@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Permissão perdida — toque em \"Escolher pasta\" para voltar a selecionar. As permissões SAF não sobrevivem à desinstalação e reinstalação, por isso a pasta guardada na sua cópia de segurança não está acessível a esta instalação. O registo e o histórico são ignorados silenciosamente até voltar a selecionar.</string>
+    <string name="setting_log_permission_lost">Permissão perdida — toque em \"Escolher pasta\" para voltar a selecionar. As permissões SAF não sobrevivem à desinstalação e reinstalação, por isso a pasta guardada na sua cópia de segurança não está acessível a esta instalação. Até voltar a selecionar, os registos são guardados no armazenamento do app.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Utilização: /invite &lt;nick&gt; [#channel]</string>

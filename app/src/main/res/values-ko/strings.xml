@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">권한을 잃었습니다 — \"폴더 선택\"을 눌러 다시 지정하세요. SAF 권한은 앱을 지우고 다시 설치하면 유지되지 않으므로, 백업에 저장된 폴더에는 이 설치본이 접근할 수 없습니다. 다시 지정할 때까지 로그 기록과 이전 대화 불러오기는 조용히 건너뜁니다.</string>
+    <string name="setting_log_permission_lost">권한을 잃었습니다 — \"폴더 선택\"을 눌러 다시 지정하세요. SAF 권한은 앱을 지우고 다시 설치하면 유지되지 않으므로, 백업에 저장된 폴더에는 이 설치본이 접근할 수 없습니다. 다시 지정할 때까지 로그는 앱 저장소에 저장됩니다.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">사용법: /invite &lt;nick&gt; [#channel]</string>

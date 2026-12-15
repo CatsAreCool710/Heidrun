@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Az engedély elveszett — koppints a \"Mappa kiválasztása\" lehetőségre az újbóli megadáshoz. A SAF engedélyek nem élik túl az eltávolítást és újratelepítést, ezért a mentésedben szereplő mappa nem érhető el ennek a telepítésnek. A naplózás és a visszagörgetés csendben kimarad, amíg újra ki nem választod.</string>
+    <string name="setting_log_permission_lost">Az engedély elveszett — koppints a \"Mappa kiválasztása\" lehetőségre az újbóli megadáshoz. A SAF engedélyek nem élik túl az eltávolítást és újratelepítést, ezért a mentésedben szereplő mappa nem érhető el ennek a telepítésnek. Amíg újra ki nem választod, a naplók az alkalmazás tárhelyére kerülnek.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Használat: /invite &lt;nick&gt; [#channel]</string>

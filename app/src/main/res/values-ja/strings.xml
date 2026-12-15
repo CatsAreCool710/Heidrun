@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">権限が失われました — 「フォルダを選択」をタップして選び直してください。SAF の権限はアンインストールと再インストールをまたいで保持されないため、バックアップに保存されたフォルダにはこのインストールからアクセスできません。選び直すまで、ログの記録とスクロールバックは通知なく省略されます。</string>
+    <string name="setting_log_permission_lost">権限が失われました — 「フォルダを選択」をタップして選び直してください。SAF の権限はアンインストールと再インストールをまたいで保持されないため、バックアップに保存されたフォルダにはこのインストールからアクセスできません。選び直すまで、ログはアプリ内に保存されます。</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">使い方: /invite &lt;nick&gt; [#channel]</string>

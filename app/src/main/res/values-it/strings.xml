@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Autorizzazione perduta — tocca \"Scegli cartella\" per selezionarla di nuovo. Le concessioni SAF non sopravvivono a disinstallazione e reinstallazione, quindi la cartella salvata nel tuo backup non è accessibile a questa installazione. Il logging e la cronologia vengono saltati silenziosamente finché non la riselezioni.</string>
+    <string name="setting_log_permission_lost">Autorizzazione perduta — tocca \"Scegli cartella\" per selezionarla di nuovo. Le concessioni SAF non sopravvivono a disinstallazione e reinstallazione, quindi la cartella salvata nel tuo backup non è accessibile a questa installazione. Finché non la riselezioni, i log vengono salvati nella memoria dell\'app.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Uso: /invite &lt;nick&gt; [#channel]</string>

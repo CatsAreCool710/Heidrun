@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Autorisation perdue : appuyez sur \"Choisir un dossier\" pour le sélectionner à nouveau. Les autorisations SAF ne survivent pas à une désinstallation puis réinstallation, le dossier enregistré dans votre sauvegarde n\'est donc pas accessible à cette installation. La journalisation et l\'historique sont ignorés silencieusement jusqu\'à ce que vous le sélectionniez à nouveau.</string>
+    <string name="setting_log_permission_lost">Autorisation perdue : appuyez sur \"Choisir un dossier\" pour le sélectionner à nouveau. Les autorisations SAF ne survivent pas à une désinstallation puis réinstallation, le dossier enregistré dans votre sauvegarde n\'est donc pas accessible à cette installation. Jusqu\'à ce que vous le sélectionniez à nouveau, les journaux sont enregistrés dans le stockage de l\'application.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Utilisation : /invite &lt;nick&gt; [#channel]</string>

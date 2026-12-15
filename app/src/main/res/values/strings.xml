@@ -2873,7 +2873,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Permission lost — tap \"Choose folder\" to re-pick. Folder access doesn\'t survive reinstalling, so the saved folder from your backup isn\'t accessible to this install. Logging and scrollback are silently skipped until you re-pick.</string>
+    <string name="setting_log_permission_lost">Permission lost — tap \"Choose folder\" to re-pick. Folder access doesn\'t survive reinstalling, so the saved folder from your backup isn\'t accessible to this install. Until you re-pick, logs are kept in app storage.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Usage: /invite &lt;nick&gt; [#channel]</string>

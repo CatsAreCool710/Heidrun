@@ -467,7 +467,10 @@ class LogWriter(private val ctx: Context) {
         return if (logFolderUri.isNullOrBlank()) {
             readTailInternal(networkName, buffer, n)
         } else {
-            readTailSaf(Uri.parse(logFolderUri), networkName, buffer, n)
+            val tree = Uri.parse(logFolderUri)
+            val lines = readTailSaf(tree, networkName, buffer, n)
+            // While the folder can't be reached, lines are kept in app storage: read from there.
+            if (isTreeUriUnreadable(tree)) readTailInternal(networkName, buffer, n) else lines
         }
     }
 
@@ -712,13 +715,15 @@ class LogWriter(private val ctx: Context) {
             }
 
             // Slow path: resolve (or create) the document URI, open and cache a new stream.
+            // A folder that can't be used, as when its permission is lost, keeps the line in app
+            // storage instead, where Settings, Logging counts it, rather than dropping it.
             val fileUri = resolveOrCreateSafFile(resolver, treeUri, netDirName, fileName, cacheKey)
-            ?: return   // provider refused to create; silently drop this line
+            ?: return appendInternal(networkName, buffer, line, timeMs)
 
             val stream = runCatching {
                 resolver.openOutputStream(fileUri, "wa")
                 ?.let { java.io.BufferedOutputStream(it, 8192) }
-            }.getOrNull() ?: return  // couldn't open; drop this line
+            }.getOrNull() ?: return appendInternal(networkName, buffer, line, timeMs)
 
             safWriters.acquire(cacheKey) { stream }
             val writeOk = try {
@@ -733,6 +738,7 @@ class LogWriter(private val ctx: Context) {
                 // Opened but the first write failed, so drop it and let the next call retry.
                 safWriters.take(cacheKey)?.runCatching { close() }
                 safFileCache.remove(cacheKey)
+                appendInternal(networkName, buffer, line, timeMs)
             }
         }
     }

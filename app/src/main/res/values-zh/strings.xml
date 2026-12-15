@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">权限已失效 — 请点按「选择文件夹」重新选择。SAF 权限在卸载并重装后不会保留，因此备份中记录的文件夹对本次安装不可访问。在重新选择之前，日志记录和回溯将被静默跳过。</string>
+    <string name="setting_log_permission_lost">权限已失效 — 请点按「选择文件夹」重新选择。SAF 权限在卸载并重装后不会保留，因此备份中记录的文件夹对本次安装不可访问。在重新选择之前，日志将保存在应用存储中。</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">用法：/invite &lt;nick&gt; [#channel]</string>

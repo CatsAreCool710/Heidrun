@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Utracono uprawnienie — dotknij \"Wybierz folder\", aby wskazać go ponownie. Uprawnienia SAF nie przetrwają odinstalowania i ponownej instalacji, więc folder zapisany w kopii zapasowej jest niedostępny dla tej instalacji. Zapisywanie dzienników i historia są po cichu pomijane, dopóki nie wskażesz folderu ponownie.</string>
+    <string name="setting_log_permission_lost">Utracono uprawnienie — dotknij \"Wybierz folder\", aby wskazać go ponownie. Uprawnienia SAF nie przetrwają odinstalowania i ponownej instalacji, więc folder zapisany w kopii zapasowej jest niedostępny dla tej instalacji. Dopóki nie wskażesz folderu ponownie, logi są zapisywane w pamięci aplikacji.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Użycie: /invite &lt;nick&gt; [#channel]</string>

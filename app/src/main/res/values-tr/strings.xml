@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">İzin kayboldu — yeniden seçmek için \"Klasör seç\" düğmesine dokunun. SAF izinleri kaldırma veya yeniden kurma işleminden sonra korunmaz, bu yüzden yedeğinizdeki kayıtlı klasöre bu kurulum erişemez. Yeniden seçene kadar günlükleme ve geri kaydırma sessizce atlanır.</string>
+    <string name="setting_log_permission_lost">İzin kayboldu — yeniden seçmek için \"Klasör seç\" düğmesine dokunun. SAF izinleri kaldırma veya yeniden kurma işleminden sonra korunmaz, bu yüzden yedeğinizdeki kayıtlı klasöre bu kurulum erişemez. Yeniden seçene kadar günlükler uygulama depolamasında tutulur.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Kullanım: /invite &lt;nick&gt; [#channel]</string>

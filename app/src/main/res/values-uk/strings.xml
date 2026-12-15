@@ -2881,7 +2881,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Дозвіл втрачено — натисніть \"Вибрати теку\", щоб указати її заново. Дозволи SAF не зберігаються після видалення та перевстановлення, тому тека з вашої резервної копії недоступна цій установці. Журналювання та прокручування тихо пропускаються, доки ви не виберете теку заново.</string>
+    <string name="setting_log_permission_lost">Дозвіл втрачено — натисніть \"Вибрати теку\", щоб указати її заново. Дозволи SAF не зберігаються після видалення та перевстановлення, тому тека з вашої резервної копії недоступна цій установці. Доки ви не виберете теку заново, журнали зберігаються в пам\'яті застосунку.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Використання: /invite &lt;nick&gt; [#channel]</string>

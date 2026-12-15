@@ -134,12 +134,15 @@ fun ChannelSettingsDialog(
             val untilText = remember(mutedUntil) { fail.terrible.dev.heidrun.untilText(ctx, mutedUntil) }
             Text(stringResource(R.string.channel_settings_muted_until, untilText))
         }
+        // The length chosen here is the one selected; a pause from before is said above, as its
+        // length isn't kept.
+        var length by remember { mutableStateOf<Long?>(null) }
         Column(Modifier.selectableGroup()) {
-            ChoiceRow(stringResource(R.string.mute_off), selected = !muted && !timed) { muted = false; mutedUntil = 0L }
+            ChoiceRow(stringResource(R.string.mute_off), selected = !muted && !timed) { muted = false; mutedUntil = 0L; length = null }
             for ((res, ms) in MUTE_LENGTHS) {
-                ChoiceRow(stringResource(res), selected = false) { muted = false; mutedUntil = System.currentTimeMillis() + ms }
+                ChoiceRow(stringResource(res), selected = timed && length == ms) { muted = false; mutedUntil = System.currentTimeMillis() + ms; length = ms }
             }
-            ChoiceRow(stringResource(R.string.mute_always), selected = muted) { muted = true; mutedUntil = 0L }
+            ChoiceRow(stringResource(R.string.mute_always), selected = muted) { muted = true; mutedUntil = 0L; length = null }
         }
         // A private conversation notifies for every message already.
         if (isChannel) {

@@ -1,0 +1,68 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun.ui
+
+import android.content.Context
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ApplicationProvider
+import fail.terrible.dev.heidrun.data.EventPrefs
+import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.data.ChannelPrefs
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** A conversation's own settings. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class ChannelSettingsDialogTest {
+    @get:Rule
+    val rule = createComposeRule()
+
+    private val ctx = ApplicationProvider.getApplicationContext<Context>()
+    private fun choice(id: Int) = rule.onNode(hasText(ctx.getString(id)) and isSelectable())
+
+    @Test
+    fun aMuteForAWhileIsTheOneChosen() {
+        rule.setContent {
+            ChannelSettingsDialog(name = "#heidrun", isChannel = true, prefs = ChannelPrefs(), globalEvents = EventPrefs(),
+                onSave = {}, onDismiss = {})
+        }
+        choice(R.string.mute_8h).performScrollTo().performClick()
+        choice(R.string.mute_8h).assertIsSelected()
+        choice(R.string.mute_off).assertIsNotSelected()
+        choice(R.string.mute_1h).assertIsNotSelected()
+        choice(R.string.mute_always).assertIsNotSelected()
+        // Another length, then Off, moves the choice with it.
+        choice(R.string.mute_1h).performScrollTo().performClick()
+        choice(R.string.mute_1h).assertIsSelected()
+        choice(R.string.mute_8h).assertIsNotSelected()
+        choice(R.string.mute_off).performScrollTo().performClick()
+        choice(R.string.mute_off).assertIsSelected()
+        choice(R.string.mute_1h).assertIsNotSelected()
+    }
+}

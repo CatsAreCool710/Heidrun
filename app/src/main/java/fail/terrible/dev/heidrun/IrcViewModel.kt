@@ -215,6 +215,12 @@ class IrcViewModel(
      */
     internal val _channelListBuffer = ArrayList<ChannelListEntry>()
     /**
+     * The network the channel list was last asked of. Another network's list, still coming in,
+     * is left out, or it would fill and end this one, and choosing a channel from it would join
+     * a channel of that name on this network.
+     */
+    internal var _channelListNetId: String? = null
+    /**
      * Wall-clock (elapsedRealtime) of the last time the streaming LIST buffer was pushed to
      * [_state]. Flushing is time-throttled rather than per-N-items: on large networks (Libera)
      * each RPL_LIST line is consumed on the Main thread, and a UI flush triggers a recomposition
@@ -2689,6 +2695,7 @@ class IrcViewModel(
             "LIST"
         }
 
+        _channelListNetId = netId
         viewModelScope.launch {
             _channelListBuffer.clear()
             _channelListLastFlushMs = 0L

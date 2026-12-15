@@ -76,6 +76,23 @@ class VmServerRepliesTest : VmTest() {
     }
 
     @Test
+    fun anotherNetworksListDoesntFillThisOnes() {
+        val h = app()
+        h.server.state.channel("#one", "alice", topic = "The first")
+        h.vm.setActiveNetwork(h.netId)
+        // A list asked for on another network is still coming in, and ends, after this one is asked for.
+        h.vm.handleEvent("elsewhere", IrcEvent.ChannelListStart)
+        h.vm.requestList()
+        h.vm.handleEvent("elsewhere", IrcEvent.ChannelListItem("#theirs", 99, "Not here"))
+        h.vm.handleEvent("elsewhere", IrcEvent.ChannelListEnd)
+        assertTrue(h.vm.state.value.listInProgress)
+        assertTrue(h.vm.state.value.channelDirectory.isEmpty())
+        h.sent { it.startsWith("LIST") }
+        h.waitFor { !h.vm.state.value.listInProgress }
+        assertEquals(listOf(ChannelListEntry("#one", 1, "The first")), h.vm.state.value.channelDirectory)
+    }
+
+    @Test
     fun joiningFromTheListOpensTheChannelAtOnce() {
         val h = app()
         h.server.state.channel("#one", "alice", topic = "The first")

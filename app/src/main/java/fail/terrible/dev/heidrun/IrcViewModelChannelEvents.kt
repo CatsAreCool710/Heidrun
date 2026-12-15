@@ -715,11 +715,13 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             }
         }
         is IrcEvent.ChannelListStart -> {
+            if (netId != _channelListNetId) return
             _channelListBuffer.clear()
             _channelListLastFlushMs = 0L
             _state.update { st -> st.copy(listInProgress = true, channelDirectory = emptyList(), listTryAgainMessage = null) }
         }
         is IrcEvent.ChannelListItem -> {
+            if (netId != _channelListNetId) return
             _channelListBuffer.add(ChannelListEntry(ev.channel, ev.users, ev.topic))
             // Time-throttled flush (not every-N-items): keeps the socket draining fast on
             // huge networks so the server's slow-reader LIST cutoff isn't tripped. The
@@ -733,6 +735,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             }
         }
         is IrcEvent.ChannelListEnd -> {
+            if (netId != _channelListNetId) return
             val snapshot = _channelListBuffer.toList()
             _channelListBuffer.clear()
             _state.update { it.copy(channelDirectory = snapshot, listInProgress = false) }
@@ -740,7 +743,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.TryAgain -> {
             // Only the LIST command drives the channel directory UI; other TRYAGAIN
             // targets (rare) just get a server-buffer line via the generic path.
-            if (ev.command == "LIST") {
+            if (ev.command == "LIST" && netId == _channelListNetId) {
                 val msg = ev.message ?: appContext.getString(R.string.vm_ev_list_ratelimited)
                 _state.update { it.copy(listInProgress = false, listTryAgainMessage = msg) }
             }

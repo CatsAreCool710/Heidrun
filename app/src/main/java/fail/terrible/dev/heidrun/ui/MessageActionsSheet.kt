@@ -76,6 +76,7 @@ import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiMessage
 import fail.terrible.dev.heidrun.UiState
 import kotlinx.coroutines.launch
+import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.copyText
 import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 
@@ -142,10 +143,12 @@ internal fun MessageActionsSheet(
                 // server msgid to name. Elsewhere they're left out rather than failing on a tap.
                 if (ctxMsg.msgId != null && hasReactionSupport) {
                     HorizontalDivider()
-                    // A label for the row, so the emoji are read as reactions to choose from.
-                    Text(
+                    // A label for the row, so the emoji are read as reactions to choose from, and a
+                    // heading, to jump to.
+                    Heading(
                         stringResource(R.string.chat_react_send),
                         style = MaterialTheme.typography.labelMedium,
+                        fontWeight = null,
                         modifier = Modifier.padding(start = 16.dp, top = 8.dp),
                     )
                     Row(

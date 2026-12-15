@@ -332,10 +332,11 @@ internal fun NickActionsSheet(
 
                 // ── DCC ─────────────────────────────────────────────────────
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                Text(
+                Heading(
                     stringResource(R.string.nick_dcc_section),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = null,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                 )
 
@@ -469,10 +470,11 @@ internal fun NickActionsSheet(
                     }
 
                     HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                    Text(
+                    Heading(
                         stringResource(R.string.nick_privileges),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = null,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                     )
 
@@ -497,10 +499,11 @@ internal fun NickActionsSheet(
                 // ── Moderation (ops only) ────────────────────────────────────
                 if (isChannel && (canKick || canBan) && !selectedNick.equals(myNick, ignoreCase = true)) {
                     HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                    Text(
+                    Heading(
                         stringResource(R.string.nick_moderation),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = null,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                     )
                     ActionRow(

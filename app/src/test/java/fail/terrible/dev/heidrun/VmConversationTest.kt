@@ -66,7 +66,7 @@ class VmConversationTest : VmTest() {
 
     @Test
     fun ctcpVersionAndPingAreAnswered() {
-        val h = app()
+        val h = app(settings = { copy(ctcpRepliesEnabled = true) })
         h.hear(":bob!b@h PRIVMSG me :\u0001VERSION\u0001")
         h.sent { it.startsWith("NOTICE bob :\u0001VERSION ") && it.endsWith("\u0001") }
         // Someone else: one person's queries are rate limited.

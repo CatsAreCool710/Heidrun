@@ -23,7 +23,7 @@ Heidrun connects only to the IRC servers you set up, or through the proxy you ch
 - Your IP address, unless you connect through a proxy, Tor or a bouncer.
 - Your account name and password, if you log in. They're sent only to the server, over TLS when TLS is on.
 - Your quit message when you leave. By default, it links to Heidrun's website. You can change it in Settings, Connection.
-- Heidrun's name and version, or your own VERSION reply if you set one, to anyone who sends a CTCP VERSION request, and your real name, or your own USERINFO reply, to a USERINFO or FINGER request, and your phone's time, which shows your time zone, to a TIME request (in UTC on a network that uses a proxy). Turn off Answer CTCP requests, in Settings under Privacy, to stop this.
+- Heidrun's name and version, or your own VERSION reply if you set one, to anyone who sends a CTCP VERSION request, and your real name, or your own USERINFO reply, to a USERINFO or FINGER request, and your phone's time, which shows your time zone, to a TIME request (in UTC on a network that uses a proxy), if you turn on Answer CTCP requests, in Settings under Privacy. Off by default; Heidrun installed before version 1.9.9 keeps it as it was, which is on unless you turned it off.
 - That you're typing, if you turn on Send typing indicators. Off by default.
 - Where you've read up to in each channel and conversation, to servers that keep it for your account, such as soju and Ergo, so your other clients there can mark it read too. Other people don't see it.
 - That you've read a private message, if you turn on Read receipts. Off by default. Only other Heidrun and HexDroid users see it, but it passes through the server, so whoever runs it can see when you read.

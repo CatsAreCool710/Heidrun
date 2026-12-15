@@ -24,6 +24,9 @@ import org.junit.Test
 
 /** Answering others' CTCP requests: what's said, what isn't, and how often. */
 class VmCtcpRepliesTest : VmTest() {
+    /** Answer CTCP requests on, as it's off to start with. */
+    private val answering: UiSettings.() -> UiSettings = { copy(ctcpRepliesEnabled = true) }
+
     private fun VmHarness.ask(request: String, from: String = "bob", tags: String = "") =
         hear("$tags:$from!b@h PRIVMSG me :\u0001$request\u0001")
 
@@ -31,34 +34,34 @@ class VmCtcpRepliesTest : VmTest() {
 
     @Test
     fun versionSaysHeidrunOrYourOwnWords() {
-        val h = app()
+        val h = app(settings = answering)
         h.ask("VERSION")
         h.sent { it.startsWith("NOTICE bob :\u0001VERSION Heidrun v") && it.endsWith("\u0001") }
-        val own = app(settings = { copy(ctcpVersionReply = "my client") })
+        val own = app(settings = { copy(ctcpRepliesEnabled = true, ctcpVersionReply = "my client") })
         own.ask("VERSION")
         own.sent { it == "NOTICE bob :\u0001VERSION my client\u0001" }
     }
 
     @Test
     fun pingEchoesWhatWasSent() {
-        val h = app()
+        val h = app(settings = answering)
         h.ask("PING 1234567890")
         h.sent { it == "NOTICE bob :\u0001PING 1234567890\u0001" }
     }
 
     @Test
     fun fingerAndUserinfoGiveTheRealNameOrYourOwn() {
-        val h = app(profile = { copy(realname = "Real Name") })
+        val h = app(settings = answering, profile = { copy(realname = "Real Name") })
         h.ask("USERINFO")
         h.sent { it == "NOTICE bob :\u0001USERINFO Real Name\u0001" }
-        val own = app(settings = { copy(ctcpUserinfoReply = "ask me") })
+        val own = app(settings = { copy(ctcpRepliesEnabled = true, ctcpUserinfoReply = "ask me") })
         own.ask("FINGER")
         own.sent { it == "NOTICE bob :\u0001FINGER ask me\u0001" }
     }
 
     @Test
     fun timeClientinfoSourceAndErrmsg() {
-        val h = app()
+        val h = app(settings = answering)
         h.ask("TIME")
         h.sent { it.startsWith("NOTICE bob :\u0001TIME ") }
         h.ask("CLIENTINFO", from = "carol")
@@ -71,7 +74,7 @@ class VmCtcpRepliesTest : VmTest() {
 
     @Test
     fun oneReplyPerPersonEveryFewSeconds() {
-        val h = app()
+        val h = app(settings = answering)
         h.ask("VERSION")
         h.ask("PING 1")
         h.ask("TIME")
@@ -81,7 +84,7 @@ class VmCtcpRepliesTest : VmTest() {
 
     @Test
     fun aFloodFromManyNicksIsCappedForEveryone() {
-        val h = app()
+        val h = app(settings = answering)
         for (i in 1..8) h.ask("VERSION", from = "n$i")
         fun answered() = h.server.pending().count { it.startsWith("NOTICE n") && "VERSION" in it }
         // Replies go out at the sending pace, so they're waited for.
@@ -93,7 +96,7 @@ class VmCtcpRepliesTest : VmTest() {
 
     @Test
     fun anUnknownRequestIsntAnsweredNorUsesUpTheLimit() {
-        val h = app()
+        val h = app(settings = answering)
         for (i in 1..6) h.ask("WHATEVER", from = "n$i")
         h.ask("VERSION")
         h.sent { it.startsWith("NOTICE bob :\u0001VERSION") }
@@ -110,7 +113,7 @@ class VmCtcpRepliesTest : VmTest() {
 
     @Test
     fun aReplayedRequestIsntAnswered() {
-        val h = app(caps = "echo-message server-time batch")
+        val h = app(caps = "echo-message server-time batch", settings = answering)
         h.hear(":srv BATCH +h1 chathistory bob")
         h.ask("VERSION", tags = "@batch=h1;time=2020-01-01T00:00:00.000Z ")
         h.hear(":srv BATCH -h1")
@@ -119,7 +122,7 @@ class VmCtcpRepliesTest : VmTest() {
 
     @Test
     fun anIgnoredSenderGetsNoReply() {
-        val h = app(profile = { copy(ignoredNicks = listOf("bob")) })
+        val h = app(settings = answering, profile = { copy(ignoredNicks = listOf("bob")) })
         h.ask("VERSION")
         h.hear(":srv NOTICE me :settled")
         assertEquals(emptyList<String>(), h.replies())
@@ -127,7 +130,7 @@ class VmCtcpRepliesTest : VmTest() {
 
     @Test
     fun aChannelRequestIsAnsweredToThePersonNotTheChannel() {
-        val h = app(network = { channel("#c", "bob") }, profile = { copy(autoJoin = listOf(fail.terrible.dev.heidrun.data.AutoJoinChannel("#c"))) })
+        val h = app(settings = answering, network = { channel("#c", "bob") }, profile = { copy(autoJoin = listOf(fail.terrible.dev.heidrun.data.AutoJoinChannel("#c"))) })
         h.waitFor { h.buffer("#c") != null }
         h.hear(":bob!b@h PRIVMSG #c :\u0001VERSION\u0001")
         h.sent { it.startsWith("NOTICE bob :\u0001VERSION") }

@@ -398,6 +398,9 @@ internal object SettingsJson {
                 logEncrypted = o.optBoolean("logEncrypted", false),
                 colorizeNicks = o.optBoolean("colorizeNicks", true),
                 showNickIcons = o.optBoolean("showNickIcons", true),
+                // On in settings saved without it: it started on until 1.9.9, and an install in
+                // use keeps what it had. A new install has no settings saved, so it gets
+                // UiSettings' own default, off; every save writes it from then on.
                 ctcpRepliesEnabled = o.optBoolean("ctcpRepliesEnabled", true),
                 ctcpVersionReply = o.optString("ctcpVersionReply", ""),
                 ctcpUserinfoReply = o.optString("ctcpUserinfoReply", ""),

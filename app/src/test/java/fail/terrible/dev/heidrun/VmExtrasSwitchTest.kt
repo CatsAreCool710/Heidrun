@@ -61,7 +61,7 @@ class VmExtrasSwitchTest : VmTest() {
 
     @Test
     fun offAReplyWithThePhonesModelLeavesItOut() {
-        val h = app { copy(ctcpVersionReply = "my client on a \$model") }
+        val h = app { copy(ctcpRepliesEnabled = true, ctcpVersionReply = "my client on a \$model") }
         h.hear(":bob!b@h PRIVMSG me :\u0001VERSION\u0001")
         h.sent { it == "NOTICE bob :\u0001VERSION my client on a\u0001" || it == "NOTICE bob :\u0001VERSION my client on a \u0001" }
     }

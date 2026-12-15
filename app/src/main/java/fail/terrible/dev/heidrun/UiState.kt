@@ -826,8 +826,9 @@ data class UiSettings(
     /**
      * Answer CTCP VERSION, TIME, PING and the rest. Off means they are shown but never
      * replied to, so a stranger cannot learn the client, the platform or the clock.
+     * Off in a new install; settings saved before it started off keep it on (see SettingsJson).
      */
-    val ctcpRepliesEnabled: Boolean = true,
+    val ctcpRepliesEnabled: Boolean = false,
     /** Own CTCP VERSION reply; blank for Heidrun's. */
     val ctcpVersionReply: String = "",
     /** Own CTCP USERINFO and FINGER reply; blank for the real name. */

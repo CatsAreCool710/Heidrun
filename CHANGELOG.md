@@ -12,6 +12,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A topic longer than the server allows, set with `/topic` or in Channel tools, is still cut to fit, and Heidrun now says that its end was cut off.
 - Upload as a paste, in the dialog for a long paste, names the site the text goes to, such as pastebin.cloud or the network's upload service, before you choose it.
 - A reason typed after `/quit` is sent as typed, as one after `/part` or `/away` is. Variables such as `$N` for your nick are filled in only in the default quit and part messages from Settings.
+- Answer CTCP requests, in Settings, Privacy, is off in a new install, so nobody who asks learns your phone's time zone, Heidrun's version or your real name until you turn it on. The requests are still shown. Heidrun already in use keeps what it had: on, unless you turned it off.
 ### Removed
 - +AGE and +AGM encryption are removed. OTR and FiSH remain. On the first start after the update, the keys and identities +AGE and +AGM kept are deleted. A channel or private conversation that used one is no longer encrypted, and says so once, the first time it's shown. Messages from people still using +AGE or +AGM are shown as they were sent.
 - Scripts' `age.*` commands and functions, and their `SIGNAL:AGE_*` events, are removed with +AGE.

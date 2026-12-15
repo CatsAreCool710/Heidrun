@@ -86,4 +86,28 @@ class PrivacyDefaultsTest {
         assertEquals(true, json.parseSettings("""{"welcomeCompleted":true,"scriptsReadEncrypted":true}""").scriptsReadEncrypted)
         assertEquals(false, json.parseSettings("""{"welcomeCompleted":true,"scriptsReadEncrypted":false}""").scriptsReadEncrypted)
     }
+
+    /**
+     * Answering CTCP requests, which gives anyone who asks the phone's time zone, Heidrun's
+     * version and the real name, is off in a new install, and stays as it was in one in use.
+     */
+    @Test
+    fun ctcpRepliesAreOffInANewInstall() {
+        val json = fail.terrible.dev.heidrun.data.SettingsJson
+        assertEquals(false, UiSettings().ctcpRepliesEnabled)
+        assertEquals(false, json.parseSettings(null).ctcpRepliesEnabled)
+        // The first save, as finishing the welcome screen makes, keeps it off.
+        val firstSave = json.toSettingsJson(json.parseSettings(null).copy(welcomeCompleted = true)).toString()
+        assertEquals(false, json.parseSettings(firstSave).ctcpRepliesEnabled)
+    }
+
+    @Test
+    fun ctcpRepliesStayAsTheyWereInAnInstallInUse() {
+        val json = fail.terrible.dev.heidrun.data.SettingsJson
+        // Saved without the switch, as an install that never had it: answered, as then.
+        assertEquals(true, json.parseSettings("""{"welcomeCompleted":true}""").ctcpRepliesEnabled)
+        // Saved with it left on, as it was to start with until now, or turned off.
+        assertEquals(true, json.parseSettings("""{"welcomeCompleted":true,"ctcpRepliesEnabled":true}""").ctcpRepliesEnabled)
+        assertEquals(false, json.parseSettings("""{"welcomeCompleted":true,"ctcpRepliesEnabled":false}""").ctcpRepliesEnabled)
+    }
 }

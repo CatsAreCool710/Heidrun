@@ -41,8 +41,8 @@ class VmIgnoreTest : VmTest() {
     private fun VmHarness.ignored(): List<String> = vm.state.value.networks.first { it.id == netId }.ignoredNicks
     private fun VmHarness.shows(text: String, where: String = "#c") = lines(where).any { text in it }
 
-    private fun ignoring(vararg entry: String): VmHarness {
-        val h = app()
+    private fun ignoring(vararg entry: String, settings: UiSettings.() -> UiSettings = { this }): VmHarness {
+        val h = app(settings = settings)
         h.join("#c", "me", "bob", "carol")
         h.type("/ignore ${entry.joinToString(" ")}")
         h.waitFor { h.ignored().isNotEmpty() }
@@ -115,7 +115,7 @@ class VmIgnoreTest : VmTest() {
 
     @Test
     fun anIgnoredCtcpGetsNoReply() {
-        val h = ignoring("bob")
+        val h = ignoring("bob", settings = { copy(ctcpRepliesEnabled = true) })
         h.hear(":bob!b@h PRIVMSG me :\u0001VERSION\u0001")
         h.hear(":carol!c@h PRIVMSG me :\u0001VERSION\u0001")
         h.sent { it.startsWith("NOTICE carol :\u0001VERSION") }

@@ -68,7 +68,8 @@ internal enum class AlertEvent(
  * later alert with the same key replaces it. [buffer] is opened by a tap and, when muted, keeps
  * the notification back; [join] adds a Join button for that channel. [inAppSound] false leaves
  * the sound to the caller, where it sounds for more than this alert; [sounded] says the caller's
- * has just played, so the notification is silent.
+ * has just played, so the notification is silent. [notify] false posts no notification, as one
+ * was posted for it already, by a push.
  */
 internal fun IrcViewModel.alert(
     event: AlertEvent,
@@ -81,6 +82,7 @@ internal fun IrcViewModel.alert(
     join: String? = null,
     inAppSound: Boolean = true,
     sounded: Boolean = false,
+    notify: Boolean = true,
 ) {
     if (AppVisibility.isForeground) {
         if (inAppSound) event.sound?.let { playAppSound(it, detail) }
@@ -96,7 +98,7 @@ internal fun IrcViewModel.alert(
         // An invite while Heidrun is open has nothing to show it but a line in the server buffer
         // and a sound that's off by default, so it notifies as mentions do with While you're
         // using Heidrun on, its Join button there; silent when the in-app sound just played.
-        if (event in NOTIFIED_WHILE_OPEN && s.notifyWhileOpen && s.notificationsEnabled && !dndOn(s.dndUntilMs) &&
+        if (notify && event in NOTIFIED_WHILE_OPEN && s.notifyWhileOpen && s.notificationsEnabled && !dndOn(s.dndUntilMs) &&
             (buffer == null || !isBufferMuted(bufKey(netId, buffer)))
         ) {
             val played = sounded || inAppSound && s.appSoundsEnabled && event.sound?.let { it.toggle !in s.appSoundsOff } == true
@@ -109,7 +111,7 @@ internal fun IrcViewModel.alert(
     // With Play sounds in the background on, the in-app sound, as you've set it, rather than the category's.
     val ownSound = inAppSound && event.sound != null && backgroundSoundsOn()
     if (ownSound) event.sound?.let { playAppSound(it, detail) }
-    runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = ownSound || sounded) }
+    if (notify) runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = ownSound || sounded) }
 }
 
 /** Alerts that notify while Heidrun is open too, with While you're using Heidrun on. */

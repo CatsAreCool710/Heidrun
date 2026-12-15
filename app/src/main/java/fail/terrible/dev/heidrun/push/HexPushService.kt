@@ -107,7 +107,7 @@ class HexPushService : PushService() {
             // server wrote it with a colon, and RFC 2812 does not.
             "INVITE" -> {
                 val channel = msg.allParams.getOrNull(1)?.takeIf { it.isNotBlank() } ?: return
-                notifyInvite(from, channel)
+                notifyInvite(from, channel, anchor)
             }
             else -> Unit
         }
@@ -236,11 +236,12 @@ class HexPushService : PushService() {
         if (posted && policy.vibrate && !dndQuiet) vibrate(policy.vibrateIntensity, !isChannel)
     }
 
-    private fun notifyInvite(from: String, channel: String) {
+    private fun notifyInvite(from: String, channel: String, msgAnchor: String?) {
         // An invite names a channel we are not in, so there is no buffer to resolve
         // against and the notification is deliberately network-less. Only the master
         // notification switch applies; the highlight and PM toggles are about
-        // conversations the user is already in.
+        // conversations the user is already in. Not when the connection has alerted for it.
+        if (!fail.terrible.dev.heidrun.data.NotifiedMessages.claim(applicationContext, msgAnchor)) return
         NotificationHelper(applicationContext).notifySimple(
             networkId = "",
             buffer = channel,

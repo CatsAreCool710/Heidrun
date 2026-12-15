@@ -496,6 +496,8 @@ data class Notice(
         val timeMs: Long? = null,
         /** True when it came in a history or playback batch: an invite from then, not a new one. */
         val isHistory: Boolean = false,
+        /** Its msgid, by which a push of the same invite is known. */
+        val msgId: String? = null,
     ) : IrcEvent()
 
     // ERROR :message - server-sent fatal error (usually precedes disconnect)

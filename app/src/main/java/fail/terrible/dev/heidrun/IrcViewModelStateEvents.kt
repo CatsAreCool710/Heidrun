@@ -107,6 +107,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             }
             scriptEvent("INVITE", netId, "", ev.from, fields = mapOf("chan" to ev.channel))
             append(serverKey, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false, isHighlight = true)
+            // A push of the same invite may have notified already, or comes after: one notification.
+            val firstNotice = fail.terrible.dev.heidrun.data.NotifiedMessages.claim(appContext, ev.msgId?.let { "msgid:$it" })
             alert(
                 AlertEvent.INVITED, netId,
                 title = appContext.getString(R.string.alert_invited_title, ev.from, ev.channel),
@@ -114,6 +116,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 key = ev.channel,
                 detail = "${ev.from}, ${ev.channel}",
                 join = ev.channel,
+                notify = firstNotice,
             )
             // Also surface in the channel buffer if it already exists (e.g. we were kicked)
             val chanKey = resolveBufferKey(netId, ev.channel)

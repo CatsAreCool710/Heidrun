@@ -1775,6 +1775,8 @@ internal fun IrcViewModel.append(
         (if (isPrivate) st.settings.notifyOnPrivateMessages else effectiveHighlight && st.settings.notifyOnHighlights)
     ) {
         playAlertSound(if (isPrivate) AppSound.PRIVATE else mentionSound, alertFrom)
+        // Alerted for, so a push of the same message doesn't notify after.
+        msgId?.let { fail.terrible.dev.heidrun.data.NotifiedMessages.claim(appContext, "msgid:$it") }
     }
     if (mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
         (st.settings.notifyWhileOpen || !AppVisibility.isForeground)) {

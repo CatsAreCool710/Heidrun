@@ -3791,4 +3791,5 @@
     <string name="report_said">Şunu yazdı: \"%1$s\"</string>
     <string name="report_why">Neden: %1$s</string>
     <string name="vm_not_saved">Değişiklik kaydedilemedi. Biraz sonra yeniden deneyin.</string>
+    <string name="vm_network_name_taken">Başka bir ağın adı zaten %1$s. Bu ağa kendine ait bir ad verin.</string>
 </resources>

@@ -3791,4 +3791,5 @@
     <string name="report_said">Ha scritto: \"%1$s\"</string>
     <string name="report_why">Motivo: %1$s</string>
     <string name="vm_not_saved">Impossibile salvare la modifica. Riprova tra un momento.</string>
+    <string name="vm_network_name_taken">Un\'altra rete si chiama già %1$s. Dai a questa un nome tutto suo.</string>
 </resources>

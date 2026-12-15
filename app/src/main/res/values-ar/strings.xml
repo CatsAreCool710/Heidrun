@@ -3791,4 +3791,5 @@
     <string name="report_said">كتب: \"%1$s\"</string>
     <string name="report_why">السبب: %1$s</string>
     <string name="vm_not_saved">تعذّر حفظ التغيير. حاول مرة أخرى بعد قليل.</string>
+    <string name="vm_network_name_taken">توجد شبكة أخرى باسم %1$s. اختر لهذه الشبكة اسمًا خاصًا بها.</string>
 </resources>

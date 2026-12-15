@@ -50,7 +50,7 @@ Stormux joins #heidrun for you when it connects. That's Heidrun's support channe
 On the Networks screen, choose Add network. The fields you need are:
 
 - Under **Connection**:
-  - **Network name**: what Heidrun calls the network.
+  - **Network name**: what Heidrun calls the network. Each network needs a name of its own, as its logs are kept under it.
   - **Host**: the server's address, for example irc.libera.chat.
   - **Port**: usually 6697 for TLS.
   - **Server password (PASS)**: only if the server, or your bouncer, asks for one. Most networks don't, and it isn't your NickServ password.

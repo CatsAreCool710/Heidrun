@@ -79,6 +79,39 @@ class VmNetworkSaveDeleteTest : VmTest() {
     }
 
     @Test
+    fun aNetworkCantTakeAnotherNetworksNameOrBeSavedWithoutAServer() {
+        val h = app()
+        h.suspending { h.repo.upsertNetwork(h.profile().copy(id = "other", name = "Other")) }
+        h.waitFor { h.vm.state.value.networks.any { it.id == "other" } }
+        // Logs and notification channels are kept by name, so a name another has is refused, in the
+        // editor, whatever its capitals.
+        h.vm.saveEditingNetwork(h.profile().copy(name = "other"), null, false)
+        h.waitFor { h.vm.state.value.networkEditError != null }
+        assertEquals(h.ctx.getString(R.string.vm_network_name_taken, "other"), h.vm.state.value.networkEditError)
+        assertEquals(AppScreen.NETWORK_EDIT, h.vm.state.value.screen)
+        // So is a network with no server.
+        h.vm.saveEditingNetwork(h.profile().copy(host = ""), null, false)
+        h.waitFor { h.vm.state.value.networkEditError == h.ctx.getString(R.string.bouncer_net_host_required) }
+        assertEquals("Test", h.profile().name)
+        assertEquals("127.0.0.1", h.profile().host)
+        // Saving with its own name, unchanged, is fine.
+        h.save { copy(realname = "Real") }
+    }
+
+    @Test
+    fun renamingOneOfTwoNetworksOfOneNameLeavesTheOthersLogs() {
+        val h = app()
+        // Two of one name, as could be saved before names had to differ.
+        h.suspending { h.repo.upsertNetwork(h.profile().copy(id = "twin")) }
+        h.waitFor { h.vm.state.value.networks.any { it.id == "twin" } }
+        h.vm.logs.append("Test", "#c", "2026-01-01 00:00:00 the twin's line", null)
+        h.vm.logs.flushAll()
+        h.save { copy(name = "Renamed") }
+        h.vm.logs.flushAll()
+        assertEquals(listOf("the twin's line"), h.vm.logs.readTail("Test", "#c", 10, null).map { it.substringAfter(' ').substringAfter(' ') })
+    }
+
+    @Test
     fun aSojuNetIdIsDroppedWhenTheProfilePointsElsewhere() {
         val h = app(profile = { copy(isBouncer = true, bouncerKind = BouncerKind.SOJU, bouncerNetworkName = "Libera", bouncerNetworkId = "7") })
         h.save { copy(name = "Same place") }

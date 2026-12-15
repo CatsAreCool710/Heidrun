@@ -3779,4 +3779,5 @@
     <string name="report_said">They said: \"%1$s\"</string>
     <string name="report_why">Why: %1$s</string>
     <string name="vm_not_saved">Your change couldn\'t be saved. Try again in a moment.</string>
+    <string name="vm_network_name_taken">Another network is already called %1$s. Give this one a name of its own.</string>
 </resources>

@@ -868,6 +868,20 @@ fun IrcViewModel.setNetworkAutoConnect(netId: String, enabled: Boolean) {
 fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: ClientCertDraft?, removeClientCert: Boolean) {
     viewModelScope.launch {
         _state.update { st -> st.copy(networkEditError = null) }
+        // A network needs a server, and a name no other network has: logs and notification
+        // channels are kept by name, so two of one name would share them. Two named alike from
+        // before are left to be saved as they are.
+        val was = _state.value.networks.firstOrNull { it.id == profile.id }
+        val problem = when {
+            profile.host.isBlank() -> appContext.getString(R.string.bouncer_net_host_required)
+            was?.name != profile.name && _state.value.networks.any { it.id != profile.id && sameLogName(it.name, profile.name) } ->
+                appContext.getString(R.string.vm_network_name_taken, profile.name)
+            else -> null
+        }
+        if (problem != null) {
+            _state.update { st -> st.copy(screen = AppScreen.NETWORK_EDIT, editingNetwork = profile, networkEditError = problem) }
+            return@launch
+        }
         // SecretStore writes go through Android Keystore, which throws when the keystore has
         // been invalidated (lock-screen or fingerprint change, OEM corruption) and its one
         // internal retry also fails. Report that on the edit screen and leave the stored
@@ -988,8 +1002,10 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
         runCatching { repo.setLastNetworkId(updated.id) }
         // Sharing mutes or pins with soju switched: take effect on this connection now.
         if (stored != null) applySojuSharing(updated.id, stored, updated)
-        // Logs and notification channels are kept by network name; follow a rename.
-        val renamedFrom = stored?.name?.takeIf { it != updated.name }
+        // Logs and notification channels are kept by network name; follow a rename, unless
+        // another network still has the old name and uses them.
+        val renamedFrom = stored?.name?.takeIf { old -> old != updated.name &&
+            _state.value.networks.none { it.id != updated.id && sameLogName(it.name, old) } }
         if (renamedFrom != null) {
             val folder = _state.value.settings.logFolderUri
             withContext(Dispatchers.IO) { runCatching { logs.renameNetwork(renamedFrom, updated.name, folder) } }
@@ -1009,6 +1025,10 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
         ) }
     }
 }
+
+/** Whether networks named [a] and [b] would share logs, as shared storage doesn't tell capitals apart. */
+internal fun IrcViewModel.sameLogName(a: String, b: String): Boolean =
+    logs.networkDirName(a).equals(logs.networkDirName(b), ignoreCase = true)
 
 /**
  * Forgets what network [id] kept outside its profile, now the profile is gone: its passwords, its

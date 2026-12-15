@@ -3791,4 +3791,5 @@
     <string name="report_said">発言: \"%1$s\"</string>
     <string name="report_why">理由: %1$s</string>
     <string name="vm_not_saved">変更を保存できませんでした。少し待ってからもう一度お試しください。</string>
+    <string name="vm_network_name_taken">%1$s という名前のネットワークがすでにあります。このネットワークには別の名前を付けてください。</string>
 </resources>

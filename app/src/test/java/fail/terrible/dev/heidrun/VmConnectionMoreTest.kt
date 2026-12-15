@@ -245,6 +245,18 @@ class VmConnectionMoreTest : VmTest() {
         assertFalse(h.netId in h.vm.authBlockedReconnect)
     }
 
+    /** Past the second try: twice the wait before each time, up to 3 minutes, or the interval if it's longer. */
+    @Test
+    fun theWaitDoublesUpToThreeMinutes() {
+        assertEquals(listOf(5L, 10L, 20L, 40L, 80L, 160L, 180L, 180L), (1..8).map { reconnectWaitSec(it, 5) })
+        assertEquals(listOf(30L, 60L, 120L, 180L, 180L), (1..5).map { reconnectWaitSec(it, 30) })
+        // However many tries, never past the ceiling, nor overflowing.
+        assertEquals(180L, reconnectWaitSec(30, 5))
+        assertEquals(180L, reconnectWaitSec(Int.MAX_VALUE, ConnectionConstants.RECONNECT_BASE_DELAY_MIN_SEC))
+        // An interval longer than 3 minutes is the wait each time.
+        assertEquals(listOf(300L, 300L, 300L), (1..3).map { reconnectWaitSec(it, 300) })
+    }
+
     @Test
     fun anIntervalLongerThanThreeMinutesIsKept() {
         val h = app { copy(autoReconnectDelaySec = 300) }

@@ -1309,6 +1309,17 @@ fun IrcViewModel.disconnectAll(): List<kotlinx.coroutines.Job> =
     (runtimes.keys.toSet() + desiredConnected).map { disconnectNetwork(it) }
 
 /**
+ * Seconds to wait before retry [attempt], 1 being the first, with the Reconnect interval
+ * [baseDelaySec]: the interval as set, then twice the wait before, up to 3 minutes, or the
+ * interval if it's longer, as it's yours to lengthen. Jitter is added after.
+ */
+internal fun reconnectWaitSec(attempt: Int, baseDelaySec: Int): Long {
+    val exp = (attempt - 1).coerceIn(0, ConnectionConstants.RECONNECT_MAX_EXPONENT)
+    val ceiling = maxOf(ConnectionConstants.RECONNECT_MAX_DELAY_SEC, baseDelaySec.toLong())
+    return (baseDelaySec.toLong() * (1L shl exp)).coerceAtMost(ceiling)
+}
+
+/**
  * Orderly shutdown when the app is swiped from recents with background persistence off: send
  * QUIT and close each socket so the server doesn't keep a ghost until ping timeout. Runs on IO.
  * Returns true if QUITs were sent; [onDone] then stops the service.
@@ -1448,11 +1459,7 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
             )
             if (attempt > 0 && attempt != countdownDoneForAttempt) {
                 countdownDoneForAttempt = attempt
-                // The first wait is the interval as set, then twice the one before.
-                val exp = (attempt - 1).coerceAtMost(ConnectionConstants.RECONNECT_MAX_EXPONENT)
-                // Up to 3 minutes, or the interval you set if it's longer: it's yours to lengthen.
-                val ceiling = maxOf(ConnectionConstants.RECONNECT_MAX_DELAY_SEC, baseDelaySec.toLong())
-                val planned = (baseDelaySec.toLong() * (1L shl exp)).coerceAtMost(ceiling)
+                val planned = reconnectWaitSec(attempt, baseDelaySec)
                 val jitter = (planned * ConnectionConstants.RECONNECT_JITTER_FACTOR).toLong()
                 val actual = if (jitter > 0) planned - jitter + Random.nextLong(jitter * 2 + 1) else planned
                 setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_reconnecting_in, actual.toString())) }

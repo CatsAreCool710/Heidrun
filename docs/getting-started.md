@@ -84,7 +84,7 @@ Most networks let you register your nickname, so nobody else can use it. Once yo
 SASL logs you in before anything else, where the network offers it, as most do:
 
 1. Edit the network.
-2. Under SASL authentication, turn on Enable SASL.
+2. Under SASL authentication, turn on SASL login.
 3. Leave the Mechanism as PLAIN unless the network recommends another.
 4. Enter your account name as the Username and your Password.
 

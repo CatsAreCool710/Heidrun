@@ -16,9 +16,9 @@
 
 Enter only the password. Heidrun writes the login as ZNC expects it, `user@clientid/network`, such as `alice@phone/libera`, and sends it with the password. Typing the whole `user/network:password` yourself works too.
 
-SASL PLAIN works only on a ZNC that accepts SASL from clients, such as ZNC 1.10 with its saslplainauth module loaded. There, you can turn on Enable SASL instead, with your ZNC password, and leave the SASL username blank to use the ZNC username.
+SASL PLAIN works only on a ZNC that accepts SASL from clients, such as ZNC 1.10 with its saslplainauth module loaded. There, you can turn on SASL login instead, with your ZNC password, and leave the SASL username blank to use the ZNC username.
 
-**IRC server**, the default Server type, recognises ZNC by itself once connected, by the capabilities ZNC offers, and the network editor then says "Detected: ZNC", with a button to set Server type to ZNC bouncer. That's enough for playback, push and importing networks. Choose ZNC bouncer when you want a network name or a client ID, since those go into the login and must be set before connecting.
+**IRC server**, the default Server type, recognises ZNC by itself once connected, by the capabilities ZNC offers, and the network editor then says "Detected: ZNC", with a button to switch Server type to ZNC bouncer. That's enough for playback, push and importing networks. Choose ZNC bouncer when you want a network name or a client ID, since those go into the login and must be set before connecting.
 
 Either way, Heidrun doesn't auto-join channels on ZNC, because ZNC keeps you in them.
 

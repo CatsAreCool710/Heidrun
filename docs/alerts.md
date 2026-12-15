@@ -65,4 +65,4 @@ Choose who gets through:
 
 Saying it's on or off is read aloud, and so is its ending at the time you chose: "Do not disturb is off." While it's on, the top bar says Do not disturb under the buffer's name. It stays on if Heidrun restarts, until it ends.
 
-With **Set away while on**, in the same section, Heidrun marks you away on every network with the message "Do not disturb", and back when it ends. A network that connects meanwhile is marked away too. If you were already away, your own away message is left alone.
+With **Away during Do not disturb**, in the same section, Heidrun marks you away on every network with the message "Do not disturb", and back when it ends. A network that connects meanwhile is marked away too. If you were already away, your own away message is left alone.

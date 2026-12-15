@@ -784,7 +784,7 @@ internal fun IrcViewModel.writeConversationText(netId: String, buffer: String, o
 /** [m] as its log writes it. */
 internal fun IrcViewModel.logLineOf(m: UiMessage): String = formatLogLine(m.timeMs, m.from, m.text, m.isAction)
 
-/** True when [key] is logged: as its own setting says, or as Enable logging and what it covers do. */
+/** True when [key] is logged: as its own setting says, or as Keep text logs and what it covers do. */
 internal fun IrcViewModel.logsBuffer(key: String): Boolean {
     channelPrefsFor(key).log?.let { return it }
     val s = _state.value.settings

@@ -134,7 +134,7 @@ dnd 25        ; on for 25 minutes (1 to 10080, a week)
 dnd off
 ```
 
-It works as `/dnd` does, setting away too when **Set away while on** is on. A value it doesn't understand is ignored. This alias starts a 25 minute focus session:
+It works as `/dnd` does, setting away too when **Away during Do not disturb** is on. A value it doesn't understand is ignored. This alias starts a 25 minute focus session:
 
 ```
 alias focus {

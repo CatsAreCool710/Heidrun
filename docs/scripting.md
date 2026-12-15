@@ -341,7 +341,7 @@ One command per statement (verb first). Full set:
 | `speak <text>` | say `<text>` aloud through the user's Speak with choice (screen reader or Heidrun's voice), for a spoken cue that isn't on screen. Not for ordinary output: a screen reader already reads what's shown. Only while Scripts can speak is on; colour codes removed, cut to 500 characters |
 | `speak -i <text>` | the same, stopping whatever is being said first. Keep it for what can't wait, such as "your turn" |
 | `stfu` | stop speaking now, as `/stfu` does |
-| `dnd on\|off\|<minutes>` | turn Heidrun's Do not disturb on until turned off, off, or on for 1 to 10080 minutes; sets away when Set away while on is on. Anything else is ignored |
+| `dnd on\|off\|<minutes>` | turn Heidrun's Do not disturb on until turned off, off, or on for 1 to 10080 minutes; sets away when Away during Do not disturb is on. Anything else is ignored |
 
 `flash`, `vibrate` and `speak` work only while Heidrun is open, and `sound` while it isn't
 only with Play sounds in the background on, without its vibration. All four are held

@@ -54,7 +54,7 @@ An app can't change a notification category's sound once Android has it, so **Us
 Heidrun's own Do not disturb, at the top of Notifications. It's separate from Android's Do not disturb, which still applies. See [Do not disturb](alerts.md#do-not-disturb) for everything it does.
 
 - **Do not disturb**: holds back Heidrun's own sounds, reading aloud, vibration, flashes and repeat alerts, and posts notifications without sound; push notifications follow it too. Connection alerts, errors and the results of commands you type still come through. The switch turns it on until you turn it off, and its description says when it ends. `/dnd 30`, `/dnd 2h` or `/dnd until 14:30` turn it on for a while. It stays on if Heidrun restarts.
-- **Set away while on**: marks you away on every network with "Do not disturb" while it's on, and back when it ends. A network you were already away on keeps your own message. `/dnd -a` does it for one time.
+- **Away during Do not disturb**: marks you away on every network with "Do not disturb" while it's on, and back when it ends. A network you were already away on keeps your own message. `/dnd -a` does it for one time.
 - **Let private messages through**: private messages sound, vibrate and are read as usual.
 - **Let these nicks through**: nicks whose messages come through as usual, separated by commas. Their notifications are marked important, so Android's priority conversations can let them through its own Do not disturb too. `/dnd allow nick` and `/dnd deny nick` change the list, and so does **Let through Do not disturb** on a person in the nicklist.
 
@@ -124,7 +124,7 @@ Heidrun's own sounds and vibrations have a Settings category of their own.
 
 - **Colourise nicks** and **Show nick icons**: both on by default.
 - **My nick colour**: Auto, by default, or a colour you pick, with Reset to go back to Auto.
-- **Enable mIRC colours** and **Enable ANSI colours**: on by default. Show the colours people use in their messages.
+- **mIRC colours** and **ANSI colours**: on by default. Show the colours people use in their messages.
 - **Shrink ASCII/ANSI art**: on by default. Fits text art on screen.
 - **Coloured channel events**: on by default.
 
@@ -279,7 +279,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 
 ## Media and files
 
-- **Enable image & video previews**: off by default. Allows previews for images and YouTube links. Previews load only when you ask for them, YouTube thumbnails included. Twitter and X links are looked up through fxtwitter.com. Never on a network that uses a proxy.
+- **Image & video previews**: off by default. Allows previews for images and YouTube links. Previews load only when you ask for them, YouTube thumbnails included. Twitter and X links are looked up through fxtwitter.com. Never on a network that uses a proxy.
 - **Show avatars**: off by default. Shows the pictures people set for themselves, in the nicklist and in notifications. Heidrun fetches them from the address each person chose, so those sites see your IP address. Only from public addresses, or your own networks' servers, such as a bouncer at home that keeps the avatars uploaded to it. Never on a network that uses a proxy.
 - **Show network icons**: off by default. Shows the picture a network sets for itself beside its name, in the buffer list and Networks. Heidrun fetches it from the address the network gives, so that site sees your IP address, with the same limits as avatars.
 - **Link previews**: off by default. Shows the title of a linked web page under the message. Heidrun fetches the page itself, so the site sees your IP address. Only https links on the public internet, and never on a network that uses a proxy.
@@ -287,7 +287,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 
 ### File transfers
 
-- **Enable DCC**: off by default. Once it's on, these show below it:
+- **DCC**: off by default. Once it's on, these show below it:
   - **Use SDCC (TLS encryption)**: off by default. Encrypts the files and chats you start. The other person's client must support it too.
   - **Download folder**: Downloads by default, or a folder you choose, with Reset to go back.
   - **Lowest incoming port** and **Highest incoming port**: 5000 and 5010 by default. The ports Heidrun listens on for transfers.
@@ -296,14 +296,14 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 
 ## History and logs
 
-The welcome screen asks about **Keep history**, **Keep text logs** (Enable logging) and **Keep encrypted messages**, all off to start with; they can be changed here at any time.
+The welcome screen asks about **Keep history**, **Keep text logs** and **Keep encrypted messages**, all off to start with; they can be changed here at any time.
 
 - **Kept history**: opens a page of its own, described [below](#kept-history). On one page, it follows this one.
-- **Keep encrypted messages**: off by default, and greyed out until Keep history or Enable logging is on. Off, messages in encrypted channels and private conversations are kept out of both the history and the chat logs, and they won't be there when you scroll back after a restart. On, they're kept as readable text, like any other, where anyone who gets hold of them can read them. See [Encryption](encryption.md#chat-logs-and-encrypted-buffers).
+- **Keep encrypted messages**: off by default, and greyed out until Keep history or Keep text logs is on. Off, messages in encrypted channels and private conversations are kept out of both the history and the chat logs, and they won't be there when you scroll back after a restart. On, they're kept as readable text, like any other, where anyone who gets hold of them can read them. See [Encryption](encryption.md#chat-logs-and-encrypted-buffers).
 
 ### Text logs
 
-- **Enable logging**: off by default. A plain text file for each conversation, to export or read in other apps. With Keep history off, a buffer opens with the end of its log instead. `/log on` and `/log off` change it by typing. Once it's on, these show below it:
+- **Keep text logs**: off by default. A plain text file for each conversation, to export or read in other apps. With Keep history off, a buffer opens with the end of its log instead. `/log on` and `/log off` change it by typing. Once it's on, these show below it:
   - **Log server buffer** (off) and **Log private conversations** (on). The server buffer's log keeps what the server sends, with passwords and channel keys hidden. What people say isn't in it: that's in their own buffers' logs, when those are kept.
   - **Log joins, parts and quits** (on), with nick and mode changes, the topic on joining and CTCPs.
   - **Keep colours and formatting** (off): IRC's colour and bold codes stay in the file, for a viewer that shows them.
@@ -312,7 +312,7 @@ The welcome screen asks about **Keep history**, **Keep text logs** (Enable loggi
 - **Each conversation**: in its **Channel settings** or **Conversation settings**, **Text log** follows the app setting, or always or never logs that one, as `/chanset log` does.
 - **Log folder**: Internal storage, Heidrun's own, by default, or a folder you choose with **Choose folder**, and **Reset** to go back. Other apps that can read that folder can read the logs. If Heidrun loses access to the folder, as after restoring a backup on a new install, it says so here until you choose it again, and keeps the logs in internal storage meanwhile.
 - **Export logs** and **Delete logs**: shown once there are logs in Heidrun's own storage, with how much space they use. Export saves them as a zip; Delete asks first.
-- **Keep logs for (days)**: 14 by default, up to 365; 0 keeps them forever. A day's or month's file is deleted once all of it is older; a conversation's one file loses its lines older than that. Checked when Heidrun starts, when you change it, and each day as lines are written; with Enable logging off too, and in internal storage as well as a folder you chose. In a log folder you chose, only `.txt` files in each network's folder are logs; anything else you keep there is left alone.
+- **Keep logs for (days)**: 14 by default, up to 365; 0 keeps them forever. A day's or month's file is deleted once all of it is older; a conversation's one file loses its lines older than that. Checked when Heidrun starts, when you change it, and each day as lines are written; with Keep text logs off too, and in internal storage as well as a folder you chose. In a log folder you chose, only `.txt` files in each network's folder are logs; anything else you keep there is left alone.
 - **Lines kept per buffer**: 800 by default, from 200 to 5000. How many lines each open buffer holds.
 
 ### Server history
@@ -377,7 +377,7 @@ Each network has its own settings. Choose Edit on a network to change them. On a
   - **NickServ's name**: the nick of the network's account service where it isn't NickServ, as ZNC's NickServName, for its sounds, for the NickServ password and for identifying again. Blank for NickServ.
   - **Make a new Off-the-Record key for this network**: for a saved network. Gives it a new Off-the-Record key that no other network shares, after asking, as people who verified your key there need to verify it again; its Off-the-Record conversations end. See [Encryption](encryption.md#off-the-record-otr-for-private-conversations-with-other-clients).
 - **Auto-connect**: Connect on app start, Show in channel switcher and Auto-reconnect on disconnect. Connect on app start decides only whether the network connects when Heidrun starts: turning it off doesn't end a connection you have, which still comes back after a drop if Auto-reconnect on disconnect is on, and after Android closes Heidrun in the background if Keep the connection alive is on. With Show in channel switcher off, the network is left out of the buffer list and the buffer bar, except while you're in it. Each network on the Networks screen has the same Connect on app start and Show in channel switcher switches. Its **Delete** asks first: the network goes with its saved passwords, encryption keys and client certificate, and its logs and kept history stay.
-- **SASL authentication**: logs in to your account as you connect. Turn on Enable SASL, choose the Mechanism, and fill in the Username (authcid) and Password. EXTERNAL logs in with a TLS client certificate instead of a password. ECDSA key logs in with a key Heidrun makes for this network and keeps on the phone: register its public key once with `/msg NickServ SET PUBKEY` and the key (the Copy button gives you the whole command), on networks with Atheme services such as Libera.Chat. SCRAM-SHA-256 and SCRAM-SHA-512 never send your password; with PLAIN chosen, Heidrun switches to SCRAM by itself when the network offers it. **Disconnect if the login fails**, on to start with, quits before finishing connecting when the login is refused or can't be made, as when the server doesn't offer SASL or the mechanism you chose, or no password is saved, so no channel sees you without your account or its hidden host, and Heidrun doesn't reconnect until you fix it and connect again; off, it stays connected without logging in. Not shown for a bouncer, which disconnects you itself.
+- **SASL authentication**: logs in to your account as you connect. Turn on SASL login, choose the Mechanism, and fill in the Username (authcid) and Password. EXTERNAL logs in with a TLS client certificate instead of a password. ECDSA key logs in with a key Heidrun makes for this network and keeps on the phone: register its public key once with `/msg NickServ SET PUBKEY` and the key (the Copy button gives you the whole command), on networks with Atheme services such as Libera.Chat. SCRAM-SHA-256 and SCRAM-SHA-512 never send your password; with PLAIN chosen, Heidrun switches to SCRAM by itself when the network offers it. **Disconnect if the login fails**, on to start with, quits before finishing connecting when the login is refused or can't be made, as when the server doesn't offer SASL or the mechanism you chose, or no password is saved, so no channel sees you without your account or its hidden host, and Heidrun doesn't reconnect until you fix it and connect again; off, it stays connected without logging in. Not shown for a bouncer, which disconnects you itself.
 - **TLS client certificate**: a certificate that identifies you. With **Certificate for this network** on, off to start with, Heidrun makes one just for this network, so you can log in with SASL EXTERNAL. To use one you already have, choose its **Certificate format**: a PEM file holding both the certificate and its private key, a .crt certificate with its .key file, or PKCS#12 (.p12 or .pfx). **Key password (if encrypted)** is for a key that's encrypted. The key can be RSA, EC or Ed25519, the kind Libera.Chat's guide makes; a phone too old for Ed25519 says so when you save.
 - **Auto-join channels**: one per line, written `#channel` or `#channel key`.
 - **Post-connect commands**: commands to run once connected. **User modes on connect**, empty to start with, are set on you as soon as the server welcomes you, before anything else here and before channels are joined, such as `+x`, which hides your host on many networks, or `-w+R`. **Delay before commands (seconds)** waits before running them. **Custom login command** is for an account service other than NickServ, such as `/msg AuthServ AUTH account password`: it runs first, only while NickServ password is empty, and channels then wait as they do for the NickServ password. In the additional commands, one per line, `;wait 3` at the end of a line pauses 3 seconds after it, and [variables](#variables) are filled in, such as `/me is on a $model`; a line with a password in it, with IDENTIFY, ID, LOGIN, AUTH, PASS, OPER, GHOST, REGAIN, RECOVER, RELEASE or VHOST in it, is sent as written, so a password with a `$` in it isn't changed. The Custom login command is always sent as written, except on QuakeNet: `/msg Q@CServe.quakenet.org AUTH username password` logs in to Q by CHALLENGEAUTH, which proves the password without sending it.
@@ -398,7 +398,7 @@ Each network has its own settings. Choose Edit on a network to change them. On a
 
 **Server type**, in the network's Connection settings, says what kind of server this is:
 
-- **IRC server**, the default: right for most servers. Once connected, a server offering ZNC's or soju's own features is treated as that bouncer, and the editor says what it found, such as "Detected: soju", with a button to set Server type to that bouncer. Ergo's always-on is offered too (see [Ergo](#ergo)).
+- **IRC server**, the default: right for most servers. Once connected, a server offering ZNC's or soju's own features is treated as that bouncer, and the editor says what it found, such as "Detected: soju", with a button to switch Server type to that bouncer. Ergo's always-on is offered too (see [Ergo](#ergo)).
 - **IRC server, never a bouncer**: for a server wrongly taken for a bouncer.
 - **ZNC bouncer** or **soju bouncer**: for choosing one of the bouncer's networks or naming this device, which go into the login and so must be set before connecting.
 - **Other bouncer (user/network)**: for other bouncers that take `user/network`.
@@ -454,7 +454,7 @@ So `Heidrun v$J on a $manufacturer $model, $battery` might quit with "Heidrun v1
 
 ## Settings by command
 
-Most app-wide settings can also be read and changed by typing a command. Each is named after the key it's saved under, in lower case with underscores, such as `group_presence` or `speech_engine`, which can differ from its label: Enable logging is `logging_enabled`. `/set` lists them all. Lists, such as aliases and highlight words, the log and download folders, and network settings are changed on their screens. Scripts' options are listed too, as `script.option`.
+Most app-wide settings can also be read and changed by typing a command. Each is named after the key it's saved under, in lower case with underscores, such as `group_presence` or `speech_engine`, which can differ from its label: Keep text logs is `logging_enabled`. `/set` lists them all. Lists, such as aliases and highlight words, the log and download folders, and network settings are changed on their screens. Scripts' options are listed too, as `script.option`.
 
 - `/set` lists every setting and its value. `/set speech` lists the ones whose name contains "speech".
 - `/set group_presence on` changes one. Choices are typed as words, such as `/set speech_engine text_to_speech`. A value the setting can't take, such as a number outside what its screen allows, is refused, and the setting stays as it was.

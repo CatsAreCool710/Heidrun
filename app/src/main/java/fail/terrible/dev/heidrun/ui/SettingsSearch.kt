@@ -462,7 +462,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
 
     // Logging
     SettingsSearchEntry(R.string.setting_enable_logging, SettingsCategory.LOGGING,
-        keywords = "log history file"),
+        keywords = "log logging history file"),
     SettingsSearchEntry(R.string.setting_log_server, SettingsCategory.LOGGING,
         keywords = "log server buffer"),
     SettingsSearchEntry(R.string.setting_log_folder, SettingsCategory.LOGGING,

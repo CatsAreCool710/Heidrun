@@ -72,7 +72,7 @@ data class ChannelPrefs(
     val announceNowPlaying: Boolean = false,
     /** Keep this conversation's history whatever Keep history says (true), never (false), or as it says (null). */
     val history: Boolean? = null,
-    /** Log this conversation whatever Enable logging says (true), never (false), or as it says (null). */
+    /** Log this conversation whatever Keep text logs says (true), never (false), or as it says (null). */
     val log: Boolean? = null,
     /**
      * When this private conversation was closed, as the server's time of its last line (epoch

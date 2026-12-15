@@ -11,11 +11,11 @@
    - **Username**: your soju user name.
    - **Network name (optional)**: which of your soju networks this profile connects to. Leave it blank for a profile that shows and manages all of them; see [Bouncer networks](#bouncer-networks).
    - **Client ID (optional)**: a short name for this device, such as `phone`. soju then keeps track of what this device has seen apart from your other devices.
-5. Under SASL authentication, turn on Enable SASL and fill in your soju password. Leave the SASL username blank, and Heidrun uses the soju username.
+5. Under SASL authentication, turn on SASL login and fill in your soju password. Leave the SASL username blank, and Heidrun uses the soju username.
 
 Heidrun writes the login as soju expects it: `user/network@clientid`, such as `alice/libera@phone`. If you use the Server password (PASS) field instead of SASL, enter only the password: Heidrun sends the user name and network in the login's user name, where soju reads them.
 
-**IRC server**, the default Server type, recognises soju by itself once connected, by the capabilities soju offers, and the network editor then says "Detected: soju", with a button to set Server type to soju bouncer. Choose soju bouncer when you want a network name or a client ID, since those go into the login and must be set before connecting.
+**IRC server**, the default Server type, recognises soju by itself once connected, by the capabilities soju offers, and the network editor then says "Detected: soju", with a button to switch Server type to soju bouncer. Choose soju bouncer when you want a network name or a client ID, since those go into the login and must be set before connecting.
 
 Either way, Heidrun doesn't auto-join channels on soju, because soju keeps you in them. If soju says it needs an account, Heidrun reports a failed login rather than reconnecting over and over.
 

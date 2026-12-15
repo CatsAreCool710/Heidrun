@@ -136,6 +136,22 @@ class TranslationsTest {
         assertEquals(emptyList<String>(), wrong)
     }
 
+    /**
+     * An English label starts with what it's about, not with "Enable", "Set" or "Manage". A
+     * command's description, and a summary, hint or note under a label, can start with a verb.
+     */
+    @Test
+    fun englishLabelsStartWithWhatTheyreAbout() {
+        // Buttons that are only the verb, beside what they act on, such as Set beside a topic.
+        val verbButtons = setOf("set", "manage", "topic_set")
+        val notLabels = Regex("^cmd_|_(desc|help|hint|body|note|intro)$")
+        val verb = Regex("""^(Enable|Set|Manage)\b(?! up)""")
+        val wrong = base.filter { (name, text) ->
+            '#' !in name && name !in verbButtons && !notLabels.containsMatchIn(name) && verb.containsMatchIn(text)
+        }.keys
+        assertEquals(emptyList<String>(), wrong.toList())
+    }
+
     /** The English calls a conversation with one person a private conversation, not by IRC's word, a query. */
     @Test
     fun aPrivateConversationIsntCalledAQuery() {

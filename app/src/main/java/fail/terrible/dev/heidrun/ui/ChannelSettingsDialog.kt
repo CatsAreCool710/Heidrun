@@ -166,7 +166,7 @@ fun ChannelSettingsDialog(
         if (onExportHistory != null) {
             fail.terrible.dev.heidrun.ui.kit.KitButton(label = stringResource(R.string.setting_history_export), onClick = onExportHistory)
         }
-        // Whether this conversation goes in the text logs, whatever Enable logging says.
+        // Whether this conversation goes in the text logs, whatever Keep text logs says.
         Heading(stringResource(R.string.channel_settings_log))
         RadioGroup(
             listOf(

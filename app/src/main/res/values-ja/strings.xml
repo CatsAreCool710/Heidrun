@@ -2104,6 +2104,7 @@
     <string name="core_ctcp_generic_from">* %2$s からの %1$s: %3$s</string>
     <string name="core_usage_knock">使い方: /knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">サーバーは KNOCK に対応していません</string>
+    <string name="core_topic_shortened">トピックがこのサーバーには長すぎたため、末尾が切り詰められました。</string>
     <string name="core_ctcp_sent">%2$s に CTCP %1$s を送信しました</string>
     <string name="core_ctcp_reply_sent">CTCP 応答 %1$s を %2$s に送りました</string>
     <string name="core_ctcp_finger_sent">%1$s に CTCP FINGER を送信しました</string>

@@ -2104,6 +2104,7 @@
     <string name="core_ctcp_generic_from">* %2$s의 %1$s: %3$s</string>
     <string name="core_usage_knock">사용법: /knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">서버가 KNOCK을 지원하지 않습니다</string>
+    <string name="core_topic_shortened">주제가 이 서버에 비해 너무 길어서 끝부분이 잘렸습니다.</string>
     <string name="core_ctcp_sent">%2$s에게 CTCP %1$s을(를) 보냈습니다</string>
     <string name="core_ctcp_reply_sent">CTCP 응답 %1$s을(를) %2$s에게 보냄</string>
     <string name="core_ctcp_finger_sent">%1$s에게 CTCP FINGER를 보냈습니다</string>

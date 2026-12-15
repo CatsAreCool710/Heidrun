@@ -2104,6 +2104,7 @@
     <string name="core_ctcp_generic_from">* 来自 %2$s 的 %1$s：%3$s</string>
     <string name="core_usage_knock">用法：/knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">服务器不支持 KNOCK</string>
+    <string name="core_topic_shortened">主题对此服务器来说太长，结尾已被截掉。</string>
     <string name="core_ctcp_sent">已向 %2$s 发送 CTCP %1$s</string>
     <string name="core_ctcp_reply_sent">已向 %2$s 发送 CTCP 回复 %1$s</string>
     <string name="core_ctcp_finger_sent">已向 %1$s 发送 CTCP FINGER</string>

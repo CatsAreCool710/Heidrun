@@ -2104,6 +2104,7 @@
     <string name="core_ctcp_generic_from">* %2$s kaynaklı %1$s: %3$s</string>
     <string name="core_usage_knock">Kullanım: /knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">Sunucu KNOCK desteklemiyor</string>
+    <string name="core_topic_shortened">Konu bu sunucu için fazla uzundu, bu yüzden sonu kesildi.</string>
     <string name="core_ctcp_sent">CTCP %1$s gönderildi: %2$s</string>
     <string name="core_ctcp_reply_sent">%1$s CTCP yanıtı %2$s kişisine gönderildi</string>
     <string name="core_ctcp_finger_sent">CTCP FINGER gönderildi: %1$s</string>

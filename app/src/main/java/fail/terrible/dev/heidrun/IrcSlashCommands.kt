@@ -308,7 +308,13 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val firstWasChannel = firstArg != null && isChannelName(firstArg) && target == firstArg
             val newTopic = typedFrom(if (firstWasChannel) 2 else 1)
                 .takeIf { it.isNotBlank() }
-            sendRaw(if (newTopic == null) "TOPIC $target" else "TOPIC $target :${clampLen(newTopic, "TOPICLEN")}")
+            val sent = newTopic?.let { clampLen(it, "TOPICLEN") }
+            sendRaw(if (sent == null) "TOPIC $target" else "TOPIC $target :$sent")
+            // Longer than the server takes: only its start is set, and that's said where it was typed.
+            if (sent != null && sent != newTopic) {
+                commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
+                    text = tr(R.string.core_topic_shortened), isPrivate = true))
+            }
         }
         "mode" -> {
             val arg = parts.drop(1).joinToString(" ")

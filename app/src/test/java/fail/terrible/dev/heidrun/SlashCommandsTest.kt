@@ -265,6 +265,16 @@ class SlashCommandsTest {
     }
 
     @Test
+    fun aTopicTooLongForTheServerSaysItsEndWasCut() {
+        val h = client()
+        h.server.send(":srv 005 me TOPICLEN=10 :are supported by this server")
+        h.sync("isupport")
+        val before = h.events.size
+        assertEquals("TOPIC #c :a topic fa", h.sends("topic a topic far too long"))
+        h.waitFor { h.events.drop(before).filterIsInstance<IrcEvent.Notice>().any { it.from == "*" && it.text == "s${R.string.core_topic_shortened}" } }
+    }
+
+    @Test
     fun withoutWhatItNeedsACommandSaysHowToUseIt() {
         val h = client()
         assertEquals("s${R.string.core_usage_msg}", h.notes("msg bob"))

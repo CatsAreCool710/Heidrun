@@ -2104,6 +2104,7 @@
     <string name="core_ctcp_generic_from">* %1$s da %2$s: %3$s</string>
     <string name="core_usage_knock">Uso: /knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">Il server non supporta KNOCK</string>
+    <string name="core_topic_shortened">L\'argomento era troppo lungo per questo server, quindi la parte finale è stata tagliata.</string>
     <string name="core_ctcp_sent">CTCP %1$s inviato a %2$s</string>
     <string name="core_ctcp_reply_sent">Risposta CTCP %1$s inviata a %2$s</string>
     <string name="core_ctcp_finger_sent">CTCP FINGER inviato a %1$s</string>

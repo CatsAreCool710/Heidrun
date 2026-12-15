@@ -2104,6 +2104,7 @@
     <string name="core_ctcp_generic_from">‏* %1$s من %2$s: %3$s</string>
     <string name="core_usage_knock">الاستخدام: ‎/knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">الخادم لا يدعم KNOCK</string>
+    <string name="core_topic_shortened">كان الموضوع أطول مما يسمح به هذا الخادم، لذا قُطع آخره.</string>
     <string name="core_ctcp_sent">أُرسل CTCP %1$s إلى %2$s</string>
     <string name="core_ctcp_reply_sent">أُرسل رد CTCP ‏%1$s إلى %2$s</string>
     <string name="core_ctcp_finger_sent">أُرسل CTCP FINGER إلى %1$s</string>

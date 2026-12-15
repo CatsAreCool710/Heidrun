@@ -1,26 +1,26 @@
 # Encryption
 
-IRC servers can read everything you send. Heidrun can encrypt a channel or query end to end, so only the people taking part can read it. The server still sees who is talking, when, and in which channel.
+IRC servers can read everything you send. Heidrun can encrypt a channel or private conversation end to end, so only the people taking part can read it. The server still sees who is talking, when, and in which channel.
 
-Encryption is set up for each channel or query separately. Open it, then choose Secure Chat from the More actions menu, which opens the Encryption screen. Once it's encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [Off-the-Record] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
+Encryption is set up for each channel or private conversation separately. Open it, then choose Secure Chat from the More actions menu, which opens the Encryption screen. Once it's encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [Off-the-Record] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
 
-Heidrun supports two kinds of encryption: Off-the-Record, for queries, which works with irssi-otr, Pidgin and other OTR clients, and FiSH, for channels and queries, which works with the many older clients that support it.
+Heidrun supports two kinds of encryption: Off-the-Record, for private conversations, which works with irssi-otr, Pidgin and other OTR clients, and FiSH, for channels and private conversations, which works with the many older clients that support it.
 
-Only one encrypts a query at a time: Off-the-Record while one is running, otherwise a saved FiSH key. A saved key is kept while Off-the-Record is in use, and used again once it ends.
+Only one encrypts a private conversation at a time: Off-the-Record while one is running, otherwise a saved FiSH key. A saved key is kept while Off-the-Record is in use, and used again once it ends.
 
 A notice sent with `/notice` is encrypted with a FiSH key, as a message is. Off-the-Record carries only messages, so a notice to someone with it on isn't sent, and Heidrun says so where you typed it.
 
 ## +AGE and +AGM were removed
 
-Heidrun no longer has +AGE or +AGM, from version 1.9.9. When you update, the keys and identities they kept are deleted. A channel or query that used one isn't encrypted any more, and the first time you open it, a line there says so. To encrypt it again, use FiSH, or Off-the-Record in a query.
+Heidrun no longer has +AGE or +AGM, from version 1.9.9. When you update, the keys and identities they kept are deleted. A channel or private conversation that used one isn't encrypted any more, and the first time you open it, a line there says so. To encrypt it again, use FiSH, or Off-the-Record in a private conversation.
 
 A message from someone still using +AGE or +AGM is shown as they sent it.
 
-## Off-the-Record (OTR), for queries with other clients
+## Off-the-Record (OTR), for private conversations with other clients
 
-Off-the-Record (OTR versions 2 and 3) is the encryption irssi-otr, Pidgin, WeeChat's OTR script and many other clients use for queries. There's nothing to set up beforehand. On the Encryption screen choose OTR, then Start Off-the-Record, or type `/otr init`; the other person's client answers by itself, or asks them first. When someone starts one with you, Heidrun answers at once only if you've verified their fingerprint on that network, as answering tells them you use Off-the-Record and gives them your key. Anyone else gets no answer to begin with: a line in your private conversation with them says they asked, and **Accept Off-the-Record**, among that line's actions, starts it, as `/otr init` does. **Off-the-Record from someone new**, in Settings, Privacy, can answer everyone at once instead, or no one. Someone whose private messages you ignore gets no answer and no line. Each conversation gets fresh keys, so it stays private even if your key is taken later.
+Off-the-Record (OTR versions 2 and 3) is the encryption irssi-otr, Pidgin, WeeChat's OTR script and many other clients use for private conversations. There's nothing to set up beforehand. On the Encryption screen choose OTR, then Start Off-the-Record, or type `/otr init`; the other person's client answers by itself, or asks them first. When someone starts one with you, Heidrun answers at once only if you've verified their fingerprint on that network, as answering tells them you use Off-the-Record and gives them your key. Anyone else gets no answer to begin with: a line in your private conversation with them says they asked, and **Accept Off-the-Record**, among that line's actions, starts it, as `/otr init` does. **Off-the-Record from someone new**, in Settings, Privacy, can answer everyone at once instead, or no one. Someone whose private messages you ignore gets no answer and no line. Each conversation gets fresh keys, so it stays private even if your key is taken later.
 
-To be sure you're talking to the right person, either compare fingerprints, shown on the Encryption screen or with `/otr info`, over some other channel and then switch on "I've checked their fingerprint" (`/otr trust`); or ask a question only they can answer (`/otr authq Where did we meet? at the station`). They're asked to answer in their client, and if the answers match, they're marked as verified. When someone asks you, the question appears in the query and in Secure Chat, where you can answer, or answer with `/otr auth` and the answer. A right answer to their question verifies you to them, not them to you, as they chose the question: to verify them, ask one of your own. With a secret you both know and no question (`/otr auth` and the secret, on each side), matching secrets verify each of you.
+To be sure you're talking to the right person, either compare fingerprints, shown on the Encryption screen or with `/otr info`, over some other channel and then switch on "I've checked their fingerprint" (`/otr trust`); or ask a question only they can answer (`/otr authq Where did we meet? at the station`). They're asked to answer in their client, and if the answers match, they're marked as verified. When someone asks you, the question appears in the private conversation and in Secure Chat, where you can answer, or answer with `/otr auth` and the answer. A right answer to their question verifies you to them, not them to you, as they chose the question: to verify them, ask one of your own. With a secret you both know and no question (`/otr auth` and the secret, on each side), matching secrets verify each of you.
 
 Each network you add has an Off-the-Record key of its own, so your fingerprint on one network doesn't show you're the same person on another. A network you had before version 1.9.9 keeps the key all networks shared then, so nobody who verified it has to again. To give one its own, edit the network and choose **Make a new Off-the-Record key for this network**, under Identity. It asks first, as people who verified your key there will need to verify it again, and ends that network's Off-the-Record conversations. Off-the-Record keys stay on the phone and aren't in backups.
 
@@ -30,7 +30,7 @@ Heidrun uses [otr4j](https://github.com/jitsi/otr4j) for OTR, under the Apache L
 
 ## +OK: FiSH, for older clients
 
-+OK is the Blowfish encryption known as FiSH, which many older IRC clients support. It's much weaker than Off-the-Record: in a query, use Off-the-Record when the other side can.
++OK is the Blowfish encryption known as FiSH, which many older IRC clients support. It's much weaker than Off-the-Record: in a private conversation, use Off-the-Record when the other side can.
 
 For FiSH, you and the other person type the same Passphrase. Use at least 12 characters, since short passphrases are easy to guess.
 
@@ -38,11 +38,11 @@ Heidrun sends FiSH in its CBC mode. Messages in the older ECB mode are refused, 
 
 ## When someone changes nick
 
-A key and Off-the-Record are each kept for a nick. When the person you're talking to in a query changes nick, their +OK key goes to the new nick with them, so what you type next is still encrypted. An Off-the-Record conversation can't follow a nick. Heidrun says in the query that encryption isn't on with the new nick, and you start it again.
+A key and Off-the-Record are each kept for a nick. When the person you're talking to in a private conversation changes nick, their +OK key goes to the new nick with them, so what you type next is still encrypted. An Off-the-Record conversation can't follow a nick. Heidrun says in the private conversation that encryption isn't on with the new nick, and you start it again.
 
 ## Messages that weren't encrypted
 
-In a channel or query with encryption on, a message someone sent without it is marked with an open padlock and [not encrypted], which screen readers say first. It may be from someone without the key, or a client that isn't set up for it. Anyone on the network could read it, and could have written it.
+In a channel or private conversation with encryption on, a message someone sent without it is marked with an open padlock and [not encrypted], which screen readers say first. It may be from someone without the key, or a client that isn't set up for it. Anyone on the network could read it, and could have written it.
 
 ## Turning encryption off
 
@@ -50,15 +50,15 @@ On the Encryption screen, choose Clear to remove the key, or End Off-the-Record.
 
 ## Scripts and encrypted buffers
 
-Scripts are kept out of encrypted channels and queries to start with: they see none of the messages you send or receive in a channel or query with a key or Off-the-Record, so none can copy them anywhere. Commands you type there still reach scripts. For a script such as translate to work there too, turn on **Scripts can read encrypted messages** in Settings, Extras, under Scripts; scripts then see them as you do. Heidrun installed before version 1.9.9 keeps it as it was, which is on unless you turned it off.
+Scripts are kept out of encrypted channels and private conversations to start with: they see none of the messages you send or receive in a channel or private conversation with a key or Off-the-Record, so none can copy them anywhere. Commands you type there still reach scripts. For a script such as translate to work there too, turn on **Scripts can read encrypted messages** in Settings, Extras, under Scripts; scripts then see them as you do. Heidrun installed before version 1.9.9 keeps it as it was, which is on unless you turned it off.
 
 ## Chat logs and encrypted buffers
 
-Messages in encrypted channels and queries are kept out of the kept history and the chat logs to start with, so they won't be there when you scroll back after reopening Heidrun, though a server or bouncer that keeps history can still send them again. To keep them, turn on **Keep encrypted messages** in Settings, History and logs; they're then kept as readable text, like any other, and anyone who gets hold of your history or logs can read them.
+Messages in encrypted channels and private conversations are kept out of the kept history and the chat logs to start with, so they won't be there when you scroll back after reopening Heidrun, though a server or bouncer that keeps history can still send them again. To keep them, turn on **Keep encrypted messages** in Settings, History and logs; they're then kept as readable text, like any other, and anyone who gets hold of your history or logs can read them.
 
 ## Notifications and encrypted buffers
 
-A notification for a message in an encrypted channel or query says Encrypted message to start with, in place of its text, so what was said isn't shown on the lock screen, on a watch, or to apps that can read your notifications. To see the text there, turn on **Encrypted messages in notifications** in Settings, Privacy. Heidrun installed before version 1.9.9 keeps showing the text, as it did, until you turn it off.
+A notification for a message in an encrypted channel or private conversation says Encrypted message to start with, in place of its text, so what was said isn't shown on the lock screen, on a watch, or to apps that can read your notifications. To see the text there, turn on **Encrypted messages in notifications** in Settings, Privacy. Heidrun installed before version 1.9.9 keeps showing the text, as it did, until you turn it off.
 
 ## How it works
 

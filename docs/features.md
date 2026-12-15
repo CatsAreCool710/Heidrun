@@ -4,7 +4,7 @@
 
 Heidrun is built and tested with TalkBack, for screen reader and braille users first. See [Using Heidrun with a screen reader](screen-readers.md).
 
-- New messages read aloud through the screen reader or a voice of its own, in the wording you choose, per buffer, with busy buffers summarised. What's read is chosen kind by kind, from channel messages and notices to joins and server replies. Mentions and private messages from other buffers, a new query opening, and someone typing can be announced.
+- New messages read aloud through the screen reader or a voice of its own, in the wording you choose, per buffer, with busy buffers summarised. What's read is chosen kind by kind, from channel messages and notices to joins and server replies. Mentions and private messages from other buffers, a new private conversation opening, and someone typing can be announced.
 - Messages read the same when swiped to or on a braille display, with Brief wording and emoji counted or left out. Days and the first unread are headings; mentions are marked.
 - Every message has screen reader actions, as do buffers and the people in the nicklist.
 - Keys and commands for a keyboard, on Ctrl so they don't clash with screen readers, Ctrl+Shift+1 to Ctrl+Shift+0 to read recent messages, and every shortcut adjustable and listed in Android's shortcuts list (Meta+/).
@@ -19,7 +19,7 @@ Heidrun is built and tested with TalkBack, for screen reader and braille users f
 - Stormux, home of Heidrun's support channel, is set up already, along with other popular networks.
 - Log in with SASL: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, EXTERNAL, which uses a client certificate, or an ECDSA key kept on the phone (ECDSA-NIST256P-CHALLENGE). Heidrun can make a certificate for each network.
 - Connect through a SOCKS proxy or Tor, including .onion addresses.
-- Use a ZNC or soju bouncer, with history replay and a separate history for each device. With soju, manage its networks from the app, load older messages, and keep your read position and mutes in step across devices; Ergo servers can keep you always on without a bouncer. With ZNC, choose per network whether to play back missed messages, everything ZNC kept, or leave it to ZNC; queries are played back too, your messages from other devices show up, and buffextras' joins and parts show as events. See [Using ZNC](znc.md), [Using soju](soju.md) and [Using Ergo](ergo.md).
+- Use a ZNC or soju bouncer, with history replay and a separate history for each device. With soju, manage its networks from the app, load older messages, and keep your read position and mutes in step across devices; Ergo servers can keep you always on without a bouncer. With ZNC, choose per network whether to play back missed messages, everything ZNC kept, or leave it to ZNC; private conversations are played back too, your messages from other devices show up, and buffextras' joins and parts show as events. See [Using ZNC](znc.md), [Using soju](soju.md) and [Using Ergo](ergo.md).
 - Open `irc://` and `ircs://` links from other apps.
 - Stay connected in the background, reconnect automatically, and reconnect after your phone restarts.
 - Push notifications through UnifiedPush, on servers that support it, so you can get messages without staying connected. With ZNC, the znc-push module does the same; see [Push notifications through ZNC](znc-push.md).
@@ -52,7 +52,7 @@ Heidrun supports a wide range of IRCv3 features, including chat history, read ma
 ## Security and privacy
 
 - TLS by default, with a warning before any unencrypted connection.
-- End-to-end encryption: FiSH for channels and private messages, and Off-the-Record (OTR) for queries with irssi-otr, Pidgin and other OTR clients. See [Encryption](encryption.md).
+- End-to-end encryption: FiSH for channels and private messages, and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients. See [Encryption](encryption.md).
 - About, Licences lists Heidrun's licence and those of every library, font, sound and emoji list it includes.
 - Trust on first use for self-signed certificates.
 - No ads, no trackers, no account. See [Privacy](privacy.md).

@@ -961,7 +961,7 @@
     <string name="setting_history_delete_failed">Impossibile eliminare la cronologia</string>
     <string name="setting_log_server">Registra buffer server</string>
     <string name="setting_log_encrypted">Conserva i messaggi cifrati</string>
-    <string name="setting_log_encrypted_desc">Attivo: i messaggi di canali e query cifrati finiscono nella cronologia conservata e nei log come testo leggibile, come gli altri. Disattivo: restano fuori da entrambi, così chi li ottiene non può leggerli, ma non ci saranno scorrendo indietro dopo un riavvio.</string>
+    <string name="setting_log_encrypted_desc">Attivo: i messaggi di canali e conversazioni private cifrati finiscono nella cronologia conservata e nei log come testo leggibile, come gli altri. Disattivo: restano fuori da entrambi, così chi li ottiene non può leggerli, ma non ci saranno scorrendo indietro dopo un riavvio.</string>
     <string name="setting_log_folder">Cartella log</string>
     <string name="setting_choose_folder">Scegli cartella</string>
     <string name="setting_retention_days">Giorni di conservazione</string>
@@ -1239,7 +1239,7 @@
     <string name="setting_receive_typing">Mostra indicatori di digitazione degli altri</string>
     <string name="setting_receive_typing_desc">Mostra un indicatore quando qualcun altro sta scrivendo in un canale o in privato.</string>
     <string name="setting_read_receipts">Conferme di lettura</string>
-    <string name="setting_read_receipts_desc">Nelle query, fai sapere quando hai letto i messaggi e vedi quando hanno letto i tuoi. Condiviso con HexDroid: funziona solo se entrambi usate Heidrun o HexDroid con questa opzione attiva. Non è uno standard IRC e passa dal server, quindi chi lo gestisce può vedere quando leggi.</string>
+    <string name="setting_read_receipts_desc">Nelle conversazioni private, fai sapere quando hai letto i messaggi e vedi quando hanno letto i tuoi. Condiviso con HexDroid: funziona solo se entrambi usate Heidrun o HexDroid con questa opzione attiva. Non è uno standard IRC e passa dal server, quindi chi lo gestisce può vedere quando leggi.</string>
 
     <!-- draft/channel-rename -->
 
@@ -3221,7 +3221,7 @@
     <string name="cmd_bot">Segnalarti come bot, o no, se il server ha la modalità bot</string>
     <string name="cmd_pin">Fissa questa conversazione in cima alla sua rete</string>
     <string name="cmd_unpin">Sblocca questa conversazione</string>
-    <string name="cmd_pin_not_here">Si possono fissare solo canali e query; il buffer del server è sempre il primo.</string>
+    <string name="cmd_pin_not_here">Si possono fissare solo canali e conversazioni private; il buffer del server è sempre il primo.</string>
     <string name="cmd_clientcert">Elenca i certificati con cui soju ti fa accedere, o rimuovine uno (soju.im/client-cert)</string>
     <string name="cmd_flip">Ribalta un tavolo</string>
     <string name="cmd_markread">Segna un buffer come letto (IRCv3 read-marker)</string>

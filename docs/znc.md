@@ -76,7 +76,7 @@ clientbuffer isn't part of ZNC; the maintained version is [CyberShadow's](https:
 
 ## Sharing ZNC with other clients
 
-Heidrun sends its own commands to ZNC's modules, such as asking for playback or setting up push, with ZNC's `ZNC` command rather than as a message to `*playback` or `*push`, so they don't open a query in your other clients. Commands you type, such as `/znc`, are sent as messages, as you typed them.
+Heidrun sends its own commands to ZNC's modules, such as asking for playback or setting up push, with ZNC's `ZNC` command rather than as a message to `*playback` or `*push`, so they don't open a private conversation in your other clients. Commands you type, such as `/znc`, are sent as messages, as you typed them.
 
 Without ZNC's route_replies module, ZNC sends the answer to a request such as WHO, NAMES or a channel's modes to every client, so another client may show a member list or WHO reply it didn't ask for. Heidrun keeps its member lists from joins, parts and the rest rather than asking for NAMES again, but it still asks for some of these when it joins. Loading route_replies (`/znc LoadMod route_replies`) sends each answer only to the client that asked; it needs nothing from Heidrun.
 

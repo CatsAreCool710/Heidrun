@@ -166,7 +166,7 @@ In a SPEAK handler:
 - `$isme` is `true` for your own line, when your own messages are read aloud.
 - `$chan`, `$network`, `$isprivate` and `$me` work as in other events.
 
-SPEAK doesn't run for "New query with", for `/speak`, `/last` or `/catchup`, or for a script's own `speak`. Lines from an encrypted channel or query only reach it while **Scripts can read encrypted messages** is on, in Settings, Extras.
+SPEAK doesn't run for "New private conversation with", for `/speak`, `/last` or `/catchup`, or for a script's own `speak`. Lines from an encrypted channel or private conversation only reach it while **Scripts can read encrypted messages** is on, in Settings, Extras.
 
 A SPEAK handler runs for every line read aloud, so keep it quick.
 

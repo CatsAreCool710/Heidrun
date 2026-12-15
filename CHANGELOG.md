@@ -19,6 +19,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Delete, in a network's details on the Networks screen, asks first, as it deletes the network with its saved passwords, encryption keys and client certificate.
 - Import file, on the Scripts screen, asks before a file replaces a script of the same name, and Paste refuses a name you already have, as New script does, instead of either replacing that script and your changes to it.
 - The Send page of File transfers says which network a file or DCC chat goes on, in a Network drop-down list of the connected networks, where it used whichever network was open without saying so.
+- A conversation with one person is called a private conversation throughout, not a query: Query settings, in More actions, is Conversation settings, Open query, for a person in the nicklist, is Private message, and one opening is said as "New private conversation with alice".
 ### Removed
 - +AGE and +AGM encryption are removed. OTR and FiSH remain. On the first start after the update, the keys and identities +AGE and +AGM kept are deleted. A channel or private conversation that used one is no longer encrypted, and says so once, the first time it's shown. Messages from people still using +AGE or +AGM are shown as they were sent.
 - Scripts' `age.*` commands and functions, and their `SIGNAL:AGE_*` events, are removed with +AGE.

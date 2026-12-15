@@ -217,7 +217,7 @@
     <string name="setting_read_other_private">Read private messages from other buffers</string>
     <string name="setting_read_other_private_desc">While Heidrun is open, read private messages and notices written to you from buffers you aren\'t looking at, such as \"Privately, NickServ: …\". A service\'s answer is read one line per burst.</string>
     <string name="setting_typing_alert">Someone typing</string>
-    <string name="setting_typing_alert_desc">When someone starts typing to you in a query, while Heidrun is open. Only some servers and apps send this. Each buffer, channels too, can choose its own in its settings. Needs Show others\' typing indicators on, under Privacy.</string>
+    <string name="setting_typing_alert_desc">When someone starts typing to you in a private conversation, while Heidrun is open. Only some servers and apps send this. Each buffer, channels too, can choose its own in its settings. Needs Show others\' typing indicators on, under Privacy.</string>
     <string name="setting_speech_brief">Brief wording</string>
     <string name="setting_speech_brief_desc">Shorter joins, parts and quits for braille displays and speech: no user@host. The screen still shows it.</string>
     <string name="setting_speech_extras">Also read with each message</string>
@@ -314,7 +314,7 @@
     <string name="setting_sound_own_reaction">Your reactions</string>
     <string name="setting_sound_nick">Nick changes</string>
     <string name="setting_sound_topic">Topic changes</string>
-    <string name="announce_new_private">New query with %1$s</string>
+    <string name="announce_new_private">New private conversation with %1$s</string>
     <string name="unread_summary_none">Nothing unread</string>
     <string name="setting_speech_order">Read order</string>
     <string name="speech_order_nick_first">Nick, then message</string>
@@ -961,7 +961,7 @@
     <string name="setting_history_delete_failed">Couldn\'t delete the history</string>
     <string name="setting_log_server">Log server buffer</string>
     <string name="setting_log_encrypted">Keep encrypted messages</string>
-    <string name="setting_log_encrypted_desc">On: messages in encrypted channels and queries go into the kept history and chat logs as readable text, like any other. Off: they\'re kept out of both, so anyone who gets hold of them can\'t read them, but they won\'t be there when you scroll back after a restart.</string>
+    <string name="setting_log_encrypted_desc">On: messages in encrypted channels and private conversations go into the kept history and chat logs as readable text, like any other. Off: they\'re kept out of both, so anyone who gets hold of them can\'t read them, but they won\'t be there when you scroll back after a restart.</string>
     <string name="setting_log_folder">Log folder</string>
     <string name="setting_choose_folder">Choose folder</string>
     <string name="setting_retention_days">Keep logs for (days)</string>
@@ -985,7 +985,7 @@
     <string name="setting_ctcp_replies">Answer CTCP requests</string>
     <string name="setting_ctcp_replies_desc">Replies to VERSION, TIME, PING and similar requests. Turn off to ignore them.</string>
     <string name="setting_scripts_read_encrypted">Scripts can read encrypted messages</string>
-    <string name="setting_scripts_read_encrypted_desc">On: scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off: scripts see none of the messages you send or receive in an encrypted channel or query, so none can copy them elsewhere. Commands still reach scripts.</string>
+    <string name="setting_scripts_read_encrypted_desc">On: scripts see encrypted channels and private conversations as you do, so a script such as translate works there too. Off: scripts see none of the messages you send or receive in an encrypted channel or private conversation, so none can copy them elsewhere. Commands still reach scripts.</string>
     <string name="setting_show_nick_icons">Show nick icons</string>
     <string name="setting_webpush">Push notifications</string>
     <string name="setting_webpush_desc">Let servers that support it deliver messages through a push app such as ntfy, so you\'re notified without keeping a connection open.</string>
@@ -1224,9 +1224,9 @@
     <string name="setting_send_typing">Send typing indicators</string>
     <string name="setting_send_typing_desc">Let others see when you\'re typing a message. Off by default, for privacy.</string>
     <string name="setting_receive_typing">Show others\' typing indicators</string>
-    <string name="setting_receive_typing_desc">Display an indicator when someone else is composing a message in a channel or query.</string>
+    <string name="setting_receive_typing_desc">Display an indicator when someone else is composing a message in a channel or private conversation.</string>
     <string name="setting_read_receipts">Read receipts</string>
-    <string name="setting_read_receipts_desc">In queries, let people know when you\'ve read their messages, and see when they\'ve read yours. Shared with HexDroid: it works only when you both use Heidrun or HexDroid with this on. It isn\'t an IRC standard, and it passes through the server, so whoever runs it can see when you read.</string>
+    <string name="setting_read_receipts_desc">In private conversations, let people know when you\'ve read their messages, and see when they\'ve read yours. Shared with HexDroid: it works only when you both use Heidrun or HexDroid with this on. It isn\'t an IRC standard, and it passes through the server, so whoever runs it can see when you read.</string>
 
     <!-- draft/channel-rename -->
 
@@ -1287,7 +1287,7 @@
     <string name="network_znc_playback_missed">Missed messages</string>
     <string name="network_znc_playback_all">Everything ZNC kept</string>
     <string name="network_znc_playback_off">Off</string>
-    <string name="network_znc_playback_help">Uses ZNC\'s playback module, when it\'s loaded. Missed messages plays what came in since Heidrun last saw each channel and query. Everything ZNC kept plays all of it, each time you connect. Off leaves ZNC to replay its buffers its own way.</string>
+    <string name="network_znc_playback_help">Uses ZNC\'s playback module, when it\'s loaded. Missed messages plays what came in since Heidrun last saw each channel and private conversation. Everything ZNC kept plays all of it, each time you connect. Off leaves ZNC to replay its buffers its own way.</string>
     <string name="network_znc_clear_label">Clear ZNC\'s copy after playback</string>
     <string name="network_znc_clear_desc">Once a buffer is played here, ZNC forgets those messages, for all your clients. Leave off if you also use ZNC from another device.</string>
     <string name="network_server_password_label">Server password (PASS)</string>
@@ -1429,7 +1429,7 @@
     <string name="chat_delete_message_no_id">Can\'t be deleted: the server gave this message no ID</string>
     <string name="chat_send_again">Send again</string>
     <string name="chat_delete_confirm_title">Delete this message?</string>
-    <string name="chat_delete_confirm_body">It\'s removed for everyone in the channel or query, if the server allows it. This can\'t be undone.</string>
+    <string name="chat_delete_confirm_body">It\'s removed for everyone in the channel or private conversation, if the server allows it. This can\'t be undone.</string>
     <string name="chat_copy_messages">Copy messages…</string>
     <string name="chat_copy_messages_desc">Select multiple messages to copy</string>
     <string name="chat_message_actions">Message actions</string>
@@ -1697,8 +1697,8 @@
     <string name="chat_unquiet">Unquiet</string>
     <string name="chat_remove">Remove</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">Open query</string>
-    <string name="nick_open_query_desc">Open a query buffer with them</string>
+    <string name="nick_open_query">Private message</string>
+    <string name="nick_open_query_desc">Open a private conversation with them</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">Show user info, channels, idle time</string>
     <string name="nick_mention">Mention</string>
@@ -1757,7 +1757,7 @@
     <string name="about_doc_scripting">Scripting</string>
     <string name="about_doc_scripting_desc">Write and load scripts to extend the client.</string>
     <string name="about_doc_encryption">Encryption</string>
-    <string name="about_doc_encryption_desc">How end-to-end encrypted channels and queries work.</string>
+    <string name="about_doc_encryption_desc">How end-to-end encrypted channels and private conversations work.</string>
     <string name="about_doc_troubleshooting">Troubleshooting</string>
     <string name="about_doc_troubleshooting_desc">Connection, TLS, notifications, DCC, and battery fixes.</string>
     <string name="about_doc_changelog">Changelog</string>
@@ -1954,7 +1954,7 @@
     <string name="enc_title">Encryption</string>
     <string name="enc_for_target">for %1$s</string>
     <string name="enc_kind_channel">channel</string>
-    <string name="enc_kind_query">query</string>
+    <string name="enc_kind_query">private conversation</string>
     <string name="enc_cleartext_desc">Messages in this %1$s are sent and received unencrypted.</string>
     <string name="enc_active">"Active: "</string>
     <string name="enc_safety_number">Safety number</string>
@@ -2162,7 +2162,7 @@
     <string name="vm_turn_on_data">Turn on Wi-Fi or mobile data to reconnect automatically.</string>
     <string name="vm_conn_error">Connection error: %1$s</string>
     <string name="vm_react_usage">Usage: /%1$s &lt;emoji&gt; [n]   - n is how many messages back, default 1</string>
-    <string name="vm_react_needs_target">/%1$s requires an active channel or query</string>
+    <string name="vm_react_needs_target">/%1$s requires an active channel or private conversation</string>
     <string name="vm_react_no_msgid">/%1$s couldn\'t find %2$s with a server msgId - the server may not support message-tags</string>
     <string name="find_no_older">No older matches</string>
     <string name="vm_lastlog_usage">Usage: /lastlog [-before N] [-after N] [-count] [-case] &lt;text&gt; [count]</string>
@@ -2473,7 +2473,7 @@
     <string name="core_needs_channel_second_arg">/%1$s needs a channel. Switch to one, or pass it as the second argument.</string>
     <string name="core_invite_needs_channel">/invite needs a channel. Switch to one, or pass it as the second argument.</string>
     <string name="core_no_text_to_send">No text to send</string>
-    <string name="core_redact_wrong_buffer">Run /redact from the channel or query the message is in.</string>
+    <string name="core_redact_wrong_buffer">Run /redact from the channel or private conversation the message is in.</string>
     <string name="core_no_redact">This server does not support message deletion (draft/message-redaction).</string>
     <string name="core_no_metadata">This server does not support IRCv3 metadata (draft/metadata-2).</string>
     <string name="core_no_registration">This server does not support IRCv3 account registration. Try services instead: /ns REGISTER &lt;password&gt; &lt;email&gt;</string>
@@ -2654,7 +2654,7 @@
     <string name="vm_otr_new_key">New Off-the-Record key made for %1$s. Your fingerprint there is now %2$s.</string>
     <string name="chat_otr_accept">Accept Off-the-Record</string>
     <string name="vm_otr_smp_sent">Asked %1$s to verify. Waiting for their answer.</string>
-    <string name="vm_otr_private_only">Off-the-Record is only for queries.</string>
+    <string name="vm_otr_private_only">Off-the-Record is only for private conversations.</string>
     <string name="vm_otr_info">Off-the-Record with %1$s: %2$s. Their fingerprint: %3$s. Yours: %4$s.</string>
     <string name="vm_otr_info_none">No Off-the-Record conversation with %1$s. Your fingerprint: %2$s.</string>
     <string name="vm_otr_trusted">Trusting %1$s\'s fingerprint.</string>
@@ -3176,7 +3176,7 @@
     <string name="perm_float_title">Floating window (optional)</string>
     <string name="perm_float_desc">Only Open in a floating window, in More actions, needs it: Heidrun in a window over other apps, which you can move and resize. Android calls this display over other apps.</string>
     <string name="perm_allow_float">Allow the floating window</string>
-    <string name="cmd_query">Open a query with a user</string>
+    <string name="cmd_query">Open a private conversation with a user</string>
     <string name="cmd_ns">Alias for /msg NickServ</string>
     <string name="cmd_cs">Alias for /msg ChanServ</string>
     <string name="cmd_as">Alias for /msg AuthServ</string>
@@ -3200,7 +3200,7 @@
     <string name="cmd_bitlbee_save">Save your settings and accounts</string>
     <string name="cmd_bitlbee_transfer">List or cancel file transfers</string>
     <string name="cmd_bitlbee_help">BitlBee\'s help on a command or topic</string>
-    <string name="cmd_otr">Off-the-Record encryption in a query</string>
+    <string name="cmd_otr">Off-the-Record encryption in a private conversation</string>
     <string name="cmd_accept">Let someone message you while you have +g; -nick removes them, * lists</string>
     <string name="cmd_silence">Block someone on the server: +mask adds, -mask removes, alone lists</string>
     <string name="cmd_sasl">Log in again now with this network\'s SASL settings</string>
@@ -3213,7 +3213,7 @@
     <string name="cmd_bot">Mark yourself as a bot, or not, where the server has bot mode</string>
     <string name="cmd_pin">Pin this conversation to the top of its network</string>
     <string name="cmd_unpin">Unpin this conversation</string>
-    <string name="cmd_pin_not_here">Only channels and queries can be pinned; the server buffer is always first.</string>
+    <string name="cmd_pin_not_here">Only channels and private conversations can be pinned; the server buffer is always first.</string>
     <string name="cmd_clientcert">List the certificates soju logs you in by, or unpin one (soju.im/client-cert)</string>
     <string name="cmd_flip">Flip a table</string>
     <string name="cmd_markread">Mark a buffer as read (IRCv3 read-marker)</string>
@@ -3325,7 +3325,7 @@
     <string name="cmd_znc_playbuffer">Replay a channel buffer</string>
     <string name="cmd_znc_clearbuffer">Clear a channel buffer</string>
     <string name="cmd_znc_clearallchannelbuffers">Clear all channel buffers</string>
-    <string name="cmd_znc_clearallquerybuffers">Clear all query buffers</string>
+    <string name="cmd_znc_clearallquerybuffers">Clear all private conversation buffers</string>
     <string name="cmd_znc_setbuffer">Set the buffer line limit for a channel</string>
     <string name="cmd_znc_topics">Show topics across joined channels</string>
     <string name="cmd_znc_uptime">Show ZNC uptime</string>
@@ -3492,7 +3492,7 @@
     <string name="setting_smart_filter_window">Spoke within the last</string>
     <string name="setting_smart_filter_minutes">%1$d min</string>
     <string name="menu_channel_settings">Channel settings</string>
-    <string name="menu_conversation_settings">Query settings</string>
+    <string name="menu_conversation_settings">Conversation settings</string>
     <string name="channel_settings_title">Settings for %1$s</string>
     <string name="channel_settings_mute">Mute notifications</string>
     <string name="channel_settings_mute_desc">Nothing here raises a notification. Unread counts still show.</string>
@@ -3517,7 +3517,7 @@
     <string name="channel_settings_events_custom">Custom for this channel</string>
     <string name="channel_settings_reset">Reset</string>
     <string name="notif_self_name">You</string>
-    <string name="bubble_label">Query</string>
+    <string name="bubble_label">Private conversation</string>
     <string name="bubble_open_app">Open in Heidrun</string>
     <string name="bubble_message_hint">Message</string>
     <string name="bubble_send">Send</string>
@@ -3684,7 +3684,7 @@
     <string name="paste_no_service">No paste service is available for this network.</string>
     <string name="paste_no_upload_hint">To upload long text as a paste instead, set a paste service in Settings, Chat &amp; Messages.</string>
     <string name="share_to_title">Share to</string>
-    <string name="share_no_targets">Open a channel or query first.</string>
+    <string name="share_no_targets">Open a channel or private conversation first.</string>
     <string name="share_no_upload">This network has no upload service, so the files were not shared.</string>
     <string name="share_no_upload_short">no file uploads</string>
     <string name="section_paste_guard">Long pastes</string>

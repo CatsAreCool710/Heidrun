@@ -961,7 +961,7 @@
     <string name="setting_history_delete_failed">Kon de geschiedenis niet verwijderen</string>
     <string name="setting_log_server">Serverbuffer loggen</string>
     <string name="setting_log_encrypted">Versleutelde berichten bewaren</string>
-    <string name="setting_log_encrypted_desc">Aan: berichten in versleutelde kanalen en query\'s komen als leesbare tekst in de bewaarde geschiedenis en chatlogs, zoals alle andere. Uit: ze blijven uit beide, zodat wie ze in handen krijgt ze niet kan lezen, maar ze zijn er niet als je na een herstart terugscrollt.</string>
+    <string name="setting_log_encrypted_desc">Aan: berichten in versleutelde kanalen en privégesprekken komen als leesbare tekst in de bewaarde geschiedenis en chatlogs, zoals alle andere. Uit: ze blijven uit beide, zodat wie ze in handen krijgt ze niet kan lezen, maar ze zijn er niet als je na een herstart terugscrollt.</string>
     <string name="setting_log_folder">Logmap</string>
     <string name="setting_choose_folder">Map kiezen</string>
     <string name="setting_retention_days">Bewaartermijn in dagen</string>
@@ -1239,7 +1239,7 @@
     <string name="setting_receive_typing">Typtindicatoren van anderen weergeven</string>
     <string name="setting_receive_typing_desc">Toon een indicator wanneer iemand anders een bericht aan het typen is in een kanaal of privé.</string>
     <string name="setting_read_receipts">Leesbevestigingen</string>
-    <string name="setting_read_receipts_desc">Laat in query\'s weten wanneer je berichten hebt gelezen, en zie wanneer de jouwe gelezen zijn. Gedeeld met HexDroid: werkt alleen als jullie allebei Heidrun of HexDroid gebruiken met dit aan. Het is geen IRC-standaard en gaat via de server, dus de beheerder kan zien wanneer je leest.</string>
+    <string name="setting_read_receipts_desc">Laat in privégesprekken weten wanneer je berichten hebt gelezen, en zie wanneer de jouwe gelezen zijn. Gedeeld met HexDroid: werkt alleen als jullie allebei Heidrun of HexDroid gebruiken met dit aan. Het is geen IRC-standaard en gaat via de server, dus de beheerder kan zien wanneer je leest.</string>
 
     <!-- draft/channel-rename -->
 
@@ -3221,7 +3221,7 @@
     <string name="cmd_bot">Jezelf als bot markeren, of niet, als de server een botmodus heeft</string>
     <string name="cmd_pin">Dit gesprek bovenaan zijn netwerk vastmaken</string>
     <string name="cmd_unpin">Dit gesprek losmaken</string>
-    <string name="cmd_pin_not_here">Alleen kanalen en query\'s kunnen worden vastgemaakt; de serverbuffer staat altijd bovenaan.</string>
+    <string name="cmd_pin_not_here">Alleen kanalen en privégesprekken kunnen worden vastgemaakt; de serverbuffer staat altijd bovenaan.</string>
     <string name="cmd_clientcert">De certificaten waarmee soju je aanmeldt tonen, of er een verwijderen (soju.im/client-cert)</string>
     <string name="cmd_flip">Een tafel omgooien</string>
     <string name="cmd_markread">Markeert een buffer als gelezen (IRCv3 read-marker)</string>

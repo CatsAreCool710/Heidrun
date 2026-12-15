@@ -190,7 +190,7 @@ For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the 
 | Command | What it does |
 | --- | --- |
 | `/dcc chat <nick>`, `/dcc schat <nick>` | Open a direct chat with someone, `schat` over TLS. `/chat <nick>` is short for `/dcc chat` |
-| `/dcc send <nick> [type]` | Choose a file to send to someone, such as `/dcc send alice image/*` to choose from images only. In a query, the nick can be left out |
+| `/dcc send <nick> [type]` | Choose a file to send to someone, such as `/dcc send alice image/*` to choose from images only. In a private conversation, the nick can be left out |
 | `/dcc get [nick] [file]` | Accept a file someone offered: theirs, or the one named, or else the latest |
 | `/dcc accept [nick]`, `/dcc reject [nick]` | Accept or refuse a chat someone offered |
 | `/dcc close [nick]` | Close a direct chat |
@@ -242,13 +242,13 @@ For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the 
 | `/set [name] [value] \| -default <name>` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one. See [Settings by command](reference.md#settings-by-command) |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |
 | `/chanset [speech\|mute\|highlight\|typing\|pin\|history\|log] [value]` | Show or change this buffer's own settings. `mute` takes on, off, or a length such as `30m`, `8h`, `1d` or `1w`; `highlight` takes words, or default for none of its own; `pin` takes on or off; `history` takes on to always keep this buffer's history, off never to, or default to follow Keep history; `log` does the same for its text log and Enable logging. |
-| `/pin`, `/unpin` | Pin this channel or query to the top of its network in the buffer list, after the server buffer, or unpin it. `/pin up` and `/pin down` move it among the network's pins. |
+| `/pin`, `/unpin` | Pin this channel or private conversation to the top of its network in the buffer list, after the server buffer, or unpin it. `/pin up` and `/pin down` move it among the network's pins. |
 
 ## Private messages and services
 
 | Command | What it does |
 | --- | --- |
-| `/query <nick> [message]` | Open a query with a user |
+| `/query <nick> [message]` | Open a private conversation with a user |
 | `/ns <command>` | Alias for /msg NickServ |
 | `/cs <command>` | Alias for /msg ChanServ |
 | `/as <command>` | Alias for /msg AuthServ |
@@ -259,7 +259,7 @@ For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the 
 
 ## Bouncers
 
-These are Heidrun's own shortcuts. Each sends the rest of the line to the bouncer, as a private message to it, and the bouncer answers in the server buffer or a query. After the shortcut and a space, Heidrun suggests some of the bouncer's common commands as you type. What the bouncer accepts, and what each command does, is up to the bouncer, so see its own documentation, linked below.
+These are Heidrun's own shortcuts. Each sends the rest of the line to the bouncer, as a private message to it, and the bouncer answers in the server buffer or a private conversation. After the shortcut and a space, Heidrun suggests some of the bouncer's common commands as you type. What the bouncer accepts, and what each command does, is up to the bouncer, so see its own documentation, linked below.
 
 | Command | What it does |
 | --- | --- |
@@ -304,7 +304,7 @@ Most people set up encryption from Secure Chat in the More actions menu. See [En
 
 | Command | What it does |
 | --- | --- |
-| `/otr init` | Start an Off-the-Record conversation in this query, or accept one they asked for. `/otr start` also works |
+| `/otr init` | Start an Off-the-Record conversation here, in a private conversation, or accept one they asked for. `/otr start` also works |
 | `/otr finish` | End it. `/otr end` also works |
 | `/otr info` | Show how it stands, with their fingerprint and yours |
 | `/otr trust`, `/otr distrust` | Trust their fingerprint once you've checked it, or stop trusting it |

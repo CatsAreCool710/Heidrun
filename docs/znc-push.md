@@ -119,7 +119,7 @@ Other conditions you may want:
 /msg *push send test
 ```
 
-A notification saying "test" should arrive from ntfy, or, set up the quick way, one from Heidrun, from `*push`: it says "Sent you a private message", or "test" with Show message text in ZNC push on, and shows only while private message notifications are on. If it doesn't, `/msg *push set debug on` makes the module report what it tried, in the `*push` query.
+A notification saying "test" should arrive from ntfy, or, set up the quick way, one from Heidrun, from `*push`: it says "Sent you a private message", or "test" with Show message text in ZNC push on, and shows only while private message notifications are on. If it doesn't, `/msg *push set debug on` makes the module report what it tried, in the conversation with `*push`.
 
 ## Turning it off
 

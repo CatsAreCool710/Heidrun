@@ -961,7 +961,7 @@
     <string name="setting_history_delete_failed">Der Verlauf konnte nicht gelöscht werden</string>
     <string name="setting_log_server">Serverpuffer protokollieren</string>
     <string name="setting_log_encrypted">Verschlüsselte Nachrichten aufbewahren</string>
-    <string name="setting_log_encrypted_desc">An: Nachrichten in verschlüsselten Kanälen und Queries kommen wie alle anderen als lesbarer Text in den gespeicherten Verlauf und die Chatprotokolle. Aus: Sie bleiben aus beidem heraus, sodass sie niemand lesen kann, der daran gelangt, fehlen aber beim Zurückblättern nach einem Neustart.</string>
+    <string name="setting_log_encrypted_desc">An: Nachrichten in verschlüsselten Kanälen und privaten Gesprächen kommen wie alle anderen als lesbarer Text in den gespeicherten Verlauf und die Chatprotokolle. Aus: Sie bleiben aus beidem heraus, sodass sie niemand lesen kann, der daran gelangt, fehlen aber beim Zurückblättern nach einem Neustart.</string>
     <string name="setting_log_folder">Protokollordner</string>
     <string name="setting_choose_folder">Ordner wählen</string>
     <string name="setting_retention_days">Aufbewahrung (Tage)</string>
@@ -1239,7 +1239,7 @@
     <string name="setting_receive_typing">Schreibhinweise anderer anzeigen</string>
     <string name="setting_receive_typing_desc">Zeigt an, wenn jemand anderes in einem Kanal oder privaten Chat eine Nachricht verfasst.</string>
     <string name="setting_read_receipts">Lesebestätigungen</string>
-    <string name="setting_read_receipts_desc">Zeigt in Queries, wann du Nachrichten gelesen hast, und wann deine gelesen wurden. Gemeinsam mit HexDroid: funktioniert nur, wenn ihr beide Heidrun oder HexDroid mit dieser Einstellung nutzt. Kein IRC-Standard; es läuft über den Server, dessen Betreiber also sieht, wann du liest.</string>
+    <string name="setting_read_receipts_desc">Zeigt in privaten Gesprächen, wann du Nachrichten gelesen hast, und wann deine gelesen wurden. Gemeinsam mit HexDroid: funktioniert nur, wenn ihr beide Heidrun oder HexDroid mit dieser Einstellung nutzt. Kein IRC-Standard; es läuft über den Server, dessen Betreiber also sieht, wann du liest.</string>
 
     <!-- draft/channel-rename -->
 
@@ -1772,7 +1772,7 @@
     <string name="about_doc_scripting">Skripte</string>
     <string name="about_doc_scripting_desc">Skripte schreiben und laden, um den Client zu erweitern.</string>
     <string name="about_doc_encryption">Verschlüsselung</string>
-    <string name="about_doc_encryption_desc">Wie Ende-zu-Ende-verschlüsselte Kanäle und Queries funktionieren.</string>
+    <string name="about_doc_encryption_desc">Wie Ende-zu-Ende-verschlüsselte Kanäle und private Gespräche funktionieren.</string>
     <string name="about_doc_troubleshooting">Fehlerbehebung</string>
     <string name="about_doc_troubleshooting_desc">Lösungen für Verbindung, TLS, Benachrichtigungen, DCC und Akku.</string>
     <string name="about_doc_changelog">Änderungsprotokoll</string>
@@ -3221,7 +3221,7 @@
     <string name="cmd_bot">Dich als Bot kennzeichnen oder nicht, wo der Server einen Bot-Modus hat</string>
     <string name="cmd_pin">Diese Unterhaltung oben in ihrem Netzwerk anheften</string>
     <string name="cmd_unpin">Diese Unterhaltung lösen</string>
-    <string name="cmd_pin_not_here">Nur Kanäle und Queries lassen sich anheften; der Server-Puffer steht immer zuerst.</string>
+    <string name="cmd_pin_not_here">Nur Kanäle und private Gespräche lassen sich anheften; der Server-Puffer steht immer zuerst.</string>
     <string name="cmd_clientcert">Die Zertifikate auflisten, mit denen soju dich anmeldet, oder eines entfernen (soju.im/client-cert)</string>
     <string name="cmd_flip">Einen Tisch umwerfen</string>
     <string name="cmd_markread">Markiert einen Puffer als gelesen (IRCv3 read-marker)</string>

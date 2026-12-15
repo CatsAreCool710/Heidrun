@@ -31,11 +31,11 @@ Heidrun changes quickly. Some things may not work as expected, and some wording 
 - **Read messages aloud** through TalkBack or a text-to-speech voice of its own, from the buffer on screen, the buffer you're in, or every buffer, with a choice per buffer and per network (all, only mentions, or nothing), and a short summary instead of every line when a channel gets busy
 - **Brief wording** leaves out the user@host on joins, parts and quits, so a line fits a braille display sooner, and **Place in the list** says or leaves out the "37 of 400" position; repeated emoji can be counted ("3 face with tears of joy") or left out
 - What's read aloud is chosen kind by kind: channel and private messages, notices, server replies, each event, and the rest, with `/set speech_levels +JOINS -CRAP` taking irssi's names
-- Mentions and private messages from other buffers can be read as they arrive, each with its own switch, such as "In #rust, alice: hi"; a new query opening is said, such as "New query with NickServ"; and someone starting to type can be said or sounded
+- Mentions and private messages from other buffers can be read as they arrive, each with its own switch, such as "In #rust, alice: hi"; a new private conversation opening is said, such as "New private conversation with NickServ"; and someone starting to type can be said or sounded
 - Speech commands: `/ftts` to turn reading aloud on and off, `/speak`, `/stfu`, `/last` and `/catchup` to read back, `/speechignore` for a noisy nick, `/spell`, `/count`, `/lag`, and the speed and pitch of Heidrun's own voice
 - **Do not disturb** of Heidrun's own: `/dnd 30`, `/dnd until 14:30` or More actions quietens its sounds, speech, vibration and flashes, while connection alerts, errors and chosen nicks still get through, and private messages if you choose
 - Days and the first unread message are headings, so heading navigation moves through the backlog a day at a time; buffers can open at the first unread
-- Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do buffers (close, and expand or collapse a network) and people in the nicklist (query, whois, mention); failed sends say so and offer Send again; deleting asks first
+- Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do buffers (close, and expand or collapse a network) and people in the nicklist (private message, whois, mention); failed sends say so and offer Send again; deleting asks first
 - Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words; screens, sheets and dialogs announce themselves, and focus follows you after a jump
 - The setup steps and the script editor work with a screen reader
 
@@ -74,7 +74,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Comprehensive IRCv3 support
 - Bouncer support (ZNC, soju) with profile discovery; ZNC playback of missed messages, private ones included, chosen per network, plus self-message, buffextras events and `/playback` and `/controlpanel`; soju network management, on-demand history, read and mute sync, push and certificate login; Ergo always-on with `/persistence`
 - File uploads from the message field on servers that offer them (soju, Ergo)
-- End-to-end encrypted chat per channel or query: Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for queries with irssi-otr, Pidgin and other OTR clients
+- End-to-end encrypted chat per channel or private conversation: Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients
 - Scripting engine: sandboxed `.hex` scripts add commands, react to events, draw native UI, and call HTTP APIs; they can speak, reword what's read aloud, and draw screens that read well with a screen reader
 - TOFU certificate pinning, SASL (PLAIN / SCRAM-SHA-256 / SCRAM-SHA-512 / EXTERNAL / ECDSA-NIST256P-CHALLENGE), client certificates
 - DCC SEND/CHAT, including TLS-encrypted SSEND/SCHAT. RESUME support for file transfers and IPv6 support
@@ -98,7 +98,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 Most of HexDroid's own extras still work between the two apps:
 
 - **Encrypted chats** with `+OK` (FiSH) work between Heidrun and HexDroid.
-- **Read receipts**, a HexDroid feature: in queries, when you both use Heidrun or HexDroid with Read receipts on, each can see when the other has read their messages. It isn't an IRC standard; other clients ignore it.
+- **Read receipts**, a HexDroid feature: in private conversations, when you both use Heidrun or HexDroid with Read receipts on, each can see when the other has read their messages. It isn't an IRC standard; other clients ignore it.
 - **Backups** made by HexDroid can be restored in Heidrun.
 
 ---

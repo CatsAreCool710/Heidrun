@@ -34,7 +34,7 @@ Heidrun has a Do not disturb of its own, for when you want IRC quiet but your ph
 
 While it's on, Heidrun holds back:
 
-- reading new messages aloud, reading mentions and private messages from other buffers, and saying a new query has opened,
+- reading new messages aloud, reading mentions and private messages from other buffers, and saying a new private conversation has opened,
 - its sounds and vibrations, and someone typing,
 - the flash and the camera light,
 - repeat alerts.

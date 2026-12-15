@@ -128,7 +128,7 @@ Populated per event/handler:
 | `$nick` | sender's nick (when present); for KICK the kicker, for NICK the old nick, for TYPING who's typing |
 | `$me` | your current nick |
 | `$isme` | `"true"` / `"false"`: the event is about you (your line from another client in TEXT, your own line being read in SPEAK, your own join, part, quit or nick change, or your being kicked) |
-| `$isprivate` | `"true"` for a private message or notice (and in HIGHLIGHT, TYPING and SPEAK, a query), `"false"` in a channel |
+| `$isprivate` | `"true"` for a private message or notice (and in HIGHLIGHT, TYPING and SPEAK, a private conversation), `"false"` in a channel |
 | `$iscmd` | INPUT only: `"true"` when the line is a `/command` |
 | `$victim` | KICK: who was kicked; MODE: whose status changed |
 | `$mode` | MODE only: the change, such as `+v` or `-o` |
@@ -208,15 +208,15 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | `CONNECT` | registration completes on a network | identify or join channels here |
 | `DISCONNECT` | a connection that was up closes | `$text` is the reason; a failed connect attempt doesn't count, nor does one the server refuses before registration completes |
 | `SPEAK` | a line in the buffer on screen is about to be read aloud | `$text` is what would be said, `$nick` the sender (empty for events and alerts), `$isme` true for your own line; can `rewrite` or `halt` it. Encrypted lines only while Scripts can read encrypted messages is on |
-| `HIGHLIGHT` | a live line from someone else mentions you, or a private message arrives, in any buffer | `$nick`, `$text`, `$chan` (for a private message, the query), `$isprivate`. Not for history or your own lines; encrypted lines only while Scripts can read encrypted messages is on. Runs whether Heidrun is open or not |
-| `TYPING` | someone starts typing in a channel or query | `$nick`, `$chan` (for a query, their nick), `$isprivate`; `$text` is empty. Only while Show others' typing indicators is on, and only on servers that send typing notices |
+| `HIGHLIGHT` | a live line from someone else mentions you, or a private message arrives, in any buffer | `$nick`, `$text`, `$chan` (for a private message, the private conversation), `$isprivate`. Not for history or your own lines; encrypted lines only while Scripts can read encrypted messages is on. Runs whether Heidrun is open or not |
+| `TYPING` | someone starts typing in a channel or private conversation | `$nick`, `$chan` (for a private conversation, their nick), `$isprivate`; `$text` is empty. Only while Show others' typing indicators is on, and only on servers that send typing notices |
 | `BUFFER` | you move to another buffer | `$chan` and `$network` are the buffer you moved to; `$text` is empty. Not when Heidrun opens or comes to the front (see APPACTIVE) |
 | `DND` | Heidrun's Do not disturb turns on or off, however it was done | `$text` is `on` or `off`, so `on DND:off` runs only as it ends; `$chan` is the buffer you're in |
 | `URL` | a link is added to the Links list | `$url` is the link, `$text` the whole message, `$nick` who posted it, `$chan` where. Once for each link in a line. Only while **Collect links** is on, so only for live lines, and your own only with **Include your own links**; links in encrypted buffers only while Keep encrypted messages and Scripts can read encrypted messages are both on. An `on URL:<pattern>` filter matches `$text`, so `on URL:*youtube*` works |
 | `AWAY` | you go away or come back, or someone does, on servers with away-notify | `$nick`, `$away` is `true` or `false`, `$text` the away message, `$isme` when it's you. Not for a changed message |
 | `ACCOUNT` | someone logs in to or out of their services account, you included, on servers with account-notify | `$nick`, `$account` (empty when logged out), `$isme` |
 | `WALLOPS` | a wallops, globops, locops or operwall arrives | `$text` the line as shown, `$code` which of them |
-| `OPEN` | someone else opens a private conversation with you | `$nick`, `$text` their first line; once, when the query is made. Encrypted first lines only while Scripts can read encrypted messages is on |
+| `OPEN` | someone else opens a private conversation with you | `$nick`, `$text` their first line; once, when the private conversation is opened. Encrypted first lines only while Scripts can read encrypted messages is on |
 | `SIGNAL:<name>` | a `signal`, `timer`, or HTTP callback fires `<name>` | your own async plumbing |
 
 Optional glob filter: `on TEXT:*help*` only runs when the text matches the glob
@@ -875,7 +875,7 @@ callbacks.
 - `flash`, `vibrate`, `sound` and `notify` follow the user's own settings for each (§4),
   and each works at most 5 times in 5 seconds, so a script can't flood the user with alerts.
 - With **Scripts can read encrypted messages** off (Settings, Extras), `on TEXT`,
-  `on NOTICE`, `on INPUT`, `on SPEAK`, `on HIGHLIGHT`, `on OPEN` and `on URL` don't fire for messages in an encrypted channel or query.
+  `on NOTICE`, `on INPUT`, `on SPEAK`, `on HIGHLIGHT`, `on OPEN` and `on URL` don't fire for messages in an encrypted channel or private conversation.
   Commands typed there still reach `on INPUT`.
 - Every new script starts **off**, whether from a catalogue, a link or New script; the user turns it on from
   the Scripts screen. Updating it from the catalogue replaces it with the new version and

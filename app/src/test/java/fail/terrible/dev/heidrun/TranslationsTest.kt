@@ -136,6 +136,19 @@ class TranslationsTest {
         assertEquals(emptyList<String>(), wrong)
     }
 
+    /** The English calls a conversation with one person a private conversation, not by IRC's word, a query. */
+    @Test
+    fun aPrivateConversationIsntCalledAQuery() {
+        // "Query" in its other senses: a request to the server, a DNS lookup, and /query itself.
+        val otherSenses = setOf(
+            "chat_server_queries", "core_usage_query", "core_dns_proxy_disabled",
+            "cmd_whois", "cmd_who", "cmd_version", "cmd_userinfo", "cmd_clientinfo",
+        )
+        val word = Regex("""\bquer(y|ies)\b""", RegexOption.IGNORE_CASE)
+        val wrong = base.filter { (name, text) -> name !in otherSenses && word.containsMatchIn(text.replace("/query", "")) }.keys
+        assertEquals(emptyList<String>(), wrong.toList())
+    }
+
     /** A translation breaks its lines where the English does, so a note isn't run on into what's before it. */
     @Test
     fun translationsKeepTheLineBreaks() {

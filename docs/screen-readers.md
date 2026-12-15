@@ -104,7 +104,7 @@ Settings, Accessibility has eight groups, each a heading, so heading navigation 
     - **Heidrun's lines read aloud**: Heidrun's notices and errors, such as connecting and what went wrong, on by default; and Heidrun's notes, off by default: someone going away, logging in or changing their host, and what scripts echo. In a network's server buffer these notes count as notices, so it reads everything.
     - **Events read aloud**, all off by default: joins, parts, quits, nick changes, topic changes, kicks and mode changes.
 - **Keep the screen on**: off by default, and shown whether or not Read messages aloud is on. **While reading aloud** keeps the screen on until a little after the last line Heidrun read should have been said, so it doesn't turn off during a long message or a run of them; **While Heidrun is open** keeps it on all the time Heidrun is on screen. Only while Heidrun is on screen, and it uses more battery.
-- **Each buffer's own choice**: in a channel's or query's settings, or with `/chanset speech`, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while queries read everything.
+- **Each buffer's own choice**: in a channel's or private conversation's settings, or with `/chanset speech`, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while private conversations read everything.
 
 #### Reading levels by command
 
@@ -142,7 +142,7 @@ Connecting, connected and disconnected, such as "Connecting to Libera.Chat", are
 ### Messages from other buffers
 
 - **Announce mentions from other buffers**: off by default. While Heidrun is open, mentions from buffers you aren't looking at are read, such as "In #rust, alice: hi", worded by the settings in How messages read, with their sound. So are invites, someone on your notify list coming online or going offline, and failed file transfers, when their buffer isn't on screen, and being kicked from a channel, always. Do not disturb holds them back.
-- **Read private messages from other buffers**: off by default. While Heidrun is open, private messages and notices written to you from buffers you aren't looking at are read, such as "Privately, NickServ: …", notices as their reading level says, worded by the settings in How messages read, as a line in view is. Every line of a service's answer is read; with **Summarise busy buffers** on, a flood of them becomes a count. Notices play the notice sound either way. A private buffer opening where you aren't looking is always said, such as "New query with NickServ", unless the message that opened it was just read, as with this switch on.
+- **Read private messages from other buffers**: off by default. While Heidrun is open, private messages and notices written to you from buffers you aren't looking at are read, such as "Privately, NickServ: …", notices as their reading level says, worded by the settings in How messages read, as a line in view is. Every line of a service's answer is read; with **Summarise busy buffers** on, a flood of them becomes a count. Notices play the notice sound either way. A private buffer opening where you aren't looking is always said, such as "New private conversation with NickServ", unless the message that opened it was just read, as with this switch on.
 
 ### How messages read
 
@@ -159,7 +159,7 @@ These change what you hear when you swipe to a message, what a braille display s
   - **Bot**: "[bot]" before a message from a bot, as the server marks it.
   - **Encrypted or Off-the-Record**: how a message was encrypted, such as "[weak encryption]" or "[Off-the-Record]".
   - **Display name**: the name someone chose besides their nick, after their message, such as "(Robert)", when the server shares one and it isn't just the nick again. The nick is always said.
-  - **Read receipts**: "Read" after your message in a query once they've read it.
+  - **Read receipts**: "Read" after your message in a private conversation once they've read it.
   - **Reactions**: who reacted with what, after the message.
   - **Place in the list, such as 37 of 400**: where the message is in the conversation.
 
@@ -172,7 +172,7 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 
 ### Spoken alerts
 
-- **Someone typing**: off by default. When someone starts typing to you in a query while Heidrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`. It needs **Show others' typing indicators** on, under Privacy, which lets typing notices through at all; channels stay off unless one is set, whatever this says.
+- **Someone typing**: off by default. When someone starts typing to you in a private conversation while Heidrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`. It needs **Show others' typing indicators** on, under Privacy, which lets typing notices through at all; channels stay off unless one is set, whatever this says.
 - **Caps Lock check**: on by default. After a message of five or more letters sent all in capitals, Heidrun says "Sent in capitals. Is Caps Lock on?", so a message shouted by accident is caught.
 - **Read suggestions as you type**: on by default. When you pause typing a /command, @nick or :emoji, the first suggestion and how many there are are read out, such as "/join, 1 of 3".
 
@@ -209,7 +209,7 @@ Settings, Keyboard, a page of its own, has the keyboard shortcuts. Each chat act
 
 - Each buffer in the buffer list, and each tab in the buffer bar, has **Close** in its actions menu, rather than a separate button after it.
 - Each network in the buffer list is said as expanded or collapsed, and has **Expand** or **Collapse** in its actions menu to show or hide its conversations, rather than a separate button before it. Double-tapping it still opens the network's server buffer.
-- Each person in the nicklist has **Open query**, **Whois** and **Mention** in its actions menu; double-tap for everything else.
+- Each person in the nicklist has **Private message**, **Whois** and **Mention** in its actions menu; double-tap for everything else.
 - **Insert emoji** opens the emoji under the message field, where the keyboard was, with **Show keyboard** and **Delete** first, then Search emoji and the Skin tone drop-down beside it: None, as it starts, or one of five tones, named as your screen reader names them. The conversation and the message field are still there to explore while they show. The button becomes **Show keyboard**, which brings the keyboard back; Back, or touching the message field, closes the emoji too. Each emoji you choose is said as it goes in the field, such as "😀 added", and Delete says what it removed, such as "😀 deleted"; double tap and hold Delete to keep deleting. As you type, the matching emoji take the pages' place, and how many matched is read once you pause, or that none match.
 - **Text formatting**, in the top bar, opens under the message field in the same way, with **Show keyboard**, its heading, **Clear all** and **Done** first, then the preview, the styles and the colour tabs, which stay put; only the colours below them scroll. The button is said as expanded while it shows, and pressing it again, Back or Done closes it; the conversation and the message field are still there to explore while it shows. Choosing a colour for selected text, from **Colour** in the field's text menu, closes it.
 - Suggestions for a /command, an @nick or a :emoji show in a pop-up attached to the message field, just above it. TalkBack and SandFly say suggestions are available, with the gesture to reach them: swipe right from the field, or from the keyboard the gesture for the previous window. The keyboard stays up. With a contracted braille keyboard, a word reaches the field only once it's finished, so suggestions show for uncontracted braille and other keyboards.

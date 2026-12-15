@@ -10,7 +10,7 @@ This page lists everything Heidrun stores and everything it sends, and where.
 - Encryption keys, and the Off-the-Record fingerprints you've verified.
 - Certificates Heidrun makes for logging in with SASL EXTERNAL.
 - Kept history, if you turn on Keep history, which is off by default: your conversations, in Heidrun's own storage, for as long as you set.
-- Chat logs, if you turn on logging. Logging is off by default. Logs are kept in Heidrun's own storage, or in a folder you choose, for as long as you set under Keep logs for. Messages in encrypted channels and queries are kept out of both the history and the logs unless you turn on Keep encrypted messages.
+- Chat logs, if you turn on logging. Logging is off by default. Logs are kept in Heidrun's own storage, or in a folder you choose, for as long as you set under Keep logs for. Messages in encrypted channels and private conversations are kept out of both the history and the logs unless you turn on Keep encrypted messages.
 
 These stay on your phone unless you export a backup, logs or history yourself. Uninstalling Heidrun deletes them, except logs saved to a folder you chose.
 
@@ -18,7 +18,7 @@ These stay on your phone unless you export a backup, logs or history yourself. U
 
 Heidrun connects only to the IRC servers you set up, or through the proxy you choose. The server, and the people you chat with, can see:
 
-- Your messages, unless the channel or query is [encrypted](encryption.md).
+- Your messages, unless the channel or private conversation is [encrypted](encryption.md).
 - Your nick, username and real name. By default, the username is `heidrun` and the real name is "Heidrun IRC for Android". You can change both for each network.
 - Your IP address, unless you connect through a proxy, Tor or a bouncer.
 - Your account name and password, if you log in. They're sent only to the server, over TLS when TLS is on.

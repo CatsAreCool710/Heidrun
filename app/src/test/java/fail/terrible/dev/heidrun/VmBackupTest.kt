@@ -19,6 +19,7 @@
 package fail.terrible.dev.heidrun
 
 import android.net.Uri
+import kotlinx.coroutines.flow.first
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -240,6 +241,26 @@ class VmBackupTest : VmTest() {
         } finally {
             SaslEcdsaKeys.delete(h.netId)
         }
+    }
+
+    @Test
+    fun aRestoredNetworkGetsNoHostnameGrace() {
+        // An older backup has no word on it, which a network in use reads as from before the check.
+        val h = backedUp()
+        val f = h.file()
+        val json = JSONObject(h.export(f))
+        h.ours(json).remove("tlsHostnameGrace")
+        f.writeText(json.toString())
+        h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+        h.message()
+        assertFalse(kotlinx.coroutines.runBlocking { h.repo.networksFlow.first() }.single { it.id == h.netId }.tlsHostnameGrace)
+    }
+
+    @Test
+    fun aSavedNetworkFromBeforeTheCheckKeepsItsGrace() {
+        val saved = fail.terrible.dev.heidrun.data.SettingsJson.parseNetworks(
+            """[{"id":"n1","name":"N","host":"irc.example.org","port":6697,"useTls":true}]""").single()
+        assertTrue(saved.tlsHostnameGrace)
     }
 
     @Test

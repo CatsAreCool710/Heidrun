@@ -583,6 +583,11 @@ class SettingsRepository(
                 // The encrypted commands, when the passphrase opened them; a backup made
                 // without one leaves them out, to be added again in each network's settings.
                 val restoredNetworks = parseNetworks(networksJson.toString()).map { n ->
+                    // The hostname check's one-time grace is for a network in use from before
+                    // the check, never one from a file: an older backup, as one without the key
+                    // reads, would arm it again for whatever server the file names.
+                    n.copy(tlsHostnameGrace = false)
+                }.map { n ->
                     val sec = restoredSecrets[n.id] ?: return@map n
                     n.copy(
                         serviceAuthCommand = sec.serviceAuth ?: n.serviceAuthCommand,

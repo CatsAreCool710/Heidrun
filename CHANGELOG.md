@@ -46,6 +46,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A private message in the conversation on screen played the mention sound and vibration, not the private message ones, so the Mentions switch in In-app sounds decided it, and with Do not disturb letting private messages through it was read but made no sound.
 - A notice someone sent to you made no sound or vibration when it was shown in the buffer on screen, or in another buffer with While you're using Heidrun off. It sounds as a private message does.
 - Someone whose notifications you ignore still notified you by sending a notice. Their notices are shown without a notification, as their messages are.
+- Someone you ignore, for CTCP or for everything, could still put any text they liked in the buffer on screen, where it was read aloud, by sending a CTCP reply you hadn't asked for. Their CTCP replies aren't shown now.
 - `/ban`, `/kickban` and `/mute` could use an address from messages the server or a bouncer replayed, not the one the person has now, so the ban missed them.
 - A message of several lines sent to a channel's operators or voiced people, such as to `@#heidrun`, opened a private conversation with whoever sent it. It's shown in the channel, as a single line to them is.
 - Quit on the connection notification didn't stop a network that was waiting to reconnect, which then connected again by itself.

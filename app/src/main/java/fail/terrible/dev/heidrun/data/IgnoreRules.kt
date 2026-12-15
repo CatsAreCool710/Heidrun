@@ -29,7 +29,7 @@ enum class IgnoreType {
     /** Private messages and actions. */
     PRIVATE,
     NOTICES,
-    /** CTCP requests: no automatic reply is sent and scripts do not see them. */
+    /** CTCP requests and replies: no automatic reply is sent, replies aren't shown, and scripts see neither. */
     CTCP,
     INVITES,
     /** DCC file and chat offers. */

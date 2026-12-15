@@ -136,6 +136,17 @@ class VmIgnoreTest : VmTest() {
     }
 
     @Test
+    fun aCtcpReplyFromSomeoneIgnoredIsntShown() {
+        // Sent without being asked, it would be put in the buffer on screen and read aloud.
+        val h = ignoring("bob", "ctcps")
+        h.hear(":bob!b@h NOTICE me :\u0001VERSION any text he likes\u0001")
+        h.hear(":carol!c@h NOTICE me :\u0001VERSION carol's client\u0001")
+        val all = h.vm.state.value.buffers.values.flatMap { b -> b.messages.map { it.text } }
+        assertTrue(all.toString(), all.any { "carol's client" in it })
+        assertTrue(all.toString(), all.none { "any text he likes" in it })
+    }
+
+    @Test
     fun theListSaysWhatEachHides() {
         val h = ignoring("bob", "msgs", "notices")
         h.type("/ignore carol")

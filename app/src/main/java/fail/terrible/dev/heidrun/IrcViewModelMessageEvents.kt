@@ -631,7 +631,10 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
         }
 
         is IrcEvent.CtcpReply -> {
-            if (!isIgnoredSender(netId, ev.from, IgnoreType.CTCP)) scriptEvent(
+            // Someone ignored for CTCP isn't shown either: a reply needs no request, so it could
+            // put any text they like in the buffer on screen, where it's read aloud.
+            if (isIgnoredSender(netId, ev.from, IgnoreType.CTCP)) return
+            scriptEvent(
                 "CTCPREPLY", netId, "", ev.from,
                 text = listOf(ev.command, ev.args).filter { it.isNotEmpty() }.joinToString(" "),
             )

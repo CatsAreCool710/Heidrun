@@ -2620,6 +2620,7 @@
     <string name="vm_otr_started">%1$s との Off-the-Record の会話を開始しました。まだ確認されていません。暗号化画面か /otr authq で、フィンガープリントを比べるか、相手だけが知ることを尋ねてください。</string>
     <string name="vm_otr_started_verified">%1$s との Off-the-Record の会話を開始しました。確認済みです。</string>
     <string name="vm_otr_key_replaced">Off-the-Record の鍵を読み込めなかったため、新しい鍵を作りました。話す相手には新しいフィンガープリントが見えます。相手に伝えて、もう一度検証してください。</string>
+    <string name="vm_otr_trust_lost">Off-the-Record で確認した相手の一覧を読み込めなかったため、確認済みの相手はいなくなりました。話す相手をもう一度検証してください。</string>
     <string name="vm_otr_ended">%1$s との Off-the-Record の会話を終了しました。メッセージは以前と同じように送られます。</string>
     <string name="vm_otr_ended_by_peer">%1$s が Off-the-Record の会話を終了しました。/otr finish で自分も終了するか /otr init で再開するまで、入力したものは送られません。</string>
     <string name="vm_otr_not_sent">送信されませんでした: %1$s が Off-the-Record の会話を終了しました。/otr finish で終了するか /otr init で再開してください。</string>

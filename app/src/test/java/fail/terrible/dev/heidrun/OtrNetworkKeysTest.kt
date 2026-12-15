@@ -133,6 +133,41 @@ class OtrNetworkKeysTest {
         assertTrue(keys().forNetwork("libera") { true }.isTrusted("libera", "Bob", "AAAA"))
     }
 
+    /** The Keystore key every secret is encrypted with goes, as after a screen lock change can. */
+    private fun keystoreKeyLost() {
+        java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry("heidrun_secrets_aesgcm_v1")
+    }
+
+    @Test
+    fun aKeyThatCantBeReadIsMadeAgainAndSaid() {
+        keys().keyPair("libera", ownKey = true)
+        keystoreKeyLost()
+        var said = 0
+        OtrSecretKeyStore(secrets, onReplaced = { said++ }).keyPair("libera", ownKey = true)
+        assertEquals(1, said)
+    }
+
+    @Test
+    fun trustThatCantBeReadIsSaid() {
+        keys().forNetwork("libera") { true }.setTrusted("libera", "bob", "AAAA", true)
+        keystoreKeyLost()
+        var said = 0
+        val k = OtrSecretKeyStore(secrets, onTrustLost = { said++ }).forNetwork("libera") { true }
+        assertFalse(k.isTrusted("libera", "bob", "AAAA"))
+        assertFalse(k.knows("libera", "bob"))
+        // Once, not at every look.
+        assertEquals(1, said)
+    }
+
+    @Test
+    fun aFirstKeyAndNoTrustYetAreNotSaid() {
+        var said = 0
+        val k = OtrSecretKeyStore(secrets, onReplaced = { said++ }, onTrustLost = { said++ })
+        k.keyPair("libera", ownKey = true)
+        assertFalse(k.isTrusted("libera", "bob", "AAAA"))
+        assertEquals(0, said)
+    }
+
     @Test
     fun whichNetworksAreFromBefore() {
         // Saved before keys were per network: from before. Made since: its own.

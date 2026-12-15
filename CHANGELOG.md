@@ -96,6 +96,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A reply typed in a bubble after the other person changed nick was sent to the conversation open in Heidrun instead, which could be a public channel or another network. So was a `/mylag` result, or a paste's link, whose conversation was closed before it was ready. Nothing is sent now, the bubble keeps what you typed, and Heidrun says it wasn't sent.
 - On a ZNC bouncer, private messages and notices from someone on the network using the nick BouncerServ were shown in the server buffer as the bouncer's own replies. BouncerServ is taken for the bouncer only on soju; on ZNC their messages open a private conversation as anyone's do.
 - Restoring a backup that points one of your networks at another server, port, TLS setting or proxy kept that network's ECDSA login key, so that server could pass on the real network's login challenge and log in as you with the answer. The key stays behind now, as the passwords do; a new one is made when you open the network's SASL settings, to register again.
+- When your saved Off-the-Record key couldn't be read, as after Android's keystore loses its key, a new one was made without a word, and the people you had verified were forgotten the same way. Both are said now, at once and in each network's server buffer, so you know to tell people and verify them again.
 
 ## [1.9.8] 2026-12-10
 ### Added

@@ -2193,12 +2193,17 @@ class IrcViewModel(
 
     /** The Off-the-Record key and trusted fingerprints. */
     internal val otrKeys by lazy {
-        fail.terrible.dev.heidrun.crypto.OtrSecretKeyStore(repo.secretStore) {
-            // Said where it lasts, each network's server buffer, as well as at once.
-            val text = appContext.getString(R.string.vm_otr_key_replaced)
+        // Said where it lasts, each network's server buffer, as well as at once.
+        fun sayEverywhere(res: Int) {
+            val text = appContext.getString(res)
             for (n in _state.value.networks) append(serverKey(n.id), from = null, text = "*** $text", isLocal = true, doNotify = false)
             feedback(text, Feedback.ERROR)
         }
+        fail.terrible.dev.heidrun.crypto.OtrSecretKeyStore(
+            repo.secretStore,
+            onReplaced = { sayEverywhere(R.string.vm_otr_key_replaced) },
+            onTrustLost = { sayEverywhere(R.string.vm_otr_trust_lost) },
+        )
     }
     /** Each network's Off-the-Record conversations, kept across reconnects. */
     internal val otrBridges = java.util.concurrent.ConcurrentHashMap<String, fail.terrible.dev.heidrun.crypto.OtrBridge>()

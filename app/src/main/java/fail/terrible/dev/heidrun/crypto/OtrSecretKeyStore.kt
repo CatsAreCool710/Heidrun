@@ -42,6 +42,8 @@ class OtrSecretKeyStore(
     private val store: SecretStore,
     /** A saved key couldn't be read and a new one was made: everyone will see a new fingerprint. */
     private val onReplaced: () -> Unit = {},
+    /** The saved trusted fingerprints couldn't be read: nobody is verified any more. */
+    private val onTrustLost: () -> Unit = {},
 ) {
     /** Each network's key, once it's been asked for, so which one it uses can't change while running. */
     private val pairs = HashMap<String, KeyPair>()
@@ -92,12 +94,14 @@ class OtrSecretKeyStore(
 
     /** The key saved as [name], or a new one saved there. */
     private fun load(name: String): KeyPair {
+        // Whether one was there, read or not: one that can't be decrypted reads as none.
+        val was = store.hasOtrBlob(name)
         val saved = store.getOtrBlob(name)
         return saved?.let { runCatching { decode(it) }.getOrNull() }
             ?: generate().also {
                 store.setOtrBlob(name, encode(it))
                 // Made the first time without a word; made again over one that was there, said.
-                if (saved != null) onReplaced()
+                if (was) onReplaced()
             }
     }
 
@@ -105,7 +109,7 @@ class OtrSecretKeyStore(
 
     private fun trustSet(): MutableSet<String> = trust ?: (
         store.getOtrBlob(TRUST)?.toString(Charsets.UTF_8)?.lines()?.filter { it.isNotBlank() }?.toMutableSet()
-            ?: mutableSetOf()
+            ?: mutableSetOf<String>().also { if (store.hasOtrBlob(TRUST)) onTrustLost() }
         ).also { trust = it }
 
     private fun entry(networkId: String, nick: String, fingerprint: String) =

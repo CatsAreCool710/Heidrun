@@ -2620,6 +2620,7 @@
     <string name="vm_otr_started">%1$s ile Off-the-Record konuşması başladı, henüz doğrulanmadı. Şifreleme\'de ya da /otr authq ile parmak izlerini karşılaştırın veya yalnızca onun bildiği bir şey sorun.</string>
     <string name="vm_otr_started_verified">%1$s ile Off-the-Record konuşması başladı, doğrulandı.</string>
     <string name="vm_otr_key_replaced">Off-the-Record anahtarın okunamadı, bu yüzden yeni bir anahtar oluşturuldu. Konuştuğun herkes yeni bir parmak izi görecek: onlara söyle ve yeniden doğrula.</string>
+    <string name="vm_otr_trust_lost">Off-the-Record ile doğruladığın kişilerin listesi okunamadı, bu yüzden artık kimse doğrulanmış olarak işaretli değil: konuştuğun kişileri yeniden doğrula.</string>
     <string name="vm_otr_ended">%1$s ile Off-the-Record konuşması bitti. Mesajlar artık önceki gibi gidiyor.</string>
     <string name="vm_otr_ended_by_peer">%1$s Off-the-Record konuşmasını bitirdi. Siz de /otr finish ile bitirene ya da /otr init ile yeniden başlatana kadar yazdıklarınız gönderilmez.</string>
     <string name="vm_otr_not_sent">Gönderilmedi: %1$s Off-the-Record konuşmasını bitirdi. Siz de /otr finish ile bitirin ya da /otr init ile yeniden başlatın.</string>

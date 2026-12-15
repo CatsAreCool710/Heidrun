@@ -87,6 +87,21 @@ class VmSoundsTest : VmTest() {
         assertFalse(h.played(AppSound.CONNECT_FAILED))
     }
 
+    /** A server that takes the connection and then refuses the login: the connect failed. */
+    @Test
+    fun aConnectionTurnedAwayBeforeTheWelcomeSoundsAsAFailedConnect() {
+        val h = app(welcome = emptyList(), registers = false) {
+            copy(appSoundsEnabled = true, appSoundsOff = emptySet(), autoReconnectEnabled = false)
+        }
+        h.waitFor { h.server.pending().any { it.startsWith("USER ") } }
+        h.server.send("ERROR :Closing Link: me (Server is full)")
+        h.server.drop()
+        h.waitFor { h.vm.state.value.connections[h.netId]?.let { !it.connected && !it.connecting } == true }
+        h.waitFor { h.played(AppSound.CONNECT_FAILED) }
+        assertFalse(h.played(AppSound.DISCONNECTED))
+        assertFalse(h.played(AppSound.CONNECTED))
+    }
+
     @Test
     fun someoneAwaySoundsAsTheirMessageIsShown() {
         val h = app { copy(appSoundsEnabled = true, appSoundsOff = emptySet()) }

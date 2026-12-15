@@ -334,7 +334,7 @@ internal fun IrcViewModel.openBuffer(key: String, switchToChat: Boolean) {
     if (conn0?.connected == true && !actualConnected) {
         setNetConn(netId) { it.copy(connected = false, connecting = false, status = appContext.getString(R.string.vm_status_disconnected)) }
     } else if (conn0?.connected != true && actualConnected) {
-        setNetConn(netId) { it.copy(connected = true, connecting = false, status = appContext.getString(R.string.vm_status_connected)) }
+        setNetConn(netId) { it.copy(connected = true, connecting = false, registered = runtimes[netId]?.client?.registered == true, status = appContext.getString(R.string.vm_status_connected)) }
     }
     if (_state.value.activeNetworkId != netId) setActiveNetwork(netId)
 

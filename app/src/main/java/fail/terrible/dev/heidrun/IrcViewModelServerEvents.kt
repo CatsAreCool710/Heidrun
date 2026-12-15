@@ -45,7 +45,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         appendConnStatus(netId, "*** ${ev.text}", from = null, doNotify = false, isHighlight = false)
                     }
                     is IrcEvent.Connected -> {
-                        netHistory.getOrPut(netId) { IrcViewModel.NetHistory() }.apply { connects++; upSinceMs = System.currentTimeMillis(); failSounded = false; lagHigh = false }
+                        netHistory.getOrPut(netId) { IrcViewModel.NetHistory() }.apply { connects++; upSinceMs = System.currentTimeMillis(); lagHigh = false }
                         manualDisconnecting.remove(netId)
                         // Do NOT reset reconnectAttempts here, the connection may be dropped
                         // immediately (Z-line, cert error, etc.).  The backoff is only cleared
@@ -60,7 +60,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             // and "Trust this server too" buttons hide on the next render. Stashed
                             // actual-fp is dropped because it's now either in the trust set or has
                             // been superseded by a full reset.
-                            it.copy(connecting = false, connected = true, status = appContext.getString(R.string.vm_status_connected_to, ev.server), lagMs = null, tlsPinMismatch = false, tlsPinMismatchActualFp = null, tlsPinFirstSeenFp = null, tlsHostnameMismatchIdentities = null)
+                            it.copy(connecting = false, connected = true, registered = false, status = appContext.getString(R.string.vm_status_connected_to, ev.server), lagMs = null, tlsPinMismatch = false, tlsPinMismatchActualFp = null, tlsPinFirstSeenFp = null, tlsHostnameMismatchIdentities = null)
                         }
                         // Arm the history divider for this network's existing query buffers: bouncer
                         // playback delivers PMs without a JOIN, so the JOIN handler's arming doesn't cover
@@ -119,8 +119,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             upSinceMs = 0L
                         }
                         noteDebugError(netId, "Disconnected" + (ev.reason?.takeIf { it.isNotBlank() }?.let { ": $it" } ?: ""))
-                        // Only for a connection that was up: a failed connect attempt isn't a disconnect.
-                        val wasUp = _state.value.connections[netId]?.connected == true
+                        // Only for a connection that was up: a failed connect attempt isn't a disconnect,
+                        // nor is one the server turned away before its welcome.
+                        val wasUp = _state.value.connections[netId]?.let { it.connected && it.registered } == true
                         if (wasUp) {
                             scriptEvent("DISCONNECT", netId, "*server*", text = ev.reason.orEmpty(), isMe = true)
                         } else if (ev.code != DisconnectCode.USER_QUIT) {
@@ -173,7 +174,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             // not again on every retry.
                             speakConnectionChange(netId, "${networkDisplayName(netId)}: $pretty", inViewSaysIt = true)
                         }
-                        setNetConn(netId) { it.copy(connecting = false, connected = false, status = pretty, lagMs = null) }
+                        setNetConn(netId) { it.copy(connecting = false, connected = false, registered = false, status = pretty, lagMs = null) }
                         if (_state.value.activeNetworkId == netId) clearConnectionNotification()
                         cleanupNetworkMaps(netId)
 
@@ -921,6 +922,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                     }
 
                     is IrcEvent.Registered -> {
+                        // Connected at last: a later failed attempt sounds again.
+                        netHistory.getOrPut(netId) { IrcViewModel.NetHistory() }.failSounded = false
                         scriptEvent("CONNECT", netId, "*server*", ev.nick, isMe = true)
                         // What detection found, and Ergo's always-on, for the editor.
                         runtimes[netId]?.client?.let { c ->
@@ -949,7 +952,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val hasReact = rt0 != null && rt0.client.reactionsPass()
                         val hasRedact = rt0 != null &&
                             rt0.client.hasCap("draft/message-redaction")
-                        setNetConn(netId) { it.copy(myNick = ev.nick, hasReactionSupport = hasReact, hasRedactionSupport = hasRedact) }
+                        setNetConn(netId) { it.copy(registered = true, myNick = ev.nick, hasReactionSupport = hasReact, hasRedactionSupport = hasRedact) }
                         _state.value.buffers.keys.filter { it.startsWith("$netId::") }
                             .forEach { requestQueryReadMarker(netId, splitKey(it).second) }
                         // Re-send our own metadata so display name / avatar / colour etc. survive a

@@ -1343,7 +1343,7 @@ internal fun IrcViewModel.dropConnectionForNetworkLoss(
         withNetLock(netId) {
             val statusText = if (autoReconnectAllowed(netId)) waitingText
                 else appContext.getString(R.string.vm_status_disconnected)
-            val wasUp = _state.value.connections[netId]?.connected == true
+            val wasUp = _state.value.connections[netId]?.let { it.connected && it.registered } == true
             rescheduleStsOnClose(netId)
             val oldRt = runtimes.remove(netId)
             oldRt?.let { carriedManualJoins[netId] = it.manuallyJoinedChannels.toMap() }
@@ -1371,7 +1371,7 @@ internal fun IrcViewModel.dropConnectionForNetworkLoss(
             // returns fires promptly instead of waiting out a stale exponential delay.
             reconnectAttempts.remove(netId)
             setNetConn(netId) {
-                it.copy(connected = false, connecting = false, status = statusText, lagMs = null)
+                it.copy(connected = false, connecting = false, registered = false, status = statusText, lagMs = null)
             }
             if (_state.value.activeNetworkId == netId) updateConnectionNotification(statusText)
                 if (_state.value.settings.autoReconnectEnabled && desiredConnected.contains(netId)) {

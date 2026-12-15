@@ -259,13 +259,14 @@ internal fun IrcViewModel.launchSoundLoading() {
 
 /**
  * Plays the connected and disconnected sounds as networks come and go. Watches the
- * connection state rather than each place that changes it.
+ * connection state rather than each place that changes it. A network counts as up once the
+ * server has welcomed it, so one turned away before that sounds as a failed connect instead.
  */
 internal fun IrcViewModel.launchConnectionSounds() {
     viewModelScope.launch {
         var previous: Map<String, Boolean>? = null
         _state
-            .map { st -> st.connections.mapValues { it.value.connected } }
+            .map { st -> st.connections.mapValues { it.value.connected && it.value.registered } }
             .distinctUntilChanged()
             .collect { now ->
                 val before = previous

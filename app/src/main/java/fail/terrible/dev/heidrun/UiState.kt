@@ -990,6 +990,11 @@ data class NetConnState(
     /** soju offered soju.im/client-cert, so this phone's certificate can be pinned for login. */
     val sojuClientCert: Boolean = false,
     val connecting: Boolean = false,
+    /**
+     * The server has welcomed this connection (001). [connected] comes before, with the socket;
+     * a connection turned away before the welcome was a failed connect, not one that was up.
+     */
+    val registered: Boolean = false,
     val status: String = "Disconnected",
     val myNick: String = "me",
     val lagMs: Long? = null,

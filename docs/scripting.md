@@ -206,7 +206,7 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | `NICK` | someone changes nick | `$nick` is the old nick, `$newnick` the new |
 | `NOTICE` | a notice arrives (service replies included) | `$nick`, `$text`, `$isprivate`, `$isserver`; a private notice has no `$chan`; ignored nicks never reach scripts |
 | `CONNECT` | registration completes on a network | identify or join channels here |
-| `DISCONNECT` | a connection that was up closes | `$text` is the reason; a failed connect attempt doesn't count |
+| `DISCONNECT` | a connection that was up closes | `$text` is the reason; a failed connect attempt doesn't count, nor does one the server refuses before registration completes |
 | `SPEAK` | a line in the buffer on screen is about to be read aloud | `$text` is what would be said, `$nick` the sender (empty for events and alerts), `$isme` true for your own line; can `rewrite` or `halt` it. Encrypted lines only while Scripts can read encrypted messages is on |
 | `HIGHLIGHT` | a live line from someone else mentions you, or a private message arrives, in any buffer | `$nick`, `$text`, `$chan` (for a private message, the query), `$isprivate`. Not for history or your own lines; encrypted lines only while Scripts can read encrypted messages is on. Runs whether Heidrun is open or not |
 | `TYPING` | someone starts typing in a channel or query | `$nick`, `$chan` (for a query, their nick), `$isprivate`; `$text` is empty. Only while Show others' typing indicators is on, and only on servers that send typing notices |

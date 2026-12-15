@@ -3062,6 +3062,7 @@
     <string name="cmd_ignore">ユーザーを無視します (引数なしで一覧表示)</string>
     <string name="cmd_unignore">無視リストからユーザーを外します</string>
     <string name="cmd_quit">IRC を終了して切断します</string>
+    <string name="cmd_exit">終了: すべてのネットワークから切断して Heidrun を閉じます</string>
     <string name="cmd_kick">ユーザーをチャンネルからキックします</string>
     <string name="cmd_ban">バン: ホスト (既定)、ニック、ユーザー、ドメイン、アカウント</string>
     <string name="cmd_unban">バンを解除します (ニック以外のバンでは /banlist の正確なマスクを貼り付けてください)</string>

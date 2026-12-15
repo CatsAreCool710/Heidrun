@@ -3062,6 +3062,7 @@
     <string name="cmd_ignore">Ignora un utente (senza argomenti elenca gli ignorati)</string>
     <string name="cmd_unignore">Rimuove un utente dalla lista degli ignorati</string>
     <string name="cmd_quit">Esce da IRC e si disconnette</string>
+    <string name="cmd_exit">Esci: esce da tutte le reti e chiude Heidrun</string>
     <string name="cmd_kick">Espelle un utente dal canale</string>
     <string name="cmd_ban">Ban: host (predefinito), nick, utente, dominio, account</string>
     <string name="cmd_unban">Rimuove un ban (incolla la maschera esatta da /banlist se non è un ban per nick)</string>

@@ -115,6 +115,7 @@ Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | `/sasl` | Log in again now with this network's SASL settings, such as after changing the password or registering an account, without reconnecting |
 | `/quit [reason]` | Quit IRC and disconnect |
 | `/disconnect [reason]` | Another name for /quit |
+| `/exit [reason]` | Close Heidrun, as Exit in More actions does: quit every network, with the reason given or your quit message, and close. An `/exit` alias of your own runs instead |
 
 ## Channel moderation
 
@@ -438,7 +439,7 @@ Heidrun starts with these aliases, short names for other commands. Change or rem
 - `/j` for `/join`, `/q` for `/query`, `/m` for `/msg`, `/t` for `/topic`, `/k` for `/kick`, `/ub` for `/unban` and `/c` for `/clear`.
 - `/w` and `/win` for `/window`, `/wc` for `/close`, and `/sb` for `/scrollback`.
 - `/n` and `/nicks` for `/names`.
-- `/leave` for `/part`, and `/exit`, `/bye` and `/signoff` for `/quit`.
+- `/leave` for `/part`, and `/bye` and `/signoff` for `/quit`.
 - `/umode` for `/mode` on your own nick.
 - `/wi` for `/whois`, `/wii` for `/whois` with the nick twice, which asks the server the nick is on for more, and `/ww` for `/whowas`.
 - `/chat` for `/dcc chat`.

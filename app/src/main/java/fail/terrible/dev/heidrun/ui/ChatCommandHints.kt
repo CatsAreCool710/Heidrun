@@ -147,6 +147,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("unignore", "/unignore <nick>", R.string.cmd_unignore),
     IrcCommand("quit", "/quit [reason]", R.string.cmd_quit),
     IrcCommand("disconnect", "/disconnect [reason]", R.string.cmd_quit),
+    IrcCommand("exit", "/exit [reason]", R.string.cmd_exit),
 
     // Moderation
     IrcCommand("kick", "/kick <nick> [reason]", R.string.cmd_kick),

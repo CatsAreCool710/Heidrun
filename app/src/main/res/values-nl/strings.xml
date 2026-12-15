@@ -3062,6 +3062,7 @@
     <string name="cmd_ignore">Negeert een gebruiker (zonder argumenten toont de lijst)</string>
     <string name="cmd_unignore">Verwijdert een gebruiker uit de negeerlijst</string>
     <string name="cmd_quit">Sluit IRC af en verbreekt de verbinding</string>
+    <string name="cmd_exit">Afsluiten: verlaat elk netwerk en sluit Heidrun af</string>
     <string name="cmd_kick">Verwijdert een gebruiker uit het kanaal</string>
     <string name="cmd_ban">Ban: host (standaard), nick, gebruiker, domein, account</string>
     <string name="cmd_unban">Heft een ban op (plak het exacte masker uit /banlist bij niet-nick-bans)</string>

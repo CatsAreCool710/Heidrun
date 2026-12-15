@@ -3062,6 +3062,7 @@
     <string name="cmd_ignore">Bir kullanıcıyı yok sayar (argümansız kullanımda listeyi gösterir)</string>
     <string name="cmd_unignore">Bir kullanıcıyı yok sayma listesinden çıkarır</string>
     <string name="cmd_quit">IRC\'den çıkar ve bağlantıyı keser</string>
+    <string name="cmd_exit">Çıkış: her ağdan çıkar ve Heidrun\'ı kapatır</string>
     <string name="cmd_kick">Bir kullanıcıyı kanaldan uzaklaştırır</string>
     <string name="cmd_ban">Ban: ana makine (varsayılan), nick, kullanıcı, alan adı, hesap</string>
     <string name="cmd_unban">Bir banı kaldırır (nick banı değilse /banlist içindeki tam maskeyi yapıştırın)</string>

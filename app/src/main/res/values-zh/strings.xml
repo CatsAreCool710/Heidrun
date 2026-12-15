@@ -3062,6 +3062,7 @@
     <string name="cmd_ignore">忽略某个用户（不带参数时列出忽略名单）</string>
     <string name="cmd_unignore">将用户移出忽略名单</string>
     <string name="cmd_quit">退出 IRC 并断开连接</string>
+    <string name="cmd_exit">退出：退出所有网络并关闭 Heidrun</string>
     <string name="cmd_kick">将用户踢出频道</string>
     <string name="cmd_ban">封禁：主机（默认）、昵称、用户、域名、账号</string>
     <string name="cmd_unban">解除封禁（若不是按昵称封禁，请粘贴 /banlist 中的完整掩码）</string>

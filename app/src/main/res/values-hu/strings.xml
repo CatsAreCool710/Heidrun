@@ -3062,6 +3062,7 @@
     <string name="cmd_ignore">Felhasználó figyelmen kívül hagyása (argumentum nélkül listáz)</string>
     <string name="cmd_unignore">Felhasználó eltávolítása a tiltólistáról</string>
     <string name="cmd_quit">Kilépés az IRC-ből és a kapcsolat bontása</string>
+    <string name="cmd_exit">Kilépés: kilép minden hálózatból, és bezárja a Heidrunt</string>
     <string name="cmd_kick">Felhasználó kirúgása a csatornáról</string>
     <string name="cmd_ban">Kitiltás: gépnév (alapértelmezett), becenév, felhasználó, tartomány, fiók</string>
     <string name="cmd_unban">Kitiltás visszavonása (nem becenév alapú kitiltásnál illeszd be a pontos maszkot a /banlist parancsból)</string>

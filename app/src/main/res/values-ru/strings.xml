@@ -829,8 +829,8 @@
     <string name="setting_notif_categories">Категории уведомлений</string>
     <string name="setting_notif_categories_desc">Открывает настройки Android для Heidrun. Там у каждой сети свои Упоминания, Слова подсветки и Личные сообщения, у каждой свой звук, вибрация и важность, и любую можно отключить.</string>
     <string name="notif_sounds_explain">У Heidrun два набора звуков. Звуки уведомлений звучат с уведомлениями Heidrun, когда он не на экране, и их хранит Android: измените их ниже в разделе «Категории уведомлений», где можно выбрать любой звук телефона, или дайте им звуки приложения кнопкой «Использовать звуковую тему для уведомлений». Звуки в приложении — собственные звуки Heidrun, они настраиваются в «Настройки», «Звуки в приложении», вместе с громкостью; если там включено «Воспроизводить звуки в фоне», они звучат вместо звуков уведомлений.</string>
-    <string name="sound_preview">Просмотр</string>
-    <string name="sound_preview_cd">Просмотр: %1$s</string>
+    <string name="sound_preview">Попробовать</string>
+    <string name="sound_preview_cd">Попробовать: %1$s</string>
     <string name="sound_change">Изменить</string>
     <string name="sound_change_cd">Изменить звук «%1$s»</string>
     <string name="haptic_for">%1$s: вибрация</string>

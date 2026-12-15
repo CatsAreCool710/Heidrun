@@ -829,8 +829,8 @@
     <string name="setting_notif_categories">Kategorie powiadomień</string>
     <string name="setting_notif_categories_desc">Otwiera ustawienia Androida dla Heidrun. Każda sieć ma tam własne Wzmianki, Słowa wyróżniające i Prywatne wiadomości, każde z własnym dźwiękiem, wibracją i ważnością, a każde można wyłączyć.</string>
     <string name="notif_sounds_explain">Heidrun ma dwa zestawy dźwięków. Dźwięki powiadomień grają z powiadomieniami Heidrun, gdy nie jest na ekranie, i przechowuje je Android: zmień je poniżej w Kategoriach powiadomień, gdzie możesz wybrać dowolny dźwięk z telefonu, albo nadaj im dźwięki aplikacji przyciskiem Użyj motywu dźwięków do powiadomień. Dźwięki w aplikacji to własne dźwięki Heidrun, ustawiane w Ustawienia, Dźwięki w aplikacji, razem z głośnością; gdy jest tam włączone Odtwarzaj dźwięki w tle, grają zamiast dźwięków powiadomień.</string>
-    <string name="sound_preview">Podgląd</string>
-    <string name="sound_preview_cd">Podgląd: %1$s</string>
+    <string name="sound_preview">Wypróbuj</string>
+    <string name="sound_preview_cd">Wypróbuj: %1$s</string>
     <string name="sound_change">Zmień</string>
     <string name="sound_change_cd">Zmień dźwięk: %1$s</string>
     <string name="haptic_for">%1$s: wibracja</string>

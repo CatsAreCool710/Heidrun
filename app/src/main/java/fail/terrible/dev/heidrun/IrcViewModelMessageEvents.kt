@@ -261,7 +261,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 zncLastSeen.note(netId, if (!ev.isPrivate || fromMe) ev.target else ev.from, ev.timeMs ?: System.currentTimeMillis())
                 if (ev.isHistory) ev.timeMs?.let { playedServerMs.merge(netId, it, ::maxOf) }
             }
-            if (!fromMe && isIgnoredSender(netId, ev.from, if (ev.isPrivate) IgnoreType.PRIVATE else IgnoreType.CHANNEL)) return
+            if (!fromMe && isIgnoredSender(netId, ev.from, if (ev.isPrivate) IgnoreType.PRIVATE else IgnoreType.CHANNEL, ev.fromUserHost)) return
             val st = _state.value
             val suppressUnread = ev.isHistory && !st.settings.ircHistoryCountsAsUnread
             val allowNotify = if (ev.isHistory) st.settings.ircHistoryTriggersNotifications else true
@@ -359,7 +359,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             if (!ev.isHistory && spokenReplies.isNotEmpty()) maybeSpeakReply(netId, ev.from, ev.text)
             val st = _state.value
             val suppressUnread = ev.isHistory && !st.settings.ircHistoryCountsAsUnread
-            if (!ev.isServer && isIgnoredSender(netId, ev.from, IgnoreType.NOTICES)) return
+            if (!ev.isServer && isIgnoredSender(netId, ev.from, IgnoreType.NOTICES, ev.fromUserHost)) return
             if (!ev.isHistory && ev.from.equals("AuthServ", ignoreCase = true)) authServNetworks += netId
             if (!ev.isHistory && mayShareDecrypted(ev.encryption, st.settings.scriptsReadEncrypted)) {
                 scriptEvent(

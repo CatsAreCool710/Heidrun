@@ -288,6 +288,11 @@ sealed class IrcEvent {
          * Null for everyone else's messages and for ours sent from elsewhere.
          */
         val ownSendId: Long? = null,
+        /**
+         * The sender's user@host, from the line's own prefix. A replayed line's is from then and
+         * isn't noted as theirs now, so an ignore by host mask is matched against this.
+         */
+        val fromUserHost: String? = null,
     ) : IrcEvent()
 
 data class Notice(

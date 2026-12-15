@@ -3538,6 +3538,7 @@ class IrcClient(val config: IrcConfig) {
 		// (which would be a server bug, but we degrade gracefully).
 		val effectivePrefix = mlState.innerSenderPrefix ?: mlState.openSenderPrefix
 		val from = effectivePrefix?.substringBefore('!') ?: ""
+		val mlUserHost = effectivePrefix?.substringAfter('!', "")?.takeIf { it.isNotEmpty() }
 		if (from.isNotBlank() && joined.isNotEmpty()) {
 			val tagsTime = parseServerTimeMs(mlState.openTags)
 			val msgid = mlState.openTags["msgid"]
@@ -3598,6 +3599,7 @@ class IrcClient(val config: IrcConfig) {
 					isHistory = isHistMl,
 					msgId = msgid,
 					replyToMsgId = replyTo,
+					fromUserHost = mlUserHost,
 				))
 			} else {
 				send(IrcEvent.ChatMessage(
@@ -3614,6 +3616,7 @@ class IrcClient(val config: IrcConfig) {
 					replyToMsgId = replyTo,
 					senderAccount = account,
 					ownSendId = ownMl?.id,
+					fromUserHost = mlUserHost,
 				))
 			}
 		}

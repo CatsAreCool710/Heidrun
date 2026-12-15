@@ -41,8 +41,8 @@ class VmIgnoreTest : VmTest() {
     private fun VmHarness.ignored(): List<String> = vm.state.value.networks.first { it.id == netId }.ignoredNicks
     private fun VmHarness.shows(text: String, where: String = "#c") = lines(where).any { text in it }
 
-    private fun ignoring(vararg entry: String, settings: UiSettings.() -> UiSettings = { this }): VmHarness {
-        val h = app(settings = settings)
+    private fun ignoring(vararg entry: String, caps: String = "echo-message", settings: UiSettings.() -> UiSettings = { this }): VmHarness {
+        val h = app(caps = caps, settings = settings)
         h.join("#c", "me", "bob", "carol")
         h.type("/ignore ${entry.joinToString(" ")}")
         h.waitFor { h.ignored().isNotEmpty() }
@@ -74,6 +74,19 @@ class VmIgnoreTest : VmTest() {
         h.hear(":carol!c@good.example PRIVMSG #c :fine")
         assertTrue(h.lines("#c").toString(), !h.shows("spam"))
         assertTrue(h.shows("fine"))
+    }
+
+    @Test
+    fun aHostMaskHidesReplayedHistoryFromSomeoneNotSeenLive() {
+        // troll spoke while you were away and has gone: only the replayed lines carry the address.
+        val h = ignoring("*!*@bad.example", caps = "echo-message batch server-time message-tags draft/chathistory")
+        h.server.send(":srv BATCH +old chathistory #c")
+        h.server.send("@batch=old;time=2026-11-01T10:00:00.000Z :troll!t@bad.example PRIVMSG #c :old spam")
+        h.server.send("@batch=old;time=2026-11-01T10:00:01.000Z :troll!t@bad.example NOTICE #c :old notice spam")
+        h.server.send("@batch=old;time=2026-11-01T10:00:02.000Z :carol!c@good.example PRIVMSG #c :old but fine")
+        h.hear(":srv BATCH -old")
+        h.waitFor { h.shows("old but fine") }
+        assertTrue(h.lines("#c").toString(), h.lines("#c").none { "spam" in it })
     }
 
     @Test

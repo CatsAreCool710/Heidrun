@@ -529,6 +529,7 @@ internal suspend fun IrcClient.onPrivmsg(
                 channelContext = (msg.tags["+draft/channel-context"] ?: msg.tags["+channel-context"])
                     ?.takeIf { isPrivate && isChannelName(it) && it.none { c -> c == ' ' || c == ',' || c.code < 0x20 } },
                 ownSendId = ownSend?.id,
+                fromUserHost = msg.prefix?.substringAfter('!', "")?.takeIf { it.isNotEmpty() },
             )
         )
     }

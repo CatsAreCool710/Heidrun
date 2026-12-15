@@ -76,9 +76,7 @@ Each link reads as one item: the link, who posted it and in which buffer, the ne
 
 From the message field, `/url` opens the newest link without opening the list, `/url 2` the one before, and `/url copy` copies it.
 
-## Jumping
-
-When you jump to your first unread message, to a mention, or to the message a reply answers, your screen reader's focus moves there too. You don't have to find it yourself.
+## Mentions
 
 `/mentions` opens a list of the messages that mention you.
 

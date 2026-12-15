@@ -36,8 +36,6 @@ Heidrun changes quickly. Some things may not work as expected, and some wording 
 - **Do not disturb** of Heidrun's own: `/dnd 30`, `/dnd until 14:30` or More actions quietens its sounds, speech, vibration and flashes, while connection alerts, errors and chosen nicks still get through, and private messages if you choose
 - Days and the first unread message are headings, so heading navigation moves through the backlog a day at a time; buffers can open at the first unread
 - Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do buffers (close, and expand or collapse a network) and people in the nicklist (private message, whois, mention); failed sends say so and offer Send again; deleting asks first
-- Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words; screens, sheets and dialogs announce themselves, and focus follows you after a jump
-- The setup steps and the script editor work with a screen reader
 
 ### Sound and vibration
 

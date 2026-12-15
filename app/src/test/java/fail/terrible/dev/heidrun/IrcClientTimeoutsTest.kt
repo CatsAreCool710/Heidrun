@@ -186,4 +186,41 @@ class IrcClientTimeoutsTest {
         // running they kept it open, and went on writing to a socket that had gone.
         h.waitFor { h.collector.isCompleted }
     }
+
+    /**
+     * A socket whose connect to a [silent] address never answers, as on a network that drops
+     * IPv6 without a word, until it's closed or its time runs out.
+     */
+    private class SilentSocket(private val silent: Set<java.net.InetAddress>) : java.net.Socket() {
+        @Volatile var to: java.net.InetAddress? = null
+        val closed = CountDownLatch(1)
+        override fun connect(endpoint: java.net.SocketAddress, timeout: Int) {
+            val addr = (endpoint as java.net.InetSocketAddress).address
+            if (addr in silent) {
+                if (closed.await(timeout.toLong(), TimeUnit.MILLISECONDS)) throw java.net.SocketException("Socket closed")
+                throw java.net.SocketTimeoutException("connect timed out")
+            }
+            to = addr
+        }
+        override fun close() {
+            closed.countDown()
+            super.close()
+        }
+    }
+
+    @Test
+    fun anAddressThatNeverAnswersDoesntHoldUpTheOthers() {
+        // Two IPv6 addresses listed first that never answer, and IPv4 that does.
+        val v6 = listOf("2001:db8::1", "2001:db8::2").map { java.net.InetAddress.getByName(it) }
+        val v4 = java.net.InetAddress.getByName("192.0.2.1")
+        val made = CopyOnWriteArrayList<SilentSocket>()
+        val started = System.nanoTime()
+        val s = connectFirst(v6 + v4, 6697, 10_000) { SilentSocket(v6.toSet()).also { made += it } }
+        val tookMs = (System.nanoTime() - started) / 1_000_000
+        assertEquals(v4, (s as SilentSocket).to)
+        assertTrue("took $tookMs ms", tookMs < 3_000)
+        // Those still trying are given up, and the one connected is left open.
+        assertTrue(made.filter { it !== s }.all { it.closed.await(TEST_TIMEOUT_MS, TimeUnit.MILLISECONDS) })
+        assertEquals(1L, s.closed.count)
+    }
 }

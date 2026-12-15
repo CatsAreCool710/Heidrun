@@ -72,6 +72,77 @@ private fun sha256Hex(bytes: ByteArray): String =
     java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
         .joinToString("") { b -> (b.toInt() and 0xff).toString(16).padStart(2, '0') }
 
+/** How long an address is tried alone before the next is tried beside it, as RFC 8305 suggests. */
+internal const val CONNECTION_ATTEMPT_DELAY_MS = 250L
+
+/** [addresses] with IPv6 and IPv4 taken in turn, starting with the family listed first (RFC 8305). */
+internal fun interleaveFamilies(addresses: List<InetAddress>): List<InetAddress> {
+    val (v6, v4) = addresses.partition { it is java.net.Inet6Address }
+    val (first, second) = if (addresses.firstOrNull() is java.net.Inet6Address) v6 to v4 else v4 to v6
+    return (0 until maxOf(first.size, second.size)).flatMap { i -> listOfNotNull(first.getOrNull(i), second.getOrNull(i)) }
+}
+
+/**
+ * Connects to the first of [addresses] that answers on [port], as Happy Eyeballs (RFC 8305) does:
+ * the families in turn, each address tried [attemptDelayMs] after the one before, or at once when
+ * that one fails, while those already trying go on, each with the whole [timeoutMs]. So an address
+ * that never answers, as IPv6 on a network that drops it, holds up the rest by a moment, not by
+ * the timeout. The first to connect is returned and the others closed. [newSocket] makes each.
+ */
+internal fun connectFirst(
+    addresses: List<InetAddress>,
+    port: Int,
+    timeoutMs: Int,
+    attemptDelayMs: Long = CONNECTION_ATTEMPT_DELAY_MS,
+    newSocket: () -> Socket,
+): Socket {
+    val order = interleaveFamilies(addresses)
+    val results = java.util.concurrent.LinkedBlockingQueue<Pair<Socket, Throwable?>>()
+    val trying = mutableListOf<Socket>()
+    var next = 0
+    var running = 0
+    var lastError: Throwable? = null
+    var winner: Socket? = null
+    fun startNext() {
+        val addr = order[next++]
+        val s = newSocket()
+        trying += s
+        running++
+        kotlin.concurrent.thread(isDaemon = true, name = "connect") {
+            val error = try {
+                s.connect(InetSocketAddress(addr, port), timeoutMs)
+                null
+            } catch (t: Throwable) {
+                t
+            }
+            results.put(s to error)
+        }
+    }
+    try {
+        startNext()
+        while (running > 0) {
+            val done = if (next < order.size) results.poll(attemptDelayMs, java.util.concurrent.TimeUnit.MILLISECONDS)
+                else results.take()
+            if (done == null) {
+                startNext()
+                continue
+            }
+            running--
+            val (s, error) = done
+            if (error == null) {
+                winner = s
+                return s
+            }
+            lastError = error
+            if (next < order.size) startNext()
+        }
+        throw lastError ?: java.net.ConnectException("All resolved addresses failed")
+    } finally {
+        // The rest, still trying or connected since, are given up.
+        for (s in trying) if (s !== winner) runCatching { s.close() }
+    }
+}
+
 internal fun IrcClient.openSocket(): Socket {
     tlsSummary = null
     // Sane socket defaults for mobile networks.
@@ -119,31 +190,23 @@ internal fun IrcClient.openSocket(): Socket {
                 "Refusing to connect directly. Check the proxy settings."
             )
         }
-        // Direct connection: resolve every A and AAAA address and try each in turn, taking the
-        // first that connects. When pinned to a network, resolve on that network too.
+        // Direct connection: resolve every A and AAAA address and race them, taking the first
+        // that connects (see [connectFirst]). When pinned to a network, resolve on that network too.
         val resolved: Array<InetAddress> = try {
             resolveAllWithTimeout(config.host, config.pinnedNetwork, config.connectTimeoutMs)
         } catch (uhe: java.net.UnknownHostException) {
             throw java.net.UnknownHostException("Unable to resolve ${config.host}: ${uhe.message ?: "no DNS record"}")
         }
         require(resolved.isNotEmpty()) { "No addresses resolved for ${config.host}" }
-        var lastError: Throwable? = null
-        for (addr in resolved) {
-            val s = baseSocket()
-            try {
+        return connectFirst(resolved.toList(), config.port, config.connectTimeoutMs) {
+            baseSocket().also { s ->
                 // Pin to the chosen interface BEFORE connect (bindSocket requires an
                 // unconnected socket). runCatching: if the network vanished between
                 // selection and now, fall through to default routing. the connect will
                 // then fail on a dead network and auto-reconnect handles it.
                 config.pinnedNetwork?.let { net -> runCatching { net.bindSocket(s) } }
-                s.connect(InetSocketAddress(addr, config.port), config.connectTimeoutMs)
-                return s
-            } catch (t: Throwable) {
-                runCatching { s.close() }
-                lastError = t
             }
         }
-        throw lastError ?: java.net.ConnectException("All resolved addresses failed for ${config.host}")
     }
 
     return if (!config.useTls) {

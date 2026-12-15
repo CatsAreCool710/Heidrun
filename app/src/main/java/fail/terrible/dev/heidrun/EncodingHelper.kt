@@ -541,6 +541,16 @@ class EncodingLineReader(
                 val legacy = if (currentEncoding.equals("UTF-8", ignoreCase = true)) "windows-1252" else currentEncoding
                 return String(bytes, EncodingHelper.getCharset(legacy))
             }
+            if (!currentEncoding.equals("UTF-8", ignoreCase = true)) {
+                // Chosen by hand: a line with high bytes that is valid UTF-8 still decodes as
+                // UTF-8, as irssi's recode_autodetect_utf8 does, so others on the network who send
+                // UTF-8 stay readable. A line of ASCII bytes keeps the chosen encoding, as
+                // ISO-2022-JP is written in them.
+                val bytes = readRawLine() ?: return null
+                val hasHighBytes = bytes.any { it.toInt() and 0xFF >= 0x80 }
+                if (hasHighBytes && EncodingHelper.isValidUtf8(bytes)) return String(bytes, Charsets.UTF_8)
+                return String(bytes, EncodingHelper.getCharset(currentEncoding))
+            }
             // Fast path: locked or explicit encoding - read and decode directly.
             val (line, _) = EncodingHelper.readLine(
                 input, currentEncoding, autoDetect = false,

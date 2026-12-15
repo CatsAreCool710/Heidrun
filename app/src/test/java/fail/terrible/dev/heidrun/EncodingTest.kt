@@ -128,6 +128,20 @@ class EncodingTest {
     }
 
     @Test
+    fun aChosenEncodingStillReadsUtf8LinesAsUtf8() {
+        // Others on a Cyrillic network may send UTF-8; their lines read as written, not as "Р—РґСЂР°".
+        val cp1251 = charset("windows-1251")
+        val lines = listOf("Здравствуй 🎉".toByteArray(Charsets.UTF_8), "Привет".toByteArray(cp1251), "plain".toByteArray())
+        val reader = EncodingLineReader(stream(lines), "windows-1251")
+        assertEquals(listOf("Здравствуй 🎉", "Привет", "plain"), List(3) { reader.readLine() })
+        assertEquals("windows-1251", reader.encoding)
+        // ISO-2022-JP is written in ASCII bytes, which are valid UTF-8 too: they keep the chosen encoding.
+        val jis = charset("ISO-2022-JP")
+        val japanese = EncodingLineReader(stream(listOf("こんにちは".toByteArray(jis))), "ISO-2022-JP")
+        assertEquals("こんにちは", japanese.readLine())
+    }
+
+    @Test
     fun lineEndingsAndTheLastLine() {
         val reader = EncodingLineReader(ByteArrayInputStream("one\r\ntwo\nthree".toByteArray()))
         assertEquals(listOf("one", "two", "three"), List(3) { reader.readLine() })

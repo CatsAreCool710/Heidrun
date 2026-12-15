@@ -62,9 +62,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
@@ -102,6 +109,8 @@ fun FloatingChat(
     onKeyboard: (Boolean) -> Unit,
     onOpenApp: () -> Unit,
     onClose: () -> Unit,
+    /** Touches on the app behind the window so far. */
+    outsideTouches: Int = 0,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val selected = state.selectedBuffer
@@ -155,6 +164,7 @@ fun FloatingChat(
                 onSend = { vm.sendUserInput(it, selected, pasteGuard = false) },
                 onKeyboard = onKeyboard,
                 onResize = onResize,
+                outsideTouches = outsideTouches,
             )
         }
     }
@@ -299,16 +309,29 @@ private fun FloatingLine(m: UiMessage) {
  *
  * Focus is reported upward so the window can become focusable while typing: an overlay
  * cannot raise the keyboard otherwise, and cannot let touches reach what is behind it while
- * it stays focusable.
+ * it stays focusable. While it is, Back and every other key come here rather than to the app
+ * behind, so Back, or a touch outside the window ([outsideTouches] counts them), leaves the
+ * message box and gives them back.
  */
 @Composable
-private fun FloatingComposer(
+internal fun FloatingComposer(
     onSend: (String) -> Unit,
     onKeyboard: (Boolean) -> Unit,
     onResize: (Float, Float) -> Unit,
+    outsideTouches: Int = 0,
 ) {
   Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
     var text by remember { mutableStateOf("") }
+    val focusManager = LocalFocusManager.current
+    // Not focusable while it lets go: with a hardware keyboard, Android gives focus straight
+    // back to the first thing that takes it, which is this box.
+    var leaving by remember { mutableStateOf(false) }
+    fun leave() {
+        leaving = true
+        focusManager.clearFocus()
+        leaving = false
+    }
+    LaunchedEffect(outsideTouches) { if (outsideTouches > 0) leave() }
     // A label rather than a placeholder, so the field keeps its name once text is typed.
     KitField(
         value = text,
@@ -317,7 +340,14 @@ private fun FloatingComposer(
         modifier = Modifier
             .weight(1f)
             .padding(horizontal = 4.dp, vertical = 2.dp)
-            .onFocusChanged { onKeyboard(it.isFocused) },
+            .focusProperties { canFocus = !leaving }
+            .onFocusChanged { onKeyboard(it.isFocused) }
+            // The keyboard takes the first Back itself; the next one leaves the box.
+            .onPreviewKeyEvent {
+                if (it.key != Key.Back) return@onPreviewKeyEvent false
+                if (it.type == KeyEventType.KeyUp) leave()
+                true
+            },
         textStyle = TextStyle(fontSize = 13.sp),
         dense = true,
         imeAction = ImeAction.Send,

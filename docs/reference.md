@@ -358,7 +358,7 @@ A message's actions start with a row of quick reactions, where the server takes 
 
 - **Edit metadata**: on servers that offer IRCv3 metadata, sets the profile details other clients on the network can see: Display name, Status, Nick colour, Avatar URL, Homepage URL, Pronouns and Bio. Emptying a field and saving removes it from the server.
 - **Register account**: on servers that offer IRCv3 account registration, while you aren't logged in, registers an account with the network directly, without services. Fill in the account name (optional), an email, optional unless the server asks for one, and a password. If the server sends a verification code, enter it to finish. **Save this password for automatic login (SASL) next time** saves the account and password as the network's SASL login.
-- **Open in a floating window**: opens Heidrun in a floating window over other apps, which can be moved and resized. The first time, Android asks you to allow Heidrun to display over other apps.
+- **Open in a floating window**: opens Heidrun in a floating window over other apps, which can be moved and resized. The first time, Android asks you to allow Heidrun to display over other apps. While you type in its message box, Back and the keyboard go to it; Back, or a touch on the app behind, leaves the box and gives them back to that app.
 - **Turn on Do not disturb**, or **Turn off Do not disturb** while it's on: Heidrun's own Do not disturb, until you turn it off, as `/dnd` does. See [Do not disturb](#do-not-disturb).
 
 Each person in the nicklist, and a nick tapped in the chat, also has **Let through Do not disturb**, or **Stop letting through Do not disturb**, to add them to Let these nicks through or take them off.

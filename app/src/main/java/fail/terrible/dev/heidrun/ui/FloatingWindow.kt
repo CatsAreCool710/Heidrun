@@ -19,10 +19,12 @@
 
 package fail.terrible.dev.heidrun.ui
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.PixelFormat
 import android.provider.Settings
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.WindowManager
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
@@ -38,6 +40,7 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import fail.terrible.dev.heidrun.ui.theme.HeidrunTheme
 import fail.terrible.dev.heidrun.IrcViewModel
 import kotlin.math.roundToInt
@@ -96,8 +99,11 @@ object FloatingWindow {
             // without it the window is modal over the whole screen even though it only
             // covers a corner of it. NOT_FOCUSABLE keeps the keyboard away until the
             // composer asks for it, which is the only way an overlay can raise one.
+            // WATCH_OUTSIDE_TOUCH tells it of a touch on the app behind, so the composer can
+            // give the keyboard and the keys back.
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
@@ -106,7 +112,14 @@ object FloatingWindow {
         }
 
         val overlayOwner = OverlayOwner().apply { onCreate() }
+        val outsideTouches = mutableIntStateOf(0)
+        // The listener only counts touches outside and lets everything through, so it takes no click.
+        @SuppressLint("ClickableViewAccessibility")
         val compose = ComposeView(app).apply {
+            setOnTouchListener { _, e ->
+                if (e.actionMasked == MotionEvent.ACTION_OUTSIDE) outsideTouches.intValue++
+                false
+            }
             setViewTreeLifecycleOwner(overlayOwner)
             setViewTreeSavedStateRegistryOwner(overlayOwner)
             setViewTreeViewModelStoreOwner(overlayOwner)
@@ -128,6 +141,7 @@ object FloatingWindow {
                         onKeyboard = { wanted -> setFocusable(wm, wanted) },
                         onOpenApp = { hide(app); onOpenApp() },
                         onClose = { hide(app) },
+                        outsideTouches = outsideTouches.intValue,
                     )
                 }
             }

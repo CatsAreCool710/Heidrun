@@ -118,6 +118,8 @@ internal fun IrcClient.buildNumericHandlers(
         "001" to handler@{ msg, _, _, _ ->
             // Welcome: <me> ...
             val me = msg.params.getOrNull(0) ?: config.nick
+            // Quit at it, as the login wasn't made: not registered, so nothing is joined or sent.
+            if (sessionRef?.quitForLogin == true) return@handler
             // A second welcome on this connection: the bouncer's own connection to the network
             // came back, and ZNC passes the new 001-005 on. Take the new server's ISUPPORT fresh
             // and send the notify list and SILENCE again once it's known, but don't set up the

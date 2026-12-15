@@ -20,6 +20,8 @@ package fail.terrible.dev.heidrun
 
 import java.security.SecureRandom
 import java.util.Base64
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -240,6 +242,82 @@ class IrcSessionSaslTest {
         val refused = session(SaslMechanism.PLAIN, disconnectOnFail = true)
         refused.hear(":srv CAP * LS :sasl")
         quits(refused.hear(":srv CAP * NAK :sasl"))
+    }
+
+    @Test
+    fun withDisconnectOnFailAServerThatIgnoresCapIsQuitAtItsWelcome() {
+        // A server without CAP answers it as an unknown command and welcomes us: no login.
+        val s = session(SaslMechanism.PLAIN, disconnectOnFail = true)
+        assertTrue(s.hear(":srv 421 * CAP :Unknown command").isEmpty())
+        val a = s.hear(":srv 001 me :Welcome")
+        quits(a)
+        assertTrue(a.said(R.string.session_sasl_not_offered))
+
+        // Without the switch, registering goes on.
+        val stays = session(SaslMechanism.PLAIN)
+        stays.hear(":srv 421 * CAP :Unknown command")
+        assertTrue(stays.hear(":srv 001 me :Welcome").isEmpty())
+
+        // Nor does a welcome after a login that succeeded quit.
+        val ok = session(SaslMechanism.PLAIN, disconnectOnFail = true)
+        ok.offered("PLAIN")
+        ok.hear("AUTHENTICATE +")
+        ok.hear(":srv 903 me :SASL authentication successful")
+        assertTrue(ok.hear(":srv 001 me :Welcome").sent().isEmpty())
+    }
+
+    @Test
+    fun aServerThatIgnoresCapDoesntGetUsRegisteredWithoutTheLogin() {
+        // The whole client: it quits at the welcome, and nothing counts it as registered.
+        val server = java.net.ServerSocket(0)
+        val received = java.util.concurrent.LinkedBlockingQueue<String>()
+        kotlin.concurrent.thread(isDaemon = true) {
+            runCatching {
+                server.accept().use { s ->
+                    val input = s.getInputStream().bufferedReader()
+                    val out = s.getOutputStream().bufferedWriter()
+                    fun say(line: String) { out.write(line + "\r\n"); out.flush() }
+                    while (true) {
+                        val line = input.readLine() ?: break
+                        received.add(line)
+                        if (line.startsWith("CAP ")) say(":srv 421 * CAP :Unknown command")
+                        if (line.startsWith("USER ")) {
+                            say(":srv 001 me :Welcome")
+                            say(":srv 005 me CHANTYPES=# :are supported")
+                            say(":srv 376 me :End of MOTD")
+                        }
+                        if (line == "QUIT") break
+                    }
+                }
+            }
+        }
+        val client = IrcClient(IrcConfig(
+            host = "127.0.0.1", port = server.localPort, useTls = false, allowInvalidCerts = false,
+            nick = "me", altNick = null, username = "u", realname = "r",
+            sasl = SaslConfig.Enabled(SaslMechanism.PLAIN, null, "hunter2"), saslDisconnectOnFail = true,
+        ))
+        client.strings = { id, _ -> "s$id" }
+        client.plurals = { id, q, _ -> "p$id/$q" }
+        val events = java.util.concurrent.CopyOnWriteArrayList<IrcEvent>()
+        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO)
+        scope.launch { client.events().collect { events.add(it) } }
+        try {
+            val deadline = System.currentTimeMillis() + TEST_TIMEOUT_MS
+            var quit = false
+            while (!quit && System.currentTimeMillis() < deadline) {
+                quit = received.poll(100, java.util.concurrent.TimeUnit.MILLISECONDS) == "QUIT"
+            }
+            assertTrue(quit)
+            while (events.none { it is IrcEvent.AuthFailed } && System.currentTimeMillis() < deadline) Thread.sleep(10)
+            assertTrue(events.any { it is IrcEvent.AuthFailed })
+            // The welcome's handling is done by now; give it a moment all the same.
+            Thread.sleep(300)
+            assertTrue(events.none { it is IrcEvent.Registered })
+        } finally {
+            scope.cancel()
+            client.forceClose()
+            server.close()
+        }
     }
 
     @Test

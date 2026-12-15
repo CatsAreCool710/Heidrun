@@ -161,6 +161,10 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     /** Called when RPL_WELCOME arrives, so post-registration CAP handling behaves. */
     fun markRegistered() { registered = true }
 
+    /** True once the session quit because the login wasn't made: the welcome is then not taken. */
+    @Volatile var quitForLogin = false
+        private set
+
     /** True once the initial draft/metadata-2 key subscription has been sent (ACKs arrive chunked). */
     private var metadataSubSent = false
 
@@ -270,6 +274,13 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     @Synchronized
     fun onMessage(m: IrcMessage): List<IrcAction> {
         val out = mutableListOf<IrcAction>()
+
+        // A server without CAP answers it as an unknown command (421) and welcomes us with no
+        // negotiation, so with no login: the same rule as any other way the login wasn't made.
+        if (m.command == "001" && !registered && !capEnded) {
+            quitNotLoggedIn(out)
+            return out
+        }
 
         if (m.command == "CAP" && m.params.getOrNull(1) == "LS") {
             // Cap list is the last param, so it may be a trailing or a middle. The "*" continuation
@@ -1038,6 +1049,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
             out += IrcAction.EmitAuthFailed(tr(R.string.session_sasl_not_logged_in))
         }
         capEnded = true
+        quitForLogin = true
         out += IrcAction.Send("QUIT")
         return true
     }

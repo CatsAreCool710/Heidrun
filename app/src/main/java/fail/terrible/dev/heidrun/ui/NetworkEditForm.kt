@@ -21,6 +21,9 @@
 package fail.terrible.dev.heidrun.ui
 
 import android.net.Uri
+import android.os.Bundle
+import androidx.compose.runtime.saveable.Saver
+import androidx.core.os.BundleCompat
 import androidx.compose.runtime.*
 import fail.terrible.dev.heidrun.CapPrefs
 import fail.terrible.dev.heidrun.ClientCertFormat
@@ -28,6 +31,7 @@ import fail.terrible.dev.heidrun.data.AutoJoinChannel
 import fail.terrible.dev.heidrun.data.NetworkProfile
 import fail.terrible.dev.heidrun.data.ircWord
 import fail.terrible.dev.heidrun.connection.ProxyConfig
+import kotlin.reflect.KMutableProperty1
 
 /**
  * What the network editor's fields hold while the user edits [n0], and the profile they make.
@@ -168,6 +172,11 @@ internal class NetworkEditForm(n0: NetworkProfile) {
     var nickServHost by mutableStateOf(n0.nickServHost)
     var autoCommandsText by mutableStateOf(n0.autoCommandsText)
 
+    /** Passwords typed here that weren't kept when Android ended Heidrun, by field name (see kept). */
+    var passwordsLost by mutableStateOf<List<String>>(emptyList())
+    /** That they weren't kept has been said. */
+    var passwordsLostSaid by mutableStateOf(false)
+
     /** [n0] with this form's values, [portNumber] already checked. */
     fun toProfile(n0: NetworkProfile, portNumber: Int, defaultName: String): NetworkProfile {
         val aj = autoJoinText
@@ -301,3 +310,146 @@ internal fun NetworkProfile.overChangesSince(opened: NetworkProfile, now: Networ
         showInSidebar = keep(showInSidebar, opened.showInSidebar, now.showInSidebar),
     )
 }
+
+// Kept in the activity's saved state, so the editor comes back as it was left when Android ends
+// Heidrun with it open, such as while a certificate file is being chosen. Passwords aren't: saved
+// state is kept by Android, outside Heidrun.
+
+/** One of the form's fields, kept in saved state under its name. */
+private class KeptField<T>(
+    val field: KMutableProperty1<NetworkEditForm, T>,
+    val write: Bundle.(String, T) -> Unit,
+    val read: Bundle.(String) -> T,
+) {
+    fun save(b: Bundle, f: NetworkEditForm) = b.write(field.name, field.get(f))
+    fun restore(b: Bundle, f: NetworkEditForm) {
+        if (b.containsKey(field.name)) runCatching { field.set(f, b.read(field.name)) }
+    }
+}
+
+private fun text(p: KMutableProperty1<NetworkEditForm, String>) =
+    KeptField(p, { k, v -> putString(k, v) }, { k -> getString(k).orEmpty() })
+private fun maybeText(p: KMutableProperty1<NetworkEditForm, String?>) =
+    KeptField(p, { k, v -> putString(k, v) }, { k -> getString(k) })
+private fun switch(p: KMutableProperty1<NetworkEditForm, Boolean>) =
+    KeptField(p, { k, v -> putBoolean(k, v) }, { k -> getBoolean(k) })
+private fun maybeSwitch(p: KMutableProperty1<NetworkEditForm, Boolean?>) =
+    KeptField(p, { k, v -> putString(k, v?.toString()) }, { k -> getString(k)?.toBooleanStrictOrNull() })
+private fun file(p: KMutableProperty1<NetworkEditForm, Uri?>) =
+    KeptField(p, { k, v -> putParcelable(k, v) }, { k -> BundleCompat.getParcelable(this, k, Uri::class.java) })
+private fun texts(p: KMutableProperty1<NetworkEditForm, List<String>>) =
+    KeptField(p, { k, v -> putStringArrayList(k, ArrayList(v)) }, { k -> getStringArrayList(k).orEmpty() })
+// By name, not as the value itself, which would need Heidrun's own classes to be read back.
+private inline fun <reified E : Enum<E>> choice(p: KMutableProperty1<NetworkEditForm, E>) =
+    KeptField(p, { k, v -> putString(k, v.name) }, { k -> enumValues<E>().first { it.name == getString(k) } })
+private inline fun <reified E : Enum<E>> maybeChoice(p: KMutableProperty1<NetworkEditForm, E?>) =
+    KeptField(p, { k, v -> putString(k, v?.name) }, { k -> getString(k)?.let { n -> enumValues<E>().firstOrNull { it.name == n } } })
+
+/** Every field of the form but the passwords. */
+private val keptFields: List<KeptField<*>> = listOf(
+    text(NetworkEditForm::name), text(NetworkEditForm::host), text(NetworkEditForm::port),
+    switch(NetworkEditForm::portError), switch(NetworkEditForm::tls),
+    switch(NetworkEditForm::allowInvalidCerts), switch(NetworkEditForm::allowInsecurePlaintext),
+    maybeText(NetworkEditForm::tlsClientCertId), text(NetworkEditForm::tlsClientCertLabel),
+    switch(NetworkEditForm::autoClientCert), choice(NetworkEditForm::certFormat),
+    file(NetworkEditForm::pendingPemUri), maybeText(NetworkEditForm::pendingPemLabel),
+    file(NetworkEditForm::pendingCertUri), maybeText(NetworkEditForm::pendingCertLabel),
+    file(NetworkEditForm::pendingKeyUri), maybeText(NetworkEditForm::pendingKeyLabel),
+    switch(NetworkEditForm::removeClientCert), maybeText(NetworkEditForm::clientCertUiError),
+    switch(NetworkEditForm::autoConnect), switch(NetworkEditForm::showInSidebar),
+    switch(NetworkEditForm::autoReconnect), switch(NetworkEditForm::notifyOnErrors),
+    maybeChoice(NetworkEditForm::speech), text(NetworkEditForm::highlightIgnoreText),
+    choice(NetworkEditForm::serverType), text(NetworkEditForm::bouncerNetworkName),
+    text(NetworkEditForm::bouncerClientId), choice(NetworkEditForm::zncPlayback),
+    switch(NetworkEditForm::zncClearAfterPlayback), switch(NetworkEditForm::sojuShareMutes),
+    switch(NetworkEditForm::sojuSharePins), text(NetworkEditForm::encoding), choice(NetworkEditForm::sendPace),
+    choice(NetworkEditForm::proxyType), text(NetworkEditForm::proxyHost), text(NetworkEditForm::proxyPort),
+    switch(NetworkEditForm::proxyPortError), text(NetworkEditForm::proxyUsername),
+    text(NetworkEditForm::nick), text(NetworkEditForm::altNick), text(NetworkEditForm::username),
+    text(NetworkEditForm::realname),
+    switch(NetworkEditForm::saslEnabled), choice(NetworkEditForm::saslMechanism),
+    text(NetworkEditForm::saslAuthcid), switch(NetworkEditForm::saslDisconnectOnFail),
+    switch(NetworkEditForm::showAdvancedCaps), switch(NetworkEditForm::capMessageTags),
+    switch(NetworkEditForm::capServerTime), switch(NetworkEditForm::capEcho), switch(NetworkEditForm::capLabeled),
+    switch(NetworkEditForm::capBatch), switch(NetworkEditForm::capDraftHistory),
+    switch(NetworkEditForm::capDraftPlayback), switch(NetworkEditForm::capUtf8Only),
+    switch(NetworkEditForm::capAccountNotify), switch(NetworkEditForm::capAwayNotify),
+    switch(NetworkEditForm::capChghost), switch(NetworkEditForm::capExtendedJoin),
+    switch(NetworkEditForm::capInviteNotify), switch(NetworkEditForm::capMultiPrefix),
+    switch(NetworkEditForm::capSetname), switch(NetworkEditForm::capUserhostInNames),
+    switch(NetworkEditForm::capDraftRelaymsg), switch(NetworkEditForm::capDraftReadMarker),
+    switch(NetworkEditForm::capAccountTag), switch(NetworkEditForm::capTypingIndicator),
+    switch(NetworkEditForm::capStandardReplies), switch(NetworkEditForm::capPreAway),
+    switch(NetworkEditForm::capUnrealJsonLog), switch(NetworkEditForm::capWhox),
+    switch(NetworkEditForm::capChannelRename), switch(NetworkEditForm::capExtendedMonitor),
+    switch(NetworkEditForm::capNoImplicitNames), switch(NetworkEditForm::capMultiline),
+    switch(NetworkEditForm::capMessageRedaction), switch(NetworkEditForm::capAccountRegistration),
+    switch(NetworkEditForm::capExtendedIsupport), switch(NetworkEditForm::capMetadata2),
+    switch(NetworkEditForm::capFilehostUploads), switch(NetworkEditForm::capWebPush),
+    switch(NetworkEditForm::capSojuRead), switch(NetworkEditForm::capSojuNoImplicitNames),
+    text(NetworkEditForm::autoJoinText), text(NetworkEditForm::connectModes), text(NetworkEditForm::postDelayText),
+    text(NetworkEditForm::serviceAuthCommand), maybeSwitch(NetworkEditForm::identifyAgain),
+    text(NetworkEditForm::nickServName), text(NetworkEditForm::nickServHost), text(NetworkEditForm::autoCommandsText),
+    texts(NetworkEditForm::passwordsLost), switch(NetworkEditForm::passwordsLostSaid),
+)
+
+/** The passwords, with the section each is typed in: never kept in saved state. */
+internal val networkEditPasswords: List<Pair<KMutableProperty1<NetworkEditForm, String>, NetEditSection>> = listOf(
+    NetworkEditForm::serverPassword to NetEditSection.CONNECTION,
+    NetworkEditForm::nickServPassword to NetEditSection.IDENTITY,
+    NetworkEditForm::saslPassword to NetEditSection.SASL,
+    NetworkEditForm::pendingKeyPassword to NetEditSection.TLS_CERT,
+    NetworkEditForm::proxyPassword to NetEditSection.PROXY,
+)
+
+private const val KEPT_FOR = "keptFor"
+private const val KEPT_EMPTIED = "passwordsEmptied"
+
+/**
+ * This form for [n0], a network [stored] or one being added, as saved state: every field but the
+ * passwords. For each password, only whether it was as stored, emptied, or typed: one stored comes
+ * back from the saved network, and one typed can't, so it's noted to be typed again.
+ */
+internal fun NetworkEditForm.kept(n0: NetworkProfile, stored: Boolean): Bundle {
+    val asStored = if (stored) NetworkEditForm(n0) else null
+    val lost = ArrayList<String>()
+    val emptied = ArrayList<String>()
+    for ((p, _) in networkEditPasswords) {
+        val now = p.get(this)
+        val was = asStored?.let { p.get(it) }.orEmpty()
+        when {
+            // One lost before and not typed again yet is still to be typed.
+            now.isEmpty() && p.name in passwordsLost -> lost += p.name
+            now == was -> Unit
+            now.isEmpty() -> emptied += p.name
+            else -> lost += p.name
+        }
+    }
+    return Bundle().also { b ->
+        b.putString(KEPT_FOR, n0.id)
+        for (k in keptFields) k.save(b, this)
+        b.putStringArrayList(NetworkEditForm::passwordsLost.name, lost)
+        b.putStringArrayList(KEPT_EMPTIED, emptied)
+    }
+}
+
+/** The form for [n0] that [kept] holds; null when it was kept for another network. */
+internal fun networkEditFormFrom(kept: Bundle, n0: NetworkProfile): NetworkEditForm? {
+    if (kept.getString(KEPT_FOR) != n0.id) return null
+    val f = NetworkEditForm(n0)
+    for (k in keptFields) k.restore(kept, f)
+    val emptied = kept.getStringArrayList(KEPT_EMPTIED).orEmpty()
+    for ((p, _) in networkEditPasswords) if (p.name in f.passwordsLost || p.name in emptied) p.set(f, "")
+    return f
+}
+
+/** Saves the form as [kept] does, for rememberSaveable. */
+internal fun networkEditFormSaver(n0: NetworkProfile, stored: Boolean) = Saver<NetworkEditForm, Bundle>(
+    save = { it.kept(n0, stored) },
+    restore = { networkEditFormFrom(it, n0) },
+)
+
+/** The sections with a password that wasn't kept and is still to be typed again, in the editor's order. */
+internal fun NetworkEditForm.passwordsToTypeAgain(): List<NetEditSection> =
+    networkEditPasswords.filter { (p, _) -> p.name in passwordsLost && p.get(this).isEmpty() }
+        .map { it.second }.distinct().sorted()

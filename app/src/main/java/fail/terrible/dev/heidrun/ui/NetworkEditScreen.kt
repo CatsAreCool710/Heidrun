@@ -129,16 +129,19 @@ fun NetworkEditScreen(
         return
     }
 
-    val f = remember(n0.id) { NetworkEditForm(n0) }
+    // Kept when Android ends Heidrun with the editor open, all but the passwords (see kept).
+    val stored = state.networks.any { it.id == n0.id }
+    val f = rememberSaveable(n0.id, saver = networkEditFormSaver(n0, stored)) { NetworkEditForm(n0) }
     // The network as the form was made from it, to tell what was changed here from what changed
     // elsewhere meanwhile.
     val opened = remember(n0.id) { n0 }
-    // These follow the stored value when it changes, such as a password saved after registering.
-    LaunchedEffect(f, n0.tlsClientCertId) { f.tlsClientCertLabel = n0.tlsClientCertLabel ?: "" }
-    LaunchedEffect(f, n0.serverPassword) { f.serverPassword = n0.serverPassword ?: "" }
-    LaunchedEffect(f, n0.proxyPassword) { f.proxyPassword = n0.proxyPassword ?: "" }
-    LaunchedEffect(f, n0.saslPassword) { f.saslPassword = n0.saslPassword ?: "" }
-    LaunchedEffect(f, n0.nickServPassword) { f.nickServPassword = n0.nickServPassword ?: "" }
+    // These follow the stored value when it changes, such as a password saved after registering;
+    // only a change, so what the form was brought back with stays.
+    FollowStored(f, n0.tlsClientCertId) { f.tlsClientCertLabel = n0.tlsClientCertLabel ?: "" }
+    FollowStored(f, n0.serverPassword) { f.serverPassword = n0.serverPassword ?: "" }
+    FollowStored(f, n0.proxyPassword) { f.proxyPassword = n0.proxyPassword ?: "" }
+    FollowStored(f, n0.saslPassword) { f.saslPassword = n0.saslPassword ?: "" }
+    FollowStored(f, n0.nickServPassword) { f.nickServPassword = n0.nickServPassword ?: "" }
 
     var port by f::port
     var portError by f::portError
@@ -359,6 +362,30 @@ fun NetworkEditScreen(
                 .consumeWindowInsets(padding)
                 .imePadding()
         ) {
+            // Passwords typed before Android ended Heidrun weren't kept: said once, and shown
+            // until each is typed again.
+            val toTypeAgain = f.passwordsToTypeAgain()
+            if (toTypeAgain.isNotEmpty()) {
+                val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+                val names = toTypeAgain.map { stringResource(it.titleRes) }
+                val notice = stringResource(
+                    R.string.network_passwords_not_kept,
+                    android.icu.text.ListFormatter.getInstance(locale).format(names),
+                )
+                Text(
+                    notice,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+                val feedback = fail.terrible.dev.heidrun.ui.kit.LocalFeedback.current
+                LaunchedEffect(f) {
+                    if (f.passwordsLostSaid) return@LaunchedEffect
+                    // After the screen's own title, which the screen reader reads as it opens.
+                    kotlinx.coroutines.delay(400)
+                    feedback(notice)
+                    f.passwordsLostSaid = true
+                }
+            }
             state.networkEditError?.let {
                 Text(
                     it,
@@ -453,6 +480,21 @@ fun NetworkEditScreen(
                 }
                 }
             }
+        }
+    }
+}
+
+/**
+ * Runs [apply] when [value], a stored one the form follows, changes while [form] is open; not when
+ * it opens, so what the form was made or brought back with stays.
+ */
+@Composable
+private fun FollowStored(form: NetworkEditForm, value: Any?, apply: () -> Unit) {
+    val seen = remember(form) { arrayOf(value) }
+    LaunchedEffect(form, value) {
+        if (seen[0] != value) {
+            seen[0] = value
+            apply()
         }
     }
 }

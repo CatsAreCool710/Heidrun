@@ -224,7 +224,8 @@ private val HighContrastLightScheme = lightColorScheme(
     surfaceContainerHighest = Color(0xFFE6E6E6),
     outline             = Color.Black,
     outlineVariant      = Color.Black,
-    error               = Color(0xFFA00000),
+    // Darker than the container's red, to be 7:1 on the grey a card is drawn on as well as on white.
+    error               = Color(0xFF900000),
     onError             = Color.White,
     errorContainer      = Color(0xFFA00000),
     onErrorContainer    = Color.White,

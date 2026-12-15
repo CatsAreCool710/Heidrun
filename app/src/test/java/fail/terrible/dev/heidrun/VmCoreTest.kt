@@ -304,7 +304,8 @@ class VmCoreTest : VmTest() {
         val now = java.time.LocalDate.now()
         f.writeText("$old 10:00:00\t<a> long ago\n$now 10:00:00\t<a> today\n")
         h.vm.updateSettings { copy(retentionDays = 7) }
-        h.waitFor { f.readLines().size == 1 }
+        // The trimmed copy is moved over the log, which on a desktop can leave a moment with no file.
+        h.waitFor { runCatching { f.readLines().size == 1 }.getOrDefault(false) }
         assertEquals(listOf("today"), f.readLines().map { it.substringAfter("> ") })
     }
 

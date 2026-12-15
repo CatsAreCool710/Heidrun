@@ -1971,7 +1971,7 @@
     <string name="enc_kind_channel">القناة</string>
     <string name="enc_kind_query">المحادثة الخاصة</string>
     <string name="enc_cleartext_desc">الرسائل في هذه %1$s تُرسل وتُستقبل كنص واضح.</string>
-    <string name="enc_active">مفعّل: </string>
+    <string name="enc_active">"مفعّل: "</string>
     <string name="enc_safety_number">رقم الأمان</string>
     <string name="enc_verify_match">تحقّق من أنه يطابق ما يراه الطرف الآخر.</string>
     <string name="enc_cipher">الشيفرة</string>

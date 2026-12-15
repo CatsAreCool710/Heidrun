@@ -1971,7 +1971,7 @@
     <string name="enc_kind_channel">каналу</string>
     <string name="enc_kind_query">приватного чату</string>
     <string name="enc_cleartext_desc">Повідомлення цього %1$s надсилаються й отримуються у відкритому вигляді.</string>
-    <string name="enc_active">Активно: </string>
+    <string name="enc_active">"Активно: "</string>
     <string name="enc_safety_number">Код безпеки</string>
     <string name="enc_verify_match">Переконайтеся, що він збігається з тим, який бачить інша сторона.</string>
     <string name="enc_cipher">Шифр</string>

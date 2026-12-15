@@ -1971,7 +1971,7 @@
     <string name="enc_kind_channel">kanal</string>
     <string name="enc_kind_query">özel sohbet</string>
     <string name="enc_cleartext_desc">Bu %1$s içindeki mesajlar düz metin olarak gönderilir ve alınır.</string>
-    <string name="enc_active">Etkin: </string>
+    <string name="enc_active">"Etkin: "</string>
     <string name="enc_safety_number">Güvenlik numarası</string>
     <string name="enc_verify_match">Bunun karşı tarafın gördüğüyle eşleştiğini doğrulayın.</string>
     <string name="enc_cipher">Şifre algoritması</string>

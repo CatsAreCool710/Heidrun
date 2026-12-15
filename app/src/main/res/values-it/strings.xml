@@ -1971,7 +1971,7 @@
     <string name="enc_kind_channel">canale</string>
     <string name="enc_kind_query">dialogo privato</string>
     <string name="enc_cleartext_desc">I messaggi di questo %1$s vengono inviati e ricevuti in chiaro.</string>
-    <string name="enc_active">Attivo: </string>
+    <string name="enc_active">"Attivo: "</string>
     <string name="enc_safety_number">Numero di sicurezza</string>
     <string name="enc_verify_match">Verifica che corrisponda a quello che vede l\'altra parte.</string>
     <string name="enc_cipher">Cifrario</string>

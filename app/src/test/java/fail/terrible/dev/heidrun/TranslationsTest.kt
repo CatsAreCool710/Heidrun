@@ -121,6 +121,21 @@ class TranslationsTest {
         assertEquals(emptyList<String>(), wrong)
     }
 
+    /**
+     * A label drawn right before its value keeps the space at its end. Android drops spaces at
+     * either end of a string unless it's in quotes, so "Active: " would show as "Active:FiSH".
+     */
+    @Test
+    fun aLabelBeforeItsValueKeepsItsSpace() {
+        val wrong = (listOf(File(res, "values")) + locales).mapNotNull { dir ->
+            val text = strings(dir)["enc_active"] ?: return@mapNotNull null
+            val shown = if (text.length >= 2 && text.startsWith("\"") && text.endsWith("\"")) text.substring(1, text.length - 1) else text.trim()
+            // A full-width colon has its space in it.
+            if (shown.endsWith(" ") || shown.endsWith("：")) null else "${dir.name}: \"$shown\""
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     @Test
     fun translationsTakeTheSameArguments() {
         val wrong = mutableListOf<String>()

@@ -1956,7 +1956,7 @@
     <string name="enc_kind_channel">channel</string>
     <string name="enc_kind_query">query</string>
     <string name="enc_cleartext_desc">Messages in this %1$s are sent and received unencrypted.</string>
-    <string name="enc_active">Active: </string>
+    <string name="enc_active">"Active: "</string>
     <string name="enc_safety_number">Safety number</string>
     <string name="enc_verify_match">Verify this matches what the other party sees.</string>
     <string name="enc_cipher">Cipher</string>

@@ -1971,7 +1971,7 @@
     <string name="enc_kind_channel">Ten kanał</string>
     <string name="enc_kind_query">Ten czat prywatny</string>
     <string name="enc_cleartext_desc">%1$s: wiadomości są wysyłane i odbierane otwartym tekstem.</string>
-    <string name="enc_active">Aktywne: </string>
+    <string name="enc_active">"Aktywne: "</string>
     <string name="enc_safety_number">Numer bezpieczeństwa</string>
     <string name="enc_verify_match">Sprawdź, czy zgadza się z tym, co widzi druga strona.</string>
     <string name="enc_cipher">Szyfr</string>

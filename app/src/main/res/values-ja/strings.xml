@@ -1971,7 +1971,7 @@
     <string name="enc_kind_channel">チャンネル</string>
     <string name="enc_kind_query">個人チャット</string>
     <string name="enc_cleartext_desc">この%1$sのメッセージは平文で送受信されます。</string>
-    <string name="enc_active">有効: </string>
+    <string name="enc_active">"有効: "</string>
     <string name="enc_safety_number">安全番号</string>
     <string name="enc_verify_match">相手に表示されている値と一致するか確認してください。</string>
     <string name="enc_cipher">暗号方式</string>

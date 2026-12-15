@@ -180,6 +180,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - In Channel tools, Set with the topic box emptied only asked the server for the topic, so a topic couldn't be cleared there. It clears the topic now.
 - The paste check's preview cut each line at 120 characters with nothing to show it, so a cut line looked like the whole of it. A cut line ends with an ellipsis now.
 - In Turkish, the titles on the About screen were put in capitals with I for i, where Turkish writes İ. They're in capitals as the app's language writes them now.
+- On the Encryption screen, what's on ran straight on from Active: with no space, such as "Active:FiSH", in English and most languages. There's a space between them now.
 ### Security
 - In a script's view, a message, nick or other text from someone else that the script showed in quotes could end the quote and add buttons and pictures of its own: a button that ran any script's command with what they chose, a picture fetched from their own address. It's shown as text now, as it was sent.
 - A DCC offer you accepted, or one accepted for you from someone on your trusted list, was connected to at whatever port the sender named, such as port 80 of your router's web page. An offer naming a port below 1024, where no DCC client listens, is refused now.

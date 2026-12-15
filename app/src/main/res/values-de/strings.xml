@@ -1971,7 +1971,7 @@
     <string name="enc_kind_channel">Kanal</string>
     <string name="enc_kind_query">privaten Chat</string>
     <string name="enc_cleartext_desc">Nachrichten in diesem %1$s werden im Klartext gesendet und empfangen.</string>
-    <string name="enc_active">Aktiv: </string>
+    <string name="enc_active">"Aktiv: "</string>
     <string name="enc_safety_number">Sicherheitsnummer</string>
     <string name="enc_verify_match">Prüfe, ob dies mit dem übereinstimmt, was die Gegenseite sieht.</string>
     <string name="enc_cipher">Verfahren</string>

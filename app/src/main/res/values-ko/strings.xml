@@ -1971,7 +1971,7 @@
     <string name="enc_kind_channel">채널</string>
     <string name="enc_kind_query">개인 대화</string>
     <string name="enc_cleartext_desc">이 %1$s의 메시지는 평문으로 주고받습니다.</string>
-    <string name="enc_active">활성: </string>
+    <string name="enc_active">"활성: "</string>
     <string name="enc_safety_number">보안 번호</string>
     <string name="enc_verify_match">상대방에게 보이는 값과 일치하는지 확인하세요.</string>
     <string name="enc_cipher">암호 방식</string>

@@ -1971,7 +1971,7 @@
     <string name="enc_kind_channel">csatorna</string>
     <string name="enc_kind_query">privát beszélgetés</string>
     <string name="enc_cleartext_desc">Ez a %1$s titkosítatlanul küldi és fogadja az üzeneteket.</string>
-    <string name="enc_active">Aktív: </string>
+    <string name="enc_active">"Aktív: "</string>
     <string name="enc_safety_number">Biztonsági szám</string>
     <string name="enc_verify_match">Ellenőrizd, hogy megegyezik azzal, amit a másik fél lát.</string>
     <string name="enc_cipher">Rejtjel</string>

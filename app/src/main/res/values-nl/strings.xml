@@ -1971,7 +1971,7 @@
     <string name="enc_kind_channel">kanaal</string>
     <string name="enc_kind_query">privégesprek</string>
     <string name="enc_cleartext_desc">Berichten in dit %1$s worden onversleuteld verzonden en ontvangen.</string>
-    <string name="enc_active">Actief: </string>
+    <string name="enc_active">"Actief: "</string>
     <string name="enc_safety_number">Veiligheidsnummer</string>
     <string name="enc_verify_match">Controleer of dit overeenkomt met wat de andere partij ziet.</string>
     <string name="enc_cipher">Cijfer</string>

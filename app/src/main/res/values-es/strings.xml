@@ -257,7 +257,7 @@
     <string name="setting_reply_names_nick">Nombrar a quién respondes</string>
     <string name="setting_reply_names_nick_desc">Las respuestas son una función de IRCv3: los clientes que las admiten muestran la tuya como respuesta y los demás solo la línea. En un canal, una respuesta empieza con el nick al que responde, como \"alice: \", para que todos vean a quién va.</string>
     <string name="setting_reply_quote_untagged">Citar el mensaje donde no se admiten respuestas</string>
-    <string name="setting_reply_quote_untagged_desc">Desactivado de forma predeterminada. En un servidor que no puede enlazar una respuesta a su mensaje, lo que envías empieza con el inicio de ese mensaje, como «alice: (are you around…) - yes», para que los demás sepan a qué respondes. Desactivado, se envía tal como lo escribiste, tras el apodo si Nombrar a quién respondes está activado.</string>
+    <string name="setting_reply_quote_untagged_desc">Desactivado de forma predeterminada. En un servidor que no puede enlazar una respuesta a su mensaje, lo que envías empieza con el inicio de ese mensaje, como «alice: (¿estás por ahí…) - sí», para que los demás sepan a qué respondes. Desactivado, se envía tal como lo escribiste, tras el apodo si Nombrar a quién respondes está activado.</string>
     <string name="key_group">Atajos de teclado</string>
     <string name="key_buffer_numbers">Las teclas numéricas van a los búferes 1 a 20 con</string>
     <string name="key_review_numbers">Las teclas numéricas leen los últimos 1 a 10 mensajes con</string>
@@ -2620,7 +2620,7 @@
     <string name="vm_creds_save_failed">No se pudieron guardar las credenciales: %1$s. Inténtalo de nuevo, o reinicia la aplicación si el problema persiste.</string>
     <string name="vm_cert_import_failed">No se pudo importar el certificado</string>
     <string name="vm_backup_no_output">No se pudo abrir el flujo de salida del archivo de copia de seguridad</string>
-    <string name="vm_backup_saved">Copia de seguridad guardada. Nota: no se incluyen las contraseñas ni los certificados.</string>
+    <string name="vm_backup_saved">Copia de seguridad guardada.\nNota: no se incluyen las contraseñas ni los certificados.</string>
     <string name="vm_backup_failed">Falló la copia de seguridad: %1$s</string>
     <string name="vm_restore_no_input">No se pudo leer el archivo de copia de seguridad</string>
     <string name="vm_restore_not_backup">No es una copia de seguridad de Heidrun o está dañada.</string>

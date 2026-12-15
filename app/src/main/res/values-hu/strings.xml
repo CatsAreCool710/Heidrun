@@ -257,7 +257,7 @@
     <string name="setting_reply_names_nick">Annak megnevezése, akinek válaszolsz</string>
     <string name="setting_reply_names_nick_desc">A válaszok IRCv3-funkciók: az ezt támogató kliensek válaszként mutatják a tiédet, a többiek csak a sort. Csatornán a válasz annak a nevével kezdődik, akinek szól, például \"alice: \", hogy mindenki lássa, kinek szól.</string>
     <string name="setting_reply_quote_untagged">Az üzenet idézése, ahol a válasz nem támogatott</string>
-    <string name="setting_reply_quote_untagged_desc">Alapból ki. Olyan szerveren, amely nem tudja a választ az üzenethez kötni, amit küldesz, az üzenet elejével kezdődik, például „alice: (are you around…) - yes”, hogy mások lássák, mire válaszolsz. Kikapcsolva úgy megy el, ahogy begépelted, a becenév után, ha a „Nevezd meg, kinek válaszolsz” be van kapcsolva.</string>
+    <string name="setting_reply_quote_untagged_desc">Alapból ki. Olyan szerveren, amely nem tudja a választ az üzenethez kötni, amit küldesz, az üzenet elejével kezdődik, például „alice: (itt vagy…) - igen”, hogy mások lássák, mire válaszolsz. Kikapcsolva úgy megy el, ahogy begépelted, a becenév után, ha a „Nevezd meg, kinek válaszolsz” be van kapcsolva.</string>
     <string name="key_group">Billentyűparancsok</string>
     <string name="key_buffer_numbers">A számbillentyűk az 1–20. pufferre ugranak ezzel:</string>
     <string name="key_review_numbers">A számbillentyűk az utolsó 1–10 üzenetet olvassák ezzel:</string>

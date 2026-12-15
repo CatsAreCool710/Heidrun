@@ -136,6 +136,21 @@ class TranslationsTest {
         assertEquals(emptyList<String>(), wrong)
     }
 
+    /** A translation breaks its lines where the English does, so a note isn't run on into what's before it. */
+    @Test
+    fun translationsKeepTheLineBreaks() {
+        val wrong = mutableListOf<String>()
+        for (dir in locales) {
+            for ((name, text) in strings(dir)) {
+                val en = base[name] ?: continue
+                val breaks = text.split("\\n").size - 1
+                val enBreaks = en.split("\\n").size - 1
+                if (breaks != enBreaks) wrong += "${dir.name}: $name has $breaks line breaks, English $enBreaks"
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     @Test
     fun translationsTakeTheSameArguments() {
         val wrong = mutableListOf<String>()

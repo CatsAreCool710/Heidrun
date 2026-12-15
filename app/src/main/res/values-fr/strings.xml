@@ -257,7 +257,7 @@
     <string name="setting_reply_names_nick">Nommer la personne à qui vous répondez</string>
     <string name="setting_reply_names_nick_desc">Les réponses sont une fonction d\'IRCv3 : les clients qui les prennent en charge affichent la vôtre comme réponse, les autres seulement la ligne. Dans un salon, une réponse commence par le pseudo auquel elle répond, comme « alice: », pour que tous voient à qui elle s\'adresse.</string>
     <string name="setting_reply_quote_untagged">Citer le message là où les réponses ne sont pas prises en charge</string>
-    <string name="setting_reply_quote_untagged_desc">Désactivé par défaut. Sur un serveur qui ne sait pas relier une réponse à son message, ce que vous envoyez commence par le début de ce message, par exemple « alice: (are you around…) - yes », pour que les autres voient à quoi vous répondez. Désactivé, c’est envoyé tel que tapé, après le pseudo si Nommer la personne à qui vous répondez est activé.</string>
+    <string name="setting_reply_quote_untagged_desc">Désactivé par défaut. Sur un serveur qui ne sait pas relier une réponse à son message, ce que vous envoyez commence par le début de ce message, par exemple « alice: (vous êtes là…) - oui », pour que les autres voient à quoi vous répondez. Désactivé, c’est envoyé tel que tapé, après le pseudo si Nommer la personne à qui vous répondez est activé.</string>
     <string name="key_group">Raccourcis clavier</string>
     <string name="key_buffer_numbers">Les chiffres vont aux tampons 1 à 20 avec</string>
     <string name="key_review_numbers">Les chiffres lisent les 1 à 10 derniers messages avec</string>
@@ -2620,7 +2620,7 @@
     <string name="vm_creds_save_failed">Échec de l\'enregistrement des identifiants : %1$s. Réessayez, ou redémarrez l\'application si le problème persiste.</string>
     <string name="vm_cert_import_failed">Échec de l\'importation du certificat</string>
     <string name="vm_backup_no_output">Impossible d\'ouvrir le flux de sortie du fichier de sauvegarde</string>
-    <string name="vm_backup_saved">Sauvegarde enregistrée. Remarque : les mots de passe et les certificats ne sont pas inclus.</string>
+    <string name="vm_backup_saved">Sauvegarde enregistrée.\nRemarque : les mots de passe et les certificats ne sont pas inclus.</string>
     <string name="vm_backup_failed">Échec de la sauvegarde : %1$s</string>
     <string name="vm_restore_no_input">Impossible de lire le fichier de sauvegarde</string>
     <string name="vm_restore_not_backup">Ce n\'est pas une sauvegarde Heidrun, ou elle est endommagée.</string>

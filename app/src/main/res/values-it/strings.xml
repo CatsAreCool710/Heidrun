@@ -202,7 +202,7 @@
     <string name="settings_cat_accessibility_desc">Voce, contrasto, didascalie, lampi e tocco</string>
     <string name="setting_read_own_messages_aloud">Leggi anche i tuoi messaggi e azioni</string>
     <string name="setting_speech_engine">Leggi con</string>
-    <string name="speech_engine_screen_reader">Screen reader</string>
+    <string name="speech_engine_screen_reader">Lettore di schermo</string>
     <string name="speech_engine_tts">Sintesi vocale</string>
     <string name="setting_speech_engine_desc">Screen reader parla con la voce del tuo screen reader. Sintesi vocale usa il motore vocale di Android al volume di accessibilità e funziona anche se uno screen reader smette di leggere gli annunci.</string>
     <string name="setting_keep_screen_on">Tieni lo schermo acceso</string>
@@ -257,7 +257,7 @@
     <string name="setting_reply_names_nick">Nomina a chi stai rispondendo</string>
     <string name="setting_reply_names_nick_desc">Le risposte sono una funzione IRCv3: i client che le supportano mostrano la tua come risposta, gli altri solo la riga. In un canale una risposta inizia con il nick a cui risponde, come \"alice: \", così tutti vedono a chi è rivolta.</string>
     <string name="setting_reply_quote_untagged">Cita il messaggio dove le risposte non sono supportate</string>
-    <string name="setting_reply_quote_untagged_desc">Disattivato per impostazione predefinita. Su un server che non può collegare una risposta al suo messaggio, ciò che invii inizia con l’inizio di quel messaggio, ad esempio «alice: (are you around…) - yes», così gli altri capiscono a cosa rispondi. Disattivato, viene inviato come lo hai scritto, dopo il nick se Indica a chi rispondi è attivo.</string>
+    <string name="setting_reply_quote_untagged_desc">Disattivato per impostazione predefinita. Su un server che non può collegare una risposta al suo messaggio, ciò che invii inizia con l’inizio di quel messaggio, ad esempio «alice: (ci sei…) - sì», così gli altri capiscono a cosa rispondi. Disattivato, viene inviato come lo hai scritto, dopo il nick se Indica a chi rispondi è attivo.</string>
     <string name="key_group">Scorciatoie da tastiera</string>
     <string name="key_buffer_numbers">I tasti numerici vanno ai buffer da 1 a 20 con</string>
     <string name="key_review_numbers">I tasti numerici leggono gli ultimi 1–10 messaggi con</string>
@@ -340,7 +340,7 @@
     <string name="event_quits">Disconnessioni</string>
     <string name="event_nick_changes">Cambi di nick</string>
     <string name="event_topic_changes">Cambi di argomento</string>
-    <string name="event_kicks">Kick</string>
+    <string name="event_kicks">Espulsioni</string>
     <string name="event_mode_changes">Cambi di modalità</string>
     <string name="setting_hide_away_notify">Nascondi notifiche assente/di ritorno</string>
     <string name="setting_away_messages_once">Mostra i messaggi di assenza una volta</string>
@@ -1657,7 +1657,7 @@
     <string name="settings_matrix_theme">Matrix</string>
     <string name="settings_custom_font">File font personalizzato…</string>
     <!-- ChatScreen: channel mode panel -->
-    <string name="chat_topic_panel">Topic</string>
+    <string name="chat_topic_panel">Argomento</string>
     <string name="chat_modes_panel">Modi del canale</string>
     <string name="mode_pending_on">Attivo, in attesa del server</string>
     <string name="mode_pending_off">Disattivo, in attesa del server</string>

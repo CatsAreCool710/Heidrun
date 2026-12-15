@@ -257,7 +257,7 @@
     <string name="setting_reply_names_nick">Nomear a quem responde</string>
     <string name="setting_reply_names_nick_desc">Respostas são um recurso do IRCv3: os clientes que as suportam mostram a sua como resposta, e os outros só a linha. Num canal, uma resposta começa com o nick a que responde, como \"alice: \", para todos verem a quem se dirige.</string>
     <string name="setting_reply_quote_untagged">Citar a mensagem onde respostas não são suportadas</string>
-    <string name="setting_reply_quote_untagged_desc">Desativado por padrão. Num servidor que não liga uma resposta à mensagem, o que você envia começa com o início dessa mensagem, como \"alice: (are you around…) - yes\", para que os outros saibam a que você respondeu. Desativado, é enviado como você digitou, depois do apelido se Dizer a quem responde estiver ativado.</string>
+    <string name="setting_reply_quote_untagged_desc">Desativado por padrão. Num servidor que não liga uma resposta à mensagem, o que você envia começa com o início dessa mensagem, como \"alice: (estás por aí…) - sim\", para que os outros saibam a que você respondeu. Desativado, é enviado como você digitou, depois do apelido se Dizer a quem responde estiver ativado.</string>
     <string name="key_group">Atalhos de teclado</string>
     <string name="key_buffer_numbers">As teclas numéricas vão aos buffers 1 a 20 com</string>
     <string name="key_review_numbers" tools:ignore="Typos">As teclas numéricas leem as últimas 1 a 10 mensagens com</string>

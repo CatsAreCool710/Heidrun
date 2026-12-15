@@ -257,7 +257,7 @@
     <string name="setting_reply_names_nick">Kime yanıt verdiğini belirt</string>
     <string name="setting_reply_names_nick_desc">Yanıtlar bir IRCv3 özelliğidir: destekleyen istemciler sizinkini yanıt olarak, diğerleri yalnızca satır olarak gösterir. Bir kanalda yanıt, herkes kime olduğunu görsün diye \"alice: \" gibi yanıtladığı takma adla başlar.</string>
     <string name="setting_reply_quote_untagged">Yanıtların desteklenmediği yerde mesajı alıntıla</string>
-    <string name="setting_reply_quote_untagged_desc">Varsayılan olarak kapalı. Yanıtı mesajına bağlayamayan bir sunucuda gönderdiğin şey o mesajın başıyla başlar, örneğin \"alice: (are you around…) - yes\", böylece diğerleri neye yanıt verdiğini anlar. Kapalıyken yazdığın gibi gönderilir; Kime yanıt verdiğini belirt açıksa takma addan sonra.</string>
+    <string name="setting_reply_quote_untagged_desc">Varsayılan olarak kapalı. Yanıtı mesajına bağlayamayan bir sunucuda gönderdiğin şey o mesajın başıyla başlar, örneğin \"alice: (orada mısın…) - evet\", böylece diğerleri neye yanıt verdiğini anlar. Kapalıyken yazdığın gibi gönderilir; Kime yanıt verdiğini belirt açıksa takma addan sonra.</string>
     <string name="key_group">Klavye kısayolları</string>
     <string name="key_buffer_numbers">Rakam tuşları 1–20 arabelleklere şununla gider:</string>
     <string name="key_review_numbers">Rakam tuşları son 1–10 mesajı şununla okur:</string>

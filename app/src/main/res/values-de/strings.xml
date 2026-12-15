@@ -257,7 +257,7 @@
     <string name="setting_reply_names_nick">Nennen, wem du antwortest</string>
     <string name="setting_reply_names_nick_desc">Antworten sind eine IRCv3-Funktion: Clients, die sie unterstützen, zeigen deine als Antwort, andere nur die Zeile. In einem Kanal beginnt eine Antwort mit dem Nick, dem sie gilt, etwa \"alice: \", damit alle sehen, für wen sie ist.</string>
     <string name="setting_reply_quote_untagged">Nachricht zitieren, wo Antworten nicht unterstützt werden</string>
-    <string name="setting_reply_quote_untagged_desc">Standardmäßig aus. Auf einem Server, der eine Antwort nicht mit ihrer Nachricht verknüpfen kann, beginnt das Gesendete mit dem Anfang dieser Nachricht, etwa „alice: (are you around…) - yes“, damit andere sehen, worauf du antwortest. Aus wird es so gesendet, wie du es getippt hast, nach dem Nick, wenn „Nennen, wem du antwortest“ an ist.</string>
+    <string name="setting_reply_quote_untagged_desc">Standardmäßig aus. Auf einem Server, der eine Antwort nicht mit ihrer Nachricht verknüpfen kann, beginnt das Gesendete mit dem Anfang dieser Nachricht, etwa „alice: (bist du da…) - ja“, damit andere sehen, worauf du antwortest. Aus wird es so gesendet, wie du es getippt hast, nach dem Nick, wenn „Nennen, wem du antwortest“ an ist.</string>
     <string name="key_group">Tastenkürzel</string>
     <string name="key_buffer_numbers">Zifferntasten wechseln zu Puffer 1 bis 20 mit</string>
     <string name="key_review_numbers">Zifferntasten lesen die letzten 1 bis 10 Nachrichten mit</string>

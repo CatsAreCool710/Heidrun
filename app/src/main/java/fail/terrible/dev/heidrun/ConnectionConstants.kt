@@ -28,8 +28,14 @@ object ConnectionConstants {
     // IrcCore handles the single ping/pong cycle for both lag measurement and keepalive.
     // Sending PING every 60 seconds is sufficient for NAT keepalive and lag display.
 
-    /** How long to wait for a PONG before considering the connection dead (ms). */
-    const val PING_TIMEOUT_MS = 180_000L  // 180 seconds (3 missed pings at 60s interval)
+    /**
+     * How long with nothing at all from the server before the ping job closes the connection as
+     * Ping timeout (ms). It's a backstop: while the read loop is reading, a silent link reaches
+     * [SOCKET_READ_TIMEOUT_MS] first and is closed as a read timeout, so this decides only when
+     * the read loop is held up elsewhere. Lower, below the 120 s background ping interval, it
+     * would close quiet connections in the background.
+     */
+    const val PING_TIMEOUT_MS = 180_000L
 
     /**
      * Client PING interval while backgrounded (ms); the foreground uses 60 s direct and 90 s

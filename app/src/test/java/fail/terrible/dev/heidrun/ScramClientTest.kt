@@ -49,7 +49,12 @@ class ScramClientTest {
         return b64.encodeToString(proof) to b64.encodeToString(hmac(hmac(salted, "Server Key"), authMessage))
     }
 
-    private fun roundTrip(hash: String) {
+    /**
+     * A client part-way through with a server that knows [serverPassword]: it has sent its proof,
+     * checked here, and waits for the server's last word. Returns it and the signature a server
+     * knowing the password would send.
+     */
+    private fun upToTheProof(hash: String = "SHA-256", serverPassword: String = "pencil"): Pair<ScramSha256Client, String> {
         val salt = "saltysaltsalt123".toByteArray()
         val c = ScramSha256Client("user", "pencil", "clientnonce", hash = hash)
         val first = c.clientFirstMessage()
@@ -57,8 +62,13 @@ class ScramClientTest {
         val final = (c.onServerMessage(serverFirst) as ScramNext.SendClientFinal).clientFinal
         val withoutProof = final.substringBefore(",p=")
         val authMessage = first.removePrefix("n,,") + "," + serverFirst + "," + withoutProof
-        val (proof, serverSig) = server(hash, "pencil", salt, 4096, authMessage)
-        assertEquals(proof, final.substringAfter(",p="))
+        val (proof, serverSig) = server(hash, serverPassword, salt, 4096, authMessage)
+        if (serverPassword == "pencil") assertEquals(proof, final.substringAfter(",p="))
+        return c to serverSig
+    }
+
+    private fun roundTrip(hash: String) {
+        val (c, serverSig) = upToTheProof(hash)
         assertEquals(ScramNext.Done(true), c.onServerMessage("v=$serverSig"))
     }
 
@@ -87,5 +97,58 @@ class ScramClientTest {
         val c = ScramSha256Client("u", "p", "n")
         c.clientFirstMessage()
         assertEquals(ScramNext.Done(false), c.onServerMessage("r=nX,s=${b64.encodeToString(ByteArray(16))},i=2147483647"))
+    }
+
+    /** The signature is what proves the server knows the password: anyone else's is refused. */
+    @Test
+    fun aServerThatDoesntKnowThePasswordIsRefused() {
+        val (c, wrong) = upToTheProof(serverPassword = "not pencil")
+        val (_, right) = upToTheProof()
+        assertTrue(wrong != right && wrong.length == right.length)
+        assertEquals(ScramNext.Done(false), c.onServerMessage("v=$wrong"))
+    }
+
+    @Test
+    fun aSignatureOffByOneCharacterIsRefused() {
+        val (c, right) = upToTheProof()
+        val off = (if (right[0] == 'A') 'B' else 'A') + right.drop(1)
+        assertEquals(ScramNext.Done(false), c.onServerMessage("v=$off"))
+    }
+
+    @Test
+    fun noSignatureAtAllIsRefused() {
+        val (c, _) = upToTheProof()
+        assertEquals(ScramNext.Done(false), c.onServerMessage("x=1"))
+    }
+
+    @Test
+    fun anErrorFromTheServerIsAFailedLogin() {
+        val (c, _) = upToTheProof()
+        assertEquals(ScramNext.Done(false), c.onServerMessage("e=invalid-proof"))
+        // Even beside the right signature.
+        val (c2, right) = upToTheProof()
+        assertEquals(ScramNext.Done(false), c2.onServerMessage("e=other-error,v=$right"))
+    }
+
+    /** RFC 5802: the server's nonce starts with the client's and adds its own. */
+    @Test
+    fun aNonceThatDoesntExtendOursIsRefused() {
+        val salt = b64.encodeToString(ByteArray(16))
+        for (nonce in listOf("someoneelseSERVERPART", "clientnonce", "clientnonc", "")) {
+            val c = ScramSha256Client("u", "p", "clientnonce")
+            c.clientFirstMessage()
+            assertEquals(nonce, ScramNext.Done(false), c.onServerMessage("r=$nonce,s=$salt,i=4096"))
+        }
+    }
+
+    /** RFC 7677 asks for at least 4096 iterations; fewer would make the password cheap to guess. */
+    @Test
+    fun tooFewIterationsAreRefused() {
+        val salt = b64.encodeToString(ByteArray(16))
+        for (iter in listOf("1", "0", "-1", "4095", "many")) {
+            val c = ScramSha256Client("u", "p", "n")
+            c.clientFirstMessage()
+            assertEquals(iter, ScramNext.Done(false), c.onServerMessage("r=nX,s=$salt,i=$iter"))
+        }
     }
 }

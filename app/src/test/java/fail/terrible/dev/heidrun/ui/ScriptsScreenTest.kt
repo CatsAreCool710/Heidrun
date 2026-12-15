@@ -20,6 +20,7 @@ package fail.terrible.dev.heidrun.ui
 
 import android.content.Context
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -64,8 +65,9 @@ class ScriptsScreenTest {
         url = "https://example.org/greet.hex", sha256 = "", size = 10,
     )
 
-    private fun show() {
+    private fun show(imported: Pair<String, String>? = null) {
         val installed = listOf(ScriptInfo("greet.hex", "hex", enabled = false, error = null, catalogueVersion = "1.0"))
+        val picked = mutableStateOf(imported)
         rule.setContent {
             MaterialTheme {
                 ScriptsScreen(
@@ -73,6 +75,7 @@ class ScriptsScreenTest {
                     onReloadAll = {}, onImportFile = {}, onPaste = { n, s -> saved += n to s },
                     onRead = { if (it == "greet.hex") "on(\"x\")" else null },
                     catalogue = ScriptCatalogueState(scripts = listOf(greet)),
+                    imported = picked.value, onImportDone = { picked.value = null },
                 )
             }
         }
@@ -124,6 +127,35 @@ class ScriptsScreenTest {
         rule.onNodeWithText(str(R.string.script_remove_body)).assertExists()
         rule.onNodeWithText(str(R.string.remove)).performClick()
         assertEquals(listOf("greet.hex"), removed)
+    }
+
+    @Test
+    fun pastingUnderAnInstalledNameIsRefused() {
+        show()
+        rule.onNodeWithText(str(R.string.scripts_paste)).performClick()
+        rule.onNodeWithText(str(R.string.scripts_name_hint, "hex"), substring = true).performTextInput("greet")
+        rule.onNodeWithText(str(R.string.scripts_source), substring = true).performTextInput("on(\"y\")")
+        rule.onNodeWithText(str(R.string.add)).performClick()
+        // Still the dialog, saying why; nothing saved over it.
+        assertTrue(rule.onAllNodesWithText(str(R.string.scripts_new_exists, "greet.hex"), substring = true).fetchSemanticsNodes().isNotEmpty())
+        assertEquals(emptyList<Pair<String, String>>(), saved)
+    }
+
+    @Test
+    fun aFileImportedUnderAnInstalledNameAsksBeforeReplacingIt() {
+        show(imported = "greet.hex" to "on(\"y\")")
+        rule.onNodeWithText(str(R.string.script_replace_title, "greet.hex")).assertExists()
+        assertEquals(emptyList<Pair<String, String>>(), saved)
+        rule.onNodeWithText(str(R.string.replace)).performClick()
+        assertEquals(listOf("greet.hex" to "on(\"y\")"), saved)
+        rule.onNodeWithText(str(R.string.script_replace_title, "greet.hex")).assertDoesNotExist()
+    }
+
+    @Test
+    fun aFileImportedUnderANewNameIsAddedAtOnce() {
+        show(imported = "other.hex" to "x")
+        rule.waitForIdle()
+        assertEquals(listOf("other.hex" to "x"), saved)
     }
 
     @Test

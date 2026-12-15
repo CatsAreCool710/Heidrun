@@ -2374,6 +2374,8 @@
     <string name="remove_named">%1$s entfernen</string>
     <string name="script_remove_title">%1$s entfernen?</string>
     <string name="script_remove_body">Das Skript und was es gespeichert hat, werden von diesem Telefon gelöscht. Das lässt sich nicht rückgängig machen.</string>
+    <string name="script_replace_title">%1$s ersetzen?</string>
+    <string name="script_replace_body">Ein Skript namens %1$s ist schon installiert. Die Datei ersetzt es, und deine Änderungen daran gehen verloren.</string>
     <string name="clear_named">%1$s entfernen</string>
     <string name="cancel_named">%1$s abbrechen</string>
     <string name="add">Hinzufügen</string>

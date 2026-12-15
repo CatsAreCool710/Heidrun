@@ -642,6 +642,8 @@ fun AppRoot(
                     val scriptsState by vm.scriptsState.collectAsState()
                     val catalogue by vm.scriptCatalogue.collectAsState()
                     val scriptCtx = LocalContext.current
+                    // A picked file goes to the Scripts screen, which asks before it replaces one.
+                    var importedScript by remember { mutableStateOf<Pair<String, String>?>(null) }
                     val importLauncher = rememberLauncherForActivityResult(
                         ActivityResultContracts.OpenDocument()
                     ) { uri ->
@@ -652,7 +654,7 @@ fun AppRoot(
                             } ?: "imported.hex"
                             val src = scriptCtx.contentResolver.openInputStream(uri)
                                 ?.bufferedReader()?.use { it.readText() }
-                            if (src != null) vm.installScript(nm, src)
+                            if (src != null) importedScript = nm to src
                         }
                     }
                     ScriptsScreen(
@@ -665,6 +667,8 @@ fun AppRoot(
                         onReloadAll = { vm.reloadScripts() },
                         onImportFile = { importLauncher.launchPicker(scriptCtx, arrayOf("*/*")) },
                         onPaste = { name, source -> vm.installScript(name, source) },
+                        imported = importedScript,
+                        onImportDone = { importedScript = null },
                         onRead = { name -> vm.readScript(name) },
                         catalogue = catalogue,
                         onBrowse = { vm.loadScriptCatalogue() },

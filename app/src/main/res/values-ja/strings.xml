@@ -2374,6 +2374,8 @@
     <string name="remove_named">%1$s を削除</string>
     <string name="script_remove_title">%1$s を削除しますか?</string>
     <string name="script_remove_body">スクリプトと、それが保存した内容がこのスマートフォンから削除されます。元に戻せません。</string>
+    <string name="script_replace_title">%1$s を置き換えますか?</string>
+    <string name="script_replace_body">%1$s という名前のスクリプトはすでにインストールされています。ファイルで置き換えられ、加えた編集は失われます。</string>
     <string name="clear_named">%1$s をクリア</string>
     <string name="cancel_named">%1$s をキャンセル</string>
     <string name="add">追加</string>

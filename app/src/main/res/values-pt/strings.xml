@@ -2374,6 +2374,8 @@
     <string name="remove_named">Remover %1$s</string>
     <string name="script_remove_title">Remover %1$s?</string>
     <string name="script_remove_body">O script e o que ele guardou são apagados deste telefone. Não pode ser desfeito.</string>
+    <string name="script_replace_title">Substituir %1$s?</string>
+    <string name="script_replace_body">Já existe um script instalado chamado %1$s. O ficheiro substitui-o, e as alterações que lhe fez perdem-se.</string>
     <string name="clear_named">Limpar %1$s</string>
     <string name="cancel_named">Cancelar %1$s</string>
     <string name="add">Adicionar</string>

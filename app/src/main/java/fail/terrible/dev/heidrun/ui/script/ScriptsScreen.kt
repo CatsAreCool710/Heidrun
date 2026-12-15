@@ -113,6 +113,10 @@ fun ScriptsScreen(
     onOptionValue: (script: String, option: String, value: String) -> Unit = { _, _, _ -> },
     onImportFile: () -> Unit,
     onPaste: (name: String, source: String) -> Unit,
+    /** A file picked with Import file, as its name and source, to add; null when none. */
+    imported: Pair<String, String>? = null,
+    /** [imported] has been added, or declined. */
+    onImportDone: () -> Unit = {},
     onRead: (name: String) -> String? = { null },
     catalogue: fail.terrible.dev.heidrun.ScriptCatalogueState = fail.terrible.dev.heidrun.ScriptCatalogueState(),
     onBrowse: () -> Unit = {},
@@ -137,6 +141,23 @@ fun ScriptsScreen(
             onConfirm = { removing = null; onRemove(name) },
             onDismiss = { removing = null },
         )
+    }
+    // A file under a new name is added at once; under the name of one installed, which it would
+    // replace with any changes made to it, it's asked first.
+    val installedNames = state.scripts.map { it.name }.toSet()
+    imported?.let { picked ->
+        val file = scriptFileName(picked.first, state.backendName)
+        if (installedNames.none { it.equals(file, ignoreCase = true) }) {
+            androidx.compose.runtime.LaunchedEffect(picked) { onPaste(picked.first, picked.second); onImportDone() }
+        } else {
+            ConfirmDialog(
+                title = stringResource(R.string.script_replace_title, file),
+                body = stringResource(R.string.script_replace_body, file),
+                confirmLabel = stringResource(R.string.replace),
+                onConfirm = { onPaste(picked.first, picked.second); onImportDone() },
+                onDismiss = onImportDone,
+            )
+        }
     }
     // Browse scripts keeps its page while a script from it is edited, so Back returns there.
     val pages = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
@@ -234,7 +255,7 @@ fun ScriptsScreen(
         }
     }
 
-    if (pasting) PasteDialog(state.backendName, onDismiss = { pasting = false }) { name, src ->
+    if (pasting) PasteDialog(state.backendName, taken = installedNames, onDismiss = { pasting = false }) { name, src ->
         pasting = false; onPaste(name, src)
     }
     if (naming) NewScriptDialog(state.backendName, taken = state.scripts.map { it.name }.toSet(), onDismiss = { naming = false }) { name ->
@@ -425,13 +446,20 @@ private fun StatusPill(s: ScriptInfo) {
 }
 
 @Composable
-private fun PasteDialog(ext: String, onDismiss: () -> Unit, onConfirm: (String, String) -> Unit) {
+private fun PasteDialog(ext: String, taken: Set<String>, onDismiss: () -> Unit, onConfirm: (String, String) -> Unit) {
     var name by remember { mutableStateOf("") }
     var body by remember { mutableStateOf("") }
     val nameLabel = stringResource(R.string.scripts_name_hint, ext)
     val sourceLabel = stringResource(R.string.scripts_source)
     val nameMissing = stringResource(R.string.kit_needed, nameLabel)
     val sourceMissing = stringResource(R.string.kit_needed, sourceLabel)
+    // Pasting adds a script: one already installed is changed with its Edit, as for New script.
+    val file = scriptFileName(name, ext)
+    val nameProblem = when {
+        name.isBlank() -> nameMissing
+        taken.any { it.equals(file, ignoreCase = true) } -> stringResource(R.string.scripts_new_exists, file)
+        else -> null
+    }
     KitDialog(
         title = stringResource(R.string.scripts_paste_title),
         onDismiss = onDismiss,
@@ -439,7 +467,7 @@ private fun PasteDialog(ext: String, onDismiss: () -> Unit, onConfirm: (String, 
         confirm = DialogAction(
             stringResource(R.string.add),
             blockedBy = when {
-                name.isBlank() -> nameMissing
+                nameProblem != null -> nameProblem
                 body.isBlank() -> sourceMissing
                 else -> null
             },
@@ -452,7 +480,7 @@ private fun PasteDialog(ext: String, onDismiss: () -> Unit, onConfirm: (String, 
             modifier = Modifier.tvInitialFocus(),
             kind = FieldKind.IDENTIFIER,
             required = true,
-            error = if (tried && name.isBlank()) nameMissing else null,
+            error = if (tried) nameProblem else null,
         )
         KitField(
             value = body,

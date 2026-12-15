@@ -2374,6 +2374,8 @@
     <string name="remove_named">Supprimer %1$s</string>
     <string name="script_remove_title">Supprimer %1$s ?</string>
     <string name="script_remove_body">Le script et ce qu’il a enregistré sont supprimés de ce téléphone. C’est irréversible.</string>
+    <string name="script_replace_title">Remplacer %1$s ?</string>
+    <string name="script_replace_body">Un script nommé %1$s est déjà installé. Le fichier le remplace, et vos modifications sont perdues.</string>
     <string name="clear_named">Effacer %1$s</string>
     <string name="cancel_named">Annuler %1$s</string>
     <string name="add">Ajouter</string>

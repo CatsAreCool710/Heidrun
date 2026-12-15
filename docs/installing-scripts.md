@@ -45,8 +45,10 @@ Anyone can run a repository: see [running your own](https://github.com/CatsAreCo
 - **Install from a link**, on that same Repositories and links page, downloads a `.hex` script from an
   `https://` address. It's named as its `@name` header says, or else after the file, and isn't
   installed if you already have a script of that name.
-- **Import file** on the Scripts screen adds one from your phone.
-- **Paste** adds one you've copied.
+- **Import file** on the Scripts screen adds one from your phone. If you already have a script of
+  that name, it asks before the file replaces it.
+- **Paste** adds one you've copied, under a name you don't already have; to change one you have,
+  use its **Edit**.
 - **New script** on the Scripts screen asks for a name, then opens the editor to write one. It's
   saved when you first choose Save.
 

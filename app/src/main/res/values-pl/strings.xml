@@ -2374,6 +2374,8 @@
     <string name="remove_named">Usuń %1$s</string>
     <string name="script_remove_title">Usunąć %1$s?</string>
     <string name="script_remove_body">Skrypt i to, co zapisał, zostaną usunięte z tego telefonu. Nie można tego cofnąć.</string>
+    <string name="script_replace_title">Zastąpić %1$s?</string>
+    <string name="script_replace_body">Skrypt o nazwie %1$s jest już zainstalowany. Plik go zastąpi, a twoje zmiany w nim przepadną.</string>
     <string name="clear_named">Wyczyść %1$s</string>
     <string name="cancel_named">Anuluj %1$s</string>
     <string name="add">Dodaj</string>

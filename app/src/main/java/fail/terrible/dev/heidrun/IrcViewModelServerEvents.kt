@@ -1331,6 +1331,8 @@ fun IrcViewModel.trustFirstCertificate(netId: String) {
     viewModelScope.launch {
         runCatching { repo.updateNetworkProfile(netId) { it.copy(tlsTofuFingerprint = fp) } }
             .onFailure { t ->
+                // Asked from the network's settings: said there too.
+                if (t is java.io.IOException) notSaved()
                 append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_tls_persist_fail, t.message), doNotify = false)
                 return@launch
             }

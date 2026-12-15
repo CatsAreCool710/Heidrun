@@ -73,21 +73,22 @@ fun IrcViewModel.addToNotifyList(netId: String, nick: String) {
     if (clean.isEmpty() || ' ' in clean || ',' in clean) return
     if (isOnNotifyList(netId, clean)) return
     viewModelScope.launch {
-        runCatching {
+        // Not saved: said, and not watched either, as it isn't on the list.
+        val saved = savedOrSaid {
             repo.updateNetworkProfile(netId) { p ->
                 if (p.notifyList.any { it.equals(clean, ignoreCase = true) }) p else p.copy(notifyList = p.notifyList + clean)
             }
         }
+        val c = runtimes[netId]?.client ?: return@launch
+        if (saved && c.registered) runCatching { c.notifyAdd(clean) }
     }
-    val c = runtimes[netId]?.client ?: return
-    if (c.registered) launchLogged { c.notifyAdd(clean) }
 }
 
 /** Removes [nick] from [netId]'s notify list and stops watching it. */
 fun IrcViewModel.removeFromNotifyList(netId: String, nick: String) {
     val fold = casefoldText(netId, nick.trim())
     viewModelScope.launch {
-        runCatching {
+        savedOrSaid {
             repo.updateNetworkProfile(netId) { p -> p.copy(notifyList = p.notifyList.filter { casefoldText(netId, it) != fold }) }
         }
     }

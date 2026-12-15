@@ -68,7 +68,7 @@ class VmSavedReadTest {
         }
         override suspend fun updateData(transform: suspend (Preferences) -> Preferences) = real.updateData(transform)
     }
-    private val repo = SettingsRepository(ctx, flaky)
+    private val repo = SettingsRepository(ctx, flaky).also { FakeAndroidKeyStore.install() }
     private val vmStore = ViewModelStore()
     /** Started once what's saved is there, as when Heidrun starts. */
     private val vm by lazy { IrcViewModel(repo, ctx).also { vmStore.put("vm", it) } }
@@ -159,6 +159,42 @@ class VmSavedReadTest {
         } finally {
             failing = false
             main.uncaughtExceptionHandler = was
+            AppVisibility.isForeground = wasForeground
+        }
+    }
+
+    @Test
+    fun aNetworkChangeThatCantBeSavedIsSaid() {
+        val wasForeground = AppVisibility.isForeground
+        AppVisibility.isForeground = true
+        // Nothing can be read from the start, so every write is refused.
+        failing = true
+        val said = java.util.concurrent.CopyOnWriteArrayList<String>()
+        try {
+            waitFor { vm.state.value.settingsLoaded && vm.state.value.networks.isNotEmpty() }
+            val netId = vm.state.value.networks.first().id
+            val listening = CoroutineScope(Dispatchers.Unconfined).launch { vm.feedbackMessages.collect { said += it } }
+            val notSaved = ctx.getString(R.string.vm_not_saved)
+            // Each is said once its write is refused.
+            val changes = listOf<Pair<String, () -> Unit>>(
+                "the notify list" to { vm.addToNotifyList(netId, "bob") },
+                "the ignore list" to { vm.ignoreNick(netId, "carol") },
+                "the encoding" to { vm.charsetCommand(serverKey(netId), "UTF-8") },
+                "SASL after registering" to { vm.saveSaslCredentialsAfterRegister(netId, "dave", "hunter2") },
+            )
+            for ((what, change) in changes) {
+                said.clear()
+                change()
+                val until = System.currentTimeMillis() + 5_000
+                while (notSaved !in said && System.currentTimeMillis() < until) {
+                    shadowOf(Looper.getMainLooper()).idle()
+                    Thread.sleep(20)
+                }
+                assertTrue("$what: $said", notSaved in said)
+            }
+            listening.cancel()
+        } finally {
+            failing = false
             AppVisibility.isForeground = wasForeground
         }
     }

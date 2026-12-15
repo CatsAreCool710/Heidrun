@@ -189,14 +189,17 @@ internal fun IrcViewModel.updateNetworkInState(updated: fail.terrible.dev.heidru
 /**
  * [updated] in the state at once, and saved after. Until every such change is saved, the
  * networks read back are left out of the state, as one can be from before a later change; once
- * they're all saved, what's saved is read in, with any change made elsewhere meanwhile.
+ * they're all saved, what's saved is read in, with any change made elsewhere meanwhile. Made
+ * as the person asks, so they're told if it couldn't be saved.
  */
 internal fun IrcViewModel.saveNetworkNow(updated: NetworkProfile) {
     updateNetworkInState(updated)
     networkWritesPending.incrementAndGet()
     viewModelScope.launch {
         try {
+            // Not saved: it stays on screen, and the person is told.
             runCatching { repo.upsertNetwork(updated) }
+                .onFailure { if (it is java.io.IOException) notSaved() }
         } finally {
             if (networkWritesPending.decrementAndGet() == 0) {
                 val saved = runCatching { repo.networksFlow.first() }.getOrNull()

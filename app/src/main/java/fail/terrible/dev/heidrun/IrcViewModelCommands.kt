@@ -281,7 +281,7 @@ internal fun IrcViewModel.charsetCommand(key: String, arg: String) {
         return say(key, appContext.getString(R.string.vm_charset_bad, arg))
     }
     viewModelScope.launch {
-        runCatching { repo.updateNetworkProfile(netId) { it.copy(encoding = name) } }
+        if (!savedOrSaid { repo.updateNetworkProfile(netId) { it.copy(encoding = name) } }) return@launch
         say(key, appContext.getString(R.string.vm_charset_set, net.name, name))
     }
 }

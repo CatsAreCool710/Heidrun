@@ -103,12 +103,14 @@ fun IrcViewModel.saveSaslCredentialsAfterRegister(netId: String, account: String
     viewModelScope.launch {
         runCatching {
             repo.secretStore.setSaslPassword(netId, password)
-            repo.updateNetworkProfile(netId) { p ->
-                p.copy(
-                    saslEnabled = true,
-                    saslMechanism = SaslMechanism.PLAIN,
-                    saslAuthcid = account.takeIf { it.isNotBlank() } ?: p.saslAuthcid,
-                )
+            savedOrSaid {
+                repo.updateNetworkProfile(netId) { p ->
+                    p.copy(
+                        saslEnabled = true,
+                        saslMechanism = SaslMechanism.PLAIN,
+                        saslAuthcid = account.takeIf { it.isNotBlank() } ?: p.saslAuthcid,
+                    )
+                }
             }
         }
     }

@@ -51,7 +51,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import fail.terrible.dev.heidrun.isAsciiDigit
-import fail.terrible.dev.heidrun.isAsciiHexDigit
+import fail.terrible.dev.heidrun.hexColourEnd
 import fail.terrible.dev.heidrun.parseAnsiRuns
 import fail.terrible.dev.heidrun.stripIrcFormatting
 import fail.terrible.dev.heidrun.toSpanStyle as ansiToSpanStyle
@@ -409,19 +409,15 @@ private fun parseMircRuns(input: String): List<MircRun> {
         return (first.toString().toIntOrNull() to i)
     }
 
-    fun isHexDigit(c: Char): Boolean = c.isAsciiHexDigit()
-
     /**
-     * Read up to six hex digits, returning the opaque colour they spell and the index after
-     * them. Fewer than six is not a colour, but the digits are still consumed so this stays
-     * in step with stripIrcFormatting, which the width measurement and the logs go through.
+     * Read six hex digits, returning the opaque colour they spell and the index after them.
+     * Fewer than six is not a colour and none is taken, as stripIrcFormatting has it, which the
+     * width measurement and the logs go through: the text after it is kept.
      */
     fun parseHexColor(startIndex: Int): Pair<Int?, Int> {
-        var i = startIndex
-        var n = 0
-        while (i < input.length && n < 6 && isHexDigit(input[i])) { i++; n++ }
-        if (n < 6) return (null to i)
-        val rgb = input.substring(i - 6, i).toIntOrNull(16) ?: return (null to i)
+        val i = hexColourEnd(input, startIndex)
+        if (i == startIndex) return (null to i)
+        val rgb = input.substring(startIndex, i).toIntOrNull(16) ?: return (null to i)
         return ((0xFF shl 24) or rgb to i)
     }
 
@@ -459,8 +455,7 @@ private fun parseMircRuns(input: String): List<MircRun> {
                 val (fgHex, ni) = parseHexColor(i)
                 i = ni
                 var sawBg = false
-                if (i < input.length && input[i] == ',' &&
-                    i + 1 < input.length && isHexDigit(input[i + 1])) {
+                if (i < input.length && input[i] == ',' && hexColourEnd(input, i + 1) > i + 1) {
                     i++
                     val (bgHex, n2) = parseHexColor(i)
                     i = n2

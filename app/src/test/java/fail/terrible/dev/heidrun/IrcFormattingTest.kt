@@ -50,6 +50,24 @@ class IrcFormattingTest {
     }
 
     @Test
+    fun aHexColourIsSixDigitsOrNone() {
+        // A \u0004 alone ends a hex colour, so the word after it is text, even one of hex letters.
+        assertEquals("[bad]", stripIrcFormatting("\u0004ff0000[\u0004bad\u0004ff0000]"))
+        assertEquals("cafe", stripIrcFormatting("\u0004cafe"))
+        assertEquals(",beef", stripIrcFormatting("\u0004ff0000,beef"))
+        assertEquals("text", stripIrcFormatting("\u0004ff0000,00ff00text"))
+    }
+
+    @Test
+    fun anUnfinishedTerminalEscapeKeepsTheTextAfterIt() {
+        // ESC [ takes only what a CSI sequence can hold: digits and the like, then one final letter.
+        assertEquals("Привет мир", stripIrcFormatting("$E[Привет мир"))
+        assertEquals("🎉 party", stripIrcFormatting("$E[1;🎉 party"))
+        assertEquals("Привет", parseAnsiRuns("$E[Привет").joinToString("") { it.text })
+        assertEquals("ok", stripIrcFormatting("$E[1;31mok"))
+    }
+
+    @Test
     fun terminalEscapesAndOtherControlsGoButWhitespaceStays() {
         assertEquals("green text", stripIrcFormatting("$E[32mgreen$E[0m text"))
         assertEquals("cursor", stripIrcFormatting("$E[2Jcursor"))

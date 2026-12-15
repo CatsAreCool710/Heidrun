@@ -29,6 +29,27 @@ internal fun Char.isAsciiDigit(): Boolean = this in '0'..'9'
 internal fun Char.isAsciiHexDigit(): Boolean = this in '0'..'9' || this in 'a'..'f' || this in 'A'..'F'
 
 /**
+ * Where the six hex digits of a \u0004 colour starting at [at] end, or [at] when fewer than six
+ * are there: a \u0004 without them ends the hex colour, and what follows is text, "bad" included.
+ */
+internal fun hexColourEnd(s: String, at: Int): Int =
+    if (at + 6 <= s.length && (at until at + 6).all { s[it].isAsciiHexDigit() }) at + 6 else at
+
+/**
+ * Where the CSI sequence whose parameters start at [at], after ESC [, ends, as ECMA-48 has it:
+ * parameter bytes (0-9 : ; < = > ?), then intermediate bytes (space to /), then one final byte
+ * (@ to ~). One cut short by anything else, such as a letter of another script, ends there, so
+ * the text after it is kept.
+ */
+internal fun csiEnd(s: String, at: Int): Int {
+    var i = at
+    while (i < s.length && s[i].code in 0x30..0x3F) i++
+    while (i < s.length && s[i].code in 0x20..0x2F) i++
+    if (i < s.length && s[i].code in 0x40..0x7E) i++
+    return i
+}
+
+/**
  * Strip mIRC colours (\u0003 and \u0004 hex), style toggles, ANSI CSI sequences and other control
  * characters except \n, \r and \t.
  */
@@ -43,9 +64,7 @@ fun stripIrcFormatting(input: String): String {
                 i++
                 if (i < input.length && input[i] == '[') {
                     // CSI sequence: ESC [ <params> <final>  where final is @–~ (0x40–0x7E)
-                    i++
-                    while (i < input.length && input[i].code !in 0x40..0x7E) i++
-                    if (i < input.length) i++ // consume final byte
+                    i = csiEnd(input, i + 1)
                 }
                 // Non-CSI escape sequences (e.g. ESC c): just drop the ESC; the next char
                 // will be handled on the next iteration (usually harmless printable).
@@ -66,15 +85,10 @@ fun stripIrcFormatting(input: String): String {
                 continue
             }
             '\u0004' -> { // 24-bit hex colour: \x04RRGGBB[,RRGGBB]
-                i++
-                var n = 0
-                while (i < input.length && n < 6 && input[i].isAsciiHexDigit()) { i++; n++ }
-                // same comma guard for the 24-bit colour case.
-                if (i < input.length && input[i] == ',' &&
-                    i + 1 < input.length && input[i + 1].isAsciiHexDigit()) {
-                    i++
-                    n = 0
-                    while (i < input.length && n < 6 && input[i].isAsciiHexDigit()) { i++; n++ }
+                i = hexColourEnd(input, i + 1)
+                // same comma guard for the 24-bit colour case: six digits after it.
+                if (i < input.length && input[i] == ',' && hexColourEnd(input, i + 1) > i + 1) {
+                    i = hexColourEnd(input, i + 1)
                 }
                 continue
             }
@@ -202,8 +216,8 @@ internal fun parseAnsiRuns(input: String): List<AnsiRun> {
                 flush()
                 i += 2 // skip ESC [
                 val paramStart = i
-                while (i < input.length && input[i].code !in 0x40..0x7E) i++
-                val finalByte = if (i < input.length) input[i].also { i++ } else null
+                i = csiEnd(input, i)
+                val finalByte = input.getOrNull(i - 1)?.takeIf { i > paramStart && it.code in 0x40..0x7E }
 
                 if (finalByte == 'm') {
                     // SGR — parse semicolon-separated params

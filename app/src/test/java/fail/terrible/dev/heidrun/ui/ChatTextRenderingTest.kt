@@ -90,6 +90,14 @@ class ChatTextRenderingTest {
     }
 
     @Test
+    fun aHexColourOfFewerThanSixDigitsTakesNoneOfTheText() {
+        val s = buildAnnotatedString {
+            appendIrcStyledLinkified("\u0004ff0000[\u0004bad\u0004ff0000]", link, mircColorsEnabled = true)
+        }
+        assertEquals("[bad]", s.text)
+    }
+
+    @Test
     fun withColoursOffTheTextIsPlainButLinksStay() {
         val s = buildAnnotatedString {
             appendIrcStyledLinkified("\u000304red\u0003 #chan", link, mircColorsEnabled = false)

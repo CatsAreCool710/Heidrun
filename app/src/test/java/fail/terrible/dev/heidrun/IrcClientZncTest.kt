@@ -69,6 +69,17 @@ class IrcClientZncTest {
     }
 
     @Test
+    fun someoneNickedBouncerServIsntTakenForTheBouncer() {
+        // BouncerServ is soju's: on ZNC it's a nick anyone on the network can have.
+        val h = znc()
+        h.sync("connected")
+        h.server.send(":BouncerServ!u@example.org PRIVMSG me :hello from a person")
+        val msg = h.await<IrcEvent.ChatMessage> { it.text == "hello from a person" }
+        assertEquals("BouncerServ", msg.from)
+        assertFalse(h.events.any { it is IrcEvent.Notice && it.text == "hello from a person" })
+    }
+
+    @Test
     fun withNothingCaughtUpYetAllOfItIsPlayed() {
         val h = znc(seen = mapOf("#chan" to 1200.25))
         assertEquals("ZNC *playback PLAY * 0", h.server.expect { it.startsWith("ZNC *playback") })

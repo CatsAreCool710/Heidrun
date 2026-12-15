@@ -1058,13 +1058,14 @@ class IrcClient(val config: IrcConfig) {
     /**
      * True if [nick] is a bouncer pseudo-user whose messages go to the server buffer instead of a
      * query: any nick starting with `*` (ZNC modules; no real user can hold such a nick) or soju's
-     * `BouncerServ`. Used by both the PRIVMSG and NOTICE handlers: ZNC's `*status` replies by
-     * PRIVMSG (CClient::PutStatus), and modules may use either.
+     * `BouncerServ`, except on ZNC, where that's a nick anyone on the network can have. Used by
+     * both the PRIVMSG and NOTICE handlers: ZNC's `*status` replies by PRIVMSG
+     * (CClient::PutStatus), and modules may use either.
      */
     internal fun isBouncerPseudoUser(nick: String): Boolean {
         if (nick.isEmpty()) return false
         if (nick.startsWith("*")) return true
-        return nick.equals("BouncerServ", ignoreCase = true)
+        return nick.equals("BouncerServ", ignoreCase = true) && effectiveBouncer != BouncerKind.ZNC
     }
 
     /**

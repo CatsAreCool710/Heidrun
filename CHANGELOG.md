@@ -93,6 +93,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Text shared from another app that started with a slash, such as "/quit", was run as a command when you sent it, and so was each line after it that started with one. Shared text is sent as text now, every line of it, as written.
 - When a long paste was held in a channel with a FiSH key, or a private conversation with Off-the-Record on, Upload as a paste was offered, and sent the text unencrypted to the paste service, where anyone with the link could read it. It isn't offered in an encrypted conversation now.
 - A reply typed in a bubble after the other person changed nick was sent to the conversation open in Heidrun instead, which could be a public channel or another network. So was a `/mylag` result, or a paste's link, whose conversation was closed before it was ready. Nothing is sent now, the bubble keeps what you typed, and Heidrun says it wasn't sent.
+- On a ZNC bouncer, private messages and notices from someone on the network using the nick BouncerServ were shown in the server buffer as the bouncer's own replies. BouncerServ is taken for the bouncer only on soju; on ZNC their messages open a private conversation as anyone's do.
 
 ## [1.9.8] 2026-12-10
 ### Added

@@ -20,7 +20,6 @@
 package fail.terrible.dev.heidrun
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Whether Heidrun's Do not disturb is on now. */
@@ -101,14 +100,17 @@ internal fun IrcViewModel.toggleDnd() {
     speakNow(setDnd(if (dndActive()) null else DND_UNTIL_OFF))
 }
 
-/** Ends Do not disturb at [untilMs], saying so, unless it's changed meanwhile. */
+/**
+ * Ends Do not disturb at [untilMs], by the clock with the phone asleep too, unless it's changed
+ * meanwhile; saying so while Heidrun is open.
+ */
 internal fun IrcViewModel.scheduleDndEnd(untilMs: Long) {
     if (untilMs == DND_UNTIL_OFF) return
     dndEndJob = viewModelScope.launch {
-        delay((untilMs - System.currentTimeMillis()).coerceAtLeast(0))
+        awaitWakeUp((untilMs - System.currentTimeMillis()).coerceAtLeast(0), "Heidrun:dnd-end")
         if (_state.value.settings.dndUntilMs != untilMs) return@launch
         updateSettings { copy(dndUntilMs = 0L, dndAwayNow = false) }
-        speakNow(appContext.getString(R.string.dnd_off))
+        if (AppVisibility.isForeground) speakNow(appContext.getString(R.string.dnd_off))
     }
 }
 

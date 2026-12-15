@@ -109,6 +109,30 @@ class VmDndTest : VmTest() {
     }
 
     @Test
+    fun aTimedOneEndsByTheClockWithThePhoneAsleep() {
+        // A wake-up alarm, as a coroutine's wait counts only the time the phone is awake.
+        val h = inChannel()
+        h.vm.setDnd(System.currentTimeMillis() + 3_600_000L)
+        h.waitFor { h.dndOn() }
+        val am = org.robolectric.Shadows.shadowOf(h.ctx.getSystemService(android.app.AlarmManager::class.java))
+        assertTrue(am.scheduledAlarms.toString(), am.scheduledAlarms.any {
+            it.type == android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP && it.onAlarmListener != null
+        })
+    }
+
+    @Test
+    fun aTimedOneEndingWhileHeidrunIsntOpenIsntSaid() {
+        val h = inChannel()
+        h.vm.setDnd(System.currentTimeMillis() + 1500)
+        h.waitFor { h.dndOn() }
+        h.background()
+        h.newSpeech()
+        h.waitFor { !h.dndOn() }
+        h.hear(":srv NOTICE me :settled")
+        assertTrue(h.newSpeech().none { "Do not disturb is off" in it })
+    }
+
+    @Test
     fun aNetworkThatConnectsMeanwhileGoesAwayToo() {
         val h = app { copy(dndUntilMs = DND_UNTIL_OFF, dndAwayNow = true) }
         h.sent { it == "AWAY :Do not disturb" }

@@ -49,6 +49,9 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
     // based on the mircColorsEnabled setting.
     val motdCodes = setOf("372", "375", "376")
     val t = msg.trailing?.let { if (code in motdCodes) it else stripIrcFormatting(it) }
+    // The last parameter, at [i], for a reply that puts its words there: as the trailing, or
+    // without its colon when it's one word, as soju and Ergo send it.
+    fun last(i: Int) = t ?: p(i)?.let { stripIrcFormatting(it) }
     // The reply as the server sent it, its words after what it names, "alice is now on your
     // accept list"; null when it sent no words, for Heidrun's own wording then.
     fun asSent(): String? = t?.takeIf { it.isNotBlank() }?.let { words ->
@@ -118,7 +121,7 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
         // WHOIS / away / logged-in
         "301" -> {
             val nick = p(1) ?: return null
-            val awayMsg = t?.takeIf { it != "*" } ?: tr(R.string.core_away_default)
+            val awayMsg = last(2)?.takeIf { it != "*" } ?: tr(R.string.core_away_default)
             tr(R.string.core_whois_away, nick, awayMsg)
         }
         // RPL_WHOISREGNICK: a registered nick, not an account, worded by each ircd:
@@ -128,13 +131,13 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
             val nick = p(1) ?: return null
             val user = p(2) ?: "?"
             val host = p(3) ?: "?"
-            val real = t ?: ""
+            val real = last(5) ?: ""
             tr(R.string.core_whois_is, nick, "$user@$host") + if (real.isBlank()) "" else " ($real)"
         }
         "312" -> {
             val nick = p(1) ?: return null
             val server = p(2) ?: "?"
-            val info = t ?: ""
+            val info = last(3) ?: ""
             tr(R.string.core_whois_using, nick, server) + if (info.isBlank()) "" else " ($info)"
         }
         "313" -> {
@@ -157,7 +160,7 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
         }
         "319" -> {
             val nick = p(1) ?: return null
-            val chans = t ?: ""
+            val chans = last(2) ?: ""
             tr(R.string.core_whois_channels, nick, chans)
         }
         "320" -> {

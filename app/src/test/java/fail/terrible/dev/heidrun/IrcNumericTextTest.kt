@@ -94,6 +94,18 @@ class IrcNumericTextTest {
     }
 
     @Test
+    fun aOneWordLastParameterSentWithoutItsColonIsShown() {
+        // soju, and Ergo for most replies, put no colon before a last parameter of one word.
+        assertEquals(s(R.string.core_whois_is, "alice", "a@host.example") + " (Alice)", shown(":irc.example.org 311 me alice a host.example * Alice"))
+        assertEquals(s(R.string.core_whois_using, "alice", "irc.example.org") + " (Hub)", shown(":irc.example.org 312 me alice irc.example.org Hub"))
+        assertEquals(s(R.string.core_whois_channels, "alice", "#heidrun"), shown(":irc.example.org 319 me alice #heidrun"))
+        assertEquals(s(R.string.core_whois_away, "alice", "brb"), shown(":irc.example.org 301 me alice brb"))
+        // With nothing there, as before.
+        assertEquals(s(R.string.core_whois_away, "alice", s(R.string.core_away_default)), shown(":irc.example.org 301 me alice"))
+        assertEquals(s(R.string.core_whois_is, "alice", "a@host.example"), shown(":irc.example.org 311 me alice a host.example *"))
+    }
+
+    @Test
     fun metadataInWhoisIsKeyAndValueWithoutControlCharacters() {
         assertEquals("alice display-name: Alice", shown(":irc.example.org 760 me alice display-name * :Ali\u0007ce"))
         assertEquals(s(R.string.core_whois_metadata_set, "alice", "avatar"), shown(":irc.example.org 760 me alice avatar *"))

@@ -185,6 +185,16 @@ class IrcCoreMoreTest {
     }
 
     @Test
+    fun aOneWordRealNameOnAJoinWithoutItsColonIsKept() {
+        // extended-join, as soju passes it on: no colon before a real name of one word.
+        val h = harness(caps = "echo-message extended-join")
+        h.server.send(":alice!a@h JOIN #c alice Alice")
+        h.server.send(":bob!b@h JOIN #c * :Bob Smith")
+        h.await<IrcEvent.Joined> { it.nick == "bob" && it.realname == "Bob Smith" }
+        h.await<IrcEvent.Joined> { it.nick == "alice" && it.account == "alice" && it.realname == "Alice" }
+    }
+
+    @Test
     fun aQuitSayingRegisteredIsAQuitOnServersOtherThanIrcu() {
         // Where a user's own quit message has no "Quit: " before it, anyone can say Registered.
         val h = harness()

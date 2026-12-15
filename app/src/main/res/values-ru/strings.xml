@@ -1057,6 +1057,7 @@
     <string name="chat_ban_type_domain">Домен</string>
     <string name="chat_react_custom">Своя реакция</string>
     <string name="chat_react_custom_hint">Эмодзи или слово</string>
+    <string name="chat_react_no_room">Этот эмодзи не помещается в реакцию.</string>
     <string name="chat_react_send">Отреагировать</string>
     <string name="chat_reactions_title">Реакции</string>
     <string name="chat_reactions_all">Все</string>

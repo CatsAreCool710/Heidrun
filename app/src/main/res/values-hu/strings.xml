@@ -1057,6 +1057,7 @@
     <string name="chat_ban_type_domain">Tartomány</string>
     <string name="chat_react_custom">Egyéni reakció</string>
     <string name="chat_react_custom_hint">Emoji vagy szó</string>
+    <string name="chat_react_no_room">Ez az emoji már nem fér bele a reakcióba.</string>
     <string name="chat_react_send">Reagálás</string>
     <string name="chat_reactions_title">Reakciók</string>
     <string name="chat_reactions_all">Mind</string>

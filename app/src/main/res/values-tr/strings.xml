@@ -1057,6 +1057,7 @@
     <string name="chat_ban_type_domain">Alan adı</string>
     <string name="chat_react_custom">Özel tepki</string>
     <string name="chat_react_custom_hint">Emoji veya kelime</string>
+    <string name="chat_react_no_room">Bu emoji tepkiye sığmıyor.</string>
     <string name="chat_react_send">Tepki ver</string>
     <string name="chat_reactions_title">Tepkiler</string>
     <string name="chat_reactions_all">Tümü</string>

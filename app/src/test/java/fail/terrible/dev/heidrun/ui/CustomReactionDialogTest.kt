@@ -91,4 +91,34 @@ class CustomReactionDialogTest {
         send()
         assertEquals(listOf("nice 🎉"), sent)
     }
+
+    private val field get() = rule.onNodeWithText(ctx.getString(R.string.chat_react_custom_hint), substring = true)
+
+    @Test
+    fun theLimitNeverCutsAnEmojiInTwo() {
+        show()
+        // 31 letters and an emoji of two units go past 32: the emoji is left out whole.
+        field.performTextInput("a".repeat(31) + "\uD83D\uDC4D")
+        send()
+        assertEquals(listOf("a".repeat(31)), sent)
+    }
+
+    @Test
+    fun theLimitNeverCutsAJoinedEmoji() {
+        show()
+        // A family, three people joined by zero-width joiners: eight units, none of it kept.
+        field.performTextInput("a".repeat(28) + "\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67")
+        send()
+        assertEquals(listOf("a".repeat(28)), sent)
+    }
+
+    @Test
+    fun anEmojiThatWontFitSaysSo() {
+        show()
+        field.performTextInput("a".repeat(31))
+        pick("thumbs up", "\uD83D\uDC4D")
+        rule.onNodeWithText(ctx.getString(R.string.chat_react_no_room), substring = true, useUnmergedTree = true).assertExists()
+        send()
+        assertEquals(listOf("a".repeat(31)), sent)
+    }
 }

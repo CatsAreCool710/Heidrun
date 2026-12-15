@@ -110,7 +110,7 @@ fun KitField(
         // server, such as a message or a command after a kick reason.
         onValueChange = { v ->
             val line = if (singleLine || secret) fail.terrible.dev.heidrun.oneLine(v) else v
-            onValueChange(if (maxLength != null) line.take(maxLength) else line)
+            onValueChange(if (maxLength != null) takeWhole(line, maxLength) else line)
         },
         // Dense: a small label, for a field in a tight space such as the floating window.
         label = { Text(fullLabel, style = if (dense) MaterialTheme.typography.labelSmall else androidx.compose.material3.LocalTextStyle.current) },
@@ -141,6 +141,18 @@ fun KitField(
             .then(if (secret) Modifier.secretField(shown) else Modifier)
             .fieldError(error),
     )
+}
+
+/**
+ * [text] cut to at most [max] units without splitting a character: an emoji, one with a skin tone
+ * or one of several joined into one, goes whole or not at all.
+ */
+internal fun takeWhole(text: String, max: Int): String {
+    if (text.length <= max) return text
+    val chars = android.icu.text.BreakIterator.getCharacterInstance()
+    chars.setText(text)
+    // The last boundary at or before max.
+    return text.substring(0, chars.preceding(max + 1).coerceAtLeast(0))
 }
 
 /**

@@ -1057,6 +1057,7 @@
     <string name="chat_ban_type_domain">도메인</string>
     <string name="chat_react_custom">사용자 지정 반응</string>
     <string name="chat_react_custom_hint">이모지 또는 단어</string>
+    <string name="chat_react_no_room">이 이모지는 반응에 더 넣을 수 없습니다.</string>
     <string name="chat_react_send">반응하기</string>
     <string name="chat_reactions_title">반응</string>
     <string name="chat_reactions_all">전체</string>

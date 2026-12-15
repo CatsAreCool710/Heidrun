@@ -1057,6 +1057,7 @@
     <string name="chat_ban_type_domain">Dominio</string>
     <string name="chat_react_custom">Reazione personalizzata</string>
     <string name="chat_react_custom_hint">Emoji o parola</string>
+    <string name="chat_react_no_room">Questa emoji non entra nella reazione.</string>
     <string name="chat_react_send">Reagisci</string>
     <string name="chat_reactions_title">Reazioni</string>
     <string name="chat_reactions_all">Tutte</string>

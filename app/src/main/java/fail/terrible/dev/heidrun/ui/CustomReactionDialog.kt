@@ -58,14 +58,16 @@ internal fun CustomReactionDialog(
 ) {
     var reactionText by remember(key) { mutableStateOf("") }
     var pickingEmoji by remember(key) { mutableStateOf(false) }
+    // An emoji picked that wouldn't fit, said in the field until it changes.
+    var noRoom by remember(key) { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
     // In the field to start with, and back in it once the picker closes, to send or add to it.
     LaunchedEffect(key, pickingEmoji) { if (!pickingEmoji) runCatching { focusRequester.requestFocus() } }
     if (pickingEmoji) {
         EmojiPickerSheet(
             onPick = { e ->
-                // Left out where it would go past the limit, rather than cut in two.
-                if (reactionText.length + e.length <= REACTION_MAX) reactionText += e
+                // Left out where it would go past the limit, rather than cut in two, and said.
+                if (reactionText.length + e.length <= REACTION_MAX) reactionText += e else noRoom = true
                 pickingEmoji = false
             },
             onDismiss = { pickingEmoji = false },
@@ -91,11 +93,13 @@ internal fun CustomReactionDialog(
         KitField(
             value = reactionText,
             // A reaction is a label, not a reply.
-            onValueChange = { reactionText = it.replace("\n", "") },
+            onValueChange = { reactionText = it.replace("\n", ""); noRoom = false },
             label = reactionLabel,
             modifier = Modifier.focusRequester(focusRequester),
             required = true,
-            error = if (tried && reactionText.isBlank()) stringResource(R.string.kit_needed, reactionLabel) else null,
+            error = if (tried && reactionText.isBlank()) stringResource(R.string.kit_needed, reactionLabel)
+                else if (noRoom) stringResource(R.string.chat_react_no_room) else null,
+            announceError = noRoom,
             maxLength = REACTION_MAX,
             imeAction = ImeAction.Send,
             onImeAction = { send() },

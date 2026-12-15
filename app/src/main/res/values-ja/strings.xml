@@ -1057,6 +1057,7 @@
     <string name="chat_ban_type_domain">ドメイン</string>
     <string name="chat_react_custom">カスタムリアクション</string>
     <string name="chat_react_custom_hint">絵文字または単語</string>
+    <string name="chat_react_no_room">この絵文字はリアクションに入りきりません。</string>
     <string name="chat_react_send">リアクション</string>
     <string name="chat_reactions_title">リアクション</string>
     <string name="chat_reactions_all">すべて</string>

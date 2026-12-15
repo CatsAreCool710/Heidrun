@@ -1061,6 +1061,7 @@
     <string name="chat_ban_type_domain">Domain</string>
     <string name="chat_react_custom">Custom reaction</string>
     <string name="chat_react_custom_hint">Emoji or word</string>
+    <string name="chat_react_no_room">No room for that emoji in the reaction.</string>
     <string name="chat_react_send">React</string>
     <string name="chat_reactions_title">Reactions</string>
     <string name="chat_reactions_all">All</string>

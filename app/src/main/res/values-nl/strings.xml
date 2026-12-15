@@ -1057,6 +1057,7 @@
     <string name="chat_ban_type_domain">Domein</string>
     <string name="chat_react_custom">Eigen reactie</string>
     <string name="chat_react_custom_hint">Emoji of woord</string>
+    <string name="chat_react_no_room">Er is geen ruimte voor deze emoji in de reactie.</string>
     <string name="chat_react_send">Reageren</string>
     <string name="chat_reactions_title">Reacties</string>
     <string name="chat_reactions_all">Alle</string>

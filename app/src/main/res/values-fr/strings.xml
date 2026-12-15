@@ -94,7 +94,7 @@
     <string name="section_ircv3_history">Historique du serveur</string>
     <string name="section_file_transfers">Transferts de fichiers</string>
     <string name="setting_colorise_nicks">Coloriser les pseudos</string>
-    <string name="setting_own_nick_colour_title">Couleur de ton pseudo</string>
+    <string name="setting_own_nick_colour_title">Couleur de votre pseudo</string>
     <string name="setting_own_nick_colour_auto">Automatique</string>
     <string name="setting_own_nick_colour_custom">Personnalisé</string>
     <string name="setting_own_nick_colour_pick">Choisir une couleur</string>

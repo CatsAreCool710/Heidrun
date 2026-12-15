@@ -316,6 +316,15 @@ internal fun foldPresence(items: List<DisplayItem>, shown: Set<Long>, minRun: In
 }
 
 /**
+ * The ids in [ids], art blocks shown as text or folded rows opened, as they are now. Read on each
+ * pass, not remembered against the list: it's changed in place, so a remember keyed on it would
+ * keep the first set, and pressing Show as text or a folded row would do nothing.
+ */
+@Composable
+internal fun shownIds(ids: androidx.compose.runtime.snapshots.SnapshotStateList<Long>): Set<Long> =
+    ids.toSet()
+
+/**
  * Builds the [DisplayItem] list for the chat LazyColumn, merging consecutive art lines into one
  * [DisplayItem.Art]. Phase 1 detects blocks with string operations only, keyed on the message
  * list. Phase 2 measures each block once and scales it to the pane width, so resizing costs no

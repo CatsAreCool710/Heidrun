@@ -347,7 +347,7 @@ internal fun ChatMessagesPane(
                 availableWidthPx = motdAvailableWidthPx,
                 style = motdStyle,
                 artDetectionEnabled = state.settings.artDetectionEnabled,
-                shownAsText = remember(artShownAsText) { artShownAsText.toSet() },
+                shownAsText = shownIds(artShownAsText),
             )
             // Final guard: drop any item whose key duplicates an earlier one. This
             // should already be impossible (UiMessage ids are AtomicLong-generated and
@@ -357,7 +357,7 @@ internal fun ChatMessagesPane(
             // cheaper than a crash. List traversal here is O(n) and runs only when
             // displayItems changes (i.e. once per buffer mutation), not per frame.
             val groupPresence = state.settings.groupPresence
-            val presenceShownSet = remember(presenceShown) { presenceShown.toSet() }
+            val presenceShownSet = shownIds(presenceShown)
             val displayItems = remember(rawDisplayItems, groupPresence, presenceShownSet) {
                 (if (groupPresence) foldPresence(rawDisplayItems, presenceShownSet) else rawDisplayItems)
                     .distinctBy { it.key }

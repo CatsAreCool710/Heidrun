@@ -142,6 +142,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A file being received over DCC stayed in progress until you cancelled it when the sender's connection died without closing, as when their phone lost its signal. After two minutes with nothing arriving, the transfer now fails and says why.
 - Sending a file again to the same person over DCC, after the first send of it ended, made it two transfers that Heidrun couldn't tell apart: cancelling or clearing one could act on the other, and the second's progress could show on the first.
 - When you asked someone to resume a file over DCC, an answer from someone with the same nick on another network was taken as theirs, so the file could be continued from the wrong place and come out wrong. Only an answer from the network you asked on is taken now.
+- Show as text on a block of art, and activating a line of grouped joins, parts and quits to show each one, did nothing. Both open the lines now.
 ### Security
 - In a script's view, a message, nick or other text from someone else that the script showed in quotes could end the quote and add buttons and pictures of its own: a button that ran any script's command with what they chose, a picture fetched from their own address. It's shown as text now, as it was sent.
 - A DCC offer you accepted, or one accepted for you from someone on your trusted list, was connected to at whatever port the sender named, such as port 80 of your router's web page. An offer naming a port below 1024, where no DCC client listens, is refused now.

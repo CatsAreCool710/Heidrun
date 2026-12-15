@@ -45,6 +45,12 @@ class NotificationHelper(private val ctx: Context) {
     private fun post(id: Int, notification: Notification) = post(null, id, notification)
 
     companion object {
+        /**
+         * The people whose notice is shown in another buffer, by that buffer's tag: their
+         * notification is their own conversation's, and goes when the notice is read where it is.
+         */
+        private val noticesShownIn = java.util.concurrent.ConcurrentHashMap<String, MutableSet<String>>()
+
         /** Android's own vibration for a notification, as its category gives when none is set. */
         private val DEFAULT_VIBRATION = longArrayOf(0, 250, 250, 250)
 
@@ -783,6 +789,8 @@ class NotificationHelper(private val ctx: Context) {
      */
     fun cancelBuffer(networkId: String, buffer: String) {
         val tag = notifTagFor(networkId, buffer)
+        // Notices read here, whose notifications are their senders'.
+        noticesShownIn.remove(tag)?.forEach { cancelBuffer(networkId, it) }
         // A pushed message whose network was not known is tagged with an empty network id.
         val pushTag = notifTagFor("", buffer)
         lastPosts.remove(tag)
@@ -794,6 +802,19 @@ class NotificationHelper(private val ctx: Context) {
                 if (t == tag || t.equals(pushTag, ignoreCase = true)) mgr.cancel(t, sbn.id)
             }
         }
+    }
+
+    /**
+     * [sender]'s notice, notified as their conversation, is shown in [shownIn]: reading that
+     * clears their notification, unless they've written to you since ([sentDirectly]).
+     */
+    fun noticeShownIn(networkId: String, shownIn: String, sender: String) {
+        noticesShownIn.computeIfAbsent(notifTagFor(networkId, shownIn)) { java.util.concurrent.ConcurrentHashMap.newKeySet() }.add(sender)
+    }
+
+    /** [sender]'s notification now has a message of their own, read in their conversation. */
+    fun sentDirectly(sender: String) {
+        for (senders in noticesShownIn.values) senders.remove(sender)
     }
 
     /** A broadcast to [NotificationReplyReceiver] that runs [action] on [buffer]. */

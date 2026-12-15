@@ -1850,6 +1850,11 @@ internal fun IrcViewModel.append(
                 // A false return means a Web Push already alerted for this message
                 val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, vibrate = vibrateAnyway) }
                     .getOrDefault(false)
+                // A notice shown elsewhere: its notification goes when it's read there.
+                if (posted) runCatching {
+                    if (noticeSender == null) notifier.sentDirectly(bufferForNotif)
+                    else if (noticeSender != bufferName) notifier.noticeShownIn(netId, bufferName, noticeSender)
+                }
                 if (posted && ownSound) playAlertSound(AppSound.PRIVATE, from)
                 if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity, private = true) }

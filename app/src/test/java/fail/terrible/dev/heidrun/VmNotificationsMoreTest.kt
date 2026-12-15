@@ -367,6 +367,40 @@ class VmNotificationsMoreTest : VmTest() {
     }
 
     @Test
+    fun readingAPersonsNoticeWhereItsShownClearsItsNotification() {
+        val h = app()
+        h.hear(":carol!c@h PRIVMSG me :hello")
+        h.look("carol")
+        h.background()
+        h.hear(":bob!b@h NOTICE me :what's your address?")
+        h.waitFor { h.conversation("bob") != null }
+        // Back in Heidrun, read in carol's conversation, where it was shown.
+        AppVisibility.isForeground = true
+        AppVisibility.isActivityStarted = true
+        h.look("*server*")
+        h.look("carol")
+        h.waitFor { h.conversation("bob") == null }
+    }
+
+    @Test
+    fun aPrivateMessageAfterTheNoticeKeepsItsNotification() {
+        val h = app()
+        h.hear(":carol!c@h PRIVMSG me :hello")
+        h.look("carol")
+        h.background()
+        h.hear(":bob!b@h NOTICE me :what's your address?")
+        h.hear(":bob!b@h PRIVMSG me :and your phone?")
+        h.waitFor { h.conversation("bob") != null }
+        AppVisibility.isForeground = true
+        AppVisibility.isActivityStarted = true
+        h.look("*server*")
+        h.look("carol")
+        h.hear(":srv NOTICE me :settled")
+        // bob's message isn't read yet: his conversation is.
+        assertTrue(h.conversation("bob") != null)
+    }
+
+    @Test
     fun aLostConnectionSoundsOnceWhenHeidrunPlaysItsOwnSoundInTheBackground() {
         val h = app { copy(appSoundsEnabled = true, appSoundsInBackground = true, keepAliveInBackground = true) }
         KeepAliveService.isRunning = true

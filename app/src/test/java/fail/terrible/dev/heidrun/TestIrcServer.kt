@@ -309,6 +309,17 @@ internal class IrcTestHarness(
 
     fun <T> run(block: suspend () -> T): T = runBlocking { block() }
 
+    /**
+     * Every line the client has sent, once all it had queued has reached the server, for a test
+     * that something wasn't sent. A marker goes last, in the lane that waits for every other.
+     */
+    fun allSent(): List<String> {
+        val marker = "MARKER sent-${System.nanoTime()}"
+        run { client.sendBackground(marker) }
+        waitFor { server.pending().any { it == marker } }
+        return server.pending().filter { !it.startsWith("MARKER sent-") }
+    }
+
     fun close() {
         scope.cancel()
         client.forceClose()

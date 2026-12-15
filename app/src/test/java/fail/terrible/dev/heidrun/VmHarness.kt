@@ -154,6 +154,19 @@ internal class VmHarness(
         return (from + untagged + "\r\n").toByteArray(Charsets.UTF_8).size
     }
 
+    /**
+     * Every line the app has sent, once all it had queued has reached the server, for a test that
+     * something wasn't sent: waiting for what the app has read can't show that. A marker goes last,
+     * in the lane that waits for every other, and is waited for, as lines go out in order.
+     */
+    fun allSent(): List<String> {
+        shadowOf(Looper.getMainLooper()).idle()
+        val marker = "MARKER sent-${System.nanoTime()}"
+        suspending { vm.runtimes[netId]!!.client.sendBackground(marker) }
+        waitFor { server.pending().any { it == marker } }
+        return server.pending().filter { !it.startsWith("MARKER sent-") }
+    }
+
     /** The notifications posted now, each as its title and text. */
     fun notifications(): List<String> =
         shadowOf(ctx.getSystemService(android.app.NotificationManager::class.java)).allNotifications.map { n ->

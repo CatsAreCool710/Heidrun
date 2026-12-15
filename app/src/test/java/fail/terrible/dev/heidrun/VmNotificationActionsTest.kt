@@ -35,8 +35,8 @@ class VmNotificationActionsTest : VmTest() {
         val h = app()
         // From someone else's invite: one channel name, or nothing at all.
         for (name in listOf("#a,#b", "#a 0", "#a\r\nQUIT", "bob", "", "0")) h.vm.joinFromNotification(h.netId, name)
-        h.hear(":srv NOTICE me :settled")
-        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("JOIN") || it == "QUIT" })
+        val sent = h.allSent()
+        assertTrue(sent.toString(), sent.none { it.startsWith("JOIN") || it == "QUIT" })
     }
 
     @Test

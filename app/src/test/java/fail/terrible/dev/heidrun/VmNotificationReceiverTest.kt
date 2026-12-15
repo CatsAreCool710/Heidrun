@@ -163,8 +163,7 @@ class VmNotificationReceiverTest : VmTest() {
         val n = h.messaged()
         h.deliver(h.reply(n), typed = "   ")
         h.deliver(h.reply(n))
-        h.settled()
-        assertTrue(h.server.pending().none { it.startsWith("PRIVMSG") })
+        assertTrue(h.allSent().none { it.startsWith("PRIVMSG") })
         assertTrue(h.notifications().any { "are you there" in it })
     }
 
@@ -218,8 +217,7 @@ class VmNotificationReceiverTest : VmTest() {
                 .putExtra(NotificationHelper.EXTRA_NETWORK_ID, h.netId)
                 .putExtra(NotificationHelper.EXTRA_FROM, nick))
         }
-        h.settled()
-        assertTrue(h.server.pending().none { it.startsWith("ACCEPT") })
+        assertTrue(h.allSent().none { it.startsWith("ACCEPT") })
     }
 
     @Test

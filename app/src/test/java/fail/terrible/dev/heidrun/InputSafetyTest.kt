@@ -107,8 +107,7 @@ class InputSafetyTest {
         for (i in 1..6) h.server.send(":n$i!u@h PRIVMSG me :\u0001VERSION\u0001")
         for (i in 1..4) h.server.expect { it.startsWith("NOTICE n$i ") }
         h.sync("after the flood")
-        Thread.sleep(300)
-        assertFalse(h.server.pending().any { it.startsWith("NOTICE n5 ") || it.startsWith("NOTICE n6 ") })
+        assertFalse(h.allSent().any { it.startsWith("NOTICE n5 ") || it.startsWith("NOTICE n6 ") })
     }
 
     @Test

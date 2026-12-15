@@ -59,16 +59,13 @@ import fail.terrible.dev.heidrun.ui.kit.focusHighlight
 internal data class SwitcherEntry(val key: String, val name: String, val network: String, val unread: String?)
 
 /**
- * Go to conversation (Ctrl+K): type part of a name, and the list narrows; Enter goes to the
- * first match. The number of matches is read once typing pauses.
+ * Go to conversation (Ctrl+K): type part of a name, and the list narrows, closest first; Enter
+ * goes to the first match. The number of matches is read once typing pauses.
  */
 @Composable
 internal fun QuickSwitcher(entries: List<SwitcherEntry>, onPick: (String) -> Unit, onDismiss: () -> Unit) {
     var query by remember { mutableStateOf("") }
-    val matches = remember(query, entries) {
-        if (query.isBlank()) entries
-        else entries.filter { it.name.contains(query, ignoreCase = true) || it.network.contains(query, ignoreCase = true) }
-    }
+    val matches = remember(query, entries) { switcherMatches(entries, query) }
     val count = stringResource(R.string.settings_search_count, matches.size)
     // The search field has focus, and the matches are a list of their own.
     InfoDialog(
@@ -114,4 +111,26 @@ internal fun QuickSwitcher(entries: List<SwitcherEntry>, onPick: (String) -> Uni
             }
         }
     }
+}
+
+/**
+ * The conversations in [entries] that [query] matches, closest first, so Enter goes where you
+ * meant: the name itself, with or without its # (#linux before #linux-offtopic), then names that
+ * start with it, then names that have it inside, then those whose network's name has it. Each
+ * group keeps the drawer's order. Spaces around [query], as a keyboard adds, are ignored.
+ */
+internal fun switcherMatches(entries: List<SwitcherEntry>, query: String): List<SwitcherEntry> {
+    val q = query.trim()
+    if (q.isEmpty()) return entries
+    fun rank(e: SwitcherEntry): Int? {
+        val bare = e.name.trimStart('#', '&', '!', '+')
+        return when {
+            e.name.equals(q, ignoreCase = true) || bare.equals(q, ignoreCase = true) -> 0
+            e.name.startsWith(q, ignoreCase = true) || bare.startsWith(q, ignoreCase = true) -> 1
+            e.name.contains(q, ignoreCase = true) -> 2
+            e.network.contains(q, ignoreCase = true) -> 3
+            else -> null
+        }
+    }
+    return entries.mapNotNull { e -> rank(e)?.let { e to it } }.sortedBy { it.second }.map { it.first }
 }

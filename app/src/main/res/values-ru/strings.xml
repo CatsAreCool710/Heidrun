@@ -1475,6 +1475,8 @@
     <string name="ircop_wallops">WALLOPS</string>
     <string name="ircop_globops">GLOBOPS</string>
     <string name="ircop_locops">LOCOPS</string>
+    <string name="ircop_sends">Будет отправлено на сервер: %1$s.</string>
+    <string name="ircop_sent">Отправлено: %1$s</string>
     <string name="ircop_admin">ADMIN</string>
     <string name="ircop_motd">MOTD</string>
     <string name="ircop_links">Ссылки</string>

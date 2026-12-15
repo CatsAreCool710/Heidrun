@@ -61,10 +61,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
+import fail.terrible.dev.heidrun.ui.kit.ConfirmDialog
 import fail.terrible.dev.heidrun.ui.kit.FieldKind
 import fail.terrible.dev.heidrun.ui.kit.Heading
 import fail.terrible.dev.heidrun.ui.kit.KitButton
 import fail.terrible.dev.heidrun.ui.kit.KitField
+import fail.terrible.dev.heidrun.ui.kit.LocalFeedback
 
 /** The IRC operator tools for [netName]. Commands go out through [onSend]; [onDismiss] closes the sheet. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -106,6 +108,25 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
             var opDuration by remember { mutableStateOf("") }
             var opServer by remember { mutableStateOf("") }
             var opMessage by remember { mutableStateOf("") }
+            // Each send says what went, and closes the sheet: the server's answer is in the chat,
+            // and a second tap can't send it twice. What's hard to undo is asked first.
+            val feedback = LocalFeedback.current
+            val res = androidx.compose.ui.platform.LocalContext.current.resources
+            fun send(command: String) {
+                onSend(command)
+                feedback(res.getString(R.string.ircop_sent, command))
+                onDismiss()
+            }
+            var asking by remember { mutableStateOf<Pair<String, String>?>(null) }
+            asking?.let { (label, command) ->
+                ConfirmDialog(
+                    title = label,
+                    body = stringResource(R.string.ircop_sends, command),
+                    confirmLabel = label,
+                    onConfirm = { asking = null; send(command) },
+                    onDismiss = { asking = null },
+                )
+            }
 
             // Target / Reason fields
             Heading(stringResource(R.string.chat_target_label), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
@@ -143,50 +164,52 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                KitButton(label = stringResource(R.string.ircop_kill), onClick = {
+                val killLabel = stringResource(R.string.ircop_kill)
+                KitButton(label = killLabel, onClick = {
                         val t = opTarget.trim()
                         if (t.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
-                            onSend("/kill $t $r")
-                            onDismiss()
+                            asking = killLabel to "/kill $t $r"
                         }
                     }, enabled = opTarget.isNotBlank(), style = ButtonStyle.FILLED)
-                KitButton(label = stringResource(R.string.ircop_kline), onClick = {
+                val klineLabel = stringResource(R.string.ircop_kline)
+                KitButton(label = klineLabel, onClick = {
                         val t = opTarget.trim(); val d = opDuration.trim()
                         if (t.isNotBlank() && d.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
-                            onSend("/kline $t $d $r")
-                            onDismiss()
+                            asking = klineLabel to "/kline $t $d $r"
                         }
                     }, enabled = canLine)
-                KitButton(label = stringResource(R.string.ircop_zline), onClick = {
+                val zlineLabel = stringResource(R.string.ircop_zline)
+                KitButton(label = zlineLabel, onClick = {
                         val t = opTarget.trim(); val d = opDuration.trim()
                         if (t.isNotBlank() && d.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
-                            onSend("/zline $t $d $r")
-                            onDismiss()
+                            asking = zlineLabel to "/zline $t $d $r"
                         }
                     }, enabled = canLine)
-                KitButton(label = stringResource(R.string.ircop_gline), onClick = {
+                val glineLabel = stringResource(R.string.ircop_gline)
+                KitButton(label = glineLabel, onClick = {
                         val t = opTarget.trim(); val d = opDuration.trim()
                         if (t.isNotBlank() && d.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
-                            onSend("/gline $t $d $r")
-                            onDismiss()
+                            asking = glineLabel to "/gline $t $d $r"
                         }
                     }, enabled = canLine)
-                KitButton(label = stringResource(R.string.ircop_shun), onClick = {
+                val shunLabel = stringResource(R.string.ircop_shun)
+                KitButton(label = shunLabel, onClick = {
                         val t = opTarget.trim(); val d = opDuration.trim()
                         if (t.isNotBlank() && d.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
-                            onSend("/shun $t $d $r")
+                            asking = shunLabel to "/shun $t $d $r"
                         }
                     }, enabled = canLine)
-                KitButton(label = stringResource(R.string.ircop_dline), onClick = {
+                val dlineLabel = stringResource(R.string.ircop_dline)
+                KitButton(label = dlineLabel, onClick = {
                         val t = opTarget.trim(); val d = opDuration.trim()
                         if (t.isNotBlank() && d.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
-                            onSend("/dline $t $d $r")
+                            asking = dlineLabel to "/dline $t $d $r"
                         }
                     }, enabled = canLine)
             }
@@ -206,11 +229,11 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
             ) {
                 KitButton(label = stringResource(R.string.ircop_sajoin), onClick = {
                         val t = opTarget.trim(); val ch = opServer.trim()
-                        if (t.isNotBlank() && ch.isNotBlank()) onSend("/sajoin $t $ch")
+                        if (t.isNotBlank() && ch.isNotBlank()) send("/sajoin $t $ch")
                     }, enabled = opTarget.isNotBlank() && opServer.isNotBlank(), style = ButtonStyle.FILLED)
                 KitButton(label = stringResource(R.string.ircop_sapart), onClick = {
                         val t = opTarget.trim(); val ch = opServer.trim()
-                        if (t.isNotBlank() && ch.isNotBlank()) onSend("/sapart $t $ch")
+                        if (t.isNotBlank() && ch.isNotBlank()) send("/sapart $t $ch")
                     }, enabled = opTarget.isNotBlank() && opServer.isNotBlank())
             }
 
@@ -227,9 +250,9 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                KitButton(label = stringResource(R.string.ircop_wallops), onClick = { if (opMessage.isNotBlank()) onSend("/wallops ${opMessage.trim()}") }, enabled = opMessage.isNotBlank(), style = ButtonStyle.FILLED)
-                KitButton(label = stringResource(R.string.ircop_globops), onClick = { if (opMessage.isNotBlank()) onSend("/globops ${opMessage.trim()}") }, enabled = opMessage.isNotBlank())
-                KitButton(label = stringResource(R.string.ircop_locops), onClick = { if (opMessage.isNotBlank()) onSend("/locops ${opMessage.trim()}") }, enabled = opMessage.isNotBlank())
+                KitButton(label = stringResource(R.string.ircop_wallops), onClick = { if (opMessage.isNotBlank()) send("/wallops ${opMessage.trim()}") }, enabled = opMessage.isNotBlank(), style = ButtonStyle.FILLED)
+                KitButton(label = stringResource(R.string.ircop_globops), onClick = { if (opMessage.isNotBlank()) send("/globops ${opMessage.trim()}") }, enabled = opMessage.isNotBlank())
+                KitButton(label = stringResource(R.string.ircop_locops), onClick = { if (opMessage.isNotBlank()) send("/locops ${opMessage.trim()}") }, enabled = opMessage.isNotBlank())
             }
 
             HorizontalDivider()

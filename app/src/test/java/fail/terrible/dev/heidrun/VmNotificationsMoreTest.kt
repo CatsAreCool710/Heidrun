@@ -386,6 +386,36 @@ class VmNotificationsMoreTest : VmTest() {
         }
     }
 
+    /** A private message in the background with Heidrun playing its own sound, the ringer at [ringer]: whether the phone vibrated. */
+    private fun vibratesWithOwnSound(ringer: Int): Boolean {
+        val h = app { copy(appSoundsEnabled = true, appSoundsInBackground = true, keepAliveInBackground = true) }
+        KeepAliveService.isRunning = true
+        try {
+            h.ctx.getSystemService(android.media.AudioManager::class.java).ringerMode = ringer
+            val vibrator = shadowOf(h.ctx.getSystemService(android.os.Vibrator::class.java))
+            h.background()
+            h.hear(":alice!a@h PRIVMSG me :are you there")
+            h.waitFor { h.conversation("alice") != null }
+            assertTrue(h.played(AppSound.PRIVATE))
+            return vibrator.vibrationAttributesFromLastVibration != null || vibrator.audioAttributesFromLastVibration != null
+        } finally {
+            KeepAliveService.isRunning = false
+        }
+    }
+
+    @Test
+    fun withHeidrunsOwnSoundAMessageStillVibratesOnVibrate() {
+        // Posted without a sound, as Heidrun plays its own; the vibration Android gives it on
+        // vibrate is Heidrun's to give too.
+        assertTrue(vibratesWithOwnSound(android.media.AudioManager.RINGER_MODE_VIBRATE))
+    }
+
+    @Test
+    fun withHeidrunsOwnSoundAMessageDoesntVibrateWhereItsCategoryWouldnt() {
+        // Its category doesn't vibrate, and the phone isn't on vibrate.
+        assertFalse(vibratesWithOwnSound(android.media.AudioManager.RINGER_MODE_NORMAL))
+    }
+
     @Test
     fun aRepeatSoundsAsTheFirstAlertDid() {
         val h = app(settings = { copy(repeatAlerts = 1, appSoundsEnabled = true, appSoundsInBackground = true, keepAliveInBackground = true) })

@@ -1830,6 +1830,9 @@ internal fun IrcViewModel.append(
         val ownSound = inApp || backgroundSoundsOn()
         // Do not disturb: the notification still comes, without sound, vibration or repeats.
         val postSilent = ownSound || dndQuiet
+        // Posted silently for Heidrun's own sound in the background, it still vibrates as Android
+        // would have for it.
+        val vibrateAnyway = ownSound && !inApp && !dndQuiet
         when {
             // Errors: opt-in per network, dedicated error notification, never a chat ping.
             isError -> {
@@ -1842,7 +1845,7 @@ internal fun IrcViewModel.append(
             senderNotifyIgnored || isBufferMuted(bufferKey) -> { /* intentionally silent */ }
             isPrivate && st.settings.notifyOnPrivateMessages -> {
                 // A false return means a Web Push already alerted for this message
-                val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent) }
+                val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, vibrate = vibrateAnyway) }
                     .getOrDefault(false)
                 if (posted && ownSound) playAlertSound(AppSound.PRIVATE, from)
                 if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {
@@ -1853,7 +1856,7 @@ internal fun IrcViewModel.append(
             // Not a private message: each one counts as a highlight, and with Private messages
             // off it would notify here, as a mention.
             effectiveHighlight && !isPrivate && st.settings.notifyOnHighlights -> {
-                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, word = mentionSound == AppSound.HIGHLIGHT_WORD) }
+                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, word = mentionSound == AppSound.HIGHLIGHT_WORD, vibrate = vibrateAnyway) }
                     .getOrDefault(false)
                 if (posted && ownSound && st.settings.playSoundOnHighlight) playAlertSound(mentionSound, from)
                 if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {
@@ -1864,7 +1867,7 @@ internal fun IrcViewModel.append(
             }
             // A channel set to notify for every message: someone else's line that isn't a mention.
             !isPrivate && from != null && !isFromMe && channelPrefsFor(bufferKey).notifyAll -> {
-                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, true, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, channelId = fail.terrible.dev.heidrun.NotificationHelper.CH_CHANNEL_MESSAGES) }
+                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, true, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, channelId = fail.terrible.dev.heidrun.NotificationHelper.CH_CHANNEL_MESSAGES, vibrate = vibrateAnyway) }
                     .getOrDefault(false)
                 if (posted && ownSound) playAlertSound(AppSound.MESSAGE, from)
             }

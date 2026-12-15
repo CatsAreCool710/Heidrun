@@ -111,7 +111,8 @@ internal fun IrcViewModel.alert(
     // With Play sounds in the background on, the in-app sound, as you've set it, rather than the category's.
     val ownSound = inAppSound && event.sound != null && backgroundSoundsOn()
     if (ownSound) event.sound?.let { playAppSound(it, detail) }
-    if (notify) runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = ownSound || sounded) }
+    // Silent for Heidrun's sound, but vibrating as Android would have for it.
+    if (notify) runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = ownSound || sounded, vibrate = ownSound || sounded) }
 }
 
 /** Alerts that notify while Heidrun is open too, with While you're using Heidrun on. */

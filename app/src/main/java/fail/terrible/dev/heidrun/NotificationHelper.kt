@@ -45,6 +45,9 @@ class NotificationHelper(private val ctx: Context) {
     private fun post(id: Int, notification: Notification) = post(null, id, notification)
 
     companion object {
+        /** Android's own vibration for a notification, as its category gives when none is set. */
+        private val DEFAULT_VIBRATION = longArrayOf(0, 250, 250, 250)
+
         /**
          * Nicks let through Do not disturb. Their conversation notifications mark the sender
          * important, which Android uses for priority conversations.
@@ -316,6 +319,37 @@ class NotificationHelper(private val ctx: Context) {
         }
     }
 
+    /**
+     * Vibrates as Android would have for a notification in [channelId], posted silently as Heidrun
+     * plays the sound itself: as the category is set, or, on vibrate, as any category with a
+     * sound does. Nothing with the phone silent, the category off or quieter than default.
+     */
+    private fun vibrateAsCategory(channelId: String) {
+        val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+        if (!nm.areNotificationsEnabled()) return
+        val ch = nm.getNotificationChannel(channelId) ?: return
+        if (ch.importance < NotificationManager.IMPORTANCE_DEFAULT) return
+        val ringer = ctx.getSystemService(android.media.AudioManager::class.java)?.ringerMode ?: return
+        val pattern = when {
+            ringer == android.media.AudioManager.RINGER_MODE_SILENT -> return
+            ch.shouldVibrate() -> ch.vibrationPattern?.takeIf { it.isNotEmpty() } ?: DEFAULT_VIBRATION
+            ringer == android.media.AudioManager.RINGER_MODE_VIBRATE && ch.sound != null -> DEFAULT_VIBRATION
+            else -> return
+        }
+        runCatching {
+            val effect = android.os.VibrationEffect.createWaveform(pattern, -1)
+            if (Build.VERSION.SDK_INT >= 33) {
+                val v = ctx.getSystemService(android.os.VibratorManager::class.java)?.defaultVibrator ?: return
+                v.vibrate(effect, android.os.VibrationAttributes.Builder().setUsage(android.os.VibrationAttributes.USAGE_NOTIFICATION).build())
+            } else {
+                @Suppress("DEPRECATION")
+                val v = ctx.getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator ?: return
+                @Suppress("DEPRECATION")
+                v.vibrate(effect, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT).build())
+            }
+        }
+    }
+
     /** Makes the event alerts' categories (see AlertEvent), each with its own sound. */
     private fun ensureAlertChannels() {
         if (alertChannelsReady) return
@@ -344,8 +378,11 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     /** Posts an event alert; see IrcViewModel.alert. */
-    /** [silent]: posted without its category's sound, when Heidrun plays its own (Play sounds in the background). */
-    internal fun notifyAlert(event: AlertEvent, networkId: String, buffer: String?, title: String, text: String, key: String, join: String?, silent: Boolean = false) {
+    /**
+     * [silent]: posted without its category's sound, when Heidrun plays its own (Play sounds in
+     * the background); [vibrate] then still vibrates as the category would.
+     */
+    internal fun notifyAlert(event: AlertEvent, networkId: String, buffer: String?, title: String, text: String, key: String, join: String?, silent: Boolean = false, vibrate: Boolean = false) {
         ensureChannels()
         ensureAlertChannels()
         val builder = NotificationCompat.Builder(ctx, versioned(event.channelId))
@@ -379,6 +416,7 @@ class NotificationHelper(private val ctx: Context) {
                 }
         }
         post(alertTag(event, networkId, key), NOTIF_ID_ALERT, builder.build())
+        if (vibrate) vibrateAsCategory(versioned(event.channelId))
     }
 
     /** Removes an event alert, such as an invite once joined. */
@@ -806,9 +844,10 @@ class NotificationHelper(private val ctx: Context) {
     /**
      * Post a highlight notification. Returns false when this message has already been notified.
      * [body] is the message without the sender, for the conversation view; [text] is the one-line
-     * fallback. A channel highlight is shown as a group conversation.
+     * fallback. A channel highlight is shown as a group conversation. [vibrate], with [silent] as
+     * Heidrun plays its own sound, still vibrates as its category would.
      */
-    fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, word: Boolean = false, channelId: String? = null): Boolean {
+    fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, word: Boolean = false, channelId: String? = null, vibrate: Boolean = false): Boolean {
         // One message, one ping: a Web Push and the live connection can both surface the
         // same message, and which of them fires depends on the bouncer's configuration.
         if (!fail.terrible.dev.heidrun.data.NotifiedMessages.claim(ctx, notifiedKey(networkId, buffer, msgAnchor))) return false
@@ -833,6 +872,7 @@ class NotificationHelper(private val ctx: Context) {
             silent = silent || loud != null,
         )
         if (loud != null) playOnStream(channelId, loud)
+        if (loud != null || vibrate) vibrateAsCategory(channelId)
         return true
     }
 
@@ -866,8 +906,12 @@ class NotificationHelper(private val ctx: Context) {
         post(nextNotifId(), builder.build())
     }
 
-    /** Post a private-message notification. Returns false when this message has already been notified. */
-    fun notifyPm(networkId: String, buffer: String, text: String, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false): Boolean {
+    /**
+     * Post a private-message notification. Returns false when this message has already been
+     * notified. [vibrate], with [silent] as Heidrun plays its own sound, still vibrates as its
+     * category would.
+     */
+    fun notifyPm(networkId: String, buffer: String, text: String, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, vibrate: Boolean = false): Boolean {
         // See notifyHighlight: the same message can arrive by push and by connection.
         if (!fail.terrible.dev.heidrun.data.NotifiedMessages.claim(ctx, notifiedKey(networkId, buffer, msgAnchor))) return false
         ensureChannels()
@@ -890,6 +934,7 @@ class NotificationHelper(private val ctx: Context) {
             silent = silent || loud != null,
         )
         if (loud != null) playOnStream(channelId, loud)
+        if (loud != null || vibrate) vibrateAsCategory(channelId)
         return true
     }
 
@@ -990,8 +1035,9 @@ class NotificationHelper(private val ctx: Context) {
     /**
      * Alert again for [buffer]'s conversation on [networkId], if it's still in the shade, as
      * the first alert sounded: with its category's sound and vibration, on Heidrun's volume
-     * where that's chosen, or with none when [silent], as Heidrun plays its own. Returns false
-     * when it isn't in the shade, which ends the repeats.
+     * where that's chosen, or with none when [silent], as Heidrun plays its own, but still
+     * vibrating as the category would. Returns false when it isn't in the shade, which ends the
+     * repeats.
      */
     fun realert(networkId: String, buffer: String, silent: Boolean = false): Boolean {
         val tag = notifTagFor(networkId, buffer)
@@ -1012,6 +1058,7 @@ class NotificationHelper(private val ctx: Context) {
             channelId = post.channelId
         }
         if (loud != null) playOnStream(channelId, loud)
+        if (silent || loud != null) vibrateAsCategory(channelId)
         fetchAvatars(tag, missing)
         return true
     }

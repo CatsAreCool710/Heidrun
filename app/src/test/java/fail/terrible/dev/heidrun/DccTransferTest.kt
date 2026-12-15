@@ -230,6 +230,28 @@ class DccTransferTest {
     }
 
     @Test
+    fun aSenderThatGoesQuietIsAFailureNotForeverInProgress() {
+        dcc.stallTimeoutMs = 1_000
+        val started = System.currentTimeMillis()
+        try {
+            runBlocking {
+                withTimeout(20_000) {
+                    dcc.receivePassive(
+                        offer = passiveOffer(1_000, "quiet.bin"), portMin = ports.first, portMax = ports.second,
+                        customFolderUri = null,
+                        // Some bytes, then nothing, with the connection left open, as when it died.
+                        onListening = { _, port, _, _ -> peer(port) { s -> s.getOutputStream().write(bytes(400)); Thread.sleep(8_000) } },
+                    ) { _, _ -> }
+                }
+            }
+            fail("a transfer that stopped was never ended")
+        } catch (e: java.io.IOException) {
+            assertTrue(e.toString(), e.message.orEmpty().contains("nothing arrived"))
+        }
+        assertTrue(System.currentTimeMillis() - started < 6_000)
+    }
+
+    @Test
     fun noMoreThanTheOfferedSizeIsSaved() {
         val path = receivePassive(passiveOffer(500, "capped.bin")) { s ->
             runCatching { s.getOutputStream().write(bytes(5_000)) }

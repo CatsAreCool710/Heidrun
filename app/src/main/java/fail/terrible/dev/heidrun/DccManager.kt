@@ -174,6 +174,13 @@ class DccManager(ctx: Context) {
     private val ctx: Context = ctx.applicationContext
 
     /**
+     * How long a file being received waits for its next bytes before it's taken as stalled, as
+     * when the sender's connection died without closing; without it, the transfer would show as
+     * in progress until cancelled.
+     */
+    internal var stallTimeoutMs: Int = 120_000
+
+    /**
      * Open an outbound TCP socket to [host]:[port], through [proxy] when it is enabled. The proxy
      * is passed per call so concurrent transfers on different networks can't race over it.
      */
@@ -1041,6 +1048,7 @@ class DccManager(ctx: Context) {
         sock.tcpNoDelay = true
         // Best-effort; some platforms cap or ignore this. Not fatal if it fails.
         runCatching { sock.receiveBufferSize = 1 * 1024 * 1024 }
+        sock.soTimeout = stallTimeoutMs
 
         // ACK width: 64 bits only for a file of 4 GB or more, as KVIrc does; irssi and HexChat
         // send 32 bits always, and their senders read 4 bytes, so a file of no given size gets
@@ -1092,7 +1100,11 @@ class DccManager(ctx: Context) {
                     val remaining = maxAccept - total
                     if (remaining <= 0L) break
                     val toRead = if (remaining < buf.size) remaining.toInt() else buf.size
-                    val n = inp.read(buf, 0, toRead)
+                    val n = try {
+                        inp.read(buf, 0, toRead)
+                    } catch (_: java.net.SocketTimeoutException) {
+                        throw IOException("DCC RECEIVE: nothing arrived for ${stallTimeoutMs / 1000} seconds, so the sender seems to be gone")
+                    }
                     if (n <= 0) break
 
                     // Hand the chunk to the writer. Copy because `buf` is reused next iter.

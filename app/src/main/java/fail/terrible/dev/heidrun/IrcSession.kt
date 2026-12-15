@@ -847,18 +847,18 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                         ?: config.username.takeIf { it.isNotBlank() && it != DEFAULT_USERNAME }
                         ?: config.nick
                     val authcid = withErgoDevice(config.effectiveAuthIdentity(baseAuthcid))
-                    // RFC 4616: PLAIN carries SASLprep'd values, same as SCRAM. Without
-                    // this a non-ASCII password whose keyboard emitted NFD authenticates
-                    // against an NFKC-normalised server verifier and fails with a bare 904.
-                    val prepped = try {
-                        SaslPrep.prepare(authcid) to SaslPrep.prepare(s.password)
-                    } catch (e: SaslPrepException) {
-                        out += IrcAction.EmitError(tr(R.string.session_sasl_prep_failed, e.message ?: ""))
+                    // Sent as typed. RFC 4616 has the server prepare both what it stores and what
+                    // it's given; Atheme, Anope, Ergo, ZNC and soju compare the password as it was
+                    // set, so a client's SASLprep would turn a correct one with a fullwidth digit
+                    // or a Roman numeral into a wrong one, and refuse a Hebrew word ending in digits.
+                    // Only a NUL can't go, as it would end its field early.
+                    if ('\u0000' in authcid || '\u0000' in s.password) {
+                        out += IrcAction.EmitError(tr(R.string.session_sasl_prep_failed, "NUL"))
                         out += IrcAction.Send("AUTHENTICATE *")
                         saslAbort(out)
                         return out
                     }
-                    val msg = "\u0000${prepped.first}\u0000${prepped.second}"
+                    val msg = "\u0000$authcid\u0000${s.password}"
                     val b64 = B64.encode(msg.toByteArray(Charsets.UTF_8))
                     out += chunkAuthenticate(b64)
                 }

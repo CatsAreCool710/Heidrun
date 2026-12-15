@@ -181,9 +181,20 @@ class IrcSessionSaslTest {
     }
 
     @Test
-    fun anAccountNameThatSaslprepRefusesStopsCleanly() {
-        // U+0007 is a control character, which SASLprep prohibits.
-        val s = session(SaslMechanism.PLAIN, authcid = "bad\u0007name")
+    fun plainSendsTheLoginAsTyped() {
+        // Servers compare PLAIN's password as it was set, so it isn't changed on the way: a
+        // Roman numeral four stays one, and a Hebrew word with digits after it is sent at all.
+        for (pw in listOf("pass\u2163", "\u05E9\u05DC\u05D5\u05DD123", "caf\u0065\u0301", "a\u00A0b")) {
+            val s = session(SaslMechanism.PLAIN, authcid = "acct", password = pw)
+            s.offered("PLAIN")
+            assertEquals(pw, listOf("AUTHENTICATE " + b64("\u0000acct\u0000$pw")), s.hear("AUTHENTICATE +").sent())
+        }
+    }
+
+    @Test
+    fun anAccountNameThatCantBeSentStopsCleanly() {
+        // A NUL would end the field early, and the rest be read as the password.
+        val s = session(SaslMechanism.PLAIN, authcid = "bad\u0000name")
         s.offered("PLAIN")
         val a = s.hear("AUTHENTICATE +")
         assertEquals(listOf("AUTHENTICATE *", "CAP END"), a.sent())

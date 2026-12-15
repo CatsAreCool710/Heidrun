@@ -975,7 +975,7 @@
     <string name="setting_keep_alive">接続を維持</string>
     <string name="setting_connect_on_boot">端末の再起動後に再接続</string>
     <string name="setting_connect_on_start">Heidrun の起動時に接続</string>
-    <string name="setting_connect_on_start_desc">\"起動時に接続\"がオンのネットワークは、Heidrun を開いたときに接続します。オフのときは自分で接続しますが、Android が Heidrun を終了したときに接続していたネットワークは、\"接続を維持\"がオンなら再接続します。</string>
+    <string name="setting_connect_on_start_desc">\"起動時に接続\"がオンのネットワークは、Heidrun を開いたときに接続します。オフのときは自分で接続します。どちらの場合も、Android が Heidrun を終了したときに接続していたネットワークは、\"接続を維持\"がオンなら再接続します。</string>
     <string name="setting_connect_on_boot_desc">端末の再起動後、アプリを開かずに\"起動時に接続\"がオンのネットワークへ再接続します。\"接続を維持\"が必要です。</string>
     <string name="setting_enable_dcc">DCCを有効化</string>
     <string name="setting_ctcp_replies">CTCP 要求に応答する</string>
@@ -1264,7 +1264,7 @@
     <string name="network_use_tls_label">TLSを使用</string>
     <string name="network_allow_plaintext">平文を許可</string>
     <string name="network_auto_connect_label">起動時に接続</string>
-    <string name="network_auto_connect_desc">Heidrun の起動時にこのネットワークに接続します。オフにしても今の接続は切れず、\"切断時に自動再接続\"がオンなら切断後に再接続します。</string>
+    <string name="network_auto_connect_desc">Heidrun の起動時にこのネットワークに接続します。オフにしても今の接続は切れず、\"切断時に自動再接続\"がオンなら切断後に、\"接続を維持\"がオンなら Android が Heidrun を終了した後に再接続します。</string>
     <string name="network_show_in_switcher_label">チャンネル切り替えに表示</string>
     <string name="network_auto_reconnect_label">切断時に自動再接続</string>
     <string name="network_bouncer_network_label">ネットワーク名 (任意)</string>

@@ -975,7 +975,7 @@
     <string name="setting_keep_alive">Підтримувати з\'єднання активним</string>
     <string name="setting_connect_on_boot">Перепідключатися після перезавантаження</string>
     <string name="setting_connect_on_start">Підключатися під час запуску Heidrun</string>
-    <string name="setting_connect_on_start_desc">Мережі з увімкненим \"Підключатися під час запуску застосунку\" підключаються, коли ви відкриваєте Heidrun. Якщо вимкнено, підключайте їх самі, крім тих, що були підключені, коли Android закрив Heidrun: вони повернуться, якщо увімкнено \"Підтримувати з\'єднання активним\".</string>
+    <string name="setting_connect_on_start_desc">Мережі з увімкненим \"Підключатися під час запуску застосунку\" підключаються, коли ви відкриваєте Heidrun. Якщо вимкнено, підключайте їх самі. В обох випадках мережі, що були підключені, коли Android закрив Heidrun, повернуться, якщо увімкнено \"Підтримувати з\'єднання активним\".</string>
     <string name="setting_connect_on_boot_desc">Після перезавантаження пристрою повторно підключає мережі з увімкненим \"Підключатися під час запуску застосунку\", не відкриваючи додаток. Потрібно \"Підтримувати з\'єднання активним\".</string>
     <string name="setting_enable_dcc">Увімкнути DCC</string>
     <string name="setting_ctcp_replies">Відповідати на запити CTCP</string>
@@ -1264,7 +1264,7 @@
     <string name="network_use_tls_label">Використовувати TLS</string>
     <string name="network_allow_plaintext">Дозволити незахищений відкритий текст</string>
     <string name="network_auto_connect_label">Підключатися під час запуску застосунку</string>
-    <string name="network_auto_connect_desc">Підключає цю мережу під час запуску Heidrun. Вимкнення не розриває наявне з\'єднання: після обриву воно відновиться, якщо увімкнено \"Перепідключатися після відключення\".</string>
+    <string name="network_auto_connect_desc">Підключає цю мережу під час запуску Heidrun. Вимкнення не розриває наявне з\'єднання: воно відновиться після обриву, якщо увімкнено \"Перепідключатися після відключення\", і після того як Android закриє Heidrun, якщо увімкнено \"Підтримувати з\'єднання активним\".</string>
     <string name="network_show_in_switcher_label">Показувати в перемикачі каналів</string>
     <string name="network_auto_reconnect_label">Перепідключатися після відключення</string>
     <string name="network_bouncer_network_label">Назва мережі (необов\'язково)</string>

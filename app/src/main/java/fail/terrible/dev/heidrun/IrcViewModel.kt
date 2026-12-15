@@ -450,6 +450,8 @@ class IrcViewModel(
         java.util.concurrent.ConcurrentHashMap.newKeySet()
     internal var desiredNetworkIdsLoaded = false
     internal var desiredNetworkIdsApplied = false
+    /** Made by the connection service as Android restarted it, so every wanted network is restored. */
+    internal val restartedByAndroid = KeepAliveService.restartedByAndroid
     internal val autoReconnectJobs: MutableMap<String, Job> = java.util.concurrent.ConcurrentHashMap()
     internal val reconnectAttempts: MutableMap<String, Int> = java.util.concurrent.ConcurrentHashMap()
     /** Spaces the reconnect loops' dials, across networks. */

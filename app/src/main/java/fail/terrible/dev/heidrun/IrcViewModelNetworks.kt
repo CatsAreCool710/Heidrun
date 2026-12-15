@@ -855,8 +855,9 @@ fun IrcViewModel.setNetworkAutoConnect(netId: String, enabled: Boolean) {
     // neither restored on the next process start nor retried by a running backoff. A current
     // connection is left up: the user is asking not to bring it back automatically, not to drop
     // it now. It stays wanted, so Auto-reconnect still decides whether it comes back when it
-    // drops; a restart doesn't restore it, as maybeRestoreDesiredConnections restores only
-    // networks with autoConnect on.
+    // drops. Opening Heidrun again doesn't restore it, as maybeRestoreDesiredConnections then
+    // restores only networks with autoConnect on; the connection service restarted by Android
+    // after it ended the process does.
     val conn = _state.value.connections[netId]
     val live = conn?.connected == true || conn?.connecting == true
     if (!enabled && !live) {

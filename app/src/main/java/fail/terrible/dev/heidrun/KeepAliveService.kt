@@ -44,6 +44,12 @@ class KeepAliveService : Service() {
         @Volatile var startRequested: Boolean = false
 
         /**
+         * Set while this service, started again by Android after it ended the process, builds the
+         * view model, which reads it as it's made: the networks connected then all come back.
+         */
+        @Volatile var restartedByAndroid: Boolean = false
+
+        /**
          * Hook the app process registers (from IrcViewModel) so the service can request a
          * graceful QUIT when the user swipes the app away ([onTaskRemoved]).
          */
@@ -162,8 +168,18 @@ class KeepAliveService : Service() {
         // showed stands, not a status of Connected before anything has connected. The process is
         // new, so nothing has built the view model that holds the connections: build it, and it
         // restores the networks that were connected, or stops this service when there are none.
+        // They come back whatever their Connect on app start switch says, as Android, not the
+        // person, ended them.
         if (intent == null) {
-            if (isRunning) runCatching { (application as? HeidrunApp)?.ircViewModel }
+            val app = application as? HeidrunApp
+            if (isRunning && app != null && app.ircViewModelOrNull == null) {
+                restartedByAndroid = true
+                try {
+                    runCatching { app.ircViewModel }
+                } finally {
+                    restartedByAndroid = false
+                }
+            }
             return START_STICKY
         }
         val action = intent.action ?: ACTION_UPDATE

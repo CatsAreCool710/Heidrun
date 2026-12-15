@@ -975,7 +975,7 @@
     <string name="setting_keep_alive">Manter conexão ativa</string>
     <string name="setting_connect_on_boot">Reconectar após reiniciar o dispositivo</string>
     <string name="setting_connect_on_start">Ligar ao iniciar o Heidrun</string>
-    <string name="setting_connect_on_start_desc">As redes com \"Ligar ao iniciar\" ativado ligam-se quando abres o Heidrun. Desativado, ligas tu, exceto as que estavam ligadas quando o Android fechou o Heidrun, que voltam se \"Manter conexão ativa\" estiver ativado.</string>
+    <string name="setting_connect_on_start_desc">As redes com \"Ligar ao iniciar\" ativado ligam-se quando abres o Heidrun. Desativado, ligas tu. Em ambos os casos, as redes que estavam ligadas quando o Android fechou o Heidrun voltam se \"Manter conexão ativa\" estiver ativado.</string>
     <string name="setting_connect_on_boot_desc">Após o dispositivo reiniciar, reconecta as redes com \"Ligar ao iniciar\" ativado sem abrir o aplicativo. Requer \"Manter conexão ativa\".</string>
     <string name="setting_enable_dcc">Ativar DCC</string>
     <string name="setting_ctcp_replies">Responder a pedidos CTCP</string>
@@ -1264,7 +1264,7 @@
     <string name="network_use_tls_label">Usar TLS</string>
     <string name="network_allow_plaintext">Permitir texto simples</string>
     <string name="network_auto_connect_label">Ligar ao iniciar</string>
-    <string name="network_auto_connect_desc">Liga esta rede quando o Heidrun inicia. Desativá-lo não termina uma ligação que tenhas, que volta após uma quebra se \"Religar automaticamente quando a ligação cai\" estiver ativado.</string>
+    <string name="network_auto_connect_desc">Liga esta rede quando o Heidrun inicia. Desativá-lo não termina uma ligação que tenhas, que volta após uma quebra se \"Religar automaticamente quando a ligação cai\" estiver ativado, e depois de o Android fechar o Heidrun se \"Manter conexão ativa\" estiver ativado.</string>
     <string name="network_show_in_switcher_label">Mostrar no seletor de canais</string>
     <string name="network_auto_reconnect_label">Religar automaticamente quando a ligação cai</string>
     <string name="network_bouncer_network_label">Nome da rede (opcional)</string>

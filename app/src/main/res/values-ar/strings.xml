@@ -975,7 +975,7 @@
     <string name="setting_keep_alive">الحفاظ على الاتصال نشطًا</string>
     <string name="setting_connect_on_boot">إعادة الاتصال بعد إعادة تشغيل الجهاز</string>
     <string name="setting_connect_on_start">الاتصال عند بدء Heidrun</string>
-    <string name="setting_connect_on_start_desc">تتصل الشبكات التي فُعّل لها \"الاتصال عند التشغيل\" عند فتح Heidrun. عند إيقافه، تصلها بنفسك، إلا الشبكات التي كانت متصلة حين أغلق Android تطبيق Heidrun، فهي تعود إذا كان \"الحفاظ على الاتصال نشطًا\" مفعّلًا.</string>
+    <string name="setting_connect_on_start_desc">تتصل الشبكات التي فُعّل لها \"الاتصال عند التشغيل\" عند فتح Heidrun. عند إيقافه، تصلها بنفسك. وفي الحالتين، تعود الشبكات التي كانت متصلة حين أغلق Android تطبيق Heidrun إذا كان \"الحفاظ على الاتصال نشطًا\" مفعّلًا.</string>
     <string name="setting_connect_on_boot_desc">بعد إعادة تشغيل الجهاز، تُعاد الشبكات التي فُعّل لها \"الاتصال عند التشغيل\" دون فتح التطبيق. يتطلب \"الحفاظ على الاتصال نشطًا\".</string>
     <string name="setting_enable_dcc">تمكين DCC</string>
     <string name="setting_ctcp_replies">الرد على طلبات CTCP</string>
@@ -1264,7 +1264,7 @@
     <string name="network_use_tls_label">استخدام TLS</string>
     <string name="network_allow_plaintext">السماح بالنص العادي</string>
     <string name="network_auto_connect_label">الاتصال عند التشغيل</string>
-    <string name="network_auto_connect_desc">يتصل بهذه الشبكة عند بدء Heidrun. إيقافه لا ينهي اتصالًا قائمًا، ويعود هذا الاتصال بعد الانقطاع إذا كان \"إعادة الاتصال تلقائيًا عند الانقطاع\" مفعّلًا.</string>
+    <string name="network_auto_connect_desc">يتصل بهذه الشبكة عند بدء Heidrun. إيقافه لا ينهي اتصالًا قائمًا، ويعود هذا الاتصال بعد الانقطاع إذا كان \"إعادة الاتصال تلقائيًا عند الانقطاع\" مفعّلًا، وبعد أن يغلق Android تطبيق Heidrun إذا كان \"الحفاظ على الاتصال نشطًا\" مفعّلًا.</string>
     <string name="network_show_in_switcher_label">إظهار في مبدّل القنوات</string>
     <string name="network_auto_reconnect_label">إعادة الاتصال تلقائيًا عند الانقطاع</string>
     <string name="network_bouncer_network_label">اسم الشبكة (اختياري)</string>

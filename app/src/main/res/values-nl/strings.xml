@@ -975,7 +975,7 @@
     <string name="setting_keep_alive">Verbinding actief houden</string>
     <string name="setting_connect_on_boot">Opnieuw verbinden na herstart</string>
     <string name="setting_connect_on_start">Verbinden wanneer Heidrun start</string>
-    <string name="setting_connect_on_start_desc">Netwerken met \"Verbinden bij opstarten\" aan verbinden wanneer je Heidrun opent. Staat het uit, dan verbind je ze zelf, behalve die verbonden waren toen Android Heidrun afsloot: die komen terug als \"Verbinding actief houden\" aan staat.</string>
+    <string name="setting_connect_on_start_desc">Netwerken met \"Verbinden bij opstarten\" aan verbinden wanneer je Heidrun opent. Staat het uit, dan verbind je ze zelf. In beide gevallen komen netwerken die verbonden waren toen Android Heidrun afsloot terug als \"Verbinding actief houden\" aan staat.</string>
     <string name="setting_connect_on_boot_desc">Nadat het apparaat opnieuw is opgestart, worden de netwerken met \"Verbinden bij opstarten\" aan hersteld zonder de app te openen. Vereist \"Verbinding actief houden\".</string>
     <string name="setting_enable_dcc">DCC inschakelen</string>
     <string name="setting_ctcp_replies">Reageren op CTCP-verzoeken</string>
@@ -1264,7 +1264,7 @@
     <string name="network_use_tls_label">TLS gebruiken</string>
     <string name="network_allow_plaintext">Onversleuteld toestaan</string>
     <string name="network_auto_connect_label">Verbinden bij opstarten</string>
-    <string name="network_auto_connect_desc">Verbindt dit netwerk wanneer Heidrun start. Uitzetten verbreekt geen verbinding die je hebt; die komt na een onderbreking terug als \"Automatisch opnieuw verbinden na verbreken\" aan staat.</string>
+    <string name="network_auto_connect_desc">Verbindt dit netwerk wanneer Heidrun start. Uitzetten verbreekt geen verbinding die je hebt; die komt terug na een onderbreking als \"Automatisch opnieuw verbinden na verbreken\" aan staat, en nadat Android Heidrun heeft afgesloten als \"Verbinding actief houden\" aan staat.</string>
     <string name="network_show_in_switcher_label">Tonen in kanaalwisselaar</string>
     <string name="network_auto_reconnect_label">Automatisch opnieuw verbinden na verbreken</string>
     <string name="network_bouncer_network_label">Netwerknaam (optioneel)</string>

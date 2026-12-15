@@ -975,7 +975,7 @@
     <string name="setting_keep_alive">Bağlantıyı canlı tut</string>
     <string name="setting_connect_on_boot">Cihaz yeniden başladıktan sonra bağlan</string>
     <string name="setting_connect_on_start">Heidrun açıldığında bağlan</string>
-    <string name="setting_connect_on_start_desc">\"Başlangıçta bağlan\" açık olan ağlar Heidrun\'u açtığında bağlanır. Kapalıyken onları kendin bağlarsın; ancak Android Heidrun\'u kapattığında bağlı olan ağlar, \"Bağlantıyı canlı tut\" açıksa geri gelir.</string>
+    <string name="setting_connect_on_start_desc">\"Başlangıçta bağlan\" açık olan ağlar Heidrun\'u açtığında bağlanır. Kapalıyken onları kendin bağlarsın. Her iki durumda da Android Heidrun\'u kapattığında bağlı olan ağlar, \"Bağlantıyı canlı tut\" açıksa geri gelir.</string>
     <string name="setting_connect_on_boot_desc">Cihaz yeniden başladıktan sonra, \"Başlangıçta bağlan\" açık olan ağlara uygulamayı açmadan yeniden bağlanır. \"Bağlantıyı canlı tut\" gerekir.</string>
     <string name="setting_enable_dcc">DCC\'yi etkinleştir</string>
     <string name="setting_ctcp_replies">CTCP isteklerini yanıtla</string>
@@ -1264,7 +1264,7 @@
     <string name="network_use_tls_label">TLS kullan</string>
     <string name="network_allow_plaintext">Düz metne izin ver</string>
     <string name="network_auto_connect_label">Başlangıçta bağlan</string>
-    <string name="network_auto_connect_desc">Heidrun başladığında bu ağa bağlanır. Kapatmak var olan bağlantıyı kesmez; \"Bağlantı kesilince otomatik yeniden bağlan\" açıksa bağlantı koptuktan sonra geri gelir.</string>
+    <string name="network_auto_connect_desc">Heidrun başladığında bu ağa bağlanır. Kapatmak var olan bağlantıyı kesmez; bağlantı, \"Bağlantı kesilince otomatik yeniden bağlan\" açıksa koptuktan sonra, \"Bağlantıyı canlı tut\" açıksa Android Heidrun\'u kapattıktan sonra geri gelir.</string>
     <string name="network_show_in_switcher_label">Kanal değiştiricide göster</string>
     <string name="network_auto_reconnect_label">Bağlantı kesilince otomatik yeniden bağlan</string>
     <string name="network_bouncer_network_label">Ağ adı (isteğe bağlı)</string>

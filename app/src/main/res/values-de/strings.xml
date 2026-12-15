@@ -975,7 +975,7 @@
     <string name="setting_keep_alive">Verbindung aufrechterhalten</string>
     <string name="setting_connect_on_boot">Nach Neustart erneut verbinden</string>
     <string name="setting_connect_on_start">Beim Start von Heidrun verbinden</string>
-    <string name="setting_connect_on_start_desc">Netzwerke mit \"Beim App-Start verbinden\" verbinden sich beim Öffnen von Heidrun. Wenn aus, verbindest du sie selbst, außer denen, die verbunden waren, als Android Heidrun beendet hat: Sie kommen zurück, wenn \"Verbindung aufrechterhalten\" an ist.</string>
+    <string name="setting_connect_on_start_desc">Netzwerke mit \"Beim App-Start verbinden\" verbinden sich beim Öffnen von Heidrun. Wenn aus, verbindest du sie selbst. In beiden Fällen kommen Netzwerke, die verbunden waren, als Android Heidrun beendet hat, zurück, wenn \"Verbindung aufrechterhalten\" an ist.</string>
     <string name="setting_connect_on_boot_desc">Nach einem Neustart des Geräts die Netzwerke mit \"Beim App-Start verbinden\" wieder verbinden, ohne die App zu öffnen. Erfordert \"Verbindung aufrechterhalten\".</string>
     <string name="setting_enable_dcc">DCC aktivieren</string>
     <string name="setting_ctcp_replies">Auf CTCP-Anfragen antworten</string>
@@ -1264,7 +1264,7 @@
     <string name="network_use_tls_label">TLS verwenden</string>
     <string name="network_allow_plaintext">Unsicheren Klartext zulassen</string>
     <string name="network_auto_connect_label">Beim App-Start verbinden</string>
-    <string name="network_auto_connect_desc">Verbindet dieses Netzwerk, wenn Heidrun startet. Ausschalten beendet keine bestehende Verbindung; sie kommt nach einer Trennung zurück, wenn \"Bei Trennung automatisch neu verbinden\" an ist.</string>
+    <string name="network_auto_connect_desc">Verbindet dieses Netzwerk, wenn Heidrun startet. Ausschalten beendet keine bestehende Verbindung; sie kommt nach einer Trennung zurück, wenn \"Bei Trennung automatisch neu verbinden\" an ist, und nachdem Android Heidrun beendet hat, wenn \"Verbindung aufrechterhalten\" an ist.</string>
     <string name="network_show_in_switcher_label">In der Kanalauswahl anzeigen</string>
     <string name="network_auto_reconnect_label">Bei Trennung automatisch neu verbinden</string>
     <string name="network_bouncer_network_label">Netzwerkname (optional)</string>

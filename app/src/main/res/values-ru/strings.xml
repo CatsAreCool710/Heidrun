@@ -975,7 +975,7 @@
     <string name="setting_keep_alive">Поддерживать соединение активным</string>
     <string name="setting_connect_on_boot">Переподключаться после перезагрузки</string>
     <string name="setting_connect_on_start">Подключаться при запуске Heidrun</string>
-    <string name="setting_connect_on_start_desc">Сети с включённым \"Подключаться при запуске\" подключаются при открытии Heidrun. Если выключено, подключайте их сами, кроме тех, что были подключены, когда Android закрыл Heidrun: они вернутся, если включено \"Поддерживать соединение активным\".</string>
+    <string name="setting_connect_on_start_desc">Сети с включённым \"Подключаться при запуске\" подключаются при открытии Heidrun. Если выключено, подключайте их сами. В обоих случаях сети, которые были подключены, когда Android закрыл Heidrun, вернутся, если включено \"Поддерживать соединение активным\".</string>
     <string name="setting_connect_on_boot_desc">После перезагрузки устройства повторно подключает сети с включённым \"Подключаться при запуске\", не открывая приложение. Требуется \"Поддерживать соединение активным\".</string>
     <string name="setting_enable_dcc">Включить DCC</string>
     <string name="setting_ctcp_replies">Отвечать на запросы CTCP</string>
@@ -1264,7 +1264,7 @@
     <string name="network_use_tls_label">Использовать TLS</string>
     <string name="network_allow_plaintext">Разрешить открытый текст</string>
     <string name="network_auto_connect_label">Подключаться при запуске</string>
-    <string name="network_auto_connect_desc">Подключает эту сеть при запуске Heidrun. Выключение не разрывает текущее подключение: после обрыва оно восстановится, если включено \"Автоматически переподключаться при обрыве\".</string>
+    <string name="network_auto_connect_desc">Подключает эту сеть при запуске Heidrun. Выключение не разрывает текущее подключение: оно восстановится после обрыва, если включено \"Автоматически переподключаться при обрыве\", и после того как Android закроет Heidrun, если включено \"Поддерживать соединение активным\".</string>
     <string name="network_show_in_switcher_label">Показывать в переключателе каналов</string>
     <string name="network_auto_reconnect_label">Автоматически переподключаться при обрыве</string>
     <string name="network_bouncer_network_label">Имя сети (необязательно)</string>

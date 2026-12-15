@@ -395,18 +395,20 @@ internal fun IrcViewModel.maybeRestoreDesiredConnections() {
 
     desiredNetworkIdsApplied = true
     val existing = st.networks.map { it.id }.toSet()
-    // Restore only networks that were desired AND have autoConnect on, so turning autoConnect
-    // off takes effect for a network that was connected when the process last ended.
-    val autoConnectIds = st.networks.filter { it.autoConnect }.map { it.id }.toSet()
+    // Opening Heidrun restores only networks that were desired AND have autoConnect on, so
+    // turning autoConnect off takes effect for a network that was connected when the process
+    // last ended. When the connection service built this, as Android restarted it after ending
+    // the process, every one that was connected comes back: the person didn't end them.
+    val restorableIds = st.networks.filter { it.autoConnect || restartedByAndroid }.map { it.id }.toSet()
     val targets = desiredConnected
-        .filter { existing.contains(it) && autoConnectIds.contains(it) }
+        .filter { existing.contains(it) && restorableIds.contains(it) }
         .toList()
 
     // Drop any persisted desired-connect entries that no longer correspond to an
     // existing+autoConnect network so they don't re-trigger on subsequent launches.
     // (Networks deleted entirely are also pruned here.)
     val before = desiredConnected.size
-    desiredConnected.retainAll { existing.contains(it) && autoConnectIds.contains(it) }
+    desiredConnected.retainAll { existing.contains(it) && restorableIds.contains(it) }
     if (desiredConnected.size != before) {
         persistDesiredNetworkIds()
         // The status said Reconnecting for these; with none left, it goes.

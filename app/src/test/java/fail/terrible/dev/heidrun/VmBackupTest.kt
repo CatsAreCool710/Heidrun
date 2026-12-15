@@ -187,6 +187,24 @@ class VmBackupTest : VmTest() {
     }
 
     @Test
+    fun twoNetworksOfOneNameInABackupEachGetANameOfTheirOwn() {
+        // As a backup made before names had to differ can hold.
+        val h = backedUp()
+        val f = h.file()
+        val json = JSONObject(h.export(f))
+        val twin = JSONObject(h.ours(json).toString()).put("id", "net_twin").put("name", h.network().name.uppercase())
+        json.getJSONArray("networks").put(twin)
+        f.writeText(json.toString())
+        h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+        val msg = h.message().first
+        h.waitFor { h.vm.state.value.networks.any { it.id == "net_twin" } }
+        val name = h.network().name
+        val twinName = h.vm.state.value.networks.single { it.id == "net_twin" }.name
+        assertEquals(name.uppercase() + " (2)", twinName)
+        assertTrue(msg, h.ctx.getString(R.string.vm_networks_renamed, twinName) in msg)
+    }
+
+    @Test
     fun aBackupThatMovesANetworkElsewhereDoesntTakeItsPasswords() {
         // As one someone else made could: the same network, on their server, without TLS.
         val h = backedUp()

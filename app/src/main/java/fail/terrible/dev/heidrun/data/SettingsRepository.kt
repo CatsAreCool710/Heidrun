@@ -420,6 +420,8 @@ class SettingsRepository(
         val runCommands: List<String>,
         /** The imported client certificate of each removed profile that had one, by its id. */
         val orphanedCertIds: Map<String, String> = emptyMap(),
+        /** The new names of networks renamed as another in the backup had their name. */
+        val renamed: List<String> = emptyList(),
     )
 
     /** The passwords stored for each of [networks], leaving out networks with none. */
@@ -574,7 +576,15 @@ class SettingsRepository(
     private fun endpoint(n: NetworkProfile) =
         listOf(n.host.trim().lowercase(), n.port, n.useTls, n.proxyType, n.proxyHost.trim().lowercase(), n.proxyPort)
 
-    suspend fun importBackup(json: String, passphrase: CharArray? = null): ImportResult {
+    /**
+     * [nameOfItsOwn] gives a restored network a name none of the others before it in the backup
+     * has, given its name and theirs.
+     */
+    suspend fun importBackup(
+        json: String,
+        passphrase: CharArray? = null,
+        nameOfItsOwn: (String, Collection<String>) -> String = { name, _ -> name },
+    ): ImportResult {
         // A parse error's message can quote the file, passwords and all, so it isn't passed on.
         val root = try {
             JSONObject(json)
@@ -619,7 +629,9 @@ class SettingsRepository(
         // Networks the backup keeps but points somewhere else, whose passwords stay behind.
         val movedIds = mutableSetOf<String>()
         var runCommands: List<String> = emptyList()
+        val renamed = mutableListOf<String>()
         editStore { prefs ->
+            renamed.clear()
             if (settingsJson != null) {
                 val restoredSettings = parseSettings(settingsJson.toString())
                 prefs[Keys.SETTINGS_JSON] = toSettingsJson(restoredSettings).toString()
@@ -653,6 +665,16 @@ class SettingsRepository(
                         if (!c.key.isNullOrBlank()) c
                         else old.autoJoin.firstOrNull { it.channel.equals(c.channel, ignoreCase = true) }?.key?.let { c.copy(key = it) } ?: c
                     })
+                }.let { nets ->
+                    // Logs and notification channels are kept by name, so two networks of one
+                    // name, as a backup from before that was refused can hold, would share them:
+                    // a later one gets a name of its own.
+                    val names = mutableListOf<String>()
+                    nets.map { n ->
+                        val name = nameOfItsOwn(n.name, names)
+                        names += name
+                        if (name == n.name) n else n.copy(name = name).also { renamed += name }
+                    }
                 }
                 runCommands = restoredNetworks
                     .filter { !it.serviceAuthCommand.isNullOrBlank() || it.autoCommandsText.isNotBlank() }
@@ -728,7 +750,7 @@ class SettingsRepository(
         }
 
         val passwordsRestored = restoredSecrets.isNotEmpty() || pendingServerPasswords.isNotEmpty() || pendingSaslPasswords.isNotEmpty()
-        return ImportResult(orphanedIds, passwordsRestored, runCommands, orphanedCertIds)
+        return ImportResult(orphanedIds, passwordsRestored, runCommands, orphanedCertIds, renamed.toList())
     }
 
     // Flap detection state: a JSON object mapping netId to the epoch ms when it was paused.

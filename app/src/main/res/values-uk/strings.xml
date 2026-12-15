@@ -3804,4 +3804,5 @@
     <string name="report_why">Причина: %1$s</string>
     <string name="vm_not_saved">Не вдалося зберегти зміну. Спробуйте ще раз за хвилину.</string>
     <string name="vm_network_name_taken">Інша мережа вже називається %1$s. Дайте цій мережі власну назву.</string>
+    <string name="vm_networks_renamed">Перейменовано, бо інша мережа вже має цю назву: %1$s</string>
 </resources>

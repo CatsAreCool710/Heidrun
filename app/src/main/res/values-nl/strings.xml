@@ -3804,4 +3804,5 @@
     <string name="report_why">Waarom: %1$s</string>
     <string name="vm_not_saved">Kon de wijziging niet opslaan. Probeer het zo opnieuw.</string>
     <string name="vm_network_name_taken">Een ander netwerk heet al %1$s. Geef dit netwerk een eigen naam.</string>
+    <string name="vm_networks_renamed">Hernoemd, omdat een ander netwerk al zo heet: %1$s</string>
 </resources>

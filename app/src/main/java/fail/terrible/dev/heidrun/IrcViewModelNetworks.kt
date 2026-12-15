@@ -1041,6 +1041,17 @@ internal fun IrcViewModel.sameLogName(a: String, b: String): Boolean =
     logs.networkDirName(a).equals(logs.networkDirName(b), ignoreCase = true)
 
 /**
+ * [name] for a network made from a backup or a bouncer, or, when one of [others] would share its
+ * logs, [name] with the first number from 2 that none of them has, as "Libera (2)".
+ */
+internal fun IrcViewModel.nameOfItsOwn(name: String, others: Collection<String>): String {
+    if (others.none { sameLogName(it, name) }) return name
+    // Short enough that the number is never cut from the log folder's name.
+    val base = name.trim().take(70)
+    return generateSequence(2) { it + 1 }.map { "$base ($it)" }.first { c -> others.none { sameLogName(it, c) } }
+}
+
+/**
  * Forgets what network [id] kept outside its profile, now the profile is gone: its passwords, its
  * FiSH and Off-the-Record keys, its certificates and ECDSA login key, and its per-channel
  * settings. Left behind, a later network given the same id would pick them up. [certId] is its

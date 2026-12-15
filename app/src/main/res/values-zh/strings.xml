@@ -3804,4 +3804,5 @@
     <string name="report_why">原因：%1$s</string>
     <string name="vm_not_saved">无法保存更改。请稍后重试。</string>
     <string name="vm_network_name_taken">已有另一个网络名为 %1$s。请为此网络另取一个名称。</string>
+    <string name="vm_networks_renamed">已有另一个网络使用此名称，已重命名：%1$s</string>
 </resources>

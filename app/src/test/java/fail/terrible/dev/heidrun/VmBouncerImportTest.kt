@@ -154,6 +154,35 @@ class VmBouncerImportTest : VmTest() {
         assertEquals("Every bouncer network is already imported.", h.message())
     }
 
+    @Test
+    fun aCopyGetsANameNoOtherNetworkHas() {
+        val h = soju()
+        val parent = h.vm.state.value.networks.first { it.id == h.netId }
+        // A network of yours already has the name the copy would get.
+        h.suspending { h.repo.upsertNetwork(parent.copy(id = "net_mine", name = "${parent.name} – OFTC", isBouncer = false,
+            bouncerKind = BouncerKind.NONE, host = "irc.oftc.net", sortOrder = 50)) }
+        h.waitFor { h.vm.state.value.networks.any { it.id == "net_mine" } }
+        val msg = h.import("OFTC")
+        val c = h.copy("OFTC")
+        assertEquals("${parent.name} – OFTC (2)", c.name)
+        assertTrue(msg, h.ctx.getString(R.string.vm_networks_renamed, c.name) in msg)
+    }
+
+    @Test
+    fun importingAllGivesEachANameOfItsOwn() {
+        val h = soju()
+        // Two names that differ only in capitals share one log folder.
+        h.network("1", "name=OFTC;host=irc.oftc.net")
+        h.network("2", "name=oftc;host=irc.oftc.net")
+        h.vm.importAllBouncerNetworks(h.netId)
+        h.waitFor { h.message() != null }
+        h.waitFor { h.copies().size == 2 }
+        val names = h.copies().map { it.name }
+        assertEquals(2, names.map { it.lowercase() }.toSet().size)
+        val renamed = names.single { it.endsWith(" (2)") }
+        assertTrue(h.message()!!, h.ctx.getString(R.string.vm_networks_renamed, renamed) in h.message()!!)
+    }
+
     /** A profile imported from this soju for [name], bound to soju's [netid] when given. */
     private fun VmHarness.imported(id: String, display: String, name: String, netid: String?) {
         val parent = vm.state.value.networks.first { it.id == netId }

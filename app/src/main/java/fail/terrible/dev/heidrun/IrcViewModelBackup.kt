@@ -57,7 +57,7 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
             }
             val pass = if (withoutPasswords) null else passphrase?.toCharArray()
             val imported = try {
-                repo.importBackup(json, pass)
+                repo.importBackup(json, pass) { name, others -> nameOfItsOwn(name, others) }
             } catch (_: fail.terrible.dev.heidrun.data.BackupCrypto.WrongPassphrase) {
                 _state.update { it.copy(restorePassphraseUri = uri.toString(), restorePassphraseWrong = true) }
                 return@launch
@@ -111,9 +111,11 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
             }
             val done = appContext.getString(
                 if (imported.passwordsRestored) R.string.vm_restore_done else R.string.vm_restore_done_no_passwords)
+            val renamed = imported.renamed.takeIf { it.isNotEmpty() }
+                ?.let { "\n" + appContext.getString(R.string.vm_networks_renamed, it.joinToString(", ")) }.orEmpty()
             // Said, so a backup someone else made can't run commands on connect unseen.
-            if (imported.runCommands.isEmpty()) done
-            else done + "\n" + appContext.getString(R.string.vm_restore_commands, imported.runCommands.joinToString(", "))
+            if (imported.runCommands.isEmpty()) done + renamed
+            else done + renamed + "\n" + appContext.getString(R.string.vm_restore_commands, imported.runCommands.joinToString(", "))
         }
         // A parse error's message can quote the file, passwords and all, so it's never shown.
         val msg = result.getOrElse { e ->

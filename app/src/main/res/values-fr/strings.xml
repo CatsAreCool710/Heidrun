@@ -3804,4 +3804,5 @@
     <string name="report_why">Pourquoi : %1$s</string>
     <string name="vm_not_saved">Impossible d’enregistrer la modification. Réessayez dans un instant.</string>
     <string name="vm_network_name_taken">Un autre réseau s\'appelle déjà %1$s. Donnez à celui-ci un nom qui lui est propre.</string>
+    <string name="vm_networks_renamed">Renommé, car un autre réseau porte déjà ce nom : %1$s</string>
 </resources>

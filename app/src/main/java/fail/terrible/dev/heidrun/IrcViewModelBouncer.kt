@@ -390,13 +390,16 @@ internal fun IrcViewModel.importAllBouncerNetworksImpl(parentNetId: String) {
         }
         // One at a time, numbering as we go: the profile list updates only after each write lands.
         var sortOrder = (st.networks.maxOfOrNull { it.sortOrder } ?: -1) + 1
+        val made = mutableListOf<String>()
+        val renamed = mutableListOf<String>()
         try {
-            for (u in pending) cloneUpstream(parent, u.name.orEmpty(), u.id, sortOrder++)
+            for (u in pending) cloneUpstream(parent, u.name.orEmpty(), u.id, sortOrder++, made, renamed)
         } catch (_: java.io.IOException) {
             bouncerMessage(appContext.getString(R.string.vm_not_saved))
             return@launch
         }
-        bouncerMessage(appContext.getString(R.string.vm_bouncer_import_all, pending.size))
+        bouncerMessage(appContext.getString(R.string.vm_bouncer_import_all, pending.size) + renamed.takeIf { it.isNotEmpty() }
+            ?.let { "\n" + appContext.getString(R.string.vm_networks_renamed, it.joinToString(", ")) }.orEmpty())
     }
 }
 
@@ -411,6 +414,8 @@ private suspend fun IrcViewModel.cloneUpstream(
     targetName: String,
     upstreamId: String?,
     sortOrder: Int,
+    made: MutableList<String> = mutableListOf(),
+    renamed: MutableList<String> = mutableListOf(),
 ): String {
     // Credentials live in the SecretStore. Without copying them the clone would fall back to
     // a plaintext PASS or abort SASL on first connect.
@@ -423,6 +428,10 @@ private suspend fun IrcViewModel.cloneUpstream(
     }
 
     val newId = "net_" + java.util.UUID.randomUUID().toString().replace("-", "")
+    // A name no other network has, nor one [made] before it in this import, as logs and
+    // notification channels are kept by name.
+    val wanted = "${parent.name} – $targetName"
+    val name = nameOfItsOwn(wanted, _state.value.networks.map { it.name } + made)
 
     // Use SASL for the clone: inherit it when the parent has it, otherwise upgrade a parent
     // server password to SASL with the same credential; with neither, leave SASL off.
@@ -447,7 +456,7 @@ private suspend fun IrcViewModel.cloneUpstream(
 
     val clone = parent.copy(
         id = newId,
-        name = "${parent.name} – $targetName",
+        name = name,
         // A network made now, so an Off-the-Record key of its own.
         otrOwnKey = true,
         isBouncer = true,
@@ -476,6 +485,8 @@ private suspend fun IrcViewModel.cloneUpstream(
         proxyPassword = null,
     )
     repo.upsertNetwork(clone)
+    made += name
+    if (name != wanted) renamed += name
     if (clone.proxyType != fail.terrible.dev.heidrun.connection.ProxyType.NONE && !parentProxyPass.isNullOrEmpty()) {
         runCatching { repo.secretStore.setProxyPassword(newId, parentProxyPass) }
     }
@@ -493,7 +504,7 @@ private suspend fun IrcViewModel.cloneUpstream(
         parentHasUsablePassForSasl -> appContext.getString(R.string.vm_clone_imported_plain, targetName)
         parentPassLooksHandFormatted -> appContext.getString(R.string.vm_clone_imported_preformatted, targetName)
         else -> appContext.getString(R.string.vm_clone_imported_plain_none, targetName)
-    }
+    } + if (name != wanted) "\n" + appContext.getString(R.string.vm_networks_renamed, name) else ""
 }
 
 // ── soju network management ──

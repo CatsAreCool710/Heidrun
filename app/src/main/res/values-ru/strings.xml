@@ -3804,4 +3804,5 @@
     <string name="report_why">Причина: %1$s</string>
     <string name="vm_not_saved">Не удалось сохранить изменение. Попробуйте снова через минуту.</string>
     <string name="vm_network_name_taken">Другая сеть уже называется %1$s. Дайте этой сети своё имя.</string>
+    <string name="vm_networks_renamed">Переименовано, так как другая сеть уже так называется: %1$s</string>
 </resources>

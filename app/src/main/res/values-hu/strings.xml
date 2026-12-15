@@ -3804,4 +3804,5 @@
     <string name="report_why">Ok: %1$s</string>
     <string name="vm_not_saved">A módosítás mentése nem sikerült. Próbáld újra egy kicsit később.</string>
     <string name="vm_network_name_taken">Már van egy %1$s nevű hálózat. Adj ennek saját nevet.</string>
+    <string name="vm_networks_renamed">Átnevezve, mert egy másik hálózatnak már ez a neve: %1$s</string>
 </resources>

@@ -3804,4 +3804,5 @@
     <string name="report_why">Powód: %1$s</string>
     <string name="vm_not_saved">Nie udało się zapisać zmiany. Spróbuj ponownie za chwilę.</string>
     <string name="vm_network_name_taken">Inna sieć ma już nazwę %1$s. Nadaj tej sieci własną nazwę.</string>
+    <string name="vm_networks_renamed">Zmieniono nazwę, bo inna sieć ma już tę nazwę: %1$s</string>
 </resources>

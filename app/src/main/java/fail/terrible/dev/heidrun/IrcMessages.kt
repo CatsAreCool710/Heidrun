@@ -301,7 +301,10 @@ internal suspend fun IrcClient.onPrivmsg(
                 pruneCtcpReplyTimes(now)
                 val senderKey = safeSender.lowercase()
                 val lastReply = ctcpLastReplyMs[senderKey] ?: 0L
-                val request = ctcpCmd != "ACTION" && ctcpCmd != "DCC"
+                // DCC is between two people: one sent to a whole channel is no offer to us, only
+                // a request, shown as an unknown one is.
+                val dccToChannel = ctcpCmd == "DCC" && isChannel
+                val request = ctcpCmd != "ACTION" && (ctcpCmd != "DCC" || dccToChannel)
                 if (request && runCatching { ctcpIgnored?.invoke(from, userHostOf(from)) }.getOrNull() == true) return
                 // Only the requests we answer spend a reply slot; an unknown one, never answered,
                 // mustn't use up the shared limit and block real replies to everyone else.
@@ -394,7 +397,11 @@ internal suspend fun IrcClient.onPrivmsg(
                         // ACTION is handled below as a message
                     }
                     "DCC" -> {
-                        // DCC is handled below
+                        if (dccToChannel) {
+                            send(IrcEvent.CtcpExchange(fromNick = safeSender, request = ctcpContent, reply = null))
+                            return
+                        }
+                        // To us, DCC is handled below
                     }
                     else -> {
                         // Unknown CTCP — log but don't reply (no reply = no flood risk).

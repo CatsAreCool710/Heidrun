@@ -52,6 +52,21 @@ class VmDccTest : VmTest() {
     }
 
     @Test
+    fun anOfferToAWholeChannelIsNoOfferToYou() {
+        val h = dcc()
+        h.join("#c", "me", "bob")
+        h.clearSounds()
+        h.hear(":bob!b@host PRIVMSG #c :\u0001DCC SEND notes.txt 2130706433 5000 100\u0001")
+        h.hear(":bob!b@host PRIVMSG #c :\u0001DCC CHAT chat 2130706433 5001\u0001")
+        assertTrue(h.offers().isEmpty())
+        assertTrue(h.chatOffers().isEmpty())
+        assertFalse(h.played(AppSound.DCC_OFFER))
+        assertTrue(h.notifications().toString(), h.notifications().isEmpty())
+        // Nor shown as a message with its control characters.
+        assertTrue(h.lines("#c").none { "\u0001" in it })
+    }
+
+    @Test
     fun anIgnoredSendersOffersAreDropped() {
         val h = app(
             profile = { copy(ignoredNicks = listOf("bob")) },

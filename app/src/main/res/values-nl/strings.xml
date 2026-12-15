@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">Gebruik: /trust [vingerafdruk | list | reset]</string>
     <string name="vm_trust_nothing">Op %1$s wacht geen certificaat om vertrouwd te worden.</string>
     <string name="vm_trust_added">Het certificaat %1$s op %2$s wordt vertrouwd.</string>
+    <string name="vm_cert_names_trusted">De certificaatnamen op %1$s worden vertrouwd.</string>
+    <string name="vm_cert_names_untrusted">De certificaatnamen op %1$s worden niet meer vertrouwd.</string>
     <string name="vm_trust_already">Het certificaat %1$s wordt op %2$s al vertrouwd.</string>
     <string name="vm_trust_list">Vertrouwde certificaten op %1$s: %2$s</string>
     <string name="vm_trust_none">Op %1$s wordt geen certificaat vertrouwd.</string>

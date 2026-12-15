@@ -2317,6 +2317,8 @@
     <string name="vm_trust_usage">Usage: /trust [fingerprint | list | reset]</string>
     <string name="vm_trust_nothing">No certificate on %1$s is waiting to be trusted.</string>
     <string name="vm_trust_added">Trusted the certificate %1$s on %2$s.</string>
+    <string name="vm_cert_names_trusted">The certificate names are trusted on %1$s.</string>
+    <string name="vm_cert_names_untrusted">The certificate names are no longer trusted on %1$s.</string>
     <string name="vm_trust_already">The certificate %1$s is already trusted on %2$s.</string>
     <string name="vm_trust_list">Trusted certificates on %1$s: %2$s</string>
     <string name="vm_trust_none">No certificate is trusted on %1$s.</string>

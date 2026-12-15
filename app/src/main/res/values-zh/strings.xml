@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">用法：/trust [指纹 | list | reset]</string>
     <string name="vm_trust_nothing">%1$s 上没有等待信任的证书。</string>
     <string name="vm_trust_added">已在 %2$s 上信任证书 %1$s。</string>
+    <string name="vm_cert_names_trusted">已在 %1$s 上信任证书名称。</string>
+    <string name="vm_cert_names_untrusted">已在 %1$s 上不再信任证书名称。</string>
     <string name="vm_trust_already">证书 %1$s 在 %2$s 上已受信任。</string>
     <string name="vm_trust_list">%1$s 上已信任的证书：%2$s</string>
     <string name="vm_trust_none">%1$s 上没有已信任的证书。</string>

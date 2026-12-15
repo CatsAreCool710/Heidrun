@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">Użycie: /trust [odcisk | list | reset]</string>
     <string name="vm_trust_nothing">W sieci %1$s żaden certyfikat nie czeka na zaufanie.</string>
     <string name="vm_trust_added">Certyfikat %1$s jest zaufany w sieci %2$s.</string>
+    <string name="vm_cert_names_trusted">Nazwy certyfikatu są zaufane w sieci %1$s.</string>
+    <string name="vm_cert_names_untrusted">Nazwy certyfikatu nie są już zaufane w sieci %1$s.</string>
     <string name="vm_trust_already">Certyfikat %1$s jest już zaufany w sieci %2$s.</string>
     <string name="vm_trust_list">Zaufane certyfikaty w sieci %1$s: %2$s</string>
     <string name="vm_trust_none">W sieci %1$s żaden certyfikat nie jest zaufany.</string>

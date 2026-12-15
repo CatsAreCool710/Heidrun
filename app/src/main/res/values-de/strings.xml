@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">Verwendung: /trust [Fingerabdruck | list | reset]</string>
     <string name="vm_trust_nothing">Auf %1$s wartet kein Zertifikat darauf, vertraut zu werden.</string>
     <string name="vm_trust_added">Dem Zertifikat %1$s auf %2$s wird vertraut.</string>
+    <string name="vm_cert_names_trusted">Den Zertifikatsnamen wird auf %1$s vertraut.</string>
+    <string name="vm_cert_names_untrusted">Den Zertifikatsnamen wird auf %1$s nicht mehr vertraut.</string>
     <string name="vm_trust_already">Dem Zertifikat %1$s wird auf %2$s schon vertraut.</string>
     <string name="vm_trust_list">Vertraute Zertifikate auf %1$s: %2$s</string>
     <string name="vm_trust_none">Auf %1$s wird keinem Zertifikat vertraut.</string>

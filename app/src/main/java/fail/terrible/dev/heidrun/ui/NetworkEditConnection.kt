@@ -34,11 +34,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import fail.terrible.dev.heidrun.ClientCertDraft
 import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.data.NetworkProfile
 import androidx.compose.ui.res.stringResource
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.TrustChange
 import fail.terrible.dev.heidrun.sameZncAccountAs
 import fail.terrible.dev.heidrun.ui.kit.Choice
 import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
@@ -61,9 +61,10 @@ internal fun ColumnScope.ConnectionSection(
     f: NetworkEditForm,
     visible: Boolean,
     state: UiState,
-    onSave: (NetworkProfile, ClientCertDraft?, Boolean) -> Unit,
     /** Trust the certificate a first connection to this network showed, and connect. */
     onTrustFirstCert: (networkId: String) -> Unit = {},
+    /** Change which certificates this network trusts, saved alone, leaving what's typed here. */
+    onChangeTrust: (networkId: String, change: TrustChange) -> Unit = { _, _ -> },
     stsPolicyActive: Boolean,
     onClearStsPolicy: (() -> Unit)?,
     onSetAlwaysOn: (networkId: String, on: Boolean) -> Unit,
@@ -349,7 +350,7 @@ internal fun ColumnScope.ConnectionSection(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    KitButton(label = stringResource(R.string.network_trust_cert_names), onClick = { onSave(n0.copy(tlsAcceptedIdentities = hostnameIds.toSet()), null, false) }, modifier = Modifier.fillMaxWidth())
+                    KitButton(label = stringResource(R.string.network_trust_cert_names), onClick = { onChangeTrust(n0.id, TrustChange.TRUST_NAMES) }, modifier = Modifier.fillMaxWidth())
                 }
             } else if (n0.tlsAcceptedIdentities.isNotEmpty()) {
                 HorizontalDivider()
@@ -367,7 +368,7 @@ internal fun ColumnScope.ConnectionSection(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    KitButton(label = stringResource(R.string.network_clear_cert_names), onClick = { onSave(n0.copy(tlsAcceptedIdentities = emptySet()), null, false) }, modifier = Modifier.fillMaxWidth())
+                    KitButton(label = stringResource(R.string.network_clear_cert_names), onClick = { onChangeTrust(n0.id, TrustChange.FORGET_NAMES) }, modifier = Modifier.fillMaxWidth())
                 }
             }
 
@@ -433,28 +434,14 @@ internal fun ColumnScope.ConnectionSection(
                             KitButton(label = stringResource(R.string.network_trust_extra_pinned_cert), onClick = {
                                     // Add the actual-fp to the trust set without
                                     // touching the primary or any other extras.
-                                    // Set semantics dedupe automatically.
-                                    onSave(
-                                        n0.copy(
-                                            tlsTofuFingerprints = n0.tlsTofuFingerprints + actualFp
-                                        ),
-                                        null,
-                                        false
-                                    )
+                                    onChangeTrust(n0.id, TrustChange.TRUST_SERVER_TOO)
                                 }, modifier = Modifier.fillMaxWidth())
                         }
                         KitButton(label = stringResource(R.string.network_reset_pinned_cert), onClick = {
                                 // Reset & re-pin: clear EVERY pinned fingerprint
                                 // (primary + extras). The next connect with allowInvalidCerts
                                 // stops at the new certificate for the user to trust.
-                                onSave(
-                                    n0.copy(
-                                        tlsTofuFingerprint = null,
-                                        tlsTofuFingerprints = emptySet()
-                                    ),
-                                    null,
-                                    false
-                                )
+                                onChangeTrust(n0.id, TrustChange.RESET)
                             }, modifier = Modifier.fillMaxWidth())
                     }
                 }

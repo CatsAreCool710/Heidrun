@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">Használat: /trust [ujjlenyomat | list | reset]</string>
     <string name="vm_trust_nothing">A(z) %1$s hálózaton nincs megbízásra váró tanúsítvány.</string>
     <string name="vm_trust_added">A(z) %1$s tanúsítvány megbízható a(z) %2$s hálózaton.</string>
+    <string name="vm_cert_names_trusted">A tanúsítványnevek megbízhatók a(z) %1$s hálózaton.</string>
+    <string name="vm_cert_names_untrusted">A tanúsítványnevek már nem megbízhatók a(z) %1$s hálózaton.</string>
     <string name="vm_trust_already">A(z) %1$s tanúsítvány már megbízható a(z) %2$s hálózaton.</string>
     <string name="vm_trust_list">Megbízható tanúsítványok a(z) %1$s hálózaton: %2$s</string>
     <string name="vm_trust_none">A(z) %1$s hálózaton nincs megbízható tanúsítvány.</string>

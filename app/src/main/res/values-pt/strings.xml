@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">Uso: /trust [impressão digital | list | reset]</string>
     <string name="vm_trust_nothing">Nenhum certificado em %1$s está à espera de confiança.</string>
     <string name="vm_trust_added">O certificado %1$s é agora fidedigno em %2$s.</string>
+    <string name="vm_cert_names_trusted">Os nomes do certificado são agora fidedignos em %1$s.</string>
+    <string name="vm_cert_names_untrusted">Os nomes do certificado deixaram de ser fidedignos em %1$s.</string>
     <string name="vm_trust_already">O certificado %1$s já é fidedigno em %2$s.</string>
     <string name="vm_trust_list">Certificados fidedignos em %1$s: %2$s</string>
     <string name="vm_trust_none">Nenhum certificado é fidedigno em %1$s.</string>

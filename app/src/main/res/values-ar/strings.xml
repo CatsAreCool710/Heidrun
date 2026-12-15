@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">الاستخدام: ‎/trust [البصمة | list | reset]</string>
     <string name="vm_trust_nothing">لا توجد شهادة على %1$s بانتظار الوثوق بها.</string>
     <string name="vm_trust_added">تم الوثوق بالشهادة %1$s على %2$s.</string>
+    <string name="vm_cert_names_trusted">أسماء الشهادة موثوقة على %1$s.</string>
+    <string name="vm_cert_names_untrusted">لم تعد أسماء الشهادة موثوقة على %1$s.</string>
     <string name="vm_trust_already">الشهادة %1$s موثوقة مسبقاً على %2$s.</string>
     <string name="vm_trust_list">الشهادات الموثوقة على %1$s: %2$s</string>
     <string name="vm_trust_none">لا توجد شهادة موثوقة على %1$s.</string>

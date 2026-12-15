@@ -99,6 +99,8 @@ fun NetworkEditScreen(
     onCancel: () -> Unit,
     onSave: (NetworkProfile, ClientCertDraft?, Boolean) -> Unit,
     onTrustFirstCert: (networkId: String) -> Unit = {},
+    /** Change which certificates this network trusts, leaving the editor open with what's typed. */
+    onChangeTrust: (networkId: String, change: fail.terrible.dev.heidrun.TrustChange) -> Unit = { _, _ -> },
     stsPolicyActive: Boolean = false,
     onClearStsPolicy: (() -> Unit)? = null,
     onToggleOnePage: () -> Unit = {},
@@ -398,8 +400,8 @@ fun NetworkEditScreen(
                 f,
                 visible = shown(NetEditSection.CONNECTION),
                 state = state,
-                onSave = onSave,
                 onTrustFirstCert = onTrustFirstCert,
+                onChangeTrust = onChangeTrust,
                 stsPolicyActive = stsPolicyActive,
                 onClearStsPolicy = onClearStsPolicy,
                 onSetAlwaysOn = onSetAlwaysOn,

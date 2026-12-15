@@ -161,6 +161,7 @@ import fail.terrible.dev.heidrun.startDccChatFlow
 import fail.terrible.dev.heidrun.sysinfoPreview
 import fail.terrible.dev.heidrun.testZncPush
 import fail.terrible.dev.heidrun.trustFirstCertificate
+import fail.terrible.dev.heidrun.changeTrust
 import fail.terrible.dev.heidrun.turnOffZncPush
 import fail.terrible.dev.heidrun.ui.script.ScriptsScreen
 import fail.terrible.dev.heidrun.ui.script.ScriptViewHost
@@ -568,6 +569,7 @@ fun AppRoot(
                     onCancel = vm::cancelEditNetwork,
                     onSave = vm::saveEditingNetwork,
                     onTrustFirstCert = vm::trustFirstCertificate,
+                    onChangeTrust = vm::changeTrust,
                     stsPolicyActive = state.editingNetwork?.host
                         ?.let { vm.hasActiveStsPolicy(it) } == true,
                     onClearStsPolicy = {

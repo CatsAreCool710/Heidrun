@@ -58,6 +58,7 @@ class NetworkEditFieldsTest {
 
     private var saved: NetworkProfile? = null
     private var cancelled = false
+    private val trusted = mutableListOf<Pair<String, fail.terrible.dev.heidrun.TrustChange>>()
 
     private fun show(n: NetworkProfile = net) = rule.setContent {
         NetworkEditScreen(UiState(editingNetwork = n), onCancel = { cancelled = true }, onSave = { p, _, _ -> saved = p })
@@ -183,5 +184,27 @@ class NetworkEditFieldsTest {
         rule.onNodeWithText(text(R.string.editor_discard)).performClick()
         assertTrue(cancelled)
         assertNull(saved)
+    }
+    @Test
+    fun trustingCertificateNamesKeepsWhatWasTyped() {
+        // A connection stopped at a certificate for other names, and the editor open on it.
+        val tlsNet = net.copy(useTls = true, port = 6697)
+        rule.setContent {
+            NetworkEditScreen(
+                UiState(editingNetwork = tlsNet, networks = listOf(tlsNet),
+                    connections = mapOf(tlsNet.id to fail.terrible.dev.heidrun.NetConnState(tlsHostnameMismatchIdentities = listOf("other.example.org")))),
+                onCancel = { cancelled = true }, onSave = { p, _, _ -> saved = p },
+                onChangeTrust = { id, change -> trusted += id to change },
+            )
+        }
+        open(R.string.network_section_connection)
+        type(R.string.network_name_label, "Renamed")
+        rule.onNodeWithText(text(R.string.network_trust_cert_names)).performScrollTo().performClick()
+        // That change alone, not a save over what was typed, nor closing.
+        assertEquals(listOf("net" to fail.terrible.dev.heidrun.TrustChange.TRUST_NAMES), trusted)
+        assertNull(saved)
+        assertFalse(cancelled)
+        save()
+        assertEquals("Renamed", saved?.name)
     }
 }

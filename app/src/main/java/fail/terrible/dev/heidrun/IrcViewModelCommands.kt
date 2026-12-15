@@ -350,6 +350,51 @@ private fun IrcViewModel.trustFingerprint(key: String, netId: String, fp: String
     }
 }
 
+/** A change to the certificates a network trusts, from its settings' buttons. */
+enum class TrustChange {
+    /** The names the certificate a connection stopped at is for. */
+    TRUST_NAMES,
+    /** Every name accepted before. */
+    FORGET_NAMES,
+    /** The certificate a connection stopped at, beside those pinned. */
+    TRUST_SERVER_TOO,
+    /** Every pinned certificate, so the next connection stops at the server's. */
+    RESET,
+}
+
+/**
+ * Makes [change] to the certificates [netId] trusts, from its open settings: saved, and made in
+ * their copy too, so what's typed there stays and saving it later can't undo this. The settings
+ * stay open, and the result is said there.
+ */
+fun IrcViewModel.changeTrust(netId: String, change: TrustChange) {
+    val conn = _state.value.connections[netId]
+    val name = _state.value.networks.firstOrNull { it.id == netId }?.name ?: return
+    val ids = conn?.tlsHostnameMismatchIdentities
+    val fp = conn?.tlsPinMismatchActualFp
+    val edit: (NetworkProfile) -> NetworkProfile = when (change) {
+        TrustChange.TRUST_NAMES -> if (ids == null) return else ({ it.copy(tlsAcceptedIdentities = ids.toSet()) })
+        TrustChange.FORGET_NAMES -> ({ it.copy(tlsAcceptedIdentities = emptySet()) })
+        TrustChange.TRUST_SERVER_TOO -> if (fp == null) return else ({ it.copy(tlsTofuFingerprints = it.tlsTofuFingerprints + fp) })
+        TrustChange.RESET -> ({ it.copy(tlsTofuFingerprint = null, tlsTofuFingerprints = emptySet()) })
+    }
+    val done = when (change) {
+        TrustChange.TRUST_NAMES -> appContext.getString(R.string.vm_cert_names_trusted, name)
+        TrustChange.FORGET_NAMES -> appContext.getString(R.string.vm_cert_names_untrusted, name)
+        TrustChange.TRUST_SERVER_TOO -> appContext.getString(R.string.vm_trust_added, fp, name)
+        TrustChange.RESET -> appContext.getString(R.string.vm_trust_reset, name)
+    }
+    viewModelScope.launch {
+        if (!savedOrSaid { repo.updateNetworkProfile(netId, edit) }) return@launch
+        editedToo(netId, edit)
+        // What the connection stopped at is answered, so its buttons go, and the next connection
+        // may go ahead.
+        setNetConn(netId) { it.copy(tlsPinMismatch = false, tlsPinMismatchActualFp = null, tlsHostnameMismatchIdentities = null) }
+        authBlockedReconnect.remove(netId)
+        feedback(done, Feedback.RESULT)
+    }
+}
+
 /** [edit] the network settings' open copy of [netId] too, so saving that can't undo it. */
 private fun IrcViewModel.editedToo(netId: String, edit: (NetworkProfile) -> NetworkProfile) {
     _state.update { st -> st.copy(editingNetwork = st.editingNetwork?.let { if (it.id == netId) edit(it) else it }) }

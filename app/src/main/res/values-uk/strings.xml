@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">Використання: /trust [відпечаток | list | reset]</string>
     <string name="vm_trust_nothing">У мережі %1$s немає сертифіката, що чекає на довіру.</string>
     <string name="vm_trust_added">Сертифікат %1$s у мережі %2$s тепер довірений.</string>
+    <string name="vm_cert_names_trusted">Імена сертифіката в мережі %1$s тепер довірені.</string>
+    <string name="vm_cert_names_untrusted">Імена сертифіката в мережі %1$s більше не довірені.</string>
     <string name="vm_trust_already">Сертифікат %1$s у мережі %2$s уже довірений.</string>
     <string name="vm_trust_list">Довірені сертифікати в мережі %1$s: %2$s</string>
     <string name="vm_trust_none">У мережі %1$s немає довірених сертифікатів.</string>

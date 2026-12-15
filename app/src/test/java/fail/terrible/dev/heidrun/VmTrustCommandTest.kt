@@ -66,6 +66,19 @@ class VmTrustCommandTest : VmTest() {
     }
 
     @Test
+    fun trustingFromTheNetworksSettingsLeavesThemOpenWithTheirCopyChanged() {
+        val (h, s) = tls(pin = one)
+        h.waitFor { h.conn()?.tlsPinMismatch == true }
+        h.vm.startEditNetwork(h.netId)
+        h.waitFor { h.vm.state.value.editingNetwork?.id == h.netId }
+        h.vm.changeTrust(h.netId, TrustChange.TRUST_SERVER_TOO)
+        h.waitFor { s.fingerprint in h.profile().tlsTofuFingerprints }
+        h.waitFor { s.fingerprint in h.vm.state.value.editingNetwork!!.tlsTofuFingerprints }
+        assertEquals(AppScreen.NETWORK_EDIT, h.vm.state.value.screen)
+        h.waitFor { h.conn()?.tlsPinMismatch == false }
+    }
+
+    @Test
     fun withNothingWaitingThereIsNothingToTrust() {
         val h = app()
         h.type("/trust")

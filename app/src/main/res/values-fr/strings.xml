@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">Utilisation : /trust [empreinte | list | reset]</string>
     <string name="vm_trust_nothing">Aucun certificat sur %1$s n\'attend votre confiance.</string>
     <string name="vm_trust_added">Le certificat %1$s est approuvé sur %2$s.</string>
+    <string name="vm_cert_names_trusted">Les noms du certificat sont approuvés sur %1$s.</string>
+    <string name="vm_cert_names_untrusted">Les noms du certificat ne sont plus approuvés sur %1$s.</string>
     <string name="vm_trust_already">Le certificat %1$s est déjà approuvé sur %2$s.</string>
     <string name="vm_trust_list">Certificats approuvés sur %1$s : %2$s</string>
     <string name="vm_trust_none">Aucun certificat n\'est approuvé sur %1$s.</string>

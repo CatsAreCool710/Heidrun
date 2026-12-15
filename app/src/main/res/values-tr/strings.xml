@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">Kullanım: /trust [parmak izi | list | reset]</string>
     <string name="vm_trust_nothing">%1$s ağında güvenilmeyi bekleyen sertifika yok.</string>
     <string name="vm_trust_added">%2$s ağında %1$s sertifikasına güveniliyor.</string>
+    <string name="vm_cert_names_trusted">%1$s ağında sertifika adlarına güveniliyor.</string>
+    <string name="vm_cert_names_untrusted">%1$s ağında sertifika adlarına artık güvenilmiyor.</string>
     <string name="vm_trust_already">%2$s ağında %1$s sertifikasına zaten güveniliyor.</string>
     <string name="vm_trust_list">%1$s ağında güvenilen sertifikalar: %2$s</string>
     <string name="vm_trust_none">%1$s ağında güvenilen sertifika yok.</string>

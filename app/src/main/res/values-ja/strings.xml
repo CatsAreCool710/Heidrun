@@ -2329,6 +2329,8 @@
     <string name="vm_trust_usage">使い方: /trust [フィンガープリント | list | reset]</string>
     <string name="vm_trust_nothing">%1$s で信頼を待っている証明書はありません。</string>
     <string name="vm_trust_added">%2$s で証明書 %1$s を信頼しました。</string>
+    <string name="vm_cert_names_trusted">%1$s で証明書名を信頼しました。</string>
+    <string name="vm_cert_names_untrusted">%1$s で証明書名の信頼をやめました。</string>
     <string name="vm_trust_already">証明書 %1$s は %2$s ですでに信頼されています。</string>
     <string name="vm_trust_list">%1$s で信頼している証明書: %2$s</string>
     <string name="vm_trust_none">%1$s で信頼している証明書はありません。</string>

@@ -143,6 +143,17 @@ internal class VmHarness(
         return server.pending().first(pred)
     }
 
+    /**
+     * The bytes of [line], sent by the app, as the server passes it on to others: with CRLF, and
+     * from the longest nick!user@host it could give, a user name of 10 and a host of 63, as
+     * Solanum, UnrealIRCd and ircu allow. Tags don't count: they have a limit of their own.
+     */
+    fun relayedBytes(line: String): Int {
+        val untagged = if (line.startsWith("@")) line.substringAfter(' ') else line
+        val from = ":${vm.runtimes[netId]!!.myNick}!${"u".repeat(10)}@${"h".repeat(63)} "
+        return (from + untagged + "\r\n").toByteArray(Charsets.UTF_8).size
+    }
+
     /** The notifications posted now, each as its title and text. */
     fun notifications(): List<String> =
         shadowOf(ctx.getSystemService(android.app.NotificationManager::class.java)).allNotifications.map { n ->

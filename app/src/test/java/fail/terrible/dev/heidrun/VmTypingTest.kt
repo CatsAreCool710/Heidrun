@@ -49,9 +49,12 @@ class VmTypingTest : VmTest() {
         assertTrue("${all.size} parts", all.size >= 2)
         for (p in all) {
             assertTrue("${p.toByteArray().size} bytes", p.toByteArray(Charsets.UTF_8).size <= budget("#c"))
+            // And, not taking the app's word for its budget, within an IRC line as passed on.
+            assertTrue("${relayedBytes("PRIVMSG #c :$p")} bytes relayed", relayedBytes("PRIVMSG #c :$p") <= 512)
             assertFalse("broken character in $p", '�' in p)
         }
         assertEquals(text, rejoin(all))
+        assertEquals(emptyList<String>(), server.overlong)
     }
 
     @Test
@@ -90,6 +93,8 @@ class VmTypingTest : VmTest() {
         assertEquals(text, parts.joinToString(" ") { it.removePrefix("\u0001ACTION ").removeSuffix("\u0001") })
         // Each fits once the server adds who it's from.
         assertTrue(parts.all { it.toByteArray().size <= h.budget("#c") })
+        assertTrue(parts.all { h.relayedBytes("PRIVMSG #c :$it") <= 512 })
+        assertEquals(emptyList<String>(), h.server.overlong)
     }
 
     @Test

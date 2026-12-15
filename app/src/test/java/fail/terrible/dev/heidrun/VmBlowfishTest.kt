@@ -86,6 +86,40 @@ class VmBlowfishTest : VmTest() {
         assertTrue(h.lines("#c").any { "ECB" in it })
     }
 
+    /** A "+OK *" line as fishlim reads it: standard base64 of an IV and the CBC blocks, zero-padded. */
+    private fun fishlimCbc(key: String, line: String): String {
+        val raw = java.util.Base64.getDecoder().decode(line.substringAfter("+OK *"))
+        val pt = Cipher.getInstance("Blowfish/CBC/NoPadding").apply {
+            init(Cipher.DECRYPT_MODE, SecretKeySpec(key.toByteArray(), "Blowfish"), javax.crypto.spec.IvParameterSpec(raw.copyOf(8)))
+        }.doFinal(raw.copyOfRange(8, raw.size))
+        return String(pt, Charsets.UTF_8).trimEnd('\u0000')
+    }
+
+    /**
+     * A long message with a key is split before it's encrypted, so each piece, grown by the
+     * encryption, still fits an IRC line as the server passes it on, and reads back whole.
+     */
+    @Test
+    fun aLongMessageWithAKeyFitsTheLineOnceEncrypted() {
+        val h = app(network = { channel("#c", "bob") }, profile = { copy(sendPace = SendPace.OFF, autoJoin = listOf(fail.terrible.dev.heidrun.data.AutoJoinChannel("#c"))) })
+        h.waitFor { h.buffer("#c") != null }
+        h.vm.setE2eBlowfishPassphrase(h.netId, "#c", "sekrit key")
+        // Words, then letters of two bytes each, so a cut could fall inside one.
+        val text = (1..120).joinToString(" ") { "word$it" } + " " + "ü".repeat(400)
+        h.vm.sendInput(text, h.vm.bufKey(h.netId, "#c"))
+        fun pieces() = h.server.pending().filter { it.startsWith("PRIVMSG #c :+OK *") }
+        fun unspaced(s: String) = s.replace(" ", "")
+        // Every piece sent, once they add up to what was typed; a cut between words drops the space.
+        h.waitFor { unspaced(pieces().joinToString("") { fishlimCbc("sekrit key", it.removePrefix("PRIVMSG #c :")) }).length >= unspaced(text).length }
+        val lines = pieces()
+        assertTrue("${lines.size} lines", lines.size >= 3)
+        for (l in lines) assertTrue("${h.relayedBytes(l)} bytes relayed", h.relayedBytes(l) <= 512)
+        assertEquals(emptyList<String>(), h.server.overlong)
+        val read = lines.map { fishlimCbc("sekrit key", it.removePrefix("PRIVMSG #c :")) }
+        assertFalse(read.toString(), read.any { '\uFFFD' in it })
+        assertEquals(unspaced(text), unspaced(read.joinToString("")))
+    }
+
     @Test
     fun aNoticeIsSentEncryptedAsAMessageIs() {
         // A key encrypts /notice as it does /msg, and both lines are marked encrypted.

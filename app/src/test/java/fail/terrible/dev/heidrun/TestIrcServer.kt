@@ -80,6 +80,12 @@ internal class FakeIrcServer(
     /** How many times the client has connected, a reconnect counting again. */
     val connections: Int get() = accepted.get()
 
+    /**
+     * Lines from the client longer than an IRC line may be, 512 bytes with CRLF, which a real
+     * server would cut short or refuse. Tags don't count: they have a limit of their own.
+     */
+    val overlong = CopyOnWriteArrayList<String>()
+
     fun send(line: String) {
         check(ready.await(TEST_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)) { "no client connected" }
         synchronized(this) { out.write(line + "\r\n"); out.flush() }
@@ -138,7 +144,14 @@ internal class FakeIrcServer(
                 accepted.incrementAndGet()
                 state.newConnection()
                 ready.countDown()
-                runCatching { while (true) handle(reader.readLine() ?: break) }
+                runCatching {
+                    while (true) {
+                        val line = reader.readLine() ?: break
+                        val untagged = if (line.startsWith("@")) line.substringAfter(' ') else line
+                        if (untagged.toByteArray(Charsets.UTF_8).size + 2 > 512) overlong += line
+                        handle(line)
+                    }
+                }
                 runCatching { s.close() }
             }
         }

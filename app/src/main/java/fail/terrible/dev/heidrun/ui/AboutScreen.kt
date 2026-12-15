@@ -66,6 +66,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -462,7 +463,9 @@ private fun AboutCard(
                         .background(accent.copy(alpha = 0.8f))
                 )
                 Text(
-                    title.uppercase(),
+                    // In capitals as the app's language writes them: uppercase() alone writes
+                    // Turkish's i as I, where it's İ.
+                    title.uppercase(LocalConfiguration.current.locales[0]),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 1.sp,

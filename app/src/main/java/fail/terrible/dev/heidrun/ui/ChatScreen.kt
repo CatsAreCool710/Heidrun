@@ -1364,6 +1364,10 @@ fun ChatScreen(
     // the message and pulse its background 3× so the eye is drawn to it.
     var flickerMsgId by ui::flickerMsgId
     val flickerAlpha = remember { Animatable(0f) }
+    // The highlight flashing now, and its flash. The flash runs on its own, so a message arriving
+    // meanwhile, which runs the effect below again, doesn't scroll, flash and move the screen
+    // reader back to it over and over.
+    val highlightFlash = remember { HighlightFlash() }
 
     // Maps between UiMessage ids and LazyColumn indices, which differ where art blocks merge
     // messages. Filled once displayItems is built; effects keyed on it retry when it arrives.
@@ -1422,6 +1426,7 @@ fun ChatScreen(
         val anchorBuf = state.pendingHighlightBufferKey
         if (state.pendingHighlightAnchor != null &&
             anchorBuf != null && selected != anchorBuf) {
+            highlightFlash.job?.cancel()
             flickerMsgId = null
             flickerAlpha.snapTo(0f)
             onHighlightConsumed()
@@ -1442,6 +1447,8 @@ fun ChatScreen(
     // and consumes it.
     LaunchedEffect(state.pendingHighlightAnchor, reversedMessages.size, msgIdToDisplayIdxHoisted) {
         val anchor = state.pendingHighlightAnchor ?: return@LaunchedEffect
+        // Already there and flashing: a message arriving meanwhile changes nothing.
+        if (anchor == highlightFlash.anchor && highlightFlash.job?.isActive == true) return@LaunchedEffect
         val (displayIdx, exact) = resolveAnchor(anchor)
         val age = System.currentTimeMillis() - state.pendingHighlightSetAtMs
         if (displayIdx < 0) {
@@ -1464,20 +1471,24 @@ fun ChatScreen(
         }
         listState.scrollToItemMotion(reduceMotion, displayIdx)
         highlightScrolledTo = anchor
+        highlightFlash.job?.cancel()
+        highlightFlash.anchor = anchor
         // Use the pre-built reverse map for O(1) msgId lookup instead of a linear scan.
         flickerMsgId = displayIdxToMsgIdHoisted[displayIdx]
         // The flash is only seen; move the screen reader there too.
         a11yFocusKey = flickerMsgId
-        if (reduceMotion) {
-            flickerAlpha.snapTo(0.38f)
-            delay(1000)
-            flickerAlpha.snapTo(0f)
-        } else repeat(3) {
-            flickerAlpha.animateTo(0.38f, animationSpec = tween(durationMillis = 130))
-            flickerAlpha.animateTo(0f,    animationSpec = tween(durationMillis = 220))
+        highlightFlash.job = scope.launch {
+            if (reduceMotion) {
+                flickerAlpha.snapTo(0.38f)
+                delay(1000)
+                flickerAlpha.snapTo(0f)
+            } else repeat(3) {
+                flickerAlpha.animateTo(0.38f, animationSpec = tween(durationMillis = 130))
+                flickerAlpha.animateTo(0f,    animationSpec = tween(durationMillis = 220))
+            }
+            flickerMsgId = null
+            onHighlightConsumed()
         }
-        flickerMsgId = null
-        onHighlightConsumed()
     }
 
     // Once the user scrolls back to bottom after reading highlighted history,
@@ -1492,6 +1503,7 @@ fun ChatScreen(
             return@LaunchedEffect
         }
         if (highlightLeftBehind(state.pendingHighlightAnchor, highlightScrolledTo, isAtBottom)) {
+            highlightFlash.job?.cancel()
             flickerMsgId = null
             flickerAlpha.snapTo(0f)
             onHighlightConsumed()
@@ -2580,3 +2592,9 @@ fun ChatScreen(
  */
 internal fun highlightLeftBehind(anchor: String?, scrolledTo: String?, isAtBottom: Boolean): Boolean =
     isAtBottom && anchor != null && anchor == scrolledTo
+
+/** The highlight being flashed, [anchor], and the flash, so new messages arriving don't start it over. */
+private class HighlightFlash {
+    var anchor: String? = null
+    var job: kotlinx.coroutines.Job? = null
+}

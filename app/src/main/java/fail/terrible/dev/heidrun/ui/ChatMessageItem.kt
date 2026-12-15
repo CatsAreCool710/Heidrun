@@ -562,10 +562,18 @@ internal fun SingleMessageItem(
                     }
                     // "37 of 400": where this message is in the backlog.
                     listPosition?.let { collectionItemInfo = CollectionItemInfo(it.row, 1, 0, 1) }
-                    if (spokenText != null && !copyRangeMode) contentDescription = saidAround(saidBefore, spokenText, saidAfter) + (reactionsSaid?.let { ". $it" } ?: "")
-                    if (m.failed) stateDescription = notDeliveredLabel
-                    else if (isFindCurrent) stateDescription = findCurrentLabel
-                    else if (m.isMention) stateDescription = mentionLabel
+                    val rowState = when {
+                        m.failed -> notDeliveredLabel
+                        isFindCurrent -> findCurrentLabel
+                        m.isMention -> mentionLabel
+                        else -> null
+                    }
+                    // The state first, in the line's own words, as a braille display shows no
+                    // state description; as one only where the line has no words of its own.
+                    if (spokenText != null && !copyRangeMode) {
+                        contentDescription = listOfNotNull(rowState, saidAround(saidBefore, spokenText, saidAfter)).joinToString(", ") +
+                            (reactionsSaid?.let { ". $it" } ?: "")
+                    } else if (rowState != null) stateDescription = rowState
                     // After a jump lands here, move the screen reader's focus to this message
                     // (FocusRequester only moves keyboard focus). Set only while wanted.
                     if (a11yFocus) focused = true

@@ -209,18 +209,19 @@ class MessageRowAccessibilityTest {
         rule.onNodeWithContentDescription("bob hi").assertExists()
     }
 
+    /** In the line's own words, first, as a braille display shows no state description. */
     @Test
-    fun aMentionSendingAndFailingAreSaidAsItsState() {
+    fun aMentionIsSaidFirstInTheLine() {
         show(msg("me: look", "bob", "m1", "mention"))
-        rule.onNodeWithContentDescription("bob me: look")
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, str(R.string.chat_mentions_you)))
+        val row = rule.onNodeWithContentDescription(str(R.string.chat_mentions_you) + ", bob me: look").fetchSemanticsNode().config
+        assertFalse(row.contains(SemanticsProperties.StateDescription))
     }
 
     @Test
     fun aMessageNotDeliveredSaysSo() {
         show(msg("lost", "me", null, "failed"))
-        rule.onNodeWithContentDescription("me lost")
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, str(R.string.chat_not_delivered)))
+        val row = rule.onNodeWithContentDescription(str(R.string.chat_not_delivered) + ", me lost").fetchSemanticsNode().config
+        assertFalse(row.contains(SemanticsProperties.StateDescription))
     }
 
     @Test

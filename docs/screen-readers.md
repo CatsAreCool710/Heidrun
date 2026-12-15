@@ -149,7 +149,7 @@ Connecting, connected and disconnected, such as "Connecting to Libera.Chat", are
 These change what you hear when you swipe to a message, what a braille display shows, and what's read aloud.
 
 - **Read order**: "Nick, then message" or "Message, then nick".
-- **Read nicks before their role**: off by default. In the nicklist, each person is read with their nick first, then their role and whether they're away, as "Jeremiah, owner, away". Off, the role and away are read where your screen reader reads a control's state, which can be first.
+- **Read nicks before their role**: off by default. In the nicklist, each person is read with their nick first, then their role and whether they're away, as "Jeremiah, owner, away". Off, the role and away are read first, as "owner, away, Jeremiah".
 - **Read the time**: before the message, after it, or **Don't read it**, in the format the chat shows it. The time is read only while **Show timestamps** is on, under Chat & Messages, so what you hear matches what's on screen. While it's off, this setting is greyed out and says so.
 - **Strip brackets**: leaves out the brackets around the time and nick, and around a notice's sender, read as "NickServ: hi", in case your screen reader speaks punctuation. Event lines are read as shown, "* bob has joined" with its star, so your screen reader's punctuation setting decides what you hear.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.

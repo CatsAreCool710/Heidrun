@@ -74,14 +74,15 @@ class NicklistAccessibilityTest {
         rule.onNodeWithText(ctx.resources.getQuantityString(R.plurals.chat_nicklist_users, 3, 3)).assert(isHeading())
     }
 
+    /** The mode and away before the nick, in the row's own words, as braille shows no state description. */
     @Test
     fun eachPersonIsReadWithTheirModeAndAway() {
         show(listOf("@alice", "bob", "+carol"), away = setOf("alice"))
-        rule.onNodeWithContentDescription("alice")
+        val alice = rule.onNodeWithContentDescription(str(R.string.nick_mode_op) + ", " + str(R.string.nick_away) + ", alice")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, str(R.string.nick_mode_op) + ", " + str(R.string.nick_away)))
-        rule.onNodeWithContentDescription("carol")
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, str(R.string.nick_mode_voice)))
+            .fetchSemanticsNode().config
+        assertEquals(false, alice.contains(SemanticsProperties.StateDescription))
+        rule.onNodeWithContentDescription(str(R.string.nick_mode_voice) + ", carol").fetchSemanticsNode()
         // Plain, with nothing to say.
         val bob = rule.onNodeWithContentDescription("bob").fetchSemanticsNode().config
         assertEquals(false, bob.contains(SemanticsProperties.StateDescription))
@@ -98,7 +99,7 @@ class NicklistAccessibilityTest {
     @Test
     fun theUsualActionsAreOnEachRowAndADoubleTapOpensTheRest() {
         show(listOf("@alice"))
-        val row = rule.onNodeWithContentDescription("alice")
+        val row = rule.onNodeWithContentDescription(str(R.string.nick_mode_op) + ", alice")
         val actions = row.fetchSemanticsNode().config[SemanticsActions.CustomActions]
         assertEquals(listOf(str(R.string.nick_open_query), str(R.string.nick_whois), str(R.string.nick_mention)), actions.map { it.label })
         actions.forEach { it.action() }

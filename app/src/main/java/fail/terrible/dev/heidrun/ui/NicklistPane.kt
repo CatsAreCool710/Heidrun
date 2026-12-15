@@ -72,7 +72,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -190,12 +189,11 @@ internal fun NicklistPane(
                             onLongClick = { openNickActions(n) },
                         )
                         // Read with the mode symbol in words, and the away state that is
-                        // otherwise only a tint and a red or green dot: as the row's state, which
-                        // screen readers place as they're set, or after the nick, "alice, op, away",
-                        // with Read nicks before their role on.
+                        // otherwise only a tint and a red or green dot: before the nick, "op, away,
+                        // alice", or after it, "alice, op, away", with Read nicks before their role
+                        // on. In the row's words, not as its state, which braille doesn't show.
                         .semantics {
                             if (wantsFocus) focused = true
-                            if (rowState.isNotEmpty() && !nameFirst) stateDescription = rowState
                             // As messaging apps' member lists do: the usual actions in the actions
                             // menu, and the full list a double-tap away.
                             customActions = listOf(
@@ -207,7 +205,11 @@ internal fun NicklistPane(
                         // Its words on the row itself, as the nick and the robot say them, so a screen
                         // reader can read them by character and word.
                         .readsAs(listOfNotNull(
-                            if (nameFirst && rowState.isNotEmpty()) "$cleaned, $rowState" else cleaned,
+                            when {
+                                rowState.isEmpty() -> cleaned
+                                nameFirst -> "$cleaned, $rowState"
+                                else -> "$rowState, $cleaned"
+                            },
                             botSaid.takeIf { isBot },
                         ).joinToString(", "))
                         // Scales with the nick font so the gap stays proportional down to the

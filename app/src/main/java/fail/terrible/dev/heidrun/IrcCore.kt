@@ -22,15 +22,18 @@ package fail.terrible.dev.heidrun
 import fail.terrible.dev.heidrun.connection.ConnectionConstants
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ChannelResult
 import kotlinx.coroutines.channels.ProducerScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.selects.onTimeout
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -2849,6 +2852,7 @@ class IrcClient(val config: IrcConfig) {
      * them and writes their lines with [writeLine]. When a write fails it closes [s], so the read
      * loop notices.
      */
+    @OptIn(ExperimentalCoroutinesApi::class)  // select's onTimeout
     private suspend fun runWriter(s: Socket, writeLine: suspend (String) -> Unit) {
         // flood pacing so bursts don't get us flood-disconnected mid-handshake.
         // Registration lines are exempt: servers are lenient before 001 and pacing them would
@@ -2894,8 +2898,13 @@ class IrcClient(val config: IrcConfig) {
                     val ahead = if (unit.paced) floodClock + cost - now - floodBurstMs else 0L
                     if (ahead > 0) {
                         if (unit.background || unit.automatic) {
-                            // Wait, but let a typed line that arrives meanwhile go first.
-                            val typed = withTimeoutOrNull(ahead) { outbound.receiveCatching() }
+                            // Wait, but let a typed line that arrives meanwhile go first. A select
+                            // takes the line or the timeout, never both: a receive cancelled by a
+                            // timeout could take a line off the queue just as it ends, and lose it.
+                            val typed = select<ChannelResult<OutboundUnit>?> {
+                                outbound.onReceiveCatching { it }
+                                onTimeout(ahead) { null }
+                            }
                             if (typed != null) {
                                 if (typed.isClosed) break
                                 jumped = typed.getOrNull()

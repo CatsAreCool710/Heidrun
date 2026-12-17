@@ -3466,7 +3466,7 @@
     <string name="notif_reply_not_sent_text">افتح Heidrun وأعد الاتصال لإرسال ردك إلى %1$s</string>
     <string name="notif_channel_connection_desc">تظهر أثناء اتصال Heidrun، ما يبقيه يعمل في الخلفية.</string>
     <string name="notif_channel_errors">الأخطاء</string>
-    <string name="notif_channel_errors_desc">أخطاء الخادم والاتصال، للشبكات التي فعّلتها فيها.</string>
+    <string name="notif_channel_errors_desc">أخطاء الخادم والاتصال، للشبكات التي فعّلتها فيها، والقراءة بصوت عالٍ التي تعذّر بدؤها.</string>
     <string name="notif_channel_scripts">النصوص البرمجية</string>
     <string name="notif_channel_reactions">تفاعلات معك</string>
     <string name="notif_channel_channel_messages">رسائل القنوات</string>

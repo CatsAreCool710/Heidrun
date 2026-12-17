@@ -3466,7 +3466,7 @@
     <string name="notif_reply_not_sent_text">Heidrun を開いて再接続すると、%1$s への返信を送信できます</string>
     <string name="notif_channel_connection_desc">Heidrun の接続中に表示され、バックグラウンドで動作し続けるようにします。</string>
     <string name="notif_channel_errors">エラー</string>
-    <string name="notif_channel_errors_desc">サーバーと接続のエラーです。オンにしたネットワークだけで通知します。</string>
+    <string name="notif_channel_errors_desc">サーバーと接続のエラーです。オンにしたネットワークだけで通知します。読み上げを開始できなかったときも通知します。</string>
     <string name="notif_channel_scripts">スクリプト</string>
     <string name="notif_channel_reactions">あなたへのリアクション</string>
     <string name="notif_channel_channel_messages">チャンネルのメッセージ</string>

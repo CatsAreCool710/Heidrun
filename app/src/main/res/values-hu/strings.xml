@@ -3466,7 +3466,7 @@
     <string name="notif_reply_not_sent_text">Nyisd meg a Heidrunot, és csatlakozz újra a válasz elküldéséhez ide: %1$s</string>
     <string name="notif_channel_connection_desc">Akkor látható, amíg a Heidrun csatlakozva van; ez tartja futva a háttérben.</string>
     <string name="notif_channel_errors">Hibák</string>
-    <string name="notif_channel_errors_desc">Szerver- és kapcsolati hibák azokon a hálózatokon, ahol bekapcsoltad őket.</string>
+    <string name="notif_channel_errors_desc">Szerver- és kapcsolati hibák azokon a hálózatokon, ahol bekapcsoltad őket, és a felolvasás, ha nem tudott elindulni.</string>
     <string name="notif_channel_scripts">Szkriptek</string>
     <string name="notif_channel_reactions">Reakciók rád</string>
     <string name="notif_channel_channel_messages">Csatornaüzenetek</string>

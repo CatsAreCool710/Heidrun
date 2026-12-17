@@ -3466,7 +3466,7 @@
     <string name="notif_reply_not_sent_text">Yanıtınızı %1$s hedefine göndermek için Heidrun\'i açıp yeniden bağlanın</string>
     <string name="notif_channel_connection_desc">Heidrun bağlıyken gösterilir; arka planda çalışmaya devam etmesini sağlar.</string>
     <string name="notif_channel_errors">Hatalar</string>
-    <string name="notif_channel_errors_desc">Sunucu ve bağlantı hataları, açtığınız ağlar için.</string>
+    <string name="notif_channel_errors_desc">Açtığınız ağlar için sunucu ve bağlantı hataları ile başlatılamayan sesli okuma.</string>
     <string name="notif_channel_scripts">Betikler</string>
     <string name="notif_channel_reactions">Size tepkiler</string>
     <string name="notif_channel_channel_messages">Kanal mesajları</string>

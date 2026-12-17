@@ -3466,7 +3466,7 @@
     <string name="notif_reply_not_sent_text">Відкрийте Heidrun і під\'єднайтеся знову, щоб надіслати відповідь %1$s</string>
     <string name="notif_channel_connection_desc">Показується, доки Heidrun під\'єднано, щоб він працював у фоні.</string>
     <string name="notif_channel_errors">Помилки</string>
-    <string name="notif_channel_errors_desc">Помилки сервера та з\'єднання, для мереж, де ви їх увімкнули.</string>
+    <string name="notif_channel_errors_desc">Помилки сервера та з\'єднання, для мереж, де ви їх увімкнули, і читання вголос, яке не вдалося запустити.</string>
     <string name="notif_channel_scripts">Скрипти</string>
     <string name="notif_channel_reactions">Реакції на вас</string>
     <string name="notif_channel_channel_messages">Повідомлення каналів</string>

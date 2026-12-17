@@ -3466,7 +3466,7 @@
     <string name="notif_reply_not_sent_text">Open Heidrun en maak opnieuw verbinding om je antwoord aan %1$s te versturen</string>
     <string name="notif_channel_connection_desc">Zichtbaar terwijl Heidrun verbonden is, zodat het op de achtergrond blijft draaien.</string>
     <string name="notif_channel_errors">Fouten</string>
-    <string name="notif_channel_errors_desc">Server- en verbindingsfouten, voor netwerken waar je ze hebt aangezet.</string>
+    <string name="notif_channel_errors_desc">Server- en verbindingsfouten, voor netwerken waar je ze hebt aangezet, en voorlezen dat niet kon starten.</string>
     <string name="notif_channel_scripts">Scripts</string>
     <string name="notif_channel_reactions">Reacties op jou</string>
     <string name="notif_channel_channel_messages">Kanaalberichten</string>

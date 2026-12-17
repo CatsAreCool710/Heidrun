@@ -3466,7 +3466,7 @@
     <string name="notif_reply_not_sent_text">Ouvrez Heidrun et reconnectez-vous pour envoyer votre réponse à %1$s</string>
     <string name="notif_channel_connection_desc">Affichée tant que Heidrun est connecté, ce qui le garde actif en arrière-plan.</string>
     <string name="notif_channel_errors">Erreurs</string>
-    <string name="notif_channel_errors_desc">Erreurs du serveur et de connexion, pour les réseaux où vous les avez activées.</string>
+    <string name="notif_channel_errors_desc">Erreurs du serveur et de connexion, pour les réseaux où vous les avez activées, et la lecture à voix haute qui n\'a pas pu démarrer.</string>
     <string name="notif_channel_scripts">Scripts</string>
     <string name="notif_channel_reactions">Réactions à vos messages</string>
     <string name="notif_channel_channel_messages">Messages de salon</string>

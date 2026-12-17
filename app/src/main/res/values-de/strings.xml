@@ -3466,7 +3466,7 @@
     <string name="notif_reply_not_sent_text">Öffne Heidrun und verbinde dich neu, um deine Antwort an %1$s zu senden</string>
     <string name="notif_channel_connection_desc">Wird angezeigt, solange Heidrun verbunden ist, damit es im Hintergrund weiterläuft.</string>
     <string name="notif_channel_errors">Fehler</string>
-    <string name="notif_channel_errors_desc">Server- und Verbindungsfehler, für Netzwerke, in denen du sie eingeschaltet hast.</string>
+    <string name="notif_channel_errors_desc">Server- und Verbindungsfehler, für Netzwerke, in denen du sie eingeschaltet hast, und Vorlesen, das nicht starten konnte.</string>
     <string name="notif_channel_scripts">Skripte</string>
     <string name="notif_channel_reactions">Reaktionen auf dich</string>
     <string name="notif_channel_channel_messages">Kanalnachrichten</string>

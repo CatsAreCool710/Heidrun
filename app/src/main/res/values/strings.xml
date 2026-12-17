@@ -3449,7 +3449,7 @@
     <string name="notif_reply_not_sent_text">Open Heidrun and reconnect to send your reply to %1$s</string>
     <string name="notif_channel_connection_desc">Shown while Heidrun is connected, which keeps it running in the background.</string>
     <string name="notif_channel_errors">Errors</string>
-    <string name="notif_channel_errors_desc">Server and connection errors, for networks where you\'ve turned them on.</string>
+    <string name="notif_channel_errors_desc">Server and connection errors, for networks where you\'ve turned them on, and reading aloud that couldn\'t start.</string>
     <string name="notif_channel_scripts">Scripts</string>
     <string name="notif_channel_reactions">Reactions to you</string>
     <string name="notif_channel_channel_messages">Channel messages</string>

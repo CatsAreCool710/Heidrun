@@ -3466,7 +3466,7 @@
     <string name="notif_reply_not_sent_text">Откройте Heidrun и переподключитесь, чтобы отправить ответ %1$s</string>
     <string name="notif_channel_connection_desc">Показывается, пока Heidrun подключён, чтобы он продолжал работать в фоне.</string>
     <string name="notif_channel_errors">Ошибки</string>
-    <string name="notif_channel_errors_desc">Ошибки сервера и соединения, для сетей, где вы их включили.</string>
+    <string name="notif_channel_errors_desc">Ошибки сервера и соединения, для сетей, где вы их включили, и чтение вслух, которое не удалось запустить.</string>
     <string name="notif_channel_scripts">Скрипты</string>
     <string name="notif_channel_reactions">Реакции на вас</string>
     <string name="notif_channel_channel_messages">Сообщения каналов</string>

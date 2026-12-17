@@ -1,6 +1,8 @@
 # Changelog
 All notable changes to Heidrun are documented here, including HexDroid's history from before the fork. From 1.8.3 on, each version's changes are grouped as Added, Changed, Removed, Fixed and Security, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), one line each; the user guide has the details.
 
+## [1.9.10] Unreleased
+
 ## [1.9.9] 2026-12-16
 ### Added
 - Close, for the conversation you're in, in the More actions menu.

@@ -46,7 +46,7 @@ internal fun readingTimeMs(text: String, rate: Float = 1f): Long =
 /** Notes [text] as handed to the screen reader or Heidrun's voice, after any still being read. */
 internal fun IrcViewModel.noteReading(text: String, s: UiSettings) {
     if (s.keepScreenOn != KeepScreenOn.WHILE_READING) return
-    val rate = if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) s.speechRate else 1f
+    val rate = if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) s.speech.rate else 1f
     val now = System.currentTimeMillis()
     readingUntilMs.value = maxOf(readingUntilMs.value, now) + readingTimeMs(text, rate)
 }

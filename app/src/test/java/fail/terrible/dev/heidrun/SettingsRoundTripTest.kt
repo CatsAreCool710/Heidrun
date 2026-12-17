@@ -70,6 +70,8 @@ class SettingsRoundTripTest {
         type == EncryptionChoices::class.java -> (v as EncryptionChoices).copy(acceptFishEcb = !v.acceptFishEcb)
         // Likewise in everyAppearanceChoiceIsKept.
         type == AppearanceChoices::class.java -> (v as AppearanceChoices).copy(themeBeforeHighContrast = fail.terrible.dev.heidrun.data.ThemeMode.SYSTEM)
+        // And in everySpeechChoiceIsKept.
+        type == SpeechChoices::class.java -> (v as SpeechChoices).copy(voice = "en-gb-x-rjs-local")
         else -> null
     }
 
@@ -193,6 +195,41 @@ class SettingsRoundTripTest {
             if (f.get(back.appearance) != next) lost += "${f.name}: ${next} came back as ${f.get(back.appearance)}"
         }
         assertEquals("Appearance choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
+    fun everySpeechChoiceIsKept() {
+        val sf = SpeechChoices::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }
+            .onEach { it.isAccessible = true }
+        val sctor = SpeechChoices::class.java.declaredConstructors.first { it.parameterCount == sf.size }
+        val base = SpeechChoices()
+        val values = sf.map { it.get(base) }
+        val lost = mutableListOf<String>()
+        for ((i, f) in sf.withIndex()) {
+            val next = changed(f.type, values[i]) ?: run { lost += "${f.name}: not varied"; null } ?: continue
+            val c = sctor.newInstance(*values.toTypedArray().also { it[i] = next }) as SpeechChoices
+            val back = SettingsJson.parseSettings(SettingsJson.toSettingsJson(UiSettings(speech = c)).toString())
+            if (f.get(back.speech) != next) lost += "${f.name}: ${next} came back as ${f.get(back.speech)}"
+        }
+        assertEquals("Speech choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
+    fun theVoiceIsAsBeforeInSettingsSavedBeforeItsChoices() {
+        // Saved with only speed and pitch: the phone's default engine and voice, at full
+        // accessibility volume, as Heidrun spoke until there was a choice.
+        val old = SettingsJson.parseSettings("""{"speechRate":1.5,"speechPitch":0.8}""")
+        assertEquals(SpeechChoices(rate = 1.5f, pitch = 0.8f), old.speech)
+        assertEquals("", old.speech.engine)
+        assertEquals("", old.speech.voice)
+        assertEquals(1f, old.speech.volume)
+        assertEquals(SpeechStream.ACCESSIBILITY, old.speech.stream)
+        // Saved by their own names, as the rest are.
+        val saved = SettingsJson.toSettingsJson(UiSettings(speech = SpeechChoices(engine = "com.example.tts", voice = "v1", volume = 0.5f, stream = SpeechStream.MEDIA)))
+        assertEquals("com.example.tts", saved.getString("ttsEngine"))
+        assertEquals("v1", saved.getString("ttsVoice"))
+        assertEquals(0.5, saved.getDouble("speechVolume"), 0.001)
+        assertEquals("MEDIA", saved.getString("speechVolumeFollows"))
     }
 
     @Test

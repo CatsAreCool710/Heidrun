@@ -124,13 +124,13 @@ class VmSpeechCommandsTest : VmTest() {
         h.type("/tts")
         h.shows(h.ctx.getString(R.string.speech_tts_usage))
         h.type("/ttsrate 1,5")
-        h.waitFor { h.vm.state.value.settings.speechRate == 1.5f }
+        h.waitFor { h.vm.state.value.settings.speech.rate == 1.5f }
         h.shows(h.ctx.getString(R.string.speech_rate_set, "1.5"))
         h.type("/ttsrate 9")
         h.shows(h.ctx.getString(R.string.speech_rate_usage))
-        assertEquals(1.5f, h.vm.state.value.settings.speechRate)
+        assertEquals(1.5f, h.vm.state.value.settings.speech.rate)
         h.type("/ttspitch 0.8")
-        h.waitFor { h.vm.state.value.settings.speechPitch == 0.8f }
+        h.waitFor { h.vm.state.value.settings.speech.pitch == 0.8f }
         h.type("/ttspitch high")
         h.shows(h.ctx.getString(R.string.speech_pitch_usage))
     }

@@ -289,6 +289,27 @@ enum class SpeechExtra { BOT, OPER, DISPLAY_NAME, READ, REACTIONS, POSITION, ENC
  */
 enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
 
+/** The volume Heidrun's text-to-speech voice follows: the accessibility volume, or the media volume. */
+enum class SpeechStream { ACCESSIBILITY, MEDIA }
+
+/**
+ * Heidrun's own text-to-speech voice, in Settings, Accessibility, Voice. Together in one, as
+ * [UiSettings] has as many fields as a JVM constructor takes; each is still saved under its own
+ * name. New speech settings go here.
+ */
+data class SpeechChoices(
+    /** Speed and pitch, 1 being the engine's normal. The screen reader keeps its own. */
+    val rate: Float = 1f,
+    val pitch: Float = 1f,
+    /** The text-to-speech engine's package; blank for the phone's default engine. */
+    val engine: String = "",
+    /** The name of one of that engine's voices; blank for the engine's default voice. */
+    val voice: String = "",
+    /** How loud Heidrun's voice is, from 0 to 1, of the volume it follows. */
+    val volume: Float = 1f,
+    val stream: SpeechStream = SpeechStream.ACCESSIBILITY,
+)
+
 /**
  * Where a line for the network shows: the server buffer only; also the buffer you're in, so it's
  * seen where you are; or every channel and query of that network as well. For a line about a
@@ -501,9 +522,8 @@ data class UiSettings(
     val speechEngine: SpeechEngine = SpeechEngine.SCREEN_READER,
     /** Keeps the screen from turning off, so a long message or a run of them is read to the end. */
     val keepScreenOn: KeepScreenOn = KeepScreenOn.OFF,
-    /** Heidrun's own voice: speed and pitch, 1 being the engine's normal. The screen reader keeps its own. */
-    val speechRate: Float = 1f,
-    val speechPitch: Float = 1f,
+    /** Heidrun's own voice: engine, voice, speed, pitch and volume. The screen reader keeps its own. */
+    val speech: SpeechChoices = SpeechChoices(),
     /** Nicks and channels not read aloud (/speechignore); they still show. */
     val speechIgnore: List<String> = emptyList(),
     /** Scripts may speak (speak), while Heidrun is open and Do not disturb is off. */

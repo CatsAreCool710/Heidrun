@@ -449,8 +449,17 @@ internal object SettingsJson {
                 pasteServiceUrl = o.optString("pasteServiceUrl", fail.terrible.dev.heidrun.PasteService.DEFAULT_SERVICE),
                 notifyListAlerts = o.optBoolean("notifyListAlerts", true),
                 repeatAlerts = o.optInt("repeatAlerts", 0).coerceIn(0, 10),
-                speechRate = o.optDouble("speechRate", 1.0).toFloat().coerceIn(0.5f, 3f),
-                speechPitch = o.optDouble("speechPitch", 1.0).toFloat().coerceIn(0.5f, 2f),
+                speech = fail.terrible.dev.heidrun.SpeechChoices(
+                    rate = o.optDouble("speechRate", 1.0).toFloat().coerceIn(0.5f, 3f),
+                    pitch = o.optDouble("speechPitch", 1.0).toFloat().coerceIn(0.5f, 2f),
+                    // Settings saved before these were there get what Heidrun spoke with until
+                    // then: the phone's default engine and voice, at the full accessibility volume.
+                    engine = o.optString("ttsEngine", ""),
+                    voice = o.optString("ttsVoice", ""),
+                    volume = o.optDouble("speechVolume", 1.0).toFloat().coerceIn(0f, 1f),
+                    stream = runCatching { fail.terrible.dev.heidrun.SpeechStream.valueOf(o.optString("speechVolumeFollows", "ACCESSIBILITY")) }
+                        .getOrDefault(fail.terrible.dev.heidrun.SpeechStream.ACCESSIBILITY),
+                ),
                 speechIgnore = o.optJSONArray("speechIgnore")?.let { arr ->
                     (0 until arr.length()).mapNotNull { i -> arr.optString(i).takeIf { it.isNotBlank() } }
                 } ?: emptyList(),
@@ -738,8 +747,12 @@ internal object SettingsJson {
         o.put("pasteServiceUrl", s.pasteServiceUrl)
         o.put("notifyListAlerts", s.notifyListAlerts)
         o.put("repeatAlerts", s.repeatAlerts)
-        o.put("speechRate", s.speechRate.toDouble())
-        o.put("speechPitch", s.speechPitch.toDouble())
+        o.put("speechRate", s.speech.rate.toDouble())
+        o.put("speechPitch", s.speech.pitch.toDouble())
+        o.put("ttsEngine", s.speech.engine)
+        o.put("ttsVoice", s.speech.voice)
+        o.put("speechVolume", s.speech.volume.toDouble())
+        o.put("speechVolumeFollows", s.speech.stream.name)
         o.put("speechIgnore", JSONArray(s.speechIgnore))
         o.put("scriptsCanSpeak", s.scriptsCanSpeak)
         o.put("collectLinks", s.collectLinks)

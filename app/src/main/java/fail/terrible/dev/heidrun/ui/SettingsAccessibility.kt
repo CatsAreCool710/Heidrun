@@ -574,9 +574,9 @@ internal fun VoiceRateAndPitch(s: UiSettings, onUpdate: (UiSettings.() -> UiSett
     val pitchName = stringResource(R.string.setting_voice_pitch)
     Column(Modifier.fillMaxWidth()) {
         Text(rateName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.speechRate, { v -> onUpdate { copy(speechRate = (v * 10).roundToInt() / 10f) } }, 0.5f..3f, 0.1f, rateName, "${"%.1f".format(s.speechRate)}")
+        RemoteSafeSlider(s.speech.rate, { v -> onUpdate { copy(speech = speech.copy(rate = (v * 10).roundToInt() / 10f)) } }, 0.5f..3f, 0.1f, rateName, "${"%.1f".format(s.speech.rate)}")
         Text(pitchName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.speechPitch, { v -> onUpdate { copy(speechPitch = (v * 10).roundToInt() / 10f) } }, 0.5f..2f, 0.1f, pitchName, "${"%.1f".format(s.speechPitch)}")
+        RemoteSafeSlider(s.speech.pitch, { v -> onUpdate { copy(speech = speech.copy(pitch = (v * 10).roundToInt() / 10f)) } }, 0.5f..2f, 0.1f, pitchName, "${"%.1f".format(s.speech.pitch)}")
         Text(stringResource(R.string.setting_voice_rate_desc), style = MaterialTheme.typography.bodySmall)
     }
 }

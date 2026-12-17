@@ -172,7 +172,7 @@ class VmSetCommandTest : VmTest() {
         }
         h.type("/set speech_rate NaN")
         h.waitFor { h.said("speech_rate") }
-        assertEquals(1.0f, h.settings.speechRate)
+        assertEquals(1.0f, h.settings.speech.rate)
         // Heidrun is still running, and takes the next one.
         h.type("/set font_scale 1.5")
         h.waitFor { h.settings.fontScale == 1.5f }
@@ -187,7 +187,7 @@ class VmSetCommandTest : VmTest() {
         assertEquals(1.1f, h.settings.fontScale)
         h.type("/set speech_rate 1.3")
         h.waitFor { h.saidLine("speech_rate = 1.3") }
-        assertEquals(1.3f, h.settings.speechRate)
+        assertEquals(1.3f, h.settings.speech.rate)
         h.type("/set app_sound_volume 0.70")
         h.waitFor { h.saidLine("app_sound_volume = 0.7") }
         assertEquals(0.7f, h.settings.appSoundVolume)

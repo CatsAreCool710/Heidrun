@@ -44,7 +44,7 @@ internal class TtsSpeaker(private val context: Context) {
     private var lastKey: String? = null
     private val waiting = ArrayList<String>()
     private val ids = AtomicInteger()
-    /** Speed and pitch for the next line, 1 being the engine's normal; see UiSettings.speechRate. */
+    /** Speed and pitch for the next line, 1 being the engine's normal; see SpeechChoices.rate. */
     @Volatile var rate: Float = 1f
     @Volatile var pitch: Float = 1f
     /** Lines handed to the engine and not yet finished. */

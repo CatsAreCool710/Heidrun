@@ -2037,8 +2037,8 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
     // Text-to-speech, unless its engine can't be used right now: then the screen reader.
     val ss = _state.value.settings
     noteReading(text, ss)
-    ttsSpeaker.rate = ss.speechRate
-    ttsSpeaker.pitch = ss.speechPitch
+    ttsSpeaker.rate = ss.speech.rate
+    ttsSpeaker.pitch = ss.speech.pitch
     // The engine starts afresh when you change buffer, dropping the old one's backlog. That's
     // the buffer on screen, whatever is said: a line read from another buffer waits its turn,
     // and doesn't cut off the one being read.

@@ -93,9 +93,17 @@ item(key = "set_70") {
 // Text-to-speech once Heidrun is left, whichever Speak with is; what's read, and whether on the
 // lock screen, shown under it while it's on.
 item(key = "speech_background") {
-    SettingToggle(stringResource(R.string.setting_tts_background), s.speech.inBackground, description = stringResource(R.string.setting_tts_background_desc),
-        modifier = Modifier.settingTarget("speech_background"), reveals = true) {
-        onUpdate { copy(speech = speech.copy(inBackground = !speech.inBackground)) }
+    // It reads only while Heidrun is connected, which once it's left needs Keep the connection
+    // alive: on without it, said with the switch, with a way to go and turn it on.
+    val needsKeepAlive = s.speech.inBackground && !s.keepAliveInBackground
+    val desc = stringResource(R.string.setting_tts_background_desc)
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_tts_background), s.speech.inBackground,
+            description = if (needsKeepAlive) desc + " " + stringResource(R.string.setting_tts_background_needs_keep_alive) else desc,
+            modifier = Modifier.settingTarget("speech_background"), reveals = true) {
+            onUpdate { copy(speech = speech.copy(inBackground = !speech.inBackground)) }
+        }
+        if (needsKeepAlive) GoToSettingButton(SettingTargets.keepAlive, R.string.setting_keep_alive)
     }
 }
 if (s.speech.inBackground) {

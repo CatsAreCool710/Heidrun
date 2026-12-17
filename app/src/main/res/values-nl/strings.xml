@@ -605,6 +605,7 @@
     <string name="tts_background_failed">Tekst-naar-spraak kon niet starten, dus berichten worden nu niet voorgelezen. Het wordt elke minuut opnieuw geprobeerd, en wat wacht wordt voorgelezen zodra het start. Controleer de engine of kies een andere in Instellingen, Toegankelijkheid, Stem.</string>
     <string name="setting_tts_background">Voorlezen als Heidrun niet open is</string>
     <string name="setting_tts_background_desc">Zodra je Heidrun verlaat, worden regels voorgelezen met tekst-naar-spraak, wat \"Uitspreken met\" ook is; terug in Heidrun leest \"Uitspreken met\" weer voor. Alleen zolang Heidrun op de achtergrond verbonden blijft, met \"Verbinding actief houden\" aan. Stil tijdens telefoongesprekken, en ander geluid wordt zachter gezet terwijl het spreekt.</string>
+    <string name="setting_tts_background_needs_keep_alive">Verbinding actief houden staat uit, dus Android kan Heidrun kort nadat je het verlaat loskoppelen, en daarna wordt niets meer voorgelezen. Zet het aan in Instellingen, Verbinding.</string>
     <string name="setting_tts_background_reads">Wat voorlezen</string>
     <string name="tts_background_reads_mentions">Vermeldingen en privéberichten</string>
     <string name="tts_background_reads_same">Hetzelfde als wanneer Heidrun open is</string>

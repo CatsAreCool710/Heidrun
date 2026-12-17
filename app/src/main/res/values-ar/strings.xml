@@ -605,6 +605,7 @@
     <string name="tts_background_failed">تعذّر بدء تحويل النص إلى كلام، لذا لا تُقرأ الرسائل بصوت عالٍ الآن. تُعاد المحاولة كل دقيقة، ويُقرأ ما ينتظر عند بدئه. تحقق من المحرك أو اختر غيره في الإعدادات، إمكانية الوصول، الصوت.</string>
     <string name="setting_tts_background">القراءة بصوت عالٍ عندما لا يكون Heidrun مفتوحًا</string>
     <string name="setting_tts_background_desc">بعد مغادرة Heidrun، تُقرأ الأسطر بتحويل النص إلى كلام أيًّا كان اختيار «النطق باستخدام»، وعند العودة إلى Heidrun يعود «النطق باستخدام» إلى القراءة. يعمل فقط ما دام Heidrun متصلًا في الخلفية، مع تشغيل «الحفاظ على الاتصال نشطًا». يصمت أثناء المكالمات، ويخفض الأصوات الأخرى أثناء الكلام.</string>
+    <string name="setting_tts_background_needs_keep_alive">الحفاظ على الاتصال نشطًا متوقف، لذا قد يقطع Android اتصال Heidrun بعد مغادرته بقليل، ولا يُقرأ شيء بعد ذلك. فعّله في الإعدادات، الاتصال.</string>
     <string name="setting_tts_background_reads">ما يُقرأ</string>
     <string name="tts_background_reads_mentions">الإشارات والرسائل الخاصة</string>
     <string name="tts_background_reads_same">نفس ما يُقرأ أثناء فتح Heidrun</string>

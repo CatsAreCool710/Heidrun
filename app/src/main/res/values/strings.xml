@@ -605,6 +605,7 @@
     <string name="tts_background_failed">Text-to-speech couldn\'t start, so messages aren\'t read aloud for now. It\'s tried again every minute, and what\'s waiting is read once it starts. Check the engine, or choose another, in Settings, Accessibility, Voice.</string>
     <string name="setting_tts_background">Read aloud when Heidrun isn\'t open</string>
     <string name="setting_tts_background_desc">Once you leave Heidrun, lines are read with text-to-speech, whichever Speak with is; back in Heidrun, Speak with reads again. Only while Heidrun stays connected in the background, with Keep the connection alive on. Quiet during calls, and other sound is turned down while it speaks.</string>
+    <string name="setting_tts_background_needs_keep_alive">Keep the connection alive is off, so Android may disconnect Heidrun soon after you leave it, and nothing is read after that. Turn it on in Settings, Connection.</string>
     <string name="setting_tts_background_reads">What to read</string>
     <string name="tts_background_reads_mentions">Mentions and private messages</string>
     <string name="tts_background_reads_same">The same as when Heidrun is open</string>

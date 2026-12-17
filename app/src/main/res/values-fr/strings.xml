@@ -605,6 +605,7 @@
     <string name="tts_background_failed">La synthèse vocale n\'a pas pu démarrer, les messages ne sont donc pas lus à voix haute pour l\'instant. Elle est relancée chaque minute, et ce qui attend est lu dès qu\'elle démarre. Vérifiez le moteur ou choisissez-en un autre dans Paramètres, Accessibilité, Voix.</string>
     <string name="setting_tts_background">Lire à voix haute quand Heidrun n\'est pas ouvert</string>
     <string name="setting_tts_background_desc">Une fois Heidrun quitté, les lignes sont lues en synthèse vocale, quel que soit le choix de « Lire avec » ; de retour dans Heidrun, « Lire avec » reprend la lecture. Seulement tant que Heidrun reste connecté en arrière-plan, avec « Maintenir la connexion active » activé. Silencieux pendant les appels, et les autres sons sont baissés pendant qu\'il parle.</string>
+    <string name="setting_tts_background_needs_keep_alive">Maintenir la connexion active est désactivé : Android peut déconnecter Heidrun peu après que vous l\'avez quitté, et plus rien n\'est lu ensuite. Activez-le dans Paramètres, Connexion.</string>
     <string name="setting_tts_background_reads">Que lire</string>
     <string name="tts_background_reads_mentions">Mentions et messages privés</string>
     <string name="tts_background_reads_same">La même chose que quand Heidrun est ouvert</string>

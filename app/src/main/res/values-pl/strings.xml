@@ -605,6 +605,7 @@
     <string name="tts_background_failed">Nie udało się uruchomić zamiany tekstu na mowę, więc wiadomości nie są teraz czytane na głos. Próba jest ponawiana co minutę, a to, co czeka, zostanie przeczytane po uruchomieniu. Sprawdź silnik lub wybierz inny w Ustawienia, Ułatwienia dostępu, Głos.</string>
     <string name="setting_tts_background">Czytaj na głos, gdy Heidrun nie jest otwarty</string>
     <string name="setting_tts_background_desc">Po wyjściu z Heidrun wiersze są czytane za pomocą zamiany tekstu na mowę, niezależnie od ustawienia „Czytaj za pomocą”; po powrocie do Heidrun znów czyta „Czytaj za pomocą”. Tylko dopóki Heidrun pozostaje połączony w tle, z włączonym „Utrzymuj połączenie aktywne”. Milczy podczas rozmów telefonicznych i ścisza inne dźwięki, gdy mówi.</string>
+    <string name="setting_tts_background_needs_keep_alive">Utrzymuj połączenie aktywne jest wyłączone, więc Android może rozłączyć Heidrun wkrótce po jego opuszczeniu, a potem nic nie jest czytane. Włącz to w Ustawienia, Połączenie.</string>
     <string name="setting_tts_background_reads">Co czytać</string>
     <string name="tts_background_reads_mentions">Wzmianki i prywatne wiadomości</string>
     <string name="tts_background_reads_same">To samo co przy otwartym Heidrun</string>

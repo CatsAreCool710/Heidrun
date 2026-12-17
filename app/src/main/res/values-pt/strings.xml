@@ -605,6 +605,7 @@
     <string name="tts_background_failed">Não foi possível iniciar a conversão de texto em voz, então as mensagens não estão sendo lidas em voz alta por enquanto. Uma nova tentativa é feita a cada minuto, e o que está esperando é lido assim que ela iniciar. Verifique o mecanismo ou escolha outro em Configurações, Acessibilidade, Voz.</string>
     <string name="setting_tts_background">Ler em voz alta quando o Heidrun não está aberto</string>
     <string name="setting_tts_background_desc">Ao sair do Heidrun, as linhas são lidas com conversão de texto em voz, seja qual for a opção de \"Falar com\"; de volta ao Heidrun, \"Falar com\" volta a ler. Só enquanto o Heidrun continua conectado em segundo plano, com \"Manter conexão ativa\" ativado. Fica em silêncio durante ligações e abaixa os outros sons enquanto fala.</string>
+    <string name="setting_tts_background_needs_keep_alive">Manter conexão ativa está desativado, então o Android pode desconectar o Heidrun logo depois que você sair dele, e nada é lido depois disso. Ative em Configurações, Conexão.</string>
     <string name="setting_tts_background_reads">O que ler</string>
     <string name="tts_background_reads_mentions">Menções e mensagens privadas</string>
     <string name="tts_background_reads_same">O mesmo que com o Heidrun aberto</string>

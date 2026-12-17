@@ -605,6 +605,7 @@
     <string name="tts_background_failed">Metin okuma başlatılamadı, bu yüzden mesajlar şimdilik sesli okunmuyor. Her dakika yeniden denenir ve başladığında bekleyenler okunur. Ayarlar, Erişilebilirlik, Ses bölümünde motoru kontrol edin veya başka birini seçin.</string>
     <string name="setting_tts_background">Heidrun açık değilken sesli oku</string>
     <string name="setting_tts_background_desc">Heidrun\'dan çıktığınızda, \"Seslendirme\" seçimi ne olursa olsun satırlar metin okuma ile okunur; Heidrun\'a döndüğünüzde yeniden \"Seslendirme\" okur. Yalnızca Heidrun arka planda bağlı kaldığı sürece, \"Bağlantıyı canlı tut\" açıkken çalışır. Aramalar sırasında sessiz kalır ve konuşurken diğer sesleri kısar.</string>
+    <string name="setting_tts_background_needs_keep_alive">Bağlantıyı canlı tut kapalı; bu yüzden Android, Heidrun\'dan çıktıktan kısa süre sonra bağlantıyı kesebilir ve ondan sonra hiçbir şey okunmaz. Ayarlar, Bağlantı bölümünden açın.</string>
     <string name="setting_tts_background_reads">Ne okunacak</string>
     <string name="tts_background_reads_mentions">Bahsedilmeler ve özel mesajlar</string>
     <string name="tts_background_reads_same">Heidrun açıkkenkiyle aynı</string>

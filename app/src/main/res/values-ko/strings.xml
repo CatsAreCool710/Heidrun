@@ -605,6 +605,7 @@
     <string name="tts_background_failed">텍스트 음성 변환을 시작할 수 없어 지금은 메시지를 소리 내어 읽지 않습니다. 1분마다 다시 시도하며, 시작되면 기다리던 내용을 읽습니다. 설정, 접근성, 음성에서 엔진을 확인하거나 다른 엔진을 선택하세요.</string>
     <string name="setting_tts_background">Heidrun이 열려 있지 않을 때 소리 내어 읽기</string>
     <string name="setting_tts_background_desc">Heidrun을 나가면 읽기 방식과 관계없이 텍스트 음성 변환으로 줄을 읽습니다. Heidrun으로 돌아오면 다시 읽기 방식으로 읽습니다. \"연결 유지\"를 켜서 Heidrun이 백그라운드에서 연결되어 있는 동안에만 작동합니다. 통화 중에는 읽지 않고, 읽는 동안 다른 소리를 줄입니다.</string>
+    <string name="setting_tts_background_needs_keep_alive">연결 유지가 꺼져 있어 Heidrun을 떠난 뒤 곧 Android가 연결을 끊을 수 있으며, 그 뒤로는 아무것도 읽지 않습니다. 설정, 연결에서 켜세요.</string>
     <string name="setting_tts_background_reads">읽을 내용</string>
     <string name="tts_background_reads_mentions">멘션과 개인 메시지</string>
     <string name="tts_background_reads_same">Heidrun이 열려 있을 때와 같게</string>

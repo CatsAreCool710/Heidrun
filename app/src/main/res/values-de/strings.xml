@@ -605,6 +605,7 @@
     <string name="tts_background_failed">Text-in-Sprache konnte nicht starten, daher werden Nachrichten gerade nicht vorgelesen. Es wird jede Minute erneut versucht, und was wartet, wird vorgelesen, sobald es startet. Prüfe die Engine oder wähle eine andere unter Einstellungen, Barrierefreiheit, Stimme.</string>
     <string name="setting_tts_background">Vorlesen, wenn Heidrun nicht geöffnet ist</string>
     <string name="setting_tts_background_desc">Sobald du Heidrun verlässt, werden Zeilen mit Text-in-Sprache vorgelesen, egal was bei „Sprechen mit“ gewählt ist; zurück in Heidrun liest wieder „Sprechen mit“. Nur solange Heidrun im Hintergrund verbunden bleibt, mit „Verbindung aufrechterhalten“ an. Still während Anrufen, und andere Töne werden leiser, während es spricht.</string>
+    <string name="setting_tts_background_needs_keep_alive">Verbindung aufrechterhalten ist aus, daher kann Android Heidrun bald nach dem Verlassen trennen, und danach wird nichts mehr vorgelesen. Schalte es unter Einstellungen, Verbindung ein.</string>
     <string name="setting_tts_background_reads">Was vorgelesen wird</string>
     <string name="tts_background_reads_mentions">Erwähnungen und private Nachrichten</string>
     <string name="tts_background_reads_same">Dasselbe wie bei geöffnetem Heidrun</string>

@@ -3107,8 +3107,19 @@ class IrcViewModel(
      * as [stopSpeaking] does, since by now it's reading the app you went to.
      */
     fun stopReadingOnLeaving() {
+        // Read aloud when Heidrun isn't open: the voice reads on, and its engine is kept for it.
+        if (_state.value.settings.speech.inBackground) return
         ttsSpeaker.stop()
         ttsSpeaker.releaseWhenIdle()
+    }
+
+    /**
+     * Back in Heidrun: with Speak with the screen reader, the voice that read while Heidrun was
+     * left stops at once, and the screen reader reads again, so nothing is read by both.
+     */
+    fun backInHeidrun() {
+        val s = _state.value.settings
+        if (s.speech.inBackground && s.speechEngine == SpeechEngine.SCREEN_READER) ttsSpeaker.stop()
     }
 
     override fun onCleared() {

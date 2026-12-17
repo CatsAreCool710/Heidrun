@@ -1638,12 +1638,19 @@ internal fun IrcViewModel.append(
     val dndQuiet = dndHolds(from, isPrivate)
     // /speechignore: shown, but not read aloud or announced.
     val speechLeftOut = speechIgnores(readSettings.speechIgnore, from ?: noticeFrom, splitKey(bufferKey).second)
+    // Read aloud when Heidrun isn't open: with Heidrun's voice once it's left, but for a
+    // conversation open as a bubble, which is in view and read as it is. Mentions and private
+    // messages, or the same as while it's open, with the buffer left there as the one on screen.
+    // A muted buffer stays quiet.
+    val away = !isActivelyVisible && readsWhileAway() && !isBufferMuted(bufferKey)
+    val awayAsOpen = away && readSettings.speech.backgroundReads == fail.terrible.dev.heidrun.BackgroundReads.AS_WHEN_OPEN
+    val awayMentions = away && !awayAsOpen
     // Read from the buffer in view, and from others as Read aloud from says, while Heidrun is open,
     // as a screen reader only speaks for the app on screen. A line from elsewhere says where it's
     // from; connection alerts, copied into every buffer, are read once as they are.
-    val speechHere = isActivelyVisible || (AppVisibility.isForeground && !isConnAlert &&
+    val speechHere = isActivelyVisible || ((AppVisibility.isForeground || awayAsOpen) && !isConnAlert &&
         when (readSettings.speechBuffers) {
-            BufferSounds.ON_SCREEN -> false
+            BufferSounds.ON_SCREEN -> awayAsOpen && bufferKey == st.selectedBuffer && st.screen == AppScreen.CHAT
             BufferSounds.CURRENT -> bufferKey == st.selectedBuffer
             BufferSounds.ALL -> !isBufferMuted(bufferKey)
         })
@@ -1661,7 +1668,7 @@ internal fun IrcViewModel.append(
             val said = if (mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
                 scriptEngine.onSpeak(splitKey(bufferKey).first, splitKey(bufferKey).second, from, spoken, isPrivate, isMine = isFromMe)
             else fail.terrible.dev.heidrun.script.TextResult(spoken, false)
-            if (!said.halted && said.text.isNotBlank()) announceForScreenReader(said.text, bufferKey)
+            if (!said.halted && said.text.isNotBlank()) announceForScreenReader(said.text, bufferKey, away = awayAsOpen)
         }
     }
     // Whether a notification with a sound will be posted for this line, so nothing else sounds too.
@@ -1679,14 +1686,15 @@ internal fun IrcViewModel.append(
     val serviceNotice = noticeFrom != null && !isPrivate
     // A muted conversation, or someone in Mute highlights from, alerts in no way, this included.
     val mutedHere = senderNotifyIgnored || isBufferMuted(bufferKey)
-    // Not when Read aloud from has read it already.
+    // Not when Read aloud from has read it already. With Heidrun left, as Read aloud when Heidrun
+    // isn't open says: mentions and private messages whatever these say, or as while it's open.
     val readsFromOther = !(speechHere && speaks) && !mutedHere &&
-        !dndQuiet && !speechLeftOut && !isActivelyVisible && AppVisibility.isForeground &&
+        !dndQuiet && !speechLeftOut && !isActivelyVisible && (AppVisibility.isForeground || away) &&
         !isHistory && !staleLive && announceFrom != null && !isFromMe &&
         speechChoiceFor(bufferKey) != fail.terrible.dev.heidrun.data.ChannelSpeech.OFF &&
-        if (isPrivate || serviceNotice) readSettings.readOtherPrivate &&
+        if (isPrivate || serviceNotice) (readSettings.readOtherPrivate || awayMentions) &&
             (noticeFrom == null || level in readSettings.speechLevels)
-        else readSettings.announceOtherConversations && effectiveHighlight
+        else (readSettings.announceOtherConversations || awayMentions) && effectiveHighlight
     // Read as a line in view is, by the same settings, with where it's from first; a flood of
     // notices becomes a count when Busy summary is on, as any busy conversation does.
     if (readsFromOther && (effectiveHighlight || !speechBusy(bufferKey))) {
@@ -1696,10 +1704,10 @@ internal fun IrcViewModel.append(
         val said = if (mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
             scriptEngine.onSpeak(splitKey(bufferKey).first, splitKey(bufferKey).second, announceFrom, spoken, isPrivate, isMine = false)
         else fail.terrible.dev.heidrun.script.TextResult(spoken, false)
-        if (!said.halted && said.text.isNotBlank()) announceForScreenReader(said.text, bufferKey)
+        if (!said.halted && said.text.isNotBlank()) announceForScreenReader(said.text, bufferKey, away = away)
         // With a notification on its way, its sound is played below, through the Sound channel. A
-        // notice has sounded where it arrived.
-        if (!notificationWillSound && !serviceNotice) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, announceFrom)
+        // notice has sounded where it arrived. With Heidrun left, its sounds are as they were.
+        if (!notificationWillSound && !serviceNotice && !away) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, announceFrom)
     }
     // A private buffer opening where you aren't looking is said, such as "New query with
     // NickServ", whoever's line opened it, unless that line was just read.
@@ -2013,8 +2021,9 @@ fun IrcViewModel.reviewSpeech(m: UiMessage, key: String = _state.value.selectedB
 /**
  * Says [text] now through the chosen speech engine, as for reviewing messages. [interrupt], for
  * what you asked to hear, has the text-to-speech engine say it in place of what it was reading.
+ * [away]: with Heidrun left, by Read aloud when Heidrun isn't open, in Heidrun's voice.
  */
-fun IrcViewModel.speakNow(text: String, interrupt: Boolean = false) = announceForScreenReader(text, interrupt = interrupt)
+fun IrcViewModel.speakNow(text: String, interrupt: Boolean = false, away: Boolean = false) = announceForScreenReader(text, interrupt = interrupt, away = away)
 
 /**
  * True the first time [key] is offered in a few seconds. A connection alert is copied into
@@ -2032,9 +2041,10 @@ private fun IrcViewModel.firstConnAlert(key: String): Boolean {
  * which in a busy channel loses lines. Does nothing while no accessibility service is on.
  */
 @Suppress("DEPRECATION") // TYPE_ANNOUNCEMENT and obtain(): deprecated, still read by TalkBack.
-private fun IrcViewModel.announceForScreenReader(text: String, key: String? = null, interrupt: Boolean = false) {
+private fun IrcViewModel.announceForScreenReader(text: String, key: String? = null, interrupt: Boolean = false, away: Boolean = false) {
     if (text.isBlank()) return
-    // Text-to-speech, unless its engine can't be used right now: then the screen reader.
+    // Text-to-speech, unless its engine can't be used right now: then the screen reader. With
+    // Heidrun left, as Read aloud when Heidrun isn't open has it ([away]), whichever is chosen.
     val ss = _state.value.settings
     noteReading(text, ss)
     ttsSpeaker.choices = ss.speech
@@ -2042,7 +2052,10 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
     // the buffer on screen, whatever is said: a line read from another buffer waits its turn,
     // and doesn't cut off the one being read.
     val reading = _state.value.selectedBuffer.takeIf { it.isNotBlank() } ?: key
-    if (ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, reading, interrupt)) { noteSpeech("voice", text); return }
+    if ((away || ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH) && ttsSpeaker.speak(text, reading, interrupt)) {
+        noteSpeech(if (away) "voice, Heidrun not open" else "voice", text)
+        return
+    }
     val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return
     if (!manager.isEnabled) { noteSpeech("not read, no screen reader on", text); return }
     noteSpeech("screen reader", text)

@@ -105,6 +105,8 @@ class HeidrunApp : Application() {
                 mainHandler.removeCallbacks(goBackgroundRunnable)
                 started = (started + 1).coerceAtLeast(1)
                 AppVisibility.isForeground = true
+                // The voice that read while Heidrun was left gives way to the screen reader.
+                ircViewModel.backInHeidrun()
                 ircViewModel.onAppActiveChanged(true)
                 // Clear unread on the selected buffer when the app comes back to the foreground:
                 // messages that arrived in the background counted as unread, but this is the buffer

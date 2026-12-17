@@ -56,6 +56,14 @@ internal fun IrcViewModel.tryVoice(): Boolean {
     return ok
 }
 
+/**
+ * Whether lines are read aloud now with Heidrun not open, by Read aloud when Heidrun isn't open:
+ * it's on, and Heidrun isn't in front. Read with Heidrun's voice, whichever Speak with is, as
+ * a screen reader only speaks for the app on screen.
+ */
+internal fun IrcViewModel.readsWhileAway(): Boolean =
+    _state.value.settings.speech.inBackground && !AppVisibility.isForeground
+
 /** The commands handled here. */
 internal val SPEECH_COMMANDS = setOf(
     "ftts", "tts", "ttsrate", "ttspitch", "speak", "stfu", "last", "catchup", "unread",

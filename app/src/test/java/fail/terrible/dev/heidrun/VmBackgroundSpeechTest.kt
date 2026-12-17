@@ -1,0 +1,161 @@
+/*
+* Heidrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heidrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heidrun
+
+import android.speech.tts.TextToSpeech
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.robolectric.Shadows.shadowOf
+
+/** Read aloud when Heidrun isn't open: what Heidrun's voice reads once it's left, and what it doesn't. */
+class VmBackgroundSpeechTest : VmTest() {
+    /** Heidrun, its voice engines as each starts, and those made ready. */
+    private class Away(val h: VmHarness) {
+        val engines = java.util.concurrent.CopyOnWriteArrayList<TextToSpeech>()
+        private val readied = HashSet<TextToSpeech>()
+
+        /** Each engine started, ready, so it says what waited for it. */
+        fun ready() {
+            for (e in engines) if (readied.add(e)) shadowOf(e).onInitListener.onInit(TextToSpeech.SUCCESS)
+        }
+
+        /** Everything Heidrun's voice has said. */
+        fun said(): List<String> { ready(); return engines.flatMap { shadowOf(it).spokenTextList } }
+
+        /** [line] heard, and what the voice said for it. */
+        fun hear(line: String): List<String> {
+            val before = said().size
+            h.hear(line)
+            return said().drop(before)
+        }
+    }
+
+    /** Heidrun as [settings] has it, in #a with #b joined too, its voice put away, then left. */
+    private fun leave(settings: UiSettings.() -> UiSettings): Away {
+        val h = app { copy(readMessagesAloud = true).settings() }
+        val a = Away(h)
+        h.vm.ttsSpeaker.newEngine = { c, l, _ -> TextToSpeech(c, l).also { a.engines += it } }
+        h.join("#a", "alice")
+        h.join("#b", "bob")
+        h.look("#a")
+        h.vm.ttsSpeaker.shutdown()
+        h.background()
+        h.vm.stopReadingOnLeaving()
+        h.newSpeech()
+        return a
+    }
+
+    private val on: UiSettings.() -> UiSettings = { copy(speech = speech.copy(inBackground = true)) }
+
+    @Test
+    fun withTheSwitchOffNothingIsReadOnceHeidrunIsLeft() {
+        // As before there was a switch: nothing by the voice, nothing to the screen reader.
+        for (engine in SpeechEngine.entries) {
+            val a = leave { copy(speechEngine = engine, announceOtherConversations = true, readOtherPrivate = true) }
+            assertEquals(emptyList<String>(), a.hear(":bob!b@h PRIVMSG #b :me: look"))
+            assertEquals(emptyList<String>(), a.hear(":carol!c@h PRIVMSG me :psst"))
+            assertEquals(emptyList<String>(), a.hear(":alice!a@h PRIVMSG #a :hi"))
+            assertTrue(a.engines.isEmpty())
+            val toReader = a.h.newSpeech()
+            assertTrue(toReader.toString(), toReader.none { "look" in it || "psst" in it || "hi" in it })
+        }
+    }
+
+    @Test
+    fun mentionsAndPrivateMessagesAreReadInHeidrunsVoiceOnceItsLeft() {
+        // With Speak with the screen reader, which only speaks for the app on screen.
+        val a = leave(on)
+        val mention = a.hear(":bob!b@h PRIVMSG #b :me: look")
+        assertTrue(mention.toString(), mention.any { "look" in it && "#b" in it })
+        val private = a.hear(":carol!c@h PRIVMSG me :psst")
+        assertTrue(private.toString(), private.any { "psst" in it })
+        // Not the rest, not even in the buffer left on screen.
+        assertEquals(emptyList<String>(), a.hear(":bob!b@h PRIVMSG #b :just chatting"))
+        assertEquals(emptyList<String>(), a.hear(":alice!a@h PRIVMSG #a :hi"))
+        // Nothing to the screen reader as well.
+        assertTrue(a.h.newSpeech().none { "look" in it || "psst" in it })
+    }
+
+    @Test
+    fun theSameAsWhenOpenFollowsReadAloudFromWithTheBufferLeftAsOnScreen() {
+        val a = leave { on().copy(speechBuffers = BufferSounds.ON_SCREEN, speech = speech.copy(inBackground = true, backgroundReads = BackgroundReads.AS_WHEN_OPEN)) }
+        val here = a.hear(":alice!a@h PRIVMSG #a :hi")
+        // Said where it's from, as Heidrun isn't on screen.
+        assertTrue(here.toString(), here.any { "hi" in it && "#a" in it })
+        assertEquals(emptyList<String>(), a.hear(":bob!b@h PRIVMSG #b :just chatting"))
+    }
+
+    @Test
+    fun backInHeidrunTheVoiceStopsAndTheScreenReaderReadsAgain() {
+        val a = leave(on)
+        assertTrue(a.hear(":carol!c@h PRIVMSG me :psst").isNotEmpty())
+        AppVisibility.isForeground = true
+        AppVisibility.isActivityStarted = true
+        a.h.vm.backInHeidrun()
+        // What the voice was reading stops at once.
+        assertTrue(a.engines.all { shadowOf(it).isStopped })
+        // And the screen reader reads the conversation on screen, once, the voice not.
+        assertEquals(emptyList<String>(), a.hear(":alice!a@h PRIVMSG #a :welcome back"))
+        assertTrue(a.h.newSpeech().any { "welcome back" in it })
+    }
+
+    @Test
+    fun withTextToSpeechReadingCarriesOnWhenHeidrunIsLeft() {
+        val h = app { copy(readMessagesAloud = true, speechEngine = SpeechEngine.TEXT_TO_SPEECH, speech = speech.copy(inBackground = true)) }
+        val a = Away(h)
+        h.vm.ttsSpeaker.newEngine = { c, l, _ -> TextToSpeech(c, l).also { a.engines += it } }
+        h.join("#a", "alice")
+        h.look("#a")
+        h.vm.ttsSpeaker.shutdown()
+        assertTrue(a.hear(":alice!a@h PRIVMSG #a :a long line").isNotEmpty())
+        h.background()
+        h.vm.stopReadingOnLeaving()
+        // Not cut off as Heidrun is left, and the engine is kept past the minute.
+        assertFalse(a.engines.any { shadowOf(it).isStopped })
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(61))
+        assertFalse(a.engines.any { shadowOf(it).isShutdown })
+        assertTrue(a.hear(":carol!c@h PRIVMSG me :still here").any { "still here" in it })
+    }
+
+    @Test
+    fun doNotDisturbMutesEachBuffersChoiceAndSpeechignoreStillApply() {
+        val a = leave(on)
+        val h = a.h
+        h.vm.setDnd(DND_UNTIL_OFF, away = false)
+        assertEquals(emptyList<String>(), a.hear(":carol!c@h PRIVMSG me :during dnd"))
+        h.vm.setDnd(null)
+        val b = h.vm.bufKey(h.netId, "#b")
+        h.vm.muteBufferUntil(b, System.currentTimeMillis() + 3_600_000L)
+        h.waitFor { h.vm.isBufferMuted(b) }
+        h.hear(":srv NOTICE me :settled")
+        h.waitFor { h.vm.isBufferMuted(b) }
+        assertEquals(emptyList<String>(), a.hear(":bob!b@h PRIVMSG #b :me: muted"))
+        h.join("#c", "carl")
+        val c = h.vm.bufKey(h.netId, "#c")
+        h.vm.setChannelPrefs(c, h.vm.channelPrefsFor(c).copy(speech = fail.terrible.dev.heidrun.data.ChannelSpeech.OFF))
+        h.waitFor { h.vm.speechChoiceFor(c) == fail.terrible.dev.heidrun.data.ChannelSpeech.OFF }
+        assertEquals(emptyList<String>(), a.hear(":carl!c@h PRIVMSG #c :me: read aloud off"))
+        h.vm.updateSettings { copy(speechIgnore = listOf("carol")) }
+        assertEquals(emptyList<String>(), a.hear(":carol!c@h PRIVMSG me :left out"))
+        // Someone else still is.
+        assertTrue(a.hear(":dave!d@h PRIVMSG me :still read").any { "still read" in it })
+    }
+}

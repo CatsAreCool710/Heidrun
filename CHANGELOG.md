@@ -4,6 +4,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ## [1.9.10] Unreleased
 ### Added
 - Text-to-speech engine, Voice, Voice volume follows, Voice volume and Try voice, in Settings, Accessibility, Voice, shown with Speak with set to Text-to-speech. Heidrun's own voice can be any text-to-speech app installed and any of its voices, each read by language and name, and can follow the media volume rather than the accessibility volume, and be quieter than it. Try voice says a line with them at once. Heidrun already in use speaks as before: the phone's default engine and voice, at the full accessibility volume.
+- Read aloud when Heidrun isn't open, in Settings, Accessibility, Voice, off to start with: once you leave Heidrun, mentions and private messages, or what's read while it's open, are read in Heidrun's own text-to-speech voice, whichever Speak with is, as long as Heidrun stays connected in the background. Back in Heidrun, Speak with reads again. Do not disturb, muted buffers, each buffer's Read aloud choice and `/speechignore` still apply.
 
 ## [1.9.9] 2026-12-16
 ### Added

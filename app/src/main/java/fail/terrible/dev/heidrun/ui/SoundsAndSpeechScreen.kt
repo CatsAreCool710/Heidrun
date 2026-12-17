@@ -54,7 +54,14 @@ import fail.terrible.dev.heidrun.withVibration
  * Settings, In-app sounds.
  */
 @Composable
-fun SoundsAndSpeechScreen(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit, onContinue: () -> Unit, onBack: (() -> Unit)? = null) {
+fun SoundsAndSpeechScreen(
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    onContinue: () -> Unit,
+    onBack: (() -> Unit)? = null,
+    /** Says a line in Heidrun's own voice, for Try voice; false when its engine can't start. */
+    onTryVoice: () -> Boolean = { true },
+) {
     val title = stringResource(R.string.firstrun_sound_title)
     // Opened by Choose again, Back goes back to Settings, keeping what's chosen.
     BackHandler(enabled = onBack != null) { onBack?.invoke() }
@@ -159,6 +166,7 @@ fun SoundsAndSpeechScreen(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings)
                 TtsEngineAndVoice(s, onUpdate)
                 VoiceRateAndPitch(s, onUpdate)
                 VoiceVolume(s, onUpdate)
+                TryVoiceButton(onTryVoice)
             }
             Spacer(Modifier.height(12.dp))
         }

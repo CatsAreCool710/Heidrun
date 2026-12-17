@@ -598,6 +598,10 @@
     <string name="setting_voice_volume">Volumen de la voz</string>
     <string name="setting_voice_volume_desc">Baja solo la voz de Heidrun. El volumen que sigue es su máximo: al tope habla tan fuerte como ese volumen; a la mitad, la mitad de fuerte.</string>
     <string name="setting_voice_volume_follows">Volumen de la voz sigue</string>
+    <string name="setting_try_voice">Probar voz</string>
+    <string name="setting_try_voice_desc">Dice una frase con la voz de Heidrun y estos ajustes, para que los oigas.</string>
+    <string name="tts_try_sample">Esta es la voz de Heidrun, con esta velocidad, tono y volumen.</string>
+    <string name="tts_try_failed">Texto a voz no pudo iniciarse. Revisa el motor o elige otro.</string>
     <string name="speech_ftts_on">Leer los mensajes nuevos en voz alta está activado.</string>
     <string name="speech_ftts_off">Leer los mensajes nuevos en voz alta está desactivado.</string>
     <string name="speech_ftts_here_all">Este búfer lee en voz alta cada mensaje.</string>

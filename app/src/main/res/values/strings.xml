@@ -598,6 +598,10 @@
     <string name="setting_voice_volume">Voice volume</string>
     <string name="setting_voice_volume_desc">Turns down only Heidrun\'s voice. The volume it follows is the most it can be: all the way up, it speaks as loud as that volume; halfway, half as loud.</string>
     <string name="setting_voice_volume_follows">Voice volume follows</string>
+    <string name="setting_try_voice">Try voice</string>
+    <string name="setting_try_voice_desc">Says a line in Heidrun\'s voice, with these settings, so you can hear them.</string>
+    <string name="tts_try_sample">This is Heidrun\'s voice, at this speed, pitch and volume.</string>
+    <string name="tts_try_failed">Text-to-speech couldn\'t start. Check the engine, or choose another.</string>
     <string name="speech_ftts_on">Reading new messages aloud is on.</string>
     <string name="speech_ftts_off">Reading new messages aloud is off.</string>
     <string name="speech_ftts_here_all">This buffer reads every message aloud.</string>

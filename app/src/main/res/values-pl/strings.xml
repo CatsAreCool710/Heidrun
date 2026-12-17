@@ -598,6 +598,10 @@
     <string name="setting_voice_volume">Głośność głosu</string>
     <string name="setting_voice_volume_desc">Ścisza tylko głos Heidrun. Głośność, za którą podąża, to jego maksimum: na samej górze mówi tak głośno jak ta głośność, w połowie o połowę ciszej.</string>
     <string name="setting_voice_volume_follows">Głośność głosu podąża za</string>
+    <string name="setting_try_voice">Próba głosu</string>
+    <string name="setting_try_voice_desc">Wypowiada zdanie głosem Heidrun z tymi ustawieniami, żeby można je było usłyszeć.</string>
+    <string name="tts_try_sample">To jest głos Heidrun, z tą szybkością, wysokością i głośnością.</string>
+    <string name="tts_try_failed">Nie udało się uruchomić zamiany tekstu na mowę. Sprawdź silnik lub wybierz inny.</string>
     <string name="speech_ftts_on">Czytanie nowych wiadomości na głos jest włączone.</string>
     <string name="speech_ftts_off">Czytanie nowych wiadomości na głos jest wyłączone.</string>
     <string name="speech_ftts_here_all">Ten bufor czyta na głos każdą wiadomość.</string>

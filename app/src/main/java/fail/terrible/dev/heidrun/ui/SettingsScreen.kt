@@ -150,6 +150,8 @@ fun SettingsScreen(
     onPreviewSound: (AppSound) -> Unit = {},
     onPreviewHaptic: (AppSound) -> Unit = {},
     onPreviewHighlightVibration: (Boolean) -> Unit = {},
+    /** Says a line in Heidrun's own voice, for Try voice; false when its engine can't start. */
+    onTryVoice: () -> Boolean = { true },
     /** What each /sysinfo part sends from this phone, for System info to show; read off the main thread. */
     sysinfoPreview: suspend () -> Map<String, String?> = { emptyMap() },
 ) {
@@ -578,7 +580,7 @@ fun SettingsScreen(
             with(IndexingListScope(this, headingIndex)) {
             if (onePage) item(key = "one_page_jump") { OnePageJumpMenu { jumpTo = it } }
             if (onePage || current == SettingsCategory.ACCESSIBILITY) {
-                accessibilitySettings(state, s, ctx, onUpdate, onePage, onOpenSpeechLevels = { picked = SettingsCategory.SPEECH_LEVELS })
+                accessibilitySettings(state, s, ctx, onUpdate, onePage, onOpenSpeechLevels = { picked = SettingsCategory.SPEECH_LEVELS }, onTryVoice = onTryVoice)
             }
 
             if (onePage || current == SettingsCategory.SPEECH_LEVELS) {

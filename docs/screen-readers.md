@@ -92,6 +92,7 @@ Settings, Accessibility has eight groups, each a heading, so heading navigation 
 - **Voice speed** and **Voice pitch**: sliders for Heidrun's own voice, from 0.5 to 3 for speed and 0.5 to 2 for pitch, where 1 is the voice's normal; `/ttsrate` and `/ttspitch` set them by typing. Your screen reader keeps its own speed and pitch.
 - **Voice volume follows**: Accessibility volume, to start with, is your screen reader's volume, so one control sets both. Media volume is the one music and videos play at. Either speaks on silent or vibrate.
 - **Voice volume**: 100% to start with, down to 10%. Turns down only Heidrun's voice, from the volume it follows: at 100% it speaks as loud as that volume, at 50% half as loud.
+- **Try voice**: says a line in Heidrun's voice at once, with these settings, so you can hear them before going back to a conversation. If the engine can't start, it says so.
 
 ### Read aloud
 

@@ -598,6 +598,10 @@
     <string name="setting_voice_volume">Громкость голоса</string>
     <string name="setting_voice_volume_desc">Делает тише только голос Heidrun. Громкость, за которой он следует, — его предел: на максимуме он говорит так же громко, как она, на середине — вдвое тише.</string>
     <string name="setting_voice_volume_follows">Громкость голоса следует за</string>
+    <string name="setting_try_voice">Проверить голос</string>
+    <string name="setting_try_voice_desc">Произносит фразу голосом Heidrun с этими настройками, чтобы вы их услышали.</string>
+    <string name="tts_try_sample">Это голос Heidrun с этой скоростью, высотой и громкостью.</string>
+    <string name="tts_try_failed">Не удалось запустить синтез речи. Проверьте движок или выберите другой.</string>
     <string name="speech_ftts_on">Чтение новых сообщений вслух включено.</string>
     <string name="speech_ftts_off">Чтение новых сообщений вслух выключено.</string>
     <string name="speech_ftts_here_all">Этот буфер читает вслух каждое сообщение.</string>

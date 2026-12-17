@@ -598,6 +598,10 @@
     <string name="setting_voice_volume">Konuşma ses düzeyi</string>
     <string name="setting_voice_volume_desc">Yalnızca Heidrun\'un sesini kısar. İzlediği ses düzeyi en yüksek sınırdır: sonuna kadar açıkken o ses düzeyi kadar, yarıdayken yarısı kadar yüksek konuşur.</string>
     <string name="setting_voice_volume_follows">Konuşma ses düzeyinin izlediği</string>
+    <string name="setting_try_voice">Sesi dene</string>
+    <string name="setting_try_voice_desc">Bu ayarlarla Heidrun\'un sesiyle bir cümle söyler, böylece duyabilirsiniz.</string>
+    <string name="tts_try_sample">Bu, Heidrun\'un sesi; bu hız, perde ve ses düzeyinde.</string>
+    <string name="tts_try_failed">Metin okuma başlatılamadı. Motoru kontrol edin veya başka birini seçin.</string>
     <string name="speech_ftts_on">Yeni mesajları sesli okuma açık.</string>
     <string name="speech_ftts_off">Yeni mesajları sesli okuma kapalı.</string>
     <string name="speech_ftts_here_all">Bu arabellek her mesajı sesli okur.</string>

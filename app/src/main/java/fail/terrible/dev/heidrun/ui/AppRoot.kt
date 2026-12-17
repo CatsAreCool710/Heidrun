@@ -152,6 +152,7 @@ import fail.terrible.dev.heidrun.loadOlderHistory
 import fail.terrible.dev.heidrun.previewAppHaptic
 import fail.terrible.dev.heidrun.previewAppSound
 import fail.terrible.dev.heidrun.previewHighlightVibration
+import fail.terrible.dev.heidrun.tryVoice
 import fail.terrible.dev.heidrun.restoreBackup
 import fail.terrible.dev.heidrun.saveEditingNetwork
 import fail.terrible.dev.heidrun.setNetworkAutoConnect
@@ -408,7 +409,7 @@ fun AppRoot(
                 onBack = if (vm.chosenAgain()) { { vm.completeLookStep() } } else null)
         } else if (showSounds) {
             SoundsAndSpeechScreen(state.settings, onUpdate = { vm.updateSettings(it) }, onContinue = { vm.completeSoundStep() },
-                onBack = if (vm.chosenAgain()) { { vm.completeSoundStep() } } else null)
+                onBack = if (vm.chosenAgain()) { { vm.completeSoundStep() } } else null, onTryVoice = { vm.tryVoice() })
         } else if (showPermissions) {
             PermissionsScreen(onContinue = { vm.completePermissionsStep() })
         } else if (showHelp) {
@@ -643,6 +644,7 @@ fun AppRoot(
                     onPreviewSound = { vm.previewAppSound(it) },
                     onPreviewHaptic = { vm.previewAppHaptic(it) },
                     onPreviewHighlightVibration = { vm.previewHighlightVibration(it) },
+                    onTryVoice = { vm.tryVoice() },
                     sysinfoPreview = {
                         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vm.sysinfoPreview() }
                     },

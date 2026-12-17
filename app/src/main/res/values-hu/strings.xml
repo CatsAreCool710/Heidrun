@@ -598,6 +598,10 @@
     <string name="setting_voice_volume">Beszédhangerő</string>
     <string name="setting_voice_volume_desc">Csak a Heidrun hangját halkítja. A követett hangerő a legtöbb, amennyi lehet: teljesen feltekerve olyan hangosan beszél, mint az a hangerő, félúton feleannyira.</string>
     <string name="setting_voice_volume_follows">Beszédhangerő ezt követi</string>
+    <string name="setting_try_voice">Hang kipróbálása</string>
+    <string name="setting_try_voice_desc">Kimond egy mondatot a Heidrun hangján ezekkel a beállításokkal, hogy hallhasd őket.</string>
+    <string name="tts_try_sample">Ez a Heidrun hangja, ezzel a sebességgel, hangmagassággal és hangerővel.</string>
+    <string name="tts_try_failed">A szövegfelolvasó nem indult el. Ellenőrizd a motort, vagy válassz másikat.</string>
     <string name="speech_ftts_on">Az új üzenetek felolvasása be van kapcsolva.</string>
     <string name="speech_ftts_off">Az új üzenetek felolvasása ki van kapcsolva.</string>
     <string name="speech_ftts_here_all">Ez a puffer minden üzenetet felolvas.</string>

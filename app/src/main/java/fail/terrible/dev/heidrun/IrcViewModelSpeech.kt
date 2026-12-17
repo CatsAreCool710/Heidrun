@@ -43,6 +43,19 @@ internal fun IrcViewModel.launchSpeechFollowsBuffer() {
     }
 }
 
+/**
+ * Try voice, in Settings: a line in Heidrun's own voice, with its engine, voice, speed, pitch and
+ * volume as they're set, said at once in place of anything it was reading. False when the engine
+ * can't be used right now, so Settings can say so.
+ */
+internal fun IrcViewModel.tryVoice(): Boolean {
+    val text = appContext.getString(R.string.tts_try_sample)
+    ttsSpeaker.choices = _state.value.settings.speech
+    val ok = ttsSpeaker.speak(text, interrupt = true)
+    noteSpeech(if (ok) "voice, tried" else "voice tried, couldn't start", text)
+    return ok
+}
+
 /** The commands handled here. */
 internal val SPEECH_COMMANDS = setOf(
     "ftts", "tts", "ttsrate", "ttspitch", "speak", "stfu", "last", "catchup", "unread",

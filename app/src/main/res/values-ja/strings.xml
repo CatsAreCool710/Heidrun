@@ -598,6 +598,10 @@
     <string name="setting_voice_volume">音声の音量</string>
     <string name="setting_voice_volume_desc">Heidrun の音声だけを小さくします。従う音量が上限です。いちばん上ならその音量と同じ大きさ、真ん中なら半分です。</string>
     <string name="setting_voice_volume_follows">音声の音量の基準</string>
+    <string name="setting_try_voice">音声を試す</string>
+    <string name="setting_try_voice_desc">これらの設定で Heidrun の音声が一文を話すので、聞いて確かめられます。</string>
+    <string name="tts_try_sample">これは Heidrun の音声です。この速さ、高さ、音量で話しています。</string>
+    <string name="tts_try_failed">テキスト読み上げを開始できませんでした。エンジンを確認するか、別のエンジンを選んでください。</string>
     <string name="speech_ftts_on">新着メッセージの読み上げはオンです。</string>
     <string name="speech_ftts_off">新着メッセージの読み上げはオフです。</string>
     <string name="speech_ftts_here_all">このバッファーはすべてのメッセージを読み上げます。</string>

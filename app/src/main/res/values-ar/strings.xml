@@ -598,6 +598,10 @@
     <string name="setting_voice_volume">مستوى صوت الكلام</string>
     <string name="setting_voice_volume_desc">يخفض صوت Heidrun وحده. مستوى الصوت الذي يتبعه هو أقصى ما يبلغه: في أعلى الشريط يتحدث بارتفاعه، وفي منتصفه بنصفه.</string>
     <string name="setting_voice_volume_follows">مستوى صوت الكلام يتبع</string>
+    <string name="setting_try_voice">تجربة الصوت</string>
+    <string name="setting_try_voice_desc">يقول سطرًا بصوت Heidrun بهذه الإعدادات لتسمعها.</string>
+    <string name="tts_try_sample">هذا صوت Heidrun، بهذه السرعة وطبقة الصوت ومستوى الصوت.</string>
+    <string name="tts_try_failed">تعذّر بدء تحويل النص إلى كلام. تحقق من المحرك أو اختر غيره.</string>
     <string name="speech_ftts_on">قراءة الرسائل الجديدة بصوت عالٍ مفعّلة.</string>
     <string name="speech_ftts_off">قراءة الرسائل الجديدة بصوت عالٍ متوقفة.</string>
     <string name="speech_ftts_here_all">هذا المخزن يقرأ كل رسالة بصوت عالٍ.</string>

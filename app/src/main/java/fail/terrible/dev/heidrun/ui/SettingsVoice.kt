@@ -41,6 +41,8 @@ import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.SpeechStream
 import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.ui.kit.ChoicePicker
+import fail.terrible.dev.heidrun.ui.kit.KitButton
+import fail.terrible.dev.heidrun.ui.kit.showToast
 import fail.terrible.dev.heidrun.voiceChoices
 import kotlin.math.roundToInt
 
@@ -134,6 +136,20 @@ internal fun TtsEngineAndVoice(s: UiSettings, onUpdate: (UiSettings.() -> UiSett
         ) { v -> onUpdate { copy(speech = speech.copy(voice = v)) } }
         Text(stringResource(R.string.setting_tts_voice_desc), style = MaterialTheme.typography.bodySmall)
     }
+    }
+}
+
+/**
+ * Try voice: a line said at once in Heidrun's own voice, with these settings. [onTry] is false
+ * when the engine can't start, which is said where you are.
+ */
+@Composable
+internal fun TryVoiceButton(onTry: () -> Boolean) {
+    val ctx = LocalContext.current
+    val failed = stringResource(R.string.tts_try_failed)
+    Column(Modifier.fillMaxWidth()) {
+        KitButton(label = stringResource(R.string.setting_try_voice), onClick = { if (!onTry()) showToast(ctx, failed) })
+        Text(stringResource(R.string.setting_try_voice_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 

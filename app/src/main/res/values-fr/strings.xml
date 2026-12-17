@@ -598,6 +598,10 @@
     <string name="setting_voice_volume">Volume de la voix</string>
     <string name="setting_voice_volume_desc">Baisse uniquement la voix de Heidrun. Le volume qu\'elle suit est son maximum : tout en haut, elle parle aussi fort que ce volume ; à mi-course, moitié moins.</string>
     <string name="setting_voice_volume_follows">Volume de la voix suit</string>
+    <string name="setting_try_voice">Essayer la voix</string>
+    <string name="setting_try_voice_desc">Dit une phrase avec la voix de Heidrun et ces réglages, pour que vous les entendiez.</string>
+    <string name="tts_try_sample">Voici la voix de Heidrun, à cette vitesse, cette hauteur et ce volume.</string>
+    <string name="tts_try_failed">La synthèse vocale n\'a pas pu démarrer. Vérifiez le moteur ou choisissez-en un autre.</string>
     <string name="speech_ftts_on">La lecture à voix haute des nouveaux messages est activée.</string>
     <string name="speech_ftts_off">La lecture à voix haute des nouveaux messages est désactivée.</string>
     <string name="speech_ftts_here_all">Ce tampon lit chaque message à voix haute.</string>

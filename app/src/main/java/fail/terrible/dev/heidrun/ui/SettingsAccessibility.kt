@@ -71,6 +71,8 @@ internal fun LazyListScope.accessibilitySettings(
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
     onOpenSpeechLevels: () -> Unit = {},
+    /** Says a line in Heidrun's own voice, for Try voice; false when its engine can't start. */
+    onTryVoice: () -> Boolean = { true },
 ) {
 if (onePage) item(key = "hdr_ACCESSIBILITY") { OnePageHeader(SettingsCategory.ACCESSIBILITY) }
 
@@ -94,6 +96,7 @@ if (fail.terrible.dev.heidrun.showsTtsVoiceSettings(s)) {
     item(key = "tts_engine_voice") { TtsEngineAndVoice(s, onUpdate) }
     item(key = "voice_rate") { VoiceRateAndPitch(s, onUpdate) }
     item(key = "voice_volume") { VoiceVolume(s, onUpdate) }
+    item(key = "try_voice") { TryVoiceButton(onTryVoice) }
 }
 item(key = "a11y_hdr_aloud") { SettingsSubheading(stringResource(R.string.a11y_group_aloud)) }
 item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud, modifier = Modifier.settingTarget("set_67"), reveals = true) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }

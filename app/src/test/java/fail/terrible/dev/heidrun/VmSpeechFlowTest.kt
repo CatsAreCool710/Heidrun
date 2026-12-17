@@ -20,12 +20,41 @@ package fail.terrible.dev.heidrun
 
 import android.speech.tts.TextToSpeech
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.Shadows.shadowOf
 
 /** Reading aloud when lines come from more than one buffer, or faster than they can be read. */
 class VmSpeechFlowTest : VmTest() {
+    @Test
+    fun tryVoiceSaysASampleAtOnceWithTheVoiceAsSet() {
+        val h = app { copy(speechEngine = SpeechEngine.TEXT_TO_SPEECH, speech = SpeechChoices(engine = "com.example.tts", volume = 0.5f)) }
+        var engine: TextToSpeech? = null
+        var asked: String? = null
+        h.vm.ttsSpeaker.newEngine = { c, l, e -> TextToSpeech(c, l).also { engine = it; asked = e } }
+        h.vm.ttsSpeaker.shutdown()
+        assertTrue(h.vm.tryVoice())
+        h.waitFor { engine != null }
+        shadowOf(engine).onInitListener.onInit(TextToSpeech.SUCCESS)
+        val sample = h.ctx.getString(R.string.tts_try_sample)
+        assertTrue(shadowOf(engine).spokenTextList.toString(), sample in shadowOf(engine).spokenTextList)
+        // The engine chosen, not the phone's default.
+        assertEquals("com.example.tts", asked)
+    }
+
+    @Test
+    fun tryVoiceSaysSoWhenTheEngineCantStart() {
+        val h = app { copy(speechEngine = SpeechEngine.TEXT_TO_SPEECH) }
+        h.vm.ttsSpeaker.newEngine = { c, l, _ ->
+            l.onInit(TextToSpeech.ERROR)
+            TextToSpeech(c) { }
+        }
+        h.vm.ttsSpeaker.shutdown()
+        // So Settings can say it couldn't start, rather than nothing being heard.
+        assertFalse(h.vm.tryVoice())
+    }
+
     @Test
     fun aLineFromAnotherBufferDoesntCutOffTheOneBeingRead() {
         val h = app { copy(readMessagesAloud = true, speechEngine = SpeechEngine.TEXT_TO_SPEECH, speechBuffers = BufferSounds.ALL) }

@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">Dit une phrase avec la voix de Heidrun et ces réglages, pour que vous les entendiez.</string>
     <string name="tts_try_sample">Voici la voix de Heidrun, à cette vitesse, cette hauteur et ce volume.</string>
     <string name="tts_try_failed">La synthèse vocale n\'a pas pu démarrer. Vérifiez le moteur ou choisissez-en un autre.</string>
+    <string name="setting_tts_background">Lire à voix haute quand Heidrun n\'est pas ouvert</string>
+    <string name="setting_tts_background_desc">Une fois Heidrun quitté, les lignes sont lues en synthèse vocale, quel que soit le choix de « Lire avec » ; de retour dans Heidrun, « Lire avec » reprend la lecture. Seulement tant que Heidrun reste connecté en arrière-plan, avec « Maintenir la connexion active » activé. Silencieux pendant les appels, et les autres sons sont baissés pendant qu\'il parle.</string>
+    <string name="setting_tts_background_reads">Que lire</string>
+    <string name="tts_background_reads_mentions">Mentions et messages privés</string>
+    <string name="tts_background_reads_same">La même chose que quand Heidrun est ouvert</string>
+    <string name="setting_tts_background_reads_desc">« Mentions et messages privés » inclut les notices qui vous sont adressées. « La même chose que quand Heidrun est ouvert » suit les réglages de lecture à voix haute ci-dessous, la conversation que vous avez quittée comptant comme celle à l\'écran. Chaque ligne dit sa provenance. Ne pas déranger, les conversations en sourdine, le choix de lecture de chaque conversation et /speechignore s\'appliquent toujours.</string>
+    <string name="setting_tts_background_locked">Aussi quand le téléphone est verrouillé</string>
+    <string name="setting_tts_background_locked_desc">Désactivé, rien n\'est lu quand le téléphone est verrouillé. Activé, les messages chiffrés sont lus seulement avec qui les a envoyés et où, jamais ce qu\'ils disent.</string>
     <string name="speech_ftts_on">La lecture à voix haute des nouveaux messages est activée.</string>
     <string name="speech_ftts_off">La lecture à voix haute des nouveaux messages est désactivée.</string>
     <string name="speech_ftts_here_all">Ce tampon lit chaque message à voix haute.</string>

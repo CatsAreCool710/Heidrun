@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">Sagt einen Satz mit der Stimme von Heidrun und diesen Einstellungen, damit du sie hörst.</string>
     <string name="tts_try_sample">Das ist die Stimme von Heidrun, mit diesem Tempo, dieser Tonhöhe und dieser Lautstärke.</string>
     <string name="tts_try_failed">Text-in-Sprache konnte nicht starten. Prüfe die Engine oder wähle eine andere.</string>
+    <string name="setting_tts_background">Vorlesen, wenn Heidrun nicht geöffnet ist</string>
+    <string name="setting_tts_background_desc">Sobald du Heidrun verlässt, werden Zeilen mit Text-in-Sprache vorgelesen, egal was bei „Sprechen mit“ gewählt ist; zurück in Heidrun liest wieder „Sprechen mit“. Nur solange Heidrun im Hintergrund verbunden bleibt, mit „Verbindung aufrechterhalten“ an. Still während Anrufen, und andere Töne werden leiser, während es spricht.</string>
+    <string name="setting_tts_background_reads">Was vorgelesen wird</string>
+    <string name="tts_background_reads_mentions">Erwähnungen und private Nachrichten</string>
+    <string name="tts_background_reads_same">Dasselbe wie bei geöffnetem Heidrun</string>
+    <string name="setting_tts_background_reads_desc">„Erwähnungen und private Nachrichten“ schließt an dich gerichtete Hinweise ein. „Dasselbe wie bei geöffnetem Heidrun“ folgt den Vorlese-Einstellungen unten, mit der Unterhaltung, die du verlassen hast, als der auf dem Bildschirm. Jede Zeile sagt, woher sie kommt. Nicht stören, stummgeschaltete Unterhaltungen, die Vorlese-Einstellung jeder Unterhaltung und /speechignore gelten weiterhin.</string>
+    <string name="setting_tts_background_locked">Auch bei gesperrtem Telefon</string>
+    <string name="setting_tts_background_locked_desc">Aus: Bei gesperrtem Telefon wird nichts vorgelesen. An: Verschlüsselte Nachrichten werden nur mit Absender und Ort vorgelesen, nie mit ihrem Inhalt.</string>
     <string name="speech_ftts_on">Neue Nachrichten vorlesen ist an.</string>
     <string name="speech_ftts_off">Neue Nachrichten vorlesen ist aus.</string>
     <string name="speech_ftts_here_all">Dieser Puffer liest jede Nachricht vor.</string>

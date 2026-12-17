@@ -447,6 +447,12 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_keep_screen_on_desc, keywords = "screen timeout sleep awake display off wake read aloud"),
     SettingsSearchEntry(R.string.setting_speech_engine, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_speech_engine_desc, keywords = "accessibility screen reader talkback speech tts text to speech voice engine"),
+    SettingsSearchEntry(R.string.setting_tts_background, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_tts_background_desc, keywords = "read aloud background closed left away pocket headphones tts text to speech voice"),
+    SettingsSearchEntry(R.string.setting_tts_background_reads, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_tts_background_reads_desc, keywords = "read aloud background mentions private messages what tts"),
+    SettingsSearchEntry(R.string.setting_tts_background_locked, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_tts_background_locked_desc, keywords = "read aloud background lock screen locked encrypted tts"),
     SettingsSearchEntry(R.string.setting_tts_engine, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_tts_engine_desc, keywords = "tts text to speech engine speech services google samsung espeak rhvoice synthesizer"),
     SettingsSearchEntry(R.string.setting_tts_voice, SettingsCategory.ACCESSIBILITY,
@@ -605,6 +611,8 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.setting_voice_volume to ttsVoiceNeed,
     R.string.setting_voice_volume_follows to ttsVoiceNeed,
     R.string.setting_try_voice to ttsVoiceNeed,
+    R.string.setting_tts_background_reads to backgroundSpeechNeed,
+    R.string.setting_tts_background_locked to backgroundSpeechNeed,
     R.string.setting_ctcp_version_reply to SearchNeed.Setting(R.string.setting_ctcp_replies, SettingTargets.ctcpReplies) { it.ctcpRepliesEnabled },
     R.string.setting_np_format to SearchNeed.Setting(R.string.np_enabled, SettingTargets.nowPlaying) { it.nowPlayingEnabled },
     R.string.setting_haptic_type to SearchNeed.Setting(R.string.setting_app_haptics, SettingTargets.appHaptics) { it.appHapticsEnabled },
@@ -650,6 +658,7 @@ private val sysinfoNeed get() = SearchNeed.Setting(R.string.sysinfo_enabled, Set
 private val dccNeed get() = SearchNeed.Setting(R.string.setting_enable_dcc, SettingTargets.dcc) { it.dccEnabled }
 /** Heidrun's own voice: shown while it speaks; see showsTtsVoiceSettings. */
 private val ttsVoiceNeed get() = SearchNeed.Shown { fail.terrible.dev.heidrun.showsTtsVoiceSettings(it) }
+private val backgroundSpeechNeed get() = SearchNeed.Setting(R.string.setting_tts_background, SettingTargets.backgroundSpeech) { it.speech.inBackground }
 
 /** What [entry] needs before its screen shows it, if anything. */
 val SettingsSearchEntry.need: SearchNeed? get() = SEARCH_NEEDS[titleRes] ?: SPEECH_LEVEL_NEEDS[titleRes] ?: SOUND_GROUP_NEEDS[titleRes]

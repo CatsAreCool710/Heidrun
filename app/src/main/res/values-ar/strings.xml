@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">يقول سطرًا بصوت Heidrun بهذه الإعدادات لتسمعها.</string>
     <string name="tts_try_sample">هذا صوت Heidrun، بهذه السرعة وطبقة الصوت ومستوى الصوت.</string>
     <string name="tts_try_failed">تعذّر بدء تحويل النص إلى كلام. تحقق من المحرك أو اختر غيره.</string>
+    <string name="setting_tts_background">القراءة بصوت عالٍ عندما لا يكون Heidrun مفتوحًا</string>
+    <string name="setting_tts_background_desc">بعد مغادرة Heidrun، تُقرأ الأسطر بتحويل النص إلى كلام أيًّا كان اختيار «النطق باستخدام»، وعند العودة إلى Heidrun يعود «النطق باستخدام» إلى القراءة. يعمل فقط ما دام Heidrun متصلًا في الخلفية، مع تشغيل «الحفاظ على الاتصال نشطًا». يصمت أثناء المكالمات، ويخفض الأصوات الأخرى أثناء الكلام.</string>
+    <string name="setting_tts_background_reads">ما يُقرأ</string>
+    <string name="tts_background_reads_mentions">الإشارات والرسائل الخاصة</string>
+    <string name="tts_background_reads_same">نفس ما يُقرأ أثناء فتح Heidrun</string>
+    <string name="setting_tts_background_reads_desc">«الإشارات والرسائل الخاصة» تشمل الإشعارات الموجّهة إليك. «نفس ما يُقرأ أثناء فتح Heidrun» يتبع إعدادات القراءة بصوت عالٍ أدناه، وتُعدّ المحادثة التي غادرتها هي المعروضة على الشاشة. يذكر كل سطر مصدره. يبقى «عدم الإزعاج» والمحادثات المكتومة وخيار القراءة الخاص بكل محادثة و‎/speechignore ساريًا.</string>
+    <string name="setting_tts_background_locked">أيضًا أثناء قفل الهاتف</string>
+    <string name="setting_tts_background_locked_desc">عند الإيقاف، لا يُقرأ شيء أثناء قفل الهاتف. عند التشغيل، تُقرأ الرسائل المشفّرة بذكر مرسلها ومكانها فقط، ولا يُقرأ نصها أبدًا.</string>
     <string name="speech_ftts_on">قراءة الرسائل الجديدة بصوت عالٍ مفعّلة.</string>
     <string name="speech_ftts_off">قراءة الرسائل الجديدة بصوت عالٍ متوقفة.</string>
     <string name="speech_ftts_here_all">هذا المخزن يقرأ كل رسالة بصوت عالٍ.</string>

@@ -90,6 +90,34 @@ item(key = "set_70") {
         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
+// Text-to-speech once Heidrun is left, whichever Speak with is; what's read, and whether on the
+// lock screen, shown under it while it's on.
+item(key = "speech_background") {
+    SettingToggle(stringResource(R.string.setting_tts_background), s.speech.inBackground, description = stringResource(R.string.setting_tts_background_desc),
+        modifier = Modifier.settingTarget("speech_background"), reveals = true) {
+        onUpdate { copy(speech = speech.copy(inBackground = !speech.inBackground)) }
+    }
+}
+if (s.speech.inBackground) {
+    item(key = "speech_background_reads") {
+        Column(Modifier.fillMaxWidth()) {
+            ChoicePicker(
+                label = stringResource(R.string.setting_tts_background_reads),
+                choices = listOf(
+                    fail.terrible.dev.heidrun.BackgroundReads.MENTIONS to stringResource(R.string.tts_background_reads_mentions),
+                    fail.terrible.dev.heidrun.BackgroundReads.AS_WHEN_OPEN to stringResource(R.string.tts_background_reads_same),
+                ),
+                current = s.speech.backgroundReads,
+            ) { v -> onUpdate { copy(speech = speech.copy(backgroundReads = v)) } }
+            Text(stringResource(R.string.setting_tts_background_reads_desc), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+    item(key = "speech_background_locked") {
+        SettingToggle(stringResource(R.string.setting_tts_background_locked), s.speech.whileLocked, description = stringResource(R.string.setting_tts_background_locked_desc)) {
+            onUpdate { copy(speech = speech.copy(whileLocked = !speech.whileLocked)) }
+        }
+    }
+}
 // Heidrun's own voice only, so shown only with it: the screen reader keeps its own engine,
 // voice, speed, pitch and volume.
 if (fail.terrible.dev.heidrun.showsTtsVoiceSettings(s)) {

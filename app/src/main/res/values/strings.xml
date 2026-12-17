@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">Says a line in Heidrun\'s voice, with these settings, so you can hear them.</string>
     <string name="tts_try_sample">This is Heidrun\'s voice, at this speed, pitch and volume.</string>
     <string name="tts_try_failed">Text-to-speech couldn\'t start. Check the engine, or choose another.</string>
+    <string name="setting_tts_background">Read aloud when Heidrun isn\'t open</string>
+    <string name="setting_tts_background_desc">Once you leave Heidrun, lines are read with text-to-speech, whichever Speak with is; back in Heidrun, Speak with reads again. Only while Heidrun stays connected in the background, with Keep the connection alive on. Quiet during calls, and other sound is turned down while it speaks.</string>
+    <string name="setting_tts_background_reads">What to read</string>
+    <string name="tts_background_reads_mentions">Mentions and private messages</string>
+    <string name="tts_background_reads_same">The same as when Heidrun is open</string>
+    <string name="setting_tts_background_reads_desc">Mentions and private messages includes notices written to you. The same as when Heidrun is open follows the Read aloud settings below, with the buffer you left as the one on screen. Each line says where it\'s from. Do not disturb, muted buffers, each buffer\'s own Read aloud choice and /speechignore still apply.</string>
+    <string name="setting_tts_background_locked">Also while the phone is locked</string>
+    <string name="setting_tts_background_locked_desc">Off, nothing is read while the phone is locked. On, encrypted messages are read only as who sent them and where, never what they say.</string>
     <string name="speech_ftts_on">Reading new messages aloud is on.</string>
     <string name="speech_ftts_off">Reading new messages aloud is off.</string>
     <string name="speech_ftts_here_all">This buffer reads every message aloud.</string>

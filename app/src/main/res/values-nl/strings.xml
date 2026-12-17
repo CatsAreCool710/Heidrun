@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">Zegt een zin met de stem van Heidrun en deze instellingen, zodat je ze hoort.</string>
     <string name="tts_try_sample">Dit is de stem van Heidrun, met deze snelheid, toonhoogte en dit volume.</string>
     <string name="tts_try_failed">Tekst-naar-spraak kon niet starten. Controleer de engine of kies een andere.</string>
+    <string name="setting_tts_background">Voorlezen als Heidrun niet open is</string>
+    <string name="setting_tts_background_desc">Zodra je Heidrun verlaat, worden regels voorgelezen met tekst-naar-spraak, wat \"Uitspreken met\" ook is; terug in Heidrun leest \"Uitspreken met\" weer voor. Alleen zolang Heidrun op de achtergrond verbonden blijft, met \"Verbinding actief houden\" aan. Stil tijdens telefoongesprekken, en ander geluid wordt zachter gezet terwijl het spreekt.</string>
+    <string name="setting_tts_background_reads">Wat voorlezen</string>
+    <string name="tts_background_reads_mentions">Vermeldingen en privéberichten</string>
+    <string name="tts_background_reads_same">Hetzelfde als wanneer Heidrun open is</string>
+    <string name="setting_tts_background_reads_desc">\"Vermeldingen en privéberichten\" omvat ook mededelingen aan jou. \"Hetzelfde als wanneer Heidrun open is\" volgt de voorleesinstellingen hieronder, met het gesprek dat je verliet als het gesprek op het scherm. Elke regel zegt waar die vandaan komt. Niet storen, gedempte gesprekken, de voorleeskeuze van elk gesprek en /speechignore blijven gelden.</string>
+    <string name="setting_tts_background_locked">Ook als de telefoon vergrendeld is</string>
+    <string name="setting_tts_background_locked_desc">Uit: niets wordt voorgelezen als de telefoon vergrendeld is. Aan: versleutelde berichten worden alleen voorgelezen met wie ze stuurde en waar, nooit wat erin staat.</string>
     <string name="speech_ftts_on">Nieuwe berichten voorlezen staat aan.</string>
     <string name="speech_ftts_off">Nieuwe berichten voorlezen staat uit.</string>
     <string name="speech_ftts_here_all">Deze buffer leest elk bericht voor.</string>

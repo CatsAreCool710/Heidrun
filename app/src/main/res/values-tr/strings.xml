@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">Bu ayarlarla Heidrun\'un sesiyle bir cümle söyler, böylece duyabilirsiniz.</string>
     <string name="tts_try_sample">Bu, Heidrun\'un sesi; bu hız, perde ve ses düzeyinde.</string>
     <string name="tts_try_failed">Metin okuma başlatılamadı. Motoru kontrol edin veya başka birini seçin.</string>
+    <string name="setting_tts_background">Heidrun açık değilken sesli oku</string>
+    <string name="setting_tts_background_desc">Heidrun\'dan çıktığınızda, \"Seslendirme\" seçimi ne olursa olsun satırlar metin okuma ile okunur; Heidrun\'a döndüğünüzde yeniden \"Seslendirme\" okur. Yalnızca Heidrun arka planda bağlı kaldığı sürece, \"Bağlantıyı canlı tut\" açıkken çalışır. Aramalar sırasında sessiz kalır ve konuşurken diğer sesleri kısar.</string>
+    <string name="setting_tts_background_reads">Ne okunacak</string>
+    <string name="tts_background_reads_mentions">Bahsedilmeler ve özel mesajlar</string>
+    <string name="tts_background_reads_same">Heidrun açıkkenkiyle aynı</string>
+    <string name="setting_tts_background_reads_desc">\"Bahsedilmeler ve özel mesajlar\" size gelen bildirimleri de kapsar. \"Heidrun açıkkenkiyle aynı\" aşağıdaki sesli okuma ayarlarını izler ve çıktığınız sohbeti ekrandaki sohbet sayar. Her satır nereden geldiğini söyler. Rahatsız etmeyin, sessize alınan sohbetler, her sohbetin kendi okuma seçimi ve /speechignore geçerli olmaya devam eder.</string>
+    <string name="setting_tts_background_locked">Telefon kilitliyken de</string>
+    <string name="setting_tts_background_locked_desc">Kapalıyken telefon kilitliyse hiçbir şey okunmaz. Açıkken şifreli mesajlar yalnızca kimin gönderdiği ve nerede olduğuyla okunur, içerikleri asla okunmaz.</string>
     <string name="speech_ftts_on">Yeni mesajları sesli okuma açık.</string>
     <string name="speech_ftts_off">Yeni mesajları sesli okuma kapalı.</string>
     <string name="speech_ftts_here_all">Bu arabellek her mesajı sesli okur.</string>

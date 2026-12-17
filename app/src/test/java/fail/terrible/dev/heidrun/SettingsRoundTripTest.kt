@@ -233,6 +233,22 @@ class SettingsRoundTripTest {
     }
 
     @Test
+    fun readingAloudWhenHeidrunIsntOpenIsOffInSettingsSavedBeforeIt() {
+        // Off, and when on, mentions and private messages only, never on the lock screen.
+        val old = SettingsJson.parseSettings("""{"speechRate":1.5}""")
+        assertEquals(false, old.speech.inBackground)
+        assertEquals(BackgroundReads.MENTIONS, old.speech.backgroundReads)
+        assertEquals(false, old.speech.whileLocked)
+        // Saved by their own names, so a backup and /set carry them.
+        val saved = SettingsJson.toSettingsJson(UiSettings(speech = SpeechChoices(inBackground = true, backgroundReads = BackgroundReads.AS_WHEN_OPEN, whileLocked = true)))
+        assertEquals(true, saved.getBoolean("speechInBackground"))
+        assertEquals("AS_WHEN_OPEN", saved.getString("speechInBackgroundReads"))
+        assertEquals(true, saved.getBoolean("speechWhileLocked"))
+        // A choice this Heidrun has no name for reads as mentions and private messages.
+        assertEquals(BackgroundReads.MENTIONS, SettingsJson.parseSettings("""{"speechInBackgroundReads":"SOMETHING_NEW"}""").speech.backgroundReads)
+    }
+
+    @Test
     fun offTheRecordAsksAboutSomeoneNewInSettingsSavedBeforeTheChoice() {
         // Saved before there was a choice, Off-the-Record answered everyone: now it asks.
         val old = SettingsJson.parseSettings("""{"acceptFishEcb":true}""")

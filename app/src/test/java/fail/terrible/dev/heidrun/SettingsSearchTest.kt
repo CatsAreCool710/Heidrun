@@ -58,6 +58,7 @@ class SettingsSearchTest {
             "Voice volume" to R.string.setting_voice_volume,
             "Voice volume follows" to R.string.setting_voice_volume_follows,
             "Try voice" to R.string.setting_try_voice,
+            "What to read" to R.string.setting_tts_background_reads,
             "Review permissions" to R.string.setting_review_permissions,
             "Number keys go to buffers 1 to 20 with" to R.string.key_buffer_numbers,
             "Message length in ZNC push" to R.string.setting_znc_push_text_length,
@@ -98,6 +99,13 @@ class SettingsSearchTest {
         for (res in listOf(R.string.setting_tts_engine, R.string.setting_tts_voice, R.string.setting_voice_volume, R.string.setting_voice_volume_follows, R.string.setting_try_voice)) {
             assertFalse(entry(res).shownWith(UiSettings(), hasLogs = true))
             assertTrue(entry(res).shownWith(UiSettings(speechEngine = SpeechEngine.TEXT_TO_SPEECH), hasLogs = true))
+            assertTrue(entry(res).shownWith(UiSettings(speech = SpeechChoices(inBackground = true)), hasLogs = true))
+        }
+        // What to read and the lock screen's, under Read aloud when Heidrun isn't open.
+        assertTrue(shown(R.string.setting_tts_background, UiSettings()))
+        for (res in listOf(R.string.setting_tts_background_reads, R.string.setting_tts_background_locked)) {
+            assertFalse(shown(res, UiSettings()))
+            assertTrue(shown(res, UiSettings(speech = SpeechChoices(inBackground = true))))
         }
         // Bubbles are on Android 11 and later only.
         assertTrue(entry(R.string.setting_bubbles).need is SearchNeed.Shown)

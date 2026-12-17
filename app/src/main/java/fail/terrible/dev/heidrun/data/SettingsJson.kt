@@ -459,6 +459,11 @@ internal object SettingsJson {
                     volume = o.optDouble("speechVolume", 1.0).toFloat().coerceIn(0.1f, 1f),
                     stream = runCatching { fail.terrible.dev.heidrun.SpeechStream.valueOf(o.optString("speechVolumeFollows", "ACCESSIBILITY")) }
                         .getOrDefault(fail.terrible.dev.heidrun.SpeechStream.ACCESSIBILITY),
+                    // Off, as Heidrun stopped reading once it was left before there was a choice.
+                    inBackground = o.optBoolean("speechInBackground", false),
+                    backgroundReads = runCatching { fail.terrible.dev.heidrun.BackgroundReads.valueOf(o.optString("speechInBackgroundReads", "MENTIONS")) }
+                        .getOrDefault(fail.terrible.dev.heidrun.BackgroundReads.MENTIONS),
+                    whileLocked = o.optBoolean("speechWhileLocked", false),
                 ),
                 speechIgnore = o.optJSONArray("speechIgnore")?.let { arr ->
                     (0 until arr.length()).mapNotNull { i -> arr.optString(i).takeIf { it.isNotBlank() } }
@@ -753,6 +758,9 @@ internal object SettingsJson {
         o.put("ttsVoice", s.speech.voice)
         o.put("speechVolume", s.speech.volume.toDouble())
         o.put("speechVolumeFollows", s.speech.stream.name)
+        o.put("speechInBackground", s.speech.inBackground)
+        o.put("speechInBackgroundReads", s.speech.backgroundReads.name)
+        o.put("speechWhileLocked", s.speech.whileLocked)
         o.put("speechIgnore", JSONArray(s.speechIgnore))
         o.put("scriptsCanSpeak", s.scriptsCanSpeak)
         o.put("collectLinks", s.collectLinks)

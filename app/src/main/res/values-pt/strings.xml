@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">Diz uma frase com a voz do Heidrun e estas configurações, para você ouvir.</string>
     <string name="tts_try_sample">Esta é a voz do Heidrun, com esta velocidade, tom e volume.</string>
     <string name="tts_try_failed">Não foi possível iniciar a conversão de texto em voz. Verifique o mecanismo ou escolha outro.</string>
+    <string name="setting_tts_background">Ler em voz alta quando o Heidrun não está aberto</string>
+    <string name="setting_tts_background_desc">Ao sair do Heidrun, as linhas são lidas com conversão de texto em voz, seja qual for a opção de \"Falar com\"; de volta ao Heidrun, \"Falar com\" volta a ler. Só enquanto o Heidrun continua conectado em segundo plano, com \"Manter conexão ativa\" ativado. Fica em silêncio durante ligações e abaixa os outros sons enquanto fala.</string>
+    <string name="setting_tts_background_reads">O que ler</string>
+    <string name="tts_background_reads_mentions">Menções e mensagens privadas</string>
+    <string name="tts_background_reads_same">O mesmo que com o Heidrun aberto</string>
+    <string name="setting_tts_background_reads_desc">\"Menções e mensagens privadas\" inclui os avisos dirigidos a você. \"O mesmo que com o Heidrun aberto\" segue as configurações de leitura em voz alta abaixo, com a conversa que você deixou como a que está na tela. Cada linha diz de onde vem. Não perturbar, as conversas silenciadas, a opção de leitura de cada conversa e /speechignore continuam valendo.</string>
+    <string name="setting_tts_background_locked">Também com o celular bloqueado</string>
+    <string name="setting_tts_background_locked_desc">Desativado, nada é lido com o celular bloqueado. Ativado, as mensagens cifradas são lidas só com quem as enviou e onde, nunca o que dizem.</string>
     <string name="speech_ftts_on">Ler as mensagens novas em voz alta está ativado.</string>
     <string name="speech_ftts_off">Ler as mensagens novas em voz alta está desativado.</string>
     <string name="speech_ftts_here_all">Este buffer lê cada mensagem em voz alta.</string>

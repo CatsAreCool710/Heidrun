@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">用这些设置让 Heidrun 的语音说一句话，供你试听。</string>
     <string name="tts_try_sample">这是 Heidrun 的语音，以当前的语速、音调和音量朗读。</string>
     <string name="tts_try_failed">无法启动文字转语音。请检查引擎，或选择其他引擎。</string>
+    <string name="setting_tts_background">Heidrun 未打开时也朗读</string>
+    <string name="setting_tts_background_desc">离开 Heidrun 后，无论“朗读方式”选的是什么，都用文字转语音朗读各行；回到 Heidrun 后，又由“朗读方式”朗读。仅在 Heidrun 于后台保持连接时有效，需开启“保持连接活跃”。通话时不朗读，朗读时调低其他声音。</string>
+    <string name="setting_tts_background_reads">朗读内容</string>
+    <string name="tts_background_reads_mentions">提及和私信</string>
+    <string name="tts_background_reads_same">与 Heidrun 打开时相同</string>
+    <string name="setting_tts_background_reads_desc">“提及和私信”也包括发给你的通知。“与 Heidrun 打开时相同”遵循下方的朗读设置，并把你离开的对话视为屏幕上的对话。每一行都会先说明来源。勿扰、已静音的对话、每个对话自己的朗读选择和 /speechignore 仍然有效。</string>
+    <string name="setting_tts_background_locked">手机锁定时也朗读</string>
+    <string name="setting_tts_background_locked_desc">关闭时，手机锁定期间不朗读任何内容。开启时，加密消息只读出发送者和来源，绝不读出内容。</string>
     <string name="speech_ftts_on">朗读新消息已开启。</string>
     <string name="speech_ftts_off">朗读新消息已关闭。</string>
     <string name="speech_ftts_here_all">此缓冲区会朗读每条消息。</string>

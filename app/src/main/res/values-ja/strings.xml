@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">これらの設定で Heidrun の音声が一文を話すので、聞いて確かめられます。</string>
     <string name="tts_try_sample">これは Heidrun の音声です。この速さ、高さ、音量で話しています。</string>
     <string name="tts_try_failed">テキスト読み上げを開始できませんでした。エンジンを確認するか、別のエンジンを選んでください。</string>
+    <string name="setting_tts_background">Heidrun を開いていないときも読み上げる</string>
+    <string name="setting_tts_background_desc">Heidrun を離れると、「読み上げ方法」の選択にかかわらず、テキスト読み上げで行を読み上げます。Heidrun に戻ると、再び「読み上げ方法」で読み上げます。「接続を維持」をオンにして、Heidrun がバックグラウンドで接続している間だけ働きます。通話中は読み上げず、読み上げ中はほかの音を小さくします。</string>
+    <string name="setting_tts_background_reads">読み上げる内容</string>
+    <string name="tts_background_reads_mentions">メンションとプライベートメッセージ</string>
+    <string name="tts_background_reads_same">Heidrun を開いているときと同じ</string>
+    <string name="setting_tts_background_reads_desc">「メンションとプライベートメッセージ」には、あなた宛ての通知も含まれます。「Heidrun を開いているときと同じ」は下の読み上げ設定に従い、離れた会話を画面上の会話として扱います。各行は出どころから読み上げます。おやすみモード、ミュートした会話、各会話の読み上げ設定、/speechignore はそのまま有効です。</string>
+    <string name="setting_tts_background_locked">ロック中も読み上げる</string>
+    <string name="setting_tts_background_locked_desc">オフにすると、ロック中は何も読み上げません。オンでも、暗号化されたメッセージは送信者と場所だけを読み上げ、内容は読み上げません。</string>
     <string name="speech_ftts_on">新着メッセージの読み上げはオンです。</string>
     <string name="speech_ftts_off">新着メッセージの読み上げはオフです。</string>
     <string name="speech_ftts_here_all">このバッファーはすべてのメッセージを読み上げます。</string>

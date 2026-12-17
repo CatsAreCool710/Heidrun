@@ -90,5 +90,7 @@ class TtsVoicesTest {
     fun theVoiceSettingsShowWithTextToSpeech() {
         assertFalse(showsTtsVoiceSettings(UiSettings()))
         assertTrue(showsTtsVoiceSettings(UiSettings(speechEngine = SpeechEngine.TEXT_TO_SPEECH)))
+        // And with Read aloud when Heidrun isn't open, which speaks with it whichever Speak with is.
+        assertTrue(showsTtsVoiceSettings(UiSettings(speech = SpeechChoices(inBackground = true))))
     }
 }

@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">Промовляє фразу голосом Heidrun із цими налаштуваннями, щоб ви їх почули.</string>
     <string name="tts_try_sample">Це голос Heidrun із цією швидкістю, висотою і гучністю.</string>
     <string name="tts_try_failed">Не вдалося запустити синтез мовлення. Перевірте рушій або виберіть інший.</string>
+    <string name="setting_tts_background">Читати вголос, коли Heidrun не відкритий</string>
+    <string name="setting_tts_background_desc">Коли ви виходите з Heidrun, рядки читаються синтезом мовлення, хоч би що було вибрано в «Озвучувати через»; після повернення в Heidrun знову читає «Озвучувати через». Лише поки Heidrun лишається підключеним у фоні, з увімкненим «Підтримувати з\'єднання активним». Мовчить під час дзвінків і приглушує інші звуки, поки говорить.</string>
+    <string name="setting_tts_background_reads">Що читати</string>
+    <string name="tts_background_reads_mentions">Згадки й особисті повідомлення</string>
+    <string name="tts_background_reads_same">Те саме, що й за відкритого Heidrun</string>
+    <string name="setting_tts_background_reads_desc">«Згадки й особисті повідомлення» охоплює й адресовані вам сповіщення. «Те саме, що й за відкритого Heidrun» іде за налаштуваннями читання вголос нижче, вважаючи покинуту розмову тією, що на екрані. Кожен рядок каже, звідки він. «Не турбувати», заглушені розмови, налаштування читання кожної розмови й /speechignore і далі діють.</string>
+    <string name="setting_tts_background_locked">І коли телефон заблоковано</string>
+    <string name="setting_tts_background_locked_desc">Вимкнено — коли телефон заблоковано, нічого не читається. Увімкнено — зашифровані повідомлення читаються лише як те, хто їх надіслав і де, але ніколи їхній текст.</string>
     <string name="speech_ftts_on">Читання нових повідомлень уголос увімкнено.</string>
     <string name="speech_ftts_off">Читання нових повідомлень уголос вимкнено.</string>
     <string name="speech_ftts_here_all">Цей буфер читає вголос кожне повідомлення.</string>

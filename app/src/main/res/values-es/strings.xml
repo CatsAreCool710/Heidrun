@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">Dice una frase con la voz de Heidrun y estos ajustes, para que los oigas.</string>
     <string name="tts_try_sample">Esta es la voz de Heidrun, con esta velocidad, tono y volumen.</string>
     <string name="tts_try_failed">Texto a voz no pudo iniciarse. Revisa el motor o elige otro.</string>
+    <string name="setting_tts_background">Leer en voz alta cuando Heidrun no está abierto</string>
+    <string name="setting_tts_background_desc">Al salir de Heidrun, las líneas se leen con texto a voz, sea cual sea la opción de «Hablar con»; al volver a Heidrun, vuelve a leer «Hablar con». Solo mientras Heidrun sigue conectado en segundo plano, con «Mantener la conexión activa» activado. Calla durante las llamadas y baja los demás sonidos mientras habla.</string>
+    <string name="setting_tts_background_reads">Qué leer</string>
+    <string name="tts_background_reads_mentions">Menciones y mensajes privados</string>
+    <string name="tts_background_reads_same">Lo mismo que con Heidrun abierto</string>
+    <string name="setting_tts_background_reads_desc">«Menciones y mensajes privados» incluye los avisos dirigidos a ti. «Lo mismo que con Heidrun abierto» sigue los ajustes de lectura en voz alta de abajo, con la conversación que dejaste como la que está en pantalla. Cada línea dice de dónde es. No molestar, las conversaciones silenciadas, la opción de lectura de cada conversación y /speechignore se siguen aplicando.</string>
+    <string name="setting_tts_background_locked">También con el teléfono bloqueado</string>
+    <string name="setting_tts_background_locked_desc">Desactivado, no se lee nada con el teléfono bloqueado. Activado, los mensajes cifrados se leen solo con quién los envió y dónde, nunca lo que dicen.</string>
     <string name="speech_ftts_on">Leer los mensajes nuevos en voz alta está activado.</string>
     <string name="speech_ftts_off">Leer los mensajes nuevos en voz alta está desactivado.</string>
     <string name="speech_ftts_here_all">Este búfer lee en voz alta cada mensaje.</string>

@@ -25,9 +25,12 @@ import java.util.Locale
 
 /**
  * Whether Settings shows Heidrun's own voice: its engine, voice, speed, pitch and volume. They're
- * used only while it speaks, so they're shown only then; the screen reader keeps its own.
+ * used only while it speaks, so they're shown only then: with Speak with Text-to-speech, or with
+ * Read aloud when Heidrun isn't open, which speaks with it either way. The screen reader keeps
+ * its own.
  */
-internal fun showsTtsVoiceSettings(s: UiSettings): Boolean = s.speechEngine == SpeechEngine.TEXT_TO_SPEECH
+internal fun showsTtsVoiceSettings(s: UiSettings): Boolean =
+    s.speechEngine == SpeechEngine.TEXT_TO_SPEECH || s.speech.inBackground
 
 /**
  * [voice]'s own part of its name, past its language: "iob" of Google's "en-us-x-iob-local", or

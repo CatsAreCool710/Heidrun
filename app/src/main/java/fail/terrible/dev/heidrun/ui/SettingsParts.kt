@@ -782,6 +782,7 @@ internal fun GoToSettingButton(target: SettingTarget, label: Int) {
 /** Where the settings others wait for live, so a greyed-out one can go there. */
 internal object SettingTargets {
     val readAloud = SettingTarget(SettingsCategory.ACCESSIBILITY, "set_67")
+    val backgroundSpeech = SettingTarget(SettingsCategory.ACCESSIBILITY, "speech_background")
     val showTimestamps = SettingTarget(SettingsCategory.CHAT, "set_25")
     val collectLinks = SettingTarget(SettingsCategory.CHAT, "collect_links")
     val keepAlive = SettingTarget(SettingsCategory.IRC, "set_52")

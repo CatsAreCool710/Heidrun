@@ -293,6 +293,12 @@ enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
 enum class SpeechStream { ACCESSIBILITY, MEDIA }
 
 /**
+ * What's read aloud when Heidrun isn't open: mentions, private messages and notices written to
+ * you; or the same as while it's open, as Read aloud from says.
+ */
+enum class BackgroundReads { MENTIONS, AS_WHEN_OPEN }
+
+/**
  * Heidrun's own text-to-speech voice, in Settings, Accessibility, Voice. Together in one, as
  * [UiSettings] has as many fields as a JVM constructor takes; each is still saved under its own
  * name. New speech settings go here.
@@ -308,6 +314,14 @@ data class SpeechChoices(
     /** How loud Heidrun's voice is, from 0.1 to 1, of the volume it follows. */
     val volume: Float = 1f,
     val stream: SpeechStream = SpeechStream.ACCESSIBILITY,
+    /**
+     * Read aloud when Heidrun isn't open: lines are read with text-to-speech once Heidrun is left,
+     * whichever Speak with is, [backgroundReads] saying which; on the lock screen only with
+     * [whileLocked].
+     */
+    val inBackground: Boolean = false,
+    val backgroundReads: BackgroundReads = BackgroundReads.MENTIONS,
+    val whileLocked: Boolean = false,
 )
 
 /**

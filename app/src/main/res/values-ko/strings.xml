@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">이 설정으로 Heidrun의 음성이 한 문장을 말해 들어 볼 수 있습니다.</string>
     <string name="tts_try_sample">Heidrun의 음성입니다. 이 속도, 높낮이, 볼륨으로 말합니다.</string>
     <string name="tts_try_failed">텍스트 음성 변환을 시작할 수 없습니다. 엔진을 확인하거나 다른 엔진을 선택하세요.</string>
+    <string name="setting_tts_background">Heidrun이 열려 있지 않을 때 소리 내어 읽기</string>
+    <string name="setting_tts_background_desc">Heidrun을 나가면 읽기 방식과 관계없이 텍스트 음성 변환으로 줄을 읽습니다. Heidrun으로 돌아오면 다시 읽기 방식으로 읽습니다. \"연결 유지\"를 켜서 Heidrun이 백그라운드에서 연결되어 있는 동안에만 작동합니다. 통화 중에는 읽지 않고, 읽는 동안 다른 소리를 줄입니다.</string>
+    <string name="setting_tts_background_reads">읽을 내용</string>
+    <string name="tts_background_reads_mentions">멘션과 개인 메시지</string>
+    <string name="tts_background_reads_same">Heidrun이 열려 있을 때와 같게</string>
+    <string name="setting_tts_background_reads_desc">\"멘션과 개인 메시지\"에는 나에게 온 알림도 포함됩니다. \"Heidrun이 열려 있을 때와 같게\"는 아래의 소리 내어 읽기 설정을 따르며, 나간 대화를 화면에 있는 대화로 봅니다. 각 줄은 어디서 왔는지부터 읽습니다. 방해 금지, 음소거한 대화, 각 대화의 소리 내어 읽기 설정, /speechignore는 그대로 적용됩니다.</string>
+    <string name="setting_tts_background_locked">휴대전화가 잠겨 있을 때도</string>
+    <string name="setting_tts_background_locked_desc">끄면 휴대전화가 잠겨 있는 동안 아무것도 읽지 않습니다. 켜도 암호화된 메시지는 보낸 사람과 장소만 읽고 내용은 읽지 않습니다.</string>
     <string name="speech_ftts_on">새 메시지 소리 내어 읽기가 켜졌습니다.</string>
     <string name="speech_ftts_off">새 메시지 소리 내어 읽기가 꺼졌습니다.</string>
     <string name="speech_ftts_here_all">이 버퍼는 모든 메시지를 읽습니다.</string>

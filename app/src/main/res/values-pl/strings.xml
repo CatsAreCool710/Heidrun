@@ -602,6 +602,14 @@
     <string name="setting_try_voice_desc">Wypowiada zdanie głosem Heidrun z tymi ustawieniami, żeby można je było usłyszeć.</string>
     <string name="tts_try_sample">To jest głos Heidrun, z tą szybkością, wysokością i głośnością.</string>
     <string name="tts_try_failed">Nie udało się uruchomić zamiany tekstu na mowę. Sprawdź silnik lub wybierz inny.</string>
+    <string name="setting_tts_background">Czytaj na głos, gdy Heidrun nie jest otwarty</string>
+    <string name="setting_tts_background_desc">Po wyjściu z Heidrun wiersze są czytane za pomocą zamiany tekstu na mowę, niezależnie od ustawienia „Czytaj za pomocą”; po powrocie do Heidrun znów czyta „Czytaj za pomocą”. Tylko dopóki Heidrun pozostaje połączony w tle, z włączonym „Utrzymuj połączenie aktywne”. Milczy podczas rozmów telefonicznych i ścisza inne dźwięki, gdy mówi.</string>
+    <string name="setting_tts_background_reads">Co czytać</string>
+    <string name="tts_background_reads_mentions">Wzmianki i prywatne wiadomości</string>
+    <string name="tts_background_reads_same">To samo co przy otwartym Heidrun</string>
+    <string name="setting_tts_background_reads_desc">„Wzmianki i prywatne wiadomości” obejmuje też powiadomienia skierowane do ciebie. „To samo co przy otwartym Heidrun” stosuje ustawienia czytania na głos poniżej, traktując opuszczoną rozmowę jak tę na ekranie. Każdy wiersz mówi, skąd jest. Nie przeszkadzać, wyciszone rozmowy, ustawienie czytania każdej rozmowy i /speechignore nadal obowiązują.</string>
+    <string name="setting_tts_background_locked">Także przy zablokowanym telefonie</string>
+    <string name="setting_tts_background_locked_desc">Wyłączone: przy zablokowanym telefonie nic nie jest czytane. Włączone: zaszyfrowane wiadomości są czytane tylko jako to, kto je wysłał i gdzie, nigdy ich treść.</string>
     <string name="speech_ftts_on">Czytanie nowych wiadomości na głos jest włączone.</string>
     <string name="speech_ftts_off">Czytanie nowych wiadomości na głos jest wyłączone.</string>
     <string name="speech_ftts_here_all">Ten bufor czyta na głos każdą wiadomość.</string>

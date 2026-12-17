@@ -148,6 +148,28 @@ class TtsSpeakerTest {
     }
 
     @Test
+    fun linesHeldForANotificationsSoundAreSaidAfterItInOrder() {
+        val started = mutableListOf<Pair<String?, Kept>>()
+        val sp = speaker(started)
+        sp.speak("before")
+        val engine = started.single().second
+        ready(engine)
+        sp.holdFor(1_000)
+        sp.speak("first", away = true)
+        sp.speak("second", away = true)
+        // Not over the sound.
+        assertEquals(listOf("before"), shadowOf(engine).spokenTextList)
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(1_000))
+        assertEquals(listOf("before", "first", "second"), shadowOf(engine).spokenTextList)
+        // Stopped meanwhile, as on coming back to Heidrun: what was held goes too.
+        sp.holdFor(1_000)
+        sp.speak("dropped", away = true)
+        sp.stop()
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(1_000))
+        assertFalse("dropped" in shadowOf(engine).spokenTextList)
+    }
+
+    @Test
     fun withHeidrunOpenTheVoiceTurnsNothingDown() {
         val started = mutableListOf<Pair<String?, Kept>>()
         val sp = speaker(started)

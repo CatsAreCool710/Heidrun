@@ -40,10 +40,11 @@ class VmBackgroundSpeechTest : VmTest() {
         /** Everything Heidrun's voice has said. */
         fun said(): List<String> { ready(); return engines.flatMap { shadowOf(it).spokenTextList } }
 
-        /** [line] heard, and what the voice said for it. */
+        /** [line] heard, and what the voice said for it, once its notification's sound has played. */
         fun hear(line: String): List<String> {
             val before = said().size
             h.hear(line)
+            shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(6))
             return said().drop(before)
         }
     }
@@ -160,7 +161,7 @@ class VmBackgroundSpeechTest : VmTest() {
         val before = a.said().size
         h.vm.append(h.vm.bufKey(h.netId, "carol"), "carol", "the secret plan", isPrivate = true,
             encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH)
-        h.hear(":srv NOTICE me :settled")
+        a.hear(":srv NOTICE me :settled")
         val locked = a.said().drop(before)
         val hidden = h.ctx.getString(R.string.push_encrypted)
         assertTrue(locked.toString(), locked.any { "carol" in it && hidden in it })
@@ -168,7 +169,7 @@ class VmBackgroundSpeechTest : VmTest() {
         // A mention in a channel, as well.
         h.vm.append(h.vm.bufKey(h.netId, "#b"), "bob", "me: the channel's secret", isHighlight = true,
             encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH)
-        h.hear(":srv NOTICE me :settled again")
+        a.hear(":srv NOTICE me :settled again")
         val inChannel = a.said().drop(before + locked.size)
         assertTrue(inChannel.toString(), inChannel.any { "bob" in it && "#b" in it && hidden in it })
         assertTrue(inChannel.toString(), inChannel.none { "secret" in it })
@@ -177,8 +178,29 @@ class VmBackgroundSpeechTest : VmTest() {
         val n = a.said().size
         h.vm.append(h.vm.bufKey(h.netId, "carol"), "carol", "the open plan", isPrivate = true,
             encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH)
-        h.hear(":srv NOTICE me :settled once more")
+        a.hear(":srv NOTICE me :settled once more")
         assertTrue(a.said().drop(n).any { "the open plan" in it })
+    }
+
+    @Test
+    fun aPrivateMessageIsReadOnceItsNotificationHasSounded() {
+        val a = leave(on)
+        val h = a.h
+        val before = a.said().size
+        h.hear(":carol!c@h PRIVMSG me :after the sound")
+        // Its notification is posted, its sound playing: the voice waits.
+        assertTrue(h.notifications().any { "after the sound" in it })
+        assertEquals(emptyList<String>(), a.said().drop(before))
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(6))
+        assertTrue(a.said().drop(before).any { "after the sound" in it })
+    }
+
+    @Test
+    fun withNoNotificationSoundItsReadAtOnce() {
+        val a = leave { on().copy(notifyOnPrivateMessages = false) }
+        val before = a.said().size
+        a.h.hear(":carol!c@h PRIVMSG me :no sound")
+        assertTrue(a.said().drop(before).any { "no sound" in it })
     }
 
     @Test

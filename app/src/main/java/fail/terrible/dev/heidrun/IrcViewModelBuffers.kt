@@ -1648,6 +1648,26 @@ internal fun IrcViewModel.append(
     // On the lock screen, an encrypted line is read only as who sent it and where, as its
     // notification would hide it there.
     val hiddenWhileLocked = away && encryption != null && phoneLocked()
+    // Whether a notification with a sound will be posted for this line, so nothing else sounds too.
+    val notifyNow = mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
+        (st.settings.notifyWhileOpen || !AppVisibility.isForeground) &&
+        !senderNotifyIgnored && !isBufferMuted(bufferKey)
+    val notificationWillSound = notifyNow && !isError &&
+        ((isPrivate && st.settings.notifyOnPrivateMessages) ||
+            (!isPrivate && effectiveHighlight && st.settings.notifyOnHighlights && st.settings.playSoundOnHighlight))
+    // With Heidrun left, what's read waits for the sound of the notification posted for it
+    // below, a channel's every message's included, so it isn't said over it.
+    fun afterNotificationSound() {
+        val everyMessage = !notificationWillSound && notifyNow && !isPrivate && from != null && !isFromMe &&
+            channelPrefsFor(bufferKey).notifyAll
+        if (!away || dndQuiet || !(notificationWillSound || everyMessage)) return
+        val netName = st.networks.firstOrNull { it.id == splitKey(bufferKey).first }?.name ?: ""
+        val ms = runCatching {
+            notifier.alertSoundMs(netName, private = isPrivate, word = mentionSound == AppSound.HIGHLIGHT_WORD,
+                everyMessage = everyMessage, ownSound = backgroundSoundsOn())
+        }.getOrDefault(0L)
+        ttsSpeaker.holdFor(ms)
+    }
     // Read from the buffer in view, and from others as Read aloud from says, while Heidrun is open,
     // as a screen reader only speaks for the app on screen. A line from elsewhere says where it's
     // from; connection alerts, copied into every buffer, are read once as they are.
@@ -1672,16 +1692,12 @@ internal fun IrcViewModel.append(
             val said = if (mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
                 scriptEngine.onSpeak(splitKey(bufferKey).first, splitKey(bufferKey).second, from, spoken, isPrivate, isMine = isFromMe)
             else fail.terrible.dev.heidrun.script.TextResult(spoken, false)
-            if (!said.halted && said.text.isNotBlank()) announceForScreenReader(said.text, bufferKey, away = awayAsOpen)
+            if (!said.halted && said.text.isNotBlank()) {
+                if (awayAsOpen) afterNotificationSound()
+                announceForScreenReader(said.text, bufferKey, away = awayAsOpen)
+            }
         }
     }
-    // Whether a notification with a sound will be posted for this line, so nothing else sounds too.
-    val notifyNow = mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
-        (st.settings.notifyWhileOpen || !AppVisibility.isForeground) &&
-        !senderNotifyIgnored && !isBufferMuted(bufferKey)
-    val notificationWillSound = notifyNow && !isError &&
-        ((isPrivate && st.settings.notifyOnPrivateMessages) ||
-            (!isPrivate && effectiveHighlight && st.settings.notifyOnHighlights && st.settings.playSoundOnHighlight))
     // Mentions, and private messages and notices written to you, from conversations not on screen,
     // read while the app is open, each when asked for; a conversation set not to read aloud stays
     // quiet. Notices follow their level, and a service's answer can run to many lines, so only the
@@ -1710,7 +1726,10 @@ internal fun IrcViewModel.append(
         val said = if (mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
             scriptEngine.onSpeak(splitKey(bufferKey).first, splitKey(bufferKey).second, announceFrom, spoken, isPrivate, isMine = false)
         else fail.terrible.dev.heidrun.script.TextResult(spoken, false)
-        if (!said.halted && said.text.isNotBlank()) announceForScreenReader(said.text, bufferKey, away = away)
+        if (!said.halted && said.text.isNotBlank()) {
+            if (away) afterNotificationSound()
+            announceForScreenReader(said.text, bufferKey, away = away)
+        }
         // With a notification on its way, its sound is played below, through the Sound channel. A
         // notice has sounded where it arrived. With Heidrun left, its sounds are as they were.
         if (!notificationWillSound && !serviceNotice && !away) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, announceFrom)

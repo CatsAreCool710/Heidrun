@@ -45,7 +45,8 @@ import java.util.concurrent.atomic.AtomicInteger
  * Lines read with Heidrun left (away, for Read aloud when Heidrun isn't open) turn other sound
  * down while they're said, by asking for audio focus as a screen reader does, given back once
  * nothing is left to say. A call, or another app that needs quiet, taking it stops them; while
- * it's refused, as during a call, they aren't said.
+ * it's refused, as during a call, they aren't said. They can be held a moment ([holdFor]), so
+ * they're said after a notification's sound rather than over it.
  */
 internal class TtsSpeaker(private val context: Context) {
     private var tts: TextToSpeech? = null
@@ -69,6 +70,11 @@ internal class TtsSpeaker(private val context: Context) {
     private val audio: AudioManager? by lazy { runCatching { context.getSystemService(AudioManager::class.java) }.getOrNull() }
     /** The audio focus held while lines read with Heidrun left are said; null when none is. */
     private var focus: AudioFocusRequest? = null
+    /** Lines held until a notification's sound has played, in order: text, conversation, read with Heidrun left. */
+    private val held = ArrayList<Triple<String, String?, Boolean>>()
+    /** Until when lines are held, on the uptime clock; 0 for not. */
+    private var heldUntilMs = 0L
+    private val sayHeld = Runnable { sayHeld() }
     private val focusChange = AudioManager.OnAudioFocusChangeListener { change ->
         // A call, or another app that needs quiet, for a while or for good.
         if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) stop()
@@ -96,6 +102,13 @@ internal class TtsSpeaker(private val context: Context) {
     @Synchronized
     fun speak(text: String, key: String? = null, interrupt: Boolean = false, away: Boolean = false): Boolean {
         if (text.isBlank()) return true
+        // Held for a notification's sound: after it, in turn. What you asked to hear goes first,
+        // in place of them.
+        if (heldUntilMs != 0L) {
+            if (!interrupt) { held += Triple(text, key, away); return true }
+            dropped += held.size
+            dropHeld()
+        }
         // Another engine chosen: the one running goes, and the chosen one starts, at once even
         // if the one before it failed.
         val engineWanted = choices.engine
@@ -155,7 +168,7 @@ internal class TtsSpeaker(private val context: Context) {
         private set
 
     /** Lines waiting to be said. */
-    val queued: Int get() = pending.get() + waiting.size
+    val queued: Int get() = pending.get() + waiting.size + held.size
 
     /** The voice engine's package, once it has started: the one chosen, or the phone's default. */
     fun engineName(): String? = runCatching { tts?.let { startedFor?.ifEmpty { null } ?: it.defaultEngine } }.getOrNull()
@@ -182,8 +195,37 @@ internal class TtsSpeaker(private val context: Context) {
         handler.postDelayed(release, RELEASE_AFTER_MS)
     }
 
+    /**
+     * Holds what's to be read for [ms], such as the length of the sound of a notification posted
+     * for the line about to be read, so it's said after the sound, not over it.
+     */
+    @Synchronized
+    fun holdFor(ms: Long) {
+        if (ms <= 0) return
+        val until = android.os.SystemClock.uptimeMillis() + ms
+        if (until <= heldUntilMs) return
+        heldUntilMs = until
+        handler.removeCallbacks(sayHeld)
+        handler.postAtTime(sayHeld, until)
+    }
+
+    /** The hold is over: what it held is said, in turn. */
+    @Synchronized
+    private fun sayHeld() {
+        val lines = ArrayList(held)
+        dropHeld()
+        for ((text, key, away) in lines) speak(text, key, away = away)
+    }
+
+    private fun dropHeld() {
+        held.clear()
+        heldUntilMs = 0L
+        handler.removeCallbacks(sayHeld)
+    }
+
     @Synchronized
     fun stop() {
+        dropHeld()
         waiting.clear()
         pending.set(0)
         runCatching { tts?.stop() }
@@ -217,7 +259,7 @@ internal class TtsSpeaker(private val context: Context) {
     /** One line said or failed: with nothing left to say, other sound comes back up. */
     @Synchronized
     private fun lineDone() {
-        if (pending.updateAndGet { (it - 1).coerceAtLeast(0) } == 0 && waiting.isEmpty()) giveBackFocus()
+        if (pending.updateAndGet { (it - 1).coerceAtLeast(0) } == 0 && waiting.isEmpty() && held.isEmpty()) giveBackFocus()
     }
 
     @Synchronized
@@ -289,6 +331,7 @@ internal class TtsSpeaker(private val context: Context) {
         startedFor = null
         ready = false
         waiting.clear()
+        dropHeld()
         giveBackFocus()
     }
 

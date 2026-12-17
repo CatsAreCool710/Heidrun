@@ -45,6 +45,13 @@ class NotificationHelper(private val ctx: Context) {
     private fun post(id: Int, notification: Notification) = post(null, id, notification)
 
     companion object {
+        /** Each sound's length, by its Uri, once read: see alertSoundMs. */
+        private val soundLengths = java.util.concurrent.ConcurrentHashMap<String, Long>()
+        /** A sound whose length can't be read is taken to be this long; none is taken to be longer than the most. */
+        private const val SOUND_LENGTH_UNKNOWN_MS = 1_500L
+        private const val SOUND_LENGTH_MAX_MS = 5_000L
+        /** How long after a notification is posted its sound starts, about. */
+        private const val SOUND_START_MS = 300L
         /**
          * The people whose notice is shown in another buffer, by that buffer's tag: their
          * notification is their own conversation's, and goes when the notice is read where it is.
@@ -524,6 +531,43 @@ class NotificationHelper(private val ctx: Context) {
             }
         }
         return done
+    }
+
+    /**
+     * How long the sound of a notification about to be posted for [networkName] goes on, so what's
+     * read aloud can wait for it: a private message's, a highlight word's or mention's, or with
+     * [everyMessage] a channel's other messages'; with [ownSound], Heidrun's own sound played in
+     * its place. 0 when it has none; when its length can't be read, [SOUND_LENGTH_UNKNOWN_MS].
+     * A moment is added, as the sound starts a little after the notification is posted.
+     */
+    fun alertSoundMs(networkName: String, private: Boolean, word: Boolean, everyMessage: Boolean = false, ownSound: Boolean = false): Long {
+        val sound = when { private -> AppSound.PRIVATE; everyMessage -> AppSound.MESSAGE; word -> AppSound.HIGHLIGHT_WORD; else -> AppSound.MENTION }
+        val uri = if (ownSound) appliedSoundUri(sound) else {
+            ensureChannels()
+            val id = when {
+                private -> pmChannelFor(networkName)
+                everyMessage -> versioned(CH_CHANNEL_MESSAGES)
+                else -> highlightChannelFor(networkName, sound = true, word = word)
+            }
+            val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return 0L
+            val ch = nm.getNotificationChannel(id) ?: return SOUND_START_MS + SOUND_LENGTH_UNKNOWN_MS
+            if (ch.importance < NotificationManager.IMPORTANCE_DEFAULT) return 0L
+            ch.sound ?: return 0L
+        }
+        return SOUND_START_MS + soundLengthMs(uri)
+    }
+
+    /** How long the sound at [uri] plays, once read, up to [SOUND_LENGTH_MAX_MS]. */
+    private fun soundLengthMs(uri: android.net.Uri): Long = soundLengths.getOrPut(uri.toString()) {
+        runCatching {
+            val r = android.media.MediaMetadataRetriever()
+            try {
+                r.setDataSource(ctx, uri)
+                r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
+            } finally {
+                runCatching { r.release() }
+            }
+        }.getOrNull()?.takeIf { it > 0 }?.coerceAtMost(SOUND_LENGTH_MAX_MS) ?: SOUND_LENGTH_UNKNOWN_MS
     }
 
     /** One of Heidrun's sounds in res/raw, as a channel sound. */

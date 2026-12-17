@@ -20,6 +20,7 @@ package fail.terrible.dev.heidrun
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
@@ -125,5 +126,51 @@ class TtsSpeakerTest {
         assertEquals(AudioAttributes.USAGE_MEDIA, engine.attributes?.usage)
         assertEquals(AudioAttributes.CONTENT_TYPE_SPEECH, engine.attributes?.contentType)
         assertEquals(0.4f, engine.params.last()?.getFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1f))
+    }
+
+    private val audio get() = shadowOf(ctx.getSystemService(AudioManager::class.java))
+
+    @Test
+    fun readingWithHeidrunLeftTurnsOtherSoundDownUntilItsDone() {
+        val started = mutableListOf<Pair<String?, Kept>>()
+        val sp = speaker(started)
+        sp.speak("away", away = true)
+        ready(started.single().second)
+        val asked = audio.lastAudioFocusRequest
+        assertTrue(asked != null)
+        // Other sound turned down for a while, not stopped, on the volume the voice follows.
+        assertEquals(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK, asked!!.audioFocusRequest.focusGain)
+        assertEquals(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY, asked.audioFocusRequest.audioAttributes.usage)
+        assertEquals(null, audio.lastAbandonedAudioFocusRequest)
+        // Given back once all that was waiting is said.
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        assertEquals(asked.audioFocusRequest, audio.lastAbandonedAudioFocusRequest)
+    }
+
+    @Test
+    fun withHeidrunOpenTheVoiceTurnsNothingDown() {
+        val started = mutableListOf<Pair<String?, Kept>>()
+        val sp = speaker(started)
+        sp.speak("open")
+        ready(started.single().second)
+        assertEquals(null, audio.lastAudioFocusRequest)
+    }
+
+    @Test
+    fun aCallStopsTheVoiceAndRefusedFocusKeepsItQuiet() {
+        val started = mutableListOf<Pair<String?, Kept>>()
+        val sp = speaker(started)
+        sp.speak("away", away = true)
+        val engine = started.single().second
+        ready(engine)
+        // A call coming in takes the sound for a while: what's being read stops.
+        audio.lastAudioFocusRequest!!.listener.onAudioFocusChange(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        assertTrue(shadowOf(engine).isStopped)
+        // Refused, as during a call: nothing is said.
+        audio.setNextFocusRequestResponse(AudioManager.AUDIOFOCUS_REQUEST_FAILED)
+        val before = shadowOf(engine).spokenTextList.size
+        assertTrue(sp.speak("during the call", away = true))
+        assertEquals(before, shadowOf(engine).spokenTextList.size)
     }
 }

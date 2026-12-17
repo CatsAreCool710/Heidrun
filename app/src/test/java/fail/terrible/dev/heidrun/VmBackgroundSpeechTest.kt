@@ -182,6 +182,18 @@ class VmBackgroundSpeechTest : VmTest() {
     }
 
     @Test
+    fun nothingIsReadDuringACall() {
+        val a = leave(on)
+        val audio = a.h.ctx.getSystemService(android.media.AudioManager::class.java)
+        for (mode in listOf(android.media.AudioManager.MODE_RINGTONE, android.media.AudioManager.MODE_IN_CALL, android.media.AudioManager.MODE_IN_COMMUNICATION)) {
+            audio.mode = mode
+            assertEquals("mode $mode", emptyList<String>(), a.hear(":carol!c@h PRIVMSG me :during the call"))
+        }
+        audio.mode = android.media.AudioManager.MODE_NORMAL
+        assertTrue(a.hear(":carol!c@h PRIVMSG me :after the call").any { "after the call" in it })
+    }
+
+    @Test
     fun doNotDisturbMutesEachBuffersChoiceAndSpeechignoreStillApply() {
         val a = leave(on)
         val h = a.h

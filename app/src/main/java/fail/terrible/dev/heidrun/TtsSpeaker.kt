@@ -21,6 +21,8 @@ package fail.terrible.dev.heidrun
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import java.util.concurrent.atomic.AtomicInteger
@@ -39,6 +41,11 @@ import java.util.concurrent.atomic.AtomicInteger
  * waiting, the old ones are dropped, as they are when the conversation changes or the app
  * goes to the background ([stop]). Once Heidrun is left, the engine is let go after a minute
  * without speech ([releaseWhenIdle]), and starts again when next needed.
+ *
+ * Lines read with Heidrun left (away, for Read aloud when Heidrun isn't open) turn other sound
+ * down while they're said, by asking for audio focus as a screen reader does, given back once
+ * nothing is left to say. A call, or another app that needs quiet, taking it stops them; while
+ * it's refused, as during a call, they aren't said.
  */
 internal class TtsSpeaker(private val context: Context) {
     private var tts: TextToSpeech? = null
@@ -59,6 +66,13 @@ internal class TtsSpeaker(private val context: Context) {
     /** When a line was last given to speak, on the clock that counts sleep. */
     @Volatile private var lastUsedMs = 0L
     private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val audio: AudioManager? by lazy { runCatching { context.getSystemService(AudioManager::class.java) }.getOrNull() }
+    /** The audio focus held while lines read with Heidrun left are said; null when none is. */
+    private var focus: AudioFocusRequest? = null
+    private val focusChange = AudioManager.OnAudioFocusChangeListener { change ->
+        // A call, or another app that needs quiet, for a while or for good.
+        if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) stop()
+    }
     private val release = object : Runnable {
         override fun run() {
             synchronized(this@TtsSpeaker) {
@@ -80,7 +94,7 @@ internal class TtsSpeaker(private val context: Context) {
      * be used right now, so the caller can fall back to the screen reader.
      */
     @Synchronized
-    fun speak(text: String, key: String? = null, interrupt: Boolean = false): Boolean {
+    fun speak(text: String, key: String? = null, interrupt: Boolean = false, away: Boolean = false): Boolean {
         if (text.isBlank()) return true
         // Another engine chosen: the one running goes, and the chosen one starts, at once even
         // if the one before it failed.
@@ -94,6 +108,8 @@ internal class TtsSpeaker(private val context: Context) {
             startedFor = null
         }
         if (failedAtMs != 0L && monotonicMs() - failedAtMs < RETRY_AFTER_MS) return false
+        // Refused, as during a call: not said, and not by the screen reader either.
+        if (away && !takeFocus()) return true
         lastUsedMs = android.os.SystemClock.elapsedRealtime()
         // A new conversation starts afresh rather than after the old one's backlog.
         val flush = key != null && lastKey != null && key != lastKey
@@ -171,6 +187,37 @@ internal class TtsSpeaker(private val context: Context) {
         waiting.clear()
         pending.set(0)
         runCatching { tts?.stop() }
+        giveBackFocus()
+    }
+
+    /**
+     * Turns other sound down for lines read with Heidrun left, on the volume the voice follows,
+     * as a screen reader does: for a while, not stopping it. False when refused, as during a call.
+     */
+    private fun takeFocus(): Boolean {
+        if (focus != null) return true
+        val am = audio ?: return true
+        val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(attributesFor(choices.stream))
+            .setOnAudioFocusChangeListener(focusChange, handler)
+            .build()
+        val granted = runCatching { am.requestAudioFocus(request) }.getOrDefault(AudioManager.AUDIOFOCUS_REQUEST_GRANTED)
+        if (granted == AudioManager.AUDIOFOCUS_REQUEST_FAILED) return false
+        focus = request
+        return true
+    }
+
+    /** Lets other sound up again. */
+    private fun giveBackFocus() {
+        val f = focus ?: return
+        focus = null
+        runCatching { audio?.abandonAudioFocusRequest(f) }
+    }
+
+    /** One line said or failed: with nothing left to say, other sound comes back up. */
+    @Synchronized
+    private fun lineDone() {
+        if (pending.updateAndGet { (it - 1).coerceAtLeast(0) } == 0 && waiting.isEmpty()) giveBackFocus()
     }
 
     @Synchronized
@@ -183,14 +230,15 @@ internal class TtsSpeaker(private val context: Context) {
             ready = false
             waiting.clear()
             failedAtMs = monotonicMs()
+            giveBackFocus()
             return
         }
         val engine = tts ?: return
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) {}
-            override fun onDone(utteranceId: String?) { pending.updateAndGet { (it - 1).coerceAtLeast(0) } }
+            override fun onDone(utteranceId: String?) { lineDone() }
             @Deprecated("Deprecated in Java")
-            override fun onError(utteranceId: String?) { pending.updateAndGet { (it - 1).coerceAtLeast(0) } }
+            override fun onError(utteranceId: String?) { lineDone() }
         })
         ready = true
         waiting.forEach { say(it, false) }
@@ -208,12 +256,7 @@ internal class TtsSpeaker(private val context: Context) {
         runCatching { engine.setSpeechRate(want.rate); engine.setPitch(want.pitch) }
         if (want.stream != streamGiven) {
             runCatching {
-                engine.setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(if (want.stream == SpeechStream.MEDIA) AudioAttributes.USAGE_MEDIA else AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                        .build()
-                )
+                engine.setAudioAttributes(attributesFor(want.stream))
             }
             streamGiven = want.stream
         }
@@ -233,6 +276,12 @@ internal class TtsSpeaker(private val context: Context) {
         return true
     }
 
+    /** The voice's sound: speech, on the accessibility volume or the media volume. */
+    private fun attributesFor(stream: SpeechStream): AudioAttributes = AudioAttributes.Builder()
+        .setUsage(if (stream == SpeechStream.MEDIA) AudioAttributes.USAGE_MEDIA else AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build()
+
     @Synchronized
     fun shutdown() {
         runCatching { tts?.shutdown() }
@@ -240,6 +289,7 @@ internal class TtsSpeaker(private val context: Context) {
         startedFor = null
         ready = false
         waiting.clear()
+        giveBackFocus()
     }
 
     private companion object {

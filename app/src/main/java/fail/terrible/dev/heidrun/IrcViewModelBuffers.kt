@@ -2058,7 +2058,7 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
     // the buffer on screen, whatever is said: a line read from another buffer waits its turn,
     // and doesn't cut off the one being read.
     val reading = _state.value.selectedBuffer.takeIf { it.isNotBlank() } ?: key
-    if ((away || ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH) && ttsSpeaker.speak(text, reading, interrupt)) {
+    if ((away || ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH) && ttsSpeaker.speak(text, reading, interrupt, away = away)) {
         noteSpeech(if (away) "voice, Heidrun not open" else "voice", text)
         return
     }

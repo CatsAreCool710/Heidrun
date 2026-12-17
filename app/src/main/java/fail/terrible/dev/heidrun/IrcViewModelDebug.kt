@@ -113,6 +113,12 @@ fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
     out.appendLine("Speech:")
     val voice = if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) ", voice engine ${ttsSpeaker.engineName() ?: "not started"}" else ""
     out.appendLine("  Reads with: ${s.speechEngine}$voice")
+    // Read aloud when Heidrun isn't open: always Heidrun's voice, so its engine too.
+    out.appendLine(
+        "  When Heidrun isn't open: " + if (!s.speech.inBackground) "off" else
+            "on, reads ${s.speech.backgroundReads}, while locked: ${if (s.speech.whileLocked) "on" else "off"}, " +
+                "voice engine ${ttsSpeaker.engineName() ?: "not started"}"
+    )
     out.appendLine("  Read aloud: ${s.readMessagesAloud}, busy summary: ${s.speechBusySummary}")
     out.appendLine("  Voice queue: ${ttsSpeaker.queued} waiting, ${ttsSpeaker.dropped} cut since start")
     val notes = synchronized(speechNotes) { speechNotes.toList() }

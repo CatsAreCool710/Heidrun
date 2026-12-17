@@ -73,6 +73,20 @@ class VmDebugReportTest : VmTest() {
         assertTrue(with, Regex(" read: hello there\n").containsMatchIn(with))
     }
 
+    /** Read aloud when Heidrun isn't open: whether it's on, with what it reads and on the lock screen, and the engine. */
+    @Test
+    fun readingAloudWhenHeidrunIsntOpenIsSaid() {
+        val off = app().vm.buildDebugInfo(DebugParts(hideNames = false))
+        assertTrue(off, "  When Heidrun isn't open: off\n" in off)
+        val h = app(settings = {
+            copy(speech = speech.copy(inBackground = true, backgroundReads = BackgroundReads.AS_WHEN_OPEN, whileLocked = true))
+        })
+        val on = h.vm.buildDebugInfo(DebugParts(hideNames = false))
+        assertTrue(on, "  When Heidrun isn't open: on, reads AS_WHEN_OPEN, while locked: on, voice engine not started\n" in on)
+        // Speak with Screen reader still names no engine of its own.
+        assertTrue(on, "  Reads with: SCREEN_READER\n" in on)
+    }
+
     @Test
     fun namesAreHiddenByDefault() {
         val h = app().joined()

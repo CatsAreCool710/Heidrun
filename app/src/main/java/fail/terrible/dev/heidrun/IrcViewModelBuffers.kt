@@ -1645,6 +1645,9 @@ internal fun IrcViewModel.append(
     val away = !isActivelyVisible && readsWhileAway() && !isBufferMuted(bufferKey)
     val awayAsOpen = away && readSettings.speech.backgroundReads == fail.terrible.dev.heidrun.BackgroundReads.AS_WHEN_OPEN
     val awayMentions = away && !awayAsOpen
+    // On the lock screen, an encrypted line is read only as who sent it and where, as its
+    // notification would hide it there.
+    val hiddenWhileLocked = away && encryption != null && phoneLocked()
     // Read from the buffer in view, and from others as Read aloud from says, while Heidrun is open,
     // as a screen reader only speaks for the app on screen. A line from elsewhere says where it's
     // from; connection alerts, copied into every buffer, are read once as they are.
@@ -1661,7 +1664,8 @@ internal fun IrcViewModel.append(
         // are always read.
         val always = isConnAlert || isCommandResult || effectiveHighlight
         if (always || !speechBusy(bufferKey)) {
-            val spokenHere = readAloudWords(bufferKey, msg, from, spokenText ?: text, isAction, encryption, unencrypted)
+            val spokenHere = if (hiddenWhileLocked) readAloudWords(bufferKey, msg, from, appContext.getString(R.string.push_encrypted), false, null, false)
+                else readAloudWords(bufferKey, msg, from, spokenText ?: text, isAction, encryption, unencrypted)
             val spoken = if (isActivelyVisible) spokenHere else speechWhere(bufferKey, spokenHere)
             // A script's SPEAK handler may reword it or keep it quiet; an encrypted line only
             // reaches it when scripts may read encrypted messages.
@@ -1700,7 +1704,9 @@ internal fun IrcViewModel.append(
     if (readsFromOther && (effectiveHighlight || !speechBusy(bufferKey))) {
         // A notice is shown as "* <NickServ> text"; it's read as the text, from its sender.
         val line = if (noticeFrom != null) text.removePrefix("* <$noticeFrom> ").removePrefix("<$noticeFrom> ") else text
-        val spoken = speechWhere(bufferKey, readAloudWords(bufferKey, msg, announceFrom, line, isAction, encryption, unencrypted))
+        val spoken = speechWhere(bufferKey,
+            if (hiddenWhileLocked) readAloudWords(bufferKey, msg, announceFrom, appContext.getString(R.string.push_encrypted), false, null, false)
+            else readAloudWords(bufferKey, msg, announceFrom, line, isAction, encryption, unencrypted))
         val said = if (mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
             scriptEngine.onSpeak(splitKey(bufferKey).first, splitKey(bufferKey).second, announceFrom, spoken, isPrivate, isMine = false)
         else fail.terrible.dev.heidrun.script.TextResult(spoken, false)

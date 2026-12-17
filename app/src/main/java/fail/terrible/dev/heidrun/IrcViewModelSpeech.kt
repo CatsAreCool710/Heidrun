@@ -58,11 +58,18 @@ internal fun IrcViewModel.tryVoice(): Boolean {
 
 /**
  * Whether lines are read aloud now with Heidrun not open, by Read aloud when Heidrun isn't open:
- * it's on, and Heidrun isn't in front. Read with Heidrun's voice, whichever Speak with is, as
- * a screen reader only speaks for the app on screen.
+ * it's on, Heidrun isn't in front, and the phone isn't locked unless Also while the phone is
+ * locked is on. Read with Heidrun's voice, whichever Speak with is, as a screen reader only
+ * speaks for the app on screen.
  */
-internal fun IrcViewModel.readsWhileAway(): Boolean =
-    _state.value.settings.speech.inBackground && !AppVisibility.isForeground
+internal fun IrcViewModel.readsWhileAway(): Boolean {
+    val s = _state.value.settings.speech
+    return s.inBackground && !AppVisibility.isForeground && (s.whileLocked || !phoneLocked())
+}
+
+/** Whether the phone is locked, its lock screen showing. */
+internal fun IrcViewModel.phoneLocked(): Boolean =
+    runCatching { appContext.getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked }.getOrNull() == true
 
 /** The commands handled here. */
 internal val SPEECH_COMMANDS = setOf(

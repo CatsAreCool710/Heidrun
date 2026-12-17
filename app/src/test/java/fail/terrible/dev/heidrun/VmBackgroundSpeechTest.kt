@@ -135,6 +135,52 @@ class VmBackgroundSpeechTest : VmTest() {
         assertTrue(a.hear(":carol!c@h PRIVMSG me :still here").any { "still here" in it })
     }
 
+    private fun VmHarness.lockPhone(locked: Boolean) =
+        shadowOf(ctx.getSystemService(android.app.KeyguardManager::class.java)).setKeyguardLocked(locked)
+
+    @Test
+    fun onTheLockScreenNothingIsReadUnlessAskedFor() {
+        val a = leave(on)
+        a.h.lockPhone(true)
+        assertEquals(emptyList<String>(), a.hear(":carol!c@h PRIVMSG me :while locked"))
+        assertEquals(emptyList<String>(), a.hear(":bob!b@h PRIVMSG #b :me: also locked"))
+        a.h.vm.updateSettings { copy(speech = speech.copy(whileLocked = true)) }
+        assertTrue(a.hear(":carol!c@h PRIVMSG me :now read").any { "now read" in it })
+        // Unlocked, it's read whatever that says.
+        a.h.vm.updateSettings { copy(speech = speech.copy(whileLocked = false)) }
+        a.h.lockPhone(false)
+        assertTrue(a.hear(":carol!c@h PRIVMSG me :unlocked").any { "unlocked" in it })
+    }
+
+    @Test
+    fun onTheLockScreenAnEncryptedMessageIsReadOnlyAsWhoAndWhere() {
+        val a = leave { on().copy(speech = speech.copy(inBackground = true, whileLocked = true)) }
+        val h = a.h
+        h.lockPhone(true)
+        val before = a.said().size
+        h.vm.append(h.vm.bufKey(h.netId, "carol"), "carol", "the secret plan", isPrivate = true,
+            encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH)
+        h.hear(":srv NOTICE me :settled")
+        val locked = a.said().drop(before)
+        val hidden = h.ctx.getString(R.string.push_encrypted)
+        assertTrue(locked.toString(), locked.any { "carol" in it && hidden in it })
+        assertTrue(locked.toString(), locked.none { "secret" in it })
+        // A mention in a channel, as well.
+        h.vm.append(h.vm.bufKey(h.netId, "#b"), "bob", "me: the channel's secret", isHighlight = true,
+            encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH)
+        h.hear(":srv NOTICE me :settled again")
+        val inChannel = a.said().drop(before + locked.size)
+        assertTrue(inChannel.toString(), inChannel.any { "bob" in it && "#b" in it && hidden in it })
+        assertTrue(inChannel.toString(), inChannel.none { "secret" in it })
+        // Unlocked, what it says is read.
+        h.lockPhone(false)
+        val n = a.said().size
+        h.vm.append(h.vm.bufKey(h.netId, "carol"), "carol", "the open plan", isPrivate = true,
+            encryption = fail.terrible.dev.heidrun.crypto.E2eScheme.BLOWFISH)
+        h.hear(":srv NOTICE me :settled once more")
+        assertTrue(a.said().drop(n).any { "the open plan" in it })
+    }
+
     @Test
     fun doNotDisturbMutesEachBuffersChoiceAndSpeechignoreStillApply() {
         val a = leave(on)

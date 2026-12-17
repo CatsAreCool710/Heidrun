@@ -305,7 +305,7 @@ data class SpeechChoices(
     val engine: String = "",
     /** The name of one of that engine's voices; blank for the engine's default voice. */
     val voice: String = "",
-    /** How loud Heidrun's voice is, from 0 to 1, of the volume it follows. */
+    /** How loud Heidrun's voice is, from 0.1 to 1, of the volume it follows. */
     val volume: Float = 1f,
     val stream: SpeechStream = SpeechStream.ACCESSIBILITY,
 )

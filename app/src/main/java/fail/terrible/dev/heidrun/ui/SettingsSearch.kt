@@ -447,8 +447,16 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_keep_screen_on_desc, keywords = "screen timeout sleep awake display off wake read aloud"),
     SettingsSearchEntry(R.string.setting_speech_engine, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_speech_engine_desc, keywords = "accessibility screen reader talkback speech tts text to speech voice engine"),
+    SettingsSearchEntry(R.string.setting_tts_engine, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_tts_engine_desc, keywords = "tts text to speech engine speech services google samsung espeak rhvoice synthesizer"),
+    SettingsSearchEntry(R.string.setting_tts_voice, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_tts_voice_desc, keywords = "tts text to speech voice language accent male female network"),
     SettingsSearchEntry(R.string.setting_voice_rate, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_voice_rate_desc, keywords = "voice speed rate pitch tts text to speech faster slower"),
+    SettingsSearchEntry(R.string.setting_voice_volume, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_voice_volume_desc, keywords = "voice volume loud quiet louder quieter tts text to speech"),
+    SettingsSearchEntry(R.string.setting_voice_volume_follows, SettingsCategory.ACCESSIBILITY,
+        keywords = "voice volume accessibility media stream tts text to speech"),
     SettingsSearchEntry(R.string.setting_speech_order, SettingsCategory.ACCESSIBILITY,
         keywords = "accessibility screen reader speech order nick first message first"),
     SettingsSearchEntry(R.string.setting_nicklist_name_first, SettingsCategory.ACCESSIBILITY,
@@ -588,8 +596,12 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.setting_auto_away_bouncers to SearchNeed.Setting(R.string.setting_auto_away, SettingTargets.autoAway) { it.autoAwayEnabled },
     R.string.setting_znc_push_text to pushNeed,
     R.string.setting_znc_push_text_length to pushNeed,
-    // Heidrun's own voice only: the screen reader keeps its own speed.
-    R.string.setting_voice_rate to SearchNeed.Shown { it.speechEngine == fail.terrible.dev.heidrun.SpeechEngine.TEXT_TO_SPEECH },
+    // Heidrun's own voice only: the screen reader keeps its own engine, voice, speed and volume.
+    R.string.setting_tts_engine to ttsVoiceNeed,
+    R.string.setting_tts_voice to ttsVoiceNeed,
+    R.string.setting_voice_rate to ttsVoiceNeed,
+    R.string.setting_voice_volume to ttsVoiceNeed,
+    R.string.setting_voice_volume_follows to ttsVoiceNeed,
     R.string.setting_ctcp_version_reply to SearchNeed.Setting(R.string.setting_ctcp_replies, SettingTargets.ctcpReplies) { it.ctcpRepliesEnabled },
     R.string.setting_np_format to SearchNeed.Setting(R.string.np_enabled, SettingTargets.nowPlaying) { it.nowPlayingEnabled },
     R.string.setting_haptic_type to SearchNeed.Setting(R.string.setting_app_haptics, SettingTargets.appHaptics) { it.appHapticsEnabled },
@@ -633,6 +645,8 @@ private val keepHistoryNeed get() = SearchNeed.Setting(R.string.setting_keep_his
 private val loggingNeed get() = SearchNeed.Setting(R.string.setting_enable_logging, SettingTargets.logging) { it.loggingEnabled }
 private val sysinfoNeed get() = SearchNeed.Setting(R.string.sysinfo_enabled, SettingTargets.sysinfo) { it.sysinfoEnabled }
 private val dccNeed get() = SearchNeed.Setting(R.string.setting_enable_dcc, SettingTargets.dcc) { it.dccEnabled }
+/** Heidrun's own voice: shown while it speaks; see showsTtsVoiceSettings. */
+private val ttsVoiceNeed get() = SearchNeed.Shown { fail.terrible.dev.heidrun.showsTtsVoiceSettings(it) }
 
 /** What [entry] needs before its screen shows it, if anything. */
 val SettingsSearchEntry.need: SearchNeed? get() = SEARCH_NEEDS[titleRes] ?: SPEECH_LEVEL_NEEDS[titleRes] ?: SOUND_GROUP_NEEDS[titleRes]

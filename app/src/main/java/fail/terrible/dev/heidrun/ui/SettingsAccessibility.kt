@@ -88,8 +88,13 @@ item(key = "set_70") {
         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
-// Heidrun's own voice only, so shown only with it: the screen reader keeps its own speed and pitch.
-if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) item(key = "voice_rate") { VoiceRateAndPitch(s, onUpdate) }
+// Heidrun's own voice only, so shown only with it: the screen reader keeps its own engine,
+// voice, speed, pitch and volume.
+if (fail.terrible.dev.heidrun.showsTtsVoiceSettings(s)) {
+    item(key = "tts_engine_voice") { TtsEngineAndVoice(s, onUpdate) }
+    item(key = "voice_rate") { VoiceRateAndPitch(s, onUpdate) }
+    item(key = "voice_volume") { VoiceVolume(s, onUpdate) }
+}
 item(key = "a11y_hdr_aloud") { SettingsSubheading(stringResource(R.string.a11y_group_aloud)) }
 item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud, modifier = Modifier.settingTarget("set_67"), reveals = true) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
 // Shown while reading aloud is on, as is the list of what's read further down.

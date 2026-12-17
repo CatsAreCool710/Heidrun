@@ -53,6 +53,10 @@ class SettingsSearchTest {
         val indexed = SETTINGS_SEARCH_INDEX.map { it.titleRes }.toSet()
         val wanted = mapOf(
             "Voice speed" to R.string.setting_voice_rate,
+            "Text-to-speech engine" to R.string.setting_tts_engine,
+            "Voice" to R.string.setting_tts_voice,
+            "Voice volume" to R.string.setting_voice_volume,
+            "Voice volume follows" to R.string.setting_voice_volume_follows,
             "Review permissions" to R.string.setting_review_permissions,
             "Number keys go to buffers 1 to 20 with" to R.string.key_buffer_numbers,
             "Message length in ZNC push" to R.string.setting_znc_push_text_length,
@@ -89,6 +93,11 @@ class SettingsSearchTest {
         assertTrue(entry(R.string.setting_timestamp_format).shownWith(UiSettings(timeFormat = TimeFormat.CUSTOM), hasLogs = true))
         assertTrue(entry(R.string.setting_theme_colour).shownWith(UiSettings(), hasLogs = true))
         assertFalse(entry(R.string.setting_theme_colour).shownWith(UiSettings(themeMode = ThemeMode.MATRIX), hasLogs = true))
+        // Heidrun's own voice: only while it speaks.
+        for (res in listOf(R.string.setting_tts_engine, R.string.setting_tts_voice, R.string.setting_voice_volume, R.string.setting_voice_volume_follows)) {
+            assertFalse(entry(res).shownWith(UiSettings(), hasLogs = true))
+            assertTrue(entry(res).shownWith(UiSettings(speechEngine = SpeechEngine.TEXT_TO_SPEECH), hasLogs = true))
+        }
         // Bubbles are on Android 11 and later only.
         assertTrue(entry(R.string.setting_bubbles).need is SearchNeed.Shown)
     }

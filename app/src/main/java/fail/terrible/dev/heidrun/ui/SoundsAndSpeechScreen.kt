@@ -37,6 +37,7 @@ import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.SoundSet
 import fail.terrible.dev.heidrun.SpeechEngine
 import fail.terrible.dev.heidrun.UiSettings
+import fail.terrible.dev.heidrun.showsTtsVoiceSettings
 import fail.terrible.dev.heidrun.soundSet
 import fail.terrible.dev.heidrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heidrun.ui.kit.Choice
@@ -154,7 +155,11 @@ fun SoundsAndSpeechScreen(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings)
                 ) { v -> onUpdate { copy(speechEngine = v) } }
                 Text(stringResource(R.string.firstrun_speech_engine_desc, reader, tts), style = MaterialTheme.typography.bodySmall)
             }
-            if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) VoiceRateAndPitch(s, onUpdate)
+            if (showsTtsVoiceSettings(s)) {
+                TtsEngineAndVoice(s, onUpdate)
+                VoiceRateAndPitch(s, onUpdate)
+                VoiceVolume(s, onUpdate)
+            }
             Spacer(Modifier.height(12.dp))
         }
 

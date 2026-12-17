@@ -456,7 +456,7 @@ internal object SettingsJson {
                     // then: the phone's default engine and voice, at the full accessibility volume.
                     engine = o.optString("ttsEngine", ""),
                     voice = o.optString("ttsVoice", ""),
-                    volume = o.optDouble("speechVolume", 1.0).toFloat().coerceIn(0f, 1f),
+                    volume = o.optDouble("speechVolume", 1.0).toFloat().coerceIn(0.1f, 1f),
                     stream = runCatching { fail.terrible.dev.heidrun.SpeechStream.valueOf(o.optString("speechVolumeFollows", "ACCESSIBILITY")) }
                         .getOrDefault(fail.terrible.dev.heidrun.SpeechStream.ACCESSIBILITY),
                 ),

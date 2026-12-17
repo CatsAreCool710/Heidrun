@@ -204,6 +204,15 @@ class VmBackgroundSpeechTest : VmTest() {
     }
 
     @Test
+    fun aConversationOpenAsABubbleIsReadAsBefore() {
+        val a = leave(on)
+        a.h.vm.bubblesShowing.add(a.h.vm.bufKey(a.h.netId, "#b"))
+        // In view, so read as it was, by the screen reader, every line and not only mentions.
+        assertEquals(emptyList<String>(), a.hear(":bob!b@h PRIVMSG #b :in the bubble"))
+        assertTrue(a.h.newSpeech().any { "in the bubble" in it })
+    }
+
+    @Test
     fun nothingIsReadDuringACall() {
         val a = leave(on)
         val audio = a.h.ctx.getSystemService(android.media.AudioManager::class.java)

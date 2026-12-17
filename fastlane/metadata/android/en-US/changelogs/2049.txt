@@ -1,0 +1,9 @@
+Close in the More actions menu, and a message's actions list the channels it mentions, to join.
+
+Removed: +AGE and +AGM encryption. OTR and FiSH remain.
+
+Security: Off-the-Record answers someone new only once you accept, networks you add get their own Off-the-Record key, and backups keep channel keys only with Include passwords.
+
+Many fixes, among them Exit and swiping Heidrun away quitting cleanly.
+
+See the full changelog on GitHub.

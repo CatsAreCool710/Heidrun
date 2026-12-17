@@ -602,6 +602,7 @@
     <string name="setting_try_voice_desc">Kimond egy mondatot a Heidrun hangján ezekkel a beállításokkal, hogy hallhasd őket.</string>
     <string name="tts_try_sample">Ez a Heidrun hangja, ezzel a sebességgel, hangmagassággal és hangerővel.</string>
     <string name="tts_try_failed">A szövegfelolvasó nem indult el. Ellenőrizd a motort, vagy válassz másikat.</string>
+    <string name="tts_background_failed">A szövegfelolvasó nem indult el, ezért most nem hangzanak el az üzenetek. Percenként újra próbálkozik, és ami vár, azt felolvassa, amint elindul. Ellenőrizd a motort, vagy válassz másikat itt: Beállítások, Akadálymentesítés, Hang.</string>
     <string name="setting_tts_background">Felolvasás, amikor a Heidrun nincs nyitva</string>
     <string name="setting_tts_background_desc">Miután elhagyod a Heidrunt, a sorokat a szövegfelolvasó olvassa fel, bármi is a „Felolvasás ezzel” beállítás; a Heidrunba visszatérve ismét a „Felolvasás ezzel” olvas. Csak amíg a Heidrun a háttérben kapcsolódva marad, bekapcsolt „Kapcsolat fenntartása” mellett. Hívás közben csendes, és beszéd közben lehalkítja a többi hangot.</string>
     <string name="setting_tts_background_reads">Mit olvasson fel</string>

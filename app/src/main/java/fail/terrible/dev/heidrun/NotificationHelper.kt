@@ -119,6 +119,8 @@ class NotificationHelper(private val ctx: Context) {
         const val NOTIF_ID_WATCHED = 1003
         /** Event alerts (see AlertEvent), each kept apart by its tag. */
         const val NOTIF_ID_ALERT = 1004
+        /** Read aloud when Heidrun isn't open couldn't start text-to-speech: one, replaced, never stacked. */
+        const val NOTIF_ID_SPEECH = 1005
         private const val MAX_CONVERSATION_MESSAGES = 12
         private const val SHORTCUT_CATEGORY_CONVERSATION = "android.shortcut.conversation"
         /** Category of the share target declared in res/xml/shortcuts.xml. */
@@ -243,6 +245,7 @@ class NotificationHelper(private val ctx: Context) {
         const val CONNECTION_TRANSFERS_PI_REQUEST_CODE = 101
         const val CONNECTION_QUIT_PI_REQUEST_CODE = 102
         const val CONNECTION_EXIT_PI_REQUEST_CODE = 103
+        const val SPEECH_PI_REQUEST_CODE = 104
 
         private const val ALERT_GROUP = "heidrun_alerts"
         @Volatile private var alertChannelsReady = false
@@ -826,6 +829,32 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     fun cancelConnection() { NotificationManagerCompat.from(ctx).cancel(NOTIF_ID_CONNECTION) }
+
+    /**
+     * Read aloud when Heidrun isn't open: text-to-speech couldn't start, even on trying again, so
+     * messages aren't read. In the Errors category; tapping it opens Heidrun.
+     */
+    fun notifySpeechCouldntStart() {
+        ensureChannels()
+        val text = ctx.getString(R.string.tts_background_failed)
+        val builder = NotificationCompat.Builder(ctx, CH_ERROR)
+            .setSmallIcon(android.R.drawable.stat_notify_error)
+            .setContentTitle(ctx.getString(R.string.setting_tts_background))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .setCategory(NotificationCompat.CATEGORY_ERROR)
+        val open = Intent(ctx, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        }
+        safePi { PendingIntent.getActivity(ctx, SPEECH_PI_REQUEST_CODE, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE) }
+            ?.let { builder.setContentIntent(it) }
+        post(NOTIF_ID_SPEECH, builder.build())
+    }
+
+    /** Text-to-speech has started since: the notification saying it couldn't goes. */
+    fun cancelSpeechCouldntStart() { NotificationManagerCompat.from(ctx).cancel(NOTIF_ID_SPEECH) }
 
     /**
      * Cancel every notification for one buffer. Ids come from a counter so messages stack, so the

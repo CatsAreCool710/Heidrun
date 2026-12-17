@@ -602,6 +602,7 @@
     <string name="setting_try_voice_desc">Bu ayarlarla Heidrun\'un sesiyle bir cümle söyler, böylece duyabilirsiniz.</string>
     <string name="tts_try_sample">Bu, Heidrun\'un sesi; bu hız, perde ve ses düzeyinde.</string>
     <string name="tts_try_failed">Metin okuma başlatılamadı. Motoru kontrol edin veya başka birini seçin.</string>
+    <string name="tts_background_failed">Metin okuma başlatılamadı, bu yüzden mesajlar şimdilik sesli okunmuyor. Her dakika yeniden denenir ve başladığında bekleyenler okunur. Ayarlar, Erişilebilirlik, Ses bölümünde motoru kontrol edin veya başka birini seçin.</string>
     <string name="setting_tts_background">Heidrun açık değilken sesli oku</string>
     <string name="setting_tts_background_desc">Heidrun\'dan çıktığınızda, \"Seslendirme\" seçimi ne olursa olsun satırlar metin okuma ile okunur; Heidrun\'a döndüğünüzde yeniden \"Seslendirme\" okur. Yalnızca Heidrun arka planda bağlı kaldığı sürece, \"Bağlantıyı canlı tut\" açıkken çalışır. Aramalar sırasında sessiz kalır ve konuşurken diğer sesleri kısar.</string>
     <string name="setting_tts_background_reads">Ne okunacak</string>

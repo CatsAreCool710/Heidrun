@@ -602,6 +602,7 @@
     <string name="setting_try_voice_desc">Wypowiada zdanie głosem Heidrun z tymi ustawieniami, żeby można je było usłyszeć.</string>
     <string name="tts_try_sample">To jest głos Heidrun, z tą szybkością, wysokością i głośnością.</string>
     <string name="tts_try_failed">Nie udało się uruchomić zamiany tekstu na mowę. Sprawdź silnik lub wybierz inny.</string>
+    <string name="tts_background_failed">Nie udało się uruchomić zamiany tekstu na mowę, więc wiadomości nie są teraz czytane na głos. Próba jest ponawiana co minutę, a to, co czeka, zostanie przeczytane po uruchomieniu. Sprawdź silnik lub wybierz inny w Ustawienia, Ułatwienia dostępu, Głos.</string>
     <string name="setting_tts_background">Czytaj na głos, gdy Heidrun nie jest otwarty</string>
     <string name="setting_tts_background_desc">Po wyjściu z Heidrun wiersze są czytane za pomocą zamiany tekstu na mowę, niezależnie od ustawienia „Czytaj za pomocą”; po powrocie do Heidrun znów czyta „Czytaj za pomocą”. Tylko dopóki Heidrun pozostaje połączony w tle, z włączonym „Utrzymuj połączenie aktywne”. Milczy podczas rozmów telefonicznych i ścisza inne dźwięki, gdy mówi.</string>
     <string name="setting_tts_background_reads">Co czytać</string>

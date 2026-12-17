@@ -602,6 +602,7 @@
     <string name="setting_try_voice_desc">Dice una frase con la voce di Heidrun e queste impostazioni, così le senti.</string>
     <string name="tts_try_sample">Questa è la voce di Heidrun, con questa velocità, questo tono e questo volume.</string>
     <string name="tts_try_failed">La sintesi vocale non si è avviata. Controlla il motore o scegline un altro.</string>
+    <string name="tts_background_failed">La sintesi vocale non si è avviata, quindi per ora i messaggi non vengono letti ad alta voce. Si riprova ogni minuto, e ciò che è in attesa viene letto appena si avvia. Controlla il motore o scegline un altro in Impostazioni, Accessibilità, Voce.</string>
     <string name="setting_tts_background">Leggi ad alta voce quando Heidrun non è aperto</string>
     <string name="setting_tts_background_desc">Lasciato Heidrun, le righe vengono lette con la sintesi vocale, qualunque sia la scelta di «Leggi con»; tornati in Heidrun, legge di nuovo «Leggi con». Solo finché Heidrun resta connesso in background, con «Mantieni attiva la connessione» attivo. Tace durante le chiamate e abbassa gli altri suoni mentre parla.</string>
     <string name="setting_tts_background_reads">Cosa leggere</string>

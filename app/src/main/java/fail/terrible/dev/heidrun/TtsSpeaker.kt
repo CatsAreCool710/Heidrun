@@ -37,7 +37,8 @@ import java.util.concurrent.atomic.AtomicInteger
  *
  * It never goes quiet for good: if the engine fails to start, [speak] says so by returning
  * false, so the caller can use the screen reader instead, and the engine is tried again a
- * minute later. A busy channel can't build an endless backlog: past [MAX_BACKLOG] lines
+ * minute later. A line read with Heidrun left has no screen reader to say it, so it waits for
+ * that retry instead, and if the engine fails again, [onCantStart] says so. A busy channel can't build an endless backlog: past [MAX_BACKLOG] lines
  * waiting, the old ones are dropped, as they are when the conversation changes or the app
  * goes to the background ([stop]). Once Heidrun is left, the engine is let go after a minute
  * without speech ([releaseWhenIdle]), and starts again when next needed.
@@ -58,7 +59,14 @@ internal class TtsSpeaker(private val context: Context) {
     private var voiceGiven: String? = null
     private var streamGiven: SpeechStream? = null
     private var lastKey: String? = null
-    private val waiting = ArrayList<String>()
+    /** Lines waiting for the engine to start, in order, each with whether it's read with Heidrun left. */
+    private val waiting = ArrayList<Pair<String, Boolean>>()
+    /** Times in a row the engine has failed to start, since it last started. */
+    private var failuresInARow = 0
+    /** When [onCantStart] was last said, on the uptime clock; 0 since the engine last started. */
+    private var toldAtMs = 0L
+    private var retryPosted = false
+    private val retry = Runnable { retryEngine() }
     private val ids = AtomicInteger()
     /** The engine, voice, speed, pitch and volume for the next line; see [SpeechChoices]. */
     @Volatile var choices: SpeechChoices = SpeechChoices()
@@ -90,6 +98,13 @@ internal class TtsSpeaker(private val context: Context) {
             }
         }
     }
+    /**
+     * Said, on the main thread, when the engine has failed to start again on its retry while
+     * lines read with Heidrun left wait for it: once, until it has started and failed anew.
+     */
+    internal var onCantStart: () -> Unit = {}
+    /** Said, on the main thread, when the engine starts after [onCantStart] was said. */
+    internal var onStarted: () -> Unit = {}
     /** Starts an engine, the one whose package is given or the phone's default; a test's may fail as it starts. */
     internal var newEngine: (Context, TextToSpeech.OnInitListener, String?) -> TextToSpeech =
         { c, l, e -> if (e == null) TextToSpeech(c, l) else TextToSpeech(c, l, e) }
@@ -120,9 +135,12 @@ internal class TtsSpeaker(private val context: Context) {
             pending.set(0)
             startedFor = null
         }
-        if (failedAtMs != 0L && monotonicMs() - failedAtMs < RETRY_AFTER_MS) return false
+        // Failed a moment ago: the screen reader says it, with Heidrun open. With Heidrun left no
+        // screen reader reads for it, so it waits for the engine to be tried again.
+        val failedLately = failedAtMs != 0L && monotonicMs() - failedAtMs < RETRY_AFTER_MS
+        if (failedLately && !away) return false
         // Refused, as during a call: not said, and not by the screen reader either.
-        if (away && !takeFocus()) return true
+        if (away && !failedLately && !takeFocus()) return true
         lastUsedMs = android.os.SystemClock.elapsedRealtime()
         // A new conversation starts afresh rather than after the old one's backlog.
         val flush = key != null && lastKey != null && key != lastKey
@@ -132,34 +150,60 @@ internal class TtsSpeaker(private val context: Context) {
             val cut = if (flush || full) pending.get() else 0
             if (say(skippedFirst(cut, text), flush || full || interrupt)) return true
             // The engine refused the line (its service died or restarted): drop it so the next
-            // line starts a new one, and let the caller use the screen reader for this one.
+            // line starts a new one, and let the caller use the screen reader for this one. With
+            // Heidrun left, it waits for that new one instead.
             runCatching { tts?.shutdown() }
             tts = null
             ready = false
-            return false
+            if (!away) return false
         }
         var cut = 0
         if (flush) { cut += waiting.size; waiting.clear() }
         else if (interrupt) { dropped += waiting.size; waiting.clear() }
         if (waiting.size >= MAX_BACKLOG) { waiting.removeAt(0); cut++ }
         dropped += cut
-        waiting.add(skippedFirst(cut, text))
-        if (tts == null) {
-            failedAtMs = 0L
-            startedFor = engineWanted
-            voiceGiven = null
-            streamGiven = null
-            // A chosen engine that's been uninstalled is no failure: Android starts the default.
-            val engine = newEngine(context.applicationContext, { status -> onInit(status) }, engineWanted.ifEmpty { null })
-            // With no engine to bind, Android fails it before returning it, so onInit has
-            // already said so: this one is dead, and the screen reader says the line.
-            if (failedAtMs != 0L) {
-                runCatching { engine.shutdown() }
-                return false
-            }
-            tts = engine
-        }
+        waiting.add(skippedFirst(cut, text) to away)
+        if (failedLately) { retryLater(); return true }
+        // With no engine to bind, Android fails it before returning it: the screen reader says
+        // the line, or with Heidrun left, it waits for the retry.
+        if (tts == null && !startEngine(engineWanted)) return away
         return true
+    }
+
+    /** Starts the chosen engine, [engineWanted]; false when it failed as it started. */
+    private fun startEngine(engineWanted: String): Boolean {
+        failedAtMs = 0L
+        startedFor = engineWanted
+        voiceGiven = null
+        streamGiven = null
+        // A chosen engine that's been uninstalled is no failure: Android starts the default.
+        val engine = newEngine(context.applicationContext, { status -> onInit(status) }, engineWanted.ifEmpty { null })
+        // Failed before it was returned, so onInit has already said so: this one is dead.
+        if (failedAtMs != 0L) {
+            runCatching { engine.shutdown() }
+            return false
+        }
+        tts = engine
+        return true
+    }
+
+    /** The engine is tried again a minute from now, for the lines waiting for it. */
+    private fun retryLater() {
+        if (retryPosted) return
+        retryPosted = true
+        handler.postDelayed(retry, RETRY_AFTER_MS)
+    }
+
+    private fun cancelRetry() {
+        retryPosted = false
+        handler.removeCallbacks(retry)
+    }
+
+    @Synchronized
+    private fun retryEngine() {
+        retryPosted = false
+        if (waiting.isEmpty() || tts != null) return
+        startEngine(choices.engine)
     }
 
     /** Stops speaking and drops anything waiting. */
@@ -227,6 +271,7 @@ internal class TtsSpeaker(private val context: Context) {
     fun stop() {
         dropHeld()
         waiting.clear()
+        cancelRetry()
         pending.set(0)
         runCatching { tts?.stop() }
         giveBackFocus()
@@ -270,9 +315,21 @@ internal class TtsSpeaker(private val context: Context) {
             runCatching { tts?.shutdown() }
             tts = null
             ready = false
-            waiting.clear()
+            // With Heidrun open, the screen reader says what comes next; what was read with
+            // Heidrun left has nobody else to say it, so it waits for the engine's retry.
+            waiting.removeAll { !it.second }
             failedAtMs = monotonicMs()
             giveBackFocus()
+            failuresInARow++
+            if (waiting.isNotEmpty()) {
+                retryLater()
+                // Failed on its retry too: said once, not for each line, nor each minute.
+                val now = android.os.SystemClock.uptimeMillis()
+                if (failuresInARow > 1 && (toldAtMs == 0L || now - toldAtMs >= TELL_AGAIN_AFTER_MS)) {
+                    toldAtMs = now
+                    handler.post { onCantStart() }
+                }
+            }
             return
         }
         val engine = tts ?: return
@@ -283,7 +340,11 @@ internal class TtsSpeaker(private val context: Context) {
             override fun onError(utteranceId: String?) { lineDone() }
         })
         ready = true
-        waiting.forEach { say(it, false) }
+        failuresInARow = 0
+        if (toldAtMs != 0L) { toldAtMs = 0L; handler.post { onStarted() } }
+        // What waited with Heidrun left turns other sound down, unless refused, as during a call.
+        if (waiting.any { it.second } && !takeFocus()) waiting.removeAll { it.second }
+        waiting.forEach { say(it.first, false) }
         waiting.clear()
     }
 
@@ -331,6 +392,7 @@ internal class TtsSpeaker(private val context: Context) {
         startedFor = null
         ready = false
         waiting.clear()
+        cancelRetry()
         dropHeld()
         giveBackFocus()
     }
@@ -340,6 +402,8 @@ internal class TtsSpeaker(private val context: Context) {
         const val MAX_BACKLOG = 50
         /** How long after the engine failed to start before trying it again. */
         const val RETRY_AFTER_MS = 60_000L
+        /** How long before failing to start, still, is said again. */
+        const val TELL_AGAIN_AFTER_MS = 60 * 60_000L
         /** How long without speech, once Heidrun is left, before the engine is let go. */
         const val RELEASE_AFTER_MS = 60_000L
     }

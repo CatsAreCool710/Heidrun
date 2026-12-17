@@ -136,6 +136,31 @@ class VmBackgroundSpeechTest : VmTest() {
         assertTrue(a.hear(":carol!c@h PRIVMSG me :still here").any { "still here" in it })
     }
 
+    @Test
+    fun aLineTheVoiceCantSayYetWaitsForItRatherThanTheScreenReader() {
+        val a = leave(on)
+        // The engine fails to start, and again on its retry, then starts.
+        var fails = 2
+        a.h.vm.ttsSpeaker.newEngine = { c, l, _ ->
+            if (fails-- > 0) { l.onInit(TextToSpeech.ERROR); TextToSpeech(c) { } } else TextToSpeech(c, l).also { a.engines += it }
+        }
+        assertEquals(emptyList<String>(), a.hear(":carol!c@h PRIVMSG me :psst"))
+        // Not handed to the screen reader, which doesn't read for an app that isn't on screen.
+        assertTrue(a.h.newSpeech().none { "psst" in it })
+        // The retry fails too: one notification says so, and opens Heidrun.
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(60))
+        val failed = a.h.ctx.getString(R.string.tts_background_failed)
+        assertEquals(1, a.h.notifications().count { failed in it })
+        val posted = shadowOf(a.h.ctx.getSystemService(android.app.NotificationManager::class.java)).allNotifications.single { n -> n.extras.getCharSequence("android.text")?.toString() == failed }
+        assertEquals(MainActivity::class.java.name, shadowOf(posted.contentIntent).savedIntent.component?.className)
+        // A minute on, it starts, and the message is read.
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(60))
+        assertTrue(a.said().toString(), a.said().any { "psst" in it })
+        // And the notification saying it couldn't goes.
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        assertEquals(0, a.h.notifications().count { failed in it })
+    }
+
     private fun VmHarness.lockPhone(locked: Boolean) =
         shadowOf(ctx.getSystemService(android.app.KeyguardManager::class.java)).setKeyguardLocked(locked)
 

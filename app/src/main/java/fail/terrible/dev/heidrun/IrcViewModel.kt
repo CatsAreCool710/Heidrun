@@ -668,7 +668,14 @@ class IrcViewModel(
     /** Conversations in the order the chat lists them, for /window and the Alt number keys. */
     @Volatile internal var conversationOrder: List<String> = emptyList()
     /** Reads lines aloud when the user chose text-to-speech over the screen reader. */
-    internal val ttsSpeaker by lazy { TtsSpeaker(appContext) }
+    internal val ttsSpeaker by lazy {
+        TtsSpeaker(appContext).also { sp ->
+            // Read aloud when Heidrun isn't open: its engine still can't start after a retry,
+            // with Heidrun left, so nothing would say why messages aren't being read.
+            sp.onCantStart = { if (!AppVisibility.isForeground) runCatching { notifier.notifySpeechCouldntStart() } }
+            sp.onStarted = { runCatching { notifier.cancelSpeechCouldntStart() } }
+        }
+    }
     /** When the lines handed to the screen reader or Heidrun's voice should have been read: see noteReading. */
     internal val readingUntilMs = kotlinx.coroutines.flow.MutableStateFlow(0L)
     /** Whether the screen is kept on now, as Keep the screen on has it; the activity follows it. */

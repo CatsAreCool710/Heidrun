@@ -602,6 +602,7 @@
     <string name="setting_try_voice_desc">用这些设置让 Heidrun 的语音说一句话，供你试听。</string>
     <string name="tts_try_sample">这是 Heidrun 的语音，以当前的语速、音调和音量朗读。</string>
     <string name="tts_try_failed">无法启动文字转语音。请检查引擎，或选择其他引擎。</string>
+    <string name="tts_background_failed">无法启动文字转语音，因此暂时不朗读消息。每分钟会重试一次，启动后会朗读等待中的内容。请在设置、无障碍、语音中检查引擎，或选择其他引擎。</string>
     <string name="setting_tts_background">Heidrun 未打开时也朗读</string>
     <string name="setting_tts_background_desc">离开 Heidrun 后，无论“朗读方式”选的是什么，都用文字转语音朗读各行；回到 Heidrun 后，又由“朗读方式”朗读。仅在 Heidrun 于后台保持连接时有效，需开启“保持连接活跃”。通话时不朗读，朗读时调低其他声音。</string>
     <string name="setting_tts_background_reads">朗读内容</string>

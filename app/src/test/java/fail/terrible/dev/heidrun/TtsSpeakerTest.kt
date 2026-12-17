@@ -169,6 +169,77 @@ class TtsSpeakerTest {
         assertFalse("dropped" in shadowOf(engine).spokenTextList)
     }
 
+    /**
+     * A speaker whose engine fails to start the first [fails] times, then starts as a [Kept] one,
+     * listed in [started]; [attempts] counts every start.
+     */
+    private fun failing(fails: Int, started: MutableList<Kept>, attempts: IntArray = IntArray(1)) = TtsSpeaker(ctx).also { sp ->
+        var left = fails
+        sp.newEngine = { c, l, _ ->
+            attempts[0]++
+            if (left-- > 0) { l.onInit(TextToSpeech.ERROR); TextToSpeech(c) { } } else Kept(c, l).also { started += it }
+        }
+    }
+
+    private fun idleFor(ms: Long) = shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(ms))
+
+    @Test
+    fun withHeidrunLeftALineTheEngineCantSayYetWaitsForItsRetry() {
+        val started = mutableListOf<Kept>()
+        val sp = failing(1, started)
+        // No screen reader reads for an app that isn't on screen: kept for the voice.
+        assertTrue(sp.speak("first", away = true))
+        assertTrue(sp.speak("second", away = true))
+        // With Heidrun open, the screen reader says it, as before.
+        assertFalse(sp.speak("open"))
+        assertEquals(2, sp.queued)
+        assertTrue(started.isEmpty())
+        // Tried again a minute later, and what was kept is said, in order.
+        idleFor(60_000)
+        ready(started.single())
+        assertEquals(listOf("first", "second"), shadowOf(started.single()).spokenTextList)
+    }
+
+    @Test
+    fun aLineHeldForANotificationsSoundIsntLostWhenTheEngineFailsAsItsSaid() {
+        val started = mutableListOf<Kept>()
+        val sp = failing(1, started)
+        sp.holdFor(1_000)
+        assertTrue(sp.speak("held", away = true))
+        // The hold ends and the engine fails: the line waits for the retry, not lost.
+        idleFor(1_000)
+        assertEquals(1, sp.queued)
+        idleFor(60_000)
+        ready(started.single())
+        assertEquals(listOf("held"), shadowOf(started.single()).spokenTextList)
+    }
+
+    @Test
+    fun whenTheRetryFailsTooItsSaidOnceAndBackInHeidrunTheLinesGo() {
+        val attempts = IntArray(1)
+        val sp = failing(Int.MAX_VALUE, mutableListOf(), attempts)
+        var told = 0
+        sp.onCantStart = { told++ }
+        sp.speak("first", away = true)
+        // The first failure isn't said: the retry may well work.
+        assertEquals(0, told)
+        idleFor(60_000)
+        assertEquals(2, attempts[0])
+        assertEquals(1, told)
+        // Still tried each minute, but said only once, however many lines come.
+        repeat(60) { sp.speak("line $it", away = true) }
+        idleFor(120_000)
+        assertEquals(4, attempts[0])
+        assertEquals(1, told)
+        // A busy channel can't build an endless backlog.
+        assertTrue(sp.queued <= 50)
+        // Back in Heidrun with Speak with the screen reader: dropped, and no more retries.
+        sp.stop()
+        assertEquals(0, sp.queued)
+        idleFor(120_000)
+        assertEquals(4, attempts[0])
+    }
+
     @Test
     fun withHeidrunOpenTheVoiceTurnsNothingDown() {
         val started = mutableListOf<Pair<String?, Kept>>()

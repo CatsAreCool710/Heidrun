@@ -602,6 +602,7 @@
     <string name="setting_try_voice_desc">Says a line in Heidrun\'s voice, with these settings, so you can hear them.</string>
     <string name="tts_try_sample">This is Heidrun\'s voice, at this speed, pitch and volume.</string>
     <string name="tts_try_failed">Text-to-speech couldn\'t start. Check the engine, or choose another.</string>
+    <string name="tts_background_failed">Text-to-speech couldn\'t start, so messages aren\'t read aloud for now. It\'s tried again every minute, and what\'s waiting is read once it starts. Check the engine, or choose another, in Settings, Accessibility, Voice.</string>
     <string name="setting_tts_background">Read aloud when Heidrun isn\'t open</string>
     <string name="setting_tts_background_desc">Once you leave Heidrun, lines are read with text-to-speech, whichever Speak with is; back in Heidrun, Speak with reads again. Only while Heidrun stays connected in the background, with Keep the connection alive on. Quiet during calls, and other sound is turned down while it speaks.</string>
     <string name="setting_tts_background_reads">What to read</string>

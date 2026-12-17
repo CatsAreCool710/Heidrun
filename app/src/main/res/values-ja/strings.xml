@@ -602,6 +602,7 @@
     <string name="setting_try_voice_desc">これらの設定で Heidrun の音声が一文を話すので、聞いて確かめられます。</string>
     <string name="tts_try_sample">これは Heidrun の音声です。この速さ、高さ、音量で話しています。</string>
     <string name="tts_try_failed">テキスト読み上げを開始できませんでした。エンジンを確認するか、別のエンジンを選んでください。</string>
+    <string name="tts_background_failed">テキスト読み上げを開始できなかったため、今はメッセージを読み上げていません。1 分ごとに再試行し、開始したら待っているものを読み上げます。設定、ユーザー補助、音声でエンジンを確認するか、別のエンジンを選んでください。</string>
     <string name="setting_tts_background">Heidrun を開いていないときも読み上げる</string>
     <string name="setting_tts_background_desc">Heidrun を離れると、「読み上げ方法」の選択にかかわらず、テキスト読み上げで行を読み上げます。Heidrun に戻ると、再び「読み上げ方法」で読み上げます。「接続を維持」をオンにして、Heidrun がバックグラウンドで接続している間だけ働きます。通話中は読み上げず、読み上げ中はほかの音を小さくします。</string>
     <string name="setting_tts_background_reads">読み上げる内容</string>

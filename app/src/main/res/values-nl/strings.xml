@@ -602,6 +602,7 @@
     <string name="setting_try_voice_desc">Zegt een zin met de stem van Heidrun en deze instellingen, zodat je ze hoort.</string>
     <string name="tts_try_sample">Dit is de stem van Heidrun, met deze snelheid, toonhoogte en dit volume.</string>
     <string name="tts_try_failed">Tekst-naar-spraak kon niet starten. Controleer de engine of kies een andere.</string>
+    <string name="tts_background_failed">Tekst-naar-spraak kon niet starten, dus berichten worden nu niet voorgelezen. Het wordt elke minuut opnieuw geprobeerd, en wat wacht wordt voorgelezen zodra het start. Controleer de engine of kies een andere in Instellingen, Toegankelijkheid, Stem.</string>
     <string name="setting_tts_background">Voorlezen als Heidrun niet open is</string>
     <string name="setting_tts_background_desc">Zodra je Heidrun verlaat, worden regels voorgelezen met tekst-naar-spraak, wat \"Uitspreken met\" ook is; terug in Heidrun leest \"Uitspreken met\" weer voor. Alleen zolang Heidrun op de achtergrond verbonden blijft, met \"Verbinding actief houden\" aan. Stil tijdens telefoongesprekken, en ander geluid wordt zachter gezet terwijl het spreekt.</string>
     <string name="setting_tts_background_reads">Wat voorlezen</string>

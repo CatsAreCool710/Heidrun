@@ -612,11 +612,13 @@
     <string name="setting_tts_background_locked_desc">Desativado, nada é lido com o celular bloqueado. Ativado, as mensagens cifradas são lidas só com quem as enviou e onde, nunca o que dizem.</string>
     <string name="speech_ftts_on">Ler as mensagens novas em voz alta está ativado.</string>
     <string name="speech_ftts_off">Ler as mensagens novas em voz alta está desativado.</string>
+    <string name="speech_background_on">Ler em voz alta quando o Heidrun não está aberto está ativado.</string>
+    <string name="speech_background_off">Ler em voz alta quando o Heidrun não está aberto está desativado.</string>
     <string name="speech_ftts_here_all">Este buffer lê cada mensagem em voz alta.</string>
     <string name="speech_ftts_here_default">Este buffer volta a seguir a definição de leitura.</string>
     <string name="speech_engine_voice">Falando com a voz própria do Heidrun.</string>
     <string name="speech_engine_reader">Falando pelo leitor de tela.</string>
-    <string name="speech_tts_usage">Uso: /tts voice para a voz do Heidrun, /tts reader para o leitor de tela.</string>
+    <string name="speech_tts_usage">Uso: /tts voice para a voz do Heidrun, /tts reader para o leitor de tela, /tts background on ou off para ler em voz alta quando o Heidrun não está aberto.</string>
     <string name="speech_rate_set">Velocidade da voz %1$s.</string>
     <string name="speech_pitch_set">Tom da voz %1$s.</string>
     <string name="speech_rate_usage">Uso: /ttsrate de 0.5 a 3, sendo 1 o normal. É para a voz do Heidrun; o leitor de tela mantém a dele.</string>
@@ -3698,7 +3700,7 @@
     <string name="cmd_say">Enviar o texto tal como foi escrito, mesmo que comece por /</string>
     <string name="cmd_dnd">Não perturbar do Heidrun: ativar, desativar, por um tempo e quem passa</string>
     <string name="cmd_ftts">Ativar ou desativar a leitura de mensagens novas, ou só neste buffer com here</string>
-    <string name="cmd_tts">Falar com a voz do Heidrun ou o leitor de tela</string>
+    <string name="cmd_tts">Falar com a voz do Heidrun ou o leitor de tela, ou ler em voz alta quando o Heidrun não está aberto</string>
     <string name="cmd_ttsrate">Velocidade da voz do Heidrun</string>
     <string name="cmd_ttspitch">Tom da voz do Heidrun</string>
     <string name="cmd_speak">Dizer um texto em voz alta</string>

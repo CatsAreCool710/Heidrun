@@ -612,11 +612,13 @@
     <string name="setting_tts_background_locked_desc">Off, nothing is read while the phone is locked. On, encrypted messages are read only as who sent them and where, never what they say.</string>
     <string name="speech_ftts_on">Reading new messages aloud is on.</string>
     <string name="speech_ftts_off">Reading new messages aloud is off.</string>
+    <string name="speech_background_on">Reading aloud when Heidrun isn\'t open is on.</string>
+    <string name="speech_background_off">Reading aloud when Heidrun isn\'t open is off.</string>
     <string name="speech_ftts_here_all">This buffer reads every message aloud.</string>
     <string name="speech_ftts_here_default">This buffer follows Read new messages aloud again.</string>
     <string name="speech_engine_voice">Speaking with Heidrun\'s own voice.</string>
     <string name="speech_engine_reader">Speaking through your screen reader.</string>
-    <string name="speech_tts_usage">Usage: /tts voice for Heidrun\'s own voice, or /tts reader for your screen reader.</string>
+    <string name="speech_tts_usage">Usage: /tts voice for Heidrun\'s own voice, /tts reader for your screen reader, or /tts background on or off to read aloud when Heidrun isn\'t open.</string>
     <string name="speech_rate_set">Voice speed %1$s.</string>
     <string name="speech_pitch_set">Voice pitch %1$s.</string>
     <string name="speech_rate_usage">Usage: /ttsrate 0.5 to 3, where 1 is normal. It\'s for Heidrun\'s own voice; your screen reader keeps its own.</string>
@@ -3686,7 +3688,7 @@
     <string name="cmd_say">Send text as typed, even if it starts with /</string>
     <string name="cmd_dnd">Heidrun\'s own Do not disturb: on, off, for a while, and who gets through</string>
     <string name="cmd_ftts">Turn reading new messages aloud on or off, or for this buffer with here</string>
-    <string name="cmd_tts">Speak with Heidrun\'s own voice or your screen reader</string>
+    <string name="cmd_tts">Speak with Heidrun\'s own voice or your screen reader, or read aloud when Heidrun isn\'t open</string>
     <string name="cmd_ttsrate">Set how fast Heidrun\'s own voice speaks</string>
     <string name="cmd_ttspitch">Set the pitch of Heidrun\'s own voice</string>
     <string name="cmd_speak">Say text aloud</string>

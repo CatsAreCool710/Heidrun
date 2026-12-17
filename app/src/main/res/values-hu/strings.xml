@@ -612,11 +612,13 @@
     <string name="setting_tts_background_locked_desc">Kikapcsolva lezárt telefonon semmit sem olvas fel. Bekapcsolva a titkosított üzenetekből csak azt olvassa fel, ki küldte és hová, a tartalmukat soha.</string>
     <string name="speech_ftts_on">Az új üzenetek felolvasása be van kapcsolva.</string>
     <string name="speech_ftts_off">Az új üzenetek felolvasása ki van kapcsolva.</string>
+    <string name="speech_background_on">A felolvasás, amikor a Heidrun nincs nyitva, be van kapcsolva.</string>
+    <string name="speech_background_off">A felolvasás, amikor a Heidrun nincs nyitva, ki van kapcsolva.</string>
     <string name="speech_ftts_here_all">Ez a puffer minden üzenetet felolvas.</string>
     <string name="speech_ftts_here_default">Ez a puffer ismét a felolvasási beállítást követi.</string>
     <string name="speech_engine_voice">A Heidrun saját hangján beszél.</string>
     <string name="speech_engine_reader">A képernyőolvasón keresztül beszél.</string>
-    <string name="speech_tts_usage">Használat: /tts voice a Heidrun hangjához, /tts reader a képernyőolvasóhoz.</string>
+    <string name="speech_tts_usage">Használat: /tts voice a Heidrun hangjához, /tts reader a képernyőolvasóhoz, /tts background on vagy off a felolvasáshoz, amikor a Heidrun nincs nyitva.</string>
     <string name="speech_rate_set">Beszédsebesség: %1$s.</string>
     <string name="speech_pitch_set">Hangmagasság: %1$s.</string>
     <string name="speech_rate_usage">Használat: /ttsrate 0.5 és 3 között, az 1 a normál. Csak a Heidrun hangjára vonatkozik.</string>
@@ -3698,7 +3700,7 @@
     <string name="cmd_say">A szöveg elküldése begépelt formában, akkor is, ha /-rel kezdődik</string>
     <string name="cmd_dnd">A Heidrun Ne zavarjanak módja: be, ki, egy időre, és ki jut át</string>
     <string name="cmd_ftts">Új üzenetek felolvasása be vagy ki, here-rel csak ebben a pufferben</string>
-    <string name="cmd_tts">Beszéd a Heidrun hangjával vagy a képernyőolvasóval</string>
+    <string name="cmd_tts">Beszéd a Heidrun hangjával vagy a képernyőolvasóval, vagy felolvasás, amikor a Heidrun nincs nyitva</string>
     <string name="cmd_ttsrate">A Heidrun hangjának sebessége</string>
     <string name="cmd_ttspitch">A Heidrun hangjának magassága</string>
     <string name="cmd_speak">Szöveg felolvasása</string>

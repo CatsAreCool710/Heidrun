@@ -612,11 +612,13 @@
     <string name="setting_tts_background_locked_desc">Выключено — при заблокированном телефоне ничего не читается. Включено — зашифрованные сообщения читаются только как то, кто их отправил и где, но никогда их текст.</string>
     <string name="speech_ftts_on">Чтение новых сообщений вслух включено.</string>
     <string name="speech_ftts_off">Чтение новых сообщений вслух выключено.</string>
+    <string name="speech_background_on">Чтение вслух, когда Heidrun не открыт, включено.</string>
+    <string name="speech_background_off">Чтение вслух, когда Heidrun не открыт, выключено.</string>
     <string name="speech_ftts_here_all">Этот буфер читает вслух каждое сообщение.</string>
     <string name="speech_ftts_here_default">Этот буфер снова следует настройке чтения вслух.</string>
     <string name="speech_engine_voice">Говорит собственным голосом Heidrun.</string>
     <string name="speech_engine_reader">Говорит через программу чтения с экрана.</string>
-    <string name="speech_tts_usage">Использование: /tts voice — голос Heidrun, /tts reader — программа чтения с экрана.</string>
+    <string name="speech_tts_usage">Использование: /tts voice — голос Heidrun, /tts reader — программа чтения с экрана, /tts background on или off — читать вслух, когда Heidrun не открыт.</string>
     <string name="speech_rate_set">Скорость голоса %1$s.</string>
     <string name="speech_pitch_set">Высота голоса %1$s.</string>
     <string name="speech_rate_usage">Использование: /ttsrate от 0.5 до 3, 1 — обычно. Для голоса Heidrun; у программы чтения свой.</string>
@@ -3698,7 +3700,7 @@
     <string name="cmd_say">Отправить текст как есть, даже если он начинается с /</string>
     <string name="cmd_dnd">«Не беспокоить» Heidrun: вкл., выкл., на время, и кто проходит</string>
     <string name="cmd_ftts">Включить или выключить чтение новых сообщений, с here — только в этом буфере</string>
-    <string name="cmd_tts">Говорить голосом Heidrun или через программу чтения</string>
+    <string name="cmd_tts">Говорить голосом Heidrun или через программу чтения, или читать вслух, когда Heidrun не открыт</string>
     <string name="cmd_ttsrate">Скорость голоса Heidrun</string>
     <string name="cmd_ttspitch">Высота голоса Heidrun</string>
     <string name="cmd_speak">Произнести текст</string>

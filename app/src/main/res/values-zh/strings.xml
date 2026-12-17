@@ -612,11 +612,13 @@
     <string name="setting_tts_background_locked_desc">关闭时，手机锁定期间不朗读任何内容。开启时，加密消息只读出发送者和来源，绝不读出内容。</string>
     <string name="speech_ftts_on">朗读新消息已开启。</string>
     <string name="speech_ftts_off">朗读新消息已关闭。</string>
+    <string name="speech_background_on">Heidrun 未打开时朗读已开启。</string>
+    <string name="speech_background_off">Heidrun 未打开时朗读已关闭。</string>
     <string name="speech_ftts_here_all">此缓冲区会朗读每条消息。</string>
     <string name="speech_ftts_here_default">此缓冲区重新跟随朗读设置。</string>
     <string name="speech_engine_voice">使用 Heidrun 自己的语音。</string>
     <string name="speech_engine_reader">通过屏幕阅读器朗读。</string>
-    <string name="speech_tts_usage">用法：/tts voice 使用 Heidrun 的语音，/tts reader 使用屏幕阅读器。</string>
+    <string name="speech_tts_usage">用法：/tts voice 使用 Heidrun 的语音，/tts reader 使用屏幕阅读器，/tts background on 或 off 设置 Heidrun 未打开时是否朗读。</string>
     <string name="speech_rate_set">语速 %1$s。</string>
     <string name="speech_pitch_set">音调 %1$s。</string>
     <string name="speech_rate_usage">用法：/ttsrate 0.5 到 3，1 为正常。仅用于 Heidrun 的语音，屏幕阅读器保持自己的设置。</string>
@@ -3698,7 +3700,7 @@
     <string name="cmd_say">按输入原样发送文本，即使以 / 开头</string>
     <string name="cmd_dnd">Heidrun 的勿扰：开启、关闭、一段时间以及谁可通过</string>
     <string name="cmd_ftts">开启或关闭朗读新消息，加 here 仅限此缓冲区</string>
-    <string name="cmd_tts">使用 Heidrun 的语音或屏幕阅读器朗读</string>
+    <string name="cmd_tts">使用 Heidrun 的语音或屏幕阅读器朗读，或在 Heidrun 未打开时也朗读</string>
     <string name="cmd_ttsrate">设置 Heidrun 语音的语速</string>
     <string name="cmd_ttspitch">设置 Heidrun 语音的音调</string>
     <string name="cmd_speak">朗读文本</string>

@@ -612,11 +612,13 @@
     <string name="setting_tts_background_locked_desc">끄면 휴대전화가 잠겨 있는 동안 아무것도 읽지 않습니다. 켜도 암호화된 메시지는 보낸 사람과 장소만 읽고 내용은 읽지 않습니다.</string>
     <string name="speech_ftts_on">새 메시지 소리 내어 읽기가 켜졌습니다.</string>
     <string name="speech_ftts_off">새 메시지 소리 내어 읽기가 꺼졌습니다.</string>
+    <string name="speech_background_on">Heidrun이 열려 있지 않을 때 소리 내어 읽기가 켜졌습니다.</string>
+    <string name="speech_background_off">Heidrun이 열려 있지 않을 때 소리 내어 읽기가 꺼졌습니다.</string>
     <string name="speech_ftts_here_all">이 버퍼는 모든 메시지를 읽습니다.</string>
     <string name="speech_ftts_here_default">이 버퍼는 다시 소리 내어 읽기 설정을 따릅니다.</string>
     <string name="speech_engine_voice">Heidrun 자체 음성으로 말합니다.</string>
     <string name="speech_engine_reader">스크린 리더로 말합니다.</string>
-    <string name="speech_tts_usage">사용법: /tts voice는 Heidrun 음성, /tts reader는 스크린 리더.</string>
+    <string name="speech_tts_usage">사용법: /tts voice는 Heidrun 음성, /tts reader는 스크린 리더, /tts background on 또는 off는 Heidrun이 열려 있지 않을 때 소리 내어 읽기.</string>
     <string name="speech_rate_set">음성 속도 %1$s.</string>
     <string name="speech_pitch_set">음성 높낮이 %1$s.</string>
     <string name="speech_rate_usage">사용법: /ttsrate 0.5~3, 1이 보통. Heidrun 음성용이며 스크린 리더는 자체 설정을 씁니다.</string>
@@ -3698,7 +3700,7 @@
     <string name="cmd_say">/로 시작하더라도 입력한 그대로 텍스트 보내기</string>
     <string name="cmd_dnd">Heidrun 방해 금지: 켜기, 끄기, 일정 시간, 통과할 사람</string>
     <string name="cmd_ftts">새 메시지 읽기 켜기/끄기, here는 이 버퍼만</string>
-    <string name="cmd_tts">Heidrun 음성 또는 스크린 리더로 말하기</string>
+    <string name="cmd_tts">Heidrun 음성 또는 스크린 리더로 말하기, 또는 Heidrun이 열려 있지 않을 때 소리 내어 읽기</string>
     <string name="cmd_ttsrate">Heidrun 음성 속도</string>
     <string name="cmd_ttspitch">Heidrun 음성 높낮이</string>
     <string name="cmd_speak">텍스트 소리 내어 말하기</string>

@@ -612,11 +612,13 @@
     <string name="setting_tts_background_locked_desc">Kapalıyken telefon kilitliyse hiçbir şey okunmaz. Açıkken şifreli mesajlar yalnızca kimin gönderdiği ve nerede olduğuyla okunur, içerikleri asla okunmaz.</string>
     <string name="speech_ftts_on">Yeni mesajları sesli okuma açık.</string>
     <string name="speech_ftts_off">Yeni mesajları sesli okuma kapalı.</string>
+    <string name="speech_background_on">Heidrun açık değilken sesli okuma açık.</string>
+    <string name="speech_background_off">Heidrun açık değilken sesli okuma kapalı.</string>
     <string name="speech_ftts_here_all">Bu arabellek her mesajı sesli okur.</string>
     <string name="speech_ftts_here_default">Bu arabellek yeniden sesli okuma ayarını izler.</string>
     <string name="speech_engine_voice">Heidrun\'un kendi sesiyle konuşuyor.</string>
     <string name="speech_engine_reader">Ekran okuyucunuz üzerinden konuşuyor.</string>
-    <string name="speech_tts_usage">Kullanım: Heidrun\'un sesi için /tts voice, ekran okuyucu için /tts reader.</string>
+    <string name="speech_tts_usage">Kullanım: Heidrun\'un sesi için /tts voice, ekran okuyucu için /tts reader, Heidrun açık değilken sesli okumak için /tts background on veya off.</string>
     <string name="speech_rate_set">Ses hızı %1$s.</string>
     <string name="speech_pitch_set">Ses perdesi %1$s.</string>
     <string name="speech_rate_usage">Kullanım: /ttsrate 0.5 ile 3 arası, 1 normaldir. Heidrun\'un sesi içindir; ekran okuyucu kendi ayarını korur.</string>
@@ -3698,7 +3700,7 @@
     <string name="cmd_say">Metni / ile başlasa bile yazıldığı gibi gönder</string>
     <string name="cmd_dnd">Heidrun\'un rahatsız etmeyini: aç, kapat, bir süre ve kim geçer</string>
     <string name="cmd_ftts">Yeni mesajları sesli okumayı aç/kapat, here ile yalnızca bu arabellek</string>
-    <string name="cmd_tts">Heidrun\'un sesiyle veya ekran okuyucuyla konuş</string>
+    <string name="cmd_tts">Heidrun\'un sesiyle veya ekran okuyucuyla konuşur ya da Heidrun açık değilken sesli okur</string>
     <string name="cmd_ttsrate">Heidrun\'un ses hızı</string>
     <string name="cmd_ttspitch">Heidrun\'un ses perdesi</string>
     <string name="cmd_speak">Metni sesli söyle</string>

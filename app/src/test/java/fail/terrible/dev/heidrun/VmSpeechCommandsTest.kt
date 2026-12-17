@@ -135,6 +135,30 @@ class VmSpeechCommandsTest : VmTest() {
         h.shows(h.ctx.getString(R.string.speech_pitch_usage))
     }
 
+    /** /tts background on or off is the switch Read aloud when Heidrun isn't open; alone, it says which. */
+    @Test
+    fun ttsBackgroundTurnsReadingAloudWhenHeidrunIsntOpenOnAndOff() {
+        val h = inChannel()
+        val on = h.ctx.getString(R.string.speech_background_on)
+        val off = h.ctx.getString(R.string.speech_background_off)
+        h.type("/tts background")
+        h.shows(off)
+        h.type("/tts background on")
+        h.waitFor { h.vm.state.value.settings.speech.inBackground }
+        h.shows(on)
+        h.type("/tts BACKGROUND")
+        h.waitFor { h.lines("#c").count { on in it } == 2 }
+        assertTrue(h.vm.state.value.settings.speech.inBackground)
+        h.type("/tts background off")
+        h.waitFor { !h.vm.state.value.settings.speech.inBackground }
+        h.waitFor { h.lines("#c").count { off in it } == 2 }
+        h.type("/tts background loudly")
+        h.shows(h.ctx.getString(R.string.speech_tts_usage))
+        assertEquals("*** " + h.ctx.getString(R.string.speech_tts_usage), h.lines("#c").last())
+        // Speak with is left as it was.
+        assertEquals(SpeechEngine.SCREEN_READER, h.vm.state.value.settings.speechEngine)
+    }
+
     @Test
     fun speakAndStfu() {
         val h = inChannel()

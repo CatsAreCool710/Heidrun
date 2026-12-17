@@ -135,6 +135,12 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
         "tts" -> when (a.lowercase(Locale.ROOT)) {
             "voice" -> { updateSettings { copy(speechEngine = SpeechEngine.TEXT_TO_SPEECH) }; str(R.string.speech_engine_voice) }
             "reader" -> { updateSettings { copy(speechEngine = SpeechEngine.SCREEN_READER) }; str(R.string.speech_engine_reader) }
+            // Read aloud when Heidrun isn't open: on or off, or with neither, which it is.
+            "background", "background on", "background off" -> {
+                val on = when (a.lowercase(Locale.ROOT).substringAfter(' ', "")) { "on" -> true; "off" -> false; else -> s.speech.inBackground }
+                if (on != s.speech.inBackground) updateSettings { copy(speech = speech.copy(inBackground = on)) }
+                str(if (on) R.string.speech_background_on else R.string.speech_background_off)
+            }
             else -> str(R.string.speech_tts_usage)
         }
         "ttsrate" -> parseVoiceValue(a, 0.5f..3f)?.let { v ->

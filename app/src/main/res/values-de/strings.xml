@@ -612,11 +612,13 @@
     <string name="setting_tts_background_locked_desc">Aus: Bei gesperrtem Telefon wird nichts vorgelesen. An: Verschlüsselte Nachrichten werden nur mit Absender und Ort vorgelesen, nie mit ihrem Inhalt.</string>
     <string name="speech_ftts_on">Neue Nachrichten vorlesen ist an.</string>
     <string name="speech_ftts_off">Neue Nachrichten vorlesen ist aus.</string>
+    <string name="speech_background_on">Vorlesen, wenn Heidrun nicht geöffnet ist, ist an.</string>
+    <string name="speech_background_off">Vorlesen, wenn Heidrun nicht geöffnet ist, ist aus.</string>
     <string name="speech_ftts_here_all">Dieser Puffer liest jede Nachricht vor.</string>
     <string name="speech_ftts_here_default">Dieser Puffer folgt wieder der Einstellung zum Vorlesen.</string>
     <string name="speech_engine_voice">Spricht mit Heidruns eigener Stimme.</string>
     <string name="speech_engine_reader">Spricht über deinen Screenreader.</string>
-    <string name="speech_tts_usage">Verwendung: /tts voice für Heidruns Stimme oder /tts reader für den Screenreader.</string>
+    <string name="speech_tts_usage">Verwendung: /tts voice für Heidruns Stimme, /tts reader für den Screenreader oder /tts background on oder off, um vorzulesen, wenn Heidrun nicht geöffnet ist.</string>
     <string name="speech_rate_set">Sprechtempo %1$s.</string>
     <string name="speech_pitch_set">Tonhöhe %1$s.</string>
     <string name="speech_rate_usage">Verwendung: /ttsrate 0.5 bis 3, 1 ist normal. Nur für Heidruns Stimme; der Screenreader behält seine.</string>
@@ -3698,7 +3700,7 @@
     <string name="cmd_say">Text so senden, wie er getippt wurde, auch wenn er mit / beginnt</string>
     <string name="cmd_dnd">Heidruns Nicht stören: an, aus, für eine Weile, und wer durchkommt</string>
     <string name="cmd_ftts">Vorlesen neuer Nachrichten ein oder aus, mit here nur für diesen Puffer</string>
-    <string name="cmd_tts">Mit Heidruns Stimme oder dem Screenreader sprechen</string>
+    <string name="cmd_tts">Mit Heidruns Stimme oder dem Screenreader sprechen, oder vorlesen, wenn Heidrun nicht geöffnet ist</string>
     <string name="cmd_ttsrate">Sprechtempo von Heidruns Stimme</string>
     <string name="cmd_ttspitch">Tonhöhe von Heidruns Stimme</string>
     <string name="cmd_speak">Text vorlesen</string>

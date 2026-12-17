@@ -69,7 +69,7 @@ These say their answer aloud. See [Speech commands](screen-readers.md#speech-com
 | Command | What it does |
 | --- | --- |
 | `/ftts [on\|off\|here]` | Turn reading new messages aloud on or off; alone, the other way. `here` reads every message in this buffer aloud, and again follows the app setting |
-| `/tts voice\|reader` | Speak with Heidrun's own voice or through your screen reader |
+| `/tts voice\|reader\|background [on\|off]` | Speak with Heidrun's own voice or through your screen reader. `background on` and `background off` turn Read aloud when Heidrun isn't open on and off; alone, it says which |
 | `/ttsrate <0.5 to 3>` | Set how fast Heidrun's own voice speaks; 1 is normal |
 | `/ttspitch <0.5 to 2>` | Set the pitch of Heidrun's own voice; 1 is normal |
 | `/speak <text>` | Say text aloud |

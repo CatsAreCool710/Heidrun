@@ -612,11 +612,13 @@
     <string name="setting_tts_background_locked_desc">عند الإيقاف، لا يُقرأ شيء أثناء قفل الهاتف. عند التشغيل، تُقرأ الرسائل المشفّرة بذكر مرسلها ومكانها فقط، ولا يُقرأ نصها أبدًا.</string>
     <string name="speech_ftts_on">قراءة الرسائل الجديدة بصوت عالٍ مفعّلة.</string>
     <string name="speech_ftts_off">قراءة الرسائل الجديدة بصوت عالٍ متوقفة.</string>
+    <string name="speech_background_on">القراءة بصوت عالٍ عندما لا يكون Heidrun مفتوحًا مفعّلة.</string>
+    <string name="speech_background_off">القراءة بصوت عالٍ عندما لا يكون Heidrun مفتوحًا متوقفة.</string>
     <string name="speech_ftts_here_all">هذا المخزن يقرأ كل رسالة بصوت عالٍ.</string>
     <string name="speech_ftts_here_default">يتبع هذا المخزن إعداد قراءة الرسائل الجديدة مرة أخرى.</string>
     <string name="speech_engine_voice">يتحدث بصوت Heidrun الخاص.</string>
     <string name="speech_engine_reader">يتحدث عبر قارئ الشاشة.</string>
-    <string name="speech_tts_usage">الاستخدام: ‎/tts voice لصوت Heidrun أو ‎/tts reader لقارئ الشاشة.</string>
+    <string name="speech_tts_usage">الاستخدام: ‎/tts voice لصوت Heidrun، أو ‎/tts reader لقارئ الشاشة، أو ‎/tts background on أو off للقراءة بصوت عالٍ عندما لا يكون Heidrun مفتوحًا.</string>
     <string name="speech_rate_set">سرعة الصوت %1$s.</string>
     <string name="speech_pitch_set">طبقة الصوت %1$s.</string>
     <string name="speech_rate_usage">الاستخدام: ‎/ttsrate من 0.5 إلى 3، و1 هو العادي. لصوت Heidrun فقط.</string>
@@ -3698,7 +3700,7 @@
     <string name="cmd_say">إرسال النص كما كُتب، حتى لو بدأ بـ /</string>
     <string name="cmd_dnd">وضع عدم الإزعاج في Heidrun: تشغيل وإيقاف ولمدة، ومن يتجاوزه</string>
     <string name="cmd_ftts">تشغيل قراءة الرسائل الجديدة أو إيقافها، أو لهذا المخزن بـ here</string>
-    <string name="cmd_tts">التحدث بصوت Heidrun أو بقارئ الشاشة</string>
+    <string name="cmd_tts">التحدث بصوت Heidrun أو بقارئ الشاشة، أو القراءة بصوت عالٍ عندما لا يكون Heidrun مفتوحًا</string>
     <string name="cmd_ttsrate">ضبط سرعة صوت Heidrun</string>
     <string name="cmd_ttspitch">ضبط طبقة صوت Heidrun</string>
     <string name="cmd_speak">قول نص بصوت عالٍ</string>

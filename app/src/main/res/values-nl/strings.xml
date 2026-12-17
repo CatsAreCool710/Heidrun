@@ -612,11 +612,13 @@
     <string name="setting_tts_background_locked_desc">Uit: niets wordt voorgelezen als de telefoon vergrendeld is. Aan: versleutelde berichten worden alleen voorgelezen met wie ze stuurde en waar, nooit wat erin staat.</string>
     <string name="speech_ftts_on">Nieuwe berichten voorlezen staat aan.</string>
     <string name="speech_ftts_off">Nieuwe berichten voorlezen staat uit.</string>
+    <string name="speech_background_on">Voorlezen als Heidrun niet open is staat aan.</string>
+    <string name="speech_background_off">Voorlezen als Heidrun niet open is staat uit.</string>
     <string name="speech_ftts_here_all">Deze buffer leest elk bericht voor.</string>
     <string name="speech_ftts_here_default">Deze buffer volgt weer de voorleesinstelling.</string>
     <string name="speech_engine_voice">Spreekt met de eigen stem van Heidrun.</string>
     <string name="speech_engine_reader">Spreekt via je schermlezer.</string>
-    <string name="speech_tts_usage">Gebruik: /tts voice voor de stem van Heidrun, /tts reader voor je schermlezer.</string>
+    <string name="speech_tts_usage">Gebruik: /tts voice voor de stem van Heidrun, /tts reader voor je schermlezer, /tts background on of off om voor te lezen als Heidrun niet open is.</string>
     <string name="speech_rate_set">Spreeksnelheid %1$s.</string>
     <string name="speech_pitch_set">Toonhoogte %1$s.</string>
     <string name="speech_rate_usage">Gebruik: /ttsrate 0.5 tot 3, 1 is normaal. Voor de stem van Heidrun; je schermlezer houdt de zijne.</string>
@@ -3698,7 +3700,7 @@
     <string name="cmd_say">Tekst versturen zoals getypt, ook als die met / begint</string>
     <string name="cmd_dnd">Niet storen van Heidrun: aan, uit, een tijdje, en wie erdoor komt</string>
     <string name="cmd_ftts">Nieuwe berichten voorlezen aan of uit, of met here alleen voor deze buffer</string>
-    <string name="cmd_tts">Spreken met de stem van Heidrun of je schermlezer</string>
+    <string name="cmd_tts">Spreken met de stem van Heidrun of je schermlezer, of voorlezen als Heidrun niet open is</string>
     <string name="cmd_ttsrate">Snelheid van de stem van Heidrun</string>
     <string name="cmd_ttspitch">Toonhoogte van de stem van Heidrun</string>
     <string name="cmd_speak">Tekst uitspreken</string>

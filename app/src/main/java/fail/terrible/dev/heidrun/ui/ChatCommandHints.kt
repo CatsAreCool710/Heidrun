@@ -84,7 +84,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("say", "/say <text>", R.string.cmd_say),
     IrcCommand("dnd", "/dnd [minutes | 2h | until 14:30 | off | allow <nick> | deny <nick> | list] [-a]", R.string.cmd_dnd),
     IrcCommand("ftts", "/ftts [on | off | here]", R.string.cmd_ftts),
-    IrcCommand("tts", "/tts voice | reader", R.string.cmd_tts),
+    IrcCommand("tts", "/tts voice | reader | background [on | off]", R.string.cmd_tts),
     IrcCommand("ttsrate", "/ttsrate <0.5 to 3>", R.string.cmd_ttsrate),
     IrcCommand("ttspitch", "/ttspitch <0.5 to 2>", R.string.cmd_ttspitch),
     IrcCommand("speak", "/speak <text>", R.string.cmd_speak),

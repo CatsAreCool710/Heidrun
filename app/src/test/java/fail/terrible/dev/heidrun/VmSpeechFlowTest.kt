@@ -30,7 +30,7 @@ class VmSpeechFlowTest : VmTest() {
     fun aLineFromAnotherBufferDoesntCutOffTheOneBeingRead() {
         val h = app { copy(readMessagesAloud = true, speechEngine = SpeechEngine.TEXT_TO_SPEECH, speechBuffers = BufferSounds.ALL) }
         var engine: TextToSpeech? = null
-        h.vm.ttsSpeaker.newEngine = { c, l -> TextToSpeech(c, l).also { engine = it } }
+        h.vm.ttsSpeaker.newEngine = { c, l, _ -> TextToSpeech(c, l).also { engine = it } }
         h.join("#a", "alice")
         h.join("#b", "bob")
         h.look("#a")
@@ -62,7 +62,7 @@ class VmSpeechFlowTest : VmTest() {
     private fun busyInA(): Pair<VmHarness, TextToSpeech> {
         val h = app { copy(readMessagesAloud = true, speechEngine = SpeechEngine.TEXT_TO_SPEECH) }
         var engine: TextToSpeech? = null
-        h.vm.ttsSpeaker.newEngine = { c, l -> TextToSpeech(c, l).also { engine = it } }
+        h.vm.ttsSpeaker.newEngine = { c, l, _ -> TextToSpeech(c, l).also { engine = it } }
         h.join("#a", "alice")
         h.join("#b", "bob")
         h.look("#a")
@@ -113,7 +113,7 @@ class VmSpeechFlowTest : VmTest() {
     fun theVoiceEngineIsLetGoAMinuteAfterHeidrunIsLeft() {
         val h = app { copy(readMessagesAloud = true, speechEngine = SpeechEngine.TEXT_TO_SPEECH) }
         var engine: TextToSpeech? = null
-        h.vm.ttsSpeaker.newEngine = { c, l -> TextToSpeech(c, l).also { engine = it } }
+        h.vm.ttsSpeaker.newEngine = { c, l, _ -> TextToSpeech(c, l).also { engine = it } }
         h.join("#a", "alice")
         h.look("#a")
         h.vm.ttsSpeaker.shutdown()

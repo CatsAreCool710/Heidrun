@@ -19,13 +19,21 @@
 package fail.terrible.dev.heidrun
 
 import android.content.Context
+import android.media.AudioAttributes
+import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.speech.tts.Voice
 import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowTextToSpeech
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -36,11 +44,86 @@ class TtsSpeakerTest {
     fun anEngineThatCantStartHandsSpeechToTheScreenReader() {
         // With no engine to bind, Android says so before the engine is even returned.
         val speaker = TtsSpeaker(ctx)
-        speaker.newEngine = { c, listener ->
+        speaker.newEngine = { c, listener, _ ->
             listener.onInit(TextToSpeech.ERROR)
             TextToSpeech(c) { }
         }
         speaker.speak("first")
         assertFalse(speaker.speak("second"))
+    }
+
+    /** An engine that keeps what each line was spoken with, and the audio attributes it was given. */
+    private class Kept(c: Context, l: TextToSpeech.OnInitListener) : TextToSpeech(c, l) {
+        val params = mutableListOf<Bundle?>()
+        var attributes: AudioAttributes? = null
+        override fun speak(text: CharSequence?, queueMode: Int, params: Bundle?, utteranceId: String?): Int {
+            this.params += params
+            return super.speak(text, queueMode, params, utteranceId)
+        }
+        override fun setAudioAttributes(audioAttributes: AudioAttributes?): Int {
+            attributes = audioAttributes
+            return SUCCESS
+        }
+    }
+
+    /** A speaker whose engines are [Kept], each listed in [started] with the package it was asked for. */
+    private fun speaker(started: MutableList<Pair<String?, Kept>>) = TtsSpeaker(ctx).also { sp ->
+        sp.newEngine = { c, l, e -> Kept(c, l).also { started += e to it } }
+    }
+
+    private fun ready(engine: Kept) = shadowOf(engine).onInitListener.onInit(TextToSpeech.SUCCESS)
+
+    @Test
+    fun theChosenEngineIsStartedAndAnotherChoiceStartsThatOne() {
+        val started = mutableListOf<Pair<String?, Kept>>()
+        val sp = speaker(started)
+        sp.speak("first")
+        // The phone's default, as before there was a choice.
+        assertEquals(null, started.single().first)
+        ready(started[0].second)
+        sp.choices = SpeechChoices(engine = "com.example.tts")
+        sp.speak("second")
+        assertEquals("com.example.tts", started.last().first)
+        assertTrue(shadowOf(started[0].second).isShutdown)
+        ready(started.last().second)
+        assertEquals("second", shadowOf(started.last().second).lastSpokenText)
+        // The same choice keeps the engine it started.
+        sp.speak("third")
+        assertEquals(2, started.size)
+    }
+
+    @Test
+    fun theChosenVoiceIsUsedAndOneThatsGoneIsntAFailure() {
+        val uk = Voice("en-gb-x-rjs-local", Locale.UK, Voice.QUALITY_HIGH, Voice.LATENCY_NORMAL, false, emptySet())
+        ShadowTextToSpeech.addVoice(uk)
+        val started = mutableListOf<Pair<String?, Kept>>()
+        val sp = speaker(started)
+        sp.choices = SpeechChoices(voice = "en-gb-x-rjs-local")
+        sp.speak("hello")
+        val engine = started.single().second
+        ready(engine)
+        assertEquals(uk, shadowOf(engine).currentVoice)
+        assertEquals("hello", shadowOf(engine).lastSpokenText)
+        // Uninstalled since it was chosen: the line is still said, in the engine's own voice.
+        sp.choices = SpeechChoices(voice = "a-voice-since-removed")
+        assertTrue(sp.speak("still said"))
+        assertEquals("still said", shadowOf(engine).lastSpokenText)
+    }
+
+    @Test
+    fun theVoiceIsAsLoudAsChosenOnTheVolumeItFollows() {
+        val started = mutableListOf<Pair<String?, Kept>>()
+        val sp = speaker(started)
+        sp.speak("as before")
+        val engine = started.single().second
+        ready(engine)
+        // As before there was a choice: the accessibility volume, at full.
+        assertEquals(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY, engine.attributes?.usage)
+        assertEquals(1f, engine.params.last()?.getFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1f))
+        sp.choices = SpeechChoices(volume = 0.4f, stream = SpeechStream.MEDIA)
+        sp.speak("quieter")
+        assertEquals(AudioAttributes.USAGE_MEDIA, engine.attributes?.usage)
+        assertEquals(AudioAttributes.CONTENT_TYPE_SPEECH, engine.attributes?.contentType)
+        assertEquals(0.4f, engine.params.last()?.getFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1f))
     }
 }

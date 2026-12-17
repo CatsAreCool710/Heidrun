@@ -26,9 +26,12 @@ import android.speech.tts.UtteranceProgressListener
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * Reads lines aloud with Android's text-to-speech engine, in order, at the accessibility
- * volume, for those who choose it over screen reader announcements. The engine starts on first
- * use; lines that come before it's ready wait for it.
+ * Reads lines aloud with Android's text-to-speech engine, in order, for those who choose it over
+ * screen reader announcements, with the engine, voice, volume and the volume it follows that
+ * [choices] give: the phone's default engine and voice, at the accessibility volume, unless
+ * others are chosen. The engine starts on first use; lines that come before it's ready wait for
+ * it. Another engine chosen is started in its place for the next line; a voice that's gone, such
+ * as one of an engine since uninstalled, leaves the engine's own.
  *
  * It never goes quiet for good: if the engine fails to start, [speak] says so by returning
  * false, so the caller can use the screen reader instead, and the engine is tried again a
@@ -41,12 +44,16 @@ internal class TtsSpeaker(private val context: Context) {
     private var tts: TextToSpeech? = null
     private var ready = false
     private var failedAtMs = 0L
+    /** The engine choice [tts] was started for: blank for the phone's default. */
+    private var startedFor: String? = null
+    /** The voice and the volume it follows the engine was last given, null for none yet. */
+    private var voiceGiven: String? = null
+    private var streamGiven: SpeechStream? = null
     private var lastKey: String? = null
     private val waiting = ArrayList<String>()
     private val ids = AtomicInteger()
-    /** Speed and pitch for the next line, 1 being the engine's normal; see SpeechChoices.rate. */
-    @Volatile var rate: Float = 1f
-    @Volatile var pitch: Float = 1f
+    /** The engine, voice, speed, pitch and volume for the next line; see [SpeechChoices]. */
+    @Volatile var choices: SpeechChoices = SpeechChoices()
     /** Lines handed to the engine and not yet finished. */
     private val pending = AtomicInteger()
     /** When a line was last given to speak, on the clock that counts sleep. */
@@ -63,8 +70,9 @@ internal class TtsSpeaker(private val context: Context) {
             }
         }
     }
-    /** Starts an engine; a test's may fail as it starts. */
-    internal var newEngine: (Context, TextToSpeech.OnInitListener) -> TextToSpeech = { c, l -> TextToSpeech(c, l) }
+    /** Starts an engine, the one whose package is given or the phone's default; a test's may fail as it starts. */
+    internal var newEngine: (Context, TextToSpeech.OnInitListener, String?) -> TextToSpeech =
+        { c, l, e -> if (e == null) TextToSpeech(c, l) else TextToSpeech(c, l, e) }
 
     /**
      * Speaks [text], from the conversation [key]. [interrupt], for what you asked to hear, says
@@ -74,6 +82,17 @@ internal class TtsSpeaker(private val context: Context) {
     @Synchronized
     fun speak(text: String, key: String? = null, interrupt: Boolean = false): Boolean {
         if (text.isBlank()) return true
+        // Another engine chosen: the one running goes, and the chosen one starts, at once even
+        // if the one before it failed.
+        val engineWanted = choices.engine
+        if (startedFor != null && startedFor != engineWanted) {
+            runCatching { tts?.shutdown() }
+            tts = null
+            ready = false
+            failedAtMs = 0L
+            pending.set(0)
+            startedFor = null
+        }
         if (failedAtMs != 0L && monotonicMs() - failedAtMs < RETRY_AFTER_MS) return false
         lastUsedMs = android.os.SystemClock.elapsedRealtime()
         // A new conversation starts afresh rather than after the old one's backlog.
@@ -98,7 +117,11 @@ internal class TtsSpeaker(private val context: Context) {
         waiting.add(skippedFirst(cut, text))
         if (tts == null) {
             failedAtMs = 0L
-            val engine = newEngine(context.applicationContext) { status -> onInit(status) }
+            startedFor = engineWanted
+            voiceGiven = null
+            streamGiven = null
+            // A chosen engine that's been uninstalled is no failure: Android starts the default.
+            val engine = newEngine(context.applicationContext, { status -> onInit(status) }, engineWanted.ifEmpty { null })
             // With no engine to bind, Android fails it before returning it, so onInit has
             // already said so: this one is dead, and the screen reader says the line.
             if (failedAtMs != 0L) {
@@ -118,8 +141,8 @@ internal class TtsSpeaker(private val context: Context) {
     /** Lines waiting to be said. */
     val queued: Int get() = pending.get() + waiting.size
 
-    /** The voice engine's package, once it has started. */
-    fun engineName(): String? = runCatching { tts?.defaultEngine }.getOrNull()
+    /** The voice engine's package, once it has started: the one chosen, or the phone's default. */
+    fun engineName(): String? = runCatching { tts?.let { startedFor?.ifEmpty { null } ?: it.defaultEngine } }.getOrNull()
 
     /**
      * The conversation on screen is now [key]: the one before it stops being read, and what of
@@ -163,12 +186,6 @@ internal class TtsSpeaker(private val context: Context) {
             return
         }
         val engine = tts ?: return
-        engine.setAudioAttributes(
-            AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                .build()
-        )
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) {}
             override fun onDone(utteranceId: String?) { pending.updateAndGet { (it - 1).coerceAtLeast(0) } }
@@ -187,10 +204,31 @@ internal class TtsSpeaker(private val context: Context) {
     /** Hands [text] to the engine; false when it refused it. */
     private fun say(text: String, flush: Boolean): Boolean {
         val engine = tts ?: return false
-        runCatching { engine.setSpeechRate(rate); engine.setPitch(pitch) }
+        val want = choices
+        runCatching { engine.setSpeechRate(want.rate); engine.setPitch(want.pitch) }
+        if (want.stream != streamGiven) {
+            runCatching {
+                engine.setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(if (want.stream == SpeechStream.MEDIA) AudioAttributes.USAGE_MEDIA else AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build()
+                )
+            }
+            streamGiven = want.stream
+        }
+        if (want.voice != voiceGiven) {
+            // The engine's own voice when none is chosen, or the chosen one has gone.
+            val voice = want.voice.takeIf { it.isNotEmpty() }
+                ?.let { name -> runCatching { engine.voices?.firstOrNull { it.name == name } }.getOrNull() }
+                ?: if (voiceGiven.isNullOrEmpty()) null else runCatching { engine.defaultVoice }.getOrNull()
+            if (voice != null) runCatching { engine.setVoice(voice) }
+            voiceGiven = want.voice
+        }
         if (flush) dropped += pending.getAndSet(0)
         val mode = if (flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-        if (engine.speak(text, mode, null, "line" + ids.incrementAndGet()) != TextToSpeech.SUCCESS) return false
+        val params = android.os.Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, want.volume) }
+        if (engine.speak(text, mode, params, "line" + ids.incrementAndGet()) != TextToSpeech.SUCCESS) return false
         pending.incrementAndGet()
         return true
     }
@@ -199,6 +237,7 @@ internal class TtsSpeaker(private val context: Context) {
     fun shutdown() {
         runCatching { tts?.shutdown() }
         tts = null
+        startedFor = null
         ready = false
         waiting.clear()
     }

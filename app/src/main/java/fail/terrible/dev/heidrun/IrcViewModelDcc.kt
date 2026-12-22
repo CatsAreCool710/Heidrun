@@ -209,11 +209,14 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
             )
             // Clear the partial record on success (don't delete the file — it IS the completed download).
             dccPartials.remove(offer.from, baseName, offer.size, offer.netId)
+            // One answer from the sound gate, for the notification and the sound alike.
+            val doneGate = lazy { askSoundGate(AppSound.DCC_DONE) }
             if (_state.value.settings.notificationsEnabled) {
-                notifier.notifyFileDone(netId, offer.filename, dccSavedWhere(savedPath), silent = notifiesSilently(AppSound.DCC_DONE, offer.from),
+                notifier.notifyFileDone(netId, offer.filename, dccSavedWhere(savedPath),
+                    silent = notifiesSilently(AppSound.DCC_DONE, offer.from) || !doneGate.value.sound,
                     ownVibration = vibratesInBackground(AppSound.DCC_DONE))
             }
-            playAppSound(AppSound.DCC_DONE, offer.filename)
+            playAppSound(AppSound.DCC_DONE, offer.filename, gate = { doneGate.value })
         } catch (t: Throwable) {
             // A user cancel manifests in two ways depending on timing: as a
             // CancellationException at a suspension point, OR as an IOException
@@ -230,10 +233,12 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
                 else it.copy(error = msg, endTimeMs = System.currentTimeMillis())
             }
             if (!cancelled) {
-                playAppSound(AppSound.DCC_FAILED, offer.filename)
+                // One answer from the sound gate, for the sound and the alert alike.
+                val failGate = lazy { askSoundGate(AppSound.DCC_FAILED) }
+                playAppSound(AppSound.DCC_FAILED, offer.filename, gate = { failGate.value })
                 alert(AlertEvent.TRANSFER_FAILED, offer.netId,
                     title = appContext.getString(R.string.alert_transfer_failed_title, offer.filename), text = msg, key = offer.filename,
-                    sounded = playsInBackground(AppSound.DCC_FAILED), buzzed = vibratesInBackground(AppSound.DCC_FAILED))
+                    sounded = playsInBackground(AppSound.DCC_FAILED), buzzed = vibratesInBackground(AppSound.DCC_FAILED), gate = { failGate.value })
             }
             // Record the partial so a future offer can be RESUMEd, sized by what is on disk.
             val partialPath = cur?.savedPath
@@ -780,19 +785,21 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                     else it
                 }) }
                 if (!cancelled) {
-                    playAppSound(AppSound.DCC_FAILED, fn)
+                    val failGate = lazy { askSoundGate(AppSound.DCC_FAILED) }
+                    playAppSound(AppSound.DCC_FAILED, fn, gate = { failGate.value })
                     append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true, doNotify = false)
                     alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, fn), text = msg, key = fn,
-                        sounded = playsInBackground(AppSound.DCC_FAILED), buzzed = vibratesInBackground(AppSound.DCC_FAILED))
+                        sounded = playsInBackground(AppSound.DCC_FAILED), buzzed = vibratesInBackground(AppSound.DCC_FAILED), gate = { failGate.value })
                 }
                 else append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_send_cancelled, fn), doNotify = false)
             } ?: run {
                 _state.update { stErr -> stErr.copy(dccTransfers = stErr.dccTransfers + DccTransferState.Outgoing(target = target, filename = "(unknown)", done = true, error = msg, endTimeMs = System.currentTimeMillis())) }
                 if (!cancelled) {
-                    playAppSound(AppSound.DCC_FAILED, targetNick)
+                    val failGate = lazy { askSoundGate(AppSound.DCC_FAILED) }
+                    playAppSound(AppSound.DCC_FAILED, targetNick, gate = { failGate.value })
                     append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true, doNotify = false)
                     alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, targetNick), text = msg, key = targetNick,
-                        sounded = playsInBackground(AppSound.DCC_FAILED), buzzed = vibratesInBackground(AppSound.DCC_FAILED))
+                        sounded = playsInBackground(AppSound.DCC_FAILED), buzzed = vibratesInBackground(AppSound.DCC_FAILED), gate = { failGate.value })
                 }
             }
             if (t is kotlinx.coroutines.CancellationException) throw t   // re-throw so coroutine completes correctly

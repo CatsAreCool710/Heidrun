@@ -360,4 +360,34 @@ class VmBackgroundVibrationTest : VmTest() {
         h.waitFor { h.alerts(AlertEvent.INVITED).size == 6 }
         assertEquals(2, h.alerts(AlertEvent.INVITED).count { !it.silent })
     }
+
+    /** Bob, carol and dave each offering a file at once, by DCC, or a chat with [chat]. */
+    private fun threeOffers(chat: Boolean = false, settings: UiSettings.() -> UiSettings): VmHarness {
+        val h = inTheBackground { copy(dccEnabled = true).settings() }
+        spacedWide(h)
+        for (who in listOf("bob", "carol", "dave")) {
+            h.server.send(":$who!x@host PRIVMSG me :\u0001" + (if (chat) "DCC CHAT chat 2130706433 5001" else "DCC SEND notes.txt 2130706433 5000 100") + "\u0001")
+        }
+        h.hear(":srv NOTICE me :settled")
+        h.waitFor { h.dccNotifications().size == 3 }
+        return h
+    }
+
+    private fun VmHarness.dccNotifications(): List<Notification> =
+        shadowOf(ctx.getSystemService(NotificationManager::class.java)).allNotifications.filter { it.channelId == NotificationHelper.CH_DCC }
+
+    @Test
+    fun aBurstOfFileOffersSoundsOneNotificationWithBothSwitchesOff() {
+        val h = threeOffers { this }
+        assertEquals(1, h.dccNotifications().count { !it.silent })
+        assertEquals(emptyList<String>(), vibrations.toList())
+    }
+
+    @Test
+    fun aBurstOfChatOffersVibratesAndSoundsOnceWithOnlyVibrateOn() {
+        val h = threeOffers(chat = true) { vibrating }
+        assertEquals(listOf("DCC_OFFER"), vibrations.toList())
+        assertEquals(1, channelSounds.size)
+        assertTrue(h.dccNotifications().all { it.silent })
+    }
 }

@@ -74,7 +74,9 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 return
             }
             _state.update { st -> st.copy(dccOffers = st.dccOffers + offer0) }
-            playAppSound(AppSound.DCC_OFFER, offer0.from)
+            // One answer from the sound gate, for the sound and the notification alike.
+            val offerGate = lazy { askSoundGate(AppSound.DCC_OFFER) }
+            playAppSound(AppSound.DCC_OFFER, offer0.from, gate = { offerGate.value })
 
             // Auto-accept: the user has explicitly trusted this nick on this network for
             // unattended receiving.
@@ -102,7 +104,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
 
             append(serverKey(netId), from = null, speechKind = "dcc", text = "*** " + appContext.getString(R.string.vm_dcc_incoming, offer0.from, offer0.filename))
             if (st.settings.notificationsEnabled) {
-                notifier.notifyDccIncomingFile(netId, offer0.from, baseName, silent = notifiesSilently(AppSound.DCC_OFFER, offer0.from),
+                notifier.notifyDccIncomingFile(netId, offer0.from, baseName,
+                    silent = notifiesSilently(AppSound.DCC_OFFER, offer0.from) || !offerGate.value.sound,
                     ownVibration = vibratesInBackground(AppSound.DCC_OFFER))
             }
         }
@@ -202,7 +205,9 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             }
             if (!exists) {
                 _state.update { st -> st.copy(dccChatOffers = st.dccChatOffers + offer0) }
-                playAppSound(AppSound.DCC_OFFER, offer0.from)
+                // One answer from the sound gate, for the sound and the notification alike.
+                val offerGate = lazy { askSoundGate(AppSound.DCC_OFFER) }
+                playAppSound(AppSound.DCC_OFFER, offer0.from, gate = { offerGate.value })
                 // Create the DCC chat buffer immediately so the user can see and act on the
                 // offer without having to navigate to the Transfers screen.
                 val chatKey = findDccChatKey(netId, offer0.from)
@@ -226,7 +231,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                     // into the buffer (where Accept/Reject inline actions live), rather than
                     // requiring the user to navigate to the generic Transfers screen first.
                     notifier.notifyDccIncomingChat(netId, offer0.from, dccBuffer = splitKey(chatKey).second,
-                        silent = notifiesSilently(AppSound.DCC_OFFER, offer0.from), ownVibration = vibratesInBackground(AppSound.DCC_OFFER))
+                        silent = notifiesSilently(AppSound.DCC_OFFER, offer0.from) || !offerGate.value.sound,
+                        ownVibration = vibratesInBackground(AppSound.DCC_OFFER))
                 }
             }
         }

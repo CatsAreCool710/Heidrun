@@ -417,15 +417,8 @@ if (s.appHapticsEnabled) {
         }
     }
 }
-// Each kind of event has a page of its own, opened from here; on one page they follow this one.
-if (!onePage && (s.appSoundsEnabled || s.appHapticsEnabled)) {
-    item(key = "sound_groups") { SettingsSubheading(stringResource(R.string.sound_groups_heading)) }
-    for ((page, sounds) in SOUND_GROUPS) {
-        item(key = "sound_group_" + page.name) { SoundGroupButton(page, sounds, s, onUpdate) { onOpenGroup(page) } }
-    }
-}
 // How sounds are spaced out, shown with In-app sounds off too, as notification sounds follow it.
-// On one page, its page follows this one.
+// Above the events, so it isn't after them all. On one page, its page follows this one.
 if (!onePage) item(key = "sound_flood_open") {
     CountsButton(
         title = stringResource(R.string.sound_flood_title),
@@ -434,6 +427,13 @@ if (!onePage) item(key = "sound_flood_open") {
         actions = emptyList(),
         targetKey = SettingsCategory.SOUND_FLOOD.openerKey,
     )
+}
+// Each kind of event has a page of its own, opened from here; on one page they follow this one.
+if (!onePage && (s.appSoundsEnabled || s.appHapticsEnabled)) {
+    item(key = "sound_groups") { SettingsSubheading(stringResource(R.string.sound_groups_heading)) }
+    for ((page, sounds) in SOUND_GROUPS) {
+        item(key = "sound_group_" + page.name) { SoundGroupButton(page, sounds, s, onUpdate) { onOpenGroup(page) } }
+    }
 }
 }
 

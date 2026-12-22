@@ -98,6 +98,16 @@ class SoundFloodPageTest {
     }
 
     @Test
+    fun itsButtonComesBeforeTheSoundsForEachEvent() {
+        state = state.copy(settings = state.settings.copy(appSoundsEnabled = true))
+        show(SettingsCategory.SOUNDS)
+        val indexOf = rule.onNode(hasScrollToIndexAction()).fetchSemanticsNode().config[SemanticsProperties.IndexForKey]
+        val button = indexOf("sound_flood_open")
+        assertTrue(button >= 0)
+        assertTrue(button < indexOf("sound_groups"))
+    }
+
+    @Test
     fun eachTimeIsReadWithItsUnit() {
         show(SettingsCategory.SOUND_FLOOD)
         val ms = ctx.resources.getQuantityString(R.plurals.sound_flood_milliseconds, 250, 250)

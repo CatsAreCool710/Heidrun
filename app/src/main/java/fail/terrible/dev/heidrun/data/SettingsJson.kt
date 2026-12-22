@@ -276,6 +276,10 @@ internal object SettingsJson {
                     floodCount = o.optInt("quietFloodsCount", 3).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_FLOOD_COUNT),
                     catchUp = runCatching { fail.terrible.dev.heidrun.CatchUpSound.valueOf(o.optString("catchUpSound", "ONE")) }
                         .getOrDefault(fail.terrible.dev.heidrun.CatchUpSound.ONE),
+                    limitFloods = o.optBoolean("limitSoundFloods", true),
+                    catchUpMinutes = o.optInt("catchUpMinutes", 2).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_CATCH_UP_MINUTES),
+                    floodWindowSeconds = o.optInt("quietFloodsSeconds", 10).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_FLOOD_SECONDS),
+                    floodLullSeconds = o.optInt("quietFloodsLullSeconds", 5).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_FLOOD_SECONDS),
                 ),
                 capsLockCheck = o.optBoolean("capsLockCheck", true),
                 // Once a switch for the buffer you're in.
@@ -642,6 +646,10 @@ internal object SettingsJson {
         o.put("quietFloods", s.sounds.quietFloods)
         o.put("quietFloodsCount", s.sounds.floodCount)
         o.put("catchUpSound", s.sounds.catchUp.name)
+        o.put("limitSoundFloods", s.sounds.limitFloods)
+        o.put("catchUpMinutes", s.sounds.catchUpMinutes)
+        o.put("quietFloodsSeconds", s.sounds.floodWindowSeconds)
+        o.put("quietFloodsLullSeconds", s.sounds.floodLullSeconds)
         o.put("bufferSounds", s.bufferSounds.name)
         o.put("soundsForHiddenEvents", s.soundsForHiddenEvents)
         o.put("speechBuffers", s.speechBuffers.name)

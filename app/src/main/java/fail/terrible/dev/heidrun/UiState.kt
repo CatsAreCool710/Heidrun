@@ -339,15 +339,30 @@ data class SoundChoices(
     val floodCount: Int = 3,
     /** When catching up on missed messages: one sound, none, or one for each. */
     val catchUp: CatchUpSound = CatchUpSound.ONE,
+    /** Limit floods of sounds: off, nothing here holds a sound back. */
+    val limitFloods: Boolean = true,
+    /** Count as missed after: a mention or private message older than this when it comes is catching up. */
+    val catchUpMinutes: Int = 2,
+    /** The seconds [floodCount] alerts are counted in, and the lull that ends a flood. */
+    val floodWindowSeconds: Int = 10,
+    val floodLullSeconds: Int = 5,
 ) {
     /** As the sound gate takes them. */
-    val gate: SoundGateSettings get() = SoundGateSettings(soundGapMs, alertGapMs, quietFloods, floodCount, catchUp)
+    val gate: SoundGateSettings get() = SoundGateSettings(
+        soundGapMs = soundGapMs, alertGapMs = alertGapMs, quietFloods = quietFloods, floodCount = floodCount,
+        catchUp = catchUp, enabled = limitFloods, catchUpAgeMs = catchUpMinutes * 60_000L,
+        floodWindowMs = floodWindowSeconds * 1_000L, floodLullMs = floodLullSeconds * 1_000L,
+    )
 
     companion object {
         /** The longest either gap can be: 5 seconds. */
         const val MAX_GAP_MS = 5_000L
-        /** The most alerts Quiet floods of alerts can let sound in 10 seconds. */
+        /** The most alerts Quiet floods of alerts can let sound before it's quiet. */
         const val MAX_FLOOD_COUNT = 10
+        /** The longest a flood can be counted over, or a lull wait: a minute. */
+        const val MAX_FLOOD_SECONDS = 60
+        /** The oldest a message can be and still be new: 10 minutes, past which it's history anyway. */
+        const val MAX_CATCH_UP_MINUTES = 10
     }
 }
 

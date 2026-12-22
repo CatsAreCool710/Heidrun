@@ -39,6 +39,56 @@ class SoundGateTest {
 
     private val old = 5 * 60_000L
 
+    /** What was agreed, and what every other test here runs with unless it says otherwise. */
+    @Test
+    fun theDefaultsAreAsAgreed() {
+        val d = SoundGateSettings()
+        assertTrue(d.enabled)
+        assertEquals(250L, d.soundGapMs)
+        assertEquals(250L, d.alertGapMs)
+        assertTrue(d.quietFloods)
+        assertEquals(3, d.floodCount)
+        assertEquals(10_000L, d.floodWindowMs)
+        assertEquals(5_000L, d.floodLullMs)
+        assertEquals(CatchUpSound.ONE, d.catchUp)
+        assertEquals(2 * 60_000L, d.catchUpAgeMs)
+        // Settings start the same, so a new install and one from before the settings behave alike.
+        assertEquals(d, SoundChoices().gate)
+        assertEquals(d, gate.settings)
+    }
+
+    @Test
+    fun withTheLimitOffEverythingSounds() {
+        gate.settings = SoundGateSettings(enabled = false)
+        assertTrue((0..20).all { soundAt(it.toLong()) })
+        assertTrue((0..20).all { alertAt(100L + it) })
+        assertTrue((0..20).all { alertAt(200L + it, ageMs = old) })
+        assertEquals(0, gate.heldBack)
+    }
+
+    @Test
+    fun whenCatchingUpStartsAndAFloodsLengthAndLullAreSet() {
+        gate.settings = SoundGateSettings(catchUpAgeMs = 10 * 60_000L)
+        assertTrue(alertAt(0, ageMs = old))
+        assertTrue(alertAt(300, ageMs = old))
+        gate.reset()
+        // Three within 3 seconds; once those are past, the next sounds.
+        gate.settings = SoundGateSettings(floodWindowMs = 3_000L)
+        assertTrue(alertAt(0))
+        assertTrue(alertAt(300))
+        assertTrue(alertAt(600))
+        assertTrue(alertAt(3_700))
+        gate.reset()
+        // Quiet until a lull of a second.
+        gate.settings = SoundGateSettings(floodLullMs = 1_000L)
+        assertTrue(alertAt(0))
+        assertTrue(alertAt(300))
+        assertTrue(alertAt(600))
+        assertFalse(alertAt(900))
+        assertFalse(alertAt(1_800))
+        assertTrue(alertAt(2_900))
+    }
+
     @Test
     fun messageAndEventSoundsAreSpacedOut() {
         assertTrue(soundAt(0))
@@ -132,10 +182,10 @@ class SoundGateTest {
 
     @Test
     fun twoMinutesOldIsStillNew() {
-        assertTrue(alertAt(0, ageMs = SoundGate.CATCH_UP_AGE_MS))
-        assertTrue(alertAt(300, ageMs = SoundGate.CATCH_UP_AGE_MS))
-        assertTrue(alertAt(600, ageMs = SoundGate.CATCH_UP_AGE_MS + 1))
-        assertFalse(alertAt(900, ageMs = SoundGate.CATCH_UP_AGE_MS + 1))
+        assertTrue(alertAt(0, ageMs = SoundGateSettings().catchUpAgeMs))
+        assertTrue(alertAt(300, ageMs = SoundGateSettings().catchUpAgeMs))
+        assertTrue(alertAt(600, ageMs = SoundGateSettings().catchUpAgeMs + 1))
+        assertFalse(alertAt(900, ageMs = SoundGateSettings().catchUpAgeMs + 1))
     }
 
     @Test

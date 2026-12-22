@@ -26,8 +26,9 @@ enum class CatchUpSound { ONE, NONE, EVERY }
 /**
  * How the [SoundGate] spaces sounds out: [soundGapMs] between message and event sounds and
  * [alertGapMs] between mentions and private messages, 0 for no gap; with [quietFloods], quiet
- * after [floodCount] mentions and private messages in [SoundGate.FLOOD_WINDOW_MS]; and what
- * [catchUp] sounds.
+ * after [floodCount] mentions and private messages in [floodWindowMs], until none has come for
+ * [floodLullMs]; and what [catchUp] sounds, for one more than [catchUpAgeMs] old. Not [enabled],
+ * it holds nothing back.
  */
 data class SoundGateSettings(
     val soundGapMs: Long = 250L,
@@ -35,6 +36,10 @@ data class SoundGateSettings(
     val quietFloods: Boolean = true,
     val floodCount: Int = 3,
     val catchUp: CatchUpSound = CatchUpSound.ONE,
+    val enabled: Boolean = true,
+    val catchUpAgeMs: Long = 2 * 60_000L,
+    val floodWindowMs: Long = 10_000L,
+    val floodLullMs: Long = 5_000L,
 )
 
 /**
@@ -43,11 +48,12 @@ data class SoundGateSettings(
  *
  * - Message and event sounds: after one plays, others are held back for the gap.
  * - Mentions and private messages have a gap of their own, so a join can't hold one back.
- * - After [SoundGateSettings.floodCount] of them in [FLOOD_WINDOW_MS], the rest are quiet until
- *   none has come for [FLOOD_LULL_MS].
- * - One more than [CATCH_UP_AGE_MS] old when it arrives is catching up: the first of a catch-up
- *   sounds, the rest of it, on every network, are quiet. A catch-up ends once none has come for
- *   [CATCH_UP_END_MS]. One said just now still sounds meanwhile.
+ * - After [SoundGateSettings.floodCount] of them in [SoundGateSettings.floodWindowMs], the rest
+ *   are quiet until none has come for [SoundGateSettings.floodLullMs].
+ * - One more than [SoundGateSettings.catchUpAgeMs] old when it arrives is catching up: the first
+ *   of a catch-up sounds, the rest of it, on every network, are quiet. A catch-up ends once none
+ *   has come for [CATCH_UP_END_MS]. One said just now still sounds meanwhile.
+ * - With [SoundGateSettings.enabled] off, nothing is held back.
  *
  * Each answer is for one event's sound and vibration together, asked once. The clock is the one
  * that counts the phone's sleep and never goes back, so a clock set back can't hold sounds.
@@ -65,7 +71,7 @@ class SoundGate(private val clock: () -> Long) {
 
     private var lastSoundAt: Long? = null
     private var lastAlertAt: Long? = null
-    /** When each mention or private message that sounded did, in the last [FLOOD_WINDOW_MS]. */
+    /** When each mention or private message that sounded did, in the last [SoundGateSettings.floodWindowMs]. */
     private val alertsPlayed = ArrayDeque<Long>()
     private var flooding = false
     /** When the last mention or private message came, whether it sounded or not. */
@@ -81,6 +87,7 @@ class SoundGate(private val clock: () -> Long) {
     @Synchronized
     fun sound(peek: Boolean = false): Verdict {
         val now = now()
+        if (!settings.enabled) return PLAY
         val gap = settings.soundGapMs
         if (gap > 0 && lastSoundAt?.let { now - it < gap } == true) return held(TOO_SOON, peek)
         if (!peek) lastSoundAt = now
@@ -95,8 +102,9 @@ class SoundGate(private val clock: () -> Long) {
     fun alert(ageMs: Long? = null, peek: Boolean = false): Verdict {
         val now = now()
         val s = settings
+        if (!s.enabled) return PLAY
         // A flood ends with a lull: none, sounded or not, for a while. Then they count afresh.
-        val lull = lastAlertSeenAt?.let { now - it >= FLOOD_LULL_MS } ?: true
+        val lull = lastAlertSeenAt?.let { now - it >= s.floodLullMs } ?: true
         val floodEnds = flooding && lull
         val floodingNow = flooding && !lull
         if (!peek) {
@@ -104,7 +112,7 @@ class SoundGate(private val clock: () -> Long) {
             flooding = floodingNow
             if (floodEnds) alertsPlayed.clear()
         }
-        if (ageMs != null && ageMs > CATCH_UP_AGE_MS && s.catchUp != CatchUpSound.EVERY) {
+        if (ageMs != null && ageMs > s.catchUpAgeMs && s.catchUp != CatchUpSound.EVERY) {
             val first = lastCatchUpAt?.let { now - it >= CATCH_UP_END_MS } ?: true
             if (!peek) lastCatchUpAt = now
             if (!first || s.catchUp == CatchUpSound.NONE) return held(CATCHING_UP, peek)
@@ -112,8 +120,8 @@ class SoundGate(private val clock: () -> Long) {
         if (s.quietFloods && floodingNow) return held(FLOOD, peek)
         val gap = s.alertGapMs
         if (gap > 0 && lastAlertAt?.let { now - it < gap } == true) return held(TOO_SOON, peek)
-        if (!peek) while (alertsPlayed.isNotEmpty() && now - alertsPlayed.first() >= FLOOD_WINDOW_MS) alertsPlayed.removeFirst()
-        val recent = if (floodEnds) 0 else alertsPlayed.count { now - it < FLOOD_WINDOW_MS }
+        if (!peek) while (alertsPlayed.isNotEmpty() && now - alertsPlayed.first() >= s.floodWindowMs) alertsPlayed.removeFirst()
+        val recent = if (floodEnds) 0 else alertsPlayed.count { now - it < s.floodWindowMs }
         if (s.quietFloods && recent >= s.floodCount.coerceAtLeast(1)) {
             if (!peek) flooding = true
             return held(FLOOD, peek)
@@ -163,16 +171,12 @@ class SoundGate(private val clock: () -> Long) {
     }
 
     companion object {
-        /** A mention or private message older than this when it arrives is catching up. */
-        const val CATCH_UP_AGE_MS = 2 * 60_000L
         /**
          * A catch-up ends when none has come for this long. Long enough to take in a bouncer's
          * playback that starts some seconds after the pushes held while the phone was off, as
          * connecting and logging in take a while; short enough that the next catch-up sounds.
          */
         const val CATCH_UP_END_MS = 30_000L
-        const val FLOOD_WINDOW_MS = 10_000L
-        const val FLOOD_LULL_MS = 5_000L
 
         const val TOO_SOON = "too soon after another"
         const val CATCHING_UP = "catching up"

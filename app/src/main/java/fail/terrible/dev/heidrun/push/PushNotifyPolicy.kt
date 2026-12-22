@@ -53,6 +53,7 @@ object PushNotifyPolicy {
     private const val KEY_DND_PRIVATE = "dnd_private"
     private const val KEY_DND_NICKS = "dnd_nicks"
     private const val KEY_IGNORES = "ignores"
+    private const val KEY_SOUND_GATE = "sound_gate"
 
     /**
      * The gate a pushed message passes through, with the highlight-ignore masks of every
@@ -78,6 +79,8 @@ object PushNotifyPolicy {
         val zncPushText: Boolean = false,
         /** Each network's ignore list, by network id: each entry with what it drops. */
         val ignores: Map<String, Map<String, Set<IgnoreType>>> = emptyMap(),
+        /** How sounds are spaced out, for the sound gate when a push comes with Heidrun not running. */
+        val soundGate: fail.terrible.dev.heidrun.SoundGateSettings = fail.terrible.dev.heidrun.SoundGateSettings(),
     ) {
         /**
          * True when [nick] is on [netId]'s ignore list for [type], as the connection drops what
@@ -162,6 +165,7 @@ object PushNotifyPolicy {
             .putString(KEY_INTENSITY, settings.vibrateIntensity.name)
             .putString(KEY_MASKS, masks.toString())
             .putString(KEY_IGNORES, ignores.toString())
+            .putString(KEY_SOUND_GATE, encodeSoundGate(settings.sounds.gate))
             .putStringSet(KEY_MUTED_BUFFERS, channelPrefs.filterValues { it.muted }.keys.toSet())
             .putString(KEY_MUTED_UNTIL, encodeMutedUntil(
                 channelPrefs.filterValues { it.mutedUntilMs > System.currentTimeMillis() }.mapValues { it.value.mutedUntilMs }
@@ -207,6 +211,32 @@ object PushNotifyPolicy {
         }
     }.getOrDefault(emptyMap())
 
+    private fun encodeSoundGate(g: fail.terrible.dev.heidrun.SoundGateSettings): String = JSONObject()
+        .put("soundGapMs", g.soundGapMs).put("alertGapMs", g.alertGapMs)
+        .put("quietFloods", g.quietFloods).put("floodCount", g.floodCount).put("catchUp", g.catchUp.name)
+        .put("enabled", g.enabled).put("catchUpAgeMs", g.catchUpAgeMs)
+        .put("floodWindowMs", g.floodWindowMs).put("floodLullMs", g.floodLullMs)
+        .put("importantAlways", g.importantAlways)
+        .toString()
+
+    /** The sound gate's settings as kept, each missing or damaged one as the gate starts. */
+    private fun decodeSoundGate(json: String?): fail.terrible.dev.heidrun.SoundGateSettings {
+        val d = fail.terrible.dev.heidrun.SoundGateSettings()
+        val o = runCatching { JSONObject(json.orEmpty()) }.getOrNull() ?: return d
+        return fail.terrible.dev.heidrun.SoundGateSettings(
+            soundGapMs = o.optLong("soundGapMs", d.soundGapMs),
+            alertGapMs = o.optLong("alertGapMs", d.alertGapMs),
+            quietFloods = o.optBoolean("quietFloods", d.quietFloods),
+            floodCount = o.optInt("floodCount", d.floodCount),
+            catchUp = runCatching { fail.terrible.dev.heidrun.CatchUpSound.valueOf(o.optString("catchUp")) }.getOrDefault(d.catchUp),
+            enabled = o.optBoolean("enabled", d.enabled),
+            catchUpAgeMs = o.optLong("catchUpAgeMs", d.catchUpAgeMs),
+            floodWindowMs = o.optLong("floodWindowMs", d.floodWindowMs),
+            floodLullMs = o.optLong("floodLullMs", d.floodLullMs),
+            importantAlways = o.optBoolean("importantAlways", d.importantAlways),
+        )
+    }
+
     private fun encodeMutedUntil(map: Map<String, Long>): String =
         JSONObject().apply { for ((k, v) in map) put(k, v) }.toString()
 
@@ -249,6 +279,7 @@ object PushNotifyPolicy {
             dndAllowPrivate = p.getBoolean(KEY_DND_PRIVATE, false),
             dndAllowNicks = runCatching { p.getStringSet(KEY_DND_NICKS, null)?.toSet() }.getOrNull().orEmpty(),
             ignores = decodeIgnores(p.getString(KEY_IGNORES, null)),
+            soundGate = decodeSoundGate(p.getString(KEY_SOUND_GATE, null)),
         )
     }
 }

@@ -346,6 +346,19 @@ class HexPushServiceTest {
         assertEquals(3, vibrations)
     }
 
+    @Test
+    fun pushesFollowTheSoundSettingsWithHeidrunNotRunning() {
+        // Kept for the push service as Settings keep them: floods aren't quieted.
+        settings({ copy(vibrateOnHighlight = true, sounds = sounds.copy(quietFloods = false)) })
+        var vibrations = 0
+        service.vibrate = { _, _ -> vibrations++ }
+        for (i in 1..5) {
+            push("@msgid=s$i :bob!b@host PRIVMSG #chan$i :me: look $i")
+            pastTheGap()
+        }
+        assertEquals(5, vibrations)
+    }
+
     /** Ignoring [masks] on the network, with their types as /ignore would keep them. */
     private fun ignoring(vararg masks: String, levels: Map<String, Set<fail.terrible.dev.heidrun.data.IgnoreType>> = emptyMap()) =
         PushNotifyPolicy.store(ctx, UiSettings(), listOf(SettingsJson.defaultNetworks().first().copy(

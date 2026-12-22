@@ -59,6 +59,20 @@ class PushNotifyPolicyTest {
         assertTrue(p.muteMasks.isEmpty() && p.mutedBuffers.isEmpty())
         assertTrue(PushNotifyPolicy.bubblesEnabled(ctx))
         assertNull(PushNotifyPolicy.backgroundStream(ctx))
+        assertEquals(fail.terrible.dev.heidrun.SoundGateSettings(), p.soundGate)
+    }
+
+    @Test
+    fun theSoundSpacingIsKeptForPushes() {
+        val sounds = fail.terrible.dev.heidrun.SoundChoices(
+            soundGapMs = 1_000, alertGapMs = 0, quietFloods = false, floodCount = 7, catchUp = fail.terrible.dev.heidrun.CatchUpSound.NONE,
+            limitFloods = false, catchUpMinutes = 5, floodWindowSeconds = 20, floodLullSeconds = 3, importantAlways = false,
+        )
+        PushNotifyPolicy.store(ctx, UiSettings(sounds = sounds), emptyList())
+        assertEquals(sounds.gate, PushNotifyPolicy.read(ctx).soundGate)
+        // Damaged: as the gate starts.
+        ctx.getSharedPreferences("heidrun_push_policy", Context.MODE_PRIVATE).edit().putString("sound_gate", "{ broken").commit()
+        assertEquals(fail.terrible.dev.heidrun.SoundGateSettings(), PushNotifyPolicy.read(ctx).soundGate)
     }
 
     @Test

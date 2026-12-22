@@ -218,6 +218,8 @@ class HexPushService : PushService() {
         // goes by the server's clock where the connection knows it, as the phone's may be wrong.
         // Asked once it's known to be new, so a message the connection notified isn't counted twice.
         val vm = (applicationContext as? fail.terrible.dev.heidrun.HeidrunApp)?.ircViewModelOrNull
+        // With Heidrun not running, nothing has given the gate Settings' spacing: as kept for pushes.
+        if (vm == null) fail.terrible.dev.heidrun.SoundGate.shared.settings = policy.soundGate
         val serverNow = vm?.let { runCatching { it.knownServerNowMs(netId, nowMs) }.getOrNull() } ?: nowMs
         val ageMs = serverTimeMs?.let { (serverNow - it).coerceAtLeast(0L) }
         val gate = lazy {

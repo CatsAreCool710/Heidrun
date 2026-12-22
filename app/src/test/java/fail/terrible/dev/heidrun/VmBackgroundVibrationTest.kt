@@ -23,6 +23,7 @@ import android.app.NotificationManager
 import android.media.AudioManager
 import android.os.Looper
 import org.junit.After
+import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -43,6 +44,14 @@ class VmBackgroundVibrationTest : VmTest() {
     /** Each notification category whose sound Heidrun played for a notification posted silently. */
     private val channelSounds = CopyOnWriteArrayList<String>()
 
+    /** Each test's Android starts with no categories, but the flags saying they're made last the process. */
+    @Before
+    fun noCategoriesYet() {
+        for (name in listOf("channelsReady", "alertChannelsReady")) {
+            NotificationHelper::class.java.getDeclaredField(name).apply { isAccessible = true }.setBoolean(null, false)
+        }
+    }
+
     @After
     fun forget() {
         KeepAliveService.isRunning = false
@@ -55,8 +64,13 @@ class VmBackgroundVibrationTest : VmTest() {
      * Heidrun in the background with Keep the connection alive running, In-app vibration on and
      * the ringer at [ringer], as [settings] has the rest; in #a with alice.
      */
-    private fun inTheBackground(ringer: Int = AudioManager.RINGER_MODE_NORMAL, settings: UiSettings.() -> UiSettings): VmHarness {
-        val h = app { copy(keepAliveInBackground = true, appHapticsEnabled = true).settings() }
+    private fun inTheBackground(
+        ringer: Int = AudioManager.RINGER_MODE_NORMAL,
+        welcome: List<String> = DEFAULT_WELCOME,
+        notifyList: List<String> = emptyList(),
+        settings: UiSettings.() -> UiSettings,
+    ): VmHarness {
+        val h = app(welcome = welcome, profile = { copy(notifyList = notifyList) }) { copy(keepAliveInBackground = true, appHapticsEnabled = true).settings() }
         KeepAliveService.isRunning = true
         h.ctx.getSystemService(AudioManager::class.java).ringerMode = ringer
         h.join("#a", "alice")
@@ -226,5 +240,124 @@ class VmBackgroundVibrationTest : VmTest() {
         h.pastTheSoundGap()
         h.hear(":alice!a@h PRIVMSG #a :hello?")
         assertFalse(vibrations.toString(), "MESSAGE" in vibrations)
+    }
+
+    // ── Event alerts, held back together ──────────────────────────────────────────────────────
+
+    private val both: UiSettings.() -> UiSettings = { copy(appSoundsEnabled = true, appSoundsInBackground = true).vibrating }
+
+    /**
+     * Bob, carol and dave on the notify list and offline, then all three coming online in one
+     * line, as when a netsplit heals, with [settings] as the background switches have them.
+     */
+    private fun threeComeOnline(ringer: Int = AudioManager.RINGER_MODE_NORMAL, settings: UiSettings.() -> UiSettings): VmHarness {
+        val monitor = DEFAULT_WELCOME.map { if (" 005 " in it) ":srv 005 me CHANTYPES=# PREFIX=(ov)@+ MONITOR=100 :are supported" else it }
+        val h = inTheBackground(ringer, monitor, listOf("bob", "carol", "dave")) { copy(notifyListAlerts = true).settings() }
+        h.waitFor { listOf("bob", "carol", "dave").all { it in h.vm.state.value.connections[h.netId]!!.watchOffline } }
+        spacedWide(h)
+        h.hear(":srv 730 me :bob!b@h,carol!c@h,dave!d@h")
+        h.waitFor { h.alerts(AlertEvent.NOTIFY_ONLINE).size == 3 }
+        return h
+    }
+
+    /**
+     * The gate as it starts, its gap longer than the test takes, so nothing it does waits it out
+     * and what was played before it doesn't count.
+     */
+    private fun spacedWide(h: VmHarness) {
+        h.vm.updateSettings { copy(sounds = sounds.copy(soundGapMs = SoundChoices.MAX_GAP_MS)) }
+        h.waitFor { SoundGate.shared.settings.soundGapMs == SoundChoices.MAX_GAP_MS }
+        SoundGate.shared.reset()
+        SoundGate.shared.settings = h.vm.state.value.settings.sounds.gate
+        vibrations.clear()
+        channelSounds.clear()
+    }
+
+    /** The alerts posted for [event], held back or not. */
+    private fun VmHarness.alerts(event: AlertEvent): List<Notification> =
+        shadowOf(ctx.getSystemService(NotificationManager::class.java)).allNotifications
+            .filter { it.channelId.startsWith(event.channelId) }
+
+    /** How many times Heidrun played [sound] itself. */
+    private fun VmHarness.ownSounds(sound: AppSound): Int =
+        synchronized(vm.soundNotes) { vm.soundNotes.count { it.text == sound.name && it.how.startsWith("played") } }
+
+    @Test
+    fun aBurstOfTheNotifyListSoundsAndVibratesOnceWithBothSwitchesOn() {
+        val h = threeComeOnline(settings = both)
+        assertEquals(1, h.ownSounds(AppSound.NOTIFY_ONLINE))
+        assertEquals(listOf("NOTIFY_ONLINE"), vibrations.toList())
+        assertEquals(emptyList<String>(), channelSounds.toList())
+        assertTrue(h.alerts(AlertEvent.NOTIFY_ONLINE).all { it.silent })
+    }
+
+    @Test
+    fun aBurstOfTheNotifyListSoundsOneNotificationWithBothSwitchesOff() {
+        val h = threeComeOnline { this }
+        // All three are posted; Android sounds and vibrates for one, the rest are silent.
+        assertEquals(1, h.alerts(AlertEvent.NOTIFY_ONLINE).count { !it.silent })
+        assertEquals(emptyList<String>(), vibrations.toList())
+        assertEquals(emptyList<String>(), channelSounds.toList())
+    }
+
+    @Test
+    fun aBurstOfTheNotifyListVibratesAndSoundsOnceWithOnlyVibrateOn() {
+        val h = threeComeOnline { vibrating }
+        assertEquals(listOf("NOTIFY_ONLINE"), vibrations.toList())
+        // The category's sound, played by Heidrun as it vibrates itself, once, with the vibration.
+        assertEquals(1, channelSounds.size)
+        assertTrue(h.alerts(AlertEvent.NOTIFY_ONLINE).all { it.silent })
+    }
+
+    @Test
+    fun aBurstOfTheNotifyListSoundsAndVibratesOnceWithOnlySoundsOn() {
+        // On vibrate, the category would vibrate for each, as Heidrun plays the sound.
+        val h = threeComeOnline(AudioManager.RINGER_MODE_VIBRATE) { copy(appSoundsEnabled = true, appSoundsInBackground = true) }
+        assertEquals(1, h.ownSounds(AppSound.NOTIFY_ONLINE))
+        assertEquals(listOf("category"), vibrations.toList())
+        assertTrue(h.alerts(AlertEvent.NOTIFY_ONLINE).all { it.silent })
+    }
+
+    /** Three kills, each notified as Server notices is set, at once. */
+    private fun threeKills(settings: UiSettings.() -> UiSettings): VmHarness {
+        val h = inTheBackground { copy(snoteNotify = setOf(ServerNoteKind.KILL.key)).settings() }
+        spacedWide(h)
+        for (who in listOf("bob", "carol", "dave")) h.server.send(":srv NOTICE me :*** Local kill by oper: $who!x@bad.example (spam)")
+        h.hear(":srv NOTICE me :settled")
+        h.waitFor { h.alerts(AlertEvent.SERVER_NOTICE).size == 3 }
+        return h
+    }
+
+    @Test
+    fun aBurstOfServerNoticesSoundsOneNotificationWithBothSwitchesOff() {
+        val h = threeKills { this }
+        assertEquals(1, h.alerts(AlertEvent.SERVER_NOTICE).count { !it.silent })
+    }
+
+    @Test
+    fun aBurstOfServerNoticesVibratesAndSoundsOnceWithOnlyVibrateOn() {
+        val h = threeKills { vibrating }
+        assertEquals(listOf("SNOTE_ALERT"), vibrations.toList())
+        assertEquals(1, channelSounds.size)
+        assertTrue(h.alerts(AlertEvent.SERVER_NOTICE).all { it.silent })
+    }
+
+    @Test
+    fun aBurstOfInvitesSoundsOnce() {
+        val h = inTheBackground { this }
+        spacedWide(h)
+        for (chan in listOf("#b", "#c", "#d")) h.server.send(":alice!a@h INVITE me $chan")
+        h.hear(":srv NOTICE me :settled")
+        h.waitFor { h.alerts(AlertEvent.INVITED).size == 3 }
+        assertEquals(1, h.alerts(AlertEvent.INVITED).count { !it.silent })
+        // With Heidrun open, with While you're using Heidrun on and its invite sound off, they
+        // notify too: one of them sounds.
+        AppVisibility.isForeground = true
+        AppVisibility.isActivityStarted = true
+        spacedWide(h)
+        for (chan in listOf("#e", "#f", "#g")) h.server.send(":alice!a@h INVITE me $chan")
+        h.hear(":srv NOTICE me :settled")
+        h.waitFor { h.alerts(AlertEvent.INVITED).size == 6 }
+        assertEquals(2, h.alerts(AlertEvent.INVITED).count { !it.silent })
     }
 }

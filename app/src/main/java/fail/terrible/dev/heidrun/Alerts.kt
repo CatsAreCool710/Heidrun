@@ -70,8 +70,10 @@ internal enum class AlertEvent(
  * the sound to the caller, where it sounds for more than this alert; [sounded] says the caller's
  * has just played, so the notification is silent, and [buzzed] that it has vibrated, so the
  * notification doesn't (see [vibratesInBackground]). [notify] false posts no notification, as one
- * was posted for it already, by a push. Returns whether it was said aloud, so its line in a
- * buffer isn't read too.
+ * was posted for it already, by a push. [gate] is the sound gate's one answer for the event, for
+ * Heidrun's sound and vibration and the notification's alike, so they're held back together; a
+ * caller that plays the sound itself passes the answer it plays by. A notification held back is
+ * still posted, silently. Returns whether it was said aloud, so its line in a buffer isn't read too.
  */
 internal fun IrcViewModel.alert(
     event: AlertEvent,
@@ -86,10 +88,13 @@ internal fun IrcViewModel.alert(
     sounded: Boolean = false,
     buzzed: Boolean = false,
     notify: Boolean = true,
+    gate: () -> SoundGate.Verdict = { event.sound?.let { askSoundGate(it) } ?: SoundGate.PLAY },
 ): Boolean {
     var said = false
+    // Asked once, and only when something would sound or vibrate.
+    val verdict = lazy(gate)
     if (AppVisibility.isForeground) {
-        if (inAppSound) event.sound?.let { playAppSound(it, detail) }
+        if (inAppSound) event.sound?.let { playAppSound(it, detail, gate = { verdict.value }) }
         // The sound alone doesn't say who or where. With Announce mentions from other buffers on,
         // the screen reader says it too, as it does mentions, when its buffer isn't on screen;
         // being kicked always, as that line is otherwise read only with event lines read aloud.
@@ -107,7 +112,9 @@ internal fun IrcViewModel.alert(
             (buffer == null || !isBufferMuted(bufKey(netId, buffer)))
         ) {
             val played = sounded || inAppSound && s.appSoundsEnabled && event.sound?.let { it.toggle !in s.appSoundsOff } == true
-            runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = played) }
+            // Its own sound otherwise, held back with the gate's answer as Heidrun's would be.
+            val held = !played && !verdict.value.sound
+            runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = played || held) }
         }
         return said
     }
@@ -118,16 +125,15 @@ internal fun IrcViewModel.alert(
     val sound = event.sound
     val ownSound = inAppSound && sound != null && backgroundSoundsOn()
     val ownHaptic = inAppSound && sound != null && vibratesInBackground(sound) && !dndHoldsSound(sound, detail)
-    // Asked once, for Heidrun's sound and vibration and the category's sound alike.
-    val verdict = lazy { askSoundGate(sound!!) }
     if (ownSound || ownHaptic) playAppSound(sound!!, detail, gate = { verdict.value })
     val felt = buzzed || ownHaptic
     // Silent for Heidrun's sound, but vibrating as Android would have for it, unless Heidrun
-    // vibrated itself. Its sound still plays without Heidrun's, unless the gate held it back.
+    // vibrated itself. Its sound still plays without Heidrun's, by Android or as Heidrun vibrates.
+    // Whatever of it sounds or vibrates is held back with Heidrun's, by the same answer.
     val heard = ownSound || sounded
-    val held = ownHaptic && !heard && !verdict.value.sound
     if (notify) runCatching {
-        notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = heard || held, vibrate = heard && !felt, ownVibration = felt)
+        val held = (!heard || !felt) && !verdict.value.sound
+        notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = heard || held, vibrate = heard && !felt && !held, ownVibration = felt)
     }
     return false
 }

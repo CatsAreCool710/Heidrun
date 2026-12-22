@@ -149,9 +149,10 @@ internal fun IrcViewModel.syncSilence(netId: String) {
 /**
  * A MONITOR status change: tracks presence for the notify list and alerts when someone known
  * to be offline comes online. True when this is the first status of a notify list nick on this
- * connection.
+ * connection. [gate] is the sound gate's answer the status line's sound plays by, so the
+ * notification is held back with it.
  */
-internal fun IrcViewModel.onWatchedStatus(netId: String, nick: String, online: Boolean): Boolean {
+internal fun IrcViewModel.onWatchedStatus(netId: String, nick: String, online: Boolean, gate: () -> SoundGate.Verdict = { SoundGate.PLAY }): Boolean {
     val fold = casefoldText(netId, nick)
     val before = _state.value.connections[netId]
     val wasOffline = before?.watchOffline?.contains(fold) == true
@@ -177,6 +178,7 @@ internal fun IrcViewModel.onWatchedStatus(netId: String, nick: String, online: B
         inAppSound = false,
         sounded = playsInBackground(if (online) AppSound.NOTIFY_ONLINE else AppSound.NOTIFY_OFFLINE),
         buzzed = vibratesInBackground(if (online) AppSound.NOTIFY_ONLINE else AppSound.NOTIFY_OFFLINE),
+        gate = gate,
     )
     return false
 }

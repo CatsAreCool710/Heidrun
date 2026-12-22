@@ -234,13 +234,16 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
 
         is IrcEvent.MonitorStatus -> {
             scriptEvent(if (ev.online) "NOTIFY" else "UNOTIFY", netId, "", ev.nick)
+            val sound = if (ev.online) AppSound.NOTIFY_ONLINE else AppSound.NOTIFY_OFFLINE
+            // One answer from the sound gate, for the sound and the notification alike.
+            val verdict = lazy { askSoundGate(sound) }
             // The first status of a notify list nick on a connection only fills in its presence.
-            if (onWatchedStatus(netId, ev.nick, ev.online)) return
+            if (onWatchedStatus(netId, ev.nick, ev.online, gate = { verdict.value })) return
             // MONITOR: a watched nick came online or went offline.
             // Show a brief status line in the server buffer (and PM buffer if open).
             val statusLine = if (ev.online) "*** " + appContext.getString(R.string.vm_ev_monitor_online, ev.nick) else "*** " + appContext.getString(R.string.vm_ev_monitor_offline, ev.nick)
             val serverKey = serverKey(netId)
-            playAppSound(if (ev.online) AppSound.NOTIFY_ONLINE else AppSound.NOTIFY_OFFLINE, ev.nick)
+            playAppSound(sound, ev.nick, gate = { verdict.value })
             append(serverKey, from = null, text = statusLine, doNotify = false, isLocal = true, timeMs = ev.timeMs)
             // Also show in the PM buffer for that nick, if it exists.
             val pmKey = resolveBufferKey(netId, ev.nick)

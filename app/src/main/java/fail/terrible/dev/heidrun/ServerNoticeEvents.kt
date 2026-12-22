@@ -79,7 +79,9 @@ internal fun IrcViewModel.onServerNote(netId: String, note: ServerNote) {
     val sound = note.kind.sound
     val label = appContext.getString(note.kind.labelRes)
     val wantSound = key in s.snoteSound && !isBufferMuted(serverKey(netId))
-    if (wantSound) playAppSound(sound, label)
+    // One answer from the sound gate, for the sound and the notification alike.
+    val verdict = lazy { askSoundGate(sound) }
+    if (wantSound) playAppSound(sound, label, gate = { verdict.value })
     else noteSound(sound.name, if (key !in s.snoteSound) "not played: $key's sound is off in Server notices" else "not played: the server buffer is muted")
     if (key in s.snoteNotify) {
         // Whether the sound just played, so the notification needn't sound too, and whether it
@@ -96,6 +98,7 @@ internal fun IrcViewModel.onServerNote(netId: String, note: ServerNote) {
             inAppSound = false,
             sounded = sounded,
             buzzed = buzzed,
+            gate = { verdict.value },
         )
     }
 }

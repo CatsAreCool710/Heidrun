@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">La red se borra de este teléfono, con sus contraseñas guardadas, claves de cifrado y certificado de cliente. Sus registros y el historial guardado se quedan. No se puede deshacer.</string>
     <string name="network_tls_on">TLS activado</string>
     <string name="network_tls_off">TLS desactivado</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Protección contra avalanchas de sonidos</string>
+    <string name="sound_flood_on">Activado</string>
+    <string name="sound_flood_off">Desactivado</string>
+    <string name="setting_limit_sound_floods">Limitar avalanchas de sonidos</string>
+    <string name="setting_limit_sound_floods_desc">Espacia los sonidos, silencia las avalanchas de menciones y mensajes privados, y suena una sola vez al ponerte al día con mensajes perdidos, según lo de abajo. Desactivado, suenan y vibran todos, salvo el mismo sonido dos veces en un cuarto de segundo.</string>
+    <string name="sound_flood_catching_up">Ponerse al día</string>
+    <string name="setting_catch_up_sound">Al ponerte al día con mensajes perdidos</string>
+    <string name="catch_up_one">Un sonido</string>
+    <string name="catch_up_none">Sin sonido</string>
+    <string name="catch_up_every">Un sonido por mensaje</string>
+    <string name="setting_catch_up_sound_desc">Una mención o mensaje privado que llega con más antigüedad que «Contar como perdido después de», como uno retenido mientras el teléfono estaba apagado, es de ponerse al día. Un sonido: el primero suena y vibra, y el resto se notifican sin sonido ni vibración. Sin sonido: todos así. Un sonido por mensaje: cada uno suena, como los nuevos. Un mensaje enviado mientras tanto sigue sonando.</string>
+    <string name="setting_catch_up_after">Contar como perdido después de</string>
+    <string name="setting_catch_up_after_desc">Qué antigüedad tiene que tener una mención o mensaje privado al llegar, según el reloj del servidor, para contar como perdido.</string>
+    <string name="setting_sound_gap">Tiempo entre sonidos</string>
+    <string name="setting_sound_gap_desc">Tras el sonido de un mensaje o evento, los demás dentro de este tiempo se omiten para que no se amontonen. Los eventos importantes suenan igual, con Reproducir siempre los eventos importantes activado.</string>
+    <string name="setting_alert_gap">Tiempo entre menciones y mensajes privados</string>
+    <string name="setting_alert_gap_desc">Tras sonar una mención o mensaje privado, otro dentro de este tiempo se notifica sin sonido ni vibración. Se cuenta aparte de los demás sonidos, para que un evento no ocupe su lugar.</string>
+    <string name="setting_important_sounds">Reproducir siempre los eventos importantes</string>
+    <string name="setting_important_sounds_desc">Sesión iniciada, inicio de sesión fallido, cifrado activado y desactivado, una transferencia de archivo terminada o fallida, ser expulsado o vetado, un canal al que no puedes entrar, una conexión fallida y un mensaje no enviado suenan por poco que pase desde otro sonido. Desactivado, esperan el Tiempo entre sonidos como los demás.</string>
+    <string name="sound_flood_alerts">Avalanchas de menciones y mensajes privados</string>
+    <string name="setting_quiet_floods">Silenciar avalanchas de avisos</string>
+    <string name="setting_quiet_floods_desc">Cuando llegan muchas menciones y mensajes privados a la vez, el resto se notifica sin sonido ni vibración hasta que haya una pausa.</string>
+    <string name="setting_flood_count">Avisos antes de silenciar</string>
+    <string name="setting_flood_count_desc">Cuántas menciones y mensajes privados suenan dentro del tiempo de abajo antes de silenciar el resto.</string>
+    <string name="setting_flood_window">Contados en</string>
+    <string name="setting_flood_lull">Pausa antes de que vuelva el sonido</string>
+    <string name="setting_flood_lull_desc">El sonido y la vibración vuelven cuando no ha llegado ninguna mención ni mensaje privado durante este tiempo.</string>
 </resources>

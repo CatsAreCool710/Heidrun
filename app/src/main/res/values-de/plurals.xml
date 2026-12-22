@@ -88,4 +88,16 @@
         <item quantity="one">%1$d geteilte Datei nach %2$s hochladen?</item>
         <item quantity="other">%1$d geteilte Dateien nach %2$s hochladen?</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="one">%1$d Millisekunde</item>
+        <item quantity="other">%1$d Millisekunden</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="one">%1$d Sekunde</item>
+        <item quantity="other">%1$d Sekunden</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="one">%1$d Minute</item>
+        <item quantity="other">%1$d Minuten</item>
+    </plurals>
 </resources>

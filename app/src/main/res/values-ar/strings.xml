@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">تُحذف الشبكة من هذا الهاتف، مع كلمات المرور المحفوظة ومفاتيح التشفير وشهادة العميل. تبقى سجلاتها والتاريخ المحفوظ. لا يمكن التراجع عن ذلك.</string>
     <string name="network_tls_on">TLS مفعّل</string>
     <string name="network_tls_off">TLS معطّل</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">الحماية من سيل الأصوات</string>
+    <string name="sound_flood_on">تشغيل</string>
+    <string name="sound_flood_off">إيقاف</string>
+    <string name="setting_limit_sound_floods">الحد من سيل الأصوات</string>
+    <string name="setting_limit_sound_floods_desc">يباعد بين الأصوات، ويُسكت سيل الإشارات والرسائل الخاصة، ويُصدر صوتًا واحدًا عند متابعة الرسائل الفائتة، كما هو مضبوط أدناه. عند إيقافه، يُشغَّل كل صوت واهتزاز، إلا الصوت نفسه مرتين خلال ربع ثانية.</string>
+    <string name="sound_flood_catching_up">متابعة ما فاتك</string>
+    <string name="setting_catch_up_sound">عند متابعة الرسائل الفائتة</string>
+    <string name="catch_up_one">صوت واحد</string>
+    <string name="catch_up_none">بلا صوت</string>
+    <string name="catch_up_every">صوت لكل رسالة</string>
+    <string name="setting_catch_up_sound_desc">الإشارة أو الرسالة الخاصة التي تصل وعمرها أكبر من «اعتبارها فائتة بعد»، مثل رسالة احتُجزت وهاتفك مطفأ، هي مما تتابعه. صوت واحد: الأولى تُصدر صوتًا واهتزازًا، والبقية تُعرض بلا صوت ولا اهتزاز. بلا صوت: كلها كذلك. صوت لكل رسالة: كل واحدة تُصدر صوتًا كالرسائل الجديدة. الرسالة المرسلة في أثناء ذلك تُصدر صوتًا.</string>
+    <string name="setting_catch_up_after">اعتبارها فائتة بعد</string>
+    <string name="setting_catch_up_after_desc">كم يكون عمر الإشارة أو الرسالة الخاصة عند وصولها، بحسب ساعة الخادم، قبل أن تُعد فائتة.</string>
+    <string name="setting_sound_gap">الوقت بين الأصوات</string>
+    <string name="setting_sound_gap_desc">بعد صوت رسالة أو حدث، تُترك الأصوات الأخرى خلال هذا الوقت حتى لا تتراكم. الأحداث المهمة تُشغَّل مع تفعيل «تشغيل الأحداث المهمة دائمًا».</string>
+    <string name="setting_alert_gap">الوقت بين الإشارات والرسائل الخاصة</string>
+    <string name="setting_alert_gap_desc">بعد صوت إشارة أو رسالة خاصة، تُعرض أخرى خلال هذا الوقت بلا صوت ولا اهتزاز. يُحسب منفصلًا عن الأصوات الأخرى، فلا يأخذ حدثٌ مكانها.</string>
+    <string name="setting_important_sounds">تشغيل الأحداث المهمة دائمًا</string>
+    <string name="setting_important_sounds_desc">تسجيل الدخول وفشله، وتشغيل التشفير وإيقافه، واكتمال نقل ملف أو فشله، وطردك أو حظرك، وقناة لا يمكنك دخولها، وفشل الاتصال، ورسالة لم تُرسل، تُشغَّل مهما قرب وقتها من صوت آخر. عند إيقافه، تنتظر «الوقت بين الأصوات» كالبقية.</string>
+    <string name="sound_flood_alerts">سيل الإشارات والرسائل الخاصة</string>
+    <string name="setting_quiet_floods">إسكات سيل التنبيهات</string>
+    <string name="setting_quiet_floods_desc">عندما تصل إشارات ورسائل خاصة كثيرة دفعة واحدة، تُعرض البقية بلا صوت ولا اهتزاز حتى تهدأ.</string>
+    <string name="setting_flood_count">التنبيهات قبل الإسكات</string>
+    <string name="setting_flood_count_desc">كم إشارة ورسالة خاصة تُصدر صوتًا خلال المدة أدناه قبل أن تُسكت البقية.</string>
+    <string name="setting_flood_window">تُحسب خلال</string>
+    <string name="setting_flood_lull">الهدوء قبل عودة الصوت</string>
+    <string name="setting_flood_lull_desc">يعود الصوت والاهتزاز بعد ألا تصل أي إشارة أو رسالة خاصة لهذه المدة.</string>
 </resources>

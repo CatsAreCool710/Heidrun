@@ -110,4 +110,19 @@
         <item quantity="many">¿Subir %1$d archivos compartidos a %2$s?</item>
         <item quantity="other">¿Subir %1$d archivos compartidos a %2$s?</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="one">%1$d milisegundo</item>
+        <item quantity="many">%1$d milisegundos</item>
+        <item quantity="other">%1$d milisegundos</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="many">%1$d segundos</item>
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minutos</item>
+        <item quantity="other">%1$d minutos</item>
+    </plurals>
 </resources>

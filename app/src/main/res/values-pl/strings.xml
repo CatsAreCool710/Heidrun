@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">Sieć zostanie usunięta z tego telefonu razem z zapisanymi hasłami, kluczami szyfrowania i certyfikatem klienta. Jej logi i zachowana historia zostają. Nie można tego cofnąć.</string>
     <string name="network_tls_on">TLS włączony</string>
     <string name="network_tls_off">TLS wyłączony</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Ochrona przed zalewem dźwięków</string>
+    <string name="sound_flood_on">Włączone</string>
+    <string name="sound_flood_off">Wyłączone</string>
+    <string name="setting_limit_sound_floods">Ograniczaj zalew dźwięków</string>
+    <string name="setting_limit_sound_floods_desc">Rozkłada dźwięki w czasie, wycisza zalew wzmianek i prywatnych wiadomości i odtwarza jeden dźwięk przy nadrabianiu przegapionych wiadomości, jak ustawiono poniżej. Wyłączone: grają wszystkie dźwięki i wibracje, oprócz tego samego dźwięku dwa razy w ciągu ćwierć sekundy.</string>
+    <string name="sound_flood_catching_up">Nadrabianie</string>
+    <string name="setting_catch_up_sound">Przy nadrabianiu przegapionych wiadomości</string>
+    <string name="catch_up_one">Jeden dźwięk</string>
+    <string name="catch_up_none">Bez dźwięku</string>
+    <string name="catch_up_every">Dźwięk dla każdej wiadomości</string>
+    <string name="setting_catch_up_sound_desc">Wzmianka lub prywatna wiadomość, która w chwili nadejścia jest starsza niż „Uznaj za przegapione po”, na przykład wstrzymana, gdy telefon był wyłączony, jest nadrabiana. Jeden dźwięk: pierwsza gra i wibruje, a reszta jest powiadamiana bez dźwięku i wibracji. Bez dźwięku: wszystkie tak. Dźwięk dla każdej wiadomości: każda gra jak nowe. Wiadomość wysłana w tym czasie nadal gra.</string>
+    <string name="setting_catch_up_after">Uznaj za przegapione po</string>
+    <string name="setting_catch_up_after_desc">Jak stara według zegara serwera musi być wzmianka lub prywatna wiadomość w chwili nadejścia, by uznać ją za przegapioną.</string>
+    <string name="setting_sound_gap">Czas między dźwiękami</string>
+    <string name="setting_sound_gap_desc">Po dźwięku wiadomości lub zdarzenia inne w tym czasie są pomijane, żeby się nie nakładały. Ważne zdarzenia i tak grają, gdy Zawsze odtwarzaj ważne zdarzenia jest włączone.</string>
+    <string name="setting_alert_gap">Czas między wzmiankami i prywatnymi wiadomościami</string>
+    <string name="setting_alert_gap_desc">Po dźwięku wzmianki lub prywatnej wiadomości następna w tym czasie jest powiadamiana bez dźwięku i wibracji. Liczone osobno od innych dźwięków, żeby zdarzenie nie zajęło jej miejsca.</string>
+    <string name="setting_important_sounds">Zawsze odtwarzaj ważne zdarzenia</string>
+    <string name="setting_important_sounds_desc">Zalogowanie, nieudane logowanie, włączenie i wyłączenie szyfrowania, ukończony lub nieudany przesył pliku, wyrzucenie lub zbanowanie, kanał, do którego nie możesz dołączyć, nieudane połączenie i niewysłana wiadomość grają nawet tuż po innym dźwięku. Wyłączone: czekają na Czas między dźwiękami jak reszta.</string>
+    <string name="sound_flood_alerts">Zalew wzmianek i prywatnych wiadomości</string>
+    <string name="setting_quiet_floods">Wyciszaj zalew alertów</string>
+    <string name="setting_quiet_floods_desc">Gdy naraz przychodzi wiele wzmianek i prywatnych wiadomości, reszta jest powiadamiana bez dźwięku i wibracji, aż zrobi się spokojniej.</string>
+    <string name="setting_flood_count">Alerty przed wyciszeniem</string>
+    <string name="setting_flood_count_desc">Ile wzmianek i prywatnych wiadomości gra w czasie poniżej, zanim reszta zostanie wyciszona.</string>
+    <string name="setting_flood_window">Liczone w ciągu</string>
+    <string name="setting_flood_lull">Cisza przed powrotem dźwięku</string>
+    <string name="setting_flood_lull_desc">Dźwięk i wibracje wracają, gdy przez tyle czasu nie przyjdzie żadna wzmianka ani prywatna wiadomość.</string>
 </resources>

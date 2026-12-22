@@ -67,4 +67,13 @@
     <plurals name="share_confirm_title">
         <item quantity="other">共有された %1$d 件のファイルを %2$s にアップロードしますか?</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="other">%1$d ミリ秒</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="other">%1$d 分</item>
+    </plurals>
 </resources>

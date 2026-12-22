@@ -88,4 +88,16 @@
         <item quantity="one">Paylaşılan %1$d dosya %2$s için yüklensin mi?</item>
         <item quantity="other">Paylaşılan %1$d dosya %2$s için yüklensin mi?</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="one">%1$d milisaniye</item>
+        <item quantity="other">%1$d milisaniye</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="one">%1$d saniye</item>
+        <item quantity="other">%1$d saniye</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="one">%1$d dakika</item>
+        <item quantity="other">%1$d dakika</item>
+    </plurals>
 </resources>

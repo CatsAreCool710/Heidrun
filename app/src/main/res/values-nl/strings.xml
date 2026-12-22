@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">Het netwerk wordt van deze telefoon verwijderd, met zijn opgeslagen wachtwoorden, versleutelingssleutels en clientcertificaat. Zijn logs en bewaarde geschiedenis blijven. Dit kan niet ongedaan worden.</string>
     <string name="network_tls_on">TLS aan</string>
     <string name="network_tls_off">TLS uit</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Bescherming tegen geluidsvloeden</string>
+    <string name="sound_flood_on">Aan</string>
+    <string name="sound_flood_off">Uit</string>
+    <string name="setting_limit_sound_floods">Geluidsvloeden beperken</string>
+    <string name="setting_limit_sound_floods_desc">Spreidt geluiden, maakt vloeden van vermeldingen en privéberichten stil en speelt één geluid bij het inhalen van gemiste berichten, zoals hieronder ingesteld. Uit speelt elk geluid en elke trilling, behalve hetzelfde geluid twee keer binnen een kwart seconde.</string>
+    <string name="sound_flood_catching_up">Inhalen</string>
+    <string name="setting_catch_up_sound">Bij het inhalen van gemiste berichten</string>
+    <string name="catch_up_one">Eén geluid</string>
+    <string name="catch_up_none">Geen geluid</string>
+    <string name="catch_up_every">Een geluid per bericht</string>
+    <string name="setting_catch_up_sound_desc">Een vermelding of privébericht dat bij aankomst ouder is dan Als gemist na, zoals een bericht dat werd vastgehouden terwijl je telefoon uit stond, wordt ingehaald. Eén geluid: het eerste klinkt en trilt, de rest wordt zonder geluid en trilling gemeld. Geen geluid: allemaal zo. Een geluid per bericht: elk klinkt, zoals nieuwe. Een bericht dat intussen wordt gestuurd, klinkt gewoon.</string>
+    <string name="setting_catch_up_after">Als gemist na</string>
+    <string name="setting_catch_up_after_desc">Hoe oud een vermelding of privébericht bij aankomst volgens de klok van de server is voordat het als gemist telt.</string>
+    <string name="setting_sound_gap">Tijd tussen geluiden</string>
+    <string name="setting_sound_gap_desc">Na het geluid van een bericht of gebeurtenis worden andere binnen deze tijd overgeslagen, zodat ze zich niet opstapelen. Belangrijke gebeurtenissen klinken toch, met Belangrijke gebeurtenissen altijd afspelen aan.</string>
+    <string name="setting_alert_gap">Tijd tussen vermeldingen en privéberichten</string>
+    <string name="setting_alert_gap_desc">Nadat een vermelding of privébericht heeft geklonken, wordt een volgende binnen deze tijd zonder geluid en trilling gemeld. Apart van andere geluiden geteld, zodat een gebeurtenis niet zijn plaats inneemt.</string>
+    <string name="setting_important_sounds">Belangrijke gebeurtenissen altijd afspelen</string>
+    <string name="setting_important_sounds_desc">Ingelogd, inloggen mislukt, versleuteling aan en uit, een bestandsoverdracht klaar of mislukt, gekickt of verbannen worden, een kanaal waar je niet in kunt, een mislukte verbinding en een niet verzonden bericht klinken hoe kort ze ook na een ander geluid komen. Uit wachten ze de Tijd tussen geluiden af, zoals de rest.</string>
+    <string name="sound_flood_alerts">Vloeden van vermeldingen en privéberichten</string>
+    <string name="setting_quiet_floods">Meldingsvloeden stil maken</string>
+    <string name="setting_quiet_floods_desc">Als er veel vermeldingen en privéberichten tegelijk komen, wordt de rest zonder geluid en trilling gemeld tot het rustig wordt.</string>
+    <string name="setting_flood_count">Meldingen voor het stil wordt</string>
+    <string name="setting_flood_count_desc">Hoeveel vermeldingen en privéberichten binnen de tijd hieronder klinken voordat de rest stil is.</string>
+    <string name="setting_flood_window">Geteld binnen</string>
+    <string name="setting_flood_lull">Stilte voor het geluid terugkomt</string>
+    <string name="setting_flood_lull_desc">Geluid en trilling komen terug als er zo lang geen vermelding of privébericht is gekomen.</string>
 </resources>

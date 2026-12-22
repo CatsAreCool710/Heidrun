@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">A hálózat törlődik erről a telefonról a mentett jelszavaival, titkosítási kulcsaival és kliens-tanúsítványával együtt. A naplói és a megőrzött előzmények megmaradnak. Nem vonható vissza.</string>
     <string name="network_tls_on">TLS be</string>
     <string name="network_tls_off">TLS ki</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Hangáradat elleni védelem</string>
+    <string name="sound_flood_on">Be</string>
+    <string name="sound_flood_off">Ki</string>
+    <string name="setting_limit_sound_floods">Hangáradatok korlátozása</string>
+    <string name="setting_limit_sound_floods_desc">Széthúzza a hangokat, elnémítja az említések és privát üzenetek áradatát, és egyszer szól, amikor a lemaradt üzeneteket pótolod, ahogy lent beállítod. Kikapcsolva minden hang és rezgés megszólal, kivéve ugyanazt a hangot kétszer egy negyed másodpercen belül.</string>
+    <string name="sound_flood_catching_up">Pótlás</string>
+    <string name="setting_catch_up_sound">Lemaradt üzenetek pótlásakor</string>
+    <string name="catch_up_one">Egy hang</string>
+    <string name="catch_up_none">Nincs hang</string>
+    <string name="catch_up_every">Hang minden üzenetnél</string>
+    <string name="setting_catch_up_sound_desc">Az az említés vagy privát üzenet, amely érkezéskor régebbi a „Lemaradtnak számít ennyi után” értéknél, például amit a telefonod kikapcsolt állapota alatt tartottak vissza, pótlásnak számít. Egy hang: az első szól és rezeg, a többi hang és rezgés nélkül jelenik meg. Nincs hang: mind így. Hang minden üzenetnél: mindegyik szól, mint az újak. A közben küldött üzenet ugyanúgy szól.</string>
+    <string name="setting_catch_up_after">Lemaradtnak számít ennyi után</string>
+    <string name="setting_catch_up_after_desc">Milyen régi legyen egy említés vagy privát üzenet érkezéskor a szerver órája szerint, hogy lemaradtnak számítson.</string>
+    <string name="setting_sound_gap">Hangok közötti idő</string>
+    <string name="setting_sound_gap_desc">Egy üzenet vagy esemény hangja után az ezen időn belüli többi kimarad, hogy ne halmozódjanak. A fontos események így is szólnak, ha a Fontos események mindig szólnak be van kapcsolva.</string>
+    <string name="setting_alert_gap">Említések és privát üzenetek közötti idő</string>
+    <string name="setting_alert_gap_desc">Egy említés vagy privát üzenet hangja után az ezen időn belüli következő hang és rezgés nélkül jelenik meg. A többi hangtól külön számolódik, így egy esemény nem veheti el a helyét.</string>
+    <string name="setting_important_sounds">Fontos események mindig szólnak</string>
+    <string name="setting_important_sounds_desc">A bejelentkezés, a sikertelen bejelentkezés, a titkosítás be- és kikapcsolása, egy kész vagy sikertelen fájlátvitel, a kirúgás vagy kitiltás, egy csatorna, amelyhez nem csatlakozhatsz, a sikertelen kapcsolódás és az el nem küldött üzenet akkor is szól, ha közvetlenül egy másik hang után jön. Kikapcsolva ezek is kivárják a Hangok közötti időt.</string>
+    <string name="sound_flood_alerts">Említések és privát üzenetek áradata</string>
+    <string name="setting_quiet_floods">Riasztásáradatok elnémítása</string>
+    <string name="setting_quiet_floods_desc">Ha sok említés és privát üzenet érkezik egyszerre, a többi hang és rezgés nélkül jelenik meg, amíg el nem csendesedik.</string>
+    <string name="setting_flood_count">Riasztások az elnémítás előtt</string>
+    <string name="setting_flood_count_desc">Hány említés és privát üzenet szól a lenti időn belül, mielőtt a többi elnémul.</string>
+    <string name="setting_flood_window">Ennyi időn belül számolva</string>
+    <string name="setting_flood_lull">Csend, mielőtt a hang visszatér</string>
+    <string name="setting_flood_lull_desc">A hang és a rezgés visszatér, ha ennyi ideig nem jött említés vagy privát üzenet.</string>
 </resources>

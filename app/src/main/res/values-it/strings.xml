@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">La rete viene eliminata da questo telefono, con le password salvate, le chiavi di cifratura e il certificato client. I suoi log e la cronologia conservata restano. Non si può annullare.</string>
     <string name="network_tls_on">TLS attivo</string>
     <string name="network_tls_off">TLS disattivo</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Protezione dalle valanghe di suoni</string>
+    <string name="sound_flood_on">Attivato</string>
+    <string name="sound_flood_off">Disattivato</string>
+    <string name="setting_limit_sound_floods">Limita le valanghe di suoni</string>
+    <string name="setting_limit_sound_floods_desc">Distanzia i suoni, silenzia le valanghe di menzioni e messaggi privati, e suona una volta sola quando recuperi i messaggi persi, come impostato sotto. Disattivato, ogni suono e vibrazione viene riprodotto, tranne lo stesso suono due volte in un quarto di secondo.</string>
+    <string name="sound_flood_catching_up">Recupero</string>
+    <string name="setting_catch_up_sound">Quando recuperi messaggi persi</string>
+    <string name="catch_up_one">Un suono</string>
+    <string name="catch_up_none">Nessun suono</string>
+    <string name="catch_up_every">Un suono per messaggio</string>
+    <string name="setting_catch_up_sound_desc">Una menzione o un messaggio privato più vecchio di «Considera perso dopo» quando arriva, come uno trattenuto mentre il telefono era spento, è da recuperare. Un suono: il primo suona e vibra, gli altri sono notificati senza suono né vibrazione. Nessun suono: tutti così. Un suono per messaggio: ognuno suona, come i nuovi. Un messaggio inviato nel frattempo suona comunque.</string>
+    <string name="setting_catch_up_after">Considera perso dopo</string>
+    <string name="setting_catch_up_after_desc">Quanto deve essere vecchia una menzione o un messaggio privato all\'arrivo, secondo l\'orologio del server, per contare come perso.</string>
+    <string name="setting_sound_gap">Tempo tra i suoni</string>
+    <string name="setting_sound_gap_desc">Dopo il suono di un messaggio o di un evento, gli altri entro questo tempo vengono saltati, così non si accumulano. Gli eventi importanti suonano comunque, con Riproduci sempre gli eventi importanti attivo.</string>
+    <string name="setting_alert_gap">Tempo tra menzioni e messaggi privati</string>
+    <string name="setting_alert_gap_desc">Dopo il suono di una menzione o di un messaggio privato, un altro entro questo tempo è notificato senza suono né vibrazione. Contato a parte dagli altri suoni, così un evento non prende il suo posto.</string>
+    <string name="setting_important_sounds">Riproduci sempre gli eventi importanti</string>
+    <string name="setting_important_sounds_desc">Accesso effettuato, accesso non riuscito, crittografia attivata e disattivata, un trasferimento di file completato o non riuscito, essere espulso o bannato, un canale in cui non puoi entrare, una connessione non riuscita e un messaggio non inviato suonano anche subito dopo un altro suono. Disattivato, aspettano il Tempo tra i suoni come gli altri.</string>
+    <string name="sound_flood_alerts">Valanghe di menzioni e messaggi privati</string>
+    <string name="setting_quiet_floods">Silenzia le valanghe di avvisi</string>
+    <string name="setting_quiet_floods_desc">Quando arrivano molte menzioni e messaggi privati insieme, gli altri sono notificati senza suono né vibrazione finché non c\'è una pausa.</string>
+    <string name="setting_flood_count">Avvisi prima del silenzio</string>
+    <string name="setting_flood_count_desc">Quante menzioni e messaggi privati suonano entro il tempo sotto prima che gli altri tacciano.</string>
+    <string name="setting_flood_window">Contati entro</string>
+    <string name="setting_flood_lull">Pausa prima che torni il suono</string>
+    <string name="setting_flood_lull_desc">Suono e vibrazione tornano quando per questo tempo non è arrivata nessuna menzione né messaggio privato.</string>
 </resources>

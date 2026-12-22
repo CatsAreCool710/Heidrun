@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">A rede é excluída deste telefone, com as senhas salvas, as chaves de criptografia e o certificado de cliente. Os registros e o histórico salvo ficam. Não pode ser desfeito.</string>
     <string name="network_tls_on">TLS ativado</string>
     <string name="network_tls_off">TLS desativado</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Proteção contra enxurradas de sons</string>
+    <string name="sound_flood_on">Ativado</string>
+    <string name="sound_flood_off">Desativado</string>
+    <string name="setting_limit_sound_floods">Limitar enxurradas de sons</string>
+    <string name="setting_limit_sound_floods_desc">Espaça os sons, silencia enxurradas de menções e mensagens privadas e toca um só som quando você recupera mensagens perdidas, como definido abaixo. Desativado, todo som e vibração toca, exceto o mesmo som duas vezes em um quarto de segundo.</string>
+    <string name="sound_flood_catching_up">Recuperação</string>
+    <string name="setting_catch_up_sound">Ao recuperar mensagens perdidas</string>
+    <string name="catch_up_one">Um som</string>
+    <string name="catch_up_none">Sem som</string>
+    <string name="catch_up_every">Um som por mensagem</string>
+    <string name="setting_catch_up_sound_desc">Uma menção ou mensagem privada mais antiga que "Contar como perdida após" ao chegar, como uma retida enquanto o celular estava desligado, é recuperada. Um som: a primeira toca e vibra, e as demais são notificadas sem som nem vibração. Sem som: todas assim. Um som por mensagem: cada uma toca, como as novas. Uma mensagem enviada nesse meio-tempo ainda toca.</string>
+    <string name="setting_catch_up_after">Contar como perdida após</string>
+    <string name="setting_catch_up_after_desc">Quão antiga uma menção ou mensagem privada precisa estar ao chegar, pelo relógio do servidor, para contar como perdida.</string>
+    <string name="setting_sound_gap">Tempo entre sons</string>
+    <string name="setting_sound_gap_desc">Depois do som de uma mensagem ou evento, os outros dentro desse tempo são pulados, para não se acumularem. Eventos importantes tocam mesmo assim, com Sempre tocar eventos importantes ativado.</string>
+    <string name="setting_alert_gap">Tempo entre menções e mensagens privadas</string>
+    <string name="setting_alert_gap_desc">Depois que uma menção ou mensagem privada toca, outra dentro desse tempo é notificada sem som nem vibração. Contado à parte dos outros sons, para que um evento não tome o lugar dela.</string>
+    <string name="setting_important_sounds">Sempre tocar eventos importantes</string>
+    <string name="setting_important_sounds_desc">Login feito, falha no login, criptografia ativada e desativada, uma transferência de arquivo concluída ou com falha, ser expulso ou banido, um canal em que você não pode entrar, uma conexão com falha e uma mensagem não enviada tocam mesmo logo depois de outro som. Desativado, esperam o Tempo entre sons como os demais.</string>
+    <string name="sound_flood_alerts">Enxurradas de menções e mensagens privadas</string>
+    <string name="setting_quiet_floods">Silenciar enxurradas de alertas</string>
+    <string name="setting_quiet_floods_desc">Quando chegam muitas menções e mensagens privadas de uma vez, as demais são notificadas sem som nem vibração até haver uma pausa.</string>
+    <string name="setting_flood_count">Alertas antes de silenciar</string>
+    <string name="setting_flood_count_desc">Quantas menções e mensagens privadas tocam dentro do tempo abaixo antes de as demais ficarem em silêncio.</string>
+    <string name="setting_flood_window">Contados em</string>
+    <string name="setting_flood_lull">Pausa antes de o som voltar</string>
+    <string name="setting_flood_lull_desc">Som e vibração voltam quando nenhuma menção nem mensagem privada chega por esse tempo.</string>
 </resources>

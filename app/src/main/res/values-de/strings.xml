@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">Das Netzwerk wird mit seinen gespeicherten Passwörtern, Verschlüsselungsschlüsseln und dem Client-Zertifikat von diesem Telefon gelöscht. Seine Protokolle und der gespeicherte Verlauf bleiben. Das lässt sich nicht rückgängig machen.</string>
     <string name="network_tls_on">TLS an</string>
     <string name="network_tls_off">TLS aus</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Schutz vor Tonfluten</string>
+    <string name="sound_flood_on">An</string>
+    <string name="sound_flood_off">Aus</string>
+    <string name="setting_limit_sound_floods">Tonfluten begrenzen</string>
+    <string name="setting_limit_sound_floods_desc">Verteilt Töne zeitlich, dämpft Fluten von Erwähnungen und privaten Nachrichten und spielt beim Nachholen verpasster Nachrichten nur einen Ton, wie unten eingestellt. Aus spielt jeder Ton und jede Vibration, außer derselbe Ton zweimal innerhalb einer Viertelsekunde.</string>
+    <string name="sound_flood_catching_up">Nachholen</string>
+    <string name="setting_catch_up_sound">Beim Nachholen verpasster Nachrichten</string>
+    <string name="catch_up_one">Ein Ton</string>
+    <string name="catch_up_none">Kein Ton</string>
+    <string name="catch_up_every">Ein Ton pro Nachricht</string>
+    <string name="setting_catch_up_sound_desc">Eine Erwähnung oder private Nachricht, die beim Eintreffen älter ist als „Als verpasst nach“, etwa eine, die zurückgehalten wurde, während dein Telefon aus war, wird nachgeholt. Ein Ton: Die erste klingt und vibriert, die übrigen werden ohne Ton und Vibration gemeldet. Kein Ton: alle so. Ein Ton pro Nachricht: Jede klingt wie neue. Eine Nachricht, die währenddessen geschickt wird, klingt trotzdem.</string>
+    <string name="setting_catch_up_after">Als verpasst nach</string>
+    <string name="setting_catch_up_after_desc">Wie alt eine Erwähnung oder private Nachricht nach der Uhr des Servers beim Eintreffen sein muss, damit sie als verpasst gilt.</string>
+    <string name="setting_sound_gap">Zeit zwischen Tönen</string>
+    <string name="setting_sound_gap_desc">Nach dem Ton einer Nachricht oder eines Ereignisses werden andere innerhalb dieser Zeit ausgelassen, damit sie sich nicht stapeln. Wichtige Ereignisse spielen trotzdem, wenn „Wichtige Ereignisse immer spielen“ an ist.</string>
+    <string name="setting_alert_gap">Zeit zwischen Erwähnungen und privaten Nachrichten</string>
+    <string name="setting_alert_gap_desc">Nachdem eine Erwähnung oder private Nachricht geklungen hat, wird eine weitere innerhalb dieser Zeit ohne Ton und Vibration gemeldet. Getrennt von anderen Tönen gezählt, damit kein Ereignis ihren Platz einnimmt.</string>
+    <string name="setting_important_sounds">Wichtige Ereignisse immer spielen</string>
+    <string name="setting_important_sounds_desc">Eingeloggt, Login fehlgeschlagen, Verschlüsselung an und aus, eine Dateiübertragung fertig oder fehlgeschlagen, gekickt oder gebannt werden, ein Kanal, dem du nicht beitreten kannst, eine fehlgeschlagene Verbindung und eine nicht gesendete Nachricht spielen, egal wie kurz nach einem anderen Ton. Aus warten sie wie die übrigen die Zeit zwischen Tönen ab.</string>
+    <string name="sound_flood_alerts">Fluten von Erwähnungen und privaten Nachrichten</string>
+    <string name="setting_quiet_floods">Hinweisfluten dämpfen</string>
+    <string name="setting_quiet_floods_desc">Wenn viele Erwähnungen und private Nachrichten auf einmal kommen, werden die übrigen ohne Ton und Vibration gemeldet, bis es ruhiger wird.</string>
+    <string name="setting_flood_count">Hinweise bis zur Stille</string>
+    <string name="setting_flood_count_desc">Wie viele Erwähnungen und private Nachrichten innerhalb der Zeit darunter klingen, bevor die übrigen still sind.</string>
+    <string name="setting_flood_window">Gezählt innerhalb von</string>
+    <string name="setting_flood_lull">Ruhe, bevor der Ton zurückkommt</string>
+    <string name="setting_flood_lull_desc">Ton und Vibration kommen zurück, sobald so lange keine Erwähnung oder private Nachricht gekommen ist.</string>
 </resources>

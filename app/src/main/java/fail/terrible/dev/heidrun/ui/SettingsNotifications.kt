@@ -411,6 +411,17 @@ if (!onePage && (s.appSoundsEnabled || s.appHapticsEnabled)) {
         item(key = "sound_group_" + page.name) { SoundGroupButton(page, sounds, s, onUpdate) { onOpenGroup(page) } }
     }
 }
+// How sounds are spaced out, shown with In-app sounds off too, as notification sounds follow it.
+// On one page, its page follows this one.
+if (!onePage) item(key = "sound_flood_open") {
+    CountsButton(
+        title = stringResource(R.string.sound_flood_title),
+        counts = stringResource(if (s.sounds.limitFloods) R.string.sound_flood_on else R.string.sound_flood_off),
+        onOpen = { onOpenGroup(SettingsCategory.SOUND_FLOOD) },
+        actions = emptyList(),
+        targetKey = SettingsCategory.SOUND_FLOOD.openerKey,
+    )
+}
 }
 
 /**

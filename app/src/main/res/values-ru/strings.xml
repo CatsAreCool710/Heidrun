@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">Сеть будет удалена с этого телефона вместе с сохранёнными паролями, ключами шифрования и клиентским сертификатом. Её журналы и сохранённая история останутся. Это нельзя отменить.</string>
     <string name="network_tls_on">TLS включён</string>
     <string name="network_tls_off">TLS выключен</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Защита от лавины звуков</string>
+    <string name="sound_flood_on">Вкл.</string>
+    <string name="sound_flood_off">Выкл.</string>
+    <string name="setting_limit_sound_floods">Ограничивать лавины звуков</string>
+    <string name="setting_limit_sound_floods_desc">Разносит звуки по времени, приглушает лавины упоминаний и личных сообщений и даёт один звук, когда вы наверстываете пропущенные сообщения, как задано ниже. Если выключено, играют все звуки и вибрации, кроме одного и того же звука дважды за четверть секунды.</string>
+    <string name="sound_flood_catching_up">Наверстать пропущенное</string>
+    <string name="setting_catch_up_sound">Когда наверстываете пропущенные сообщения</string>
+    <string name="catch_up_one">Один звук</string>
+    <string name="catch_up_none">Без звука</string>
+    <string name="catch_up_every">Звук для каждого сообщения</string>
+    <string name="setting_catch_up_sound_desc">Упоминание или личное сообщение, которое приходит старше, чем «Считать пропущенным через», например задержанное, пока телефон был выключен, считается пропущенным. Один звук: первое звучит и вибрирует, остальные приходят без звука и вибрации. Без звука: все так. Звук для каждого сообщения: каждое звучит, как новые. Сообщение, отправленное в это время, всё равно звучит.</string>
+    <string name="setting_catch_up_after">Считать пропущенным через</string>
+    <string name="setting_catch_up_after_desc">Насколько старым по часам сервера должно быть упоминание или личное сообщение при получении, чтобы считаться пропущенным.</string>
+    <string name="setting_sound_gap">Время между звуками</string>
+    <string name="setting_sound_gap_desc">После звука сообщения или события другие звуки в течение этого времени пропускаются, чтобы не накладываться. Важные события всё равно звучат, если включено «Всегда воспроизводить важные события».</string>
+    <string name="setting_alert_gap">Время между упоминаниями и личными сообщениями</string>
+    <string name="setting_alert_gap_desc">После звука упоминания или личного сообщения следующее в течение этого времени приходит без звука и вибрации. Считается отдельно от других звуков, чтобы событие не заняло его место.</string>
+    <string name="setting_important_sounds">Всегда воспроизводить важные события</string>
+    <string name="setting_important_sounds_desc">Вход в учётную запись, неудачный вход, включение и выключение шифрования, завершённая или неудачная передача файла, когда вас выгнали или забанили, канал, в который нельзя войти, неудачное подключение и неотправленное сообщение звучат даже сразу после другого звука. Если выключено, они ждут «Время между звуками», как остальные.</string>
+    <string name="sound_flood_alerts">Лавины упоминаний и личных сообщений</string>
+    <string name="setting_quiet_floods">Приглушать лавины оповещений</string>
+    <string name="setting_quiet_floods_desc">Когда сразу приходит много упоминаний и личных сообщений, остальные приходят без звука и вибрации, пока не наступит затишье.</string>
+    <string name="setting_flood_count">Оповещений до тишины</string>
+    <string name="setting_flood_count_desc">Сколько упоминаний и личных сообщений звучит за время ниже, прежде чем остальные стихнут.</string>
+    <string name="setting_flood_window">Считать за</string>
+    <string name="setting_flood_lull">Затишье до возвращения звука</string>
+    <string name="setting_flood_lull_desc">Звук и вибрация возвращаются, когда столько времени не было ни упоминаний, ни личных сообщений.</string>
 </resources>

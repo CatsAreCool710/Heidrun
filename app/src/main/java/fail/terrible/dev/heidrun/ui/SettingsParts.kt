@@ -604,6 +604,8 @@ enum class SettingsCategory(
     SOUNDS_CONNECTION(R.string.sound_group_connection, R.string.sound_group_connection, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_NOTIFY_FILES(R.string.sound_group_notify_files, R.string.sound_group_notify_files, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_SNOTES(R.string.sound_group_snotes, R.string.sound_group_snotes, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    // How sounds are spaced out and floods quieted, a page opened from In-app sounds.
+    SOUND_FLOOD(R.string.sound_flood_title, R.string.sound_flood_title, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     // System info's parts, by how much they tell, each a page opened from System info.
     SYSINFO_LITTLE(R.string.sysinfo_group_little, R.string.sysinfo_group_little, Icons.Filled.Info, parent = SYSINFO),
     SYSINFO_REVEALING(R.string.sysinfo_group_revealing, R.string.sysinfo_group_revealing, Icons.Filled.Info, parent = SYSINFO),
@@ -623,6 +625,7 @@ internal val SettingsCategory.openerKey: String? get() = when {
     this == SettingsCategory.SNOTES -> "snote_open"
     this == SettingsCategory.KEPT_HISTORY -> "kept_history_open"
     this == SettingsCategory.SPEECH_LEVELS -> "speech_levels_open"
+    this == SettingsCategory.SOUND_FLOOD -> "sound_flood_open"
     parent == SettingsCategory.SOUNDS -> "sound_group_$name"
     parent == SettingsCategory.SYSINFO -> "sysinfo_open_$name"
     parent == SettingsCategory.SNOTES -> "snote_open_$name"
@@ -797,6 +800,8 @@ internal object SettingTargets {
     val logging = SettingTarget(SettingsCategory.LOGGING, "set_74")
     val sysinfo = SettingTarget(SettingsCategory.SYSINFO, "sysinfo_enabled")
     val nowPlaying = SettingTarget(SettingsCategory.EXTRAS, "np_enabled")
+    val limitSoundFloods = SettingTarget(SettingsCategory.SOUND_FLOOD, "limit_sound_floods")
+    val quietFloods = SettingTarget(SettingsCategory.SOUND_FLOOD, "quiet_floods")
 }
 
 /**

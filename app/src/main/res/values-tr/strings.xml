@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">Ağ, kayıtlı parolaları, şifreleme anahtarları ve istemci sertifikasıyla birlikte bu telefondan silinir. Günlükleri ve saklanan geçmişi kalır. Geri alınamaz.</string>
     <string name="network_tls_on">TLS açık</string>
     <string name="network_tls_off">TLS kapalı</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Ses seline karşı koruma</string>
+    <string name="sound_flood_on">Açık</string>
+    <string name="sound_flood_off">Kapalı</string>
+    <string name="setting_limit_sound_floods">Ses sellerini sınırla</string>
+    <string name="setting_limit_sound_floods_desc">Sesleri aralıklı çalar, bahsedilme ve özel mesaj sellerini susturur ve kaçırılan mesajlara yetişirken tek ses çalar; ayarlar aşağıdadır. Kapalıyken aynı sesin çeyrek saniye içinde iki kez çalması dışında her ses ve titreşim çalar.</string>
+    <string name="sound_flood_catching_up">Yetişme</string>
+    <string name="setting_catch_up_sound">Kaçırılan mesajlara yetişirken</string>
+    <string name="catch_up_one">Tek ses</string>
+    <string name="catch_up_none">Ses yok</string>
+    <string name="catch_up_every">Her mesaja bir ses</string>
+    <string name="setting_catch_up_sound_desc">Geldiğinde Kaçırılmış sayılma süresinden eski olan bir bahsedilme ya da özel mesaj, örneğin telefonunuz kapalıyken bekletilen bir mesaj, yetişilecek mesaj sayılır. Tek ses: ilki çalar ve titreşir, kalanlar ses ve titreşim olmadan bildirilir. Ses yok: hepsi böyle bildirilir. Her mesaja bir ses: her biri yeni mesajlar gibi çalar. Bu sırada gönderilen bir mesaj yine çalar.</string>
+    <string name="setting_catch_up_after">Kaçırılmış sayılma süresi</string>
+    <string name="setting_catch_up_after_desc">Bir bahsedilme ya da özel mesajın, sunucunun saatine göre geldiğinde ne kadar eski olunca kaçırılmış sayılacağı.</string>
+    <string name="setting_sound_gap">Sesler arası süre</string>
+    <string name="setting_sound_gap_desc">Bir mesaj ya da olay sesinden sonra bu süre içindeki diğer sesler üst üste binmesin diye atlanır. Önemli olaylar, Önemli olayları her zaman çal açıkken yine çalar.</string>
+    <string name="setting_alert_gap">Bahsedilmeler ve özel mesajlar arası süre</string>
+    <string name="setting_alert_gap_desc">Bir bahsedilme ya da özel mesaj çaldıktan sonra bu süre içindeki bir sonraki ses ve titreşim olmadan bildirilir. Diğer seslerden ayrı sayılır, böylece bir olay onun yerini almaz.</string>
+    <string name="setting_important_sounds">Önemli olayları her zaman çal</string>
+    <string name="setting_important_sounds_desc">Giriş yapıldı, giriş başarısız, şifreleme açık ve kapalı, tamamlanan ya da başarısız bir dosya aktarımı, atılmanız ya da yasaklanmanız, katılamadığınız bir kanal, başarısız bir bağlantı ve gönderilemeyen bir mesaj, başka bir sesin hemen ardından gelse de çalar. Kapalıyken diğerleri gibi Sesler arası süreyi bekler.</string>
+    <string name="sound_flood_alerts">Bahsedilme ve özel mesaj selleri</string>
+    <string name="setting_quiet_floods">Uyarı sellerini sustur</string>
+    <string name="setting_quiet_floods_desc">Aynı anda çok sayıda bahsedilme ve özel mesaj geldiğinde, sakinleşene kadar kalanlar ses ve titreşim olmadan bildirilir.</string>
+    <string name="setting_flood_count">Susmadan önceki uyarılar</string>
+    <string name="setting_flood_count_desc">Aşağıdaki süre içinde kaç bahsedilme ve özel mesajın çalacağı; sonrakiler susar.</string>
+    <string name="setting_flood_window">Sayılan süre</string>
+    <string name="setting_flood_lull">Ses dönmeden önceki sessizlik</string>
+    <string name="setting_flood_lull_desc">Bu süre boyunca hiç bahsedilme ya da özel mesaj gelmezse ses ve titreşim geri gelir.</string>
 </resources>

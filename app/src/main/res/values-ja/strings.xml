@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">ネットワークが、保存したパスワード、暗号鍵、クライアント証明書とともにこのスマートフォンから削除されます。ログと保存した履歴は残ります。元に戻せません。</string>
     <string name="network_tls_on">TLS オン</string>
     <string name="network_tls_off">TLS オフ</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">サウンドの洪水対策</string>
+    <string name="sound_flood_on">オン</string>
+    <string name="sound_flood_off">オフ</string>
+    <string name="setting_limit_sound_floods">サウンドの洪水を制限</string>
+    <string name="setting_limit_sound_floods_desc">サウンドの間隔を空け、メンションとプライベートメッセージの洪水を静かにし、見逃したメッセージを取り戻すときは一度だけ鳴らします（下の設定どおり）。オフにすると、同じサウンドが4分の1秒以内に2回鳴る場合を除き、すべてのサウンドとバイブが鳴ります。</string>
+    <string name="sound_flood_catching_up">取り戻し</string>
+    <string name="setting_catch_up_sound">見逃したメッセージを取り戻すとき</string>
+    <string name="catch_up_one">1回だけ鳴らす</string>
+    <string name="catch_up_none">鳴らさない</string>
+    <string name="catch_up_every">メッセージごとに鳴らす</string>
+    <string name="setting_catch_up_sound_desc">届いた時点で「見逃し扱いまでの時間」より古いメンションやプライベートメッセージ（電話の電源が切れている間に保留されたものなど）は取り戻しとみなします。1回だけ鳴らす: 最初の1件が鳴ってバイブし、残りはサウンドとバイブなしで通知します。鳴らさない: すべてそうします。メッセージごとに鳴らす: 新しいメッセージと同じく1件ずつ鳴ります。その間に送られたメッセージは鳴ります。</string>
+    <string name="setting_catch_up_after">見逃し扱いまでの時間</string>
+    <string name="setting_catch_up_after_desc">サーバーの時計で、届いた時点でどれだけ古いメンションやプライベートメッセージを見逃しとみなすか。</string>
+    <string name="setting_sound_gap">サウンドの間隔</string>
+    <string name="setting_sound_gap_desc">メッセージやイベントのサウンドの後、この時間内の他のサウンドは省略され、重なりません。「重要なイベントは常に鳴らす」がオンなら、重要なイベントは鳴ります。</string>
+    <string name="setting_alert_gap">メンションとプライベートメッセージの間隔</string>
+    <string name="setting_alert_gap_desc">メンションやプライベートメッセージが鳴った後、この時間内の次の1件はサウンドとバイブなしで通知します。他のサウンドとは別に数えるので、イベントがその代わりになることはありません。</string>
+    <string name="setting_important_sounds">重要なイベントは常に鳴らす</string>
+    <string name="setting_important_sounds_desc">ログイン、ログイン失敗、暗号化のオンとオフ、ファイル転送の完了や失敗、キックやバン、参加できないチャンネル、接続の失敗、送信できなかったメッセージは、他のサウンドの直後でも鳴ります。オフにすると、他と同じくサウンドの間隔を待ちます。</string>
+    <string name="sound_flood_alerts">メンションとプライベートメッセージの洪水</string>
+    <string name="setting_quiet_floods">アラートの洪水を静かにする</string>
+    <string name="setting_quiet_floods_desc">多くのメンションとプライベートメッセージが一度に届いたとき、落ち着くまで残りをサウンドとバイブなしで通知します。</string>
+    <string name="setting_flood_count">静かになるまでのアラート数</string>
+    <string name="setting_flood_count_desc">下の時間内に何件のメンションとプライベートメッセージが鳴ったら、残りを静かにするか。</string>
+    <string name="setting_flood_window">数える時間</string>
+    <string name="setting_flood_lull">サウンドが戻るまでの静けさ</string>
+    <string name="setting_flood_lull_desc">この時間メンションもプライベートメッセージも届かなければ、サウンドとバイブが戻ります。</string>
 </resources>

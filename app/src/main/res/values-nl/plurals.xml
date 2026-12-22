@@ -88,4 +88,16 @@
         <item quantity="one">%1$d gedeeld bestand naar %2$s uploaden?</item>
         <item quantity="other">%1$d gedeelde bestanden naar %2$s uploaden?</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="one">%1$d milliseconde</item>
+        <item quantity="other">%1$d milliseconden</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="one">%1$d seconde</item>
+        <item quantity="other">%1$d seconden</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="one">%1$d minuut</item>
+        <item quantity="other">%1$d minuten</item>
+    </plurals>
 </resources>

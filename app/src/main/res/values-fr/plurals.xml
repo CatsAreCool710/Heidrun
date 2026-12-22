@@ -110,4 +110,19 @@
         <item quantity="many">Envoyer %1$d fichiers partagés vers %2$s ?</item>
         <item quantity="other">Envoyer %1$d fichiers partagés vers %2$s ?</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="one">%1$d milliseconde</item>
+        <item quantity="many">%1$d millisecondes</item>
+        <item quantity="other">%1$d millisecondes</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="one">%1$d seconde</item>
+        <item quantity="many">%1$d secondes</item>
+        <item quantity="other">%1$d secondes</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="many">%1$d minutes</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
 </resources>

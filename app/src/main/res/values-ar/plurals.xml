@@ -180,4 +180,28 @@
         <item quantity="many">رفع الملفات المشاركة (%1$d) إلى %2$s؟</item>
         <item quantity="other">رفع الملفات المشاركة (%1$d) إلى %2$s؟</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="zero">%1$d مللي ثانية</item>
+        <item quantity="one">%1$d مللي ثانية</item>
+        <item quantity="two">%1$d مللي ثانية</item>
+        <item quantity="few">%1$d مللي ثانية</item>
+        <item quantity="many">%1$d مللي ثانية</item>
+        <item quantity="other">%1$d مللي ثانية</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="zero">%1$d ثانية</item>
+        <item quantity="one">%1$d ثانية</item>
+        <item quantity="two">%1$d ثانيتان</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانية</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="zero">%1$d دقيقة</item>
+        <item quantity="one">%1$d دقيقة</item>
+        <item quantity="two">%1$d دقيقتان</item>
+        <item quantity="few">%1$d دقائق</item>
+        <item quantity="many">%1$d دقيقة</item>
+        <item quantity="other">%1$d دقيقة</item>
+    </plurals>
 </resources>

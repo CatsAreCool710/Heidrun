@@ -24,6 +24,7 @@ import fail.terrible.dev.heidrun.data.ThemeMode
 import fail.terrible.dev.heidrun.ui.SETTINGS_SEARCH_INDEX
 import fail.terrible.dev.heidrun.ui.SOUND_GROUPS
 import fail.terrible.dev.heidrun.ui.SearchNeed
+import fail.terrible.dev.heidrun.ui.SettingsCategory
 import fail.terrible.dev.heidrun.ui.need
 import fail.terrible.dev.heidrun.ui.shownWith
 import org.junit.Assert.assertEquals
@@ -66,6 +67,14 @@ class SettingsSearchTest {
             "Notification sounds in the background" to R.string.setting_bg_sound,
             "VERSION reply" to R.string.setting_ctcp_version_reply,
             "Now playing format" to R.string.setting_np_format,
+            "Sound flood protection" to R.string.sound_flood_title,
+            "When catching up on missed messages" to R.string.setting_catch_up_sound,
+            "Count as missed after" to R.string.setting_catch_up_after,
+            "Time between sounds" to R.string.setting_sound_gap,
+            "Time between mentions and private messages" to R.string.setting_alert_gap,
+            "Alerts before going quiet" to R.string.setting_flood_count,
+            "Counted within" to R.string.setting_flood_window,
+            "Lull before sound comes back" to R.string.setting_flood_lull,
         )
         assertEquals(emptyList<String>(), wanted.filterValues { it !in indexed }.keys.toList())
     }
@@ -107,6 +116,18 @@ class SettingsSearchTest {
             assertFalse(shown(res, UiSettings()))
             assertTrue(shown(res, UiSettings(speech = SpeechChoices(inBackground = true))))
         }
+        // Sound flood protection's settings, each on its page, under the switch they need.
+        for (res in listOf(R.string.setting_catch_up_sound, R.string.setting_sound_gap, R.string.setting_alert_gap, R.string.setting_important_sounds, R.string.setting_quiet_floods)) {
+            assertTrue(entry(res).category == SettingsCategory.SOUND_FLOOD)
+            assertTrue(shown(res, UiSettings()))
+            assertFalse(shown(res, UiSettings(sounds = SoundChoices(limitFloods = false))))
+        }
+        for (res in listOf(R.string.setting_flood_count, R.string.setting_flood_window, R.string.setting_flood_lull)) {
+            assertTrue(shown(res, UiSettings()))
+            assertFalse(shown(res, UiSettings(sounds = SoundChoices(quietFloods = false))))
+        }
+        assertFalse(shown(R.string.setting_catch_up_after, UiSettings(sounds = SoundChoices(catchUp = CatchUpSound.EVERY))))
+        assertTrue(shown(R.string.sound_flood_title, UiSettings()))
         // Bubbles are on Android 11 and later only.
         assertTrue(entry(R.string.setting_bubbles).need is SearchNeed.Shown)
     }

@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">该网络及其保存的密码、加密密钥和客户端证书将从此手机中删除。其日志和保留的历史记录会保留。无法撤销。</string>
     <string name="network_tls_on">TLS 已开启</string>
     <string name="network_tls_off">TLS 已关闭</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">声音洪流防护</string>
+    <string name="sound_flood_on">开启</string>
+    <string name="sound_flood_off">关闭</string>
+    <string name="setting_limit_sound_floods">限制声音洪流</string>
+    <string name="setting_limit_sound_floods_desc">让声音彼此间隔，让大量涌来的提及和私信安静下来，并在补看错过的消息时只响一次，按下方的设置。关闭后，所有声音和振动都会播放，只有同一个声音在四分之一秒内的第二次除外。</string>
+    <string name="sound_flood_catching_up">补看</string>
+    <string name="setting_catch_up_sound">补看错过的消息时</string>
+    <string name="catch_up_one">只响一次</string>
+    <string name="catch_up_none">不响</string>
+    <string name="catch_up_every">每条消息都响</string>
+    <string name="setting_catch_up_sound_desc">到达时比“视为错过的时间”更旧的提及或私信（例如手机关机期间被保留的消息）视为补看。只响一次：第一条响铃并振动，其余的通知不带声音和振动。不响：全部如此。每条消息都响：每条都像新消息一样响。在此期间发来的消息仍会响。</string>
+    <string name="setting_catch_up_after">视为错过的时间</string>
+    <string name="setting_catch_up_after_desc">按服务器时钟，提及或私信到达时多旧才视为错过。</string>
+    <string name="setting_sound_gap">声音间隔</string>
+    <string name="setting_sound_gap_desc">消息或事件的声音之后，此时间内的其他声音会被略过，免得叠在一起。开启“总是播放重要事件”时，重要事件仍会播放。</string>
+    <string name="setting_alert_gap">提及和私信的间隔</string>
+    <string name="setting_alert_gap_desc">提及或私信响过之后，此时间内的下一条通知不带声音和振动。与其他声音分开计算，事件不会占用它的位置。</string>
+    <string name="setting_important_sounds">总是播放重要事件</string>
+    <string name="setting_important_sounds_desc">已登录、登录失败、加密开启和关闭、文件传输完成或失败、被踢出或封禁、无法加入的频道、连接失败和消息未发送，即使紧跟在其他声音之后也会播放。关闭后，它们和其余声音一样等待声音间隔。</string>
+    <string name="sound_flood_alerts">大量提及和私信</string>
+    <string name="setting_quiet_floods">让大量提醒安静下来</string>
+    <string name="setting_quiet_floods_desc">一次涌来很多提及和私信时，其余的通知不带声音和振动，直到平静下来。</string>
+    <string name="setting_flood_count">安静前的提醒数</string>
+    <string name="setting_flood_count_desc">在下方时间内有多少条提及和私信会响，之后其余的保持安静。</string>
+    <string name="setting_flood_window">计数时间</string>
+    <string name="setting_flood_lull">声音恢复前的平静时间</string>
+    <string name="setting_flood_lull_desc">这么长时间没有提及或私信，声音和振动就会恢复。</string>
 </resources>

@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">Le réseau est supprimé de ce téléphone, avec ses mots de passe enregistrés, ses clés de chiffrement et son certificat client. Ses journaux et l’historique conservé restent. C’est irréversible.</string>
     <string name="network_tls_on">TLS activé</string>
     <string name="network_tls_off">TLS désactivé</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Protection contre les avalanches de sons</string>
+    <string name="sound_flood_on">Activé</string>
+    <string name="sound_flood_off">Désactivé</string>
+    <string name="setting_limit_sound_floods">Limiter les avalanches de sons</string>
+    <string name="setting_limit_sound_floods_desc">Espace les sons, fait taire les avalanches de mentions et de messages privés, et ne sonne qu\'une fois quand vous rattrapez des messages manqués, comme réglé ci-dessous. Désactivé, chaque son et chaque vibration sont joués, sauf le même son deux fois en un quart de seconde.</string>
+    <string name="sound_flood_catching_up">Rattrapage</string>
+    <string name="setting_catch_up_sound">En rattrapant des messages manqués</string>
+    <string name="catch_up_one">Un son</string>
+    <string name="catch_up_none">Aucun son</string>
+    <string name="catch_up_every">Un son par message</string>
+    <string name="setting_catch_up_sound_desc">Une mention ou un message privé plus ancien que « Compter comme manqué après » à son arrivée, comme un message retenu pendant que votre téléphone était éteint, est rattrapé. Un son : le premier sonne et vibre, les autres sont notifiés sans son ni vibration. Aucun son : tous le sont. Un son par message : chacun sonne, comme les nouveaux. Un message envoyé entre-temps sonne quand même.</string>
+    <string name="setting_catch_up_after">Compter comme manqué après</string>
+    <string name="setting_catch_up_after_desc">L\'âge d\'une mention ou d\'un message privé à son arrivée, selon l\'horloge du serveur, à partir duquel il compte comme manqué.</string>
+    <string name="setting_sound_gap">Temps entre les sons</string>
+    <string name="setting_sound_gap_desc">Après le son d\'un message ou d\'un événement, les autres dans ce délai sont omis, pour qu\'ils ne s\'empilent pas. Les événements importants sonnent quand même, avec Toujours jouer les événements importants activé.</string>
+    <string name="setting_alert_gap">Temps entre les mentions et messages privés</string>
+    <string name="setting_alert_gap_desc">Après le son d\'une mention ou d\'un message privé, un autre dans ce délai est notifié sans son ni vibration. Compté à part des autres sons, pour qu\'un événement ne prenne pas sa place.</string>
+    <string name="setting_important_sounds">Toujours jouer les événements importants</string>
+    <string name="setting_important_sounds_desc">Connexion au compte, échec de connexion, chiffrement activé et désactivé, transfert de fichier terminé ou échoué, être expulsé ou banni, un salon que vous ne pouvez pas rejoindre, une connexion échouée et un message non envoyé sonnent même juste après un autre son. Désactivé, ils attendent le Temps entre les sons comme les autres.</string>
+    <string name="sound_flood_alerts">Avalanches de mentions et messages privés</string>
+    <string name="setting_quiet_floods">Faire taire les avalanches d\'alertes</string>
+    <string name="setting_quiet_floods_desc">Quand beaucoup de mentions et de messages privés arrivent à la fois, les autres sont notifiés sans son ni vibration jusqu\'à une accalmie.</string>
+    <string name="setting_flood_count">Alertes avant le silence</string>
+    <string name="setting_flood_count_desc">Combien de mentions et de messages privés sonnent dans le délai ci-dessous avant que les autres se taisent.</string>
+    <string name="setting_flood_window">Comptées en</string>
+    <string name="setting_flood_lull">Accalmie avant le retour du son</string>
+    <string name="setting_flood_lull_desc">Le son et la vibration reviennent quand aucune mention ni aucun message privé n\'est arrivé pendant ce temps.</string>
 </resources>

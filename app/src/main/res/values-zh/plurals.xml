@@ -67,4 +67,13 @@
     <plurals name="share_confirm_title">
         <item quantity="other">将 %1$d 个共享文件上传到 %2$s？</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="other">%1$d 毫秒</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="other">%1$d 分钟</item>
+    </plurals>
 </resources>

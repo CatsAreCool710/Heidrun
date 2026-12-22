@@ -352,6 +352,29 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "sound vibration notify online offline monitor dcc file offer"),
     SettingsSearchEntry(R.string.sound_group_snotes, SettingsCategory.SOUNDS_SNOTES,
         keywords = "sound vibration server notices snotes oper wallops globops locops operwall"),
+    // Sound flood protection, a page of its own.
+    SettingsSearchEntry(R.string.sound_flood_title, SettingsCategory.SOUND_FLOOD,
+        keywords = "sound vibration flood spam limit gap spacing quiet silent too many"),
+    SettingsSearchEntry(R.string.setting_limit_sound_floods, SettingsCategory.SOUND_FLOOD,
+        descRes = R.string.setting_limit_sound_floods_desc, keywords = "sound vibration flood spam limit protection"),
+    SettingsSearchEntry(R.string.setting_catch_up_sound, SettingsCategory.SOUND_FLOOD,
+        descRes = R.string.setting_catch_up_sound_desc, keywords = "sound vibration catch up missed bouncer playback push phone off backlog"),
+    SettingsSearchEntry(R.string.setting_catch_up_after, SettingsCategory.SOUND_FLOOD,
+        descRes = R.string.setting_catch_up_after_desc, keywords = "sound catch up missed old minutes age"),
+    SettingsSearchEntry(R.string.setting_sound_gap, SettingsCategory.SOUND_FLOOD,
+        descRes = R.string.setting_sound_gap_desc, keywords = "sound time gap spacing between milliseconds seconds delay"),
+    SettingsSearchEntry(R.string.setting_alert_gap, SettingsCategory.SOUND_FLOOD,
+        descRes = R.string.setting_alert_gap_desc, keywords = "sound vibration time gap spacing mention highlight private query"),
+    SettingsSearchEntry(R.string.setting_important_sounds, SettingsCategory.SOUND_FLOOD,
+        descRes = R.string.setting_important_sounds_desc, keywords = "sound important login identified encryption kicked banned transfer failed"),
+    SettingsSearchEntry(R.string.setting_quiet_floods, SettingsCategory.SOUND_FLOOD,
+        descRes = R.string.setting_quiet_floods_desc, keywords = "sound vibration flood quiet silent mention highlight private query spam"),
+    SettingsSearchEntry(R.string.setting_flood_count, SettingsCategory.SOUND_FLOOD,
+        descRes = R.string.setting_flood_count_desc, keywords = "flood alerts how many count quiet"),
+    SettingsSearchEntry(R.string.setting_flood_window, SettingsCategory.SOUND_FLOOD,
+        keywords = "flood seconds window within time"),
+    SettingsSearchEntry(R.string.setting_flood_lull, SettingsCategory.SOUND_FLOOD,
+        descRes = R.string.setting_flood_lull_desc, keywords = "flood lull seconds sound back quiet"),
     SettingsSearchEntry(R.string.vibration_intensity, SettingsCategory.NOTIFICATIONS,
         keywords = "vibrate haptic strength"),
 
@@ -641,7 +664,20 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.setting_timestamp_format to SearchNeed.Shown { it.showTimestamps && it.timeFormat == fail.terrible.dev.heidrun.TimeFormat.CUSTOM },
     R.string.setting_theme_colour to SearchNeed.Shown { it.themeMode !in themesWithTheirOwnColours },
     R.string.setting_bubbles to SearchNeed.Shown { android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R },
+    R.string.setting_catch_up_sound to limitFloodsNeed,
+    R.string.setting_sound_gap to limitFloodsNeed,
+    R.string.setting_alert_gap to limitFloodsNeed,
+    R.string.setting_important_sounds to limitFloodsNeed,
+    R.string.setting_quiet_floods to limitFloodsNeed,
+    // How old counts as missed, only while it changes what sounds.
+    R.string.setting_catch_up_after to SearchNeed.Shown { it.sounds.limitFloods && it.sounds.catchUp != fail.terrible.dev.heidrun.CatchUpSound.EVERY },
+    R.string.setting_flood_count to quietFloodsNeed,
+    R.string.setting_flood_window to quietFloodsNeed,
+    R.string.setting_flood_lull to quietFloodsNeed,
 )
+
+private val limitFloodsNeed get() = SearchNeed.Setting(R.string.setting_limit_sound_floods, SettingTargets.limitSoundFloods) { it.sounds.limitFloods }
+private val quietFloodsNeed get() = SearchNeed.Setting(R.string.setting_quiet_floods, SettingTargets.quietFloods) { it.sounds.limitFloods && it.sounds.quietFloods }
 
 /** Themes with colours of their own, which show no accent colour to pick. */
 private val themesWithTheirOwnColours = setOf(

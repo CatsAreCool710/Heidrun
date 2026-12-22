@@ -133,4 +133,22 @@
         <item quantity="many">Przesłać udostępnione pliki (%1$d) do %2$s?</item>
         <item quantity="other">Przesłać udostępnione pliki (%1$d) do %2$s?</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="one">%1$d milisekunda</item>
+        <item quantity="few">%1$d milisekundy</item>
+        <item quantity="many">%1$d milisekund</item>
+        <item quantity="other">%1$d milisekundy</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="one">%1$d sekunda</item>
+        <item quantity="few">%1$d sekundy</item>
+        <item quantity="many">%1$d sekund</item>
+        <item quantity="other">%1$d sekundy</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="one">%1$d minuta</item>
+        <item quantity="few">%1$d minuty</item>
+        <item quantity="many">%1$d minut</item>
+        <item quantity="other">%1$d minuty</item>
+    </plurals>
 </resources>

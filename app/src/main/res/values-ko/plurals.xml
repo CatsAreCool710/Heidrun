@@ -67,4 +67,13 @@
     <plurals name="share_confirm_title">
         <item quantity="other">공유된 파일 %1$d개를 %2$s에 업로드할까요?</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="other">%1$d밀리초</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="other">%1$d초</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="other">%1$d분</item>
+    </plurals>
 </resources>

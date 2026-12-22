@@ -3843,4 +3843,32 @@
     <string name="network_delete_body">The network, with its saved passwords, encryption keys and client certificate, is deleted from this phone. Its logs and kept history stay. This can\'t be undone.</string>
     <string name="network_tls_on">TLS on</string>
     <string name="network_tls_off">TLS off</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Sound flood protection</string>
+    <string name="sound_flood_on">On</string>
+    <string name="sound_flood_off">Off</string>
+    <string name="setting_limit_sound_floods">Limit floods of sounds</string>
+    <string name="setting_limit_sound_floods_desc">Spaces sounds out, quiets floods of mentions and private messages, and sounds once when you catch up on missed messages, as set below. Off, every sound and vibration plays, except the same sound twice within a quarter of a second.</string>
+    <string name="sound_flood_catching_up">Catching up</string>
+    <string name="setting_catch_up_sound">When catching up on missed messages</string>
+    <string name="catch_up_one">One sound</string>
+    <string name="catch_up_none">No sound</string>
+    <string name="catch_up_every">A sound for each message</string>
+    <string name="setting_catch_up_sound_desc">A mention or private message older than Count as missed after when it arrives, such as one held while your phone was off, is one you\'re catching up on. One sound: the first sounds and vibrates, and the rest are notified without sound and vibration. No sound: all of them are. A sound for each message: each sounds, as new ones do. A message sent meanwhile still sounds.</string>
+    <string name="setting_catch_up_after">Count as missed after</string>
+    <string name="setting_catch_up_after_desc">How old a mention or private message is when it arrives, by the server\'s clock, before it counts as missed.</string>
+    <string name="setting_sound_gap">Time between sounds</string>
+    <string name="setting_sound_gap_desc">After a message or event sound, others within this time are left out, so they don\'t pile up. Important events still play, with Always play important events on.</string>
+    <string name="setting_alert_gap">Time between mentions and private messages</string>
+    <string name="setting_alert_gap_desc">After a mention or private message sounds, another within this time is notified without sound and vibration. Timed apart from other sounds, so an event can\'t take its place.</string>
+    <string name="setting_important_sounds">Always play important events</string>
+    <string name="setting_important_sounds_desc">Logged in, login failed, encryption on and off, a file transfer done or failed, being kicked or banned, a channel you can\'t join, a failed connection and a message not sent play however soon they come after another sound. Off, they wait for Time between sounds like the rest.</string>
+    <string name="sound_flood_alerts">Floods of mentions and private messages</string>
+    <string name="setting_quiet_floods">Quiet floods of alerts</string>
+    <string name="setting_quiet_floods_desc">When many mentions and private messages come at once, the rest are notified without sound and vibration until there\'s a lull.</string>
+    <string name="setting_flood_count">Alerts before going quiet</string>
+    <string name="setting_flood_count_desc">How many mentions and private messages sound within the time below before the rest are quiet.</string>
+    <string name="setting_flood_window">Counted within</string>
+    <string name="setting_flood_lull">Lull before sound comes back</string>
+    <string name="setting_flood_lull_desc">Sound and vibration come back once no mention or private message has come for this long.</string>
 </resources>

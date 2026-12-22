@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">네트워크가 저장된 비밀번호, 암호화 키, 클라이언트 인증서와 함께 이 휴대전화에서 삭제됩니다. 로그와 보관된 기록은 남습니다. 되돌릴 수 없습니다.</string>
     <string name="network_tls_on">TLS 켜짐</string>
     <string name="network_tls_off">TLS 꺼짐</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">소리 폭주 방지</string>
+    <string name="sound_flood_on">켜짐</string>
+    <string name="sound_flood_off">꺼짐</string>
+    <string name="setting_limit_sound_floods">소리 폭주 제한</string>
+    <string name="setting_limit_sound_floods_desc">소리 사이에 간격을 두고, 멘션과 개인 메시지 폭주를 조용히 하며, 놓친 메시지를 따라잡을 때는 한 번만 소리를 냅니다(아래 설정대로). 끄면 같은 소리가 4분의 1초 안에 두 번 나는 경우를 빼고 모든 소리와 진동이 울립니다.</string>
+    <string name="sound_flood_catching_up">따라잡기</string>
+    <string name="setting_catch_up_sound">놓친 메시지를 따라잡을 때</string>
+    <string name="catch_up_one">한 번만 소리</string>
+    <string name="catch_up_none">소리 없음</string>
+    <string name="catch_up_every">메시지마다 소리</string>
+    <string name="setting_catch_up_sound_desc">도착했을 때 \'놓친 메시지로 보는 시간\'보다 오래된 멘션이나 개인 메시지(휴대폰이 꺼져 있는 동안 보류된 메시지 등)는 따라잡기로 봅니다. 한 번만 소리: 첫 메시지만 소리와 진동이 나고 나머지는 소리와 진동 없이 알립니다. 소리 없음: 모두 그렇게 알립니다. 메시지마다 소리: 새 메시지처럼 각각 소리가 납니다. 그 사이에 보낸 메시지는 소리가 납니다.</string>
+    <string name="setting_catch_up_after">놓친 메시지로 보는 시간</string>
+    <string name="setting_catch_up_after_desc">서버 시계 기준으로 도착했을 때 얼마나 오래된 멘션이나 개인 메시지를 놓친 것으로 볼지.</string>
+    <string name="setting_sound_gap">소리 사이 간격</string>
+    <string name="setting_sound_gap_desc">메시지나 이벤트 소리 뒤에 이 시간 안의 다른 소리는 건너뛰어 겹치지 않게 합니다. \'중요한 이벤트는 항상 재생\'이 켜져 있으면 중요한 이벤트는 재생됩니다.</string>
+    <string name="setting_alert_gap">멘션과 개인 메시지 사이 간격</string>
+    <string name="setting_alert_gap_desc">멘션이나 개인 메시지 소리 뒤에 이 시간 안의 다음 메시지는 소리와 진동 없이 알립니다. 다른 소리와 따로 세므로 이벤트가 그 자리를 차지하지 않습니다.</string>
+    <string name="setting_important_sounds">중요한 이벤트는 항상 재생</string>
+    <string name="setting_important_sounds_desc">로그인, 로그인 실패, 암호화 켜짐과 꺼짐, 파일 전송 완료나 실패, 강퇴나 차단, 들어갈 수 없는 채널, 연결 실패, 보내지 못한 메시지는 다른 소리 바로 뒤에도 재생됩니다. 끄면 다른 소리처럼 소리 사이 간격을 기다립니다.</string>
+    <string name="sound_flood_alerts">멘션과 개인 메시지 폭주</string>
+    <string name="setting_quiet_floods">알림 폭주 조용히</string>
+    <string name="setting_quiet_floods_desc">멘션과 개인 메시지가 한꺼번에 많이 오면, 잠잠해질 때까지 나머지는 소리와 진동 없이 알립니다.</string>
+    <string name="setting_flood_count">조용해지기 전 알림 수</string>
+    <string name="setting_flood_count_desc">아래 시간 안에 멘션과 개인 메시지가 몇 개 소리를 낸 뒤 나머지를 조용히 할지.</string>
+    <string name="setting_flood_window">세는 시간</string>
+    <string name="setting_flood_lull">소리가 돌아오기 전 조용한 시간</string>
+    <string name="setting_flood_lull_desc">이 시간 동안 멘션이나 개인 메시지가 오지 않으면 소리와 진동이 돌아옵니다.</string>
 </resources>

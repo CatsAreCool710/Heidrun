@@ -3855,4 +3855,32 @@
     <string name="network_delete_body">Мережу буде видалено з цього телефона разом зі збереженими паролями, ключами шифрування та клієнтським сертифікатом. Її журнали та збережена історія залишаться. Це не можна скасувати.</string>
     <string name="network_tls_on">TLS увімкнено</string>
     <string name="network_tls_off">TLS вимкнено</string>
+    <!-- Sound flood protection, a page of In-app sounds. -->
+    <string name="sound_flood_title">Захист від лавини звуків</string>
+    <string name="sound_flood_on">Увімк.</string>
+    <string name="sound_flood_off">Вимк.</string>
+    <string name="setting_limit_sound_floods">Обмежувати лавини звуків</string>
+    <string name="setting_limit_sound_floods_desc">Рознесує звуки в часі, приглушує лавини згадок і особистих повідомлень і дає один звук, коли ви надолужуєте пропущені повідомлення, як задано нижче. Якщо вимкнено, грають усі звуки й вібрації, крім одного й того самого звуку двічі за чверть секунди.</string>
+    <string name="sound_flood_catching_up">Надолужити пропущене</string>
+    <string name="setting_catch_up_sound">Коли надолужуєте пропущені повідомлення</string>
+    <string name="catch_up_one">Один звук</string>
+    <string name="catch_up_none">Без звуку</string>
+    <string name="catch_up_every">Звук для кожного повідомлення</string>
+    <string name="setting_catch_up_sound_desc">Згадка чи особисте повідомлення, що надходить старшим, ніж «Вважати пропущеним через», наприклад затримане, поки телефон був вимкнений, вважається пропущеним. Один звук: перше звучить і вібрує, решта надходять без звуку й вібрації. Без звуку: усі так. Звук для кожного повідомлення: кожне звучить, як нові. Повідомлення, надіслане тим часом, однаково звучить.</string>
+    <string name="setting_catch_up_after">Вважати пропущеним через</string>
+    <string name="setting_catch_up_after_desc">Наскільки старою за годинником сервера має бути згадка чи особисте повідомлення при отриманні, щоб вважатися пропущеною.</string>
+    <string name="setting_sound_gap">Час між звуками</string>
+    <string name="setting_sound_gap_desc">Після звуку повідомлення чи події інші звуки протягом цього часу пропускаються, щоб не накладатися. Важливі події однаково звучать, якщо ввімкнено «Завжди відтворювати важливі події».</string>
+    <string name="setting_alert_gap">Час між згадками й особистими повідомленнями</string>
+    <string name="setting_alert_gap_desc">Після звуку згадки чи особистого повідомлення наступне протягом цього часу надходить без звуку й вібрації. Рахується окремо від інших звуків, щоб подія не зайняла його місце.</string>
+    <string name="setting_important_sounds">Завжди відтворювати важливі події</string>
+    <string name="setting_important_sounds_desc">Вхід в обліковий запис, невдалий вхід, увімкнення й вимкнення шифрування, завершена чи невдала передача файлу, коли вас вигнали чи забанили, канал, до якого не можна увійти, невдале підключення й ненадіслане повідомлення звучать навіть одразу після іншого звуку. Якщо вимкнено, вони чекають «Час між звуками», як решта.</string>
+    <string name="sound_flood_alerts">Лавини згадок і особистих повідомлень</string>
+    <string name="setting_quiet_floods">Приглушувати лавини оповіщень</string>
+    <string name="setting_quiet_floods_desc">Коли одразу надходить багато згадок і особистих повідомлень, решта надходять без звуку й вібрації, доки не настане затишшя.</string>
+    <string name="setting_flood_count">Оповіщень до тиші</string>
+    <string name="setting_flood_count_desc">Скільки згадок і особистих повідомлень звучить за час нижче, перш ніж решта стихне.</string>
+    <string name="setting_flood_window">Рахувати за</string>
+    <string name="setting_flood_lull">Затишшя до повернення звуку</string>
+    <string name="setting_flood_lull_desc">Звук і вібрація повертаються, коли стільки часу не було ні згадок, ні особистих повідомлень.</string>
 </resources>

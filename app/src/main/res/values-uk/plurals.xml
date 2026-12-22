@@ -132,4 +132,22 @@
         <item quantity="many">Завантажити спільні файли (%1$d) у %2$s?</item>
         <item quantity="other">Завантажити спільні файли (%1$d) у %2$s?</item>
     </plurals>
+    <plurals name="sound_flood_milliseconds">
+        <item quantity="one">%1$d мілісекунда</item>
+        <item quantity="few">%1$d мілісекунди</item>
+        <item quantity="many">%1$d мілісекунд</item>
+        <item quantity="other">%1$d мілісекунди</item>
+    </plurals>
+    <plurals name="sound_flood_seconds">
+        <item quantity="one">%1$d секунда</item>
+        <item quantity="few">%1$d секунди</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунди</item>
+    </plurals>
+    <plurals name="sound_flood_minutes">
+        <item quantity="one">%1$d хвилина</item>
+        <item quantity="few">%1$d хвилини</item>
+        <item quantity="many">%1$d хвилин</item>
+        <item quantity="other">%1$d хвилини</item>
+    </plurals>
 </resources>

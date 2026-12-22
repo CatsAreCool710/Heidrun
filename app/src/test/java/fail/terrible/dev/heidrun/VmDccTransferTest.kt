@@ -62,6 +62,8 @@ class VmDccTransferTest : VmTest() {
         val data = ByteArray(300) { it.toByte() }
         val offer = h.acceptPassive("notes.bin", 300)
         val port = h.listeningPort("notes.bin")
+        // Past the offer's sound: a file takes longer to come than the test's does.
+        h.pastTheSoundGap()
         val sender = thread(isDaemon = true) {
             Socket("127.0.0.1", port).use { s ->
                 s.getOutputStream().write(data)
@@ -128,6 +130,7 @@ class VmDccTransferTest : VmTest() {
         val h = dcc()
         val offer = h.acceptPassive("empty.bin", 300)
         val port = h.listeningPort("empty.bin")
+        h.pastTheSoundGap()
         thread(isDaemon = true) { Socket("127.0.0.1", port).close() }
         h.waitFor { h.incoming(offer).let { it.done || it.error != null } }
         val t = h.incoming(offer)

@@ -786,7 +786,7 @@
     <string name="firstrun_group_speech">Konuşma</string>
     <string name="firstrun_speech_engine_desc">%1$s ile mesajlar yalnızca bir ekran okuyucu açıkken okunur. %2$s onları Android\'in kendi sesiyle, herkes için okur.</string>
     <string name="setting_app_sounds_background">Sesleri arka planda çal</string>
-    <string name="setting_app_sounds_background_desc">Heidrun ekranda değilken de bildirim sesleri yerine uygulama içi sesler çalar: bahsedilmeler, özel mesajlar, size gelen bildirimler, davetler, atılma, bildirim listeniz ve bağlanma ile bağlantının kesilmesi. Android\'in Rahatsız Etmeyin modu onları susturur; aşağıda Yine de çal seçilirse çalarlar. Telefon yeniden başlatıldıktan sonra Heidrun\'ı bir kez açana kadar beklerler.</string>
+    <string name="setting_app_sounds_background_desc">Heidrun ekranda değilken de bildirim sesleri yerine uygulama içi sesler çalar: bahsedilmeler, özel mesajlar, size gelen bildirimler, davetler, atılma, bildirim listeniz ve bağlanma ile bağlantının kesilmesi. Android\'in Rahatsız Etmeyin modu onları susturur; aşağıda Yine de çal seçilirse çalarlar.</string>
     <string name="setting_vibrate_background">Arka planda titret</string>
     <string name="setting_vibrate_background_desc">Heidrun ekranda değilken de, Sesleri arka planda çal ile aynı olaylar için uygulama içi titreşimler çalışır; o ayar açık da olsa kapalı da olsa. Bildirimin titreşiminin ve Bahsedilmeler ve özel mesajlarda titret ayarının yerini alırlar, böylece hiçbir şey iki kez titremez.</string>
     <string name="setting_app_sounds_android_dnd">Android\'in Rahatsız Etmeyin modu açıkken</string>

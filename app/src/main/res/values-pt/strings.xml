@@ -786,7 +786,7 @@
     <string name="firstrun_group_speech">Voz</string>
     <string name="firstrun_speech_engine_desc">Com %1$s, as mensagens só são lidas enquanto um leitor de tela estiver ativo. %2$s lê-as com a voz do Android, para qualquer pessoa.</string>
     <string name="setting_app_sounds_background">Reproduzir sons em segundo plano</string>
-    <string name="setting_app_sounds_background_desc">Os sons da app tocam também quando o Heidrun não está na tela, em vez dos sons das notificações: menções, mensagens privadas, avisos dirigidos a você, convites, expulsões, a sua lista de avisos e a conexão e o fim da conexão. O modo Não incomodar do Android silencia-os, a menos que escolha Tocar mesmo assim abaixo. Depois de reiniciar o telefone, esperam até ter aberto o Heidrun uma vez.</string>
+    <string name="setting_app_sounds_background_desc">Os sons da app tocam também quando o Heidrun não está na tela, em vez dos sons das notificações: menções, mensagens privadas, avisos dirigidos a você, convites, expulsões, a sua lista de avisos e a conexão e o fim da conexão. O modo Não incomodar do Android silencia-os, a menos que escolha Tocar mesmo assim abaixo.</string>
     <string name="setting_vibrate_background">Vibrar em segundo plano</string>
     <string name="setting_vibrate_background_desc">As vibrações do app também acontecem quando o Heidrun não está na tela, para os mesmos eventos de Reproduzir sons em segundo plano, esteja ele ativado ou não. Elas substituem a vibração da notificação e Vibrar com menções e mensagens privadas, então nada vibra duas vezes.</string>
     <string name="setting_app_sounds_android_dnd">Quando o Não incomodar do Android está ativo</string>

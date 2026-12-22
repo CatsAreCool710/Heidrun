@@ -121,6 +121,17 @@ class TranslationsTest {
         assertEquals(emptyList<String>(), wrong)
     }
 
+    @Test
+    fun backgroundSoundsDontSayTheyWaitForHeidrunAfterARestart() {
+        // The phone can play them after a restart without Heidrun being opened, so the
+        // description doesn't say they wait for it: Heidrun is named once, for being off screen.
+        val wrong = (listOf(File(res, "values")) + locales).filterNot { dir ->
+            val desc = strings(dir)["setting_app_sounds_background_desc"] ?: return@filterNot true
+            Regex("Heidrun").findAll(desc).count() == 1
+        }.map { it.name }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     /**
      * A label drawn right before its value keeps the space at its end. Android drops spaces at
      * either end of a string unless it's in quotes, so "Active: " would show as "Active:FiSH".

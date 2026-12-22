@@ -786,7 +786,7 @@
     <string name="firstrun_group_speech">読み上げ</string>
     <string name="firstrun_speech_engine_desc">「%1$s」では、スクリーンリーダーがオンのときだけメッセージを読み上げます。「%2$s」は Android の音声で、誰にでも読み上げます。</string>
     <string name="setting_app_sounds_background">バックグラウンドでサウンドを再生</string>
-    <string name="setting_app_sounds_background_desc">Heidrun が画面に表示されていないときも、通知音の代わりにアプリ内サウンドを再生します。メンション、プライベートメッセージ、あなた宛ての通知、招待、キック、通知リスト、接続と切断です。Android のサイレントモード中は鳴りません。下で「それでも鳴らす」を選ぶと鳴ります。スマートフォンの再起動後は、Heidrun を一度開くまで鳴りません。</string>
+    <string name="setting_app_sounds_background_desc">Heidrun が画面に表示されていないときも、通知音の代わりにアプリ内サウンドを再生します。メンション、プライベートメッセージ、あなた宛ての通知、招待、キック、通知リスト、接続と切断です。Android のサイレントモード中は鳴りません。下で「それでも鳴らす」を選ぶと鳴ります。</string>
     <string name="setting_vibrate_background">バックグラウンドでバイブ</string>
     <string name="setting_vibrate_background_desc">Heidrun が画面に表示されていないときも、「バックグラウンドでサウンドを再生」と同じ出来事でアプリ内バイブで振動します。その設定がオンでもオフでも同じです。通知のバイブと「メンションとプライベートメッセージでバイブ」の代わりになるので、二度振動することはありません。</string>
     <string name="setting_app_sounds_android_dnd">Android のおやすみモードがオンのとき</string>

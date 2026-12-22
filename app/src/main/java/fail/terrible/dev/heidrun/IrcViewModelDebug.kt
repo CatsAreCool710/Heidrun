@@ -131,6 +131,14 @@ fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
     out.appendLine()
     out.appendLine("Sounds: ${if (s.appSoundsEnabled) "on" else "off"}, ${s.appSoundStream}, volume ${Math.round(s.appSoundVolume * 100)}%, loaded ${soundsLoaded() ?: "not yet"}")
     out.appendLine("  In the background: ${s.appSoundsInBackground}, keep alive ${s.keepAliveInBackground}, service running ${KeepAliveService.isRunning}, now ${backgroundSoundsOffWhy()?.let { "off: $it" } ?: "on"}")
+    // Sound flood protection's settings, and how many sounds and vibrations it held back.
+    val f = s.sounds
+    out.appendLine("  Flood protection: " + if (!f.limitFloods) "off" else
+        "on, time between sounds ${f.soundGapMs} ms, between alerts ${f.alertGapMs} ms, important events " +
+            (if (f.importantAlways) "always play" else "wait") + "; quiet floods " +
+            (if (f.quietFloods) "on, ${f.floodCount} alerts in ${f.floodWindowSeconds} s, sound back after ${f.floodLullSeconds} s" else "off") +
+            "; catching up: ${f.catchUp}, missed after ${f.catchUpMinutes} min")
+    out.appendLine("  Held back since Heidrun started: ${SoundGate.shared.heldBack}")
     // Each sound asked for lately, and what became of it: no words of anyone's, only its kind.
     val sounds = synchronized(soundNotes) { soundNotes.toList() }
     if (sounds.isEmpty()) out.appendLine("  None asked for since Heidrun started")

@@ -787,10 +787,12 @@
     <string name="firstrun_speech_engine_desc">Mit %1$s werden Nachrichten nur vorgelesen, solange ein Screenreader läuft. %2$s liest sie mit Androids eigener Stimme vor, für alle.</string>
     <string name="setting_app_sounds_background">Töne im Hintergrund abspielen</string>
     <string name="setting_app_sounds_background_desc">Die App-Töne spielen auch, wenn Heidrun nicht auf dem Bildschirm ist, statt der Benachrichtigungstöne: Erwähnungen, private Nachrichten, Hinweise an dich, Einladungen, Rauswürfe, deine Benachrichtigungsliste sowie Verbinden und Trennen. „Bitte nicht stören“ von Android hält sie still, außer du wählst unten „Trotzdem abspielen“. Nach einem Neustart des Telefons warten sie, bis du Heidrun einmal geöffnet hast.</string>
+    <string name="setting_vibrate_background">Im Hintergrund vibrieren</string>
+    <string name="setting_vibrate_background_desc">Die Vibrationen in der App gibt es auch, wenn Heidrun nicht auf dem Bildschirm ist, für dieselben Ereignisse wie bei „Töne im Hintergrund abspielen“, ob das an oder aus ist. Sie ersetzen die Vibration der Benachrichtigung und „Bei Erwähnungen und privaten Nachrichten vibrieren“, sodass nichts zweimal vibriert.</string>
     <string name="setting_app_sounds_android_dnd">Wenn Androids Nicht stören an ist</string>
     <string name="android_dnd_sounds_follow">Folgen</string>
     <string name="android_dnd_sounds_play">Trotzdem abspielen</string>
-    <string name="setting_app_sounds_android_dnd_desc">Heidruns Töne im Hintergrund, während Nicht stören oder ein Modus wie Schlafen an deinem Telefon an ist. Folgen, die Vorgabe, hält sie stumm, außer du hast Heidrun in den Android-Einstellungen durch Nicht stören gelassen. Heidruns eigenes Bitte nicht stören macht sie so oder so stumm.</string>
+    <string name="setting_app_sounds_android_dnd_desc">Heidruns Töne und Vibrationen im Hintergrund, während Nicht stören oder ein Modus wie Schlafen an deinem Telefon an ist. Folgen, die Vorgabe, hält sie stumm, außer du hast Heidrun in den Android-Einstellungen durch Nicht stören gelassen. Heidruns eigenes Bitte nicht stören macht sie so oder so stumm.</string>
     <string name="setting_app_haptics">Vibration in der App</string>
     <string name="setting_app_haptics_desc">Eine eigene Vibration für jede Art von Ereignis, mit oder ohne seinen Ton. Schalte jede Art unten ein oder aus.</string>
     <string name="setting_all_sounds_on">Alle Töne an</string>

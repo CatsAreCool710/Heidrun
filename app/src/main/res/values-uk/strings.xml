@@ -787,10 +787,12 @@
     <string name="firstrun_speech_engine_desc">З варіантом «%1$s» повідомлення читаються, лише поки ввімкнено програму зчитування з екрана. «%2$s» читає їх голосом Android, для всіх.</string>
     <string name="setting_app_sounds_background">Відтворювати звуки у фоні</string>
     <string name="setting_app_sounds_background_desc">Звуки в застосунку лунають і тоді, коли Heidrun немає на екрані, замість звуків сповіщень: згадки, особисті повідомлення, адресовані вам сповіщення, запрошення, вилучення, ваш список сповіщень, під\'єднання й від\'єднання. Режим «Не турбувати» в Android їх вимикає, якщо нижче не вибрано «Відтворювати все одно». Після перезапуску телефона вони чекають, доки ви один раз відкриєте Heidrun.</string>
+    <string name="setting_vibrate_background">Вібрація у фоні</string>
+    <string name="setting_vibrate_background_desc">Вібрація в застосунку працює і тоді, коли Heidrun немає на екрані, для тих самих подій, що й «Відтворювати звуки у фоні», увімкнено його чи ні. Вона замінює вібрацію сповіщення й налаштування «Вібрація для згадок і особистих повідомлень», тож ніщо не вібрує двічі.</string>
     <string name="setting_app_sounds_android_dnd">Коли в Android увімкнено «Не турбувати»</string>
     <string name="android_dnd_sounds_follow">Дотримуватися</string>
     <string name="android_dnd_sounds_play">Відтворювати все одно</string>
-    <string name="setting_app_sounds_android_dnd_desc">Звуки Heidrun у фоні, поки на телефоні ввімкнено «Не турбувати» або режим на кшталт «Сну». «Дотримуватися», типово, лишає їх тихими, якщо ви не дозволили Heidrun обходити його в налаштуваннях Android. Власне «Не турбувати» Heidrun вимикає їх у будь-якому разі.</string>
+    <string name="setting_app_sounds_android_dnd_desc">Звуки й вібрація Heidrun у фоні, поки на телефоні ввімкнено «Не турбувати» або режим на кшталт «Сну». «Дотримуватися», типово, лишає їх тихими, якщо ви не дозволили Heidrun обходити його в налаштуваннях Android. Власне «Не турбувати» Heidrun вимикає їх у будь-якому разі.</string>
     <string name="setting_app_haptics">Вібрація в застосунку</string>
     <string name="setting_app_haptics_desc">Своя вібрація для кожного виду подій, зі звуком чи без нього. Кожен вид вмикається й вимикається нижче.</string>
     <string name="setting_all_sounds_on">Усі звуки увімк.</string>

@@ -24,6 +24,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -35,6 +37,7 @@ import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.SettingsRequest
 import fail.terrible.dev.heidrun.UiState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -174,5 +177,33 @@ class SoundPagesTest {
         assertEquals(str(R.string.sound_action_reset), actions.last().label)
         actions.last().action()
         assertEquals(emptyMap<String, String>(), state.settings.appSoundCustom)
+    }
+
+    @Test
+    fun vibrateInTheBackgroundIsASwitchOfItsOwnBesidePlaySounds() {
+        state = state.copy(settings = state.settings.copy(keepAliveInBackground = true))
+        show(SettingsCategory.SOUNDS)
+        val vibrate = str(R.string.setting_vibrate_background)
+        val dnd = str(R.string.setting_app_sounds_android_dnd)
+        val list = rule.onNode(hasScrollToIndexAction())
+        // What Android's Do Not Disturb does waits for one of the two to be on.
+        list.performScrollToNode(hasRowWords(dnd))
+        rule.onRow(dnd).assertIsNotEnabled()
+        list.performScrollToNode(hasRowWords(vibrate))
+        rule.onRow(vibrate).performClick()
+        rule.waitForIdle()
+        assertTrue(state.settings.sounds.vibrateInBackground)
+        assertFalse(state.settings.appSoundsInBackground)
+        list.performScrollToNode(hasRowWords(dnd))
+        rule.onRow(dnd).assertIsEnabled()
+    }
+
+    @Test
+    fun vibrateInTheBackgroundWaitsForKeepTheConnectionAlive() {
+        state = state.copy(settings = state.settings.copy(keepAliveInBackground = false))
+        show(SettingsCategory.SOUNDS)
+        val vibrate = str(R.string.setting_vibrate_background)
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasRowWords(vibrate))
+        rule.onRow(vibrate).assertIsNotEnabled()
     }
 }

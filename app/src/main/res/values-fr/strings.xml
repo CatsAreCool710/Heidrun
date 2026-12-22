@@ -787,10 +787,12 @@
     <string name="firstrun_speech_engine_desc">Avec %1$s, les messages ne sont lus que lorsqu\'un lecteur d\'écran est actif. %2$s les lit avec la voix d\'Android, pour tout le monde.</string>
     <string name="setting_app_sounds_background">Jouer les sons en arrière-plan</string>
     <string name="setting_app_sounds_background_desc">Les sons de l\'app sont joués aussi quand Heidrun n\'est pas à l\'écran, à la place des sons de notification : mentions, messages privés, notices qui vous sont adressées, invitations, expulsions, votre liste de suivi, connexion et déconnexion. Le mode Ne pas déranger d\'Android les rend silencieux, sauf si vous choisissez Jouer quand même ci-dessous. Après un redémarrage du téléphone, ils attendent que vous ayez ouvert Heidrun une fois.</string>
+    <string name="setting_vibrate_background">Vibrer en arrière-plan</string>
+    <string name="setting_vibrate_background_desc">Les vibrations de l\'app ont lieu aussi quand Heidrun n\'est pas à l\'écran, pour les mêmes événements que Jouer les sons en arrière-plan, qu\'il soit activé ou non. Elles remplacent la vibration de la notification et Vibrer pour les mentions et messages privés, pour que rien ne vibre deux fois.</string>
     <string name="setting_app_sounds_android_dnd">Quand le Ne pas déranger d’Android est activé</string>
     <string name="android_dnd_sounds_follow">Le respecter</string>
     <string name="android_dnd_sounds_play">Jouer quand même</string>
-    <string name="setting_app_sounds_android_dnd_desc">Les sons de Heidrun en arrière-plan, pendant que le Ne pas déranger du téléphone ou un mode comme Sommeil est activé. Le respecter, par défaut, les garde silencieux, sauf si vous avez autorisé Heidrun dans les réglages d’Android. Le Ne pas déranger de Heidrun les coupe dans tous les cas.</string>
+    <string name="setting_app_sounds_android_dnd_desc">Les sons et les vibrations de Heidrun en arrière-plan, pendant que le Ne pas déranger du téléphone ou un mode comme Sommeil est activé. Le respecter, par défaut, les garde silencieux, sauf si vous avez autorisé Heidrun dans les réglages d’Android. Le Ne pas déranger de Heidrun les coupe dans tous les cas.</string>
     <string name="setting_app_haptics">Vibration dans l\'appli</string>
     <string name="setting_app_haptics_desc">Une vibration différente pour chaque type d\'événement, avec ou sans son son. Activez ou désactivez chaque type ci-dessous.</string>
     <string name="setting_all_sounds_on">Tous les sons activés</string>

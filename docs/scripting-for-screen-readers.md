@@ -53,7 +53,7 @@ The names `sound` knows are: message, action, notice, private, mention, highligh
 Each one follows the person's own settings:
 
 - `notify` needs **Show notifications** on. Its sound, vibration and importance are the Scripts category's, which the person can change or turn off in Android's notification settings for Heidrun. It's posted while Heidrun is open too. Its title, and the buffer tapping it opens, is where the script ran, such as the channel a message came from or where its command was typed; a script running with no buffer, such as from `on LOAD` or a timer started there, uses the buffer on screen. Colour codes are taken out, and only the first 1000 characters are kept.
-- `flash` and `vibrate` only work while Heidrun is open. `sound` plays while it isn't only with **Play sounds in the background** on, and without its vibration. Otherwise, use `notify`.
+- `flash` and `vibrate` only work while Heidrun is open. `sound` plays while it isn't only with **Play sounds in the background** on, and vibrates there only with **Vibrate in the background** on. Otherwise, use `notify`.
 - `flash` works whether or not **Flash for mentions** is on, and with Remove animations on it shows and goes without fading.
 - `vibrate` needs **In-app vibration** on, and follows **Vibration type**, **Vibration strength** and **Vibrate even on silent**.
 - `sound` follows **In-app sounds** and that sound's own switch, and vibrates as that sound does when its vibration is on.

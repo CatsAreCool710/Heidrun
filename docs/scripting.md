@@ -344,7 +344,8 @@ One command per statement (verb first). Full set:
 | `dnd on\|off\|<minutes>` | turn Heidrun's Do not disturb on until turned off, off, or on for 1 to 10080 minutes; sets away when Away during Do not disturb is on. Anything else is ignored |
 
 `flash`, `vibrate` and `speak` work only while Heidrun is open, and `sound` while it isn't
-only with Play sounds in the background on, without its vibration. All four are held
+only with Play sounds in the background on, its vibration only with Vibrate in the
+background on. All four are held
 while its Do not disturb is on: a held `sound` still shows its caption, and `connected`,
 `disconnected`, and `private` with Let private messages through on, sound anyway, as
 Heidrun's own do. `notify` works with Heidrun closed, and during Do not disturb is posted

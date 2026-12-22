@@ -340,8 +340,21 @@ item(key = "app_sounds_background") {
     if (!s.keepAliveInBackground) GoToSettingButton(SettingTargets.keepAlive, R.string.setting_keep_alive)
     }
 }
-// While the phone's own Do Not Disturb is on: a clear choice, following it by default.
+// Its own switch, so the background can have sounds, vibration or both; it waits for the same.
+item(key = "vibrate_background") {
+    SwitchRow(
+        label = stringResource(R.string.setting_vibrate_background),
+        checked = s.sounds.vibrateInBackground,
+        onCheckedChange = { want -> onUpdate { copy(sounds = sounds.copy(vibrateInBackground = want)) } },
+        description = stringResource(R.string.setting_vibrate_background_desc),
+        enabled = s.keepAliveInBackground,
+        disabledReason = stringResource(R.string.kit_turn_on_first_in, stringResource(R.string.setting_keep_alive), stringResource(R.string.settings_cat_connection)),
+    )
+}
+// While the phone's own Do Not Disturb is on: a clear choice, following it by default. It's for
+// the sounds and the vibration in the background alike.
 item(key = "app_sounds_android_dnd") {
+    val inBackground = s.appSoundsInBackground || s.sounds.vibrateInBackground
     Column(Modifier.fillMaxWidth()) {
         ChoicePicker(
             label = stringResource(R.string.setting_app_sounds_android_dnd),
@@ -350,8 +363,8 @@ item(key = "app_sounds_android_dnd") {
                 fail.terrible.dev.heidrun.AndroidDndSounds.PLAY to stringResource(R.string.android_dnd_sounds_play),
             ),
             current = s.appSoundsAndroidDnd,
-            enabled = s.appSoundsInBackground,
-            disabledReason = turnOnFirst(s.appSoundsInBackground, R.string.setting_app_sounds_background),
+            enabled = inBackground,
+            disabledReason = turnOnFirst(inBackground, R.string.setting_app_sounds_background),
         ) { v -> onUpdate { copy(appSoundsAndroidDnd = v) } }
         Text(stringResource(R.string.setting_app_sounds_android_dnd_desc), style = MaterialTheme.typography.bodySmall)
     }

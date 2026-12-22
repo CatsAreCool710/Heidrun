@@ -103,6 +103,14 @@ class VmDebugReportTest : VmTest() {
     }
 
     @Test
+    fun vibrateInTheBackgroundIsSaidWithWhyItsQuiet() {
+        val off = app().vm.buildDebugInfo(DebugParts(hideNames = false))
+        assertTrue(off, "  Vibrate in the background: false, now off: Vibrate in the background is off\n" in off)
+        val on = app(settings = { copy(sounds = sounds.copy(vibrateInBackground = true)) }).vm.buildDebugInfo(DebugParts(hideNames = false))
+        assertTrue(on, "  Vibrate in the background: true, now off: the keep-alive service isn't running\n" in on)
+    }
+
+    @Test
     fun namesAreHiddenByDefault() {
         val h = app().joined()
         val r = h.vm.buildDebugInfo(DebugParts(rawLines = 50))

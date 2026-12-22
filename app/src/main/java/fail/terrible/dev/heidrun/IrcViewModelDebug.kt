@@ -131,6 +131,7 @@ fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
     out.appendLine()
     out.appendLine("Sounds: ${if (s.appSoundsEnabled) "on" else "off"}, ${s.appSoundStream}, volume ${Math.round(s.appSoundVolume * 100)}%, loaded ${soundsLoaded() ?: "not yet"}")
     out.appendLine("  In the background: ${s.appSoundsInBackground}, keep alive ${s.keepAliveInBackground}, service running ${KeepAliveService.isRunning}, now ${backgroundSoundsOffWhy()?.let { "off: $it" } ?: "on"}")
+    out.appendLine("  Vibrate in the background: ${s.sounds.vibrateInBackground}, now ${backgroundVibrationOffWhy()?.let { "off: $it" } ?: "on"}")
     // Sound flood protection's settings, and how many sounds and vibrations it held back.
     val f = s.sounds
     out.appendLine("  Flood protection: " + if (!f.limitFloods) "off" else

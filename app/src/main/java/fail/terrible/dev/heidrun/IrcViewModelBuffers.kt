@@ -1665,12 +1665,23 @@ internal fun IrcViewModel.append(
     val notificationWillSound = notifyNow && !isError &&
         ((isPrivate && st.settings.notifyOnPrivateMessages) ||
             (!isPrivate && effectiveHighlight && st.settings.notifyOnHighlights && st.settings.playSoundOnHighlight))
+    // The sound gate's answer for this line, asked once, when something first sounds or vibrates
+    // for it: a mention or private message as an alert, how old it is saying whether it's
+    // catching up, and another line as a message's sound.
+    val gateSound = if (isPrivate) AppSound.PRIVATE else if (effectiveHighlight) mentionSound else AppSound.MESSAGE
+    val ageMs = timeMs?.let { (serverNowMs - it).coerceAtLeast(0L) }
+    val lineGate = lazy { askSoundGate(gateSound, ageMs) }
+    val gate = { lineGate.value }
     // With Heidrun left, what's read waits for the sound of the notification posted for it
     // below, a channel's every message's included, so it isn't said over it.
     fun afterNotificationSound() {
         val everyMessage = !notificationWillSound && notifyNow && !isPrivate && from != null && !isFromMe &&
             channelPrefsFor(bufferKey).notifyAll
         if (!away || dndQuiet || !(notificationWillSound || everyMessage)) return
+        // Not for a sound the gate holds back. Only looked at: the notification may yet not be
+        // posted, as when a push has notified for the message already.
+        val verdict = if (lineGate.isInitialized()) lineGate.value else askSoundGate(gateSound, ageMs, peek = true)
+        if (!verdict.sound) return
         val netName = st.networks.firstOrNull { it.id == splitKey(bufferKey).first }?.name ?: ""
         val ms = runCatching {
             notifier.alertSoundMs(netName, private = isPrivate, word = mentionSound == AppSound.HIGHLIGHT_WORD,
@@ -1742,7 +1753,7 @@ internal fun IrcViewModel.append(
         }
         // With a notification on its way, its sound is played below, through the Sound channel. A
         // notice has sounded where it arrived. With Heidrun left, its sounds are as they were.
-        if (!notificationWillSound && !serviceNotice && !away) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, announceFrom)
+        if (!notificationWillSound && !serviceNotice && !away) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, announceFrom, gate)
     }
     // A private buffer opening where you aren't looking is said, such as "New query with
     // NickServ", whoever's line opened it, unless that line was just read.
@@ -1800,13 +1811,13 @@ internal fun IrcViewModel.append(
             // No notification here, so a mention or private message still sounds, as set. A
             // private message first: each one counts as a highlight too, and has its own sound.
             isPrivate -> if (isActivelyVisible) {
-                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, alertFrom, inBubble) else playAppSound(AppSound.PRIVATE, alertFrom, inBubble)
+                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, alertFrom, inBubble, gate) else playAppSound(AppSound.PRIVATE, alertFrom, inBubble, gate)
             }
             effectiveHighlight -> if (isActivelyVisible) {
-                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(mentionSound, from, inBubble) else playAppSound(mentionSound, from, inBubble)
+                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(mentionSound, from, inBubble, gate) else playAppSound(mentionSound, from, inBubble, gate)
             }
-            isAction -> playAppSound(AppSound.ACTION, inBubble = inBubble)
-            else -> playAppSound(AppSound.MESSAGE, inBubble = inBubble)
+            isAction -> playAppSound(AppSound.ACTION, inBubble = inBubble, gate = gate)
+            else -> playAppSound(AppSound.MESSAGE, inBubble = inBubble, gate = gate)
         }
     }
     if (effectiveHighlight && !isPrivate && !isLocal && !isFromMe && from != null &&
@@ -1820,7 +1831,7 @@ internal fun IrcViewModel.append(
         (if (isPrivate) st.settings.notifyOnPrivateMessages else effectiveHighlight && st.settings.notifyOnHighlights)
     ) {
         // A mention's only with Sound for mentions and highlight words on, as its notification's is.
-        if (isPrivate || st.settings.playSoundOnHighlight) playAlertSound(if (isPrivate) AppSound.PRIVATE else mentionSound, alertFrom)
+        if (isPrivate || st.settings.playSoundOnHighlight) playAlertSound(if (isPrivate) AppSound.PRIVATE else mentionSound, alertFrom, gate = gate)
         // Alerted for, so a push of the same message doesn't notify after.
         msgId?.let { fail.terrible.dev.heidrun.data.NotifiedMessages.claim(appContext, "msgid:$it") }
     }
@@ -1874,7 +1885,9 @@ internal fun IrcViewModel.append(
         // Play sounds in the background is on: then the app's own sound, as while open.
         val inApp = AppVisibility.isForeground
         val ownSound = inApp || backgroundSoundsOn()
-        // Do not disturb: the notification still comes, without sound, vibration or repeats.
+        // Do not disturb: the notification still comes, without sound, vibration or repeats. The
+        // sound gate's [gate], asked once the message is known to be new, may post it silently and
+        // without vibrating too: too soon after another, a flood, or catching up.
         val postSilent = ownSound || dndQuiet
         // Posted silently for Heidrun's own sound in the background, it still vibrates as Android
         // would have for it.
@@ -1891,15 +1904,15 @@ internal fun IrcViewModel.append(
             senderNotifyIgnored || isBufferMuted(bufferKey) -> { /* intentionally silent */ }
             isPrivate && st.settings.notifyOnPrivateMessages -> {
                 // A false return means a Web Push already alerted for this message
-                val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, vibrate = vibrateAnyway) }
+                val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, vibrate = vibrateAnyway, gate = gate) }
                     .getOrDefault(false)
                 // A notice shown elsewhere: its notification goes when it's read there.
                 if (posted) runCatching {
                     if (noticeSender == null) notifier.sentDirectly(bufferForNotif)
                     else if (noticeSender != bufferName) notifier.noticeShownIn(netId, bufferName, noticeSender)
                 }
-                if (posted && ownSound) playAlertSound(AppSound.PRIVATE, from)
-                if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {
+                if (posted && ownSound) playAlertSound(AppSound.PRIVATE, from, gate = gate)
+                if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight && gate().vibrate) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity, private = true) }
                 }
                 if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(notifKey, privateMessage = true, sound = AppSound.PRIVATE, from = from)
@@ -1907,10 +1920,10 @@ internal fun IrcViewModel.append(
             // Not a private message: each one counts as a highlight, and with Private messages
             // off it would notify here, as a mention.
             effectiveHighlight && !isPrivate && st.settings.notifyOnHighlights -> {
-                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, word = mentionSound == AppSound.HIGHLIGHT_WORD, vibrate = vibrateAnyway) }
+                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, word = mentionSound == AppSound.HIGHLIGHT_WORD, vibrate = vibrateAnyway, gate = gate) }
                     .getOrDefault(false)
-                if (posted && ownSound && st.settings.playSoundOnHighlight) playAlertSound(mentionSound, from)
-                if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {
+                if (posted && ownSound && st.settings.playSoundOnHighlight) playAlertSound(mentionSound, from, gate = gate)
+                if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight && gate().vibrate) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity) }
                 }
                 if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = false,
@@ -1918,9 +1931,9 @@ internal fun IrcViewModel.append(
             }
             // A channel set to notify for every message: someone else's line that isn't a mention.
             !isPrivate && from != null && !isFromMe && channelPrefsFor(bufferKey).notifyAll -> {
-                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, true, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, channelId = fail.terrible.dev.heidrun.NotificationHelper.CH_CHANNEL_MESSAGES, vibrate = vibrateAnyway) }
+                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, true, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, channelId = fail.terrible.dev.heidrun.NotificationHelper.CH_CHANNEL_MESSAGES, vibrate = vibrateAnyway, gate = gate) }
                     .getOrDefault(false)
-                if (posted && ownSound) playAlertSound(AppSound.MESSAGE, from)
+                if (posted && ownSound) playAlertSound(AppSound.MESSAGE, from, gate = gate)
             }
         }
     }

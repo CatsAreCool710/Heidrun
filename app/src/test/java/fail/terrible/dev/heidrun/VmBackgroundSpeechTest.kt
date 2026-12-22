@@ -221,6 +221,22 @@ class VmBackgroundSpeechTest : VmTest() {
     }
 
     @Test
+    fun aPrivateMessageWhoseSoundIsHeldBackIsReadAtOnce() {
+        val a = leave(on)
+        val h = a.h
+        // Longer than the test takes: the second is held back, too soon after the first.
+        SoundGate.shared.settings = SoundGateSettings(alertGapMs = 600_000)
+        h.hear(":carol!c@h PRIVMSG me :the first")
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(6))
+        assertTrue(a.said().any { "the first" in it })
+        val before = a.said().size
+        h.hear(":carol!c@h PRIVMSG me :the second")
+        assertTrue(h.notifications().any { "the second" in it })
+        // Its notification is silent, so there's no sound to wait for.
+        assertTrue(a.said().drop(before).toString(), a.said().drop(before).any { "the second" in it })
+    }
+
+    @Test
     fun withNoNotificationSoundItsReadAtOnce() {
         val a = leave { on().copy(notifyOnPrivateMessages = false) }
         val before = a.said().size

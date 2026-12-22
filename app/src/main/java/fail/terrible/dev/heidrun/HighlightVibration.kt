@@ -28,6 +28,7 @@ import android.content.Context
  * messages with no ViewModel in the process.
  */
 fun vibrateForHighlight(ctx: Context, intensity: VibrateIntensity, private: Boolean = false) {
+    highlightVibrated?.invoke(private)
     // The same patterns as the in-app vibrations, so a mention (two knocks and a thud) and a
     // private message (a swirl and two knocks) can be told apart, rather than one plain buzz.
     AppHaptics(ctx).play(
@@ -37,3 +38,8 @@ fun vibrateForHighlight(ctx: Context, intensity: VibrateIntensity, private: Bool
         whenSilent = false,
     )
 }
+
+/** Told of each vibration for a mention or private message, for a test that counts them. */
+@androidx.annotation.VisibleForTesting
+@Volatile
+internal var highlightVibrated: ((private: Boolean) -> Unit)? = null

@@ -120,9 +120,12 @@ internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage
             val now = _state.value.settings
             if (done >= now.repeatAlerts || !now.notificationsEnabled || dndOn(now.dndUntilMs) ||
                 !(if (privateMessage) now.notifyOnPrivateMessages else now.notifyOnHighlights)) return@launch
+            // A repeat is an alert as any other: several due together sound once, and not in a flood.
+            val verdict = askSoundGate(sound ?: if (privateMessage) AppSound.PRIVATE else AppSound.MENTION)
+            if (!verdict.sound && !verdict.vibrate) return@repeat
             val ownSound = backgroundSoundsOn()
             if (!runCatching { notifier.realert(netId, bufferName, silent = ownSound) }.getOrDefault(false)) return@launch
-            if (ownSound && sound != null) playAlertSound(sound, from)
+            if (ownSound && sound != null) playAlertSound(sound, from, gate = { verdict })
             val s = _state.value.settings
             if (s.vibrateOnHighlight) runCatching { vibrateForHighlight(s.vibrateIntensity, private = privateMessage) }
         }

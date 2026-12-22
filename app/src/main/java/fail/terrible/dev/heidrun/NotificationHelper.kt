@@ -40,11 +40,16 @@ class NotificationHelper(private val ctx: Context) {
         val mgr = NotificationManagerCompat.from(ctx)
         if (!mgr.areNotificationsEnabled()) return
         runCatching { mgr.notify(tag, id, notification) }
+        posted?.invoke(notification)
     }
 
     private fun post(id: Int, notification: Notification) = post(null, id, notification)
 
     companion object {
+        /** Told of each notification posted, for a test that counts those that sounded. */
+        @androidx.annotation.VisibleForTesting
+        @Volatile
+        internal var posted: ((Notification) -> Unit)? = null
         /** Each sound's length, by its Uri, once read: see alertSoundMs. */
         private val soundLengths = java.util.concurrent.ConcurrentHashMap<String, Long>()
         /** A sound whose length can't be read is taken to be this long; none is taken to be longer than the most. */
@@ -939,16 +944,21 @@ class NotificationHelper(private val ctx: Context) {
      * Post a highlight notification. Returns false when this message has already been notified.
      * [body] is the message without the sender, for the conversation view; [text] is the one-line
      * fallback. A channel highlight is shown as a group conversation. [vibrate], with [silent] as
-     * Heidrun plays its own sound, still vibrates as its category would.
+     * Heidrun plays its own sound, still vibrates as its category would. [gate] is asked once the
+     * message is known to be new, when it would sound or vibrate: the sound gate's answer, which
+     * may post it silently and without vibrating.
      */
-    fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, word: Boolean = false, channelId: String? = null, vibrate: Boolean = false): Boolean {
+    fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, word: Boolean = false, channelId: String? = null, vibrate: Boolean = false, gate: () -> SoundGate.Verdict = { SoundGate.PLAY }): Boolean {
         // One message, one ping: a Web Push and the live connection can both surface the
         // same message, and which of them fires depends on the bouncer's configuration.
         if (!fail.terrible.dev.heidrun.data.NotifiedMessages.claim(ctx, notifiedKey(networkId, buffer, msgAnchor))) return false
         ensureChannels()
         // A channel's other messages have their own category, so their sound is set apart from mentions'.
         val channelId = channelId?.let { versioned(it) } ?: highlightChannelFor(networkName, playSound, word)
-        val loud = if (!silent && playSound) backgroundStream() else null
+        val verdict = if (silent && !vibrate) SoundGate.PLAY else gate()
+        val quiet = silent || !verdict.sound
+        val buzz = vibrate && verdict.vibrate
+        val loud = if (!quiet && playSound) backgroundStream() else null
         postConversation(
             channelId = channelId,
             networkId = networkId,
@@ -963,10 +973,10 @@ class NotificationHelper(private val ctx: Context) {
             originalText = originalText,
             msgAnchor = msgAnchor,
             selfName = selfName,
-            silent = silent || loud != null,
+            silent = quiet || loud != null,
         )
         if (loud != null) playOnStream(channelId, loud)
-        if (loud != null || vibrate) vibrateAsCategory(channelId)
+        if (loud != null || buzz) vibrateAsCategory(channelId)
         return true
     }
 
@@ -1003,14 +1013,17 @@ class NotificationHelper(private val ctx: Context) {
     /**
      * Post a private-message notification. Returns false when this message has already been
      * notified. [vibrate], with [silent] as Heidrun plays its own sound, still vibrates as its
-     * category would.
+     * category would. [gate] is asked as for [notifyHighlight].
      */
-    fun notifyPm(networkId: String, buffer: String, text: String, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, vibrate: Boolean = false): Boolean {
+    fun notifyPm(networkId: String, buffer: String, text: String, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, vibrate: Boolean = false, gate: () -> SoundGate.Verdict = { SoundGate.PLAY }): Boolean {
         // See notifyHighlight: the same message can arrive by push and by connection.
         if (!fail.terrible.dev.heidrun.data.NotifiedMessages.claim(ctx, notifiedKey(networkId, buffer, msgAnchor))) return false
         ensureChannels()
         val channelId = pmChannelFor(networkName)
-        val loud = if (!silent) backgroundStream() else null
+        val verdict = if (silent && !vibrate) SoundGate.PLAY else gate()
+        val quiet = silent || !verdict.sound
+        val buzz = vibrate && verdict.vibrate
+        val loud = if (!quiet) backgroundStream() else null
         postConversation(
             channelId = channelId,
             networkId = networkId,
@@ -1025,10 +1038,10 @@ class NotificationHelper(private val ctx: Context) {
             originalText = originalText,
             msgAnchor = msgAnchor,
             selfName = selfName,
-            silent = silent || loud != null,
+            silent = quiet || loud != null,
         )
         if (loud != null) playOnStream(channelId, loud)
-        if (loud != null || vibrate) vibrateAsCategory(channelId)
+        if (loud != null || buzz) vibrateAsCategory(channelId)
         return true
     }
 

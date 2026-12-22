@@ -485,6 +485,29 @@ class VmNotificationsMoreTest : VmTest() {
     }
 
     @Test
+    fun repeatsDueTogetherSoundOnce() {
+        val h = app(settings = { copy(repeatAlerts = 1, appSoundsEnabled = true, appSoundsInBackground = true, keepAliveInBackground = true) })
+        KeepAliveService.isRunning = true
+        try {
+            h.background()
+            h.server.send(":alice!a@h PRIVMSG me :are you there")
+            h.hear(":bob!b@h PRIVMSG me :and you")
+            h.waitFor { h.repeating("alice") && h.repeating("bob") }
+            Thread.sleep(300)
+            h.clearSounds()
+            val before = synchronized(h.vm.soundNotes) { h.vm.soundNotes.toList() }
+            twoMinutesPass()
+            h.waitFor { !h.repeating("alice") && !h.repeating("bob") }
+            // One of them sounds, and the other, due at the same moment, is held back.
+            assertTrue(h.played(AppSound.PRIVATE))
+            val notes = synchronized(h.vm.soundNotes) { h.vm.soundNotes.filter { n -> before.none { it === n } }.map { "${it.text}: ${it.how}" } }
+            assertTrue(notes.toString(), "PRIVATE: not played: too soon after another" in notes)
+        } finally {
+            KeepAliveService.isRunning = false
+        }
+    }
+
+    @Test
     fun theSameWordsFromSomeoneInTwoChannelsAtOnceNotifyInBoth() {
         val h = app(caps = "echo-message server-time message-tags")
         h.join("#a", "alice")

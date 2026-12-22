@@ -72,6 +72,8 @@ class SettingsRoundTripTest {
         type == AppearanceChoices::class.java -> (v as AppearanceChoices).copy(themeBeforeHighContrast = fail.terrible.dev.heidrun.data.ThemeMode.SYSTEM)
         // And in everySpeechChoiceIsKept.
         type == SpeechChoices::class.java -> (v as SpeechChoices).copy(voice = "en-gb-x-rjs-local")
+        // And in everySoundChoiceIsKept.
+        type == SoundChoices::class.java -> (v as SoundChoices).copy(floodCount = 5)
         else -> null
     }
 
@@ -212,6 +214,43 @@ class SettingsRoundTripTest {
             if (f.get(back.speech) != next) lost += "${f.name}: ${next} came back as ${f.get(back.speech)}"
         }
         assertEquals("Speech choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
+    fun everySoundChoiceIsKept() {
+        val sf = SoundChoices::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }
+            .onEach { it.isAccessible = true }
+        val sctor = SoundChoices::class.java.declaredConstructors.first { it.parameterCount == sf.size }
+        val base = SoundChoices()
+        val values = sf.map { it.get(base) }
+        val lost = mutableListOf<String>()
+        for ((i, f) in sf.withIndex()) {
+            val next = changed(f.type, values[i]) ?: run { lost += "${f.name}: not varied"; null } ?: continue
+            val c = sctor.newInstance(*values.toTypedArray().also { it[i] = next }) as SoundChoices
+            val back = SettingsJson.parseSettings(SettingsJson.toSettingsJson(UiSettings(sounds = c)).toString())
+            if (f.get(back.sounds) != next) lost += "${f.name}: ${next} came back as ${f.get(back.sounds)}"
+        }
+        assertEquals("Sound choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
+    fun soundSpacingIsSavedByItsOwnNamesAndKeptWithinWhatItTakes() {
+        // Saved before there was a choice: as the sound gate starts.
+        assertEquals(SoundChoices(), SettingsJson.parseSettings("{}").sounds)
+        assertEquals(SoundGateSettings(), SoundChoices().gate)
+        // By names /set can use: sound_flood and alert_flood, in milliseconds.
+        val saved = SettingsJson.toSettingsJson(UiSettings(sounds = SoundChoices(soundGapMs = 500, alertGapMs = 0, quietFloods = false, floodCount = 5, catchUp = CatchUpSound.EVERY)))
+        assertEquals(500L, saved.getLong("soundFlood"))
+        assertEquals(0L, saved.getLong("alertFlood"))
+        assertEquals(false, saved.getBoolean("quietFloods"))
+        assertEquals(5, saved.getInt("quietFloodsCount"))
+        assertEquals("EVERY", saved.getString("catchUpSound"))
+        // Beyond what Settings offer: up to 5 seconds, never below none, and at least one alert.
+        val far = SettingsJson.parseSettings("""{"soundFlood":99999,"alertFlood":-1,"quietFloodsCount":0}""").sounds
+        assertEquals(SoundChoices.MAX_GAP_MS, far.soundGapMs)
+        assertEquals(0L, far.alertGapMs)
+        assertEquals(1, far.floodCount)
+        assertEquals(SoundChoices.MAX_FLOOD_COUNT, SettingsJson.parseSettings("""{"quietFloodsCount":50}""").sounds.floodCount)
     }
 
     @Test

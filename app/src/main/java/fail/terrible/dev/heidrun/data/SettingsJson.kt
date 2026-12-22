@@ -268,6 +268,15 @@ internal object SettingsJson {
                 appSoundsEnabled = o.optBoolean("appSoundsEnabled", false),
                 appSoundsInBackground = o.optBoolean("appSoundsInBackground", false),
                 appSoundsAndroidDnd = runCatching { fail.terrible.dev.heidrun.AndroidDndSounds.valueOf(o.optString("appSoundsAndroidDnd", "FOLLOW")) }.getOrDefault(fail.terrible.dev.heidrun.AndroidDndSounds.FOLLOW),
+                // Saved by names /set can use: sound_flood and alert_flood, in milliseconds.
+                sounds = fail.terrible.dev.heidrun.SoundChoices(
+                    soundGapMs = o.optLong("soundFlood", 250L).coerceIn(0L, fail.terrible.dev.heidrun.SoundChoices.MAX_GAP_MS),
+                    alertGapMs = o.optLong("alertFlood", 250L).coerceIn(0L, fail.terrible.dev.heidrun.SoundChoices.MAX_GAP_MS),
+                    quietFloods = o.optBoolean("quietFloods", true),
+                    floodCount = o.optInt("quietFloodsCount", 3).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_FLOOD_COUNT),
+                    catchUp = runCatching { fail.terrible.dev.heidrun.CatchUpSound.valueOf(o.optString("catchUpSound", "ONE")) }
+                        .getOrDefault(fail.terrible.dev.heidrun.CatchUpSound.ONE),
+                ),
                 capsLockCheck = o.optBoolean("capsLockCheck", true),
                 // Once a switch for the buffer you're in.
                 invitesShown = runCatching { fail.terrible.dev.heidrun.ShownWhere.valueOf(o.optString("invitesShown")) }
@@ -628,6 +637,11 @@ internal object SettingsJson {
         o.put("appSoundsEnabled", s.appSoundsEnabled)
         o.put("appSoundsInBackground", s.appSoundsInBackground)
         o.put("appSoundsAndroidDnd", s.appSoundsAndroidDnd.name)
+        o.put("soundFlood", s.sounds.soundGapMs)
+        o.put("alertFlood", s.sounds.alertGapMs)
+        o.put("quietFloods", s.sounds.quietFloods)
+        o.put("quietFloodsCount", s.sounds.floodCount)
+        o.put("catchUpSound", s.sounds.catchUp.name)
         o.put("bufferSounds", s.bufferSounds.name)
         o.put("soundsForHiddenEvents", s.soundsForHiddenEvents)
         o.put("speechBuffers", s.speechBuffers.name)

@@ -283,10 +283,20 @@ class VmSoundsTest : VmTest() {
     private fun VmHarness.soundNotes(from: Int = 0) = synchronized(vm.soundNotes) { vm.soundNotes.drop(from).map { "${it.text}: ${it.how}" } }
 
     @Test
+    fun theSpacingIsAsSettingsHaveIt() {
+        // As Settings are read, and as they change.
+        val h = app { copy(sounds = sounds.copy(soundGapMs = 1_000)) }
+        h.waitFor { SoundGate.shared.settings == SoundGateSettings(soundGapMs = 1_000) }
+        h.vm.updateSettings { copy(sounds = sounds.copy(alertGapMs = 0, quietFloods = false, floodCount = 5, catchUp = CatchUpSound.NONE)) }
+        h.waitFor {
+            SoundGate.shared.settings == SoundGateSettings(soundGapMs = 1_000, alertGapMs = 0, quietFloods = false, floodCount = 5, catchUp = CatchUpSound.NONE)
+        }
+    }
+
+    @Test
     fun aSoundTooSoonAfterAnotherIsHeldBackButYourOwnArent() {
-        val h = soundsOn()
         // Longer than the test takes, so nothing it does waits it out.
-        SoundGate.shared.settings = SoundGateSettings(soundGapMs = 600_000)
+        val h = app { copy(appSoundsEnabled = true, sounds = sounds.copy(soundGapMs = SoundChoices.MAX_GAP_MS)) }
         h.join("#c", "alice")
         h.look("#c")
         h.clearSounds()

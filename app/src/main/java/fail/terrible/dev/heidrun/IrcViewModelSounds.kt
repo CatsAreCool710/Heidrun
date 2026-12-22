@@ -279,6 +279,20 @@ internal fun IrcViewModel.launchSoundLoading() {
 }
 
 /**
+ * Gives the sound gate the spacing Settings have, once they're read and at each change. Pushes
+ * that come with no view model read the same from what [syncPushNotifyPolicy] keeps.
+ */
+internal fun IrcViewModel.launchSoundGateSettings() {
+    viewModelScope.launch {
+        _state
+            .filter { it.settingsLoaded }
+            .map { it.settings.sounds.gate }
+            .distinctUntilChanged()
+            .collect { SoundGate.shared.settings = it }
+    }
+}
+
+/**
  * Plays the connected and disconnected sounds as networks come and go. Watches the
  * connection state rather than each place that changes it. A network counts as up once the
  * server has welcomed it, so one turned away before that sounds as a failed connect instead.

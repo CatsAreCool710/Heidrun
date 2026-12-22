@@ -325,6 +325,33 @@ data class SpeechChoices(
 )
 
 /**
+ * How Heidrun's sounds are spaced out, in Settings, In-app sounds, under Many sounds at once; the
+ * [SoundGate] keeps to them. Together in one, as [UiSettings] has as many fields as a JVM
+ * constructor takes; each is still saved under its own name. New sound settings go here.
+ */
+data class SoundChoices(
+    /** Time between sounds: after a message or event sound, others this soon are left out. 0 is off. */
+    val soundGapMs: Long = 250L,
+    /** Time between mentions and private messages, a gap of their own. 0 is off. */
+    val alertGapMs: Long = 250L,
+    /** Quiet floods of alerts: after [floodCount] mentions and private messages in 10 seconds, the rest are quiet. */
+    val quietFloods: Boolean = true,
+    val floodCount: Int = 3,
+    /** When catching up on missed messages: one sound, none, or one for each. */
+    val catchUp: CatchUpSound = CatchUpSound.ONE,
+) {
+    /** As the sound gate takes them. */
+    val gate: SoundGateSettings get() = SoundGateSettings(soundGapMs, alertGapMs, quietFloods, floodCount, catchUp)
+
+    companion object {
+        /** The longest either gap can be: 5 seconds. */
+        const val MAX_GAP_MS = 5_000L
+        /** The most alerts Quiet floods of alerts can let sound in 10 seconds. */
+        const val MAX_FLOOD_COUNT = 10
+    }
+}
+
+/**
  * Where a line for the network shows: the server buffer only; also the buffer you're in, so it's
  * seen where you are; or every channel and query of that network as well. For a line about a
  * channel, also that channel, or both it and the buffer you're in.
@@ -727,6 +754,11 @@ data class UiSettings(
     val appSoundsInBackground: Boolean = false,
     /** What Heidrun's sounds in the background do while Android's Do Not Disturb, or a mode, is on. */
     val appSoundsAndroidDnd: AndroidDndSounds = AndroidDndSounds.FOLLOW,
+    /**
+     * How sounds are spaced out, and what catching up on missed messages sounds like. The last
+     * field this class has room for: new settings go in a group such as this one.
+     */
+    val sounds: SoundChoices = SoundChoices(),
     /** Which buffers' message and event sounds play; see [BufferSounds]. The one on screen by default. */
     val bufferSounds: BufferSounds = BufferSounds.ON_SCREEN,
     /** Joins, parts, quits, nick changes and kicks that are hidden or smart-filtered still sound. */

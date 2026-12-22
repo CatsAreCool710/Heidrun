@@ -49,8 +49,7 @@ class VmOtrEndedTest : VmTest() {
             // Unpaced, as the key exchange's long lines would otherwise wait their turn for seconds.
             profile = { copy(autoJoin = listOf(AutoJoinChannel("#c")), sendPace = SendPace.OFF) },
             settings = {
-                // Its sounds each play, however soon one comes after the other.
-                copy(sysinfoEnabled = true, sysinfoParts = setOf("app"), sounds = this.sounds.copy(soundGapMs = 0))
+                copy(sysinfoEnabled = true, sysinfoParts = setOf("app"))
                     .let { if (sounds) it.copy(appSoundsEnabled = true, appSoundsOff = emptySet()) else it }
             },
         )

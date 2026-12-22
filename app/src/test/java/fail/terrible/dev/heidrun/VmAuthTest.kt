@@ -153,7 +153,7 @@ class VmAuthTest : VmTest() {
     private fun quakeNet(password: String) = app(
         profile = { copy(serviceAuthCommand = "/msg Q@CServe.quakenet.org AUTH me $password", autoJoin = listOf(AutoJoinChannel("#c"))) },
         network = { quakeNetQ = true; account("me", "hunter2") },
-        settings = { copy(appSoundsEnabled = true).everySound() },
+        settings = { copy(appSoundsEnabled = true) },
     )
 
     @Test
@@ -233,9 +233,6 @@ class VmAuthTest : VmTest() {
     }
 
     /** A registered nick on a network with [services], identified by the service auth command. */
-    /** Each step's sound however soon the services answer, as these are about which sound it is. */
-    private fun UiSettings.everySound() = copy(sounds = sounds.copy(soundGapMs = 0))
-
     private fun identifying(services: FakeIrcState.Services, password: String = "hunter2") = app(
         profile = {
             copy(
@@ -244,7 +241,7 @@ class VmAuthTest : VmTest() {
             )
         },
         network = { this.services = services; account("me", "hunter2") },
-        settings = { copy(appSoundsEnabled = true).everySound() },
+        settings = { copy(appSoundsEnabled = true) },
     )
 
     @Test

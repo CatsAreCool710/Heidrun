@@ -27,8 +27,9 @@ enum class CatchUpSound { ONE, NONE, EVERY }
  * How the [SoundGate] spaces sounds out: [soundGapMs] between message and event sounds and
  * [alertGapMs] between mentions and private messages, 0 for no gap; with [quietFloods], quiet
  * after [floodCount] mentions and private messages in [floodWindowMs], until none has come for
- * [floodLullMs]; and what [catchUp] sounds, for one more than [catchUpAgeMs] old. Not [enabled],
- * it holds nothing back.
+ * [floodLullMs]; and what [catchUp] sounds, for one more than [catchUpAgeMs] old. With
+ * [importantAlways], important events aren't held back by the gap. Not [enabled], it holds
+ * nothing back.
  */
 data class SoundGateSettings(
     val soundGapMs: Long = 250L,
@@ -40,6 +41,7 @@ data class SoundGateSettings(
     val catchUpAgeMs: Long = 2 * 60_000L,
     val floodWindowMs: Long = 10_000L,
     val floodLullMs: Long = 5_000L,
+    val importantAlways: Boolean = true,
 )
 
 /**
@@ -53,6 +55,8 @@ data class SoundGateSettings(
  * - One more than [SoundGateSettings.catchUpAgeMs] old when it arrives is catching up: the first
  *   of a catch-up sounds, the rest of it, on every network, are quiet. A catch-up ends once none
  *   has come for [CATCH_UP_END_MS]. One said just now still sounds meanwhile.
+ * - Important events, such as logging in or being kicked, play however soon they come, with
+ *   [SoundGateSettings.importantAlways]; a message or event sound just after one waits the gap.
  * - With [SoundGateSettings.enabled] off, nothing is held back.
  *
  * Each answer is for one event's sound and vibration together, asked once. The clock is the one
@@ -66,8 +70,8 @@ class SoundGate(private val clock: () -> Long) {
     /** Whether an event sounds and vibrates; when it doesn't, [why], for the sound notes. */
     data class Verdict(val sound: Boolean, val vibrate: Boolean, val why: String? = null)
 
-    /** What a sound is to the gate: an alert, a mention or private message, or another. */
-    enum class Kind { SOUND, ALERT }
+    /** What a sound is to the gate: an alert, a mention or private message; an important event; or another. */
+    enum class Kind { SOUND, ALERT, IMPORTANT }
 
     private var lastSoundAt: Long? = null
     private var lastAlertAt: Long? = null
@@ -90,6 +94,20 @@ class SoundGate(private val clock: () -> Long) {
         if (!settings.enabled) return PLAY
         val gap = settings.soundGapMs
         if (gap > 0 && lastSoundAt?.let { now - it < gap } == true) return held(TOO_SOON, peek)
+        if (!peek) lastSoundAt = now
+        return PLAY
+    }
+
+    /**
+     * The answer for an important event's sound: it plays however soon it comes after another,
+     * and the next message or event sound waits the gap after it, so it isn't played over. With
+     * Always play important events off, it waits its turn as [sound] does.
+     */
+    @Synchronized
+    fun important(peek: Boolean = false): Verdict {
+        if (!settings.importantAlways) return sound(peek)
+        val now = now()
+        if (!settings.enabled) return PLAY
         if (!peek) lastSoundAt = now
         return PLAY
     }
@@ -137,6 +155,7 @@ class SoundGate(private val clock: () -> Long) {
     fun forSound(sound: AppSound, ageMs: Long? = null, peek: Boolean = false): Verdict = when (kindOf(sound)) {
         Kind.ALERT -> alert(ageMs, peek)
         Kind.SOUND -> sound(peek)
+        Kind.IMPORTANT -> important(peek)
         null -> PLAY
     }
 
@@ -191,11 +210,23 @@ class SoundGate(private val clock: () -> Long) {
         val shared = SoundGate { android.os.SystemClock.elapsedRealtime() }
 
         /**
+         * Important events, which Time between sounds doesn't hold back: logged in or not, encryption
+         * on and off, a file transfer done or failed, being kicked or banned, a channel that won't
+         * let you join, a connection that failed and a message not sent.
+         */
+        val IMPORTANT: Set<AppSound> = setOf(
+            AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.ENCRYPTED, AppSound.UNENCRYPTED,
+            AppSound.DCC_DONE, AppSound.DCC_FAILED, AppSound.KICKED, AppSound.BANNED, AppSound.LOCKED,
+            AppSound.CONNECT_FAILED, AppSound.SEND_FAILED,
+        )
+
+        /**
          * What [sound] is to the gate, or null for one it leaves alone: your own messages' sounds,
          * which answer what you did, and connected and disconnected, which say each network's state.
          */
         fun kindOf(sound: AppSound): Kind? = when (sound) {
             AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.PRIVATE -> Kind.ALERT
+            in IMPORTANT -> Kind.IMPORTANT
             AppSound.OWN_MESSAGE, AppSound.OWN_ACTION, AppSound.OWN_NOTICE, AppSound.OWN_PRIVATE,
             AppSound.OWN_KICK, AppSound.OWN_REACTION, AppSound.CONNECTED, AppSound.DISCONNECTED -> null
             else -> Kind.SOUND

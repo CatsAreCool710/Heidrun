@@ -346,12 +346,15 @@ data class SoundChoices(
     /** The seconds [floodCount] alerts are counted in, and the lull that ends a flood. */
     val floodWindowSeconds: Int = 10,
     val floodLullSeconds: Int = 5,
+    /** Always play important events, such as logging in or being kicked, however soon they come. */
+    val importantAlways: Boolean = true,
 ) {
     /** As the sound gate takes them. */
     val gate: SoundGateSettings get() = SoundGateSettings(
         soundGapMs = soundGapMs, alertGapMs = alertGapMs, quietFloods = quietFloods, floodCount = floodCount,
         catchUp = catchUp, enabled = limitFloods, catchUpAgeMs = catchUpMinutes * 60_000L,
         floodWindowMs = floodWindowSeconds * 1_000L, floodLullMs = floodLullSeconds * 1_000L,
+        importantAlways = importantAlways,
     )
 
     companion object {

@@ -52,6 +52,7 @@ class SoundGateTest {
         assertEquals(5_000L, d.floodLullMs)
         assertEquals(CatchUpSound.ONE, d.catchUp)
         assertEquals(2 * 60_000L, d.catchUpAgeMs)
+        assertTrue(d.importantAlways)
         // Settings start the same, so a new install and one from before the settings behave alike.
         assertEquals(d, SoundChoices().gate)
         assertEquals(d, gate.settings)
@@ -228,6 +229,35 @@ class SoundGateTest {
         assertEquals(2, gate.heldBack)
         gate.reset()
         assertEquals(0, gate.heldBack)
+    }
+
+    @Test
+    fun importantEventsPlayHoweverSoonAndWhatsSaidAfterWaits() {
+        val important = listOf(
+            AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.ENCRYPTED, AppSound.UNENCRYPTED,
+            AppSound.DCC_DONE, AppSound.DCC_FAILED, AppSound.KICKED, AppSound.BANNED, AppSound.LOCKED,
+            AppSound.CONNECT_FAILED, AppSound.SEND_FAILED,
+        )
+        for (s in important) assertEquals(s.name, SoundGate.Kind.IMPORTANT, SoundGate.kindOf(s))
+        for (s in listOf(AppSound.IDENTIFY, AppSound.DCC_OFFER, AppSound.JOIN, AppSound.MESSAGE)) assertEquals(SoundGate.Kind.SOUND, SoundGate.kindOf(s))
+        // NickServ asks, and says you're identified a moment later: both sound.
+        at(0)
+        assertTrue(gate.forSound(AppSound.IDENTIFY).sound)
+        at(50)
+        assertTrue(gate.forSound(AppSound.IDENTIFIED).sound)
+        at(60)
+        assertTrue(gate.forSound(AppSound.ENCRYPTED).sound)
+        // A join just after one waits its turn, so it doesn't play over it.
+        at(100)
+        assertFalse(gate.forSound(AppSound.JOIN).sound)
+        at(320)
+        assertTrue(gate.forSound(AppSound.JOIN).sound)
+        // Off, they wait like the rest.
+        gate.settings = SoundGateSettings(importantAlways = false)
+        at(330)
+        assertFalse(gate.forSound(AppSound.BANNED).sound)
+        at(600)
+        assertTrue(gate.forSound(AppSound.BANNED).sound)
     }
 
     @Test

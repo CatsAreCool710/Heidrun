@@ -250,6 +250,8 @@ class SettingsRoundTripTest {
         assertEquals(5, more.getInt("catchUpMinutes"))
         assertEquals(20, more.getInt("quietFloodsSeconds"))
         assertEquals(3, more.getInt("quietFloodsLullSeconds"))
+        assertEquals(false, SettingsJson.toSettingsJson(UiSettings(sounds = SoundChoices(importantAlways = false))).getBoolean("importantSoundsAlways"))
+        assertEquals(false, SoundChoices(importantAlways = false).gate.importantAlways)
         assertEquals(SoundGateSettings(enabled = false, catchUpAgeMs = 5 * 60_000L, floodWindowMs = 20_000L, floodLullMs = 3_000L),
             SoundChoices(limitFloods = false, catchUpMinutes = 5, floodWindowSeconds = 20, floodLullSeconds = 3).gate)
         // Beyond what Settings offer: up to 5 seconds, never below none, and at least one alert.

@@ -1236,6 +1236,8 @@ class IrcClient(val config: IrcConfig) {
     /** The server's clock minus the device's, in ms. */
     @Volatile internal var serverClockOffsetMs: Long = 0L
     @Volatile private var serverClockFromEcho = false
+    /** Whether [serverClockOffsetMs] has been learnt on this connection, rather than taken as nought. */
+    @Volatile internal var serverClockKnown = false
 
     /** Now, by the server's clock as far as it's known. */
     internal fun serverNowMs(nowMs: Long = System.currentTimeMillis()): Long = nowMs + serverClockOffsetMs
@@ -1246,6 +1248,7 @@ class IrcClient(val config: IrcConfig) {
         if (msg.command != "001" && msg.command != "PING" && msg.command != "PONG") return
         val serverMs = parseServerTimeMs(msg.tags) ?: return
         serverClockOffsetMs = serverMs - System.currentTimeMillis()
+        serverClockKnown = true
     }
 
     /** Notes the network's time on the echo of [send], halfway between writing it and now. */
@@ -1254,6 +1257,7 @@ class IrcClient(val config: IrcConfig) {
         val now = System.currentTimeMillis()
         serverClockOffsetMs = serverMs - (send.writtenAtMs + (now - send.writtenAtMs) / 2)
         serverClockFromEcho = true
+        serverClockKnown = true
     }
 
     /** The label of a reply: its own tag, or that of the labeled batch it arrives in. */
@@ -3035,6 +3039,7 @@ class IrcClient(val config: IrcConfig) {
         selfJoinServerMs.clear()
         serverClockOffsetMs = 0L
         serverClockFromEcho = false
+        serverClockKnown = false
         zncLastSeen.clear()
         openPlaybackBatches.clear()
         playbackBatchTargets.clear()

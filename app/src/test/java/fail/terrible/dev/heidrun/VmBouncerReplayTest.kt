@@ -18,7 +18,9 @@
 
 package fail.terrible.dev.heidrun
 
+import kotlinx.coroutines.withContext
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -126,5 +128,80 @@ class VmBouncerReplayTest : VmTest() {
         val previous = "*** " + h.ctx.getString(R.string.vm_replay_previous_disconnect, h.ctx.getString(R.string.vm_status_disconnected))
         h.waitFor(timeoutMs = TEST_TIMEOUT_MS + IrcViewModel.REPLAY_SUMMARY_QUIET_MS) { previous in h.lines("*server*") }
         assertTrue(summary(h, 1, 1) in h.lines("*server*"))
+    }
+
+    // A bouncer that replays without a batch, oldest first, each line with its time: every line
+    // is then the newest seen, so how old it is goes by the server's clock.
+
+    /** A server with server-time and no playback batches. */
+    private val timeCaps = "server-time message-tags"
+
+    private fun stamp(msAgo: Long) = iso.format(java.time.Instant.now().minusMillis(msAgo))
+
+    /** The server's clock, said on a PING, [msBehind] behind the phone's. */
+    private fun VmHarness.serverClock(msBehind: Long = 0) = hear("@time=${stamp(msBehind)} PING :clock")
+
+    /** Missed lines from alice, oldest first, from 40 minutes ago, [msBehind] more by the phone's clock. */
+    private fun VmHarness.replayOldestFirst(msBehind: Long = 0) {
+        val lines = listOf("PRIVMSG #c :me: first missed", "PRIVMSG me :a private word missed", "PRIVMSG #c :me: last missed")
+        lines.forEachIndexed { i, l -> server.send("@time=${stamp(msBehind + (40 - i) * 60_000L)} :alice!a@h $l") }
+        hear(":srv NOTICE me :replayed")
+        // Held while each buffer's log is read, then shown.
+        waitFor { lines("#c").any { "last missed" in it } && lines("alice").any { "a private word missed" in it } }
+    }
+
+    private val missed = listOf("first missed", "a private word missed", "last missed")
+
+    private fun VmHarness.log(buffer: String): List<String> = suspending {
+        withContext(vm.logLane) { vm.logs.readTail("Test", buffer, 50, null) }
+    }
+
+    @Test
+    fun aReplayOldestFirstWithoutABatchDoesntNotifyAndIsLogged() {
+        val h = app(caps = timeCaps) { copy(loggingEnabled = true) }
+        h.join("#c", "alice")
+        h.serverClock()
+        h.background()
+        h.replayOldestFirst()
+        assertTrue(h.notifications().toString(), h.notifications().none { n -> missed.any { it in n } })
+        h.waitFor { h.log("#c").any { "last missed" in it } && h.log("alice").any { "a private word missed" in it } }
+        assertTrue(h.log("#c").any { "first missed" in it })
+        // A live mention after it still notifies.
+        h.hear("@time=${stamp(0)} :alice!a@h PRIVMSG #c :me: are you back")
+        assertTrue(h.notifications().toString(), h.notifications().any { "are you back" in it })
+    }
+
+    @Test
+    fun aReplayOldestFirstWithoutABatchIsntReadOrSounded() {
+        val h = app(caps = timeCaps) { copy(appSoundsEnabled = true) }
+        h.join("#c", "alice")
+        h.serverClock()
+        h.look("#c")
+        h.newSpeech(); h.clearSounds()
+        h.replayOldestFirst()
+        val said = h.newSpeech()
+        assertTrue(said.toString(), said.none { s -> missed.any { it in s } })
+        for (sound in listOf(AppSound.MESSAGE, AppSound.MENTION, AppSound.PRIVATE)) assertFalse(sound.name, h.played(sound))
+        // A live mention after it is read and sounds.
+        h.hear("@time=${stamp(0)} :alice!a@h PRIVMSG #c :me: are you back")
+        assertTrue(h.newSpeech().any { "are you back" in it })
+        assertTrue(h.played(AppSound.MENTION))
+    }
+
+    @Test
+    fun withThePhonesClockAnHourFastLiveLinesStillNotify() {
+        val h = app(caps = timeCaps)
+        h.join("#c", "alice")
+        h.background()
+        val hour = 3_600_000L
+        // Before the server's clock is known, by the phone's every line looks an hour old.
+        h.hear("@time=${stamp(hour)} :alice!a@h PRIVMSG me :before the clock")
+        // Held while the new conversation's log is read.
+        h.waitFor { h.notifications().any { "before the clock" in it } }
+        h.serverClock(msBehind = hour)
+        h.hear("@time=${stamp(hour)} :alice!a@h PRIVMSG #c :me: after the clock")
+        assertTrue(h.notifications().toString(), h.notifications().any { "after the clock" in it })
+        h.replayOldestFirst(msBehind = hour)
+        assertTrue(h.notifications().toString(), h.notifications().none { n -> missed.any { it in n } })
     }
 }

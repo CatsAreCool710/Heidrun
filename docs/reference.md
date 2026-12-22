@@ -319,7 +319,7 @@ The welcome screen asks about **Keep history**, **Keep text logs** and **Keep en
 ### Server history
 
 - **History fetch limit**: 50 by default, up to 500. How many past messages to fetch for each channel when you join, on servers that keep history. 0 turns it off.
-- **Count fetched history as unread** and **Trigger notifications for fetched history**: both off by default.
+- **Count fetched history as unread** and **Trigger notifications for fetched history**: both off by default. They also cover what a bouncer plays back after you reconnect without marking it as history: a message more than 10 minutes older than the server's clock is taken as history, so with both off it's shown and logged, but isn't counted as unread and makes no notification or sound. It's never read aloud.
 
 ### Kept history
 

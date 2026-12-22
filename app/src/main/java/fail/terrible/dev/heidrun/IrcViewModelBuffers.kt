@@ -430,6 +430,10 @@ internal suspend fun IrcViewModel.askForQuietList(client: IrcClient, netId: Stri
 internal fun IrcViewModel.serverNowMs(netId: String, nowMs: Long = System.currentTimeMillis()): Long =
     runtimes[netId]?.client?.serverNowMs(nowMs) ?: nowMs
 
+/** Now by [netId]'s server's clock, or null while how far it is from the phone's isn't known yet. */
+internal fun IrcViewModel.knownServerNowMs(netId: String, nowMs: Long = System.currentTimeMillis()): Long? =
+    runtimes[netId]?.client?.takeIf { it.serverClockKnown }?.serverNowMs(nowMs)
+
 /**
  * Remember a line we are sending, so its echo is recognised and its log entry waits for it.
  * Call before showing the line. [sendIds] are what the send returned; with none (no
@@ -1378,13 +1382,19 @@ internal fun IrcViewModel.append(
     val serverNowMs = serverNowMs(splitKey(bufferKey).first, nowMs)
     val suspectReplay = isHistory ||
         (timeMs != null && timeMs < serverNowMs - BufferLog.REPLAY_SUSPICION_MS)
-    val serverNow = if (!isHistory && timeMs != null) {
+    // A live line this far behind is a replay too: behind the server's clock, once it's known,
+    // so a replay without a batch is seen however it's ordered, oldest first making each line
+    // the newest yet; or behind the newest live line, which needs no clock, so a phone clock
+    // set wrong takes nothing live for a replay before the server's clock is known.
+    val newestLive = if (!isHistory && timeMs != null) {
         newestLiveServerTimeMs.merge(splitKey(bufferKey).first, timeMs, ::maxOf)
     } else {
         null
     }
-    val staleLive = serverNow != null && timeMs != null &&
-        timeMs < serverNow - STALE_LIVE_LINE_MS
+    val knownServerNow = if (newestLive != null) knownServerNowMs(splitKey(bufferKey).first, nowMs) else null
+    val staleLive = timeMs != null && (
+        (newestLive != null && timeMs < newestLive - STALE_LIVE_LINE_MS) ||
+            (knownServerNow != null && timeMs < knownServerNow - STALE_LIVE_LINE_MS))
 
     // Playback for a buffer still reading its log waits for it, so the logged lines land
     // above and this line deduplicates and sorts against them.

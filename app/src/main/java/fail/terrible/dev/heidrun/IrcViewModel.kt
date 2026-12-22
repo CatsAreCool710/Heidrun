@@ -177,8 +177,9 @@ class IrcViewModel(
         java.util.concurrent.ConcurrentHashMap()
 
     /**
-     * Newest server-time seen on live traffic per network. Staleness is judged against this
-     * rather than the device clock, which may be set wrong.
+     * Newest server-time seen on live traffic per network. Staleness is judged against this as
+     * well as the server's clock, as the device clock may be set wrong and the server's isn't
+     * known until the connection has said it.
      */
     internal val newestLiveServerTimeMs: MutableMap<String, Long> =
         java.util.concurrent.ConcurrentHashMap()
@@ -265,8 +266,8 @@ class IrcViewModel(
         /** How long held replays wait for a scrollback read that has not reported back. */
         const val DEFERRED_REPLAY_TIMEOUT_MS = 12_000L
         /**
-         * How far behind the network's newest live server-time a line delivered as live must be
-         * to be handled as a replay for logging, unread and notifications.
+         * How far behind the server's clock, or the network's newest live server-time, a line
+         * delivered as live must be to be handled as a replay for logging, unread and notifications.
          */
         const val STALE_LIVE_LINE_MS = 10 * 60_000L
         /**

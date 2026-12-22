@@ -26,6 +26,7 @@ import fail.terrible.dev.heidrun.isBufferActivelyVisible
 import fail.terrible.dev.heidrun.networkDisplayName
 import fail.terrible.dev.heidrun.networkForPushTarget
 import fail.terrible.dev.heidrun.onPushEndpointChanged
+import fail.terrible.dev.heidrun.serverTimeTagMs
 import fail.terrible.dev.heidrun.stripIrcFormatting
 import fail.terrible.dev.heidrun.vibrateForHighlight
 import fail.terrible.dev.heidrun.zncPushNetwork
@@ -102,7 +103,7 @@ class HexPushService : PushService() {
                 // A one-word message may arrive without the colon, as a plain last parameter.
                 val body = (msg.trailing ?: msg.params.getOrNull(1))?.takeIf { it.isNotBlank() } ?: return
                 val text = displayText(from, body) ?: return
-                notifyMessage(from, target, text, anchor, policy)
+                notifyMessage(from, target, text, anchor, policy, serverTimeMs = serverTimeTagMs(msg.tags))
             }
             // Read through allParams: the channel is a trailing parameter only when the
             // server wrote it with a colon, and RFC 2812 does not.
@@ -178,8 +179,14 @@ class HexPushService : PushService() {
         policy: PushNotifyPolicy.Policy,
         /** The network id and name when the push said which, as ZNC's do. */
         knownNet: Pair<String, String>? = null,
+        /** When the server says the message was sent, if the push says; ZNC's don't. */
+        serverTimeMs: Long? = null,
     ) {
         val helper = NotificationHelper(applicationContext)
+        // Shown at when it was sent, as over the connection, so one held while the phone was off
+        // doesn't look new; never later than now, for a server clock ahead of the phone's.
+        val nowMs = System.currentTimeMillis()
+        val timeMs = serverTimeMs?.coerceAtMost(nowMs) ?: nowMs
 
         // A channel target means we were highlighted (the server only pushes messages of
         // interest), so the buffer to open is the channel. For a PM the target is our own
@@ -217,6 +224,7 @@ class HexPushService : PushService() {
                 msgAnchor = msgAnchor,
                 networkName = netName,
                 body = text,
+                timeMs = timeMs,
                 silent = dndQuiet,
             )
         } else {
@@ -231,6 +239,7 @@ class HexPushService : PushService() {
                 msgAnchor = msgAnchor,
                 networkName = netName,
                 body = text,
+                timeMs = timeMs,
                 silent = dndQuiet,
             )
         }

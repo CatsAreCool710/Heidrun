@@ -59,6 +59,16 @@ internal fun pastedLink(url: String): String? {
     return t.takeIf { web && it.none { c -> isUnsafeInWord(c) } }
 }
 
+/**
+ * When a server says a message was sent, from its IRCv3 `time` tag, or ZNC's older `t`, such as
+ * "2026-12-22T10:00:00.000Z", in ms since 1970; null when it says nothing usable. Never throws,
+ * and reads no more than a time can be long.
+ */
+internal fun serverTimeTagMs(tags: Map<String, String?>): Long? {
+    val raw = (tags["time"] ?: tags["t"])?.takeIf { it.length <= 40 } ?: return null
+    return runCatching { java.time.Instant.parse(raw).toEpochMilli() }.getOrNull()
+}
+
 /** An offered file's name without control or direction characters, which could disguise it. */
 internal fun cleanOfferedFileName(name: String): String =
     name.filterNot { it.isISOControl() || isBidiControl(it) }.trim()

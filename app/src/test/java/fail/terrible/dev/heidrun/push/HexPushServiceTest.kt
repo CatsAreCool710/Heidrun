@@ -67,6 +67,37 @@ class HexPushServiceTest {
 
     private fun assertNothing() = assertEquals(emptyList<String>(), shown())
 
+    /** When the notification showing [text] says it was sent, and when its message was. */
+    private fun timesOf(text: String): Pair<Long, Long> {
+        val n = shadowOf(ctx.getSystemService(NotificationManager::class.java)).allNotifications.first { n ->
+            n.extras.getParcelableArray("android.messages")?.any { (it as android.os.Bundle).getCharSequence("text").toString() == text } == true
+        }
+        val message = n.extras.getParcelableArray("android.messages")!!.map { it as android.os.Bundle }
+            .first { it.getCharSequence("text").toString() == text }
+        return n.`when` to message.getLong("time")
+    }
+
+    @Test
+    fun aPushIsShownAtTheTimeItWasSent() {
+        val sent = System.currentTimeMillis() - 30 * 60_000L
+        push("@time=${java.time.Instant.ofEpochMilli(sent)} :bob!b@host PRIVMSG me :from a while ago")
+        assertEquals(sent to sent, timesOf("from a while ago"))
+    }
+
+    @Test
+    fun aPushWithoutATimeOrWithABadOneIsShownAtNow() {
+        val before = System.currentTimeMillis()
+        push(":bob!b@host PRIVMSG me :no time")
+        push("@time=yesterday :carol!c@host PRIVMSG me :bad time")
+        // Stamped ahead of the phone's clock: shown at now, not later.
+        push("@time=${java.time.Instant.ofEpochMilli(before + 3_600_000L)} :dave!d@host PRIVMSG me :ahead")
+        val after = System.currentTimeMillis()
+        for (t in listOf("no time", "bad time", "ahead")) {
+            val (posted, said) = timesOf(t)
+            assertTrue("$t $posted", posted in before..after && said in before..after)
+        }
+    }
+
     @Test
     fun aPrivateMessageIsShownFromItsSender() {
         push("@msgid=a1 :bob!b@host PRIVMSG me :hello there\r\n")

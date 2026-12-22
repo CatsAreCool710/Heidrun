@@ -1551,10 +1551,7 @@ class IrcClient(val config: IrcConfig) {
 
     /** Parse server-time tag from IRCv3 tags (legacy `t` from znc.in/server-time-iso, or
      *  modern `time` from server-time). Returns null if absent or malformed. */
-    internal fun parseServerTimeMs(tags: Map<String, String?>): Long? {
-        val raw = tags["time"] ?: tags["t"] ?: return null
-        return runCatching { Instant.parse(raw).toEpochMilli() }.getOrNull()
-    }
+    internal fun parseServerTimeMs(tags: Map<String, String?>): Long? = serverTimeTagMs(tags)
 
     /** True if the message is part of a currently-open znc.in/playback batch (i.e. history). */
     private fun isPlaybackHistory(tags: Map<String, String?>): Boolean {

@@ -38,6 +38,17 @@ class InputSafetyTest {
     }
 
     @Test
+    fun aServerTimeIsReadSafely() {
+        assertEquals(1_766_397_600_123L, serverTimeTagMs(mapOf("time" to "2025-12-22T10:00:00.123Z")))
+        // ZNC's older tag.
+        assertEquals(1_766_397_600_000L, serverTimeTagMs(mapOf("t" to "2025-12-22T10:00:00Z")))
+        val bad = listOf(null, "", "yesterday", "2025-12-22", "2025-12-22T10:00:00.123Z\r\nQUIT",
+            "+1000000000-01-01T00:00:00Z", "2025-12-22T10:00:00." + "1".repeat(100) + "Z")
+        for (b in bad) assertNull(b, serverTimeTagMs(mapOf("time" to b)))
+        assertNull(serverTimeTagMs(emptyMap()))
+    }
+
+    @Test
     fun linkKeysAreOneWord() {
         assertTrue(isLinkKey("s3cret"))
         for (b in listOf("", "a b", "a\nb", "a,b", ":a")) assertFalse(b, isLinkKey(b))

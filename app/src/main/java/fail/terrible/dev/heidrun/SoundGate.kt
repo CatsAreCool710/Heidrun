@@ -228,7 +228,10 @@ class SoundGate(private val clock: () -> Long) {
             AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.PRIVATE -> Kind.ALERT
             in IMPORTANT -> Kind.IMPORTANT
             AppSound.OWN_MESSAGE, AppSound.OWN_ACTION, AppSound.OWN_NOTICE, AppSound.OWN_PRIVATE,
-            AppSound.OWN_KICK, AppSound.OWN_REACTION, AppSound.CONNECTED, AppSound.DISCONNECTED -> null
+            AppSound.OWN_KICK, AppSound.OWN_REACTION, AppSound.CONNECTED, AppSound.DISCONNECTED,
+            // Someone reacting to your message is news, as a message to you is, and has its own
+            // switch and notification category.
+            AppSound.REACTED -> null
             else -> Kind.SOUND
         }
     }

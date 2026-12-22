@@ -68,9 +68,10 @@ class VmBackgroundVibrationTest : VmTest() {
         ringer: Int = AudioManager.RINGER_MODE_NORMAL,
         welcome: List<String> = DEFAULT_WELCOME,
         notifyList: List<String> = emptyList(),
+        caps: String = "echo-message",
         settings: UiSettings.() -> UiSettings,
     ): VmHarness {
-        val h = app(welcome = welcome, profile = { copy(notifyList = notifyList) }) { copy(keepAliveInBackground = true, appHapticsEnabled = true).settings() }
+        val h = app(caps = caps, welcome = welcome, profile = { copy(notifyList = notifyList) }) { copy(keepAliveInBackground = true, appHapticsEnabled = true).settings() }
         KeepAliveService.isRunning = true
         h.ctx.getSystemService(AudioManager::class.java).ringerMode = ringer
         h.join("#a", "alice")
@@ -359,6 +360,19 @@ class VmBackgroundVibrationTest : VmTest() {
         h.hear(":srv NOTICE me :settled")
         h.waitFor { h.alerts(AlertEvent.INVITED).size == 6 }
         assertEquals(2, h.alerts(AlertEvent.INVITED).count { !it.silent })
+    }
+
+    @Test
+    fun reactionsToYourMessageEachSoundHoweverQuicklyTheyCome() {
+        // Reactions to you are news, as a message is: none is held back by Time between sounds.
+        val h = inTheBackground(caps = "echo-message message-tags") { copy(notifyOnReactions = true) }
+        h.hear("@msgid=m1 :me!u@h PRIVMSG #a :hello")
+        spacedWide(h)
+        for (who in listOf("bob", "carol", "dave")) h.server.send("@+draft/react=\uD83D\uDC4D;+draft/reply=m1 :$who!x@h TAGMSG #a")
+        h.hear(":srv NOTICE me :settled")
+        h.waitFor { h.alerts(AlertEvent.REACTED).size == 3 }
+        assertEquals(3, h.alerts(AlertEvent.REACTED).count { !it.silent })
+        assertEquals(0, SoundGate.shared.heldBack)
     }
 
     /** Bob, carol and dave each offering a file at once, by DCC, or a chat with [chat]. */

@@ -263,7 +263,7 @@ class SoundGateTest {
     @Test
     fun yourOwnSoundsAndConnectionsArentLimited() {
         for (s in listOf(AppSound.OWN_MESSAGE, AppSound.OWN_ACTION, AppSound.OWN_NOTICE, AppSound.OWN_PRIVATE,
-            AppSound.OWN_KICK, AppSound.OWN_REACTION, AppSound.CONNECTED, AppSound.DISCONNECTED)) {
+            AppSound.OWN_KICK, AppSound.OWN_REACTION, AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.REACTED)) {
             assertNull(s.name, SoundGate.kindOf(s))
         }
         for (s in listOf(AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.PRIVATE)) assertEquals(SoundGate.Kind.ALERT, SoundGate.kindOf(s))

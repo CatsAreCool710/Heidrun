@@ -132,6 +132,7 @@ internal class AppHaptics(context: Context) {
         // Named as notification vibrations, so the phone's notification vibration strength
         // applies; as alarm ones when the phone is silent and they're asked to come through.
         runCatching {
+            vibrationStarted?.invoke(sound.name)
             if (Build.VERSION.SDK_INT >= 33) {
                 val usage = if (silent) android.os.VibrationAttributes.USAGE_ALARM else android.os.VibrationAttributes.USAGE_NOTIFICATION
                 v.vibrate(effect, android.os.VibrationAttributes.Builder().setUsage(usage).build())

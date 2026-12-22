@@ -1400,6 +1400,7 @@ internal fun IrcViewModel.dropConnectionForNetworkLoss(
                         text = appContext.getString(R.string.alert_connection_lost_text),
                         // The Disconnected sound plays as the state changes.
                         sounded = playsInBackground(AppSound.DISCONNECTED),
+                        buzzed = vibratesInBackground(AppSound.DISCONNECTED),
                     )
                 }
             }

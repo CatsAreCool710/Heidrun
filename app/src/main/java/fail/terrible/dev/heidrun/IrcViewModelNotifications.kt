@@ -124,10 +124,13 @@ internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage
             val verdict = askSoundGate(sound ?: if (privateMessage) AppSound.PRIVATE else AppSound.MENTION)
             if (!verdict.sound && !verdict.vibrate) return@repeat
             val ownSound = backgroundSoundsOn()
-            if (!runCatching { notifier.realert(netId, bufferName, silent = ownSound) }.getOrDefault(false)) return@launch
-            if (ownSound && sound != null) playAlertSound(sound, from, gate = { verdict })
+            // With Vibrate in the background on, Heidrun's vibration in place of the category's
+            // and Vibrate for mentions and private messages, as with the first alert.
+            val ownHaptic = sound != null && vibratesInBackground(sound, alert = true)
+            if (!runCatching { notifier.realert(netId, bufferName, silent = ownSound, ownVibration = ownHaptic) }.getOrDefault(false)) return@launch
+            if ((ownSound || ownHaptic) && sound != null) playAlertSound(sound, from, gate = { verdict })
             val s = _state.value.settings
-            if (s.vibrateOnHighlight) runCatching { vibrateForHighlight(s.vibrateIntensity, private = privateMessage) }
+            if (s.vibrateOnHighlight && !ownHaptic) runCatching { vibrateForHighlight(s.vibrateIntensity, private = privateMessage) }
         }
     }
     repeatAlertJobs[bufferKey] = job

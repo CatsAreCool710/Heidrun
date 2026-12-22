@@ -62,8 +62,35 @@ internal fun IrcViewModel.notifiesSilently(sound: AppSound, from: String?): Bool
  * or a mode such as Sleep or Driving, with the filter Android reports.
  */
 internal fun IrcViewModel.backgroundSoundsOffWhy(): String? {
+    if (!_state.value.settings.appSoundsInBackground) return "Play sounds in the background is off"
+    return backgroundAlertsOffWhy()
+}
+
+/** Why Heidrun doesn't vibrate in the background now, as [backgroundSoundsOffWhy] says for its sounds. */
+internal fun IrcViewModel.backgroundVibrationOffWhy(): String? {
+    if (!_state.value.settings.sounds.vibrateInBackground) return "Vibrate in the background is off"
+    return backgroundAlertsOffWhy()
+}
+
+/**
+ * Whether Heidrun gives [sound]'s vibration itself now, while it isn't open: Vibrate in the
+ * background on, and the event's own vibration in In-app vibration, or for an [alert], a mention
+ * or private message, Vibrate for mentions and private messages with In-app vibration off, as
+ * [playAlertSound] has it. Its notification is then posted without vibrating, and Vibrate for
+ * mentions and private messages left out, so one event isn't felt twice.
+ */
+internal fun IrcViewModel.vibratesInBackground(sound: AppSound, alert: Boolean = false): Boolean {
+    if (AppVisibility.isForeground || backgroundVibrationOffWhy() != null) return false
     val s = _state.value.settings
-    if (!s.appSoundsInBackground) return "Play sounds in the background is off"
+    return if (s.appHapticsEnabled) sound.toggle !in s.appHapticsOff else alert && s.vibrateOnHighlight
+}
+
+/**
+ * What keeps both Heidrun's sounds and its vibration in the background quiet, each switched on:
+ * Keep the connection alive not running, or Android's Do Not Disturb.
+ */
+private fun IrcViewModel.backgroundAlertsOffWhy(): String? {
+    val s = _state.value.settings
     if (!s.keepAliveInBackground) return "Keep the connection alive is off"
     if (!KeepAliveService.isRunning) return "the keep-alive service isn't running"
     val nm = appContext.getSystemService(android.app.NotificationManager::class.java) ?: return null
@@ -98,22 +125,26 @@ internal fun IrcViewModel.askSoundGate(sound: AppSound, ageMs: Long? = null, pee
  */
 internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null, inBubble: Boolean = false, gate: () -> SoundGate.Verdict = { askSoundGate(sound) }) {
     val s = _state.value.settings
-    // In the background, only with Play sounds in the background on, and without vibrating:
-    // notifications still vibrate as Android has them set. A buffer open as a bubble is in
-    // view though Heidrun isn't in front, and its lines sound as they do in the app.
+    // In the background, sound only with Play sounds in the background on, and vibration only
+    // with Vibrate in the background on; without it, notifications vibrate as Android has them
+    // set. A buffer open as a bubble is in view though Heidrun isn't in front, and its lines
+    // sound as they do in the app.
     val inApp = AppVisibility.isForeground || inBubble
-    if (!inApp) backgroundSoundsOffWhy()?.let { return noteSound(sound.name, "not played in the background: $it") }
+    val soundOff = if (inApp) null else backgroundSoundsOffWhy()
+    val hapticOff = if (inApp) null else backgroundVibrationOffWhy()
+    if (soundOff != null && hapticOff != null) return noteSound(sound.name, "not played in the background: $soundOff")
     captionSound(sound, detail)
     // Do not disturb: shown as a caption, but not sounded or felt.
     if (dndHoldsSound(sound, detail)) return noteSound(sound.name, "not played: Do not disturb")
     // Sound and vibration each have their own switch per event.
-    val withSound = s.appSoundsEnabled && sound.toggle !in s.appSoundsOff
-    val withHaptic = inApp && s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
-    if (!withSound && !withHaptic) return noteSound(sound.name, "not played: its sound and vibration are off")
+    val withSound = soundOff == null && s.appSoundsEnabled && sound.toggle !in s.appSoundsOff
+    val withHaptic = hapticOff == null && s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
+    if (!withSound && !withHaptic) return noteSound(sound.name,
+        if (soundOff != null) "not played in the background: $soundOff" else "not played: its sound and vibration are off")
     // Too soon after another, or a flood: noted as it's asked.
     val verdict = gate()
     if (!verdict.sound && !verdict.vibrate) return
-    noteSound(sound.name, if (withSound) "played" + (if (inApp) "" else " in the background") else "vibrated only")
+    noteSound(sound.name, (if (withSound) "played" else "vibrated only") + (if (inApp) "" else " in the background"))
     if (monotonicMs() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
     if (withSound && verdict.sound) {
         val player = appSoundsFor(s.appSoundStream)
@@ -166,23 +197,28 @@ internal fun IrcViewModel.captionSound(sound: AppSound, detail: String?) {
  * Plays a mention or private message's sound where no notification will: in the conversation on
  * screen, or elsewhere with Notify while open off. Plays even with in-app sounds off, unless they're
  * on and this one is switched off; vibrates as in-app vibration, or Vibrate on highlight, say.
- * [gate] is asked as for [playAppSound].
+ * In the background, its sound with Play sounds in the background on, and its vibration with
+ * Vibrate in the background on; without that, the alert's own vibration is played where it's
+ * posted. [gate] is asked as for [playAppSound].
  */
 internal fun IrcViewModel.playAlertSound(sound: AppSound, detail: String? = null, inBubble: Boolean = false, gate: () -> SoundGate.Verdict = { askSoundGate(sound) }) {
     val s = _state.value.settings
     val inApp = AppVisibility.isForeground || inBubble
-    if (!inApp && !backgroundSoundsOn()) return
+    val withSound = inApp || backgroundSoundsOn()
+    val felt = inApp || backgroundVibrationOffWhy() == null
+    if (!withSound && !felt) return
     captionSound(sound, detail)
     if (dndHoldsSound(sound, detail)) return
+    val haptic = if (s.appHapticsEnabled) sound.toggle !in s.appHapticsOff else s.vibrateOnHighlight
+    // Only to vibrate, and it has no vibration.
+    if (!withSound && !haptic) return
     val verdict = gate()
-    if (verdict.sound && !(s.appSoundsEnabled && sound.toggle in s.appSoundsOff)) {
+    if (withSound && verdict.sound && !(s.appSoundsEnabled && sound.toggle in s.appSoundsOff)) {
         val player = appSoundsFor(s.appSoundStream)
         player.applyCustom(soundsInUse(appContext, s))
         player.play(sound, s.appSoundVolume)
     }
-    val haptic = if (s.appHapticsEnabled) sound.toggle !in s.appHapticsOff else s.vibrateOnHighlight
-    // In the background the alert's own vibration is played where it's posted.
-    if (haptic && inApp && verdict.vibrate) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
+    if (haptic && felt && verdict.vibrate) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
 }
 
 /** "Unread: 3 buffers, 1 with mentions", for Ctrl+Alt+S. */

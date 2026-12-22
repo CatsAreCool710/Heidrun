@@ -68,7 +68,8 @@ internal enum class AlertEvent(
  * later alert with the same key replaces it. [buffer] is opened by a tap and, when muted, keeps
  * the notification back; [join] adds a Join button for that channel. [inAppSound] false leaves
  * the sound to the caller, where it sounds for more than this alert; [sounded] says the caller's
- * has just played, so the notification is silent. [notify] false posts no notification, as one
+ * has just played, so the notification is silent, and [buzzed] that it has vibrated, so the
+ * notification doesn't (see [vibratesInBackground]). [notify] false posts no notification, as one
  * was posted for it already, by a push. Returns whether it was said aloud, so its line in a
  * buffer isn't read too.
  */
@@ -83,6 +84,7 @@ internal fun IrcViewModel.alert(
     join: String? = null,
     inAppSound: Boolean = true,
     sounded: Boolean = false,
+    buzzed: Boolean = false,
     notify: Boolean = true,
 ): Boolean {
     var said = false
@@ -111,11 +113,22 @@ internal fun IrcViewModel.alert(
     }
     if (!_state.value.settings.notificationsEnabled) return false
     if (buffer != null && isBufferMuted(bufKey(netId, buffer))) return false
-    // With Play sounds in the background on, the in-app sound, as you've set it, rather than the category's.
-    val ownSound = inAppSound && event.sound != null && backgroundSoundsOn()
-    if (ownSound) event.sound?.let { playAppSound(it, detail) }
-    // Silent for Heidrun's sound, but vibrating as Android would have for it.
-    if (notify) runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = ownSound || sounded, vibrate = ownSound || sounded) }
+    // With Play sounds in the background on, the in-app sound, as you've set it, rather than the
+    // category's; with Vibrate in the background on, the in-app vibration, rather than its.
+    val sound = event.sound
+    val ownSound = inAppSound && sound != null && backgroundSoundsOn()
+    val ownHaptic = inAppSound && sound != null && vibratesInBackground(sound) && !dndHoldsSound(sound, detail)
+    // Asked once, for Heidrun's sound and vibration and the category's sound alike.
+    val verdict = lazy { askSoundGate(sound!!) }
+    if (ownSound || ownHaptic) playAppSound(sound!!, detail, gate = { verdict.value })
+    val felt = buzzed || ownHaptic
+    // Silent for Heidrun's sound, but vibrating as Android would have for it, unless Heidrun
+    // vibrated itself. Its sound still plays without Heidrun's, unless the gate held it back.
+    val heard = ownSound || sounded
+    val held = ownHaptic && !heard && !verdict.value.sound
+    if (notify) runCatching {
+        notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = heard || held, vibrate = heard && !felt, ownVibration = felt)
+    }
     return false
 }
 

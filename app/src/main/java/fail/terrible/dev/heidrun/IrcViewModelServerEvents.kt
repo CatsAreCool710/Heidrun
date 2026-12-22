@@ -223,6 +223,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     appContext.getString(R.string.alert_connection_lost_text),
                                 // The Disconnected sound plays as the state changes.
                                 sounded = playsInBackground(AppSound.DISCONNECTED),
+                                buzzed = vibratesInBackground(AppSound.DISCONNECTED),
                             )
                         }
 
@@ -945,7 +946,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             alert(AlertEvent.CONNECTION_BACK, netId,
                                 title = appContext.getString(R.string.alert_connection_back_title, networkDisplayName(netId)),
                                 // The Connected sound plays as the state changes.
-                                sounded = playsInBackground(AppSound.CONNECTED))
+                                sounded = playsInBackground(AppSound.CONNECTED),
+                                buzzed = vibratesInBackground(AppSound.CONNECTED))
                         }
                         runtimes[netId]?.myNick = ev.nick
                         recordOwnNick(netId, ev.nick)

@@ -176,6 +176,7 @@ internal fun IrcViewModel.onWatchedStatus(netId: String, nick: String, online: B
         buffer = nick,
         inAppSound = false,
         sounded = playsInBackground(if (online) AppSound.NOTIFY_ONLINE else AppSound.NOTIFY_OFFLINE),
+        buzzed = vibratesInBackground(if (online) AppSound.NOTIFY_ONLINE else AppSound.NOTIFY_OFFLINE),
     )
     return false
 }

@@ -43,3 +43,11 @@ fun vibrateForHighlight(ctx: Context, intensity: VibrateIntensity, private: Bool
 @androidx.annotation.VisibleForTesting
 @Volatile
 internal var highlightVibrated: ((private: Boolean) -> Unit)? = null
+
+/**
+ * Told of each vibration Heidrun starts, for a test that counts them: one of its own patterns by
+ * its sound's name, and a notification category's, as Android would have vibrated, as "category".
+ */
+@androidx.annotation.VisibleForTesting
+@Volatile
+internal var vibrationStarted: ((what: String) -> Unit)? = null

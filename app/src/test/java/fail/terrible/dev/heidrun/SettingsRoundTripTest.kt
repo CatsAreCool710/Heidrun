@@ -268,6 +268,14 @@ class SettingsRoundTripTest {
     }
 
     @Test
+    fun vibrateInTheBackgroundIsSavedByItsOwnNameAndOffBeforeIt() {
+        // Off in settings saved before there was a switch, and by a name /set can use.
+        assertEquals(false, SettingsJson.parseSettings("{}").sounds.vibrateInBackground)
+        assertEquals(true, SettingsJson.toSettingsJson(UiSettings(sounds = SoundChoices(vibrateInBackground = true))).getBoolean("vibrateInBackground"))
+        assertEquals(true, SettingsJson.parseSettings("""{"vibrateInBackground":true}""").sounds.vibrateInBackground)
+    }
+
+    @Test
     fun theVoiceIsAsBeforeInSettingsSavedBeforeItsChoices() {
         // Saved with only speed and pitch: the phone's default engine and voice, at full
         // accessibility volume, as Heidrun spoke until there was a choice.

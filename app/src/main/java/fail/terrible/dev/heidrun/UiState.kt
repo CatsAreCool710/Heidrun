@@ -327,7 +327,8 @@ data class SpeechChoices(
 /**
  * How Heidrun's sounds are spaced out, in Settings, In-app sounds, under Many sounds at once; the
  * [SoundGate] keeps to them. Together in one, as [UiSettings] has as many fields as a JVM
- * constructor takes; each is still saved under its own name. New sound settings go here.
+ * constructor takes; each is still saved under its own name. New sound settings go here, as
+ * Vibrate in the background has.
  */
 data class SoundChoices(
     /** Time between sounds: after a message or event sound, others this soon are left out. 0 is off. */
@@ -348,6 +349,11 @@ data class SoundChoices(
     val floodLullSeconds: Int = 5,
     /** Always play important events, such as logging in or being kicked, however soon they come. */
     val importantAlways: Boolean = true,
+    /**
+     * Vibrate in the background: what can sound while Heidrun isn't on screen gives its in-app
+     * vibration there too, instead of its notification's, whether or not it sounds. Off by default.
+     */
+    val vibrateInBackground: Boolean = false,
 ) {
     /** As the sound gate takes them. */
     val gate: SoundGateSettings get() = SoundGateSettings(

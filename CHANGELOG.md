@@ -10,6 +10,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 ### Fixed
 - After reconnecting to a bouncer that plays back what you missed oldest first, without marking it as history, each missed mention and private message could notify, play a sound and be read aloud as if new. A message more than 10 minutes older than the server's clock is now taken as history, so it's shown and logged but only notifies with Trigger notifications for fetched history on.
 - A notification from push showed the time it arrived, not when the message was sent, so one held back while the phone was off or out of reach looked new. It shows when the message was sent now, as one over the connection does.
+- After the phone was off or out of reach, every mention and private message missed meanwhile, pushed or played back by a bouncer, played its sound and vibrated as it arrived, one after another on every network. Now a message more than 2 minutes old when it arrives is caught up on: the first sounds and vibrates, and the rest are notified silently, each at the time it was sent, while a message said meanwhile still sounds.
 
 ## [1.9.9] 2026-12-16
 ### Added

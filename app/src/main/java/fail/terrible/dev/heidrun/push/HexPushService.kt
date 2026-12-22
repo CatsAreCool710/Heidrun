@@ -23,8 +23,10 @@ import fail.terrible.dev.heidrun.IrcParser
 import fail.terrible.dev.heidrun.LIKELY_CHANNEL_PREFIXES
 import fail.terrible.dev.heidrun.NotificationHelper
 import fail.terrible.dev.heidrun.isBufferActivelyVisible
+import fail.terrible.dev.heidrun.knownServerNowMs
 import fail.terrible.dev.heidrun.networkDisplayName
 import fail.terrible.dev.heidrun.networkForPushTarget
+import fail.terrible.dev.heidrun.noteSound
 import fail.terrible.dev.heidrun.onPushEndpointChanged
 import fail.terrible.dev.heidrun.serverTimeTagMs
 import fail.terrible.dev.heidrun.stripIrcFormatting
@@ -211,6 +213,19 @@ class HexPushService : PushService() {
         val dndQuiet = policy.dndHolds(from, isPrivate = !isChannel)
         fail.terrible.dev.heidrun.NotificationHelper.importantNicks = policy.dndAllowNicks
 
+        // The sound gate, the connection's too: a push held while the phone was off is catching
+        // up, and with the rest of a catch-up, or in a flood, it's posted silently. How old it is
+        // goes by the server's clock where the connection knows it, as the phone's may be wrong.
+        // Asked once it's known to be new, so a message the connection notified isn't counted twice.
+        val vm = (applicationContext as? fail.terrible.dev.heidrun.HeidrunApp)?.ircViewModelOrNull
+        val serverNow = vm?.let { runCatching { it.knownServerNowMs(netId, nowMs) }.getOrNull() } ?: nowMs
+        val ageMs = serverTimeMs?.let { (serverNow - it).coerceAtLeast(0L) }
+        val gate = lazy {
+            fail.terrible.dev.heidrun.SoundGate.shared.alert(ageMs).also { v ->
+                if (!v.sound) vm?.let { runCatching { it.noteSound(if (isChannel) "MENTION" else "PRIVATE", "pushed, not played: ${v.why}") } }
+            }
+        }
+
         val posted = if (isChannel) {
             if (!policy.notifyHighlights) return
             helper.notifyHighlight(
@@ -226,6 +241,7 @@ class HexPushService : PushService() {
                 body = text,
                 timeMs = timeMs,
                 silent = dndQuiet,
+                gate = { gate.value },
             )
         } else {
             if (!policy.notifyPrivateMessages) return
@@ -241,13 +257,14 @@ class HexPushService : PushService() {
                 body = text,
                 timeMs = timeMs,
                 silent = dndQuiet,
+                gate = { gate.value },
             )
         }
 
         // Nothing was posted when the connection had already notified for this message,
         // and buzzing for it would be the second alert the dedupe exists to prevent.
         // A private message with its own pattern, as the connection vibrates for one.
-        if (posted && policy.vibrate && !dndQuiet) vibrate(policy.vibrateIntensity, !isChannel)
+        if (posted && policy.vibrate && !dndQuiet && gate.value.vibrate) vibrate(policy.vibrateIntensity, !isChannel)
     }
 
     private fun notifyInvite(from: String, channel: String, msgAnchor: String?) {

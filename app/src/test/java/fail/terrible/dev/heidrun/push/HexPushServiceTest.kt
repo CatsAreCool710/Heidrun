@@ -46,6 +46,12 @@ class HexPushServiceTest {
     private val ctx = ApplicationProvider.getApplicationContext<Context>()
     private val service = Robolectric.buildService(HexPushService::class.java).create().get()
 
+    // A new process's sound gate, as each test's clock starts again.
+    init { fail.terrible.dev.heidrun.SoundGate.shared.reset() }
+
+    /** Past the gap between alerts, by the clock the sound gate keeps. */
+    private fun pastTheGap() = shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(300))
+
     private fun push(line: String, decrypted: Boolean = true, instance: String = "default") =
         service.onMessage(PushMessage(line.toByteArray(), decrypted), instance)
 
@@ -293,8 +299,51 @@ class HexPushServiceTest {
         val asPrivate = ArrayList<Boolean>()
         service.vibrate = { _, private -> asPrivate += private }
         push("@msgid=v1 :bob!b@host PRIVMSG me :hello there")
+        pastTheGap()
         push("@msgid=v2 :bob!b@host PRIVMSG #chan :me: look")
         assertEquals(listOf(true, false), asPrivate)
+    }
+
+    @Test
+    fun pushesHeldWhileThePhoneWasOffSoundOnceAndWhatsNewStillSounds() {
+        settings({ copy(vibrateOnHighlight = true) })
+        var vibrations = 0
+        service.vibrate = { _, _ -> vibrations++ }
+        val sounded = ArrayList<String>()
+        fail.terrible.dev.heidrun.NotificationHelper.posted = { n ->
+            if (n.category == android.app.Notification.CATEGORY_MESSAGE && n.groupAlertBehavior != android.app.Notification.GROUP_ALERT_SUMMARY) {
+                sounded += n.extras.getCharSequence("android.title").toString()
+            }
+        }
+        try {
+            val t0 = System.currentTimeMillis()
+            for ((i, who) in listOf("bob", "carol", "dave").withIndex()) {
+                push("@time=${java.time.Instant.ofEpochMilli(t0 - (9 - i) * 60_000L)};msgid=c$i :$who!x@host PRIVMSG me :missed $i")
+                pastTheGap()
+            }
+            assertShows("missed 0", "missed 1", "missed 2")
+            assertEquals(listOf("bob"), sounded)
+            assertEquals(1, vibrations)
+            // Said just now: it sounds, catching up or not.
+            push("@time=${java.time.Instant.ofEpochMilli(System.currentTimeMillis())};msgid=c3 :erin!e@host PRIVMSG me :just now")
+            assertEquals(listOf("bob", "erin"), sounded)
+            assertEquals(2, vibrations)
+        } finally {
+            fail.terrible.dev.heidrun.NotificationHelper.posted = null
+        }
+    }
+
+    @Test
+    fun aFloodOfPushesGoesQuiet() {
+        settings({ copy(vibrateOnHighlight = true) })
+        var vibrations = 0
+        service.vibrate = { _, _ -> vibrations++ }
+        for (i in 1..5) {
+            push("@msgid=f$i :bob!b@host PRIVMSG #chan$i :me: look $i")
+            pastTheGap()
+        }
+        assertShows("look 1", "look 5")
+        assertEquals(3, vibrations)
     }
 
     /** Ignoring [masks] on the network, with their types as /ignore would keep them. */

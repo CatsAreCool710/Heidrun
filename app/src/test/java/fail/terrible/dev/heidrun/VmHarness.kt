@@ -55,8 +55,15 @@ internal class VmHarness(
     registers: Boolean = true,
     /** The server echoes as echo-message has it; off for a test that answers each send itself. */
     echoes: Boolean = true,
+    /** How the sound gate spaces sounds out, from the start. */
+    soundGate: SoundGateSettings = SoundGateSettings(),
 ) {
     val server = FakeIrcServer(caps, welcome, echoes).also { it.state.network() }
+    // A new process's sound gate, as a test's clock starts again: nothing held from the last test.
+    init {
+        SoundGate.shared.reset()
+        SoundGate.shared.settings = soundGate
+    }
     val ctx: Application = ApplicationProvider.getApplicationContext()
     // A settings store of this test's own, in its own folder, so what one test saves never
     // reaches the next, and one left mid-write can't hold the next up. Closed with the test.
@@ -123,6 +130,15 @@ internal class VmHarness(
         shadowOf(vm.appSoundsFor(vm.state.value.settings.appSoundStream).pool).wasResourcePlayed(sound.res)
 
     fun clearSounds() = shadowOf(vm.appSoundsFor(vm.state.value.settings.appSoundStream).pool).clearPlayed()
+
+    /**
+     * Past the 250 ms before a sound plays again: the same sound's own wait goes by the real
+     * clock (see AppSounds), the sound gate's by Android's, which the main looper moves on.
+     */
+    fun pastTheSoundGap() {
+        Thread.sleep(300)
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(300))
+    }
 
     private var speechSeen = 0
 

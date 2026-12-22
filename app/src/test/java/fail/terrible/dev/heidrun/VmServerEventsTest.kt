@@ -39,6 +39,7 @@ class VmServerEventsTest : VmTest() {
         assertTrue(h.played(AppSound.BANNED))
         // One you have: said there.
         h.look("*server*")
+        h.pastTheSoundGap()
         h.hear(":srv 475 me #a :Cannot join channel (+k)")
         h.waitFor { h.lines("#a").any { it == "*** Cannot join channel (+k)" } }
         assertTrue(h.played(AppSound.LOCKED))

@@ -41,8 +41,10 @@ abstract class VmTest {
         registers: Boolean = true,
         /** The server echoes what's sent; off for a test that answers each send itself. */
         echoes: Boolean = true,
+        /** How the sound gate spaces sounds out, from the start. */
+        soundGate: SoundGateSettings = SoundGateSettings(),
         settings: UiSettings.() -> UiSettings = { this },
-    ) = VmHarness(caps = caps, welcome = welcome, settings = settings, profile = profile, network = network, registers = registers, echoes = echoes).also { harnesses += it }
+    ) = VmHarness(caps = caps, welcome = welcome, settings = settings, profile = profile, network = network, registers = registers, echoes = echoes, soundGate = soundGate).also { harnesses += it }
 
     @After
     fun tearDown() = harnesses.forEach { it.close() }

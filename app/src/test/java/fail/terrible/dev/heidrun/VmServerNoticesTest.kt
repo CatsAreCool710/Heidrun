@@ -41,6 +41,7 @@ class VmServerNoticesTest : VmTest() {
         assertTrue(h.server().toString(), h.server().any { "Client connecting: Miss_Goat_" in it })
         assertTrue("connect sound", h.played(AppSound.SNOTE_CONNECT))
         h.clearSounds()
+        h.pastTheSoundGap()
         h.hear(":yggdrasil.stormux.org NOTICE me :connect.LOCAL_CLIENT_DISCONNECT [info] Client exiting: Caitybug (caitybug@74.244.91.242) [74.244.91.242] (Ping timeout: 180 seconds)")
         assertTrue("exit sound", h.played(AppSound.SNOTE_EXIT))
     }

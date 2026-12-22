@@ -171,6 +171,8 @@ class VmDccTransferTest : VmTest() {
             appSoundsEnabled = true, appSoundsOff = emptySet(), notificationsEnabled = false) })
         val offer = h.acceptPassive("notes.bin", 300)
         val port = h.listeningPort("notes.bin")
+        // Past the offer's sound: a file takes longer to come than the test's does.
+        h.pastTheSoundGap()
         val sender = thread(isDaemon = true) {
             Socket("127.0.0.1", port).use { s ->
                 s.getOutputStream().write(ByteArray(300))

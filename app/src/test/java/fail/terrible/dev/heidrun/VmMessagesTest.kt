@@ -77,7 +77,7 @@ class VmMessagesTest : VmTest() {
         h.hear(":carol!c@h PRIVMSG me :hello")
         h.look("carol")
         // The same sound plays at most every quarter of a second, and carol's message played it.
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         h.clearSounds()
         h.hear(":bob!b@h NOTICE me :ping")
         assertTrue(h.lines("carol").toString(), h.lines("carol").any { "ping" in it })

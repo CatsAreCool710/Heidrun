@@ -70,6 +70,7 @@ class VmNotifyListTest : VmTest() {
         h.waitFor { h.played(AppSound.NOTIFY_ONLINE) }
         assertTrue("bob" in h.conn().watchOnline)
         assertTrue(h.lines("*server*").any { "bob" in it })
+        h.pastTheSoundGap()
         h.hear(":srv 731 me :bob")
         h.waitFor { h.played(AppSound.NOTIFY_OFFLINE) }
         assertTrue("bob" in h.conn().watchOffline)

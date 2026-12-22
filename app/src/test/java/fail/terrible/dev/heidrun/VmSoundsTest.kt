@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.robolectric.Shadows.shadowOf
 
 /** Which sound each event plays, and the switches that keep them quiet. */
 class VmSoundsTest : VmTest() {
@@ -82,7 +83,7 @@ class VmSoundsTest : VmTest() {
         assertTrue(h.played(AppSound.CONNECT_FAILED))
         h.clearSounds()
         // Past the 250 ms a sound waits before it plays again.
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         h.vm.handleEvent(h.netId, IrcEvent.Disconnected("Connection refused", DisconnectCode.HOST_UNREACHABLE))
         assertFalse(h.played(AppSound.CONNECT_FAILED))
     }
@@ -108,7 +109,7 @@ class VmSoundsTest : VmTest() {
         h.hear(":srv 301 me bob :gone fishing")
         assertTrue(h.played(AppSound.AWAY))
         h.clearSounds()
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         // The same away message again isn't shown, so isn't heard.
         h.hear(":srv 301 me bob :gone fishing")
         assertFalse(h.played(AppSound.AWAY))
@@ -128,7 +129,7 @@ class VmSoundsTest : VmTest() {
         fun lag(ms: Long) {
             h.clearSounds()
             // Past the 250 ms a sound waits before it plays again.
-            Thread.sleep(300)
+            h.pastTheSoundGap()
             h.vm.handleEvent(h.netId, IrcEvent.LagUpdated(ms))
         }
         lag(4_000)
@@ -162,13 +163,13 @@ class VmSoundsTest : VmTest() {
     /** A join, part, quit, nick change and kick in #c, which is on screen, each a moment apart. */
     private fun channelEvents(h: VmHarness) {
         h.hear(":dave!d@h JOIN #c")
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         h.hear(":dave!d@h PART #c")
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         h.hear(":alice!a@h QUIT :gone")
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         h.hear(":bob!b@h NICK robert")
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         h.hear(":robert!b@h KICK #c carol")
     }
 
@@ -203,7 +204,7 @@ class VmSoundsTest : VmTest() {
         h.hear(":dave!d@h JOIN #c")
         assertFalse(h.played(AppSound.JOIN))
         h.vm.updateSettings { copy(soundsForHiddenEvents = true) }
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         h.hear(":erin!e@h JOIN #c")
         assertTrue(h.played(AppSound.JOIN))
     }
@@ -230,7 +231,7 @@ class VmSoundsTest : VmTest() {
         h.hear(":alice!a@h NICK alicia")
         assertFalse(h.played(AppSound.NICK))
         // Held back by the smart filter, as bob hasn't spoken: no line yet, so no sound either.
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         h.hear(":bob!b@h NICK robert")
         assertFalse(h.played(AppSound.NICK))
     }
@@ -241,7 +242,7 @@ class VmSoundsTest : VmTest() {
         h.hear(":bob!b@h PRIVMSG me :hi")
         h.look("bob")
         // The same sound plays at most every quarter of a second.
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         h.clearSounds()
         h.hear(":bob!b@h PRIVMSG me :again")
         val played = AppSound.entries.filter { h.played(it) }
@@ -257,7 +258,7 @@ class VmSoundsTest : VmTest() {
         // bob's conversation is open as a bubble, over another app.
         h.vm.bubblesShowing.add(h.vm.bufKey(h.netId, "bob"))
         h.background()
-        Thread.sleep(300)
+        h.pastTheSoundGap()
         h.clearSounds()
         h.hear(":bob!b@h PRIVMSG me :again")
         assertTrue(h.played(AppSound.PRIVATE))
@@ -276,5 +277,54 @@ class VmSoundsTest : VmTest() {
         // Private messages have no such switch, and still sound.
         h.hear(":alice!a@h PRIVMSG me :psst")
         assertTrue(h.played(AppSound.PRIVATE))
+    }
+
+    /** The sound notes since [from], as the debug report has them: each sound and what became of it. */
+    private fun VmHarness.soundNotes(from: Int = 0) = synchronized(vm.soundNotes) { vm.soundNotes.drop(from).map { "${it.text}: ${it.how}" } }
+
+    @Test
+    fun aSoundTooSoonAfterAnotherIsHeldBackButYourOwnArent() {
+        val h = soundsOn()
+        // Longer than the test takes, so nothing it does waits it out.
+        SoundGate.shared.settings = SoundGateSettings(soundGapMs = 600_000)
+        h.join("#c", "alice")
+        h.look("#c")
+        h.clearSounds()
+        h.hear(":alice!a@h PRIVMSG #c :one")
+        assertTrue(h.played(AppSound.MESSAGE))
+        h.clearSounds()
+        val notes = h.soundNotes().size
+        h.hear(":alice!a@h PRIVMSG #c :two")
+        h.hear(":dave!d@h JOIN #c")
+        assertFalse(h.played(AppSound.MESSAGE))
+        assertFalse(h.played(AppSound.JOIN))
+        assertTrue(h.soundNotes(notes).toString(), "MESSAGE: not played: too soon after another" in h.soundNotes(notes))
+        // What you send still sounds, and so does a mention, which has its own gap.
+        h.vm.sendInput("mine", h.vm.bufKey(h.netId, "#c"))
+        h.waitFor { h.played(AppSound.OWN_MESSAGE) }
+        h.hear(":alice!a@h PRIVMSG #c :me: look")
+        assertTrue(h.played(AppSound.MENTION))
+    }
+
+    @Test
+    fun aFloodOfMentionsGoesQuiet() {
+        val h = soundsOn()
+        h.join("#c", "alice")
+        h.look("#c")
+        h.clearSounds()
+        val notes = h.soundNotes().size
+        for (i in 1..4) {
+            // Past the gap between them, well within ten seconds.
+            h.pastTheSoundGap()
+            h.clearSounds()
+            h.hear(":alice!a@h PRIVMSG #c :me: look $i")
+            assertTrue("mention $i", h.played(AppSound.MENTION) == (i <= 3))
+        }
+        assertTrue(h.soundNotes(notes).toString(), "MENTION: not played: a flood of alerts" in h.soundNotes(notes))
+        // A five-second lull, and they sound again.
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(6))
+        h.clearSounds()
+        h.hear(":alice!a@h PRIVMSG #c :me: after the lull")
+        assertTrue(h.played(AppSound.MENTION))
     }
 }

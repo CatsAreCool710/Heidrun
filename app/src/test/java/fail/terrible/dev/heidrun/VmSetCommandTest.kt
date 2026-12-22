@@ -71,6 +71,23 @@ class VmSetCommandTest : VmTest() {
         h.waitFor { h.settings.smartFilterMinutes == 10 }
     }
 
+    /** Sound flood protection's two times, in milliseconds, by their saved names. */
+    @Test
+    fun theTimesBetweenSoundsAreSetInMilliseconds() {
+        val h = app()
+        h.type("/set sound_flood 500")
+        h.waitFor { h.settings.sounds.soundGapMs == 500L }
+        h.waitFor { SoundGate.shared.settings.soundGapMs == 500L }
+        h.type("/set alert_flood 0")
+        h.waitFor { h.settings.sounds.alertGapMs == 0L }
+        // More than 5 seconds is refused.
+        h.type("/set sound_flood 9000")
+        h.waitFor { h.said("9000") }
+        assertEquals(500L, h.settings.sounds.soundGapMs)
+        h.type("/set -default alert_flood")
+        h.waitFor { h.settings.sounds.alertGapMs == 250L }
+    }
+
     @Test
     fun textInCapitalsDoesntMakeTheNextInCapitals() {
         val h = app()

@@ -21,6 +21,11 @@ package fail.terrible.dev.heidrun
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertArrayEquals
@@ -39,6 +44,8 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
 /**
@@ -249,6 +256,81 @@ class DccTransferTest {
             assertTrue(e.toString(), e.message.orEmpty().contains("nothing arrived"))
         }
         assertTrue(System.currentTimeMillis() - started < 6_000)
+    }
+
+    /** Storage that takes nothing until [letGo], however it's asked to stop, as a hung provider does. */
+    private class StuckStorage : java.io.OutputStream() {
+        @Volatile lateinit var to: java.io.OutputStream
+        val reached = CountDownLatch(1)
+        val letGo = CountDownLatch(1)
+        val closed = CountDownLatch(1)
+        /** The threads that wrote, flushed or closed it. */
+        val usedBy: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+        private fun stuck() {
+            usedBy += Thread.currentThread().name
+            reached.countDown()
+            var interrupted = false
+            while (true) try { letGo.await(); break } catch (_: InterruptedException) { interrupted = true }
+            if (interrupted) Thread.currentThread().interrupt()
+        }
+
+        override fun write(b: Int) { stuck(); to.write(b) }
+        override fun write(b: ByteArray, off: Int, len: Int) { stuck(); to.write(b, off, len) }
+        override fun flush() { stuck(); to.flush() }
+        override fun close() { stuck(); to.close(); closed.countDown() }
+    }
+
+    /** A passive receive into [StuckStorage], from a sender with more to send than can wait for it. */
+    private fun receiveIntoStuckStorage(test: suspend (kotlinx.coroutines.Deferred<Throwable?>, sent: java.util.concurrent.atomic.AtomicLong) -> Unit) {
+        val storage = StuckStorage()
+        val sent = java.util.concurrent.atomic.AtomicLong()
+        var saved: String? = null
+        dcc.toStorage = { storage.apply { to = it } }
+        val scope = CoroutineScope(Dispatchers.IO)
+        try {
+            val transfer = scope.async {
+                runCatching {
+                    dcc.receivePassive(
+                        offer = passiveOffer(64_000_000, "stuck.bin"), portMin = ports.first, portMax = ports.second,
+                        customFolderUri = null, onSavedPath = { saved = it },
+                        onListening = { _, port, _, _ ->
+                            peer(port) { s -> runCatching { repeat(1_000) { s.getOutputStream().write(bytes(64_000)); sent.addAndGet(64_000) } } }
+                        },
+                    ) { _, _ -> }
+                }.exceptionOrNull()
+            }
+            runBlocking {
+                assertTrue(storage.reached.await(20, TimeUnit.SECONDS))
+                test(transfer, sent)
+            }
+            // Let go, the writer closes the file itself, and nothing else ever touched it.
+            storage.letGo.countDown()
+            assertTrue(storage.closed.await(10, TimeUnit.SECONDS))
+            assertEquals(setOf("dcc-writer"), storage.usedBy.toSet())
+        } finally {
+            storage.letGo.countDown()
+            scope.cancel()
+            saved?.let { File(it).delete() }
+        }
+    }
+
+    @Test
+    fun aTransferWhoseStorageIsStuckCanStillBeCancelled() = receiveIntoStuckStorage { transfer, sent ->
+        // Until all that can wait for the storage does, and the sender waits too.
+        var before = -1L
+        while (sent.get() != before) { before = sent.get(); delay(500) }
+        transfer.cancel()
+        withTimeout(8_000) { transfer.join() }
+    }
+
+    @Test
+    fun aTransferWhoseStorageStaysStuckFails() {
+        dcc.stallTimeoutMs = 1_000
+        receiveIntoStuckStorage { transfer, _ ->
+            val failure = withTimeout(8_000) { transfer.await() }
+            assertTrue(failure.toString(), failure!!.message.orEmpty().contains("saving the file stalled"))
+        }
     }
 
     @Test

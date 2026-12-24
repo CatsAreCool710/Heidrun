@@ -24,6 +24,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - A file you'd stopped sending could still be resumed by the other person: Heidrun agreed to resume it, then sent nothing. Resuming is only for a send still going on now.
 - With DCC send mode on Passive, a file nobody accepted within two minutes was shown as Cancelled, with no sound or notification. It's a failed transfer that timed out now, as it is with Auto.
 - Choosing the same log folder again, after Heidrun lost access to it, could leave logs going to internal storage, with the warning still there, until Heidrun was restarted. The folder is tried again at once now, and the warning goes if it can be reached.
+- A file being received couldn't be cancelled, and never ended, while the storage it was being saved to was stuck. Cancelling ends it within a few seconds now, and one whose storage takes nothing for two minutes fails and says so.
 
 ## [1.9.9] 2026-12-16
 ### Added

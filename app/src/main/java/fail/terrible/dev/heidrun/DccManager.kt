@@ -34,6 +34,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import java.io.BufferedOutputStream
 import java.io.File
@@ -184,6 +185,10 @@ class DccManager(ctx: Context) {
      * in progress until cancelled.
      */
     internal var stallTimeoutMs: Int = 120_000
+
+    /** What a received file is written through; a test has it stuck. */
+    @androidx.annotation.VisibleForTesting
+    internal var toStorage: (OutputStream) -> OutputStream = { it }
 
     /**
      * Open an outbound TCP socket to [host]:[port], through [proxy] when it is enabled. The proxy
@@ -658,25 +663,13 @@ class DccManager(ctx: Context) {
         val cancelHandle = coroutineContext[kotlinx.coroutines.Job]?.invokeOnCompletion(onCancelling = true) { runCatching { sock.close() } }
         try {
             sock.use { s ->
-                // Buffered to cut IPC round trips on SAF/MediaStore streams. Kept as a reference so
-                // it can be flushed before the inner stream closes, which would otherwise drop the
-                // buffered tail of the file.
-                val buffered = java.io.BufferedOutputStream(outputStream, 256 * 1024)
                 try {
-                    received = receiveFromSocket(s, buffered, offer.size, offer.turbo, resumeOffset) { sent, total ->
+                    received = receiveFromSocket(s, outputStream, offer.size, offer.turbo, resumeOffset, isActive = { isActive }) { sent, total ->
                         if (sent > resumeOffset) receivedAnyBytes = true
                         onProgress(sent, total)
                     }
                 } finally {
-                    // surface flush failures rather than swallowing them. A silent
-                    // flush failure on the last buffered chunk leaves the file shorter than
-                    // `received` claims, and verifyCompleteOrCleanup would then report success
-                    // on a truncated file. We promote any flush exception to a real failure.
-                    var flushError: Throwable? = null
-                    try { buffered.flush() } catch (t: Throwable) { flushError = t }
-                    runCatching { outputStream.close() }
                     if (resumeOffset == 0L && !receivedAnyBytes) deleteSavedPathIfEmpty(savedPath)
-                    if (flushError != null) throw IOException("DCC: failed flushing final bytes to storage", flushError)
                 }
             }
         } finally {
@@ -771,19 +764,13 @@ class DccManager(ctx: Context) {
             val sockCancelHandle = coroutineContext[kotlinx.coroutines.Job]?.invokeOnCompletion(onCancelling = true) { runCatching { sock.close() } }
             try {
                 sock.use { s ->
-                    val buffered = java.io.BufferedOutputStream(outputStream, 256 * 1024)
                     try {
-                        received = receiveFromSocket(s, buffered, offer.size, offer.turbo, resumeOffset) { sent, total ->
+                        received = receiveFromSocket(s, outputStream, offer.size, offer.turbo, resumeOffset, isActive = { isActive }) { sent, total ->
                             if (sent > resumeOffset) receivedAnyBytes = true
                             onProgress(sent, total)
                         }
                     } finally {
-                        // See receive() for why we don't swallow flush failures.
-                        var flushError: Throwable? = null
-                        try { buffered.flush() } catch (t: Throwable) { flushError = t }
-                        runCatching { outputStream.close() }
                         if (resumeOffset == 0L && !receivedAnyBytes) deleteSavedPathIfEmpty(savedPath)
-                        if (flushError != null) throw IOException("DCC: failed flushing final bytes to storage", flushError)
                     }
                 }
             } finally {
@@ -1043,6 +1030,11 @@ class DccManager(ctx: Context) {
      * separate threads joined by a bounded queue (about 4 MB), so slow storage never stalls the
      * socket. Progress is reported about ten times a second, plus once at the end.
      *
+     * [outputStream] is the writing thread's alone, to flush and close too: were it stuck, as when a
+     * storage provider hangs, anything else touching the stream would be stuck with it. So a
+     * transfer that's no longer [isActive] ends within a few seconds whatever the storage does, and
+     * the thread closes the file once it's let go.
+     *
      * @return Total bytes written.
      */
     private fun receiveFromSocket(
@@ -1051,13 +1043,9 @@ class DccManager(ctx: Context) {
         expectedSize: Long,
         turbo: Boolean,
         startOffset: Long = 0L,
+        isActive: () -> Boolean,
         onProgress: (Long, Long) -> Unit
     ): Long {
-        sock.tcpNoDelay = true
-        // Best-effort; some platforms cap or ignore this. Not fatal if it fails.
-        runCatching { sock.receiveBufferSize = 1 * 1024 * 1024 }
-        sock.soTimeout = stallTimeoutMs
-
         // ACK width: 64 bits only for a file of 4 GB or more, as KVIrc does; irssi and HexChat
         // send 32 bits always, and their senders read 4 bytes, so a file of no given size gets
         // 32 bits too, past 4 GB wrapping as theirs do.
@@ -1074,15 +1062,27 @@ class DccManager(ctx: Context) {
         val queue = java.util.concurrent.ArrayBlockingQueue<ByteArray>(16)
         val writerError = java.util.concurrent.atomic.AtomicReference<Throwable?>(null)
         val readerDone  = java.util.concurrent.atomic.AtomicBoolean(false)
+        // When the writer last got something written, or had nothing to write.
+        val writerMovedAt = AtomicLong(System.nanoTime())
+        fun writerStuckMs() = (System.nanoTime() - writerMovedAt.get()) / 1_000_000L
 
         val writerThread = thread(start = true, isDaemon = true, name = "dcc-writer") {
             try {
-                // Drain until the reader signals done AND the queue is empty. Poll with a
-                // short timeout so we notice `readerDone` even if the queue is empty.
-                while (!readerDone.get() || queue.isNotEmpty()) {
-                    val chunk = queue.poll(100, java.util.concurrent.TimeUnit.MILLISECONDS)
-                        ?: continue
-                    outputStream.write(chunk)
+                // Buffered to cut IPC round trips on SAF/MediaStore streams.
+                val buffered = BufferedOutputStream(toStorage(outputStream), 256 * 1024)
+                try {
+                    // Drain until the reader signals done AND the queue is empty. Poll with a
+                    // short timeout so we notice `readerDone` even if the queue is empty.
+                    while (!readerDone.get() || queue.isNotEmpty()) {
+                        val chunk = queue.poll(100, java.util.concurrent.TimeUnit.MILLISECONDS)
+                        if (chunk != null) buffered.write(chunk)
+                        writerMovedAt.set(System.nanoTime())
+                    }
+                    // A failure here is one of the transfer: a silent one would leave the file
+                    // shorter than `received` claims, and a truncated file taken as whole.
+                    try { buffered.flush() } catch (t: Throwable) { throw IOException("DCC: failed flushing final bytes to storage", t) }
+                } finally {
+                    runCatching { buffered.close() }
                 }
             } catch (t: Throwable) {
                 writerError.set(t)
@@ -1093,11 +1093,15 @@ class DccManager(ctx: Context) {
         // DCC ACK convention (ACK is total-bytes-of-the-FILE, not bytes-of-this-session).
         var total = startOffset
         var lastProgressMs = 0L
-        // Cache once; SocketOutputStream is the same instance each call, but avoid the
-        // unchecked-cast / lookup in the hot path.
-        val ackOut = sock.getOutputStream()
 
         try {
+            sock.tcpNoDelay = true
+            // Best-effort; some platforms cap or ignore this. Not fatal if it fails.
+            runCatching { sock.receiveBufferSize = 1 * 1024 * 1024 }
+            sock.soTimeout = stallTimeoutMs
+            // Cache once; SocketOutputStream is the same instance each call, but avoid the
+            // unchecked-cast / lookup in the hot path.
+            val ackOut = sock.getOutputStream()
             sock.getInputStream().use { inp ->
                 val buf = ByteArray(256 * 1024)
                 while (true) {
@@ -1119,9 +1123,12 @@ class DccManager(ctx: Context) {
                     val chunk = buf.copyOf(n)
                     // Bounded offer with timeout — backpressures the reader if storage is
                     // slow, but lets us re-check writerError instead of blocking forever
-                    // if the writer thread has died.
+                    // if the writer thread has died, or is stuck, or the transfer is cancelled:
+                    // the socket closed for that says nothing to a reader waiting here.
                     while (!queue.offer(chunk, 100, java.util.concurrent.TimeUnit.MILLISECONDS)) {
                         writerError.get()?.let { throw it }
+                        if (!isActive()) throw kotlinx.coroutines.CancellationException("DCC RECEIVE cancelled")
+                        if (writerStuckMs() >= stallTimeoutMs) throw IOException("DCC receive: saving the file stalled")
                     }
                     total += n
 
@@ -1159,11 +1166,16 @@ class DccManager(ctx: Context) {
                 }
             }
         } finally {
-            // Signal the writer to drain remaining chunks and exit; wait briefly. If it's
-            // stuck (e.g. the storage stream blocked indefinitely), interrupt — better to
-            // leak a thread once than to deadlock the receive coroutine.
+            // Signal the writer to drain remaining chunks, close the file and exit, and wait for
+            // as long as it's getting on with it, or briefly once cancelled. If it's stuck (e.g.
+            // the storage stream blocked indefinitely), interrupt — better to leak a thread once
+            // than to deadlock the receive coroutine.
             readerDone.set(true)
-            writerThread.join(10_000)
+            var cancelledForMs = 0L
+            while (writerThread.isAlive && writerStuckMs() < stallTimeoutMs && cancelledForMs < 2_000L) {
+                writerThread.join(100)
+                if (!isActive()) cancelledForMs += 100
+            }
             if (writerThread.isAlive) {
                 writerThread.interrupt()
                 writerThread.join(2_000)

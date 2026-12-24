@@ -111,6 +111,28 @@ class VmNetworkSaveDeleteTest : VmTest() {
         assertEquals(listOf("the twin's line"), h.vm.logs.readTail("Test", "#c", 10, null).map { it.substringAfter(' ').substringAfter(' ') })
     }
 
+    /** Lines said while a network is being renamed go in its log with those before, under the new name. */
+    @Test
+    fun linesSaidWhileANetworkIsRenamedStayInItsLog() {
+        val h = app { copy(loggingEnabled = true) }
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :one")
+        h.waitFor { h.logged("#c").any { it.endsWith("one") } }
+        val go = h.holdLogs()
+        h.hear(":bob!b@h PRIVMSG #c :two")
+        h.vm.saveEditingNetwork(h.profile().copy(name = "Renamed"), null, false)
+        // The new name is known, and what's said now is logged under it, before the log has moved.
+        h.waitFor { h.profile().name == "Renamed" }
+        h.hear(":bob!b@h PRIVMSG #c :three")
+        go()
+        h.waitFor { h.vm.state.value.screen == AppScreen.NETWORKS }
+        h.hear(":bob!b@h PRIVMSG #c :four")
+        assertEquals(listOf("one", "two", "three", "four"), h.logged("#c", "Renamed").filter { "<bob>" in it }.map { it.substringAfterLast(' ') })
+        assertEquals("nothing is left under the old name", emptyList<String>(), h.logged("#c", "Test"))
+        // Nothing holds the name once it has settled.
+        h.waitFor { h.vm.logNames.isEmpty() }
+    }
+
     @Test
     fun aSojuNetIdIsDroppedWhenTheProfilePointsElsewhere() {
         val h = app(profile = { copy(isBouncer = true, bouncerKind = BouncerKind.SOJU, bouncerNetworkName = "Libera", bouncerNetworkId = "7") })

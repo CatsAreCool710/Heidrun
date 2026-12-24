@@ -15,6 +15,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - After the phone was off or out of reach, every mention and private message missed meanwhile, pushed or played back by a bouncer, played its sound and vibrated as it arrived, one after another on every network. Now a message more than 2 minutes old when it arrives is caught up on: the first sounds and vibrates, and the rest are notified silently, each at the time it was sent, while a message said meanwhile still sounds.
 - Play sounds in the background said that after the phone restarts, its sounds wait until you've opened Heidrun once, but many phones play them straight away. It doesn't say so now; the guide says only that on Android 17 some phones may keep them quiet until then.
 - Delete logs, in Settings, Logging, could leave the newest lines: ones still waiting to be written were written again after it. It also said the logs were deleted when some couldn't be. Waiting lines go too now, and it says when something couldn't be deleted.
+- Lines said while a network was being renamed could be left in a log under its old name, out of its scrollback. They go in its own log now.
 
 ## [1.9.9] 2026-12-16
 ### Added

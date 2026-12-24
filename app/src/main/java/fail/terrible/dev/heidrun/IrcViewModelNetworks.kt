@@ -38,6 +38,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
 import fail.terrible.dev.heidrun.data.NetworkProfile
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 
 internal fun IrcViewModel.syncActiveNetworkSummary(st: UiState): UiState {
@@ -994,9 +995,17 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
             certNew = stored.certId
         }
 
+        // Logs and notification channels are kept by network name; follow a rename, unless
+        // another network still has the old name and uses them. Until the logs have moved, its
+        // lines go where they are, whichever name is known by then.
+        val renamedFrom = stored?.name?.takeIf { old -> old != updated.name &&
+            _state.value.networks.none { it.id != updated.id && sameLogName(it.name, old) } }
+        if (renamedFrom != null) logNames[updated.id] = renamedFrom
+
         try {
             repo.upsertNetwork(updated)
         } catch (e: java.io.IOException) {
+            logNames.remove(updated.id)
             // Not saved: the editor stays open with what was typed, and says so. The network
             // keeps its certificate, and one just imported for it isn't left unused.
             android.util.Log.w("IrcViewModel", "Couldn't save a network", e)
@@ -1012,13 +1021,19 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
         runCatching { repo.setLastNetworkId(updated.id) }
         // Sharing mutes or pins with soju switched: take effect on this connection now.
         if (stored != null) applySojuSharing(updated.id, stored, updated)
-        // Logs and notification channels are kept by network name; follow a rename, unless
-        // another network still has the old name and uses them.
-        val renamedFrom = stored?.name?.takeIf { old -> old != updated.name &&
-            _state.value.networks.none { it.id != updated.id && sameLogName(it.name, old) } }
         if (renamedFrom != null) {
             val folder = _state.value.settings.logFolderUri
-            withContext(Dispatchers.IO) { runCatching { logs.renameNetwork(renamedFrom, updated.name, folder) } }
+            // In turn with the lines being logged, so none is written to the old folder after.
+            withContext(logLane) {
+                runCatching { logs.renameNetwork(renamedFrom, updated.name, folder) }
+                logNames[updated.id] = updated.name
+            }
+            // Once the state has the new name, and the lines queued before it did are written,
+            // the name is the network's own again.
+            launch {
+                _state.first { st -> st.networks.none { it.id == updated.id && it.name == renamedFrom } }
+                withContext(logLane) { logNames.remove(updated.id, updated.name) }
+            }
             runCatching { notifier.deleteNetworkChannels(renamedFrom) }
         }
         // Editing the profile gives the user a chance to fix bad credentials, so

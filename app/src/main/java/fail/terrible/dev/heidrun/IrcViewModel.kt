@@ -863,6 +863,12 @@ class IrcViewModel(
      * Declared before the init blocks: what they start can run while the view model is made.
      */
     internal val logLane = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
+
+    /**
+     * The name a network's logs are under while it's being renamed, by network id: the old one
+     * until they've moved, then the new one until the state has it. See [logNameOf].
+     */
+    internal val logNames: MutableMap<String, String> = java.util.concurrent.ConcurrentHashMap()
     /** Buffers whose kept history has been paged back to its start, so older lines come from the server. */
     internal val keptHistoryDone: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Lines kept since the history's limits were last applied; touched on [historyLane] only. */

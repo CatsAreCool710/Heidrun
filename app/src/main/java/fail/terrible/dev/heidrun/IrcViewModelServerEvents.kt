@@ -536,7 +536,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             val logFolderUri = stNow.settings.logFolderUri
                             // Off the main thread, in the same ordered lane as other log writes.
                             if (logLine != null) launchLogged("logging a server line", logLane) {
-                                logs.append(netName, "*server*", logLine, logFolderUri)
+                                logs.append(logNameOf(netId, netName), "*server*", logLine, logFolderUri)
                             }
                         }
                         // PONG handling and lag measurement are done in IrcCore; LagUpdated events update the UI.

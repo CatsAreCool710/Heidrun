@@ -2149,6 +2149,12 @@ internal fun IrcViewModel.keepInHistory(bufferKey: String, msg: UiMessage, own: 
 }
 
 /**
+ * The name [netId]'s lines are logged under, asked as each is written, on the log's own lane:
+ * [name], its network's, unless it's being renamed, when they go where its logs are.
+ */
+internal fun IrcViewModel.logNameOf(netId: String, name: String): String = logNames[netId] ?: name
+
+/**
  * Write one line to [bufferKey]'s log, if logging covers that buffer. The write runs on IO,
  * so the line reaches the screen first and the file a moment later.
  */
@@ -2177,9 +2183,10 @@ internal fun IrcViewModel.writeLogLine(
     }
     val dayLine = s.logDayChanged && s.logSplit != LogSplit.DAY
     scope.launch(logLane) {
-        if (dayLine) logDayChangedLine(bufferKey, netName, bufferName, ts, logFolderUri)
+        val logName = logNameOf(netId, netName)
+        if (dayLine) logDayChangedLine(bufferKey, logName, bufferName, ts, logFolderUri)
         val err = runCatching {
-            logs.append(netName, bufferName, logLine, logFolderUri, ts)
+            logs.append(logName, bufferName, logLine, logFolderUri, ts)
         }.getOrElse { t -> t.message ?: t::class.java.simpleName }
         // A failure is reported in the server buffer. That report is logged in turn only
         // when the server buffer is logged, so a failing folder cannot loop.

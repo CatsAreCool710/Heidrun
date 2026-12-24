@@ -17,6 +17,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Delete logs, in Settings, Logging, could leave the newest lines: ones still waiting to be written were written again after it. It also said the logs were deleted when some couldn't be. Waiting lines go too now, and it says when something couldn't be deleted.
 - Lines said while a network was being renamed could be left in a log under its old name, out of its scrollback. They go in its own log now.
 - Turning Auto-reconnect off, for all networks or for one, while a network was waiting to reconnect didn't stop it: it still connected once more. The wait ends at once now, and the network shows as disconnected.
+- Opening Heidrun again during the 15-minute pause of an unstable network connected it at once with Connect on app start on, ending the pause. The pause holds now, and the network connects when it's over, or when you connect it.
 
 ## [1.9.9] 2026-12-16
 ### Added

@@ -175,7 +175,9 @@ internal fun IrcViewModel.scheduleFlapResume(netId: String, delayMs: Long) {
                 text = "*** " + appContext.getString(R.string.status_cooldown_over),
                 doNotify = false
             )
-            if (_state.value.settings.autoReconnectEnabled) scheduleAutoReconnect(netId)
+            // Paused as Heidrun started, it's connected as it would have been then.
+            if (netId in startConnects) connectNetwork(netId, byItself = ByItself.START)
+            else if (_state.value.settings.autoReconnectEnabled) scheduleAutoReconnect(netId)
         }
     }
 }
@@ -386,7 +388,7 @@ internal fun IrcViewModel.maybeRestoreDesiredConnections() {
         // connect it unasked. Networks with Auto-connect on come back through that.
         desiredNetworkIdsApplied = true
         val before = desiredConnected.size
-        desiredConnected.retainAll { it in runtimes.keys || it in deferredConnects }
+        desiredConnected.retainAll { it in runtimes.keys || it in deferredConnects || it in startConnects }
         if (desiredConnected.size != before) {
             persistDesiredNetworkIds()
             refreshConnectionNotification()
@@ -417,15 +419,21 @@ internal fun IrcViewModel.maybeRestoreDesiredConnections() {
     }
 
     if (targets.isEmpty()) return
-    // Same rationale as maybeAutoConnect: stagger to avoid bouncer rate-limit bounces.
+    connectAsHeidrunStarts(targets)
+}
+
+/**
+ * Connects [netIds] as Heidrun starts, spaced out: bouncers and many IRCds rate-limit new TCP
+ * from one IP, so firing N connect attempts simultaneously triggers "reconnect too fast" errors
+ * against soju in particular. A small inter-connect delay is invisible to the user (the UI still
+ * shows all networks connecting) but satisfies typical rate limits.
+ */
+private fun IrcViewModel.connectAsHeidrunStarts(netIds: List<String>) {
+    startConnects.addAll(netIds)
     viewModelScope.launch {
-        // One paused for being unstable waits out its pause, which is timed in this run too.
-        ensureFlapPausedLoaded()
-        val paused = targets.filter { it in flapPaused }
-        paused.forEach { id -> setNetConn(id) { it.copy(status = appContext.getString(R.string.vm_status_unstable_reconnect)) } }
-        (targets - paused.toSet()).forEachIndexed { i, id ->
+        netIds.forEachIndexed { i, id ->
             if (i > 0) delay(CONNECT_FAN_OUT_DELAY_MS)
-            connectNetwork(id)
+            connectNetwork(id, byItself = ByItself.START)
         }
     }
 }
@@ -565,16 +573,7 @@ internal fun IrcViewModel.maybeAutoConnect() {
     if (!st.settings.connectOnStart && !BootConnectGate.startedAtBoot) return
     val targets = st.networks.filter { it.autoConnect }
     if (targets.isEmpty()) return
-    // Stagger the fan-out. Bouncers and many IRCds rate-limit new TCP from one IP,
-    // so firing N connect attempts simultaneously triggers "reconnect too fast" errors
-    // against soju in particular. A small inter-connect delay is invisible to the user
-    // (the UI still shows all networks connecting) but satisfies typical rate limits.
-    viewModelScope.launch {
-        targets.forEachIndexed { i, n ->
-            if (i > 0) delay(CONNECT_FAN_OUT_DELAY_MS)
-            connectNetwork(n.id)
-        }
-    }
+    connectAsHeidrunStarts(targets.map { it.id })
 }
 
 /**
@@ -820,6 +819,7 @@ internal fun IrcViewModel.resetConnStatusDedup(netId: String) {
 }
 
 internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: Boolean = false) {
+    startConnects.remove(netId)
     // Back, as from a backup restored with its ids: its events count again.
     if (_state.value.networks.any { it.id == netId }) deletedNetworkIds.remove(netId)
     if (!force) {
@@ -1434,13 +1434,32 @@ internal fun IrcViewModel.autoReconnectAllowed(netId: String): Boolean {
 internal fun IrcViewModel.mayComeBack(netId: String): Boolean =
     netId in deferredConnects || autoReconnectAllowed(netId)
 
+/** Why Heidrun connects a network by itself, rather than as you ask. */
+internal enum class ByItself {
+    /** Heidrun starts: Connect on app start, and the networks connected when it last stopped. */
+    START,
+    /** A connection dropped: this is what Auto-reconnect decides. */
+    RETRY,
+}
+
 /**
- * Whether Heidrun may still dial [netId] by itself. Asked under [withNetLock], right before it
- * does: it waited to get there, and you may have disconnected it, exited or turned Auto-reconnect
- * off meanwhile.
+ * Whether Heidrun may still dial [netId] by itself, for [why]. Asked under [withNetLock], right
+ * before it does: it waited to get there, and you may have disconnected it, exited or turned
+ * Auto-reconnect off meanwhile. Not while it's paused for being unstable, however it was asked
+ * for: the pause's end connects it, or you do.
  */
-internal fun IrcViewModel.mayConnectByItself(netId: String): Boolean =
-    !appExitRequested && netId in desiredConnected && netId !in authBlockedReconnect && mayComeBack(netId)
+internal fun IrcViewModel.mayConnectByItself(netId: String, why: ByItself = ByItself.RETRY): Boolean =
+    !appExitRequested && (netId in desiredConnected || netId in startConnects) &&
+        netId !in authBlockedReconnect && netId !in flapPaused && (why == ByItself.START || mayComeBack(netId))
+
+/** Has [netId], due to connect as Heidrun starts, say it's paused, and stay wanted until the pause ends. */
+internal fun IrcViewModel.waitOutPause(netId: String) {
+    if (netId !in startConnects) return
+    if (desiredConnected.add(netId)) persistDesiredNetworkIds()
+    setNetConn(netId) {
+        if (it.connected || it.connecting) it else it.copy(status = appContext.getString(R.string.vm_status_unstable_reconnect))
+    }
+}
 
 /**
  * Ends the waits to reconnect that Auto-reconnect no longer allows, once it's turned off for a

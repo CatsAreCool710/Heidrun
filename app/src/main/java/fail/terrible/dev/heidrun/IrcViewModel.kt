@@ -510,6 +510,13 @@ class IrcViewModel(
         java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /**
+     * Networks Heidrun connects as it starts, from when it means to until each is dialled: they're
+     * spaced out, and one paused for being unstable waits for its pause to end.
+     */
+    internal val startConnects: MutableSet<String> =
+        java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    /**
      * Networks already told, on their server buffer, that the push subscription was
      * rejected. Cleared when a registration succeeds so the next failure is reported.
      */
@@ -2418,12 +2425,15 @@ class IrcViewModel(
      *   block; automated callers pass false.
      * @param openServerBuffer Switch to this network's server buffer once the attempt starts. Set
      *   only by the Connect button, never by automated paths.
+     * @param byItself Why, when Heidrun does this by itself rather than as you ask: it's then done
+     *   only if [mayConnectByItself] still has it so once its turn comes.
      */
-    fun connectNetwork(
+    internal fun connectNetwork(
         netId: String,
         force: Boolean = false,
         clearAuthBlock: Boolean = false,
         openServerBuffer: Boolean = false,
+        byItself: ByItself? = null,
     ) {
         if (clearAuthBlock) authBlockedReconnect.remove(netId)
         viewModelScope.launch {
@@ -2433,7 +2443,7 @@ class IrcViewModel(
             ensureFlapPausedLoaded()
             // Connecting by hand ends a pause for being unstable: it's the person's own retry, and
             // the connection it makes is reconnected as usual when it next drops.
-            if ((clearAuthBlock || openServerBuffer) && netId in flapPaused) {
+            if (byItself == null && (clearAuthBlock || openServerBuffer) && netId in flapPaused) {
                 clearFlapPaused(netId)
                 pingTimeoutTimestamps.remove(netId)
             }
@@ -2443,6 +2453,10 @@ class IrcViewModel(
                 // An automated connect to an auth-blocked network is refused, leaving the "Auth
                 // failed - reconnect halted" status in place.
                 if (!clearAuthBlock && netId in authBlockedReconnect) return@withNetLock
+                if (byItself != null && !mayConnectByItself(netId, byItself)) {
+                    if (netId in flapPaused) waitOutPause(netId)
+                    return@withNetLock
+                }
                 connectNetworkInternal(netId, force)
                 started = true
             }

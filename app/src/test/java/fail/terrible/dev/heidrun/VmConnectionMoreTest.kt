@@ -209,6 +209,37 @@ class VmConnectionMoreTest : VmTest() {
         assertEquals(setOf("lately"), h.suspending { h.repo.readFlapPaused() }.keys)
     }
 
+    /**
+     * Heidrun started again on a network that connects on app start, during its pause for being
+     * unstable: it says so and waits, and connects when the pause ends.
+     */
+    private fun startedDuringAPause(keepAlive: Boolean) {
+        val h = app(profile = { copy(autoConnect = true) }) { copy(connectOnStart = true, keepAliveInBackground = keepAlive) }
+        h.vm.markFlapPaused(h.netId)
+        h.server.drop()
+        h.down()
+        h.waitFor { h.netId in h.suspending { h.repo.readFlapPaused() } }
+        val again = IrcViewModel(h.repo, h.ctx)
+        val store = androidx.lifecycle.ViewModelStore().also { it.put("again", again) }
+        try {
+            h.waitFor { again.autoConnectAttempted && again.desiredNetworkIdsApplied }
+            h.waitFor { again.state.value.connections[h.netId]?.status == h.say(R.string.vm_status_unstable_reconnect) }
+            h.idle(500)
+            assertEquals(1, h.server.connections)
+            assertTrue(h.netId in again.flapPaused)
+            again.scheduleFlapResume(h.netId, 0)
+            h.waitFor { again.state.value.connections[h.netId]?.connected == true }
+        } finally {
+            store.clear()
+        }
+    }
+
+    @Test
+    fun connectOnAppStartWaitsOutAPause() = startedDuringAPause(keepAlive = true)
+
+    @Test
+    fun connectOnAppStartWaitsOutAPauseWithKeepAliveOff() = startedDuringAPause(keepAlive = false)
+
     @Test
     fun aRepeatedStatusLineIsCountedNotRepeated() {
         val h = app()

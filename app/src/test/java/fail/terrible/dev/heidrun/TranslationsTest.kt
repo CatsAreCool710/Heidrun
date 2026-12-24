@@ -86,9 +86,11 @@ class TranslationsTest {
                     !(f.parentFile.name.startsWith("values") && (f.name == "strings.xml" || f.name == "plurals.xml"))
             }
             .joinToString("\n") { it.readText() }
-        val unused = base.keys.map { it.substringBefore('#') }.distinct().filterNot { it in libraryStrings }.filterNot { name ->
-            Regex("(R\\.(string|plurals|array)\\.|@(string|plurals|array)/)" + Regex.escape(name) + "\\b").containsMatchIn(code)
-        }
+        // One pass collects every name the code refers to: a search for each of thousands of names
+        // took minutes.
+        val used = Regex("""(?:R\.(?:string|plurals|array)\.|@(?:string|plurals|array)/)(\w+)\b""").findAll(code)
+            .mapTo(HashSet()) { it.groupValues[1] }
+        val unused = base.keys.map { it.substringBefore('#') }.distinct().filterNot { it in libraryStrings }.filterNot { it in used }
         assertEquals(emptyList<String>(), unused)
     }
 

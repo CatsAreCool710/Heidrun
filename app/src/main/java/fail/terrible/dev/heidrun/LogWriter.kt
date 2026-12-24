@@ -124,9 +124,48 @@ internal fun datedLogFileEndMs(name: String, zone: java.time.ZoneId = java.time.
     return end.atStartOfDay(zone).toInstant().toEpochMilli()
 }
 
-/** [files] of one conversation, newest first: dated ones by their date, then the undated one. */
+/**
+ * [files] of one conversation by how new their lines can be, newest first: the undated one, whose
+ * lines are from whenever there was one file for all, today perhaps, then dated ones by when
+ * their day or month ends.
+ */
 internal fun <T> newestLogFilesFirst(files: List<T>, name: (T) -> String): List<T> =
-    files.sortedByDescending { DATED_LOG.find(name(it))?.groupValues?.get(2) ?: "" }
+    files.sortedByDescending { datedLogFileEndMs(name(it)) ?: Long.MAX_VALUE }
+
+/**
+ * The newest [maxLines] lines of a conversation kept in [files], oldest first. With the setting
+ * for how logs are split changed over time, a day can have lines in its own file, its month's and
+ * the one for all, so lines go by their own times, those in one file staying in its order. [read]
+ * gives a file's last lines, as many as asked, and isn't asked for one with nothing new enough.
+ */
+internal fun <T> newestLogLines(files: List<T>, maxLines: Int, name: (T) -> String, read: (T, Int) -> List<String>): List<String> {
+    var newest = emptyList<Pair<Long, String>>()
+    for (file in newestLogFilesFirst(files, name)) {
+        // What's as new as this file ends comes after all of it.
+        val end = datedLogFileEndMs(name(file)) ?: Long.MAX_VALUE
+        val want = maxLines - newest.count { it.first >= end }
+        if (want <= 0) break
+        val lines = read(file, want)
+        // A line without a time of its own goes with the one before it.
+        var time = lines.firstNotNullOfOrNull { logLineTimeMs(it) } ?: Long.MIN_VALUE
+        val timed = lines.map { line -> logLineTimeMs(line)?.let { time = maxOf(time, it) }; time to line }
+        newest = mergedByTime(timed, newest).takeLast(maxLines)
+    }
+    return newest.map { it.second }
+}
+
+/** [a] and [b], each by time already, as one; [a]'s first where they're from the same second. */
+private fun mergedByTime(a: List<Pair<Long, String>>, b: List<Pair<Long, String>>): List<Pair<Long, String>> {
+    if (a.isEmpty() || b.isEmpty()) return a + b
+    val out = ArrayList<Pair<Long, String>>(a.size + b.size)
+    var i = 0
+    for (line in b) {
+        while (i < a.size && a[i].first <= line.first) out += a[i++]
+        out += line
+    }
+    while (i < a.size) out += a[i++]
+    return out
+}
 
 /** When a log [line] was written, from the date and time it starts with, or null. */
 internal fun logLineTimeMs(line: String, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): Long? =
@@ -504,20 +543,15 @@ class LogWriter(private val ctx: Context) {
     private fun readTailInternal(networkName: String, buffer: String, maxLines: Int): List<String> {
         val dir = File(internalRoot(), safeNetworkDirName(networkName))
         val plain = safeBufferFileName(buffer)
-        // Its files, newest first, read back until there are enough lines.
-        val files = newestLogFilesFirst(dir.listFiles()?.filter { it.isFile && undatedLogFileName(it.name) == plain }.orEmpty()) { it.name }
-        val out = ArrayList<String>()
-        for (f in files) {
+        val files = dir.listFiles()?.filter { it.isFile && undatedLogFileName(it.name) == plain }.orEmpty()
+        return newestLogLines(files, maxLines, { it.name }) { f, want ->
             // Flush this file's writer first, under the write lock, so the tail is current.
             val absPath = f.absolutePath
             openWriters.peek(absPath)?.let { w ->
                 synchronized(writeLockFor(absPath)) { runCatching { w.flush() } }
             }
-            val tail = java.io.RandomAccessFile(f, "r").use { raf -> readTailFromChannel(raf.channel, maxLines - out.size) }
-            out.addAll(0, tail)
-            if (out.size >= maxLines) break
+            java.io.RandomAccessFile(f, "r").use { raf -> readTailFromChannel(raf.channel, want) }
         }
-        return out
     }
 
     private fun readTailSaf(treeUri: Uri, networkName: String, buffer: String, maxLines: Int): List<String> {
@@ -534,26 +568,19 @@ class LogWriter(private val ctx: Context) {
         val net = findChild(resolver, treeUri, rootDocId, safeNetworkDirName(networkName)) ?: return emptyList()
         if (net.second != Document.MIME_TYPE_DIR) return emptyList()
         val plain = safBufferFileName(buffer)
-        val files = newestLogFilesFirst(
-            queryChildren(resolver, treeUri, net.first).filter { it.mime != Document.MIME_TYPE_DIR && undatedLogFileName(it.name.trim()) == plain }
-        ) { it.name.trim() }
-        val out = ArrayList<String>()
-        for (file in files) {
+        val files = queryChildren(resolver, treeUri, net.first).filter { it.mime != Document.MIME_TYPE_DIR && undatedLogFileName(it.name.trim()) == plain }
+        return newestLogLines(files, maxLines, { it.name.trim() }) { file, want ->
             val fileUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, file.docId)
-            val want = maxLines - out.size
             // Seek from the end where the provider allows it; a provider that only streams
             // is read from the start.
-            val tail = runCatching {
+            runCatching {
                 resolver.openFileDescriptor(fileUri, "r")?.use { pfd ->
                     java.io.FileInputStream(pfd.fileDescriptor).use { readTailFromChannel(it.channel, want) }
                 }
             }.getOrNull() ?: runCatching {
                 resolver.openInputStream(fileUri)?.use { readTailFromStream(it, want) } ?: emptyList()
             }.getOrDefault(emptyList())
-            out.addAll(0, tail)
-            if (out.size >= maxLines) break
         }
-        return out
     }
 
     private companion object {

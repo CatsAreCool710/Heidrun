@@ -86,6 +86,17 @@ class LogFolderTest {
     }
 
     @Test
+    fun theTailIsTheNewestLinesOnceDailyFilesAreTurnedOff() {
+        logs.split = LogSplit.DAY
+        val now = System.currentTimeMillis()
+        log("#c", "old", now - 2 * day)
+        logs.split = LogSplit.NONE
+        log("#c", "new", now)
+        assertEquals(listOf("new"), logs.readTail("Libera", "#c", 1, tree).map { it.substringAfterLast(' ') })
+        assertEquals(listOf("old", "new"), logs.readTail("Libera", "#c", 10, tree).map { it.substringAfterLast(' ') })
+    }
+
+    @Test
     fun searchFindsLinesInTheFolder() {
         log("#c", "needle here")
         log("#c", "hay")

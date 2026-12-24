@@ -20,6 +20,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Opening Heidrun again during the 15-minute pause of an unstable network connected it at once with Connect on app start on, ending the pause. The pause holds now, and the network connects when it's over, or when you connect it.
 - Disconnecting a network, or all of them, just as Heidrun was about to connect it by itself, as when you come back to Heidrun, when the phone's network returns or as Heidrun starts, could be undone a moment later. It stays disconnected now.
 - Two quick changes to networks could undo each other, such as Connect on app start and then Show in channel switcher, or moving a network just after changing it. Each change is saved over what's stored now, so both are kept.
+- After changing New log file, in Settings, Logging, scrollback read back from the log could leave out the newest lines and show older ones: once daily or monthly files were turned off, or changed for one another. Lines are put together by their own times now, whichever files they're in.
 
 ## [1.9.9] 2026-12-16
 ### Added

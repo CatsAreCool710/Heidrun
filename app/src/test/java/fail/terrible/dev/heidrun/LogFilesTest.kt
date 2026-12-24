@@ -52,8 +52,46 @@ class LogFilesTest {
         assertEquals(ms("2026-12-01T00:00:00"), datedLogFileEndMs("#r.2026-11-30.txt", utc))
         assertEquals(ms("2026-12-01T00:00:00"), datedLogFileEndMs("#r.2026-11.txt", utc))
         assertEquals(null, datedLogFileEndMs("#r.txt", utc))
-        assertEquals(listOf("#r.2026-11-30.txt", "#r.2026-11-02.txt", "#r.txt"),
-            newestLogFilesFirst(listOf("#r.txt", "#r.2026-11-02.txt", "#r.2026-11-30.txt")) { it })
+        // The one without a date first: it can have lines from any time, today's too.
+        assertEquals(listOf("#r.txt", "#r.2026-12.txt", "#r.2026-11-30.txt", "#r.2026-11-02.txt"),
+            newestLogFilesFirst(listOf("#r.2026-12.txt", "#r.2026-11-02.txt", "#r.txt", "#r.2026-11-30.txt")) { it })
+    }
+
+    @Test
+    fun theNewestLinesAreReadBackHoweverTheLogsWereSplitBefore() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        // Six lines within three days of a month, the way files are split changing before the
+        // third, part way through a day, and back before the fifth.
+        val at = listOf("10T10:00:00", "11T10:00:00", "11T11:00:00", "12T10:00:00", "12T11:00:00", "13T10:00:00")
+            .map { java.time.LocalDateTime.parse("2026-11-$it") }
+        val stamp = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+        for (one in LogSplit.entries) for (other in LogSplit.entries) {
+            val net = "$one $other"
+            val logs = LogWriter(ctx)
+            at.forEachIndexed { i, t ->
+                logs.split = if (i / 2 == 1) other else one
+                assertEquals(null, logs.append(net, "#c", "${t.format(stamp)}\t<a> $i", null,
+                    t.atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()))
+            }
+            logs.closeAll()
+            // When a file was last changed says nothing, as after a copy or a restore.
+            val dir = File(File(ctx.filesDir, "logs"), logs.networkDirName(net))
+            dir.listFiles()!!.sortedBy { it.name }.forEachIndexed { i, f -> f.setLastModified(1_000_000L * (i + 1)) }
+            for (n in 1..at.size) {
+                assertEquals("$net, $n", at.indices.toList().takeLast(n).map { "$it" },
+                    logs.readTail(net, "#c", n, null).map { it.substringAfter("> ") })
+            }
+        }
+    }
+
+    @Test
+    fun aLineWithNoTimeStaysAfterTheLineBeforeIt() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val logs = LogWriter(ctx)
+        val dir = File(File(ctx.filesDir, "logs"), logs.networkDirName("Net")).apply { mkdirs() }
+        File(dir, "#s.txt").writeText("2026-11-10 10:00:00\t<a> one\n<a> stray\n2026-11-10 12:00:00\t<a> three\n")
+        File(dir, "#s.2026-11-10.txt").writeText("2026-11-10 11:00:00\t<a> two\n")
+        assertEquals(listOf("one", "stray", "two", "three"), logs.readTail("Net", "#s", 10, null).map { it.substringAfter("> ") })
     }
 
     /** [lines] as a log trimmed to [cutoff] keeps them. */

@@ -1193,6 +1193,8 @@ class IrcViewModel(
                         else -> st.showBufferList
                     }
                 ) }
+                // Auto-reconnect turned off, as by a backup restored, ends the waits it was for.
+                stopRetriesNotAllowed()
                 // Retention sweep, off the collector's thread since on SAF it is several IPC calls
                 // per file. Only runs when the policy or folder changes, because settings emit on
                 // every preference change. With logging off too: logs kept from before still go
@@ -1240,6 +1242,8 @@ class IrcViewModel(
                     chosen = st.activeNetworkId ?: nets.firstOrNull()?.id
                     st.copy(networks = nets, activeNetworkId = chosen)
                 }
+                // As above, for a network's own Auto-reconnect.
+                stopRetriesNotAllowed()
                 val active = chosen
                 active?.let { ensureServerBuffer(it) }
                 if (st.selectedBuffer.isBlank() && active != null) {
@@ -1758,6 +1762,7 @@ class IrcViewModel(
             next.showConnectionStatusNotification != st.settings.showConnectionStatusNotification ||
             next.autoReconnectEnabled != st.settings.autoReconnectEnabled
         ) refreshConnectionNotification()
+        if (st.settings.autoReconnectEnabled && !next.autoReconnectEnabled) stopRetriesNotAllowed()
         // Now playing back on: buffers set to announce say what's playing again.
         if (next.nowPlayingEnabled && !st.settings.nowPlayingEnabled) NowPlayingChanges.poke()
 

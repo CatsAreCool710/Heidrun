@@ -253,7 +253,7 @@ internal fun IrcViewModel.refreshConnectionNotification(statusOverride: String? 
         // Only for those that will come back by themselves: not with reconnecting off, nor
         // halted for a refused login or certificate, which wait for you to connect them.
         val wanted = desiredConnected.filter {
-            it !in authBlockedReconnect && (it in deferredConnects || autoReconnectAllowed(it))
+            it !in authBlockedReconnect && mayComeBack(it)
         }
         if (st.settings.keepAliveInBackground && wanted.isNotEmpty()) {
             val namesWanted = wanted.mapNotNull { id -> st.networks.firstOrNull { it.id == id }?.name }.ifEmpty { wanted }

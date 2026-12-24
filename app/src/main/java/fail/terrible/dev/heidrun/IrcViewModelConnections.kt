@@ -37,6 +37,7 @@ import fail.terrible.dev.heidrun.data.IgnoreType
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.update
@@ -1427,6 +1428,49 @@ internal fun IrcViewModel.autoReconnectAllowed(netId: String): Boolean {
 }
 
 /**
+ * True when [netId] may come back by itself: as [autoReconnectAllowed] has it, or because a
+ * connect of yours still waits for the phone's network, which isn't a retry.
+ */
+internal fun IrcViewModel.mayComeBack(netId: String): Boolean =
+    netId in deferredConnects || autoReconnectAllowed(netId)
+
+/**
+ * Whether Heidrun may still dial [netId] by itself. Asked under [withNetLock], right before it
+ * does: it waited to get there, and you may have disconnected it, exited or turned Auto-reconnect
+ * off meanwhile.
+ */
+internal fun IrcViewModel.mayConnectByItself(netId: String): Boolean =
+    !appExitRequested && netId in desiredConnected && netId !in authBlockedReconnect && mayComeBack(netId)
+
+/**
+ * Ends the waits to reconnect that Auto-reconnect no longer allows, once it's turned off for a
+ * network or for all. The networks stay wanted, for when it's turned on again.
+ */
+internal fun IrcViewModel.stopRetriesNotAllowed() {
+    for (netId in autoReconnectJobs.keys) {
+        if (mayComeBack(netId)) continue
+        viewModelScope.launch {
+            withNetLock(netId) {
+                if (mayComeBack(netId)) return@withNetLock
+                // Waited for, so its countdown can't write over the status after.
+                autoReconnectJobs.remove(netId)?.cancelAndJoin()
+                retriesStopped(netId)
+            }
+        }
+    }
+}
+
+/** [netId] isn't tried again: it's disconnected, rather than reconnecting or waiting for something. */
+private fun IrcViewModel.retriesStopped(netId: String) {
+    reconnectAttempts.remove(netId)
+    noNetworkNotice.remove(netId)
+    waitingForWifiNotice.remove(netId)
+    setNetConn(netId) {
+        if (it.connected || it.connecting) it else it.copy(status = appContext.getString(R.string.vm_status_disconnected))
+    }
+}
+
+/**
  * Turns [gapMs] apart for dials asked for at about the same time, so networks dropped together,
  * as when a bouncer restarts, aren't all dialled in one instant: bouncers rate-limit bursts.
  */
@@ -1552,6 +1596,9 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
 
             // Stop if the user no longer wants this network connected.
             if (!desiredConnected.contains(netId)) break
+            // Or turned Auto-reconnect off during any of the waits, which all come back here.
+            if (!mayComeBack(netId)) { retriesStopped(netId); break }
+            if (!mayConnectByItself(netId)) break
             // The user disconnected or reconnected deliberately: don't fight them. Poll rather
             // than spin.
             if (manualDisconnecting.contains(netId)) { delay(1000L); continue }
@@ -1632,16 +1679,21 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
             if (st.activeNetworkId == netId) updateConnectionNotification(appContext.getString(R.string.vm_status_retrying))
 
             // Networks dropped together, the first retry of each at once, are dialled apart, as
-            // at start. What changed meanwhile is looked at again.
+            // at start.
             val turnMs = reconnectDialSpacing.waitMs(android.os.SystemClock.elapsedRealtime())
-            if (turnMs > 0) {
-                delay(turnMs)
-                val now = _state.value.connections[netId]
-                if (now?.connected == true || now?.connecting == true || !desiredConnected.contains(netId)) continue
-            }
+            if (turnMs > 0) delay(turnMs)
 
-            // Force a clean reconnect (drops stale runtimes if present).
-            withNetLock(netId) { KeepAliveService.withWakeLock(appContext) { connectNetworkInternal(netId, force = true) } }
+            val dialled = withNetLock(netId) {
+                // What changed meanwhile, while waiting for the lock too, is looked at again.
+                val now = _state.value.connections[netId]
+                if (now?.connected == true || now?.connecting == true || !mayConnectByItself(netId)) false
+                else {
+                    // Force a clean reconnect (drops stale runtimes if present).
+                    KeepAliveService.withWakeLock(appContext) { connectNetworkInternal(netId, force = true) }
+                    true
+                }
+            }
+            if (!dialled) continue
             reconnectAttempts[netId] = (attempt + 1).coerceAtMost(ConnectionConstants.RECONNECT_MAX_ATTEMPTS)
         }
         } catch (ce: kotlinx.coroutines.CancellationException) {

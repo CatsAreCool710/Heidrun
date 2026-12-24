@@ -22,6 +22,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import fail.terrible.dev.heidrun.connection.ConnectionConstants
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import org.junit.Assert.assertEquals
@@ -243,6 +244,71 @@ class VmConnectionMoreTest : VmTest() {
         assertTrue(h.status()!!, h.status()!!.startsWith("Reconnecting in"))
         // A server you were on is only down for now, so it's tried again rather than given up on.
         assertFalse(h.netId in h.vm.authBlockedReconnect)
+    }
+
+    /** Dropped twice, so it's counting down to its next try. */
+    private fun waitingToReconnect(): VmHarness {
+        val h = app { copy(autoReconnectDelaySec = 5) }
+        h.server.drop()
+        h.backFor(2)
+        h.server.drop()
+        h.waitFor { h.status()!!.startsWith("Reconnecting in") }
+        return h
+    }
+
+    /** It says it's disconnected, and nothing is left that would try again. */
+    private fun VmHarness.stopped() {
+        waitFor { status() == say(R.string.vm_status_disconnected) && netId !in vm.autoReconnectJobs }
+        assertEquals(2, server.connections)
+        // Still wanted, so turning it back on and coming back to Heidrun reconnects it.
+        assertTrue(netId in vm.desiredConnected)
+    }
+
+    @Test
+    fun turningAutoReconnectOffEndsTheWaitToReconnect() {
+        val h = waitingToReconnect()
+        h.vm.updateSettings { copy(autoReconnectEnabled = false) }
+        h.stopped()
+    }
+
+    @Test
+    fun turningANetworksAutoReconnectOffEndsItsWaitToReconnect() {
+        val h = waitingToReconnect()
+        h.suspending { h.repo.updateNetworkProfile(h.netId) { it.copy(autoReconnect = false) } }
+        h.stopped()
+    }
+
+    /** Past every wait, about to dial, a retry still looks at whether it's meant to. */
+    @Test
+    fun aRetryAboutToDialDoesntOnceAutoReconnectIsOff() {
+        val h = app()
+        val lock = h.vm.netLock(h.netId)
+        h.suspending { lock.lock() }
+        h.server.drop()
+        h.waitFor { h.status() == h.say(R.string.vm_status_retrying) }
+        // Changed in the state alone, so nothing but the retry's own check can stop it.
+        h.vm._state.update { it.copy(settings = it.settings.copy(autoReconnectEnabled = false)) }
+        lock.unlock()
+        h.waitFor { h.netId !in h.vm.autoReconnectJobs }
+        h.waitFor { h.status() == h.say(R.string.vm_status_disconnected) }
+        assertEquals(1, h.server.connections)
+    }
+
+    /** A Connect of yours that waits for the phone's network isn't a retry, so it still goes ahead. */
+    @Test
+    fun aConnectWaitingForTheNetworkStillGoesAheadWithAutoReconnectTurnedOff() {
+        val h = app()
+        h.disconnected()
+        h.network(internet = false)
+        h.vm.connectNetwork(h.netId)
+        h.waitFor { h.status() == h.say(R.string.vm_status_waiting_network) }
+        h.vm.updateSettings { copy(autoReconnectEnabled = false) }
+        h.idle(300)
+        assertEquals(h.say(R.string.vm_status_waiting_network), h.status())
+        h.network(internet = true)
+        val cm = h.ctx.getSystemService(ConnectivityManager::class.java)
+        for (cb in shadowOf(cm).networkCallbacks) cb.onAvailable(cm.activeNetwork!!)
+        h.backFor(2)
     }
 
     /** Past the second try: twice the wait before each time, up to 3 minutes, or the interval if it's longer. */

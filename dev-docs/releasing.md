@@ -34,7 +34,7 @@ So nothing that fails them is pushed to `dev` or `main` at all, turn on the pre-
 git config core.hooksPath tools/hooks
 ```
 
-It runs those checks before any push to `dev` or `main`, and stops the push if they fail. It refuses to run with uncommitted changes, since the checks wouldn't then test what's pushed. Pushes to other branches aren't checked. `git push --no-verify` skips it in an emergency; CI still won't publish a build that fails.
+It runs those checks before any push to `dev` or `main`, and stops the push if they fail. It checks the files as they are in your copy, so it refuses when they aren't what's pushed: when the commit pushed isn't the one checked out, or there are uncommitted changes, or files not in git where the build would take them in. Pushes to other branches aren't checked. `git push --no-verify` skips it in an emergency; CI still won't publish a build that fails.
 
 ## A stable release
 

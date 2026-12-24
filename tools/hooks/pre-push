@@ -47,11 +47,30 @@ done
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
-if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-    echo "pre-push: there are uncommitted changes, so the checks wouldn't test what's being pushed." >&2
-    echo "pre-push: commit them, or set them aside, and push again." >&2
-    exit 1
-fi
+# The checks build the files as they are here, so those must be what's pushed: the commit checked
+# out, with nothing changed since, and no file git doesn't have yet where the build would take it in.
+files_are_whats_pushed() {
+    for sha in $shas; do
+        if [ "$sha" != "$(git rev-parse HEAD)" ]; then
+            echo "pre-push: $(git rev-parse --short "$sha") isn't the commit checked out here, $(git rev-parse --short HEAD), so the checks wouldn't test what's being pushed." >&2
+            echo "pre-push: check it out and push again; to push dev and main at different commits, push them one at a time." >&2
+            return 1
+        fi
+    done
+    if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+        echo "pre-push: there are uncommitted changes, so the checks wouldn't test what's being pushed." >&2
+        echo "pre-push: commit them, or set them aside, and push again." >&2
+        return 1
+    fi
+    new="$(git ls-files --others --exclude-standard -- app gradle buildSrc 'gradle*' '*.gradle' '*.gradle.kts')"
+    if [ -n "$new" ]; then
+        echo "pre-push: these files aren't in git, but the build would take them in, so the checks wouldn't test what's being pushed:" >&2
+        echo "$new" | sed 's/^/    /' >&2
+        echo "pre-push: commit them, or move them away, and push again." >&2
+        return 1
+    fi
+}
+files_are_whats_pushed || exit 1
 
 # Android Studio's Java, where JAVA_HOME isn't set.
 if [ -z "$JAVA_HOME" ]; then
@@ -70,6 +89,11 @@ fi
 echo "pre-push: checking before pushing to$checked: unit tests, lint and builds, as CI does."
 if ! ./gradlew -q :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:compileDebugAndroidTestKotlin; then
     echo "pre-push: the checks failed, so nothing was pushed. Reports: app/build/reports/." >&2
+    exit 1
+fi
+# They take minutes, in which a file could have been changed or another commit checked out.
+if ! files_are_whats_pushed; then
+    echo "pre-push: that changed while the checks ran, so nothing was pushed." >&2
     exit 1
 fi
 echo "pre-push: the checks passed."

@@ -297,6 +297,10 @@ class LogWriter(private val ctx: Context) {
         }
     }
 
+    /** Deletes a folder and all in it, returning whether all of it went; a test has it fail. */
+    @androidx.annotation.VisibleForTesting
+    internal var deleteTree: (File) -> Boolean = { it.deleteRecursively() }
+
     /** Bytes used by logs in app storage (not a chosen folder). */
     fun internalLogsSize(): Long =
         File(ctx.filesDir, "logs").walkTopDown().filter { it.isFile }.sumOf { it.length() }
@@ -304,11 +308,13 @@ class LogWriter(private val ctx: Context) {
     /**
      * Delete every log in app storage. Open files are closed before and again after, so a line
      * written meanwhile can't leave a handle to a deleted file; later lines start fresh files.
+     * False when something couldn't be deleted.
      */
-    fun deleteInternalLogs() {
+    fun deleteInternalLogs(): Boolean {
         closeAll()
-        File(ctx.filesDir, "logs").deleteRecursively()
+        val all = deleteTree(File(ctx.filesDir, "logs"))
         closeAll()
+        return all
     }
 
     /**

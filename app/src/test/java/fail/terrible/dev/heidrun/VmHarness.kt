@@ -33,7 +33,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowNetworkCapabilities
 import java.io.File
@@ -191,6 +193,25 @@ internal class VmHarness(
         AppVisibility.isForeground = false
         AppVisibility.isActivityStarted = false
     }
+
+    /**
+     * Holds the log writer, as slow storage would, until what's returned is called: lines to be
+     * logged wait their turn behind it.
+     */
+    fun holdLogs(): () -> Unit {
+        val held = java.util.concurrent.CountDownLatch(1)
+        val go = java.util.concurrent.CountDownLatch(1)
+        CoroutineScope(vm.logLane).launch {
+            held.countDown()
+            go.await(4 * TEST_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)
+        }
+        waitFor { held.count == 0L }
+        return { go.countDown() }
+    }
+
+    /** The lines of [buffer]'s log on [network], once every line before has been written. */
+    fun logged(buffer: String, network: String = "Test"): List<String> =
+        suspending { withContext(vm.logLane) { vm.logs.readTail(network, buffer, 50, null) } }
 
     /** Opens [name] on screen, as tapping it would. */
     fun look(name: String) {

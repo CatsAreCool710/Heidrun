@@ -2052,11 +2052,12 @@ class IrcViewModel(
     /**
      * Delete every log kept in app storage, then call [onDone] on the main thread. Runs in the
      * ViewModel's scope, so leaving Settings doesn't lose the result. Scrollback already loaded
-     * stays in memory.
+     * stays in memory. On [logLane], so lines still waiting to be written go too, rather than
+     * being written after.
      */
     fun deleteInternalLogs(onDone: () -> Unit = {}) {
         viewModelScope.launch {
-            val ok = withContext(Dispatchers.IO) { runCatching { logs.deleteInternalLogs() }.isSuccess }
+            val ok = withContext(logLane) { runCatching { logs.deleteInternalLogs() }.getOrDefault(false) }
             logsToast(if (ok) R.string.setting_logs_deleted else R.string.setting_logs_delete_failed)
             onDone()
         }

@@ -503,6 +503,39 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun deletingLogsTakesTheLinesStillWaitingToBeWritten() {
+        val h = app { copy(loggingEnabled = true) }
+        h.join("#c", "bob")
+        val go = h.holdLogs()
+        h.hear(":bob!b@h PRIVMSG #c :before deleting")
+        var done = false
+        h.vm.deleteInternalLogs { done = true }
+        // Long enough for a deletion that doesn't wait its turn to be over.
+        val until = System.currentTimeMillis() + 300
+        h.waitFor { System.currentTimeMillis() >= until }
+        assertFalse("said to be deleted with lines still to be written", done)
+        go()
+        h.waitFor { done }
+        assertEquals(emptyList<String>(), h.logged("#c"))
+        // Logging stays on, so what's said after starts a new log.
+        h.hear(":bob!b@h PRIVMSG #c :after deleting")
+        val after = h.logged("#c").single()
+        assertTrue(after, "after deleting" in after)
+    }
+
+    @Test
+    fun logsThatCouldntAllBeDeletedArentSaidToBe() {
+        val h = app { copy(loggingEnabled = true) }
+        h.background()
+        h.vm.logs.deleteTree = { false }
+        var done = false
+        h.vm.deleteInternalLogs { done = true }
+        h.waitFor { done }
+        h.waitFor { org.robolectric.shadows.ShadowToast.getTextOfLatestToast() != null }
+        assertEquals(h.ctx.getString(R.string.setting_logs_delete_failed), org.robolectric.shadows.ShadowToast.getTextOfLatestToast())
+    }
+
+    @Test
     fun aNewDayInALogGetsIrssisLineAndIsSkippedReadingBack() {
         val h = app { copy(loggingEnabled = true) }
         val yesterday = java.time.LocalDate.now().minusDays(1)

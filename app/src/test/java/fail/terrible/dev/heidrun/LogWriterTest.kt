@@ -43,7 +43,7 @@ class LogWriterTest {
     private val logs = LogWriter(ctx)
     private val day = 24L * 60 * 60 * 1000
 
-    @Before fun clean() = logs.deleteInternalLogs()
+    @Before fun clean() = assertTrue(logs.deleteInternalLogs())
     @After fun close() = logs.closeAll()
 
     private fun stamp(ms: Long) =
@@ -137,7 +137,7 @@ class LogWriterTest {
     fun deletingEmptiesItAndLaterLinesStartAfresh() {
         log("#a", "before")
         assertTrue(logs.internalLogsSize() == 0L || files().isNotEmpty())
-        logs.deleteInternalLogs()
+        assertTrue(logs.deleteInternalLogs())
         assertEquals(0L, logs.internalLogsSize())
         log("#a", "after")
         logs.flushAll()

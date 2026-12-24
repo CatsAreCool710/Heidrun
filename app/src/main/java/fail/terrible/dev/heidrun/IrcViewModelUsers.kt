@@ -180,25 +180,20 @@ internal fun IrcViewModel.isNotifyIgnoredSender(netId: String, nick: String?): B
     return fail.terrible.dev.heidrun.data.NotifyMasks.mutesNick(masks, nick)
 }
 
-internal fun IrcViewModel.updateNetworkInState(updated: fail.terrible.dev.heidrun.data.NetworkProfile) {
-    val st = _state.value
-    val next = st.networks.map { if (it.id == updated.id) updated else it }
-    _state.update { st -> st.copy(networks = next) }
-}
-
 /**
- * [updated] in the state at once, and saved after. Until every such change is saved, the
- * networks read back are left out of the state, as one can be from before a later change; once
- * they're all saved, what's saved is read in, with any change made elsewhere meanwhile. Made
- * as the person asks, so they're told if it couldn't be saved.
+ * [change] made to the network [netId] in the state at once, and saved after, to the network as
+ * it's stored, so a change made elsewhere meanwhile isn't undone. Until every such change is
+ * saved, the networks read back are left out of the state, as one can be from before a later
+ * change; once they're all saved, what's saved is read in. Made as the person asks, so they're
+ * told if it couldn't be saved.
  */
-internal fun IrcViewModel.saveNetworkNow(updated: NetworkProfile) {
-    updateNetworkInState(updated)
+internal fun IrcViewModel.saveNetworkNow(netId: String, change: (NetworkProfile) -> NetworkProfile) {
+    _state.update { st -> st.copy(networks = st.networks.map { if (it.id == netId) change(it) else it }) }
     networkWritesPending.incrementAndGet()
     viewModelScope.launch {
         try {
             // Not saved: it stays on screen, and the person is told.
-            runCatching { repo.upsertNetwork(updated) }
+            runCatching { repo.updateNetworkProfile(netId, change) }
                 .onFailure { if (it is java.io.IOException) notSaved() }
         } finally {
             if (networkWritesPending.decrementAndGet() == 0) {

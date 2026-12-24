@@ -19,11 +19,13 @@
 package fail.terrible.dev.heidrun
 
 import fail.terrible.dev.heidrun.data.AutoJoinChannel
+import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.robolectric.Shadows.shadowOf
 
 /** Saving a network's settings, where its passwords go, and deleting it with all it left behind. */
 class VmNetworkSaveDeleteTest : VmTest() {
@@ -131,6 +133,72 @@ class VmNetworkSaveDeleteTest : VmTest() {
         assertEquals("nothing is left under the old name", emptyList<String>(), h.logged("#c", "Test"))
         // Nothing holds the name once it has settled.
         h.waitFor { h.vm.logNames.isEmpty() }
+    }
+
+    /** [changes] made one right after another, without waiting for any to be saved; what's saved in the end. */
+    private fun VmHarness.quickly(vararg changes: IrcViewModel.() -> Unit): List<fail.terrible.dev.heidrun.data.NetworkProfile> {
+        val was = suspending { repo.networksFlow.first() }
+        changes.forEach { vm.it() }
+        // Each is saved by the time a change asked for after them is.
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        suspending { repo.updateSettings { it } }
+        waitFor { vm.networkWritesPending.get() == 0 }
+        return suspending { repo.networksFlow.first() }.also { assertEquals(was.map { it.id }.toSet(), it.map { n -> n.id }.toSet()) }
+    }
+
+    @Test
+    fun twoQuickChangesToANetworkAreBothSaved() {
+        val h = app()
+        fun saved(vararg changes: IrcViewModel.() -> Unit) = h.quickly(*changes).first { it.id == h.netId }
+        saved({ setNetworkAutoConnect(h.netId, true) }, { setNetworkShowInSidebar(h.netId, false) })
+            .let { assertEquals(true to false, it.autoConnect to it.showInSidebar) }
+        saved({ setNetworkShowInSidebar(h.netId, true) }, { setNetworkAutoConnect(h.netId, false) })
+            .let { assertEquals(false to true, it.autoConnect to it.showInSidebar) }
+        saved({ toggleFavourite(h.netId) }, { setNetworkAutoConnect(h.netId, true) })
+            .let { assertEquals(true to true, it.isFavourite to it.autoConnect) }
+        // On and off again: each counts, whatever the screen has caught up with.
+        saved({ setNetworkShowInSidebar(h.netId, false) }, { setNetworkShowInSidebar(h.netId, true) })
+            .let { assertTrue(it.showInSidebar) }
+        saved({ toggleFavourite(h.netId) }, { toggleFavourite(h.netId) }).let { assertTrue(it.isFavourite) }
+        saved({ setNetworkAutoConnect(h.netId, false) }, { ignoreNick(h.netId, "troll") })
+            .let { assertEquals(false to listOf("troll"), it.autoConnect to it.ignoredNicks) }
+        saved({ ignoreNick(h.netId, "pest") }, { setNetworkAutoConnect(h.netId, true) }, { setDccAutoAccept(h.netId, "bob", true) })
+            .let { assertEquals(Triple(true, listOf("troll", "pest"), listOf("bob")), Triple(it.autoConnect, it.ignoredNicks, it.dccAutoAcceptNicks)) }
+    }
+
+    @Test
+    fun movingANetworkKeepsAChangeMadeJustBefore() {
+        val h = app()
+        // Favourites, so they're first on the list, before those a new install has.
+        h.vm.toggleFavourite(h.netId)
+        for ((i, id) in listOf("b", "c").withIndex()) h.suspending { h.repo.upsertNetwork(h.profile().copy(id = id, name = id, sortOrder = i + 1, isFavourite = true)) }
+        h.waitFor { h.vm.state.value.networks.count { it.isFavourite } == 3 }
+        val saved = h.quickly({ setNetworkAutoConnect(h.netId, true) }, { reorderNetworks(0, 2) }, { setNetworkShowInSidebar("b", false) })
+        assertEquals(listOf("b", "c", h.netId), saved.filter { it.isFavourite }.sortedBy { it.sortOrder }.map { it.id })
+        assertTrue(saved.first { it.id == h.netId }.autoConnect)
+        assertFalse(saved.first { it.id == "b" }.showInSidebar)
+    }
+
+    @Test
+    fun theWelcomeScreensNickAndPlainTextKeepAChangeMadeJustBefore() {
+        val h = app(profile = { copy(allowInsecurePlaintext = false) }, registers = false)
+        h.waitFor { h.vm.state.value.plaintextWarningNetworkId == h.netId }
+        h.suspending { h.repo.upsertNetwork(h.profile().copy(id = "new", nick = "HeidrunUser")) }
+        h.waitFor { h.vm.state.value.networks.any { it.id == "new" } }
+        val saved = h.quickly({ setNetworkAutoConnect("new", true) }, { updateAllDefaultNetworkNicks("alice") },
+            { setNetworkAutoConnect(h.netId, true) }, { allowPlaintextAndConnect(h.netId) })
+        saved.first { it.id == "new" }.let { assertEquals("alice" to true, it.nick to it.autoConnect) }
+        saved.first { it.id == h.netId }.let { assertEquals(true to true, it.allowInsecurePlaintext to it.autoConnect) }
+    }
+
+    @Test
+    fun notingThatPushCoversANetworkKeepsAChangeMadeJustBefore() {
+        val h = app(profile = { copy(isBouncer = true, bouncerKind = BouncerKind.ZNC) })
+        h.suspending { h.repo.upsertNetwork(h.profile().copy(id = "work", name = "Work", bouncerNetworkName = "work", zncPushMode = ZncPushMode.USER)) }
+        h.waitFor { h.vm.state.value.networks.any { it.id == "work" } }
+        val saved = h.quickly({ setNetworkAutoConnect("work", true) }, { checkZncPushCoverage(h.netId) }, { setNetworkShowInSidebar(h.netId, false) })
+        assertTrue(saved.first { it.id == "work" }.autoConnect)
+        saved.first { it.id == h.netId }.let { assertEquals(ZncPushMode.USER to false, it.zncPushMode to it.showInSidebar) }
     }
 
     @Test

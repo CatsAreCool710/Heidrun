@@ -546,7 +546,7 @@ class IrcViewModel(
     /** What's saved, read again once every change [updateSettings] made is saved, when it differs. */
     private val settingsReread = MutableSharedFlow<UiSettings>(extraBufferCapacity = 1)
 
-    /** Network changes [saveNetworkNow] has made in the state that aren't saved yet. */
+    /** Changes [saveNetworkNow] has made to networks in the state that aren't saved yet. */
     internal val networkWritesPending = java.util.concurrent.atomic.AtomicInteger()
 
     /** Conversation settings [storeChannelPrefs] has put in the state that aren't saved yet. */
@@ -1999,13 +1999,11 @@ class IrcViewModel(
 
     fun allowPlaintextAndConnect(netId: String) {
         viewModelScope.launch {
-            val st = _state.value
-            val n = st.networks.firstOrNull { it.id == netId } ?: return@launch
-            val updated = n.copy(allowInsecurePlaintext = true)
+            if (_state.value.networks.none { it.id == netId }) return@launch
             // Not saved: the question stays, and nothing connects in plain text.
-            if (!savedOrSaid { repo.upsertNetwork(updated) }) return@launch
+            if (!savedOrSaid { repo.updateNetworkProfile(netId) { it.copy(allowInsecurePlaintext = true) } }) return@launch
             _state.update { st -> st.copy(
-                networks = st.networks.map { if (it.id == netId) updated else it },
+                networks = st.networks.map { if (it.id == netId) it.copy(allowInsecurePlaintext = true) else it },
                 plaintextWarningNetworkId = null
             ) }
             // User explicitly opted to connect insecurely; treat as manual retry and
@@ -2220,32 +2218,32 @@ class IrcViewModel(
      */
     fun reorderNetworks(fromIndex: Int, toIndex: Int) {
         viewModelScope.launch {
-            val sorted = _state.value.networks
-                .sortedWith(compareBy({ !it.isFavourite }, { it.sortOrder }, { it.name }))
-                .toMutableList()
-            if (fromIndex !in sorted.indices || toIndex !in sorted.indices) return@launch
-            val item = sorted.removeAt(fromIndex)
-            sorted.add(toIndex, item)
-            val updated = sorted.mapIndexed { i, n -> n.copy(sortOrder = i) }
-            // One write to avoid race conditions when upsertNetwork() is called in a loop.
-            savedOrSaid { repo.saveNetworks(updated) }
+            val order = compareBy<NetworkProfile>({ !it.isFavourite }, { it.sortOrder }, { it.name })
+            // The network as it's shown, moved among them as they're stored.
+            val moved = _state.value.networks.sortedWith(order).getOrNull(fromIndex)?.id ?: return@launch
+            savedOrSaid {
+                repo.updateNetworks { nets ->
+                    val sorted = nets.sortedWith(order).toMutableList()
+                    val at = sorted.indexOfFirst { it.id == moved }
+                    if (at < 0 || toIndex !in sorted.indices) return@updateNetworks nets
+                    sorted.add(toIndex, sorted.removeAt(at))
+                    sorted.mapIndexed { i, n -> n.copy(sortOrder = i) }
+                }
+            }
         }
     }
 
     /** Toggle the favourite flag for a network. Favourites sort before non-favourites. */
     fun toggleFavourite(netId: String) {
         viewModelScope.launch {
-            val profile = _state.value.networks.firstOrNull { it.id == netId } ?: return@launch
-            savedOrSaid { repo.upsertNetwork(profile.copy(isFavourite = !profile.isFavourite)) }
+            savedOrSaid { repo.updateNetworkProfile(netId) { it.copy(isFavourite = !it.isFavourite) } }
         }
     }
 
     /** Set whether a network appears in the buffer drawer / channel switcher. */
     fun setNetworkShowInSidebar(netId: String, show: Boolean) {
         viewModelScope.launch {
-            val profile = _state.value.networks.firstOrNull { it.id == netId } ?: return@launch
-            if (profile.showInSidebar == show) return@launch
-            savedOrSaid { repo.upsertNetwork(profile.copy(showInSidebar = show)) }
+            savedOrSaid { repo.updateNetworkProfile(netId) { it.copy(showInSidebar = show) } }
         }
     }
 

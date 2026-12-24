@@ -1012,18 +1012,17 @@ fun IrcViewModel.setDccSendMode(mode: DccSendMode) { updateSettings { copy(dccSe
 
 fun IrcViewModel.setDccAutoAccept(netId: String, nick: String, enabled: Boolean) {
     val base = nick.trim().takeIf { it.isNotBlank() } ?: return
-    val st = _state.value
-    val net = st.networks.firstOrNull { it.id == netId } ?: return
-    val nextList = if (enabled) {
-        (net.dccAutoAcceptNicks + base)
-            .map { it.trim() }
-            .filter { it.isNotBlank() }
-            .distinctBy { it.lowercase() }
-    } else {
-        net.dccAutoAcceptNicks.filterNot { it.equals(base, ignoreCase = true) }
+    if (_state.value.networks.none { it.id == netId }) return
+    saveNetworkNow(netId) { net ->
+        net.copy(dccAutoAcceptNicks = if (enabled) {
+            (net.dccAutoAcceptNicks + base)
+                .map { it.trim() }
+                .filter { it.isNotBlank() }
+                .distinctBy { it.lowercase() }
+        } else {
+            net.dccAutoAcceptNicks.filterNot { it.equals(base, ignoreCase = true) }
+        })
     }
-    val updated = net.copy(dccAutoAcceptNicks = nextList)
-    saveNetworkNow(updated)
     val msg = if (enabled) R.string.vm_dcc_auto_accept_on else R.string.vm_dcc_auto_accept_off
     sayListChange(netId, appContext.getString(msg, base))
 }

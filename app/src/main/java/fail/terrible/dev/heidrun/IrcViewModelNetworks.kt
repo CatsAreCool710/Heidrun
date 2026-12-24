@@ -56,18 +56,15 @@ internal fun IrcViewModel.syncActiveNetworkSummary(st: UiState): UiState {
  */
 fun IrcViewModel.updateAllDefaultNetworkNicks(nick: String) {
     viewModelScope.launch {
-        val st = _state.value
         val defaultNicks = setOf("HeidrunUser", "Heidrun", "HeidrunUser_")
-        // Said once if they can't be saved, not once a network.
         savedOrSaid {
-            for (net in st.networks) {
-                if (net.nick in defaultNicks) {
-                    val updated = net.copy(
+            repo.updateNetworks { nets ->
+                nets.map { net ->
+                    if (net.nick in defaultNicks) net.copy(
                         nick = nick,
                         altNick = "${nick}_",
                         username = nick.lowercase()
-                    )
-                    repo.upsertNetwork(updated)
+                    ) else net
                 }
             }
         }
@@ -849,8 +846,8 @@ internal fun fmtDuration(ms: Long, style: SysinfoUptime): String {
 }
 
 fun IrcViewModel.setNetworkAutoConnect(netId: String, enabled: Boolean) {
-    val n = _state.value.networks.firstOrNull { it.id == netId } ?: return
-    viewModelScope.launch { savedOrSaid { repo.upsertNetwork(n.copy(autoConnect = enabled)) } }
+    if (_state.value.networks.none { it.id == netId }) return
+    viewModelScope.launch { savedOrSaid { repo.updateNetworkProfile(netId) { it.copy(autoConnect = enabled) } } }
 
     // Turning autoConnect off also clears pending auto-reconnect state, so the network is
     // neither restored on the next process start nor retried by a running backoff. A current

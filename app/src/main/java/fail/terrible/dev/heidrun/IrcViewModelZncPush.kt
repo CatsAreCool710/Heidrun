@@ -221,18 +221,20 @@ private fun IrcViewModel.unloadZncPushCopies(netId: String, setup: ZncPushSetup)
  */
 private fun IrcViewModel.recordZncPushMode(netId: String, mode: ZncPushMode) {
     viewModelScope.launch {
-        val nets = _state.value.networks
-        val here = nets.firstOrNull { it.id == netId } ?: return@launch
-        val updated = nets.map { n ->
-            when {
-                n.id == netId -> n.copy(zncPushMode = mode)
-                !n.sameZncAccountAs(here) -> n
-                mode == ZncPushMode.USER -> n.copy(zncPushMode = ZncPushMode.USER)
-                n.zncPushMode == ZncPushMode.USER -> n.copy(zncPushMode = ZncPushMode.NONE)
-                else -> n
+        savedOrSaid {
+            repo.updateNetworks { nets ->
+                val here = nets.firstOrNull { it.id == netId } ?: return@updateNetworks nets
+                nets.map { n ->
+                    when {
+                        n.id == netId -> n.copy(zncPushMode = mode)
+                        !n.sameZncAccountAs(here) -> n
+                        mode == ZncPushMode.USER -> n.copy(zncPushMode = ZncPushMode.USER)
+                        n.zncPushMode == ZncPushMode.USER -> n.copy(zncPushMode = ZncPushMode.NONE)
+                        else -> n
+                    }
+                }
             }
         }
-        if (updated != nets) savedOrSaid { repo.saveNetworks(updated) }
     }
 }
 
@@ -248,8 +250,7 @@ internal fun IrcViewModel.checkZncPushCoverage(netId: String) {
     val group = nets.filter { it.id != netId && it.sameZncAccountAs(here) }
     when {
         group.any { it.zncPushMode == ZncPushMode.USER } -> launchLogged("noting push covers a network") {
-            val now = _state.value.networks
-            repo.saveNetworks(now.map { if (it.id == netId) it.copy(zncPushMode = ZncPushMode.USER) else it })
+            repo.updateNetworkProfile(netId) { it.copy(zncPushMode = ZncPushMode.USER) }
         }
         group.any { it.zncPushMode == ZncPushMode.NETWORK } && zncPushReminded.add(netId) -> {
             val names = group.filter { it.zncPushMode == ZncPushMode.NETWORK }.joinToString(", ") { it.name }
@@ -329,19 +330,21 @@ private fun IrcViewModel.reportZncPush(netId: String, setup: ZncPushSetup) {
 /** Record [mode] for [netId]; for the whole account, or its removal, on all the account's profiles that had it. */
 private fun IrcViewModel.setZncPushMode(netId: String, mode: ZncPushMode) {
     viewModelScope.launch {
-        val nets = _state.value.networks
-        val here = nets.firstOrNull { it.id == netId } ?: return@launch
-        val wasUser = here.zncPushMode == ZncPushMode.USER
-        val updated = nets.map { n ->
-            when {
-                n.id == netId -> n.copy(zncPushMode = mode)
-                !n.sameZncAccountAs(here) -> n
-                mode == ZncPushMode.USER -> n.copy(zncPushMode = ZncPushMode.USER)
-                wasUser && n.zncPushMode == ZncPushMode.USER -> n.copy(zncPushMode = ZncPushMode.NONE)
-                else -> n
+        savedOrSaid {
+            repo.updateNetworks { nets ->
+                val here = nets.firstOrNull { it.id == netId } ?: return@updateNetworks nets
+                val wasUser = here.zncPushMode == ZncPushMode.USER
+                nets.map { n ->
+                    when {
+                        n.id == netId -> n.copy(zncPushMode = mode)
+                        !n.sameZncAccountAs(here) -> n
+                        mode == ZncPushMode.USER -> n.copy(zncPushMode = ZncPushMode.USER)
+                        wasUser && n.zncPushMode == ZncPushMode.USER -> n.copy(zncPushMode = ZncPushMode.NONE)
+                        else -> n
+                    }
+                }
             }
         }
-        if (updated != nets) savedOrSaid { repo.saveNetworks(updated) }
     }
 }
 

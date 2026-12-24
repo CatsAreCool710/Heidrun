@@ -311,12 +311,16 @@ class SettingsRepository(
         }
     }
 
-    /** Atomically replace the entire network list in a single DataStore write.
-     *  Use this instead of calling upsertNetwork() in a loop, which can race when
-     *  multiple coroutines interleave their read-modify-write cycles. */
-    suspend fun saveNetworks(profiles: List<NetworkProfile>) {
+    /**
+     * Apply a transformation to the whole network list, as it's stored, in a single DataStore
+     * write. Never save a list or profile read earlier instead: it would put back whatever has
+     * changed since.
+     */
+    suspend fun updateNetworks(transform: (List<NetworkProfile>) -> List<NetworkProfile>) {
         editStore { prefs ->
-            prefs[Keys.NETWORKS_JSON] = toNetworksJson(profiles).toString()
+            val list = parseNetworks(prefs[Keys.NETWORKS_JSON])
+            val next = transform(list)
+            if (next != list) prefs[Keys.NETWORKS_JSON] = toNetworksJson(next).toString()
         }
     }
 

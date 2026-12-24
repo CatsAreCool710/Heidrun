@@ -42,14 +42,13 @@ internal fun IrcViewModel.sayListChange(netId: String, text: String) {
 
 fun IrcViewModel.ignoreNick(netId: String, nick: String) {
     val base = canonicalIgnoreNick(nick) ?: return
-    val st = _state.value
-    val net = st.networks.firstOrNull { it.id == netId } ?: return
-    val nextList = (net.ignoredNicks + base)
-        .map { it.trim() }
-        .filter { it.isNotBlank() }
-        .distinctBy { it.lowercase() }
-    val updated = net.copy(ignoredNicks = nextList)
-    saveNetworkNow(updated)
+    if (_state.value.networks.none { it.id == netId }) return
+    saveNetworkNow(netId) { net ->
+        net.copy(ignoredNicks = (net.ignoredNicks + base)
+            .map { it.trim() }
+            .filter { it.isNotBlank() }
+            .distinctBy { it.lowercase() })
+    }
     syncSilence(netId)
     sayListChange(netId, appContext.getString(R.string.vm_ignoring, base))
 }
@@ -62,14 +61,16 @@ fun IrcViewModel.ignoreInvitesFrom(netId: String, nick: String) {
     val base = canonicalIgnoreNick(nick) ?: return
     val net = _state.value.networks.firstOrNull { it.id == netId } ?: return
     val key = IgnoreRules.key(base)
-    val existing = net.ignoredNicks.firstOrNull { IgnoreRules.key(it) == key }
-    val types = if (existing != null) IgnoreRules.typesFor(net.ignoreLevels, existing) + IgnoreType.INVITES else setOf(IgnoreType.INVITES)
-    val updated = net.copy(
-        ignoredNicks = if (existing != null) net.ignoredNicks else net.ignoredNicks + base,
-        ignoreLevels = if (types == IgnoreRules.DEFAULT_TYPES) net.ignoreLevels - key else net.ignoreLevels + (key to types),
-    )
-    if (updated == net) return
-    saveNetworkNow(updated)
+    fun ignoringInvites(net: NetworkProfile): NetworkProfile {
+        val existing = net.ignoredNicks.firstOrNull { IgnoreRules.key(it) == key }
+        val types = if (existing != null) IgnoreRules.typesFor(net.ignoreLevels, existing) + IgnoreType.INVITES else setOf(IgnoreType.INVITES)
+        return net.copy(
+            ignoredNicks = if (existing != null) net.ignoredNicks else net.ignoredNicks + base,
+            ignoreLevels = if (types == IgnoreRules.DEFAULT_TYPES) net.ignoreLevels - key else net.ignoreLevels + (key to types),
+        )
+    }
+    if (ignoringInvites(net) == net) return
+    saveNetworkNow(netId, ::ignoringInvites)
     syncSilence(netId)
     sayListChange(netId, appContext.getString(R.string.vm_ignoring_invites, base))
 }
@@ -80,20 +81,21 @@ fun IrcViewModel.setIgnoreTypes(netId: String, mask: String, types: Set<IgnoreTy
     val net = st.networks.firstOrNull { it.id == netId } ?: return
     val key = IgnoreRules.key(mask)
     if (net.ignoredNicks.none { IgnoreRules.key(it) == key }) return
-    val levels = if (types == IgnoreRules.DEFAULT_TYPES) net.ignoreLevels - key else net.ignoreLevels + (key to types)
-    if (levels == net.ignoreLevels) return
-    val updated = net.copy(ignoreLevels = levels)
-    saveNetworkNow(updated)
+    fun levels(net: NetworkProfile) = if (types == IgnoreRules.DEFAULT_TYPES) net.ignoreLevels - key else net.ignoreLevels + (key to types)
+    if (levels(net) == net.ignoreLevels) return
+    saveNetworkNow(netId) { it.copy(ignoreLevels = levels(it)) }
     syncSilence(netId)
 }
 
 fun IrcViewModel.unignoreNick(netId: String, nick: String) {
     val base = canonicalIgnoreNick(nick) ?: return
-    val st = _state.value
-    val net = st.networks.firstOrNull { it.id == netId } ?: return
-    val nextList = net.ignoredNicks.filterNot { it.equals(base, ignoreCase = true) }
-    val updated = net.copy(ignoredNicks = nextList, ignoreLevels = net.ignoreLevels - IgnoreRules.key(base))
-    saveNetworkNow(updated)
+    if (_state.value.networks.none { it.id == netId }) return
+    saveNetworkNow(netId) { net ->
+        net.copy(
+            ignoredNicks = net.ignoredNicks.filterNot { it.equals(base, ignoreCase = true) },
+            ignoreLevels = net.ignoreLevels - IgnoreRules.key(base),
+        )
+    }
     syncSilence(netId)
     sayListChange(netId, appContext.getString(R.string.vm_unignored, base))
 }
@@ -106,14 +108,13 @@ fun IrcViewModel.unignoreNick(netId: String, nick: String) {
  */
 fun IrcViewModel.ignoreNotifications(netId: String, nick: String) {
     val base = canonicalIgnoreNick(nick) ?: return
-    val st = _state.value
-    val net = st.networks.firstOrNull { it.id == netId } ?: return
-    val nextList = (net.highlightIgnoreMasks + base)
-    .map { it.trim() }
-    .filter { it.isNotBlank() }
-    .distinctBy { it.lowercase() }
-    val updated = net.copy(highlightIgnoreMasks = nextList)
-    saveNetworkNow(updated)
+    if (_state.value.networks.none { it.id == netId }) return
+    saveNetworkNow(netId) { net ->
+        net.copy(highlightIgnoreMasks = (net.highlightIgnoreMasks + base)
+            .map { it.trim() }
+            .filter { it.isNotBlank() }
+            .distinctBy { it.lowercase() })
+    }
     sayListChange(netId, appContext.getString(R.string.vm_notif_muted, base))
 }
 
@@ -123,11 +124,10 @@ fun IrcViewModel.ignoreNotifications(netId: String, nick: String) {
  */
 fun IrcViewModel.unignoreNotifications(netId: String, nick: String) {
     val base = canonicalIgnoreNick(nick) ?: return
-    val st = _state.value
-    val net = st.networks.firstOrNull { it.id == netId } ?: return
-    val nextList = net.highlightIgnoreMasks.filterNot { it.trim().equals(base, ignoreCase = true) }
-    val updated = net.copy(highlightIgnoreMasks = nextList)
-    saveNetworkNow(updated)
+    if (_state.value.networks.none { it.id == netId }) return
+    saveNetworkNow(netId) { net ->
+        net.copy(highlightIgnoreMasks = net.highlightIgnoreMasks.filterNot { it.trim().equals(base, ignoreCase = true) })
+    }
     sayListChange(netId, appContext.getString(R.string.vm_notif_unmuted, base))
 }
 

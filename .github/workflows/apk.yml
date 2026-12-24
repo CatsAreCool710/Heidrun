@@ -15,6 +15,9 @@ on:
       version:
         description: The version name, such as 1.8.0 or 1.8.1-dev.900.
         value: ${{ jobs.apk.outputs.version }}
+      code:
+        description: The version code in the APK, such as 2049.
+        value: ${{ jobs.apk.outputs.code }}
 
 permissions:
   contents: read
@@ -24,6 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
+      code: ${{ steps.version.outputs.code }}
     env:
       # SHA-256 of Heidrun's signing certificate, a repository variable. When set, a build signed
       # with any other key isn't published.
@@ -82,11 +86,14 @@ jobs:
         id: version
         run: |
           VERSION=$(./gradlew -q -Pdev=${{ inputs.dev }} :app:printVersionName | tail -n 1)
+          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -n 1)
+          CODE=$("$aapt2" dump badging app/build/outputs/apk/release/app-release.apk | sed -n "s/^package:.* versionCode='\([0-9]*\)'.*/\1/p")
           mv app/build/outputs/apk/release/app-release.apk "heidrun-v$VERSION.apk"
           # R8's map from the shrunk names back to the source, to read a crash trace from this
           # build; see dev-docs/releasing.md. Gzipped: 117 MB of text comes to about 7.
           gzip -9 -c app/build/outputs/mapping/release/mapping.txt > "heidrun-v$VERSION-mapping.txt.gz"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
         with:

@@ -27,6 +27,9 @@ jobs:
       release: ${{ steps.version.outputs.release }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The full history: the version code is the number of commits.
+          fetch-depth: 0
 
       - id: version
         env:
@@ -48,6 +51,9 @@ jobs:
             echo "CHANGELOG.md has no section for $VERSION, \"## [$VERSION] <date>\"." >&2
             exit 1
           else
+            # Before anything is built: a commit or a merge after the release's own changes the
+            # version code, and F-Droid would look for a build and notes there aren't.
+            python3 tools/release.py --check
             echo "Releasing v$VERSION."
             echo "release=true" >> "$GITHUB_OUTPUT"
           fi
@@ -80,11 +86,17 @@ jobs:
       - name: Check the APK's version
         env:
           BUILT: ${{ needs.apk.outputs.version }}
+          CODE: ${{ needs.apk.outputs.code }}
         run: |
           if [ "$BUILT" != "$VERSION" ] || [ ! -f "heidrun-v$VERSION.apk" ]; then
             echo "The APK is version $BUILT, but main's version is $VERSION." >&2
             exit 1
           fi
+          if [ -z "$CODE" ]; then
+            echo "The APK's version code couldn't be read." >&2
+            exit 1
+          fi
+          python3 tools/release.py --check "$CODE"
 
       - name: Take the notes from the changelog
         run: |

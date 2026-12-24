@@ -6,9 +6,9 @@ plugins {
 // Versions
 //
 // The version code is the number of commits in the history (git rev-list --count HEAD), so it
-// rises with every commit and needs no hand-numbering. A stable release, made by merging dev
-// into main, always has more commits than the dev builds it contains, so stable can always
-// update dev. It's the same on any machine with the full history, which reproducible-build
+// rises with every commit and needs no hand-numbering. A stable release, a commit of its own on
+// dev that main is brought up to, always has more commits than the dev builds before it, so stable
+// can always update dev. It's the same on any machine with the full history, which reproducible-build
 // verifiers have; -PversionCode=N overrides it where there's no history.
 //
 // The version name is baseVersionName for stable builds. Dev builds (-Pdev=true, as the dev

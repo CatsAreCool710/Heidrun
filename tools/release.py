@@ -19,6 +19,12 @@ next version's notes on dev and push it:
     git push origin dev:main
     python tools/release.py --next
     git push origin dev
+
+The workflow first checks that F-Droid's metadata and notes are for the version code being
+released, as here, where it's the commit count, or for the code given, the built APK's:
+
+    python tools/release.py --check
+    python tools/release.py --check 2049
 """
 import argparse
 import datetime
@@ -97,6 +103,44 @@ def start_next():
     print(f'Committed "## [{upcoming}] Unreleased" at the top of CHANGELOG.md. Push dev when ready.')
 
 
+def check(version_code):
+    """Stops unless F-Droid's metadata and notes are for this version and [version_code]."""
+    gradle, _ = read(GRADLE)
+    version = base_version(gradle).group(1)
+    if version_code is None:
+        if git("rev-parse", "--is-shallow-repository") == "true":
+            fail("This copy hasn't the full history, so its commits can't be counted for the version code.")
+        version_code = int(git("rev-list", "--count", "HEAD"))
+    fdroid, _ = read(FDROID)
+    wrong = []
+
+    def expect(what, found, wanted):
+        if found != str(wanted):
+            wrong.append(f"{what} is {found or 'missing'}, not {wanted}")
+
+    def value(key, text):
+        m = re.search(rf"^{key}: *(.*?) *$", text, re.M)
+        return m.group(1) if m else ""
+
+    build = re.search(rf"^  - versionName: {re.escape(version)}\n((?:    .*\n?)*)", fdroid, re.M)
+    if build:
+        expect(f"F-Droid's versionCode for {version}", value("    versionCode", build.group(1)), version_code)
+        expect(f"F-Droid's commit for {version}", value("    commit", build.group(1)), f"v{version}")
+    else:
+        wrong.append(f"F-Droid's metadata has no build of {version}")
+    expect("F-Droid's CurrentVersion", value("CurrentVersion", fdroid), version)
+    expect("F-Droid's CurrentVersionCode", value("CurrentVersionCode", fdroid), version_code)
+    notes = NOTES_DIR / f"{version_code}.txt"
+    if not notes.is_file() or not notes.read_text(encoding="utf-8").strip():
+        wrong.append(f"F-Droid's short notes, {notes.relative_to(ROOT).as_posix()}, are missing")
+    if wrong:
+        fail(f"{version} would be released with version code {version_code}, but:\n"
+             + "".join(f"  {line}.\n" for line in wrong)
+             + "The code is the number of commits, so a commit or a merge after the release's own changes it.\n"
+               "main must be brought up to that very commit: git push origin dev:main.")
+    print(f"{version}, version code {version_code}: F-Droid's metadata and notes match.")
+
+
 def release(version, date, notes_path):
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         fail(f"{version} isn't a version like 1.8.1.")
@@ -171,19 +215,26 @@ def main():
     parser.add_argument("version", nargs="?", help="the new version, such as 1.8.1")
     parser.add_argument("--next", action="store_true",
                         help="after a release, start the next version's notes on dev")
+    parser.add_argument("--check", nargs="?", type=int, const=0, metavar="CODE",
+                        help="check that F-Droid's metadata and notes match this version and its code "
+                             "(default: the commit count)")
     parser.add_argument("--date", default=datetime.date.today().isoformat(),
                         help="the release date for the changelog, YYYY-MM-DD (default: today)")
     parser.add_argument("--notes", type=pathlib.Path,
                         help="a file with F-Droid's short notes (default: drafted from the changelog)")
     args = parser.parse_args()
-    if args.next:
+    if args.check is not None:
+        if args.version or args.next:
+            parser.error("--check goes on its own; it checks the version there is")
+        check(args.check or None)
+    elif args.next:
         if args.version:
             parser.error("--next takes no version; it starts the next patch's notes")
         start_next()
     elif args.version:
         release(args.version, args.date, args.notes)
     else:
-        parser.error("give the version to release, such as 1.8.1, or --next")
+        parser.error("give the version to release, such as 1.8.1, or --next or --check")
 
 
 if __name__ == "__main__":

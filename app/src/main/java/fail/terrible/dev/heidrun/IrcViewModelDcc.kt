@@ -692,7 +692,10 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                     val secureLabel = if (secure) " (SDCC/TLS)" else ""
                     append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_offering_passive, offerName, target, secureLabel), doNotify = false)
 
-                    val reply = withTimeout(timeoutMs) { def.await() }
+                    // Said as what it is: a TimeoutCancellationException would be taken for a
+                    // send you cancelled.
+                    val reply = withTimeoutOrNull(timeoutMs) { def.await() }
+                        ?: throw IOException(appContext.getString(R.string.vm_dcc_timeout, target))
                     if (reply.port <= 0) throw IOException(appContext.getString(R.string.vm_dcc_invalid_reply))
                     // As for an offer: through a proxy, an address on its own network isn't the
                     // peer's, and dialling it would make the proxy probe that network.
@@ -752,19 +755,11 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
             when (effectiveMode) {
                 DccSendMode.ACTIVE -> doActiveSend()
                 DccSendMode.PASSIVE -> doPassiveSend()
-                DccSendMode.AUTO -> {
-                    // AUTO tries passive first. If the peer doesn't respond within the
-                    // timeout we give up rather than sending a second unsolicited CTCP -
-                    // firing two DCC SEND offers for the same file confuses clients and
-                    // can result in duplicate transfers. The user can retry manually.
-                    try {
-                        doPassiveSend()
-                    } catch (t: TimeoutCancellationException) {
-                        // Re-throw as a plain IOException so the outer catch marks the
-                        // transfer as an error rather than falling through to the success path.
-                        throw IOException(appContext.getString(R.string.vm_dcc_timeout, target))
-                    }
-                }
+                // AUTO tries passive first. If the peer doesn't respond within the
+                // timeout we give up rather than sending a second unsolicited CTCP -
+                // firing two DCC SEND offers for the same file confuses clients and
+                // can result in duplicate transfers. The user can retry manually.
+                DccSendMode.AUTO -> doPassiveSend()
             }
 
             // An atomic update: this runs off the main thread, and a copy written back whole would

@@ -26,6 +26,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
+import org.robolectric.Shadows.shadowOf
 import java.io.BufferedReader
 import java.io.DataInputStream
 import java.io.InputStreamReader
@@ -309,6 +310,25 @@ class VmDccMoreTest : VmTest() {
 
     @Test
     fun aCancelledPassiveSendCantBeResumed() = aCancelledSendCantBeResumed(DccSendMode.PASSIVE)
+
+    private fun aPassiveOfferNobodyAnswersTimesOut(mode: DccSendMode) {
+        val h = dcc(mode)
+        val sending = h.offerHello()
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(125))
+        val out = { h.vm.state.value.dccTransfers.filterIsInstance<DccTransferState.Outgoing>().single { it.id == sending.id } }
+        h.waitFor { out().done }
+        // A failure, said as one, not a send you cancelled.
+        val timedOut = h.ctx.getString(R.string.vm_dcc_timeout, "bob")
+        assertEquals(timedOut, out().error)
+        h.waitFor { h.lines("*server*").any { timedOut in it } }
+        assertTrue(h.lines("*server*").none { "DCC send cancelled" in it })
+    }
+
+    @Test
+    fun aPassiveOfferNobodyAnswersTimesOut() = aPassiveOfferNobodyAnswersTimesOut(DccSendMode.PASSIVE)
+
+    @Test
+    fun anAutomaticOfferNobodyAnswersTimesOut() = aPassiveOfferNobodyAnswersTimesOut(DccSendMode.AUTO)
 
     @Test
     fun aPinnedCertificateCanBeForgotten() {

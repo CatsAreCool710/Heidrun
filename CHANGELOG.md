@@ -22,6 +22,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Two quick changes to networks could undo each other, such as Connect on app start and then Show in channel switcher, or moving a network just after changing it. Each change is saved over what's stored now, so both are kept.
 - After changing New log file, in Settings, Logging, scrollback read back from the log could leave out the newest lines and show older ones: once daily or monthly files were turned off, or changed for one another. Lines are put together by their own times now, whichever files they're in.
 - A file you'd stopped sending could still be resumed by the other person: Heidrun agreed to resume it, then sent nothing. Resuming is only for a send still going on now.
+- With DCC send mode on Passive, a file nobody accepted within two minutes was shown as Cancelled, with no sound or notification. It's a failed transfer that timed out now, as it is with Auto.
 
 ## [1.9.9] 2026-12-16
 ### Added

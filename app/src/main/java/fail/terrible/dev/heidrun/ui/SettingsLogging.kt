@@ -132,8 +132,8 @@ item(key = "set_76") {
         }
         // Shown when LogWriter has flagged this tree URI as unreadable, typically after
         // a backup restore on a fresh install, since SAF grants don't survive a
-        // restore. "Choose folder" below re-grants it, and the warning clears when
-        // settings update.
+        // restore. "Choose folder" below re-grants it, and the warning clears once the
+        // folder can be reached.
         if (state.logFolderUnreadable) {
             Spacer(Modifier.height(4.dp))
             Surface(

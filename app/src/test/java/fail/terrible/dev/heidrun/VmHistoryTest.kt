@@ -64,6 +64,30 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun choosingTheSameLogFolderAgainTriesItAgain() {
+        val folder = java.io.File(androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>().cacheDir, "picked-${System.nanoTime()}")
+        val tree = FolderProvider.install(folder).toString()
+        val h = app(settings = { copy(loggingEnabled = true, logFolderUri = tree) })
+        // Access to it is lost, as after restoring a backup, and the next line finds that out.
+        FolderProvider.refuse = true
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :kept in app storage")
+        h.waitFor { h.vm.state.value.logFolderUnreadable }
+
+        // Chosen again, which gives access back, though its address is the same.
+        FolderProvider.refuse = false
+        h.vm.logFolderChosen(tree)
+        h.waitFor { !h.vm.state.value.logFolderUnreadable }
+        h.hear(":bob!b@h PRIVMSG #c :in the folder")
+        h.waitFor { h.vm.logs.flushAll(); java.io.File(folder, "Test/#c.txt").let { it.exists() && "in the folder" in it.readText() } }
+
+        // Chosen, but still out of reach: it says so, without waiting for a line.
+        FolderProvider.refuse = true
+        h.vm.logFolderChosen(tree)
+        h.waitFor { h.vm.state.value.logFolderUnreadable }
+    }
+
+    @Test
     fun nothingIsKeptToStartWith() {
         val h = app()
         h.join("#c", "bob")

@@ -1164,14 +1164,11 @@ class IrcViewModel(
                 NotificationHelper.importantNicks = s.dndAllowNicks.toSet()
                 fail.terrible.dev.heidrun.crypto.E2eCodec.acceptEcb = s.encryption.acceptFishEcb
                 val applyDefaults = st.settings == UiSettings()
-                // When the user re-picks the log folder (even to the same URI), give
-                // LogWriter's "unreadable" cache for that URI a fresh shot - re-picking
-                // grants a new persistable permission, so even if the URI string is the
-                // same the access situation has changed and we shouldn't keep returning
-                // empty results from the cached "this is dead" state.
+                // Another log folder, as from a backup restored, is tried afresh. One chosen in
+                // Settings, the same one again too, comes by way of logFolderChosen.
                 val newLogUri = s.logFolderUri
                 if (newLogUri != prevLogFolderUri) {
-                    if (!newLogUri.isNullOrBlank()) logs.clearUnreadable(newLogUri)
+                    if (!newLogUri.isNullOrBlank()) logFolderChosen(newLogUri)
                     prevLogFolderUri = newLogUri
                 }
                 // Recompute the unreadable flag against the new settings.logFolderUri:
@@ -2064,6 +2061,16 @@ class IrcViewModel(
     /** Bytes used by logs kept in app storage. */
     suspend fun internalLogsSize(): Long =
         withContext(Dispatchers.IO) { runCatching { logs.internalLogsSize() }.getOrDefault(0L) }
+
+    /**
+     * The folder at [treeUri] was chosen for the logs. Choosing it gives access to it, so it's
+     * tried at once, the same one again too: its warning in Settings goes, or stays if it still
+     * can't be reached.
+     */
+    fun logFolderChosen(treeUri: String) {
+        // In turn with the lines being logged, so the next one goes to the folder.
+        viewModelScope.launch(logLane) { logs.retryFolder(treeUri) }
+    }
 
     /**
      * Delete every log kept in app storage, then call [onDone] on the main thread. Runs in the

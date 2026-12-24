@@ -627,6 +627,7 @@ fun AppRoot(
                     onMeasureLogs = vm::internalLogsSize,
                     onExportLogs = vm::exportInternalLogs,
                     onDeleteLogs = vm::deleteInternalLogs,
+                    onLogFolderChosen = vm::logFolderChosen,
                     onSettingsRequestDone = vm::settingsRequestDone,
                     onMeasureHistory = vm::keptHistorySize,
                     onExportHistory = vm::exportHistory,

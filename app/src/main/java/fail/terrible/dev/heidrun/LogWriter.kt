@@ -1007,11 +1007,20 @@ class LogWriter(private val ctx: Context) {
     val unreadableTreeUrisFlow: kotlinx.coroutines.flow.StateFlow<Set<String>>
     get() = _unreadableTreeUrisFlow
 
-    /** Clear the unreadable flag for [treeUri]. Call when the user has re-picked the
-     *  log folder in Settings so the next read attempt actually tries the provider
-     *  again. Not strictly required (a re-pick almost always produces a NEW URI string
-     *  even for "the same" folder, because Android mints fresh tree-doc-ids), but
-     *  protects against the edge case where the URI happens to match. */
+    /**
+     * Try the folder at [treeUri] again, as when it was just chosen, which gives access to it: the
+     * same folder keeps its address, so it may be flagged from before. Flagged again if it still
+     * can't be reached.
+     */
+    fun retryFolder(treeUri: String) {
+        clearUnreadable(treeUri)
+        runCatching {
+            val tree = Uri.parse(treeUri)
+            queryChildren(ctx.contentResolver, tree, DocumentsContract.getTreeDocumentId(tree))
+        }
+    }
+
+    /** Clear the unreadable flag for [treeUri], so it's tried again; see [retryFolder]. */
     fun clearUnreadable(treeUri: String) {
         if (unreadableTreeUris.remove(treeUri)) {
             _unreadableTreeUrisFlow.value = unreadableTreeUris.toSet()

@@ -125,6 +125,8 @@ fun SettingsScreen(
     onMeasureLogs: suspend () -> Long = { 0L },
     onExportLogs: (Uri) -> Unit = {},
     onDeleteLogs: (onDone: () -> Unit) -> Unit = {},
+    /** A log folder was chosen, given by its address; the same one again too. */
+    onLogFolderChosen: (String) -> Unit = {},
     /** The page a command asked for has been opened. */
     onSettingsRequestDone: () -> Unit = {},
     /** Bytes the kept history takes. */
@@ -243,6 +245,7 @@ fun SettingsScreen(
             runCatching { ctx.contentResolver.takePersistableUriPermission(uri, flags) }
             val old = s.logFolderUri
             onUpdate { copy(logFolderUri = uri.toString()) }
+            onLogFolderChosen(uri.toString())
             if (old != uri.toString()) releaseFolder(old, s.dccDownloadFolderUri)
         }
     }

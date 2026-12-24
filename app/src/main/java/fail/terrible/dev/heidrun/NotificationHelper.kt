@@ -1184,6 +1184,20 @@ class NotificationHelper(private val ctx: Context) {
         fetchAvatars(tag, missing)
     }
 
+    /** Whether [buffer]'s conversation on [networkId] is still in the shade: not read, nor dismissed. */
+    fun isShowing(networkId: String, buffer: String): Boolean {
+        val tag = notifTagFor(networkId, buffer)
+        synchronized(postLock) {
+            if (!lastPosts.containsKey(tag)) return false
+            val showing = runCatching {
+                NotificationManagerCompat.from(ctx).activeNotifications
+                    .any { it.tag == tag && it.id == NOTIF_ID_CONVERSATION }
+            }.getOrDefault(false)
+            if (!showing) lastPosts.remove(tag)
+            return showing
+        }
+    }
+
     /**
      * Alert again for [buffer]'s conversation on [networkId], if it's still in the shade, as
      * the first alert sounded: with its category's sound and vibration, on Heidrun's volume
@@ -1197,15 +1211,8 @@ class NotificationHelper(private val ctx: Context) {
         val loud = if (!silent) backgroundStream() else null
         val channelId: String
         synchronized(postLock) {
+            if (!isShowing(networkId, buffer)) return false
             val post = lastPosts[tag] ?: return false
-            val showing = runCatching {
-                NotificationManagerCompat.from(ctx).activeNotifications
-                    .any { it.tag == tag && it.id == NOTIF_ID_CONVERSATION }
-            }.getOrDefault(false)
-            if (!showing) {
-                lastPosts.remove(tag)
-                return false
-            }
             show(post, alertOnce = false, missing, silent = silent || loud != null || ownVibration)
             channelId = post.channelId
         }

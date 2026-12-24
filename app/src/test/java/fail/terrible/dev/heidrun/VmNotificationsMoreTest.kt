@@ -100,6 +100,29 @@ class VmNotificationsMoreTest : VmTest() {
         assertNull(h.conversation("alice"))
     }
 
+    /** Once [gone] has taken alice's conversation from the shade, a repeat that comes due isn't an alert. */
+    private fun aRepeatForNothingIsntCounted(gone: VmHarness.() -> Unit) {
+        val h = aPrivateMessageWithRepeats(3)
+        h.waitFor { h.repeating("alice") }
+        h.gone()
+        twoMinutesPass()
+        h.waitFor { !h.repeating("alice") }
+        // So it neither holds back the next message, coming at once, nor counts towards a flood.
+        assertEquals(SoundGate.PLAY, h.vm.askSoundGate(AppSound.PRIVATE, peek = true))
+        SoundGate.shared.settings = SoundGateSettings(alertGapMs = 0L, floodCount = 1)
+        assertEquals(SoundGate.PLAY, h.vm.askSoundGate(AppSound.PRIVATE, peek = true))
+    }
+
+    @Test
+    fun aRepeatDueAfterTheConversationIsDismissedDoesntHoldBackTheNextAlert() = aRepeatForNothingIsntCounted {
+        nm.cancel(NotificationHelper.notifTagFor(netId, "alice"), NotificationHelper.NOTIF_ID_CONVERSATION)
+    }
+
+    @Test
+    fun aRepeatDueAfterTheConversationIsReadDoesntHoldBackTheNextAlert() = aRepeatForNothingIsntCounted {
+        vm.notifier.cancelBuffer(netId, "alice")
+    }
+
     @Test
     fun comingBackToHeidrunEndsTheRepeats() {
         val h = aPrivateMessageWithRepeats(3)

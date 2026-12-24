@@ -605,53 +605,59 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                 // that we keep a placeholder key and rewrite it once the port is known.
                 val baseName = offerName.substringAfterLast('/').substringAfterLast('\\')
                 var liveKey: String? = null
+                var live: IrcViewModel.LiveOutgoingSend? = null
                 val liveDeferred = CompletableDeferred<Long>()
                 val absolutePath = file.absolutePath
-                dcc.sendFile(
-                    peer = dccPeer(netId, target),
-                    own = runtimes[netId]?.client?.localAddress(),
-                    file = file,
-                    portMin = minP,
-                    portMax = maxP,
-                    secure = secure,
-                    onClient = { addrField, port, size ->
-                        val payload = "DCC $verb $offerNamePayload $addrField $port $size"
-                        // Register BEFORE sending the CTCP so a quick RESUME reply finds us.
-                        val key = "${target.lowercase()}|$baseName|$size"
-                        liveKey = key
-                        liveOutgoingSends[key] = LiveOutgoingSend(
-                            target = target,
-                            filename = offerName,
-                            absolutePath = absolutePath,
-                            size = size,
-                            port = port,
-                            token = null,
-                            resumeRequest = liveDeferred,
-                        )
-                        c.ctcp(target, payload)
-                        val secureLabel = if (secure) " (SDCC/TLS)" else ""
-                        append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_offering_active, offerName, target, secureLabel, port.toString()), doNotify = false)
-                    },
-                    awaitStartOffset = {
-                        // Short window for a late RESUME; if the peer didn't ask for resume,
-                        // proceed from byte 0. The receiver-side spec says RESUME, if used,
-                        // is sent before the data connection, but a tiny race grace is cheap.
-                        // withTimeoutOrNull keeps us off the experimental getCompleted() API.
-                        val offset = withTimeoutOrNull(500L) { liveDeferred.await() } ?: 0L
-                        if (offset > 0L) {
-                            _state.update { st4 ->
-                                st4.copy(dccTransfers = st4.dccTransfers.map {
-                                    if (it is DccTransferState.Outgoing && it.id == outgoing.id)
-                                        it.copy(resumeOffset = offset, bytesSent = offset)
-                                    else it
-                                })
+                try {
+                    dcc.sendFile(
+                        peer = dccPeer(netId, target),
+                        own = runtimes[netId]?.client?.localAddress(),
+                        file = file,
+                        portMin = minP,
+                        portMax = maxP,
+                        secure = secure,
+                        onClient = { addrField, port, size ->
+                            val payload = "DCC $verb $offerNamePayload $addrField $port $size"
+                            // Register BEFORE sending the CTCP so a quick RESUME reply finds us.
+                            val key = "${target.lowercase()}|$baseName|$size"
+                            liveKey = key
+                            liveOutgoingSends[key] = LiveOutgoingSend(
+                                target = target,
+                                filename = offerName,
+                                absolutePath = absolutePath,
+                                size = size,
+                                port = port,
+                                token = null,
+                                resumeRequest = liveDeferred,
+                            ).also { live = it }
+                            c.ctcp(target, payload)
+                            val secureLabel = if (secure) " (SDCC/TLS)" else ""
+                            append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_offering_active, offerName, target, secureLabel, port.toString()), doNotify = false)
+                        },
+                        awaitStartOffset = {
+                            // Short window for a late RESUME; if the peer didn't ask for resume,
+                            // proceed from byte 0. The receiver-side spec says RESUME, if used,
+                            // is sent before the data connection, but a tiny race grace is cheap.
+                            // withTimeoutOrNull keeps us off the experimental getCompleted() API.
+                            val offset = withTimeoutOrNull(500L) { liveDeferred.await() } ?: 0L
+                            if (offset > 0L) {
+                                _state.update { st4 ->
+                                    st4.copy(dccTransfers = st4.dccTransfers.map {
+                                        if (it is DccTransferState.Outgoing && it.id == outgoing.id)
+                                            it.copy(resumeOffset = offset, bytesSent = offset)
+                                        else it
+                                    })
+                                }
                             }
-                        }
-                        offset
-                    },
-                    onProgress = { sent, _ -> updateOutgoing(sent) }
-                )
-                liveKey?.let { liveOutgoingSends.remove(it) }
+                            offset
+                        },
+                        onProgress = { sent, _ -> updateOutgoing(sent) }
+                    )
+                } finally {
+                    // However it ended: a RESUME is only for a send still going on. Its own entry
+                    // alone, as a newer send of the same file may have taken its place.
+                    liveKey?.let { key -> live?.let { liveOutgoingSends.remove(key, it) } }
+                }
             }
 
             suspend fun doPassiveSend(timeoutMs: Long = 120_000L) {
@@ -663,7 +669,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                 pendingPassiveDccSends[token] = PendingPassiveDccSend(target, baseName, fileSize, def)
                 val liveKey = "${target.lowercase()}|$baseName|$fileSize"
                 val liveDeferred = CompletableDeferred<Long>()
-                liveOutgoingSends[liveKey] = LiveOutgoingSend(
+                val live = LiveOutgoingSend(
                     target = target,
                     filename = offerName,
                     absolutePath = file.absolutePath,
@@ -672,6 +678,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                     token = token,
                     resumeRequest = liveDeferred,
                 )
+                liveOutgoingSends[liveKey] = live
                 try {
                     // In passive DCC the advertised IP is unused for the connection (the
                     // receiver sends back its own address and we dial out). When proxied
@@ -724,7 +731,8 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                     )
                 } finally {
                     pendingPassiveDccSends.remove(token)
-                    liveOutgoingSends.remove(liveKey)
+                    // Not a newer send's of the same file.
+                    liveOutgoingSends.remove(liveKey, live)
                 }
             }
 

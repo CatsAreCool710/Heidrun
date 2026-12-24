@@ -277,6 +277,39 @@ class VmDccMoreTest : VmTest() {
         assertTrue(h.vm.state.value.dccTransfers.isEmpty())
     }
 
+    private val hello by lazy { java.io.File.createTempFile("send", ".txt").apply { writeText("hello bob"); deleteOnExit() } }
+
+    /** The file offered to bob, once a resume of it can be asked for. */
+    private fun VmHarness.offerHello(): DccTransferState.Outgoing {
+        vm.sendDccFile(android.net.Uri.fromFile(hello), "bob", netId)
+        waitFor { vm.liveOutgoingSends.isNotEmpty() }
+        return vm.state.value.dccTransfers.filterIsInstance<DccTransferState.Outgoing>().last()
+    }
+
+    private fun aCancelledSendCantBeResumed(mode: DccSendMode) {
+        val h = dcc(mode)
+        fun cancel(t: DccTransferState.Outgoing) {
+            h.vm.cancelOutgoingDcc(t)
+            h.waitFor { h.vm.state.value.dccTransfers.any { it is DccTransferState.Outgoing && it.id == t.id && it.error != null } }
+        }
+        cancel(h.offerHello())
+        assertEquals(emptyMap<String, IrcViewModel.LiveOutgoingSend>(), h.vm.liveOutgoingSends.toMap())
+
+        // One that a newer send of the same file has taken the place of leaves that one there.
+        val older = h.offerHello()
+        val (key, live) = h.vm.liveOutgoingSends.entries.single()
+        val newer = live.copy(port = 1, token = 2, resumeRequest = kotlinx.coroutines.CompletableDeferred())
+        h.vm.liveOutgoingSends[key] = newer
+        cancel(older)
+        assertEquals(mapOf(key to newer), h.vm.liveOutgoingSends.toMap())
+    }
+
+    @Test
+    fun aCancelledActiveSendCantBeResumed() = aCancelledSendCantBeResumed(DccSendMode.ACTIVE)
+
+    @Test
+    fun aCancelledPassiveSendCantBeResumed() = aCancelledSendCantBeResumed(DccSendMode.PASSIVE)
+
     @Test
     fun aPinnedCertificateCanBeForgotten() {
         val h = dcc()

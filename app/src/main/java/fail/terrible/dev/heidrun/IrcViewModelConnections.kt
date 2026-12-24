@@ -538,15 +538,20 @@ internal fun IrcViewModel.reconnectDesiredDisconnected() {
         // ConcurrentModificationException on any background ramp-up.
         val snapshot = desiredConnected.toList()
         var started = 0
-        for (netId in snapshot) {
-            if (netId !in deferredConnects && !autoReconnectAllowed(netId)) continue
-            // Paused for being unstable: a network coming back is what an unstable link does all
-            // the time, so the pause holds until its time is up or you connect by hand.
-            if (netId in flapPaused) continue
-            // As it is now: the spacing below gives the others time to start.
+        // Not one paused for being unstable: a network coming back is what an unstable link does
+        // all the time, so the pause holds until its time is up or you connect by hand.
+        fun due(netId: String): Boolean {
             val conn = _state.value.connections[netId]
-            if (conn?.connected != true && conn?.connecting != true) {
-                if (started++ > 0) delay(CONNECT_FAN_OUT_DELAY_MS)
+            return conn?.connected != true && conn?.connecting != true && mayConnectByItself(netId)
+        }
+        for (netId in snapshot) {
+            // As it is now, and again after the spacing, which gives the others time to start,
+            // and you time to disconnect it.
+            if (due(netId)) {
+                if (started++ > 0) {
+                    delay(CONNECT_FAN_OUT_DELAY_MS)
+                    if (!due(netId)) continue
+                }
                 val serverKey = serverKey(netId)
                 if (noNetworkNotice.remove(netId)) {
                     append(serverKey, from = null, text = "*** " + appContext.getString(R.string.status_network_available_reconnect), doNotify = false)
@@ -558,7 +563,7 @@ internal fun IrcViewModel.reconnectDesiredDisconnected() {
                 reconnectAttempts.remove(netId)
                 // Not forced: a connect started meanwhile, which may still be reading its
                 // passwords and not yet say Connecting, is left to finish, not dialled again.
-                connectNetwork(netId)
+                connectNetwork(netId, byItself = ByItself.RETRY)
             }
         }
     }
@@ -1287,6 +1292,7 @@ fun IrcViewModel.exitApp(reason: String? = null, end: () -> Unit = { endHeidrun(
     noNetworkNotice.clear()
     waitingForWifiNotice.clear()
     deferredConnects.clear()
+    startConnects.clear()
 
     // Stop the foreground service + cancel notifications immediately.
     takeDownForExit()
@@ -1336,11 +1342,11 @@ internal fun IrcViewModel.endHeidrun() {
 
 /**
  * Disconnects every network, each sending its QUIT, with [reason] or the default quit message; the
- * jobs doing it, to wait for. One waiting to reconnect has no connection left to close, and is
- * stopped too, or it would come back.
+ * jobs doing it, to wait for. One waiting to reconnect, or for its turn as Heidrun starts, has no
+ * connection to close, and is stopped too, or it would come back.
  */
 fun IrcViewModel.disconnectAll(reason: String? = null): List<kotlinx.coroutines.Job> =
-    (runtimes.keys.toSet() + desiredConnected).map { disconnectNetwork(it, reasonOverride = reason) }
+    (runtimes.keys.toSet() + desiredConnected + startConnects).map { disconnectNetwork(it, reasonOverride = reason) }
 
 /**
  * Seconds to wait before retry [attempt], 1 being the first, with the Reconnect interval

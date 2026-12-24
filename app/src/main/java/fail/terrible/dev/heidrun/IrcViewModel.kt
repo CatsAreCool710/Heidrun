@@ -2512,6 +2512,7 @@ class IrcViewModel(
             // Disconnected on purpose: a Connection lost alert still showing no longer applies.
             if (connectionLostAlerted.remove(netId)) runCatching { notifier.cancelAlert(AlertEvent.CONNECTION_LOST, netId) }
             deferredConnects.remove(netId)
+            startConnects.remove(netId)
             pendingUriJoins.remove(netId)
             reconnectAttempts.remove(netId)  // Clear reconnect backoff
             autoReconnectJobs.remove(netId)?.cancel()
@@ -2598,7 +2599,7 @@ class IrcViewModel(
             }
         }
 
-        networksToReconnect.retainAll { it in deferredConnects || autoReconnectAllowed(it) }
+        networksToReconnect.retainAll { mayComeBack(it) }
         if (networksToReconnect.isNotEmpty() && hasInternetConnection()) {
             viewModelScope.launch {
                 delay(500) // Brief delay to let UI settle
@@ -2606,12 +2607,13 @@ class IrcViewModel(
                 for (netId in networksToReconnect) {
                     // Re-check: a reconnect job may have been scheduled in the meantime.
                     if (autoReconnectJobs.containsKey(netId)) continue
-                    // Paused for being unstable: it waits out its pause.
-                    if (netId in flapPaused) continue
+                    // Or it was disconnected, or is paused for being unstable and waits that out.
+                    if (!mayConnectByItself(netId)) continue
                     val cur = _state.value.connections[netId]
                     if (cur?.connecting == true || cur?.connected == true) continue
                     append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.status_resuming), doNotify = false)
-                    connectNetwork(netId, force = true)
+                    // Not forced: a connect of yours started meanwhile is left to finish.
+                    connectNetwork(netId, byItself = ByItself.RETRY)
                 }
             }
         }

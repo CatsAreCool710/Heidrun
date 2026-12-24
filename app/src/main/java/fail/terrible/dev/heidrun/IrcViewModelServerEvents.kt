@@ -480,7 +480,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                         it.copy(tlsAcceptedIdentities = ev.sans.toSet(), tlsHostnameGrace = false)
                                     }
                                 }
-                                connectNetwork(netId, force = true, clearAuthBlock = true)
+                                connectNetwork(netId, force = true, clearAuthBlock = true, byItself = ByItself.START)
                             }
                             append(
                                 serverKey(netId), from = "TLS", isHighlight = true,
@@ -917,7 +917,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 runCatching { oldRt?.client?.forceClose() }
                                 runCatching { oldRt?.job?.cancel() }
                             }
-                            connectNetwork(netId, force = true)
+                            // Unless you disconnected it meanwhile. Not a retry: it goes on with the
+                            // connect under way, whatever Auto-reconnect says.
+                            connectNetwork(netId, force = true, byItself = ByItself.START)
                         }
                         Unit
                     }

@@ -770,6 +770,88 @@ class VmConnectionMoreTest : VmTest() {
         assertEquals(setOf(h.netId), h.vm.desiredConnected.toSet())
     }
 
+    /** Past every wait before an automatic connect. */
+    private fun VmHarness.pastTheWaits() {
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(5))
+        idle(300)
+    }
+
+    /** Another network, on a server of its own, connected as [netId] is unless it's [down]. */
+    private fun VmHarness.another(id: String, other: FakeIrcServer, down: Boolean = false) {
+        suspending { repo.upsertNetwork(profile().copy(id = id, name = id, port = other.port)) }
+        waitFor { vm.state.value.networks.any { it.id == id } }
+        if (down) return
+        vm.connectNetwork(id)
+        waitFor { vm.state.value.connections[id]?.let { it.connected && it.registered } == true }
+    }
+
+    @Test
+    fun aDisconnectWhileComingBackToHeidrunStays() {
+        val h = app { copy(autoReconnectEnabled = false) }
+        h.server.drop()
+        h.down()
+        h.vm.updateSettings { copy(autoReconnectEnabled = true) }
+        h.vm.resyncConnectionsOnResume()
+        // In the half second it waits before connecting.
+        val job = h.vm.disconnectNetwork(h.netId)
+        h.waitFor { job.isCompleted }
+        h.pastTheWaits()
+        assertEquals(1, h.server.connections)
+        assertFalse(h.netId in h.vm.desiredConnected)
+        assertEquals(h.say(R.string.vm_status_disconnected), h.status())
+    }
+
+    /** Networks brought back as the phone's own returns are spaced out: one disconnected before its turn stays so. */
+    @Test
+    fun aDisconnectBeforeItsTurnToReconnectStays() {
+        val h = app { copy(autoReconnectEnabled = false) }
+        val servers = mapOf(h.netId to h.server) + listOf("second", "third").associateWith { FakeIrcServer("echo-message") }
+        try {
+            for ((id, server) in servers) if (id != h.netId) h.another(id, server)
+            servers.values.forEach { it.drop() }
+            h.waitFor { servers.keys.all { h.vm.state.value.connections[it]?.connected == false } }
+            h.vm.updateSettings { copy(autoReconnectEnabled = true) }
+            h.vm.reconnectDesiredDisconnected()
+            // The first is back; the other two wait their turns, and are disconnected meanwhile.
+            h.waitFor { servers.values.count { it.connections == 2 } == 1 }
+            val rest = servers.filterValues { it.connections == 1 }
+            val jobs = rest.keys.map { h.vm.disconnectNetwork(it) }
+            h.waitFor { jobs.all { it.isCompleted } }
+            h.pastTheWaits()
+            assertEquals(listOf(1, 1), rest.values.map { it.connections })
+            assertTrue(rest.keys.none { it in h.vm.desiredConnected })
+        } finally {
+            servers.values.forEach { it.close() }
+        }
+    }
+
+    /** So does one waiting its turn as Heidrun starts, disconnected by itself or by Quit. */
+    private fun disconnectedBeforeItsTurnAtStart(disconnect: IrcViewModel.(String) -> Unit) {
+        val h = app(profile = { copy(autoConnect = true) }) { copy(connectOnStart = true, keepAliveInBackground = false) }
+        val second = FakeIrcServer("echo-message")
+        h.another("second", second, down = true)
+        val again = IrcViewModel(h.repo, h.ctx)
+        val store = androidx.lifecycle.ViewModelStore().also { it.put("again", again) }
+        try {
+            // The first is on its way, the second half a second behind it.
+            h.waitFor { again.state.value.connections[h.netId]?.let { it.connecting || it.connected } == true }
+            assertEquals(0, second.connections)
+            again.disconnect("second")
+            h.pastTheWaits()
+            assertEquals(0, second.connections)
+            assertFalse("second" in again.desiredConnected)
+        } finally {
+            store.clear()
+            second.close()
+        }
+    }
+
+    @Test
+    fun aDisconnectBeforeItsTurnAtStartStays() = disconnectedBeforeItsTurnAtStart { disconnectNetwork(it) }
+
+    @Test
+    fun quittingAllBeforeItsTurnAtStartStays() = disconnectedBeforeItsTurnAtStart { disconnectAll() }
+
     @Test
     fun aPausedNetworkWaitsOutItsPauseWhenTheNetworkComesBack() {
         val h = app { copy(autoReconnectDelaySec = 5) }

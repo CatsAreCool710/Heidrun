@@ -864,6 +864,7 @@ fun IrcViewModel.setNetworkAutoConnect(netId: String, enabled: Boolean) {
     if (!enabled && !live) {
         val removed = desiredConnected.remove(netId)
         if (removed) persistDesiredNetworkIds()
+        startConnects.remove(netId)
         // Cancel any backoff coroutine waiting to retry. If it's currently sleeping,
         // its next wake-up will see desiredConnected no longer contains netId and exit.
         autoReconnectJobs.remove(netId)?.cancel()

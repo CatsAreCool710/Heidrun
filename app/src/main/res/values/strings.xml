@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">Usage: /ttspitch 0.5 to 2, where 1 is normal.</string>
     <string name="speech_speak_usage">Usage: /speak &lt;text&gt;</string>
     <string name="speech_nothing">Nothing to read here.</string>
+    <string name="speech_again_none">Nothing has been read aloud yet.</string>
+    <string name="speech_again_far">Nothing that far back. The furthest is /again %1$d.</string>
     <string name="speech_no_unread">No unread messages here.</string>
     <string name="speech_ignored">%1$s isn\'t read aloud now; it still shows.</string>
     <string name="speech_unignored">%1$s is read aloud again.</string>
@@ -1477,6 +1479,7 @@
     <string name="chat_user_options">Options for %1$s</string>
     <string name="chat_find_current">Current match</string>
     <string name="review_stop">Stop speaking</string>
+    <string name="review_repeat_speech">Repeat last speech</string>
     <string name="switcher_title">Go to buffer</string>
     <string name="switcher_label">Name to find</string>
     <string name="review_none">No messages yet</string>
@@ -3698,6 +3701,7 @@
     <string name="cmd_speak">Say text aloud</string>
     <string name="cmd_stfu">Stop speaking now, and drop what was waiting</string>
     <string name="cmd_last">Read a recent line, here or in another buffer; 1 is the newest</string>
+    <string name="cmd_again">Say the last thing read aloud again; 2 is the one before it</string>
     <string name="cmd_catchup">Read this buffer\'s unread lines, oldest first</string>
     <string name="cmd_unread">Say which buffers have unread lines and mentions</string>
     <string name="cmd_speechignore">Stop reading a nick or channel aloud, while still showing it; alone, lists them</string>

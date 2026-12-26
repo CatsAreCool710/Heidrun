@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">使い方: /ttspitch 0.5〜2、1 が標準。</string>
     <string name="speech_speak_usage">使い方: /speak &lt;テキスト&gt;</string>
     <string name="speech_nothing">ここに読み上げるものはありません。</string>
+    <string name="speech_again_none">まだ何も読み上げていません。</string>
+    <string name="speech_again_far">そこまで前のものはありません。一番前は /again %1$d です。</string>
     <string name="speech_no_unread">ここに未読メッセージはありません。</string>
     <string name="speech_ignored">%1$s は読み上げなくなりました。表示は続きます。</string>
     <string name="speech_unignored">%1$s を再び読み上げます。</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">%1$s のオプション</string>
     <string name="chat_find_current">現在の一致</string>
     <string name="review_stop">読み上げを停止</string>
+    <string name="review_repeat_speech">最後の読み上げを繰り返す</string>
     <string name="switcher_title">会話へ移動</string>
     <string name="switcher_label">検索する名前</string>
     <string name="review_none">まだメッセージはありません</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">テキストを読み上げる</string>
     <string name="cmd_stfu">すぐに話すのをやめ、待機中のものを破棄する</string>
     <string name="cmd_last">最近の行を読む (ここか別のバッファー)。1 が最新</string>
+    <string name="cmd_again">最後に読み上げた内容をもう一度読む。2 はその前</string>
     <string name="cmd_catchup">このバッファーの未読行を古い順に読む</string>
     <string name="cmd_unread">未読とメンションがあるバッファーを読み上げる</string>
     <string name="cmd_speechignore">ニックやチャンネルを読み上げない (表示は続く)。単独で一覧</string>

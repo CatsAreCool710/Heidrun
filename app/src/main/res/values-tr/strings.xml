@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">Kullanım: /ttspitch 0.5 ile 2 arası, 1 normaldir.</string>
     <string name="speech_speak_usage">Kullanım: /speak &lt;metin&gt;</string>
     <string name="speech_nothing">Burada okunacak bir şey yok.</string>
+    <string name="speech_again_none">Henüz sesli okunan bir şey yok.</string>
+    <string name="speech_again_far">O kadar geride bir şey yok. En geridekine /again %1$d ile ulaşırsınız.</string>
     <string name="speech_no_unread">Burada okunmamış mesaj yok.</string>
     <string name="speech_ignored">%1$s artık sesli okunmuyor; yine görünür.</string>
     <string name="speech_unignored">%1$s yeniden sesli okunuyor.</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">%1$s seçenekleri</string>
     <string name="chat_find_current">Geçerli eşleşme</string>
     <string name="review_stop">Konuşmayı durdur</string>
+    <string name="review_repeat_speech">Son okunanı yinele</string>
     <string name="switcher_title">Sohbete git</string>
     <string name="switcher_label">Aranacak ad</string>
     <string name="review_none">Henüz mesaj yok</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">Metni sesli söyle</string>
     <string name="cmd_stfu">Hemen konuşmayı durdur, bekleyenleri at</string>
     <string name="cmd_last">Burada ya da başka arabellekte yeni bir satırı oku; 1 en yenisi</string>
+    <string name="cmd_again">Sesli okunan son şeyi yeniden söyle; 2 ondan önceki</string>
     <string name="cmd_catchup">Bu arabelleğin okunmamış satırlarını eskiden yeniye oku</string>
     <string name="cmd_unread">Hangi arabelleklerde okunmamış ve bahsetme var söyle</string>
     <string name="cmd_speechignore">Bir takma adı ya da kanalı okumayı bırak, görünsün; tek başına listeler</string>

@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">用法：/ttspitch 0.5 到 2，1 为正常。</string>
     <string name="speech_speak_usage">用法：/speak &lt;文本&gt;</string>
     <string name="speech_nothing">这里没有可朗读的内容。</string>
+    <string name="speech_again_none">还没有朗读过任何内容。</string>
+    <string name="speech_again_far">没有那么早的内容。最早的是 /again %1$d。</string>
     <string name="speech_no_unread">这里没有未读消息。</string>
     <string name="speech_ignored">%1$s 不再朗读，但仍会显示。</string>
     <string name="speech_unignored">%1$s 重新朗读。</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">%1$s 的选项</string>
     <string name="chat_find_current">当前匹配</string>
     <string name="review_stop">停止朗读</string>
+    <string name="review_repeat_speech">重复上次朗读的内容</string>
     <string name="switcher_title">转到对话</string>
     <string name="switcher_label">要查找的名称</string>
     <string name="review_none">还没有消息</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">朗读文本</string>
     <string name="cmd_stfu">立即停止朗读并丢弃等待中的内容</string>
     <string name="cmd_last">朗读最近的一行（此处或其他缓冲区），1 为最新</string>
+    <string name="cmd_again">再说一遍上次朗读的内容，2 为更早的一条</string>
     <string name="cmd_catchup">从最早开始朗读此缓冲区的未读行</string>
     <string name="cmd_unread">说出哪些缓冲区有未读和提及</string>
     <string name="cmd_speechignore">不再朗读某个昵称或频道但仍显示；单独使用时列出</string>

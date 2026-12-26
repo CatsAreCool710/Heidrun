@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">Használat: /ttspitch 0.5 és 2 között, az 1 a normál.</string>
     <string name="speech_speak_usage">Használat: /speak &lt;szöveg&gt;</string>
     <string name="speech_nothing">Itt nincs mit felolvasni.</string>
+    <string name="speech_again_none">Még semmi sem lett felolvasva.</string>
+    <string name="speech_again_far">Olyan régről nincs semmi. A legtávolabbi: /again %1$d.</string>
     <string name="speech_no_unread">Itt nincs olvasatlan üzenet.</string>
     <string name="speech_ignored">%1$s mostantól nem hangzik el, de látható marad.</string>
     <string name="speech_unignored">%1$s ismét felolvasásra kerül.</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">%1$s beállításai</string>
     <string name="chat_find_current">Aktuális találat</string>
     <string name="review_stop">Felolvasás leállítása</string>
+    <string name="review_repeat_speech">Utolsó felolvasás megismétlése</string>
     <string name="switcher_title">Ugrás beszélgetésre</string>
     <string name="switcher_label">Keresett név</string>
     <string name="review_none">Még nincs üzenet</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">Szöveg felolvasása</string>
     <string name="cmd_stfu">Beszéd azonnali leállítása, a várakozók elvetése</string>
     <string name="cmd_last">Friss sor felolvasása itt vagy másik pufferben; az 1 a legújabb</string>
+    <string name="cmd_again">Az utoljára felolvasott szöveg újbóli kimondása; a 2 az azt megelőző</string>
     <string name="cmd_catchup">A puffer olvasatlan sorainak felolvasása, a legrégebbivel kezdve</string>
     <string name="cmd_unread">Mely pufferekben van olvasatlan és említés</string>
     <string name="cmd_speechignore">Nick vagy csatorna felolvasásának tiltása, megjelenítve; magában listáz</string>

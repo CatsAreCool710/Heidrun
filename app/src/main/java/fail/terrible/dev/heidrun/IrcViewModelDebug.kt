@@ -51,14 +51,38 @@ data class DebugParts(
     val hideNames: Boolean = true,
 )
 
-/** Notes a line read aloud, or held back, and [how], for the debug report. */
-internal fun IrcViewModel.noteSpeech(how: String, text: String) {
+/** Notes a line read aloud, or held back, and [how], for the debug report; [said], for /again too. */
+internal fun IrcViewModel.noteSpeech(how: String, text: String, said: Boolean = false): IrcViewModel.SpeechNote {
+    return keepSpeechNote(IrcViewModel.SpeechNote(System.currentTimeMillis(), how, text, said))
+}
+
+/** Keeps [note], unless [noteSaid] has already. */
+internal fun IrcViewModel.keepSpeechNote(note: IrcViewModel.SpeechNote): IrcViewModel.SpeechNote {
     synchronized(speechNotes) {
-        speechNotes.addLast(IrcViewModel.SpeechNote(System.currentTimeMillis(), how, text.take(300)))
-        while (speechNotes.size > MAX_SPEECH_NOTES) speechNotes.removeFirst()
+        if (note !in speechNotes) speechNotes.addLast(note)
+        trimSpeechNotes()
+    }
+    return note
+}
+
+/** Heidrun's voice has started on [note]'s line, so it's the last thing said. */
+internal fun IrcViewModel.noteSaid(note: IrcViewModel.SpeechNote) {
+    synchronized(speechNotes) {
+        speechNotes.remove(note)
+        note.said = true
+        speechNotes.addLast(note)
+        trimSpeechNotes()
     }
 }
 
+/** Keeps the latest of those said and of the rest, each on their own, so a flood held back doesn't push out what /again can say. */
+private fun IrcViewModel.trimSpeechNotes() {
+    for (said in listOf(true, false)) {
+        while (speechNotes.count { it.said == said } > MAX_SPEECH_NOTES) speechNotes.remove(speechNotes.first { it.said == said })
+    }
+}
+
+/** How many lines read aloud the debug report has, and /again goes back. */
 private const val MAX_SPEECH_NOTES = 20
 
 /** Notes a sound asked for, [sound], and what became of it, [outcome], for the debug report. */
@@ -121,11 +145,11 @@ fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
     )
     out.appendLine("  Read aloud: ${s.readMessagesAloud}, busy summary: ${s.speechBusySummary}")
     out.appendLine("  Voice queue: ${ttsSpeaker.queued} waiting, ${ttsSpeaker.dropped} cut since start")
-    val notes = synchronized(speechNotes) { speechNotes.toList() }
+    val notes = synchronized(speechNotes) { speechNotes.sortedBy { it.timeMs } }.takeLast(MAX_SPEECH_NOTES)
     val byHow = notes.groupingBy { it.how }.eachCount().entries.joinToString(", ") { "${it.value} ${it.key}" }
     out.appendLine("  Lately: ${notes.size} lines" + if (byHow.isEmpty()) "" else "; $byHow")
     if (parts.speech) {
-        for (n in notes) out.appendLine("  ${clock(n.timeMs)} ${n.how}: ${n.text}")
+        for (n in notes) out.appendLine("  ${clock(n.timeMs)} ${n.how}: ${n.text.take(300)}")
     }
 
     out.appendLine()

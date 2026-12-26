@@ -130,13 +130,22 @@ class ComposerSuggestionsTest {
     @Test
     fun withSuggestionsShowingTheFieldHasActionsToMoveAndUseThem() {
         show()
-        assertEquals(emptyList<String>(), actionLabels())
+        assertEquals(listOf("Repeat last speech"), actionLabels())
         type("/jo")
-        assertEquals(listOf("Next suggestion", "Previous suggestion", "Use suggestion"), actionLabels())
+        assertEquals(listOf("Next suggestion", "Previous suggestion", "Use suggestion", "Repeat last speech"), actionLabels())
         act("Next suggestion")
         assertTrue(said(), said().startsWith("/join, 1 of "))
         act("Use suggestion")
         assertEquals("/join ", input.value.text)
+    }
+
+    @Test
+    fun repeatLastSpeechIsThereWithEitherVoiceBesideStopSpeaking() {
+        show()
+        assertEquals(listOf("Repeat last speech"), actionLabels())
+        rule.runOnIdle { shown.value = shown.value.let { it.copy(settings = it.settings.copy(speechEngine = fail.terrible.dev.heidrun.SpeechEngine.TEXT_TO_SPEECH)) } }
+        rule.waitForIdle()
+        assertEquals(listOf("Stop speaking", "Repeat last speech"), actionLabels())
     }
 
     @Test
@@ -218,9 +227,9 @@ class ComposerSuggestionsTest {
         show()
         type("/jo")
         key(KeyEvent.KEYCODE_ESCAPE)
-        assertEquals(emptyList<String>(), actionLabels())
+        assertEquals(listOf("Repeat last speech"), actionLabels())
         type("/joi")
-        assertEquals(listOf("Next suggestion", "Previous suggestion", "Use suggestion"), actionLabels())
+        assertEquals(listOf("Next suggestion", "Previous suggestion", "Use suggestion", "Repeat last speech"), actionLabels())
     }
 
     @Test

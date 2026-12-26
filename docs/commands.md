@@ -75,6 +75,7 @@ These say their answer aloud. See [Speech commands](screen-readers.md#speech-com
 | `/speak <text>` | Say text aloud |
 | `/stfu` | Stop speaking now, and drop what was waiting |
 | `/last [#channel] [n]` | Read a recent line, here or in another buffer; 1 is the newest |
+| `/again [n]` | Say the last thing read aloud again, wherever it came from, or the `n`th last, up to 20 |
 | `/catchup [n]` | Read this buffer's unread lines, oldest first, up to 20 or `n` |
 | `/unread` | Say which buffers have unread lines and mentions |
 | `/speechignore [nick\|#channel]` | Stop reading a nick or channel aloud, while still showing it; alone, lists them |

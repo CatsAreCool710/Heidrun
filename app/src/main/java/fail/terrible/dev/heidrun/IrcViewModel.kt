@@ -92,7 +92,7 @@ class IrcViewModel(
 
     /** Recent errors, oldest first, for the debug report. Guarded by itself. */
     internal val recentErrors = ArrayDeque<DebugError>()
-    /** What was read aloud lately and how, oldest first, for the debug report. Guarded by itself. */
+    /** What was read aloud lately and how, oldest first, for /again and the debug report. Guarded by itself. */
     internal val speechNotes = ArrayDeque<SpeechNote>()
     /** Sounds asked for lately, and whether each played or why not, for the debug report. Guarded by itself. */
     internal val soundNotes = ArrayDeque<SpeechNote>()
@@ -3119,7 +3119,8 @@ class IrcViewModel(
 
     /** A recent error, for debug reports. */
     internal class DebugError(val timeMs: Long, val netId: String, val text: String)
-    internal class SpeechNote(val timeMs: Long, val how: String, val text: String)
+    /** [said]: really read aloud, so /again can say it again; not what was held back, skipped or a repeat. */
+    internal class SpeechNote(val timeMs: Long, val how: String, val text: String, var said: Boolean = false)
     internal class NetHistory {
         @Volatile var upSinceMs = 0L
         @Volatile var connects = 0

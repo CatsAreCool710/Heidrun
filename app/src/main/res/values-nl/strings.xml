@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">Gebruik: /ttspitch 0.5 tot 2, 1 is normaal.</string>
     <string name="speech_speak_usage">Gebruik: /speak &lt;tekst&gt;</string>
     <string name="speech_nothing">Hier valt niets voor te lezen.</string>
+    <string name="speech_again_none">Er is nog niets voorgelezen.</string>
+    <string name="speech_again_far">Zo ver terug is er niets. Het verst is /again %1$d.</string>
     <string name="speech_no_unread">Hier zijn geen ongelezen berichten.</string>
     <string name="speech_ignored">%1$s wordt nu niet voorgelezen, maar blijft zichtbaar.</string>
     <string name="speech_unignored">%1$s wordt weer voorgelezen.</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">Opties voor %1$s</string>
     <string name="chat_find_current">Huidige overeenkomst</string>
     <string name="review_stop">Stoppen met voorlezen</string>
+    <string name="review_repeat_speech">Laatst voorgelezen herhalen</string>
     <string name="switcher_title">Ga naar gesprek</string>
     <string name="switcher_label">Te zoeken naam</string>
     <string name="review_none">Nog geen berichten</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">Tekst uitspreken</string>
     <string name="cmd_stfu">Nu stoppen met spreken en wat wachtte vergeten</string>
     <string name="cmd_last">Een recente regel voorlezen, hier of in een andere buffer; 1 is de nieuwste</string>
+    <string name="cmd_again">Het laatst voorgelezene nog eens zeggen; 2 is wat daarvoor kwam</string>
     <string name="cmd_catchup">Ongelezen regels van deze buffer voorlezen, oudste eerst</string>
     <string name="cmd_unread">Zeggen welke buffers ongelezen regels en vermeldingen hebben</string>
     <string name="cmd_speechignore">Een nick of kanaal niet voorlezen, wel tonen; alleen toont de lijst</string>

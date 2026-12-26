@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">الاستخدام: ‎/ttspitch من 0.5 إلى 2، و1 هو العادي.</string>
     <string name="speech_speak_usage">الاستخدام: ‎/speak &lt;text&gt;</string>
     <string name="speech_nothing">لا شيء للقراءة هنا.</string>
+    <string name="speech_again_none">لم يُقرأ شيء بصوت عالٍ بعد.</string>
+    <string name="speech_again_far">لا شيء أبعد من ذلك. الأبعد هو ‎/again %1$d.</string>
     <string name="speech_no_unread">لا رسائل غير مقروءة هنا.</string>
     <string name="speech_ignored">لن يُقرأ %1$s بصوت عالٍ الآن، لكنه يظهر.</string>
     <string name="speech_unignored">يُقرأ %1$s بصوت عالٍ مرة أخرى.</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">خيارات %1$s</string>
     <string name="chat_find_current">النتيجة الحالية</string>
     <string name="review_stop">إيقاف النطق</string>
+    <string name="review_repeat_speech">إعادة آخر ما نُطق</string>
     <string name="switcher_title">الانتقال إلى محادثة</string>
     <string name="switcher_label">الاسم المطلوب</string>
     <string name="review_none">لا توجد رسائل بعد</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">قول نص بصوت عالٍ</string>
     <string name="cmd_stfu">إيقاف الكلام الآن وإلغاء ما ينتظر</string>
     <string name="cmd_last">قراءة سطر حديث هنا أو في مخزن آخر؛ 1 هو الأحدث</string>
+    <string name="cmd_again">قول آخر ما قُرئ بصوت عالٍ مرة أخرى؛ 2 هو ما قبله</string>
     <string name="cmd_catchup">قراءة الأسطر غير المقروءة هنا، الأقدم أولًا</string>
     <string name="cmd_unread">قول المخازن التي فيها أسطر غير مقروءة وإشارات</string>
     <string name="cmd_speechignore">إيقاف قراءة اسم أو قناة مع إبقاء ظهوره؛ وحده يعرض القائمة</string>

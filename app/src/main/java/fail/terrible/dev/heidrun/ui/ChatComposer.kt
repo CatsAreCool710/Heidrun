@@ -143,6 +143,7 @@ import fail.terrible.dev.heidrun.otrUiInfo
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.UiMessage
 import fail.terrible.dev.heidrun.UiState
+import fail.terrible.dev.heidrun.repeatLastSpeech
 import fail.terrible.dev.heidrun.speakNow
 import fail.terrible.dev.heidrun.stripIrcFormatting
 import fail.terrible.dev.heidrun.ui.theme.LocalAccentColors
@@ -813,6 +814,7 @@ internal fun ChatComposer(
             // The field shows formatting as it will look; its text menu has formatting items (see
             // formatMenu).
             val stopSpeakingLabel = stringResource(R.string.review_stop)
+            val repeatSpeechLabel = stringResource(R.string.review_repeat_speech)
             val nextSuggestionLabel = stringResource(R.string.chat_suggestion_next)
             val previousSuggestionLabel = stringResource(R.string.chat_suggestion_previous)
             val useSuggestionLabel = stringResource(R.string.chat_suggestion_use)
@@ -824,6 +826,7 @@ internal fun ChatComposer(
                 }
                 if (state.settings.speechEngine == fail.terrible.dev.heidrun.SpeechEngine.TEXT_TO_SPEECH)
                     add(stopSpeakingLabel to { viewModel?.stopSpeaking() })
+                add(repeatSpeechLabel to { viewModel?.repeatLastSpeech() })
             }
             /** Keys from a physical keyboard in the message field, before the field's own. */
             val fieldKey: (androidx.compose.ui.input.key.KeyEvent) -> Boolean = fieldKey@{ ev ->

@@ -95,6 +95,8 @@ enum class ChatAction(val id: String, val labelRes: Int, val default: KeyCombo) 
     // Ctrl+Home, which moves to the start of the text being typed.
     OLDEST("oldest", R.string.key_oldest, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_K)),
     STOP_SPEAKING("stop_speaking", R.string.review_stop, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_SPACE)),
+    // R for repeat. TalkBack's and SandFly's keys with Ctrl+Shift+R need their own key held too.
+    REPEAT_SPEECH("repeat_speech", R.string.review_repeat_speech, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_R)),
     // Reviewing messages from the message field, one at a time.
     REVIEW_PREVIOUS("review_previous", R.string.key_review_previous, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_DPAD_UP)),
     REVIEW_NEXT("review_next", R.string.key_review_next, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_DPAD_DOWN)),

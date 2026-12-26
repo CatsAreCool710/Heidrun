@@ -49,6 +49,16 @@ class KeyBindingsTest {
     }
 
     @Test
+    fun repeatLastSpeechIsAChatWideKeyOfItsOwn() {
+        val r = ChatAction.entries.single { it.id == "repeat_speech" }
+        assertEquals(KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_R), defaults.keyFor(r))
+        // From anywhere in the chat, as Stop speaking, not only in the message field.
+        assertEquals(false, r.inMessageField)
+        val f6 = KeyCombo(keyCode = KeyEvent.KEYCODE_F6)
+        assertEquals(r, defaults.copy(keyBindings = mapOf(r.id to f6.encode())).actionFor(f6))
+    }
+
+    @Test
     fun anActionWithNoKeyIsNeverPressed() {
         assertNull(defaults.keyFor(ChatAction.PREV_ACTIVE))
         assertNull(defaults.actionFor(KeyCombo(keyCode = KeyEvent.KEYCODE_UNKNOWN)))

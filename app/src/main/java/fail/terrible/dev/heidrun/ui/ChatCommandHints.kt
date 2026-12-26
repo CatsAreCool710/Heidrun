@@ -90,6 +90,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("speak", "/speak <text>", R.string.cmd_speak),
     IrcCommand("stfu", "/stfu", R.string.cmd_stfu),
     IrcCommand("last", "/last [#channel] [n]", R.string.cmd_last),
+    IrcCommand("again", "/again [n]", R.string.cmd_again),
     IrcCommand("catchup", "/catchup [n]", R.string.cmd_catchup),
     IrcCommand("unread", "/unread", R.string.cmd_unread),
     IrcCommand("speechignore", "/speechignore [nick | #channel]", R.string.cmd_speechignore),

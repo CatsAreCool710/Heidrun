@@ -440,7 +440,8 @@ private suspend fun IrcViewModel.runSingleInput(
                 }
                 // Speech commands; see IrcViewModelSpeech.kt.
                 speechCommand(cmd, cmdLine.substringAfter(' ', ""), currentKey)?.let {
-                    append(currentKey, from = null, text = "*** " + it, isLocal = true, doNotify = false)
+                    // /again has said its answer itself.
+                    append(currentKey, from = null, text = "*** " + it, isLocal = true, doNotify = false, readAloud = cmd != "again")
                 }
                 return
             }

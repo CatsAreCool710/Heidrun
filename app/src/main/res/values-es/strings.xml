@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">Uso: /ttspitch de 0.5 a 2, donde 1 es lo normal.</string>
     <string name="speech_speak_usage">Uso: /speak &lt;texto&gt;</string>
     <string name="speech_nothing">No hay nada que leer aquí.</string>
+    <string name="speech_again_none">Aún no se ha leído nada en voz alta.</string>
+    <string name="speech_again_far">No hay nada tan atrás. Lo más lejano es /again %1$d.</string>
     <string name="speech_no_unread">No hay mensajes sin leer aquí.</string>
     <string name="speech_ignored">%1$s ya no se lee en voz alta; se sigue mostrando.</string>
     <string name="speech_unignored">%1$s vuelve a leerse en voz alta.</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">Opciones de %1$s</string>
     <string name="chat_find_current">Coincidencia actual</string>
     <string name="review_stop">Dejar de hablar</string>
+    <string name="review_repeat_speech">Repetir lo último dicho</string>
     <string name="switcher_title">Ir a la conversación</string>
     <string name="switcher_label">Nombre a buscar</string>
     <string name="review_none">Aún no hay mensajes</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">Decir un texto en voz alta</string>
     <string name="cmd_stfu">Dejar de hablar ya y descartar lo pendiente</string>
     <string name="cmd_last">Leer una línea reciente, aquí o en otro búfer; 1 es la más nueva</string>
+    <string name="cmd_again">Decir otra vez lo último leído en voz alta; 2 es lo anterior</string>
     <string name="cmd_catchup">Leer las líneas sin leer de este búfer, de la más antigua</string>
     <string name="cmd_unread">Decir qué búferes tienen líneas sin leer y menciones</string>
     <string name="cmd_speechignore">Dejar de leer un nick o canal, sin ocultarlo; solo, los lista</string>

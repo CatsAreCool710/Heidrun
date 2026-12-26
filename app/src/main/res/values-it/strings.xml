@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">Uso: /ttspitch da 0.5 a 2, dove 1 è normale.</string>
     <string name="speech_speak_usage">Uso: /speak &lt;testo&gt;</string>
     <string name="speech_nothing">Niente da leggere qui.</string>
+    <string name="speech_again_none">Non è ancora stato letto nulla ad alta voce.</string>
+    <string name="speech_again_far">Niente di così indietro. Il più lontano è /again %1$d.</string>
     <string name="speech_no_unread">Nessun messaggio non letto qui.</string>
     <string name="speech_ignored">%1$s non viene più letto ad alta voce; resta visibile.</string>
     <string name="speech_unignored">%1$s viene di nuovo letto ad alta voce.</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">Opzioni per %1$s</string>
     <string name="chat_find_current">Risultato attuale</string>
     <string name="review_stop">Interrompi la lettura</string>
+    <string name="review_repeat_speech">Ripeti l\'ultima lettura</string>
     <string name="switcher_title">Vai alla conversazione</string>
     <string name="switcher_label">Nome da cercare</string>
     <string name="review_none">Ancora nessun messaggio</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">Leggere un testo ad alta voce</string>
     <string name="cmd_stfu">Smettere di parlare e scartare ciò che attendeva</string>
     <string name="cmd_last">Leggere una riga recente, qui o in un altro buffer; 1 è la più nuova</string>
+    <string name="cmd_again">Dire di nuovo l\'ultima cosa letta ad alta voce; 2 è quella prima</string>
     <string name="cmd_catchup">Leggere le righe non lette di questo buffer, dalla più vecchia</string>
     <string name="cmd_unread">Dire quali buffer hanno righe non lette e menzioni</string>
     <string name="cmd_speechignore">Non leggere più un nick o canale, restando visibile; da solo li elenca</string>

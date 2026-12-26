@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">Utilisation : /ttspitch de 0.5 à 2, 1 étant normal.</string>
     <string name="speech_speak_usage">Utilisation : /speak &lt;texte&gt;</string>
     <string name="speech_nothing">Rien à lire ici.</string>
+    <string name="speech_again_none">Rien n\'a encore été lu à voix haute.</string>
+    <string name="speech_again_far">Rien d\'aussi ancien. Le plus loin est /again %1$d.</string>
     <string name="speech_no_unread">Aucun message non lu ici.</string>
     <string name="speech_ignored">%1$s n\'est plus lu à voix haute ; il reste affiché.</string>
     <string name="speech_unignored">%1$s est de nouveau lu à voix haute.</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">Options pour %1$s</string>
     <string name="chat_find_current">Résultat actuel</string>
     <string name="review_stop">Arrêter la lecture</string>
+    <string name="review_repeat_speech">Répéter la dernière lecture</string>
     <string name="switcher_title">Aller à la conversation</string>
     <string name="switcher_label">Nom à chercher</string>
     <string name="review_none">Aucun message pour l\'instant</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">Dire un texte à voix haute</string>
     <string name="cmd_stfu">Arrêter de parler et oublier ce qui attendait</string>
     <string name="cmd_last">Lire une ligne récente, ici ou dans un autre tampon ; 1 est la plus récente</string>
+    <string name="cmd_again">Redire la dernière chose lue à voix haute ; 2 est celle d\'avant</string>
     <string name="cmd_catchup">Lire les lignes non lues de ce tampon, de la plus ancienne</string>
     <string name="cmd_unread">Dire quels tampons ont des lignes non lues et des mentions</string>
     <string name="cmd_speechignore">Ne plus lire un pseudo ou un canal, sans le cacher ; seul, les liste</string>

@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">Використання: /ttspitch від 0.5 до 2, 1 — звичайно.</string>
     <string name="speech_speak_usage">Використання: /speak &lt;текст&gt;</string>
     <string name="speech_nothing">Тут нічого читати.</string>
+    <string name="speech_again_none">Уголос ще нічого не прочитано.</string>
+    <string name="speech_again_far">Так далеко назад нічого немає. Найдавніше — /again %1$d.</string>
     <string name="speech_no_unread">Тут немає непрочитаних повідомлень.</string>
     <string name="speech_ignored">%1$s більше не читається вголос, але й далі показується.</string>
     <string name="speech_unignored">%1$s знову читається вголос.</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">Дії з %1$s</string>
     <string name="chat_find_current">Поточний збіг</string>
     <string name="review_stop">Зупинити читання</string>
+    <string name="review_repeat_speech">Повторити останнє прочитане</string>
     <string name="switcher_title">Перейти до розмови</string>
     <string name="switcher_label">Назва для пошуку</string>
     <string name="review_none">Повідомлень ще немає</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">Промовити текст</string>
     <string name="cmd_stfu">Негайно замовкнути й відкинути чергу</string>
     <string name="cmd_last">Прочитати недавній рядок тут чи в іншому буфері; 1 — найновіший</string>
+    <string name="cmd_again">Ще раз сказати останнє, що було прочитано вголос; 2 — попереднє</string>
     <string name="cmd_catchup">Прочитати непрочитані рядки буфера, від найстаріших</string>
     <string name="cmd_unread">Сказати, в яких буферах є непрочитане й згадки</string>
     <string name="cmd_speechignore">Не читати нік чи канал уголос, але показувати; без аргументу — список</string>

@@ -2078,8 +2078,10 @@ fun IrcViewModel.reviewSpeech(m: UiMessage, key: String = _state.value.selectedB
  * Says [text] now through the chosen speech engine, as for reviewing messages. [interrupt], for
  * what you asked to hear, has the text-to-speech engine say it in place of what it was reading.
  * [away]: with Heidrun left, by Read aloud when Heidrun isn't open, in Heidrun's voice.
+ * [repeat]: by /again, which doesn't count as the last thing said itself.
  */
-fun IrcViewModel.speakNow(text: String, interrupt: Boolean = false, away: Boolean = false) = announceForScreenReader(text, interrupt = interrupt, away = away)
+fun IrcViewModel.speakNow(text: String, interrupt: Boolean = false, away: Boolean = false, repeat: Boolean = false) =
+    announceForScreenReader(text, interrupt = interrupt, away = away, repeat = repeat)
 
 /**
  * True the first time [key] is offered in a few seconds. A connection alert is copied into
@@ -2097,7 +2099,7 @@ private fun IrcViewModel.firstConnAlert(key: String): Boolean {
  * which in a busy channel loses lines. Does nothing while no accessibility service is on.
  */
 @Suppress("DEPRECATION") // TYPE_ANNOUNCEMENT and obtain(): deprecated, still read by TalkBack.
-private fun IrcViewModel.announceForScreenReader(text: String, key: String? = null, interrupt: Boolean = false, away: Boolean = false) {
+private fun IrcViewModel.announceForScreenReader(text: String, key: String? = null, interrupt: Boolean = false, away: Boolean = false, repeat: Boolean = false) {
     if (text.isBlank()) return
     // Text-to-speech, unless its engine can't be used right now: then the screen reader. With
     // Heidrun left, as Read aloud when Heidrun isn't open has it ([away]), whichever is chosen.
@@ -2108,13 +2110,18 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
     // the buffer on screen, whatever is said: a line read from another buffer waits its turn,
     // and doesn't cut off the one being read.
     val reading = _state.value.selectedBuffer.takeIf { it.isNotBlank() } ?: key
-    if ((away || ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH) && ttsSpeaker.speak(text, reading, interrupt, away = away)) {
-        noteSpeech(if (away) "voice, Heidrun not open" else "voice", text)
-        return
+    val again = if (repeat) ", again" else ""
+    if (away || ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH) {
+        // Said once the voice starts on it: a line can wait its turn, then be skipped.
+        val note = IrcViewModel.SpeechNote(System.currentTimeMillis(), (if (away) "voice, Heidrun not open" else "voice") + again, text)
+        if (ttsSpeaker.speak(text, reading, interrupt, away = away, onStart = { if (!repeat) noteSaid(note) })) {
+            keepSpeechNote(note)
+            return
+        }
     }
     val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return
     if (!manager.isEnabled) { noteSpeech("not read, no screen reader on", text); return }
-    noteSpeech("screen reader", text)
+    noteSpeech("screen reader$again", text, said = !repeat)
     val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_ANNOUNCEMENT)
     event.text.add(text)
     event.className = IrcViewModel::class.java.name

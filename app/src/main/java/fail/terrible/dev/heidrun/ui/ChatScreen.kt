@@ -298,6 +298,7 @@ import fail.terrible.dev.heidrun.openMentions
 import fail.terrible.dev.heidrun.otrStateWords
 import fail.terrible.dev.heidrun.otrUiInfo
 import fail.terrible.dev.heidrun.removeFromNotifyList
+import fail.terrible.dev.heidrun.repeatLastSpeech
 import fail.terrible.dev.heidrun.reviewSpeech
 import fail.terrible.dev.heidrun.FontChoice
 import fail.terrible.dev.heidrun.R
@@ -1277,6 +1278,7 @@ fun ChatScreen(
                 ChatAction.NEWEST -> scope.launch { runCatching { listState.scrollToItemMotion(reduceMotion, 0) } }
                 ChatAction.OLDEST -> viewModel?.goToOldest(selected)
                 ChatAction.STOP_SPEAKING -> viewModel?.stopSpeaking()
+                ChatAction.REPEAT_SPEECH -> viewModel?.repeatLastSpeech()
                 ChatAction.REVIEW_PREVIOUS, ChatAction.REVIEW_NEXT, ChatAction.REVIEW_NEWEST,
                 ChatAction.REVIEW_REPEAT, ChatAction.REVIEW_COPY, ChatAction.SEND -> Unit
             }

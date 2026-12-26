@@ -627,6 +627,8 @@
     <string name="speech_pitch_usage">Verwendung: /ttspitch 0.5 bis 2, 1 ist normal.</string>
     <string name="speech_speak_usage">Verwendung: /speak &lt;Text&gt;</string>
     <string name="speech_nothing">Hier gibt es nichts zu lesen.</string>
+    <string name="speech_again_none">Es wurde noch nichts vorgelesen.</string>
+    <string name="speech_again_far">So weit zurück gibt es nichts. Am weitesten geht /again %1$d.</string>
     <string name="speech_no_unread">Hier gibt es keine ungelesenen Nachrichten.</string>
     <string name="speech_ignored">%1$s wird jetzt nicht mehr vorgelesen, aber weiter angezeigt.</string>
     <string name="speech_unignored">%1$s wird wieder vorgelesen.</string>
@@ -1489,6 +1491,7 @@
     <string name="chat_user_options">Optionen für %1$s</string>
     <string name="chat_find_current">Aktueller Treffer</string>
     <string name="review_stop">Vorlesen beenden</string>
+    <string name="review_repeat_speech">Zuletzt Gesprochenes wiederholen</string>
     <string name="switcher_title">Zu Unterhaltung wechseln</string>
     <string name="switcher_label">Gesuchter Name</string>
     <string name="review_none">Noch keine Nachrichten</string>
@@ -3710,6 +3713,7 @@
     <string name="cmd_speak">Text vorlesen</string>
     <string name="cmd_stfu">Sofort verstummen und Wartendes verwerfen</string>
     <string name="cmd_last">Eine neue Zeile vorlesen, hier oder in einem anderen Puffer; 1 ist die neueste</string>
+    <string name="cmd_again">Das zuletzt Vorgelesene noch einmal sagen; 2 ist das davor</string>
     <string name="cmd_catchup">Ungelesene Zeilen dieses Puffers vorlesen, älteste zuerst</string>
     <string name="cmd_unread">Sagen, welche Puffer Ungelesenes und Erwähnungen haben</string>
     <string name="cmd_speechignore">Nick oder Kanal nicht mehr vorlesen, aber anzeigen; allein listet es sie</string>

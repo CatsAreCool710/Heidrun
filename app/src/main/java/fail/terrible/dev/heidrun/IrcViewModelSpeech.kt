@@ -51,8 +51,9 @@ internal fun IrcViewModel.launchSpeechFollowsBuffer() {
 internal fun IrcViewModel.tryVoice(): Boolean {
     val text = appContext.getString(R.string.tts_try_sample)
     ttsSpeaker.choices = _state.value.settings.speech
-    val ok = ttsSpeaker.speak(text, interrupt = true)
-    noteSpeech(if (ok) "voice, tried" else "voice tried, couldn't start", text)
+    val note = IrcViewModel.SpeechNote(System.currentTimeMillis(), "voice, tried", text)
+    val ok = ttsSpeaker.speak(text, interrupt = true, onStart = { noteSaid(note) })
+    if (ok) keepSpeechNote(note) else noteSpeech("voice tried, couldn't start", text)
     return ok
 }
 
@@ -79,9 +80,28 @@ internal fun IrcViewModel.onACall(): Boolean =
 internal fun IrcViewModel.phoneLocked(): Boolean =
     runCatching { appContext.getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked }.getOrNull() == true
 
+/**
+ * Says again the [n]th last thing read aloud, 1 the last, wherever it came from: any buffer, an
+ * alert, a command's answer or a script. A repeat doesn't count as one itself. Null once it's
+ * being said, or why there's nothing to say.
+ */
+internal fun IrcViewModel.sayAgain(n: Int = 1): String? {
+    val said = synchronized(speechNotes) { speechNotes.filter { it.said } }
+    val note = said.getOrNull(said.size - n)
+        ?: return if (said.isEmpty()) appContext.getString(R.string.speech_again_none)
+        else appContext.getString(R.string.speech_again_far, said.size)
+    speakNow(note.text, interrupt = true, repeat = true)
+    return null
+}
+
+/** Repeat last speech, the key and the message field's action: says it, or shows that there's nothing yet. */
+fun IrcViewModel.repeatLastSpeech() {
+    sayAgain()?.let { toastText(it) }
+}
+
 /** The commands handled here. */
 internal val SPEECH_COMMANDS = setOf(
-    "ftts", "tts", "ttsrate", "ttspitch", "speak", "stfu", "last", "catchup", "unread",
+    "ftts", "tts", "ttsrate", "ttspitch", "speak", "stfu", "last", "again", "catchup", "unread",
     "speechignore", "speechunignore", "count", "lag", "typing", "spell",
 )
 
@@ -160,6 +180,11 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
             val m = lines.getOrNull(lines.size - n) ?: return str(R.string.speech_nothing)
             speakNow(reviewSpeech(m, key), interrupt = true)
             null
+        }
+        "again" -> {
+            val n = if (a.isEmpty()) 1 else a.toIntOrNull()?.takeIf { it > 0 }
+            // Said as a repeat too, so an answer isn't the last thing said next time.
+            (if (n == null) str(R.string.cmd_again) else sayAgain(n))?.also { speakNow(it, interrupt = true, repeat = true) }
         }
         "catchup" -> {
             val n = a.toIntOrNull()?.coerceIn(1, 200) ?: 20

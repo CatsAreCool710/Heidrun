@@ -41,8 +41,18 @@ A message you've sent that the server refused says "Not delivered", and a notice
 You can hear recent messages without leaving the message field. They're read the way Read messages aloud reads them, with your order, time and format settings.
 
 - **With a keyboard:** Ctrl+Shift+1 reads the newest message, Ctrl+Shift+2 the one before, and so on to Ctrl+Shift+0 for the tenth. Ctrl+Shift+Up and Ctrl+Shift+Down step back and forward from there, Ctrl+Shift+Space reads the same message again, Ctrl+Shift+C copies it, and Ctrl+Shift+N reads the newest again. Ctrl+Space stops speech. None of these clash with TalkBack's or SandFly's keys: they work in the message field, where the screen reader's own keys don't.
-- **By touch:** explore the messages on screen, or use Jump to unread. With Speak with set to Text-to-speech, the message field has a Stop speaking action.
+- **By touch:** explore the messages on screen, or use Jump to unread. With Speak with set to Text-to-speech, the message field has a Stop speaking action. It has Repeat last speech with either choice; see [Hearing something again](#hearing-something-again).
 - **By command:** `/last` reads the newest message, `/last 3` the third newest, and `/last #rust 2` one from another channel. `/catchup` reads this buffer's unread messages, oldest first.
+
+## Hearing something again
+
+Repeat last speech says the last thing Heidrun read aloud again, wherever it came from: a message in this buffer or another, a connection alert, a command's answer, or a script. Lines held back for a count, or skipped before they were said, don't count.
+
+- **With a keyboard:** Ctrl+Shift+R, from anywhere in the chat. Change it in Settings, Keyboard.
+- **By touch:** Repeat last speech, in the message field's actions.
+- **By command:** `/again` says the last thing, `/again 2` the one before, and so on, up to `/again 20`. A repeat isn't counted itself, so `/again` twice says the same thing twice.
+
+It works with Read messages aloud off and in Do not disturb, and speaks with whichever Speak with is set. What was said is kept only until Heidrun closes, and is never saved.
 
 ## Speech commands
 
@@ -58,6 +68,7 @@ These work from the message field, like any command, and say their answer aloud.
 | `/speak <text>` | Say the text aloud. |
 | `/stfu` | Stop speaking now, and drop what was waiting to be said. Ctrl+Space does the same. |
 | `/last [#channel] [n]` | Read a recent message: the newest, or the one `n` back, here or in another channel on this network. |
+| `/again [n]` | Say the last thing read aloud again, or the `n`th last. See [Hearing something again](#hearing-something-again). |
 | `/catchup [n]` | Read this buffer's unread messages, oldest first, up to 20, or up to `n`. |
 | `/unread` | Say which buffers have unread messages and mentions, as Ctrl+Shift+S does. |
 | `/speechignore <nick or #channel>` | Stop reading that nick, or that channel's messages, aloud. They still show, and connection alerts and command results there are still read. Alone, it lists who's left out. |
@@ -258,6 +269,7 @@ With a Bluetooth or USB keyboard, Heidrun's keys are held with Ctrl rather than 
 | Ctrl+Shift+C | Copy it, as "<nick> text" |
 | Ctrl+Shift+N | Read the newest message |
 | Ctrl+Space | Stop speaking |
+| Ctrl+Shift+R | Repeat last speech: say the last thing read aloud again |
 | Ctrl+Shift+S | Say how many buffers are unread, and how many have mentions |
 | Ctrl+J | Jump to the first unread message |
 | Ctrl+Shift+K | Go to the oldest message kept |

@@ -59,8 +59,12 @@ internal class TtsSpeaker(private val context: Context) {
     private var voiceGiven: String? = null
     private var streamGiven: SpeechStream? = null
     private var lastKey: String? = null
-    /** Lines waiting for the engine to start, in order, each with whether it's read with Heidrun left. */
-    private val waiting = ArrayList<Pair<String, Boolean>>()
+    /** A line to say, from the conversation [key], read with Heidrun left ([away]); [onStart] as the voice starts on it. */
+    private class Line(val text: String, val key: String?, val away: Boolean, val onStart: () -> Unit)
+    /** Lines waiting for the engine to start, in order. */
+    private val waiting = ArrayList<Line>()
+    /** What to call as the engine starts on each line handed to it, by the line's id. */
+    private val starts = java.util.concurrent.ConcurrentHashMap<String, () -> Unit>()
     /** Times in a row the engine has failed to start, since it last started. */
     private var failuresInARow = 0
     /** When [onCantStart] was last said, on the uptime clock; 0 since the engine last started. */
@@ -78,8 +82,8 @@ internal class TtsSpeaker(private val context: Context) {
     private val audio: AudioManager? by lazy { runCatching { context.getSystemService(AudioManager::class.java) }.getOrNull() }
     /** The audio focus held while lines read with Heidrun left are said; null when none is. */
     private var focus: AudioFocusRequest? = null
-    /** Lines held until a notification's sound has played, in order: text, conversation, read with Heidrun left. */
-    private val held = ArrayList<Triple<String, String?, Boolean>>()
+    /** Lines held until a notification's sound has played, in order. */
+    private val held = ArrayList<Line>()
     /** Until when lines are held, on the uptime clock; 0 for not. */
     private var heldUntilMs = 0L
     private val sayHeld = Runnable { sayHeld() }
@@ -112,15 +116,16 @@ internal class TtsSpeaker(private val context: Context) {
     /**
      * Speaks [text], from the conversation [key]. [interrupt], for what you asked to hear, says
      * it at once, in place of what's being read and waiting. Returns false when the engine can't
-     * be used right now, so the caller can fall back to the screen reader.
+     * be used right now, so the caller can fall back to the screen reader. [onStart] is called as
+     * the voice starts on it, on any thread, and never for a line skipped or stopped before that.
      */
     @Synchronized
-    fun speak(text: String, key: String? = null, interrupt: Boolean = false, away: Boolean = false): Boolean {
+    fun speak(text: String, key: String? = null, interrupt: Boolean = false, away: Boolean = false, onStart: () -> Unit = {}): Boolean {
         if (text.isBlank()) return true
         // Held for a notification's sound: after it, in turn. What you asked to hear goes first,
         // in place of them.
         if (heldUntilMs != 0L) {
-            if (!interrupt) { held += Triple(text, key, away); return true }
+            if (!interrupt) { held += Line(text, key, away, onStart); return true }
             dropped += held.size
             dropHeld()
         }
@@ -148,7 +153,7 @@ internal class TtsSpeaker(private val context: Context) {
         if (ready) {
             val full = pending.get() >= MAX_BACKLOG
             val cut = if (flush || full) pending.get() else 0
-            if (say(skippedFirst(cut, text), flush || full || interrupt)) return true
+            if (say(skippedFirst(cut, text), flush || full || interrupt, onStart)) return true
             // The engine refused the line (its service died or restarted): drop it so the next
             // line starts a new one, and let the caller use the screen reader for this one. With
             // Heidrun left, it waits for that new one instead.
@@ -162,7 +167,7 @@ internal class TtsSpeaker(private val context: Context) {
         else if (interrupt) { dropped += waiting.size; waiting.clear() }
         if (waiting.size >= MAX_BACKLOG) { waiting.removeAt(0); cut++ }
         dropped += cut
-        waiting.add(skippedFirst(cut, text) to away)
+        waiting.add(Line(skippedFirst(cut, text), key, away, onStart))
         if (failedLately) { retryLater(); return true }
         // With no engine to bind, Android fails it before returning it: the screen reader says
         // the line, or with Heidrun left, it waits for the retry.
@@ -258,7 +263,7 @@ internal class TtsSpeaker(private val context: Context) {
     private fun sayHeld() {
         val lines = ArrayList(held)
         dropHeld()
-        for ((text, key, away) in lines) speak(text, key, away = away)
+        for (l in lines) speak(l.text, l.key, away = l.away, onStart = l.onStart)
     }
 
     private fun dropHeld() {
@@ -317,7 +322,7 @@ internal class TtsSpeaker(private val context: Context) {
             ready = false
             // With Heidrun open, the screen reader says what comes next; what was read with
             // Heidrun left has nobody else to say it, so it waits for the engine's retry.
-            waiting.removeAll { !it.second }
+            waiting.removeAll { !it.away }
             failedAtMs = monotonicMs()
             giveBackFocus()
             failuresInARow++
@@ -334,17 +339,19 @@ internal class TtsSpeaker(private val context: Context) {
         }
         val engine = tts ?: return
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(utteranceId: String?) {}
+            override fun onStart(utteranceId: String?) { utteranceId?.let { starts.remove(it) }?.invoke() }
             override fun onDone(utteranceId: String?) { lineDone() }
+            // Stopped or cut before it was done: never started, if it's still here.
+            override fun onStop(utteranceId: String?, interrupted: Boolean) { utteranceId?.let { starts.remove(it) } }
             @Deprecated("Deprecated in Java")
-            override fun onError(utteranceId: String?) { lineDone() }
+            override fun onError(utteranceId: String?) { utteranceId?.let { starts.remove(it) }; lineDone() }
         })
         ready = true
         failuresInARow = 0
         if (toldAtMs != 0L) { toldAtMs = 0L; handler.post { onStarted() } }
         // What waited with Heidrun left turns other sound down, unless refused, as during a call.
-        if (waiting.any { it.second } && !takeFocus()) waiting.removeAll { it.second }
-        waiting.forEach { say(it.first, false) }
+        if (waiting.any { it.away } && !takeFocus()) waiting.removeAll { it.away }
+        waiting.forEach { say(it.text, false, it.onStart) }
         waiting.clear()
     }
 
@@ -352,8 +359,8 @@ internal class TtsSpeaker(private val context: Context) {
     private fun skippedFirst(cut: Int, text: String): String =
         if (cut <= 0) text else context.getString(R.string.tts_lines_skipped, cut) + " " + text
 
-    /** Hands [text] to the engine; false when it refused it. */
-    private fun say(text: String, flush: Boolean): Boolean {
+    /** Hands [text] to the engine, which calls [onStart] as it starts on it; false when it refused it. */
+    private fun say(text: String, flush: Boolean, onStart: () -> Unit): Boolean {
         val engine = tts ?: return false
         val want = choices
         runCatching { engine.setSpeechRate(want.rate); engine.setPitch(want.pitch) }
@@ -374,7 +381,9 @@ internal class TtsSpeaker(private val context: Context) {
         if (flush) dropped += pending.getAndSet(0)
         val mode = if (flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
         val params = android.os.Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, want.volume) }
-        if (engine.speak(text, mode, params, "line" + ids.incrementAndGet()) != TextToSpeech.SUCCESS) return false
+        val id = "line" + ids.incrementAndGet()
+        starts[id] = onStart
+        if (engine.speak(text, mode, params, id) != TextToSpeech.SUCCESS) { starts.remove(id); return false }
         pending.incrementAndGet()
         return true
     }
@@ -391,6 +400,7 @@ internal class TtsSpeaker(private val context: Context) {
         tts = null
         startedFor = null
         ready = false
+        starts.clear()
         waiting.clear()
         cancelRetry()
         dropHeld()

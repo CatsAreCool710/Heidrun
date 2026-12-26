@@ -23,11 +23,13 @@ import fail.terrible.dev.heidrun.IrcParser
 import fail.terrible.dev.heidrun.LIKELY_CHANNEL_PREFIXES
 import fail.terrible.dev.heidrun.NotificationHelper
 import fail.terrible.dev.heidrun.isBufferActivelyVisible
+import fail.terrible.dev.heidrun.isMyMessage
 import fail.terrible.dev.heidrun.knownServerNowMs
 import fail.terrible.dev.heidrun.networkDisplayName
 import fail.terrible.dev.heidrun.networkForPushTarget
 import fail.terrible.dev.heidrun.noteSound
 import fail.terrible.dev.heidrun.onPushEndpointChanged
+import fail.terrible.dev.heidrun.resolveBufferKey
 import fail.terrible.dev.heidrun.serverTimeTagMs
 import fail.terrible.dev.heidrun.stripIrcFormatting
 import fail.terrible.dev.heidrun.vibrateForHighlight
@@ -105,7 +107,8 @@ class HexPushService : PushService() {
                 // A one-word message may arrive without the colon, as a plain last parameter.
                 val body = (msg.trailing ?: msg.params.getOrNull(1))?.takeIf { it.isNotBlank() } ?: return
                 val text = displayText(from, body) ?: return
-                notifyMessage(from, target, text, anchor, policy, serverTimeMs = serverTimeTagMs(msg.tags))
+                notifyMessage(from, target, text, anchor, policy, serverTimeMs = serverTimeTagMs(msg.tags),
+                    said = saidIn(body), replyTo = msg.tags["+draft/reply"] ?: msg.tags["+reply"])
             }
             // Read through allParams: the channel is a trailing parameter only when the
             // server wrote it with a colon, and RFC 2812 does not.
@@ -142,7 +145,7 @@ class HexPushService : PushService() {
         val body = text ?: getString(if (isChannel) fail.terrible.dev.heidrun.R.string.push_znc_mention else fail.terrible.dev.heidrun.R.string.push_znc_private)
         val netId = fields["hxn"].orEmpty()
         val net = if (netId.isNotEmpty()) zncNetwork(netId, fields["zn"]) else null
-        notifyMessage(from, if (isChannel) context else from, body, null, policy, net)
+        notifyMessage(from, if (isChannel) context else from, body, null, policy, net, said = text)
     }
 
     /** The network id and name a ZNC push belongs to; [zncNetwork] is ZNC's name, for a load covering the account. */
@@ -173,6 +176,21 @@ class HexPushService : PushService() {
         return stripIrcFormatting(body)
     }
 
+    /** The words of a pushed message [body], an action's too, for a channel's filter; null when it's encrypted. */
+    private fun saidIn(body: String): String? = when {
+        body.startsWith("\u0001") -> body.trim('\u0001').removePrefix("ACTION ")
+        body.startsWith("?OTR") || fail.terrible.dev.heidrun.crypto.E2eScheme.detect(body) != null -> null
+        else -> body
+    }
+
+    /** Whether [replyTo] is one of your messages, a reply to which is a mention; true when that can't be known. */
+    private fun mayAnswerMe(netId: String, buffer: String, replyTo: String?): Boolean {
+        if (replyTo.isNullOrBlank()) return false
+        val vm = (applicationContext as? fail.terrible.dev.heidrun.HeidrunApp)?.ircViewModelOrNull
+        if (vm == null || netId.isBlank()) return true
+        return runCatching { vm.isMyMessage(netId, vm.resolveBufferKey(netId, buffer), replyTo) }.getOrDefault(true)
+    }
+
     private fun notifyMessage(
         from: String,
         target: String,
@@ -183,6 +201,10 @@ class HexPushService : PushService() {
         knownNet: Pair<String, String>? = null,
         /** When the server says the message was sent, if the push says; ZNC's don't. */
         serverTimeMs: Long? = null,
+        /** What was said, as it was sent, for the channel's filter; null when it isn't known. */
+        said: String? = null,
+        /** The message it replies to, by its msgid. */
+        replyTo: String? = null,
     ) {
         val helper = NotificationHelper(applicationContext)
         // Shown at when it was sent, as over the connection, so one held while the phone was off
@@ -209,6 +231,8 @@ class HexPushService : PushService() {
         // the connection, it just raises no alert.
         if (policy.mutesNick(netId, from)) return
         if (policy.mutesBuffer(netId, buffer)) return
+        // Hidden by the channel's own filter over the connection, which never hides a mention.
+        if (isChannel && said != null && policy.hidesLine(netId, buffer, said) && !mayAnswerMe(netId, buffer, replyTo)) return
         // Heidrun's Do not disturb: still posted, but without sound or vibration.
         val dndQuiet = policy.dndHolds(from, isPrivate = !isChannel)
         fail.terrible.dev.heidrun.NotificationHelper.importantNicks = policy.dndAllowNicks

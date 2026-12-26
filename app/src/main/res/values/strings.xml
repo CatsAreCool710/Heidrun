@@ -3062,6 +3062,13 @@
     <string name="vm_filter_not_there">There\'s no filter %1$s.</string>
     <string name="vm_filter_removed">Messages matching %1$s show again.</string>
     <string name="vm_filter_added">Others\' messages matching %1$s are hidden.</string>
+    <string name="vm_filter_here_none">No filters for this channel.</string>
+    <string name="vm_filter_here_list">Hidden in this channel when they match, unless they mention you: %1$s</string>
+    <string name="vm_filter_here_cleared">Every filter for this channel is removed.</string>
+    <string name="vm_filter_here_not_there">This channel has no filter %1$s.</string>
+    <string name="vm_filter_here_removed">This channel no longer hides messages matching %1$s.</string>
+    <string name="vm_filter_here_added">Others\' messages matching %1$s are hidden in this channel, unless they mention you.</string>
+    <string name="vm_filter_here_channels">Only a channel can have filters of its own. /filter with a pattern hides messages everywhere.</string>
     <string name="vm_dcc_no_file_offer">No file is on offer from them here. /dcc list shows what is.</string>
     <string name="vm_dcc_list_none">Nothing is on offer.</string>
     <string name="vm_dcc_list_file">%1$s offers %2$s, %3$s: /dcc get %1$s</string>
@@ -3159,7 +3166,7 @@
     <string name="cmd_allchan">Run a command in every channel on this network</string>
     <string name="cmd_hilight">List the words that highlight you, add one, or with -word remove it</string>
     <string name="cmd_dehilight">Stop a word highlighting you</string>
-    <string name="cmd_filter">Hide others\' messages matching a pattern; * stands for anything</string>
+    <string name="cmd_filter">Hide others\' messages matching a pattern; * stands for anything, and here is for this channel only</string>
     <string name="cmd_cap">Show the IRCv3 capabilities in use on this network</string>
     <string name="cmd_reconnect">Disconnect from this network and connect again</string>
     <string name="cmd_rmreconns">Stop every network waiting to reconnect, leaving it disconnected</string>
@@ -3551,6 +3558,8 @@
     <string name="speech_off">Off</string>
     <string name="channel_settings_words">Highlight words</string>
     <string name="channel_settings_words_desc">Highlight on these here too, as well as the words in Settings. Separate them with commas.</string>
+    <string name="channel_settings_filters">Filters (one per line)</string>
+    <string name="channel_settings_filters_desc">Hides others\' messages here that have the text in them, unless they mention you. With a * in it, the whole message must match, and * stands for anything.</string>
     <string name="channel_settings_events_follow">Same as Settings</string>
     <string name="channel_settings_events_custom">Custom for this channel</string>
     <string name="channel_settings_reset">Reset</string>

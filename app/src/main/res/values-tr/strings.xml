@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">%1$s filtresi yok.</string>
     <string name="vm_filter_removed">%1$s ile eşleşen iletiler yeniden gösterilir.</string>
     <string name="vm_filter_added">Başkalarının %1$s ile eşleşen iletileri gizlenir.</string>
+    <string name="vm_filter_here_none">Bu kanalın filtresi yok.</string>
+    <string name="vm_filter_here_list">Sizden bahsetmedikçe, bu kanalda eşleşince gizlenir: %1$s</string>
+    <string name="vm_filter_here_cleared">Bu kanalın tüm filtreleri kaldırıldı.</string>
+    <string name="vm_filter_here_not_there">Bu kanalda %1$s filtresi yok.</string>
+    <string name="vm_filter_here_removed">Bu kanal artık %1$s ile eşleşen iletileri gizlemiyor.</string>
+    <string name="vm_filter_here_added">Başkalarının %1$s ile eşleşen iletileri, sizden bahsetmedikçe bu kanalda gizlenir.</string>
+    <string name="vm_filter_here_channels">Yalnızca kanalların kendi filtreleri olabilir. Kalıpla yazılan /filter iletileri her yerde gizler.</string>
     <string name="vm_dcc_no_file_offer">Burada onlardan sunulan dosya yok. /dcc list neler olduğunu gösterir.</string>
     <string name="vm_dcc_list_none">Sunulan bir şey yok.</string>
     <string name="vm_dcc_list_file">%1$s, %2$s dosyasını sunuyor, %3$s: /dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">Bu ağdaki her kanalda bir komut çalıştırır</string>
     <string name="cmd_hilight">Sizi vurgulayan sözcükleri listeler, ekler ya da -sözcük ile kaldırır</string>
     <string name="cmd_dehilight">Bir sözcüğün sizi vurgulamasını durdurur</string>
-    <string name="cmd_filter">Bir kalıba uyan başkalarının iletilerini gizler; * her şey demektir</string>
+    <string name="cmd_filter">Bir kalıba uyan başkalarının iletilerini gizler; * her şey demektir, here yalnızca bu kanal içindir</string>
     <string name="cmd_cap">Bu ağda kullanılan IRCv3 yeteneklerini gösterir</string>
     <string name="cmd_reconnect">Bu ağdan ayrılıp yeniden bağlanır</string>
     <string name="cmd_rmreconns">Yeniden bağlanmayı bekleyen her ağın yeniden bağlanmasını durdurur, bağlantısız bırakır</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">Kapalı</string>
     <string name="channel_settings_words">Vurgulama sözcükleri</string>
     <string name="channel_settings_words_desc">Ayarlardakilere ek olarak burada bu sözcükleri de vurgula. Virgülle ayırın.</string>
+    <string name="channel_settings_filters">Filtreler (satır başına bir)</string>
+    <string name="channel_settings_filters_desc">Başkalarının bu metni içeren iletilerini, sizden bahsetmedikçe burada gizler. İçinde * varsa iletinin tamamı eşleşmelidir; * her şey demektir.</string>
     <string name="channel_settings_events_follow">Ayarlardaki gibi</string>
     <string name="channel_settings_events_custom">Bu kanala özel</string>
     <string name="channel_settings_reset">Sıfırla</string>

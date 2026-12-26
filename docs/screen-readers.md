@@ -80,6 +80,8 @@ These work from the message field, like any command, and say their answer aloud.
 
 `/speechignore` and `/ftts here` are kept when Heidrun restarts, as settings are.
 
+To stop hearing a bot's adverts in one channel, and not see them either, use `/filter here` with some of their text, such as `/filter here *xdcc*`, or **Filters (one per line)** in Channel settings. What mentions you is still shown and read. See [Commands](commands.md).
+
 ## The Links list
 
 With **Collect links** on, in Settings, Chat & Messages, Heidrun keeps the links people post on every network in one list, newest first, until it closes. Open it from More actions, Links, or with `/urls`; `/urls alice` opens it filtered to alice. The filter field at the top matches part of a link, a nick, a buffer or a network.

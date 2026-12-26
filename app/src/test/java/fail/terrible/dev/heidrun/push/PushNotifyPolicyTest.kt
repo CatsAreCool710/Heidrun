@@ -119,6 +119,36 @@ class PushNotifyPolicyTest {
     }
 
     @Test
+    fun aChannelsFilterHidesWhatDoesntMentionYou() {
+        val nets = listOf(net("a").copy(nick = "me", altNick = "me_"), net("b").copy(nick = "other", altNick = null))
+        val prefs = mapOf("a::#ads" to ChannelPrefs(lineFilters = listOf("*pack*"), highlightWords = listOf("comet")))
+        val s = UiSettings(extraHighlightWords = listOf("pizza"), highlightOnNick = true)
+        PushNotifyPolicy.store(ctx, s, nets, prefs, nicks = mapOf("a" to "guest1"))
+        val p = PushNotifyPolicy.read(ctx)
+        assertTrue(p.hidesLine("a", "#ADS", "get \u0002PACK\u0002 1"))
+        assertFalse(p.hidesLine("a", "#ads", "hello"))
+        assertFalse(p.hidesLine("b", "#ads", "pack"))
+        assertFalse(p.hidesLine("a", "#other", "pack"))
+        for (m in listOf("Me", "me_", "guest1", "pizza", "comet")) assertFalse(m, p.hidesLine("a", "#ads", "$m: pack"))
+        // Another network's nick isn't yours here, and a word within another is no mention.
+        assertTrue(p.hidesLine("a", "#ads", "other pack, some comets"))
+        // A push that doesn't say its network: the name on any, and your nick on any.
+        assertTrue(p.hidesLine("", "#ads", "pack"))
+        assertFalse(p.hidesLine("", "#ads", "other: pack"))
+        // Your nick no longer highlights: it's no mention then, as over the connection.
+        PushNotifyPolicy.store(ctx, s.copy(highlightOnNick = false), nets, prefs)
+        assertTrue(PushNotifyPolicy.read(ctx).hidesLine("a", "#ads", "me: pack"))
+        // None any more, or kept from before there were any, or damaged.
+        PushNotifyPolicy.store(ctx, s, nets)
+        assertFalse(PushNotifyPolicy.read(ctx).hidesLine("a", "#ads", "pack"))
+        val kept = ctx.getSharedPreferences("heidrun_push_policy", Context.MODE_PRIVATE)
+        kept.edit().remove("line_filters").commit()
+        assertFalse(PushNotifyPolicy.read(ctx).hidesLine("a", "#ads", "pack"))
+        kept.edit().putString("line_filters", "{ broken").commit()
+        assertFalse(PushNotifyPolicy.read(ctx).hidesLine("a", "#ads", "pack"))
+    }
+
+    @Test
     fun aMuteForAWhileEnds() {
         val now = System.currentTimeMillis()
         PushNotifyPolicy.store(ctx, UiSettings(), emptyList(), mapOf(

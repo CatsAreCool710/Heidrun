@@ -234,7 +234,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("allchan", "/allchan <command>", R.string.cmd_allchan),
     IrcCommand("hilight", "/hilight [word | -word]", R.string.cmd_hilight),
     IrcCommand("dehilight", "/dehilight <word>", R.string.cmd_dehilight),
-    IrcCommand("filter", "/filter [pattern | -pattern | clear]", R.string.cmd_filter),
+    IrcCommand("filter", "/filter [here] [pattern | -pattern | clear]", R.string.cmd_filter),
     IrcCommand("cap", "/cap", R.string.cmd_cap),
     IrcCommand("reconnect", "/reconnect", R.string.cmd_reconnect),
     IrcCommand("rmreconns", "/rmreconns", R.string.cmd_rmreconns),

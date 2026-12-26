@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">Es gibt keinen Filter %1$s.</string>
     <string name="vm_filter_removed">Nachrichten, die zu %1$s passen, werden wieder gezeigt.</string>
     <string name="vm_filter_added">Nachrichten anderer, die zu %1$s passen, werden ausgeblendet.</string>
+    <string name="vm_filter_here_none">Keine Filter für diesen Kanal.</string>
+    <string name="vm_filter_here_list">In diesem Kanal ausgeblendet, wenn sie passen und dich nicht erwähnen: %1$s</string>
+    <string name="vm_filter_here_cleared">Alle Filter dieses Kanals sind entfernt.</string>
+    <string name="vm_filter_here_not_there">Dieser Kanal hat keinen Filter %1$s.</string>
+    <string name="vm_filter_here_removed">Dieser Kanal blendet Nachrichten, die zu %1$s passen, nicht mehr aus.</string>
+    <string name="vm_filter_here_added">Nachrichten anderer, die zu %1$s passen, werden in diesem Kanal ausgeblendet, außer sie erwähnen dich.</string>
+    <string name="vm_filter_here_channels">Nur ein Kanal kann eigene Filter haben. /filter mit einem Muster blendet Nachrichten überall aus.</string>
     <string name="vm_dcc_no_file_offer">Hier wird von ihnen keine Datei angeboten. /dcc list zeigt, was da ist.</string>
     <string name="vm_dcc_list_none">Es wird nichts angeboten.</string>
     <string name="vm_dcc_list_file">%1$s bietet %2$s an, %3$s: /dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">Einen Befehl in jedem Kanal dieses Netzwerks ausführen</string>
     <string name="cmd_hilight">Wörter auflisten, die dich hervorheben, eines hinzufügen oder mit -wort entfernen</string>
     <string name="cmd_dehilight">Ein Wort hebt dich nicht mehr hervor</string>
-    <string name="cmd_filter">Nachrichten anderer ausblenden, die einem Muster entsprechen; * steht für alles</string>
+    <string name="cmd_filter">Nachrichten anderer ausblenden, die einem Muster entsprechen; * steht für alles, here gilt nur für diesen Kanal</string>
     <string name="cmd_cap">Die auf diesem Netzwerk genutzten IRCv3-Fähigkeiten zeigen</string>
     <string name="cmd_reconnect">Von diesem Netzwerk trennen und neu verbinden</string>
     <string name="cmd_rmreconns">Wartende Neuverbindungen aller Netzwerke abbrechen; sie bleiben getrennt</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">Aus</string>
     <string name="channel_settings_words">Hervorhebungswörter</string>
     <string name="channel_settings_words_desc">Hier zusätzlich zu den Wörtern in den Einstellungen hervorheben. Mit Kommas trennen.</string>
+    <string name="channel_settings_filters">Filter (einer pro Zeile)</string>
+    <string name="channel_settings_filters_desc">Blendet hier Nachrichten anderer aus, die den Text enthalten, außer sie erwähnen dich. Mit einem * darin muss die ganze Nachricht passen, und * steht für alles.</string>
     <string name="channel_settings_events_follow">Wie in den Einstellungen</string>
     <string name="channel_settings_events_custom">Eigene für diesen Kanal</string>
     <string name="channel_settings_reset">Zurücksetzen</string>

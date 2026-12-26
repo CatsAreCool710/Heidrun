@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">フィルター %1$s はありません。</string>
     <string name="vm_filter_removed">%1$s に一致するメッセージを再び表示します。</string>
     <string name="vm_filter_added">%1$s に一致する他の人のメッセージを隠します。</string>
+    <string name="vm_filter_here_none">このチャンネルのフィルターはありません。</string>
+    <string name="vm_filter_here_list">このチャンネルで一致すると非表示 (あなたへのメンションを除く): %1$s</string>
+    <string name="vm_filter_here_cleared">このチャンネルのフィルターをすべて削除しました。</string>
+    <string name="vm_filter_here_not_there">このチャンネルにフィルター %1$s はありません。</string>
+    <string name="vm_filter_here_removed">このチャンネルでは %1$s に一致するメッセージを隠さなくなりました。</string>
+    <string name="vm_filter_here_added">このチャンネルでは、あなたへのメンションを除き、%1$s に一致する他の人のメッセージを隠します。</string>
+    <string name="vm_filter_here_channels">独自のフィルターを持てるのはチャンネルだけです。/filter にパターンを付けると、すべての場所でメッセージを隠します。</string>
     <string name="vm_dcc_no_file_offer">ここではそのファイルの提供はありません。/dcc list で確認できます。</string>
     <string name="vm_dcc_list_none">提供されているものはありません。</string>
     <string name="vm_dcc_list_file">%1$s が %2$s（%3$s）を提供: /dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">このネットワークのすべてのチャンネルでコマンドを実行</string>
     <string name="cmd_hilight">ハイライト語の一覧、追加、-語 で削除</string>
     <string name="cmd_dehilight">語によるハイライトをやめる</string>
-    <string name="cmd_filter">パターンに合う他の人のメッセージを隠す。* は何にでも一致</string>
+    <string name="cmd_filter">パターンに合う他の人のメッセージを隠す。* は何にでも一致し、here はこのチャンネルだけ</string>
     <string name="cmd_cap">このネットワークで使用中の IRCv3 機能を表示</string>
     <string name="cmd_reconnect">このネットワークから切断して再接続</string>
     <string name="cmd_rmreconns">再接続を待っているすべてのネットワークの再接続を止め、切断したままにします</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">オフ</string>
     <string name="channel_settings_words">ハイライト語</string>
     <string name="channel_settings_words_desc">設定の語に加えて、ここではこれらの語でもハイライトします。カンマで区切ってください。</string>
+    <string name="channel_settings_filters">フィルター (1行1つ)</string>
+    <string name="channel_settings_filters_desc">あなたへのメンションを除き、このテキストを含む他の人のメッセージをここで隠します。* を含む場合はメッセージ全体が一致する必要があり、* は何にでも一致します。</string>
     <string name="channel_settings_events_follow">設定と同じ</string>
     <string name="channel_settings_events_custom">このチャンネル専用</string>
     <string name="channel_settings_reset">リセット</string>

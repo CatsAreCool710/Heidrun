@@ -234,7 +234,7 @@ For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the 
 | `/allchan <command>` | Run a command in every channel on this network |
 | `/hilight [word \| -word]` | List the words that highlight you, add one, or with `-word` remove it. These are the **Extra highlight words** in Settings, Notifications |
 | `/dehilight <word>` | Stop a word highlighting you |
-| `/filter [pattern \| -pattern \| clear]` | Hide others' messages that have the text in them, ignoring case; with a `*` in it, the whole message must match, `*` standing for anything. `-pattern` removes one, `clear` removes them all, and alone it lists them. Your own lines and Heidrun's are never hidden |
+| `/filter [here] [pattern \| -pattern \| clear]` | Hide others' messages that have the text in them, ignoring case; with a `*` in it, the whole message must match, `*` standing for anything. `-pattern` removes one, `clear` removes them all, and alone it lists them. Your own lines and Heidrun's are never hidden. `/filter here` does the same for this channel only, and never hides a message that mentions you. To hide the word "here" everywhere, type `/filter *here*` |
 | `/script [list \| load <name> \| unload <name> \| reload \| install <name>]` | List your scripts, turn one on or off, reload them, or install one from the catalogue. See [Installing scripts](installing-scripts.md) |
 | `/hexeval <expression>` | Work out a script expression, such as `/hexeval $calc(6 * 7)`, and show what it gives only to you. `/eval` for short |
 | `/raw <command>` | Send a raw IRC line to the server |

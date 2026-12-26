@@ -1482,6 +1482,10 @@ internal fun IrcViewModel.append(
     )
     // /filter: someone else's message matching a pattern isn't shown, read or kept.
     if (from != null && !isFromMe && !isLocal && lineFiltered(_state.value.settings.lineFilters, text)) return
+    // This channel's own patterns, in history too, but never a line that mentions you, one of
+    // yours from an earlier session, or a dropped connection's.
+    if (from != null && !isFromMe && !isHighlight && !isConnAlert && !(suspectReplay && isProfileNick(selfNetId, from)) &&
+        channelFilters(bufferKey, text)) return
     val isSelfEchoReplayDuplicate =
         isFromMe && isHistory && consumeSelfSendIfMatch(bufferKey, text, isAction)
     // Our own line as far as matching a replay goes. A replay may carry the nick we used

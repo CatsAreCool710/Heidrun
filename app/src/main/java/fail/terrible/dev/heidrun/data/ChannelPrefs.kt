@@ -80,9 +80,11 @@ data class ChannelPrefs(
      * newer than that, so closing it stays closed until someone writes again.
      */
     val closedAtMs: Long = 0L,
+    /** Patterns, as /filter has them, that hide others' messages here unless they mention you (channels only). */
+    val lineFilters: List<String> = emptyList(),
 ) {
     val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null && typing == null &&
-        !pinned && !syncedPin && !notifyAll && !announceNowPlaying && history == null && log == null && closedAtMs <= 0L
+        !pinned && !syncedPin && !notifyAll && !announceNowPlaying && history == null && log == null && closedAtMs <= 0L && lineFilters.isEmpty()
 
     /** True when notifications from this buffer are silenced at [nowMs]. */
     fun isMutedAt(nowMs: Long): Boolean = muted || mutedUntilMs > nowMs
@@ -137,6 +139,7 @@ object ChannelPrefsCodec {
             p.speech?.let { o.put("speech", it.name) }
             p.typing?.let { o.put("typing", it.name) }
             if (p.highlightWords.isNotEmpty()) o.put("highlightWords", JSONArray(p.highlightWords))
+            if (p.lineFilters.isNotEmpty()) o.put("lineFilters", JSONArray(p.lineFilters))
             p.events?.let { e ->
                 o.put("events", JSONObject().apply {
                     put("hideJoins", e.hideJoins)
@@ -162,7 +165,7 @@ object ChannelPrefsCodec {
         while (keys.hasNext()) {
             val key = keys.next()
             val o = root.optJSONObject(key) ?: continue
-            val words = o.optJSONArray("highlightWords")?.let { arr ->
+            fun strings(name: String) = o.optJSONArray(name)?.let { arr ->
                 (0 until arr.length()).mapNotNull { i -> arr.optString(i).trim().takeIf { it.isNotEmpty() } }
             }.orEmpty()
             val events = o.optJSONObject("events")?.let { e ->
@@ -179,7 +182,8 @@ object ChannelPrefsCodec {
             }
             val p = ChannelPrefs(
                 muted = o.optBoolean("muted", false),
-                highlightWords = words,
+                highlightWords = strings("highlightWords"),
+                lineFilters = strings("lineFilters"),
                 events = events,
                 syncedMute = o.optBoolean("syncedMute", false),
                 pinned = o.optBoolean("pinned", false),

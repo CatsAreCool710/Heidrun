@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">Er is geen filter %1$s.</string>
     <string name="vm_filter_removed">Berichten die bij %1$s passen worden weer getoond.</string>
     <string name="vm_filter_added">Berichten van anderen die bij %1$s passen worden verborgen.</string>
+    <string name="vm_filter_here_none">Geen filters voor dit kanaal.</string>
+    <string name="vm_filter_here_list">Verborgen in dit kanaal als ze passen, tenzij ze jou noemen: %1$s</string>
+    <string name="vm_filter_here_cleared">Alle filters van dit kanaal zijn verwijderd.</string>
+    <string name="vm_filter_here_not_there">Dit kanaal heeft geen filter %1$s.</string>
+    <string name="vm_filter_here_removed">Dit kanaal verbergt berichten die bij %1$s passen niet meer.</string>
+    <string name="vm_filter_here_added">Berichten van anderen die bij %1$s passen worden in dit kanaal verborgen, tenzij ze jou noemen.</string>
+    <string name="vm_filter_here_channels">Alleen een kanaal kan eigen filters hebben. /filter met een patroon verbergt berichten overal.</string>
     <string name="vm_dcc_no_file_offer">Hier wordt geen bestand van hen aangeboden. /dcc list toont wat er is.</string>
     <string name="vm_dcc_list_none">Er wordt niets aangeboden.</string>
     <string name="vm_dcc_list_file">%1$s biedt %2$s aan, %3$s: /dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">Een opdracht uitvoeren in elk kanaal op dit netwerk</string>
     <string name="cmd_hilight">Woorden tonen die jou markeren, er een toevoegen of met -woord verwijderen</string>
     <string name="cmd_dehilight">Een woord markeert je niet meer</string>
-    <string name="cmd_filter">Berichten van anderen verbergen die bij een patroon passen; * staat voor alles</string>
+    <string name="cmd_filter">Berichten van anderen verbergen die bij een patroon passen; * staat voor alles, here is alleen voor dit kanaal</string>
     <string name="cmd_cap">De IRCv3-mogelijkheden tonen die op dit netwerk in gebruik zijn</string>
     <string name="cmd_reconnect">De verbinding met dit netwerk verbreken en opnieuw verbinden</string>
     <string name="cmd_rmreconns">Stop het opnieuw verbinden van elk netwerk dat erop wacht; het blijft verbroken</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">Uit</string>
     <string name="channel_settings_words">Markeerwoorden</string>
     <string name="channel_settings_words_desc">Ook op deze woorden markeren, naast die in Instellingen. Scheid ze met komma\'s.</string>
+    <string name="channel_settings_filters">Filters (één per regel)</string>
+    <string name="channel_settings_filters_desc">Verbergt hier berichten van anderen waar de tekst in staat, tenzij ze jou noemen. Met een * erin moet het hele bericht passen, en * staat voor alles.</string>
     <string name="channel_settings_events_follow">Zoals in Instellingen</string>
     <string name="channel_settings_events_custom">Eigen voor dit kanaal</string>
     <string name="channel_settings_reset">Herstellen</string>

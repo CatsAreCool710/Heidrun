@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">Não há filtro %1$s.</string>
     <string name="vm_filter_removed">Mensagens que combinam com %1$s aparecem de novo.</string>
     <string name="vm_filter_added">Mensagens de outros que combinam com %1$s ficam ocultas.</string>
+    <string name="vm_filter_here_none">Este canal não tem filtros.</string>
+    <string name="vm_filter_here_list">Ocultas neste canal quando combinam, a menos que mencionem você: %1$s</string>
+    <string name="vm_filter_here_cleared">Todos os filtros deste canal foram removidos.</string>
+    <string name="vm_filter_here_not_there">Este canal não tem filtro %1$s.</string>
+    <string name="vm_filter_here_removed">Este canal não oculta mais mensagens que combinam com %1$s.</string>
+    <string name="vm_filter_here_added">Mensagens de outros que combinam com %1$s ficam ocultas neste canal, a menos que mencionem você.</string>
+    <string name="vm_filter_here_channels">Só um canal pode ter filtros próprios. /filter com um padrão oculta mensagens em todos os lugares.</string>
     <string name="vm_dcc_no_file_offer">Nenhum arquivo oferecido por eles aqui. /dcc list mostra o que há.</string>
     <string name="vm_dcc_list_none">Nada está sendo oferecido.</string>
     <string name="vm_dcc_list_file">%1$s oferece %2$s, %3$s: /dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">Executa um comando em cada canal desta rede</string>
     <string name="cmd_hilight">Lista as palavras que destacam você, adiciona uma ou remove com -palavra</string>
     <string name="cmd_dehilight">Para de destacar você com uma palavra</string>
-    <string name="cmd_filter">Oculta mensagens de outros que combinam com um padrão; * vale por qualquer coisa</string>
+    <string name="cmd_filter">Oculta mensagens de outros que combinam com um padrão; * vale por qualquer coisa e here é só para este canal</string>
     <string name="cmd_cap">Mostra as capacidades IRCv3 em uso nesta rede</string>
     <string name="cmd_reconnect">Desconecta desta rede e conecta de novo</string>
     <string name="cmd_rmreconns">Para a reconexão de cada rede que a aguarda, deixando-a desconectada</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">Desativado</string>
     <string name="channel_settings_words">Palavras de destaque</string>
     <string name="channel_settings_words_desc">Destacar também estas palavras aqui, além das que estão nas Configurações. Separe-as com vírgulas.</string>
+    <string name="channel_settings_filters">Filtros (um por linha)</string>
+    <string name="channel_settings_filters_desc">Oculta aqui as mensagens de outros que contêm o texto, a menos que mencionem você. Com um *, a mensagem inteira precisa combinar, e * vale por qualquer coisa.</string>
     <string name="channel_settings_events_follow">Igual às Configurações</string>
     <string name="channel_settings_events_custom">Personalizados para este canal</string>
     <string name="channel_settings_reset">Redefinir</string>

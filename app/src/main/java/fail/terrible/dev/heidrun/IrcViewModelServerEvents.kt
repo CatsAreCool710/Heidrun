@@ -953,6 +953,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         }
                         runtimes[netId]?.myNick = ev.nick
                         recordOwnNick(netId, ev.nick)
+                        tellPushMyNick()
                         val rt0 = runtimes[netId]
                         val hasReact = rt0 != null && rt0.client.reactionsPass()
                         val hasRedact = rt0 != null &&
@@ -1245,6 +1246,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             if (isMe) {
                                 runtimes[netId]?.myNick = ev.newNick
                                 recordOwnNick(netId, ev.newNick)
+                                tellPushMyNick()
                                 setNetConn(netId) { it.copy(myNick = ev.newNick) }
                             }
 

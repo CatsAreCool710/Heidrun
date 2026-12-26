@@ -70,6 +70,7 @@ fun ChannelSettingsDialog(
     var muted by remember { mutableStateOf(prefs.muted) }
     var mutedUntil by remember { mutableLongStateOf(prefs.mutedUntilMs.takeIf { it > System.currentTimeMillis() } ?: 0L) }
     var words by remember { mutableStateOf(prefs.highlightWords.joinToString(", ")) }
+    var filters by remember { mutableStateOf(prefs.lineFilters.joinToString("\n")) }
     var custom by remember { mutableStateOf(prefs.events != null) }
     var events by remember { mutableStateOf(prefs.events ?: globalEvents) }
     var speech by remember { mutableStateOf(prefs.speech) }
@@ -84,6 +85,7 @@ fun ChannelSettingsDialog(
     fun current() = prefs.copy(
         muted = muted,
         highlightWords = words.split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct(),
+        lineFilters = filters.lines().map { it.trim() }.filter { it.isNotEmpty() }.distinct(),
         events = if (isChannel && custom) events else null,
         mutedUntilMs = mutedUntil,
         speech = speech,
@@ -198,6 +200,8 @@ fun ChannelSettingsDialog(
             HorizontalDivider()
             KitField(words, { words = it }, stringResource(R.string.channel_settings_words),
                 hint = stringResource(R.string.channel_settings_words_desc))
+            KitField(filters, { filters = it }, stringResource(R.string.channel_settings_filters),
+                hint = stringResource(R.string.channel_settings_filters_desc), singleLine = false, minLines = 2)
             HorizontalDivider()
             Heading(stringResource(R.string.setting_channel_events))
             RadioGroup(

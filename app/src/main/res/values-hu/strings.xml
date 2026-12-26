@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">Nincs %1$s szűrő.</string>
     <string name="vm_filter_removed">A(z) %1$s mintának megfelelő üzenetek újra látszanak.</string>
     <string name="vm_filter_added">Mások %1$s mintának megfelelő üzenetei rejtve.</string>
+    <string name="vm_filter_here_none">Ennek a csatornának nincs szűrője.</string>
+    <string name="vm_filter_here_list">Ebben a csatornában elrejtve, ha egyeznek és nem említenek téged: %1$s</string>
+    <string name="vm_filter_here_cleared">A csatorna minden szűrője törölve.</string>
+    <string name="vm_filter_here_not_there">Ennek a csatornának nincs %1$s szűrője.</string>
+    <string name="vm_filter_here_removed">Ez a csatorna már nem rejti el a(z) %1$s mintának megfelelő üzeneteket.</string>
+    <string name="vm_filter_here_added">Mások %1$s mintának megfelelő üzenetei rejtve ebben a csatornában, kivéve, ha megemlítenek téged.</string>
+    <string name="vm_filter_here_channels">Csak csatornának lehet saját szűrője. A /filter egy mintával mindenhol elrejti az üzeneteket.</string>
     <string name="vm_dcc_no_file_offer">Itt nem ajánlanak fájlt. A /dcc list megmutatja, mi van.</string>
     <string name="vm_dcc_list_none">Nincs ajánlat.</string>
     <string name="vm_dcc_list_file">%1$s felajánlja: %2$s, %3$s: /dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">Parancs futtatása a hálózat minden csatornáján</string>
     <string name="cmd_hilight">A kiemelő szavak listája, egy hozzáadása, vagy -szó formában törlése</string>
     <string name="cmd_dehilight">Egy szó ne emeljen ki többé</string>
-    <string name="cmd_filter">Mások mintának megfelelő üzeneteinek elrejtése; a * bármit jelent</string>
+    <string name="cmd_filter">Mások mintának megfelelő üzeneteinek elrejtése; a * bármit jelent, a here csak erre a csatornára vonatkozik</string>
     <string name="cmd_cap">A hálózaton használt IRCv3-képességek megjelenítése</string>
     <string name="cmd_reconnect">Lecsatlakozás a hálózatról, majd újracsatlakozás</string>
     <string name="cmd_rmreconns">Leállítja minden újracsatlakozásra váró hálózat újracsatlakozását, és bontva hagyja</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">Ki</string>
     <string name="channel_settings_words">Kiemelő szavak</string>
     <string name="channel_settings_words_desc">Itt ezekre a szavakra is kiemel, a Beállításokban megadottakon felül. Vesszővel válaszd el őket.</string>
+    <string name="channel_settings_filters">Szűrők (soronként egy)</string>
+    <string name="channel_settings_filters_desc">Itt elrejti mások üzeneteit, amelyekben szerepel a szöveg, kivéve, ha megemlítenek téged. Ha * van benne, a teljes üzenetnek egyeznie kell, a * bármit jelent.</string>
     <string name="channel_settings_events_follow">Ahogy a Beállításokban</string>
     <string name="channel_settings_events_custom">Egyéni ehhez a csatornához</string>
     <string name="channel_settings_reset">Visszaállítás</string>

@@ -194,13 +194,20 @@ internal fun IrcViewModel.hilightCommand(key: String, cmd: String, arg: String) 
  * /filter: the patterns that hide messages; /filter <pattern> adds one, /filter -<pattern> removes
  * it, /filter clear removes them all. A pattern is matched against a message's text, ignoring case;
  * * stands for anything. Only others' messages are hidden, never yours or Heidrun's own lines.
+ * /filter here does the same for the channel it's typed in alone; see [filterHereCommand].
  */
 internal fun IrcViewModel.filterCommand(key: String, arg: String) {
     val p = arg.trim()
+    if (p.substringBefore(' ').equals("here", ignoreCase = true)) return filterHereCommand(key, p.substringAfter(' ', "").trim())
     val filters = _state.value.settings.lineFilters
     when {
-        p.isEmpty() -> say(key, if (filters.isEmpty()) appContext.getString(R.string.vm_filter_none)
-            else appContext.getString(R.string.vm_filter_list, filters.joinToString(", ")))
+        p.isEmpty() -> {
+            // This channel's own too, where it has any.
+            val here = if (isChannelOnNet(splitKey(key).first, splitKey(key).second)) channelPrefsFor(key).lineFilters else emptyList()
+            if (filters.isNotEmpty()) say(key, appContext.getString(R.string.vm_filter_list, filters.joinToString(", ")))
+            else if (here.isEmpty()) say(key, appContext.getString(R.string.vm_filter_none))
+            if (here.isNotEmpty()) say(key, appContext.getString(R.string.vm_filter_here_list, here.joinToString(", ")))
+        }
         p.equals("clear", ignoreCase = true) -> {
             updateSettings { copy(lineFilters = emptyList()) }
             say(key, appContext.getString(R.string.vm_filter_cleared))
@@ -216,6 +223,40 @@ internal fun IrcViewModel.filterCommand(key: String, arg: String) {
             say(key, appContext.getString(R.string.vm_filter_added, p))
         }
     }
+}
+
+/**
+ * /filter here: this channel's own patterns; with [p], adds it, -[p] removes it and clear removes
+ * them all. They hide what /filter's would, but in this channel only, and never what mentions you.
+ */
+private fun IrcViewModel.filterHereCommand(key: String, p: String) {
+    if (!isChannelOnNet(splitKey(key).first, splitKey(key).second)) return say(key, appContext.getString(R.string.vm_filter_here_channels))
+    val prefs = channelPrefsFor(key)
+    val filters = prefs.lineFilters
+    when {
+        p.isEmpty() -> say(key, if (filters.isEmpty()) appContext.getString(R.string.vm_filter_here_none)
+            else appContext.getString(R.string.vm_filter_here_list, filters.joinToString(", ")))
+        p.equals("clear", ignoreCase = true) -> {
+            setChannelPrefs(key, prefs.copy(lineFilters = emptyList()))
+            say(key, appContext.getString(R.string.vm_filter_here_cleared))
+        }
+        p.startsWith("-") -> {
+            val pattern = p.drop(1).trim()
+            if (pattern !in filters) return say(key, appContext.getString(R.string.vm_filter_here_not_there, pattern))
+            setChannelPrefs(key, prefs.copy(lineFilters = filters - pattern))
+            say(key, appContext.getString(R.string.vm_filter_here_removed, pattern))
+        }
+        else -> {
+            if (p !in filters) setChannelPrefs(key, prefs.copy(lineFilters = filters + p))
+            say(key, appContext.getString(R.string.vm_filter_here_added, p))
+        }
+    }
+}
+
+/** Whether [text] matches one of the patterns of [bufferKey]'s own, when it's a channel. */
+internal fun IrcViewModel.channelFilters(bufferKey: String, text: String): Boolean {
+    val filters = channelPrefsFor(bufferKey).lineFilters
+    return filters.isNotEmpty() && splitKey(bufferKey).let { (net, name) -> isChannelOnNet(net, name) } && lineFiltered(filters, text)
 }
 
 /** Whether [text] matches one of [filters], as /filter has them. */

@@ -115,6 +115,24 @@ internal fun IrcViewModel.isMyMessage(netId: String, bufferKey: String, msgId: S
     return isMyNick(netId, original.from)
 }
 
+/** Whether [word] is in [text] as a whole word; both casefolded. */
+internal fun hasWholeWord(text: String, word: String): Boolean {
+    if (word.isBlank()) return false
+    fun isWordChar(c: Char): Boolean = c.isLetterOrDigit() || c == '_'
+    var from = 0
+    while (true) {
+        val idx = text.indexOf(word, startIndex = from)
+        if (idx < 0) return false
+        val beforeIdx = idx - 1
+        val afterIdx = idx + word.length
+        val beforeOk = beforeIdx < 0 || !isWordChar(text[beforeIdx])
+        val afterOk = afterIdx >= text.length || !isWordChar(text[afterIdx])
+        if (beforeOk && afterOk) return true
+        from = idx + 1
+        if (from >= text.length) return false
+    }
+}
+
 /** What [text] highlights for on [netId], as [isHighlight] decides it, or null when it doesn't. */
 internal fun IrcViewModel.highlightKind(netId: String, text: String, isPrivate: Boolean, bufferKey: String? = null): HighlightKind? {
     if (isPrivate) return HighlightKind.NICK
@@ -125,33 +143,15 @@ internal fun IrcViewModel.highlightKind(netId: String, text: String, isPrivate: 
     val plain = stripIrcFormatting(text)
     val foldedText = casefoldText(netId, plain)
 
-    fun isWordChar(c: Char): Boolean = c.isLetterOrDigit() || c == '_'
-
-    fun containsWholeWord(needleFolded: String): Boolean {
-        if (needleFolded.isBlank()) return false
-        var from = 0
-        while (true) {
-            val idx = foldedText.indexOf(needleFolded, startIndex = from)
-            if (idx < 0) return false
-            val beforeIdx = idx - 1
-            val afterIdx = idx + needleFolded.length
-            val beforeOk = beforeIdx < 0 || !isWordChar(foldedText[beforeIdx])
-            val afterOk = afterIdx >= foldedText.length || !isWordChar(foldedText[afterIdx])
-            if (beforeOk && afterOk) return true
-            from = idx + 1
-            if (from >= foldedText.length) return false
-        }
-    }
-
     if (s.highlightOnNick) {
         val nick = _state.value.connections[netId]?.myNick ?: _state.value.myNick
-        if (nick.isNotBlank() && containsWholeWord(casefoldText(netId, nick))) return HighlightKind.NICK
+        if (nick.isNotBlank() && hasWholeWord(foldedText, casefoldText(netId, nick))) return HighlightKind.NICK
     }
 
     for (w in s.extraHighlightWords + bufferWords) {
         val ww = w.trim()
         if (ww.isBlank()) continue
-        if (containsWholeWord(casefoldText(netId, ww))) return HighlightKind.WORD
+        if (hasWholeWord(foldedText, casefoldText(netId, ww))) return HighlightKind.WORD
     }
 
     return null

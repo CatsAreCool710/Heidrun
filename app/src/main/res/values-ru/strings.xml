@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">Фильтра %1$s нет.</string>
     <string name="vm_filter_removed">Сообщения по шаблону %1$s снова показываются.</string>
     <string name="vm_filter_added">Чужие сообщения по шаблону %1$s скрыты.</string>
+    <string name="vm_filter_here_none">У этого канала нет фильтров.</string>
+    <string name="vm_filter_here_list">Скрываются на этом канале при совпадении, если не упоминают вас: %1$s</string>
+    <string name="vm_filter_here_cleared">Все фильтры этого канала удалены.</string>
+    <string name="vm_filter_here_not_there">У этого канала нет фильтра %1$s.</string>
+    <string name="vm_filter_here_removed">Этот канал больше не скрывает сообщения по шаблону %1$s.</string>
+    <string name="vm_filter_here_added">Чужие сообщения по шаблону %1$s скрыты на этом канале, если не упоминают вас.</string>
+    <string name="vm_filter_here_channels">Свои фильтры могут быть только у канала. /filter с шаблоном скрывает сообщения везде.</string>
     <string name="vm_dcc_no_file_offer">Здесь нет предложенного ими файла. /dcc list покажет, что есть.</string>
     <string name="vm_dcc_list_none">Ничего не предложено.</string>
     <string name="vm_dcc_list_file">%1$s предлагает %2$s, %3$s: /dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">Выполнить команду во всех каналах этой сети</string>
     <string name="cmd_hilight">Список слов-подсветок, добавить слово или удалить через -слово</string>
     <string name="cmd_dehilight">Слово больше не подсвечивает вас</string>
-    <string name="cmd_filter">Скрывать чужие сообщения по шаблону; * означает что угодно</string>
+    <string name="cmd_filter">Скрывать чужие сообщения по шаблону; * означает что угодно, here — только для этого канала</string>
     <string name="cmd_cap">Показать используемые в этой сети возможности IRCv3</string>
     <string name="cmd_reconnect">Отключиться от этой сети и подключиться снова</string>
     <string name="cmd_rmreconns">Остановить переподключение всех ожидающих сетей, оставив их отключёнными</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">Выкл.</string>
     <string name="channel_settings_words">Слова для подсветки</string>
     <string name="channel_settings_words_desc">Подсвечивать здесь и эти слова, помимо указанных в настройках. Разделяйте их запятыми.</string>
+    <string name="channel_settings_filters">Фильтры (по одному в строке)</string>
+    <string name="channel_settings_filters_desc">Скрывает здесь чужие сообщения с этим текстом, если они не упоминают вас. Если в нём есть *, должно совпасть всё сообщение; * означает что угодно.</string>
     <string name="channel_settings_events_follow">Как в настройках</string>
     <string name="channel_settings_events_custom">Свои для этого канала</string>
     <string name="channel_settings_reset">Сбросить</string>

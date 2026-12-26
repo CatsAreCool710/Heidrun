@@ -59,6 +59,7 @@ When you send a file or start a DCC chat, the other person's client connects to 
 
 - In Settings under Accessibility, What's read aloud, turn off the kinds of line you don't need, under Messages read aloud, Server lines read aloud, Heidrun's lines read aloud and Events read aloud. Or type `/set speech_levels -CRAP -JOINS`, with the names in [Screen readers](screen-readers.md).
 - For one busy channel, `/chanset speech mentions` reads only lines that mention you.
+- To hide a bot's adverts in one channel, so they aren't read either, type `/filter here` with some of their text; see [Commands](commands.md).
 - Turn on Smart filter, in Settings under Chat & Messages, so joins and parts show only for people who spoke recently.
 - Change the Read order, or write a shorter Custom format.
 

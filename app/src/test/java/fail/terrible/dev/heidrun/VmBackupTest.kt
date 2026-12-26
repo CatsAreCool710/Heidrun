@@ -102,6 +102,31 @@ class VmBackupTest : VmTest() {
     }
 
     @Test
+    fun aChannelsFiltersComeBackAndAnOlderBackupHasNone() {
+        val h = app()
+        val key = h.vm.bufKey(h.netId, "#c")
+        val prefs = fail.terrible.dev.heidrun.data.ChannelPrefs(lineFilters = listOf("*a, b*", "xdcc"), highlightWords = listOf("comet"))
+        h.vm.setChannelPrefs(key, prefs)
+        h.waitFor { h.vm.channelPrefsWritesPending.get() == 0 }
+        val f = h.file()
+        val text = h.export(f)
+        h.vm.setChannelPrefs(key, fail.terrible.dev.heidrun.data.ChannelPrefs())
+        h.waitFor { h.vm.channelPrefsWritesPending.get() == 0 }
+        h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+        val (msg, err) = h.message()
+        assertFalse(msg, err)
+        h.waitFor { h.vm.channelPrefsFor(key) == prefs }
+        // A backup from before channels had filters.
+        val json = JSONObject(text)
+        json.getJSONObject("channelPrefs").let { all -> all.keys().forEach { all.getJSONObject(it).remove("lineFilters") } }
+        f.writeText(json.toString())
+        h.vm.restoreBackup(Uri.fromFile(f), null, withoutPasswords = false)
+        val (msg2, err2) = h.message()
+        assertFalse(msg2, err2)
+        h.waitFor { h.vm.channelPrefsFor(key) == prefs.copy(lineFilters = emptyList()) }
+    }
+
+    @Test
     fun theRightPassphraseBringsEverythingBack() {
         val h = backedUp()
         val f = h.file()

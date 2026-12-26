@@ -561,8 +561,14 @@ fun IrcViewModel.hasDccChatSession(networkId: String, buffer: String): Boolean =
 internal fun IrcViewModel.syncPushNotifyPolicy() {
     val st = _state.value
     runCatching {
-        fail.terrible.dev.heidrun.push.PushNotifyPolicy.store(appContext, st.settings, st.networks, st.channelPrefs)
+        fail.terrible.dev.heidrun.push.PushNotifyPolicy.store(appContext, st.settings, st.networks, st.channelPrefs,
+            nicks = runtimes.values.associate { it.netId to it.myNick })
     }
+}
+
+/** Your nick changed: a push for a line that a channel's filter would hide is checked for it, as it's a mention. */
+internal fun IrcViewModel.tellPushMyNick() {
+    if (_state.value.channelPrefs.values.any { it.lineFilters.isNotEmpty() }) syncPushNotifyPolicy()
 }
 
 /** Which run of Heidrun this is: a screen kept by [keptScreen] is reopened only in a later one. */

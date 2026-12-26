@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">Aucun filtre %1$s.</string>
     <string name="vm_filter_removed">Les messages correspondant à %1$s s\'affichent de nouveau.</string>
     <string name="vm_filter_added">Les messages des autres correspondant à %1$s sont masqués.</string>
+    <string name="vm_filter_here_none">Aucun filtre pour ce salon.</string>
+    <string name="vm_filter_here_list">Masqués dans ce salon s\'ils correspondent, sauf s\'ils vous mentionnent : %1$s</string>
+    <string name="vm_filter_here_cleared">Tous les filtres de ce salon sont retirés.</string>
+    <string name="vm_filter_here_not_there">Ce salon n\'a aucun filtre %1$s.</string>
+    <string name="vm_filter_here_removed">Ce salon ne masque plus les messages correspondant à %1$s.</string>
+    <string name="vm_filter_here_added">Les messages des autres correspondant à %1$s sont masqués dans ce salon, sauf s\'ils vous mentionnent.</string>
+    <string name="vm_filter_here_channels">Seul un salon peut avoir ses propres filtres. /filter avec un motif masque les messages partout.</string>
     <string name="vm_dcc_no_file_offer">Aucun fichier proposé par eux ici. /dcc list montre ce qui l\'est.</string>
     <string name="vm_dcc_list_none">Rien n\'est proposé.</string>
     <string name="vm_dcc_list_file">%1$s propose %2$s, %3$s : /dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">Lancer une commande dans chaque salon de ce réseau</string>
     <string name="cmd_hilight">Lister les mots qui vous signalent, en ajouter un, ou l\'enlever avec -mot</string>
     <string name="cmd_dehilight">Ne plus être signalé par un mot</string>
-    <string name="cmd_filter">Masquer les messages des autres qui correspondent à un motif ; * remplace n\'importe quoi</string>
+    <string name="cmd_filter">Masquer les messages des autres qui correspondent à un motif ; * remplace n\'importe quoi et here vaut pour ce salon seulement</string>
     <string name="cmd_cap">Afficher les capacités IRCv3 utilisées sur ce réseau</string>
     <string name="cmd_reconnect">Se déconnecter de ce réseau et se reconnecter</string>
     <string name="cmd_rmreconns">Arrête la reconnexion de chaque réseau qui l\'attend, et le laisse déconnecté</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">Désactivé</string>
     <string name="channel_settings_words">Mots de mise en évidence</string>
     <string name="channel_settings_words_desc">Mettre aussi en évidence ces mots ici, en plus de ceux des paramètres. Séparez-les par des virgules.</string>
+    <string name="channel_settings_filters">Filtres (un par ligne)</string>
+    <string name="channel_settings_filters_desc">Masque ici les messages des autres qui contiennent ce texte, sauf s\'ils vous mentionnent. Avec un *, le message entier doit correspondre, et * remplace n\'importe quoi.</string>
     <string name="channel_settings_events_follow">Comme dans les paramètres</string>
     <string name="channel_settings_events_custom">Personnalisés pour ce canal</string>
     <string name="channel_settings_reset">Réinitialiser</string>

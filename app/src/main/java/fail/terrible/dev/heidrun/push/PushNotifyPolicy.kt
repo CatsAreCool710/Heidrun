@@ -54,6 +54,7 @@ object PushNotifyPolicy {
     private const val KEY_DND_NICKS = "dnd_nicks"
     private const val KEY_IGNORES = "ignores"
     private const val KEY_SOUND_GATE = "sound_gate"
+    private const val KEY_LINE_FILTERS = "line_filters"
 
     /**
      * The gate a pushed message passes through, with the highlight-ignore masks of every
@@ -81,6 +82,8 @@ object PushNotifyPolicy {
         val ignores: Map<String, Map<String, Set<IgnoreType>>> = emptyMap(),
         /** How sounds are spaced out, for the sound gate when a push comes with Heidrun not running. */
         val soundGate: fail.terrible.dev.heidrun.SoundGateSettings = fail.terrible.dev.heidrun.SoundGateSettings(),
+        /** Channels' own filters, and what counts as a mention, which they never hide. */
+        val lineFilters: LineFilters = LineFilters(),
     ) {
         /**
          * True when [nick] is on [netId]'s ignore list for [type], as the connection drops what
@@ -109,6 +112,27 @@ object PushNotifyPolicy {
         }
 
         /**
+         * True when [text], someone's message in the channel [buffer] on [netId], is hidden by the
+         * channel's own filter: it matches, and has none of your nicks or highlight words. An empty
+         * [netId] matches the channel's name, and your nicks, on any network.
+         */
+        fun hidesLine(netId: String, buffer: String, text: String): Boolean {
+            if (buffer.isBlank()) return false
+            val here = if (netId.isNotBlank()) {
+                listOfNotNull(lineFilters.channels[ChannelPrefsCodec.keyFor(fail.terrible.dev.heidrun.bufferKey(netId, buffer))])
+            } else {
+                val suffix = ChannelPrefsCodec.keyFor("::$buffer")
+                lineFilters.channels.filterKeys { it.endsWith(suffix) }.values.toList()
+            }
+            if (here.none { fail.terrible.dev.heidrun.lineFiltered(it.patterns, text) }) return false
+            val nicks = if (netId.isNotBlank()) lineFilters.nicks[netId].orEmpty() else lineFilters.nicks.values.flatten()
+            // The server's own case mapping isn't known here; this one folds the most.
+            fun fold(s: String) = fail.terrible.dev.heidrun.ircCasefold(s, "rfc1459")
+            val plain = fold(fail.terrible.dev.heidrun.stripIrcFormatting(text))
+            return (nicks + lineFilters.words + here.flatMap { it.words }).none { fail.terrible.dev.heidrun.hasWholeWord(plain, fold(it.trim())) }
+        }
+
+        /**
          * True when [buffer] is muted on [netId]. An empty [netId] matches the buffer name on
          * any network.
          */
@@ -122,15 +146,32 @@ object PushNotifyPolicy {
         }
     }
 
+    /** A channel's own filter: its patterns, and the channel's own highlight words. */
+    data class ChannelFilter(val patterns: List<String>, val words: List<String>)
+
+    /**
+     * The channels with filters of their own, by [ChannelPrefsCodec.keyFor] key, with your nicks
+     * by network id, none when they don't highlight, and the highlight words for every channel.
+     */
+    data class LineFilters(
+        val channels: Map<String, ChannelFilter> = emptyMap(),
+        val nicks: Map<String, List<String>> = emptyMap(),
+        val words: List<String> = emptyList(),
+    )
+
     private fun prefs(ctx: Context) =
         ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** Mirror the alert-gating fields of [settings] and [networks] for the push service. */
+    /**
+     * Mirror the alert-gating fields of [settings] and [networks] for the push service. [nicks]:
+     * the nick in use on each connected network, by its id, which can differ from its settings'.
+     */
     fun store(
         ctx: Context,
         settings: UiSettings,
         networks: List<NetworkProfile>,
         channelPrefs: Map<String, ChannelPrefs> = emptyMap(),
+        nicks: Map<String, String> = emptyMap(),
     ) {
         val masks = JSONObject()
         val ignores = JSONObject()
@@ -166,6 +207,7 @@ object PushNotifyPolicy {
             .putString(KEY_MASKS, masks.toString())
             .putString(KEY_IGNORES, ignores.toString())
             .putString(KEY_SOUND_GATE, encodeSoundGate(settings.sounds.gate))
+            .putString(KEY_LINE_FILTERS, encodeLineFilters(settings, networks, channelPrefs, nicks))
             .putStringSet(KEY_MUTED_BUFFERS, channelPrefs.filterValues { it.muted }.keys.toSet())
             .putString(KEY_MUTED_UNTIL, encodeMutedUntil(
                 channelPrefs.filterValues { it.mutedUntilMs > System.currentTimeMillis() }.mapValues { it.value.mutedUntilMs }
@@ -210,6 +252,37 @@ object PushNotifyPolicy {
             }
         }
     }.getOrDefault(emptyMap())
+
+    private fun encodeLineFilters(
+        settings: UiSettings, networks: List<NetworkProfile>, channelPrefs: Map<String, ChannelPrefs>, nicks: Map<String, String>,
+    ): String? {
+        val filtered = channelPrefs.filterValues { it.lineFilters.isNotEmpty() }
+        if (filtered.isEmpty()) return null
+        val channels = JSONObject()
+        for ((key, p) in filtered) {
+            channels.put(key, JSONObject().put("patterns", JSONArray(p.lineFilters)).put("words", JSONArray(p.highlightWords)))
+        }
+        val mine = JSONObject()
+        if (settings.highlightOnNick) for (net in networks) {
+            mine.put(net.id, JSONArray(listOfNotNull(net.nick, net.altNick, nicks[net.id]).filter { it.isNotBlank() }.distinct()))
+        }
+        return JSONObject().put("channels", channels).put("nicks", mine).put("words", JSONArray(settings.extraHighlightWords)).toString()
+    }
+
+    /** The channels' filters as kept; none when there are none, or what's kept is damaged. */
+    private fun decodeLineFilters(json: String?): LineFilters = runCatching {
+        val o = JSONObject(json.orEmpty().ifBlank { "{}" })
+        fun strings(a: JSONArray?) = a?.let { (0 until it.length()).map { i -> it.optString(i) }.filter { s -> s.isNotBlank() } }.orEmpty()
+        LineFilters(
+            channels = o.optJSONObject("channels")?.let { all ->
+                buildMap {
+                    for (key in all.keys()) all.optJSONObject(key)?.let { put(key, ChannelFilter(strings(it.optJSONArray("patterns")), strings(it.optJSONArray("words")))) }
+                }
+            }.orEmpty(),
+            nicks = o.optJSONObject("nicks")?.let { all -> buildMap { for (id in all.keys()) put(id, strings(all.optJSONArray(id))) } }.orEmpty(),
+            words = strings(o.optJSONArray("words")),
+        )
+    }.getOrDefault(LineFilters())
 
     private fun encodeSoundGate(g: fail.terrible.dev.heidrun.SoundGateSettings): String = JSONObject()
         .put("soundGapMs", g.soundGapMs).put("alertGapMs", g.alertGapMs)
@@ -280,6 +353,7 @@ object PushNotifyPolicy {
             dndAllowNicks = runCatching { p.getStringSet(KEY_DND_NICKS, null)?.toSet() }.getOrNull().orEmpty(),
             ignores = decodeIgnores(p.getString(KEY_IGNORES, null)),
             soundGate = decodeSoundGate(p.getString(KEY_SOUND_GATE, null)),
+            lineFilters = decodeLineFilters(p.getString(KEY_LINE_FILTERS, null)),
         )
     }
 }

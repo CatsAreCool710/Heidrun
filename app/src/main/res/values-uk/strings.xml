@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">Фільтра %1$s немає.</string>
     <string name="vm_filter_removed">Повідомлення за шаблоном %1$s знову показуються.</string>
     <string name="vm_filter_added">Чужі повідомлення за шаблоном %1$s приховано.</string>
+    <string name="vm_filter_here_none">Цей канал не має фільтрів.</string>
+    <string name="vm_filter_here_list">Приховуються на цьому каналі за збігу, якщо не згадують вас: %1$s</string>
+    <string name="vm_filter_here_cleared">Усі фільтри цього каналу видалено.</string>
+    <string name="vm_filter_here_not_there">Цей канал не має фільтра %1$s.</string>
+    <string name="vm_filter_here_removed">Цей канал більше не приховує повідомлення за шаблоном %1$s.</string>
+    <string name="vm_filter_here_added">Чужі повідомлення за шаблоном %1$s приховано на цьому каналі, якщо вони не згадують вас.</string>
+    <string name="vm_filter_here_channels">Власні фільтри може мати лише канал. /filter із шаблоном приховує повідомлення всюди.</string>
     <string name="vm_dcc_no_file_offer">Тут немає запропонованого ними файлу. /dcc list покаже, що є.</string>
     <string name="vm_dcc_list_none">Нічого не запропоновано.</string>
     <string name="vm_dcc_list_file">%1$s пропонує %2$s, %3$s: /dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">Виконати команду в усіх каналах цієї мережі</string>
     <string name="cmd_hilight">Список слів-підсвіток, додати слово або видалити через -слово</string>
     <string name="cmd_dehilight">Слово більше не підсвічує вас</string>
-    <string name="cmd_filter">Приховувати чужі повідомлення за шаблоном; * означає будь-що</string>
+    <string name="cmd_filter">Приховувати чужі повідомлення за шаблоном; * означає будь-що, here — лише для цього каналу</string>
     <string name="cmd_cap">Показати можливості IRCv3, що використовуються в цій мережі</string>
     <string name="cmd_reconnect">Відключитися від цієї мережі й підключитися знову</string>
     <string name="cmd_rmreconns">Зупинити перепідключення всіх мереж, що його чекають, залишивши їх відключеними</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">Вимк.</string>
     <string name="channel_settings_words">Слова для підсвічування</string>
     <string name="channel_settings_words_desc">Підсвічувати тут і ці слова, крім указаних у налаштуваннях. Розділяйте їх комами.</string>
+    <string name="channel_settings_filters">Фільтри (по одному в рядку)</string>
+    <string name="channel_settings_filters_desc">Приховує тут чужі повідомлення з цим текстом, якщо вони не згадують вас. Якщо в ньому є *, має збігтися все повідомлення; * означає будь-що.</string>
     <string name="channel_settings_events_follow">Як у налаштуваннях</string>
     <string name="channel_settings_events_custom">Власні для цього каналу</string>
     <string name="channel_settings_reset">Скинути</string>

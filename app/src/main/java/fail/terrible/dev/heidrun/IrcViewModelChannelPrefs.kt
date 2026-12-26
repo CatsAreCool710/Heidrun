@@ -114,7 +114,8 @@ internal fun IrcViewModel.channelPrefsRead(saved: Map<String, ChannelPrefs>) {
 /** [setChannelPrefs] without telling the bouncer. [asked]: by the person, who's told if it couldn't be saved. */
 internal fun IrcViewModel.storeChannelPrefs(bufferKey: String, prefs: ChannelPrefs, asked: Boolean = false) {
     val key = ChannelPrefsCodec.keyFor(bufferKey)
-    val cleaned = prefs.copy(highlightWords = prefs.highlightWords.map { it.trim() }.filter { it.isNotEmpty() }.distinct())
+    fun List<String>.cleaned() = map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+    val cleaned = prefs.copy(highlightWords = prefs.highlightWords.cleaned(), lineFilters = prefs.lineFilters.cleaned())
     _state.update { st ->
         st.copy(channelPrefs = if (cleaned.isDefault) st.channelPrefs - key else st.channelPrefs + (key to cleaned))
     }

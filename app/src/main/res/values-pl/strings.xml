@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">Nie ma filtra %1$s.</string>
     <string name="vm_filter_removed">Wiadomości pasujące do %1$s znów są widoczne.</string>
     <string name="vm_filter_added">Cudze wiadomości pasujące do %1$s są ukryte.</string>
+    <string name="vm_filter_here_none">Ten kanał nie ma filtrów.</string>
+    <string name="vm_filter_here_list">Ukrywane na tym kanale, gdy pasują, chyba że o tobie wspominają: %1$s</string>
+    <string name="vm_filter_here_cleared">Usunięto wszystkie filtry tego kanału.</string>
+    <string name="vm_filter_here_not_there">Ten kanał nie ma filtra %1$s.</string>
+    <string name="vm_filter_here_removed">Ten kanał nie ukrywa już wiadomości pasujących do %1$s.</string>
+    <string name="vm_filter_here_added">Cudze wiadomości pasujące do %1$s są ukryte na tym kanale, chyba że o tobie wspominają.</string>
+    <string name="vm_filter_here_channels">Tylko kanał może mieć własne filtry. /filter ze wzorcem ukrywa wiadomości wszędzie.</string>
     <string name="vm_dcc_no_file_offer">Nie ma tu oferty pliku od nich. /dcc list pokaże, co jest.</string>
     <string name="vm_dcc_list_none">Nic nie jest oferowane.</string>
     <string name="vm_dcc_list_file">%1$s oferuje %2$s, %3$s: /dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">Uruchom polecenie na każdym kanale tej sieci</string>
     <string name="cmd_hilight">Wypisz słowa, które cię wyróżniają, dodaj jedno lub usuń przez -słowo</string>
     <string name="cmd_dehilight">Słowo przestaje cię wyróżniać</string>
-    <string name="cmd_filter">Ukryj cudze wiadomości pasujące do wzorca; * oznacza cokolwiek</string>
+    <string name="cmd_filter">Ukryj cudze wiadomości pasujące do wzorca; * oznacza cokolwiek, a here dotyczy tylko tego kanału</string>
     <string name="cmd_cap">Pokaż używane w tej sieci możliwości IRCv3</string>
     <string name="cmd_reconnect">Rozłącz się z tą siecią i połącz ponownie</string>
     <string name="cmd_rmreconns">Zatrzymuje ponowne łączenie każdej sieci, która na nie czeka, i zostawia ją rozłączoną</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">Wyłączone</string>
     <string name="channel_settings_words">Słowa wyróżniające</string>
     <string name="channel_settings_words_desc">Wyróżniaj tu także te słowa, oprócz tych z Ustawień. Oddziel je przecinkami.</string>
+    <string name="channel_settings_filters">Filtry (jeden na linię)</string>
+    <string name="channel_settings_filters_desc">Ukrywa tu cudze wiadomości zawierające ten tekst, chyba że o tobie wspominają. Z * w środku musi pasować cała wiadomość, a * oznacza cokolwiek.</string>
     <string name="channel_settings_events_follow">Jak w Ustawieniach</string>
     <string name="channel_settings_events_custom">Własne dla tego kanału</string>
     <string name="channel_settings_reset">Resetuj</string>

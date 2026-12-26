@@ -22,15 +22,19 @@ import android.content.Context
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heidrun.data.EventPrefs
 import fail.terrible.dev.heidrun.R
 import fail.terrible.dev.heidrun.data.ChannelPrefs
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,5 +73,30 @@ class ChannelSettingsDialogTest {
         choice(R.string.mute_off).performScrollTo().performClick()
         choice(R.string.mute_off).assertIsSelected()
         choice(R.string.mute_1h).assertIsNotSelected()
+    }
+
+    private val filters = hasSetTextAction() and hasText(ctx.getString(R.string.channel_settings_filters))
+
+    @Test
+    fun aChannelsFiltersAreTypedOneToALine() {
+        var saved: ChannelPrefs? = null
+        rule.setContent {
+            ChannelSettingsDialog(name = "#heidrun", isChannel = true, prefs = ChannelPrefs(lineFilters = listOf("*a, b*", "xdcc")),
+                globalEvents = EventPrefs(), onSave = { saved = it }, onDismiss = {})
+        }
+        rule.onNode(filters).performScrollTo()
+        // As typed, the comma in the first being part of it.
+        rule.onNode(filters and hasText("*a, b*\nxdcc")).assertExists()
+        rule.onNode(filters).performTextReplacement("*a, b*\n\n buy now \n*a, b*")
+        rule.onNode(hasText(ctx.getString(R.string.save))).performClick()
+        assertEquals(listOf("*a, b*", "buy now"), saved!!.lineFilters)
+    }
+
+    @Test
+    fun aPrivateConversationHasNoFilters() {
+        rule.setContent {
+            ChannelSettingsDialog(name = "alice", isChannel = false, prefs = ChannelPrefs(), globalEvents = EventPrefs(), onSave = {}, onDismiss = {})
+        }
+        rule.onNode(filters).assertDoesNotExist()
     }
 }

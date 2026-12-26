@@ -3070,6 +3070,13 @@
     <string name="vm_filter_not_there">لا يوجد مرشح %1$s.</string>
     <string name="vm_filter_removed">تظهر الرسائل المطابقة لـ %1$s مجددًا.</string>
     <string name="vm_filter_added">تُخفى رسائل الآخرين المطابقة لـ %1$s.</string>
+    <string name="vm_filter_here_none">لا توجد مرشحات لهذه القناة.</string>
+    <string name="vm_filter_here_list">تُخفى في هذه القناة عند المطابقة، إلا إذا أشارت إليك: %1$s</string>
+    <string name="vm_filter_here_cleared">أُزيلت كل مرشحات هذه القناة.</string>
+    <string name="vm_filter_here_not_there">ليس لهذه القناة مرشح %1$s.</string>
+    <string name="vm_filter_here_removed">لم تعد هذه القناة تخفي الرسائل المطابقة لـ %1$s.</string>
+    <string name="vm_filter_here_added">تُخفى رسائل الآخرين المطابقة لـ %1$s في هذه القناة، إلا إذا أشارت إليك.</string>
+    <string name="vm_filter_here_channels">القنوات وحدها يمكن أن تكون لها مرشحات خاصة. يخفي ‎/filter مع نمط الرسائل في كل مكان.</string>
     <string name="vm_dcc_no_file_offer">لا يوجد ملف معروض منهم هنا. ‎/dcc list يعرض المعروض.</string>
     <string name="vm_dcc_list_none">لا يوجد شيء معروض.</string>
     <string name="vm_dcc_list_file">يعرض %1$s الملف %2$s، %3$s: ‎/dcc get %1$s</string>
@@ -3167,7 +3174,7 @@
     <string name="cmd_allchan">شغّل أمرًا في كل قناة على هذه الشبكة</string>
     <string name="cmd_hilight">اعرض الكلمات التي تنبهك، أو أضف واحدة، أو احذفها بـ ‎-word</string>
     <string name="cmd_dehilight">أوقف تنبيه كلمة لك</string>
-    <string name="cmd_filter">أخفِ رسائل الآخرين المطابقة لنمط؛ * تعني أي شيء</string>
+    <string name="cmd_filter">أخفِ رسائل الآخرين المطابقة لنمط؛ * تعني أي شيء، وhere لهذه القناة فقط</string>
     <string name="cmd_cap">اعرض قدرات IRCv3 المستخدمة على هذه الشبكة</string>
     <string name="cmd_reconnect">اقطع الاتصال بهذه الشبكة واتصل مجددًا</string>
     <string name="cmd_rmreconns">أوقف إعادة الاتصال لكل شبكة تنتظرها، واتركها غير متصلة</string>
@@ -3568,6 +3575,8 @@
     <string name="speech_off">إيقاف</string>
     <string name="channel_settings_words">كلمات التمييز</string>
     <string name="channel_settings_words_desc">التمييز هنا عند هذه الكلمات أيضاً، إضافة إلى كلمات الإعدادات. افصل بينها بفواصل.</string>
+    <string name="channel_settings_filters">المرشحات (واحد لكل سطر)</string>
+    <string name="channel_settings_filters_desc">يخفي هنا رسائل الآخرين التي تحتوي هذا النص، إلا إذا أشارت إليك. إذا كان فيه * فيجب أن تطابقه الرسالة كلها، و* تعني أي شيء.</string>
     <string name="channel_settings_events_follow">كما في الإعدادات</string>
     <string name="channel_settings_events_custom">مخصّصة لهذه القناة</string>
     <string name="channel_settings_reset">إعادة تعيين</string>

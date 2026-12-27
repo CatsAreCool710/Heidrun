@@ -483,10 +483,11 @@ def heidrun_sounds():
     ot = Score(0.5, "snd_own_topic")
     ot.pluck(0, note("E5"), 0.12).pluck(0.1, note("E5"), 0.12).sweep(0.2, note("A4"), note("E5"), 0.2)
     put("snd_own_topic", ot, lambda s: fade_h(s, 0, 0.4, 0.05), quiet=True)
-    # Inviting someone: a sweep up, asking, then join's two tones, as they'd come.
+    # Inviting someone: one glide up to a held note, asking. Unbroken, and with none of join's
+    # tones, so it isn't taken for something and then a join.
     oi = Score(0.5, "snd_own_invite")
-    oi.sweep(0, note("C4"), note("C5"), 0.12).tone(0.16, 1500, 0.28).tone(0.28, 1800, 0.42)
-    put("snd_own_invite", oi, lambda s: fade_h(s, 0, 0.42, 0.1))
+    oi.sweep(0, note("G4"), note("G5"), 0.14).tone(0.14, note("G5"), 0.36)
+    put("snd_own_invite", oi, lambda s: fade_h(s, 0, 0.36, 0.2))
     # Your nick changing: a pluck, then nick's two sweeps the other way round.
     oq = Score(0.5, "snd_own_nick")
     oq.pluck(0, note("G4"), 0.1).sweep(0.1, note("D5"), note("G4"), 0.06).sweep(0.17, note("G4"), note("D5"), 0.06)

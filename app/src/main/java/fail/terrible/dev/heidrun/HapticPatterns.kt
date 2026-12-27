@@ -81,7 +81,7 @@ internal fun hapticPattern(sound: AppSound, p: HapticPrimitives): List<Pulse> = 
     AppSound.OWN_BAN -> listOf(Pulse(50, 0.5f, 50, p.fall), Pulse(40, 0.5f, 60, p.click), Pulse(90, 0.5f, 0, p.thud))
     AppSound.OWN_UNBAN -> listOf(Pulse(90, 0.5f, 40, p.thud), Pulse(40, 0.5f, 90, p.click), Pulse(50, 0.5f, 0, p.rise))
     AppSound.OWN_TOPIC -> listOf(Pulse(40, 0.5f, 60, p.click), Pulse(40, 0.5f, 60, p.click), Pulse(120, 0.5f, 0, p.slowRise))
-    AppSound.OWN_INVITE -> listOf(Pulse(50, 0.5f, 110, p.rise), Pulse(50, 0.5f, 70, p.rise), Pulse(50, 0.5f, 0, p.rise))
+    AppSound.OWN_INVITE -> listOf(Pulse(50, 0.5f, 90, p.rise), Pulse(90, 0.5f, 0, p.thud))
     AppSound.OWN_NICK -> listOf(Pulse(40, 0.5f, 60, p.click), Pulse(50, 0.5f, 40, p.fall), Pulse(50, 0.5f, 0, p.rise))
     AppSound.CTCP -> listOf(Pulse(90, 0.5f, 40, p.thud), Pulse(90, 0.5f, 40, p.thud), Pulse(40, 0.5f, 0, p.click))
     AppSound.DCC_DONE -> listOf(Pulse(60, 1f, 140, p.spin), Pulse(50, 1f, 70, p.rise), Pulse(50, 1f, 0, p.rise))

@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown">%1$d/%2$d látható</string>
     <string name="setting_events_hide_all">Összes elrejtése</string>
     <string name="setting_events_show_all">Összes megjelenítése</string>
-    <string name="setting_channel_events_own">A saját nickváltásaid és a téged érő kirúgások mindig megjelennek.</string>
+    <string name="setting_channel_events_own">A saját belépéseid és nickváltásaid, valamint a téged érő kirúgások mindig megjelennek.</string>
     <string name="event_joins">Belépések</string>
     <string name="event_parts">Kilépések</string>
     <string name="event_quits">Lecsatlakozások</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">Az áttekintett üzenet másolása</string>
     <string name="setting_speech_event_kinds">Felolvasott események</string>
     <string name="setting_read_topic_join">A téma felolvasása belépéskor</string>
-    <string name="setting_read_topic_join_desc">A csatorna témája és beállítója belépéskor elhangzik, akkor is, ha az események nem.</string>
+    <string name="setting_read_topic_join_desc">Amikor te lépsz be egy csatornára, elhangzik a témája és hogy ki állította be, akkor is, ha az események nem. Nem hangzik el, amíg a „Topik elrejtése belépéskor” be van kapcsolva.</string>
     <string name="script_game_badge">Játék</string>
     <string name="setting_scripts_speak">A szkriptek beszélhetnek</string>
     <string name="setting_scripts_speak_desc">Egy szkript speak parancsa például azt mondja, „te jössz”, a képernyőolvasón vagy a Heidrun hangján, legfeljebb néhány sort, amíg a Heidrun nyitva van és a Ne zavarjanak ki van kapcsolva.</string>

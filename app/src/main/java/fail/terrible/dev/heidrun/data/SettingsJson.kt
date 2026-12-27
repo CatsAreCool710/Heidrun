@@ -486,7 +486,9 @@ internal object SettingsJson {
                 scriptsCanSpeak = o.optBoolean("scriptsCanSpeak", true),
                 collectLinks = o.optBoolean("collectLinks", false),
                 collectOwnLinks = o.optBoolean("collectOwnLinks", false),
-                readTopicOnJoin = o.optBoolean("readTopicOnJoin", false),
+                // Under a name of its own since it started on: until then it started off, and
+                // every save wrote that, so an off under its old name isn't a choice.
+                readTopicOnJoin = o.optBoolean("readTopicAsYouJoin", true),
                 dndUntilMs = o.optLong("dndUntilMs", 0L).coerceAtLeast(0L),
                 dndAwayNow = o.optBoolean("dndAwayNow", false),
                 dndSetAway = o.optBoolean("dndSetAway", false),
@@ -791,7 +793,7 @@ internal object SettingsJson {
         o.put("scriptsCanSpeak", s.scriptsCanSpeak)
         o.put("collectLinks", s.collectLinks)
         o.put("collectOwnLinks", s.collectOwnLinks)
-        o.put("readTopicOnJoin", s.readTopicOnJoin)
+        o.put("readTopicAsYouJoin", s.readTopicOnJoin)
         o.put("dndUntilMs", s.dndUntilMs)
         o.put("dndAwayNow", s.dndAwayNow)
         o.put("dndSetAway", s.dndSetAway)

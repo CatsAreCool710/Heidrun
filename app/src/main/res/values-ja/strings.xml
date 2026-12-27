@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown">%2$d 件中 %1$d 件を表示</string>
     <string name="setting_events_hide_all">すべて隠す</string>
     <string name="setting_events_show_all">すべて表示</string>
-    <string name="setting_channel_events_own">自分のニック変更と自分へのキックは常に表示されます。</string>
+    <string name="setting_channel_events_own">自分の参加とニック変更、自分へのキックは常に表示されます。</string>
     <string name="event_joins">入室</string>
     <string name="event_parts">退室</string>
     <string name="event_quits">終了</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">確認中のメッセージをコピー</string>
     <string name="setting_speech_event_kinds">読み上げるイベント</string>
     <string name="setting_read_topic_join">参加時にトピックを読み上げる</string>
-    <string name="setting_read_topic_join_desc">参加時にチャンネルのトピックと設定者を読み上げます。イベントを読み上げない設定でも読み上げます。</string>
+    <string name="setting_read_topic_join_desc">自分でチャンネルに参加すると、トピックと設定者を読み上げます。イベントを読み上げない設定でも読み上げます。「入室時にトピックを非表示」がオンの間は読み上げません。</string>
     <string name="script_game_badge">ゲーム</string>
     <string name="setting_scripts_speak">スクリプトの読み上げを許可</string>
     <string name="setting_scripts_speak_desc">スクリプトの speak が「あなたの番です」などをスクリーンリーダーか Heidrun の音声で読み上げます。一度に数行まで、Heidrun が開いていておやすみモードがオフのときだけです。</string>

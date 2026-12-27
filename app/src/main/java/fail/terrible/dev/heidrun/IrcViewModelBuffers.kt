@@ -1303,7 +1303,8 @@ internal fun IrcViewModel.append(
     multiline: Boolean = false,
     /**
      * Its kind for reading aloud, when where it lands doesn't say: join, part, quit, nick, topic,
-     * kick, mode or topicjoin; notice, pubnotice or snotice; ctcp, wallops, invite or dcc.
+     * kick, mode, ownjoin, topicjoin or topicauto; notice, pubnotice or snotice;
+     * ctcp, wallops, invite or dcc.
      */
     speechKind: String? = null,
     /**
@@ -1634,12 +1635,13 @@ internal fun IrcViewModel.append(
     val readSettings = st.settings
     val isCommandResult = isLocal && from == null && !isHistory &&
         nowMs - lastUserCommandAtMs < COMMAND_RESULT_WINDOW_MS
-    // Each kind of line is read or not as its level says; mentions always are,
-    // and the topic on joining can be read with topic changes not.
+    // Each kind of line is read or not as its level says; mentions always are. Your own join is
+    // too, in the buffer you're in, and the topic as you join can be read with topic changes not.
     val bufferName = splitKey(bufferKey).second
     val level = speechLevelOf(speechKind, from, isAction, bufferName, isChannelOnNet(splitKey(bufferKey).first, bufferName), isLocal)
     val levelRead = effectiveHighlight || level in readSettings.speechLevels ||
-        (speechKind == "topicjoin" && readSettings.readTopicOnJoin)
+        ((speechKind == "ownjoin" || (speechKind == "topicjoin" && readSettings.readTopicOnJoin)) &&
+            (isActivelyVisible || (AppVisibility.isForeground && bufferKey == st.selectedBuffer)))
     // A conversation's own Read aloud choice overrides the app-wide one.
     val speaks = isConnAlert || isCommandResult || when (speechChoiceFor(bufferKey)) {
         null -> readsAloud(readSettings, isFromMe, false, levelRead)
@@ -2137,7 +2139,7 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
  * The kinds of line kept as events, which Delete events sooner deletes before what people said:
  * people coming and going, nick and mode changes, the topic shown on joining, and CTCPs.
  */
-internal val HISTORY_EVENT_KINDS = setOf("join", "part", "quit", "nick", "mode", "topicjoin", "ctcp")
+internal val HISTORY_EVENT_KINDS = setOf("join", "ownjoin", "part", "quit", "nick", "mode", "topicjoin", "topicauto", "ctcp")
 
 /** How many lines are kept between applying the history's limits while Heidrun runs. */
 private const val TIDY_EVERY_LINES = 2000

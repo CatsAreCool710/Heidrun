@@ -597,8 +597,8 @@ data class UiSettings(
     val collectLinks: Boolean = false,
     /** With [collectLinks], keep the links you post too. */
     val collectOwnLinks: Boolean = false,
-    /** Read a channel's topic, and who set it, as you join, even with events not read aloud. */
-    val readTopicOnJoin: Boolean = false,
+    /** Read a channel's topic, and who set it, as you join it yourself, even with events not read aloud. */
+    val readTopicOnJoin: Boolean = true,
     /** When lines come faster than they can be read, read a count instead; mentions still read. Off by default. */
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions from conversations not on screen. */

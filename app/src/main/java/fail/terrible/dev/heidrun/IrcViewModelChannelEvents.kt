@@ -76,6 +76,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             val rt = runtimes[netId]
             val keyFold = namesKeyFold(ev.channel)
             val req = rt?.namesRequests?.remove(keyFold)
+            rt?.entering?.remove(keyFold)
             if (req != null) {
                 val st1 = _state.value
                 val meFold = casefoldText(netId, st1.connections[netId]?.myNick ?: st1.myNick)
@@ -129,6 +130,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 joinStartId[chanKey] = nextUiMsgId.get()
                 sessionFirstLive.remove(chanKey)
                 catchupCursor.remove(chanKey)
+                openOnJoin(netId, ev.channel, chanKey)
             }
 
             // With draft/event-playback, CHATHISTORY replays our own JOIN straight back
@@ -137,8 +139,9 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             // they spoke here recently.
             // A netjoin folded into one line shows no join of its own.
             val folded = ev.netsplit && st0.settings.foldNetsplits
-            val joinShown = !folded && if (isSelfJoin) showsEvent(chanKey, ChannelEventKind.JOIN)
-                else showsOthersEvent(netId, chanKey, ChannelEventKind.JOIN, ev.nick, ev.timeMs)
+            // Your own is always shown, as your own nick changes are.
+            val joinShown = isSelfJoin || (!folded &&
+                showsOthersEvent(netId, chanKey, ChannelEventKind.JOIN, ev.nick, ev.timeMs))
             // Sounds follow what's shown, so hidden or smart-filtered joins stay quiet unless
             // Play sounds for hidden events is on.
             if (!folded && soundsEvent(netId, ChannelEventKind.JOIN, ev.nick, joinShown) && !ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.JOIN, ev.nick)
@@ -168,7 +171,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     append(
                         chanKey,
                         from = null,
-                        speechKind = "join",
+                        speechKind = if (isSelfJoin) "ownjoin" else "join",
                         text = colorEvent(msg, 3),  // green
                         presence = Presence.JOIN,
                         isLocal = suppressUnread,
@@ -244,42 +247,9 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                         if (!isAutoJoin) rememberManualJoin(netId, rt, ev.channel, ev.key)
                     }
                 }
-                // Decide whether this self-JOIN should pull the user onto the channel.
-                // It should for an explicit user join (typed /join or the join button),
-                // recorded in pendingUserJoinSwitch. It should NOT for the automatic rejoin
-                // burst after a reconnect (client-sent rejoins and bouncer-replayed JOINs),
-                // which is what suppressAutoJoinSwitchUntilMs guards. An explicit user join
-                // always wins, even inside the suppression window.
-                val rtForSwitch = runtimes[netId]
-                // Only a live self-JOIN may switch the view. A replayed JOIN (e.g. in a history
-                // reply) is a record, not a request.
-                val isLiveSelfJoin = isMe && !ev.isHistory
-                // Consume the intent only on an actual self-join so a JOIN by someone else
-                // never clears it.
-                val userRequestedJoin =
-                    isLiveSelfJoin &&
-                        rtForSwitch?.pendingUserJoinSwitch?.remove(casefoldText(netId, ev.channel)) == true
-                val autoSwitchSuppressed =
-                    rtForSwitch != null &&
-                        System.currentTimeMillis() < rtForSwitch.suppressAutoJoinSwitchUntilMs
-                val shouldSwitch =
-                    isLiveSelfJoin &&
-                        st1.activeNetworkId == netId &&
-                        (st1.screen == AppScreen.CHAT || st1.screen == AppScreen.NETWORKS) &&
-                        (userRequestedJoin || !autoSwitchSuppressed)
-
-                if (shouldSwitch) {
-                    val leaving = st1.selectedBuffer
-                    if (leaving.isNotBlank() && leaving != chanKey) stampReadMarker(leaving)
-                }
-
-                // As an update, so stampReadMarker's write and any other made meanwhile are kept.
+                // As an update, so any other write made meanwhile is kept.
                 _state.update { st2 ->
-                    syncActiveNetworkSummary(st2.copy(
-                        nicklists = st2.nicklists + (chanKey to updated),
-                        selectedBuffer = if (shouldSwitch) chanKey else st2.selectedBuffer,
-                        screen = if (shouldSwitch) AppScreen.CHAT else st2.screen
-                    ))
+                    syncActiveNetworkSummary(st2.copy(nicklists = st2.nicklists + (chanKey to updated)))
                 }
             }
         }
@@ -618,6 +588,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             // skipping it left the bar stale after a bouncer attach.
             setTopic(chanKey, ev.topic)
 
+            val topicKind = topicSpeechKind(netId, ev.channel)
             if (!st0.settings.hideTopicOnEntry) {
                 // The topic line shown on joining, stamped locally. A replayed server-time
                 // tag would sort it into the scrollback and collide with the logged copy.
@@ -626,7 +597,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 append(
                     chanKey,
                     from = null,
-                    speechKind = "topicjoin",
+                    speechKind = topicKind,
                     text = msg,
                     isLocal = suppressUnread,
                     doNotify = false
@@ -640,6 +611,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             val chanKey = resolveBufferKey(netId, ev.channel)
             ensureBuffer(chanKey)
 
+            val topicKind = topicSpeechKind(netId, ev.channel)
             if (!st0.settings.hideTopicOnEntry) {
                 val whenStr = ev.setAtMs?.let {
                     try {
@@ -655,7 +627,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 append(
                     chanKey,
                     from = null,
-                    speechKind = "topicjoin",
+                    speechKind = topicKind,
                     text = msg,
                     isLocal = suppressUnread,
                     doNotify = false
@@ -757,3 +729,35 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
         else -> Unit
     }
 }
+
+/**
+ * Opens [channel], just joined, when joining it should: before its first lines come, so they're
+ * read aloud and aren't counted as unread.
+ *
+ * It should for a join you asked for (typed /join or the join button), recorded in
+ * pendingUserJoinSwitch. It should NOT for the automatic rejoin burst after a reconnect
+ * (client-sent rejoins and bouncer-replayed JOINs), which is what suppressAutoJoinSwitchUntilMs
+ * guards. A join you asked for always wins, even inside the suppression window. For live joins of
+ * your own only: a replayed JOIN (e.g. in a history reply) is a record, not a request.
+ */
+private fun IrcViewModel.openOnJoin(netId: String, channel: String, chanKey: String) {
+    val rt = runtimes[netId]
+    // The intent is used up only here, so a JOIN by someone else never clears it.
+    val asked = rt?.pendingUserJoinSwitch?.remove(casefoldText(netId, channel)) == true
+    rt?.entering?.put(namesKeyFold(channel), asked)
+    val suppressed = rt != null && System.currentTimeMillis() < rt.suppressAutoJoinSwitchUntilMs
+    val st = _state.value
+    if (st.activeNetworkId != netId || (st.screen != AppScreen.CHAT && st.screen != AppScreen.NETWORKS) ||
+        (!asked && suppressed)) return
+    val leaving = st.selectedBuffer
+    if (leaving.isNotBlank() && leaving != chanKey) stampReadMarker(leaving)
+    // As an update, so stampReadMarker's write and any other made meanwhile are kept.
+    _state.update { syncActiveNetworkSummary(it.copy(selectedBuffer = chanKey, screen = AppScreen.CHAT)) }
+}
+
+/**
+ * What a topic from the server is, for reading aloud: topicjoin as you join [channel] yourself,
+ * and otherwise topicauto.
+ */
+private fun IrcViewModel.topicSpeechKind(netId: String, channel: String): String =
+    if (runtimes[netId]?.entering?.get(namesKeyFold(channel)) == true) "topicjoin" else "topicauto"

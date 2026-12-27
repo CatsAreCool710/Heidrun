@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown">%1$d su %2$d visibili</string>
     <string name="setting_events_hide_all">Nascondi tutti</string>
     <string name="setting_events_show_all">Mostra tutti</string>
-    <string name="setting_channel_events_own">I tuoi cambi di nick e i kick che ricevi sono sempre visibili.</string>
+    <string name="setting_channel_events_own">I tuoi ingressi, i tuoi cambi di nick e i kick che ricevi sono sempre visibili.</string>
     <string name="event_joins">Ingressi</string>
     <string name="event_parts">Uscite</string>
     <string name="event_quits">Disconnessioni</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">Copia il messaggio in revisione</string>
     <string name="setting_speech_event_kinds">Eventi letti ad alta voce</string>
     <string name="setting_read_topic_join">Leggi l\'argomento quando entri</string>
-    <string name="setting_read_topic_join_desc">L\'argomento di un canale e chi l\'ha impostato vengono letti quando entri, anche se gli eventi non vengono letti.</string>
+    <string name="setting_read_topic_join_desc">Quando entri tu in un canale, vengono letti il suo argomento e chi l\'ha impostato, anche se gli eventi non vengono letti. Non vengono letti finché «Nascondi argomento all\'ingresso» è attivo.</string>
     <string name="script_game_badge">Gioco</string>
     <string name="setting_scripts_speak">Gli script possono parlare</string>
     <string name="setting_scripts_speak_desc">Lo speak di uno script dice cose come \"tocca a te\" tramite lo screen reader o la voce di Heidrun, poche righe al massimo, mentre Heidrun è aperto e Non disturbare è disattivato.</string>

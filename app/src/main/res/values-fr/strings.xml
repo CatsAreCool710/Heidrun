@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown">%1$d sur %2$d affichés</string>
     <string name="setting_events_hide_all">Tout masquer</string>
     <string name="setting_events_show_all">Tout afficher</string>
-    <string name="setting_channel_events_own">Vos propres changements de pseudo et les expulsions qui vous visent s\'affichent toujours.</string>
+    <string name="setting_channel_events_own">Vos propres arrivées et changements de pseudo et les expulsions qui vous visent s\'affichent toujours.</string>
     <string name="event_joins">Arrivées</string>
     <string name="event_parts">Départs</string>
     <string name="event_quits">Déconnexions</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">Copier le message en revue</string>
     <string name="setting_speech_event_kinds">Événements lus à voix haute</string>
     <string name="setting_read_topic_join">Lire le sujet en rejoignant</string>
-    <string name="setting_read_topic_join_desc">Le sujet d\'un canal et qui l\'a défini sont lus quand vous le rejoignez, même si les événements ne sont pas lus.</string>
+    <string name="setting_read_topic_join_desc">Quand vous rejoignez vous-même un canal, son sujet et qui l\'a défini sont lus, même si les événements ne sont pas lus. Ils ne le sont pas tant que « Masquer le sujet à l\'entrée » est activé.</string>
     <string name="script_game_badge">Jeu</string>
     <string name="setting_scripts_speak">Les scripts peuvent parler</string>
     <string name="setting_scripts_speak_desc">Le speak d\'un script dit par exemple « à vous de jouer » via le lecteur d\'écran ou la voix de Heidrun, quelques lignes au plus, tant que Heidrun est ouvert et Ne pas déranger désactivé.</string>

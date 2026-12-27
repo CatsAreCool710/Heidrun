@@ -141,11 +141,11 @@ internal fun speechLevelOf(
     isChannel: Boolean,
     isLocal: Boolean,
 ): SpeechLevel = when (kind) {
-    "join" -> SpeechLevel.JOINS
+    "join", "ownjoin" -> SpeechLevel.JOINS
     "part" -> SpeechLevel.PARTS
     "quit" -> SpeechLevel.QUITS
     "nick" -> SpeechLevel.NICKS
-    "topic", "topicjoin" -> SpeechLevel.TOPICS
+    "topic", "topicjoin", "topicauto" -> SpeechLevel.TOPICS
     "kick" -> SpeechLevel.KICKS
     "mode" -> SpeechLevel.MODES
     "notice" -> SpeechLevel.NOTICES

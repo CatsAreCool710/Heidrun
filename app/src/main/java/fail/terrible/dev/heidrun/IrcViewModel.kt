@@ -430,6 +430,11 @@ class IrcViewModel(
         // entries are consumed (removed) when the matching self-JOIN arrives.
         val pendingUserJoinSwitch: MutableSet<String> =
             java.util.concurrent.ConcurrentHashMap.newKeySet(),
+        /**
+         * Channels just joined, until their member list ends, which comes after the topic: true for
+         * one you asked for.
+         */
+        val entering: MutableMap<String, Boolean> = java.util.concurrent.ConcurrentHashMap(),
         // Until this time, self-JOINs we didn't explicitly request (the rejoin burst after a
         // reconnect, including bouncer-replayed JOINs) don't switch the active buffer. Set only on
         // a reconnect, so a first connect still opens an autojoin channel.

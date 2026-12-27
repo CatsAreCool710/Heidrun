@@ -80,6 +80,23 @@ class VmChannelTest : VmTest() {
     }
 
     @Test
+    fun yourOwnJoinShowsEvenWithJoinsHidden() {
+        val h = app { copy(hideJoins = true) }
+        h.join("#c", "bob")
+        h.waitFor { h.said("Now talking on #c", "#c") }
+    }
+
+    @Test
+    fun aChannelYouJoinOpensWithNothingUnread() {
+        val h = app()
+        h.join("#c", "bob")
+        h.look("#c")
+        h.join("#d", "bob")
+        assertTrue(h.vm.state.value.selectedBuffer == h.vm.bufKey(h.netId, "#d"))
+        assertTrue(h.buffer("#d")!!.unread.toString(), h.buffer("#d")!!.unread == 0)
+    }
+
+    @Test
     fun theSmartFilterShowsOnlyThoseWhoSpoke() {
         val h = app { copy(smartFilter = true) }
         h.join("#c", "me", "bob", "carol")

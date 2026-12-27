@@ -11,6 +11,8 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Filters for one channel, to hide a file bot's adverts and the like only there: `/filter here` with a pattern, or Filters in Channel settings, one per line. What they hide makes no sound or notification, isn't read aloud, counted or logged, and stays out of history. A message that mentions you always shows. `/filter` still works everywhere; to hide the word "here" everywhere, type `/filter *here*`.
 ### Changed
 - Sounds and vibrations are spaced out. A message or event sound within a quarter of a second of another is left out, and so is a mention or private message within a quarter of a second of another, so an event can't take its place. Notifications for the notify list, server notices, invites and file transfer offers are spaced out with the other event sounds: one too soon after another still appears, without its sound or vibration. After 3 mentions or private messages in 10 seconds, the rest are notified silently until none has come for 5 seconds. Your own messages' sounds, connected and disconnected, someone reacting to your message, and important events such as logging in, encryption on and off, a file transfer done and being kicked aren't held back.
+- Read the topic when you join, in Settings, Accessibility, Read aloud, is on now, in Heidrun already in use too; turn it off if you'd rather not hear it. It reads the topic of a channel you join yourself, not of each one joined for you as a network connects.
+- Your own joins are shown even with Joins hidden in Channel events, as your own nick changes are.
 ### Fixed
 - After reconnecting to a bouncer that plays back what you missed oldest first, without marking it as history, each missed mention and private message could notify, play a sound and be read aloud as if new. A message more than 10 minutes older than the server's clock is now taken as history, so it's shown and logged but only notifies with Trigger notifications for fetched history on.
 - A notification from push showed the time it arrived, not when the message was sent, so one held back while the phone was off or out of reach looked new. It shows when the message was sent now, as one over the connection does.
@@ -27,6 +29,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - With DCC send mode on Passive, a file nobody accepted within two minutes was shown as Cancelled, with no sound or notification. It's a failed transfer that timed out now, as it is with Auto.
 - Choosing the same log folder again, after Heidrun lost access to it, could leave logs going to internal storage, with the warning still there, until Heidrun was restarted. The folder is tried again at once now, and the warning goes if it can be reached.
 - A file being received couldn't be cancelled, and never ended, while the storage it was being saved to was stuck. Cancelling ends it within a few seconds now, and one whose storage takes nothing for two minutes fails and says so.
+- Joining a channel wasn't read aloud: "Now talking on" waited for joins to be read, which start off, and even with them on it came before the channel opened. It's read now in the channel you're in, whenever messages are read aloud, and no longer leaves the channel you've just opened with an unread line.
 
 ## [1.9.9] 2026-12-16
 ### Added

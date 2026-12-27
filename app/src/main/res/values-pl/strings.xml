@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown">Widoczne: %1$d z %2$d</string>
     <string name="setting_events_hide_all">Ukryj wszystkie</string>
     <string name="setting_events_show_all">Pokaż wszystkie</string>
-    <string name="setting_channel_events_own">Twoje zmiany nicka i wyrzucenia ciebie są zawsze widoczne.</string>
+    <string name="setting_channel_events_own">Twoje dołączenia, zmiany nicka i wyrzucenia ciebie są zawsze widoczne.</string>
     <string name="event_joins">Wejścia</string>
     <string name="event_parts">Wyjścia</string>
     <string name="event_quits">Rozłączenia</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">Kopiuj przeglądaną wiadomość</string>
     <string name="setting_speech_event_kinds">Zdarzenia czytane na głos</string>
     <string name="setting_read_topic_join">Czytaj temat po dołączeniu</string>
-    <string name="setting_read_topic_join_desc">Temat kanału i to, kto go ustawił, są czytane po dołączeniu, nawet gdy zdarzenia nie są czytane.</string>
+    <string name="setting_read_topic_join_desc">Gdy samodzielnie dołączasz do kanału, czytany jest jego temat i to, kto go ustawił, nawet gdy zdarzenia nie są czytane. Nie są czytane, gdy włączone jest „Ukryj temat przy wejściu”.</string>
     <string name="script_game_badge">Gra</string>
     <string name="setting_scripts_speak">Skrypty mogą mówić</string>
     <string name="setting_scripts_speak_desc">Polecenie speak skryptu mówi np. „twoja kolej” przez czytnik ekranu lub głos Heidrun, najwyżej kilka wierszy naraz, gdy Heidrun jest otwarty, a Nie przeszkadzać wyłączone.</string>

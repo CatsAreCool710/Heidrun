@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown">%1$d von %2$d sichtbar</string>
     <string name="setting_events_hide_all">Alle ausblenden</string>
     <string name="setting_events_show_all">Alle einblenden</string>
-    <string name="setting_channel_events_own">Deine eigenen Nick-Änderungen und Kicks gegen dich werden immer angezeigt.</string>
+    <string name="setting_channel_events_own">Deine eigenen Beitritte und Nick-Änderungen und Kicks gegen dich werden immer angezeigt.</string>
     <string name="event_joins">Joins</string>
     <string name="event_parts">Parts</string>
     <string name="event_quits">Quits</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">Geprüfte Nachricht kopieren</string>
     <string name="setting_speech_event_kinds">Vorgelesene Ereignisse</string>
     <string name="setting_read_topic_join">Thema beim Betreten vorlesen</string>
-    <string name="setting_read_topic_join_desc">Das Thema eines Kanals und wer es gesetzt hat, werden beim Betreten vorgelesen, auch wenn Ereignisse sonst nicht vorgelesen werden.</string>
+    <string name="setting_read_topic_join_desc">Wenn du selbst einem Kanal beitrittst, werden sein Thema und wer es gesetzt hat vorgelesen, auch wenn Ereignisse sonst nicht vorgelesen werden. Nicht, solange „Thema beim Betreten ausblenden“ an ist.</string>
     <string name="script_game_badge">Spiel</string>
     <string name="setting_scripts_speak">Skripte dürfen sprechen</string>
     <string name="setting_scripts_speak_desc">Das speak eines Skripts sagt etwa „du bist dran“ über den Screenreader oder Heidruns Stimme, höchstens ein paar Zeilen auf einmal, solange Heidrun offen und Nicht stören aus ist.</string>

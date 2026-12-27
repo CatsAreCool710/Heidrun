@@ -48,6 +48,86 @@ class VmSpeechTest : VmTest() {
         assertTrue(said.toString(), said.none { "not here" in it })
     }
 
+    /** What's said as you type /join #new, and the server lets you in, with its topic and who set it. */
+    private fun saidOnJoining(settings: UiSettings.() -> UiSettings = { this }): List<String> {
+        // The server answers /join itself: the join, the topic, who set it, then who's there.
+        val h = app(network = { channel("#new", "alice", topic = "Be kind").topicBy = "alice" }, settings = settings)
+        h.join("#c", "alice")
+        h.look("#c")
+        h.newSpeech()
+        h.vm.sendInput("/join #new")
+        h.waitFor { h.buffer("#new")?.topic == "Be kind" && h.vm.state.value.nicklists[h.vm.bufKey(h.netId, "#new")].orEmpty().any { "alice" in it } }
+        h.hear(":srv NOTICE me :settled")
+        return h.newSpeech().filter { "settled" !in it }.also { h.close() }
+    }
+
+    @Test
+    fun joiningAChannelSaysSoThenItsTopicThenWhoSetIt() {
+        // As they start: joins and topic changes not read, which are other people's.
+        val said = saidOnJoining()
+        val joined = said.indexOfFirst { "Now talking on #new" in it }
+        val topic = said.indexOfFirst { "Be kind" in it }
+        val setBy = said.indexOfFirst { "set by alice" in it }
+        assertTrue(said.toString(), joined >= 0 && joined < topic && topic < setBy)
+    }
+
+    @Test
+    fun joiningAChannelSaysSoWithJoinsHidden() {
+        val said = saidOnJoining { copy(hideJoins = true) }
+        assertTrue(said.toString(), said.any { "Now talking on #new" in it })
+    }
+
+    @Test
+    fun joiningAChannelSaysNothingWithReadingAloudOff() =
+        assertEquals(emptyList<String>(), saidOnJoining { copy(readMessagesAloud = false) })
+
+    @Test
+    fun theTopicOnJoiningIsntReadWithItsSwitchOffOrHidden() {
+        val off = saidOnJoining { copy(readTopicOnJoin = false) }
+        assertTrue(off.toString(), off.any { "Now talking on #new" in it } && off.none { "Be kind" in it || "set by" in it })
+        val hidden = saidOnJoining { copy(hideTopicOnEntry = true) }
+        assertTrue(hidden.toString(), hidden.any { "Now talking on #new" in it } && hidden.none { "Be kind" in it || "set by" in it })
+    }
+
+    @Test
+    fun someoneElsesJoinStillWaitsForItsSwitch() {
+        val h = app()
+        h.join("#c", "alice")
+        h.look("#c")
+        h.newSpeech()
+        h.hear(":dave!d@h JOIN #c")
+        val said = h.newSpeech()
+        assertTrue(said.toString(), said.none { "dave" in it })
+    }
+
+    @Test
+    fun aChannelJoinedForYouSaysSoButNotItsTopic() {
+        // Joined by the network's own list or a bouncer: several can come at once.
+        val h = app()
+        h.join("#c", "alice")
+        h.look("#c")
+        h.newSpeech()
+        h.join("#c")
+        h.hear(":srv 332 me #c :A long topic")
+        val said = h.newSpeech()
+        assertTrue(said.toString(), said.any { "Now talking on #c" in it } && said.none { "A long topic" in it })
+    }
+
+    @Test
+    fun channelsJoinedElsewhereArentReadFromEveryBuffer() {
+        val h = app { copy(speechBuffers = BufferSounds.ALL) }
+        h.join("#c", "alice")
+        h.look("#c")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        // As after a reconnect, when a join you didn't ask for leaves the view where it is.
+        h.vm.runtimes[h.netId]!!.suppressAutoJoinSwitchUntilMs = Long.MAX_VALUE
+        h.newSpeech()
+        h.join("#d")
+        h.hear(":srv 332 me #d :Elsewhere")
+        val said = h.newSpeech()
+        assertTrue(said.toString(), said.none { "#d" in it })
+    }
+
     @Test
     fun withReadingAloudOffMessagesStayQuiet() {
         val h = app { copy(readMessagesAloud = false) }

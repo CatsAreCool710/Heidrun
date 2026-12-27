@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown" tools:ignore="PluralsCandidate">%1$d of %2$d shown</string>
     <string name="setting_events_hide_all">Hide all</string>
     <string name="setting_events_show_all">Show all</string>
-    <string name="setting_channel_events_own">Your own nick changes and kicks against you are always shown.</string>
+    <string name="setting_channel_events_own">Your own joins and nick changes, and kicks against you, are always shown.</string>
     <string name="event_joins">Joins</string>
     <string name="event_parts">Parts</string>
     <string name="event_quits">Quits</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">Copy the reviewed message</string>
     <string name="setting_speech_event_kinds">Events read aloud</string>
     <string name="setting_read_topic_join">Read the topic when you join</string>
-    <string name="setting_read_topic_join_desc">A channel\'s topic, and who set it, are read as you join, even when events aren\'t read aloud.</string>
+    <string name="setting_read_topic_join_desc">When you join a channel yourself, its topic and who set it are read, even when events aren\'t read aloud. They aren\'t while “Hide topic on entry” is on.</string>
     <string name="script_game_badge">Game</string>
     <string name="setting_scripts_speak">Scripts can speak</string>
     <string name="setting_scripts_speak_desc">A script\'s speak says things such as \"your turn\" through your screen reader or Heidrun\'s voice, a few lines at a time at most, while Heidrun is open and Do not disturb is off.</string>

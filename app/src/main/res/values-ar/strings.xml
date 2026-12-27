@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown">%1$d من %2$d ظاهرة</string>
     <string name="setting_events_hide_all">إخفاء الكل</string>
     <string name="setting_events_show_all">إظهار الكل</string>
-    <string name="setting_channel_events_own">تغييرات اسمك وطردك من القناة تظهر دائماً.</string>
+    <string name="setting_channel_events_own">انضمامك وتغييرات اسمك وطردك من القناة تظهر دائماً.</string>
     <string name="event_joins">الدخول</string>
     <string name="event_parts">المغادرة</string>
     <string name="event_quits">الخروج</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">نسخ الرسالة المراجَعة</string>
     <string name="setting_speech_event_kinds">الأحداث التي تُقرأ</string>
     <string name="setting_read_topic_join">قراءة الموضوع عند الانضمام</string>
-    <string name="setting_read_topic_join_desc">يُقرأ موضوع القناة ومن عيّنه عند انضمامك، حتى إن لم تُقرأ الأحداث.</string>
+    <string name="setting_read_topic_join_desc">عندما تنضم بنفسك إلى قناة، يُقرأ موضوعها ومن عيّنه، حتى إن لم تُقرأ الأحداث. ولا يُقرآن ما دام «إخفاء الموضوع عند الدخول» مفعّلاً.</string>
     <string name="script_game_badge">لعبة</string>
     <string name="setting_scripts_speak">يمكن للنصوص البرمجية التحدث</string>
     <string name="setting_scripts_speak_desc">يقول أمر speak في النص البرمجي أشياء مثل \"دورك\" عبر قارئ الشاشة أو صوت Heidrun، بضعة أسطر كحد أقصى، أثناء فتح Heidrun وإيقاف عدم الإزعاج.</string>

@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown">%2$d개 중 %1$d개 표시</string>
     <string name="setting_events_hide_all">모두 숨기기</string>
     <string name="setting_events_show_all">모두 표시</string>
-    <string name="setting_channel_events_own">내 닉네임 변경과 내가 강퇴된 경우는 항상 표시됩니다.</string>
+    <string name="setting_channel_events_own">내 참여와 닉네임 변경, 내가 강퇴된 경우는 항상 표시됩니다.</string>
     <string name="event_joins">입장</string>
     <string name="event_parts">퇴장</string>
     <string name="event_quits">종료</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">검토 중인 메시지 복사</string>
     <string name="setting_speech_event_kinds">소리 내어 읽을 이벤트</string>
     <string name="setting_read_topic_join">참여할 때 주제 읽기</string>
-    <string name="setting_read_topic_join_desc">채널에 참여하면 주제와 설정한 사람을 읽습니다. 이벤트를 읽지 않아도 읽습니다.</string>
+    <string name="setting_read_topic_join_desc">직접 채널에 참여하면 주제와 설정한 사람을 읽습니다. 이벤트를 읽지 않아도 읽습니다. “입장 시 주제 숨기기”가 켜져 있으면 읽지 않습니다.</string>
     <string name="script_game_badge">게임</string>
     <string name="setting_scripts_speak">스크립트가 말할 수 있음</string>
     <string name="setting_scripts_speak_desc">스크립트의 speak가 \"당신 차례\" 같은 말을 스크린 리더나 Heidrun 음성으로 말합니다. 한 번에 몇 줄까지, Heidrun이 열려 있고 방해 금지가 꺼져 있을 때만입니다.</string>

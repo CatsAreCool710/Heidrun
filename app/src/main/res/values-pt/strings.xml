@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown">%1$d de %2$d visíveis</string>
     <string name="setting_events_hide_all">Ocultar todos</string>
     <string name="setting_events_show_all">Mostrar todos</string>
-    <string name="setting_channel_events_own">Suas próprias mudanças de apelido e as expulsões que você recebe sempre aparecem.</string>
+    <string name="setting_channel_events_own">Suas próprias entradas e mudanças de apelido e as expulsões que você recebe sempre aparecem.</string>
     <string name="event_joins">Entradas</string>
     <string name="event_parts">Saídas</string>
     <string name="event_quits">Desconexões</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">Copiar a mensagem em revisão</string>
     <string name="setting_speech_event_kinds">Eventos lidos em voz alta</string>
     <string name="setting_read_topic_join">Ler o tópico ao entrar</string>
-    <string name="setting_read_topic_join_desc">O tópico de um canal e quem o definiu são lidos quando você entra, mesmo que os eventos não sejam lidos.</string>
+    <string name="setting_read_topic_join_desc">Quando você mesmo entra em um canal, o tópico e quem o definiu são lidos, mesmo que os eventos não sejam lidos. Não são lidos enquanto “Ocultar tópico ao entrar” estiver ativado.</string>
     <string name="script_game_badge">Jogo</string>
     <string name="setting_scripts_speak">Os scripts podem falar</string>
     <string name="setting_scripts_speak_desc">O speak de um script diz coisas como \"sua vez\" pelo leitor de tela ou pela voz do Heidrun, poucas linhas no máximo, enquanto o Heidrun estiver aberto e o Não perturbar desativado.</string>

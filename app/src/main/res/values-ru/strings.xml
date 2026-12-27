@@ -334,7 +334,7 @@
     <string name="setting_events_some_shown">Показано: %1$d из %2$d</string>
     <string name="setting_events_hide_all">Скрыть все</string>
     <string name="setting_events_show_all">Показать все</string>
-    <string name="setting_channel_events_own">Ваши смены ника и кики против вас всегда показываются.</string>
+    <string name="setting_channel_events_own">Ваши входы, смены ника и кики против вас всегда показываются.</string>
     <string name="event_joins">Входы</string>
     <string name="event_parts">Выходы</string>
     <string name="event_quits">Отключения</string>
@@ -578,7 +578,7 @@
     <string name="key_review_copy">Копировать просматриваемое сообщение</string>
     <string name="setting_speech_event_kinds">Читаемые вслух события</string>
     <string name="setting_read_topic_join">Читать тему при входе</string>
-    <string name="setting_read_topic_join_desc">Тема канала и кто её задал читаются при входе, даже если события вслух не читаются.</string>
+    <string name="setting_read_topic_join_desc">Когда вы сами входите на канал, читаются его тема и кто её задал, даже если события вслух не читаются. Не читаются, пока включено «Скрывать тему при входе».</string>
     <string name="script_game_badge">Игра</string>
     <string name="setting_scripts_speak">Скрипты могут говорить</string>
     <string name="setting_scripts_speak_desc">Команда speak скрипта произносит, например, «ваш ход» через программу чтения или голос Heidrun, не больше нескольких строк подряд, пока Heidrun открыт и «Не беспокоить» выключен.</string>

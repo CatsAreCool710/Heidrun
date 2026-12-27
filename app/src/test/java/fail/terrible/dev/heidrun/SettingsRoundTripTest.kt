@@ -293,6 +293,19 @@ class SettingsRoundTripTest {
         assertEquals("MEDIA", saved.getString("speechVolumeFollows"))
     }
 
+    /**
+     * Read the topic when you join started off until 1.9.10, and every save wrote it, so an off
+     * saved until then is what it started as, not a choice. One made since is kept.
+     */
+    @Test
+    fun readingTheTopicOnJoiningIsOnUnlessTurnedOffSinceItStartedOn() {
+        assertEquals(true, UiSettings().readTopicOnJoin)
+        assertEquals(true, SettingsJson.parseSettings("""{"readTopicOnJoin":false}""").readTopicOnJoin)
+        assertEquals(true, SettingsJson.parseSettings("""{"readTopicOnJoin":true}""").readTopicOnJoin)
+        val off = SettingsJson.toSettingsJson(UiSettings(readTopicOnJoin = false)).toString()
+        assertEquals(false, SettingsJson.parseSettings(off).readTopicOnJoin)
+    }
+
     @Test
     fun readingAloudWhenHeidrunIsntOpenIsOffInSettingsSavedBeforeIt() {
         // Off, and when on, mentions and private messages only, never on the lock screen.

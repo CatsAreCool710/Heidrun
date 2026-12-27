@@ -30,6 +30,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Choosing the same log folder again, after Heidrun lost access to it, could leave logs going to internal storage, with the warning still there, until Heidrun was restarted. The folder is tried again at once now, and the warning goes if it can be reached.
 - A file being received couldn't be cancelled, and never ended, while the storage it was being saved to was stuck. Cancelling ends it within a few seconds now, and one whose storage takes nothing for two minutes fails and says so.
 - Joining a channel wasn't read aloud: "Now talking on" waited for joins to be read, which start off, and even with them on it came before the channel opened. It's read now in the channel you're in, whenever messages are read aloud, and no longer leaves the channel you've just opened with an unread line.
+- With Hide topic on entry on, `/topic` showed nothing. It shows the topic now, and it's read aloud like any other reply from the server.
 
 ## [1.9.9] 2026-12-16
 ### Added

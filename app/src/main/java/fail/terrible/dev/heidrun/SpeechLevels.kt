@@ -156,7 +156,8 @@ internal fun speechLevelOf(
     "invite" -> SpeechLevel.INVITES
     "dcc" -> SpeechLevel.DCC
     // The server's reply shown in a channel too, such as an error: read as it is in the server buffer.
-    "server" -> SpeechLevel.CRAP
+    // So is the topic /topic asks for.
+    "server", "topicreply" -> SpeechLevel.CRAP
     else -> when {
         from == "DCC" || buffer.startsWith("DCCCHAT:") -> SpeechLevel.DCC
         from == "CLIENT" || from == "ERROR" || from == "AUTH" -> SpeechLevel.CLIENTNOTICES

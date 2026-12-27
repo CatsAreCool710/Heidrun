@@ -432,7 +432,7 @@ class IrcViewModel(
             java.util.concurrent.ConcurrentHashMap.newKeySet(),
         /**
          * Channels just joined, until their member list ends, which comes after the topic: true for
-         * one you asked for.
+         * one you asked for. A topic for any other channel answers /topic.
          */
         val entering: MutableMap<String, Boolean> = java.util.concurrent.ConcurrentHashMap(),
         // Until this time, self-JOINs we didn't explicitly request (the rejoin burst after a

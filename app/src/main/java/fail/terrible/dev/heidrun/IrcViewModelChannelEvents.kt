@@ -588,8 +588,8 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             // skipping it left the bar stale after a bouncer attach.
             setTopic(chanKey, ev.topic)
 
-            val topicKind = topicSpeechKind(netId, ev.channel)
-            if (!st0.settings.hideTopicOnEntry) {
+            val topicKind = topicSpeechKind(netId, ev.channel, ev.isHistory)
+            if (!st0.settings.hideTopicOnEntry || topicKind == "topicreply") {
                 // The topic line shown on joining, stamped locally. A replayed server-time
                 // tag would sort it into the scrollback and collide with the logged copy.
                 val topicText = ev.topic ?: ""
@@ -611,8 +611,8 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             val chanKey = resolveBufferKey(netId, ev.channel)
             ensureBuffer(chanKey)
 
-            val topicKind = topicSpeechKind(netId, ev.channel)
-            if (!st0.settings.hideTopicOnEntry) {
+            val topicKind = topicSpeechKind(netId, ev.channel, ev.isHistory)
+            if (!st0.settings.hideTopicOnEntry || topicKind == "topicreply") {
                 val whenStr = ev.setAtMs?.let {
                     try {
                         // In the phone's own way of writing a date and time.
@@ -757,7 +757,11 @@ private fun IrcViewModel.openOnJoin(netId: String, channel: String, chanKey: Str
 
 /**
  * What a topic from the server is, for reading aloud: topicjoin as you join [channel] yourself,
- * and otherwise topicauto.
+ * topicauto when it was joined for you, and otherwise topicreply, the answer to /topic.
  */
-private fun IrcViewModel.topicSpeechKind(netId: String, channel: String): String =
-    if (runtimes[netId]?.entering?.get(namesKeyFold(channel)) == true) "topicjoin" else "topicauto"
+private fun IrcViewModel.topicSpeechKind(netId: String, channel: String, isHistory: Boolean): String =
+    when (runtimes[netId]?.entering?.get(namesKeyFold(channel))) {
+        true -> "topicjoin"
+        false -> "topicauto"
+        null -> if (isHistory) "topicauto" else "topicreply"
+    }

@@ -1303,7 +1303,7 @@ internal fun IrcViewModel.append(
     multiline: Boolean = false,
     /**
      * Its kind for reading aloud, when where it lands doesn't say: join, part, quit, nick, topic,
-     * kick, mode, ownjoin, topicjoin or topicauto; notice, pubnotice or snotice;
+     * kick, mode, ownjoin, topicjoin, topicauto or topicreply; notice, pubnotice or snotice;
      * ctcp, wallops, invite or dcc.
      */
     speechKind: String? = null,

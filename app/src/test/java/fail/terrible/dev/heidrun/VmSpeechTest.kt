@@ -129,6 +129,20 @@ class VmSpeechTest : VmTest() {
     }
 
     @Test
+    fun askingForTheTopicReadsItWithTheSwitchOffAndHiddenOnEntry() {
+        val h = app { copy(readTopicOnJoin = false, hideTopicOnEntry = true) }
+        h.join("#c", "alice")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.look("#c")
+        h.vm.sendInput("/topic")
+        h.sent { it == "TOPIC #c" }
+        h.newSpeech()
+        h.hear(":srv 332 me #c :Be kind")
+        val said = h.newSpeech()
+        assertTrue(said.toString(), said.any { "Be kind" in it })
+    }
+
+    @Test
     fun withReadingAloudOffMessagesStayQuiet() {
         val h = app { copy(readMessagesAloud = false) }
         h.join("#c", "alice")

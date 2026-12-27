@@ -3777,6 +3777,9 @@
     <string name="setting_auto_away_message">離席メッセージ</string>
     <string name="setting_auto_away_bouncers">バウンサー接続でも有効にする</string>
     <string name="setting_auto_away_bouncers_desc">クライアントが接続していないとき、通常はバウンサー自身が離席中にするため、既定ではオフです。</string>
+    <string name="irc_group_away">離席</string>
+    <string name="setting_back_when_you_talk">発言したら在席に戻す</string>
+    <string name="setting_back_when_you_talk_desc">離席中にメッセージ、アクション、返信を送ると、先に在席に戻します。/msg などのコマンドでは離席のままです。おやすみモードによる離席は、それが終わるまで続きます。</string>
     <string name="auto_away_default">離席中 (自動)</string>
     <string name="setting_theme_colour">アクセントカラー</string>
     <string name="theme_colour_default">Heidrun ブルー</string>

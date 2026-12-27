@@ -3777,6 +3777,9 @@
     <string name="setting_auto_away_message">رسالة الغياب</string>
     <string name="setting_auto_away_bouncers">على اتصالات الـ bouncer أيضًا</string>
     <string name="setting_auto_away_bouncers_desc">متوقف افتراضيًا، لأن الـ bouncer يضعك عادة في حالة غياب بنفسه عندما لا يكون أي عميل متصلًا.</string>
+    <string name="irc_group_away">الغياب</string>
+    <string name="setting_back_when_you_talk">إلغاء غيابي عندما أتحدث</string>
+    <string name="setting_back_when_you_talk_desc">إذا كنت غائبًا وأرسلت رسالة أو فعلًا أو ردًا، يُلغى غيابك أولًا. الأوامر مثل ‎/msg لا تلغيه، والغياب الذي يضبطه وضع عدم الإزعاج يستمر حتى ينتهي.</string>
     <string name="auto_away_default">غائب (تلقائي)</string>
     <string name="setting_theme_colour">لون التمييز</string>
     <string name="theme_colour_default">أزرق Heidrun</string>

@@ -3777,6 +3777,9 @@
     <string name="setting_auto_away_message">Message d’absence</string>
     <string name="setting_auto_away_bouncers">Aussi sur les connexions bouncer</string>
     <string name="setting_auto_away_bouncers_desc">Désactivé par défaut, car un bouncer vous marque généralement absent lui-même quand aucun client n’est connecté.</string>
+    <string name="irc_group_away">Absence</string>
+    <string name="setting_back_when_you_talk">Me marquer de retour quand je parle</string>
+    <string name="setting_back_when_you_talk_desc">Si vous êtes absent et envoyez un message, une action ou une réponse, vous êtes d’abord marqué de retour. Les commandes comme /msg vous laissent absent, et l’absence définie par Ne pas déranger dure jusqu’à sa fin.</string>
     <string name="auto_away_default">Absent (auto)</string>
     <string name="setting_theme_colour">Couleur d’accent</string>
     <string name="theme_colour_default">Bleu Heidrun</string>

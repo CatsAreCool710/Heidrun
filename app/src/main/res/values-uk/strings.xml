@@ -3777,6 +3777,9 @@
     <string name="setting_auto_away_message">Повідомлення про відсутність</string>
     <string name="setting_auto_away_bouncers">Також для з’єднань через баунсер</string>
     <string name="setting_auto_away_bouncers_desc">Типово вимкнено, бо баунсер зазвичай сам позначає вас відсутнім, коли жоден клієнт не під’єднаний.</string>
+    <string name="irc_group_away">Відсутність</string>
+    <string name="setting_back_when_you_talk">Знімати позначку відсутності, коли я пишу</string>
+    <string name="setting_back_when_you_talk_desc">Якщо ви відсутні й надсилаєте повідомлення, дію чи відповідь, спершу позначка відсутності знімається. Команди на кшталт /msg її не знімають, а позначка від режиму «Не турбувати» діє до його завершення.</string>
     <string name="auto_away_default">Відсутній (авто)</string>
     <string name="setting_theme_colour">Колір акценту</string>
     <string name="theme_colour_default">Синій Heidrun</string>

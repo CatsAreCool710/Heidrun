@@ -3777,6 +3777,9 @@
     <string name="setting_auto_away_message">Abwesenheitsnachricht</string>
     <string name="setting_auto_away_bouncers">Auch bei Bouncer-Verbindungen</string>
     <string name="setting_auto_away_bouncers_desc">Standardmäßig aus, da ein Bouncer dich meist selbst als abwesend markiert, wenn kein Client verbunden ist.</string>
+    <string name="irc_group_away">Abwesenheit</string>
+    <string name="setting_back_when_you_talk">Mich zurückmelden, wenn ich schreibe</string>
+    <string name="setting_back_when_you_talk_desc">Wenn du abwesend bist und eine Nachricht, eine Aktion oder eine Antwort sendest, wirst du zuerst als wieder da markiert. Befehle wie /msg lassen dich abwesend, und die Abwesenheit durch „Nicht stören“ gilt, bis es endet.</string>
     <string name="auto_away_default">Abwesend (automatisch)</string>
     <string name="setting_theme_colour">Akzentfarbe</string>
     <string name="theme_colour_default">Heidrun-Blau</string>

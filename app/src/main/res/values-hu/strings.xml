@@ -3777,6 +3777,9 @@
     <string name="setting_auto_away_message">Távolléti üzenet</string>
     <string name="setting_auto_away_bouncers">Bouncer-kapcsolatoknál is</string>
     <string name="setting_auto_away_bouncers_desc">Alapból ki van kapcsolva, mert a bouncer általában magától távollévőnek jelöl, amikor nincs csatlakozott kliens.</string>
+    <string name="irc_group_away">Távollét</string>
+    <string name="setting_back_when_you_talk">Visszajelölés, amikor írok</string>
+    <string name="setting_back_when_you_talk_desc">Ha távol vagy, és üzenetet, műveletet vagy választ küldesz, előbb visszajelöl. Az olyan parancsok, mint a /msg, távol hagynak, a Ne zavarjanak által beállított távollét pedig annak végéig tart.</string>
     <string name="auto_away_default">Távol (automatikus)</string>
     <string name="setting_theme_colour">Kiemelőszín</string>
     <string name="theme_colour_default">Heidrun kék</string>

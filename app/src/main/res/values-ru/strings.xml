@@ -3777,6 +3777,9 @@
     <string name="setting_auto_away_message">Сообщение об отсутствии</string>
     <string name="setting_auto_away_bouncers">Также для подключений через баунсер</string>
     <string name="setting_auto_away_bouncers_desc">По умолчанию выключено, так как баунсер обычно сам отмечает вас отошедшим, когда клиенты не подключены.</string>
+    <string name="irc_group_away">Отсутствие</string>
+    <string name="setting_back_when_you_talk">Снимать отметку об отсутствии, когда я пишу</string>
+    <string name="setting_back_when_you_talk_desc">Если вы отошли и отправляете сообщение, действие или ответ, отметка об отсутствии сначала снимается. Команды вроде /msg её не снимают, а отметка от режима «Не беспокоить» действует до его окончания.</string>
     <string name="auto_away_default">Отошёл (авто)</string>
     <string name="setting_theme_colour">Акцентный цвет</string>
     <string name="theme_colour_default">Синий Heidrun</string>

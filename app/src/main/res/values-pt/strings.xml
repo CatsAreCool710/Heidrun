@@ -3777,6 +3777,9 @@
     <string name="setting_auto_away_message">Mensagem de ausência</string>
     <string name="setting_auto_away_bouncers">Também em conexões com bouncer</string>
     <string name="setting_auto_away_bouncers_desc">Desativado por padrão, porque um bouncer normalmente marca você como ausente sozinho quando não há nenhum cliente conectado.</string>
+    <string name="irc_group_away">Ausência</string>
+    <string name="setting_back_when_you_talk">Marcar minha volta quando eu falar</string>
+    <string name="setting_back_when_you_talk_desc">Se você estiver ausente e enviar uma mensagem, uma ação ou uma resposta, sua volta é marcada antes. Comandos como /msg mantêm você ausente, e a ausência definida por Não perturbar dura até ele terminar.</string>
     <string name="auto_away_default">Ausente (auto)</string>
     <string name="setting_theme_colour">Cor de destaque</string>
     <string name="theme_colour_default">Azul Heidrun</string>

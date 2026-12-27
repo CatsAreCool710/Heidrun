@@ -66,6 +66,7 @@ internal fun IrcViewModel.awayFor(netId: String, nick: String, nowMs: Long = ser
 internal fun IrcViewModel.forgetOwnAway(netId: String) {
     awayMessages.remove(netId)
     ownAwaySince.remove(netId)
+    awayByCommand.remove(netId)
 }
 
 /** True when [nick] is a member of any channel tracked on [netId]. */

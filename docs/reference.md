@@ -229,6 +229,7 @@ What the server tells everyone, as opposed to the server notices for IRC operato
 - **Rejoin on kick**: off by default. Rejoins a channel after you're kicked. A second kick from the same channel within 60 seconds isn't rejoined.
 - **Regain primary nick**: off by default. If your nick was taken when you connected, keeps trying to get it back: at once when whoever has it quits or changes nick, and every 30 seconds until then, without messages for each try. It stops when you change nick yourself, or when the server won't let you change nick, as while you're banned on a channel. NickServ isn't asked; to free your nick from an old session, use `/ns GHOST nick` or `/ns RECOVER nick`, depending on the network's services. Not through a bouncer, which keeps the nick itself.
 - **Auto-away**: off by default. Marks you away after Heidrun has been in the background for a while, and back when you return. An away status you set yourself is left alone. Once it's on, these show below it: **Minutes in the background**, 10 by default, from 1 to 240; **Away message**, "Away (auto)" when left blank, which takes [variables](#variables); and **Also on bouncer connections**, off by default, because a bouncer usually marks you away itself.
+- **Mark me back when I talk**: off by default. If you're away and send a message, an action or a reply, from a notification too, you're marked back first. A command such as `/msg` leaves you away, and so does writing to a service, such as NickServ. Away set by Do not disturb lasts until it ends.
 
 ### Push and bouncers
 

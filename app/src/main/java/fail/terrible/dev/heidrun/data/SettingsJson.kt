@@ -502,6 +502,7 @@ internal object SettingsJson {
                     autoMinutes = o.optInt("autoAwayMinutes", 10).coerceIn(1, 240),
                     autoMessage = o.optString("autoAwayMessage", ""),
                     autoOnBouncers = o.optBoolean("autoAwayOnBouncers", false),
+                    backWhenTalking = o.optBoolean("backWhenYouTalk", false),
                 ),
                 commandAliases = (o.optJSONObject("commandAliases")?.let { ao ->
                     buildMap {
@@ -806,6 +807,7 @@ internal object SettingsJson {
         o.put("autoAwayMinutes", s.away.autoMinutes)
         o.put("autoAwayMessage", s.away.autoMessage)
         o.put("autoAwayOnBouncers", s.away.autoOnBouncers)
+        o.put("backWhenYouTalk", s.away.backWhenTalking)
         o.put("aliasDefaultsSeen", JSONArray(s.aliasDefaultsSeen.sorted()))
         o.put("commandAliases", JSONObject().apply {
             s.commandAliases.forEach { (k, v) -> put(k, v) }

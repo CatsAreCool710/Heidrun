@@ -971,6 +971,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 }
                 val target = bufferName
                 if (otrHoldsBack(netId, currentKey, target)) return
+                if (fromUser) backByTalking(netId, target, c)
                 // Route through ctcp() so privmsg()'s E2E hook gets to encrypt
                 // the ACTION body when a per-target key is configured. Direct
                 // c.sendRaw("PRIVMSG …") would bypass that hook and ship the
@@ -1373,6 +1374,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     val chan = arg1?.takeIf { isChannelOnNet(netId, it) } ?: bufferName.takeIf { it != "*server*" }
                     chan?.let { ownParts.add(resolveBufferKey(netId, it)) }
                 }
+                if (cmd == "away") awayByCommand.add(netId) else if (cmd == "back") awayByCommand.remove(netId)
                 // Let the IRC client handle it
                 c.handleSlashCommand(cmdLine, bufferName)
                 return
@@ -1430,6 +1432,8 @@ private suspend fun IrcViewModel.runSingleInput(
             return
         }
     }
+
+    if (fromUser) backByTalking(netId, bufferName, c)
 
     // All in capitals, as Caps Lock left on writes: said as it goes, so it can be put right.
     if (fromUser && st.settings.capsLockCheck && looksLikeCapsLock(textBody)) {

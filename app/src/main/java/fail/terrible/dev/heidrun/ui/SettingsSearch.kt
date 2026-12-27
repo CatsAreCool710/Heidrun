@@ -565,6 +565,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "links url own collect"),
     SettingsSearchEntry(R.string.setting_auto_away_bouncers, SettingsCategory.IRC,
         descRes = R.string.setting_auto_away_bouncers_desc, keywords = "away auto bouncer znc soju"),
+    SettingsSearchEntry(R.string.setting_back_when_you_talk, SettingsCategory.IRC,
+        descRes = R.string.setting_back_when_you_talk_desc, keywords = "away back return talk message unmark"),
     SettingsSearchEntry(R.string.setting_znc_autoload_push, SettingsCategory.IRC,
         descRes = R.string.setting_znc_autoload_push_desc, keywords = "znc push module load"),
     SettingsSearchEntry(R.string.setting_znc_autoload_cp, SettingsCategory.IRC,

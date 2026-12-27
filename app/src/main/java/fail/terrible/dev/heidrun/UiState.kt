@@ -310,6 +310,8 @@ data class AwayChoices(
     val autoMessage: String = "",
     /** Also set auto-away on bouncer connections. */
     val autoOnBouncers: Boolean = false,
+    /** Mark back as you send a message, an action or a reply, except when away for Do not disturb. */
+    val backWhenTalking: Boolean = false,
 )
 
 /**

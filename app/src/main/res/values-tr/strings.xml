@@ -3777,6 +3777,9 @@
     <string name="setting_auto_away_message">Uzakta mesajı</string>
     <string name="setting_auto_away_bouncers">Bouncer bağlantılarında da</string>
     <string name="setting_auto_away_bouncers_desc">Varsayılan olarak kapalı, çünkü bouncer genellikle bağlı istemci yokken sizi kendisi uzakta olarak işaretler.</string>
+    <string name="irc_group_away">Uzakta</string>
+    <string name="setting_back_when_you_talk">Yazdığımda beni geri döndü olarak işaretle</string>
+    <string name="setting_back_when_you_talk_desc">Uzaktayken bir mesaj, eylem veya yanıt gönderirseniz önce geri döndü olarak işaretlenirsiniz. /msg gibi komutlar sizi uzakta bırakır; Rahatsız etmeyin ile ayarlanan uzakta durumu ise o bitene kadar sürer.</string>
     <string name="auto_away_default">Uzakta (otomatik)</string>
     <string name="setting_theme_colour">Vurgu rengi</string>
     <string name="theme_colour_default">Heidrun mavisi</string>

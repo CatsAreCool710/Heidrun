@@ -3777,6 +3777,9 @@
     <string name="setting_auto_away_message">离开消息</string>
     <string name="setting_auto_away_bouncers">也用于 bouncer 连接</string>
     <string name="setting_auto_away_bouncers_desc">默认关闭，因为没有客户端连接时，bouncer 通常会自行将你标记为离开。</string>
+    <string name="irc_group_away">离开</string>
+    <string name="setting_back_when_you_talk">我发言时标记为返回</string>
+    <string name="setting_back_when_you_talk_desc">如果你处于离开状态并发送消息、动作或回复，会先将你标记为返回。/msg 等命令不会改变离开状态，由勿扰设置的离开状态会持续到勿扰结束。</string>
     <string name="auto_away_default">离开（自动）</string>
     <string name="setting_theme_colour">强调色</string>
     <string name="theme_colour_default">Heidrun 蓝</string>

@@ -3765,6 +3765,9 @@
     <string name="setting_auto_away_message">Away message</string>
     <string name="setting_auto_away_bouncers">Also on bouncer connections</string>
     <string name="setting_auto_away_bouncers_desc">Off by default, since a bouncer usually marks you away itself when no client is connected.</string>
+    <string name="irc_group_away">Away</string>
+    <string name="setting_back_when_you_talk">Mark me back when I talk</string>
+    <string name="setting_back_when_you_talk_desc">If you\'re away and send a message, an action or a reply, you\'re marked back first. Commands such as /msg leave you away, and away set by Do not disturb lasts until it ends.</string>
     <string name="auto_away_default">Away (auto)</string>
     <string name="setting_theme_colour">Accent colour</string>
     <string name="theme_colour_default">Heidrun blue</string>

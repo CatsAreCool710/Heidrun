@@ -122,6 +122,8 @@ class IrcViewModel(
     internal val ownAwaySince: MutableMap<String, Long> =
         java.util.concurrent.ConcurrentHashMap()
 
+    /** Networks marked away with /away, by you or a script. */
+    internal val awayByCommand: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Networks marked away by auto-away, which are the only ones it marks back. */
     internal val autoAwayNets: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Waits out the background delay before auto-away. */
@@ -1670,6 +1672,7 @@ class IrcViewModel(
                 keepFailedReply(networkId, buffer, typed)
                 return@launch
             }
+            backByTalking(networkId, buffer, client)
             val myNick = _state.value.connections[networkId]?.myNick ?: _state.value.myNick
 
             // draft/reply is a client-only tag ("+draft/reply")

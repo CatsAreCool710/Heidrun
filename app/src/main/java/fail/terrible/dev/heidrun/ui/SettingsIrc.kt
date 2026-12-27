@@ -199,6 +199,7 @@ item(key = "set_58") {
         )
     }
 }
+item(key = "irc_hdr_away") { SettingsSubheading(stringResource(R.string.irc_group_away)) }
 item(key = "set_50") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_auto_away), s.away.auto, description = stringResource(R.string.setting_auto_away_desc), modifier = Modifier.settingTarget("set_50"), reveals = true) {
@@ -226,6 +227,11 @@ item(key = "set_50") {
             onUpdate { copy(away = away.copy(autoOnBouncers = !away.autoOnBouncers)) }
         }
         }
+    }
+}
+item(key = "back_when_you_talk") {
+    SettingToggle(stringResource(R.string.setting_back_when_you_talk), s.away.backWhenTalking, description = stringResource(R.string.setting_back_when_you_talk_desc)) {
+        onUpdate { copy(away = away.copy(backWhenTalking = !away.backWhenTalking)) }
     }
 }
 item(key = "irc_hdr_push") { SettingsSubheading(stringResource(R.string.irc_group_push)) }

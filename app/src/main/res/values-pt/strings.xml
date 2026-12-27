@@ -3782,6 +3782,13 @@
     <string name="setting_back_when_you_talk_desc">Se você estiver ausente e enviar uma mensagem, uma ação ou uma resposta, sua volta é marcada antes. Comandos como /msg mantêm você ausente, e a ausência definida por Não perturbar dura até ele terminar.</string>
     <string name="setting_away_reply">Responder a mensagens privadas enquanto estou ausente</string>
     <string name="setting_away_reply_desc">Quem escreve para você em privado recebe sua mensagem de ausência uma vez, como notice, até você voltar. Serviços e bots não recebem.</string>
+    <string name="setting_away_reply_again">Minutos até responder a alguém de novo</string>
+    <string name="setting_away_reply_again_hint">0 para responder a cada pessoa uma vez até eu voltar.</string>
+    <string name="setting_away_reply_max">Máximo de pessoas respondidas de uma vez</string>
+    <string name="setting_away_reply_max_hint">As demais são respondidas na próxima mensagem delas.</string>
+    <string name="setting_away_reply_seconds">Contadas em quantos segundos</string>
+    <string name="setting_away_reply_age">Mensagem mais antiga a responder, em minutos</string>
+    <string name="setting_away_reply_age_hint">As mais antigas, como as guardadas por um bouncer, não recebem resposta.</string>
     <string name="away_reply">Não estou no momento: %1$s</string>
     <string name="away_reply_plain">Não estou no momento.</string>
     <string name="vm_away_reply_sent">%1$s já sabe que você está ausente.</string>

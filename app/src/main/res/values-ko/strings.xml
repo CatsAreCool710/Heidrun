@@ -3782,6 +3782,13 @@
     <string name="setting_back_when_you_talk_desc">자리 비움 상태에서 메시지, 동작, 답장을 보내면 먼저 복귀로 표시합니다. /msg 같은 명령은 자리 비움을 유지하며, 방해 금지로 설정된 자리 비움은 방해 금지가 끝날 때까지 유지됩니다.</string>
     <string name="setting_away_reply">자리를 비운 동안 개인 메시지에 답하기</string>
     <string name="setting_away_reply_desc">개인 메시지를 보낸 사람마다 돌아올 때까지 한 번씩 자리 비움 메시지를 notice로 보냅니다. 서비스와 봇에는 보내지 않습니다.</string>
+    <string name="setting_away_reply_again">같은 사람에게 다시 답하기까지의 시간(분)</string>
+    <string name="setting_away_reply_again_hint">0이면 돌아올 때까지 한 사람에게 한 번만 답합니다.</string>
+    <string name="setting_away_reply_max">한 번에 답할 최대 인원</string>
+    <string name="setting_away_reply_max_hint">나머지는 다음 메시지를 보낼 때 답합니다.</string>
+    <string name="setting_away_reply_seconds">인원을 세는 시간(초)</string>
+    <string name="setting_away_reply_age">답할 가장 오래된 메시지(분)</string>
+    <string name="setting_away_reply_age_hint">바운서가 보관한 것처럼 더 오래된 메시지에는 답하지 않습니다.</string>
     <string name="away_reply">지금 자리를 비웠습니다: %1$s</string>
     <string name="away_reply_plain">지금 자리를 비웠습니다.</string>
     <string name="vm_away_reply_sent">%1$s에게 자리 비움을 알렸습니다.</string>

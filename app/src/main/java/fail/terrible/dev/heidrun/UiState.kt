@@ -314,6 +314,13 @@ data class AwayChoices(
     val backWhenTalking: Boolean = false,
     /** While away, answer each person's first private message with the away message. */
     val reply: Boolean = false,
+    /** Minutes before someone's answered again; 0 for once until you're back. */
+    val replyAgainMinutes: Int = 0,
+    /** The most people answered in [replySeconds], so a flood of private messages doesn't make us flood the server. */
+    val replyMax: Int = 4,
+    val replySeconds: Int = 10,
+    /** Messages older than this many minutes get no answer. */
+    val replyAgeMinutes: Int = 5,
     /** Minutes before a channel told you're away, as its own settings choose, is told again; 0 for no limit. */
     val toldGapMinutes: Int = 5,
 )

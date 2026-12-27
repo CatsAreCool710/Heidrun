@@ -3782,6 +3782,13 @@
     <string name="setting_back_when_you_talk_desc">إذا كنت غائبًا وأرسلت رسالة أو فعلًا أو ردًا، يُلغى غيابك أولًا. الأوامر مثل ‎/msg لا تلغيه، والغياب الذي يضبطه وضع عدم الإزعاج يستمر حتى ينتهي.</string>
     <string name="setting_away_reply">الرد على الرسائل الخاصة أثناء غيابي</string>
     <string name="setting_away_reply_desc">كل من يراسلك على الخاص يتلقى رسالة غيابك مرة واحدة، كإشعار notice، حتى تعود. لا تتلقاها الخدمات والبوتات.</string>
+    <string name="setting_away_reply_again">الدقائق قبل الرد على الشخص مرة أخرى</string>
+    <string name="setting_away_reply_again_hint">0 للرد على كل شخص مرة واحدة حتى أعود.</string>
+    <string name="setting_away_reply_max">أكثر عدد من الأشخاص يُرد عليهم دفعة واحدة</string>
+    <string name="setting_away_reply_max_hint">يُرد على الباقين عند رسالتهم التالية.</string>
+    <string name="setting_away_reply_seconds">يُحسب خلال كم ثانية</string>
+    <string name="setting_away_reply_age">أقدم رسالة يُرد عليها، بالدقائق</string>
+    <string name="setting_away_reply_age_hint">الرسائل الأقدم، مثل التي احتفظ بها الباونسر، لا يُرد عليها.</string>
     <string name="away_reply">أنا غير متواجد الآن: %1$s</string>
     <string name="away_reply_plain">أنا غير متواجد الآن.</string>
     <string name="vm_away_reply_sent">أُبلغ %1$s بأنك غائب.</string>

@@ -3782,6 +3782,13 @@
     <string name="setting_back_when_you_talk_desc">Jeśli masz status nieobecności i wyślesz wiadomość, akcję lub odpowiedź, najpierw zostanie oznaczony twój powrót. Polecenia takie jak /msg tego nie robią, a nieobecność ustawiona przez Nie przeszkadzać trwa do jego końca.</string>
     <string name="setting_away_reply">Odpowiadaj na prywatne wiadomości podczas mojej nieobecności</string>
     <string name="setting_away_reply_desc">Każdy, kto napisze do ciebie prywatnie, dostanie raz twoją wiadomość o nieobecności, jako notice, do twojego powrotu. Usługi i boty jej nie dostają.</string>
+    <string name="setting_away_reply_again">Po ilu minutach można znów odpowiedzieć tej samej osobie</string>
+    <string name="setting_away_reply_again_hint">0, aby odpowiedzieć każdej osobie raz do mojego powrotu.</string>
+    <string name="setting_away_reply_max">Ilu osobom najwyżej odpowiadać naraz</string>
+    <string name="setting_away_reply_max_hint">Pozostałe dostaną odpowiedź przy następnej wiadomości.</string>
+    <string name="setting_away_reply_seconds">Liczone w ciągu ilu sekund</string>
+    <string name="setting_away_reply_age">Najstarsza wiadomość, na którą odpowiadać, w minutach</string>
+    <string name="setting_away_reply_age_hint">Starsze, np. przechowane przez bouncer, nie dostają odpowiedzi.</string>
     <string name="away_reply">Nie ma mnie teraz: %1$s</string>
     <string name="away_reply_plain">Nie ma mnie teraz.</string>
     <string name="vm_away_reply_sent">%1$s już wie o twojej nieobecności.</string>

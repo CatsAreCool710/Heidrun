@@ -3782,6 +3782,13 @@
     <string name="setting_back_when_you_talk_desc">離席中にメッセージ、アクション、返信を送ると、先に在席に戻します。/msg などのコマンドでは離席のままです。おやすみモードによる離席は、それが終わるまで続きます。</string>
     <string name="setting_away_reply">離席中のプライベートメッセージに返答する</string>
     <string name="setting_away_reply_desc">プライベートで話しかけてきた人に、戻るまでの間に一度だけ、離席メッセージを notice で送ります。サービスやボットには送りません。</string>
+    <string name="setting_away_reply_again">同じ人に再び返信するまでの分数</string>
+    <string name="setting_away_reply_again_hint">0 にすると、戻るまで一人に一度だけ返信します。</string>
+    <string name="setting_away_reply_max">一度に返信する最大人数</string>
+    <string name="setting_away_reply_max_hint">残りの人には次のメッセージで返信します。</string>
+    <string name="setting_away_reply_seconds">何秒間で数えるか</string>
+    <string name="setting_away_reply_age">返信する最も古いメッセージ（分）</string>
+    <string name="setting_away_reply_age_hint">バウンサーが保存していたものなど、これより古いものには返信しません。</string>
     <string name="away_reply">ただいま離席中です: %1$s</string>
     <string name="away_reply_plain">ただいま離席中です。</string>
     <string name="vm_away_reply_sent">%1$s に離席中と伝えました。</string>

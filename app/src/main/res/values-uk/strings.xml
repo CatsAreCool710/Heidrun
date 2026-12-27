@@ -3782,6 +3782,13 @@
     <string name="setting_back_when_you_talk_desc">Якщо ви відсутні й надсилаєте повідомлення, дію чи відповідь, спершу позначка відсутності знімається. Команди на кшталт /msg її не знімають, а позначка від режиму «Не турбувати» діє до його завершення.</string>
     <string name="setting_away_reply">Відповідати на приватні повідомлення, поки мене немає</string>
     <string name="setting_away_reply_desc">Кожен, хто напише вам приватно, один раз отримає ваше повідомлення про відсутність у вигляді notice, доки ви не повернетеся. Сервісам і ботам воно не надсилається.</string>
+    <string name="setting_away_reply_again">Через скільки хвилин знову відповідати тій самій людині</string>
+    <string name="setting_away_reply_again_hint">0 — відповідати кожному один раз, доки я не повернуся.</string>
+    <string name="setting_away_reply_max">Скільком людям відповідати одразу, не більше</string>
+    <string name="setting_away_reply_max_hint">Решта отримають відповідь на наступне повідомлення.</string>
+    <string name="setting_away_reply_seconds">За скільки секунд рахувати</string>
+    <string name="setting_away_reply_age">Найдавніше повідомлення, на яке відповідати, у хвилинах</string>
+    <string name="setting_away_reply_age_hint">На давніші, наприклад збережені баунсером, відповіді не буде.</string>
     <string name="away_reply">Мене зараз немає: %1$s</string>
     <string name="away_reply_plain">Мене зараз немає.</string>
     <string name="vm_away_reply_sent">%1$s тепер знає, що вас немає.</string>

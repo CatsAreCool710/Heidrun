@@ -83,6 +83,35 @@ class VmAwayReplyTest : VmTest() {
         assertEquals("NOTICE p9 :I'm away: lunch", h.notices().last())
     }
 
+    private fun later(seconds: Long) = org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(seconds))
+
+    @Test
+    fun theLimitsAreYours() {
+        val h = awayApp { copy(away = AwayChoices(reply = true, replyAgainMinutes = 30, replyMax = 2, replySeconds = 60)) }
+        for (n in listOf("bob", "carol", "dave")) h.hear(":$n!u@h PRIVMSG me :hi")
+        assertEquals(2, h.notices().size)
+        later(50)
+        h.hear(":dave!u@h PRIVMSG me :hi")
+        assertEquals(2, h.notices().size)
+        later(11)
+        h.hear(":dave!u@h PRIVMSG me :hi")
+        h.hear(":bob!u@h PRIVMSG me :still away?")
+        assertEquals(listOf("NOTICE dave :I'm away: lunch"), h.notices().drop(2))
+        later(30 * 60)
+        h.hear(":bob!u@h PRIVMSG me :and now?")
+        assertEquals("NOTICE bob :I'm away: lunch", h.notices().last())
+    }
+
+    @Test
+    fun anOldMessageIsntAnswered() {
+        val h = awayApp()
+        fun sent(minutesAgo: Long) = java.time.Instant.ofEpochMilli(System.currentTimeMillis() - minutesAgo * 60_000L).toString()
+        h.hear("@time=${sent(8)} :bob!b@h PRIVMSG me :hi")
+        assertEquals(emptyList<String>(), h.notices())
+        h.hear("@time=${sent(3)} :bob!b@h PRIVMSG me :hi")
+        assertEquals(listOf("NOTICE bob :I'm away: lunch"), h.notices())
+    }
+
     @Test
     fun offByDefaultAndSilentWhenYoureHere() {
         val off = awayApp { this }

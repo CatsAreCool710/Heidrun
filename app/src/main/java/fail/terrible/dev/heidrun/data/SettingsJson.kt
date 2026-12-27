@@ -504,6 +504,10 @@ internal object SettingsJson {
                     autoOnBouncers = o.optBoolean("autoAwayOnBouncers", false),
                     backWhenTalking = o.optBoolean("backWhenYouTalk", false),
                     reply = o.optBoolean("awayReply", false),
+                    replyAgainMinutes = o.optInt("awayReplyAgainMinutes", 0).coerceIn(0, 1440),
+                    replyMax = o.optInt("awayReplyMax", 4).coerceIn(1, 20),
+                    replySeconds = o.optInt("awayReplySeconds", 10).coerceIn(5, 300),
+                    replyAgeMinutes = o.optInt("awayReplyAgeMinutes", 5).coerceIn(1, 1440),
                     toldGapMinutes = o.optInt("awayToldGapMinutes", 5).coerceIn(0, 1440),
                 ),
                 commandAliases = (o.optJSONObject("commandAliases")?.let { ao ->
@@ -811,6 +815,10 @@ internal object SettingsJson {
         o.put("autoAwayOnBouncers", s.away.autoOnBouncers)
         o.put("backWhenYouTalk", s.away.backWhenTalking)
         o.put("awayReply", s.away.reply)
+        o.put("awayReplyAgainMinutes", s.away.replyAgainMinutes)
+        o.put("awayReplyMax", s.away.replyMax)
+        o.put("awayReplySeconds", s.away.replySeconds)
+        o.put("awayReplyAgeMinutes", s.away.replyAgeMinutes)
         o.put("awayToldGapMinutes", s.away.toldGapMinutes)
         o.put("aliasDefaultsSeen", JSONArray(s.aliasDefaultsSeen.sorted()))
         o.put("commandAliases", JSONObject().apply {

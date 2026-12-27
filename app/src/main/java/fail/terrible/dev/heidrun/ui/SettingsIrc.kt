@@ -235,8 +235,40 @@ item(key = "back_when_you_talk") {
     }
 }
 item(key = "away_reply") {
-    SettingToggle(stringResource(R.string.setting_away_reply), s.away.reply, description = stringResource(R.string.setting_away_reply_desc)) {
-        onUpdate { copy(away = away.copy(reply = !away.reply)) }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SettingToggle(stringResource(R.string.setting_away_reply), s.away.reply, description = stringResource(R.string.setting_away_reply_desc), modifier = Modifier.settingTarget("away_reply"), reveals = true) {
+            onUpdate { copy(away = away.copy(reply = !away.reply)) }
+        }
+        // Its own settings, shown with it on.
+        if (s.away.reply) {
+            KitNumberField(
+                value = s.away.replyAgainMinutes,
+                range = 0..1440,
+                onCommit = { n -> onUpdate { copy(away = away.copy(replyAgainMinutes = n)) } },
+                label = stringResource(R.string.setting_away_reply_again),
+                hint = stringResource(R.string.setting_away_reply_again_hint),
+            )
+            KitNumberField(
+                value = s.away.replyMax,
+                range = 1..20,
+                onCommit = { n -> onUpdate { copy(away = away.copy(replyMax = n)) } },
+                label = stringResource(R.string.setting_away_reply_max),
+                hint = stringResource(R.string.setting_away_reply_max_hint),
+            )
+            KitNumberField(
+                value = s.away.replySeconds,
+                range = 5..300,
+                onCommit = { n -> onUpdate { copy(away = away.copy(replySeconds = n)) } },
+                label = stringResource(R.string.setting_away_reply_seconds),
+            )
+            KitNumberField(
+                value = s.away.replyAgeMinutes,
+                range = 1..1440,
+                onCommit = { n -> onUpdate { copy(away = away.copy(replyAgeMinutes = n)) } },
+                label = stringResource(R.string.setting_away_reply_age),
+                hint = stringResource(R.string.setting_away_reply_age_hint),
+            )
+        }
     }
 }
 item(key = "away_told") {

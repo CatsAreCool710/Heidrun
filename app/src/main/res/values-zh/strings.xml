@@ -3782,6 +3782,13 @@
     <string name="setting_back_when_you_talk_desc">如果你处于离开状态并发送消息、动作或回复，会先将你标记为返回。/msg 等命令不会改变离开状态，由勿扰设置的离开状态会持续到勿扰结束。</string>
     <string name="setting_away_reply">离开时答复私聊消息</string>
     <string name="setting_away_reply_desc">在你返回之前，每个私聊你的人都会收到一次你的离开消息，以 notice 发送。不会发送给服务和机器人。</string>
+    <string name="setting_away_reply_again">再次回复同一人前的分钟数</string>
+    <string name="setting_away_reply_again_hint">0 表示在我返回之前每人只回复一次。</string>
+    <string name="setting_away_reply_max">一次最多回复的人数</string>
+    <string name="setting_away_reply_max_hint">其余的人会在下一条消息时收到回复。</string>
+    <string name="setting_away_reply_seconds">在多少秒内计数</string>
+    <string name="setting_away_reply_age">回复的最旧消息（分钟）</string>
+    <string name="setting_away_reply_age_hint">更旧的消息（例如 bouncer 保存的）不会得到回复。</string>
     <string name="away_reply">我现在不在：%1$s</string>
     <string name="away_reply_plain">我现在不在。</string>
     <string name="vm_away_reply_sent">已告知 %1$s 你已离开。</string>

@@ -3782,6 +3782,13 @@
     <string name="setting_back_when_you_talk_desc">Uzaktayken bir mesaj, eylem veya yanıt gönderirseniz önce geri döndü olarak işaretlenirsiniz. /msg gibi komutlar sizi uzakta bırakır; Rahatsız etmeyin ile ayarlanan uzakta durumu ise o bitene kadar sürer.</string>
     <string name="setting_away_reply">Uzaktayken özel mesajları yanıtla</string>
     <string name="setting_away_reply_desc">Size özelden yazan herkes, siz dönene kadar uzakta mesajınızı bir kez notice olarak alır. Servislere ve botlara gönderilmez.</string>
+    <string name="setting_away_reply_again">Birine yeniden yanıt vermeden önceki dakika</string>
+    <string name="setting_away_reply_again_hint">Ben dönene kadar herkese bir kez yanıt vermek için 0.</string>
+    <string name="setting_away_reply_max">Aynı anda en fazla kaç kişiye yanıt verilsin</string>
+    <string name="setting_away_reply_max_hint">Diğerlerine bir sonraki mesajlarında yanıt verilir.</string>
+    <string name="setting_away_reply_seconds">Kaç saniye içinde sayılsın</string>
+    <string name="setting_away_reply_age">Yanıtlanacak en eski mesaj, dakika olarak</string>
+    <string name="setting_away_reply_age_hint">Bouncer tarafından saklananlar gibi daha eski mesajlara yanıt verilmez.</string>
     <string name="away_reply">Şu anda burada değilim: %1$s</string>
     <string name="away_reply_plain">Şu anda burada değilim.</string>
     <string name="vm_away_reply_sent">Uzakta olduğunuz bildirildi: %1$s.</string>

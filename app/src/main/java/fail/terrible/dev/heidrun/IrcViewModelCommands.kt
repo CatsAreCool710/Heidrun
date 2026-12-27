@@ -276,6 +276,28 @@ internal fun IrcViewModel.uptimeCommand(key: String) {
     say(key, appContext.getString(R.string.vm_uptime, spokenDuration(app / 1000), spokenDuration(phone / 1000)))
 }
 
+/** /awaytell [on|off|list]: whether the channel in [key] is told as you go away, or which of its network's are. */
+internal fun IrcViewModel.awayTellCommand(key: String, arg: String) {
+    val (netId, name) = splitKey(key)
+    if (arg.equals("list", ignoreCase = true)) {
+        val cases = runtimes[netId]?.client?.joinedChannelCases?.values.orEmpty()
+        val told = _state.value.channelPrefs.filterValues { it.tellAway }.keys.map { splitKey(it) }
+            .filter { it.first.equals(netId, ignoreCase = true) }
+            .map { (_, c) -> cases.firstOrNull { it.equals(c, ignoreCase = true) } ?: c }.sorted()
+        return say(key, if (told.isEmpty()) appContext.getString(R.string.vm_awaytell_none) else appContext.getString(R.string.vm_awaytell_list, told.joinToString(", ")))
+    }
+    val prefs = channelPrefsFor(key)
+    val want = when (arg.lowercase()) {
+        "" -> !prefs.tellAway
+        "on" -> true
+        "off" -> false
+        else -> null
+    }
+    if (want == null || !isChannelOnNet(netId, name)) return say(key, appContext.getString(R.string.vm_awaytell_usage))
+    setChannelPrefs(key, prefs.copy(tellAway = want))
+    say(key, appContext.getString(if (want) R.string.vm_awaytell_on else R.string.vm_awaytell_off, name))
+}
+
 /** The most people /awaylist lists, a line each. */
 private const val MAX_AWAY_LISTED = 50
 

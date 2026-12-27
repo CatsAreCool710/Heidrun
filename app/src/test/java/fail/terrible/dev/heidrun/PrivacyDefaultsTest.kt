@@ -40,7 +40,6 @@ class PrivacyDefaultsTest {
         "nowPlayingEnabled" to s.nowPlayingEnabled,
         "autoAwayEnabled" to s.away.auto,
         "awayReply" to s.away.reply,
-        "awayTold" to (s.away.told != AwayTold.NONE),
         "webPushEnabled" to s.webPushEnabled,
         "loggingEnabled" to s.loggingEnabled,
         "keepHistory" to s.keepHistory,

@@ -70,6 +70,8 @@ data class ChannelPrefs(
     val notifyAll: Boolean = false,
     /** Say here what's playing when the track changes, as /np would. */
     val announceNowPlaying: Boolean = false,
+    /** Told as you go away with /away and come back (channels only). */
+    val tellAway: Boolean = false,
     /** Keep this conversation's history whatever Keep history says (true), never (false), or as it says (null). */
     val history: Boolean? = null,
     /** Log this conversation whatever Keep text logs says (true), never (false), or as it says (null). */
@@ -84,7 +86,7 @@ data class ChannelPrefs(
     val lineFilters: List<String> = emptyList(),
 ) {
     val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null && typing == null &&
-        !pinned && !syncedPin && !notifyAll && !announceNowPlaying && history == null && log == null && closedAtMs <= 0L && lineFilters.isEmpty()
+        !pinned && !syncedPin && !notifyAll && !announceNowPlaying && !tellAway && history == null && log == null && closedAtMs <= 0L && lineFilters.isEmpty()
 
     /** True when notifications from this buffer are silenced at [nowMs]. */
     fun isMutedAt(nowMs: Long): Boolean = muted || mutedUntilMs > nowMs
@@ -132,6 +134,7 @@ object ChannelPrefsCodec {
             if (p.syncedPin) o.put("syncedPin", true)
             if (p.notifyAll) o.put("notifyAll", true)
             if (p.announceNowPlaying) o.put("announceNowPlaying", true)
+            if (p.tellAway) o.put("tellAway", true)
             p.history?.let { o.put("history", it) }
             p.log?.let { o.put("log", it) }
             if (p.mutedUntilMs > 0L) o.put("mutedUntilMs", p.mutedUntilMs)
@@ -191,6 +194,7 @@ object ChannelPrefsCodec {
                 syncedPin = o.optBoolean("syncedPin", false),
                 notifyAll = o.optBoolean("notifyAll", false),
                 announceNowPlaying = o.optBoolean("announceNowPlaying", false),
+                tellAway = o.optBoolean("tellAway", false),
                 history = if (o.has("history")) o.optBoolean("history") else null,
                 log = if (o.has("log")) o.optBoolean("log") else null,
                 mutedUntilMs = o.optLong("mutedUntilMs", 0L),

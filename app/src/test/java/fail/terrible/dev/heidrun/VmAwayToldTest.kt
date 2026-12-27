@@ -19,15 +19,18 @@
 package fail.terrible.dev.heidrun
 
 import android.os.SystemClock
+import fail.terrible.dev.heidrun.data.ChannelPrefs
+import fail.terrible.dev.heidrun.data.ChannelPrefsCodec
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Tell channels when I go away: which are told, and of what. */
+/** Say here when I go away: which channels are told, how often, and of what. */
 class VmAwayToldTest : VmTest() {
-    /** In #a, #b and #c, with #a on screen. */
-    private fun inThree(settings: UiSettings.() -> UiSettings): VmHarness {
+    /** In #a, #b and #c, with #a on screen, those in [told] being told. */
+    private fun inThree(vararg told: String, settings: UiSettings.() -> UiSettings = { this }): VmHarness {
         val h = app(settings = settings)
         for (c in listOf("#a", "#b", "#c")) h.join(c, "bob")
+        for (c in told) h.vm.setChannelPrefs(h.vm.bufKey(h.netId, c), ChannelPrefs(tellAway = true))
         h.look("#a")
         return h
     }
@@ -41,47 +44,85 @@ class VmAwayToldTest : VmTest() {
         type("/back")
         waitFor { netId !in vm.awayMessages }
     }
+    private fun later(minutes: Long) = org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMinutes(minutes))
 
     /** The actions sent, as "#a is away". */
     private fun VmHarness.told() = allSent().filter { "\u0001ACTION" in it }
         .map { it.substringAfter("PRIVMSG ").replace(":\u0001ACTION ", "").removeSuffix("\u0001") }
 
     @Test
-    fun theChannelYoureIn() {
-        val h = inThree { copy(away = AwayChoices(told = AwayTold.HERE)) }
-        h.away("/away lunch", "lunch")
-        h.away("/away long lunch", "long lunch")
-        assertEquals(listOf("#a is away: lunch"), h.told())
-        h.vm.ownAwaySince[h.netId] = SystemClock.elapsedRealtime() - 25 * 60_000L
-        // Whichever is on screen, the one that was told hears you're back.
-        h.look("#b")
-        h.type("/back", "#b")
+    fun onlyTheChannelsYouChose() {
+        val h = inThree("#b", "#c")
+        // From any buffer, the one on screen included.
+        h.away("/away lunch", "lunch", "*server*")
         h.waitFor { h.told().size == 2 }
-        assertEquals("#a is back (away for 25 minutes)", h.told().last())
-        // From the server buffer, there's no channel you're in.
-        h.away("/away tea", "tea", "*server*")
+        h.away("/away long lunch", "long lunch")
+        assertEquals(setOf("#b is away: lunch", "#c is away: lunch"), h.told().toSet())
+        // One you've left meanwhile isn't told you're back.
+        h.hear(":me!u@h PART #c")
+        h.vm.ownAwaySince[h.netId] = SystemClock.elapsedRealtime() - 25 * 60_000L
         h.back()
-        assertEquals(2, h.told().size)
+        h.waitFor { h.told().size == 3 }
+        assertEquals("#b is back (away for 25 minutes)", h.told().last())
     }
 
     @Test
-    fun everyChannelButSome() {
-        val h = inThree { copy(away = AwayChoices(told = AwayTold.ALL, notTold = "#B, #elsewhere")) }
-        h.away("/away", "Away")
-        h.waitFor { h.told().size == 2 }
-        assertEquals(setOf("#a is away", "#c is away"), h.told().toSet())
-        // One you've left meanwhile isn't told.
-        h.hear(":me!u@h PART #c")
+    fun notAgainUntilTheGapIsOver() {
+        val h = inThree("#a")
+        h.away("/away one", "one")
         h.back()
+        h.waitFor { h.told().size == 2 }
+        later(4)
+        h.away("/away two", "two")
+        // Not told you went, so not told you're back.
+        h.back()
+        assertEquals(listOf("#a is away: one", "#a is back"), h.told())
+        later(2)
+        h.away("/away three", "three")
         h.waitFor { h.told().size == 3 }
-        assertEquals("#a is back", h.told().last())
+        assertEquals("#a is away: three", h.told().last())
+    }
+
+    @Test
+    fun noGapWhenItsZero() {
+        val h = inThree("#a") { copy(away = AwayChoices(toldGapMinutes = 0)) }
+        h.away("/away one", "one")
+        h.back()
+        h.away("/away two", "two")
+        h.waitFor { h.told().size == 3 }
+        assertEquals(listOf("#a is away: one", "#a is back", "#a is away: two"), h.told())
+    }
+
+    @Test
+    fun chosenWithTheCommand() {
+        val h = inThree()
+        fun prefs() = h.vm.channelPrefsFor(h.vm.bufKey(h.netId, "#a"))
+        h.type("/awaytell list")
+        h.waitFor { "*** No channel on this network is told when you go away." in h.lines("#a") }
+        h.type("/awaytell")
+        h.waitFor { prefs().tellAway }
+        assertEquals(1, h.lines("#a").count { it == "*** #a is now told when you use /away and /back." })
+        h.type("/awaytell on", "#c")
+        h.waitFor { h.vm.channelPrefsFor(h.vm.bufKey(h.netId, "#c")).tellAway }
+        h.type("/awaytell list")
+        h.waitFor { "*** Channels told when you go away: #a, #c" in h.lines("#a") }
+        h.type("/awaytell off")
+        h.waitFor { !prefs().tellAway }
+        h.type("/awaytell on", "*server*")
+        h.waitFor { h.lines("*server*").any { it.startsWith("*** Usage: /awaytell") } }
+    }
+
+    @Test
+    fun theChoiceIsSaved() {
+        val all = mapOf("net::#a" to ChannelPrefs(tellAway = true))
+        assertEquals(all, ChannelPrefsCodec.decode(ChannelPrefsCodec.encode(all)))
     }
 
     @Test
     fun talkingTellsThoseToldYoureBack() {
-        val h = inThree { copy(away = AwayChoices(told = AwayTold.HERE, backWhenTalking = true)) }
+        val h = inThree("#a") { copy(away = AwayChoices(backWhenTalking = true)) }
         h.away("/away lunch", "lunch")
-        h.type("hello")
+        h.type("hello", "#b")
         h.waitFor { h.told().size == 2 }
         assertEquals("#a is back", h.told().last())
         assertEquals(1, h.allSent().count { it == "AWAY" })
@@ -89,7 +130,7 @@ class VmAwayToldTest : VmTest() {
 
     @Test
     fun scriptsAndDoNotDisturbTellNoOne() {
-        val h = inThree { copy(away = AwayChoices(told = AwayTold.ALL)) }
+        val h = inThree("#a", "#b", "#c")
         h.vm.sendInputInternal("/away busy", 0, h.vm.bufKey(h.netId, "#a"), automatic = true)
         h.waitFor { h.vm.awayMessages[h.netId] == "busy" }
         h.back()
@@ -101,8 +142,8 @@ class VmAwayToldTest : VmTest() {
     }
 
     @Test
-    fun offByDefault() {
-        val h = inThree { this }
+    fun noneUntilYouChoose() {
+        val h = inThree()
         h.away("/away lunch", "lunch")
         h.back()
         assertEquals(emptyList<String>(), h.told())

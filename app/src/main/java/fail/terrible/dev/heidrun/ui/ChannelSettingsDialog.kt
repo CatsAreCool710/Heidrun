@@ -78,6 +78,7 @@ fun ChannelSettingsDialog(
     var pinned by remember { mutableStateOf(prefs.pinned) }
     var notifyAll by remember { mutableStateOf(prefs.notifyAll) }
     var announceNp by remember { mutableStateOf(prefs.announceNowPlaying) }
+    var tellAway by remember { mutableStateOf(prefs.tellAway) }
     var history by remember { mutableStateOf(prefs.history) }
     var log by remember { mutableStateOf(prefs.log) }
 
@@ -93,6 +94,7 @@ fun ChannelSettingsDialog(
         pinned = pinned,
         notifyAll = notifyAll,
         announceNowPlaying = announceNp,
+        tellAway = tellAway,
         history = history,
         log = log,
     )
@@ -143,6 +145,10 @@ fun ChannelSettingsDialog(
         }
         SwitchRow(stringResource(R.string.channel_settings_announce_np), announceNp, { announceNp = it },
             description = stringResource(R.string.channel_settings_announce_np_desc))
+        if (isChannel) {
+            SwitchRow(stringResource(R.string.channel_settings_tell_away), tellAway, { tellAway = it },
+                description = stringResource(R.string.channel_settings_tell_away_desc))
+        }
         // Whether this conversation is kept to scroll back through, whatever Keep history says.
         HorizontalDivider()
         Heading(stringResource(R.string.channel_settings_history))

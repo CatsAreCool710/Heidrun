@@ -240,31 +240,14 @@ item(key = "away_reply") {
     }
 }
 item(key = "away_told") {
-    Column(Modifier.fillMaxWidth()) {
-        ChoicePicker(
-            label = stringResource(R.string.setting_away_told),
-            choices = listOf(
-                fail.terrible.dev.heidrun.AwayTold.NONE to stringResource(R.string.away_told_none),
-                fail.terrible.dev.heidrun.AwayTold.HERE to stringResource(R.string.away_told_here),
-                fail.terrible.dev.heidrun.AwayTold.ALL to stringResource(R.string.away_told_all),
-            ),
-            current = s.away.told,
-            modifier = Modifier.fillMaxWidth(),
-            onPick = { pick -> onUpdate { copy(away = away.copy(told = pick)) } },
-        )
-        Text(stringResource(R.string.setting_away_told_desc), style = MaterialTheme.typography.bodySmall)
-        // Its own setting, shown once channels are told.
-        if (s.away.told != fail.terrible.dev.heidrun.AwayTold.NONE) {
-            Spacer(Modifier.height(8.dp))
-            KitField(
-                value = s.away.notTold,
-                onValueChange = { v -> onUpdate { copy(away = away.copy(notTold = v)) } },
-                label = stringResource(R.string.setting_away_not_told),
-                hint = stringResource(R.string.setting_away_not_told_hint),
-                kind = FieldKind.PLAIN,
-            )
-        }
-    }
+    // Which channels are told is in each one's own settings.
+    KitNumberField(
+        value = s.away.toldGapMinutes,
+        range = 0..1440,
+        onCommit = { n -> onUpdate { copy(away = away.copy(toldGapMinutes = n)) } },
+        label = stringResource(R.string.setting_away_told_gap),
+        hint = stringResource(R.string.setting_away_told_gap_hint),
+    )
 }
 item(key = "irc_hdr_push") { SettingsSubheading(stringResource(R.string.irc_group_push)) }
 item(key = "set_55") {

@@ -41,36 +41,35 @@ internal suspend fun IrcViewModel.backByTalking(netId: String, bufferName: Strin
 }
 
 /**
- * /away, as [cmdLine], or /back, from [bufferName]. Going away tells the channels Tell channels when
- * I go away says; a changed message, or a script's /away, tells none.
+ * /away, as [cmdLine], or /back, from [bufferName]. Going away tells the channels whose settings say
+ * so, but not one told within the last Minutes before a channel is told again; a changed message, or
+ * a script's /away, tells none.
  */
 internal suspend fun IrcViewModel.awayCommand(netId: String, bufferName: String, client: IrcClient, cmdLine: String) {
     if (cmdLine.substringBefore(' ').equals("back", ignoreCase = true)) return comeBack(netId, client)
     val wentAway = awayByCommand.add(netId)
     client.handleSlashCommand(cmdLine, bufferName)
     if (!wentAway || currentCoroutineContext()[IrcClient.AutomaticSend] != null) return
-    val s = _state.value.settings
-    val joined = client.joinedChannelCases.values.toList()
-    val here = casefoldText(netId, bufferName)
-    val never = s.away.notTold.split(' ', ',').map { casefoldText(netId, it) }
-    val told = when (s.away.told) {
-        AwayTold.NONE -> emptyList()
-        AwayTold.HERE -> joined.filter { casefoldText(netId, it) == here }
-        AwayTold.ALL -> joined
-    }.filter { casefoldText(netId, it) !in never }
+    val now = SystemClock.elapsedRealtime()
+    val gapMs = _state.value.settings.away.toldGapMinutes * 60_000L
+    val told = client.joinedChannelCases.values.filter { c ->
+        val key = resolveBufferKey(netId, c)
+        channelPrefsFor(key).tellAway && awayToldAt[key]?.let { now - it < gapMs } != true
+    }
     if (told.isEmpty()) return
+    for (c in told) awayToldAt[resolveBufferKey(netId, c)] = now
     awayToldIn[netId] = told
     val reason = cmdLine.substringAfter(' ', "").trim()
     tellChannels(netId, told, if (reason.isEmpty()) appContext.getString(R.string.away_told_gone) else appContext.getString(R.string.away_told_gone_why, reason))
 }
 
-/** Marks you back, telling the channels that were told you went, those you're still in. */
+/** Marks you back, telling the channels that were told you went, those you're still in and still tell. */
 private suspend fun IrcViewModel.comeBack(netId: String, client: IrcClient) {
     awayByCommand.remove(netId)
     // Under a minute isn't worth saying.
     val seconds = ownAwaySince[netId]?.let { (SystemClock.elapsedRealtime() - it) / 1000 }?.takeIf { it >= 60 }
     client.handleSlashCommand("back", "*server*")
-    val told = awayToldIn.remove(netId)?.filter { client.joinedChannelCases.containsValue(it) }.orEmpty()
+    val told = awayToldIn.remove(netId)?.filter { client.joinedChannelCases.containsValue(it) && channelPrefsFor(resolveBufferKey(netId, it)).tellAway }.orEmpty()
     tellChannels(netId, told, if (seconds == null) appContext.getString(R.string.away_told_back)
         else appContext.getString(R.string.away_told_back_after, spokenWhile(seconds)))
 }

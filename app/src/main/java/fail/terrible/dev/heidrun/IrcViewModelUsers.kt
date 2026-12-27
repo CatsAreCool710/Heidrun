@@ -20,7 +20,6 @@
 package fail.terrible.dev.heidrun
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import fail.terrible.dev.heidrun.IrcViewModel.NetRuntime
@@ -197,7 +196,7 @@ internal fun IrcViewModel.saveNetworkNow(netId: String, change: (NetworkProfile)
                 .onFailure { if (it is java.io.IOException) notSaved() }
         } finally {
             if (networkWritesPending.decrementAndGet() == 0) {
-                val saved = runCatching { repo.networksFlow.first() }.getOrNull()
+                val saved = runCatching { repo.savedNetworks() }.getOrNull()
                 if (saved != null && networkWritesPending.get() == 0) _state.update { it.copy(networks = saved) }
             }
         }

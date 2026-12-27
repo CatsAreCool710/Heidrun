@@ -175,11 +175,19 @@ class SettingsRepository(
         parseNetworks(prefs[Keys.NETWORKS_JSON])
     }
 
+    /** The networks as saved, after every write before this, as [savedSettings] reads the settings. */
+    suspend fun savedNetworks(): List<NetworkProfile> =
+        parseNetworks(withContext(storeLane) { store.updateData { it } }[Keys.NETWORKS_JSON])
+
     /** Per-buffer settings, keyed by [ChannelPrefsCodec.keyFor]. */
     val channelPrefsFlow: Flow<Map<String, ChannelPrefs>> = readable()
         .map { prefs -> prefs[Keys.CHANNEL_PREFS_JSON] }
         .distinctUntilChanged()
         .map { ChannelPrefsCodec.decode(it) }
+
+    /** The per-buffer settings as saved, after every write before this, as [savedSettings] reads the settings. */
+    suspend fun savedChannelPrefs(): Map<String, ChannelPrefs> =
+        ChannelPrefsCodec.decode(withContext(storeLane) { store.updateData { it } }[Keys.CHANNEL_PREFS_JSON])
 
     /** Sets or, with [value] null or default, clears one buffer's settings. */
     suspend fun setChannelPrefs(bufferKey: String, value: ChannelPrefs?) {

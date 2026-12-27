@@ -25,6 +25,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
+import fail.terrible.dev.heidrun.data.ChannelPrefs
 import fail.terrible.dev.heidrun.data.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -61,9 +62,12 @@ class VmSavedReadTest {
 
     /** Reads begun while this is on fail, as storage can for a moment; those already reading go on. */
     @Volatile private var failing = false
+    /** Reads begun while this is on give nothing saved at first, as one beside a write can. */
+    @Volatile private var behind = false
     private val flaky = object : DataStore<Preferences> {
         override val data: Flow<Preferences> = flow {
             if (failing) throw IOException("storage busy")
+            if (behind) emit(androidx.datastore.preferences.core.emptyPreferences())
             emitAll(real.data)
         }
         override suspend fun updateData(transform: suspend (Preferences) -> Preferences) = real.updateData(transform)
@@ -114,6 +118,21 @@ class VmSavedReadTest {
             main.uncaughtExceptionHandler = before
         }
         assertEquals(null, escaped.get())
+    }
+
+    @Test
+    fun aChangeJustSavedIsntUndoneByAReadFromBeforeIt() {
+        started()
+        waitFor { vm.channelPrefsLoaded && vm.state.value.networks.isNotEmpty() }
+        val net = vm.state.value.networks.first().id
+        behind = true
+        vm.setChannelPrefs("$net::#c", ChannelPrefs(lineFilters = listOf("*xdcc*")))
+        vm.saveNetworkNow(net) { it.copy(name = "Renamed") }
+        waitFor { vm.channelPrefsWritesPending.get() == 0 && vm.networkWritesPending.get() == 0 }
+        // Then what's saved is read in, a moment after.
+        repeat(10) { shadowOf(Looper.getMainLooper()).idle(); Thread.sleep(20) }
+        assertEquals(listOf("*xdcc*"), vm.channelPrefsFor("$net::#c").lineFilters)
+        assertEquals("Renamed", vm.state.value.networks.firstOrNull { it.id == net }?.name)
     }
 
     @Test

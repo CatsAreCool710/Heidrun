@@ -22,7 +22,6 @@ package fail.terrible.dev.heidrun
 import androidx.lifecycle.viewModelScope
 import fail.terrible.dev.heidrun.data.ChannelPrefs
 import fail.terrible.dev.heidrun.data.ChannelPrefsCodec
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -131,7 +130,7 @@ internal fun IrcViewModel.storeChannelPrefs(bufferKey: String, prefs: ChannelPre
                 }
         } finally {
             if (channelPrefsWritesPending.decrementAndGet() == 0) {
-                val saved = runCatching { repo.channelPrefsFlow.first() }.getOrNull()
+                val saved = runCatching { repo.savedChannelPrefs() }.getOrNull()
                 if (saved != null && channelPrefsWritesPending.get() == 0) _state.update { it.copy(channelPrefs = saved) }
             }
         }

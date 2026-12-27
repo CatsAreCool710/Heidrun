@@ -3785,6 +3785,17 @@
     <string name="away_reply">Меня сейчас нет: %1$s</string>
     <string name="away_reply_plain">Меня сейчас нет.</string>
     <string name="vm_away_reply_sent">%1$s теперь знает, что вас нет.</string>
+    <string name="setting_away_told">Сообщать каналам, когда я отхожу</string>
+    <string name="setting_away_told_desc">С /away и /back на канал отправляется действие, например «сейчас не на связи: обед». На многих каналах это не приветствуют. Автоматическое отсутствие и «Не беспокоить» никогда не сообщают об этом.</string>
+    <string name="away_told_none">Не сообщать</string>
+    <string name="away_told_here">Каналу, на котором я нахожусь</string>
+    <string name="away_told_all">Всем каналам, на которых я есть</string>
+    <string name="setting_away_not_told">Никогда не сообщать этим каналам</string>
+    <string name="setting_away_not_told_hint">Через пробел, например #help #news</string>
+    <string name="away_told_gone">сейчас не на связи</string>
+    <string name="away_told_gone_why">сейчас не на связи: %1$s</string>
+    <string name="away_told_back">снова на связи</string>
+    <string name="away_told_back_after">снова на связи (время отсутствия: %1$s)</string>
     <string name="auto_away_default">Отошёл (авто)</string>
     <string name="setting_theme_colour">Акцентный цвет</string>
     <string name="theme_colour_default">Синий Heidrun</string>

@@ -3785,6 +3785,17 @@
     <string name="away_reply">Most nem vagyok itt: %1$s</string>
     <string name="away_reply_plain">Most nem vagyok itt.</string>
     <string name="vm_away_reply_sent">%1$s értesült arról, hogy távol vagy.</string>
+    <string name="setting_away_told">Csatornák értesítése, amikor elmegyek</string>
+    <string name="setting_away_told_desc">A /away és a /back parancsnál egy művelet megy a csatornára, például „most nincs itt: ebéd”. Sok csatornán ezt nem szeretik. Az automatikus távollét és a Ne zavarjanak soha nem értesíti őket.</string>
+    <string name="away_told_none">Ne értesítse őket</string>
+    <string name="away_told_here">A csatorna, ahol vagyok</string>
+    <string name="away_told_all">Minden csatorna, ahová beléptem</string>
+    <string name="setting_away_not_told">Ezeket a csatornákat soha ne értesítse</string>
+    <string name="setting_away_not_told_hint">Szóközzel elválasztva, például #help #news</string>
+    <string name="away_told_gone">most nincs itt</string>
+    <string name="away_told_gone_why">most nincs itt: %1$s</string>
+    <string name="away_told_back">visszatért</string>
+    <string name="away_told_back_after">visszatért (távollét: %1$s)</string>
     <string name="auto_away_default">Távol (automatikus)</string>
     <string name="setting_theme_colour">Kiemelőszín</string>
     <string name="theme_colour_default">Heidrun kék</string>

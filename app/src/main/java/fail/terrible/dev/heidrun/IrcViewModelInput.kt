@@ -1374,7 +1374,10 @@ private suspend fun IrcViewModel.runSingleInput(
                     val chan = arg1?.takeIf { isChannelOnNet(netId, it) } ?: bufferName.takeIf { it != "*server*" }
                     chan?.let { ownParts.add(resolveBufferKey(netId, it)) }
                 }
-                if (cmd == "away") awayByCommand.add(netId) else if (cmd == "back") awayByCommand.remove(netId)
+                if (cmd == "away" || cmd == "back") {
+                    awayCommand(netId, bufferName, c, cmdLine)
+                    return
+                }
                 // Let the IRC client handle it
                 c.handleSlashCommand(cmdLine, bufferName)
                 return

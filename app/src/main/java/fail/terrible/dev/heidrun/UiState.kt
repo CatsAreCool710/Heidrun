@@ -314,6 +314,10 @@ data class AwayChoices(
     val backWhenTalking: Boolean = false,
     /** While away, answer each person's first private message with the away message. */
     val reply: Boolean = false,
+    /** The channels /away and /back are told in, as an action. */
+    val told: AwayTold = AwayTold.NONE,
+    /** Channels never told, separated by spaces or commas. */
+    val notTold: String = "",
 )
 
 /**
@@ -399,6 +403,9 @@ data class SoundChoices(
  * channel, also that channel, or both it and the buffer you're in.
  */
 enum class ShownWhere { SERVER, HERE, EVERYWHERE, CHANNEL, HERE_AND_CHANNEL }
+
+/** The channels told as you go away and come back: none, the one you're in, or every one you've joined. */
+enum class AwayTold { NONE, HERE, ALL }
 
 /** A conversation with history kept and no buffer open: on [netId], named [network] while that's still here. */
 data class ClosedConversation(val netId: String, val buffer: String, val network: String?)

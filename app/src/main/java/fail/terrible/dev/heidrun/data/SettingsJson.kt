@@ -504,6 +504,9 @@ internal object SettingsJson {
                     autoOnBouncers = o.optBoolean("autoAwayOnBouncers", false),
                     backWhenTalking = o.optBoolean("backWhenYouTalk", false),
                     reply = o.optBoolean("awayReply", false),
+                    told = runCatching { fail.terrible.dev.heidrun.AwayTold.valueOf(o.optString("awayTold", "NONE")) }
+                        .getOrDefault(fail.terrible.dev.heidrun.AwayTold.NONE),
+                    notTold = o.optString("awayNotTold", ""),
                 ),
                 commandAliases = (o.optJSONObject("commandAliases")?.let { ao ->
                     buildMap {
@@ -810,6 +813,8 @@ internal object SettingsJson {
         o.put("autoAwayOnBouncers", s.away.autoOnBouncers)
         o.put("backWhenYouTalk", s.away.backWhenTalking)
         o.put("awayReply", s.away.reply)
+        o.put("awayTold", s.away.told.name)
+        o.put("awayNotTold", s.away.notTold)
         o.put("aliasDefaultsSeen", JSONArray(s.aliasDefaultsSeen.sorted()))
         o.put("commandAliases", JSONObject().apply {
             s.commandAliases.forEach { (k, v) -> put(k, v) }

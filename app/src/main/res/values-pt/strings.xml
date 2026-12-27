@@ -3785,6 +3785,17 @@
     <string name="away_reply">Não estou no momento: %1$s</string>
     <string name="away_reply_plain">Não estou no momento.</string>
     <string name="vm_away_reply_sent">%1$s já sabe que você está ausente.</string>
+    <string name="setting_away_told">Avisar os canais quando eu me ausentar</string>
+    <string name="setting_away_told_desc">Com /away e /back, uma ação como \"não está no momento: almoço\" vai para o canal. Muitos canais não gostam disso. A ausência automática e Não perturbar nunca avisam.</string>
+    <string name="away_told_none">Não avisar</string>
+    <string name="away_told_here">O canal em que estou</string>
+    <string name="away_told_all">Todos os canais em que entrei</string>
+    <string name="setting_away_not_told">Nunca avisar estes canais</string>
+    <string name="setting_away_not_told_hint">Separados por espaços, como #help #news</string>
+    <string name="away_told_gone">não está no momento</string>
+    <string name="away_told_gone_why">não está no momento: %1$s</string>
+    <string name="away_told_back">está de volta</string>
+    <string name="away_told_back_after">está de volta (após %1$s de ausência)</string>
     <string name="auto_away_default">Ausente (auto)</string>
     <string name="setting_theme_colour">Cor de destaque</string>
     <string name="theme_colour_default">Azul Heidrun</string>

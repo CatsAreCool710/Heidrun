@@ -3785,6 +3785,17 @@
     <string name="away_reply">أنا غير متواجد الآن: %1$s</string>
     <string name="away_reply_plain">أنا غير متواجد الآن.</string>
     <string name="vm_away_reply_sent">أُبلغ %1$s بأنك غائب.</string>
+    <string name="setting_away_told">إخبار القنوات عند غيابي</string>
+    <string name="setting_away_told_desc">مع ‎/away و‎/back يُرسل إلى القناة فعل مثل \"غير متواجد الآن: غداء\". كثير من القنوات لا ترحب بذلك. لا يخبرها الغياب التلقائي ولا وضع عدم الإزعاج أبدًا.</string>
+    <string name="away_told_none">عدم إخبارها</string>
+    <string name="away_told_here">القناة التي أنا فيها</string>
+    <string name="away_told_all">كل قناة انضممت إليها</string>
+    <string name="setting_away_not_told">عدم إخبار هذه القنوات أبدًا</string>
+    <string name="setting_away_not_told_hint">تفصل بينها مسافات، مثل ‎#help ‎#news</string>
+    <string name="away_told_gone">غير متواجد الآن</string>
+    <string name="away_told_gone_why">غير متواجد الآن: %1$s</string>
+    <string name="away_told_back">عاد</string>
+    <string name="away_told_back_after">عاد (مدة الغياب: %1$s)</string>
     <string name="auto_away_default">غائب (تلقائي)</string>
     <string name="setting_theme_colour">لون التمييز</string>
     <string name="theme_colour_default">أزرق Heidrun</string>

@@ -3785,6 +3785,17 @@
     <string name="away_reply">我现在不在：%1$s</string>
     <string name="away_reply_plain">我现在不在。</string>
     <string name="vm_away_reply_sent">已告知 %1$s 你已离开。</string>
+    <string name="setting_away_told">离开时告知频道</string>
+    <string name="setting_away_told_desc">使用 /away 和 /back 时，会向频道发送动作，例如“现在不在：午饭”。许多频道并不欢迎这种消息。自动离开和勿扰从不告知频道。</string>
+    <string name="away_told_none">不告知</string>
+    <string name="away_told_here">我所在的频道</string>
+    <string name="away_told_all">我加入的所有频道</string>
+    <string name="setting_away_not_told">从不告知这些频道</string>
+    <string name="setting_away_not_told_hint">用空格分隔，例如 #help #news</string>
+    <string name="away_told_gone">现在不在</string>
+    <string name="away_told_gone_why">现在不在：%1$s</string>
+    <string name="away_told_back">回来了</string>
+    <string name="away_told_back_after">回来了（离开了 %1$s）</string>
     <string name="auto_away_default">离开（自动）</string>
     <string name="setting_theme_colour">强调色</string>
     <string name="theme_colour_default">Heidrun 蓝</string>

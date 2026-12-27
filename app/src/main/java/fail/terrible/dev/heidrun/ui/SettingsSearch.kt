@@ -569,6 +569,10 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_back_when_you_talk_desc, keywords = "away back return talk message unmark"),
     SettingsSearchEntry(R.string.setting_away_reply, SettingsCategory.IRC,
         descRes = R.string.setting_away_reply_desc, keywords = "away auto reply answer private message pm query notice"),
+    SettingsSearchEntry(R.string.setting_away_told, SettingsCategory.IRC,
+        descRes = R.string.setting_away_told_desc, keywords = "away back announce tell channels"),
+    SettingsSearchEntry(R.string.setting_away_not_told, SettingsCategory.IRC,
+        descRes = R.string.setting_away_not_told_hint, keywords = "away announce channels skip never"),
     SettingsSearchEntry(R.string.setting_znc_autoload_push, SettingsCategory.IRC,
         descRes = R.string.setting_znc_autoload_push_desc, keywords = "znc push module load"),
     SettingsSearchEntry(R.string.setting_znc_autoload_cp, SettingsCategory.IRC,
@@ -631,6 +635,7 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.setting_timestamp_style to timestampsNeed,
     R.string.setting_timestamp_colour to timestampsNeed,
     R.string.setting_auto_away_bouncers to SearchNeed.Setting(R.string.setting_auto_away, SettingTargets.autoAway) { it.away.auto },
+    R.string.setting_away_not_told to SearchNeed.Setting(R.string.setting_away_told, SettingTargets.awayTold) { it.away.told != fail.terrible.dev.heidrun.AwayTold.NONE },
     R.string.setting_znc_push_text to pushNeed,
     R.string.setting_znc_push_text_length to pushNeed,
     // Heidrun's own voice only: the screen reader keeps its own engine, voice, speed and volume.

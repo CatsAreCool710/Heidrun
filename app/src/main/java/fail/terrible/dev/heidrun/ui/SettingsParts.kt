@@ -790,6 +790,7 @@ internal object SettingTargets {
     val collectLinks = SettingTarget(SettingsCategory.CHAT, "collect_links")
     val keepAlive = SettingTarget(SettingsCategory.IRC, "set_52")
     val autoAway = SettingTarget(SettingsCategory.IRC, "set_50")
+    val awayTold = SettingTarget(SettingsCategory.IRC, "away_told")
     val webPush = SettingTarget(SettingsCategory.IRC, "set_55")
     val vibrateHighlight = SettingTarget(SettingsCategory.NOTIFICATIONS, "set_65")
     val appSounds = SettingTarget(SettingsCategory.SOUNDS, "app_sounds")

@@ -19,6 +19,9 @@
 package fail.terrible.dev.heidrun
 
 import android.os.SystemClock
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** The most people answered in [AWAY_REPLY_WINDOW_MS], so a flood of private messages doesn't make us flood the server. */
@@ -34,7 +37,50 @@ internal suspend fun IrcViewModel.backByTalking(netId: String, bufferName: Strin
     if (!_state.value.settings.away.backWhenTalking || isServiceNick(bufferName)) return
     // Auto-away's, as when a reply is sent from its notification: over everywhere, as you're here.
     if (netId in autoAwayNets) onAutoAwayInteraction()
-    else if (awayByCommand.remove(netId)) client.handleSlashCommand("back", "*server*")
+    else if (netId in awayByCommand) comeBack(netId, client)
+}
+
+/**
+ * /away, as [cmdLine], or /back, from [bufferName]. Going away tells the channels Tell channels when
+ * I go away says; a changed message, or a script's /away, tells none.
+ */
+internal suspend fun IrcViewModel.awayCommand(netId: String, bufferName: String, client: IrcClient, cmdLine: String) {
+    if (cmdLine.substringBefore(' ').equals("back", ignoreCase = true)) return comeBack(netId, client)
+    val wentAway = awayByCommand.add(netId)
+    client.handleSlashCommand(cmdLine, bufferName)
+    if (!wentAway || currentCoroutineContext()[IrcClient.AutomaticSend] != null) return
+    val s = _state.value.settings
+    val joined = client.joinedChannelCases.values.toList()
+    val here = casefoldText(netId, bufferName)
+    val never = s.away.notTold.split(' ', ',').map { casefoldText(netId, it) }
+    val told = when (s.away.told) {
+        AwayTold.NONE -> emptyList()
+        AwayTold.HERE -> joined.filter { casefoldText(netId, it) == here }
+        AwayTold.ALL -> joined
+    }.filter { casefoldText(netId, it) !in never }
+    if (told.isEmpty()) return
+    awayToldIn[netId] = told
+    val reason = cmdLine.substringAfter(' ', "").trim()
+    tellChannels(netId, told, if (reason.isEmpty()) appContext.getString(R.string.away_told_gone) else appContext.getString(R.string.away_told_gone_why, reason))
+}
+
+/** Marks you back, telling the channels that were told you went, those you're still in. */
+private suspend fun IrcViewModel.comeBack(netId: String, client: IrcClient) {
+    awayByCommand.remove(netId)
+    // Under a minute isn't worth saying.
+    val seconds = ownAwaySince[netId]?.let { (SystemClock.elapsedRealtime() - it) / 1000 }?.takeIf { it >= 60 }
+    client.handleSlashCommand("back", "*server*")
+    val told = awayToldIn.remove(netId)?.filter { client.joinedChannelCases.containsValue(it) }.orEmpty()
+    tellChannels(netId, told, if (seconds == null) appContext.getString(R.string.away_told_back)
+        else appContext.getString(R.string.away_told_back_after, spokenWhile(seconds)))
+}
+
+/** Says [what] as an action in each of [channels], after anything you type meanwhile. */
+private fun IrcViewModel.tellChannels(netId: String, channels: List<String>, what: String) {
+    if (channels.isEmpty()) return
+    viewModelScope.launch(IrcClient.AutomaticSend()) {
+        for (c in channels) runInput("/me $what", 0, resolveBufferKey(netId, c), fromUser = false, pasteConfirmed = true)
+    }
 }
 
 /**

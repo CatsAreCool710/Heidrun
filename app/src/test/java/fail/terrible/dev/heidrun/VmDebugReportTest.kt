@@ -95,7 +95,7 @@ class VmDebugReportTest : VmTest() {
         SoundGate.shared.sound()
         val r = h.vm.buildDebugInfo(DebugParts(hideNames = false))
         assertTrue(r, "  Flood protection: on, time between sounds 250 ms, between alerts 250 ms, important events always play; " +
-            "quiet floods on, 3 alerts in 10 s, sound back after 5 s; catching up: ONE, missed after 2 min\n" in r)
+            "quiet floods on, 8 alerts in 10 s, sound back after 3 s; catching up: ONE, missed after 2 min\n" in r)
         assertTrue(r, "  Held back since Heidrun started: ${SoundGate.shared.heldBack}\n" in r)
         assertTrue(r, SoundGate.shared.heldBack >= 1)
         val off = app(settings = { copy(sounds = sounds.copy(limitFloods = false)) }).vm.buildDebugInfo(DebugParts(hideNames = false))

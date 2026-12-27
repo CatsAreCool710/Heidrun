@@ -35,12 +35,12 @@ data class SoundGateSettings(
     val soundGapMs: Long = 250L,
     val alertGapMs: Long = 250L,
     val quietFloods: Boolean = true,
-    val floodCount: Int = 3,
+    val floodCount: Int = 8,
     val catchUp: CatchUpSound = CatchUpSound.ONE,
     val enabled: Boolean = true,
     val catchUpAgeMs: Long = 2 * 60_000L,
     val floodWindowMs: Long = 10_000L,
-    val floodLullMs: Long = 5_000L,
+    val floodLullMs: Long = 3_000L,
     val importantAlways: Boolean = true,
 )
 

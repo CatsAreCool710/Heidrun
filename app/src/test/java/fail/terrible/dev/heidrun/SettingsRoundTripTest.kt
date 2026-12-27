@@ -267,24 +267,24 @@ class SettingsRoundTripTest {
         assertEquals(500L, saved.getLong("soundFlood"))
         assertEquals(0L, saved.getLong("alertFlood"))
         assertEquals(false, saved.getBoolean("quietFloods"))
-        assertEquals(5, saved.getInt("quietFloodsCount"))
+        assertEquals(5, saved.getInt("quietFloodsAfter"))
         assertEquals("EVERY", saved.getString("catchUpSound"))
-        val more = SettingsJson.toSettingsJson(UiSettings(sounds = SoundChoices(limitFloods = false, catchUpMinutes = 5, floodWindowSeconds = 20, floodLullSeconds = 3)))
+        val more = SettingsJson.toSettingsJson(UiSettings(sounds = SoundChoices(limitFloods = false, catchUpMinutes = 5, floodWindowSeconds = 20, floodLullSeconds = 4)))
         assertEquals(false, more.getBoolean("limitSoundFloods"))
         assertEquals(5, more.getInt("catchUpMinutes"))
         assertEquals(20, more.getInt("quietFloodsSeconds"))
-        assertEquals(3, more.getInt("quietFloodsLullSeconds"))
+        assertEquals(4, more.getInt("quietFloodsLull"))
         assertEquals(false, SettingsJson.toSettingsJson(UiSettings(sounds = SoundChoices(importantAlways = false))).getBoolean("importantSoundsAlways"))
         assertEquals(false, SoundChoices(importantAlways = false).gate.importantAlways)
-        assertEquals(SoundGateSettings(enabled = false, catchUpAgeMs = 5 * 60_000L, floodWindowMs = 20_000L, floodLullMs = 3_000L),
-            SoundChoices(limitFloods = false, catchUpMinutes = 5, floodWindowSeconds = 20, floodLullSeconds = 3).gate)
+        assertEquals(SoundGateSettings(enabled = false, catchUpAgeMs = 5 * 60_000L, floodWindowMs = 20_000L, floodLullMs = 4_000L),
+            SoundChoices(limitFloods = false, catchUpMinutes = 5, floodWindowSeconds = 20, floodLullSeconds = 4).gate)
         // Beyond what Settings offer: up to 5 seconds, never below none, and at least one alert.
-        val far = SettingsJson.parseSettings("""{"soundFlood":99999,"alertFlood":-1,"quietFloodsCount":0}""").sounds
+        val far = SettingsJson.parseSettings("""{"soundFlood":99999,"alertFlood":-1,"quietFloodsAfter":0}""").sounds
         assertEquals(SoundChoices.MAX_GAP_MS, far.soundGapMs)
         assertEquals(0L, far.alertGapMs)
         assertEquals(1, far.floodCount)
-        assertEquals(SoundChoices.MAX_FLOOD_COUNT, SettingsJson.parseSettings("""{"quietFloodsCount":50}""").sounds.floodCount)
-        val wide = SettingsJson.parseSettings("""{"catchUpMinutes":0,"quietFloodsSeconds":999,"quietFloodsLullSeconds":-3}""").sounds
+        assertEquals(SoundChoices.MAX_FLOOD_COUNT, SettingsJson.parseSettings("""{"quietFloodsAfter":50}""").sounds.floodCount)
+        val wide = SettingsJson.parseSettings("""{"catchUpMinutes":0,"quietFloodsSeconds":999,"quietFloodsLull":-3}""").sounds
         assertEquals(1, wide.catchUpMinutes)
         assertEquals(SoundChoices.MAX_FLOOD_SECONDS, wide.floodWindowSeconds)
         assertEquals(1, wide.floodLullSeconds)

@@ -66,7 +66,7 @@ class PushNotifyPolicyTest {
     fun theSoundSpacingIsKeptForPushes() {
         val sounds = fail.terrible.dev.heidrun.SoundChoices(
             soundGapMs = 1_000, alertGapMs = 0, quietFloods = false, floodCount = 7, catchUp = fail.terrible.dev.heidrun.CatchUpSound.NONE,
-            limitFloods = false, catchUpMinutes = 5, floodWindowSeconds = 20, floodLullSeconds = 3, importantAlways = false,
+            limitFloods = false, catchUpMinutes = 5, floodWindowSeconds = 20, floodLullSeconds = 4, importantAlways = false,
         )
         PushNotifyPolicy.store(ctx, UiSettings(sounds = sounds), emptyList())
         assertEquals(sounds.gate, PushNotifyPolicy.read(ctx).soundGate)

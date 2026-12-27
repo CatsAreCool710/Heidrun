@@ -115,8 +115,8 @@ class SoundFloodPageTest {
         scrolledTo(picker(str(R.string.setting_alert_gap), ms)).assertExists()
         scrolledTo(picker(str(R.string.setting_catch_up_after), ctx.resources.getQuantityString(R.plurals.sound_flood_minutes, 2, 2))).assertExists()
         scrolledTo(picker(str(R.string.setting_flood_window), ctx.resources.getQuantityString(R.plurals.sound_flood_seconds, 10, 10))).assertExists()
-        scrolledTo(picker(str(R.string.setting_flood_lull), ctx.resources.getQuantityString(R.plurals.sound_flood_seconds, 5, 5))).assertExists()
-        scrolledTo(picker(str(R.string.setting_flood_count), "3")).assertExists()
+        scrolledTo(picker(str(R.string.setting_flood_lull), ctx.resources.getQuantityString(R.plurals.sound_flood_seconds, 3, 3))).assertExists()
+        scrolledTo(picker(str(R.string.setting_flood_count), "8")).assertExists()
         // None at all is Off; one set by /set that the list hasn't is still shown as it is.
         state = state.copy(settings = state.settings.copy(sounds = SoundChoices(soundGapMs = 0, alertGapMs = 300)))
         rule.waitForIdle()

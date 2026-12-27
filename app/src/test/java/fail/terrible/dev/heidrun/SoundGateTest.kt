@@ -47,9 +47,9 @@ class SoundGateTest {
         assertEquals(250L, d.soundGapMs)
         assertEquals(250L, d.alertGapMs)
         assertTrue(d.quietFloods)
-        assertEquals(3, d.floodCount)
+        assertEquals(8, d.floodCount)
         assertEquals(10_000L, d.floodWindowMs)
-        assertEquals(5_000L, d.floodLullMs)
+        assertEquals(3_000L, d.floodLullMs)
         assertEquals(CatchUpSound.ONE, d.catchUp)
         assertEquals(2 * 60_000L, d.catchUpAgeMs)
         assertTrue(d.importantAlways)
@@ -74,14 +74,14 @@ class SoundGateTest {
         assertTrue(alertAt(300, ageMs = old))
         gate.reset()
         // Three within 3 seconds; once those are past, the next sounds.
-        gate.settings = SoundGateSettings(floodWindowMs = 3_000L)
+        gate.settings = SoundGateSettings(floodCount = 3, floodWindowMs = 3_000L)
         assertTrue(alertAt(0))
         assertTrue(alertAt(300))
         assertTrue(alertAt(600))
         assertTrue(alertAt(3_700))
         gate.reset()
         // Quiet until a lull of a second.
-        gate.settings = SoundGateSettings(floodLullMs = 1_000L)
+        gate.settings = SoundGateSettings(floodCount = 3, floodLullMs = 1_000L)
         assertTrue(alertAt(0))
         assertTrue(alertAt(300))
         assertTrue(alertAt(600))
@@ -122,7 +122,21 @@ class SoundGateTest {
     }
 
     @Test
+    fun eightSoundInTenSecondsAndThreeQuietSecondsBringSoundBack() {
+        // A lively private conversation, one every second and a half: none is held back.
+        assertTrue((0..20).all { alertAt(it * 1_500L) })
+        gate.reset()
+        // Many at once: eight sound, and the rest are quiet while they keep coming.
+        assertTrue((0..7).all { alertAt(it * 300L) })
+        assertFalse(alertAt(2_400))
+        assertTrue((1..20).none { alertAt(2_400L + it * 2_900L) })
+        // Three seconds with none: it sounds again.
+        assertTrue(alertAt(2_400L + 20 * 2_900L + 3_000L))
+    }
+
+    @Test
     fun aFloodOfMentionsGoesQuietUntilALull() {
+        gate.settings = SoundGateSettings(floodCount = 3, floodLullMs = 5_000L)
         assertTrue(alertAt(0))
         assertTrue(alertAt(300))
         assertTrue(alertAt(600))
@@ -138,6 +152,7 @@ class SoundGateTest {
 
     @Test
     fun afterALullMentionsCountAfresh() {
+        gate.settings = SoundGateSettings(floodCount = 3, floodLullMs = 5_000L)
         assertTrue(alertAt(0))
         assertTrue(alertAt(300))
         assertTrue(alertAt(600))
@@ -156,6 +171,7 @@ class SoundGateTest {
         assertFalse(alertAt(300))
         // Three in ten seconds, not three ever.
         gate.reset()
+        gate.settings = SoundGateSettings(floodCount = 3)
         assertTrue(alertAt(0))
         assertTrue(alertAt(300))
         assertTrue(alertAt(5_000))
@@ -195,7 +211,7 @@ class SoundGateTest {
         assertFalse(alertAt(0, ageMs = old))
         assertTrue(alertAt(300))
         gate.reset()
-        gate.settings = SoundGateSettings(catchUp = CatchUpSound.EVERY)
+        gate.settings = SoundGateSettings(catchUp = CatchUpSound.EVERY, floodCount = 3)
         assertTrue(alertAt(0, ageMs = old))
         assertTrue(alertAt(300, ageMs = old))
         // The flood limit still applies.

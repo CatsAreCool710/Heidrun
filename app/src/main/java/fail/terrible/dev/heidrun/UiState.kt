@@ -362,9 +362,9 @@ data class SoundChoices(
     val soundGapMs: Long = 250L,
     /** Time between mentions and private messages, a gap of their own. 0 is off. */
     val alertGapMs: Long = 250L,
-    /** Quiet floods of alerts: after [floodCount] mentions and private messages in 10 seconds, the rest are quiet. */
+    /** Quiet floods of alerts: after [floodCount] mentions and private messages in [floodWindowSeconds], the rest are quiet. */
     val quietFloods: Boolean = true,
-    val floodCount: Int = 3,
+    val floodCount: Int = 8,
     /** When catching up on missed messages: one sound, none, or one for each. */
     val catchUp: CatchUpSound = CatchUpSound.ONE,
     /** Limit floods of sounds: off, nothing here holds a sound back. */
@@ -373,7 +373,7 @@ data class SoundChoices(
     val catchUpMinutes: Int = 2,
     /** The seconds [floodCount] alerts are counted in, and the lull that ends a flood. */
     val floodWindowSeconds: Int = 10,
-    val floodLullSeconds: Int = 5,
+    val floodLullSeconds: Int = 3,
     /** Always play important events, such as logging in or being kicked, however soon they come. */
     val importantAlways: Boolean = true,
     /**

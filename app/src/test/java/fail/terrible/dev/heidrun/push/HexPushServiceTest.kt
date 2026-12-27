@@ -338,12 +338,12 @@ class HexPushServiceTest {
         settings({ copy(vibrateOnHighlight = true) })
         var vibrations = 0
         service.vibrate = { _, _ -> vibrations++ }
-        for (i in 1..5) {
+        for (i in 1..10) {
             push("@msgid=f$i :bob!b@host PRIVMSG #chan$i :me: look $i")
             pastTheGap()
         }
-        assertShows("look 1", "look 5")
-        assertEquals(3, vibrations)
+        assertShows("look 1", "look 10")
+        assertEquals(8, vibrations)
     }
 
     @Test
@@ -352,11 +352,11 @@ class HexPushServiceTest {
         settings({ copy(vibrateOnHighlight = true, sounds = sounds.copy(quietFloods = false)) })
         var vibrations = 0
         service.vibrate = { _, _ -> vibrations++ }
-        for (i in 1..5) {
+        for (i in 1..10) {
             push("@msgid=s$i :bob!b@host PRIVMSG #chan$i :me: look $i")
             pastTheGap()
         }
-        assertEquals(5, vibrations)
+        assertEquals(10, vibrations)
     }
 
     /** Ignoring [masks] on the network, with their types as /ignore would keep them. */

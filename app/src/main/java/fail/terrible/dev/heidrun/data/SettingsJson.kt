@@ -273,14 +273,14 @@ internal object SettingsJson {
                     soundGapMs = o.optLong("soundFlood", 250L).coerceIn(0L, fail.terrible.dev.heidrun.SoundChoices.MAX_GAP_MS),
                     alertGapMs = o.optLong("alertFlood", 250L).coerceIn(0L, fail.terrible.dev.heidrun.SoundChoices.MAX_GAP_MS),
                     quietFloods = o.optBoolean("quietFloods", true),
-                    floodCount = o.optInt("quietFloodsCount", 3).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_FLOOD_COUNT),
+                    floodCount = o.optInt("quietFloodsAfter", 8).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_FLOOD_COUNT),
                     catchUp = runCatching { fail.terrible.dev.heidrun.CatchUpSound.valueOf(o.optString("catchUpSound", "ONE")) }
                         .getOrDefault(fail.terrible.dev.heidrun.CatchUpSound.ONE),
                     limitFloods = o.optBoolean("limitSoundFloods", true),
                     importantAlways = o.optBoolean("importantSoundsAlways", true),
                     catchUpMinutes = o.optInt("catchUpMinutes", 2).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_CATCH_UP_MINUTES),
                     floodWindowSeconds = o.optInt("quietFloodsSeconds", 10).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_FLOOD_SECONDS),
-                    floodLullSeconds = o.optInt("quietFloodsLullSeconds", 5).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_FLOOD_SECONDS),
+                    floodLullSeconds = o.optInt("quietFloodsLull", 3).coerceIn(1, fail.terrible.dev.heidrun.SoundChoices.MAX_FLOOD_SECONDS),
                     vibrateInBackground = o.optBoolean("vibrateInBackground", false),
                 ),
                 capsLockCheck = o.optBoolean("capsLockCheck", true),
@@ -657,13 +657,13 @@ internal object SettingsJson {
         o.put("soundFlood", s.sounds.soundGapMs)
         o.put("alertFlood", s.sounds.alertGapMs)
         o.put("quietFloods", s.sounds.quietFloods)
-        o.put("quietFloodsCount", s.sounds.floodCount)
+        o.put("quietFloodsAfter", s.sounds.floodCount)
         o.put("catchUpSound", s.sounds.catchUp.name)
         o.put("limitSoundFloods", s.sounds.limitFloods)
         o.put("importantSoundsAlways", s.sounds.importantAlways)
         o.put("catchUpMinutes", s.sounds.catchUpMinutes)
         o.put("quietFloodsSeconds", s.sounds.floodWindowSeconds)
-        o.put("quietFloodsLullSeconds", s.sounds.floodLullSeconds)
+        o.put("quietFloodsLull", s.sounds.floodLullSeconds)
         o.put("vibrateInBackground", s.sounds.vibrateInBackground)
         o.put("bufferSounds", s.bufferSounds.name)
         o.put("soundsForHiddenEvents", s.soundsForHiddenEvents)

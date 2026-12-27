@@ -487,16 +487,16 @@ class VmSoundsTest : VmTest() {
         h.look("#c")
         h.clearSounds()
         val notes = h.soundNotes().size
-        for (i in 1..4) {
+        for (i in 1..9) {
             // Past the gap between them, well within ten seconds.
             h.pastTheSoundGap()
             h.clearSounds()
             h.hear(":alice!a@h PRIVMSG #c :me: look $i")
-            assertTrue("mention $i", h.played(AppSound.MENTION) == (i <= 3))
+            assertTrue("mention $i", h.played(AppSound.MENTION) == (i <= 8))
         }
         assertTrue(h.soundNotes(notes).toString(), "MENTION: not played: a flood of alerts" in h.soundNotes(notes))
-        // A five-second lull, and they sound again.
-        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(6))
+        // A three-second lull, and they sound again.
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(4))
         h.clearSounds()
         h.hear(":alice!a@h PRIVMSG #c :me: after the lull")
         assertTrue(h.played(AppSound.MENTION))

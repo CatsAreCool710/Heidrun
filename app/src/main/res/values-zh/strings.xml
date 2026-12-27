@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">离开</string>
     <string name="setting_sound_kick">踢出</string>
     <string name="setting_sound_own_kick">你踢出别人</string>
+    <string name="setting_sound_own_voice">你给予别人发言权</string>
+    <string name="setting_sound_own_devoice">你取消别人的发言权</string>
+    <string name="setting_sound_own_op">你设别人为管理员</string>
+    <string name="setting_sound_own_deop">你取消别人的管理员身份</string>
+    <string name="setting_sound_own_ban">你封禁别人</string>
+    <string name="setting_sound_own_unban">你解封别人</string>
+    <string name="setting_sound_own_topic">你更改话题</string>
+    <string name="setting_sound_own_invite">你邀请别人</string>
+    <string name="setting_sound_own_nick">你的昵称改变</string>
     <string name="setting_sound_quits">退出</string>
     <string name="setting_sound_sent">你发送的消息</string>
     <string name="setting_sound_volume">应用音量</string>

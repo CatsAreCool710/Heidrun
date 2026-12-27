@@ -646,8 +646,11 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             // from then: the topic now came with the join.
             if (!ev.replayed) setTopic(chanKey, ev.topic)
             if (ev.setter != null && !isMyNick(netId, ev.setter)) noteChannelSpeaker(netId, chanKey, ev.setter, ev.timeMs)
+            // Your own change is heard whether or not its line shows, as what else you do is.
+            val mine = ev.setter != null && isMyNick(netId, ev.setter)
+            if (!ev.isHistory && mine && bufferSoundsFor(chanKey)) playAppSound(AppSound.OWN_TOPIC, ev.channel)
             if (!ev.isHistory && showsEvent(chanKey, ChannelEventKind.TOPIC)) {
-                if (bufferSoundsFor(chanKey) && (ev.setter == null || !isMyNick(netId, ev.setter))) playAppSound(AppSound.TOPIC, ev.setter)
+                if (bufferSoundsFor(chanKey) && !mine) playAppSound(AppSound.TOPIC, ev.setter)
                 // Append a status line so the change is visible in the buffer.
                 val topicText = ev.topic?.takeIf { it.isNotBlank() } ?: appContext.getString(R.string.vm_topic_cleared)
                 val line = if (ev.setter != null)
@@ -688,6 +691,12 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     if (isMe) when (letter) {
                         'o' -> playAppSound(if (ev.adding) AppSound.OP else AppSound.DEOP, ev.byNick)
                         'v' -> playAppSound(if (ev.adding) AppSound.VOICE else AppSound.DEVOICE, ev.byNick)
+                    } else if (ev.byNick != null && isMyNick(netId, ev.byNick) && bufferSoundsFor(chanKey)) {
+                        // You changing someone's: voice, or a status above it, as an operator's.
+                        playAppSound(when {
+                            letter == 'v' -> if (ev.adding) AppSound.OWN_VOICE else AppSound.OWN_DEVOICE
+                            else -> if (ev.adding) AppSound.OWN_OP else AppSound.OWN_DEOP
+                        }, ev.nick)
                     }
                 }
             }

@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">Wyjścia</string>
     <string name="setting_sound_kick">Wyrzucenia</string>
     <string name="setting_sound_own_kick">Wyrzucasz kogoś</string>
+    <string name="setting_sound_own_voice">Dajesz komuś głos</string>
+    <string name="setting_sound_own_devoice">Odbierasz komuś głos</string>
+    <string name="setting_sound_own_op">Czynisz kogoś operatorem</string>
+    <string name="setting_sound_own_deop">Odbierasz komuś status operatora</string>
+    <string name="setting_sound_own_ban">Banujesz kogoś</string>
+    <string name="setting_sound_own_unban">Odbanowujesz kogoś</string>
+    <string name="setting_sound_own_topic">Zmieniasz temat</string>
+    <string name="setting_sound_own_invite">Zapraszasz kogoś</string>
+    <string name="setting_sound_own_nick">Twój nick się zmienia</string>
     <string name="setting_sound_quits">Odejścia z sieci</string>
     <string name="setting_sound_sent">Wysyłane wiadomości</string>
     <string name="setting_sound_volume">Głośność aplikacji</string>

@@ -91,6 +91,16 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     BACK(R.raw.snd_back, "BACK", R.string.setting_sound_back),
     OWN_AWAY(R.raw.snd_own_away, "OWN_AWAY", R.string.setting_sound_own_away),
     OWN_BACK(R.raw.snd_own_back, "OWN_BACK", R.string.setting_sound_own_back),
+    // What you do to others and to channels; VOICE and OP and the like are what's done to you.
+    OWN_VOICE(R.raw.snd_own_voice, "OWN_VOICE", R.string.setting_sound_own_voice),
+    OWN_DEVOICE(R.raw.snd_own_devoice, "OWN_DEVOICE", R.string.setting_sound_own_devoice),
+    OWN_OP(R.raw.snd_own_op, "OWN_OP", R.string.setting_sound_own_op),
+    OWN_DEOP(R.raw.snd_own_deop, "OWN_DEOP", R.string.setting_sound_own_deop),
+    OWN_BAN(R.raw.snd_own_ban, "OWN_BAN", R.string.setting_sound_own_ban),
+    OWN_UNBAN(R.raw.snd_own_unban, "OWN_UNBAN", R.string.setting_sound_own_unban),
+    OWN_TOPIC(R.raw.snd_own_topic, "OWN_TOPIC", R.string.setting_sound_own_topic),
+    OWN_INVITE(R.raw.snd_own_invite, "OWN_INVITE", R.string.setting_sound_own_invite),
+    OWN_NICK(R.raw.snd_own_nick, "OWN_NICK", R.string.setting_sound_own_nick),
     CTCP(R.raw.snd_ctcp, "CTCP", R.string.setting_sound_ctcp),
     DCC_DONE(R.raw.snd_dcc_done, "DCC_DONE", R.string.setting_sound_dcc_done),
     DCC_FAILED(R.raw.snd_dcc_failed, "DCC_FAILED", R.string.setting_sound_dcc_failed),
@@ -107,7 +117,7 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
          * Sounds added since 1.9.7, by [toggle]: off to start with, and off for settings saved before
          * they were added too, so an update doesn't start a new sound playing.
          */
-        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED", "SEND_FAILED", "AWAY", "GONE_AWAY", "BACK", "OWN_AWAY", "OWN_BACK", "CTCP", "DCC_DONE", "DCC_FAILED", "ENCRYPTED", "UNENCRYPTED", "LAG_HIGH", "LAG_OK")
+        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED", "SEND_FAILED", "AWAY", "GONE_AWAY", "BACK", "OWN_AWAY", "OWN_BACK", "OWN_VOICE", "OWN_DEVOICE", "OWN_OP", "OWN_DEOP", "OWN_BAN", "OWN_UNBAN", "OWN_TOPIC", "OWN_INVITE", "OWN_NICK", "CTCP", "DCC_DONE", "DCC_FAILED", "ENCRYPTED", "UNENCRYPTED", "LAG_HIGH", "LAG_OK")
     }
 }
 

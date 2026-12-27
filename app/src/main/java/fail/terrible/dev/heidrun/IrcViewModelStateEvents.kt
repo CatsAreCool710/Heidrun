@@ -770,7 +770,10 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         }
 
         is IrcEvent.ChannelModeChanges -> {
-            if (!ev.isHistory) followModeLists(netId, ev)
+            if (!ev.isHistory) {
+                followModeLists(netId, ev)
+                soundOwnBan(netId, ev)
+            }
             // Scripts: RAWMODE once per line, BAN/UNBAN for each ban change.
             if (!ev.isHistory) {
                 scriptEvent("RAWMODE", netId, ev.channel, ev.byNick, ev.modes, isMyNick(netId, ev.byNick))
@@ -805,6 +808,15 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         }
         else -> Unit
     }
+}
+
+/** The sound for you banning or quieting someone, or taking it back: one for a line of them. */
+private fun IrcViewModel.soundOwnBan(netId: String, ev: IrcEvent.ChannelModeChanges) {
+    if (ev.byNick == null || !isMyNick(netId, ev.byNick) || !bufferSoundsFor(resolveBufferKey(netId, ev.channel))) return
+    // +q is a quiet where it isn't an owner's status.
+    val quiets = 'q' !in (_state.value.connections[netId]?.prefixModes ?: "qaohv")
+    val ban = ev.changes.firstOrNull { it.arg != null && (it.mode == 'b' || it.mode == 'q' && quiets) } ?: return
+    playAppSound(if (ban.adding) AppSound.OWN_BAN else AppSound.OWN_UNBAN, ban.arg)
 }
 
 /**

@@ -370,6 +370,15 @@ internal fun scriptSoundNamed(name: String): AppSound? = when (name.lowercase(ja
     "back" -> AppSound.BACK
     "ownaway" -> AppSound.OWN_AWAY
     "ownback" -> AppSound.OWN_BACK
+    "ownvoice" -> AppSound.OWN_VOICE
+    "owndevoice" -> AppSound.OWN_DEVOICE
+    "ownop" -> AppSound.OWN_OP
+    "owndeop" -> AppSound.OWN_DEOP
+    "ownban" -> AppSound.OWN_BAN
+    "ownunban" -> AppSound.OWN_UNBAN
+    "owntopic" -> AppSound.OWN_TOPIC
+    "owninvite" -> AppSound.OWN_INVITE
+    "ownnick" -> AppSound.OWN_NICK
     "ctcp" -> AppSound.CTCP
     "dccdone" -> AppSound.DCC_DONE
     "dccfailed" -> AppSound.DCC_FAILED

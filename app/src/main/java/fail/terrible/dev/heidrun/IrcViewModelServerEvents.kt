@@ -545,6 +545,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val code = ev.code
                         // RPL_KNOCK: someone asking to be let into a channel you can invite to.
                         if (code == "710") playAppSound(AppSound.KNOCK)
+                        // RPL_INVITING: the server's word that your invite went.
+                        if (code == "341") playAppSound(AppSound.OWN_INVITE)
                         val rt = runtimes[netId]
                         val motdCodes = setOf("375","372","376","422")
                         val hideMotd = _state.value.settings.hideMotdOnConnect
@@ -1208,6 +1210,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 soundsEvent(netId, IrcViewModel.ChannelEventKind.NICK, ev.oldNick, showsOthersEvent(netId, it, IrcViewModel.ChannelEventKind.NICK, ev.oldNick, ev.timeMs)) }) {
                             playAppSound(AppSound.NICK, "${ev.oldNick} → ${ev.newNick}")
                         }
+                        if (!ev.isHistory && isMe) playAppSound(AppSound.OWN_NICK, ev.newNick)
                         val nickAt = ev.timeMs ?: System.currentTimeMillis()
                         val oldNickFold = casefoldText(netId, ev.oldNick)
                         // Where the smart filter left out the line but holds their join, the line is

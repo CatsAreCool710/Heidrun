@@ -33,7 +33,7 @@ The setting is the sound's name in Settings, In-app sounds, on its kind of event
 A theme's sound plays only while **In-app sounds** is on, which it isn't to start with, and its own
 setting is on. Most start on once In-app sounds is, but these start off: Wallops, Couldn't
 connect, Couldn't send, They're away, Someone goes away, Someone comes back, You're marked away,
-You're no longer away, CTCP requests, Files sent or received, File transfers failed, Encryption on, Encryption off, Lag high and Lag back to normal. To hear your file for one
+You're no longer away, the ones for what you do to others from `own_voice` to `own_nick` below, CTCP requests, Files sent or received, File transfers failed, Encryption on, Encryption off, Lag high and Lag back to normal. To hear your file for one
 of them, turn its setting on first.
 
 | File name | Setting | Plays when |
@@ -89,6 +89,15 @@ of them, turn its setting on first.
 | `back` | Someone comes back | Someone is no longer away. |
 | `own_away` | You're marked away | You're marked away, by you, auto-away or Do not disturb. |
 | `own_back` | You're no longer away | You're no longer marked away. |
+| `own_voice` | You give someone voice | You give someone voice in a channel. |
+| `own_devoice` | You take someone's voice away | You take someone's voice in a channel away. |
+| `own_op` | You make someone an operator | You make someone a channel operator, or give them half-op, admin or owner. |
+| `own_deop` | You take someone's operator status away | You take any of those away. |
+| `own_ban` | You ban someone | You ban or quiet someone in a channel. |
+| `own_unban` | You unban someone | You take a ban or quiet back. |
+| `own_topic` | You change a topic | You change a channel's topic. |
+| `own_invite` | You invite someone | Your invite to someone is sent. |
+| `own_nick` | Your nick changes | Your own nick changes. |
 | `ctcp` | CTCP requests | Someone sends you a CTCP request, such as VERSION. |
 | `dcc_done` | Files sent or received | A file transfer finishes. |
 | `dcc_failed` | File transfers failed | A file transfer fails. |

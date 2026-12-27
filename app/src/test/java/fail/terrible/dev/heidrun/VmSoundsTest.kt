@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heidrun
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -211,6 +212,71 @@ class VmSoundsTest : VmTest() {
         typed("/back", "AWAY")
         h.hear(":srv NOTICE me :settled")
         assertFalse("back already", h.played(AppSound.OWN_BACK))
+    }
+
+    /** The sounds for what you do, and theirs for the same done by or to someone else. */
+    private val ownDoings = AppSound.entries.filter { it.name.removePrefix("OWN_") in
+        setOf("VOICE", "DEVOICE", "OP", "DEOP", "BAN", "UNBAN", "TOPIC", "INVITE", "NICK", "BANNED") }
+
+    /** What [line] plays of [ownDoings], heard afresh. */
+    private fun VmHarness.doings(line: String): List<AppSound> {
+        hearAfresh(line)
+        return ownDoings.filter { played(it) }
+    }
+
+    @Test
+    fun givingAndTakingVoiceAndOpSounds() {
+        val h = awayApp()
+        assertEquals(listOf(AppSound.OWN_VOICE), h.doings(":me!u@h MODE #c +v bob"))
+        assertEquals(listOf(AppSound.OWN_DEVOICE), h.doings(":me!u@h MODE #c -v bob"))
+        assertEquals(listOf(AppSound.OWN_OP), h.doings(":me!u@h MODE #c +o bob"))
+        assertEquals(listOf(AppSound.OWN_DEOP), h.doings(":me!u@h MODE #c -o bob"))
+        // Several at once are one sound.
+        assertEquals(listOf(AppSound.OWN_VOICE), h.doings(":me!u@h MODE #c +vv bob carol"))
+        // Done by someone else, or by you in a buffer that isn't on screen, it's quiet.
+        assertEquals(emptyList<AppSound>(), h.doings(":carol!c@h MODE #c +o bob"))
+        assertEquals(emptyList<AppSound>(), h.doings(":me!u@h MODE #d +v dave"))
+        // Your own status keeps its own sound, whoever changed it.
+        assertEquals(listOf(AppSound.VOICE), h.doings(":carol!c@h MODE #c +v me"))
+        assertEquals(listOf(AppSound.DEVOICE), h.doings(":me!u@h MODE #c -v me"))
+    }
+
+    @Test
+    fun banningAndUnbanningSounds() {
+        val h = awayApp()
+        assertEquals(listOf(AppSound.OWN_BAN), h.doings(":me!u@h MODE #c +b *!*@bad"))
+        assertEquals(listOf(AppSound.OWN_UNBAN), h.doings(":me!u@h MODE #c -b *!*@bad"))
+        assertEquals(emptyList<AppSound>(), h.doings(":bob!b@h MODE #c +b *!*@bad"))
+        // A change to the channel itself isn't one to a person.
+        assertEquals(emptyList<AppSound>(), h.doings(":me!u@h MODE #c +m"))
+    }
+
+    @Test
+    fun changingTheTopicYourselfSoundsWithItsLineHiddenToo() {
+        val h = awayApp()
+        assertEquals(listOf(AppSound.OWN_TOPIC), h.doings(":me!u@h TOPIC #c :mine"))
+        assertEquals(listOf(AppSound.TOPIC), h.doings(":bob!b@h TOPIC #c :theirs"))
+        h.vm.updateSettings { copy(hideTopicChanges = true) }
+        assertEquals(listOf(AppSound.OWN_TOPIC), h.doings(":me!u@h TOPIC #c :mine again"))
+        assertEquals(emptyList<AppSound>(), h.doings(":bob!b@h TOPIC #c :theirs again"))
+    }
+
+    @Test
+    fun invitingSomeoneAndChangingYourNickSound() {
+        val h = awayApp()
+        assertEquals(listOf(AppSound.OWN_INVITE), h.doings(":srv 341 me dave #c"))
+        assertEquals(listOf(AppSound.NICK), h.doings(":bob!b@h NICK bobby"))
+        assertEquals(listOf(AppSound.OWN_NICK), h.doings(":me!u@h NICK myself"))
+        // Known by the new nick, what you do next is still yours.
+        assertEquals(listOf(AppSound.OWN_VOICE), h.doings(":myself!u@h MODE #c +v carol"))
+    }
+
+    @Test
+    fun soundsForWhatYouDoStartOff() {
+        val h = awayApp { copy(appSoundsOff = AppSound.OFF_AT_FIRST) }
+        for (line in listOf("MODE #c +v bob", "MODE #c -v bob", "MODE #c +o bob", "MODE #c -o bob", "MODE #c +b *!*@x",
+            "MODE #c -b *!*@x", "TOPIC #c :mine", "NICK myself")) assertEquals(line, emptyList<AppSound>(), h.doings(":me!u@h $line"))
+        assertEquals(emptyList<AppSound>(), h.doings(":srv 341 myself dave #c"))
     }
 
     @Test

@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">Verlassen</string>
     <string name="setting_sound_kick">Kicks</string>
     <string name="setting_sound_own_kick">Du kickst jemanden</string>
+    <string name="setting_sound_own_voice">Du gibst jemandem Voice</string>
+    <string name="setting_sound_own_devoice">Du nimmst jemandem Voice</string>
+    <string name="setting_sound_own_op">Du machst jemanden zum Operator</string>
+    <string name="setting_sound_own_deop">Du nimmst jemandem den Operatorstatus</string>
+    <string name="setting_sound_own_ban">Du bannst jemanden</string>
+    <string name="setting_sound_own_unban">Du hebst einen Bann auf</string>
+    <string name="setting_sound_own_topic">Du änderst ein Thema</string>
+    <string name="setting_sound_own_invite">Du lädst jemanden ein</string>
+    <string name="setting_sound_own_nick">Dein Nick ändert sich</string>
     <string name="setting_sound_quits">Beenden</string>
     <string name="setting_sound_sent">Gesendete Nachrichten</string>
     <string name="setting_sound_volume">App-Lautstärke</string>

@@ -537,6 +537,8 @@ internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf
     SettingsCategory.SOUNDS_CHANNEL to listOf(
         AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.OWN_KICK, AppSound.QUIT, AppSound.NICK, AppSound.TOPIC, AppSound.NETSPLIT, AppSound.KNOCK,
         AppSound.GONE_AWAY, AppSound.BACK,
+        AppSound.OWN_VOICE, AppSound.OWN_DEVOICE, AppSound.OWN_OP, AppSound.OWN_DEOP,
+        AppSound.OWN_BAN, AppSound.OWN_UNBAN, AppSound.OWN_TOPIC, AppSound.OWN_INVITE, AppSound.OWN_NICK,
     ),
     SettingsCategory.SOUNDS_YOU to listOf(
         AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.KICKED, AppSound.BANNED,

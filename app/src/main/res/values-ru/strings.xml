@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">Выходы</string>
     <string name="setting_sound_kick">Кики</string>
     <string name="setting_sound_own_kick">Вы выгнали кого-то</string>
+    <string name="setting_sound_own_voice">Вы дали кому-то голос</string>
+    <string name="setting_sound_own_devoice">Вы забрали у кого-то голос</string>
+    <string name="setting_sound_own_op">Вы дали кому-то оператора</string>
+    <string name="setting_sound_own_deop">Вы забрали у кого-то оператора</string>
+    <string name="setting_sound_own_ban">Вы забанили кого-то</string>
+    <string name="setting_sound_own_unban">Вы разбанили кого-то</string>
+    <string name="setting_sound_own_topic">Вы сменили тему</string>
+    <string name="setting_sound_own_invite">Вы пригласили кого-то</string>
+    <string name="setting_sound_own_nick">Ваш ник изменился</string>
     <string name="setting_sound_quits">Выходы из сети</string>
     <string name="setting_sound_sent">Отправленные сообщения</string>
     <string name="setting_sound_volume">Громкость приложения</string>

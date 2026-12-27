@@ -455,6 +455,43 @@ def heidrun_sounds():
     ob = Score(0.5, "snd_own_back")
     ob.tone(0, note("E5"), 0.12).tone(0.12, note("A5"), 0.24).pluck(0.24, note("A5"), 0.3)
     put("snd_own_back", ob, lambda s: fade_h(s, 0, 0.45, 0.2))
+    # What you do to others: the sound it makes for them, lighter, with a pluck of your own in it.
+    # Giving voice and taking it away: voice's and devoice's two sweeps, a pluck between.
+    ov = Score(0.5, "snd_own_voice")
+    ov.sweep(0, note("E4"), note("A4"), 0.09).pluck(0.11, note("A4"), 0.2, gain=0.8).sweep(0.24, note("A4"), note("D5"), 0.09)
+    put("snd_own_voice", ov, lambda s: fade_h(s, 0, 0.33, 0.03))
+    od = Score(0.5, "snd_own_devoice")
+    od.sweep(0, note("D5"), note("A4"), 0.09).pluck(0.11, note("A4"), 0.2, gain=0.8).sweep(0.24, note("A4"), note("E4"), 0.09)
+    put("snd_own_devoice", od, lambda s: fade_h(s, 0, 0.33, 0.03))
+    # Making someone an operator, and no longer: op's and deop's, landing on their pluck as they do.
+    oo = Score(0.5, "snd_own_op")
+    oo.sweep(0, note("C4"), note("G4"), 0.09).pluck(0.11, note("G4"), 0.2, gain=0.8)
+    oo.sweep(0.24, note("G4"), note("C5"), 0.09).pluck(0.35, note("C5"), 0.35)
+    put("snd_own_op", oo, lambda s: fade_h(lowpass(s, 3000), 0, 0.6, 0.25))
+    ox = Score(0.5, "snd_own_deop")
+    ox.sweep(0, note("C5"), note("G4"), 0.09).pluck(0.11, note("G4"), 0.2, gain=0.8)
+    ox.sweep(0.24, note("G4"), note("C4"), 0.09).pluck(0.35, note("C4"), 0.35)
+    put("snd_own_deop", ox, lambda s: fade_h(lowpass(s, 3000), 0, 0.6, 0.25))
+    # Banning someone: your pluck, then banned's two slams, shorter.
+    on = Score(0.5, "snd_own_ban")
+    on.pluck(0, note("A4"), 0.15).slam(0.1, 0.16, gain=0.7).slam(0.3, 0.16, gain=0.7)
+    put("snd_own_ban", on, lambda s: fade_h(s, 0, 0.6, 0.2))
+    # Unbanning them: the bolt drawn back, your pluck, and a sweep up as the door opens.
+    ou = Score(0.5, "snd_own_unban")
+    ou.knock(0, 12, gain=0.8).pluck(0.11, note("A4"), 0.2).sweep(0.24, note("A4"), note("E5"), 0.09)
+    put("snd_own_unban", ou, lambda s: fade_h(s, 0, 0.33, 0.03))
+    # Changing a topic: your pluck, then topic's slow sweep and its pluck.
+    ot = Score(0.5, "snd_own_topic")
+    ot.pluck(0, note("E4"), 0.2).sweep(0.12, note("E4"), note("A4"), 0.2).pluck(0.32, note("E5"), 0.25, gain=0.5)
+    put("snd_own_topic", ot, lambda s: fade_h(s, 0, 0.57, 0.2), quiet=True)
+    # Inviting someone: invite's four plucks strummed at once, and the last again.
+    oi = Score(0.5, "snd_own_invite")
+    oi.run(0, ["C4", "E4", "G4", "C5"], gap=0.02).pluck(0.22, note("C5"), 0.35)
+    put("snd_own_invite", oi, lambda s: strings(s, 0.55, 0.3))
+    # Your nick changing: nick's two sweeps, the other way round.
+    oq = Score(0.5, "snd_own_nick")
+    oq.sweep(0, note("D5"), note("G4"), 0.06).sweep(0.06, note("G4"), note("D5"), 0.06)
+    put("snd_own_nick", oq, quiet=True)
     # A CTCP request: the server's two bursts, then a pluck, as asked of you.
     ct = Score(0.5, "snd_ctcp")
     ct.knock(0, 14, gain=0.6).knock(0.065, 14, gain=0.6).pluck(0.14, note("E5"), 0.3)

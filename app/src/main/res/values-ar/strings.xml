@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">المغادرات</string>
     <string name="setting_sound_kick">الطرد</string>
     <string name="setting_sound_own_kick">تطرد أحدًا</string>
+    <string name="setting_sound_own_voice">تمنح أحدًا صوتًا</string>
+    <string name="setting_sound_own_devoice">تسحب الصوت من أحد</string>
+    <string name="setting_sound_own_op">تجعل أحدًا مشرفًا</string>
+    <string name="setting_sound_own_deop">تسحب الإشراف من أحد</string>
+    <string name="setting_sound_own_ban">تحظر أحدًا</string>
+    <string name="setting_sound_own_unban">ترفع الحظر عن أحد</string>
+    <string name="setting_sound_own_topic">تغيّر موضوعًا</string>
+    <string name="setting_sound_own_invite">تدعو أحدًا</string>
+    <string name="setting_sound_own_nick">يتغيّر اسمك المستعار</string>
     <string name="setting_sound_quits">الخروج من الشبكة</string>
     <string name="setting_sound_sent">الرسائل التي ترسلها</string>
     <string name="setting_sound_volume">مستوى صوت التطبيق</string>

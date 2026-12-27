@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">Ayrılmalar</string>
     <string name="setting_sound_kick">Atılmalar</string>
     <string name="setting_sound_own_kick">Birini attığınızda</string>
+    <string name="setting_sound_own_voice">Birine ses hakkı verdiğinizde</string>
+    <string name="setting_sound_own_devoice">Birinin ses hakkını aldığınızda</string>
+    <string name="setting_sound_own_op">Birini operatör yaptığınızda</string>
+    <string name="setting_sound_own_deop">Birinin operatörlüğünü aldığınızda</string>
+    <string name="setting_sound_own_ban">Birini yasakladığınızda</string>
+    <string name="setting_sound_own_unban">Birinin yasağını kaldırdığınızda</string>
+    <string name="setting_sound_own_topic">Bir konuyu değiştirdiğinizde</string>
+    <string name="setting_sound_own_invite">Birini davet ettiğinizde</string>
+    <string name="setting_sound_own_nick">Takma adınız değiştiğinde</string>
     <string name="setting_sound_quits">Ağdan çıkışlar</string>
     <string name="setting_sound_sent">Gönderdiğiniz mesajlar</string>
     <string name="setting_sound_volume">Uygulama ses düzeyi</string>

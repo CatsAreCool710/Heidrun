@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">Kilépések</string>
     <string name="setting_sound_kick">Kirúgások</string>
     <string name="setting_sound_own_kick">Kirúgsz valakit</string>
+    <string name="setting_sound_own_voice">Hangot adsz valakinek</string>
+    <string name="setting_sound_own_devoice">Elveszed valaki hangját</string>
+    <string name="setting_sound_own_op">Operátorrá teszel valakit</string>
+    <string name="setting_sound_own_deop">Elveszed valaki operátori jogát</string>
+    <string name="setting_sound_own_ban">Kitiltasz valakit</string>
+    <string name="setting_sound_own_unban">Feloldod valaki kitiltását</string>
+    <string name="setting_sound_own_topic">Megváltoztatsz egy témát</string>
+    <string name="setting_sound_own_invite">Meghívsz valakit</string>
+    <string name="setting_sound_own_nick">Megváltozik a beceneved</string>
     <string name="setting_sound_quits">Kilépések a hálózatról</string>
     <string name="setting_sound_sent">Elküldött üzeneteid</string>
     <string name="setting_sound_volume">Alkalmazás hangereje</string>

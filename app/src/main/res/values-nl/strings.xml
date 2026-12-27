@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">Vertrekken</string>
     <string name="setting_sound_kick">Kicks</string>
     <string name="setting_sound_own_kick">Je kickt iemand</string>
+    <string name="setting_sound_own_voice">Je geeft iemand voice</string>
+    <string name="setting_sound_own_devoice">Je neemt iemands voice af</string>
+    <string name="setting_sound_own_op">Je maakt iemand operator</string>
+    <string name="setting_sound_own_deop">Je neemt iemands operatorstatus af</string>
+    <string name="setting_sound_own_ban">Je verbant iemand</string>
+    <string name="setting_sound_own_unban">Je heft iemands ban op</string>
+    <string name="setting_sound_own_topic">Je wijzigt een onderwerp</string>
+    <string name="setting_sound_own_invite">Je nodigt iemand uit</string>
+    <string name="setting_sound_own_nick">Je nick verandert</string>
     <string name="setting_sound_quits">Afsluitingen</string>
     <string name="setting_sound_sent">Berichten die je verstuurt</string>
     <string name="setting_sound_volume">App-volume</string>

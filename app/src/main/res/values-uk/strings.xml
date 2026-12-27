@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">Виходи</string>
     <string name="setting_sound_kick">Вигнання</string>
     <string name="setting_sound_own_kick">Ви вигнали когось</string>
+    <string name="setting_sound_own_voice">Ви дали комусь голос</string>
+    <string name="setting_sound_own_devoice">Ви забрали в когось голос</string>
+    <string name="setting_sound_own_op">Ви дали комусь оператора</string>
+    <string name="setting_sound_own_deop">Ви забрали в когось оператора</string>
+    <string name="setting_sound_own_ban">Ви забанили когось</string>
+    <string name="setting_sound_own_unban">Ви розбанили когось</string>
+    <string name="setting_sound_own_topic">Ви змінили тему</string>
+    <string name="setting_sound_own_invite">Ви запросили когось</string>
+    <string name="setting_sound_own_nick">Ваш нік змінився</string>
     <string name="setting_sound_quits">Виходи з мережі</string>
     <string name="setting_sound_sent">Надіслані повідомлення</string>
     <string name="setting_sound_volume">Гучність застосунку</string>

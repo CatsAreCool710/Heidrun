@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">Parts</string>
     <string name="setting_sound_kick">Kicks</string>
     <string name="setting_sound_own_kick">You kick someone</string>
+    <string name="setting_sound_own_voice">You give someone voice</string>
+    <string name="setting_sound_own_devoice">You take someone\'s voice away</string>
+    <string name="setting_sound_own_op">You make someone an operator</string>
+    <string name="setting_sound_own_deop">You take someone\'s operator status away</string>
+    <string name="setting_sound_own_ban">You ban someone</string>
+    <string name="setting_sound_own_unban">You unban someone</string>
+    <string name="setting_sound_own_topic">You change a topic</string>
+    <string name="setting_sound_own_invite">You invite someone</string>
+    <string name="setting_sound_own_nick">Your nick changes</string>
     <string name="setting_sound_quits">Quits</string>
     <string name="setting_sound_sent">Messages you send</string>
     <string name="setting_sound_volume">App volume</string>

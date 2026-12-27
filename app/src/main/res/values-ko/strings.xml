@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">나가기</string>
     <string name="setting_sound_kick">추방</string>
     <string name="setting_sound_own_kick">내가 추방함</string>
+    <string name="setting_sound_own_voice">내가 발언권을 줌</string>
+    <string name="setting_sound_own_devoice">내가 발언권을 회수함</string>
+    <string name="setting_sound_own_op">내가 운영자로 지정함</string>
+    <string name="setting_sound_own_deop">내가 운영자에서 해제함</string>
+    <string name="setting_sound_own_ban">내가 차단함</string>
+    <string name="setting_sound_own_unban">내가 차단을 해제함</string>
+    <string name="setting_sound_own_topic">내가 주제를 바꿈</string>
+    <string name="setting_sound_own_invite">내가 초대함</string>
+    <string name="setting_sound_own_nick">내 닉네임이 바뀜</string>
     <string name="setting_sound_quits">종료</string>
     <string name="setting_sound_sent">보낸 메시지</string>
     <string name="setting_sound_volume">앱 볼륨</string>

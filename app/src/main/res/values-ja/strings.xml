@@ -849,6 +849,15 @@
     <string name="setting_sound_parts">退出</string>
     <string name="setting_sound_kick">キック</string>
     <string name="setting_sound_own_kick">自分がキックしたとき</string>
+    <string name="setting_sound_own_voice">自分が発言権を与えたとき</string>
+    <string name="setting_sound_own_devoice">自分が発言権を取り上げたとき</string>
+    <string name="setting_sound_own_op">自分が誰かをオペレーターにしたとき</string>
+    <string name="setting_sound_own_deop">自分が誰かのオペレーター権限を外したとき</string>
+    <string name="setting_sound_own_ban">自分がBANしたとき</string>
+    <string name="setting_sound_own_unban">自分がBANを解除したとき</string>
+    <string name="setting_sound_own_topic">自分がトピックを変えたとき</string>
+    <string name="setting_sound_own_invite">自分が招待したとき</string>
+    <string name="setting_sound_own_nick">自分のニックネームが変わったとき</string>
     <string name="setting_sound_quits">終了</string>
     <string name="setting_sound_sent">送信したメッセージ</string>
     <string name="setting_sound_volume">アプリの音量</string>

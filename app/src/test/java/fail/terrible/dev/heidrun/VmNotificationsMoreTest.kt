@@ -267,9 +267,11 @@ class VmNotificationsMoreTest : VmTest() {
         while (true) last = app.nextStartedService ?: return last
     }
 
+    /** By Android's clock as well as ours: it falls behind on a busy machine, and what the app schedules goes by it. */
     private fun VmHarness.idleFor(ms: Long) {
         val until = System.currentTimeMillis() + ms
-        waitFor(ms + TEST_TIMEOUT_MS) { System.currentTimeMillis() >= until }
+        val due = android.os.SystemClock.uptimeMillis() + ms
+        waitFor(ms + TEST_TIMEOUT_MS) { System.currentTimeMillis() >= until && android.os.SystemClock.uptimeMillis() >= due }
     }
 
     /** What the keep-alive service, up, is last asked after [drop] ends the connection. */

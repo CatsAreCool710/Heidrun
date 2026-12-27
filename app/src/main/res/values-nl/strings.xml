@@ -3780,6 +3780,11 @@
     <string name="irc_group_away">Afwezigheid</string>
     <string name="setting_back_when_you_talk">Mij terugmelden als ik praat</string>
     <string name="setting_back_when_you_talk_desc">Als je afwezig bent en een bericht, actie of antwoord stuurt, word je eerst als terug gemarkeerd. Opdrachten zoals /msg laten je afwezig, en afwezigheid door Niet storen duurt tot dat eindigt.</string>
+    <string name="setting_away_reply">Privéberichten beantwoorden terwijl ik afwezig ben</string>
+    <string name="setting_away_reply_desc">Wie je privé schrijft, krijgt één keer je afwezigheidsbericht, als notice, tot je terug bent. Services en bots krijgen er geen.</string>
+    <string name="away_reply">Ik ben er nu niet: %1$s</string>
+    <string name="away_reply_plain">Ik ben er nu niet.</string>
+    <string name="vm_away_reply_sent">%1$s weet nu dat je afwezig bent.</string>
     <string name="auto_away_default">Afwezig (auto)</string>
     <string name="setting_theme_colour">Accentkleur</string>
     <string name="theme_colour_default">Heidrun-blauw</string>

@@ -319,8 +319,10 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 playAppSound(if (ev.message != null) AppSound.OWN_AWAY else AppSound.OWN_BACK, networkDisplayName(netId))
                 if (ev.message != null) ownAwaySince[netId] = android.os.SystemClock.elapsedRealtime()
             }
-            if (ev.message == null) awayMessages.remove(netId)
-            else awayMessages[netId] = ev.message
+            if (ev.message == null) {
+                awayMessages.remove(netId)
+                awayAnswered.remove(netId)
+            } else awayMessages[netId] = ev.message
             scriptEvent("AWAY", netId, "", _state.value.connections[netId]?.myNick, ev.message.orEmpty(), isMe = true,
                 fields = mapOf("away" to (ev.message != null).toString()))
         }

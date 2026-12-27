@@ -355,6 +355,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 multiline = ev.multiline,
                 fromServer = true,
             )
+            if (!fromMe && !dupByMsgId) answerWhileAway(netId, ev, targetKey)
         }
         is IrcEvent.Notice -> {
             // Drop empty-bodied notices, as for PRIVMSG above; encoding-mangled but non-empty

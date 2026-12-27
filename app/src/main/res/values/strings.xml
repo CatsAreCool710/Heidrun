@@ -3768,6 +3768,11 @@
     <string name="irc_group_away">Away</string>
     <string name="setting_back_when_you_talk">Mark me back when I talk</string>
     <string name="setting_back_when_you_talk_desc">If you\'re away and send a message, an action or a reply, you\'re marked back first. Commands such as /msg leave you away, and away set by Do not disturb lasts until it ends.</string>
+    <string name="setting_away_reply">Answer private messages while I\'m away</string>
+    <string name="setting_away_reply_desc">Each person who writes to you privately gets your away message once, as a notice, until you\'re back. Services and bots get none.</string>
+    <string name="away_reply">I\'m away: %1$s</string>
+    <string name="away_reply_plain">I\'m away.</string>
+    <string name="vm_away_reply_sent">Told %1$s you\'re away.</string>
     <string name="auto_away_default">Away (auto)</string>
     <string name="setting_theme_colour">Accent colour</string>
     <string name="theme_colour_default">Heidrun blue</string>

@@ -3780,6 +3780,11 @@
     <string name="irc_group_away">Abwesenheit</string>
     <string name="setting_back_when_you_talk">Mich zurückmelden, wenn ich schreibe</string>
     <string name="setting_back_when_you_talk_desc">Wenn du abwesend bist und eine Nachricht, eine Aktion oder eine Antwort sendest, wirst du zuerst als wieder da markiert. Befehle wie /msg lassen dich abwesend, und die Abwesenheit durch „Nicht stören“ gilt, bis es endet.</string>
+    <string name="setting_away_reply">Private Nachrichten beantworten, wenn ich abwesend bin</string>
+    <string name="setting_away_reply_desc">Wer dir privat schreibt, bekommt deine Abwesenheitsnachricht einmal als Notice, bis du zurück bist. Dienste und Bots bekommen keine.</string>
+    <string name="away_reply">Ich bin gerade nicht da: %1$s</string>
+    <string name="away_reply_plain">Ich bin gerade nicht da.</string>
+    <string name="vm_away_reply_sent">%1$s weiß jetzt, dass du abwesend bist.</string>
     <string name="auto_away_default">Abwesend (automatisch)</string>
     <string name="setting_theme_colour">Akzentfarbe</string>
     <string name="theme_colour_default">Heidrun-Blau</string>

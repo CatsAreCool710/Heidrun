@@ -3780,6 +3780,11 @@
     <string name="irc_group_away">Assenza</string>
     <string name="setting_back_when_you_talk">Segnami come presente quando parlo</string>
     <string name="setting_back_when_you_talk_desc">Se sei assente e invii un messaggio, un’azione o una risposta, prima torni presente. I comandi come /msg ti lasciano assente, e l’assenza impostata da Non disturbare dura finché non termina.</string>
+    <string name="setting_away_reply">Rispondi ai messaggi privati mentre sono assente</string>
+    <string name="setting_away_reply_desc">Chi ti scrive in privato riceve una volta il tuo messaggio di assenza, come notice, finché non torni. Servizi e bot non lo ricevono.</string>
+    <string name="away_reply">Al momento non ci sono: %1$s</string>
+    <string name="away_reply_plain">Al momento non ci sono.</string>
+    <string name="vm_away_reply_sent">%1$s ora sa che sei assente.</string>
     <string name="auto_away_default">Assente (auto)</string>
     <string name="setting_theme_colour">Colore principale</string>
     <string name="theme_colour_default">Blu Heidrun</string>

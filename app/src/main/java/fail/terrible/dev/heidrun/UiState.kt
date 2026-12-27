@@ -312,6 +312,8 @@ data class AwayChoices(
     val autoOnBouncers: Boolean = false,
     /** Mark back as you send a message, an action or a reply, except when away for Do not disturb. */
     val backWhenTalking: Boolean = false,
+    /** While away, answer each person's first private message with the away message. */
+    val reply: Boolean = false,
 )
 
 /**

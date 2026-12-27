@@ -3780,6 +3780,11 @@
     <string name="irc_group_away">Відсутність</string>
     <string name="setting_back_when_you_talk">Знімати позначку відсутності, коли я пишу</string>
     <string name="setting_back_when_you_talk_desc">Якщо ви відсутні й надсилаєте повідомлення, дію чи відповідь, спершу позначка відсутності знімається. Команди на кшталт /msg її не знімають, а позначка від режиму «Не турбувати» діє до його завершення.</string>
+    <string name="setting_away_reply">Відповідати на приватні повідомлення, поки мене немає</string>
+    <string name="setting_away_reply_desc">Кожен, хто напише вам приватно, один раз отримає ваше повідомлення про відсутність у вигляді notice, доки ви не повернетеся. Сервісам і ботам воно не надсилається.</string>
+    <string name="away_reply">Мене зараз немає: %1$s</string>
+    <string name="away_reply_plain">Мене зараз немає.</string>
+    <string name="vm_away_reply_sent">%1$s тепер знає, що вас немає.</string>
     <string name="auto_away_default">Відсутній (авто)</string>
     <string name="setting_theme_colour">Колір акценту</string>
     <string name="theme_colour_default">Синій Heidrun</string>

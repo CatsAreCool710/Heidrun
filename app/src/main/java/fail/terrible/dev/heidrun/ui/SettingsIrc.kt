@@ -234,6 +234,11 @@ item(key = "back_when_you_talk") {
         onUpdate { copy(away = away.copy(backWhenTalking = !away.backWhenTalking)) }
     }
 }
+item(key = "away_reply") {
+    SettingToggle(stringResource(R.string.setting_away_reply), s.away.reply, description = stringResource(R.string.setting_away_reply_desc)) {
+        onUpdate { copy(away = away.copy(reply = !away.reply)) }
+    }
+}
 item(key = "irc_hdr_push") { SettingsSubheading(stringResource(R.string.irc_group_push)) }
 item(key = "set_55") {
     // Web Push. Needs both a distributor app on the device and a server that supports the extension

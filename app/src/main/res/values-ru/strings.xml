@@ -3780,6 +3780,11 @@
     <string name="irc_group_away">Отсутствие</string>
     <string name="setting_back_when_you_talk">Снимать отметку об отсутствии, когда я пишу</string>
     <string name="setting_back_when_you_talk_desc">Если вы отошли и отправляете сообщение, действие или ответ, отметка об отсутствии сначала снимается. Команды вроде /msg её не снимают, а отметка от режима «Не беспокоить» действует до его окончания.</string>
+    <string name="setting_away_reply">Отвечать на личные сообщения, пока меня нет</string>
+    <string name="setting_away_reply_desc">Каждый, кто напишет вам лично, один раз получит ваше сообщение об отсутствии в виде notice, пока вы не вернётесь. Сервисам и ботам оно не отправляется.</string>
+    <string name="away_reply">Меня сейчас нет: %1$s</string>
+    <string name="away_reply_plain">Меня сейчас нет.</string>
+    <string name="vm_away_reply_sent">%1$s теперь знает, что вас нет.</string>
     <string name="auto_away_default">Отошёл (авто)</string>
     <string name="setting_theme_colour">Акцентный цвет</string>
     <string name="theme_colour_default">Синий Heidrun</string>

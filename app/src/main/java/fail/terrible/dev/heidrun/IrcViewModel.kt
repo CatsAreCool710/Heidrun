@@ -124,6 +124,10 @@ class IrcViewModel(
 
     /** Networks marked away with /away, by you or a script. */
     internal val awayByCommand: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    /** Who's had your away message on each network since you went away, casefolded. */
+    internal val awayAnswered: MutableMap<String, MutableSet<String>> = mutableMapOf()
+    /** When the latest away replies went out, for their limit. */
+    internal val awayReplyTimes = ArrayDeque<Long>()
     /** Networks marked away by auto-away, which are the only ones it marks back. */
     internal val autoAwayNets: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Waits out the background delay before auto-away. */

@@ -39,6 +39,7 @@ class PrivacyDefaultsTest {
         "sysinfoEnabled" to s.sysinfoEnabled,
         "nowPlayingEnabled" to s.nowPlayingEnabled,
         "autoAwayEnabled" to s.away.auto,
+        "awayReply" to s.away.reply,
         "webPushEnabled" to s.webPushEnabled,
         "loggingEnabled" to s.loggingEnabled,
         "keepHistory" to s.keepHistory,

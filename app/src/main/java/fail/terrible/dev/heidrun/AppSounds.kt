@@ -86,6 +86,11 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     CONNECT_FAILED(R.raw.snd_connect_failed, "CONNECT_FAILED", R.string.setting_sound_connect_failed),
     SEND_FAILED(R.raw.snd_send_failed, "SEND_FAILED", R.string.setting_sound_send_failed),
     AWAY(R.raw.snd_away, "AWAY", R.string.setting_sound_away),
+    // Someone going away and coming back, as its line shows, and you; AWAY is someone you write to.
+    GONE_AWAY(R.raw.snd_gone_away, "GONE_AWAY", R.string.setting_sound_gone_away),
+    BACK(R.raw.snd_back, "BACK", R.string.setting_sound_back),
+    OWN_AWAY(R.raw.snd_own_away, "OWN_AWAY", R.string.setting_sound_own_away),
+    OWN_BACK(R.raw.snd_own_back, "OWN_BACK", R.string.setting_sound_own_back),
     CTCP(R.raw.snd_ctcp, "CTCP", R.string.setting_sound_ctcp),
     DCC_DONE(R.raw.snd_dcc_done, "DCC_DONE", R.string.setting_sound_dcc_done),
     DCC_FAILED(R.raw.snd_dcc_failed, "DCC_FAILED", R.string.setting_sound_dcc_failed),
@@ -102,7 +107,7 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
          * Sounds added since 1.9.7, by [toggle]: off to start with, and off for settings saved before
          * they were added too, so an update doesn't start a new sound playing.
          */
-        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED", "SEND_FAILED", "AWAY", "CTCP", "DCC_DONE", "DCC_FAILED", "ENCRYPTED", "UNENCRYPTED", "LAG_HIGH", "LAG_OK")
+        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED", "SEND_FAILED", "AWAY", "GONE_AWAY", "BACK", "OWN_AWAY", "OWN_BACK", "CTCP", "DCC_DONE", "DCC_FAILED", "ENCRYPTED", "UNENCRYPTED", "LAG_HIGH", "LAG_OK")
     }
 }
 

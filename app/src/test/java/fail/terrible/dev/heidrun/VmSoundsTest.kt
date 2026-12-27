@@ -115,6 +115,104 @@ class VmSoundsTest : VmTest() {
         assertFalse(h.played(AppSound.AWAY))
     }
 
+    /** Every sound on, with #c, which bob and carol are in, on screen. */
+    private fun awayApp(settings: UiSettings.() -> UiSettings = { this }): VmHarness {
+        val h = app(caps = "echo-message away-notify") { copy(appSoundsEnabled = true, appSoundsOff = emptySet()).settings() }
+        h.join("#c", "bob", "carol")
+        h.join("#d", "dave")
+        // The member lists, which say where a line about someone shows, are made as the names end.
+        for (c in listOf("#c", "#d")) h.hear(":srv 366 me $c :End of /NAMES list.")
+        h.look("#c")
+        return h
+    }
+
+    private fun VmHarness.type(line: String) = vm.sendInput(line, vm.bufKey(netId, "#c"))
+
+    private fun VmHarness.hearAfresh(line: String) {
+        clearSounds()
+        // Past the 250 ms a sound waits before it plays again.
+        pastTheSoundGap()
+        hear(line)
+    }
+
+    @Test
+    fun someoneGoingAwayAndComingBackSounds() {
+        val h = awayApp()
+        h.hearAfresh(":bob!b@h AWAY :lunch")
+        assertTrue(h.played(AppSound.GONE_AWAY))
+        // A new away message isn't going away again.
+        h.hearAfresh(":bob!b@h AWAY :long lunch")
+        assertFalse(h.played(AppSound.GONE_AWAY))
+        h.hearAfresh(":bob!b@h AWAY")
+        assertTrue(h.played(AppSound.BACK))
+        assertFalse(h.played(AppSound.GONE_AWAY))
+        // Back already.
+        h.hearAfresh(":bob!b@h AWAY")
+        assertFalse(h.played(AppSound.BACK))
+    }
+
+    @Test
+    fun awaySoundsStartOff() {
+        val h = awayApp { copy(appSoundsOff = AppSound.OFF_AT_FIRST) }
+        h.hearAfresh(":bob!b@h AWAY :lunch")
+        assertFalse(h.played(AppSound.GONE_AWAY))
+        h.hearAfresh(":bob!b@h AWAY")
+        assertFalse(h.played(AppSound.BACK))
+    }
+
+    @Test
+    fun someoneGoingAwayInAnotherBufferIsQuietUnlessOnYourNotifyList() {
+        val h = awayApp()
+        h.hearAfresh(":dave!d@h AWAY :lunch")
+        assertFalse(h.played(AppSound.GONE_AWAY))
+        h.vm.addToNotifyList(h.netId, "dave")
+        h.waitFor { h.vm.isOnNotifyList(h.netId, "dave") }
+        h.hearAfresh(":dave!d@h AWAY")
+        assertTrue(h.played(AppSound.BACK))
+    }
+
+    @Test
+    fun awayLinesHiddenAreHeardOnlyWithSoundsForHiddenEvents() {
+        val h = awayApp { copy(hideAwayNotify = true) }
+        h.hearAfresh(":bob!b@h AWAY :lunch")
+        assertFalse(h.played(AppSound.GONE_AWAY))
+        h.vm.updateSettings { copy(soundsForHiddenEvents = true) }
+        h.hearAfresh(":bob!b@h AWAY")
+        assertTrue(h.played(AppSound.BACK))
+        assertFalse(h.lines("#c").any { "bob is back" in it })
+    }
+
+    @Test
+    fun someoneIgnoredGoesAwayQuietly() {
+        val h = awayApp()
+        h.type("/ignore bob EVENTS")
+        h.waitFor { h.vm.isIgnoredSender(h.netId, "bob", fail.terrible.dev.heidrun.data.IgnoreType.EVENTS) }
+        h.hearAfresh(":bob!b@h AWAY :lunch")
+        assertFalse(h.played(AppSound.GONE_AWAY))
+    }
+
+    @Test
+    fun goingAwayYourselfAndComingBackSounds() {
+        val h = awayApp()
+        fun typed(command: String, sent: String) {
+            h.clearSounds()
+            h.pastTheSoundGap()
+            h.type(command)
+            h.sent { it == sent }
+        }
+        typed("/away lunch", "AWAY :lunch")
+        h.waitFor { h.played(AppSound.OWN_AWAY) }
+        assertFalse(h.played(AppSound.GONE_AWAY))
+        typed("/away long lunch", "AWAY :long lunch")
+        h.waitFor { h.vm.awayMessages[h.netId] == "long lunch" }
+        assertFalse("still away", h.played(AppSound.OWN_AWAY))
+        typed("/back", "AWAY")
+        h.waitFor { h.played(AppSound.OWN_BACK) }
+        typed("/back", "AWAY")
+        h.hear(":srv NOTICE me :settled")
+        assertFalse("back already", h.played(AppSound.OWN_BACK))
+    }
+
     @Test
     fun aCtcpRequestSounds() {
         val h = app { copy(appSoundsEnabled = true, appSoundsOff = emptySet(), ctcpRepliesEnabled = true) }

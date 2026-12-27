@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s écrit dans %2$s</string>
     <string name="setting_sound_typing">Quelqu\'un écrit</string>
     <string name="setting_sound_away">Absent</string>
+    <string name="setting_sound_gone_away">Quelqu\'un s\'absente</string>
+    <string name="setting_sound_back">Quelqu\'un revient</string>
+    <string name="setting_sound_own_away">Vous êtes marqué absent</string>
+    <string name="setting_sound_own_back">Vous n\'êtes plus absent</string>
     <string name="setting_sound_ctcp">Requêtes CTCP</string>
     <string name="setting_sound_notify_online">Liste de suivi : en ligne</string>
     <string name="setting_sound_notify_offline">Liste de suivi : hors ligne</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">Tous les tampons</string>
     <string name="setting_buffer_sounds_desc">Les conversations dont les messages, actions, arrivées, départs, déconnexions, expulsions et changements de pseudo et de sujet jouent leur son. Toutes les conversations, c\'est bruyant dans les grands salons ; désactivez des sons un par un plus bas, ou mettez une conversation en sourdine. Quand Heidrun n\'est pas à l\'écran, ils ne jouent qu\'avec Jouer les sons en arrière-plan activé.</string>
     <string name="setting_sounds_hidden_events">Jouer les sons des événements masqués</string>
-    <string name="setting_sounds_hidden_events_desc">Les arrivées, départs, déconnexions, changements de pseudo et expulsions masqués, ou retenus par le filtre intelligent, jouent quand même leur son. Une personne dont vous ignorez les événements reste silencieuse.</string>
+    <string name="setting_sounds_hidden_events_desc">Les arrivées, départs, déconnexions, changements de pseudo et expulsions masqués, ou retenus par le filtre intelligent, jouent quand même leur son. Les messages d\'absence et de retour masqués aussi. Une personne dont vous ignorez les événements reste silencieuse.</string>
     <string name="firstrun_choose_again">Choisir à nouveau</string>
     <string name="firstrun_look_title">Apparence</string>
     <string name="firstrun_look_intro">Choisissez l\'apparence de Heidrun. Vous pourrez tout modifier plus tard dans les paramètres, sous %1$s et %2$s.</string>

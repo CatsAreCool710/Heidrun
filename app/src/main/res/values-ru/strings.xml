@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s печатает в %2$s</string>
     <string name="setting_sound_typing">Кто-то печатает</string>
     <string name="setting_sound_away">Собеседник отошёл</string>
+    <string name="setting_sound_gone_away">Кто-то отошёл</string>
+    <string name="setting_sound_back">Кто-то вернулся</string>
+    <string name="setting_sound_own_away">Вы отмечены как отсутствующий</string>
+    <string name="setting_sound_own_back">Вы больше не отсутствуете</string>
     <string name="setting_sound_ctcp">Запросы CTCP</string>
     <string name="setting_sound_notify_online">Список отслеживания: в сети</string>
     <string name="setting_sound_notify_offline">Список отслеживания: не в сети</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">Все буферы</string>
     <string name="setting_buffer_sounds_desc">Какие разговоры воспроизводят звуки сообщений, действий, входов, выходов, отключений, исключений и смены ника и темы. Все разговоры — это шумно в больших каналах; отключите отдельные звуки ниже или заглушите разговор. Когда Heidrun не на экране, они звучат только с включённым «Воспроизводить звуки в фоне».</string>
     <string name="setting_sounds_hidden_events">Воспроизводить звуки скрытых событий</string>
-    <string name="setting_sounds_hidden_events_desc">Скрытые входы, выходы, отключения, смены ника и кики, а также задержанные умным фильтром, всё равно звучат. Тот, чьи события вы игнорируете, остаётся беззвучным.</string>
+    <string name="setting_sounds_hidden_events_desc">Скрытые входы, выходы, отключения, смены ника и кики, а также задержанные умным фильтром, всё равно звучат. Скрытые сообщения об отсутствии и возвращении тоже. Тот, чьи события вы игнорируете, остаётся беззвучным.</string>
     <string name="firstrun_choose_again">Выбрать заново</string>
     <string name="firstrun_look_title">Внешний вид</string>
     <string name="firstrun_look_intro">Выберите, как выглядит Heidrun. Всё это можно изменить позже в настройках, в разделах «%1$s» и «%2$s».</string>

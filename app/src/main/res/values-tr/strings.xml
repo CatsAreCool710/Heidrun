@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s, %2$s içinde yazıyor</string>
     <string name="setting_sound_typing">Biri yazıyor</string>
     <string name="setting_sound_away">Uzakta</string>
+    <string name="setting_sound_gone_away">Biri uzaklaştığında</string>
+    <string name="setting_sound_back">Biri geri döndüğünde</string>
+    <string name="setting_sound_own_away">Uzakta olarak işaretlendiniz</string>
+    <string name="setting_sound_own_back">Artık uzakta değilsiniz</string>
     <string name="setting_sound_ctcp">CTCP istekleri</string>
     <string name="setting_sound_notify_online">Bildirim listesi: çevrimiçi</string>
     <string name="setting_sound_notify_offline">Bildirim listesi: çevrimdışı</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">Her arabellek</string>
     <string name="setting_buffer_sounds_desc">Hangi sohbetlerin mesaj, eylem, katılma, ayrılma, çıkma, atılma ile takma ad ve konu değişikliği seslerini çalacağı. Her sohbet büyük kanallarda gürültülüdür; aşağıdan tek tek sesleri kapat ya da bir sohbeti sessize al. Heidrun ekranda değilken yalnızca Sesleri arka planda çal açıkken çalarlar.</string>
     <string name="setting_sounds_hidden_events">Gizli olaylar için ses çal</string>
-    <string name="setting_sounds_hidden_events_desc">Gizlenen ya da akıllı filtrenin beklettiği katılmalar, ayrılmalar, çıkışlar, takma ad değişiklikleri ve atılmalar yine de sesini çalar. Olaylarını yok saydığınız kişi sessiz kalır.</string>
+    <string name="setting_sounds_hidden_events_desc">Gizlenen ya da akıllı filtrenin beklettiği katılmalar, ayrılmalar, çıkışlar, takma ad değişiklikleri ve atılmalar yine de sesini çalar. Gizlenen uzakta ve geri döndü iletileri de öyle. Olaylarını yok saydığınız kişi sessiz kalır.</string>
     <string name="firstrun_choose_again">Yeniden seç</string>
     <string name="firstrun_look_title">Görünüm</string>
     <string name="firstrun_look_intro">Heidrun\'un görünüşünü seçin. Bunların hepsini daha sonra Ayarlar\'da, %1$s ve %2$s altında değiştirebilirsiniz.</string>

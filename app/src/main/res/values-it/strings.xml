@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s sta scrivendo in %2$s</string>
     <string name="setting_sound_typing">Qualcuno scrive</string>
     <string name="setting_sound_away">È assente</string>
+    <string name="setting_sound_gone_away">Qualcuno si assenta</string>
+    <string name="setting_sound_back">Qualcuno torna</string>
+    <string name="setting_sound_own_away">Sei segnato come assente</string>
+    <string name="setting_sound_own_back">Non sei più assente</string>
     <string name="setting_sound_ctcp">Richieste CTCP</string>
     <string name="setting_sound_notify_online">Lista notifiche: online</string>
     <string name="setting_sound_notify_offline">Lista notifiche: offline</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">Ogni buffer</string>
     <string name="setting_buffer_sounds_desc">Quali conversazioni riproducono il suono di messaggi, azioni, entrate, uscite, disconnessioni, espulsioni e cambi di nick e argomento. Tutte le conversazioni sono rumorose nei canali grandi; disattiva i singoli suoni qui sotto o silenzia una conversazione. Quando Heidrun non è sullo schermo, suonano solo con Riproduci i suoni in background attivo.</string>
     <string name="setting_sounds_hidden_events">Riproduci i suoni degli eventi nascosti</string>
-    <string name="setting_sounds_hidden_events_desc">Ingressi, uscite, disconnessioni, cambi di nick e kick nascosti, o trattenuti dal filtro intelligente, suonano comunque. Chi ha gli eventi ignorati resta in silenzio.</string>
+    <string name="setting_sounds_hidden_events_desc">Ingressi, uscite, disconnessioni, cambi di nick e kick nascosti, o trattenuti dal filtro intelligente, suonano comunque. Anche i messaggi nascosti di assenza e di ritorno. Chi ha gli eventi ignorati resta in silenzio.</string>
     <string name="firstrun_choose_again">Scegli di nuovo</string>
     <string name="firstrun_look_title">Aspetto</string>
     <string name="firstrun_look_intro">Scegli l\'aspetto di Heidrun. Puoi cambiare tutto più avanti nelle Impostazioni, in %1$s e %2$s.</string>

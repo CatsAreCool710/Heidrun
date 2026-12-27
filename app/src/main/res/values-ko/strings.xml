@@ -302,6 +302,10 @@
     <string name="typing_in">%2$s에서 %1$s 입력 중</string>
     <string name="setting_sound_typing">누군가 입력 중</string>
     <string name="setting_sound_away">상대가 자리 비움</string>
+    <string name="setting_sound_gone_away">누군가 자리를 비움</string>
+    <string name="setting_sound_back">누군가 돌아옴</string>
+    <string name="setting_sound_own_away">내가 자리비움으로 표시됨</string>
+    <string name="setting_sound_own_back">내 자리비움이 해제됨</string>
     <string name="setting_sound_ctcp">CTCP 요청</string>
     <string name="setting_sound_notify_online">알림 목록: 온라인</string>
     <string name="setting_sound_notify_offline">알림 목록: 오프라인</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">모든 버퍼</string>
     <string name="setting_buffer_sounds_desc">어떤 대화에서 메시지, 행동, 입장, 퇴장, 종료, 강퇴, 닉네임과 주제 변경 소리를 낼지 정합니다. 모든 대화로 하면 큰 채널에서는 시끄럽습니다. 아래에서 소리를 하나씩 끄거나 대화를 음소거하세요. Heidrun이 화면에 없을 때는 백그라운드에서 소리 재생이 켜져 있어야만 납니다.</string>
     <string name="setting_sounds_hidden_events">숨긴 이벤트도 소리 재생</string>
-    <string name="setting_sounds_hidden_events_desc">숨겼거나 스마트 필터가 보류한 입장, 퇴장, 종료, 닉네임 변경, 강퇴도 소리가 납니다. 이벤트를 무시한 사람은 조용합니다.</string>
+    <string name="setting_sounds_hidden_events_desc">숨겼거나 스마트 필터가 보류한 입장, 퇴장, 종료, 닉네임 변경, 강퇴도 소리가 납니다. 숨긴 자리비움/복귀 메시지도 마찬가지입니다. 이벤트를 무시한 사람은 조용합니다.</string>
     <string name="firstrun_choose_again">다시 선택</string>
     <string name="firstrun_look_title">모양과 느낌</string>
     <string name="firstrun_look_intro">Heidrun의 모양을 선택하세요. 나중에 설정의 %1$s 및 %2$s에서 언제든 바꿀 수 있습니다.</string>

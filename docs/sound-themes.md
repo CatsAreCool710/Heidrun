@@ -32,8 +32,8 @@ The setting is the sound's name in Settings, In-app sounds, on its kind of event
 
 A theme's sound plays only while **In-app sounds** is on, which it isn't to start with, and its own
 setting is on. Most start on once In-app sounds is, but these start off: Wallops, Couldn't
-connect, Couldn't send, They're away, CTCP requests, Files sent or received, File transfers
-failed, Encryption on, Encryption off, Lag high and Lag back to normal. To hear your file for one
+connect, Couldn't send, They're away, Someone goes away, Someone comes back, You're marked away,
+You're no longer away, CTCP requests, Files sent or received, File transfers failed, Encryption on, Encryption off, Lag high and Lag back to normal. To hear your file for one
 of them, turn its setting on first.
 
 | File name | Setting | Plays when |
@@ -85,6 +85,10 @@ of them, turn its setting on first.
 | `connect_failed` | Couldn't connect | Connecting to a network fails, once until it connects again. |
 | `send_failed` | Couldn't send | The server refuses a message you sent. |
 | `away` | They're away | Someone you message is away. |
+| `gone_away` | Someone goes away | Someone is marked away, on servers that say so. |
+| `back` | Someone comes back | Someone is no longer away. |
+| `own_away` | You're marked away | You're marked away, by you, auto-away or Do not disturb. |
+| `own_back` | You're no longer away | You're no longer marked away. |
 | `ctcp` | CTCP requests | Someone sends you a CTCP request, such as VERSION. |
 | `dcc_done` | Files sent or received | A file transfer finishes. |
 | `dcc_failed` | File transfers failed | A file transfer fails. |

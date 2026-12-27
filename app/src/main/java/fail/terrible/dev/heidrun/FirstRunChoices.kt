@@ -71,7 +71,8 @@ enum class SoundSet(val adds: List<AppSound>) {
         AppSound.JOIN, AppSound.PART, AppSound.QUIT, AppSound.KICK, AppSound.NICK, AppSound.NETSPLIT,
     )),
     EVERY(listOf(
-        AppSound.TYPING, AppSound.AWAY, AppSound.CTCP, AppSound.LAG_HIGH, AppSound.LAG_OK,
+        AppSound.TYPING, AppSound.AWAY, AppSound.GONE_AWAY, AppSound.BACK, AppSound.OWN_AWAY, AppSound.OWN_BACK,
+        AppSound.CTCP, AppSound.LAG_HIGH, AppSound.LAG_OK,
         AppSound.SNOTE_CONNECT, AppSound.SNOTE_EXIT, AppSound.SNOTE_ALERT, AppSound.SNOTE, AppSound.WALLOPS,
     ));
 

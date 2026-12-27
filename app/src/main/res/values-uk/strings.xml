@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s друкує в %2$s</string>
     <string name="setting_sound_typing">Хтось друкує</string>
     <string name="setting_sound_away">Співрозмовник відійшов</string>
+    <string name="setting_sound_gone_away">Хтось відійшов</string>
+    <string name="setting_sound_back">Хтось повернувся</string>
+    <string name="setting_sound_own_away">Вас позначено як відсутнього</string>
+    <string name="setting_sound_own_back">Ви більше не відсутні</string>
     <string name="setting_sound_ctcp">Запити CTCP</string>
     <string name="setting_sound_notify_online">Список стеження: у мережі</string>
     <string name="setting_sound_notify_offline">Список стеження: не в мережі</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">Усі буфери</string>
     <string name="setting_buffer_sounds_desc">Які розмови відтворюють звуки повідомлень, дій, входів, виходів, від\'єднань, вилучень і зміни ніка та теми. Усі розмови — це гамірно у великих каналах; вимкніть окремі звуки нижче або заглушіть розмову. Коли Heidrun не на екрані, вони звучать лише з увімкненим «Відтворювати звуки у фоні».</string>
     <string name="setting_sounds_hidden_events">Відтворювати звуки прихованих подій</string>
-    <string name="setting_sounds_hidden_events_desc">Приховані входи, виходи, від\'єднання, зміни ніка та кіки, а також затримані розумним фільтром, все одно звучать. Той, чиї події ви ігноруєте, лишається беззвучним.</string>
+    <string name="setting_sounds_hidden_events_desc">Приховані входи, виходи, від\'єднання, зміни ніка та кіки, а також затримані розумним фільтром, все одно звучать. Приховані повідомлення про відсутність і повернення також. Той, чиї події ви ігноруєте, лишається беззвучним.</string>
     <string name="firstrun_choose_again">Вибрати знову</string>
     <string name="firstrun_look_title">Зовнішній вигляд</string>
     <string name="firstrun_look_intro">Виберіть, як виглядає Heidrun. Усе це можна змінити пізніше в налаштуваннях, у розділах «%1$s» і «%2$s».</string>

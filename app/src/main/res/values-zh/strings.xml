@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s 正在 %2$s 中输入</string>
     <string name="setting_sound_typing">有人正在输入</string>
     <string name="setting_sound_away">对方离开</string>
+    <string name="setting_sound_gone_away">有人离开</string>
+    <string name="setting_sound_back">有人回来</string>
+    <string name="setting_sound_own_away">你被标记为离开</string>
+    <string name="setting_sound_own_back">你不再是离开状态</string>
     <string name="setting_sound_ctcp">CTCP 请求</string>
     <string name="setting_sound_notify_online">通知列表：上线</string>
     <string name="setting_sound_notify_offline">通知列表：下线</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">所有缓冲区</string>
     <string name="setting_buffer_sounds_desc">哪些对话会为消息、动作、加入、离开、退出、踢出以及昵称和主题变更播放声音。所有对话在大频道里会很吵；可以在下面单独关闭某些声音，或把对话静音。Heidrun 不在屏幕上时，只有打开“在后台播放声音”才会响。</string>
     <string name="setting_sounds_hidden_events">为隐藏的事件播放声音</string>
-    <string name="setting_sounds_hidden_events_desc">已隐藏或被智能过滤暂缓显示的加入、离开、退出、昵称更改和踢出仍会播放声音。你忽略其事件的人不会发出声音。</string>
+    <string name="setting_sounds_hidden_events_desc">已隐藏或被智能过滤暂缓显示的加入、离开、退出、昵称更改和踢出仍会播放声音。已隐藏的离开和归来消息也是如此。你忽略其事件的人不会发出声音。</string>
     <string name="firstrun_choose_again">重新选择</string>
     <string name="firstrun_look_title">外观</string>
     <string name="firstrun_look_intro">选择 Heidrun 的外观。之后可在设置的“%1$s”和“%2$s”中随时更改。</string>

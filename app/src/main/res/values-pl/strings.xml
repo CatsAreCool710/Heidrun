@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s pisze w %2$s</string>
     <string name="setting_sound_typing">Ktoś pisze</string>
     <string name="setting_sound_away">Jest nieobecny</string>
+    <string name="setting_sound_gone_away">Ktoś jest nieobecny</string>
+    <string name="setting_sound_back">Ktoś wraca</string>
+    <string name="setting_sound_own_away">Oznaczono cię jako nieobecnego</string>
+    <string name="setting_sound_own_back">Nie jesteś już nieobecny</string>
     <string name="setting_sound_ctcp">Żądania CTCP</string>
     <string name="setting_sound_notify_online">Lista powiadomień: online</string>
     <string name="setting_sound_notify_offline">Lista powiadomień: offline</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">Każdy bufor</string>
     <string name="setting_buffer_sounds_desc">Które rozmowy odtwarzają dźwięki wiadomości, akcji, wejść, wyjść, rozłączeń, wyrzuceń oraz zmian nicka i tematu. Każda rozmowa to dużo dźwięków w dużych kanałach; wyłącz pojedyncze dźwięki poniżej albo wycisz rozmowę. Gdy Heidrun nie jest na ekranie, grają tylko przy włączonym Odtwarzaj dźwięki w tle.</string>
     <string name="setting_sounds_hidden_events">Odtwarzaj dźwięki ukrytych zdarzeń</string>
-    <string name="setting_sounds_hidden_events_desc">Ukryte wejścia, wyjścia, rozłączenia, zmiany nicków i wyrzucenia, lub wstrzymane przez inteligentny filtr, nadal odtwarzają swój dźwięk. Osoba, której zdarzenia ignorujesz, pozostaje cicha.</string>
+    <string name="setting_sounds_hidden_events_desc">Ukryte wejścia, wyjścia, rozłączenia, zmiany nicków i wyrzucenia, lub wstrzymane przez inteligentny filtr, nadal odtwarzają swój dźwięk. Ukryte wiadomości o nieobecności i powrocie również. Osoba, której zdarzenia ignorujesz, pozostaje cicha.</string>
     <string name="firstrun_choose_again">Wybierz ponownie</string>
     <string name="firstrun_look_title">Wygląd</string>
     <string name="firstrun_look_intro">Wybierz, jak wygląda Heidrun. Wszystko to możesz później zmienić w Ustawieniach, w sekcjach %1$s oraz %2$s.</string>

@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s typt in %2$s</string>
     <string name="setting_sound_typing">Iemand typt</string>
     <string name="setting_sound_away">Is afwezig</string>
+    <string name="setting_sound_gone_away">Iemand gaat weg</string>
+    <string name="setting_sound_back">Iemand komt terug</string>
+    <string name="setting_sound_own_away">Je bent als afwezig gemarkeerd</string>
+    <string name="setting_sound_own_back">Je bent niet meer afwezig</string>
     <string name="setting_sound_ctcp">CTCP-verzoeken</string>
     <string name="setting_sound_notify_online">Meldlijst: online</string>
     <string name="setting_sound_notify_offline">Meldlijst: offline</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">Elke buffer</string>
     <string name="setting_buffer_sounds_desc">Welke gesprekken het geluid laten horen van berichten, acties, binnenkomen, vertrekken, afsluiten, eruit schoppen en nick- en onderwerpwijzigingen. Elk gesprek is druk in grote kanalen; zet hieronder losse geluiden uit, of demp een gesprek. Als Heidrun niet op het scherm staat, klinken ze alleen met Geluiden op de achtergrond afspelen aan.</string>
     <string name="setting_sounds_hidden_events">Geluiden afspelen voor verborgen gebeurtenissen</string>
-    <string name="setting_sounds_hidden_events_desc">Binnenkomsten, vertrekken, afmeldingen, nickwijzigingen en kicks die verborgen zijn, of door het slimme filter worden tegengehouden, laten toch hun geluid horen. Iemand van wie je de gebeurtenissen negeert, blijft stil.</string>
+    <string name="setting_sounds_hidden_events_desc">Binnenkomsten, vertrekken, afmeldingen, nickwijzigingen en kicks die verborgen zijn, of door het slimme filter worden tegengehouden, laten toch hun geluid horen. Verborgen afwezig- en terug-meldingen ook. Iemand van wie je de gebeurtenissen negeert, blijft stil.</string>
     <string name="firstrun_choose_again">Opnieuw kiezen</string>
     <string name="firstrun_look_title">Uiterlijk</string>
     <string name="firstrun_look_intro">Kies hoe Heidrun eruitziet. Je kunt dit later allemaal wijzigen in Instellingen, onder %1$s en %2$s.</string>

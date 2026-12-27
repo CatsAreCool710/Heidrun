@@ -439,6 +439,22 @@ def heidrun_sounds():
     aw = Score(0.5, "snd_away")
     aw.pluck(0, note("A4"), 0.3).pluck(0.15, note("E4"), 0.3).pluck(0.3, note("E4"), 0.4)
     put("snd_away", aw, lambda s: strings(s, 0.6, 0.3), quiet=True)
+    # Someone goes away: message's sweep, falling, and They're away's two plucks, staying there.
+    ga = Score(0.5, "snd_gone_away")
+    ga.sweep(0, note("A4"), note("E4"), 0.1, gain=0.6).pluck(0.14, note("E4"), 0.3).pluck(0.28, note("E4"), 0.4)
+    put("snd_gone_away", ga, lambda s: strings(s, 0.55, 0.3), quiet=True)
+    # Someone comes back: the same, rising and staying up.
+    ba = Score(0.5, "snd_back")
+    ba.sweep(0, note("E4"), note("A4"), 0.1, gain=0.6).pluck(0.14, note("A4"), 0.3).pluck(0.28, note("A4"), 0.4)
+    put("snd_back", ba, lambda s: strings(s, 0.55, 0.3), quiet=True)
+    # You go away: part's two tones, lower and softer, landing on away's pluck.
+    oa = Score(0.5, "snd_own_away")
+    oa.tone(0, note("A5"), 0.12).tone(0.12, note("E5"), 0.24).pluck(0.24, note("E5"), 0.3)
+    put("snd_own_away", oa, lambda s: fade_h(s, 0, 0.45, 0.2))
+    # You're back: the same tones stepping up, as join's do.
+    ob = Score(0.5, "snd_own_back")
+    ob.tone(0, note("E5"), 0.12).tone(0.12, note("A5"), 0.24).pluck(0.24, note("A5"), 0.3)
+    put("snd_own_back", ob, lambda s: fade_h(s, 0, 0.45, 0.2))
     # A CTCP request: the server's two bursts, then a pluck, as asked of you.
     ct = Score(0.5, "snd_ctcp")
     ct.knock(0, 14, gain=0.6).knock(0.065, 14, gain=0.6).pluck(0.14, note("E5"), 0.3)

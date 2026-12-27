@@ -302,6 +302,10 @@
     <string name="typing_in">%2$s で %1$s が入力中</string>
     <string name="setting_sound_typing">誰かが入力中</string>
     <string name="setting_sound_away">相手が離席中</string>
+    <string name="setting_sound_gone_away">誰かが離席したとき</string>
+    <string name="setting_sound_back">誰かが戻ったとき</string>
+    <string name="setting_sound_own_away">自分が離席中になったとき</string>
+    <string name="setting_sound_own_back">自分の離席が解除されたとき</string>
     <string name="setting_sound_ctcp">CTCP リクエスト</string>
     <string name="setting_sound_notify_online">通知リスト: オンライン</string>
     <string name="setting_sound_notify_offline">通知リスト: オフライン</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">すべてのバッファ</string>
     <string name="setting_buffer_sounds_desc">どの会話で、メッセージ、アクション、参加、退出、切断、キック、ニックネームやトピックの変更のサウンドを鳴らすか。すべての会話にすると大きなチャンネルではにぎやかです。下で個別のサウンドをオフにするか、会話をミュートしてください。Heidrun が画面にないときは、「バックグラウンドでサウンドを再生」がオンのときだけ鳴ります。</string>
     <string name="setting_sounds_hidden_events">非表示のイベントでもサウンドを鳴らす</string>
-    <string name="setting_sounds_hidden_events_desc">非表示にした、またはスマートフィルターで保留された入室、退室、切断、ニックネーム変更、キックでもサウンドが鳴ります。イベントを無視している相手は鳴りません。</string>
+    <string name="setting_sounds_hidden_events_desc">非表示にした、またはスマートフィルターで保留された入室、退室、切断、ニックネーム変更、キックでもサウンドが鳴ります。非表示の離席・復帰メッセージでも鳴ります。イベントを無視している相手は鳴りません。</string>
     <string name="firstrun_choose_again">選び直す</string>
     <string name="firstrun_look_title">見た目</string>
     <string name="firstrun_look_intro">Heidrun の見た目を選びます。あとから設定の「%1$s」と「%2$s」でいつでも変更できます。</string>

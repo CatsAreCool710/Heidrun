@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s está escribiendo en %2$s</string>
     <string name="setting_sound_typing">Alguien escribe</string>
     <string name="setting_sound_away">Está ausente</string>
+    <string name="setting_sound_gone_away">Alguien se ausenta</string>
+    <string name="setting_sound_back">Alguien vuelve</string>
+    <string name="setting_sound_own_away">Estás marcado como ausente</string>
+    <string name="setting_sound_own_back">Ya no estás ausente</string>
     <string name="setting_sound_ctcp">Solicitudes CTCP</string>
     <string name="setting_sound_notify_online">Lista de aviso: conectado</string>
     <string name="setting_sound_notify_offline">Lista de aviso: desconectado</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">Todos los búferes</string>
     <string name="setting_buffer_sounds_desc">Qué conversaciones reproducen el sonido de sus mensajes, acciones, entradas, salidas, desconexiones, expulsiones y cambios de apodo y tema. Todas las conversaciones resultan ruidosas en canales grandes; desactiva sonidos sueltos abajo o silencia una conversación. Cuando Heidrun no está en pantalla, solo suenan con Reproducir sonidos en segundo plano activado.</string>
     <string name="setting_sounds_hidden_events">Reproducir sonidos de eventos ocultos</string>
-    <string name="setting_sounds_hidden_events_desc">Las entradas, salidas, desconexiones, cambios de nick y expulsiones ocultas, o retenidas por el filtro inteligente, siguen sonando. Quien tenga sus eventos ignorados sigue en silencio.</string>
+    <string name="setting_sounds_hidden_events_desc">Las entradas, salidas, desconexiones, cambios de nick y expulsiones ocultas, o retenidas por el filtro inteligente, siguen sonando. También los mensajes ocultos de ausente y de vuelta. Quien tenga sus eventos ignorados sigue en silencio.</string>
     <string name="firstrun_choose_again">Elegir de nuevo</string>
     <string name="firstrun_look_title">Aspecto</string>
     <string name="firstrun_look_intro">Elige cómo se ve Heidrun. Puedes cambiar todo esto más tarde en Ajustes, en %1$s y %2$s.</string>

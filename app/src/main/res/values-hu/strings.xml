@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s gépel itt: %2$s</string>
     <string name="setting_sound_typing">Valaki gépel</string>
     <string name="setting_sound_away">Távol van</string>
+    <string name="setting_sound_gone_away">Valaki távol van</string>
+    <string name="setting_sound_back">Valaki visszatér</string>
+    <string name="setting_sound_own_away">Távollévőnek vagy jelölve</string>
+    <string name="setting_sound_own_back">Már nem vagy távol</string>
     <string name="setting_sound_ctcp">CTCP-kérések</string>
     <string name="setting_sound_notify_online">Figyelőlista: elérhető</string>
     <string name="setting_sound_notify_offline">Figyelőlista: nem elérhető</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">Minden puffer</string>
     <string name="setting_buffer_sounds_desc">Mely beszélgetések üzenetei, műveletei, belépései, kilépései, kirúgásai, valamint becenév- és témaváltásai szólaljanak meg. Nagy csatornákban minden beszélgetés zajos; lent egyenként kikapcsolhatod a hangokat, vagy elnémíthatsz egy beszélgetést. Amikor a Heidrun nincs a képernyőn, csak a Hangok lejátszása a háttérben bekapcsolásával szólnak.</string>
     <string name="setting_sounds_hidden_events">Hangok lejátszása rejtett eseményekhez</string>
-    <string name="setting_sounds_hidden_events_desc">A rejtett, vagy az okos szűrő által visszatartott belépések, kilépések, kilépések a szerverről, névváltások és kirúgások mégis megszólalnak. Akinek az eseményeit figyelmen kívül hagyod, az csendben marad.</string>
+    <string name="setting_sounds_hidden_events_desc">A rejtett, vagy az okos szűrő által visszatartott belépések, kilépések, kilépések a szerverről, névváltások és kirúgások mégis megszólalnak. Az elrejtett távolléti és visszatérési üzenetek is. Akinek az eseményeit figyelmen kívül hagyod, az csendben marad.</string>
     <string name="firstrun_choose_again">Újraválasztás</string>
     <string name="firstrun_look_title">Megjelenés</string>
     <string name="firstrun_look_intro">Válaszd ki, hogyan nézzen ki a Heidrun. Később bármit módosíthatsz a Beállításokban, itt: %1$s és %2$s.</string>

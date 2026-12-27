@@ -68,6 +68,8 @@ internal val THEME_FILE_NAMES: Map<String, AppSound> = mapOf(
     "connect_failed" to AppSound.CONNECT_FAILED,
     "send_failed" to AppSound.SEND_FAILED,
     "away" to AppSound.AWAY,
+    "gone_away" to AppSound.GONE_AWAY, "back" to AppSound.BACK,
+    "own_away" to AppSound.OWN_AWAY, "own_back" to AppSound.OWN_BACK,
     "ctcp" to AppSound.CTCP,
     "dcc_done" to AppSound.DCC_DONE,
     "dcc_failed" to AppSound.DCC_FAILED,

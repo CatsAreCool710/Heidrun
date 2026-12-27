@@ -178,6 +178,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             if (wasAway != (ev.awayMessage != null)) {
                 scriptEvent("AWAY", netId, "", ev.nick, ev.awayMessage.orEmpty(), isMyNick(netId, ev.nick),
                     fields = mapOf("away" to (ev.awayMessage != null).toString()))
+                soundAwayChange(netId, ev.nick, fold, away = ev.awayMessage != null)
             }
             val suppressAnnouncement = _state.value.settings.hideAwayNotify
             if (ev.awayMessage != null) {
@@ -307,6 +308,10 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         }
 
         is IrcEvent.SelfAwayChanged -> {
+            // Going away or coming back, whoever asked: you, auto-away or Do not disturb. Not a changed message.
+            if (awayMessages.containsKey(netId) != (ev.message != null)) {
+                playAppSound(if (ev.message != null) AppSound.OWN_AWAY else AppSound.OWN_BACK, networkDisplayName(netId))
+            }
             if (ev.message == null) awayMessages.remove(netId)
             else awayMessages[netId] = ev.message
             scriptEvent("AWAY", netId, "", _state.value.connections[netId]?.myNick, ev.message.orEmpty(), isMe = true,
@@ -825,6 +830,21 @@ private fun IrcViewModel.followModeLists(netId: String, ev: IrcEvent.ChannelMode
                 else -> st
             })
         }
+    }
+}
+
+/**
+ * The sound for someone going away or coming back, heard as Sounds for messages and events says
+ * for where its line shows, and in any buffer for someone on your notify list. A hidden line's
+ * plays with Play sounds for hidden events on; someone whose events you ignore stays quiet.
+ */
+private fun IrcViewModel.soundAwayChange(netId: String, nick: String, fold: String, away: Boolean) {
+    val s = _state.value.settings
+    if (s.hideAwayNotify && !s.soundsForHiddenEvents) return
+    if (isMyNick(netId, nick) || isIgnoredSender(netId, nick, fail.terrible.dev.heidrun.data.IgnoreType.EVENTS)) return
+    val shownIn = nickLineBuffers(netId, nick, fold)
+    if (shownIn.any { bufferSoundsFor(it) } || shownIn.isNotEmpty() && isOnNotifyList(netId, nick)) {
+        playAppSound(if (away) AppSound.GONE_AWAY else AppSound.BACK, nick)
     }
 }
 

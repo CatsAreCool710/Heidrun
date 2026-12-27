@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s tippt in %2$s</string>
     <string name="setting_sound_typing">Jemand tippt</string>
     <string name="setting_sound_away">Abwesend</string>
+    <string name="setting_sound_gone_away">Jemand ist abwesend</string>
+    <string name="setting_sound_back">Jemand ist zurück</string>
+    <string name="setting_sound_own_away">Du bist als abwesend markiert</string>
+    <string name="setting_sound_own_back">Du bist nicht mehr abwesend</string>
     <string name="setting_sound_ctcp">CTCP-Anfragen</string>
     <string name="setting_sound_notify_online">Benachrichtigungsliste: online</string>
     <string name="setting_sound_notify_offline">Benachrichtigungsliste: offline</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">Jeder Puffer</string>
     <string name="setting_buffer_sounds_desc">Welche Unterhaltungen ihre Töne für Nachrichten, Aktionen, Betreten, Verlassen, Beenden, Rauswürfe sowie Nick- und Themenänderungen abspielen. Jede Unterhaltung ist in großen Kanälen laut; schalte unten einzelne Töne ab oder stummschalte eine Unterhaltung. Wenn Heidrun nicht auf dem Bildschirm ist, spielen sie nur mit „Töne im Hintergrund abspielen“.</string>
     <string name="setting_sounds_hidden_events">Töne für ausgeblendete Ereignisse abspielen</string>
-    <string name="setting_sounds_hidden_events_desc">Betreten, Verlassen, Beenden, Nickwechsel und Kicks, die ausgeblendet sind oder vom intelligenten Filter zurückgehalten werden, spielen trotzdem ihren Ton. Wessen Ereignisse du ignorierst, bleibt still.</string>
+    <string name="setting_sounds_hidden_events_desc">Betreten, Verlassen, Beenden, Nickwechsel und Kicks, die ausgeblendet sind oder vom intelligenten Filter zurückgehalten werden, spielen trotzdem ihren Ton. Ausgeblendete Abwesend- und Zurück-Meldungen ebenso. Wessen Ereignisse du ignorierst, bleibt still.</string>
     <string name="firstrun_choose_again">Erneut auswählen</string>
     <string name="firstrun_look_title">Aussehen und Bedienung</string>
     <string name="firstrun_look_intro">Wähle, wie Heidrun aussieht. Du kannst all das später in den Einstellungen ändern, unter %1$s und %2$s.</string>

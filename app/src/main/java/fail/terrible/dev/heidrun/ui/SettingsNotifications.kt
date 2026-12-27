@@ -536,6 +536,7 @@ internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf
     ),
     SettingsCategory.SOUNDS_CHANNEL to listOf(
         AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.OWN_KICK, AppSound.QUIT, AppSound.NICK, AppSound.TOPIC, AppSound.NETSPLIT, AppSound.KNOCK,
+        AppSound.GONE_AWAY, AppSound.BACK,
     ),
     SettingsCategory.SOUNDS_YOU to listOf(
         AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.KICKED, AppSound.BANNED,
@@ -543,6 +544,7 @@ internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf
     ),
     SettingsCategory.SOUNDS_ACCOUNT to listOf(
         AppSound.IDENTIFY, AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.MEMO, AppSound.ENCRYPTED, AppSound.UNENCRYPTED,
+        AppSound.OWN_AWAY, AppSound.OWN_BACK,
     ),
     SettingsCategory.SOUNDS_CONNECTION to listOf(
         AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.CONNECT_FAILED, AppSound.LAG_HIGH, AppSound.LAG_OK,

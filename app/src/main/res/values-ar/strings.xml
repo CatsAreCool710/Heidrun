@@ -302,6 +302,10 @@
     <string name="typing_in">%1$s يكتب في %2$s</string>
     <string name="setting_sound_typing">شخص يكتب</string>
     <string name="setting_sound_away">الطرف الآخر غائب</string>
+    <string name="setting_sound_gone_away">شخص يغيب</string>
+    <string name="setting_sound_back">شخص يعود</string>
+    <string name="setting_sound_own_away">تم تعيينك غائبًا</string>
+    <string name="setting_sound_own_back">لم تعد غائبًا</string>
     <string name="setting_sound_ctcp">طلبات CTCP</string>
     <string name="setting_sound_notify_online">قائمة التنبيه: متصل</string>
     <string name="setting_sound_notify_offline">قائمة التنبيه: غير متصل</string>
@@ -748,7 +752,7 @@
     <string name="buffer_sounds_all">كل المخازن</string>
     <string name="setting_buffer_sounds_desc">أي المحادثات تُصدر أصوات رسائلها وأفعالها والانضمام والمغادرة والخروج والطرد وتغيير الأسماء والمواضيع. كل المحادثات صاخبة في القنوات الكبيرة؛ أوقف أصواتًا بعينها أدناه، أو اكتم محادثة. حين لا يكون Heidrun على الشاشة، لا تُشغَّل إلا مع تشغيل الأصوات في الخلفية.</string>
     <string name="setting_sounds_hidden_events">تشغيل الأصوات للأحداث المخفية</string>
-    <string name="setting_sounds_hidden_events_desc">الانضمام والمغادرة والخروج وتغيير الأسماء والطرد المخفية، أو التي يحجبها المرشح الذكي، تُصدر صوتها مع ذلك. من تتجاهل أحداثه يبقى صامتًا.</string>
+    <string name="setting_sounds_hidden_events_desc">الانضمام والمغادرة والخروج وتغيير الأسماء والطرد المخفية، أو التي يحجبها المرشح الذكي، تُصدر صوتها مع ذلك. وكذلك رسائل الغياب والعودة المخفية. من تتجاهل أحداثه يبقى صامتًا.</string>
     <string name="firstrun_choose_again">اختر من جديد</string>
     <string name="firstrun_look_title">المظهر والإحساس</string>
     <string name="firstrun_look_intro">اختر كيف يبدو Heidrun. يمكنك تغيير أي من هذا لاحقًا في الإعدادات، ضمن %1$s و%2$s.</string>

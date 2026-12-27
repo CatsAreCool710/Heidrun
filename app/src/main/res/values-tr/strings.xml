@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Uzakta</string>
+    <string name="nick_away_for">%1$s süredir uzakta</string>
     <string name="nick_mode_owner">sahip</string>
     <string name="nick_mode_admin">yönetici</string>
     <string name="nick_mode_op">op</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">%1$s artık uzakta</string>
     <string name="vm_ev_now_away_msg">%1$s artık uzakta (%2$s)</string>
     <string name="vm_ev_back">%1$s geri döndü</string>
+    <string name="vm_ev_back_after">%1$s geri döndü (uzakta kaldığı süre: %2$s)</string>
+    <string name="vm_away_so_far">%1$s (%2$s oldu)</string>
     <string name="vm_ev_monitor_online">%1$s çevrimiçi</string>
     <string name="vm_ev_monitor_offline">%1$s çevrimdışı</string>
     <string name="vm_ev_ctcp_ping_ms">%1$s kaynaklı CTCP PING yanıtı: %2$d ms</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">/allchan ve /allserv, bir takma ad üzerinden ya da başka şekilde, birbirini veya kendini yeniden çalıştıramaz.</string>
     <string name="vm_timer_none">Çalışan zamanlayıcı yok.</string>
     <string name="vm_uptime">Heidrun %1$s, telefon %2$s süredir çalışıyor.</string>
+    <string name="vm_was_away_for">Uzakta kaldığınız süre: %1$s.</string>
+    <string name="vm_awaylist_head">%1$s kanalında uzakta olanlar: %2$d</string>
+    <string name="vm_awaylist_none">Sunucunun bildirdiğine göre %1$s kanalında uzakta olan kimse yok.</string>
+    <string name="vm_awaylist_more">Ve %1$d kişi daha.</string>
+    <string name="vm_awaylist_usage">Kullanım: /awaylist [#channel], bulunduğunuz bir kanal için</string>
     <string name="vm_lag_line">%1$s gecikmesi: %2$d ms</string>
     <string name="vm_lag_unknown">%1$s gecikmesi: henüz ölçülmedi</string>
     <string name="vm_lag_none">Bağlı ağ yok.</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">Nickinizi değiştirir</string>
     <string name="cmd_away">Sizi uzakta olarak işaretler [reason]</string>
     <string name="cmd_back">Uzakta durumunu kaldırır</string>
+    <string name="cmd_awaylist">Bir kanalda kimlerin ne kadar süredir uzakta olduğunu listeler</string>
     <string name="cmd_whois">Bir kullanıcı hakkında ayrıntılı bilgi ister</string>
     <string name="cmd_who">Bir maskeye uyan kullanıcıları sorgular</string>
     <string name="cmd_ignore">Bir kullanıcıyı yok sayar (argümansız kullanımda listeyi gösterir)</string>

@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Отошёл</string>
+    <string name="nick_away_for">Отсутствует уже %1$s</string>
     <string name="nick_mode_owner">владелец</string>
     <string name="nick_mode_admin">админ</string>
     <string name="nick_mode_op">оп</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">%1$s отошёл</string>
     <string name="vm_ev_now_away_msg">%1$s отошёл (%2$s)</string>
     <string name="vm_ev_back">%1$s вернулся</string>
+    <string name="vm_ev_back_after">%1$s вернулся (время отсутствия: %2$s)</string>
+    <string name="vm_away_so_far">%1$s (уже %2$s)</string>
     <string name="vm_ev_monitor_online">%1$s в сети</string>
     <string name="vm_ev_monitor_offline">%1$s не в сети</string>
     <string name="vm_ev_ctcp_ping_ms">Ответ CTCP PING от %1$s: %2$dмс</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">/allchan и /allserv не могут снова запускать друг друга или самих себя, ни через псевдоним, ни иначе.</string>
     <string name="vm_timer_none">Таймеры не запущены.</string>
     <string name="vm_uptime">Heidrun работает %1$s, а телефон %2$s.</string>
+    <string name="vm_was_away_for">Время вашего отсутствия: %1$s.</string>
+    <string name="vm_awaylist_head">Отсутствуют в %1$s: %2$d</string>
+    <string name="vm_awaylist_none">По данным сервера, в %1$s никто не отсутствует.</string>
+    <string name="vm_awaylist_more">И ещё %1$d.</string>
+    <string name="vm_awaylist_usage">Использование: /awaylist [#channel], для канала, в котором вы находитесь</string>
     <string name="vm_lag_line">Задержка до %1$s: %2$d мс</string>
     <string name="vm_lag_unknown">Задержка до %1$s: ещё не измерена</string>
     <string name="vm_lag_none">Ни одна сеть не подключена.</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">Меняет ваш ник</string>
     <string name="cmd_away">Отмечает вас как отсутствующего [reason]</string>
     <string name="cmd_back">Снимает статус отсутствия</string>
+    <string name="cmd_awaylist">Показывает, кто в канале отсутствует и как долго</string>
     <string name="cmd_whois">Запрашивает подробные сведения о пользователе</string>
     <string name="cmd_who">Ищет пользователей по маске</string>
     <string name="cmd_ignore">Игнорирует пользователя (без аргументов показывает список)</string>

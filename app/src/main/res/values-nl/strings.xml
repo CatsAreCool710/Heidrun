@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Afwezig</string>
+    <string name="nick_away_for">Al %1$s afwezig</string>
     <string name="nick_mode_owner">eigenaar</string>
     <string name="nick_mode_admin">beheerder</string>
     <string name="nick_mode_op">op</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">%1$s is nu afwezig</string>
     <string name="vm_ev_now_away_msg">%1$s is nu afwezig (%2$s)</string>
     <string name="vm_ev_back">%1$s is terug</string>
+    <string name="vm_ev_back_after">%1$s is terug (%2$s afwezig geweest)</string>
+    <string name="vm_away_so_far">%1$s (al %2$s)</string>
     <string name="vm_ev_monitor_online">%1$s is online</string>
     <string name="vm_ev_monitor_offline">%1$s is offline</string>
     <string name="vm_ev_ctcp_ping_ms">CTCP PING-antwoord van %1$s: %2$dms</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">/allchan en /allserv kunnen elkaar of zichzelf niet opnieuw uitvoeren, via een alias of anders.</string>
     <string name="vm_timer_none">Er lopen geen timers.</string>
     <string name="vm_uptime">Heidrun draait %1$s, de telefoon %2$s.</string>
+    <string name="vm_was_away_for">Je was %1$s afwezig.</string>
+    <string name="vm_awaylist_head">Afwezig in %1$s: %2$d</string>
+    <string name="vm_awaylist_none">Niemand in %1$s is afwezig, voor zover de server heeft gemeld.</string>
+    <string name="vm_awaylist_more">En nog %1$d.</string>
+    <string name="vm_awaylist_usage">Gebruik: /awaylist [#channel], voor een kanaal waarin je zit</string>
     <string name="vm_lag_line">Vertraging naar %1$s: %2$d ms</string>
     <string name="vm_lag_unknown">Vertraging naar %1$s: nog niet gemeten</string>
     <string name="vm_lag_none">Er is geen netwerk verbonden.</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">Wijzigt je nick</string>
     <string name="cmd_away">Markeert je als afwezig [reason]</string>
     <string name="cmd_back">Heft de afwezigheid op</string>
+    <string name="cmd_awaylist">Toont wie er in een kanaal afwezig is, en hoe lang al</string>
     <string name="cmd_whois">Vraagt gedetailleerde informatie over een gebruiker op</string>
     <string name="cmd_who">Zoekt gebruikers die op een masker passen</string>
     <string name="cmd_ignore">Negeert een gebruiker (zonder argumenten toont de lijst)</string>

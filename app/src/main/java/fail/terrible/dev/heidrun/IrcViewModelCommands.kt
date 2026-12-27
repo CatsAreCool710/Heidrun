@@ -276,6 +276,26 @@ internal fun IrcViewModel.uptimeCommand(key: String) {
     say(key, appContext.getString(R.string.vm_uptime, spokenDuration(app / 1000), spokenDuration(phone / 1000)))
 }
 
+/** The most people /awaylist lists, a line each. */
+private const val MAX_AWAY_LISTED = 50
+
+/** /awaylist [channel]: who in a channel we're in is away, how long for when that's known, and their away message. */
+internal fun IrcViewModel.awayListCommand(key: String, arg: String) {
+    val (netId, here) = splitKey(key)
+    val chan = arg.substringBefore(' ').ifEmpty { here }
+    val names = _state.value.nicklists[resolveBufferKey(netId, chan)].orEmpty()
+    if (!isChannelOnNet(netId, chan) || names.isEmpty()) return say(key, appContext.getString(R.string.vm_awaylist_usage))
+    val messages = nickAwayState[netId].orEmpty()
+    val away = names.map { parseNickWithPrefixes(netId, it).first }.filter { casefoldText(netId, it) in messages }.sortedBy { casefoldText(netId, it) }
+    if (away.isEmpty()) return say(key, appContext.getString(R.string.vm_awaylist_none, chan))
+    say(key, appContext.getString(R.string.vm_awaylist_head, chan, away.size))
+    for (nick in away.take(MAX_AWAY_LISTED)) {
+        val message = messages[casefoldText(netId, nick)]?.takeIf { it.isNotBlank() && it != "*" }
+        say(key, nick + awayFor(netId, nick)?.let { " ($it)" }.orEmpty() + message?.let { ": $it" }.orEmpty())
+    }
+    if (away.size > MAX_AWAY_LISTED) say(key, appContext.getString(R.string.vm_awaylist_more, away.size - MAX_AWAY_LISTED))
+}
+
 /** /lag all: each connected network's lag, as last measured. */
 internal fun IrcViewModel.lagCheckCommand(key: String) {
     val st = _state.value

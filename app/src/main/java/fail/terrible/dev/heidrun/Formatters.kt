@@ -87,6 +87,18 @@ internal fun spokenDuration(seconds: Long): String {
     return spokenUnits().formatMeasures(*listOfNotNull(big, small).toTypedArray())
 }
 
+/** "3 days, 1 hour", "2 hours, 5 minutes" or "25 minutes": how long someone's been away, where the seconds don't matter. */
+internal fun spokenWhile(seconds: Long): String {
+    val minutes = seconds / 60
+    val parts = when {
+        minutes < 1       -> return spokenDuration(seconds)
+        minutes < 60      -> listOf(Measure(minutes, MeasureUnit.MINUTE))
+        minutes < 24 * 60 -> listOf(Measure(minutes / 60, MeasureUnit.HOUR), Measure(minutes % 60, MeasureUnit.MINUTE))
+        else              -> listOf(Measure(minutes / (24 * 60), MeasureUnit.DAY), Measure(minutes / 60 % 24, MeasureUnit.HOUR))
+    }
+    return spokenUnits().formatMeasures(*parts.filter { it.number.toLong() > 0 }.toTypedArray())
+}
+
 /**
  * When something set for a while ends, such as Do not disturb or a mute: the time if it's today,
  * else the date and time, in the phone's own way and its 12- or 24-hour clock.

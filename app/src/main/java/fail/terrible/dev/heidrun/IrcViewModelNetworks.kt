@@ -1138,7 +1138,7 @@ fun IrcViewModel.deleteNetwork(id: String) {
         runCatching { notifier.removeConversation(id, splitKey(key).second) }
     }
     // The profile is gone, so its away message has nothing left to be restored onto.
-    awayMessages.remove(id)
+    forgetOwnAway(id)
     _state.update { st ->
         val orphanKeys = st.buffers.keys.filter { it.startsWith(prefix) }
         val newBuffers = if (orphanKeys.isEmpty()) st.buffers else st.buffers - orphanKeys.toSet()

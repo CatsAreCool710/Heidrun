@@ -89,6 +89,8 @@ import fail.terrible.dev.heidrun.removeFromNotifyList
 import androidx.compose.material.icons.filled.Flag
 import fail.terrible.dev.heidrun.openReport
 import fail.terrible.dev.heidrun.R
+import fail.terrible.dev.heidrun.serverNowMs
+import fail.terrible.dev.heidrun.spokenWhile
 import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.ui.kit.ActionRow
 import fail.terrible.dev.heidrun.ui.kit.Heading
@@ -167,6 +169,11 @@ internal fun NickActionsSheet(
                         ?.takeIf { !it.equals(selectedNick, ignoreCase = true) }
                     val sheetStatus = metadataStatuses[sheetBase]
                     val sheetAway = awayNicks.contains(sheetBase)
+                    // How long, by the server's clock, as the sheet opens; null when they weren't seen to go.
+                    val sheetAwaySince = state.connections[selNetId]?.awaySince?.get(sheetBase)
+                    val sheetAwayFor = remember(selNetId, sheetBase, sheetAwaySince) {
+                        sheetAwaySince?.let { spokenWhile(((viewModel?.serverNowMs(selNetId) ?: System.currentTimeMillis()) - it) / 1000) }
+                    }
                     val sheetBot = botNicks.contains(sheetBase)
                     val sheetExtra = state.connections[selNetId]?.extraMetadata?.get(sheetBase) ?: emptyMap()
                     val sheetUri = androidx.compose.ui.platform.LocalUriHandler.current
@@ -215,7 +222,8 @@ internal fun NickActionsSheet(
                             }
                             if (sheetAway) {
                                 Text(
-                                    stringResource(R.string.nick_away),
+                                    if (sheetAwayFor != null) stringResource(R.string.nick_away_for, sheetAwayFor)
+                                    else stringResource(R.string.nick_away),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )

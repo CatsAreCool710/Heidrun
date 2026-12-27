@@ -83,4 +83,15 @@ class FormattersTest {
         // Under a second is said as one, never "0 seconds".
         assertEquals("1 second", spokenDuration(0))
     }
+
+    @Test
+    fun aWhileIsSaidWithoutItsSeconds() {
+        assertEquals("45 seconds", spokenWhile(45))
+        assertEquals("4 minutes", spokenWhile(270))
+        assertEquals("1 hour, 23 minutes", spokenWhile(3600 + 23 * 60 + 59))
+        assertEquals("2 hours", spokenWhile(2 * 3600))
+        assertEquals("3 days, 1 hour", spokenWhile(3 * 86_400 + 3600 + 300))
+        // The server's clock can be a little ahead.
+        assertEquals("1 second", spokenWhile(-5))
+    }
 }

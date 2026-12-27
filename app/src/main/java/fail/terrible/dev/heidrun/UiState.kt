@@ -1197,6 +1197,11 @@ data class NetConnState(
      */
     val awayNicks: Set<String> = emptySet(),
     /**
+     * When each of [awayNicks] went away, in ms by the server's clock. Only those seen to go:
+     * someone away before we could see has no time here.
+     */
+    val awaySince: Map<String, Long> = emptyMap(),
+    /**
      * Lowercased nicks known to be bots, from the BOT mode letter in WHO/WHOX flags or
      * a `bot` message tag. Used to badge them in the member list and nick sheet.
      */

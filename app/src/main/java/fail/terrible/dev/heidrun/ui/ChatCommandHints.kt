@@ -142,6 +142,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("nick", "/nick <new nick>", R.string.cmd_nick),
     IrcCommand("away", "/away [message]", R.string.cmd_away),
     IrcCommand("back", "/back", R.string.cmd_back),
+    IrcCommand("awaylist", "/awaylist [channel]", R.string.cmd_awaylist),
     IrcCommand("whois", "/whois <nick>", R.string.cmd_whois),
     IrcCommand("who", "/who <mask>", R.string.cmd_who),
     IrcCommand("ignore", "/ignore [nick [types]]", R.string.cmd_ignore),

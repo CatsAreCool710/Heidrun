@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Távol</string>
+    <string name="nick_away_for">Távol %1$s óta</string>
     <string name="nick_mode_owner">tulajdonos</string>
     <string name="nick_mode_admin">admin</string>
     <string name="nick_mode_op">op</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">%1$s mostantól távol van</string>
     <string name="vm_ev_now_away_msg">%1$s mostantól távol van (%2$s)</string>
     <string name="vm_ev_back">%1$s visszatért</string>
+    <string name="vm_ev_back_after">%1$s visszatért (távollét: %2$s)</string>
+    <string name="vm_away_so_far">%1$s (%2$s óta)</string>
     <string name="vm_ev_monitor_online">%1$s elérhető</string>
     <string name="vm_ev_monitor_offline">%1$s nem elérhető</string>
     <string name="vm_ev_ctcp_ping_ms">CTCP PING válasz tőle: %1$s: %2$d ms</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">Az /allchan és az /allserv nem futtathatja egymást vagy önmagát újra, sem aliason keresztül, sem máshogy.</string>
     <string name="vm_timer_none">Nem fut időzítő.</string>
     <string name="vm_uptime">A Heidrun %1$s, a telefon %2$s óta fut.</string>
+    <string name="vm_was_away_for">A távolléted ideje: %1$s.</string>
+    <string name="vm_awaylist_head">Távol vannak itt: %1$s: %2$d</string>
+    <string name="vm_awaylist_none">A szerver közlése szerint senki sincs távol itt: %1$s.</string>
+    <string name="vm_awaylist_more">És még %1$d.</string>
+    <string name="vm_awaylist_usage">Használat: /awaylist [#channel], olyan csatornához, amelyben benne vagy</string>
     <string name="vm_lag_line">Késés ide: %1$s: %2$d ms</string>
     <string name="vm_lag_unknown">Késés ide: %1$s: még nincs mérve</string>
     <string name="vm_lag_none">Egy hálózat sincs kapcsolódva.</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">A beceneved megváltoztatása</string>
     <string name="cmd_away">Távolinak jelölés [reason]</string>
     <string name="cmd_back">Visszatérés a távollétből</string>
+    <string name="cmd_awaylist">Felsorolja, ki van távol egy csatornán, és mióta</string>
     <string name="cmd_whois">Részletes információ lekérdezése egy felhasználóról</string>
     <string name="cmd_who">Maszkra illeszkedő felhasználók lekérdezése</string>
     <string name="cmd_ignore">Felhasználó figyelmen kívül hagyása (argumentum nélkül listáz)</string>

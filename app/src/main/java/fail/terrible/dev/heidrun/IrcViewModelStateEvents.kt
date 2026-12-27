@@ -184,7 +184,11 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             if (ev.awayMessage != null) {
                 // Nick set or changed away message.
                 awayMap[fold] = ev.awayMessage
-                markAwayInState(netId, ev.nick, true)
+                // Someone who joins already away is said to be away just after: when they went isn't known.
+                val justJoined = runtimes[netId]?.lastJoin?.let { (who, at) ->
+                    who == fold && android.os.SystemClock.elapsedRealtime() - at < JOINED_AWAY_MS
+                } == true
+                markAwayInState(netId, ev.nick, true, sinceMs = if (justJoined) null else ev.timeMs ?: serverNowMs(netId))
                 if (!wasAway && !suppressAnnouncement) {
                     // Only print "went away" on transition (not on away-message updates).
                     val noReason = ev.awayMessage.isBlank() || ev.awayMessage == "*"
@@ -200,10 +204,12 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 // gating the clear on our own bookkeeping left the marker stuck on
                 // whenever the two disagreed. Only the announcement needs a transition.
                 awayMap.remove(fold)
+                val lasted = awayFor(netId, ev.nick, ev.timeMs ?: serverNowMs(netId))
                 markAwayInState(netId, ev.nick, false)
                 if (wasAway) {
                     if (!suppressAnnouncement) {
-                        val msg = "* " + appContext.getString(R.string.vm_ev_back, ev.nick)
+                        val msg = "* " + if (lasted == null) appContext.getString(R.string.vm_ev_back, ev.nick)
+                                         else appContext.getString(R.string.vm_ev_back_after, ev.nick, lasted)
                         for (k in nickLineBuffers(netId, ev.nick, fold)) {
                             append(k, from = null, text = msg, timeMs = ev.timeMs, doNotify = false, isLocal = true)
                         }
@@ -311,6 +317,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             // Going away or coming back, whoever asked: you, auto-away or Do not disturb. Not a changed message.
             if (awayMessages.containsKey(netId) != (ev.message != null)) {
                 playAppSound(if (ev.message != null) AppSound.OWN_AWAY else AppSound.OWN_BACK, networkDisplayName(netId))
+                if (ev.message != null) ownAwaySince[netId] = android.os.SystemClock.elapsedRealtime()
             }
             if (ev.message == null) awayMessages.remove(netId)
             else awayMessages[netId] = ev.message
@@ -832,6 +839,9 @@ private fun IrcViewModel.followModeLists(netId: String, ev: IrcEvent.ChannelMode
         }
     }
 }
+
+/** An away this soon after someone's join is the server saying they joined already away. */
+private const val JOINED_AWAY_MS = 5_000L
 
 /**
  * The sound for someone going away or coming back, heard as Sounds for messages and events says

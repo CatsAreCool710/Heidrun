@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">غائب</string>
+    <string name="nick_away_for">غائب منذ %1$s</string>
     <string name="nick_mode_owner">مالك</string>
     <string name="nick_mode_admin">مشرف</string>
     <string name="nick_mode_op">مشغّل</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">‏%1$s غائب الآن</string>
     <string name="vm_ev_now_away_msg">‏%1$s غائب الآن (%2$s)</string>
     <string name="vm_ev_back">عاد %1$s</string>
+    <string name="vm_ev_back_after">عاد %1$s (مدة الغياب: %2$s)</string>
+    <string name="vm_away_so_far">‏%1$s (منذ %2$s)</string>
     <string name="vm_ev_monitor_online">‏%1$s متصل</string>
     <string name="vm_ev_monitor_offline">‏%1$s غير متصل</string>
     <string name="vm_ev_ctcp_ping_ms">رد CTCP PING من %1$s: %2$d م.ث</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">لا يمكن للأمرين /allchan و/allserv تشغيل أحدهما الآخر أو نفسيهما مرة أخرى، عبر اسم مستعار أو غيره.</string>
     <string name="vm_timer_none">لا توجد مؤقتات تعمل.</string>
     <string name="vm_uptime">يعمل Heidrun منذ %1$s، والهاتف منذ %2$s.</string>
+    <string name="vm_was_away_for">مدة غيابك: %1$s.</string>
+    <string name="vm_awaylist_head">الغائبون في ‎%1$s: %2$d</string>
+    <string name="vm_awaylist_none">لا أحد غائب في ‎%1$s، بحسب ما ذكره الخادم.</string>
+    <string name="vm_awaylist_more">و%1$d غيرهم.</string>
+    <string name="vm_awaylist_usage">الاستخدام: ‎/awaylist ‎[#channel]، لقناة أنت فيها</string>
     <string name="vm_lag_line">التأخر إلى %1$s: %2$d م.ث</string>
     <string name="vm_lag_unknown">التأخر إلى %1$s: لم يُقس بعد</string>
     <string name="vm_lag_none">لا توجد شبكة متصلة.</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">يغيّر النيك الخاص بك</string>
     <string name="cmd_away">يضبط حالة الغياب [reason]</string>
     <string name="cmd_back">يلغي حالة الغياب</string>
+    <string name="cmd_awaylist">يسرد الغائبين في قناة ومدة غيابهم</string>
     <string name="cmd_whois">يطلب معلومات تفصيلية عن مستخدم</string>
     <string name="cmd_who">يستعلم عن المستخدمين المطابقين لقناع</string>
     <string name="cmd_ignore">يتجاهل مستخدماً (بدون معطيات يسرد المتجاهَلين)</string>

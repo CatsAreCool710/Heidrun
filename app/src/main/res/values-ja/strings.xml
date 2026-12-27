@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">離席中</string>
+    <string name="nick_away_for">離席中 (%1$s経過)</string>
     <string name="nick_mode_owner">オーナー</string>
     <string name="nick_mode_admin">管理者</string>
     <string name="nick_mode_op">オペレーター</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">%1$s が離席しました</string>
     <string name="vm_ev_now_away_msg">%1$s が離席しました (%2$s)</string>
     <string name="vm_ev_back">%1$s が戻りました</string>
+    <string name="vm_ev_back_after">%1$s が戻りました (離席時間: %2$s)</string>
+    <string name="vm_away_so_far">%1$s (%2$s経過)</string>
     <string name="vm_ev_monitor_online">%1$s がオンラインになりました</string>
     <string name="vm_ev_monitor_offline">%1$s がオフラインになりました</string>
     <string name="vm_ev_ctcp_ping_ms">%1$s からの CTCP PING の応答: %2$dms</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">/allchan と /allserv は、エイリアス経由でもそれ以外でも、互いや自分自身をもう一度実行できません。</string>
     <string name="vm_timer_none">動作中のタイマーはありません。</string>
     <string name="vm_uptime">Heidrun は %1$s、端末は %2$s 動いています。</string>
+    <string name="vm_was_away_for">離席していた時間: %1$s</string>
+    <string name="vm_awaylist_head">%1$s で離席中: %2$d</string>
+    <string name="vm_awaylist_none">サーバーからの情報では、%1$s に離席中の人はいません。</string>
+    <string name="vm_awaylist_more">ほか %1$d 人</string>
+    <string name="vm_awaylist_usage">使い方: /awaylist [#channel] (参加中のチャンネル)</string>
     <string name="vm_lag_line">%1$s への遅延: %2$d ミリ秒</string>
     <string name="vm_lag_unknown">%1$s への遅延: まだ測っていません</string>
     <string name="vm_lag_none">接続中のネットワークはありません。</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">ニックを変更します</string>
     <string name="cmd_away">離席に設定します [reason]</string>
     <string name="cmd_back">離席を解除します</string>
+    <string name="cmd_awaylist">チャンネルで離席中の人と、その時間を一覧表示します</string>
     <string name="cmd_whois">ユーザーの詳しい情報を照会します</string>
     <string name="cmd_who">マスクに一致するユーザーを照会します</string>
     <string name="cmd_ignore">ユーザーを無視します (引数なしで一覧表示)</string>

@@ -616,6 +616,7 @@ internal fun IrcViewModel.cleanupNetworkMaps(netId: String, resetReconnectState:
     }
     // Away state
     nickAwayState.remove(netId)
+    clearAwayNicksInState(netId)
     // Sent lines awaiting their echo: the connection that would answer them is gone.
     flushOwnSends(netId)
     // recentSelfSends is kept across disconnects: it exists to dedup the bouncer's replay on

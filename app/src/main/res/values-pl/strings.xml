@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Nieobecny</string>
+    <string name="nick_away_for">Czas nieobecności: %1$s</string>
     <string name="nick_mode_owner">właściciel</string>
     <string name="nick_mode_admin">admin</string>
     <string name="nick_mode_op">op</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">%1$s jest teraz nieobecny</string>
     <string name="vm_ev_now_away_msg">%1$s jest teraz nieobecny (%2$s)</string>
     <string name="vm_ev_back">%1$s wrócił</string>
+    <string name="vm_ev_back_after">%1$s wrócił (czas nieobecności: %2$s)</string>
+    <string name="vm_away_so_far">%1$s (od %2$s)</string>
     <string name="vm_ev_monitor_online">%1$s jest online</string>
     <string name="vm_ev_monitor_offline">%1$s jest offline</string>
     <string name="vm_ev_ctcp_ping_ms">Odpowiedź CTCP PING od %1$s: %2$d ms</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">/allchan i /allserv nie mogą uruchamiać siebie nawzajem ani ponownie samych siebie, przez alias ani w inny sposób.</string>
     <string name="vm_timer_none">Nie działa żaden minutnik.</string>
     <string name="vm_uptime">Heidrun działa od %1$s, a telefon od %2$s.</string>
+    <string name="vm_was_away_for">Czas twojej nieobecności: %1$s.</string>
+    <string name="vm_awaylist_head">Nieobecni na %1$s: %2$d</string>
+    <string name="vm_awaylist_none">Według serwera nikt na %1$s nie jest nieobecny.</string>
+    <string name="vm_awaylist_more">I jeszcze %1$d.</string>
+    <string name="vm_awaylist_usage">Użycie: /awaylist [#channel], dla kanału, na którym jesteś</string>
     <string name="vm_lag_line">Opóźnienie do %1$s: %2$d ms</string>
     <string name="vm_lag_unknown">Opóźnienie do %1$s: jeszcze nie zmierzone</string>
     <string name="vm_lag_none">Żadna sieć nie jest połączona.</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">Zmienia twój nick</string>
     <string name="cmd_away">Oznacza cię jako nieobecnego [reason]</string>
     <string name="cmd_back">Kończy nieobecność</string>
+    <string name="cmd_awaylist">Wyświetla, kto na kanale jest nieobecny i jak długo</string>
     <string name="cmd_whois">Pobiera szczegółowe informacje o użytkowniku</string>
     <string name="cmd_who">Wyszukuje użytkowników pasujących do maski</string>
     <string name="cmd_ignore">Ignoruje użytkownika (bez argumentów wyświetla listę)</string>

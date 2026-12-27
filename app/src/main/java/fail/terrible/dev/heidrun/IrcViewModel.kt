@@ -118,6 +118,10 @@ class IrcViewModel(
     internal val awayMessages: MutableMap<String, String> =
         java.util.concurrent.ConcurrentHashMap()
 
+    /** When we went away on each network, by the clock since the phone started, until the server says we're back. */
+    internal val ownAwaySince: MutableMap<String, Long> =
+        java.util.concurrent.ConcurrentHashMap()
+
     /** Networks marked away by auto-away, which are the only ones it marks back. */
     internal val autoAwayNets: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Waits out the background delay before auto-away. */
@@ -412,6 +416,8 @@ class IrcViewModel(
         var manualMotdAtMs: Long = 0L,
         /** Each person's away message last shown, by casefolded nick, for Show away messages once. */
         val awayShown: MutableMap<String, String> = mutableMapOf(),
+        /** Who joined last, casefolded, and when, by the clock since the phone started. */
+        var lastJoin: Pair<String, Long>? = null,
         var myNick: String = client.config.nick,
 		val namesRequests: MutableMap<String, NamesRequest> = mutableMapOf(),
         /** Channels just joined whose member WHO waits for the join's member list, by names fold. */

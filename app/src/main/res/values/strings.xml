@@ -1971,6 +1971,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Away</string>
+    <string name="nick_away_for">Away for %1$s</string>
     <string name="nick_mode_owner">owner</string>
     <string name="nick_mode_admin">admin</string>
     <string name="nick_mode_op">op</string>
@@ -2755,6 +2756,8 @@
     <string name="vm_ev_now_away">%1$s is now away</string>
     <string name="vm_ev_now_away_msg">%1$s is now away (%2$s)</string>
     <string name="vm_ev_back">%1$s is back</string>
+    <string name="vm_ev_back_after">%1$s is back (away for %2$s)</string>
+    <string name="vm_away_so_far">%1$s (for %2$s)</string>
     <string name="vm_ev_monitor_online">%1$s is online</string>
     <string name="vm_ev_monitor_offline">%1$s is offline</string>
     <string name="vm_ev_ctcp_ping_ms">CTCP PING reply from %1$s: %2$dms</string>
@@ -3035,6 +3038,11 @@
     <string name="vm_all_nested">/allchan and /allserv can\'t run each other or themselves again, through an alias or otherwise.</string>
     <string name="vm_timer_none">No timers are running.</string>
     <string name="vm_uptime">Heidrun has been running for %1$s, and the phone for %2$s.</string>
+    <string name="vm_was_away_for">You were away for %1$s.</string>
+    <string name="vm_awaylist_head">Away in %1$s: %2$d</string>
+    <string name="vm_awaylist_none">No one in %1$s is away, as far as the server has said.</string>
+    <string name="vm_awaylist_more">And %1$d more.</string>
+    <string name="vm_awaylist_usage">Usage: /awaylist [#channel], for a channel you\'re in</string>
     <string name="vm_lag_line">Lag to %1$s: %2$d ms</string>
     <string name="vm_lag_unknown">Lag to %1$s: not measured yet</string>
     <string name="vm_lag_none">No network is connected.</string>
@@ -3094,6 +3102,7 @@
     <string name="cmd_nick">Change your nickname</string>
     <string name="cmd_away">Mark as away [reason]</string>
     <string name="cmd_back">Return from away</string>
+    <string name="cmd_awaylist">List who in a channel is away, and for how long</string>
     <string name="cmd_whois">Query detailed info about a user</string>
     <string name="cmd_who">Query users matching a mask</string>
     <string name="cmd_ignore">Ignore a user (no args = list ignored)</string>

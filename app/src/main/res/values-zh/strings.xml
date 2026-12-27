@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">离开</string>
+    <string name="nick_away_for">已离开 %1$s</string>
     <string name="nick_mode_owner">所有者</string>
     <string name="nick_mode_admin">管理员</string>
     <string name="nick_mode_op">操作员</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">%1$s 已离开</string>
     <string name="vm_ev_now_away_msg">%1$s 已离开（%2$s）</string>
     <string name="vm_ev_back">%1$s 已回来</string>
+    <string name="vm_ev_back_after">%1$s 已回来（离开了 %2$s）</string>
+    <string name="vm_away_so_far">%1$s（已 %2$s）</string>
     <string name="vm_ev_monitor_online">%1$s 已上线</string>
     <string name="vm_ev_monitor_offline">%1$s 已下线</string>
     <string name="vm_ev_ctcp_ping_ms">来自 %1$s 的 CTCP PING 回复：%2$d 毫秒</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">/allchan 和 /allserv 不能再次运行彼此或自身，无论是通过别名还是其他方式。</string>
     <string name="vm_timer_none">没有正在运行的计时器。</string>
     <string name="vm_uptime">Heidrun 已运行 %1$s，手机已运行 %2$s。</string>
+    <string name="vm_was_away_for">你离开了 %1$s。</string>
+    <string name="vm_awaylist_head">%1$s 中离开的人：%2$d</string>
+    <string name="vm_awaylist_none">据服务器所知，%1$s 中没有人离开。</string>
+    <string name="vm_awaylist_more">还有 %1$d 人。</string>
+    <string name="vm_awaylist_usage">用法：/awaylist [#channel]，用于你所在的频道</string>
     <string name="vm_lag_line">到 %1$s 的延迟：%2$d 毫秒</string>
     <string name="vm_lag_unknown">到 %1$s 的延迟：尚未测量</string>
     <string name="vm_lag_none">没有已连接的网络。</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">更改你的昵称</string>
     <string name="cmd_away">将你标记为离开 [reason]</string>
     <string name="cmd_back">取消离开状态</string>
+    <string name="cmd_awaylist">列出频道中离开的人及离开时长</string>
     <string name="cmd_whois">查询用户的详细信息</string>
     <string name="cmd_who">查询与掩码匹配的用户</string>
     <string name="cmd_ignore">忽略某个用户（不带参数时列出忽略名单）</string>

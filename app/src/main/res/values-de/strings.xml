@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Abwesend</string>
+    <string name="nick_away_for">Abwesend seit %1$s</string>
     <string name="nick_mode_owner">Besitzer</string>
     <string name="nick_mode_admin">Admin</string>
     <string name="nick_mode_op">Op</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">%1$s ist jetzt abwesend</string>
     <string name="vm_ev_now_away_msg">%1$s ist jetzt abwesend (%2$s)</string>
     <string name="vm_ev_back">%1$s ist zurück</string>
+    <string name="vm_ev_back_after">%1$s ist zurück (war %2$s abwesend)</string>
+    <string name="vm_away_so_far">%1$s (seit %2$s)</string>
     <string name="vm_ev_monitor_online">%1$s ist online</string>
     <string name="vm_ev_monitor_offline">%1$s ist offline</string>
     <string name="vm_ev_ctcp_ping_ms">CTCP-PING-Antwort von %1$s: %2$dms</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">/allchan und /allserv können einander oder sich selbst nicht erneut ausführen, weder über einen Alias noch anders.</string>
     <string name="vm_timer_none">Es laufen keine Timer.</string>
     <string name="vm_uptime">Heidrun läuft seit %1$s, das Telefon seit %2$s.</string>
+    <string name="vm_was_away_for">Du warst %1$s abwesend.</string>
+    <string name="vm_awaylist_head">Abwesend in %1$s: %2$d</string>
+    <string name="vm_awaylist_none">Niemand in %1$s ist abwesend, soweit der Server es gemeldet hat.</string>
+    <string name="vm_awaylist_more">Und %1$d weitere.</string>
+    <string name="vm_awaylist_usage">Verwendung: /awaylist [#channel], für einen Kanal, in dem du bist</string>
     <string name="vm_lag_line">Verzögerung zu %1$s: %2$d ms</string>
     <string name="vm_lag_unknown">Verzögerung zu %1$s: noch nicht gemessen</string>
     <string name="vm_lag_none">Kein Netzwerk ist verbunden.</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">Ändert deinen Nicknamen</string>
     <string name="cmd_away">Setzt dich auf abwesend [reason]</string>
     <string name="cmd_back">Hebt die Abwesenheit auf</string>
+    <string name="cmd_awaylist">Listet auf, wer in einem Kanal abwesend ist und wie lange schon</string>
     <string name="cmd_whois">Fragt ausführliche Infos zu einem Benutzer ab</string>
     <string name="cmd_who">Fragt Benutzer ab, die auf eine Maske passen</string>
     <string name="cmd_ignore">Ignoriert einen Benutzer (ohne Argumente = Liste anzeigen)</string>

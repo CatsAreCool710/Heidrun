@@ -41,7 +41,7 @@ import java.util.Locale
  * never run, so it is refused. Kept to the `when (cmd)` there by CommandHintsTest.
  */
 internal val OWN_COMMANDS = setOf(
-    "alias", "allchan", "allserv", "banlist", "beep", "buffer", "cap", "chanset",
+    "alias", "allchan", "allserv", "awaylist", "banlist", "beep", "buffer", "cap", "chanset",
     "charset", "clear", "close", "closekey", "dcc", "dehilight", "detach", "disconnect", "dnd", "echo",
     "exceptlist", "filter", "find", "flip", "gfind", "grep", "gsearch", "help", "hexeval", "hilight",
     "ignore", "invexlist", "knockout", "lagcheck", "lastlog", "list", "log", "markread", "me",
@@ -545,6 +545,7 @@ private suspend fun IrcViewModel.runSingleInput(
             }
             "timer" -> { timerCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
             "uptime" -> { uptimeCommand(currentKey); return }
+            "awaylist" -> { awayListCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
             "lagcheck" -> { lagNowCommand(currentKey, toChannel = false); return }
             "mylag" -> { lagNowCommand(currentKey, toChannel = true); return }
             "knockout" -> { knockoutCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }

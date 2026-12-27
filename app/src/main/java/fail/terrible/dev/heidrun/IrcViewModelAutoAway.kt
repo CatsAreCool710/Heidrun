@@ -109,7 +109,7 @@ private fun IrcViewModel.returnFromAutoAway() {
         if (c != null && c.registered && c.isConnectedNow()) {
             launchLogged { c.handleSlashCommand("back", "*server*") }
         } else {
-            awayMessages.remove(netId)
+            forgetOwnAway(netId)
         }
     }
 }

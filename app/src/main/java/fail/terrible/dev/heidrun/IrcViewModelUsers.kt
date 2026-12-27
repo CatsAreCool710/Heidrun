@@ -42,16 +42,30 @@ internal fun IrcViewModel.shouldAffectLiveState(isHistory: Boolean, timeMs: Long
  * Mirror a single nick's away transition into NetConnState.awayNicks (keyed by
  * lowercased original nick, matching how the member list looks them up). Kept in
  * step with nickAwayState, which stays casefolded and also holds the away message.
+ * [sinceMs] is when they went, by the server's clock, or null when that isn't known.
  */
-internal fun IrcViewModel.markAwayInState(netId: String, nick: String, away: Boolean) {
+internal fun IrcViewModel.markAwayInState(netId: String, nick: String, away: Boolean, sinceMs: Long? = null) {
     val key = nick.lowercase()
     setNetConn(netId) { st ->
         if (away) {
-            if (key in st.awayNicks) st else st.copy(awayNicks = st.awayNicks + key)
+            if (key in st.awayNicks) st else st.copy(
+                awayNicks = st.awayNicks + key,
+                awaySince = if (sinceMs != null) st.awaySince + (key to sinceMs) else st.awaySince - key,
+            )
         } else {
-            if (key !in st.awayNicks) st else st.copy(awayNicks = st.awayNicks - key)
+            if (key !in st.awayNicks) st else st.copy(awayNicks = st.awayNicks - key, awaySince = st.awaySince - key)
         }
     }
+}
+
+/** How long [nick] has been away at [nowMs] by [netId]'s server's clock, in words, or null when they weren't seen to go. */
+internal fun IrcViewModel.awayFor(netId: String, nick: String, nowMs: Long = serverNowMs(netId)): String? =
+    _state.value.connections[netId]?.awaySince?.get(nick.lowercase())?.let { spokenWhile((nowMs - it) / 1000) }
+
+/** Forget that we're away on [netId], as it's no longer connected or it's gone. */
+internal fun IrcViewModel.forgetOwnAway(netId: String) {
+    awayMessages.remove(netId)
+    ownAwaySince.remove(netId)
 }
 
 /** True when [nick] is a member of any channel tracked on [netId]. */
@@ -76,13 +90,13 @@ internal fun IrcViewModel.pruneAwayState(netId: String) {
     awayMap.keys.retainAll(present)
     setNetConn(netId) { st ->
         val kept = st.awayNicks.filterTo(HashSet()) { casefoldText(netId, it) in awayMap }
-        if (kept.size == st.awayNicks.size) st else st.copy(awayNicks = kept)
+        if (kept.size == st.awayNicks.size) st else st.copy(awayNicks = kept, awaySince = st.awaySince.filterKeys { it in kept })
     }
 }
 
 /** Drop all away flags for a network (used when the away map is bulk-cleared). */
 internal fun IrcViewModel.clearAwayNicksInState(netId: String) {
-    setNetConn(netId) { st -> if (st.awayNicks.isEmpty()) st else st.copy(awayNicks = emptySet()) }
+    setNetConn(netId) { st -> if (st.awayNicks.isEmpty()) st else st.copy(awayNicks = emptySet(), awaySince = emptyMap()) }
 }
 
 /**

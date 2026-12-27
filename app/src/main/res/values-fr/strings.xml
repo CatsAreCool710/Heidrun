@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Absent</string>
+    <string name="nick_away_for">Absent depuis %1$s</string>
     <string name="nick_mode_owner">propriétaire</string>
     <string name="nick_mode_admin">admin</string>
     <string name="nick_mode_op">op</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">%1$s est maintenant absent</string>
     <string name="vm_ev_now_away_msg">%1$s est maintenant absent (%2$s)</string>
     <string name="vm_ev_back">%1$s est de retour</string>
+    <string name="vm_ev_back_after">%1$s est de retour (absent pendant %2$s)</string>
+    <string name="vm_away_so_far">%1$s (depuis %2$s)</string>
     <string name="vm_ev_monitor_online">%1$s est en ligne</string>
     <string name="vm_ev_monitor_offline">%1$s est hors ligne</string>
     <string name="vm_ev_ctcp_ping_ms">Réponse CTCP PING de %1$s : %2$d ms</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">/allchan et /allserv ne peuvent pas se lancer l\'un l\'autre ni se relancer eux-mêmes, par un alias ou autrement.</string>
     <string name="vm_timer_none">Aucun minuteur en cours.</string>
     <string name="vm_uptime">Heidrun tourne depuis %1$s, et le téléphone depuis %2$s.</string>
+    <string name="vm_was_away_for">Vous avez été absent pendant %1$s.</string>
+    <string name="vm_awaylist_head">Absents dans %1$s : %2$d</string>
+    <string name="vm_awaylist_none">Personne n\'est absent dans %1$s, d\'après ce que le serveur a indiqué.</string>
+    <string name="vm_awaylist_more">Et %1$d de plus.</string>
+    <string name="vm_awaylist_usage">Utilisation : /awaylist [#canal], pour un canal où vous êtes</string>
     <string name="vm_lag_line">Décalage vers %1$s : %2$d ms</string>
     <string name="vm_lag_unknown">Décalage vers %1$s : pas encore mesuré</string>
     <string name="vm_lag_none">Aucun réseau n’est connecté.</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">Change votre pseudo</string>
     <string name="cmd_away">Vous marque comme absent [reason]</string>
     <string name="cmd_back">Retire l\'état d\'absence</string>
+    <string name="cmd_awaylist">Liste qui est absent dans un canal, et depuis combien de temps</string>
     <string name="cmd_whois">Demande des informations détaillées sur un utilisateur</string>
     <string name="cmd_who">Recherche les utilisateurs correspondant à un masque</string>
     <string name="cmd_ignore">Ignore un utilisateur (sans argument = liste les ignorés)</string>

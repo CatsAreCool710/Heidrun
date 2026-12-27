@@ -602,6 +602,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 ),
                             )
                         }.getOrNull()
+                        // The server says we're back, which ends the time we were away.
+                        val ownAway = if (code == "305") ownAwaySince.remove(netId) else null
                         if (scripted?.halted != true) {
                             // A wallops shows in the buffer you're in or every buffer too, as Where
                             // wallops show says; read once, in the one on screen.
@@ -612,7 +614,12 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 isError -> alsoShownIn(netId, st.settings.errorsShown)
                                 else -> emptyList()
                             }
-                            val text = scripted?.text ?: ev.text
+                            // Someone's away message also says how long they've been away, when that's
+                            // known, unless a script has worded it.
+                            val awayFor = ev.awayNick?.takeIf { code == "301" }?.let { awayFor(netId, it) }
+                            val text = (scripted?.text ?: ev.text).let {
+                                if (awayFor != null && it == ev.text) appContext.getString(R.string.vm_away_so_far, it, awayFor) else it
+                            }
                             val speechKind = when (code) {
                                 "WALLOPS", "GLOBOPS", "LOCOPS", "OPERWALL" -> "wallops"
                                 "SNOTICE" -> "snotice"
@@ -631,6 +638,10 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             for (key in copiesTo) {
                                 append(key, from = null, text = text, doNotify = false, isLocal = true, speechKind = speechKind,
                                     readAloud = key == st.selectedBuffer, logged = false)
+                            }
+                            if (ownAway != null) {
+                                val lasted = spokenWhile((android.os.SystemClock.elapsedRealtime() - ownAway) / 1000)
+                                append(targetKey, from = null, text = "*** " + appContext.getString(R.string.vm_was_away_for, lasted), doNotify = false, isLocal = true)
                             }
                             // As a server notice's, unless the server buffer is muted.
                             if (code in WALLOPS_CODES && !isBufferMuted(serverKey(netId))) playAppSound(AppSound.WALLOPS, text)
@@ -1288,7 +1299,10 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     ?.let { c ->
                                         val a = ev.oldNick.lowercase()
                                         val b = ev.newNick.lowercase()
-                                        if (a != b && a in c.awayNicks) c.copy(awayNicks = c.awayNicks - a + b) else c
+                                        if (a != b && a in c.awayNicks) c.copy(
+                                            awayNicks = c.awayNicks - a + b,
+                                            awaySince = c.awaySince[a]?.let { c.awaySince - a + (b to it) } ?: (c.awaySince - b),
+                                        ) else c
                                     }
                                 val updatedConns =
                                     if (movedConns == null) st1.connections

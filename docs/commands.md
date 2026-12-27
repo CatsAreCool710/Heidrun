@@ -107,7 +107,8 @@ Heidrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | --- | --- |
 | `/nick <new nick>` | Change your nickname |
 | `/away [message]` | Mark as away [reason] |
-| `/back` | Return from away |
+| `/back` | Return from away. The server buffer says how long you were away |
+| `/awaylist [channel]` | List who is away in this channel, or another you're in, with how long they've been away, when Heidrun saw them go, and their away message. In a channel of many people, open its nicklist once first, so Heidrun asks the server who's away |
 | `/whois <nick>` | Query detailed info about a user |
 | `/who <mask>` | Query users matching a mask |
 | `/ignore [nick [types]]` | Ignore a user; add types to drop only those: PUBLIC, MSGS, NOTICES, CTCPS, INVITES, DCC, EVENTS or ALL (no args, or `list`, = list ignored) |

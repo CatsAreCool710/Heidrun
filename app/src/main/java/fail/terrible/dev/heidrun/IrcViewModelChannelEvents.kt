@@ -125,6 +125,9 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
 
             val myNickJ = st0.connections[netId]?.myNick ?: st0.myNick
             val isSelfJoin = casefoldText(netId, ev.nick) == casefoldText(netId, myNickJ)
+            if (!isSelfJoin && !ev.isHistory) {
+                runtimes[netId]?.lastJoin = casefoldText(netId, ev.nick) to android.os.SystemClock.elapsedRealtime()
+            }
             if (isSelfJoin && !ev.isHistory) {
                 // Catch-up for this join starts from what was held before it.
                 joinStartId[chanKey] = nextUiMsgId.get()

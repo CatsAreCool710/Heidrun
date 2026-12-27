@@ -1986,6 +1986,7 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Ausente</string>
+    <string name="nick_away_for">Ausente há %1$s</string>
     <string name="nick_mode_owner">dono</string>
     <string name="nick_mode_admin">admin</string>
     <string name="nick_mode_op">op</string>
@@ -2767,6 +2768,8 @@
     <string name="vm_ev_now_away">%1$s está agora ausente</string>
     <string name="vm_ev_now_away_msg">%1$s está agora ausente (%2$s)</string>
     <string name="vm_ev_back">%1$s regressou</string>
+    <string name="vm_ev_back_after">%1$s regressou (ausente por %2$s)</string>
+    <string name="vm_away_so_far">%1$s (há %2$s)</string>
     <string name="vm_ev_monitor_online">%1$s está online</string>
     <string name="vm_ev_monitor_offline">%1$s está offline</string>
     <string name="vm_ev_ctcp_ping_ms">Resposta CTCP PING de %1$s: %2$dms</string>
@@ -3043,6 +3046,11 @@
     <string name="vm_all_nested">/allchan e /allserv não podem executar um ao outro nem a si mesmos de novo, por um alias ou de outra forma.</string>
     <string name="vm_timer_none">Nenhum temporizador em execução.</string>
     <string name="vm_uptime">O Heidrun está funcionando há %1$s, e o telefone há %2$s.</string>
+    <string name="vm_was_away_for">Você ficou ausente por %1$s.</string>
+    <string name="vm_awaylist_head">Ausentes em %1$s: %2$d</string>
+    <string name="vm_awaylist_none">Ninguém está ausente em %1$s, pelo que o servidor informou.</string>
+    <string name="vm_awaylist_more">E mais %1$d.</string>
+    <string name="vm_awaylist_usage">Uso: /awaylist [#channel], para um canal em que você está</string>
     <string name="vm_lag_line">Atraso para %1$s: %2$d ms</string>
     <string name="vm_lag_unknown">Atraso para %1$s: ainda não medido</string>
     <string name="vm_lag_none">Nenhuma rede está conectada.</string>
@@ -3102,6 +3110,7 @@
     <string name="cmd_nick">Altera o seu nick</string>
     <string name="cmd_away">Marca-o como ausente [reason]</string>
     <string name="cmd_back">Termina o estado de ausente</string>
+    <string name="cmd_awaylist">Lista quem está ausente em um canal e há quanto tempo</string>
     <string name="cmd_whois">Pede informação detalhada sobre um usuário</string>
     <string name="cmd_who">Procura os usuários que correspondem a uma máscara</string>
     <string name="cmd_ignore">Ignora um usuário (sem argumentos, lista os ignorados)</string>

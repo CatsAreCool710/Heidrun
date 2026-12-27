@@ -497,10 +497,12 @@ internal object SettingsJson {
                     (0 until arr.length()).mapNotNull { i -> arr.optString(i).takeIf { it.isNotBlank() } }
                 } ?: emptyList(),
                 bubblesEnabled = o.optBoolean("bubblesEnabled", true),
-                autoAwayEnabled = o.optBoolean("autoAwayEnabled", false),
-                autoAwayMinutes = o.optInt("autoAwayMinutes", 10).coerceIn(1, 240),
-                autoAwayMessage = o.optString("autoAwayMessage", ""),
-                autoAwayOnBouncers = o.optBoolean("autoAwayOnBouncers", false),
+                away = fail.terrible.dev.heidrun.AwayChoices(
+                    auto = o.optBoolean("autoAwayEnabled", false),
+                    autoMinutes = o.optInt("autoAwayMinutes", 10).coerceIn(1, 240),
+                    autoMessage = o.optString("autoAwayMessage", ""),
+                    autoOnBouncers = o.optBoolean("autoAwayOnBouncers", false),
+                ),
                 commandAliases = (o.optJSONObject("commandAliases")?.let { ao ->
                     buildMap {
                         ao.keys().forEach { k ->
@@ -800,10 +802,10 @@ internal object SettingsJson {
         o.put("dndAllowPrivate", s.dndAllowPrivate)
         o.put("dndAllowNicks", JSONArray(s.dndAllowNicks))
         o.put("bubblesEnabled", s.bubblesEnabled)
-        o.put("autoAwayEnabled", s.autoAwayEnabled)
-        o.put("autoAwayMinutes", s.autoAwayMinutes)
-        o.put("autoAwayMessage", s.autoAwayMessage)
-        o.put("autoAwayOnBouncers", s.autoAwayOnBouncers)
+        o.put("autoAwayEnabled", s.away.auto)
+        o.put("autoAwayMinutes", s.away.autoMinutes)
+        o.put("autoAwayMessage", s.away.autoMessage)
+        o.put("autoAwayOnBouncers", s.away.autoOnBouncers)
         o.put("aliasDefaultsSeen", JSONArray(s.aliasDefaultsSeen.sorted()))
         o.put("commandAliases", JSONObject().apply {
             s.commandAliases.forEach { (k, v) -> put(k, v) }

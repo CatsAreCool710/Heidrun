@@ -72,6 +72,8 @@ class SettingsRoundTripTest {
         type == AppearanceChoices::class.java -> (v as AppearanceChoices).copy(themeBeforeHighContrast = fail.terrible.dev.heidrun.data.ThemeMode.SYSTEM)
         // And in everySpeechChoiceIsKept.
         type == SpeechChoices::class.java -> (v as SpeechChoices).copy(voice = "en-gb-x-rjs-local")
+        // And in everyAwayChoiceIsKept.
+        type == AwayChoices::class.java -> (v as AwayChoices).copy(autoMinutes = 7)
         // And in everySoundChoiceIsKept.
         type == SoundChoices::class.java -> (v as SoundChoices).copy(floodCount = 5)
         else -> null
@@ -197,6 +199,28 @@ class SettingsRoundTripTest {
             if (f.get(back.appearance) != next) lost += "${f.name}: ${next} came back as ${f.get(back.appearance)}"
         }
         assertEquals("Appearance choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
+    fun everyAwayChoiceIsKept() {
+        val af = AwayChoices::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }
+            .onEach { it.isAccessible = true }
+        val actor = AwayChoices::class.java.declaredConstructors.first { it.parameterCount == af.size }
+        val values = af.map { it.get(AwayChoices()) }
+        val lost = mutableListOf<String>()
+        for ((i, f) in af.withIndex()) {
+            val next = changed(f.type, values[i]) ?: run { lost += "${f.name}: not varied"; null } ?: continue
+            val c = actor.newInstance(*values.toTypedArray().also { it[i] = next }) as AwayChoices
+            val back = SettingsJson.parseSettings(SettingsJson.toSettingsJson(UiSettings(away = c)).toString())
+            if (f.get(back.away) != next) lost += "${f.name}: ${next} came back as ${f.get(back.away)}"
+        }
+        assertEquals("Away choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
+    fun autoAwaySavedBeforeItWasGroupedCarriesOver() {
+        val old = org.json.JSONObject().put("autoAwayEnabled", true).put("autoAwayMinutes", 25).put("autoAwayMessage", "out").put("autoAwayOnBouncers", true)
+        assertEquals(AwayChoices(true, 25, "out", true), SettingsJson.parseSettings(old.toString()).away)
     }
 
     @Test

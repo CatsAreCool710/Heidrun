@@ -299,6 +299,20 @@ enum class SpeechStream { ACCESSIBILITY, MEDIA }
 enum class BackgroundReads { MENTIONS, AS_WHEN_OPEN }
 
 /**
+ * Being away, in Settings, IRC, Away. Together in one for the reason [SpeechChoices] is; each is
+ * saved under its own name. New away settings go here.
+ */
+data class AwayChoices(
+    /** Mark away after the app has been in the background for [autoMinutes]. */
+    val auto: Boolean = false,
+    val autoMinutes: Int = 10,
+    /** Away message for auto-away; blank uses the default. */
+    val autoMessage: String = "",
+    /** Also set auto-away on bouncer connections. */
+    val autoOnBouncers: Boolean = false,
+)
+
+/**
  * Heidrun's own text-to-speech voice, in Settings, Accessibility, Voice. Together in one, as
  * [UiSettings] has as many fields as a JVM constructor takes; each is still saved under its own
  * name. New speech settings go here.
@@ -1035,13 +1049,8 @@ data class UiSettings(
     /** Offer conversations as bubbles (Android 11 and later). */
     val bubblesEnabled: Boolean = true,
 
-    /** Mark away after the app has been in the background for [autoAwayMinutes]. */
-    val autoAwayEnabled: Boolean = false,
-    val autoAwayMinutes: Int = 10,
-    /** Away message for auto-away; blank uses the default. */
-    val autoAwayMessage: String = "",
-    /** Also set auto-away on bouncer connections. */
-    val autoAwayOnBouncers: Boolean = false,
+    /** Auto-away, and what else Heidrun does while you're away. */
+    val away: AwayChoices = AwayChoices(),
     /** Command aliases, name to the command it runs: the defaults to start with, then yours. */
     val commandAliases: Map<String, String> = DEFAULT_ALIASES,
     /** The default aliases already offered, so one someone removed isn't put back. */

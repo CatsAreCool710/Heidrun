@@ -201,29 +201,29 @@ item(key = "set_58") {
 }
 item(key = "set_50") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_auto_away), s.autoAwayEnabled, description = stringResource(R.string.setting_auto_away_desc), modifier = Modifier.settingTarget("set_50"), reveals = true) {
-            onUpdate { copy(autoAwayEnabled = !autoAwayEnabled) }
+        SettingToggle(stringResource(R.string.setting_auto_away), s.away.auto, description = stringResource(R.string.setting_auto_away_desc), modifier = Modifier.settingTarget("set_50"), reveals = true) {
+            onUpdate { copy(away = away.copy(auto = !away.auto)) }
         }
         // Its own settings, shown with it on.
-        if (s.autoAwayEnabled) {
+        if (s.away.auto) {
         Spacer(Modifier.height(8.dp))
         KitNumberField(
-            value = s.autoAwayMinutes,
+            value = s.away.autoMinutes,
             range = 1..240,
-            onCommit = { n -> onUpdate { copy(autoAwayMinutes = n) } },
+            onCommit = { n -> onUpdate { copy(away = away.copy(autoMinutes = n)) } },
             label = stringResource(R.string.setting_auto_away_minutes),
             modifier = Modifier.widthIn(max = 220.dp),
         )
         Spacer(Modifier.height(8.dp))
         KitField(
-            value = s.autoAwayMessage,
-            onValueChange = { v -> onUpdate { copy(autoAwayMessage = v) } },
+            value = s.away.autoMessage,
+            onValueChange = { v -> onUpdate { copy(away = away.copy(autoMessage = v)) } },
             label = stringResource(R.string.setting_auto_away_message),
             placeholder = stringResource(R.string.auto_away_default),
             hint = stringResource(R.string.setting_message_vars_hint),
         )
-        SettingToggle(stringResource(R.string.setting_auto_away_bouncers), s.autoAwayOnBouncers, description = stringResource(R.string.setting_auto_away_bouncers_desc)) {
-            onUpdate { copy(autoAwayOnBouncers = !autoAwayOnBouncers) }
+        SettingToggle(stringResource(R.string.setting_auto_away_bouncers), s.away.autoOnBouncers, description = stringResource(R.string.setting_auto_away_bouncers_desc)) {
+            onUpdate { copy(away = away.copy(autoOnBouncers = !away.autoOnBouncers)) }
         }
         }
     }

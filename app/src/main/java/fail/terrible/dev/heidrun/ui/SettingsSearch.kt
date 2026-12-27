@@ -626,7 +626,7 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.setting_time_when_changed to timestampsNeed,
     R.string.setting_timestamp_style to timestampsNeed,
     R.string.setting_timestamp_colour to timestampsNeed,
-    R.string.setting_auto_away_bouncers to SearchNeed.Setting(R.string.setting_auto_away, SettingTargets.autoAway) { it.autoAwayEnabled },
+    R.string.setting_auto_away_bouncers to SearchNeed.Setting(R.string.setting_auto_away, SettingTargets.autoAway) { it.away.auto },
     R.string.setting_znc_push_text to pushNeed,
     R.string.setting_znc_push_text_length to pushNeed,
     // Heidrun's own voice only: the screen reader keeps its own engine, voice, speed and volume.

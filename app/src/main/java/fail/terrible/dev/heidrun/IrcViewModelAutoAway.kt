@@ -59,8 +59,8 @@ private fun IrcViewModel.startAutoAwayTimer() {
     autoAwayJob?.cancel()
     autoAwayJob = null
     val s = _state.value.settings
-    if (!s.autoAwayEnabled) return
-    val waitMs = s.autoAwayMinutes.coerceIn(1, 240) * 60_000L
+    if (!s.away.auto) return
+    val waitMs = s.away.autoMinutes.coerceIn(1, 240) * 60_000L
     autoAwayJob = viewModelScope.launch {
         // Time passed, which the clock being set or a time zone change doesn't move.
         var idleSince = android.os.SystemClock.elapsedRealtime()
@@ -90,12 +90,12 @@ private fun IrcViewModel.endAutoAway() {
 internal fun IrcViewModel.maybeApplyAutoAway(netId: String) {
     if (!autoAwayActive) return
     val s = _state.value.settings
-    if (!s.autoAwayEnabled) return
+    if (!s.away.auto) return
     if (awayMessages.containsKey(netId)) return
     val rt = runtimes[netId] ?: return
     if (!rt.client.registered) return
-    if (rt.client.isBouncer && !s.autoAwayOnBouncers) return
-    val msg = expandClientVars(s.autoAwayMessage.trim()) { rt.client.clientVar(it) }
+    if (rt.client.isBouncer && !s.away.autoOnBouncers) return
+    val msg = expandClientVars(s.away.autoMessage.trim()) { rt.client.clientVar(it) }
         .ifBlank { appContext.getString(R.string.auto_away_default) }
     autoAwayNets.add(netId)
     launchLogged { rt.client.handleSlashCommand("away $msg", "*server*") }

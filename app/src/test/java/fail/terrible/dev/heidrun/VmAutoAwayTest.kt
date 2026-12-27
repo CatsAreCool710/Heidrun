@@ -27,7 +27,7 @@ import java.time.Duration
 /** Auto-away: away after Heidrun has been in the background a while, and back on returning. */
 class VmAutoAwayTest : VmTest() {
     private fun autoAway(settings: UiSettings.() -> UiSettings = { this }) =
-        app { copy(autoAwayEnabled = true, autoAwayMinutes = 1).settings() }
+        app { copy(away = AwayChoices(auto = true, autoMinutes = 1)).settings() }
 
     /** Heidrun goes to the background, as switching away from it does. */
     private fun VmHarness.leave() {
@@ -93,7 +93,7 @@ class VmAutoAwayTest : VmTest() {
 
     @Test
     fun yourOwnMessage() {
-        val h = autoAway { copy(autoAwayMessage = "gone for a walk") }
+        val h = autoAway { copy(away = away.copy(autoMessage = "gone for a walk")) }
         h.leave()
         h.later(130)
         h.sent { it == "AWAY :gone for a walk" }

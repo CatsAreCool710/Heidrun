@@ -362,6 +362,15 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             // that: someone wrote after it was closed.
             val latest = runCatching { java.time.Instant.parse(ev.timestamp).toEpochMilli() }.getOrNull()
             if (closedSince(targetKey, latest)) return
+            // The time listed can be later than that line, as soju's file store gives when its log
+            // file was last written, so a closed one is only asked for what came after the close:
+            // a line that did opens it as it arrives.
+            val closedAt = if (targetKey in _state.value.buffers) 0L else channelPrefsFor(targetKey).closedAtMs
+            if (closedAt > 0L) {
+                requestHistoryCatchup(netId, targetKey, ev.target,
+                    after = UiMessage(id = -1, timeMs = closedAt, from = "", text = ""))
+                return
+            }
             ensureBuffer(targetKey)
             requestHistoryCatchup(netId, targetKey, ev.target)
         }

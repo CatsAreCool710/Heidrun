@@ -76,6 +76,40 @@ class VmClosedQueryTest : VmTest() {
         val h = soju()
         h.closedAfter("2026-12-01T10:00:00.000Z")
         h.listed("bob", "2026-12-01T10:00:01.000Z")
+        h.waitFor { h.askedAfterTheClose() != null }
+        h.replayed("chathistory", "2026-12-01T10:00:01.000Z")
+        assertTrue(h.isOpen("bob"))
+        assertTrue(h.lines("bob").any { "old" in it })
+    }
+
+    /** The request for what bob wrote after his conversation was closed. */
+    private fun VmHarness.askedAfterTheClose() = server.pending().firstOrNull { it.contains("CHATHISTORY AFTER bob ") }
+
+    @Test
+    fun aClosedQueryListedLaterThanItsLastMessageStaysClosed() {
+        // soju's file store lists when the log file was last written, later than the message in it.
+        val h = soju()
+        h.closedAfter("2026-12-01T10:00:00.000Z")
+        h.listed("bob", "2026-12-01T10:00:30.000Z")
+        assertFalse(h.isOpen("bob"))
+        h.waitFor { h.askedAfterTheClose() != null }
+        assertTrue(h.askedAfterTheClose(), h.askedAfterTheClose()!!.contains("timestamp=2026-12-01T10:00:00.000Z"))
+        // Asked for what came after, it can give the last message again.
+        h.replayed("chathistory", "2026-12-01T10:00:00.000Z")
+        assertFalse(h.isOpen("bob"))
+    }
+
+    @Test
+    fun aClosedQueryWithNothingAfterTheCloseStaysClosed() {
+        val h = soju()
+        h.closedAfter("2026-12-01T10:00:00.000Z")
+        h.listed("bob", "2026-12-01T10:00:30.000Z")
+        h.waitFor { h.askedAfterTheClose() != null }
+        h.hear(":srv BATCH +r2 chathistory bob")
+        h.hear(":srv BATCH -r2")
+        assertFalse(h.isOpen("bob"))
+        // What he writes now opens it.
+        h.hear(":bob!b@h PRIVMSG me :hello again")
         assertTrue(h.isOpen("bob"))
     }
 
@@ -140,6 +174,8 @@ class VmClosedQueryTest : VmTest() {
         h.vm.finishClose(h.key("bob"), deleteHistory = false, parted = false)
         // bob answers 30 s after the close, by the server's clock.
         h.listed("bob", now.minusSeconds(60).toString())
+        h.waitFor { h.askedAfterTheClose() != null }
+        h.replayed("chathistory", now.minusSeconds(60).toString())
         assertTrue(h.isOpen("bob"))
     }
 

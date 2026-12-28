@@ -365,6 +365,8 @@ internal fun IrcViewModel.requestHistoryCatchup(
  * marked in the buffer.
  */
 internal fun IrcViewModel.onCatchupPage(page: CatchupPage) {
+    // A closed conversation that nothing new was said in: it stays closed.
+    if (page.lines == 0 && page.bufferKey !in _state.value.buffers) return
     // A LATEST page had no gap to fill: older messages are reached by scrolling up.
     val anchored = (catchupAnchorMs[page.bufferKey] ?: 0L) > 0L
     // Nothing after a msgid can mean the server no longer has it, as Ergo and UnrealIRCd answer

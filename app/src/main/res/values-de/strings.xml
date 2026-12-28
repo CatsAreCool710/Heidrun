@@ -738,6 +738,7 @@
     <string name="sound_group_account">Dienste, dein Konto und Verschlüsselung</string>
     <string name="sound_group_connection">Verbindung</string>
     <string name="sound_group_notify_files">Benachrichtigungsliste und Dateien</string>
+    <string name="sound_group_around">Sich in Heidrun bewegen</string>
     <string name="sound_group_snotes">Servermitteilungen und Wallops</string>
     <string name="sound_groups_heading">Töne für jedes Ereignis</string>
     <string name="sound_group_sounds_on">Töne an: %1$d von %2$d</string>
@@ -858,6 +859,16 @@
     <string name="setting_sound_own_topic">Du änderst ein Thema</string>
     <string name="setting_sound_own_invite">Du lädst jemanden ein</string>
     <string name="setting_sound_own_nick">Dein Nick ändert sich</string>
+    <string name="setting_sound_buffer_opened">Du öffnest eine Unterhaltung</string>
+    <string name="setting_sound_buffer_closed">Du schließt eine Unterhaltung</string>
+    <string name="setting_sound_switched">Du wechselst zu einer anderen Unterhaltung</string>
+    <string name="setting_sound_copied">Etwas wird kopiert</string>
+    <string name="setting_sound_edge">Keine weiteren Nachrichten in dieser Richtung</string>
+    <string name="setting_sound_command_failed">Ein Befehl funktioniert nicht</string>
+    <string name="setting_sound_own_join">Du betrittst einen Kanal</string>
+    <string name="setting_sound_own_part">Du verlässt einen Kanal</string>
+    <string name="setting_sound_upload_done">Ein Upload ist fertig</string>
+    <string name="setting_sound_reminder">Eine Erwähnung oder private Nachricht wartet noch</string>
     <string name="setting_sound_quits">Beenden</string>
     <string name="setting_sound_sent">Gesendete Nachrichten</string>
     <string name="setting_sound_volume">App-Lautstärke</string>

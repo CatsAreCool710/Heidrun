@@ -738,6 +738,7 @@
     <string name="sound_group_account">Hizmetler, hesabınız ve şifreleme</string>
     <string name="sound_group_connection">Bağlantı</string>
     <string name="sound_group_notify_files">Bildirim listesi ve dosyalar</string>
+    <string name="sound_group_around">Heidrun içinde gezinme</string>
     <string name="sound_group_snotes">Sunucu bildirimleri ve wallops</string>
     <string name="sound_groups_heading">Her olayın sesi</string>
     <string name="sound_group_sounds_on">Açık sesler: %1$d / %2$d</string>
@@ -858,6 +859,16 @@
     <string name="setting_sound_own_topic">Bir konuyu değiştirdiğinizde</string>
     <string name="setting_sound_own_invite">Birini davet ettiğinizde</string>
     <string name="setting_sound_own_nick">Takma adınız değiştiğinde</string>
+    <string name="setting_sound_buffer_opened">Bir sohbet açtığınızda</string>
+    <string name="setting_sound_buffer_closed">Bir sohbeti kapattığınızda</string>
+    <string name="setting_sound_switched">Başka bir sohbete geçtiğinizde</string>
+    <string name="setting_sound_copied">Bir şey kopyalandığında</string>
+    <string name="setting_sound_edge">O yönde başka mesaj olmadığında</string>
+    <string name="setting_sound_command_failed">Bir komut çalışmadığında</string>
+    <string name="setting_sound_own_join">Bir kanala katıldığınızda</string>
+    <string name="setting_sound_own_part">Bir kanaldan ayrıldığınızda</string>
+    <string name="setting_sound_upload_done">Bir yükleme bittiğinde</string>
+    <string name="setting_sound_reminder">Bir bahsetme veya özel mesaj hâlâ beklediğinde</string>
     <string name="setting_sound_quits">Ağdan çıkışlar</string>
     <string name="setting_sound_sent">Gönderdiğiniz mesajlar</string>
     <string name="setting_sound_volume">Uygulama ses düzeyi</string>

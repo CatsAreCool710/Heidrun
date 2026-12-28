@@ -178,5 +178,5 @@ internal fun IrcViewModel.dndCommand(args: String): String =
             if (it.isEmpty()) appContext.getString(R.string.dnd_list_empty)
             else appContext.getString(R.string.dnd_list, it.joinToString(", "))
         }
-        DndRequest.Bad -> appContext.getString(R.string.dnd_usage)
+        DndRequest.Bad -> commandProblem(R.string.dnd_usage)
     }

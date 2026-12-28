@@ -603,6 +603,7 @@ enum class SettingsCategory(
     SOUNDS_ACCOUNT(R.string.sound_group_account, R.string.sound_group_account, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_CONNECTION(R.string.sound_group_connection, R.string.sound_group_connection, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_NOTIFY_FILES(R.string.sound_group_notify_files, R.string.sound_group_notify_files, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
+    SOUNDS_AROUND(R.string.sound_group_around, R.string.sound_group_around, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     SOUNDS_SNOTES(R.string.sound_group_snotes, R.string.sound_group_snotes, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),
     // How sounds are spaced out and floods quieted, a page opened from In-app sounds.
     SOUND_FLOOD(R.string.sound_flood_title, R.string.sound_flood_title, Icons.AutoMirrored.Filled.VolumeUp, parent = SOUNDS),

@@ -294,7 +294,10 @@ internal fun IrcViewModel.uploadToFilehost(
         } catch (t: Throwable) {
             FilehostUpload.Result(null, appContext.getString(R.string.vm_upload_failed, t.message ?: t.javaClass.simpleName))
         }
-        withContext(Dispatchers.Main) { onDone(result.url, result.error) }
+        withContext(Dispatchers.Main) {
+            if (result.ok) playAppSound(AppSound.UPLOAD_DONE)
+            onDone(result.url, result.error)
+        }
     }
 }
 

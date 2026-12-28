@@ -738,6 +738,7 @@
     <string name="sound_group_account">サービス、アカウント、暗号化</string>
     <string name="sound_group_connection">接続</string>
     <string name="sound_group_notify_files">通知リストとファイル</string>
+    <string name="sound_group_around">Heidrun 内の移動</string>
     <string name="sound_group_snotes">サーバー通知と Wallops</string>
     <string name="sound_groups_heading">イベントごとのサウンド</string>
     <string name="sound_group_sounds_on">オンのサウンド: %1$d / %2$d</string>
@@ -858,6 +859,16 @@
     <string name="setting_sound_own_topic">自分がトピックを変えたとき</string>
     <string name="setting_sound_own_invite">自分が招待したとき</string>
     <string name="setting_sound_own_nick">自分のニックネームが変わったとき</string>
+    <string name="setting_sound_buffer_opened">会話を開いたとき</string>
+    <string name="setting_sound_buffer_closed">会話を閉じたとき</string>
+    <string name="setting_sound_switched">別の会話に移動したとき</string>
+    <string name="setting_sound_copied">コピーしたとき</string>
+    <string name="setting_sound_edge">その方向にメッセージがないとき</string>
+    <string name="setting_sound_command_failed">コマンドが機能しなかったとき</string>
+    <string name="setting_sound_own_join">自分がチャンネルに参加したとき</string>
+    <string name="setting_sound_own_part">自分がチャンネルから退出したとき</string>
+    <string name="setting_sound_upload_done">アップロードが完了したとき</string>
+    <string name="setting_sound_reminder">メンションまたはプライベートメッセージが未読のままのとき</string>
     <string name="setting_sound_quits">終了</string>
     <string name="setting_sound_sent">送信したメッセージ</string>
     <string name="setting_sound_volume">アプリの音量</string>

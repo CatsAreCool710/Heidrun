@@ -386,6 +386,16 @@ internal fun scriptSoundNamed(name: String): AppSound? = when (name.lowercase(ja
     "unencrypted" -> AppSound.UNENCRYPTED
     "laghigh" -> AppSound.LAG_HIGH
     "lagok" -> AppSound.LAG_OK
+    "bufferopened" -> AppSound.BUFFER_OPENED
+    "bufferclosed" -> AppSound.BUFFER_CLOSED
+    "switched" -> AppSound.SWITCHED
+    "copied" -> AppSound.COPIED
+    "edge" -> AppSound.EDGE
+    "commandfailed" -> AppSound.COMMAND_FAILED
+    "ownjoin" -> AppSound.OWN_JOIN
+    "ownpart" -> AppSound.OWN_PART
+    "uploaddone" -> AppSound.UPLOAD_DONE
+    "reminder" -> AppSound.REMINDER
     else -> null
 }
 

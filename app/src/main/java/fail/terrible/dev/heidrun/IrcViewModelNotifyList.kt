@@ -225,7 +225,7 @@ internal fun IrcViewModel.handleNotifyCommand(netId: String, currentKey: String,
     val target = nick.removePrefix("-").removePrefix("+")
     if (target.isEmpty()) {
         if (removing) {
-            say(appContext.getString(R.string.vm_notify_usage))
+            say(commandProblem(R.string.vm_notify_usage))
             return
         }
         val list = notifyListFor(netId)

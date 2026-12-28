@@ -246,7 +246,7 @@ internal fun IrcViewModel.otrCommand(netId: String, bufferName: String, currentK
         }
         "trust", "distrust" -> if (!otrSetTrusted(netId, nick, sub == "trust")) say(s.getString(R.string.vm_otr_no_key, nick))
         "auth" -> when {
-            rest.isEmpty() -> say(s.getString(R.string.vm_otr_usage))
+            rest.isEmpty() -> say(commandProblem(R.string.vm_otr_usage))
             otrAnswer(netId, nick, rest) -> {}
             br.state(nick) != State.ENCRYPTED -> say(s.getString(R.string.vm_otr_no_key, nick))
             else -> otrVerify(netId, nick, null, rest)
@@ -255,12 +255,12 @@ internal fun IrcViewModel.otrCommand(netId: String, bufferName: String, currentK
             val q = rest.substringBefore('?', "").trim()
             val answer = rest.substringAfter('?', "").trim()
             when {
-                q.isEmpty() || answer.isEmpty() -> say(s.getString(R.string.vm_otr_usage))
+                q.isEmpty() || answer.isEmpty() -> say(commandProblem(R.string.vm_otr_usage))
                 br.state(nick) != State.ENCRYPTED -> say(s.getString(R.string.vm_otr_no_key, nick))
                 else -> otrVerify(netId, nick, "$q?", answer)
             }
         }
         "authabort" -> { br.abortVerify(nick); bumpE2eKeyVersion() }
-        else -> say(s.getString(R.string.vm_otr_usage))
+        else -> say(commandProblem(R.string.vm_otr_usage))
     }
 }

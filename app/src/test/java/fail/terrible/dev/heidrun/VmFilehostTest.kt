@@ -21,6 +21,7 @@ package fail.terrible.dev.heidrun
 import com.sun.net.httpserver.HttpServer
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -86,6 +87,19 @@ class VmFilehostTest : VmTest() {
         assertNull(url)
         assertEquals("", logins.single())
         assertTrue(err, "Credentials were not sent: the upload host localhost is not part of 127.0.0.1" in err!!)
+    }
+
+    @Test
+    fun aFinishedUploadSoundsAndAFailedOneDoesnt() {
+        val h = app(welcome = offering("127.0.0.1"), settings = { copy(appSoundsEnabled = true, appSoundsOff = emptySet()) })
+        h.waitFor { h.vm.state.value.connections[h.netId]?.filehostUrl != null }
+        h.clearSounds()
+        code = 500
+        h.upload()
+        assertFalse(h.played(AppSound.UPLOAD_DONE))
+        code = 201
+        h.upload()
+        assertTrue(h.played(AppSound.UPLOAD_DONE))
     }
 
     @Test

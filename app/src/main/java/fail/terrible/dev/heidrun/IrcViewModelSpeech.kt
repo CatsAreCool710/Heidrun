@@ -161,17 +161,17 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
                 if (on != s.speech.inBackground) updateSettings { copy(speech = speech.copy(inBackground = on)) }
                 str(if (on) R.string.speech_background_on else R.string.speech_background_off)
             }
-            else -> str(R.string.speech_tts_usage)
+            else -> commandProblem(R.string.speech_tts_usage)
         }
         "ttsrate" -> parseVoiceValue(a, 0.5f..3f)?.let { v ->
             updateSettings { copy(speech = speech.copy(rate = v)) }
             str(R.string.speech_rate_set, v.toString())
-        } ?: str(R.string.speech_rate_usage)
+        } ?: commandProblem(R.string.speech_rate_usage)
         "ttspitch" -> parseVoiceValue(a, 0.5f..2f)?.let { v ->
             updateSettings { copy(speech = speech.copy(pitch = v)) }
             str(R.string.speech_pitch_set, v.toString())
-        } ?: str(R.string.speech_pitch_usage)
-        "speak" -> if (a.isEmpty()) str(R.string.speech_speak_usage) else { speakNow(a, interrupt = true); null }
+        } ?: commandProblem(R.string.speech_pitch_usage)
+        "speak" -> if (a.isEmpty()) commandProblem(R.string.speech_speak_usage) else { speakNow(a, interrupt = true); null }
         "stfu" -> { stopSpeaking(); null }
         "last" -> {
             val (target, n) = parseLastArgs(a)

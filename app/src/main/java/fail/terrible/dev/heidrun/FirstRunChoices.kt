@@ -75,6 +75,8 @@ enum class SoundSet(val adds: List<AppSound>) {
         AppSound.OWN_VOICE, AppSound.OWN_DEVOICE, AppSound.OWN_OP, AppSound.OWN_DEOP, AppSound.OWN_BAN, AppSound.OWN_UNBAN,
         AppSound.OWN_TOPIC, AppSound.OWN_INVITE, AppSound.OWN_NICK,
         AppSound.CTCP, AppSound.LAG_HIGH, AppSound.LAG_OK,
+        AppSound.BUFFER_OPENED, AppSound.BUFFER_CLOSED, AppSound.SWITCHED, AppSound.COPIED, AppSound.EDGE,
+        AppSound.COMMAND_FAILED, AppSound.OWN_JOIN, AppSound.OWN_PART, AppSound.UPLOAD_DONE, AppSound.REMINDER,
         AppSound.SNOTE_CONNECT, AppSound.SNOTE_EXIT, AppSound.SNOTE_ALERT, AppSound.SNOTE, AppSound.WALLOPS,
     ));
 

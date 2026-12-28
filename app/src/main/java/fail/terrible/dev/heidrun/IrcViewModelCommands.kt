@@ -100,14 +100,14 @@ private fun allDepth(aliasDepth: Int) = maxOf(aliasDepth + 1, IrcViewModel.MAX_A
 
 /** /allserv <command>: the command on every connected network, as typed in its server buffer. */
 internal fun IrcViewModel.allservCommand(key: String, arg: String, aliasDepth: Int) {
-    val command = commandOf(arg) ?: return say(key, appContext.getString(R.string.vm_allserv_usage))
+    val command = commandOf(arg) ?: return say(key, commandProblem(R.string.vm_allserv_usage))
     if (aliasDepth >= IrcViewModel.MAX_ALIAS_DEPTH) return say(key, appContext.getString(R.string.vm_all_nested))
     for (net in _state.value.connections.filterValues { it.connected }.keys) sendInputInternal(command, allDepth(aliasDepth), serverKey(net))
 }
 
 /** /allchan <command>: the command in every channel on this network. */
 internal fun IrcViewModel.allchanCommand(netId: String, key: String, arg: String, aliasDepth: Int) {
-    val command = commandOf(arg) ?: return say(key, appContext.getString(R.string.vm_allchan_usage))
+    val command = commandOf(arg) ?: return say(key, commandProblem(R.string.vm_allchan_usage))
     if (aliasDepth >= IrcViewModel.MAX_ALIAS_DEPTH) return say(key, appContext.getString(R.string.vm_all_nested))
     for (chan in conversationKeys(netId).filter { isChannelOnNet(netId, splitKey(it).second) }) sendInputInternal(command, allDepth(aliasDepth), chan)
 }
@@ -164,7 +164,7 @@ internal fun IrcViewModel.timerCommand(key: String, arg: String) {
             job.start()
             say(key, appContext.getString(R.string.vm_timer_started, name, command, seconds))
         }
-        else -> say(key, appContext.getString(R.string.vm_timer_usage))
+        else -> say(key, commandProblem(R.string.vm_timer_usage))
     }
 }
 
@@ -177,7 +177,7 @@ internal fun IrcViewModel.hilightCommand(key: String, cmd: String, arg: String) 
     when {
         w.isEmpty() && !removing -> say(key, if (words.isEmpty()) appContext.getString(R.string.vm_hilight_none)
             else appContext.getString(R.string.vm_hilight_list, words.joinToString(", ")))
-        w.isEmpty() -> say(key, appContext.getString(R.string.vm_hilight_usage))
+        w.isEmpty() -> say(key, commandProblem(R.string.vm_hilight_usage))
         removing -> {
             if (words.none { it.equals(w, ignoreCase = true) }) return say(key, appContext.getString(R.string.vm_hilight_not_there, w))
             updateSettings { copy(extraHighlightWords = extraHighlightWords.filterNot { it.equals(w, ignoreCase = true) }) }
@@ -293,7 +293,7 @@ internal fun IrcViewModel.awayTellCommand(key: String, arg: String) {
         "off" -> false
         else -> null
     }
-    if (want == null || !isChannelOnNet(netId, name)) return say(key, appContext.getString(R.string.vm_awaytell_usage))
+    if (want == null || !isChannelOnNet(netId, name)) return say(key, commandProblem(R.string.vm_awaytell_usage))
     setChannelPrefs(key, prefs.copy(tellAway = want))
     say(key, appContext.getString(if (want) R.string.vm_awaytell_on else R.string.vm_awaytell_off, name))
 }
@@ -306,7 +306,7 @@ internal fun IrcViewModel.awayListCommand(key: String, arg: String) {
     val (netId, here) = splitKey(key)
     val chan = arg.substringBefore(' ').ifEmpty { here }
     val names = _state.value.nicklists[resolveBufferKey(netId, chan)].orEmpty()
-    if (!isChannelOnNet(netId, chan) || names.isEmpty()) return say(key, appContext.getString(R.string.vm_awaylist_usage))
+    if (!isChannelOnNet(netId, chan) || names.isEmpty()) return say(key, commandProblem(R.string.vm_awaylist_usage))
     val messages = nickAwayState[netId].orEmpty()
     val away = names.map { parseNickWithPrefixes(netId, it).first }.filter { casefoldText(netId, it) in messages }.sortedBy { casefoldText(netId, it) }
     if (away.isEmpty()) return say(key, appContext.getString(R.string.vm_awaylist_none, chan))
@@ -334,7 +334,7 @@ internal fun IrcViewModel.knockoutCommand(key: String, arg: String) {
     val chan = splitKey(key).second
     val words = arg.split(Regex("\\s+")).filter { it.isNotBlank() }
     val nick = words.firstOrNull()
-    if (nick == null || !isChannelOnNet(splitKey(key).first, chan)) return say(key, appContext.getString(R.string.vm_knockout_usage))
+    if (nick == null || !isChannelOnNet(splitKey(key).first, chan)) return say(key, commandProblem(R.string.vm_knockout_usage))
     val minutes = words.getOrNull(1)?.toIntOrNull()?.coerceIn(1, 24 * 60)
     val reason = words.drop(if (minutes != null) 2 else 1).joinToString(" ")
     // The ban lifted is the one set: by host when it's known, else by nick, as a host learned
@@ -403,7 +403,7 @@ internal fun IrcViewModel.trustCommand(key: String, arg: String) {
             trustFingerprint(key, netId, waiting)
         }
         else -> {
-            val fp = sha256Fingerprint(arg) ?: return say(key, appContext.getString(R.string.vm_trust_usage))
+            val fp = sha256Fingerprint(arg) ?: return say(key, commandProblem(R.string.vm_trust_usage))
             if (trusted.any { sha256Fingerprint(it) == fp }) {
                 return say(key, appContext.getString(R.string.vm_trust_already, fp, net.name))
             }
@@ -501,7 +501,7 @@ internal fun IrcViewModel.logCommand(key: String, arg: String) {
         "on" -> updateSettings { copy(loggingEnabled = true) }
         "off" -> updateSettings { copy(loggingEnabled = false) }
         "" -> {}
-        else -> return say(key, appContext.getString(R.string.vm_log_usage))
+        else -> return say(key, commandProblem(R.string.vm_log_usage))
     }
     val on = when (arg.lowercase()) { "on" -> true; "off" -> false; else -> _state.value.settings.loggingEnabled }
     say(key, appContext.getString(if (on) R.string.vm_log_on else R.string.vm_log_off))

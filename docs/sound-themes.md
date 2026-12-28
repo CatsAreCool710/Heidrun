@@ -33,7 +33,7 @@ The setting is the sound's name in Settings, In-app sounds, on its kind of event
 A theme's sound plays only while **In-app sounds** is on, which it isn't to start with, and its own
 setting is on. Most start on once In-app sounds is, but these start off: Wallops, Couldn't
 connect, Couldn't send, They're away, Someone goes away, Someone comes back, You're marked away,
-You're no longer away, the ones for what you do to others from `own_voice` to `own_nick` below, CTCP requests, Files sent or received, File transfers failed, Encryption on, Encryption off, Lag high and Lag back to normal. To hear your file for one
+You're no longer away, the ones for what you do to others from `own_voice` to `own_nick` below, CTCP requests, Files sent or received, File transfers failed, Encryption on, Encryption off, Lag high, Lag back to normal, and all from `buffer_opened` on below. To hear your file for one
 of them, turn its setting on first.
 
 | File name | Setting | Plays when |
@@ -105,6 +105,16 @@ of them, turn its setting on first.
 | `unencrypted` | Encryption off | Encryption ends in a conversation or channel. |
 | `lag_high` | Lag high | Lag to a network goes over 5 seconds. |
 | `lag_ok` | Lag back to normal | Lag goes back under 2 seconds. |
+| `buffer_opened` | You open a conversation | You open a private chat or another conversation that wasn't open. |
+| `buffer_closed` | You close a conversation | You close a conversation. |
+| `switched` | You go to another conversation | You go to another conversation that's open. It comes often, so keep it very short. |
+| `copied` | Something is copied | Something is copied while Heidrun is open. |
+| `edge` | No more messages that way | You review messages with the keyboard shortcuts or a screen reader's actions, and there are no more that way. |
+| `command_failed` | A command doesn't work | What you typed isn't a command, or lacks something it needs. |
+| `own_join` | You join a channel | You join a channel. While it's off, `join` plays for you too. |
+| `own_part` | You leave a channel | You leave a channel. While it's off, `part` plays for you too. |
+| `upload_done` | An upload finishes | A file you share finishes uploading. |
+| `reminder` | A mention or private message still waiting | Repeat alerts sounds for a mention or private message in the background. While it's off, the message's own sound plays again. |
 
 ## 3. Write theme.txt
 

@@ -107,7 +107,20 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     ENCRYPTED(R.raw.snd_encrypted, "ENCRYPTED", R.string.setting_sound_encrypted),
     UNENCRYPTED(R.raw.snd_unencrypted, "UNENCRYPTED", R.string.setting_sound_unencrypted),
     LAG_HIGH(R.raw.snd_lag_high, "LAG_HIGH", R.string.setting_sound_lag_high),
-    LAG_OK(R.raw.snd_lag_ok, "LAG_OK", R.string.setting_sound_lag_ok);
+    LAG_OK(R.raw.snd_lag_ok, "LAG_OK", R.string.setting_sound_lag_ok),
+    // Getting around Heidrun, and what you do there.
+    BUFFER_OPENED(R.raw.snd_buffer_opened, "BUFFER_OPENED", R.string.setting_sound_buffer_opened),
+    BUFFER_CLOSED(R.raw.snd_buffer_closed, "BUFFER_CLOSED", R.string.setting_sound_buffer_closed),
+    SWITCHED(R.raw.snd_switched, "SWITCHED", R.string.setting_sound_switched),
+    COPIED(R.raw.snd_copied, "COPIED", R.string.setting_sound_copied),
+    EDGE(R.raw.snd_edge, "EDGE", R.string.setting_sound_edge),
+    COMMAND_FAILED(R.raw.snd_command_failed, "COMMAND_FAILED", R.string.setting_sound_command_failed),
+    // Your own join and part, in place of JOIN and PART with these on.
+    OWN_JOIN(R.raw.snd_own_join, "OWN_JOIN", R.string.setting_sound_own_join),
+    OWN_PART(R.raw.snd_own_part, "OWN_PART", R.string.setting_sound_own_part),
+    UPLOAD_DONE(R.raw.snd_upload_done, "UPLOAD_DONE", R.string.setting_sound_upload_done),
+    // A repeat alert, in place of the mention's or private message's own sound with this on.
+    REMINDER(R.raw.snd_reminder, "REMINDER", R.string.setting_sound_reminder);
 
     companion object {
         /** One entry per setting, in the order Settings lists them. */
@@ -117,7 +130,7 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
          * Sounds added since 1.9.7, by [toggle]: off to start with, and off for settings saved before
          * they were added too, so an update doesn't start a new sound playing.
          */
-        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED", "SEND_FAILED", "AWAY", "GONE_AWAY", "BACK", "OWN_AWAY", "OWN_BACK", "OWN_VOICE", "OWN_DEVOICE", "OWN_OP", "OWN_DEOP", "OWN_BAN", "OWN_UNBAN", "OWN_TOPIC", "OWN_INVITE", "OWN_NICK", "CTCP", "DCC_DONE", "DCC_FAILED", "ENCRYPTED", "UNENCRYPTED", "LAG_HIGH", "LAG_OK")
+        val OFF_AT_FIRST: Set<String> = setOf("WALLOPS", "CONNECT_FAILED", "SEND_FAILED", "AWAY", "GONE_AWAY", "BACK", "OWN_AWAY", "OWN_BACK", "OWN_VOICE", "OWN_DEVOICE", "OWN_OP", "OWN_DEOP", "OWN_BAN", "OWN_UNBAN", "OWN_TOPIC", "OWN_INVITE", "OWN_NICK", "CTCP", "DCC_DONE", "DCC_FAILED", "ENCRYPTED", "UNENCRYPTED", "LAG_HIGH", "LAG_OK", "BUFFER_OPENED", "BUFFER_CLOSED", "SWITCHED", "COPIED", "EDGE", "COMMAND_FAILED", "OWN_JOIN", "OWN_PART", "UPLOAD_DONE", "REMINDER")
     }
 }
 

@@ -386,17 +386,17 @@ private suspend fun IrcViewModel.runSingleInput(
                     val hit = order.firstOrNull { nameOf(it).lowercase() == want }
                         ?: order.firstOrNull { nameOf(it).lowercase().trimStart('#', '&').startsWith(want.trimStart('#', '&')) }
                         ?: order.firstOrNull { nameOf(it).lowercase().contains(want.trimStart('#', '&')) }
-                    if (hit != null) go(hit) else say(appContext.getString(R.string.window_no_such, name))
+                    if (hit != null) go(hit) else say(commandProblem(R.string.window_no_such, name))
                 }
                 when {
                     sub.toIntOrNull() != null -> order.getOrNull(sub.toInt() - 1)?.let { go(it) }
-                        ?: say(appContext.getString(R.string.window_no_such, sub))
+                        ?: say(commandProblem(R.string.window_no_such, sub))
                     sub == "next" || sub == "n" -> step(1)
                     sub == "prev" || sub == "previous" || sub == "p" -> step(-1)
                     sub == "close" || sub == "kill" -> runInput("/close", aliasDepth, currentKey, fromUser, pasteConfirmed)
                     sub == "list" || sub.isEmpty() -> say(order.withIndex().joinToString(", ") { (i, k) -> "${i + 1} ${nameOf(k)}" })
                     sub == "goto" || sub == "g" -> {
-                        if (arg.isEmpty()) { say(appContext.getString(R.string.window_usage)); return }
+                        if (arg.isEmpty()) { say(commandProblem(R.string.window_usage)); return }
                         goTo(arg)
                     }
                     // A name on its own goes there too.
@@ -457,7 +457,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 // the command's name; any more are the text's own, an indent as typed text keeps.
                 val text = cmdLine.substringAfter(' ', "")
                 if (text.isBlank()) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_say_usage), isLocal = true, doNotify = false)
+                    append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_say_usage), isLocal = true, doNotify = false)
                     return
                 }
                 // Escaped by the same test the send path uses, so formatting codes in front of a
@@ -504,7 +504,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         val expansion = subArg.substringAfter(' ', "").trim()
                         when {
                             name.isBlank() || expansion.isBlank() ->
-                                info("*** " + appContext.getString(R.string.vm_alias_usage_add))
+                                info("*** " + commandProblem(R.string.vm_alias_usage_add))
                             name.any { it.isWhitespace() || it == '/' } ->
                                 info("*** " + appContext.getString(R.string.vm_alias_bad_name))
                             name in OWN_COMMANDS || name in SPEECH_COMMANDS || name in LINK_COMMANDS ->
@@ -524,7 +524,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     "remove", "rm", "del", "delete" -> {
                         val name = subArg.substringBefore(' ').trim().removePrefix("/").lowercase()
                         when {
-                            name.isBlank() -> info("*** " + appContext.getString(R.string.vm_alias_usage_remove))
+                            name.isBlank() -> info("*** " + commandProblem(R.string.vm_alias_usage_remove))
                             !st.settings.commandAliases.containsKey(name) -> info("*** " + appContext.getString(R.string.vm_alias_no_such, name))
                             else -> {
                                 updateSettings { copy(commandAliases = commandAliases - name) }
@@ -532,7 +532,7 @@ private suspend fun IrcViewModel.runSingleInput(
                             }
                         }
                     }
-                    else -> info("*** " + appContext.getString(R.string.vm_alias_usage))
+                    else -> info("*** " + commandProblem(R.string.vm_alias_usage))
                 }
                 return
             }
@@ -556,7 +556,7 @@ private suspend fun IrcViewModel.runSingleInput(
             "log" -> { logCommand(currentKey, cmdLine.substringAfter(' ', "").trim()); return }
             "unalias" -> {
                 val name = cmdLine.substringAfter(' ', "").trim()
-                if (name.isBlank()) append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_unalias_usage), isLocal = true, doNotify = false)
+                if (name.isBlank()) append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_unalias_usage), isLocal = true, doNotify = false)
                 else sendInputInternal("/alias remove $name", aliasDepth + 1, currentKey)
                 return
             }
@@ -586,8 +586,8 @@ private suspend fun IrcViewModel.runSingleInput(
                     }
                     "load", "unload" -> {
                         val s = installed.firstOrNull { it.name == "$name.hex" }
-                        if (name == null) say(appContext.getString(R.string.script_cmd_usage))
-                        else if (s == null) say(appContext.getString(R.string.script_cmd_unknown, name))
+                        if (name == null) say(commandProblem(R.string.script_cmd_usage))
+                        else if (s == null) say(commandProblem(R.string.script_cmd_unknown, name))
                         else {
                             setScriptEnabled(s.name, sub == "load")
                             val error = scriptManager.list().firstOrNull { it.name == s.name }?.error
@@ -602,8 +602,8 @@ private suspend fun IrcViewModel.runSingleInput(
                         reloadScripts()
                         say(appContext.getString(R.string.script_cmd_reloaded))
                     }
-                    "install" -> if (name == null) say(appContext.getString(R.string.script_cmd_usage)) else installScriptNamed(name, currentKey)
-                    else -> say(appContext.getString(R.string.script_cmd_usage))
+                    "install" -> if (name == null) say(commandProblem(R.string.script_cmd_usage)) else installScriptNamed(name, currentKey)
+                    else -> say(commandProblem(R.string.script_cmd_usage))
                 }
                 return
             }
@@ -680,7 +680,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 val emoji = args.getOrNull(0)?.takeIf { it.isNotBlank() }
                 if (emoji == null) {
                     append(currentKey, from = null, isLocal = true, doNotify = false,
-                        text = "*** " + appContext.getString(R.string.vm_react_usage, cmd))
+                        text = "*** " + commandProblem(R.string.vm_react_usage, cmd))
                     return
                 }
                 if (bufferName == "*server*" || c == null) {
@@ -727,7 +727,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 // Global search across all loaded buffers on the current network.
                 val query = cmdLine.substringAfter(' ', "").trim()
                 if (query.isBlank()) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_gsearch_usage), isLocal = true, doNotify = false)
+                    append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_gsearch_usage), isLocal = true, doNotify = false)
                     return
                 }
                 val allMatches = _state.value.buffers
@@ -852,7 +852,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 val canon = canonicalIgnoreNick(words.first())
                 val types = IgnoreRules.parseTypes(words.drop(1))
                 if (canon == null || types == null || types.isEmpty()) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_ignore_usage) + " " + appContext.getString(R.string.vm_ignore_types_usage), isLocal = true, doNotify = false)
+                    append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_ignore_usage) + " " + appContext.getString(R.string.vm_ignore_types_usage), isLocal = true, doNotify = false)
                     return
                 }
                 ignoreNick(netId, canon)
@@ -863,13 +863,13 @@ private suspend fun IrcViewModel.runSingleInput(
             "unignore" -> {
                 val arg = cmdLine.substringAfter(' ', "").trim()
                 if (arg.isBlank()) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_unignore_usage), isLocal = true, doNotify = false)
+                    append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_unignore_usage), isLocal = true, doNotify = false)
                     return
                 }
                 val nick = arg.substringBefore(' ').trim()
                 val canon = canonicalIgnoreNick(nick)
                 if (canon == null) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_unignore_usage), isLocal = true, doNotify = false)
+                    append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_unignore_usage), isLocal = true, doNotify = false)
                     return
                 }
                 unignoreNick(netId, canon)
@@ -930,7 +930,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     ?: bufferName.takeIf { isChannelOnNet(netId, it) }.orEmpty()
 
                 if (target.isBlank()) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_usage), isLocal = true, doNotify = false)
+                    append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_names_usage), isLocal = true, doNotify = false)
                     return
                 }
                 val known = _state.value.nicklists[resolveBufferKey(netId, target)]
@@ -1004,7 +1004,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     else -> ""
                 }
                 if (chan.isBlank() || !isChannelOnNet(netId, chan)) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_banlist_usage), doNotify = false)
+                    append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_banlist_usage), doNotify = false)
                     return
                 }
                 startBanList(netId, chan)
@@ -1022,7 +1022,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     else -> ""
                 }
                 if (chan.isBlank() || !isChannelOnNet(netId, chan)) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_quietlist_usage), doNotify = false)
+                    append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_quietlist_usage), doNotify = false)
                     return
                 }
                 if (c == null || !connected) {
@@ -1041,7 +1041,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     else -> ""
                 }
                 if (chan.isBlank() || !isChannelOnNet(netId, chan)) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_exceptlist_usage), doNotify = false)
+                    append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_exceptlist_usage), doNotify = false)
                     return
                 }
                 if (c == null || !connected) {
@@ -1066,7 +1066,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     else -> ""
                 }
                 if (chan.isBlank() || !isChannelOnNet(netId, chan)) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_invexlist_usage), doNotify = false)
+                    append(currentKey, from = null, text = "*** " + commandProblem(R.string.vm_invexlist_usage), doNotify = false)
                     return
                 }
                 if (c == null || !connected) {
@@ -1169,7 +1169,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         val target = if (args.size == 1 && mimeArg != null) defaultNick else nick
                         val mime = mimeArg ?: "*/*"
                         when {
-                            target.isBlank() || isChannelOnNet(netId, target) -> say(appContext.getString(R.string.vm_dcc_chat_usage))
+                            target.isBlank() || isChannelOnNet(netId, target) -> say(commandProblem(R.string.vm_dcc_chat_usage))
                             !_state.value.settings.dccEnabled -> say(appContext.getString(R.string.vm_dcc_disabled))
                             c?.isConnectedNow() != true && _state.value.connections[netId]?.connected != true ->
                                 say(appContext.getString(R.string.vm_not_connected))
@@ -1177,7 +1177,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         }
                     }
                     "chat", "schat" -> {
-                        if (nick.isBlank()) say(appContext.getString(R.string.vm_dcc_chat_usage))
+                        if (nick.isBlank()) say(commandProblem(R.string.vm_dcc_chat_usage))
                         else startDccChatFlow(nick, secure = if (sub == "schat") true else null, netIdArg = netId)
                     }
                     "accept", "reject" -> {
@@ -1186,7 +1186,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         }
                         when {
                             offer == null -> say(
-                                if (nick.isBlank()) appContext.getString(R.string.vm_dcc_chat_usage)
+                                if (nick.isBlank()) commandProblem(R.string.vm_dcc_chat_usage)
                                 else appContext.getString(R.string.vm_dcc_no_chat_offer, nick)
                             )
                             sub == "accept" -> acceptDccChat(offer)
@@ -1213,13 +1213,13 @@ private suspend fun IrcViewModel.runSingleInput(
                     // A person's secure DCC certificate, pinned the first time, forgotten after they
                     // reinstall or change device, so the next one is taken.
                     "forget" -> when {
-                        nick.isBlank() -> say(appContext.getString(R.string.vm_dcc_chat_usage))
+                        nick.isBlank() -> say(commandProblem(R.string.vm_dcc_chat_usage))
                         forgetDccPin(netId, nick) -> say(appContext.getString(R.string.vm_dcc_cert_forgot, nick))
                         else -> say(appContext.getString(R.string.vm_dcc_cert_none, nick))
                     }
                     "close" -> {
                         if (nick.isBlank()) {
-                            say(appContext.getString(R.string.vm_dcc_chat_usage))
+                            say(commandProblem(R.string.vm_dcc_chat_usage))
                         } else {
                             val key = findDccChatKey(netId, nick)
                             val pending = dccChatPending.remove(key)?.also { it.cancel() }
@@ -1230,7 +1230,7 @@ private suspend fun IrcViewModel.runSingleInput(
                             }
                         }
                     }
-                    else -> say(appContext.getString(R.string.vm_dcc_chat_usage))
+                    else -> say(commandProblem(R.string.vm_dcc_chat_usage))
                 }
                 return
             }

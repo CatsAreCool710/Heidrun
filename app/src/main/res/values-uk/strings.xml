@@ -738,6 +738,7 @@
     <string name="sound_group_account">Сервіси, ваш обліковий запис і шифрування</string>
     <string name="sound_group_connection">З\'єднання</string>
     <string name="sound_group_notify_files">Список сповіщень і файли</string>
+    <string name="sound_group_around">Пересування в Heidrun</string>
     <string name="sound_group_snotes">Серверні сповіщення і wallops</string>
     <string name="sound_groups_heading">Звуки для кожної події</string>
     <string name="sound_group_sounds_on">Увімкнено звуків: %1$d з %2$d</string>
@@ -858,6 +859,16 @@
     <string name="setting_sound_own_topic">Ви змінили тему</string>
     <string name="setting_sound_own_invite">Ви запросили когось</string>
     <string name="setting_sound_own_nick">Ваш нік змінився</string>
+    <string name="setting_sound_buffer_opened">Ви відкрили розмову</string>
+    <string name="setting_sound_buffer_closed">Ви закрили розмову</string>
+    <string name="setting_sound_switched">Ви перейшли до іншої розмови</string>
+    <string name="setting_sound_copied">Щось скопійовано</string>
+    <string name="setting_sound_edge">У цьому напрямку більше немає повідомлень</string>
+    <string name="setting_sound_command_failed">Команда не спрацювала</string>
+    <string name="setting_sound_own_join">Ви увійшли на канал</string>
+    <string name="setting_sound_own_part">Ви залишили канал</string>
+    <string name="setting_sound_upload_done">Завантаження файлу завершено</string>
+    <string name="setting_sound_reminder">Згадка або приватне повідомлення все ще чекає</string>
     <string name="setting_sound_quits">Виходи з мережі</string>
     <string name="setting_sound_sent">Надіслані повідомлення</string>
     <string name="setting_sound_volume">Гучність застосунку</string>

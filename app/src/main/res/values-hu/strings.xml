@@ -738,6 +738,7 @@
     <string name="sound_group_account">Szolgáltatások, a fiókod és titkosítás</string>
     <string name="sound_group_connection">Kapcsolat</string>
     <string name="sound_group_notify_files">Értesítési lista és fájlok</string>
+    <string name="sound_group_around">Mozgás a Heidrunban</string>
     <string name="sound_group_snotes">Szerverértesítések és wallopsok</string>
     <string name="sound_groups_heading">Hangok eseményenként</string>
     <string name="sound_group_sounds_on">Bekapcsolt hangok: %1$d / %2$d</string>
@@ -858,6 +859,16 @@
     <string name="setting_sound_own_topic">Megváltoztatsz egy témát</string>
     <string name="setting_sound_own_invite">Meghívsz valakit</string>
     <string name="setting_sound_own_nick">Megváltozik a beceneved</string>
+    <string name="setting_sound_buffer_opened">Megnyitsz egy beszélgetést</string>
+    <string name="setting_sound_buffer_closed">Bezársz egy beszélgetést</string>
+    <string name="setting_sound_switched">Másik beszélgetésre váltasz</string>
+    <string name="setting_sound_copied">Valami a vágólapra került</string>
+    <string name="setting_sound_edge">Nincs több üzenet ebben az irányban</string>
+    <string name="setting_sound_command_failed">Egy parancs nem működik</string>
+    <string name="setting_sound_own_join">Belépsz egy csatornára</string>
+    <string name="setting_sound_own_part">Elhagysz egy csatornát</string>
+    <string name="setting_sound_upload_done">Befejeződik egy feltöltés</string>
+    <string name="setting_sound_reminder">Egy említés vagy privát üzenet még vár</string>
     <string name="setting_sound_quits">Kilépések a hálózatról</string>
     <string name="setting_sound_sent">Elküldött üzeneteid</string>
     <string name="setting_sound_volume">Alkalmazás hangereje</string>

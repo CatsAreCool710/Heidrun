@@ -891,6 +891,7 @@ internal fun IrcViewModel.requestClose(key: String, parted: Boolean = false) {
 /** Closes [key], deleting its kept history with [deleteHistory]; see [requestClose]. */
 fun IrcViewModel.finishClose(key: String, deleteHistory: Boolean, parted: Boolean) {
     nextCloseAsk(key)
+    playAppSound(AppSound.BUFFER_CLOSED)
     val (netId, name) = splitKey(key)
     if (deleteHistory) launchLogged("forgetting history", historyLane) { history.forget(netId, name) }
     if (isChannelOnNet(netId, name)) {

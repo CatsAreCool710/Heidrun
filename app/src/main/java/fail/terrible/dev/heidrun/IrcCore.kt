@@ -73,6 +73,12 @@ class IrcClient(val config: IrcConfig) {
     /** Resolve a localized string resource with optional format args. */
     internal fun tr(id: Int, vararg args: Any?): String = strings?.invoke(id, args) ?: ""
 
+    /** [tr] for how a command goes, when what was typed doesn't work, telling the app it didn't. */
+    internal fun usage(id: Int, vararg args: Any?): String {
+        commandEvents.trySend(IrcEvent.CommandProblem)
+        return tr(id, *args)
+    }
+
     /**
      * The phone's variables for your own CTCP replies and part messages, such as $model or
      * $battery, by name ([CLIENT_VAR_NAMES]); null where there's no value. Set by the app, which
@@ -1664,7 +1670,7 @@ class IrcClient(val config: IrcConfig) {
         if (a1.isNullOrBlank()) {
             commandEvents.send(IrcEvent.Notice(
                 from = "*", target = currentBuffer,
-                text = tr(R.string.core_usage_generic, cmd, usageHint), isPrivate = true,
+                text = usage(R.string.core_usage_generic, cmd, usageHint), isPrivate = true,
             ))
             return null
         }
@@ -1677,7 +1683,7 @@ class IrcClient(val config: IrcConfig) {
             if (needsTarget && t.isNullOrBlank()) {
                 commandEvents.send(IrcEvent.Notice(
                     from = "*", target = currentBuffer,
-                    text = tr(R.string.core_usage_generic, cmd, usageHint), isPrivate = true,
+                    text = usage(R.string.core_usage_generic, cmd, usageHint), isPrivate = true,
                 ))
                 return null
             }

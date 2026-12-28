@@ -104,7 +104,8 @@ internal suspend fun IrcViewModel.awaitWakeUp(ms: Long, tag: String, holdAwakeMs
  * shade and Heidrun isn't on screen. A newer message starts the count again; reading or
  * dismissing the conversation, or muting it, ends it, as does turning Repeat alerts or these
  * notifications off meanwhile. [sound] is Heidrun's own for it, from [from], played again with
- * each repeat when Play sounds in the background is on, as it was with the first alert.
+ * each repeat when Play sounds in the background is on, as it was with the first alert, or
+ * the reminder's in its place when that's on.
  */
 internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage: Boolean, sound: AppSound? = null, from: String? = null) {
     repeatAlertJobs.remove(bufferKey)?.cancel()
@@ -128,9 +129,10 @@ internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage
             val ownSound = backgroundSoundsOn()
             // With Vibrate in the background on, Heidrun's vibration in place of the category's
             // and Vibrate for mentions and private messages, as with the first alert.
-            val ownHaptic = sound != null && vibratesInBackground(sound, alert = true)
+            val repeated = sound?.let { ownSoundOr(AppSound.REMINDER, it) }
+            val ownHaptic = repeated != null && vibratesInBackground(repeated, alert = true)
             if (!runCatching { notifier.realert(netId, bufferName, silent = ownSound, ownVibration = ownHaptic) }.getOrDefault(false)) return@launch
-            if ((ownSound || ownHaptic) && sound != null) playAlertSound(sound, from, gate = { verdict })
+            if ((ownSound || ownHaptic) && repeated != null) playAlertSound(repeated, from, gate = { verdict })
             val s = _state.value.settings
             if (s.vibrateOnHighlight && !ownHaptic) runCatching { vibrateForHighlight(s.vibrateIntensity, private = privateMessage) }
         }

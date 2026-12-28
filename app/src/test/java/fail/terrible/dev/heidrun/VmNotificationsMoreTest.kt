@@ -510,6 +510,26 @@ class VmNotificationsMoreTest : VmTest() {
     }
 
     @Test
+    fun aRepeatHasTheRemindersSoundWhenThatsOn() {
+        val h = app(settings = { copy(repeatAlerts = 1, appSoundsEnabled = true, appSoundsOff = emptySet(), appSoundsInBackground = true, keepAliveInBackground = true) })
+        KeepAliveService.isRunning = true
+        try {
+            h.background()
+            h.hear(":alice!a@h PRIVMSG me :are you there")
+            h.waitFor { h.repeating("alice") }
+            assertTrue(h.played(AppSound.PRIVATE))
+            assertFalse(h.played(AppSound.REMINDER))
+            Thread.sleep(300)
+            h.clearSounds()
+            twoMinutesPass()
+            h.waitFor { h.played(AppSound.REMINDER) }
+            assertFalse(h.played(AppSound.PRIVATE))
+        } finally {
+            KeepAliveService.isRunning = false
+        }
+    }
+
+    @Test
     fun repeatsDueTogetherSoundOnce() {
         val h = app(settings = { copy(repeatAlerts = 1, appSoundsEnabled = true, appSoundsInBackground = true, keepAliveInBackground = true) })
         KeepAliveService.isRunning = true

@@ -257,11 +257,11 @@ class Score:
         self.feel.append((at, "thud"))
         return self.add(at, noise_slam(dur), gain)
 
-    def tick(self, at):
-        """typing's tick: a 30 ms triangle pair."""
+    def tick(self, at, f=1200, dur=0.03):
+        """typing's tick: a triangle pair of 30 ms or less."""
         self.feel.append((at, "lowTick"))
-        t = 0.7 * tri(1200, 1200, 0.03) + 0.3 * tri(1800, 1800, 0.03)
-        return self.add(at, fade_h(t, 0, 0.03, 0.02))
+        t = 0.7 * tri(f, f, dur) + 0.3 * tri(1.5 * f, 1.5 * f, dur)
+        return self.add(at, fade_h(t, 0, dur, min(0.02, 0.7 * dur)))
 
     def audio(self):
         n = max(int(round(at * RATE)) + len(s) for at, s in self.parts)
@@ -520,6 +520,58 @@ def heidrun_sounds():
     lo = Score(0.7, "snd_lag_ok")
     lo.tone(0, 1200, 0.12).tone(0.15, 1200, 0.27).tone(0.3, 1500, 0.42).tone(0.45, 1500, 0.6)
     put("snd_lag_ok", lo, lambda s: fade_h(s, 0, 0.6, 0.15))
+    # Getting around: soft and short, as they come often and while a screen reader talks. A
+    # conversation opened: a latch's tick, and a sweep up as the door opens.
+    bo = Score(0.5, "snd_buffer_opened")
+    bo.tick(0, 1000).sweep(0.045, note("C5"), note("C6"), 0.1)
+    put("snd_buffer_opened", bo, lambda s: fade_h(s, 0, 0.145, 0.05), quiet=True)
+    # Closed: the same sweep falling shut, and the latch.
+    bc = Score(0.5, "snd_buffer_closed")
+    bc.sweep(0, note("C6"), note("C5"), 0.1).tick(0.115, 1000)
+    put("snd_buffer_closed", bc, lambda s: fade_h(s, 0, 0.145, 0.02), quiet=True)
+    # Going to another: one tick, the shortest of all, and silence, as levels.py can't measure less.
+    sw = Score(0.5, "snd_switched")
+    sw.tick(0, 800, 0.02)
+    put("snd_switched", sw, lambda s: pad(s, 0.04), quiet=True)
+    # Something copied: two quick ticks, the second higher.
+    cp = Score(0.5, "snd_copied")
+    cp.tick(0, 1400, 0.02).tick(0.04, 2100, 0.025)
+    cp.feel = [(0, "lowTick"), (0.06, "click")]  # apart enough to feel, and unlike typing
+    put("snd_copied", cp, quiet=True)
+    # No more messages that way: a dull bump, with a little fall in it for phone speakers, which
+    # hardly play the bump.
+    ed = Score(0.5, "snd_edge")
+    ed.feel = [(0, "thud")]
+    ed.add(0, lowpass(noise_knock(12)[:int(0.07 * RATE)], 700))
+    ed.add(0, fade_h(tri(700, 500, 0.05), 0, 0.05, 0.04), 0.8)
+    put("snd_edge", ed, lambda s: fade_h(s, 0, 0.07, 0.05), quiet=True)
+    # A command that didn't work: two low tones, the second a little lower, as "uh-uh", each with
+    # one two octaves up for phone speakers. Quiet, as the reason is often read out over it.
+    co = Score(0.5, "snd_command_failed")
+    co.tone(0, 300, 0.05).tone(0.08, 283, 0.16)
+    co.add(0, tri(1200, 1200, 0.05), 0.7).add(0.08, tri(1132, 1132, 0.08), 0.7)
+    put("snd_command_failed", co, lambda s: fade_h(s, 0, 0.16, 0.03), quiet=True)
+    # You join a channel, and leave one: your pluck, as your nick changing starts with, then
+    # join's and part's step, lower.
+    oj = Score(0.5, "snd_own_join")
+    oj.pluck(0, note("D5"), 0.12, gain=1.2).tone(0.1, 1000, 0.19).tone(0.19, 1200, 0.36)
+    oj.feel = [(0, "lowTick"), (0.1, "click"), (0.19, "rise")]  # join's own, after a tick
+    put("snd_own_join", oj, lambda s: fade_h(s, 0, 0.36, 0.14))
+    op_ = Score(0.5, "snd_own_part")
+    op_.pluck(0, note("D5"), 0.12, gain=1.2).tone(0.1, 1200, 0.19).tone(0.19, 1000, 0.36)
+    op_.feel = [(0, "lowTick"), (0.1, "click"), (0.19, "fall")]
+    put("snd_own_part", op_, lambda s: fade_h(s, 0, 0.36, 0.14))
+    # An upload finished: a short strum, as a finished file's, and a sweep up as it's sent off.
+    up = Score(0.7, "snd_upload_done")
+    up.run(0, ["C4", "G4", "C5"], gap=0.02, dur=0.16).sweep(0.16, note("E5"), note("E6"), 0.2)
+    put("snd_upload_done", up, lambda s: fade_h(s, 0, 0.36, 0.08))
+    # A mention or private message still waiting: mention's two sweeps crossing, soft and once,
+    # and a pluck twice.
+    rm = Score(0.7, "snd_reminder")
+    rm.sweep(0, note("E4"), note("B4"), 0.2, gain=0.45).sweep(0, note("B4"), note("E4"), 0.2, gain=0.45)
+    rm.pluck(0.24, note("B4"), 0.3).pluck(0.4, note("B4"), 0.35)
+    rm.feel = [(0, "slowRise"), (0.24, "click"), (0.4, "click")]
+    put("snd_reminder", rm, lambda s: strings(s, 0.75, 0.35))
     return out
 
 

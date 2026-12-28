@@ -350,6 +350,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "sound vibration connected disconnected connection"),
     SettingsSearchEntry(R.string.sound_group_notify_files, SettingsCategory.SOUNDS_NOTIFY_FILES,
         keywords = "sound vibration notify online offline monitor dcc file offer"),
+    SettingsSearchEntry(R.string.sound_group_around, SettingsCategory.SOUNDS_AROUND,
+        keywords = "sound vibration open close switch buffer conversation copy command unknown error end edge navigation"),
     SettingsSearchEntry(R.string.sound_group_snotes, SettingsCategory.SOUNDS_SNOTES,
         keywords = "sound vibration server notices snotes oper wallops globops locops operwall"),
     // Sound flood protection, a page of its own.

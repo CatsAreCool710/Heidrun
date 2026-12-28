@@ -87,7 +87,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val msg = typedFrom(2)
             if (target.isNullOrBlank() || msg.isBlank()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
-                    text = tr(R.string.core_usage_msg), isPrivate = true))
+                    text = usage(R.string.core_usage_msg), isPrivate = true))
                 return
             }
             val origin = currentBuffer
@@ -117,7 +117,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val target = parts.getOrNull(1)
             if (target.isNullOrBlank()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
-                    text = tr(R.string.core_usage_query), isPrivate = true))
+                    text = usage(R.string.core_usage_query), isPrivate = true))
                 return
             }
             val msg = typedFrom(2).trim()
@@ -264,7 +264,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             // KNOCK <channel> [reason]: ask for an invite to an invite-only channel.
             val chan = parts.getOrNull(1)
             if (chan.isNullOrBlank()) {
-                commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_knock)))
+                commandEvents.trySend(IrcEvent.ServerText(usage(R.string.core_usage_knock)))
             } else if (!knockSupported) {
                 commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_no_knock)))
             } else {
@@ -425,7 +425,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val nick = parts.getOrNull(1)
             if (nick.isNullOrBlank()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
-                    text = tr(R.string.core_usage_kill), isPrivate = true))
+                    text = usage(R.string.core_usage_kill), isPrivate = true))
                 return
             }
             val reason = typedFrom(2).trim()
@@ -497,7 +497,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 !hasCap("draft/persistence") -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_no_persistence)))
                 arg == null -> sendRaw("PERSISTENCE GET")
                 arg in setOf("on", "off", "default") -> sendRaw("PERSISTENCE SET " + arg.uppercase(Locale.ROOT))
-                else -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_persistence)))
+                else -> commandEvents.trySend(IrcEvent.ServerText(usage(R.string.core_usage_persistence)))
             }
         }
         "clientcert" -> {
@@ -510,7 +510,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 arg == "list" -> sendRaw("CLIENTCERT LIST")
                 arg == "delete" && fp == null -> sendRaw("CLIENTCERT DELETE")
                 arg == "delete" && fp != null && fp.none { it.isWhitespace() || it == ':' } -> sendRaw("CLIENTCERT DELETE $fp")
-                else -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_clientcert)))
+                else -> commandEvents.trySend(IrcEvent.ServerText(usage(R.string.core_usage_clientcert)))
             }
         }
         "bot" -> {
@@ -521,14 +521,14 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 letter == null -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_no_bot_mode)))
                 arg == "on" -> sendRaw("MODE $currentNick +$letter")
                 arg == "off" -> sendRaw("MODE $currentNick -$letter")
-                else -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_bot)))
+                else -> commandEvents.trySend(IrcEvent.ServerText(usage(R.string.core_usage_bot)))
             }
         }
         "setname" -> {
             // IRCv3 SETNAME: change your own realname (requires setname CAP).
             val newRealname = typedFrom(1).trim()
             if (newRealname.isBlank()) {
-                commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_setname)))
+                commandEvents.trySend(IrcEvent.ServerText(usage(R.string.core_usage_setname)))
             } else if (!hasCap("setname")) {
                 commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_no_setname)))
             } else {
@@ -543,7 +543,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val msg = typedFrom(2)
             if (target.isNullOrBlank() || msg.isBlank()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
-                    text = tr(R.string.core_usage_notice), isPrivate = true))
+                    text = usage(R.string.core_usage_notice), isPrivate = true))
                 return
             }
             val origin = currentBuffer
@@ -570,7 +570,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val nick = parts.getOrNull(1)
             if (nick.isNullOrBlank()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
-                    text = tr(R.string.core_usage_invite), isPrivate = true))
+                    text = usage(R.string.core_usage_invite), isPrivate = true))
                 return
             }
             val chan = parts.getOrNull(2)
@@ -590,7 +590,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val nicks = args.filterNot { isChannelName(it) }
             if (nicks.isEmpty()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
-                    text = tr(R.string.core_usage_mode_target, cmd), isPrivate = true))
+                    text = usage(R.string.core_usage_mode_target, cmd), isPrivate = true))
                 return
             }
             val chan = args.firstOrNull { isChannelName(it) }
@@ -663,7 +663,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 return
             }
             val a = parts.drop(1)
-            if (a.isEmpty()) { note(tr(R.string.core_usage_redact)); return }
+            if (a.isEmpty()) { note(usage(R.string.core_usage_redact)); return }
             // A leading argument counts as an explicit target only when it is a
             // CHANNEL name and something follows it. Guessing "nick vs msgid" for a
             // bare first word is unsafe: msgids are opaque and can look like anything,
@@ -672,7 +672,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val hasTarget = a.size >= 2 && isChannelName(a[0])
             val t = if (hasTarget) a[0] else currentBuffer
             val rest = if (hasTarget) a.drop(1) else a
-            val msgId = rest.firstOrNull() ?: run { note(tr(R.string.core_usage_redact)); return }
+            val msgId = rest.firstOrNull() ?: run { note(usage(R.string.core_usage_redact)); return }
             val reason = typedFrom(if (hasTarget) 3 else 2).trim().takeIf { it.isNotBlank() }
             if (t.isBlank() || t == "*server*") { note(tr(R.string.core_redact_wrong_buffer)); return }
             sendRedact(t, msgId, reason)
@@ -698,7 +698,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 a.isEmpty() -> sendRaw("METADATA * LIST")
                 sub == "sub" || sub == "unsub" -> {
                     val keys = a.drop(1).joinToString(" ")
-                    if (keys.isBlank()) note(tr(R.string.core_usage_metadata_sub, sub))
+                    if (keys.isBlank()) note(usage(R.string.core_usage_metadata_sub, sub))
                     else sendRaw("METADATA * ${sub.uppercase(Locale.ROOT)} $keys")
                 }
                 sub == "subs" -> sendRaw("METADATA * SUBS")
@@ -737,7 +737,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val usage = tr(R.string.core_usage_syntax, syntax) +
                 if (emailRequired) tr(R.string.core_register_email_required) else ""
             val args = parts.drop(1)
-            if (args.isEmpty()) { note(usage); return }
+            if (args.isEmpty()) { commandEvents.trySend(IrcEvent.CommandProblem); note(usage); return }
             val account: String
             val email: String
             val password: String
@@ -746,7 +746,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 args.size == 2 -> { account = "*"; email = args[0]; password = args[1] }
                 else -> { account = args[0]; email = args[1]; password = typedFrom(3) }
             }
-            if (emailRequired && email == "*") { note(usage); return }
+            if (emailRequired && email == "*") { commandEvents.trySend(IrcEvent.CommandProblem); note(usage); return }
             if (account != "*" && !customName) {
                 note(tr(R.string.core_register_nick_is_account, usage))
                 return
@@ -762,7 +762,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 return
             }
             val args = parts.drop(1)
-            if (args.isEmpty()) { note(tr(R.string.core_usage_verify)); return }
+            if (args.isEmpty()) { note(usage(R.string.core_usage_verify)); return }
             val account: String
             val code: String
             if (args.size >= 2) { account = args[0]; code = typedFrom(2) }
@@ -819,7 +819,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                     else -> tr(R.string.core_monitor_limit, monitorLimit)
                 }
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
-                    text = tr(R.string.core_usage_monitor, limitMsg), isPrivate = false))
+                    text = usage(R.string.core_usage_monitor, limitMsg), isPrivate = false))
             } else {
                 sendRaw("MONITOR $arg")
             }

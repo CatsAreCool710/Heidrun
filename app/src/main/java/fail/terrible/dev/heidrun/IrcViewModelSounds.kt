@@ -161,6 +161,27 @@ internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null, 
 internal fun IrcViewModel.appSoundForOther(sound: AppSound, detail: String? = null, gate: () -> SoundGate.Verdict = { askSoundGate(sound) }) =
     playAppSound(sound, detail, gate = gate)
 
+/** Whether [sound] is on: its sound, or its vibration when only In-app vibration is. */
+internal fun IrcViewModel.appSoundOn(sound: AppSound): Boolean {
+    val s = _state.value.settings
+    return if (s.appSoundsEnabled) sound.toggle !in s.appSoundsOff else s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
+}
+
+/** [own] when it's on, and otherwise [other], which sounds for the same event without it. */
+internal fun IrcViewModel.ownSoundOr(own: AppSound, other: AppSound): AppSound = if (appSoundOn(own)) own else other
+
+/** [id]'s text, for a command that didn't work as typed, with that sound. */
+internal fun IrcViewModel.commandProblem(id: Int, vararg args: Any): String {
+    playAppSound(AppSound.COMMAND_FAILED)
+    return appContext.getString(id, *args)
+}
+
+/** Reviewing messages, there are no more that way: the sound for it, and [text]. */
+fun IrcViewModel.reviewEdge(text: String) {
+    playAppSound(AppSound.EDGE)
+    speakNow(text, interrupt = true)
+}
+
 /** Events whose caption says something the screen doesn't already show. */
 private val CAPTIONED = setOf(
     AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.PRIVATE, AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.QUIT, AppSound.TYPING,
@@ -192,6 +213,10 @@ private val CAPTIONED = setOf(
     AppSound.UNENCRYPTED,
     AppSound.LAG_HIGH,
     AppSound.LAG_OK,
+    AppSound.COMMAND_FAILED,
+    AppSound.OWN_JOIN,
+    AppSound.OWN_PART,
+    AppSound.UPLOAD_DONE,
 )
 
 /**

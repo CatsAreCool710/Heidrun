@@ -81,6 +81,16 @@ internal val THEME_FILE_NAMES: Map<String, AppSound> = mapOf(
     "unencrypted" to AppSound.UNENCRYPTED,
     "lag_high" to AppSound.LAG_HIGH,
     "lag_ok" to AppSound.LAG_OK,
+    "buffer_opened" to AppSound.BUFFER_OPENED,
+    "buffer_closed" to AppSound.BUFFER_CLOSED,
+    "switched" to AppSound.SWITCHED,
+    "copied" to AppSound.COPIED,
+    "edge" to AppSound.EDGE,
+    "command_failed" to AppSound.COMMAND_FAILED,
+    "own_join" to AppSound.OWN_JOIN,
+    "own_part" to AppSound.OWN_PART,
+    "upload_done" to AppSound.UPLOAD_DONE,
+    "reminder" to AppSound.REMINDER,
 )
 
 /** The sound [fileName] is for in a theme, or null when it isn't one of [THEME_FILE_NAMES]. */

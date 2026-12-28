@@ -547,6 +547,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         if (code == "710") playAppSound(AppSound.KNOCK)
                         // RPL_INVITING: the server's word that your invite went.
                         if (code == "341") playAppSound(AppSound.OWN_INVITE)
+                        // ERR_UNKNOWNCOMMAND and ERR_NEEDMOREPARAMS: what you typed isn't a command, or lacks something.
+                        if (code == "421" || code == "461") playAppSound(AppSound.COMMAND_FAILED)
                         val rt = runtimes[netId]
                         val motdCodes = setOf("375","372","376","422")
                         val hideMotd = _state.value.settings.hideMotdOnConnect

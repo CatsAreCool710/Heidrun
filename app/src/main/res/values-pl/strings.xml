@@ -738,6 +738,7 @@
     <string name="sound_group_account">Usługi, twoje konto i szyfrowanie</string>
     <string name="sound_group_connection">Połączenie</string>
     <string name="sound_group_notify_files">Lista powiadamiania i pliki</string>
+    <string name="sound_group_around">Poruszanie się po Heidrun</string>
     <string name="sound_group_snotes">Powiadomienia serwera i wallopsy</string>
     <string name="sound_groups_heading">Dźwięki dla każdego zdarzenia</string>
     <string name="sound_group_sounds_on">Włączone dźwięki: %1$d z %2$d</string>
@@ -858,6 +859,16 @@
     <string name="setting_sound_own_topic">Zmieniasz temat</string>
     <string name="setting_sound_own_invite">Zapraszasz kogoś</string>
     <string name="setting_sound_own_nick">Twój nick się zmienia</string>
+    <string name="setting_sound_buffer_opened">Otwierasz rozmowę</string>
+    <string name="setting_sound_buffer_closed">Zamykasz rozmowę</string>
+    <string name="setting_sound_switched">Przechodzisz do innej rozmowy</string>
+    <string name="setting_sound_copied">Coś zostaje skopiowane</string>
+    <string name="setting_sound_edge">Nie ma więcej wiadomości w tym kierunku</string>
+    <string name="setting_sound_command_failed">Polecenie nie działa</string>
+    <string name="setting_sound_own_join">Dołączasz do kanału</string>
+    <string name="setting_sound_own_part">Opuszczasz kanał</string>
+    <string name="setting_sound_upload_done">Przesyłanie pliku zakończone</string>
+    <string name="setting_sound_reminder">Wzmianka lub wiadomość prywatna nadal czeka</string>
     <string name="setting_sound_quits">Odejścia z sieci</string>
     <string name="setting_sound_sent">Wysyłane wiadomości</string>
     <string name="setting_sound_volume">Głośność aplikacji</string>

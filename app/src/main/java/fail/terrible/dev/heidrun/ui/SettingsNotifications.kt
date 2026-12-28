@@ -532,11 +532,11 @@ internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf
     ),
     SettingsCategory.SOUNDS_PRIVATE to listOf(
         AppSound.PRIVATE, AppSound.OWN_PRIVATE, AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.REACTED,
-        AppSound.OWN_REACTION, AppSound.TYPING, AppSound.AWAY, AppSound.CTCP,
+        AppSound.OWN_REACTION, AppSound.TYPING, AppSound.AWAY, AppSound.CTCP, AppSound.REMINDER,
     ),
     SettingsCategory.SOUNDS_CHANNEL to listOf(
         AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.OWN_KICK, AppSound.QUIT, AppSound.NICK, AppSound.TOPIC, AppSound.NETSPLIT, AppSound.KNOCK,
-        AppSound.GONE_AWAY, AppSound.BACK,
+        AppSound.GONE_AWAY, AppSound.BACK, AppSound.OWN_JOIN, AppSound.OWN_PART,
         AppSound.OWN_VOICE, AppSound.OWN_DEVOICE, AppSound.OWN_OP, AppSound.OWN_DEOP,
         AppSound.OWN_BAN, AppSound.OWN_UNBAN, AppSound.OWN_TOPIC, AppSound.OWN_INVITE, AppSound.OWN_NICK,
     ),
@@ -552,7 +552,11 @@ internal val SOUND_GROUPS: List<Pair<SettingsCategory, List<AppSound>>> = listOf
         AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.CONNECT_FAILED, AppSound.LAG_HIGH, AppSound.LAG_OK,
     ),
     SettingsCategory.SOUNDS_NOTIFY_FILES to listOf(
-        AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.DCC_OFFER, AppSound.DCC_DONE, AppSound.DCC_FAILED,
+        AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.DCC_OFFER, AppSound.DCC_DONE, AppSound.DCC_FAILED, AppSound.UPLOAD_DONE,
+    ),
+    SettingsCategory.SOUNDS_AROUND to listOf(
+        AppSound.BUFFER_OPENED, AppSound.BUFFER_CLOSED, AppSound.SWITCHED, AppSound.COPIED,
+        AppSound.EDGE, AppSound.COMMAND_FAILED,
     ),
     SettingsCategory.SOUNDS_SNOTES to listOf(
         AppSound.SNOTE_CONNECT, AppSound.SNOTE_EXIT, AppSound.SNOTE_ALERT, AppSound.SNOTE, AppSound.WALLOPS,

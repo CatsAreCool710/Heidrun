@@ -167,7 +167,7 @@ internal fun IrcViewModel.handleIrcUri(ircUri: IrcUri) {
             if (ircUri.nick != null) {
                 openBuffer(resolveBufferKey(netId, ircUri.nick))
             } else if (ircUri.channels.isNotEmpty()) {
-                openBuffer(resolveBufferKey(netId, ircUri.channels.first()))
+                openBuffer(resolveBufferKey(netId, ircUri.channels.first()), switchToChat = true, joining = true)
             } else {
                 backToChat()
             }
@@ -320,7 +320,15 @@ fun IrcViewModel.markBufferSeen(key: String) {
     }
 }
 
-internal fun IrcViewModel.openBuffer(key: String, switchToChat: Boolean) {
+/**
+ * Opens [key]. [sound]: whether going there sounds; connecting opens the server's by itself.
+ * [joining]: a channel being joined, whose join sounds instead of its opening.
+ */
+internal fun IrcViewModel.openBuffer(key: String, switchToChat: Boolean, sound: Boolean = true, joining: Boolean = false) {
+    if (sound && switchToChat && key != _state.value.selectedBuffer) {
+        if (key in _state.value.buffers) playAppSound(AppSound.SWITCHED)
+        else if (!joining) playAppSound(AppSound.BUFFER_OPENED)
+    }
     ensureBuffer(key)
     val (netId, bufName) = splitKey(key)
     // BUFFER for scripts: the user moved to another buffer.

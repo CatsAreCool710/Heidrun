@@ -81,7 +81,7 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
     val value = rest.substringAfter(' ', "").trim()
 
     if (name.isEmpty()) {
-        if (toggle) { say(appContext.getString(R.string.set_usage)); return }
+        if (toggle) { say(commandProblem(R.string.set_usage)); return }
         values.keys.sortedBy { snake(it) }.forEach { k -> say("${snake(k)} = ${shown(values[k])}") }
         // Then scripts' options, as script.option.
         for ((script, o) in scriptOptionsForSet()) say("$script.${o.name} = ${optionShown(o)}")

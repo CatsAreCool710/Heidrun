@@ -738,6 +738,7 @@
     <string name="sound_group_account">服务、你的账户和加密</string>
     <string name="sound_group_connection">连接</string>
     <string name="sound_group_notify_files">通知列表和文件</string>
+    <string name="sound_group_around">在 Heidrun 中移动</string>
     <string name="sound_group_snotes">服务器通知和 Wallops</string>
     <string name="sound_groups_heading">每个事件的声音</string>
     <string name="sound_group_sounds_on">已开启的声音：%1$d/%2$d</string>
@@ -858,6 +859,16 @@
     <string name="setting_sound_own_topic">你更改话题</string>
     <string name="setting_sound_own_invite">你邀请别人</string>
     <string name="setting_sound_own_nick">你的昵称改变</string>
+    <string name="setting_sound_buffer_opened">你打开对话</string>
+    <string name="setting_sound_buffer_closed">你关闭对话</string>
+    <string name="setting_sound_switched">你转到另一个对话</string>
+    <string name="setting_sound_copied">内容已复制</string>
+    <string name="setting_sound_edge">该方向没有更多消息</string>
+    <string name="setting_sound_command_failed">命令无效</string>
+    <string name="setting_sound_own_join">你加入频道</string>
+    <string name="setting_sound_own_part">你离开频道</string>
+    <string name="setting_sound_upload_done">上传完成</string>
+    <string name="setting_sound_reminder">提及或私聊消息仍在等待</string>
     <string name="setting_sound_quits">退出</string>
     <string name="setting_sound_sent">你发送的消息</string>
     <string name="setting_sound_volume">应用音量</string>

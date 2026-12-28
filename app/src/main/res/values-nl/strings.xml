@@ -738,6 +738,7 @@
     <string name="sound_group_account">Diensten, je account en versleuteling</string>
     <string name="sound_group_connection">Verbinding</string>
     <string name="sound_group_notify_files">Meldingslijst en bestanden</string>
+    <string name="sound_group_around">Je weg vinden in Heidrun</string>
     <string name="sound_group_snotes">Servermeldingen en wallops</string>
     <string name="sound_groups_heading">Geluiden per gebeurtenis</string>
     <string name="sound_group_sounds_on">Geluiden aan: %1$d van %2$d</string>
@@ -858,6 +859,16 @@
     <string name="setting_sound_own_topic">Je wijzigt een onderwerp</string>
     <string name="setting_sound_own_invite">Je nodigt iemand uit</string>
     <string name="setting_sound_own_nick">Je nick verandert</string>
+    <string name="setting_sound_buffer_opened">Je opent een gesprek</string>
+    <string name="setting_sound_buffer_closed">Je sluit een gesprek</string>
+    <string name="setting_sound_switched">Je gaat naar een ander gesprek</string>
+    <string name="setting_sound_copied">Er wordt iets gekopieerd</string>
+    <string name="setting_sound_edge">Geen berichten meer in die richting</string>
+    <string name="setting_sound_command_failed">Een opdracht werkt niet</string>
+    <string name="setting_sound_own_join">Je komt een kanaal binnen</string>
+    <string name="setting_sound_own_part">Je verlaat een kanaal</string>
+    <string name="setting_sound_upload_done">Een upload is klaar</string>
+    <string name="setting_sound_reminder">Een vermelding of privébericht wacht nog</string>
     <string name="setting_sound_quits">Afsluitingen</string>
     <string name="setting_sound_sent">Berichten die je verstuurt</string>
     <string name="setting_sound_volume">App-volume</string>

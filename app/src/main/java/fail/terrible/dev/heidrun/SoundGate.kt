@@ -225,10 +225,12 @@ class SoundGate(private val clock: () -> Long) {
          * which answer what you did, and connected and disconnected, which say each network's state.
          */
         fun kindOf(sound: AppSound): Kind? = when (sound) {
-            AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.PRIVATE -> Kind.ALERT
+            AppSound.MENTION, AppSound.HIGHLIGHT_WORD, AppSound.PRIVATE, AppSound.REMINDER -> Kind.ALERT
             in IMPORTANT -> Kind.IMPORTANT
             AppSound.OWN_MESSAGE, AppSound.OWN_ACTION, AppSound.OWN_NOTICE, AppSound.OWN_PRIVATE,
             AppSound.OWN_KICK, AppSound.OWN_REACTION, AppSound.CONNECTED, AppSound.DISCONNECTED,
+            AppSound.BUFFER_OPENED, AppSound.BUFFER_CLOSED, AppSound.SWITCHED, AppSound.COPIED, AppSound.EDGE,
+            AppSound.COMMAND_FAILED, AppSound.UPLOAD_DONE,
             // Someone reacting to your message is news, as a message to you is, and has its own
             // switch and notification category.
             AppSound.REACTED -> null

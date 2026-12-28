@@ -351,6 +351,8 @@ data class Notice(
     data class YoureOper(val message: String) : IrcEvent()
     /** User MODE -o/-O received on our own nick — de-opered */
     object YoureDeOpered : IrcEvent()
+    /** A command typed wrongly, or without something it needs; its usage line says how it goes. */
+    data object CommandProblem : IrcEvent()
     /** ChannelModeChanged — live MODE change on a channel (not 324 snapshot) */
     data class ChannelModeChanged(val channel: String, val modes: String) : IrcEvent()
 

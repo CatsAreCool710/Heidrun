@@ -738,6 +738,7 @@
     <string name="sound_group_account">Serviços, a sua conta e criptografia</string>
     <string name="sound_group_connection">Conexão</string>
     <string name="sound_group_notify_files">Lista de avisos e arquivos</string>
+    <string name="sound_group_around">Navegar no Heidrun</string>
     <string name="sound_group_snotes">Avisos do servidor e wallops</string>
     <string name="sound_groups_heading">Sons para cada evento</string>
     <string name="sound_group_sounds_on">Sons ativados: %1$d de %2$d</string>
@@ -858,6 +859,16 @@
     <string name="setting_sound_own_topic">Você muda um tópico</string>
     <string name="setting_sound_own_invite">Você convida alguém</string>
     <string name="setting_sound_own_nick">Seu nick muda</string>
+    <string name="setting_sound_buffer_opened">Você abre uma conversa</string>
+    <string name="setting_sound_buffer_closed">Você fecha uma conversa</string>
+    <string name="setting_sound_switched">Você vai para outra conversa</string>
+    <string name="setting_sound_copied">Algo é copiado</string>
+    <string name="setting_sound_edge">Não há mais mensagens nessa direção</string>
+    <string name="setting_sound_command_failed">Um comando não funciona</string>
+    <string name="setting_sound_own_join">Você entra em um canal</string>
+    <string name="setting_sound_own_part">Você sai de um canal</string>
+    <string name="setting_sound_upload_done">Um upload termina</string>
+    <string name="setting_sound_reminder">Uma menção ou mensagem privada ainda está esperando</string>
     <string name="setting_sound_quits">Saídas da rede</string>
     <string name="setting_sound_sent">Mensagens que você envia</string>
     <string name="setting_sound_volume">Volume do app</string>

@@ -738,6 +738,7 @@
     <string name="sound_group_account">Services, your account and encryption</string>
     <string name="sound_group_connection">Connection</string>
     <string name="sound_group_notify_files">Notify list and files</string>
+    <string name="sound_group_around">Getting around Heidrun</string>
     <string name="sound_group_snotes">Server notices and wallops</string>
     <string name="sound_groups_heading">Sounds for each event</string>
     <string name="sound_group_sounds_on">Sounds on: %1$d of %2$d</string>
@@ -858,6 +859,16 @@
     <string name="setting_sound_own_topic">You change a topic</string>
     <string name="setting_sound_own_invite">You invite someone</string>
     <string name="setting_sound_own_nick">Your nick changes</string>
+    <string name="setting_sound_buffer_opened">You open a conversation</string>
+    <string name="setting_sound_buffer_closed">You close a conversation</string>
+    <string name="setting_sound_switched">You go to another conversation</string>
+    <string name="setting_sound_copied">Something is copied</string>
+    <string name="setting_sound_edge">No more messages that way</string>
+    <string name="setting_sound_command_failed">A command doesn\'t work</string>
+    <string name="setting_sound_own_join">You join a channel</string>
+    <string name="setting_sound_own_part">You leave a channel</string>
+    <string name="setting_sound_upload_done">An upload finishes</string>
+    <string name="setting_sound_reminder">A mention or private message still waiting</string>
     <string name="setting_sound_quits">Quits</string>
     <string name="setting_sound_sent">Messages you send</string>
     <string name="setting_sound_volume">App volume</string>

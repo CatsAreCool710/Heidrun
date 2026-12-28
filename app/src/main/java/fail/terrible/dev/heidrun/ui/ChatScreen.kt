@@ -307,6 +307,7 @@ import fail.terrible.dev.heidrun.UiSettings
 import fail.terrible.dev.heidrun.UiState
 import fail.terrible.dev.heidrun.data.eventPrefs
 import fail.terrible.dev.heidrun.setChannelPrefs
+import fail.terrible.dev.heidrun.reviewEdge
 import fail.terrible.dev.heidrun.speakNow
 import fail.terrible.dev.heidrun.speakUnreadSummary
 import fail.terrible.dev.heidrun.splitBufferKey
@@ -1339,10 +1340,10 @@ fun ChatScreen(
     }
     fun reviewPrevious() {
         val from = if (reviewPos < 0) messages.size else reviewPos
-        if (from - 1 < 0) viewModel?.speakNow(noOlderText, interrupt = true) else reviewSay(from - 1)
+        if (from - 1 < 0) viewModel?.reviewEdge(noOlderText) else reviewSay(from - 1)
     }
     fun reviewNext() {
-        if (reviewPos < 0 || reviewPos + 1 >= messages.size) viewModel?.speakNow(newestText, interrupt = true) else reviewSay(reviewPos + 1)
+        if (reviewPos < 0 || reviewPos + 1 >= messages.size) viewModel?.reviewEdge(newestText) else reviewSay(reviewPos + 1)
     }
 
     // With Open conversations at the first unread message on, switching to a conversation with

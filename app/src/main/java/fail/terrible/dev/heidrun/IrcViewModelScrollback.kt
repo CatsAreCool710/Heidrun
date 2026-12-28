@@ -116,7 +116,7 @@ internal fun IrcViewModel.lastlogCommand(key: String, args: String) {
     // A number after the text is how many to show, as irssi takes it.
     val limit = if (rest.size > 1) rest.last().toIntOrNull() else null
     val query = (if (limit != null) rest.dropLast(1) else rest).joinToString(" ")
-    if (query.isBlank()) return say("*** " + appContext.getString(R.string.vm_lastlog_usage))
+    if (query.isBlank()) return say("*** " + commandProblem(R.string.vm_lastlog_usage))
     val (netId, bufferName) = splitKey(key)
     val loaded = _state.value.buffers[key]?.messages.orEmpty().filter { !it.isSessionDivider && it.id !in lastlogLines }
     viewModelScope.launch {
@@ -163,7 +163,7 @@ internal fun IrcViewModel.scrollbackCommand(key: String, args: String) {
     }
     when (sub) {
         "goto", "g" -> {
-            val at = parseScrollbackTime(rest) ?: return say(appContext.getString(R.string.vm_scrollback_usage))
+            val at = parseScrollbackTime(rest) ?: return say(commandProblem(R.string.vm_scrollback_usage))
             goFrom(at)
         }
         "home" -> viewModelScope.launch {
@@ -175,7 +175,7 @@ internal fun IrcViewModel.scrollbackCommand(key: String, args: String) {
         "end" -> _state.value.buffers[key]?.messages?.lastOrNull { !it.isSessionDivider }?.let { goToLine(key, it) }
         "older" -> loadOlderAndSay(key)
         "clear" -> sendInput("/clear", key)
-        else -> say(appContext.getString(R.string.vm_scrollback_usage))
+        else -> say(commandProblem(R.string.vm_scrollback_usage))
     }
 }
 

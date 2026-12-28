@@ -147,7 +147,8 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 showsOthersEvent(netId, chanKey, ChannelEventKind.JOIN, ev.nick, ev.timeMs))
             // Sounds follow what's shown, so hidden or smart-filtered joins stay quiet unless
             // Play sounds for hidden events is on.
-            if (!folded && soundsEvent(netId, ChannelEventKind.JOIN, ev.nick, joinShown) && !ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.JOIN, ev.nick)
+            if (!folded && soundsEvent(netId, ChannelEventKind.JOIN, ev.nick, joinShown) && !ev.isHistory && bufferSoundsFor(chanKey))
+                playAppSound(if (isSelfJoin) ownSoundOr(AppSound.OWN_JOIN, AppSound.JOIN) else AppSound.JOIN, ev.nick)
             val holdJoin = !folded && !joinShown && !isSelfJoin && showsEvent(chanKey, ChannelEventKind.JOIN) && smartFilterOn(chanKey) &&
                 !isIgnoredSender(netId, ev.nick, IgnoreType.EVENTS, ev.userHost)
             if ((joinShown || holdJoin) && !(ev.isHistory && isSelfJoin)) {
@@ -303,7 +304,10 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
 
             val partShown = if (isMe) showsEvent(chanKey, ChannelEventKind.PART)
                 else showsOthersEvent(netId, chanKey, ChannelEventKind.PART, ev.nick, ev.timeMs)
-            if (soundsEvent(netId, ChannelEventKind.PART, ev.nick, partShown) && !ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.PART, ev.nick)
+            // One that closes its channel too has the closing's sound, when that's on.
+            if (soundsEvent(netId, ChannelEventKind.PART, ev.nick, partShown) && !ev.isHistory && bufferSoundsFor(chanKey) &&
+                !(closeAfter && appSoundOn(AppSound.BUFFER_CLOSED)))
+                playAppSound(if (isMe) ownSoundOr(AppSound.OWN_PART, AppSound.PART) else AppSound.PART, ev.nick)
             if (!isMe) smartFilter.left(chanKey, casefoldText(netId, ev.nick))
             if (partShown) {
                 val msg = if (isMe) {

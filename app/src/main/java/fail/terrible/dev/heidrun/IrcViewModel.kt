@@ -1123,11 +1123,17 @@ class IrcViewModel(
         viewModelScope.launch(Dispatchers.Main) { feedback(appContext.getString(res), Feedback.ERROR, netId) }
     }
 
+    /** Something copied while Heidrun is open, by its own buttons or from any text in it. */
+    private val copiedHook = android.content.ClipboardManager.OnPrimaryClipChangedListener {
+        if (AppVisibility.isForeground) playAppSound(AppSound.COPIED)
+    }
+
     init {
         // Let KeepAliveService end Heidrun if the user swipes the app away while background
         // persistence is off (see onSwipedAway). Cleared in onCleared.
         KeepAliveService.gracefulQuitOnSwipe = gracefulQuitHook
         RemoteBitmaps.ownHosts = ownHostsHook
+        appContext.getSystemService(android.content.ClipboardManager::class.java)?.addPrimaryClipChangedListener(copiedHook)
         repo.secretStore.onLost = passwordLostHook
         launchExpandedNetworkIdsSync()
         launchNotificationAvatarSync()
@@ -2148,9 +2154,7 @@ class IrcViewModel(
     fun openClosedConversation(c: ClosedConversation) {
         if (_state.value.networks.none { it.id == c.netId }) return
         setActiveNetwork(c.netId)
-        val key = resolveBufferKey(c.netId, c.buffer)
-        ensureBuffer(key)
-        openBuffer(key)
+        openBuffer(resolveBufferKey(c.netId, c.buffer))
     }
 
     /** Deletes a closed conversation's kept history, then calls [onDone] on the main thread. */
@@ -2493,7 +2497,7 @@ class IrcViewModel(
                 // host or a missing local-network permission.
                 val st = _state.value
                 if (st.plaintextWarningNetworkId == null && st.localNetworkWarningNetworkId == null) {
-                    openBuffer(serverKey(netId))
+                    openBuffer(serverKey(netId), switchToChat = true, sound = false)
                 }
             }
         }
@@ -2790,7 +2794,7 @@ class IrcViewModel(
             ch.trim().takeIf { it.isNotBlank() }?.let { rt.pendingUserJoinSwitch.add(casefoldText(netId, it)) }
         }
         viewModelScope.launch { rt.client.sendRaw("JOIN $channel") }
-        openBuffer(resolveBufferKey(netId, channel))
+        openBuffer(resolveBufferKey(netId, channel), switchToChat = true, joining = true)
     }
 
     /**
@@ -2877,7 +2881,7 @@ class IrcViewModel(
             is IrcEvent.WhoxReply, is IrcEvent.ChannelRenamed, is IrcEvent.MessageReaction,
             is IrcEvent.MetadataChanged, is IrcEvent.AccountRegUpdate, is IrcEvent.MessageRedacted,
             is IrcEvent.ChannelModeChanged, is IrcEvent.ReadReceipt, is IrcEvent.ChannelModeChanges,
-            is IrcEvent.CtcpRequest, is IrcEvent.OpenQueryBuffer, is IrcEvent.BouncerCommandResult,
+            is IrcEvent.CtcpRequest, is IrcEvent.OpenQueryBuffer, is IrcEvent.CommandProblem, is IrcEvent.BouncerCommandResult,
             is IrcEvent.SearchResults, is IrcEvent.MetadataSubscribed -> handleStateEvent(netId, ev)
         }
     }
@@ -3190,6 +3194,7 @@ class IrcViewModel(
 
     override fun onCleared() {
         super.onCleared()
+        appContext.getSystemService(android.content.ClipboardManager::class.java)?.removePrimaryClipChangedListener(copiedHook)
         ttsSpeaker.shutdown()
         soundPlayer?.second?.release()
         flushHeldOwnLines()

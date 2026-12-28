@@ -811,10 +811,9 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
 
         is IrcEvent.OpenQueryBuffer -> {
             // /query <nick> - open a PM buffer and switch to it.
-            val key = resolveBufferKey(netId, ev.nick)
-            ensureBuffer(key)
-            openBuffer(key)
+            openBuffer(resolveBufferKey(netId, ev.nick))
         }
+        is IrcEvent.CommandProblem -> playAppSound(AppSound.COMMAND_FAILED)
         else -> Unit
     }
 }

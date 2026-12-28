@@ -1407,6 +1407,10 @@
     <string name="networks_allow_connect">許可して接続</string>
     <string name="networks_open_details">ネットワークの詳細を開く</string>
     <string name="networks_tag_no_tls">TLSなし</string>
+    <string name="known_networks_choose">既知のネットワークを選択</string>
+    <string name="known_networks_search">ネットワークを検索</string>
+    <string name="known_networks_note">すでに追加済みのネットワークは表示されません。「TLSなし」のネットワークは暗号化されず、接続前に Heidrun が確認します。</string>
+    <string name="known_networks_filled">%1$s の情報を入力しました。追加するには「保存」を選択してください。</string>
     <string name="networks_order">並び順</string>
     <string name="networks_move_up">上へ移動</string>
     <string name="reorder_named">%1$s を並べ替え</string>

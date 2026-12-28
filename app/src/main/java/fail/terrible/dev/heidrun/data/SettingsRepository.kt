@@ -157,6 +157,7 @@ class SettingsRepository(
     
         val SECRETS_MIGRATED_V2 = booleanPreferencesKey("secrets_migrated_v2")
         val LANGUAGE_FOLLOWS_PHONE_V1 = booleanPreferencesKey("language_follows_phone_v1")
+        val UNUSABLE_TLS_OFF_V1 = booleanPreferencesKey("unusable_tls_off_v1")
         val CHANNEL_PREFS_JSON = stringPreferencesKey("channel_prefs_json")
     }
 
@@ -248,6 +249,19 @@ class SettingsRepository(
             }
         }
         return first
+    }
+
+    /** Once: the networks Heidrun came with that can't connect over TLS go without, if still as they came. */
+    suspend fun turnOffUnusableTlsOnce() {
+        editStore { prefs ->
+            if (prefs[Keys.UNUSABLE_TLS_OFF_V1] == true) return@editStore
+            prefs[Keys.UNUSABLE_TLS_OFF_V1] = true
+            // A list never saved is the one Heidrun comes with now.
+            val raw = prefs[Keys.NETWORKS_JSON] ?: return@editStore
+            val list = parseNetworks(raw)
+            val next = list.map(KnownNetworks::withoutUnusableTls)
+            if (next != list) prefs[Keys.NETWORKS_JSON] = toNetworksJson(next).toString()
+        }
     }
 
     /**
@@ -655,7 +669,7 @@ class SettingsRepository(
                 val oldNetworks = parseNetworks(prefs[Keys.NETWORKS_JSON])
                 // The encrypted commands, when the passphrase opened them; a backup made
                 // without one leaves them out, to be added again in each network's settings.
-                val restoredNetworks = parseNetworks(networksJson.toString()).map { n ->
+                val restoredNetworks = parseNetworks(networksJson.toString()).map(KnownNetworks::withoutUnusableTls).map { n ->
                     // The hostname check's one-time grace is for a network in use from before
                     // the check, never one from a file: an older backup, as one without the key
                     // reads, would arm it again for whatever server the file names.

@@ -1407,6 +1407,10 @@
     <string name="networks_allow_connect">Toestaan en verbinden</string>
     <string name="networks_open_details">Netwerkdetails openen</string>
     <string name="networks_tag_no_tls">Geen TLS</string>
+    <string name="known_networks_choose">Bekend netwerk kiezen</string>
+    <string name="known_networks_search">Netwerken zoeken</string>
+    <string name="known_networks_note">Netwerken die je al hebt, staan er niet bij. Een netwerk met \'Geen TLS\' is niet versleuteld, en Heidrun vraagt het voordat het verbinding maakt.</string>
+    <string name="known_networks_filled">%1$s is ingevuld. Kies Opslaan om het toe te voegen.</string>
     <string name="networks_order">Volgorde</string>
     <string name="networks_move_up">Omhoog</string>
     <string name="reorder_named">%1$s verplaatsen</string>

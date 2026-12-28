@@ -228,4 +228,33 @@ class NetworkEditFieldsTest {
         assertTrue(p.saslEnabled)
         assertEquals("acct", p.saslAuthcid)
     }
+
+    @Test
+    fun aKnownNetworkFillsInANewOne() {
+        rule.setContent {
+            NetworkEditScreen(UiState(editingNetwork = net.copy(useTls = true, port = 6697)), onCancel = {}, onSave = { p, _, _ -> saved = p })
+        }
+        open(R.string.network_section_connection)
+        rule.onNodeWithText(text(R.string.known_networks_choose)).performScrollTo().performClick()
+        rule.onNodeWithText(text(R.string.known_networks_search)).performTextReplacement("gamesurge")
+        // Read as one item, with that it isn't encrypted.
+        rule.onNodeWithContentDescription("GameSurge, irc.gamesurge.net, " + text(R.string.networks_tag_no_tls)).performClick()
+        rule.onNodeWithText(text(R.string.known_networks_search)).assertDoesNotExist()
+        save()
+        assertEquals(listOf("GameSurge", "irc.gamesurge.net", 6667, false),
+            listOf(saved!!.name, saved!!.host, saved!!.port, saved!!.useTls))
+        // Heidrun still asks before it connects without TLS, and the rest is as it was.
+        assertFalse(saved!!.allowInsecurePlaintext)
+        assertEquals("me", saved!!.nick)
+    }
+
+    @Test
+    fun aSavedNetworkIsntOfferedAnother() {
+        rule.setContent {
+            NetworkEditScreen(UiState(editingNetwork = net, networks = listOf(net)), onCancel = {}, onSave = { _, _, _ -> })
+        }
+        open(R.string.network_section_connection)
+        rule.onNodeWithText(text(R.string.network_host_label)).assertExists()
+        rule.onNodeWithText(text(R.string.known_networks_choose)).assertDoesNotExist()
+    }
 }

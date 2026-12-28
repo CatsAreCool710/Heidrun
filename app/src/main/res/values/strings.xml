@@ -1394,6 +1394,10 @@
     <string name="networks_allow_connect">Allow &amp; Connect</string>
     <string name="networks_open_details">Open network details</string>
     <string name="networks_tag_no_tls">No TLS</string>
+    <string name="known_networks_choose">Choose a known network</string>
+    <string name="known_networks_search">Search networks</string>
+    <string name="known_networks_note">Networks you already have aren\'t listed. One marked No TLS isn\'t encrypted, and Heidrun asks before connecting to it.</string>
+    <string name="known_networks_filled">%1$s is filled in. Choose Save to add it.</string>
     <string name="networks_order">Order</string>
     <string name="networks_move_up">Move up</string>
     <string name="reorder_named">Reorder %1$s</string>

@@ -1166,6 +1166,7 @@ class IrcViewModel(
             // Refused while what's saved can't be read: done at a later start, not a crash now.
             try {
                 repo.migrateLegacySecretsIfNeeded()
+                repo.turnOffUnusableTlsOnce()
                 moveLanguageToPhoneOnce()
             } catch (e: java.io.IOException) {
                 android.util.Log.w("IrcViewModel", "Couldn't move saved settings on", e)

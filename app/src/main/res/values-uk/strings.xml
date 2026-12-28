@@ -1407,6 +1407,10 @@
     <string name="networks_allow_connect">Дозволити &amp; підключитися</string>
     <string name="networks_open_details">Відкрити відомості про мережу</string>
     <string name="networks_tag_no_tls">Без TLS</string>
+    <string name="known_networks_choose">Вибрати відому мережу</string>
+    <string name="known_networks_search">Пошук мереж</string>
+    <string name="known_networks_note">Мережі, які у вас уже є, не показано. Мережа з позначкою «Без TLS» не шифрується, і Heidrun запитує перед підключенням до неї.</string>
+    <string name="known_networks_filled">Дані %1$s заповнено. Виберіть «Зберегти», щоб додати мережу.</string>
     <string name="networks_order">Порядок</string>
     <string name="networks_move_up">Перемістити вгору</string>
     <string name="reorder_named">Перемістити %1$s</string>

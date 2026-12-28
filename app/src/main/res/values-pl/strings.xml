@@ -1407,6 +1407,10 @@
     <string name="networks_allow_connect">Zezwól i połącz</string>
     <string name="networks_open_details">Otwórz szczegóły sieci</string>
     <string name="networks_tag_no_tls">Bez TLS</string>
+    <string name="known_networks_choose">Wybierz znaną sieć</string>
+    <string name="known_networks_search">Szukaj sieci</string>
+    <string name="known_networks_note">Sieci, które już masz, nie są wymienione. Sieć oznaczona „Bez TLS” nie jest szyfrowana, a Heidrun pyta przed połączeniem się z nią.</string>
+    <string name="known_networks_filled">Wypełniono dane sieci %1$s. Wybierz Zapisz, aby ją dodać.</string>
     <string name="networks_order">Kolejność</string>
     <string name="networks_move_up">Przenieś w górę</string>
     <string name="reorder_named">Zmień kolejność: %1$s</string>

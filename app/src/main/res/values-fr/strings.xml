@@ -1407,6 +1407,10 @@
     <string name="networks_allow_connect">Autoriser et connecter</string>
     <string name="networks_open_details">Ouvrir les détails du réseau</string>
     <string name="networks_tag_no_tls">Sans TLS</string>
+    <string name="known_networks_choose">Choisir un réseau connu</string>
+    <string name="known_networks_search">Rechercher un réseau</string>
+    <string name="known_networks_note">Les réseaux que vous avez déjà ne sont pas affichés. Un réseau marqué « Sans TLS » n\'est pas chiffré, et Heidrun demande avant de s\'y connecter.</string>
+    <string name="known_networks_filled">%1$s est renseigné. Choisissez Enregistrer pour l\'ajouter.</string>
     <string name="networks_order">Ordre</string>
     <string name="networks_move_up">Monter</string>
     <string name="reorder_named">Déplacer %1$s</string>

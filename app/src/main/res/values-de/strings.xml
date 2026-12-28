@@ -1407,6 +1407,10 @@
     <string name="networks_allow_connect">Erlauben &amp; verbinden</string>
     <string name="networks_open_details">Netzwerkdetails öffnen</string>
     <string name="networks_tag_no_tls">Kein TLS</string>
+    <string name="known_networks_choose">Bekanntes Netzwerk auswählen</string>
+    <string name="known_networks_search">Netzwerke suchen</string>
+    <string name="known_networks_note">Netzwerke, die du schon hast, stehen nicht in der Liste. Eines mit „Kein TLS“ ist nicht verschlüsselt, und Heidrun fragt vor dem Verbinden nach.</string>
+    <string name="known_networks_filled">%1$s ist eingetragen. Wähle Speichern, um es hinzuzufügen.</string>
     <string name="networks_order">Reihenfolge</string>
     <string name="networks_move_up">Nach oben</string>
     <string name="reorder_named">%1$s verschieben</string>

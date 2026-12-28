@@ -1407,6 +1407,10 @@
     <string name="networks_allow_connect">Permitir e conectar</string>
     <string name="networks_open_details">Abrir detalhes da rede</string>
     <string name="networks_tag_no_tls">Sem TLS</string>
+    <string name="known_networks_choose">Escolher uma rede conhecida</string>
+    <string name="known_networks_search">Pesquisar redes</string>
+    <string name="known_networks_note">As redes que você já tem não aparecem. Uma marcada com \"Sem TLS\" não é criptografada, e o Heidrun pergunta antes de se conectar a ela.</string>
+    <string name="known_networks_filled">Os dados de %1$s foram preenchidos. Escolha Salvar para adicioná-la.</string>
     <string name="networks_order">Ordem</string>
     <string name="networks_move_up">Mover para cima</string>
     <string name="reorder_named">Reordenar %1$s</string>

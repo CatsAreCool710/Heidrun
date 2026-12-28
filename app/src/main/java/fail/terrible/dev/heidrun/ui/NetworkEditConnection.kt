@@ -52,6 +52,7 @@ import fail.terrible.dev.heidrun.ui.kit.KitField
 import fail.terrible.dev.heidrun.ui.kit.RadioGroup
 import fail.terrible.dev.heidrun.ui.kit.SwitchRow
 import fail.terrible.dev.heidrun.ui.kit.rememberRefocus
+import fail.terrible.dev.heidrun.ui.kit.rememberTellScreenReader
 
 // The network editor's Connection section: server, password, server type, security, and bouncer.
 
@@ -96,6 +97,26 @@ internal fun ColumnScope.ConnectionSection(
     var serverPassword by f::serverPassword
 
     CardSection(stringResource(R.string.network_section_connection), visible = visible) {
+        // Only while adding one: it fills in the connection, which a saved network already has.
+        if (state.networks.none { it.id == n0.id }) {
+            var choosing by rememberSaveable { mutableStateOf(false) }
+            val tell = rememberTellScreenReader()
+            val filledFormat = stringResource(R.string.known_networks_filled)
+            KitButton(label = stringResource(R.string.known_networks_choose), onClick = { choosing = true })
+            if (choosing) {
+                KnownNetworkDialog(state.networks, onPick = { known ->
+                    choosing = false
+                    name = known.name
+                    host = known.host
+                    port = known.port.toString()
+                    portError = false
+                    tls = known.tls
+                    // Asked again for each network connected to without TLS.
+                    allowInsecurePlaintext = false
+                    tell(String.format(filledFormat, known.name))
+                }, onDismiss = { choosing = false })
+            }
+        }
         KitField(
             value = name,
             onValueChange = { name = it },

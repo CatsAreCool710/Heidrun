@@ -1407,6 +1407,10 @@
     <string name="networks_allow_connect">سماح واتصال</string>
     <string name="networks_open_details">فتح تفاصيل الشبكة</string>
     <string name="networks_tag_no_tls">بدون TLS</string>
+    <string name="known_networks_choose">اختيار شبكة معروفة</string>
+    <string name="known_networks_search">البحث في الشبكات</string>
+    <string name="known_networks_note">الشبكات الموجودة لديك غير مدرجة. الشبكة التي عليها علامة «بدون TLS» غير مشفّرة، ويسألك Heidrun قبل الاتصال بها.</string>
+    <string name="known_networks_filled">تم ملء بيانات %1$s. اختر حفظ لإضافتها.</string>
     <string name="networks_order">الترتيب</string>
     <string name="networks_move_up">تحريك لأعلى</string>
     <string name="reorder_named">إعادة ترتيب %1$s</string>

@@ -47,7 +47,11 @@ Stormux joins #heidrun for you when it connects. That's Heidrun's support channe
 
 ## Add a network
 
-On the Networks screen, choose Add network. The fields you need are:
+On the Networks screen, choose Add network. For one of about 80 public networks, such as OFTC or Snoonet, open **Connection** and choose **Choose a known network**: search for it, choose it, and Heidrun fills in its name, host, port and TLS. Set your nickname under **Identity**, then choose Save.
+
+A few networks, among them EFnet, QuakeNet and Undernet, are marked **No TLS**: what you send there isn't encrypted, and Heidrun asks before it connects to one for the first time.
+
+For any other network, the fields you need are:
 
 - Under **Connection**:
   - **Network name**: what Heidrun calls the network. Each network needs a name of its own, as its logs are kept under it.

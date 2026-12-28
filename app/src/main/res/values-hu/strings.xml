@@ -1407,6 +1407,10 @@
     <string name="networks_allow_connect">Engedélyezés &amp; Kapcsolódás</string>
     <string name="networks_open_details">Hálózat részleteinek megnyitása</string>
     <string name="networks_tag_no_tls">Nincs TLS</string>
+    <string name="known_networks_choose">Ismert hálózat választása</string>
+    <string name="known_networks_search">Hálózatok keresése</string>
+    <string name="known_networks_note">A már meglévő hálózataid nem szerepelnek a listában. A „Nincs TLS” jelölésű nem titkosított, és a Heidrun kérdez, mielőtt csatlakozik hozzá.</string>
+    <string name="known_networks_filled">%1$s adatai kitöltve. A hozzáadáshoz válaszd a Mentés gombot.</string>
     <string name="networks_order">Sorrend</string>
     <string name="networks_move_up">Mozgatás fel</string>
     <string name="reorder_named">%1$s áthelyezése</string>

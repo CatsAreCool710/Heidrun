@@ -87,7 +87,8 @@ internal object FilehostUpload {
         return site == registrableDomain(y)
     }
 
-    private fun registrableDomain(host: String): String? =
+    /** The domain someone registered that [host] is under, by the public suffix list, or null when it has none. */
+    internal fun registrableDomain(host: String): String? =
         runCatching { "https://$host/".toHttpUrlOrNull()?.topPrivateDomain() }.getOrNull()
 
     private fun isIpLiteral(host: String): Boolean =

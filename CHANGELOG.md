@@ -39,6 +39,7 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - Joining a channel wasn't read aloud: "Now talking on" waited for joins to be read, which start off, and even with them on it came before the channel opened. It's read now in the channel you're in, whenever messages are read aloud, and no longer leaves the channel you've just opened with an unread line.
 - With Hide topic on entry on, `/topic` showed nothing. It shows the topic now, and it's read aloud like any other reply from the server.
 - A conversation's own setting, just changed, could go back to how it was until the next change or a restart, though it was saved.
+- `/ban` with `d`, by domain, could ban far more people than meant: for bob.me.uk everyone under me.uk, and the same for id.au, duckdns.org and other endings people register names under, and for the hidden hosts Undernet and QuakeNet give, everyone who has one. It stops at the domain someone registered now, and a hidden host is banned as it is. An IPv6 address is banned with its /64, which is one customer's, where a much smaller part was. `/kb`, `/mute`, `/unban` and `/unmute` do the same.
 
 ## [1.9.9] 2026-12-16
 ### Added

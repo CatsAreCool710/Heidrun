@@ -1103,29 +1103,9 @@ class IrcClient(val config: IrcConfig) {
     internal fun looksLikeRawMask(s: String): Boolean =
         s.contains('!') || s.contains('@') || s.startsWith("$")
 
-    /**
-     * A domain mask for [host], as irssi and KVIrc make it: the first label becomes `*`, as in
-     * `dyn1.isp.example` → `*!*@*.isp.example`, and an address's last part, as in `192.0.2.*`.
-     * A mask is never shorter than the domain: two labels, or three under a country's second
-     * level, so `isp.co.uk` stays itself rather than all of .co.uk.
-     */
-    private fun buildDomainMask(host: String): String {
-        if (host.isBlank()) return "*!*@*"
-        if (host.matches(Regex("^\\d+\\.\\d+\\.\\d+\\.\\d+$"))) return "*!*@" + host.substringBeforeLast('.') + ".*"
-        // IPv6: the last group, as irssi does.
-        if (host.contains(':')) return "*!*@" + host.substringBeforeLast(':') + ":*"
-        val labels = host.split('.')
-        val underCountry = labels.size >= 3 && labels.last().length == 2 &&
-            labels[labels.size - 2].lowercase() in COUNTRY_SECOND_LEVELS
-        val keep = if (underCountry) 3 else 2
-        return if (labels.size <= keep) "*!*@$host"
-        else "*!*@*." + labels.drop(1).joinToString(".")
-    }
-
-    /** Second-level names countries register under, as in co.uk, com.au and net.br. */
-    private val COUNTRY_SECOND_LEVELS = setOf(
-        "co", "com", "net", "org", "gov", "edu", "ac", "ne", "or", "go", "gob", "gv", "mil", "ltd", "plc", "sch", "nom",
-    )
+    /** A domain mask for [host], by [banDomainHost] on this network. */
+    private fun buildDomainMask(host: String): String =
+        "*!*@" + banDomainHost(host, listOfNotNull(config.host, serverVersion?.substringBefore(' ')))
 
     /**
      * A ban waiting for WHOIS to supply the host or account. [quiet] uses +q; [alsoKick] kicks with
@@ -1750,7 +1730,7 @@ class IrcClient(val config: IrcConfig) {
             BanMaskType.NICK -> "$nick!*@*"
             BanMaskType.USER -> known?.user?.let { "*!$it@*" }
             BanMaskType.HOST -> known?.host?.let { "*!*@$it" }
-            BanMaskType.DOMAIN -> known?.host?.let { buildDomainMask(it) }
+            BanMaskType.DOMAIN -> known?.host?.takeIf { it.isNotBlank() }?.let { buildDomainMask(it) }
             BanMaskType.ACCOUNT -> known?.account?.let { accountBanMask(it) }
             BanMaskType.RAW -> null
         }
@@ -3863,4 +3843,42 @@ internal fun liveLineKey(msg: IrcMessage): String? {
         else -> return null
     }
     return "${msg.command} $nick $detail"
+}
+
+private val IPV4 = Regex("""\d+\.\d+\.\d+\.\d+""")
+
+/**
+ * What a ban by domain matches for [host]: the first label becomes `*`, as in `dyn1.isp.example`
+ * → `*.isp.example`, and an address its block, a /24 such as `192.0.2.*` or, for IPv6, the /64 one
+ * customer has. Never wider than the domain someone registered, by the public suffix list, so
+ * `bob.me.uk` and `bob.duckdns.org` stay themselves rather than everyone under me.uk. A hidden
+ * host that names an account, or is one of the network's own, by [networkHosts], stays itself
+ * too: the rest of it is everyone hidden there.
+ */
+internal fun banDomainHost(host: String, networkHosts: List<String>): String {
+    if ('/' in host) return host
+    if (':' in host) return ipv6BanBlock(host)
+    if (IPV4.matches(host)) return host.substringBeforeLast('.') + ".*"
+    val labels = host.split('.')
+    // account.users.undernet.org, and the same on QuakeNet and Nefarious.
+    if (labels.getOrNull(1).equals("users", ignoreCase = true)) return host
+    if (networkHosts.any { FilehostUpload.sameSite(host, it) }) return host
+    val domain = FilehostUpload.registrableDomain(host.lowercase(Locale.ROOT)) ?: return host
+    return if (labels.size <= domain.split('.').size) host else "*." + labels.drop(1).joinToString(".")
+}
+
+/** The /64 the IPv6 address [host] is in, as a mask of its text, or the same of a hidden one. */
+private fun ipv6BanBlock(host: String): String {
+    val groups = host.split(':')
+    // A hidden address: its last part but IP stands for the /64, on UnrealIRCd and InspIRCd.
+    if (groups.last().equals("ip", ignoreCase = true)) return if (groups.size >= 4) "*:${groups.takeLast(2).joinToString(":")}" else host
+    // An IPv4 address written as IPv6.
+    if ('.' in host) return host.substringBeforeLast('.') + ".*"
+    val before = host.substringBefore("::").split(':').filter { it.isNotEmpty() }
+    if (before.size >= 4) return before.take(4).joinToString(":") + ":*"
+    if ("::" !in host) return host
+    val after = host.substringAfter("::").split(':').filter { it.isNotEmpty() }
+    // How many of the first four groups come after the zeros left out.
+    val shown = (after.size - 4).coerceAtLeast(0)
+    return host.substringBefore("::") + "::" + after.take(shown).joinToString("") { "$it:" } + "*"
 }

@@ -332,7 +332,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             // /ban <nick-or-mask> [type]      — ban in current channel
             // /ban <#chan> <nick-or-mask> [type] — ban in a different channel
             // [type] is one of: nick (default), user, host, domain, account
-            // If <nick-or-mask> contains !, @, or starts with $, it's treated as a raw mask.
+            // If <nick-or-mask> contains !, @, :, * or ?, or starts with $, it's treated as a raw mask.
             val parsed = parseChanTargetCommand(parts, cmd, "<nick|mask> [type]", needsTarget = true, currentBuffer = currentBuffer) ?: return
             val type = parseMaskType(parsed.tail.firstOrNull()) ?: BanMaskType.HOST
             applyBanOrQueue(parsed.chan, parsed.target!!, type, quiet = false, alsoKick = false, kickReason = "")

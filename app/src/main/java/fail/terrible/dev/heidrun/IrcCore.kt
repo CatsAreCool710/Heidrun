@@ -692,13 +692,15 @@ class IrcClient(val config: IrcConfig) {
     /**
      * The account ban for [account] in the server's syntax (account-extban): EXTBAN prefix plus
      * the ACCOUNTEXTBAN name, as in `$R:bob` or `~account:bob`. Without ACCOUNTEXTBAN, the `a`
-     * extban when EXTBAN lists it, else the common `$a:` form.
+     * extban when EXTBAN lists it, else the common `$a:` form. InspIRCd 3 has no ACCOUNTEXTBAN
+     * either: its account extban is `R`, and its `a` is a mask and real name.
      */
     private fun accountBanMask(account: String): String {
         val prefix = extbanPrefix
         val name = accountExtban
         return when {
             prefix != null && name != null -> "$prefix$name:$account"
+            prefix == "" && extbanTypes?.contains('R') == true -> "R:$account"
             prefix != null && extbanTypes?.contains('a') == true -> "${prefix}a:$account"
             else -> "\$a:$account"
         }
@@ -1099,9 +1101,12 @@ class IrcClient(val config: IrcConfig) {
         else -> null
     }
 
-    /** True if [s] already looks like a ban mask rather than a plain nick. */
+    /**
+     * True if [s] already looks like a ban mask rather than a plain nick: it has a character no
+     * nick can, as in `*!*@host`, `bob*`, `$a:bob`, `~account:bob` and `m:bob!*@*`.
+     */
     internal fun looksLikeRawMask(s: String): Boolean =
-        s.contains('!') || s.contains('@') || s.startsWith("$")
+        s.any { it in "!@:*?" } || s.startsWith("$")
 
     /** A domain mask for [host], by [banDomainHost] on this network. */
     private fun buildDomainMask(host: String): String =

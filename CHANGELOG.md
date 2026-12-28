@@ -40,6 +40,8 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - With Hide topic on entry on, `/topic` showed nothing. It shows the topic now, and it's read aloud like any other reply from the server.
 - A conversation's own setting, just changed, could go back to how it was until the next change or a restart, though it was saved.
 - `/ban` with `d`, by domain, could ban far more people than meant: for bob.me.uk everyone under me.uk, and the same for id.au, duckdns.org and other endings people register names under, and for the hidden hosts Undernet and QuakeNet give, everyone who has one. It stops at the domain someone registered now, and a hidden host is banned as it is. An IPv6 address is banned with its /64, which is one customer's, where a much smaller part was. `/kb`, `/mute`, `/unban` and `/unmute` do the same.
+- `/ban` with `a`, by account, matched nobody on InspIRCd 3, as it used that server's letter for a real name. It uses the one for an account now.
+- A mask typed as the server writes it, such as `/ban ~account:bob`, or one such as `bob*`, was taken for a nick and looked up. It's sent as typed now, by `/kb`, `/mute`, `/unban` and `/unmute` too, and `/knockout` with any mask lifts the ban it set, where the ban stayed for good.
 
 ## [1.9.9] 2026-12-16
 ### Added

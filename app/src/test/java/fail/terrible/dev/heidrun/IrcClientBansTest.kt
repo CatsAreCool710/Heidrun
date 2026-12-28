@@ -101,6 +101,31 @@ class IrcClientBansTest {
     }
 
     @Test
+    fun onInspIrcd3AnAccountBanIsItsOwnLetterNotTheRealNamesOne() {
+        // InspIRCd 3 has no ACCOUNTEXTBAN, and its a is a mask and real name.
+        val h = harness("EXTBAN=,ACNOQRSTUacjmnprsuwz")
+        h.ban("bob", BanMaskType.ACCOUNT)
+        h.whois("bob", account = "Bob")
+        assertEquals("MODE #c +b R:Bob", h.mode())
+        // Plexus, with no prefix either, has a for the account.
+        val plexus = harness("EXTBAN=,afmrz")
+        plexus.ban("bob", BanMaskType.ACCOUNT)
+        plexus.whois("bob", account = "Bob")
+        assertEquals("MODE #c +b a:Bob", plexus.mode())
+    }
+
+    @Test
+    fun aMaskTypedAsTheServerHasItGoesAsTyped() {
+        val h = harness("EXTBAN=~,aqT")
+        for (mask in listOf("~account:bob", "m:*!*@bad.example", "R:bob", "bob*", "b?b")) {
+            h.ban(mask)
+            assertEquals("MODE #c +b $mask", h.mode())
+        }
+        h.sync("after")
+        assertTrue(h.server.pending().none { it.startsWith("WHOIS") })
+    }
+
+    @Test
     fun anAccountBanWithoutAnAccountFallsBackToTheNickAndSaysWhy() {
         val h = harness()
         h.ban("bob", BanMaskType.ACCOUNT)

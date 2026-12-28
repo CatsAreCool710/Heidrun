@@ -301,6 +301,17 @@ class VmCommandsTest : VmTest() {
     }
 
     @Test
+    fun knockoutOfAMaskLiftsThatMask() {
+        val h = app()
+        h.type("/join #new")
+        h.waitFor { "@me" in h.vm.state.value.nicklists[h.vm.bufKey(h.netId, "#new")].orEmpty() }
+        h.type("/knockout ~account:bob 1", "#new")
+        h.sent { it == "MODE #new +b ~account:bob" }
+        h.later(61_000)
+        assertEquals("MODE #new -b ~account:bob", h.sent { it.startsWith("MODE #new -b") })
+    }
+
+    @Test
     fun knockoutOutsideAChannelSaysHow() {
         val h = app()
         h.type("/knockout bob")

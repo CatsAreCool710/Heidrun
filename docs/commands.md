@@ -209,7 +209,7 @@ For `/ban`, `/kb`, `/mute`, `/unban` and `/unmute`, the letter chooses what the 
 | `/sajoin <nick> <channel>` | Force-join a user (IRCop only) |
 | `/sapart <nick> <channel> [reason]` | Force-part a user (IRCop only) |
 | `/kill <nick> [reason]` | Kill (disconnect) a user (IRCop only) |
-| `/kline <mask> <duration> [reason]` | K-Line: ban by user@host (IRCop) |
+| `/kline <mask> <duration> [reason]` | K-Line: ban by user@host (IRCop). The time goes where the server wants it, and `1d`, `2h` or a number of minutes work on servers that take only minutes; the same for `/dline` |
 | `/gline <mask> <duration> [reason]` | G-Line: global ban (IRCop) |
 | `/zline <ip> <duration> [reason]` | Z-Line: ban by IP (IRCop) |
 | `/dline <ip> <duration> [reason]` | D-Line: deny connection by IP (IRCop) |

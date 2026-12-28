@@ -943,6 +943,9 @@ class IrcClient(val config: IrcConfig) {
     @Volatile var serverVersion: String? = null
         private set
 
+    /** Where /kline and /dline take a time before the mask here: the unit it wants, by [banTimeUnit]. */
+    internal val banTimeFirst: String? get() = banTimeUnit(serverVersion?.substringAfter(' '), extbanPrefix, extbanTypes)
+
     /** Capabilities the server offered, sorted. */
     fun offeredCaps(): List<String> = sessionRef?.offeredCapsList().orEmpty()
 
@@ -3886,4 +3889,44 @@ private fun ipv6BanBlock(host: String): String {
     // How many of the first four groups come after the zeros left out.
     val shown = (after.size - 4).coerceAtLeast(0)
     return host.substringBefore("::") + "::" + after.take(shown).joinToString("") { "$it:" } + "*"
+}
+
+/** Servers whose KLINE and DLINE take the time before the mask, in minutes, by their version. */
+private val MINUTES_FIRST = listOf("solanum", "charybdis", "ircd-seven", "ratbox", "hybrid", "plexus", "bahamut")
+
+/**
+ * The unit after the minutes on a server whose KLINE and DLINE take the time before the mask: none
+ * on Solanum, Hybrid and the like, `m` on Ergo. Null where the mask comes first. Known by [version]
+ * or, behind a bouncer that gives its own, by EXTBAN's [prefix] and [letters].
+ */
+internal fun banTimeUnit(version: String?, prefix: String?, letters: String?): String? {
+    val v = version?.lowercase(Locale.ROOT).orEmpty()
+    return when {
+        v.startsWith("ergo") || v.startsWith("oragono") -> "m"
+        MINUTES_FIRST.any { it in v } -> ""
+        prefix == "$" -> ""
+        prefix == "" && letters == "m" -> "m"
+        else -> null
+    }
+}
+
+private val BAN_TIME = Regex("""(?:\d{1,9}(?:mo|[smhdwy]))+""", RegexOption.IGNORE_CASE)
+private val BAN_TIME_PART = Regex("""(\d+)(mo|[smhdwy])""", RegexOption.IGNORE_CASE)
+
+/** A server ban's time [s], such as `1d`, `1h30m` or a number of minutes, in minutes rounded up, or null if it isn't one. */
+internal fun banMinutes(s: String): Long? {
+    if (s.length in 1..9 && s.all { it in '0'..'9' }) return s.toLong()
+    if (!BAN_TIME.matches(s)) return null
+    val seconds = BAN_TIME_PART.findAll(s).sumOf { m ->
+        m.groupValues[1].toLong() * when (m.groupValues[2].lowercase(Locale.ROOT)) {
+            "s" -> 1L
+            "m" -> 60L
+            "h" -> 3_600L
+            "d" -> 86_400L
+            "w" -> 7 * 86_400L
+            "mo" -> 30 * 86_400L
+            else -> 365 * 86_400L
+        }
+    }
+    return (seconds + 59) / 60
 }

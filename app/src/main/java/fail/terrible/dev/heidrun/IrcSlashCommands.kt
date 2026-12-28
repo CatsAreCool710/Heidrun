@@ -396,13 +396,27 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             // Examples:
             //   /gline *!*@bad.host 1d no spam pls
             //   /zline 203.0.113.0/24 2h scanning
+            // Some servers want KLINE's and DLINE's time before the mask, and took one after it
+            // for the reason, so the ban was permanent: there it's put first, in their unit.
             val raw = cmd.uppercase(Locale.ROOT)
+            val a = parts.getOrNull(1).orEmpty()
+            val b = parts.getOrNull(2).orEmpty()
+            val timeFirst = (if (raw == "KLINE" || raw == "DLINE") banTimeFirst else null)?.let { unit ->
+                val typedFirst = banMinutes(a)
+                val after = banMinutes(b)
+                when {
+                    b.isEmpty() || a.lowercase(Locale.ROOT) in setOf("myself", "andkill") -> null
+                    typedFirst != null -> "$typedFirst$unit $b"
+                    after != null -> "$after$unit $a"
+                    else -> null
+                }
+            }
             if (parts.size >= 4) {
-                val head = parts.subList(1, 3).joinToString(" ")
+                val head = timeFirst ?: parts.subList(1, 3).joinToString(" ")
                 val reason = typedFrom(3).trim()
                 sendRaw(if (reason.isBlank()) "$raw $head" else "$raw $head :$reason")
             } else {
-                val rest = parts.drop(1).joinToString(" ").trim()
+                val rest = timeFirst ?: parts.drop(1).joinToString(" ").trim()
                 sendRaw(if (rest.isBlank()) raw else "$raw $rest")
             }
         }

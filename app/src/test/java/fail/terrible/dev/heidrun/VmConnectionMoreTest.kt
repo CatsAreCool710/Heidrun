@@ -425,6 +425,8 @@ class VmConnectionMoreTest : VmTest() {
         h.waitFor { h.lines("*server*").any { it == "*** " + h.say(R.string.vm_rmreconns_done, name) } }
         h.waitFor { h.status() == h.say(R.string.vm_status_disconnected) }
         assertFalse(h.netId in h.vm.desiredConnected)
+        // The first try comes at once, so one may have been on its way: the server counts it late.
+        h.idle(300)
         val tries = h.server.connections
         // Past where it would have tried again: nothing does.
         shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(60))

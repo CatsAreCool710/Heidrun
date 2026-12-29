@@ -317,7 +317,9 @@ class VmNotificationsMoreTest : VmTest() {
 
     @Test
     fun theServiceSaysReconnectingWhileItWill() {
-        val last = keepAliveAfterADrop { server.drop() }
+        // The server stays away: it would take the first retry, made at once, and be connected
+        // again within moments, before a busy machine looks.
+        val last = keepAliveAfterADrop { server.close(); server.drop() }
         assertEquals(KeepAliveService.ACTION_UPDATE, last?.action)
     }
 

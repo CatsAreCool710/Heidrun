@@ -467,7 +467,9 @@ internal fun IrcViewModel.stampReadMarker(key: String) {
 internal fun IrcViewModel.attachEchoMsgId(bufferKey: String, text: String, isAction: Boolean, msgId: String?, myNick: String, serverMs: Long? = null) {
     val mid = msgId?.takeIf { it.isNotBlank() }
     if (mid == null && serverMs == null) return
+    var sent: UiMessage? = null
     _state.update { s ->
+        sent = null
         // Only a buffer that already exists: creating one here would open an empty
         // conversation for anything sent as a PRIVMSG under the hood, /ctcp included.
         val buf = s.buffers[bufferKey] ?: return@update s
@@ -478,7 +480,10 @@ internal fun IrcViewModel.attachEchoMsgId(bufferKey: String, text: String, isAct
         }
         if (idx >= 0) {
             val old = buf.messages[idx]
-            val newLog = buf.log.replaceAt(idx, old.copy(msgId = mid ?: old.msgId, echoedMs = serverMs ?: old.echoedMs))
+            sent = old
+            var newLog = buf.log.replaceAt(idx, old.copy(msgId = mid ?: old.msgId, echoedMs = serverMs ?: old.echoedMs))
+            // A replay without an id has the server's time, so it's recognised by that too.
+            if (serverMs != null) newLog = newLog.remembering(listOf(old.copy(timeMs = serverMs)))
             return@update s.copy(buffers = s.buffers + (bufferKey to buf.copy(log = newLog)))
         }
         if (mid == null) return@update s
@@ -486,6 +491,7 @@ internal fun IrcViewModel.attachEchoMsgId(bufferKey: String, text: String, isAct
         if (seen === buf.log.seenIds) return@update s
         s.copy(buffers = s.buffers + (bufferKey to buf.copy(log = buf.log.copy(seenIds = seen))))
     }
+    sent?.let { keepEcho(bufferKey, it, mid, serverMs) }
 }
 
 /** Schedules a read receipt for query [key], replacing one already pending for it. */

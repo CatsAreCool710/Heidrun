@@ -215,8 +215,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                                 from = currentNick,
                                 target = chan,
                                 text = piece,
-                                isPrivate = false,
-                                timeMs = System.currentTimeMillis()
+                                isPrivate = false
                             )
                         )
                     }
@@ -242,8 +241,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                                 target = chan,
                                 text = piece,
                                 isPrivate = false,
-                                isAction = true,
-                                timeMs = System.currentTimeMillis()
+                                isAction = true
                             )
                         )
                     }

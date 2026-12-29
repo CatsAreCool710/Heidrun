@@ -106,6 +106,16 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         return db.insert("lines", null, values) != -1L
     }
 
+    /** Gives the kept copy of [sent], a line of ours, the [msgId] and server's time ([serverMs]) of its echo. */
+    fun echoed(netId: String, buffer: String, sent: UiMessage, msgId: String?, serverMs: Long?) {
+        val key = buffer.lowercase()
+        val copy = findCopy(netId, key, sent, 0, withoutIdOnly = true) ?: return
+        val values = ContentValues()
+        if (msgId != null && !exists("msgid = ?", netId, key, msgId)) values.put("msgid", msgId)
+        if (serverMs != null) values.put("time", serverMs)
+        if (values.size() > 0) db.update("lines", values, "id = ?", arrayOf(copy.toString()))
+    }
+
     /**
      * Up to [limit] lines of [buffer] on [netId], oldest first: the newest ones, or with [beforeMs]
      * the newest before that moment, or with [fromMs] the first from that moment on. Without

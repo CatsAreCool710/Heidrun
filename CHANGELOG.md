@@ -47,6 +47,10 @@ All notable changes to Heidrun are documented here, including HexDroid's history
 - `/ban` with `a`, by account, matched nobody on InspIRCd 3, as it used that server's letter for a real name. It uses the one for an account now.
 - A mask typed as the server writes it, such as `/ban ~account:bob`, or one such as `bob*`, was taken for a nick and looked up. It's sent as typed now, by `/kb`, `/mute`, `/unban` and `/unmute` too, and `/knockout` with any mask lifts the ban it set, where the ban stayed for good.
 - `/kline` and `/dline`, and their buttons in IRCop tools, set a permanent ban with the time as its reason on Solanum, charybdis, ratbox, Hybrid, Bahamut and Ergo, which want the time before the mask. It's put where the server wants it now, in a unit it knows.
+- With the phone's clock ahead of the server's, a reply sent within that many seconds of your last message, while Heidrun was closed, could be left out when it caught up. What you send is kept with the server's time now, and its message ID.
+- With the phone's clock ahead of the server's, even by a few seconds, a reply played back later could go above the message of yours that it answered. What you send, and Heidrun's own lines, are put in order by the server's clock now. The time they show is still your phone's, unless Show the server's time is on.
+- With the phone's clock more than a minute off, a message of yours that a bouncer played back without an ID could be shown and kept twice.
+- With the phone's clock behind the server's, a conversation could open without its newest kept messages.
 
 ## [1.9.9] 2026-12-16
 ### Added

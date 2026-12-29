@@ -435,6 +435,21 @@ internal fun IrcViewModel.knownServerNowMs(netId: String, nowMs: Long = System.c
     runtimes[netId]?.client?.takeIf { it.serverClockKnown }?.serverNowMs(nowMs)
 
 /**
+ * The time given to a line made here, such as one you send: by [netId]'s server's clock once it's
+ * known, as every line from the server is, so they sort together, a replayed copy is recognised
+ * and catching up starts from the right moment. The clock can seem a little behind when what said
+ * it was slow to come, so never before the server's newest live line, when that's close.
+ */
+internal fun IrcViewModel.localStampMs(netId: String, nowMs: Long): Long {
+    val now = knownServerNowMs(netId, nowMs) ?: return nowMs
+    val newest = newestLiveServerTimeMs[netId] ?: return now
+    return if (newest - now in 0..CLOCK_LATE_MS) newest else now
+}
+
+/** How late what says the server's clock may come, for [localStampMs]. */
+private const val CLOCK_LATE_MS = 5_000L
+
+/**
  * Remember a line we are sending, so its echo is recognised and its log entry waits for it.
  * Call before showing the line. [sendIds] are what the send returned; with none (no
  * echo-message, or nothing sent) no answer is coming and nothing is recorded.
@@ -599,6 +614,8 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
     val maxLines = st.settings.maxScrollbackLines.coerceIn(100, 5000)
 
     val loadStartMs = System.currentTimeMillis()
+    // Kept and logged lines have the server's time, so what's from before goes by its clock.
+    val fromBeforeMs = serverNowMs(netId, loadStartMs) - 2_000L
     val load = ScrollbackLoad(loadStartMs, key)
     scrollbackLoads[key] = load
 
@@ -614,8 +631,8 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
             // left out of the read, so they don't take the place of an older line.
             val read: Pair<List<UiMessage>?, List<String>> = try {
                 val fromHistory = if (!keepsHistory(key) || isPseudoBuffer(bufferName)) null else
-                    withContext(historyLane) { history.lines(netId, bufferName, maxLines, { nextUiMsgId.getAndIncrement() }, beforeMs = loadStartMs - 2_000L + 1, messagesOnly = st.settings.historyMessagesOnly) }
-                        .takeIf { kept -> kept.any { it.timeMs <= loadStartMs - 2_000L } }
+                    withContext(historyLane) { history.lines(netId, bufferName, maxLines, { nextUiMsgId.getAndIncrement() }, beforeMs = fromBeforeMs + 1, messagesOnly = st.settings.historyMessagesOnly) }
+                        .takeIf { kept -> kept.any { it.timeMs <= fromBeforeMs } }
                 fromHistory to (if (fromHistory != null) emptyList() else logs.readTail(netName, bufferName, maxLines, st.settings.logFolderUri))
             } catch (t: Throwable) {
                 android.util.Log.w("IrcViewModel", "Scrollback preload failed for $key", t)
@@ -653,7 +670,7 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
                 val liveKey = load.key
                 val newestLogged = loaded.maxOf { it.timeMs }
                 // Only what was read from the log says what the log already has.
-                if (kept == null) loaded.filter { it.timeMs <= loadStartMs - 2_000L }.maxOfOrNull { it.timeMs }
+                if (kept == null) loaded.filter { it.timeMs <= fromBeforeMs }.maxOfOrNull { it.timeMs }
                     ?.let { loggedBeforeConnectMs.merge(liveKey, it, ::maxOf) }
                 var blockAdded = false
                 _state.update { st ->
@@ -663,7 +680,7 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
                     // Lines stamped near the load start are from the session already on
                     // screen, not from a previous one.
                     val fromPreviousSession = settleLogOrder(
-                        loaded.filter { it.timeMs <= loadStartMs - 2_000L }
+                        loaded.filter { it.timeMs <= fromBeforeMs }
                     )
                     if (fromPreviousSession.isEmpty()) return@update st
 
@@ -1373,7 +1390,7 @@ internal fun IrcViewModel.append(
     // again, with nobody in it.
     if (!_state.value.buffers.containsKey(bufferKey) && isClosingChannel(bufferKey)) return
     val nowMs = System.currentTimeMillis()
-    val ts = timeMs ?: nowMs
+    val ts = timeMs ?: localStampMs(splitKey(bufferKey).first, nowMs)
     // A buffer made just now, or by this line, has had nothing in it yet.
     val newBufferMadeAt = newBufferAtMs.remove(bufferKey)
     val isNewBuffer = !_state.value.buffers.containsKey(bufferKey) ||
@@ -1450,8 +1467,9 @@ internal fun IrcViewModel.append(
     val msg = UiMessage(
         id = nextUiMsgId.getAndIncrement(),
         timeMs = ts,
-        // A live line keeps when it arrived too, for showing the phone's time rather than the server's.
-        arrivedMs = if (!isHistory && !staleLive && timeMs != null) nowMs else null,
+        // A live line keeps when it arrived too, for showing the phone's time rather than the
+        // server's, and one made here when it was made.
+        arrivedMs = if (!isHistory && !staleLive && ts != nowMs) nowMs else null,
         fromHistory = isHistory,
         from = from,
         text = text,
@@ -1519,10 +1537,10 @@ internal fun IrcViewModel.append(
             cap = cap,
             knownDuplicate = isSelfEchoReplayDuplicate,
             // How old a line is goes by the clock it was stamped with: the server's for one it
-            // stamped, the phone's for one stamped here, as your own and Heidrun's own lines are.
+            // stamped, or made here with its clock known, and the phone's for one made here before.
             // Judged by the server's, one stamped here looked old with the server's clock ahead,
             // and a line said again was taken for a replayed copy and dropped.
-            nowMs = if (timeMs == null) nowMs else serverNowMs,
+            nowMs = if (timeMs == null && ts == nowMs) nowMs else serverNowMs,
             floorMs = floorMs,
             skewSeconds = if (ownForDedup) BufferLog.OWN_SIGNATURE_SKEW_SECONDS else BufferLog.SIGNATURE_SKEW_SECONDS,
         )
@@ -2144,6 +2162,19 @@ internal val HISTORY_EVENT_KINDS = setOf("join", "ownjoin", "part", "quit", "nic
 
 /** How many lines are kept between applying the history's limits while Heidrun runs. */
 private const val TIDY_EVERY_LINES = 2000
+
+/**
+ * Gives [sent], a line of ours kept in [bufferKey]'s history, the id and server's time its echo
+ * came back with. On the same lane as keeping it, so after that.
+ */
+internal fun IrcViewModel.keepEcho(bufferKey: String, sent: UiMessage, msgId: String?, serverMs: Long?) {
+    if (!keepsHistory(bufferKey)) return
+    val (netId, bufferName) = splitKey(bufferKey)
+    viewModelScope.launch(historyLane) {
+        runCatching { history.echoed(netId, bufferName, sent, msgId, serverMs) }
+            .onFailure { android.util.Log.w("IrcViewModel", "Couldn't note an echo in history", it) }
+    }
+}
 
 /** Keeps [msg] in [bufferKey]'s history, on its lane, so the line reaches the screen first. */
 internal fun IrcViewModel.keepInHistory(bufferKey: String, msg: UiMessage, own: Boolean, event: Boolean = false, fresh: Boolean = false) {

@@ -75,6 +75,19 @@ class HistoryStoreTest {
     }
 
     @Test
+    fun anEchoGivesTheKeptLineItsIdAndTime() {
+        val sent = line(10, "me", "sent")
+        store.add("n1", "#c", sent, skewMs = HistoryStore.OWN_SKEW_MS)
+        store.echoed("n1", "#C", sent, "s1", sent.timeMs - 6_000)
+        // An id that's kept already isn't given to another line, but the time is.
+        val again = line(20, "me", "again")
+        store.add("n1", "#c", again, skewMs = HistoryStore.OWN_SKEW_MS)
+        store.echoed("n1", "#c", again, "s1", again.timeMs - 6_000)
+        assertEquals(listOf("s1" to sent.timeMs - 6_000, null to again.timeMs - 6_000),
+            store.lines("n1", "#c", 10, { 0L }).map { it.msgId to it.timeMs })
+    }
+
+    @Test
     fun aCopyWithoutAnIdTakesItsIdWhenReplayed() {
         store.add("n1", "#c", line(10, "me", "sent"), skewMs = HistoryStore.OWN_SKEW_MS)
         assertFalse(store.add("n1", "#c", line(40, "me", "sent", "s1"), skewMs = HistoryStore.OWN_SKEW_MS))
